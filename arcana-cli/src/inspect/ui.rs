@@ -18,7 +18,8 @@ use ratatui::widgets::{Axis, Block, Chart, Dataset, GraphType, Paragraph, Wrap};
 use ratatui::Frame;
 
 use super::corpus::{Candidate, Game, Label, Verdict};
-use super::decisions::{brief, describe, taps_attackers};
+use arcana_ai::review::taps_attackers;
+use super::decisions::{brief, describe};
 use super::rank::{collect, Choice};
 use super::timeline::{install_quiet_hook, Position, Timeline};
 use super::DeckBook;

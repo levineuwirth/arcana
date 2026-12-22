@@ -24,6 +24,7 @@ pub mod assets;
 pub mod deckstore;
 pub mod matchmaking;
 pub mod savedgame;
+pub mod review;
 #[cfg(test)]
 mod theme_contrast;
 #[cfg(test)]
@@ -1097,6 +1098,8 @@ pub struct GameCore {
     origin: Option<Origin>,
     /// Where the game goes when it ends.
     keep: Option<Arc<GameStore>>,
+    /// Who scores it once it is kept.
+    reviewer: Option<Arc<review::Reviewer>>,
     /// What became of it, once it has ended.
     saved: Option<SaveNote>,
 }
@@ -1202,7 +1205,7 @@ impl GameCore {
         let seats = vec![Seat::Human, Self::make_bot_styled(seed, difficulty, style, decks.clone())];
         let session = Session::new_first_player(decks, reg, seats, seed, first);
         Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
-                  origin: Some(origin), keep: None, saved: None })
+                  origin: Some(origin), keep: None, reviewer: None, saved: None })
     }
 
     /// Start a fresh game. `seed` controls the shuffle/RNG (the deck list itself
@@ -1231,7 +1234,7 @@ impl GameCore {
         let seats = vec![Seat::Human, Self::make_bot(seed, decks.clone())];
         let session = Session::new(decks, reg, seats, seed);
         Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
-               origin: Some(origin), keep: None, saved: None }
+               origin: Some(origin), keep: None, reviewer: None, saved: None }
     }
 
     /// Start a networked duel: BOTH seats are human (no bot). Seat 0 plays
@@ -1243,7 +1246,7 @@ impl GameCore {
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck0, deck1], reg, seats, seed);
         Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
-               origin: None, keep: None, saved: None }
+               origin: None, keep: None, reviewer: None, saved: None }
     }
 
     /// Resume a two-human game from a persisted action transcript: build a fresh
@@ -1274,6 +1277,38 @@ impl GameCore {
         self.keep = store.enabled().then_some(store);
     }
 
+    /// Have a game that is kept scored as soon as it is ([`review`]).
+    pub fn review_in(&mut self, reviewer: Arc<review::Reviewer>) {
+        self.reviewer = Some(reviewer);
+    }
+
+    /// Take up a saved solo game again before its move `upto`: the same
+    /// decks, shuffle and seats, the game's first `upto` moves, and from
+    /// there a new game against the same bot, which now draws on `bot_seed`
+    /// and need not play as it did. Refused when this build no longer plays
+    /// those moves as they were saved ([`review::replays`]).
+    pub fn play_on(
+        reg: &'static CardRegistry, summary: &savedgame::Summary, game: &savedgame::SavedGame,
+        upto: usize, bot_seed: u64,
+    ) -> Result<Self, String> {
+        let solo = summary.seats.len() == 2 && summary.seats[0].human && !summary.seats[1].human;
+        if !solo { return Err("only a game against the bot can be played on".into()); }
+        review::replays(summary, game, reg, upto).map_err(|why| format!("This game can't be played on: {why}."))?;
+        let decks = review::deck_ids(game, reg)?;
+        let difficulty = match summary.seats[1].difficulty.as_deref() {
+            Some("Easy") => Difficulty::Easy,
+            Some("Hard") => Difficulty::Hard,
+            _ => Difficulty::Normal,
+        };
+        let style = derive_playstyle(reg, &decks[1]);
+        let origin = Origin { seats: summary.seats.clone(), first: summary.first };
+        let seats = vec![Seat::Human, Self::make_bot_styled(bot_seed, difficulty, style, decks.clone())];
+        let mut session = Session::new_first_player(decks, reg, seats, game.seed, summary.first);
+        session.replay(&game.actions[..upto]);
+        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+                  origin: Some(origin), keep: None, reviewer: None, saved: None })
+    }
+
     /// Save the finished game, the first time it is asked to. Nothing that goes
     /// wrong here reaches the reply: the player still gets the result.
     fn save_once(&mut self) {
@@ -1287,7 +1322,10 @@ impl GameCore {
             store.save(&summary, &game).map(|()| summary.id)
         });
         self.saved = Some(match done {
-            Ok(id) => SaveNote::Id(id),
+            Ok(id) => {
+                if let Some(r) = &self.reviewer { r.ask(&id); }
+                SaveNote::Id(id)
+            }
             Err(e) => {
                 eprintln!("[arcana-web] {e}");
                 SaveNote::Error(e)
@@ -2739,7 +2777,7 @@ mod tests {
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck.clone(), deck], reg, seats, seed);
         GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
-                   origin: None, keep: None, saved: None }
+                   origin: None, keep: None, reviewer: None, saved: None }
     }
 
     /// With two human seats sharing one game, each seat's snapshot is from ITS

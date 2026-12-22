@@ -71,7 +71,7 @@ Environment variables (all optional):
 | `HOST` | Bind address. Set `0.0.0.0` to expose on the LAN so a friend can join. | `127.0.0.1` (loopback only) |
 | `PORT` | Bind port. | `8080` |
 | `ARCANA_ART_CACHE` | Directory for cached Scryfall card-art images. | `$HOME/.cache/arcana/art` (or a temp dir if `$HOME` is unset) |
-| `ARCANA_GAME_STORE` | Directory of finished solo games, shown at `/games` (about 10 KB each). Empty keeps none. | `$HOME/.local/share/arcana/games` |
+| `ARCANA_GAME_STORE` | Directory of finished solo games, shown at `/games` (about 10 KB each), each with a review of the player's choices that the server makes once the game is over (`<id>.review.gz`, a few seconds of one core) and, once asked for on the game's page, one of the opponent's (`<id>.review-opponent.gz`). Empty keeps none. | `$HOME/.local/share/arcana/games` |
 | `MATCH_STATE_DIR` | Directory to persist networked matches and open lobbies to (opt-in; unset means both are memory-only and don't survive a restart). | unset |
 | `MATCH_TIMEOUT_SECS` | How long a networked match waits for a vanished peer before reaping it, and how long an open lobby outlives its host's last poll. | `60` |
 

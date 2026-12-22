@@ -24,6 +24,8 @@
 //   - no uncaught exception;
 //   - no failed request for /assets/, /theme.css or /app.js, and no
 //     @font-face that failed to load;
+//   - (the saved game's page is measured once its review is up, at a choice
+//     with its scores shown);
 //   - the page's serif and sans text, and any mana symbol, drawn from the
 //     served web fonts (Spectral, Fira Sans, Mana), not from fonts installed
 //     on this machine (CSS.getPlatformFontsForNode);
@@ -59,6 +61,14 @@
 //   - in the deckbuilder, once (dark, 1000 px), with a seeded deck open: every
 //     stat meter's fill is drawn, with a height and a width in proportion to
 //     the share it was given;
+//   - on the saved game, once (dark, 1000 px): its review counts the choices
+//     checked, draws one curve with the place in the game marked on it, and
+//     shows a choice's options with the move made among them; the other
+//     seat's moves are checked only once the button asks, then counted and
+//     scored from your side, and are there on the next visit; "Play on from
+//     here", once confirmed, opens the play screen on that turn at those
+//     life totals. A server built without optimization takes a minute or
+//     more to make each review;
 //   - on the saved game, once (dark, 1000 px): the arrow keys and the move
 //     list step it, the opponent's hand stays face down until asked for,
 //     "Every step" adds the passes, and Delete, once confirmed, empties Games;
@@ -715,6 +725,91 @@ async function gameViewer(cdp, fail) {
   if (left.path !== "/games" || left.rows !== 0) fail(`after Delete: ${left.path} with ${left.rows} game(s)`);
 }
 
+/** Wait for the saved game's review, which the server makes after the game. */
+const REVIEWED = `(async () => {
+  for (let n = 0; n < 600 && !(V.look && (V.look.state === "ready" || V.look.state === "failed")); n++) {
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  return V.look && V.look.state === "ready" && !V.look.review.cannot ? null
+    : JSON.stringify(V.look && (V.look.why || V.look.review && V.look.review.cannot || V.look.state));
+})()`;
+/** Step to your first move with more than one scored option, or the other
+    seat's; false if none. */
+const toAChoice = (theirs) => `(() => {
+  const k = V.entries.findIndex((n) => V.pointAt.get(n) && V.pointAt.get(n).options.length > 1 && !!V.pointAt.get(n).theirs === ${theirs});
+  if (k >= 0) go(k);
+  return k >= 0;
+})()`;
+const TO_A_CHOICE = toAChoice(false);
+/** What the page shows of the other seat's review. */
+const THEIRS = `({ button: [...document.querySelectorAll(".review .theirs button")].map((b) => b.textContent).join("|"),
+  say: [...document.querySelectorAll(".review .theirs p")].map((p) => p.textContent).join("|"),
+  state: V.lookO && V.lookO.state, points: V.o ? V.o.points.length : null,
+  listed: [...V.pointAt.values()].filter((p) => p.theirs).length })`;
+
+/** The other seat's moves are checked when that is asked for, and not before:
+    a button, then what was found, with their choices scored from your side. */
+async function theirReview(cdp, fail) {
+  const before = await cdp.eval(`(async () => {
+    for (let n = 0; n < 50 && !V.lookO; n++) await new Promise((r) => setTimeout(r, 100));
+    return ${THEIRS};
+  })()`);
+  if (before.state !== "unasked" || !/^Check .+'s moves too$/.test(before.button) || before.listed) {
+    return fail(`before asking, the other seat's review: ${JSON.stringify(before)}`);
+  }
+  const after = await cdp.eval(`(async () => {
+    document.querySelector(".review .theirs button").click();
+    let bar = 0;
+    for (let n = 0; n < 1200 && !(V.lookO && (V.lookO.state === "ready" || V.lookO.state === "failed")); n++) {
+      bar = Math.max(bar, document.querySelectorAll(".review .theirs [role=progressbar]").length);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    await new Promise((r) => setTimeout(r, 100));
+    return { bar, ...${THEIRS} };
+  })()`);
+  if (after.state !== "ready" || !/: .* in \d+ choices? checked\./.test(after.say) || after.button || !after.listed) {
+    return fail(`after asking, the other seat's review: ${JSON.stringify(after)}`);
+  }
+  if (!await cdp.eval(toAChoice(true))) return fail("no choice of theirs with two scored options");
+  const seen = await cdp.eval(`({ rows: document.querySelectorAll(".scores tbody tr").length,
+    made: [...document.querySelectorAll(".scores .yours")].map((e) => e.textContent).join("|"),
+    told: document.querySelector(".options").textContent.includes("your chance of winning") })`);
+  if (seen.rows < 2 || seen.made !== "theirs" || !seen.told) fail(`a choice of theirs shows ${JSON.stringify(seen)}`);
+}
+
+/** The review of the saved game: its sentence, its graph, a choice's scores,
+    and the game taken up again from that choice. Leaves the page on /duel. */
+async function review(cdp, fail) {
+  const why = await cdp.eval(REVIEWED);
+  if (why) return fail("no review: " + why);
+  if (!await cdp.eval(TO_A_CHOICE)) return fail("no choice with two scored options");
+  const seen = await cdp.eval(`({ say: document.querySelector(".review .say p").textContent,
+    curve: document.querySelectorAll(".review svg polyline.curve").length,
+    here: document.querySelector(".review svg .here").getAttribute("x1"),
+    rows: document.querySelectorAll(".scores tbody tr").length, yours: document.querySelectorAll(".scores .yours").length,
+    notes: document.querySelector(".notes").textContent.length,
+    turn: positionOf(V.entries[V.at]).turn, life: positionOf(V.entries[V.at]).seats.map((s) => s.life) })`);
+  if (!/ in \d+ choices? checked\./.test(seen.say)) fail(`the review says: ${seen.say}`);
+  if (seen.curve !== 1 || !(seen.here > 0)) fail(`${seen.curve} curve(s), the place marked at ${seen.here}`);
+  if (seen.rows < 2 || seen.yours !== 1) fail(`${seen.rows} scored options, ${seen.yours} marked as the move made`);
+  if (seen.notes < 100) fail("the review does not say what its percentages are");
+  await theirReview(cdp, fail);
+  if (!await cdp.eval(TO_A_CHOICE)) return fail("no choice of yours after theirs were checked");
+  await cdp.eval(`[...document.querySelectorAll(".options button")].find((b) => b.textContent === "Play on from here").click()`);
+  await sleep(50);
+  const loaded = cdp.once("Page.loadEventFired", 60000);
+  await press(cdp, "Enter");
+  await loaded;
+  const on = await cdp.eval(`(async () => {
+    for (let n = 0; n < 100 && !(typeof G !== "undefined" && G.resp && !G.busy); n++) await new Promise((r) => setTimeout(r, 100));
+    return { path: location.pathname, turn: G.resp && G.resp.view.turn, over: G.resp && G.resp.view.game_over,
+             life: G.resp && G.resp.view.players.map((p) => p.life) };
+  })()`);
+  if (on.path !== "/duel" || on.turn !== seen.turn || on.over || String(on.life) !== String(seen.life)) {
+    fail(`played on from turn ${seen.turn} at ${seen.life}: ${JSON.stringify(on)}`);
+  }
+}
+
 async function seed(cdp, base) {
   const loaded = cdp.once("Page.loadEventFired", 60000);
   await cdp.send("Page.navigate", { url: base + "/decks" });
@@ -756,6 +851,12 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     await cdp.send("Page.navigate", { url: base + path });
     await loaded;
     await cdp.eval("document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 800)))");
+    // The saved game is measured with its review up and a choice's scores shown.
+    if (pageName === "game") {
+      const why = await cdp.eval(REVIEWED);
+      if (why) fail("no review: " + why);
+      else if (!await cdp.eval(TO_A_CHOICE)) fail("no choice with two scored options");
+    }
     // Content width against the emulated width, not innerWidth: a mobile
     // layout viewport widens to fit content that overflows it.
     const m = await cdp.eval(`({ sw: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
@@ -846,7 +947,22 @@ async function main() {
       await cdp.send("Page.navigate", { url: base + pages[pages.length - 1][1] });
       await loaded;
       await sleep(800);
-      try { await gameViewer(cdp, fail); } catch (e) { fail(e.message.split("\n")[0]); }
+      try {
+        await review(cdp, fail);
+        const again = cdp.once("Page.loadEventFired", 60000);
+        await cdp.send("Page.navigate", { url: base + pages[pages.length - 1][1] });
+        await again;
+        await sleep(800);
+        const why = await cdp.eval(REVIEWED);
+        if (why) fail("no review: " + why);
+        // Asked for once, the other seat's review is there on the next visit.
+        const kept = await cdp.eval(`(async () => {
+          for (let n = 0; n < 50 && !(V.lookO && V.lookO.state === "ready"); n++) await new Promise((r) => setTimeout(r, 100));
+          return ${THEIRS};
+        })()`);
+        if (kept.state !== "ready" || !kept.say || kept.button) fail(`on a second visit, the other seat's review: ${JSON.stringify(kept)}`);
+        await gameViewer(cdp, fail);
+      } catch (e) { fail(e.message.split("\n")[0]); }
       const full = (what) => failures.push("full screen: " + what);
       try { await fullScreen(cdp, base, full); } catch (e) { full(e.message.split("\n")[0]); }
     }

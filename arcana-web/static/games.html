@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="/theme.css" />
 <link rel="stylesheet" href="/assets/mana.css" />
 <style>
-  /* Games is a working page (D15): a flat list, and a table to step through.
-     It shows what each saved game holds and adds no analysis. */
+  /* Games is a working page (D15): a flat list, and a table to step through,
+     with each of the player's choices scored after the game. */
   body { min-height: 100dvh; display: flex; flex-direction: column; }
   main { flex: 1; width: min(1280px, 94vw); margin: 0 auto; padding: 22px 0 48px; }
   h1 { font-size: 26px; line-height: 1.2; margin: 0; }
@@ -81,11 +81,62 @@
 
   .moves { grid-area: moves; margin: 16px 0 0; padding: 0; max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-panel); position: relative; }
   .moves h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 8px 14px 6px; font-size: 14px; background: var(--bg); border-bottom: 1px solid var(--border-muted); }
-  .moves button { display: block; width: 100%; text-align: left; padding: 6px 14px; font-size: 13px; line-height: 1.4;
+  .moves button { width: 100%; text-align: left; padding: 6px 14px; font-size: 13px; line-height: 1.4;
                   border: 0; border-radius: 0; background: none; color: var(--text); overflow-wrap: anywhere; }
   .moves button.theirs { color: var(--text-muted); }
   .moves button:hover:not(:disabled) { background: var(--bg-offset); }
   .moves button[aria-current="true"] { background: var(--text); color: var(--bg); }
+
+  /* ---- the review ---- */
+  .review { margin: 0 0 18px; }
+  .review .say { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-end; justify-content: space-between; }
+  .review .say p { margin: 0; font-size: 14px; line-height: 1.5; max-width: 70ch; }
+  .review .theirs { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+  .review .theirs p { margin: 0; max-width: 70ch; }
+  .checking { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; line-height: 1.5; }
+  .checking .meter { flex: 1 1 180px; max-width: 420px; height: 6px; border-radius: 3px; background: var(--bg-offset); overflow: hidden; }
+  .checking .fill { width: 0; height: 100%; background: var(--text); transition: width .35s linear; }
+  .checking .tnum { min-width: 4ch; text-align: right; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .checking .fill { transition: none; } }
+  .graph { position: relative; margin-top: 12px; }
+  .graph svg { display: block; width: 100%; height: 150px; cursor: pointer; }
+  .graph .band { fill: var(--bg-offset); }
+  .graph .mid { stroke: var(--border); stroke-width: 1; }
+  .graph .curve { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  /* The labels take their ink from color, as text does everywhere else, so
+     the browser check can hide and measure them. */
+  .graph text { font-size: 11px; color: var(--text-muted); fill: currentColor; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+  .graph .here { stroke: var(--link); stroke-width: 2; }
+  .graph .cross { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+  .graph .mark circle { fill: var(--bg); stroke: var(--danger); stroke-width: 1.5; }
+  .graph .mark.big circle { stroke-width: 3.5; }
+  .graph .mark text { color: var(--danger); font-weight: 700; text-anchor: middle; }
+  /* The other seat's: a square, in the ink of their moves. */
+  .graph .mark rect { fill: var(--bg); stroke: var(--text-muted); stroke-width: 1.5; }
+  .graph .mark.big rect { stroke-width: 3.5; }
+  .graph .mark.theirs text { color: var(--text-muted); }
+  .graph .tip { position: absolute; top: 2px; pointer-events: none; padding: 4px 9px; font-size: 12px; line-height: 1.45;
+                max-width: min(300px, 80vw); background: var(--bg); color: var(--text); border: 1px solid var(--border);
+                border-radius: var(--radius-control); }
+  .graph .tip b { font-weight: 600; }
+  .verdict { font-family: var(--font-serif); font-weight: 600; font-size: 15px; color: var(--danger); margin-top: 4px; }
+  .verdict.theirs { color: var(--text-muted); }
+  .scores { width: 100%; margin: 10px 0 0; border-collapse: collapse; font-size: 13px; }
+  .scores th { text-align: right; font-weight: 600; color: var(--text-muted); padding: 4px 0 4px 10px; vertical-align: bottom; }
+  .scores th:first-child { text-align: left; padding-left: 0; }
+  .scores td { padding: 6px 0 6px 10px; border-top: 1px solid var(--border-muted); text-align: right; vertical-align: top; color: var(--text-muted); }
+  .scores td:first-child { text-align: left; padding-left: 0; overflow-wrap: anywhere; }
+  .scores tr.made td { color: var(--text); font-weight: 600; }
+  .scores .yours { display: inline-block; margin-left: 6px; padding: 0 5px; font-size: 11px; font-weight: 600;
+                   border: 1px solid var(--border); border-radius: var(--radius-control); }
+  .options .acts { margin-top: 12px; }
+  .moves button { display: flex; gap: 10px; align-items: baseline; }
+  .moves button .t { flex: 1; min-width: 0; }
+  .moves button .q { color: var(--danger); font-weight: 700; }
+  .moves button.theirs .q { color: inherit; }
+  .moves button .wc { color: var(--text-muted); }
+  .moves button[aria-current="true"] .q, .moves button[aria-current="true"] .wc { color: inherit; }
+  .notes { color: var(--text-muted); font-size: 13px; line-height: 1.55; max-width: 76ch; margin: 28px 0 0; }
 
   #pile .modal-card { width: min(720px, 94vw); }
   #pile .zone { padding: 0; }
@@ -98,6 +149,7 @@
     .steps { position: sticky; bottom: 0; padding: 10px 0; background: var(--bg); }
     .moves { max-height: 320px; }
     .tile { width: 96px; }
+    .graph svg { height: 120px; }
   }
 </style>
 </head>
@@ -130,8 +182,9 @@
   }
   const plural = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
 
-  async function ask(method, url) {
-    const r = await fetch(url, { method });
+  async function ask(method, url, send) {
+    const r = await fetch(url, send === undefined ? { method }
+      : { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(send) });
     let body = null;
     try { body = await r.json(); } catch (e) { /* no body */ }
     if (r.ok) return body;
@@ -232,14 +285,16 @@
     EndCombat: "end of combat", End: "end step", Cleanup: "cleanup", Untap: "untap step" };
   const phase = (p) => p.step === "Main" ? (p.phase === "PreCombatMain" ? "first main phase" : "second main phase") : PHASE[p.step] || p.step;
 
-  const V = { s: null, g: null, all: false, hand: false, at: 0, entries: [] };
+  const V = { s: null, g: null, all: false, hand: false, at: 0, entries: [], r: null, look: null, pointAt: new Map(), marks: [], kept: new Set(),
+              o: null, lookO: null, meter: null, meterO: null };
 
   /** The moves shown as steps. Taps for mana, passes and moves with no
-      alternative are left out unless every step is asked for. */
+      alternative are left out unless every step is asked for; a pass the
+      review checked twice, or one picked on the graph, is always shown. */
   function entriesOf(g, all) {
     const out = [];
     g.moves.forEach((m, n) => {
-      if (all || m.kind === "concede" || (m.legal > 1 && m.kind !== "mana" && m.kind !== "pass")) out.push(n);
+      if (all || m.kind === "concede" || (m.legal > 1 && m.kind !== "mana" && m.kind !== "pass") || V.kept.has(n)) out.push(n);
     });
     out.push(g.moves.length); // the end
     return out;
@@ -261,6 +316,8 @@
     let got;
     try { got = await ask("GET", STORE + "/" + encodeURIComponent(id)); } catch (e) { return refused(e, true); }
     V.s = got.summary; V.g = got.game;
+    V.r = null; V.look = null; V.pointAt = new Map(); V.marks = []; V.kept = new Set();
+    V.o = null; V.lookO = null; V.meter = null; V.meterO = null;
     V.entries = entriesOf(V.g, V.all);
     V.at = Math.max(0, at == null ? 0 : nearest(at));
     const s = V.s, i = me(s), foe = s.seats[1 - i], you = s.seats[i], o = outcome(s);
@@ -292,19 +349,332 @@
         V.entries = entriesOf(V.g, V.all); V.at = nearest(here); listMoves(); paint();
       }));
     left.append(V.table, h("div", "steps", null, ticks, h("div", "tools", null, V.prev, V.next)),
-      h("p", "hint", "The left and right arrow keys step through the game. Select a card to enlarge it."));
+      h("p", "hint", "The left and right arrow keys step through the game, and M goes to the next mistake. Select a card to enlarge it."));
     if (s.incomplete) left.append(h("p", "hint", "The table may stop short or be wrong near the end: " + s.incomplete + "."));
 
     V.now = h("div", "now"); V.now.setAttribute("aria-live", "polite");
     V.options = h("div", "options");
     V.list = h("div", "moves"); V.list.setAttribute("role", "group"); V.list.setAttribute("aria-label", "Moves");
-    main.replaceChildren(head, h("div", "viewer", null, V.now, left, V.options, V.list));
+    V.review = h("section", "review"); V.review.setAttribute("aria-label", "Review");
+    V.notes = h("p", "notes");
+    main.replaceChildren(head, V.review, h("div", "viewer", null, V.now, left, V.options, V.list), V.notes);
+    listMoves(); paint(); paintReview();
+    loadReview(id);
+  }
+
+  /* ---- The review -------------------------------------------------------- */
+  /** A score as the chance of winning, in percent. */
+  const pct = (v) => Math.round(100 / (1 + Math.exp(-V.r.slope * v)));
+  const GLYPH = { mistake: "?!", big: "??" };
+  /** The last move of a scored choice: the cast its taps paid for. */
+  const lastOf = (p) => p.mv + p.len - 1;
+
+  /** A percentage as the page shows it: always your chance of winning, so
+      the other seat's scores are turned round. */
+  const chance = (p, v) => p.theirs ? 100 - pct(v) : pct(v);
+  const them = () => V.s.seats[1 - me(V.s)].name;
+
+  /** Read where a review stands until it is made, or was never asked for.
+      `take` is given each answer; one for a game no longer open is dropped. */
+  async function follow(id, url, take, first) {
+    let look = first;
+    for (;;) {
+      if (!look) {
+        try { look = await ask("GET", url); } catch (e) { look = { state: "failed", why: e.message }; }
+      }
+      if (!V.s || V.s.id !== id) return null;
+      take(look);
+      if (look.state !== "queued" && look.state !== "scoring") return look;
+      paintReview();
+      await new Promise((done) => setTimeout(done, 400));
+      look = null;
+    }
+  }
+
+  /** A review's points join the page: the list, the graph and the marks. */
+  function takeReview(r, theirs) {
+    const here = V.entries[V.at];
+    for (const p of r.points) {
+      p.theirs = theirs;
+      for (let n = p.mv; n <= lastOf(p); n++) V.pointAt.set(n, p);
+      if (p.options[p.made].longer != null) V.kept.add(lastOf(p));
+    }
+    V.marks = [...V.r.points, ...(V.o ? V.o.points : [])].filter((p) => p.mark).map(lastOf).sort((a, b) => a - b);
+    V.entries = entriesOf(V.g, V.all); V.at = nearest(here);
     listMoves(); paint();
+  }
+
+  /** Your choices are checked once the game is over; wait for that. The other
+      seat's are checked when you ask, so only see whether you have. */
+  async function loadReview(id) {
+    const url = STORE + "/" + encodeURIComponent(id) + "/review";
+    const look = await follow(id, url, (l) => { V.look = l; });
+    if (!look) return;
+    if (look.state === "ready" && !look.review.cannot) { V.r = look.review; takeReview(V.r, false); }
+    paintReview();
+    if (V.r) loadTheirs(id, false);
+  }
+  async function loadTheirs(id, request) {
+    const url = STORE + "/" + encodeURIComponent(id) + "/review/opponent";
+    let first = null;
+    if (request) {
+      try { first = await ask("POST", url); } catch (e) { first = { state: "failed", why: e.message }; }
+    }
+    const look = await follow(id, url, (l) => { V.lookO = l; }, first);
+    if (!look) return;
+    if (look.state === "ready" && !look.review.cannot) { V.o = look.review; takeReview(V.o, true); }
+    paintReview();
+  }
+
+  /** A line that fills as a check goes through the game. */
+  function meter(label) {
+    const fill = h("div", "fill"), bar = h("div", "meter", null, fill), n = h("span", "tnum", "0%");
+    bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-label", label);
+    bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100");
+    const el = h("div", "checking", null, h("span", "", label), bar, n);
+    el.set = (look) => {
+      const share = look && look.state === "scoring" ? Math.floor(100 * look.done / Math.max(1, look.of)) : 0;
+      fill.style.width = share + "%"; n.textContent = share + "%"; bar.setAttribute("aria-valuenow", share);
+    };
+    return el;
+  }
+  const checking = (look) => !look || look.state === "queued" || look.state === "scoring";
+
+  /** What a review found, in a sentence. */
+  function found(r) {
+    const marked = r.points.filter((p) => p.mark).length, big = r.points.filter((p) => p.mark === "big").length, small = marked - big;
+    const choices = r.points.filter((p) => p.options.length > 1).length;
+    let text = !marked ? "No mistakes found"
+      : big && small ? plural(big, "big mistake") + " and " + plural(small, "smaller one")
+      : big ? plural(big, "big mistake") : plural(small, "mistake");
+    text += " in " + plural(choices, "choice") + " checked.";
+    if (r.cleared) text += " " + plural(r.cleared, "other move") + " looked wrong at first and " + (r.cleared === 1 ? "was" : "were") + " cleared by a longer check.";
+    if (r.failed) text += " " + plural(r.failed, "choice") + " couldn't be scored.";
+    return text;
+  }
+
+  function paintReview() {
+    const box = V.review, look = V.look;
+    if (checking(look)) {
+      V.notes.textContent = "";
+      if (!V.meter) { V.meter = meter("Checking your choices"); box.replaceChildren(V.meter); }
+      return V.meter.set(look);
+    }
+    V.meter = null;
+    if (checking(V.lookO) && V.lookO && V.meterO) return V.meterO.set(V.lookO);
+    V.notes.textContent = "";
+    if (look.state === "failed") return box.replaceChildren(h("p", "lead", "The review couldn't be loaded: " + look.why + "."));
+    if (look.review.cannot) return box.replaceChildren(h("p", "lead", "This game can't be checked: " + look.review.cannot + "."));
+
+    const r = V.r, say = h("div", "say", null, h("p", "", found(r)));
+    if (V.marks.length) {
+      const prev = h("button", "", "Previous mistake"), next = h("button", "", "Next mistake");
+      prev.onclick = () => toMistake(-1); next.onclick = () => toMistake(1);
+      say.append(h("div", "tools", null, prev, next));
+    }
+    V.graph = h("div", "graph");
+    box.replaceChildren(say, theirs(), V.graph);
+    drawGraph();
+    V.notes.textContent = "The percentages are the bot's. It plays each choice out " + r.first[0] + " times against hands it guesses for your opponent, " +
+      "knowing both decklists and never looking at the hidden cards. The score becomes a chance of winning by how positions with that score ended " +
+      "in 8,058 games the bot played against itself; against a person that scale is unchecked. One check is often wrong, so a move is marked only " +
+      "when a longer one (" + r.longer[0] + " times, played out twice as far) agrees that another move was better." +
+      (V.o ? " " + them() + "'s moves are checked the same way from the other side of the table, guessing at your hand, and shown as the chance they left you." : "");
+  }
+
+  /** The other seat's review: a button to ask for it, its progress, or what
+      it found. */
+  function theirs() {
+    const row = h("div", "theirs"), look = V.lookO, name = them();
+    V.meterO = null;
+    if (!look) return row;
+    if (look.state === "unasked") {
+      const b = h("button", "", "Check " + name + "'s moves too");
+      b.onclick = () => { b.disabled = true; loadTheirs(V.s.id, true); };
+      row.append(b);
+    } else if (checking(look)) {
+      V.meterO = meter("Checking " + name + "'s moves");
+      V.meterO.set(look);
+      row.append(V.meterO);
+    } else if (look.state === "failed") row.append(h("p", "", name + "'s moves couldn't be checked: " + look.why + "."));
+    else if (look.review.cannot) row.append(h("p", "", name + "'s moves can't be checked: " + look.review.cannot + "."));
+    else { const t = found(V.o); row.append(say("p", "", name + ": " + t[0].toLowerCase() + t.slice(1))); }
+    return row;
+  }
+
+  /** Go to the next marked move after this one, or the one before. */
+  function toMistake(dir) {
+    const n = V.entries[V.at];
+    const to = dir > 0 ? V.marks.find((m) => m > n) : [...V.marks].reverse().find((m) => m < n);
+    if (to != null) go(V.entries.indexOf(to));
+  }
+
+  const SVG = "http://www.w3.org/2000/svg";
+  function sv(tag, attrs, text) {
+    const e = document.createElementNS(SVG, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /** The chance of winning after each scored choice, turn by turn. Every turn
+      is as wide as every other; a choice sits in its turn by its move number. */
+  function drawGraph() {
+    const box = V.graph, r = V.r, g = V.g, i = me(V.s);
+    if (!box || !r) return;
+    const W = Math.max(280, box.clientWidth), H = box.clientWidth < 600 ? 120 : 150;
+    const L = 38, R = 8, T = 10, B = 20, top = T, bottom = H - B;
+    const turnOf = (n) => positionOf(n).turn;
+    const spans = new Map();
+    g.moves.forEach((_, n) => { const t = turnOf(n), sp = spans.get(t); if (sp) sp.b = n; else spans.set(t, { a: n, b: n }); });
+    const turns = [...spans.keys()], bw = (W - L - R) / turns.length;
+    const x = (n) => { const t = turnOf(n), sp = spans.get(t); return L + (turns.indexOf(t) + (n - sp.a + 0.5) / (sp.b - sp.a + 1)) * bw; };
+    const y = (p) => bottom - (bottom - top) * p / 100;
+
+    const svg = sv("svg", { viewBox: "0 0 " + W + " " + H, role: "img" });
+    turns.forEach((t, k) => {
+      if (k % 2) svg.append(sv("rect", { class: "band", x: L + k * bw, y: top, width: bw, height: bottom - top }));
+    });
+    const every = Math.ceil(26 / bw);
+    turns.forEach((t, k) => {
+      if (t > 0 && (t % every === 0 || every === 1)) svg.append(sv("text", { x: L + (k + 0.5) * bw, y: H - 5, "text-anchor": "middle" }, t));
+    });
+    for (const v of [0, 50, 100]) svg.append(sv("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, v + "%"));
+    svg.append(sv("line", { class: "mid", x1: L, x2: W - R, y1: y(50), y2: y(50) }));
+
+    const pts = r.points.map((p) => ({ p, x: x(p.mv), v: pct(p.options[p.made].first) }));
+    const s = V.s, over = s.winner == null ? 50 : s.winner === i ? 100 : 0;
+    const line = [...pts.map((q) => ({ x: q.x, v: q.v })), { x: W - R, v: over }];
+    svg.append(sv("polyline", { class: "curve", points: line.map((q) => q.x.toFixed(1) + "," + y(q.v).toFixed(1)).join(" ") }));
+    /** The curve's height at a place between two of your choices. */
+    const curveAt = (at) => {
+      const k = line.findIndex((q) => q.x >= at);
+      if (k <= 0) return line[0].v;
+      const a = line[k - 1], b = line[k];
+      return b.x === a.x ? b.v : a.v + (b.v - a.v) * (at - a.x) / (b.x - a.x);
+    };
+    // The other seat's marked moves sit on your curve where they were made.
+    const their = (V.o ? V.o.points : []).filter((p) => p.mark).map((p) => ({ p, x: x(p.mv), v: curveAt(x(p.mv)) }));
+    const cross = sv("line", { class: "cross", y1: top, y2: bottom, visibility: "hidden" });
+    V.hereLine = sv("line", { class: "here", y1: top, y2: bottom });
+    svg.append(cross, V.hereLine);
+    // A mark that would cover another moves up or down the plot, clear of it.
+    const placed = [];
+    for (const q of [...pts, ...their]) {
+      if (!q.p.mark) continue;
+      const on = Math.min(bottom - 10, Math.max(top + 10, y(q.v)));
+      const free = (c) => c >= top + 10 && c <= bottom - 10 && !placed.some((m) => Math.abs(m.x - q.x) < 22 && Math.abs(m.y - c) < 22);
+      const cy = [0, -1, 1, -2, 2, -3, 3, -4, 4].map((k) => on + 22 * k).find(free) ?? on;
+      placed.push({ x: q.x, y: cy, q });
+      const mk = sv("g", { class: "mark " + q.p.mark + (q.p.theirs ? " theirs" : "") });
+      mk.append(q.p.theirs ? sv("rect", { x: q.x - 9, y: cy - 9, width: 18, height: 18, rx: 3 }) : sv("circle", { cx: q.x, cy, r: 9.5 }),
+        sv("text", { x: q.x, y: cy + 4 }, GLYPH[q.p.mark]));
+      svg.append(mk);
+    }
+    const low = pts.reduce((a, q) => q.v < a.v ? q : a, pts[0] || { v: over });
+    svg.setAttribute("aria-label", "Your chance of winning through the game, as the bot scores it" +
+      (pts.length ? ": " + pts[0].v + "% at the start, " + low.v + "% at its lowest" + (low.p ? " on turn " + turnOf(low.p.mv) : "") : "") +
+      ", and the game " + (over === 100 ? "won." : over === 0 ? "lost." : "drawn."));
+
+    const tip = h("div", "tip"); tip.hidden = true;
+    const hot = [...pts, ...their];
+    /** The choice pointed at: a mark the pointer is on, or else the nearest
+        choice along the game. */
+    const nearestPoint = (e) => {
+      const box = svg.getBoundingClientRect();
+      const at = (e.clientX - box.left) * W / box.width, up = (e.clientY - box.top) * H / box.height;
+      const on = placed.find((m) => Math.abs(m.x - at) <= 11 && Math.abs(m.y - up) <= 11);
+      return on ? on.q : hot.reduce((a, q) => Math.abs(q.x - at) < Math.abs(a.x - at) ? q : a, hot[0]);
+    };
+    svg.onmousemove = (e) => {
+      if (!hot.length) return;
+      const q = nearestPoint(e), t = turnOf(q.p.mv), what = q.p.mark === "big" ? "a big mistake" : "a mistake";
+      cross.setAttribute("x1", q.x); cross.setAttribute("x2", q.x); cross.setAttribute("visibility", "visible");
+      const when = t === 0 ? "Before the game" : "Turn " + t;
+      if (q.p.theirs) tip.replaceChildren(say("b", "", them() + ": " + q.p.options[q.p.made].text), h("div", "", when + ", " + what));
+      else tip.replaceChildren(h("b", "tnum", q.v + "%"), " after ", say("span", "", q.p.options[q.p.made].text),
+        h("div", "", when + (q.p.mark ? ", " + what : "")));
+      tip.hidden = false;
+      const scale = svg.getBoundingClientRect().width / W;
+      tip.style.left = Math.max(0, Math.min(box.clientWidth - tip.offsetWidth, q.x * scale - tip.offsetWidth / 2)) + "px";
+    };
+    svg.onmouseleave = () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; };
+    svg.onclick = (e) => { if (hot.length) show(lastOf(nearestPoint(e).p)); };
+    box.replaceChildren(svg, tip);
+    V.graphX = (n) => n >= g.moves.length ? W - R : x(n);
+    markHere();
+  }
+  function markHere() {
+    if (!V.hereLine || !V.graphX) return;
+    const at = V.graphX(V.entries[V.at]);
+    V.hereLine.setAttribute("x1", at); V.hereLine.setAttribute("x2", at);
+  }
+  let redraw = 0;
+  addEventListener("resize", () => { clearTimeout(redraw); redraw = setTimeout(drawGraph, 120); });
+
+  /** What the checks made of a choice: a sentence and the table of scores.
+      The other seat's are told from your side: a lower chance for you is
+      the better move for them. */
+  function scoresOf(p) {
+    const t = p.theirs, whose = t ? "their" : "your";
+    if (p.options.length === 1) {
+      return [h("p", "", "There was nothing else " + (t ? "for them " : "") + "to do here but tap for mana with nothing to spend it on. The bot gives you about " +
+        chance(p, p.options[0].first) + "% to win from here.")];
+    }
+    const out = [], made = p.options[p.made], best = p.options[p.best], two = made.longer != null;
+    const gap = (pct(best.first) - pct(made.first)) / 100;
+    const of = (o) => chance(p, two ? o.longer : o.first);
+    if (p.mark) {
+      out.push(say("p", "", t
+        ? "Better for them: " + best.text + ". The bot gave you about " + of(best) + "% to win after it, against " + of(made) + "% after what they did."
+        : "Better: " + best.text + ". The bot gave it about " + of(best) + "% to win, against " + of(made) + "% for what you did."));
+    } else if (p.doubt) {
+      out.push(h("p", "", "The bot's playouts spend " + whose + " mana differently on these lines, so their scores can't be compared and nothing is marked."));
+    } else if (two) {
+      out.push(h("p", "", "Another move looked better at first, and the longer check didn't agree."));
+    } else if (gap < V.r.floor) {
+      out.push(h("p", "", p.made === p.best ? "The bot scored " + whose + " move highest." : "Nothing scored clearly better than " + whose + " move."));
+    }
+    if (t) out.push(h("p", "", "The percentages are your chance of winning, so the lowest is the best for them."));
+    const table = h("table", "scores"), head = h("tr", "", null, h("th", "", "Choice"), h("th", "", two ? "First check" : t ? "Your chance to win" : "Chance to win"));
+    if (two) head.append(h("th", "", "Longer check"));
+    table.append(h("thead", "", null, head));
+    const body = h("tbody");
+    const rows = p.options.map((o, k) => ({ o, k })).sort((a, b) => b.o.first - a.o.first || a.k - b.k);
+    for (const { o, k } of rows) {
+      const name = say("td", "", o.text);
+      if (k === p.made) name.append(h("span", "yours", t ? "theirs" : "yours"));
+      const tr = h("tr", k === p.made ? "made" : "", null, name, h("td", "tnum", chance(p, o.first) + "%"));
+      if (two) tr.append(h("td", "tnum", chance(p, o.longer) + "%"));
+      body.append(tr);
+    }
+    table.append(body);
+    out.push(table);
+    if (p.of > p.options.length) out.push(h("p", "", "There were " + p.of + " choices; the bot checked " + p.options.length + " of them."));
+    return out;
+  }
+
+  async function playOn() {
+    const n = V.entries[V.at], p = V.pointAt.get(n), from = p ? p.mv : n;
+    const ok = await A.Dialog.confirm("Start a new game from this position? It replaces the game on your table, and the bot may not play as it did.",
+      { title: "Play on from here", ok: "Play on" });
+    if (!ok) return;
+    try {
+      await ask("POST", STORE + "/" + encodeURIComponent(V.s.id) + "/play-on", { move: from });
+      location.href = "/duel";
+    } catch (e) {
+      await A.Dialog.alert(e.status === 409 ? e.message : "The game couldn't be started: " + e.message + ".");
+    }
   }
   /** The first shown step at or after move `n`. */
   function nearest(n) {
     const k = V.entries.findIndex((e) => e >= n);
     return k < 0 ? V.entries.length - 1 : k;
+  }
+  /** Go to move `n`, listing it if it is a step usually left out. */
+  function show(n) {
+    if (!V.entries.includes(n)) { V.kept.add(n); V.entries = entriesOf(V.g, V.all); listMoves(); V.at = -1; }
+    go(V.entries.indexOf(n));
   }
   function go(k) {
     k = Math.min(V.entries.length - 1, Math.max(0, k));
@@ -322,8 +692,18 @@
         turn = p.turn;
         V.list.append(h("h3", "", turn === 0 ? "Before the game" : "Turn " + turn + (p.active === i ? ", yours" : ", theirs")));
       }
-      const b = say("button", !end && m.by !== i ? "theirs" : "",
-        end ? "The end" : (m.by === i ? "" : "They: ") + m.text);
+      const b = h("button", !end && m.by !== i ? "theirs" : "", null,
+        say("span", "t", end ? "The end" : (m.by === i ? "" : "They: ") + m.text));
+      const pt = V.pointAt.get(n);
+      if (pt && lastOf(pt) === n) {
+        if (pt.mark) {
+          const q = h("span", "q", GLYPH[pt.mark]);
+          q.setAttribute("aria-label", pt.mark === "big" ? "big mistake" : "mistake");
+          b.append(q);
+        }
+        // The list's percentages are the curve's: yours, as you could know them.
+        if (!pt.theirs) b.append(h("span", "wc tnum", pct(pt.options[pt.made].first) + "%"));
+      }
       b.onclick = () => go(k);
       V.buttons.push(b); V.list.append(b);
     });
@@ -335,12 +715,15 @@
 
     // What was done here, and what else there was to do.
     const m = g.moves[n], who = end ? "" : m.by === i ? "You" : V.s.seats[m.by].name;
+    const pt = end ? null : V.pointAt.get(n);
     V.now.replaceChildren(
       h("div", "when", "Turn " + p.turn + ", " + (p.active === i ? "your" : "their") + " " + phase(p)),
       end ? h("h2", "", ending(V.s)) : say("h2", "", who + ": " + m.text));
+    if (pt && pt.mark) V.now.append(h("div", "verdict" + (pt.theirs ? " theirs" : ""), pt.mark === "big" ? "Big mistake" : "Mistake"));
     V.options.replaceChildren();
     if (!end && m.prompt) V.options.append(say("p", "", "The question was: " + m.prompt));
     if (end) V.options.append(h("p", "", "This is the table as the game ended."));
+    else if (pt) V.options.append(h("p", "", "The table shows the moment before this move."), ...scoresOf(pt));
     else if (m.choices && m.choices.length) {
       V.options.append(h("p", "", "The table shows the moment before this move. The choices were:"));
       const list = h("ul", "choices");
@@ -352,6 +735,12 @@
       V.options.append(list);
       if (m.legal > 60) V.options.append(h("p", "", "There were " + m.legal + " choices in all; the rest aren't listed."));
     } else V.options.append(h("p", "", "There was no other choice."));
+    if (!end) {
+      const on = h("button", "", "Play on from here");
+      on.onclick = playOn;
+      V.options.append(h("div", "acts", null, on));
+    }
+    markHere();
 
     const names = new Map();
     for (const s of p.seats) for (const c of s.battlefield) names.set(c.id, g.cards[c.card].name);
@@ -452,6 +841,8 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!pileBox.hidden) { if (e.key === "Escape") closePile(); return; }
     if (!V.g) return;
+    if (A.Dialog.isOpen()) return;
+    if ((e.key === "m" || e.key === "M") && V.marks.length) { e.preventDefault(); return toMistake(e.shiftKey ? -1 : 1); }
     const to = { ArrowLeft: V.at - 1, ArrowRight: V.at + 1, Home: 0, End: V.entries.length - 1 }[e.key];
     if (to != null) { e.preventDefault(); go(to); }
   });

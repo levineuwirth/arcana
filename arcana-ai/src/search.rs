@@ -1304,10 +1304,49 @@ impl PimcPolicy {
         self.score_pool(state, registry, decider, pool)
     }
 
+    /// [`Self::score_actions`], and which of the scored candidates the game
+    /// took, for looking back at a game: `made` is the mover's next moves from
+    /// here, its taps for mana and then what they paid for, or its one move.
+    /// The candidate taken is the one with those actions, or, of plays, the
+    /// one that ends in the same cast or ability after other taps. A move
+    /// that is none of the candidates (the subset left it out, or the player
+    /// built it, as a block) is scored as one more, last, and the flag
+    /// beside its place says so. The others are chosen and ordered as
+    /// `score_actions` would.
+    pub fn score_actions_and(
+        &mut self,
+        state: &GameState,
+        registry: &CardRegistry,
+        decider: PlayerId,
+        legal: &[Action],
+        made: &[Action],
+    ) -> (Vec<PimcScoredAction>, Option<(usize, bool)>) {
+        if legal.len() <= 1 || made.is_empty() {
+            return (self.score_actions(state, registry, decider, legal), None);
+        }
+        let pool = self.pool(state, registry, decider, legal);
+        let mut cands = self.candidates(pool);
+        let same_play = |c: &Candidate| c.plan.last() == made.last()
+            && !matches!(made.last(), Some(Action::PassPriority))
+            && (c.plan.len() > 1 || made.len() > 1);
+        let found = cands.iter().position(|c| c.plan == made)
+            .or_else(|| cands.iter().position(same_play));
+        let at = found.unwrap_or_else(|| {
+            cands.push(Candidate { index: legal.len(), plan: made.to_vec() });
+            cands.len() - 1
+        });
+        (self.score_candidates(state, registry, decider, cands), Some((at, found.is_none())))
+    }
+
     fn score_pool(&mut self, state: &GameState, registry: &CardRegistry, decider: PlayerId,
                   pool: Vec<Candidate>) -> Vec<PimcScoredAction> {
-        let view = project(state, decider);
         let cands = self.candidates(pool);
+        self.score_candidates(state, registry, decider, cands)
+    }
+
+    fn score_candidates(&mut self, state: &GameState, registry: &CardRegistry, decider: PlayerId,
+                        cands: Vec<Candidate>) -> Vec<PimcScoredAction> {
+        let view = project(state, decider);
         let any_play = cands.iter().any(|c| c.plan.len() > 1);
         let mut sums = vec![0.0f32; cands.len()];
         for _ in 0..self.samples {
@@ -2411,6 +2450,55 @@ mod tests {
         }
         assert_eq!(per_seat, [n, n], "each seat reaches {n} decisions with a play");
         out
+    }
+
+    /// Looking back at a game, the move made is one of the candidates scored:
+    /// the candidate with its actions, the play that ends in its cast when
+    /// the game paid for it another way, or one more candidate, last, when
+    /// the search would not have scored it. Found among the candidates, it
+    /// changes no score.
+    #[test]
+    fn the_move_made_is_scored_among_the_candidates() {
+        let reg = arcana_cards::build_catalog();
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
+        let pol = || PimcPolicy::with_budget(3, decks.clone(), 2, 20, 10);
+        let bits = |v: &[PimcScoredAction]| v.iter().map(|s| (s.plan.clone(), s.score.to_bits())).collect::<Vec<_>>();
+        let (mut plays, mut taps) = (0, 0);
+        for (state, decider, legal, _) in decisions_with_plays(&reg, &decks, 2) {
+            let plain = pol().score_actions(&state, &reg, decider, &legal);
+            for (k, c) in plain.iter().enumerate() {
+                let (scored, at) = pol().score_actions_and(&state, &reg, decider, &legal, &c.plan);
+                assert_eq!(at, Some((k, false)), "{:?}", c.plan);
+                assert_eq!(bits(&scored), bits(&plain));
+            }
+            // The cast alone, as a game that had the mana floating made it.
+            if let Some(k) = plain.iter().position(|c| c.plan.len() > 1) {
+                let cast = plain[k].plan.last().unwrap().clone();
+                let (scored, at) = pol().score_actions_and(&state, &reg, decider, &legal, &[cast]);
+                assert_eq!(at, Some((k, false)));
+                assert_eq!(bits(&scored), bits(&plain));
+                plays += 1;
+            }
+            // A tap for mana on its own is no candidate of the search's.
+            if let Some(tap) = legal.iter().find(|a| is_mana_activation(&state, a, &reg)) {
+                let made = [tap.clone()];
+                let (scored, at) = pol().score_actions_and(&state, &reg, decider, &legal, &made);
+                assert_eq!(at, Some((plain.len(), true)));
+                assert_eq!(scored.len(), plain.len() + 1);
+                assert_eq!(scored.last().unwrap().plan, made);
+                assert!(scored.iter().zip(&plain).all(|(a, b)| a.plan == b.plan));
+                taps += 1;
+            }
+            // Passing is found only as itself, never as the end of a play.
+            let pass = [Action::PassPriority];
+            if let Some(k) = plain.iter().position(|c| c.plan == pass) {
+                assert_eq!(pol().score_actions_and(&state, &reg, decider, &legal, &pass).1, Some((k, false)));
+            }
+            // With no move made, or no choice, there is nothing to find.
+            assert_eq!(pol().score_actions_and(&state, &reg, decider, &legal, &[]).1, None);
+            assert_eq!(pol().score_actions_and(&state, &reg, decider, &legal[..1], &legal[..1]).1, None);
+        }
+        assert!(plays > 0 && taps > 0, "{plays} plays, {taps} taps");
     }
 
     /// A1.5ci: plays come from the decider's own legal list and permanents,

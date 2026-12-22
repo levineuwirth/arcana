@@ -208,7 +208,7 @@ pub enum Kind { Pass, Concede, Mulligan, Land, Cast, Ability, Mana, Attack, Bloc
 fn is_zero(n: &u32) -> bool { *n == 0 }
 fn is_false(b: &bool) -> bool { !*b }
 
-fn kind(a: &Action, state: &GameState, reg: &CardRegistry) -> Kind {
+pub(crate) fn kind(a: &Action, state: &GameState, reg: &CardRegistry) -> Kind {
     match a {
         Action::PassPriority => Kind::Pass,
         Action::Concede => Kind::Concede,
@@ -416,6 +416,17 @@ pub struct GameStore {
 
 const SUFFIX: &str = ".json.gz";
 
+/// Whose choices a review scores: the player's, or the other seat's.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Whose { Player, Opponent }
+
+impl Whose {
+    /// A game's review, beside it. Not a name the list takes for a game.
+    fn suffix(self) -> &'static str {
+        match self { Whose::Player => ".review.gz", Whose::Opponent => ".review-opponent.gz" }
+    }
+}
+
 impl GameStore {
     /// The directory is created at once, so a path that cannot be used is
     /// reported at startup and not after the first game.
@@ -506,11 +517,65 @@ impl GameStore {
         Ok(format!("{{\"summary\":{head},\"game\":{body}}}"))
     }
 
+    /// One game, read back into what was saved.
+    pub fn open(&self, id: &str) -> Result<(Summary, SavedGame), String> {
+        let (summary, body) = self.read(id, true)?;
+        let game = serde_json::from_str(&body).map_err(|e| format!("the saved game is damaged: {e}"))?;
+        Ok((summary, game))
+    }
+
+    /// The game's reviews go with it.
     pub fn delete(&self, id: &str) -> Result<(), String> {
-        std::fs::remove_file(self.path(id)?).map_err(|e| match e.kind() {
+        let path = self.path(id)?;
+        std::fs::remove_file(&path).map_err(|e| match e.kind() {
             std::io::ErrorKind::NotFound => "there is no such game".to_string(),
             _ => format!("couldn't delete the game: {e}"),
+        })?;
+        for whose in [Whose::Player, Whose::Opponent] {
+            let _ = std::fs::remove_file(self.review_path(&path, whose));
+        }
+        Ok(())
+    }
+
+    fn review_path(&self, game: &std::path::Path, whose: Whose) -> PathBuf {
+        let name = game.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+        game.with_file_name(format!("{}{}", name.strip_suffix(SUFFIX).unwrap_or(name), whose.suffix()))
+    }
+
+    /// Keep `text`, one line of JSON, as a review of a game that is still
+    /// here; a game deleted while it was scored gets none.
+    pub fn save_review(&self, id: &str, whose: Whose, text: &str) -> Result<(), String> {
+        let game = self.path(id)?;
+        if !game.exists() { return Err("there is no such game".into()); }
+        let path = self.review_path(&game, whose);
+        let tmp = path.with_extension("tmp");
+        let write = || -> std::io::Result<()> {
+            let file = std::fs::File::create(&tmp)?;
+            let mut gz = GzEncoder::new(std::io::BufWriter::new(file), Compression::default());
+            gz.write_all(text.as_bytes())?;
+            gz.write_all(b"\n")?;
+            gz.finish()?.into_inner().map_err(|e| e.into_error())?.sync_all()?;
+            std::fs::rename(&tmp, &path)
+        };
+        write().map_err(|e| {
+            let _ = std::fs::remove_file(&tmp);
+            format!("couldn't save the review: {e}")
         })
+    }
+
+    /// A review of the game as it was kept, if it has one.
+    pub fn review(&self, id: &str, whose: Whose) -> Result<Option<String>, String> {
+        let path = self.review_path(&self.path(id)?, whose);
+        let file = match std::fs::File::open(&path) {
+            Ok(f) => f,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+            Err(e) => return Err(format!("couldn't read the review: {e}")),
+        };
+        let mut text = String::new();
+        GzDecoder::new(BufReader::new(file)).read_to_string(&mut text)
+            .map_err(|e| format!("the saved review is damaged: {e}"))?;
+        text.truncate(text.trim_end().len());
+        Ok(Some(text))
     }
 }
 
