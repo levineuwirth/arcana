@@ -98,12 +98,51 @@ struct PersistedSeat {
     token: String,
     name: String,
     identity: DeckIdentity,
-    deck: Vec<CardId>,
+    /// The deck by card name, in the order it is given to the engine (the
+    /// order decides the shuffle). Ids are not kept: they move when cards are
+    /// added to the catalog, and a restart is when a new catalog arrives.
+    #[serde(deserialize_with = "deck_by_name")]
+    deck: Vec<String>,
+}
+
+/// Reads [`PersistedSeat::deck`], and says what is wrong with a transcript
+/// from before decks were stored by name: its ids were another catalog's, and
+/// nothing in the file says which.
+fn deck_by_name<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<String>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Stored {
+        Names(Vec<String>),
+        Ids(Vec<CardId>),
+    }
+    match Stored::deserialize(d)? {
+        Stored::Names(names) => Ok(names),
+        Stored::Ids(_) => Err(serde::de::Error::custom(
+            "its decks are stored by card id, which this version cannot check against its cards")),
+    }
+}
+
+/// A deck as a transcript stores it.
+fn deck_names(reg: &CardRegistry, deck: &[CardId]) -> Vec<String> {
+    deck.iter().map(|c| reg.get(*c)
+        .and_then(|d| reg.interner().resolve(d.name)).unwrap_or("").to_string()).collect()
+}
+
+/// A stored deck as this build's cards, or the name it has no card for.
+fn deck_ids(reg: &CardRegistry, names: &[String]) -> Result<Vec<CardId>, String> {
+    names.iter().map(|n| reg.card_id_by_name(n)
+        .ok_or_else(|| format!("this version has no card named {n:?}"))).collect()
 }
 
 #[derive(Clone, Serialize, Deserialize)]
 struct PersistedMatch {
     code: String,
+    /// The commit the server that wrote this was built from. Absent in
+    /// transcripts written before it was kept. It is named when a transcript
+    /// cannot be restored, since a replay only goes the same way on an engine
+    /// that still plays the same way.
+    #[serde(default)]
+    commit: String,
     seed: u64,
     /// The filled seats, in seat order: the host's alone while it is a lobby.
     seats: Vec<PersistedSeat>,
@@ -423,10 +462,11 @@ impl Matches {
             token: s.token.clone(),
             name: s.profile.name.clone(),
             identity: s.identity.clone(),
-            deck: s.deck.clone(),
+            deck: deck_names(self.reg, &s.deck),
         }).collect();
         Some((path, PersistedMatch {
-            code: code.to_string(), seed, seats: pseats, actions: Vec::new(),
+            code: code.to_string(), commit: env!("ARCANA_COMMIT").to_string(),
+            seed, seats: pseats, actions: Vec::new(),
             auto_pass: Default::default(),
             stops: Default::default(),
         }))
@@ -450,6 +490,7 @@ impl Matches {
         persist: Option<PersistWriter>,
     ) -> Result<mpsc::UnboundedSender<MatchCmd>, String> {
         let (tx, rx) = mpsc::unbounded_channel::<MatchCmd>();
+        let (built_tx, built_rx) = std::sync::mpsc::sync_channel::<Result<(), String>>(1);
         let code = code.to_string();
         std::thread::Builder::new()
             .name(format!("match-{code}"))
@@ -472,11 +513,19 @@ impl Matches {
                     }
                     Ok(core)
                 });
-                if let Ok(core) = built {
-                    run_match(code, core, rx, persist);
+                match built {
+                    Ok(core) => {
+                        let _ = built_tx.send(Ok(()));
+                        run_match(code, core, rx, persist);
+                    }
+                    Err(e) => { let _ = built_tx.send(Err(e)); }
                 }
             })
             .map_err(|e| format!("couldn't start the match thread: {e}"))?;
+        // Wait for the game to be built, so a match whose build failed is
+        // never handed out as a live one. A fresh game builds at once; a
+        // restored one replays its transcript, at startup.
+        built_rx.recv().map_err(|_| "the match thread ended before its game was built".to_string())??;
         Ok(tx)
     }
 
@@ -503,7 +552,7 @@ impl Matches {
             let pm = match serde_json::from_str::<PersistedMatch>(&text) {
                 Ok(pm) => pm,
                 Err(e) => {
-                    eprintln!("[arcana-web] skipping corrupt match file {}: {e}",
+                    eprintln!("[arcana-web] skipping match file {}, which cannot be read as a transcript: {e}",
                         path.display());
                     continue;
                 }
@@ -516,30 +565,49 @@ impl Matches {
     /// (the host's seat alone) reopens under its code; a match gets a resuming
     /// game thread and is re-registered Active.
     fn restore(&mut self, pm: PersistedMatch) {
-        let seat_of = |ps: &PersistedSeat| SeatSlot {
+        // Who wrote it, for the message when it cannot be restored.
+        let written_by = match pm.commit.as_str() {
+            "" => "an earlier build".to_string(),
+            commit if commit == env!("ARCANA_COMMIT") => "this build".to_string(),
+            commit => format!("build {commit}; this is {}", env!("ARCANA_COMMIT")),
+        };
+        // The decks as this build's cards. A card this catalog does not have
+        // ends the restore: the game cannot be the one that was being played.
+        let decks: Result<Vec<Vec<CardId>>, String> =
+            pm.seats.iter().map(|ps| deck_ids(self.reg, &ps.deck)).collect();
+        let decks = match decks {
+            Ok(decks) => decks,
+            Err(e) => {
+                eprintln!("[arcana-web] couldn't restore match {} (written by {written_by}): {e}", pm.code);
+                return;
+            }
+        };
+        let seat_of = |(ps, deck): (&PersistedSeat, &Vec<CardId>)| SeatSlot {
             filled: true,
             token: ps.token.clone(),
             profile: PlayerProfile { name: ps.name.clone() },
             identity: ps.identity.clone(),
-            deck: ps.deck.clone(),
+            deck: deck.clone(),
         };
-        let (status, seats, tx) = match pm.seats.as_slice() {
-            [host] => (MatchStatus::Lobby, [seat_of(host), SeatSlot::empty()], None),
-            [s0, s1] => {
-                let seats = [seat_of(s0), seat_of(s1)];
+        let (status, seats, tx) = match (pm.seats.as_slice(), decks.as_slice()) {
+            ([host], [d]) => (MatchStatus::Lobby, [seat_of((host, d)), SeatSlot::empty()], None),
+            ([s0, s1], [d0, d1]) => {
+                let seats = [seat_of((s0, d0)), seat_of((s1, d1))];
                 let (deck0, deck1) = (seats[0].deck.clone(), seats[1].deck.clone());
                 let persist = self.persist_writer(&pm.code, pm.seed, &seats);
                 match Self::spawn_match(
                     self.reg, pm.seed, deck0, deck1, pm.actions, pm.auto_pass.map(AutoPass::from),
                     pm.stops.each_ref().map(|c| stops_of(c)), &pm.code, persist) {
                     Ok(tx) => (MatchStatus::Active, seats, Some(tx)),
+                    // The transcript no longer replays (the engine panicked
+                    // on a recorded action), or the thread could not start.
                     Err(e) => {
-                        eprintln!("[arcana-web] couldn't restore match {}: {e}", pm.code);
+                        eprintln!("[arcana-web] couldn't restore match {} (written by {written_by}): {e}", pm.code);
                         return;
                     }
                 }
             }
-            other => {
+            (other, _) => {
                 eprintln!("[arcana-web] skipping match file {} with {} seats", pm.code, other.len());
                 return;
             }
@@ -931,12 +999,13 @@ mod tests {
         // Hand-write a fresh (empty-transcript) persisted match.
         let pm = PersistedMatch {
             code: "RSTR".into(),
+            commit: env!("ARCANA_COMMIT").into(),
             seed: 42,
             seats: vec![
                 PersistedSeat { token: "tok0".into(), name: "Ada".into(),
-                    identity: DeckIdentity::default(), deck: deck(reg) },
+                    identity: DeckIdentity::default(), deck: deck_names(reg, &deck(reg)) },
                 PersistedSeat { token: "tok1".into(), name: "Ben".into(),
-                    identity: DeckIdentity::default(), deck: deck(reg) },
+                    identity: DeckIdentity::default(), deck: deck_names(reg, &deck(reg)) },
             ],
             actions: Vec::new(),
             auto_pass: Default::default(),
@@ -1058,6 +1127,90 @@ mod tests {
             "a match joined but not yet played comes back as the match");
         let s1 = m.snapshot(&host.code, 1, &guest.token).expect("the guest's seat came back");
         assert_eq!(s1.view.perspective, 1);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A fresh directory for one test's match files.
+    fn state_dir(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("arcana-mm-{}-{tag}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    /// A two-seat transcript as JSON, each seat's deck given as `deck`.
+    fn transcript(code: &str, deck: serde_json::Value, actions: serde_json::Value) -> String {
+        let seat = |token: &str, name: &str| serde_json::json!({
+            "token": token, "name": name, "identity": DeckIdentity::default(), "deck": deck,
+        });
+        serde_json::json!({
+            "code": code, "commit": "0000000", "seed": 42,
+            "seats": [seat("tok0", "Ada"), seat("tok1", "Ben")], "actions": actions,
+        }).to_string()
+    }
+
+    /// A match's file names its cards and the build that wrote it. Card ids
+    /// are a catalog's own numbering and move when cards are added, so a
+    /// deck of ids restored by another build is a deck of other cards.
+    #[test]
+    fn a_match_is_stored_by_card_name_with_its_build() {
+        let reg = leaked_catalog();
+        let dir = state_dir("names");
+        let mut m = Matches::new(reg, 3, Some(dir.clone()));
+        let host = m.create(profile("Alice"), DeckIdentity::default(), deck(reg)).unwrap();
+        m.join(&host.code, profile("Bob"), DeckIdentity::default(), deck(reg)).unwrap();
+
+        let stored: serde_json::Value = serde_json::from_str(
+            &std::fs::read_to_string(dir.join(format!("{}.json", host.code))).unwrap()).unwrap();
+        let names = deck_names(reg, &deck(reg));
+        assert!(names.iter().all(|n| !n.is_empty()), "every card of the deck has a name");
+        assert_eq!(stored["commit"], env!("ARCANA_COMMIT"));
+        for seat in 0..2 {
+            assert_eq!(stored["seats"][seat]["deck"], serde_json::json!(names),
+                "seat {seat}'s deck is stored by name, in order");
+        }
+
+        drop(m);
+        let m = Matches::new(reg, 4, Some(dir.clone()));
+        for seat in 0..2 {
+            assert_eq!(m.by_code[&host.code].seats[seat].deck, deck(reg),
+                "seat {seat}'s deck came back as this build's cards");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// What is not restored, each left out with a line in the log and none
+    /// of them registered as a match: a transcript whose decks are card ids
+    /// (written before decks were stored by name), one naming a card this
+    /// catalog lacks, and one whose recorded actions the engine no longer
+    /// accepts. The last used to come back as an active match with no game
+    /// behind it.
+    #[test]
+    fn a_transcript_that_cannot_be_restored_is_not_a_match() {
+        let reg = leaked_catalog();
+        let dir = state_dir("refused");
+        let names = serde_json::json!(deck_names(reg, &deck(reg)));
+        let ids = serde_json::json!(deck(reg));
+        let mut unknown = deck_names(reg, &deck(reg));
+        unknown[0] = "No Such Card Was Ever Printed".into();
+        // No resolution choice is pending when a game opens, so the engine
+        // panics on this recorded action.
+        let off_list = serde_json::json!([Action::SubmitResolutionChoice {
+            id: 0, response: arcana_core::actions::ChoiceResponse::PayOrDecline { pay: true },
+        }]);
+        let none = serde_json::json!([]);
+        std::fs::write(dir.join("GOOD.json"), transcript("GOOD", names.clone(), none.clone())).unwrap();
+        std::fs::write(dir.join("BYID.json"), transcript("BYID", ids, none.clone())).unwrap();
+        std::fs::write(dir.join("GONE.json"), transcript("GONE", serde_json::json!(unknown), none)).unwrap();
+        std::fs::write(dir.join("DIVG.json"), transcript("DIVG", names, off_list)).unwrap();
+
+        let mut m = Matches::new(reg, 1, Some(dir.clone()));
+        assert_eq!(m.info("GOOD").map(|i| i.status), Some(MatchStatus::Active),
+            "the control: the same file with names and no actions is restored");
+        m.snapshot("GOOD", 0, "tok0").expect("and it answers");
+        assert!(m.info("BYID").is_none(), "decks of card ids are not trusted");
+        assert!(m.info("GONE").is_none(), "nor is a deck with a card this catalog lacks");
+        assert!(m.info("DIVG").is_none(), "nor a transcript the engine no longer replays");
         let _ = std::fs::remove_dir_all(&dir);
     }
 
