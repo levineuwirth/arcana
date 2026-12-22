@@ -4,9 +4,6 @@
 //! "Whenever this creature dies or another artifact you control is put into a graveyard
 //! from the battlefield, return to your hand target artifact card in your graveyard with
 //! lesser mana value."
-//!
-//! GAP: "lesser mana value" filter is not available in TargetFilter::Card zone filter.
-//! Using a generic artifact card from graveyard as closest approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    lesser_mana_value_than_the_dying, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -49,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
-                    },
+                    }.owned_by(ControllerConstraint::You),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
@@ -59,7 +56,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::new()
                         .with_types(TypeLine::ARTIFACT.into())
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
@@ -71,11 +69,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
-                    },
+                    }.owned_by(ControllerConstraint::You),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
-            }),
+            })
+            .with_trigger_targets(1, lesser_mana_value_than_the_dying)
+            .with_trigger_targets(2, lesser_mana_value_than_the_dying),
     )
 }
 
@@ -86,6 +86,5 @@ fn on_artifact_graveyard(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "lesser mana value" filter not expressible in target filter.
     vec![Effect::ReturnFromGraveyardToHand { target: *id }]
 }

@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     zone: Zone::Graveyard(0),
                     filter: ObjectFilter::creature()
                         .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
-                },
+                }.owned_by(ControllerConstraint::You),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

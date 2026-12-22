@@ -8,12 +8,13 @@ use std::collections::BTreeSet;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
-use arcana_core::actions::Action;
+use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
 use arcana_core::combat::CombatState;
 use arcana_core::effects::Effect;
 use arcana_core::engine;
 use arcana_core::events::{GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
+use arcana_core::mana::ManaCost;
 use arcana_core::objects::{GameObject, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
@@ -321,6 +322,162 @@ fn a_death_returns_only_a_card_of_lesser_mana_value() {
             }
         }
     }
+}
+
+/// Which of `cards` are in player 0's hand or on the battlefield besides `board`,
+/// once `event` has happened to `board`'s last card and all has settled, and how
+/// many abilities resolved.
+fn moved(
+    reg: &CardRegistry, board: &[&str], graveyard: &[&str], event: impl Fn(&mut GameState, ObjectId),
+) -> (Vec<String>, usize) {
+    let mut s = table(reg);
+    let ids: Vec<_> = board.iter().map(|n| put_named(&mut s, reg, 0, Zone::Battlefield, n)).collect();
+    for n in graveyard { put_named(&mut s, reg, 0, Zone::Graveyard(0), n); }
+    event(&mut s, *ids.last().unwrap());
+    let s = settle(s, reg, true).expect("it settles");
+    let mut back: Vec<String> = s.objects.iter()
+        .filter(|o| matches!(o.zone, Zone::Battlefield | Zone::Hand(0)) && !ids.contains(&o.id))
+        .map(|o| {
+            let name = reg.interner().resolve(o.characteristics.name).unwrap();
+            format!("{name}{}", if o.is_tapped() { " (tapped)" } else { "" })
+        }).collect();
+    back.sort();
+    (back, resolved(&s))
+}
+
+/// Jackdaw Savior sees its own death and a flying creature's; Scrap Trawler sees
+/// each death once. Both return only a card of lesser mana value (A1.5ff).
+#[test]
+fn jackdaw_savior_and_scrap_trawler_return_a_card_of_lesser_mana_value() {
+    let reg = registry();
+    let (jackdaw, trawler) = ("Jackdaw Savior", "Scrap Trawler");
+    for (board, graveyard, back) in [
+        (&[jackdaw, "Air Elemental"][..], &["Hill Giant", "Serra Angel"][..], &["Hill Giant"][..]),
+        (&[jackdaw, "Air Elemental"], &["Serra Angel"], &[]),
+        (&[jackdaw, "Craw Wurm"], &["Grizzly Bears"], &[]),
+        (&[jackdaw], &["Grizzly Bears", "Hill Giant"], &["Grizzly Bears"]),
+        (&[jackdaw], &["Hill Giant"], &[]),
+        (&[trawler, "Fellwar Stone"], &["Sol Ring", "Gilded Lotus"], &["Sol Ring"]),
+        (&[trawler, "Fellwar Stone"], &["Gilded Lotus"], &[]),
+        (&[trawler], &["Sol Ring", "Fellwar Stone", "Gilded Lotus"], &["Fellwar Stone"]),
+    ] {
+        assert_eq!(moved(&reg, board, graveyard, dies), (back.iter().map(|n| n.to_string()).collect(), back.len()),
+            "{board:?} {graveyard:?}");
+    }
+    // Each card's own death is one trigger; two Trawlers make two, and the second
+    // still knows what died once the first has its target.
+    for (board, triggers) in [(&[jackdaw][..], 1), (&[trawler], 1), (&[trawler, trawler, "Gilded Lotus"], 2)] {
+        let mut s = table(&reg);
+        let ids: Vec<_> = board.iter().map(|n| put_named(&mut s, &reg, 0, Zone::Battlefield, n)).collect();
+        for n in ["Sol Ring", "Grizzly Bears"] { put_named(&mut s, &reg, 0, Zone::Graveyard(0), n); }
+        dies(&mut s, *ids.last().unwrap());
+        let mut most = 0;
+        for _ in 0..8 {
+            let act = legal_actions(&s, &reg)[0].clone();
+            s = engine::step(s, act, &reg).0;
+            most = most.max(s.stack.iter().filter(|e| !e.targets.targets.is_empty()).count());
+        }
+        assert_eq!(most, triggers, "{board:?}");
+    }
+    // "Another": a card that died as something more expensive, here a costlier
+    // back face, has lesser mana value than it died with. It is still no target.
+    let dies_costlier = |s: &mut GameState, id: ObjectId| {
+        let o = s.objects.get_mut(id).unwrap();
+        o.default_face_characteristics = Some(o.characteristics.clone());
+        o.visible_face = 1;
+        o.characteristics.mana_cost = Some(ManaCost::parse("{7}").unwrap());
+        dies(s, id);
+    };
+    for board in [&[jackdaw][..], &[jackdaw, "Storm Crow"]] {
+        assert_eq!(moved(&reg, board, &[], dies_costlier), (vec![], 0), "{board:?}");
+    }
+    assert_eq!(moved(&reg, &[trawler], &[], dies_costlier), (vec![trawler.to_string()], 1));
+}
+
+/// Clement returns a creature of lesser mana value than the one that entered,
+/// himself included, or none.
+#[test]
+fn clement_returns_a_creature_of_lesser_mana_value_than_the_one_that_enters() {
+    let reg = registry();
+    let clement = "Clement, the Worrywort";
+    for (board, enters, back) in [
+        (&["Air Elemental", "Grizzly Bears", clement][..], "Hill Giant", true),
+        (&["Air Elemental", "Hill Giant", clement], "Grizzly Bears", false),
+        (&["Air Elemental", "Grizzly Bears"], clement, true),
+        (&["Air Elemental", "Hill Giant"], clement, false),
+    ] {
+        let mut s = table(&reg);
+        for n in board { put_named(&mut s, &reg, 0, Zone::Battlefield, n); }
+        let id = put_named(&mut s, &reg, 0, Zone::Hand(0), enters);
+        s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
+        let s = settle(s, &reg, true).expect("it settles");
+        let hand: Vec<_> = s.objects.objects_in_zone(Zone::Hand(0))
+            .map(|o| reg.interner().resolve(o.characteristics.name).unwrap()).collect();
+        // Clement costs three, so a Hill Giant may send him back too.
+        assert_eq!(!hand.is_empty(), back, "{board:?} {enters}: {hand:?}");
+        assert!(!hand.contains(&"Air Elemental") && !hand.contains(&"Hill Giant"), "{hand:?}");
+    }
+}
+
+/// Riveteers Ascendancy returns the card tapped, for its controller's sacrifice only.
+#[test]
+fn riveteers_ascendancy_returns_a_card_of_lesser_mana_value_tapped() {
+    let reg = registry();
+    let ascendancy = "Riveteers Ascendancy";
+    let sacrifice = |s: &mut GameState, id| { Effect::SacrificePermanent { target: id }.execute(s); };
+    let theirs = |s: &mut GameState, id: ObjectId| {
+        s.objects.get_mut(id).unwrap().controller = 1;
+        Effect::SacrificePermanent { target: id }.execute(s);
+    };
+    let board = [ascendancy, "Hill Giant"];
+    assert_eq!(moved(&reg, &board, &["Grizzly Bears", "Air Elemental"], sacrifice),
+        (vec!["Grizzly Bears (tapped)".to_string()], 1));
+    assert_eq!(moved(&reg, &board, &["Air Elemental"], sacrifice), (vec![], 0));
+    assert_eq!(moved(&reg, &board, &["Grizzly Bears"], theirs), (vec![], 0));
+    // "You may": the answer decides.
+    for yes in [true, false] {
+        let mut s = table(&reg);
+        put_named(&mut s, &reg, 0, Zone::Battlefield, ascendancy);
+        let id = put_named(&mut s, &reg, 0, Zone::Battlefield, "Hill Giant");
+        put_named(&mut s, &reg, 0, Zone::Graveyard(0), "Grizzly Bears");
+        sacrifice(&mut s, id);
+        let mut asked = 0;
+        for _ in 0..12 {
+            let acts = legal_actions(&s, &reg);
+            let act = if matches!(s.pending_choice.as_ref().map(|c| &c.kind), Some(ChoiceKind::YesNo { .. })) {
+                asked += 1;
+                acts.iter().find(|a| matches!(a, Action::SubmitResolutionChoice { response: ChoiceResponse::YesNo { answer }, .. } if *answer == yes)).unwrap()
+            } else { &acts[0] }.clone();
+            s = engine::step(s, act, &reg).0;
+            if asked > 0 && settled(&s) { break; }
+        }
+        assert_eq!((asked, named(&s, &reg, "Grizzly Bears").len()), (1, yes as usize));
+    }
+}
+
+/// "From your graveyard": a card in the opponent's is no target.
+#[test]
+fn a_card_in_the_opponents_graveyard_is_not_returned() {
+    let reg = registry();
+    let mut wrong = Vec::new();
+    for (board, card) in [
+        (&["Jackdaw Savior"][..], "Grizzly Bears"),
+        (&["Jackdaw Savior", "Air Elemental"], "Grizzly Bears"),
+        (&["Scrap Trawler"], "Sol Ring"),
+        (&["Scrap Trawler", "Fellwar Stone"], "Sol Ring"),
+        (&["Riveteers Ascendancy", "Hill Giant"], "Grizzly Bears"),
+        (&["Orah, Skyclave Hierophant", "Battlefield Medic"], "Soul Warden"),
+        (&["Havi, the All-Father", "Orah, Skyclave Hierophant"], "Isamaru, Hound of Konda"),
+    ] {
+        for (owner, returned) in [(1, 0), (0, 1)] {
+            let (_, resolved) = moved(&reg, board, &[], |s, id| {
+                put_named(s, &reg, owner, Zone::Graveyard(owner), card);
+                Effect::SacrificePermanent { target: id }.execute(s);
+            });
+            if resolved != returned { wrong.push(format!("{board:?}, player {owner}'s {card}")); }
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
 }
 
 /// Marchesa returns a creature that had a +1/+1 counter, at the next end step
