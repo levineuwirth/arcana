@@ -459,8 +459,16 @@
       name: document.getElementById("your-name-in").value.trim() || G.your.identity.name,
       archetype: document.getElementById("your-arch").value,
     });
+    // A seed the page cannot hold exactly is refused here: past 2^53 a
+    // number changes as it is read, and from twenty digits on it is sent
+    // as "1e+23", which the server cannot read as a seed.
     const seedRaw = document.getElementById("seed").value.trim();
-    const seed = /^\d+$/.test(seedRaw) ? Number(seedRaw) : 0;
+    const digits = /^\d+$/.test(seedRaw);
+    if (digits && !Number.isSafeInteger(Number(seedRaw))) {
+      setHint("That seed is too long — use at most 15 digits, or leave it empty for a random game.");
+      return;
+    }
+    const seed = digits ? Number(seedRaw) : 0;
     const config = {
       seats: [
         { kind: "Local", profile: { name }, deck: G.your.deck, identity: id },

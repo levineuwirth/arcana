@@ -351,34 +351,19 @@ fn render_choice_response(r: &ChoiceResponse, state: &GameState, registry: &Card
             if *exert { format!("Exert {name}") } else { format!("Don't exert {name}") }
         }
         ChoiceResponse::CastWithoutPaying { cast: None } => "Don't cast it".to_string(),
+        // The cast's own label says its mode, its kicker and that it is
+        // free (`cast_head`).
         ChoiceResponse::CastWithoutPaying { cast: Some(cast) } => {
             let mut s = render_action(cast, state, registry);
-            if let Action::CastSpell { modes, additional_costs, .. } = cast.as_ref() {
-                let picked: Vec<String> = modes.iter()
-                    .flat_map(|m| m.mode_indices.iter().map(|i| (i + 1).to_string()))
-                    .collect();
-                if !picked.is_empty() { let _ = write!(s, " (mode {})", picked.join(", ")); }
-                if additional_costs.iter().any(|c| matches!(c, crate::actions::AdditionalCostPayment::Kicker)) {
-                    s.push_str(" (kicked)");
-                }
-            }
-            s.push_str(" without paying its mana cost");
+            let says_free = matches!(cast.as_ref(), Action::CastSpell {
+                cast_modifier: crate::actions::CastModifier::WithoutPayingManaCost { .. }, ..
+            });
+            if !says_free { s.push_str(" without paying its mana cost"); }
             s
         }
         ChoiceResponse::CastDuringResolution { cast: None } => "Don't cast it".to_string(),
-        ChoiceResponse::CastDuringResolution { cast: Some(cast) } => {
-            let mut s = render_action(cast, state, registry);
-            if let Action::CastSpell { modes, additional_costs, .. } = cast.as_ref() {
-                let picked: Vec<String> = modes.iter()
-                    .flat_map(|m| m.mode_indices.iter().map(|i| (i + 1).to_string()))
-                    .collect();
-                if !picked.is_empty() { let _ = write!(s, " (mode {})", picked.join(", ")); }
-                if additional_costs.iter().any(|c| matches!(c, crate::actions::AdditionalCostPayment::Kicker)) {
-                    s.push_str(" (kicked)");
-                }
-            }
-            s
-        }
+        ChoiceResponse::CastDuringResolution { cast: Some(cast) } =>
+            render_action(cast, state, registry),
         ChoiceResponse::OrderCards { placements } if placements.is_empty() =>
             "Order (no cards)".to_string(),
         ChoiceResponse::OrderCards { placements } => {
@@ -408,6 +393,68 @@ fn render_choice_response(r: &ChoiceResponse, state: &GameState, registry: &Card
     }
 }
 
+/// What a cast's label says before its targets: the face being cast, X, a
+/// kicker, a cast without paying, and the modes chosen. Two casts of one
+/// card that differ in any of these are different choices for the player.
+/// A client that shows actions by label merges equal labels, and the web
+/// client splits a card's casts on this part of the label before it asks
+/// for a target, so each such choice has to read differently here. Ways
+/// to pay the same cast are left out on purpose: they are one choice.
+fn cast_head(
+    state: &GameState,
+    registry: &CardRegistry,
+    object: ObjectId,
+    modes: &[crate::stack::ModeChoice],
+    x_value: Option<u32>,
+    additional_costs: &[crate::actions::AdditionalCostPayment],
+    cast_modifier: crate::actions::CastModifier,
+) -> String {
+    use crate::actions::{AdditionalCostPayment, CastFace, CastModifier as M};
+    let card = card_name(state, registry, object);
+    let def = state.objects.get(object).and_then(|o| registry.get(o.card_id));
+    // A name the viewer may not read stays unread: nothing below is taken
+    // from the card's definition then.
+    let def = def.filter(|_| state.objects.get(object)
+        .and_then(|o| registry.interner().resolve(o.characteristics.name))
+        .is_some_and(|n| !n.is_empty()));
+    let alt = def.and_then(|d| d.alternate_face.as_ref());
+    let face = match cast_modifier.face() {
+        CastFace::Main => None,
+        CastFace::SplitRight => alt.and_then(|a| a.as_split()),
+        CastFace::Adventure => alt.and_then(|a| a.as_adventure()),
+        CastFace::MdfcBack => alt.and_then(|a| a.as_mdfc()),
+    };
+    let name = face
+        .and_then(|f| registry.interner().resolve(f.characteristics.name))
+        .filter(|n| !n.is_empty())
+        .map_or(card, |n| n.to_string());
+    let mut s = format!("Cast {name}");
+    if let Some(x) = x_value { let _ = write!(s, " (X={x})"); }
+    if additional_costs.iter().any(|c| matches!(c, AdditionalCostPayment::Kicker)) {
+        s.push_str(" (kicked)");
+    }
+    // The one route that the same card in the same zone can be offered
+    // beside its ordinary cast. A new route has to say here whether it is
+    // another.
+    match cast_modifier {
+        M::WithoutPayingManaCost { .. } => s.push_str(" (without paying its mana cost)"),
+        M::None | M::Flashback | M::Madness | M::Adventure | M::AdventureCreature
+        | M::ImpulsePlay | M::MdfcBack | M::SplitRight | M::TopOfLibrary
+        | M::DuringResolution { .. } => {}
+    }
+    // CR 700.2 — the modes are those of the card's main spell ability,
+    // the only one the engine reads modes for.
+    let modal = def.and_then(|d| d.spell_ability.as_ref()).and_then(|sa| sa.modal.as_ref());
+    let picked: Vec<String> = modes.iter().flat_map(|m| m.mode_indices.iter()).map(|&i| {
+        modal.and_then(|m| m.clauses.get(i))
+            .map(|c| c.text.trim())
+            .filter(|t| !t.is_empty())
+            .map_or_else(|| format!("mode {}", i + 1), |t| t.to_string())
+    }).collect();
+    if !picked.is_empty() { let _ = write!(s, ": {}", picked.join(" / ")); }
+    s
+}
+
 /// A short, human-readable label for `action` — the menu text in human play.
 /// Resolves object ids to card names; common actions get friendly phrasing, the
 /// rest fall back to a compact debug form (improved incrementally). Shared by
@@ -422,9 +469,9 @@ pub fn render_action(action: &Action, state: &GameState, registry: &CardRegistry
             let name = card_name(state, registry, *object_id);
             if *mdfc_back { format!("Play {name} (back face)") } else { format!("Play {name}") }
         }
-        Action::CastSpell { object_id, targets, x_value, additional_costs, .. } => {
-            let mut s = format!("Cast {}", card_name(state, registry, *object_id));
-            if let Some(x) = x_value { let _ = write!(s, " (X={x})"); }
+        Action::CastSpell { object_id, targets, modes, x_value, additional_costs, cast_modifier, .. } => {
+            let mut s = cast_head(state, registry, *object_id, modes, *x_value,
+                additional_costs, *cast_modifier);
             s.push_str(&render_targets(targets, state, registry));
             let cost_parts: Vec<String> = additional_costs.iter().filter_map(|c| {
                 use crate::actions::AdditionalCostPayment as A;
