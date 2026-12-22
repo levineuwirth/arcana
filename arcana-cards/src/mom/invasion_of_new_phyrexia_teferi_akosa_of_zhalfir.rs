@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of New Phyrexia // Teferi Akosa of Zhalfir
 //!
-//! Front: `{X}{W}{U}` Battle — Siege with 5 defense counters.
+//! Front: `{X}{W}{U}` Battle — Siege with 6 defense counters.
 //! ETB: create X 2/2 white and blue Knight creature tokens with Vigilance.
 //! GAP: ETB "create X tokens" — X from the cast is not exposed in the trigger
 //! handler; returns Vec::new().
@@ -82,7 +82,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 5,
+                count: 6,
             })
             .with_transform_back(back)
             // ETB: create X 2/2 white and blue Knight tokens with Vigilance

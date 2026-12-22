@@ -17,7 +17,6 @@
 //! - Back-face "if would be put into graveyard ... exile it instead" — replacement effect
 //!   not expressible in the current catalog (no ReplacementEffect::ExileInsteadOfGraveyard).
 //!   GAP: back-face-only replacement effect not modeled.
-//! - Back face P/T not stated in oracle; using 2/3 to match front face as reasonable guess.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -63,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(1)),
             keywords: vec![KeywordAbility::Flying, KeywordAbility::Vigilance],
             // GAP: "If Morning Apparition would be put into a graveyard from anywhere, exile
             // it instead." — replacement effect not expressible in catalog.

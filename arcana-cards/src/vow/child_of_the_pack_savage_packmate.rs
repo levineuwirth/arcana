@@ -64,8 +64,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red() | ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(5)),
             keywords: vec![KeywordAbility::Trample],
             // GAP: Nightbound keyword not in engine keyword set
             // "Other creatures you control get +1/+0" — installed from the

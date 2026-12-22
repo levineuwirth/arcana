@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Professor Dellian Fel — `{2}{B}{G}` Legendary Planeswalker — Dellian, starting loyalty 4.
+//! Professor Dellian Fel — `{2}{B}{G}` Legendary Planeswalker — Dellian, starting loyalty 5.
 //!
 //! +2: You gain 3 life.
 //! 0: You draw a card and lose 1 life.
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

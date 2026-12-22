@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Arlinn, Voice of the Pack — `{4}{G}{G}` Legendary Planeswalker —
-//! Arlinn, starting loyalty 5. Green.
+//! Arlinn, starting loyalty 7. Green.
 //!
 //! Oracle text:
 //! * Each creature you control that's a Wolf or a Werewolf enters with
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(7),
         ..Default::default()
     };
 

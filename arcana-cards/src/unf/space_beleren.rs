@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Space Beleren — `{2}{W}{U}` Legendary Planeswalker — Jace,
-//! starting loyalty 5.
+//! starting loyalty 3.
 //!
 //! Space sculptor (divides the battlefield into alpha/beta/gamma sectors):
 //! GAP — the sector subsystem is bespoke and not modeled. All three loyalty
@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

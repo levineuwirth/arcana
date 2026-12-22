@@ -7,7 +7,7 @@
 //!   artifact or creature card from it. That player discards that card.
 //! - Craft with two creatures {5}{B} — exile this + two creatures to return transformed.
 //!
-//! Back face (Dread Osseosaur — Creature — Dinosaur Skeleton Horror, 5/5):
+//! Back face (Dread Osseosaur — Creature — Dinosaur Skeleton Horror, 5/4):
 //! - Menace
 //! - Whenever this creature enters or attacks, you may mill two cards.
 //!
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face — Dread Osseosaur (Creature — Dinosaur Skeleton Horror, 5/5)
+    // Back face — Dread Osseosaur (Creature — Dinosaur Skeleton Horror, 5/4)
     let back_name = reg.interner_mut().intern("Dread Osseosaur");
     let dinosaur_sub = reg.interner_mut().intern("Dinosaur");
     let skeleton_sub = reg.interner_mut().intern("Skeleton");
@@ -59,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
         power: Some(PtValue::Fixed(5)),
-        toughness: Some(PtValue::Fixed(5)),
+        toughness: Some(PtValue::Fixed(4)),
         keywords: vec![KeywordAbility::Menace],
         ..Default::default()
     };

@@ -5,9 +5,7 @@
 //! Front: `{2}{B}` Creature — Human 2/2.
 //! {T}, Tap an untapped Vampire you control: Transform this creature.
 //!
-//! Back: Creature — Vampire (no printed P/T specified in oracle; use 3/3 per
-//! card data).
-//! GAP: back face P/T not in prompt spec; defaulting to 3/3 (verify may flag).
+//! Back: Creature — Vampire 4/4.
 //! GAP: "Tap an untapped Vampire you control" as an additional cost to the
 //! activated ability is a sacrifice_other-style cost; uses
 //! ActivationCost::tap (taps source) — the "tap another Vampire" payment
@@ -52,8 +50,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
-        power: Some(PtValue::Fixed(3)),
-        toughness: Some(PtValue::Fixed(3)),
+        power: Some(PtValue::Fixed(4)),
+        toughness: Some(PtValue::Fixed(4)),
         ..Default::default()
     };
     let back = CardFace {

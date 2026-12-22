@@ -6,7 +6,7 @@
 //!   (As this Saga enters and after your draw step, add a lore counter.)
 //!   I, II — Each opponent creates a 1/1 black Rat Rogue creature token.
 //!   III   — Exile this Saga, then return it to the battlefield transformed under your control.
-//! Back (Echo of Death's Wail): Enchantment Creature — Spirit 2/2 with Flying, Haste.
+//! Back (Echo of Death's Wail): Enchantment Creature — Spirit 3/3 with Flying, Haste.
 //!   "When this creature enters, gain control of all Rat tokens." (GAP — see below.)
 //!   "Whenever this creature attacks, you may sacrifice another creature. If you do, draw a card."
 //!   (GAP — see below.)
@@ -57,8 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::black(),
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::Flying, KeywordAbility::Haste],
             ..Default::default()
         },

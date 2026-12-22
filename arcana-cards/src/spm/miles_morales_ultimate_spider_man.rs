@@ -5,7 +5,7 @@
 //!   When Miles Morales enters, put a +1/+1 counter on each of up to two target creatures.
 //!   {3}{R}{G}{W}: Transform Miles Morales. Activate only as a sorcery.
 //!
-//! Back: Ultimate Spider-Man — `{3}{R}{G}{W}` Legendary Creature — Spider Human Hero 6/6 (multicolor R/G/W).
+//! Back: Ultimate Spider-Man — `{3}{R}{G}{W}` Legendary Creature — Spider Human Hero 4/3 (multicolor R/G/W).
 //!   First strike, haste
 //!   Camouflage — {2}: Put a +1/+1 counter on Ultimate Spider-Man. He gains hexproof and becomes colorless until end of turn.
 //!   Whenever you attack, double the number of each kind of counter on each Spider and legendary creature you control.
@@ -76,8 +76,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(6)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::FirstStrike, KeywordAbility::Haste],
             ..Default::default()
         },

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Dovin, Hand of Control — `{2}{W/U}` legendary planeswalker, starting loyalty 3.
+//! Dovin, Hand of Control — `{2}{W/U}` legendary planeswalker, starting loyalty 5.
 //! W/U planeswalker (subtype Dovin).
 //!
 //! # Rules references
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(5),
         ..Default::default()
     };
 

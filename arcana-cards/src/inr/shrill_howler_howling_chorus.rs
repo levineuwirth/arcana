@@ -61,12 +61,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::green(),
+            colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             // GAP: same static blocker-restriction ability not modeled.
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(5)),
             ..Default::default()
         },
         spell_ability: None,

@@ -65,8 +65,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             // P/T for Living metal (creature during your turn) — not enforced by engine
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![
                 KeywordAbility::Flying,
                 KeywordAbility::Menace,

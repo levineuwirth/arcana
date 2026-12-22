@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Chandra, Gremlin Wrangler — `{2}{R}{R}` Legendary Planeswalker — Chandra.
-//! Starting loyalty 4 (oracle).
+//! Starting loyalty 3 (oracle).
 //!
 //! +1: Create a 2/2 red Gremlin creature token.
 //! −2: Chandra deals X damage to target creature or player, where X is the
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

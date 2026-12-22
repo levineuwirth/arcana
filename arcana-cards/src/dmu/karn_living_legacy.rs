@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Karn, Living Legacy — `{4}` Legendary Planeswalker — Karn, starting
-//! loyalty 5.
+//! loyalty 4.
 //!
 //! +1: Create a tapped Powerstone token. Modeled as a colorless artifact
 //!   token named "Powerstone". The "tapped" entry (no non-attacking
@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

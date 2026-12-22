@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Nissa Revane — `{2}{G}{G}` Legendary Planeswalker — Nissa, starting
-//! loyalty 3.
+//! loyalty 2.
 //!
 //! +1: Search your library for a card named Nissa's Chosen, put it onto
 //!     the battlefield, then shuffle.
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(2),
         ..Default::default()
     };
 

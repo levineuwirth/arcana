@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Kaya, Bane of the Dead — `{3}{W/B}{W/B}{W/B}` Legendary Planeswalker — Kaya, starting loyalty 5.
+//! Kaya, Bane of the Dead — `{3}{W/B}{W/B}{W/B}` Legendary Planeswalker — Kaya, starting loyalty 7.
 //!
 //! Static: "Your opponents and permanents your opponents control with hexproof
 //!   can be the targets of spells and abilities you control as though they didn't
@@ -32,7 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(7),
         ..Default::default()
     };
 

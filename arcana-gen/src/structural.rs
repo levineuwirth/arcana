@@ -72,6 +72,13 @@ pub struct Expected {
     /// P/T like `*`).
     pub power: Option<Option<i32>>,
     pub toughness: Option<Option<i32>>,
+    /// Starting loyalty and defense, read as `power` is: a planeswalker
+    /// landed with a guessed loyalty passed every other check.
+    pub loyalty: Option<Option<i32>>,
+    pub defense: Option<Option<i32>>,
+    /// The second face of a two-faced card, checked against the registered
+    /// alternate face if the card has one.
+    pub other_face: Option<ExpectedFace>,
     /// Evergreen `KeywordAbility` unit-variant idents that must be
     /// present. Non-mappable Scryfall keywords are dropped here
     /// rather than risk a false negative — see module docs.
@@ -94,6 +101,31 @@ pub struct Expected {
     /// same discipline as parametrised keywords — and rely on the
     /// `min_triggered_abilities` presence check alone.
     pub trigger_kinds: Vec<&'static str>,
+}
+
+/// What the second face of a two-faced card must be registered with. Each
+/// field reads as its namesake on [`Expected`]; an outer `None` is not asserted.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ExpectedFace {
+    /// `Some(None)`: the face has no mana cost.
+    pub mana_symbols: Option<Option<Vec<String>>>,
+    /// `None` for a face Scryfall lists no colors for (an Adventure, a split half).
+    pub colors: Option<[bool; 5]>,
+    pub power: Option<Option<i32>>,
+    pub toughness: Option<Option<i32>>,
+    pub loyalty: Option<Option<i32>>,
+}
+
+/// A cost's symbols in a fixed order, or `None` for one the engine cannot express.
+fn sorted_symbols(cost: &str) -> Option<Vec<String>> {
+    let cost = arcana_core::mana::ManaCost::parse(cost).ok()?;
+    let mut symbols: Vec<_> = cost.components.iter().map(|m| m.to_string()).collect();
+    symbols.sort();
+    Some(symbols)
+}
+
+fn color_flags(colors: &[String]) -> [bool; 5] {
+    ["W", "U", "B", "R", "G"].map(|c| colors.iter().any(|x| x == c))
 }
 
 impl Expected {
@@ -160,8 +192,6 @@ impl Expected {
         // "no keyword assertion", never a false fail).
         let faces_only = multiface;
 
-        let color = |c: &str| row.colors.iter().any(|x| x == c);
-
         // Mana value: Scryfall `cmc` is an integer for everything
         // T1/T2 touches (no X costs reach this path). A card with
         // no mana cost (land) must have `mana_cost: None`.
@@ -171,25 +201,23 @@ impl Expected {
             None
         };
 
-        let mana_symbols = row.mana_cost.as_deref()
-            .and_then(|c| arcana_core::mana::ManaCost::parse(front_face(c)).ok())
-            .map(|c| {
-                let mut symbols: Vec<_> = c.components.iter().map(|m| m.to_string()).collect();
-                symbols.sort();
-                symbols
-            });
+        let mana_symbols = row.mana_cost.as_deref().and_then(|c| sorted_symbols(front_face(c)));
+        let other_face = row.other_face.as_ref().map(|face| ExpectedFace {
+            mana_symbols: match face.mana_cost.as_deref() {
+                None | Some("") => Some(None),
+                Some(cost) => sorted_symbols(cost).map(Some),
+            },
+            colors: face.colors.as_deref().map(color_flags),
+            power: pt_expectation(true, &face.power),
+            toughness: pt_expectation(true, &face.toughness),
+            loyalty: pt_expectation(true, &face.loyalty),
+        });
 
         Self {
             name: expected_base_name(row),
             mana_value,
             mana_symbols,
-            colors: [
-                color("W"),
-                color("U"),
-                color("B"),
-                color("R"),
-                color("G"),
-            ],
+            colors: color_flags(&row.colors),
             is_creature: has("Creature"),
             is_instant: has("Instant"),
             is_sorcery: has("Sorcery"),
@@ -199,6 +227,9 @@ impl Expected {
             is_planeswalker: has("Planeswalker"),
             power: pt_expectation(row.is_creature_row(), &row.power),
             toughness: pt_expectation(row.is_creature_row(), &row.toughness),
+            loyalty: pt_expectation(true, &row.loyalty),
+            defense: pt_expectation(true, &row.defense),
+            other_face,
             keywords: if faces_only {
                 Vec::new()
             } else {
@@ -554,8 +585,65 @@ pub fn render_harness(exp: &Expected) -> String {
     }
 
     // power / toughness
-    a.push_str(&pt_assertion("power", exp.power));
-    a.push_str(&pt_assertion("toughness", exp.toughness));
+    let base = "def.base_characteristics";
+    a.push_str(&pt_assertion(base, "power", exp.power));
+    a.push_str(&pt_assertion(base, "toughness", exp.toughness));
+
+    // starting loyalty, and the defense counters a battle enters with
+    a.push_str(&number_assertion(&format!("{base}.loyalty"), "loyalty", exp.loyalty));
+    a.push_str(&number_assertion(
+        "match def.enters_with.iter().map(|spec| match spec {\n\
+         \x20               EntersWithSpec::Counters { kind: CounterKind::Defense, count } => *count as i32,\n\
+         \x20               _ => 0,\n\
+         \x20           }).sum::<i32>() { 0 => None, n => Some(n) }",
+        "defense",
+        exp.defense,
+    ));
+
+    // the other face, as far as the card registers one
+    if let Some(face) = &exp.other_face {
+        let mut f = String::new();
+        match &face.mana_symbols {
+            None => {}
+            Some(None) => f.push_str(
+                "        if other.mana_cost.is_some() {\n\
+                 \x20           bad.push(\"other face mana_cost: got Some(_), want None\".into());\n\
+                 \x20       }\n",
+            ),
+            Some(Some(symbols)) => f.push_str(&format!(
+                "        {{\n\
+                 \x20           let mut got: Vec<String> = other.mana_cost.iter()\n\
+                 \x20               .flat_map(|c| c.components.iter().map(|m| m.to_string())).collect();\n\
+                 \x20           got.sort();\n\
+                 \x20           let want: Vec<&str> = vec!{symbols:?};\n\
+                 \x20           if other.mana_cost.is_none() || got != want {{\n\
+                 \x20               bad.push(format!(\"other face mana_cost: got {{:?}}, want {{want:?}}\", other.mana_cost));\n\
+                 \x20           }}\n\
+                 \x20       }}\n",
+            )),
+        }
+        if let Some(colors) = face.colors {
+            for (col, want) in ["White", "Blue", "Black", "Red", "Green"].iter().zip(colors) {
+                f.push_str(&format!(
+                    "        if other.colors.contains(Color::{col}) != {want} {{\n\
+                     \x20           bad.push(\"other face color {col}: want {want}\".into());\n\
+                     \x20       }}\n",
+                ));
+            }
+        }
+        f.push_str(&pt_assertion("other", "power", face.power));
+        f.push_str(&pt_assertion("other", "toughness", face.toughness));
+        f.push_str(&number_assertion("other.loyalty", "other face loyalty", face.loyalty));
+        if !f.is_empty() {
+            a.push_str(&format!(
+                "        if let Some(AlternateFace::Adventure(face) | AlternateFace::Mdfc(face)\n\
+                 \x20           | AlternateFace::Split(face) | AlternateFace::Transform(face)) = &def.alternate_face {{\n\
+                 \x20       let other = &face.characteristics;\n\
+                 {f}\
+                 \x20       }}\n",
+            ));
+        }
+    }
 
     // keywords (presence only — see module docs)
     for kw in &exp.keywords {
@@ -617,8 +705,8 @@ pub fn render_harness(exp: &Expected) -> String {
         mod __structural {{\n\
         \x20   //! Codegen'd by arcana-gen::structural — layer-2 fingerprint\n\
         \x20   //! diff against the Scryfall row this card was generated from.\n\
-        \x20   use arcana_core::registry::CardRegistry;\n\
-        \x20   use arcana_core::types::{{Color, PtValue}};\n\
+        \x20   use arcana_core::registry::{{AlternateFace, CardRegistry, EntersWithSpec}};\n\
+        \x20   use arcana_core::types::{{Color, CounterKind, PtValue}};\n\
         \x20   use arcana_core::effects::KeywordAbility;\n\
         \x20   use arcana_core::triggers::TriggerCondition;\n\
         \n\
@@ -635,21 +723,34 @@ pub fn render_harness(exp: &Expected) -> String {
     )
 }
 
-fn pt_assertion(field: &str, exp: Option<Option<i32>>) -> String {
+/// `face` is the expression for a face's `Characteristics`.
+fn pt_assertion(face: &str, field: &str, exp: Option<Option<i32>>) -> String {
+    let label = if face == "other" { format!("other face {field}") } else { field.to_string() };
     match exp {
         None => String::new(), // skipped (non-creature or `*`)
         Some(Some(n)) => format!(
-            "        match def.base_characteristics.{field} {{\n\
+            "        match {face}.{field} {{\n\
              \x20           Some(PtValue::Fixed({n})) => {{}}\n\
-             \x20           got => bad.push(format!(\"{field}: got {{got:?}}, want Some(Fixed({n}))\")),\n\
+             \x20           got => bad.push(format!(\"{label}: got {{got:?}}, want Some(Fixed({n}))\")),\n\
              \x20       }}\n",
         ),
         Some(None) => format!(
-            "        if def.base_characteristics.{field}.is_some() {{\n\
-             \x20           bad.push(\"{field}: got Some(_), want None\".into());\n\
+            "        if {face}.{field}.is_some() {{\n\
+             \x20           bad.push(\"{label}: got Some(_), want None\".into());\n\
              \x20       }}\n",
         ),
     }
+}
+
+/// `got` is an expression for an `Option<i32>`; `exp` reads as in [`pt_assertion`].
+fn number_assertion(got: &str, label: &str, exp: Option<Option<i32>>) -> String {
+    let Some(want) = exp else { return String::new() }; // `X`, `*`
+    format!(
+        "        {{\n\
+         \x20           let got: Option<i32> = {got};\n\
+         \x20           if got != {want:?} {{ bad.push(format!(\"{label}: got {{got:?}}, want {want:?}\")); }}\n\
+         \x20       }}\n",
+    )
 }
 
 #[cfg(test)]
@@ -673,6 +774,9 @@ mod tests {
             power: Some("2".into()),
             toughness: Some("2".into()),
             colors: vec!["G".into()],
+            loyalty: None,
+            defense: None,
+            other_face: None,
             keywords: vec![],
             prompt_file: Some("prompts/000_x.txt".into()),
         };
@@ -866,6 +970,53 @@ mod tests {
         assert!(harness.contains(r#"vec!["{1}", "{G/U}", "{G/U}"]"#), "{harness}");
     }
 
+    /// The model guessed these when the prompt gave it no number (A1.5fr).
+    #[test]
+    fn loyalty_defense_and_the_other_face_are_compared() {
+        use crate::scryfall::CardFace;
+        let face = |power: &str, loyalty: Option<&str>| CardFace {
+            name: "Back".into(),
+            mana_cost: Some(String::new()),
+            type_line: None,
+            oracle_text: None,
+            power: Some(power.into()),
+            toughness: Some("4".into()),
+            loyalty: loyalty.map(Into::into),
+            defense: None,
+            colors: Some(vec!["W".into(), "U".into()]),
+        };
+        let e = Expected::from_row(&row(|r| {
+            r.loyalty = Some("3".into());
+            r.defense = Some("4".into());
+            r.other_face = Some(face("3", Some("X")));
+        }), "");
+        assert_eq!((e.loyalty, e.defense), (Some(Some(3)), Some(Some(4))));
+        let other = e.other_face.clone().expect("a second face");
+        assert_eq!(other.mana_symbols, Some(None), "a back face has no cost of its own");
+        assert_eq!(other.colors, Some([true, true, false, false, false]));
+        assert_eq!((other.power, other.toughness), (Some(Some(3)), Some(Some(4))));
+        assert_eq!(other.loyalty, None, "a loyalty of X is not asserted");
+        let h = render_harness(&e);
+        for line in [
+            "let got: Option<i32> = def.base_characteristics.loyalty;",
+            "if got != Some(3) {",
+            "if got != Some(4) {",
+            "let other = &face.characteristics;",
+            "match other.power {",
+            "Some(PtValue::Fixed(3)) => {}",
+            "if other.colors.contains(Color::Blue) != true {",
+            "other face mana_cost: got Some(_), want None",
+        ] {
+            assert!(h.contains(line), "{line}\n{h}");
+        }
+        // No number printed: none may be registered.
+        let plain = Expected::from_row(&row(|_| {}), "");
+        assert_eq!((plain.loyalty, plain.defense, &plain.other_face), (Some(None), Some(None), &None));
+        assert!(render_harness(&plain).contains("if got != None {"));
+        assert_eq!(Expected::from_row(&row(|r| r.other_face = Some(face("*", None))), "")
+            .other_face.unwrap().power, None, "a `*` is not asserted");
+    }
+
     #[test]
     fn land_expects_no_mana_cost() {
         let e = Expected::from_row(&row(|r| {
@@ -898,7 +1049,7 @@ mod tests {
         assert!(h.contains("#[cfg(test)]"));
         assert!(h.contains("mod __structural"));
         assert!(h.contains("super::register"));
-        assert!(h.contains("use arcana_core::registry::CardRegistry;"));
+        assert!(h.contains("use arcana_core::registry::{AlternateFace, CardRegistry, EntersWithSpec};"));
         // No arcana-gen / arcana-cards references — must compile
         // inside arcana-cards.
         assert!(!h.contains("arcana_gen"));

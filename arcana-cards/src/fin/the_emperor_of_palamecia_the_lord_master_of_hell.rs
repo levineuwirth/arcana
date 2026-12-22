@@ -8,7 +8,7 @@
 //!   put a +1/+1 counter on The Emperor of Palamecia. Then if it has three or more
 //!   +1/+1 counters on it, transform it.
 //!
-//! Back face (Legendary Creature — Demon Noble Wizard, 5/5):
+//! Back face (Legendary Creature — Demon Noble Wizard, 3/3):
 //!   Starfall — Whenever The Lord Master of Hell attacks, it deals X damage to each
 //!   opponent, where X is the number of noncreature, nonland cards in your graveyard.
 //!
@@ -73,8 +73,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![],
             ..Default::default()
         },

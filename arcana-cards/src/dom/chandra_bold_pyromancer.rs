@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Chandra, Bold Pyromancer — `{4}{R}{R}` Legendary Planeswalker —
-//! Chandra, starting loyalty 4. Red.
+//! Chandra, starting loyalty 5. Red.
 //!
 //! Oracle text:
 //! * `+1`: Add {R}{R}. Chandra deals 2 damage to target player.
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

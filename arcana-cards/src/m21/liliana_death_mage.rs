@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Liliana, Death Mage — `{4}{B}{B}` legendary planeswalker, starting loyalty 5.
+//! Liliana, Death Mage — `{4}{B}{B}` legendary planeswalker, starting loyalty 4.
 //!
 //! Loyalty abilities (CR 606):
 //! * `+1`: Return up to one target creature card from your graveyard to
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::black(),
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

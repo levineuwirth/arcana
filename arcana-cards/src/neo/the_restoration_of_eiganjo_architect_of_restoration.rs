@@ -7,7 +7,7 @@
 //!   II — You may discard a card. When you do, return target permanent card with mana value 2 or
 //!        less from your graveyard to the battlefield tapped.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
-//! Back (Enchantment Creature — Fox Monk, white, 3/3 vigilance):
+//! Back (Enchantment Creature — Fox Monk, white, 3/4 vigilance):
 //!   Whenever this creature attacks or blocks, create a 1/1 colorless Spirit creature token.
 //!
 //! GAPs noted inline: the Saga's final chapter (III) is a transform-into-back rather than the usual
@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Architect of Restoration — Enchantment Creature — Fox Monk, 3/3, Vigilance.
+    // Back face: Architect of Restoration — Enchantment Creature — Fox Monk, 3/4, Vigilance.
     let back_name = reg.interner_mut().intern("Architect of Restoration");
     let fox = reg.interner_mut().intern("Fox");
     let monk = reg.interner_mut().intern("Monk");
@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subs,
             power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Vigilance],
             ..Default::default()
         },

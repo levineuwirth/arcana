@@ -70,12 +70,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::black(),
+            colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Lifelink],
             ..Default::default()
         },

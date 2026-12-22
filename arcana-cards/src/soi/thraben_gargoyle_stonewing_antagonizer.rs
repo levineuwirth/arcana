@@ -4,7 +4,7 @@
 //! Front (Thraben Gargoyle — {1} Artifact Creature — Gargoyle, 2/2):
 //!   Defender.
 //!   {6}: Transform this creature.
-//! Back (Stonewing Antagonizer — Artifact Creature — Gargoyle Horror, 2/2):
+//! Back (Stonewing Antagonizer — Artifact Creature — Gargoyle Horror, 4/2):
 //!   Flying.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(2)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()

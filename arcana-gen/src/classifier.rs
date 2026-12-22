@@ -869,6 +869,7 @@ mod tests {
                     power: Some("4".into()),
                     toughness: Some("3".into()),
                     loyalty: None,
+                    defense: None,
                     colors: Some(vec!["R".into()]),
                 },
                 CardFace {
@@ -881,6 +882,7 @@ mod tests {
                     power: None,
                     toughness: None,
                     loyalty: None,
+                    defense: None,
                     colors: Some(vec!["R".into()]),
                 },
             ]);

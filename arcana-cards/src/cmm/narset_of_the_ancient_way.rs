@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Narset of the Ancient Way — `{1}{U}{R}{W}` Legendary Planeswalker — Narset, starting loyalty 5.
+//! Narset of the Ancient Way — `{1}{U}{R}{W}` Legendary Planeswalker — Narset, starting loyalty 4.
 //!
 //! +1: You gain 2 life. Add {U}, {R}, or {W} (spend only on noncreature
 //!   spells). Modeled as `GainLife(2)` + `AddMana` (one blue mana as a
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Will Kenrith — `{4}{U}{U}` Legendary Planeswalker — Will, starting loyalty 5.
+//! Will Kenrith — `{4}{U}{U}` Legendary Planeswalker — Will, starting loyalty 4.
 //!
 //! Partner with Rowan Kenrith / Partner — not in the usable keyword
 //!   surface, so `keywords: vec![]` (gap noted).
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         // GAP: Partner / Partner with are not in the usable keyword surface.
         ..Default::default()
     };

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ajani, Wise Counselor — `{3}{W}{W}` Legendary Planeswalker — Ajani,
-//! starting loyalty 6.
+//! starting loyalty 5.
 //!
 //! Oracle text:
 //! * `+2`: You gain 1 life for each creature you control.
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(6),
+        loyalty: Some(5),
         ..Default::default()
     };
 

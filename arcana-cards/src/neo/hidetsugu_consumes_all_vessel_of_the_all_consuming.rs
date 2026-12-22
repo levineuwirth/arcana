@@ -8,7 +8,7 @@
 //!   I — Destroy each nonland permanent with mana value 1 or less.
 //!   II — Exile all graveyards.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
-//! Back face (Vessel of the All-Consuming): Enchantment Creature — Ogre Shaman, 8/8, Trample.
+//! Back face (Vessel of the All-Consuming): Enchantment Creature — Ogre Shaman, 3/3, Trample.
 //!   Whenever this creature deals damage, put a +1/+1 counter on it.
 //!   Whenever this creature deals damage to a player, if it has dealt 10 or more damage to
 //!     that player this turn, they lose the game.
@@ -20,7 +20,7 @@
 //!   the demonstrated surface (ExileFromGraveyard targets a single card, and script:: gives no
 //!   graveyard-card id enumeration). GAP.
 //! - Chapter III "Exile this Saga, then return it transformed" — modeled as self-transform.
-//! - Back-face P/T is the printed 8/8 (Scryfall); Trample is on the face.
+//! - Back-face P/T is the printed 3/3 (Scryfall); Trample is on the face.
 //! - GAP: the back face's two triggered abilities ("Whenever this creature deals damage, put a
 //!   +1/+1 counter on it" and the 10-damage lose-the-game trigger) cannot be attached — CardFace
 //!   carries only name/characteristics/spell_ability, with no slot for back-face triggers.
@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Vessel of the All-Consuming — Enchantment Creature — Ogre Shaman, 8/8, Trample.
+    // Back face: Vessel of the All-Consuming — Enchantment Creature — Ogre Shaman, 3/3, Trample.
     let back_name = reg.interner_mut().intern("Vessel of the All-Consuming");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(ogre);
@@ -70,8 +70,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::black() | ColorSet::red(),
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(8)),
-            toughness: Some(PtValue::Fixed(8)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::Trample],
             ..Default::default()
         },

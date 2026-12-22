@@ -59,8 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            // Back face is white per Phyrexian transformation
-            colors: ColorSet::white(),
+            // The back face is white and blue.
+            colors: ColorSet::white() | ColorSet::blue(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             power: Some(PtValue::Fixed(3)),

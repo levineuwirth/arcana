@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Vraska, Swarm's Eminence — `{2}{B/G}{B/G}` Legendary Planeswalker —
-//! Vraska, starting loyalty 4.
+//! Vraska, starting loyalty 5.
 //!
 //! Whenever a creature you control with deathtouch deals damage to a player or
 //!   planeswalker, put a +1/+1 counter on that creature.
@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

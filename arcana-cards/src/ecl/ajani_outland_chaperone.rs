@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ajani, Outland Chaperone — `{1}{W}{W}` Legendary Planeswalker — Ajani.
-//! Starting loyalty inferred 4.
+//! Starting loyalty 3.
 //! +1: Create a 1/1 green and white Kithkin creature token.
 //! −2: Ajani deals 4 damage to target tapped creature.
 //! −8: Look at the top X cards of your library, where X is your life total.
@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

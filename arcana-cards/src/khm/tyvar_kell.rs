@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Tyvar Kell — `{2}{G}{G}` Legendary Planeswalker — Tyvar, starting loyalty 5.
+//! Tyvar Kell — `{2}{G}{G}` Legendary Planeswalker — Tyvar, starting loyalty 3.
 //!
 //! Static: "Elves you control have \"{T}: Add {B}.\"" — an ability-granting
 //!   static; not a loyalty ability and not expressible from the demonstrated
@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

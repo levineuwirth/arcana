@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Kaya, Intangible Slayer — `{3}{W}{W}{B}{B}` Legendary Planeswalker —
-//! Kaya, starting loyalty 7. B/W. Has Hexproof.
+//! Kaya, starting loyalty 6. B/W. Has Hexproof.
 //!
 //! Oracle text:
 //! * Hexproof
@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         keywords: vec![KeywordAbility::Hexproof],
-        loyalty: Some(7),
+        loyalty: Some(6),
         ..Default::default()
     };
 

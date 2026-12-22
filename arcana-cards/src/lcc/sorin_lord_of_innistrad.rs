@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Sorin, Lord of Innistrad — `{2}{W}{B}` Legendary Planeswalker — Sorin, starting loyalty 4.
+//! Sorin, Lord of Innistrad — `{2}{W}{B}` Legendary Planeswalker — Sorin, starting loyalty 3.
 //!
 //! +1: Create a 1/1 black Vampire creature token with lifelink. (CreateToken.)
 //! −2: You get an emblem with "Creatures you control get +1/+0." Modeled via
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

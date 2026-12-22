@@ -3,7 +3,7 @@
 //! Shady Traveler // Stalking Predator — `{2}{B}` Human Werewolf 2/3 (front).
 //!
 //! Front face: Menace. Daybound.
-//! Back face: Stalking Predator — Werewolf 2/3. Menace. Nightbound.
+//! Back face: Stalking Predator — Werewolf 4/4. Menace. Nightbound.
 //!
 //! GAP: Daybound/Nightbound keywords are not in the usable keyword surface;
 //! omitted from both faces. The day/night designator side is not tracked, but
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Stalking Predator — Werewolf 2/3 with Menace.
+    // Back face: Stalking Predator — Werewolf 4/4 with Menace.
     let back_name = reg.interner_mut().intern("Stalking Predator");
     let werewolf_sub2 = reg.interner_mut().intern("Werewolf");
     let mut back_subtypes = SubtypeSet::default();
@@ -62,8 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Menace],
             ..Default::default()
         },

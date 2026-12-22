@@ -8,7 +8,7 @@
 //!   Whenever you gain life, you may convert Ratchet. When you do, return target artifact card
 //!   with mana value <= amount of life gained this turn from your graveyard to battlefield tapped.
 //!
-//! Back: Legendary Artifact — Vehicle (Ratchet, Rescue Racer) 4/6
+//! Back: Legendary Artifact — Vehicle (Ratchet, Rescue Racer) 1/4
 //!   Living metal (During your turn, this Vehicle is also a creature.) — GAP: not modeled
 //!   Lifelink
 //!   Whenever one or more nontoken artifacts you control are put into a graveyard from the
@@ -70,8 +70,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             // Back face P/T for Vehicle form; Living metal makes it a creature during your turn
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Lifelink],
             ..Default::default()
         },

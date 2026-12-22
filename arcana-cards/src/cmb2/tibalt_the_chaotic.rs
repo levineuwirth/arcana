@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tibalt the Chaotic — `{1}{R}{R}` Legendary Planeswalker — Tibalt,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! +1: Cast a copy of one of the following cards chosen at random — Ignorant
 //!     Bliss, Crack the Earth, Blazing Volley.
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

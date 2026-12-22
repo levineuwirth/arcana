@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Archangel Elspeth — `{2}{W}{W}` legendary planeswalker, starting loyalty 5.
+//! Archangel Elspeth — `{2}{W}{W}` legendary planeswalker, starting loyalty 4.
 //!
 //! +1: Create a 1/1 white Soldier creature token with lifelink.
 //! −2: Put two +1/+1 counters on target creature. It becomes an Angel in
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

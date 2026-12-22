@@ -18,7 +18,6 @@
 //! tracking in script API; trigger effect returns Vec::new().
 //! GAP: Back trigger "choose flying or indestructible at random" — random keyword grant not
 //! expressible; using FlipCoin to approximate (Heads → Flying, Tails → Indestructible).
-//! GAP: Back face is Artifact — Vehicle (not creature), no P/T — modeled with P/T from front.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -64,8 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::ARTIFACT.into(),
         subtypes: back_subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        // Vehicle form — no printed P/T; using front face values as placeholder
-        power: Some(PtValue::Fixed(6)),
+        power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(5)),
         ..Default::default()
     };

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Fiora // Marchesa, Resolute Monarch
 //!
-//! Front face: Battle — Siege, `{4}{B}{B}`, enters with 6 defense counters.
+//! Front face: Battle — Siege, `{4}{B}{B}`, enters with 4 defense counters.
 //! When this Siege enters, choose one or both —
 //!   • Destroy all legendary creatures.
 //!   • Destroy all nonlegendary creatures.
@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             keywords: vec![KeywordAbility::Menace, KeywordAbility::Deathtouch],
             power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(6)),
             ..Default::default()
         },
         spell_ability: None,
@@ -80,7 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 4,
             })
             .with_transform_back(back)
             // ETB: choose one or both — destroy all legendary / destroy all nonlegendary.

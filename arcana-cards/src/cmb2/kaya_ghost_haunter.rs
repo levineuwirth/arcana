@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Kaya, Ghost Haunter — `{2}{W}{B}` Legendary Planeswalker — Kaya, starting loyalty 5.
+//! Kaya, Ghost Haunter — `{2}{W}{B}` Legendary Planeswalker — Kaya, starting loyalty 3.
 //!
 //! 0: Exile Kaya, Ghost Haunter haunting target creature for as long as
 //!   that creature remains on the battlefield. GAP: the "haunt" exile
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

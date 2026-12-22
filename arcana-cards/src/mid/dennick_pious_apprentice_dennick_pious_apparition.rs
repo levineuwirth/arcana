@@ -9,7 +9,7 @@
 //! Disturb {2}{W}{U} — You may cast this from your graveyard transformed for its disturb cost.
 //! (GAP: Disturb keyword not in the engine keyword surface.)
 //!
-//! BACK: Dennick, Pious Apparition — Legendary Creature — Spirit Soldier (3/4)
+//! BACK: Dennick, Pious Apparition — Legendary Creature — Spirit Soldier (3/2)
 //! Flying.
 //! Whenever one or more creature cards are put into graveyards from anywhere, investigate.
 //! This ability triggers only once each turn. (Wired: ZoneChange creature→graveyard,
@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(2)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Liliana, Death Wielder — `{5}{B}{B}` Legendary Planeswalker — Liliana.
-//! Starting loyalty inferred 6.
+//! Starting loyalty 5.
 //! +2: Put a -1/-1 counter on up to one target creature.
 //! −3: Destroy target creature with a -1/-1 counter on it.
 //! −10: Return all creature cards from your graveyard to the battlefield.
@@ -35,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(6),
+        loyalty: Some(5),
         ..Default::default()
     };
 

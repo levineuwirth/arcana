@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 7,
+                count: 5,
             })
             .with_transform_back(back)
             // Front ETB trigger: target creature an opponent controls gets -13/-13.

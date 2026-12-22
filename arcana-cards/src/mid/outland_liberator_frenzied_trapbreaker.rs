@@ -4,7 +4,7 @@
 //! Front (Outland Liberator — {1}{G} Creature — Human Werewolf, 2/2):
 //!   {1}, Sacrifice this creature: Destroy target artifact or enchantment.
 //!   Daybound.
-//! Back (Frenzied Trapbreaker — Creature — Werewolf, 2/2 — printed stats):
+//! Back (Frenzied Trapbreaker — Creature — Werewolf, 3/3 — printed stats):
 //!   {1}, Sacrifice this creature: Destroy target artifact or enchantment.
 //!   Whenever this creature attacks, destroy target artifact or enchantment
 //!     defending player controls.
@@ -67,8 +67,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,

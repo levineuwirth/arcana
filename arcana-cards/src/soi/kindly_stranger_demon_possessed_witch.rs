@@ -3,7 +3,7 @@
 //! Kindly Stranger // Demon-Possessed Witch — `{2}{B}` Creature — Human 2/3.
 //! Delirium — {2}{B}: Transform this creature. Activate only if there are four or
 //! more card types among cards in your graveyard. (Delirium condition is a GAP.)
-//! Back: Creature — Human Shaman 2/3.
+//! Back: Creature — Human Shaman 4/3.
 //! When this creature transforms into Demon-Possessed Witch, you may destroy target creature.
 //!
 //! # GAPs
@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Demon-Possessed Witch — Human Shaman 2/3
+    // Back face: Demon-Possessed Witch — Human Shaman 4/3
     let back_name = reg.interner_mut().intern("Demon-Possessed Witch");
     let shaman_sub = reg.interner_mut().intern("Shaman");
     let mut back_subtypes = SubtypeSet::default();
@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },

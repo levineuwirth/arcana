@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of Mercadia // Kyren Flamewright (Battle — Siege, MOM transform).
-//! Front (Invasion of Mercadia — {1}{R} Battle — Siege, 5 defense):
+//! Front (Invasion of Mercadia — {1}{R} Battle — Siege, 4 defense):
 //!   When this Siege enters, you may discard a card. If you do, draw two cards.
 //! Back (Kyren Flamewright — Creature — Goblin Spellshaper):
 //!   {2}{R}, {T}, Discard a card: Create two 1/1 blue and red Elemental
@@ -16,8 +16,7 @@
 //! ability is already face-gated to the creature face (1). The back face has no
 //! "when it enters" ability, so nothing else needs a SelfTransforms trigger.
 //!
-//! GAPs:
-//! - Back face has no printed P/T in the spec; modeled as a 1/1 placeholder.
+//! The back face is a 3/3.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
@@ -70,8 +69,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(1)),
-            toughness: Some(PtValue::Fixed(1)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,
@@ -82,7 +81,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_transform_back(back)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 5,
+                count: 4,
             })
             // Front (Siege) ETB: you may discard a card; if you do, draw two.
             .with_triggered_ability(TriggeredAbilityDef {

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Koth, Fire of Resistance — `{2}{R}{R}` Legendary Planeswalker — Koth,
-//! starting loyalty 5. Mono-red.
+//! starting loyalty 4. Mono-red.
 //!
 //! +2: Search your library for a basic Mountain card, reveal it, put it into
 //!   your hand, then shuffle (`Effect::Search` library → hand, reveal).
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

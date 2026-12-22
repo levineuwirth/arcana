@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Creeping Inn — colorless Artifact Creature — Horror Construct, 5/8.
+    // Back face: Creeping Inn — black Artifact Creature — Horror Construct, 3/7.
     let back_name = reg.interner_mut().intern("Creeping Inn");
     let horror_sub = reg.interner_mut().intern("Horror");
     let construct_sub = reg.interner_mut().intern("Construct");
@@ -61,11 +61,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::colorless(),
+            colors: ColorSet::black(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(8)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(7)),
             ..Default::default()
         },
         spell_ability: None,

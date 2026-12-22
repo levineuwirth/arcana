@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Teferi, Timeless Voyager — `{4}{U}{U}` legendary planeswalker, starting loyalty 5.
+//! Teferi, Timeless Voyager — `{4}{U}{U}` legendary planeswalker, starting loyalty 4.
 //!
 //! +1: Draw a card.
 //! −3: Put target creature on top of its owner's library.
@@ -34,7 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

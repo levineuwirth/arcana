@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 4,
             })
             .with_transform_back(back)
             // "When this Siege enters, return up to three target permanent cards from your

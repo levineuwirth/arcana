@@ -6,7 +6,7 @@
 //!   At the beginning of combat on your turn, target creature you control gets
 //!     +1/+0 and gains haste until end of turn.
 //!   Daybound.
-//! Back face: Storm-Charged Slasher — Creature — Werewolf, 2/3 (same printed stats).
+//! Back face: Storm-Charged Slasher — Creature — Werewolf, 3/4.
 //!   At the beginning of combat on your turn, target creature you control gets
 //!     +2/+0 and gains trample and haste until end of turn.
 //!   Nightbound.
@@ -63,8 +63,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(4)),
             ..Default::default()
         },
         spell_ability: None,

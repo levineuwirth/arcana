@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::colorless(),
+            colors: ColorSet::white() | ColorSet::green(),
             types: TypeLine::ARTIFACT.into(),
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             ..Default::default()

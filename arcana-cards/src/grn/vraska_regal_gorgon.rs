@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Vraska, Regal Gorgon — `{5}{B}{G}` Legendary Planeswalker — Vraska,
-//! starting loyalty 6 — colors B, G.
+//! starting loyalty 5 — colors B, G.
 //!
 //! Oracle text:
 //! * `+2`: Put a +1/+1 counter on up to one target creature. That creature
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(6),
+        loyalty: Some(5),
         ..Default::default()
     };
 

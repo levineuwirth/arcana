@@ -129,6 +129,9 @@ pub struct CardFace {
     pub toughness: Option<String>,
     #[serde(default)]
     pub loyalty: Option<String>,
+    /// Defense of a Battle face.
+    #[serde(default)]
+    pub defense: Option<String>,
     #[serde(default)]
     pub colors: Option<Vec<String>>,
 }
@@ -296,6 +299,26 @@ impl Card {
     pub fn front_toughness(&self) -> Option<String> {
         self.toughness.clone()
             .or_else(|| self.front_face().and_then(|f| f.toughness.clone()))
+    }
+
+    /// Starting loyalty of the registered base.
+    pub fn front_loyalty(&self) -> Option<String> {
+        self.loyalty.clone().or_else(|| self.front_face().and_then(|f| f.loyalty.clone()))
+    }
+
+    /// Defense of the registered base: a Battle is a double-faced card, so
+    /// its defense is on its front face.
+    pub fn front_defense(&self) -> Option<String> {
+        self.defense.clone().or_else(|| self.front_face().and_then(|f| f.defense.clone()))
+    }
+
+    /// The second face of a two-faced card: the back of a double-faced card,
+    /// the Adventure, the second half of a split card.
+    pub fn second_face(&self) -> Option<&CardFace> {
+        match self.card_faces.as_deref() {
+            Some([_, second]) => Some(second),
+            _ => None,
+        }
     }
 }
 

@@ -8,7 +8,7 @@
 //!   II — Each player gains control of all permanents they own.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
 //!
-//! Back face (Fragment of Konda): Enchantment Creature — Human Noble, 2/2 with Defender.
+//! Back face (Fragment of Konda): Enchantment Creature — Human Noble, 1/3 with Defender.
 //!   When this creature dies, draw a card.
 //!
 //! # Notes / GAPs
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Fragment of Konda — white Enchantment Creature — Human Noble, 2/2, Defender.
+    // Back face: Fragment of Konda — white Enchantment Creature — Human Noble, 1/3, Defender.
     let back_name = reg.interner_mut().intern("Fragment of Konda");
     let human_sub = reg.interner_mut().intern("Human");
     let noble_sub = reg.interner_mut().intern("Noble");
@@ -67,8 +67,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::white(),
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::Defender],
             ..Default::default()
         },

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Liliana, the Necromancer — `{3}{B}{B}` Legendary Planeswalker — Liliana.
-//! Color B. Starting loyalty 5.
+//! Color B. Starting loyalty 4.
 //!
 //! +1: Target player loses 2 life.
 //! −1: Return target creature card from your graveyard to your hand.
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

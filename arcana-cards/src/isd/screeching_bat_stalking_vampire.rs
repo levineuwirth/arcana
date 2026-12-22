@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Stalking Vampire — 3/4 black Vampire
+    // Back face: Stalking Vampire — 5/5 black Vampire
     let back_name = reg.interner_mut().intern("Stalking Vampire");
     let vampire_sub = reg.interner_mut().intern("Vampire");
     let mut back_subtypes = SubtypeSet::default();
@@ -60,8 +60,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(5)),
             ..Default::default()
         },
         spell_ability: None,

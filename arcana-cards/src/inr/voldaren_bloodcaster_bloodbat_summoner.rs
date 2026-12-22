@@ -5,7 +5,7 @@
 //!   Whenever this creature or another nontoken creature you control dies, create a Blood token.
 //!   GAP: "Whenever you create a Blood token, if you control five or more Blood tokens, transform
 //!   this creature." — no TokenCreated trigger condition is available.
-//! Back (Bloodbat Summoner): Flying 4/3 Vampire Wizard.
+//! Back (Bloodbat Summoner): Flying 3/3 Vampire Wizard.
 //!   GAP: back-face-only triggered ability (combat trigger) not modeled.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
@@ -56,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
-            power: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(3)),
             toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()

@@ -98,8 +98,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             // P/T for Saga Creature (legendary enchantment creature)
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(6)),
+            toughness: Some(PtValue::Fixed(6)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

@@ -6,7 +6,7 @@
 //!   Trample
 //!   {3}{G}: Put a +1/+1 counter on target creature.
 //!   Daybound.
-//! Back face: Untamed Pup — Creature — Werewolf, 3/3 (same printed stats).
+//! Back face: Untamed Pup — Creature — Werewolf, 4/4.
 //!   Trample
 //!   Other Wolves and Werewolves you control have trample.
 //!   {3}{G}: Put a +1/+1 counter on target creature.
@@ -60,8 +60,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Trample],
             ..Default::default()
         },

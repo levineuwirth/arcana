@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tamiyo, Collector of Tales — `{2}{G}{U}` Legendary Planeswalker — Tamiyo.
-//! Starting loyalty inferred 4.
+//! Starting loyalty 5.
 //! Static: Spells and abilities your opponents control can't cause you to
 //!   discard cards or sacrifice permanents.
 //! +1: Choose a nonland card name, then reveal the top four cards of your
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

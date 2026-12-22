@@ -5,7 +5,7 @@
 //!   {B}: Mill a card.
 //!   Delirium — At the beginning of your end step, if there are four or more card
 //!     types among cards in your graveyard, transform Autumnal Gloom.
-//! Back (Ancient of the Equinox — Creature — Treefolk, G, 5/5):
+//! Back (Ancient of the Equinox — Creature — Treefolk, G, 4/4):
 //!   Trample, hexproof.
 //!
 //! The delirium intervening-if ("four or more card types among cards in your
@@ -51,8 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Trample, KeywordAbility::Hexproof],
             ..Default::default()
         },

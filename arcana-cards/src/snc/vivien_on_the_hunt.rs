@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Vivien on the Hunt — `{4}{G}{G}` Legendary Planeswalker — Vivien,
-//! starting loyalty 5 — colors G.
+//! starting loyalty 4 — colors G.
 //!
 //! Oracle text:
 //! * `+2`: You may sacrifice a creature. If you do, search your library for a
@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

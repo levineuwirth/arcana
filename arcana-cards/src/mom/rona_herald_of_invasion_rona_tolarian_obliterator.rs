@@ -64,12 +64,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::blue(),
+            colors: ColorSet::blue() | ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(5)),
             keywords: vec![KeywordAbility::Trample],
             ..Default::default()
         },

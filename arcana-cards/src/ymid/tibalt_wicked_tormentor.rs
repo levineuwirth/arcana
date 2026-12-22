@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tibalt, Wicked Tormentor — `{3}{R}{R}` Legendary Planeswalker — Tibalt,
-//! starting loyalty 5.
+//! starting loyalty 3.
 //!
 //! +1: Add {R}{R}. Draft a card from Tibalt, Wicked Tormentor's spellbook,
 //!   then exile it. Until end of turn, you may cast that card.
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

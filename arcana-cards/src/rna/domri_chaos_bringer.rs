@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Domri, Chaos Bringer — `{2}{R}{G}` Legendary Planeswalker — Domri, starting loyalty 4.
+//! Domri, Chaos Bringer — `{2}{R}{G}` Legendary Planeswalker — Domri, starting loyalty 5.
 //!
 //! +1: Add {R} or {G}; if spent on a creature spell it gains riot.
 //!   Modeled as `AddMana` (one red mana as a stand-in for the R/G
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

@@ -3,8 +3,7 @@
 //! Luxior, Ignited — `{4}` Legendary Artifact Planeswalker —
 //! Equipment Luxior. Colorless.
 //!
-//! No printed loyalty is given in the spec; a nominal `loyalty: Some(3)`
-//! is placed so the card is a legal planeswalker.
+//! Starting loyalty 1.
 //!
 //! Static: "Equipped creature gets +1/+1 for each counter on Luxior,
 //! Ignited." — a dynamic equip anthem keyed off this permanent's counter
@@ -48,8 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::PLANESWALKER),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        // No printed loyalty in the spec; nominal value placed.
-        loyalty: Some(3),
+        loyalty: Some(1),
         ..Default::default()
     };
     // GAP: "Equipped creature gets +1/+1 for each counter on Luxior"

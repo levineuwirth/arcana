@@ -64,13 +64,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::green(),
+            colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            // Printed P/T is not specified on the back face; modeled as 0/0 placeholder.
-            power: Some(PtValue::Fixed(0)),
-            toughness: Some(PtValue::Fixed(0)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(4)),
             // GAP: "Lands you control have trample and hexproof" (board anthem) and
             //   "{T}: Add X mana of any one color" (dynamic mana + color choice) —
             //   not expressible. Not modeled.

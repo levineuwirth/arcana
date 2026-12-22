@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Teyo, Geometric Tactician — `{2}{W}` Legendary Planeswalker — Teyo,
-//! starting loyalty 5. Mono-white.
+//! starting loyalty 3. Mono-white.
 //!
 //! Oracle:
 //! When Teyo enters, create a 0/4 white Wall creature token with defender and
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

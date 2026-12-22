@@ -6,7 +6,7 @@
 //! Front face (Tovolar's Huntmaster): Creature — Human Werewolf, 6/6.
 //!   When this creature enters, create two 2/2 green Wolf creature tokens.
 //!   Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
-//! Back face (Tovolar's Packleader): Creature — Werewolf, 6/6.
+//! Back face (Tovolar's Packleader): Creature — Werewolf, 7/7.
 //!   Whenever this creature enters or attacks, create two 2/2 green Wolf creature tokens.
 //!   {2}{G}{G}: Another target Wolf or Werewolf you control fights target creature you don't control.
 //!   Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
@@ -60,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Tovolar's Packleader — Creature — Werewolf, 6/6.
+    // Back face: Tovolar's Packleader — Creature — Werewolf, 7/7.
     let back_name = reg.interner_mut().intern("Tovolar's Packleader");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(werewolf);
@@ -71,8 +71,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(6)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(7)),
+            toughness: Some(PtValue::Fixed(7)),
             ..Default::default()
         },
         spell_ability: None,

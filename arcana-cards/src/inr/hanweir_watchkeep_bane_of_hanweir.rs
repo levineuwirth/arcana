@@ -4,7 +4,7 @@
 //! Front (Hanweir Watchkeep — Creature — Human Warrior Werewolf, 1/5):
 //!   Defender.
 //!   At the beginning of each upkeep, if no spells were cast last turn, transform.
-//! Back (Bane of Hanweir — Creature — Werewolf, 1/5):
+//! Back (Bane of Hanweir — Creature — Werewolf, 5/5):
 //!   This creature attacks each combat if able.
 //!   At the beginning of each upkeep, if a player cast two or more spells last turn,
 //!   transform.
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Bane of Hanweir — Creature — Werewolf, 1/5.
+    // Back face: Bane of Hanweir — Creature — Werewolf, 5/5.
     let back_name = reg.interner_mut().intern("Bane of Hanweir");
     let back_werewolf = reg.interner_mut().intern("Werewolf");
     let mut back_subtypes = SubtypeSet::default();
@@ -65,7 +65,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(1)),
+            power: Some(PtValue::Fixed(5)),
             toughness: Some(PtValue::Fixed(5)),
             ..Default::default()
         },

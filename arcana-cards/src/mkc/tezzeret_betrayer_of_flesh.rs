@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Tezzeret, Betrayer of Flesh — `{2}{U}{U}` Legendary Planeswalker — Tezzeret, starting loyalty 5.
+//! Tezzeret, Betrayer of Flesh — `{2}{U}{U}` Legendary Planeswalker — Tezzeret, starting loyalty 4.
 //!
 //! Static (not a loyalty ability): "The first activated ability of an
 //!   artifact you activate each turn costs {2} less." GAP: a passive
@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

@@ -60,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(7)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![],
             // GAP: Nightbound keyword not in engine keyword surface.
             ..Default::default()

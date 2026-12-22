@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Kasmina, Enigma Sage — `{1}{G}{U}` Legendary Planeswalker — Kasmina,
-//! starting loyalty 5.
+//! starting loyalty 2.
 //!
 //! Oracle text:
 //! * Each other planeswalker you control has the loyalty abilities of
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(2),
         ..Default::default()
     };
 

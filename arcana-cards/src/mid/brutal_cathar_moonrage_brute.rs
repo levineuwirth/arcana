@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     back_subtypes.0.insert(werewolf);
     let back_chars = Characteristics {
         name: back_name,
-        colors: ColorSet::white(),
+        colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
         power: Some(PtValue::Fixed(3)),

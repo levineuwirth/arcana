@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Ersta, Friend to All — `{W}{U}{B}{R}{G}` Legendary Planeswalker — Ersta, starting loyalty 6.
+//! Ersta, Friend to All — `{W}{U}{B}{R}{G}` Legendary Planeswalker — Ersta, starting loyalty 5.
 //! +1: Create a 1/1 Human Wizard creature token that's all colors.
 //! −3: Choose a card name from a list, create a copy with that name, may cast it for free. —
 //!     choose-card-name + create-copy not expressible → GAP'd (shell with correct −3 cost).
@@ -35,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(6),
+        loyalty: Some(5),
         ..Default::default()
     };
 

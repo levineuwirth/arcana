@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ral, Caller of Storms — `{4}{U}{R}` Legendary Planeswalker — Ral,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! * `+1`: Draw a card. `Effect::DrawCards`.
 //! * `−2`: Ral deals 3 damage divided as you choose among one, two, or
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

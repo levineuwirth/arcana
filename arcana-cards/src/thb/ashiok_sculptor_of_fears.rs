@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ashiok, Sculptor of Fears — `{4}{U}{B}` Legendary Planeswalker — Ashiok,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! +2: Draw a card. Each player mills two cards.
 //! −5: Put target creature card from a graveyard onto the battlefield under
@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

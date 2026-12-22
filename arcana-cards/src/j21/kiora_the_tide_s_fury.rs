@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Kiora, the Tide's Fury — `{3}{U}` legendary planeswalker, starting loyalty 7.
+//! Kiora, the Tide's Fury — `{3}{U}` legendary planeswalker, starting loyalty 4.
 //!
 //! +1: Conjure a card named Kraken Hatchling into your hand (Conjure GAP).
 //! +1: Untap target creature or land. Prevent all damage to/by it until
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(7),
+        loyalty: Some(4),
         ..Default::default()
     };
 

@@ -48,8 +48,7 @@ use arcana_core::triggers::{
 };
 use arcana_core::turn::Phase;
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine,
-};
+    CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine, PtValue};
 use arcana_core::effects::KeywordAbility;
 use arcana_core::objects::NULL_OBJECT_ID;
 use arcana_core::zones::Zone;
@@ -85,6 +84,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Flying],
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,

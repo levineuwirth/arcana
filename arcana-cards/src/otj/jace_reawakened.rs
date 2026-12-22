@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Jace Reawakened — `{U}{U}` Legendary Planeswalker — Jace. Starting loyalty 5.
+//! Jace Reawakened — `{U}{U}` Legendary Planeswalker — Jace. Starting loyalty 3.
 //!
 //! Static (not a loyalty ability): "You can't cast Jace Reawakened during your
 //! first, second, or third turns of the game." — a cast restriction, not
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

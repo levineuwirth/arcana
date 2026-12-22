@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Chandra, Flameshaper — `{5}{R}{R}` Legendary Planeswalker — Chandra.
-//! Printed starting loyalty 5 (CR 113.3c).
+//! Printed starting loyalty 6 (CR 113.3c).
 //!
 //! Loyalty abilities (CR 606):
 //! * `+2`: Add {R}{R}{R}. Exile the top three cards of your library;
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(6),
         ..Default::default()
     };
 

@@ -73,6 +73,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // GAP: "Echo of the Lost" keyword not in KeywordAbility enum.
             // GAP: "play cards from your graveyard during your turn" not modeled.
             // GAP: "if a card/token would go to your graveyard, exile it instead" replacement not modeled.
+            power: Some(PtValue::Fixed(6)),
+            toughness: Some(PtValue::Fixed(6)),
             ..Default::default()
         },
         spell_ability: None,

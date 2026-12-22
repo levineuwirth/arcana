@@ -4,7 +4,7 @@
 //! Front (Pious Evangel — Creature — Human Cleric, 2/2):
 //!   Whenever this creature or another creature you control enters, you gain 1 life.
 //!   {2}, {T}, Sacrifice another permanent: Transform this creature.
-//! Back (Wayward Disciple — Creature — Human Cleric, 2/2):
+//! Back (Wayward Disciple — Creature — Human Cleric, 2/4):
 //!   Whenever this creature or another creature you control dies, target opponent
 //!   loses 1 life and you gain 1 life.
 
@@ -54,11 +54,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::white(),
+            colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(4)),
             ..Default::default()
         },
         spell_ability: None,

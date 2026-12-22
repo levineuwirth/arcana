@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sarkhan, Wanderer to Shiv — `{3}{R}` Legendary Planeswalker — Sarkhan,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! * `+1`: Dragon cards in your hand perpetually gain cost-reduction and
 //!   alternative-cost riders. GAP'd (perpetual / "you may pay {X}" riders
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

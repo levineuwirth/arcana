@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(3)),
             toughness: Some(PtValue::Fixed(4)),
             // GAP: Nightbound not in supported keyword set
             keywords: vec![],

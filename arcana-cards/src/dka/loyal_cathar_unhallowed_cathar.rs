@@ -7,7 +7,7 @@
 //!   When this creature dies, return it to the battlefield transformed under your
 //!     control at the beginning of the next end step.
 //!
-//! Back face — Unhallowed Cathar — Creature — Zombie Soldier 2/2:
+//! Back face — Unhallowed Cathar — Creature — Zombie Soldier 2/1:
 //!   This creature can't block.
 //!
 //! # GAP
@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Unhallowed Cathar — Zombie Soldier 2/2.
+    // Back face: Unhallowed Cathar — Zombie Soldier 2/1.
     let back_name = reg.interner_mut().intern("Unhallowed Cathar");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(zombie);
@@ -59,11 +59,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::white(),
+            colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(1)),
             // GAP: back-face static "this creature can't block" not modeled
             // (only targeted Effect::ForbidBlocking exists; no static field).
             ..Default::default()

@@ -82,7 +82,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(5)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()

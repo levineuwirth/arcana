@@ -17,7 +17,7 @@
 //! Convert Arcee." — "targets one or more creatures or Vehicles you control"
 //! trigger condition not available; omitted.
 //!
-//! Back: Legendary Artifact — Vehicle (no P/T when not a creature).
+//! Back: Legendary Artifact — Vehicle 2/2.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -61,6 +61,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             // GAP: Living metal grants creature-hood during controller's turn;
             // back face P/T when active as creature not modeled.
+            power: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(2)),
             ..Default::default()
         },
         spell_ability: None,

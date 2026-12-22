@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Urza, Academy Headmaster — `{W}{U}{B}{R}{G}` Legendary Planeswalker —
-//! Urza, starting loyalty 6.
+//! Urza, starting loyalty 4.
 //!
 //! +1: Head to AskUrza.com and click +1.
 //! −1: Head to AskUrza.com and click -1.
@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(6),
+        loyalty: Some(4),
         ..Default::default()
     };
 

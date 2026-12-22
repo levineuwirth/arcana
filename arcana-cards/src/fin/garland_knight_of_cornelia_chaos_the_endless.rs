@@ -7,7 +7,7 @@
 //! {3}{B}{B}{R}{R}: Return this card from your graveyard to the battlefield transformed.
 //!   Activate only as a sorcery.
 //!
-//! Back: Legendary Creature — Demon 6/6
+//! Back: Legendary Creature — Demon 5/5
 //! Flying
 //! When Chaos dies, put it on the bottom of its owner's library.
 //!
@@ -62,8 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(6)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(5)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

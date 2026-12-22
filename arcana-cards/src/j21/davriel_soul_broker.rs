@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Davriel, Soul Broker — `{2}{B}{B}` Legendary Planeswalker — Davriel,
-//! starting loyalty 5. Mono-black.
+//! starting loyalty 4. Mono-black.
 //!
 //! Oracle text:
 //! * `+1`: Until your next turn, whenever an opponent attacks you and/or
@@ -56,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

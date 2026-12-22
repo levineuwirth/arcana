@@ -84,10 +84,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
         subtypes: back_subtypes,
         supertypes: SupertypeSet::default(),
-        // P/T not given in spec; FFXIV Summon Sagas read P/T from print — using a
-        // conservative placeholder consistent with the catalog's Saga-creature shape.
-        power: Some(PtValue::Fixed(3)),
-        toughness: Some(PtValue::Fixed(3)),
+        power: Some(PtValue::Fixed(4)),
+        toughness: Some(PtValue::Fixed(4)),
         ..Default::default()
     };
     let back = CardFace {

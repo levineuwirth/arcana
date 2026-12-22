@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Teferi, Temporal Pilgrim — `{3}{U}{U}` Legendary Planeswalker — Teferi,
-//! starting loyalty 5. Mono-blue.
+//! starting loyalty 4. Mono-blue.
 //!
 //! Oracle:
 //! Whenever you draw a card, put a loyalty counter on Teferi.
@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of Zendikar // Awakened Skyclave — `{3}{G}` green Battle — Siege (front face).
-//! Enters with 4 defense counters. When this Siege enters, search your library for up to
+//! Enters with 3 defense counters. When this Siege enters, search your library for up to
 //! two basic land cards, put them onto the battlefield tapped, then shuffle.
 //! Back face: Creature — Elemental with Vigilance and Haste (and is also a land).
 //!
@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
             power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![
                 KeywordAbility::Vigilance,
                 KeywordAbility::Haste,
@@ -86,7 +86,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 4,
+                count: 3,
             })
             .with_transform_back(back)
             .with_triggered_ability(TriggeredAbilityDef {

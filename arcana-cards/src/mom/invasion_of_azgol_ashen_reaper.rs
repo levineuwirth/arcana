@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of Azgol // Ashen Reaper — `{B}{R}` Battle — Siege.
-//! Front: Enters with 3 defense counters.
+//! Front: Enters with 4 defense counters.
 //!   When this Siege enters, target player sacrifices a creature or planeswalker
 //!   of their choice and loses 1 life.
-//! Back (Ashen Reaper, 2/2 Zombie Elemental): Menace.
+//! Back (Ashen Reaper, 2/1 Zombie Elemental): Menace.
 //!   At the beginning of your end step, put a +1/+1 counter on this creature if
 //!   a permanent was put into a graveyard from the battlefield this turn.
 //!
-//! Defeat-transform to the 2/2 Menace Zombie Elemental back face is auto-wired by
+//! Defeat-transform to the 2/1 Menace Zombie Elemental back face is auto-wired by
 //! the engine SBA (CR 310.11). The back face's end-step +1/+1 trigger is wired and
 //! face-gated to face 1.
 //!
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Menace],
             power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(1)),
             ..Default::default()
         },
         spell_ability: None,
@@ -76,7 +76,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 3,
+                count: 4,
             })
             .with_transform_back(back)
             // When this Siege enters, target player sacrifices a creature or planeswalker and loses 1 life.

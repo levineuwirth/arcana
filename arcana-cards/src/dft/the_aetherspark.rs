@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! The Aetherspark — `{4}` legendary artifact planeswalker — Equipment,
-//! colorless, starting loyalty 0 (gains loyalty via its attached static).
+//! colorless, starting loyalty 4 (gains loyalty via its attached static).
 //!
 //! # Static ability (not a loyalty ability)
 //!
@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::PLANESWALKER),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(0),
+        loyalty: Some(4),
         ..Default::default()
     };
 

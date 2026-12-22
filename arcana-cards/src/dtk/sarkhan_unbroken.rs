@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sarkhan Unbroken — `{2}{G}{U}{R}` Legendary Planeswalker — Sarkhan,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! * `+1`: Draw a card, then add one mana of any color. The draw is
 //!   expressed; the "add one mana of any color" rider is GAP'd. The
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

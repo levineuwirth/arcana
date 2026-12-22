@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tevesh Szat, Doom of Fools — `{4}{B}` Legendary Planeswalker — Szat.
-//! Printed starting loyalty 5 (CR 113.3c). Color black.
+//! Printed starting loyalty 4 (CR 113.3c). Color black.
 //!
 //! Keyword: Partner — not in the usable keyword surface; `keywords:
 //! vec![]`, GAP. "Tevesh Szat can be your commander" is a command-zone
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         // GAP: Partner is not in the usable keyword surface.
         ..Default::default()
     };

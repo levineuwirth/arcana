@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Jace, Wielder of Mysteries — `{1}{U}{U}{U}` Legendary Planeswalker —
-//! Jace, starting loyalty 5.
+//! Jace, starting loyalty 4.
 //!
 //! Static (GAP): If you would draw a card while your library has no cards in
 //! it, you win the game instead. (Not a loyalty ability; a draw-replacement
@@ -35,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

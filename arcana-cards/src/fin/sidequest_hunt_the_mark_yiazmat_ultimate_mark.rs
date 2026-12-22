@@ -8,7 +8,7 @@
 //!   turn, create a Treasure token. Then if you control three or more Treasures, transform
 //!   this enchantment.
 //!
-//! Back face (Yiazmat, Ultimate Mark): Legendary Creature — Dragon, 7/7 with Flying.
+//! Back face (Yiazmat, Ultimate Mark): Legendary Creature — Dragon, 5/6 with Flying.
 //!   {1}{B}, Sacrifice another creature or artifact: Yiazmat gains indestructible until end of
 //!   turn. Tap it.
 //!
@@ -21,7 +21,7 @@
 //!   not in scope, so the board-count gate + transform can't be authored faithfully).
 //! - Back-face activated ability ({1}{B}, Sac another creature/artifact: indestructible EOT +
 //!   tap) is not expressible with the documented triggered/transform/effect surface (no
-//!   activated-ability shape). Back face emitted as a 7/7 flying Legendary Dragon.
+//!   activated-ability shape). Back face emitted as a 5/6 flying Legendary Dragon.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Yiazmat, Ultimate Mark — black Legendary Creature — Dragon, 7/7 Flying.
+    // Back face: Yiazmat, Ultimate Mark — black Legendary Creature — Dragon, 5/6 Flying.
     let back_name = reg.interner_mut().intern("Yiazmat, Ultimate Mark");
     let dragon_sub = reg.interner_mut().intern("Dragon");
     let mut back_subtypes = SubtypeSet::default();
@@ -61,8 +61,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(7)),
-            toughness: Some(PtValue::Fixed(7)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(6)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

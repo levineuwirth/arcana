@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Freyalise, Skyshroud Partisan — `{1}{G}{G}` legendary planeswalker, starting loyalty 3.
+//! Freyalise, Skyshroud Partisan — `{1}{G}{G}` legendary planeswalker, starting loyalty 4.
 //!
 //! +1: Untap up to one target Elf. That Elf and a random Elf card in
 //!     your hand perpetually get +1/+1 (perpetual GAP).
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

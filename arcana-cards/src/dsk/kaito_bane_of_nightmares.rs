@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Kaito, Bane of Nightmares — `{2}{U}{B}` Legendary Planeswalker — Kaito, starting loyalty 5.
+//! Kaito, Bane of Nightmares — `{2}{U}{B}` Legendary Planeswalker — Kaito, starting loyalty 4.
 //!
 //! Ninjutsu {1}{U}{B}.
 //! During your turn, as long as Kaito has one or more loyalty counters on him,
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

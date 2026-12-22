@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Nicol Bolas, Dragon-God — `{U}{B}{B}{B}{R}` Legendary Planeswalker — Bolas,
-//! starting loyalty 7.
+//! starting loyalty 4.
 //!
 //! Static: Nicol Bolas has all loyalty abilities of all other planeswalkers on
 //!   the battlefield.
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(7),
+        loyalty: Some(4),
         ..Default::default()
     };
 

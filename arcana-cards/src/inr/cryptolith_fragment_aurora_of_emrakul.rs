@@ -7,7 +7,7 @@
 //!   {T}: Add one mana of any color. Each player loses 1 life.
 //!   At the beginning of your upkeep, if each player has 10 or less life, transform this
 //!     artifact.
-//! Back face: Aurora of Emrakul — Creature — Eldrazi Reflection, 5/5, Flying, Deathtouch.
+//! Back face: Aurora of Emrakul — Creature — Eldrazi Reflection, 1/4, Flying, Deathtouch.
 //!   Whenever this creature attacks, each opponent loses 3 life.
 //!
 //! GAP: "Add one mana of any color" — Effect::AddMana requires a fixed color; modeled as
@@ -56,8 +56,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Flying, KeywordAbility::Deathtouch],
             ..Default::default()
         },

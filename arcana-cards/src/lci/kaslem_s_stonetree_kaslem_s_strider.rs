@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(5)),
             toughness: Some(PtValue::Fixed(5)),
             ..Default::default()
         },

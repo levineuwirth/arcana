@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Kaya, Geist Hunter — `{1}{W}{B}` Legendary Planeswalker — Kaya.
-//! Starting loyalty inferred 5.
+//! Starting loyalty 3.
 //! +1: Creatures you control gain deathtouch until end of turn. Put a +1/+1
 //!   counter on up to one target creature token you control.
 //! −2: Until end of turn, if one or more tokens would be created under your
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Saheeli, Filigree Master — `{2}{U}{R}` Legendary Planeswalker — Saheeli, starting loyalty 5.
+//! Saheeli, Filigree Master — `{2}{U}{R}` Legendary Planeswalker — Saheeli, starting loyalty 3.
 //!
 //! +1: Scry 1. You may tap an untapped artifact you control. If you do, draw a card.
 //!     Scry 1 modeled; the optional "tap an artifact you control, if you do draw"
@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

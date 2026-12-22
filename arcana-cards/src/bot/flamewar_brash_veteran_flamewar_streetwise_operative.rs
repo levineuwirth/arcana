@@ -75,8 +75,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(1)),
             keywords: vec![KeywordAbility::Menace, KeywordAbility::Deathtouch],
             // GAP: Living metal keyword not in KeywordAbility enum
             ..Default::default()

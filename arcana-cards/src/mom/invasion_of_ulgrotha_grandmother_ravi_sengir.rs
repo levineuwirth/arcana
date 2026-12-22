@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Ulgrotha // Grandmother Ravi Sengir
 //!
-//! Front face: `{4}{B}` Battle — Siege with 6 defense counters.
+//! Front face: `{4}{B}` Battle — Siege with 5 defense counters.
 //! ETB: deals 3 damage to any other target and you gain 3 life.
 //!
 //! Back face: Legendary Creature — Human Wizard with Flying.
@@ -59,8 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        power: Some(PtValue::Fixed(4)),
-        toughness: Some(PtValue::Fixed(4)),
+        power: Some(PtValue::Fixed(3)),
+        toughness: Some(PtValue::Fixed(3)),
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
@@ -74,7 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 5,
             })
             .with_transform_back(back)
             // ETB: deal 3 damage to any target, gain 3 life

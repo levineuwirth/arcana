@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tamiyo, Compleated Sage — `{2}{G}{G/U/P}{U}` legendary planeswalker,
-//! starting loyalty 3 (printed). Colors G, U. Subtype Tamiyo.
+//! starting loyalty 5 (printed). Colors G, U. Subtype Tamiyo.
 //!
 //! Oracle text:
 //! * Compleated ({G/U/P} can be paid with {G}, {U}, or 2 life; if life
@@ -75,8 +75,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        // Printed starting loyalty 3 (CR 113.3c).
-        loyalty: Some(3),
+        // Printed starting loyalty 5 (CR 113.3c).
+        loyalty: Some(5),
         // GAP: Compleated is not in the usable keyword surface; the
         // "pay 2 life → enters with two fewer loyalty" rider is unmodeled.
         ..Default::default()

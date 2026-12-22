@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Tireless Hauler // Dire-Strain Brawler — {4}{G} Creature — Human Werewolf (4/5)
 //! transforming DFC (werewolf). Front: Vigilance, Daybound. Back (Dire-Strain Brawler):
-//! Creature — Werewolf (4/5), Vigilance, Nightbound.
+//! Creature — Werewolf (6/6), Vigilance, Nightbound.
 //!
 //! GAP: Daybound / Nightbound are not modeled keyword abilities in this engine
 //! (no KeywordAbility::Daybound/Nightbound variant). The day/night transform
@@ -37,8 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             name: back_name,
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(6)),
+            toughness: Some(PtValue::Fixed(6)),
             keywords: vec![KeywordAbility::Vigilance],
             ..Default::default()
         },

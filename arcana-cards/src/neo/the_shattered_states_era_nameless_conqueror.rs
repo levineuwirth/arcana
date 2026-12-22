@@ -7,7 +7,7 @@
 //!        until end of turn.
 //!   II — Creatures you control get +1/+0 until end of turn.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
-//! Back (Nameless Conqueror): Enchantment Creature — Human Samurai 4/4 with Trample, Haste.
+//! Back (Nameless Conqueror): Enchantment Creature — Human Samurai 3/3 with Trample, Haste.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -55,8 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::Trample, KeywordAbility::Haste],
             ..Default::default()
         },

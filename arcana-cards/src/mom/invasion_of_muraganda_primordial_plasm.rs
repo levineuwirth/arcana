@@ -15,7 +15,7 @@
 //!   second target is chosen; if none chosen the fight is skipped (counter still applied).
 //! - Back-face "another target creature" — the engine has no exclude-source
 //!   target restriction, so the trigger targets any creature (the "another"
-//!   clause is not strictly enforced; the back face is a 0/0 creature itself).
+//!   clause is not strictly enforced; the back face is a 4/4 creature itself).
 //! - Siege protector-designation simplified (any opponent may attack it).
 
 use arcana_core::effects::Effect;
@@ -63,8 +63,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
-            power: Some(PtValue::Fixed(0)),
-            toughness: Some(PtValue::Fixed(0)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             ..Default::default()
         },
         spell_ability: None,
@@ -75,7 +75,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 3,
+                count: 6,
             })
             .with_transform_back(back)
             .with_triggered_ability(TriggeredAbilityDef {

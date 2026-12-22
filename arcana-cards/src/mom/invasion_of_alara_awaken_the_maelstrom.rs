@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of Alara // Awaken the Maelstrom — `{W}{U}{B}{R}{G}` Battle — Siege.
-//! Front (Siege, 6 defense counters): When this Siege enters, exile cards from
+//! Front (Siege, 7 defense counters): When this Siege enters, exile cards from
 //! the top of your library until you exile two nonland cards with mana value 4
 //! or less. You may cast one of those two cards without paying its mana cost.
 //! Put one into your hand. Then put the other cards exiled this way on the
@@ -84,7 +84,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 7,
             })
             .with_transform_back(back)
             // ETB trigger: approximate "dig until 2 nonland ≤ mv4, cast one free, keep one"

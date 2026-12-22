@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Invasion of Kaldheim // Pyre of the World Tree — `{3}{R}` red Battle — Siege with 6 defense.
+//! Invasion of Kaldheim // Pyre of the World Tree — `{3}{R}` red Battle — Siege with 4 defense.
 //!
 //! Front ETB: Exile all cards from your hand, then draw that many cards.
 //!   Until the end of your next turn, you may play cards exiled this way.
@@ -68,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 4,
             })
             .with_transform_back(CardFace {
                 name: back_name,
