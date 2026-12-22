@@ -3,14 +3,16 @@
 //! Cantivore — `{1}{W}{W}` */* Lhurgoyf with Vigilance.
 //! P/T each equal to the number of enchantment cards in all graveyards.
 //!
-//! Vigilance is a base keyword. The dynamic */* characteristic-defining
-//! ability is a static and is not expressible via the demonstrated API.
+//! Vigilance is a base keyword. The */* is a printed static.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::zones::ZoneKind;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cantivore");
@@ -24,13 +26,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: */* CDA — "power/toughness equal to enchantment cards in all
-        // graveyards" is a characteristic-defining static not expressible here.
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         keywords: vec![KeywordAbility::Vigilance],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // The printed `*`: the number of enchantment cards in all graveyards.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        star_value,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(star))
+}
+
+/// Power and toughness: the number of enchantment cards in all graveyards.
+fn star_value(s: &GameState, _source: ObjectId) -> (i32, i32) {
+    let n = s.objects.objects_in_zone_kind(ZoneKind::Graveyard)
+        .filter(|o| !o.is_token && o.characteristics.types.is_enchantment())
+        .count() as i32;
+    (n, n)
 }

@@ -4,8 +4,7 @@
 //!
 //! * "Doubtless One's power and toughness are each equal to the number
 //!   of Clerics on the battlefield." — a characteristic-defining static
-//!   (CR 604.3); there is no demonstrated CDA P/T primitive, so the base
-//!   P/T is recorded as 0/0 and the dynamic value is GAP'd.
+//!   (CR 604.3), a printed static here.
 //! * "Whenever this creature deals damage, you gain that much life." —
 //!   a `DamageDealt` trigger reading `trig.damage_amount()`. NOTE: the
 //!   demonstrated `ObjectFilter` has no self-id predicate, so the
@@ -14,11 +13,12 @@
 //!   GAP.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -33,22 +33,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(cleric);
     subtypes.0.insert(avatar);
 
-    // GAP: static "power and toughness are each equal to the number of
-    // Clerics on the battlefield" — characteristic-defining P/T is not
-    // expressible with the demonstrated API; base P/T recorded as 0/0.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}").expect("valid cost")),
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
+    // The printed `*`: the number of Clerics on the battlefield.
+    let star = vec![ContinuousEffect::self_pt_from_match(
+        NULL_OBJECT_ID,
+        ObjectFilter::permanent().with_subtype_sym(cleric),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(star).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
                 source_filter: arcana_core::targets::ObjectFilter::new(),

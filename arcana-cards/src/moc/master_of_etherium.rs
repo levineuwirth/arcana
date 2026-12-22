@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Master of Etherium — `{2}{U}` */* Artifact Creature — Vedalken Wizard (U).
-//! Both abilities are continuous statics with no triggered/activated component, so
-//! both are GAP'd. Its */* CDA is unrepresentable in the Fixed-only P/T surface;
-//! base P/T placeheld at 0/0.
+//! Its */* is the number of artifacts you control, a printed static. The anthem
+//! for other artifact creatures is GAP'd.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -18,9 +19,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(vedalken);
     subtypes.0.insert(wizard);
 
-    // GAP: "Master of Etherium's power and toughness are each equal to the number of
-    // artifacts you control." — characteristic-defining ability; PtValue surface here
-    // is Fixed-only, so base P/T is placeheld at 0/0.
     // GAP: static anthem "Other artifact creatures you control get +1/+1."
 
     let chars = Characteristics {
@@ -29,10 +27,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::blue(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::self_pt_from_match(
+            NULL_OBJECT_ID,
+            ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into()).controlled_by(ControllerConstraint::You),
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

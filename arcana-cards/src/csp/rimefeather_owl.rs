@@ -6,8 +6,9 @@
 //! "Permanents with ice counters on them are snow."
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -25,9 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(bird);
 
-    // GAP: characteristic-defining */* (power/toughness = number of snow
-    // permanents on the battlefield) is a static CDA not expressible as a
-    // Fixed PtValue; using 0/0 base.
     // GAP: static "Permanents with ice counters on them are snow" — no
     // continuous snow-granting effect in the demonstrated API.
     let chars = Characteristics {
@@ -37,14 +35,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::SNOW),
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
 
+    // The printed `*`: the number of snow permanents on the battlefield.
+    let star = vec![ContinuousEffect::self_pt_from_match(
+        NULL_OBJECT_ID,
+        ObjectFilter::permanent().with_supertypes(SupertypeSet(SupertypeSet::SNOW)),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(star)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{S}: Put an ice counter on target permanent.".into(),
                 cost: ActivationCost {

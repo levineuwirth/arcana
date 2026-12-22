@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Altar Golem — `{7}` */* Artifact Creature — Golem.
 //! Trample. Its power and toughness each equal the number of creatures on the
-//! battlefield (CDA — unmodeled, given fixed 0/0 bones). Doesn't untap during
+//! battlefield (a printed static). Doesn't untap during
 //! your untap step (static — unmodeled). "Tap five untapped creatures you
 //! control: Untap this creature."
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -23,23 +24,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(golem);
 
-    // GAP: */* characteristic-defining power/toughness (number of creatures on
-    // the battlefield) is not expressible; bones use fixed 0/0.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{7}").expect("valid cost")),
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         keywords: vec![KeywordAbility::Trample],
         ..Default::default()
     };
 
     // GAP: static "doesn't untap during your untap step" is not expressible.
+    // The printed `*`: the number of creatures on the battlefield.
+    let star = vec![ContinuousEffect::self_pt_from_match(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(star).with_activated_ability(ActivatedAbilityDef {
             text: "Tap five untapped creatures you control: Untap Altar Golem.".into(),
             cost: ActivationCost {
                 tap_other: Some(ObjectFilter {

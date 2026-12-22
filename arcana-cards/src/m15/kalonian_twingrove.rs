@@ -3,22 +3,22 @@
 //! Kalonian Twingrove — `{5}{G}` */* Treefolk Warrior.
 //!
 //! * Kalonian Twingrove's power and toughness are each equal to the number of
-//!   Forests you control. (// GAP: characteristic-defining P/T is not
-//!   expressible in this shape — set to a fixed 0/0 placeholder.)
+//!   Forests you control. (A printed static.)
 //! * When this creature enters, create a green Treefolk Warrior creature token
 //!   with "This token's power and toughness are each equal to the number of
-//!   Forests you control." (// GAP: the token's own CDA P/T — modeled as a
-//!   fixed 0/0 Treefolk Warrior token.)
+//!   Forests you control." (The token has the same static.)
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SmallString, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,14 +35,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: CDA P/T (= number of Forests you control); placeholder fixed 0/0.
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
+    let forest = reg.interner_mut().intern("Forest");
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars)
+            .with_static(vec![forests_you_control(forest)])
+            .with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,
@@ -64,6 +66,7 @@ fn etb_make_treefolk(
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(treefolk);
     subtypes.0.insert(warrior);
+    let forest = reg.interner().lookup("Forest").unwrap_or_default();
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -71,12 +74,22 @@ fn etb_make_treefolk(
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes,
-            // GAP: token's CDA P/T (= number of Forests you control);
-            // placeholder fixed 0/0.
-            power: Some(PtValue::Fixed(0)),
-            toughness: Some(PtValue::Fixed(0)),
+            power: Some(PtValue::Star),
+            toughness: Some(PtValue::Star),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![forests_you_control(forest)]),
     }]
+}
+
+/// "Power and toughness are each equal to the number of Forests you control."
+fn forests_you_control(forest: SmallString) -> ContinuousEffect {
+    ContinuousEffect::self_pt_from_match(
+        NULL_OBJECT_ID,
+        ObjectFilter::permanent()
+            .with_subtype_sym(forest)
+            .controlled_by(ControllerConstraint::You),
+        Duration::WhileSourceOnBattlefield,
+    )
 }

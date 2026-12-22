@@ -75,6 +75,11 @@ pub struct Expected {
     /// P/T like `*`).
     pub power: Option<Option<i32>>,
     pub toughness: Option<Option<i32>>,
+    /// A printed `*` is `Some(0)` and a printed `1+*` is `Some(1)`: the
+    /// field is asserted to be `Star` or `StarPlus(1)`, not a number in
+    /// its place (A1.5fr).
+    pub power_star: Option<i32>,
+    pub toughness_star: Option<i32>,
     /// Starting loyalty and defense, read as `power` is: a planeswalker
     /// landed with a guessed loyalty passed every other check.
     pub loyalty: Option<Option<i32>>,
@@ -116,6 +121,8 @@ pub struct ExpectedFace {
     pub colors: Option<[bool; 5]>,
     pub power: Option<Option<i32>>,
     pub toughness: Option<Option<i32>>,
+    pub power_star: Option<i32>,
+    pub toughness_star: Option<i32>,
     pub loyalty: Option<Option<i32>>,
     /// The face's whole type line.
     pub type_line: Option<ExpectedTypes>,
@@ -290,6 +297,8 @@ impl Expected {
             colors: face.colors.as_deref().map(color_flags),
             power: pt_expectation(true, &face.power),
             toughness: pt_expectation(true, &face.toughness),
+            power_star: star_expectation(true, &face.power),
+            toughness_star: star_expectation(true, &face.toughness),
             loyalty: pt_expectation(true, &face.loyalty),
             type_line: face.type_line.as_deref().and_then(ExpectedTypes::parse),
         });
@@ -309,6 +318,8 @@ impl Expected {
             type_line: ExpectedTypes::parse(front_face(&row.type_line)),
             power: pt_expectation(row.is_creature_row(), &row.power),
             toughness: pt_expectation(row.is_creature_row(), &row.toughness),
+            power_star: star_expectation(row.is_creature_row(), &row.power),
+            toughness_star: star_expectation(row.is_creature_row(), &row.toughness),
             loyalty: pt_expectation(true, &row.loyalty),
             defense: pt_expectation(true, &row.defense),
             other_face,
@@ -384,8 +395,8 @@ fn expected_base_name(row: &DumpRow) -> String {
 
 /// `Some(Some(n))` for an integer P/T on a creature, `Some(None)`
 /// for an absent P/T on a creature (rare but valid), `None` to skip
-/// the assertion (non-creature, or `*`/`1+*`-style values we can't
-/// pin to a `Fixed`).
+/// the assertion (non-creature, or a value that is not a number; a `*`
+/// is [`star_expectation`]'s).
 fn pt_expectation(is_creature: bool, raw: &Option<String>) -> Option<Option<i32>> {
     if !is_creature {
         return None;
@@ -394,9 +405,20 @@ fn pt_expectation(is_creature: bool, raw: &Option<String>) -> Option<Option<i32>
         None => Some(None),
         Some(s) => match s.parse::<i32>() {
             Ok(n) => Some(Some(n)),
-            Err(_) => None, // "*", "1+*", etc. — not robustly checkable
+            Err(_) => None, // "*", "1+*", "?", "3.5"
         },
     }
+}
+
+/// `Some(0)` for a printed `*` on a creature and `Some(n)` for `n+*`, which
+/// is also printed `*+n`; `None` for a number and for whatever else is printed
+/// (`?`, `*²`, `7-*`).
+fn star_expectation(is_creature: bool, raw: &Option<String>) -> Option<i32> {
+    let raw = raw.as_deref().filter(|_| is_creature)?;
+    if raw == "*" {
+        return Some(0);
+    }
+    raw.strip_suffix("+*").or_else(|| raw.strip_prefix("*+"))?.parse().ok().filter(|n| *n > 0)
 }
 
 /// Map a Scryfall keyword string to the matching `KeywordAbility`
@@ -683,6 +705,8 @@ pub fn render_harness(exp: &Expected) -> String {
     // power / toughness
     a.push_str(&pt_assertion(base, "power", exp.power));
     a.push_str(&pt_assertion(base, "toughness", exp.toughness));
+    a.push_str(&star_assertion(base, "power", exp.power_star));
+    a.push_str(&star_assertion(base, "toughness", exp.toughness_star));
 
     // starting loyalty, and the defense counters a battle enters with
     a.push_str(&number_assertion(&format!("{base}.loyalty"), "loyalty", exp.loyalty));
@@ -728,6 +752,8 @@ pub fn render_harness(exp: &Expected) -> String {
         }
         f.push_str(&pt_assertion("other", "power", face.power));
         f.push_str(&pt_assertion("other", "toughness", face.toughness));
+        f.push_str(&star_assertion("other", "power", face.power_star));
+        f.push_str(&star_assertion("other", "toughness", face.toughness_star));
         f.push_str(&number_assertion("other.loyalty", "other face loyalty", face.loyalty));
         if let Some(types) = &face.type_line {
             f.push_str(&types.assertions("other", "other face ", 0));
@@ -845,6 +871,20 @@ fn pt_assertion(face: &str, field: &str, exp: Option<Option<i32>>) -> String {
              \x20       }}\n",
         ),
     }
+}
+
+/// A printed `*` (`plus` 0) or `n+*`: the field is `Star` or `StarPlus(n)`.
+/// A number in its place is a creature that dies as it enters.
+fn star_assertion(face: &str, field: &str, plus: Option<i32>) -> String {
+    let Some(plus) = plus else { return String::new() };
+    let label = if face == "other" { format!("other face {field}") } else { field.to_string() };
+    let want = if plus == 0 { "Star".to_string() } else { format!("StarPlus({plus})") };
+    format!(
+        "        match {face}.{field} {{\n\
+         \x20           Some(PtValue::{want}) => {{}}\n\
+         \x20           got => bad.push(format!(\"{label}: got {{got:?}}, want Some({want}), the printed `*`\")),\n\
+         \x20       }}\n",
+    )
 }
 
 /// `got` is an expression for an `Option<i32>`; `exp` reads as in [`pt_assertion`].
@@ -1055,13 +1095,35 @@ mod tests {
         assert_eq!(e.mana_value, Some(1));
     }
 
+    /// A `*` landed as 0 on 28 cards, which died as they entered (A1.5fr).
     #[test]
-    fn star_power_is_skipped() {
+    fn a_printed_star_is_compared() {
         let e = Expected::from_row(&row(|r| {
             r.power = Some("*".into());
-            r.toughness = Some("*".into());
+            r.toughness = Some("1+*".into());
         }), "");
-        assert_eq!(e.power, None, "`*` P/T is not robustly checkable");
+        assert_eq!((e.power, e.toughness), (None, None), "no number to compare");
+        assert_eq!((e.power_star, e.toughness_star), (Some(0), Some(1)));
+        let harness = render_harness(&e);
+        assert!(harness.contains("Some(PtValue::Star) => {}"), "{harness}");
+        assert!(harness.contains("Some(PtValue::StarPlus(1)) => {}"), "{harness}");
+        // A number has no star, and neither has what is not a creature.
+        let plain = Expected::from_row(&row(|_| {}), "");
+        assert_eq!((plain.power_star, plain.toughness_star), (None, None));
+        assert!(!render_harness(&plain).contains("PtValue::Star"));
+        let vehicle = Expected::from_row(&row(|r| {
+            r.type_line = "Artifact — Vehicle".into();
+            r.power = Some("*".into());
+        }), "");
+        assert_eq!(vehicle.power_star, None);
+        // Chimney Goyf prints its toughness the other way round.
+        let goyf = Expected::from_row(&row(|r| r.toughness = Some("*+1".into())), "");
+        assert_eq!((goyf.toughness, goyf.toughness_star), (None, Some(1)));
+        // Printed values that are neither a number nor a plain star.
+        for odd in ["?", "3.5", "*²", "7-*", "0+*", "*+0", "*+*"] {
+            let e = Expected::from_row(&row(|r| r.power = Some(odd.into())), "");
+            assert_eq!((e.power, e.power_star), (None, None), "{odd}");
+        }
     }
 
     /// Equal mana value is not enough: Gilder Bairn was landed as {1}{G}{U}.
@@ -1118,8 +1180,10 @@ mod tests {
         let plain = Expected::from_row(&row(|_| {}), "");
         assert_eq!((plain.loyalty, plain.defense, &plain.other_face), (Some(None), Some(None), &None));
         assert!(render_harness(&plain).contains("if got != None {"));
-        assert_eq!(Expected::from_row(&row(|r| r.other_face = Some(face("*", None))), "")
-            .other_face.unwrap().power, None, "a `*` is not asserted");
+        let star = Expected::from_row(&row(|r| r.other_face = Some(face("*", None))), "");
+        let other = star.other_face.clone().unwrap();
+        assert_eq!((other.power, other.power_star), (None, Some(0)), "a `*` is a star, not a number");
+        assert!(render_harness(&star).contains("other face power: got {got:?}, want Some(Star)"));
     }
 
     /// Kindred, the supertypes and the subtypes went unchecked: 236 faces had

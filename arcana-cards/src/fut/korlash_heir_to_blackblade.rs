@@ -2,22 +2,23 @@
 // SPDX-License-Identifier: MIT
 //! Korlash, Heir to Blackblade — `{2}{B}{B}` Legendary */* Zombie Warrior.
 //! "Korlash's power and toughness are each equal to the number of
-//!  Swamps you control." (characteristic-defining static — GAP; base */* = 0/0)
+//!  Swamps you control." (characteristic-defining, a printed static)
 //! "{1}{B}: Regenerate Korlash."
 //! "Grandeur — Discard another card named Korlash, Heir to Blackblade:
 //!  Search your library for up to two Swamp cards, put them onto the
 //!  battlefield tapped, then shuffle."
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{
     CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -37,10 +38,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        // GAP: P/T is a characteristic-defining static (= number of Swamps you
-        // control); printed */* recorded as base 0/0.
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
@@ -50,8 +49,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..ObjectFilter::default()
     };
 
+    // The printed `*`: the number of Swamps you control.
+    let swamp = reg.interner_mut().intern("Swamp");
+    let star = vec![ContinuousEffect::self_pt_from_match(
+        NULL_OBJECT_ID,
+        ObjectFilter::permanent()
+            .with_subtype_sym(swamp)
+            .controlled_by(ControllerConstraint::You),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(star)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{B}: Regenerate Korlash.".into(),
                 cost: ActivationCost {
