@@ -629,6 +629,8 @@ impl<'a> Session<'a> {
 
     /// Apply the human's chosen `action` (from the most recent `AwaitingHuman`).
     /// Call `advance` afterward to continue. Panics if no decision is pending.
+    /// If the engine panics on the action, the session is left as it was
+    /// before the call: same position, same pending decision, same transcript.
     pub fn apply(&mut self, action: Action) {
         assert!(matches!(self.yld, EngineYield::PendingDecision { .. }),
             "Session::apply called with no pending decision");
@@ -636,13 +638,17 @@ impl<'a> Session<'a> {
     }
 
     fn apply_internal(&mut self, action: Action) {
-        self.record.actions.push(action.clone());
-        let n = self.state.num_players();
-        let state = std::mem::replace(&mut self.state, GameState::new(n, 0));
-        let before: Vec<arcana_core::objects::ObjectId> = state.stack.iter().map(|e| e.id).collect();
-        let (s, y) = step(state, action, self.registry);
+        // `step` takes the state by value and can panic part-way through an
+        // action (an engine invariant, a card script, an off-list action).
+        // It is given a copy, and the action is recorded only once it has
+        // been applied, so a host that contains the panic still holds the
+        // position and the transcript from before the action.
+        let before: Vec<arcana_core::objects::ObjectId> =
+            self.state.stack.iter().map(|e| e.id).collect();
+        let (s, y) = step(self.state.clone(), action.clone(), self.registry);
         self.state = s;
         self.yld = y;
+        self.record.actions.push(action);
         for e in &self.state.stack {
             if before.contains(&e.id) { continue; }
             let triggered = match &e.kind {
