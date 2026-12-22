@@ -38,7 +38,12 @@
 //! * `GET  /sample-deck` → the baseline sample deck as `[CardId]` (opponent picker).
 //! * `GET  /games` → the finished solo games, and a viewer for one.
 //! * `GET  /games/store` → their summaries, newest first; `GET` or `DELETE
-//!   /games/store/{id}` → one whole game, or its removal. Host only: a saved
+//!   /games/store/{id}` → one whole game, or its removal; `GET
+//!   /games/store/{id}/review` → its choices scored, or how far the scoring
+//!   is; `GET /games/store/{id}/review/opponent` → the same for the other
+//!   seat's choices, which are scored only once a `POST` there has asked;
+//!   `POST /games/store/{id}/play-on` → the solo game becomes this one,
+//!   taken up before a move. Host only: a saved
 //!   game holds both hands ([`arcana_web::savedgame`]).
 //! * `POST /new`    → optional `{ seed, deck, opponent }`; human plays `deck`, bot
 //!   plays `opponent` (mirrors `deck` if absent). Invalid decks fall back to sample.
@@ -66,6 +71,7 @@ use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
 use arcana_ai::session::{AutoPass, PassUntil, Stops};
 use arcana_web::matchmaking::Matches;
+use arcana_web::review::{Look, Reviewer, Whose};
 use arcana_web::savedgame::GameStore;
 use arcana_web::{
     deck_identity_view, personalities, resolve_import, CombatSubmission, DeckIdentity,
@@ -123,6 +129,13 @@ enum Command {
     },
     Personalities { reply: oneshot::Sender<Vec<Personality>> },
     Suggest { deep: bool, reply: oneshot::Sender<Vec<Suggestion>> },
+    /// Replace the solo game with a saved one, taken up before its move `upto`.
+    PlayOn {
+        summary: Box<arcana_web::savedgame::Summary>,
+        game: Box<arcana_web::savedgame::SavedGame>,
+        upto: usize,
+        reply: oneshot::Sender<Result<StateResponse, String>>,
+    },
     New {
         seed: Option<u64>,
         deck: Option<Vec<CardId>>,
@@ -166,6 +179,8 @@ struct AppState {
     /// Finished solo games on disk. The solo worker writes them, the `/games`
     /// routes read and delete them; every write is a whole-file rename.
     games: Arc<GameStore>,
+    /// The thread that scores them.
+    reviewer: Arc<Reviewer>,
 }
 
 /// Card-art proxy with a persistent on-disk cache. The browser requests
@@ -620,9 +635,13 @@ fn time_seed() -> u64 {
 /// and serves its commands sequentially. Networked matches do NOT go through
 /// here — each runs on its own thread (see [`arcana_web::matchmaking`]) — so the
 /// solo bot's thinking can't block networked play and vice versa.
-fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegistry, games: Arc<GameStore>) {
+fn run_worker(
+    mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegistry, games: Arc<GameStore>,
+    reviewer: Arc<Reviewer>,
+) {
     let mut core = GameCore::new(reg, time_seed());
     core.keep_in(games.clone());
+    core.review_in(reviewer.clone());
     // Persists across `New` so the player's auto-pass choice survives a new game.
     let mut auto_pass = AutoPass::default();
     core.set_auto_pass(auto_pass);
@@ -748,11 +767,28 @@ fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegist
                     Ok(c) => {
                         core = c;
                         core.keep_in(games.clone());
+                        core.review_in(reviewer.clone());
                         core.set_auto_pass(auto_pass); // preserve the player's choice
                         core.set_stops_for(arcana_web::HUMAN, stops);
                         let _ = reply.send(Ok(core.snapshot()));
                     }
                     // Keep the prior game on a bad config; report the error.
+                    Err(e) => { let _ = reply.send(Err(e)); }
+                }
+            }
+            Command::PlayOn { summary, game, upto, reply } => {
+                let built = arcana_web::contain(WHAT,
+                    || GameCore::play_on(reg, &summary, &game, upto, time_seed()));
+                match built {
+                    Ok(c) => {
+                        core = c;
+                        core.keep_in(games.clone());
+                        core.review_in(reviewer.clone());
+                        core.set_auto_pass(auto_pass);
+                        core.set_stops_for(arcana_web::HUMAN, stops);
+                        let _ = reply.send(arcana_web::contain(WHAT, || Ok(core.snapshot())));
+                    }
+                    // The game on the table stays as it was.
                     Err(e) => { let _ = reply.send(Err(e)); }
                 }
             }
@@ -825,6 +861,69 @@ async fn delete_game(State(app): State<AppState>, Path(id): Path<String>) -> Res
     match with_games(&app, move |g| g.delete(&id)).await {
         Ok(()) => Json(serde_json::json!({ "deleted": true })).into_response(),
         Err(e) => (StatusCode::NOT_FOUND, err(e)).into_response(),
+    }
+}
+
+/// Where a review stands, as the page reads it.
+fn review_response(looked: Result<Look, String>) -> Response {
+    match looked {
+        Ok(Look::Ready(review)) => ([(axum::http::header::CONTENT_TYPE, "application/json")],
+            format!("{{\"state\":\"ready\",\"review\":{review}}}")).into_response(),
+        Ok(Look::Unasked) => Json(serde_json::json!({ "state": "unasked" })).into_response(),
+        Ok(Look::Queued) => Json(serde_json::json!({ "state": "queued" })).into_response(),
+        Ok(Look::Scoring { done, of }) =>
+            Json(serde_json::json!({ "state": "scoring", "done": done, "of": of })).into_response(),
+        Err(e) => (StatusCode::NOT_FOUND, err(e)).into_response(),
+    }
+}
+
+/// A game's review, or how far along it is. The first look at a game with no
+/// review asks for one.
+async fn get_review(State(app): State<AppState>, Path(id): Path<String>) -> Response {
+    let reviewer = app.reviewer.clone();
+    review_response(tokio::task::spawn_blocking(move || reviewer.look(&id, Whose::Player)).await
+        .unwrap_or_else(|e| Err(e.to_string())))
+}
+
+/// The review of the other seat's choices, if it was asked for.
+async fn get_opponent_review(State(app): State<AppState>, Path(id): Path<String>) -> Response {
+    let reviewer = app.reviewer.clone();
+    review_response(tokio::task::spawn_blocking(move || reviewer.look(&id, Whose::Opponent)).await
+        .unwrap_or_else(|e| Err(e.to_string())))
+}
+
+/// Ask for it.
+async fn post_opponent_review(State(app): State<AppState>, Path(id): Path<String>) -> Response {
+    let reviewer = app.reviewer.clone();
+    review_response(tokio::task::spawn_blocking(move || reviewer.request(&id, Whose::Opponent)).await
+        .unwrap_or_else(|e| Err(e.to_string())))
+}
+
+#[derive(Debug, Deserialize)]
+struct PlayOnRequest {
+    /// The move to take the game up before; the number of moves is its end.
+    #[serde(rename = "move")]
+    upto: usize,
+}
+
+/// Put a saved game back on the table as it stood before one of its moves.
+async fn post_play_on(
+    State(app): State<AppState>, Path(id): Path<String>, Json(req): Json<PlayOnRequest>,
+) -> Response {
+    let (summary, game) = match with_games(&app, move |g| g.open(&id)).await {
+        Ok(found) => found,
+        Err(e) => return (StatusCode::NOT_FOUND, err(e)).into_response(),
+    };
+    if req.upto >= game.actions.len() {
+        return (StatusCode::BAD_REQUEST, err("the game was over by then")).into_response();
+    }
+    let (reply, rx) = oneshot::channel();
+    let cmd = Command::PlayOn { summary: Box::new(summary), game: Box::new(game), upto: req.upto, reply };
+    if app.tx.send(cmd).is_err() { return worker_gone(); }
+    match rx.await {
+        Ok(Ok(_)) => Json(serde_json::json!({ "playing": true })).into_response(),
+        Ok(Err(e)) => (StatusCode::CONFLICT, err(e)).into_response(),
+        Err(_) => worker_gone(),
     }
 }
 
@@ -1738,6 +1837,7 @@ fn build_state(
     game_dir: Option<PathBuf>,
 ) -> AppState {
     let games = Arc::new(GameStore::new(game_dir));
+    let reviewer = Reviewer::start(games.clone(), reg, Default::default());
     let (tx, rx) = mpsc::unbounded_channel::<Command>();
     // Server-push bus: a handler announces a changed match code, open /m/ws tasks
     // re-fetch + push. Capacity is generous; lagged receivers just resync.
@@ -1747,8 +1847,8 @@ fn build_state(
     std::thread::Builder::new()
         .name("arcana-game".into())
         .spawn({
-            let games = games.clone();
-            move || run_worker(rx, reg, games)
+            let (games, reviewer) = (games.clone(), reviewer.clone());
+            move || run_worker(rx, reg, games, reviewer)
         })
         .expect("spawn game worker");
     let matches = Arc::new(std::sync::Mutex::new(Matches::new(reg, time_seed(), match_state_dir)));
@@ -1759,6 +1859,7 @@ fn build_state(
         matches,
         decks: Arc::new(arcana_web::deckstore::DeckStore::new(deck_dir)),
         games,
+        reviewer,
     }
 }
 
@@ -1782,6 +1883,9 @@ fn router(state: AppState) -> Router {
         .route("/new", post(post_new))
         .route("/games/store", get(list_games))
         .route("/games/store/{id}", get(get_game).delete(delete_game))
+        .route("/games/store/{id}/review", get(get_review))
+        .route("/games/store/{id}/review/opponent", get(get_opponent_review).post(post_opponent_review))
+        .route("/games/store/{id}/play-on", post(post_play_on))
         .layer(middleware::from_fn(guard_local_only));
 
     Router::new()
@@ -2223,6 +2327,75 @@ mod http_tests {
         }
     }
 
+    /// A saved game's review is made without being asked for and read when
+    /// it is ready, and the game is put back on the table before a move.
+    #[tokio::test]
+    async fn a_saved_game_is_reviewed_and_played_on() {
+        use serde_json::Value;
+        let s = server("review", true);
+        let end = concede(&s).await;
+        let id = end["saved"]["id"].as_str().expect("saved").to_string();
+        let uri = format!("/games/store/{id}");
+        let (_, body) = send(&s, LOOPBACK, "GET", &uri, "").await;
+        let game: Value = serde_json::from_str(&body).unwrap();
+        let moves = game["game"]["moves"].as_array().unwrap().len();
+
+        let mut review = Value::Null;
+        for _ in 0..600 {
+            let (status, body) = send(&s, LOOPBACK, "GET", &format!("{uri}/review"), "").await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            review = serde_json::from_str(&body).unwrap();
+            if review["state"] == "ready" { break; }
+            assert!(review["state"] == "queued" || review["state"] == "scoring", "{body}");
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        }
+        assert_eq!(review["state"], "ready", "{review}");
+        assert_eq!(review["review"]["seat"], 0);
+        assert!(review["review"]["cannot"].is_null(), "{review}");
+        assert!(review["review"]["points"].is_array());
+
+        // The other seat's choices are scored when that is asked for.
+        let theirs = format!("{uri}/review/opponent");
+        let (status, body) = send(&s, LOOPBACK, "GET", &theirs, "").await;
+        assert_eq!((status, body.as_str()), (StatusCode::OK, r#"{"state":"unasked"}"#));
+        let (status, body) = send(&s, LOOPBACK, "POST", &theirs, "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let mut review: Value = serde_json::from_str(&body).unwrap();
+        for _ in 0..600 {
+            if review["state"] == "ready" { break; }
+            assert!(review["state"] == "queued" || review["state"] == "scoring", "{review}");
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+            let (_, body) = send(&s, LOOPBACK, "GET", &theirs, "").await;
+            review = serde_json::from_str(&body).unwrap();
+        }
+        assert_eq!((&review["state"], &review["review"]["seat"]), (&Value::from("ready"), &Value::from(1)), "{review}");
+        assert!(review["review"]["cannot"].is_null(), "{review}");
+
+        // Before the last move, the concession: the game is on again.
+        let on = format!("{uri}/play-on");
+        let (status, body) = send(&s, LOOPBACK, "POST", &on, format!(r#"{{"move":{}}}"#, moves - 1)).await;
+        assert_eq!((status, body.as_str()), (StatusCode::OK, r#"{"playing":true}"#));
+        let (_, body) = send(&s, LOOPBACK, "GET", "/state", "").await;
+        let state: Value = serde_json::from_str(&body).unwrap();
+        assert!(state["view"]["game_over"].is_null(), "{body}");
+        assert!(state["view"]["legal"].as_array().unwrap().iter().any(|a| a["label"] == "Concede"));
+        // There is nothing to play on from the end, or in a game not kept.
+        let (status, body) = send(&s, LOOPBACK, "POST", &on, format!(r#"{{"move":{moves}}}"#)).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+        for (method, uri, body) in [("GET", "/games/store/1-1/review", ""), ("POST", "/games/store/1-1/play-on", r#"{"move":0}"#),
+                                    ("GET", "/games/store/1-1/review/opponent", ""), ("POST", "/games/store/1-1/review/opponent", "")] {
+            let (status, body) = send(&s, LOOPBACK, method, uri, body).await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "{method} {uri}: {body}");
+        }
+        // A review goes with its game.
+        let (status, _) = send(&s, LOOPBACK, "DELETE", &uri, "").await;
+        assert_eq!(status, StatusCode::OK);
+        for (method, uri) in [("GET", format!("{uri}/review")), ("GET", theirs.clone()), ("POST", theirs.clone())] {
+            let (status, body) = send(&s, LOOPBACK, method, &uri, "").await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "{method} {uri}: {body}");
+        }
+    }
+
     #[tokio::test]
     async fn a_server_told_to_keep_no_games_keeps_none() {
         let s = server_keeping("nogames", true, false);
@@ -2244,7 +2417,9 @@ mod http_tests {
         let (status, body) = send(&s, LAN_PEER, "POST", "/art/warm-all", "").await;
         assert_eq!(status, StatusCode::FORBIDDEN, "{body}");
         // A saved game holds both hands.
-        for (method, uri) in [("GET", "/games/store"), ("GET", "/games/store/1-1"), ("DELETE", "/games/store/1-1")] {
+        for (method, uri) in [("GET", "/games/store"), ("GET", "/games/store/1-1"), ("DELETE", "/games/store/1-1"),
+                              ("GET", "/games/store/1-1/review"), ("POST", "/games/store/1-1/play-on"),
+                              ("GET", "/games/store/1-1/review/opponent"), ("POST", "/games/store/1-1/review/opponent")] {
             let (status, body) = send(&s, LAN_PEER, method, uri, "").await;
             assert_eq!(status, StatusCode::FORBIDDEN, "{method} {uri}: {body}");
         }
