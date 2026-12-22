@@ -10,12 +10,11 @@
 //!   that card to the battlefield under your control at the beginning of the
 //!   next end step.
 //!
-//! The trigger watches creatures you control dying; the "+1/+1 counter on it"
-//! gate isn't part of the demonstrated `ObjectFilter` surface (noted), and the
-//! "at the beginning of the next end step" delay isn't expressible as a
-//! DelayedAction — the reanimation is applied immediately as a fidelity gap.
+//! The trigger watches creatures you control with a +1/+1 counter dying, and
+//! schedules the return of the card each became in the graveyard.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DelayedWhen, Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -24,7 +23,7 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -52,9 +51,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // The "+1/+1 counter on it" gate isn't in the demonstrated filter surface.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter {
+                    has_counter: Some(CounterKind::PlusOnePlusOne),
+                    ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                },
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },
@@ -72,9 +73,24 @@ fn reanimate_counter_creature(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(id) = trig.dying_object() else {
+    // The card is the new object the creature became in the graveyard.
+    let GameEvent::ZoneChange { new_id, .. } = &trig.trigger_event else {
         return Vec::new();
     };
-    // Fidelity gap: returned immediately rather than at the next end step.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: id }]
+    vec![Effect::ScheduleDelayedEffect {
+        source: *new_id,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndStep,
+        effect: return_that_card,
+    }]
+}
+
+fn return_that_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: Some(trig.controller),
+        tapped: false,
+        transformed: false,
+        counters: Vec::new(),
+    }]
 }

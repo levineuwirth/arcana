@@ -157,11 +157,13 @@ fn on_dies_return_transformed(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let dying = trig.dying_object().unwrap_or(trig.source);
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: dying },
-        Effect::Transform { target: dying },
-    ]
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: None,
+        tapped: false,
+        transformed: true,
+        counters: Vec::new(),
+    }]
 }
 
 fn coffin_upkeep(

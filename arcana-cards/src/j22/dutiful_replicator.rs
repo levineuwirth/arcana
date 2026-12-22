@@ -5,10 +5,11 @@
 //! "When this creature enters, you may pay {1}. When you do, create a token
 //! that's a copy of target token you control not named Dutiful Replicator."
 //!
-//! GAP: "you may pay {1}; when you do" — optional mana payment condition
-//! is not expressible as a triggered ability Effect. Using CopyPermanent on
-//! the first target token as best effort (the {1} cost is omitted).
+//! GAP: "when you do" is a second trigger, which chooses its target once the
+//! {1} is paid (CR 603.12). Here the target is chosen first, with the enters
+//! trigger.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -51,9 +52,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature()
-                            .tokens_only()
-                            .controlled_by(ControllerConstraint::You),
+                        ObjectFilter {
+                            not_name: Some(name),
+                            ..ObjectFilter::permanent()
+                                .tokens_only()
+                                .controlled_by(ControllerConstraint::You)
+                        },
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,
@@ -67,13 +71,16 @@ fn on_etb(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {1}; when you do" — optional mana cost not modeled;
-    // emitting CopyPermanent unconditionally as best effort.
     let Some(target) = trig.targets.targets.first() else {
         return Vec::new();
     };
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::CopyPermanent { target: *id }]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::CopyPermanent { target: *id }),
+        else_effect: None,
+    }]
 }

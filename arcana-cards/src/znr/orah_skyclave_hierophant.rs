@@ -15,7 +15,7 @@ use arcana_core::targets::{
     ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    lesser_mana_value_than_the_dying, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
     CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
@@ -47,7 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // card included) moving battlefield → graveyard.
     let dies_filter = script::subtype_filter(reg, "Cleric")
         .controlled_by(ControllerConstraint::You);
-    // The target: a Cleric card in your graveyard.
+    // The target: a Cleric card in your graveyard, with lesser mana value than
+    // the Cleric that died (`with_trigger_targets` below).
     let target_filter = script::subtype_filter(reg, "Cleric");
 
     reg.register(
@@ -70,7 +71,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],
-        }),
+        })
+        .with_trigger_targets(1, lesser_mana_value_than_the_dying),
     )
 }
 
@@ -79,10 +81,6 @@ fn reanimate_lesser_cleric(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP (partial): the "with lesser mana value" bound (CMC less than the dying
-    // Cleric's) cannot be enforced — there is no dynamic-CMC target filter. The
-    // reanimation of a targeted Cleric card from the graveyard is faithful;
-    // only the relative-CMC restriction on the choice is unexpressible.
     let Some(target) = trig.targets.targets.first() else {
         return Vec::new();
     };

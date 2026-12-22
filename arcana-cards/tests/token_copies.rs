@@ -18,7 +18,7 @@ use arcana_core::objects::{GameObject, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CardId, ManaColor, PlayerId};
+use arcana_core::types::{CardId, CounterKind, ManaColor, PlayerId, TypeLine};
 use arcana_core::zones::Zone;
 
 fn registry() -> CardRegistry {
@@ -29,8 +29,7 @@ fn registry() -> CardRegistry {
 
 fn put(s: &mut GameState, reg: &CardRegistry, owner: PlayerId, zone: Zone, card: CardId) -> ObjectId {
     let id = s.allocate_object_id();
-    let chars = reg.get(card).unwrap().initial_characteristics().clone();
-    s.objects.insert(GameObject::new(id, owner, zone, card, chars));
+    s.objects.insert(engine::instantiate_card_object(reg, id, owner, zone, card));
     if let Zone::Library(p) = zone { s.player_mut(p).library_top_to_bottom.push(id); }
     id
 }
@@ -228,29 +227,229 @@ fn a_wolf_is_no_ally_and_a_copy_was_not_kicked() {
     }
 }
 
-/// Every registered card enters, by being cast and by being put onto the
-/// battlefield, on an empty board, and its triggers come to an end. One that does not freezes any game it is played in.
+/// The permanents called `name`.
+fn named<'a>(s: &'a GameState, reg: &CardRegistry, name: &str) -> Vec<&'a GameObject> {
+    s.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|o| reg.interner().resolve(o.characteristics.name) == Some(name)).collect()
+}
+
+fn dies(s: &mut GameState, id: ObjectId) {
+    let owner = s.objects.get(id).unwrap().owner;
+    s.move_object_to_zone(id, Zone::Graveyard(owner), MoveCause::StateBasedAction);
+}
+
+/// "Return it to the battlefield transformed": the back face enters, under the
+/// player the card says, and it did not transform. A token has no card to return.
 #[test]
-fn every_card_settles_after_it_enters() {
+fn a_card_that_dies_returns_with_its_back_face_up() {
     let reg = registry();
+    // Player 0 owns each card and player 1 controls it when it dies.
+    for (name, back, controller, tapped, time) in [
+        ("Edgar, Charmed Groom", "Edgar Markov's Coffin", 0, false, 0),
+        ("Aclazotz, Deepest Betrayal", "Temple of the Dead", 0, true, 0),
+        ("Ojer Taq, Deepest Foundation", "Temple of Civilization", 0, true, 0),
+        ("Ojer Pakpatiq, Deepest Epoch", "Temple of Cyclical Time", 0, true, 3),
+        ("Harvest Hand", "Scrounged Scythe", 1, false, 0),
+        ("Loyal Cathar", "Unhallowed Cathar", 1, false, 0),
+    ] {
+        let mut s = table(&reg);
+        let id = put_named(&mut s, &reg, 0, Zone::Battlefield, name);
+        s.objects.get_mut(id).unwrap().controller = 1;
+        dies(&mut s, id);
+        let s = settle(s, &reg, false).expect("it settles");
+        let [o] = named(&s, &reg, back)[..] else { panic!("{name} returns once as {back}") };
+        assert_eq!((o.controller, o.is_tapped(), o.count_counters(CounterKind::Time)),
+            (controller, tapped, time), "{name}");
+        assert!(named(&s, &reg, name).is_empty());
+        assert!(!s.event_log.iter().any(|e| matches!(e, GameEvent::Transformed { .. })), "{name}");
+
+        // The ability is the front face's: the back face, made a creature,
+        // dies and stays dead.
+        let (id, mut s) = (o.id, s.clone());
+        let chars = &mut s.objects.get_mut(id).unwrap().characteristics;
+        chars.types = chars.types.with(TypeLine::CREATURE);
+        dies(&mut s, id);
+        let s = settle(s, &reg, false).expect("it settles");
+        assert!(named(&s, &reg, back).is_empty() && named(&s, &reg, name).is_empty(), "{back} dies");
+    }
+
+    // A card that is not a transforming double-faced card stays in the
+    // graveyard (CR 712.14a), a modal one included.
+    for name in ["Savannah Lions", "Birgi, God of Storytelling"] {
+        let mut s = table(&reg);
+        let id = put_named(&mut s, &reg, 0, Zone::Graveyard(0), name);
+        let back = |transformed| Effect::ReturnFromGraveyardAs {
+            target: id, controller: None, tapped: false, transformed, counters: Vec::new() };
+        back(true).execute(&mut s);
+        assert_eq!(s.objects.get(id).map(|o| o.zone), Some(Zone::Graveyard(0)), "{name}");
+        back(false).execute(&mut s);
+        assert_eq!(named(&s, &reg, name).len(), 1, "{name}");
+    }
+
+    let mut s = table(&reg);
+    let id = put_named(&mut s, &reg, 0, Zone::Battlefield, "Edgar, Charmed Groom");
+    s.objects.get_mut(id).unwrap().is_token = true;
+    dies(&mut s, id);
+    let s = settle(s, &reg, false).expect("it settles");
+    assert!(named(&s, &reg, "Edgar Markov's Coffin").is_empty(), "a token");
+}
+
+/// Orah's and Havi's targets have lesser mana value than the creature that
+/// died, not than Orah or Havi.
+#[test]
+fn a_death_returns_only_a_card_of_lesser_mana_value() {
+    let reg = registry();
+    for (watcher, dying, lesser, equal, tapped) in [
+        ("Orah, Skyclave Hierophant", "Battlefield Medic", "Soul Warden", "Stone Haven Medic", false),
+        ("Havi, the All-Father", "Isamaru, Hound of Konda", "", "Isamaru, Hound of Konda", true),
+        ("Havi, the All-Father", "Orah, Skyclave Hierophant", "Isamaru, Hound of Konda", "Marchesa, the Black Rose", true),
+    ] {
+        for with_lesser in [true, false] {
+            if with_lesser && lesser.is_empty() { continue; }
+            let mut s = table(&reg);
+            put_named(&mut s, &reg, 0, Zone::Battlefield, watcher);
+            let id = put_named(&mut s, &reg, 0, Zone::Battlefield, dying);
+            put_named(&mut s, &reg, 0, Zone::Graveyard(0), equal);
+            if with_lesser { put_named(&mut s, &reg, 0, Zone::Graveyard(0), lesser); }
+            dies(&mut s, id);
+            let s = settle(s, &reg, false).expect("it settles");
+            assert!(named(&s, &reg, equal).is_empty(), "{watcher}: {equal} for {dying}");
+            assert_eq!(resolved(&s), with_lesser as usize, "{watcher}: {dying}");
+            if with_lesser {
+                let [o] = named(&s, &reg, lesser)[..] else { panic!("{watcher}: {lesser} for {dying}") };
+                assert_eq!(o.is_tapped(), tapped, "{watcher}");
+            }
+        }
+    }
+}
+
+/// Marchesa returns a creature that had a +1/+1 counter, at the next end step
+/// and under her controller's control.
+#[test]
+fn marchesa_returns_a_creature_with_a_counter_at_the_end_step() {
+    let reg = registry();
+    for counters in [1, 0] {
+        let mut s = table(&reg);
+        put_named(&mut s, &reg, 0, Zone::Battlefield, "Marchesa, the Black Rose");
+        // Player 1's creature, under player 0's control.
+        let id = put_named(&mut s, &reg, 1, Zone::Battlefield, "Savannah Lions");
+        let lions = s.objects.get_mut(id).unwrap();
+        lions.controller = 0;
+        lions.add_counters(CounterKind::PlusOnePlusOne, counters);
+        dies(&mut s, id);
+        let (mut early, mut returned) = (false, false);
+        for _ in 0..200 {
+            if s.turn.step != Step::Main && s.turn.step != Step::End && s.turn.phase == Phase::Ending { break; }
+            let acts = legal_actions(&s, &reg);
+            let act = acts.iter().find(|a| a.is_pass()).unwrap_or(&acts[0]).clone();
+            s = engine::step(s, act, &reg).0;
+            let here = named(&s, &reg, "Savannah Lions");
+            assert!(here.iter().all(|o| o.controller == 0 && o.count_counters(CounterKind::PlusOnePlusOne) == 0));
+            if s.turn.step == Step::End { returned |= !here.is_empty(); } else { early |= !here.is_empty() && !returned; }
+        }
+        assert_eq!((early, returned), (false, counters > 0), "{counters} counters");
+    }
+}
+
+#[test]
+fn twilight_diviner_copies_what_comes_from_a_graveyard() {
+    let reg = registry();
+    let name = "Savannah Lions";
+    for (from, cast, owner, copies) in [
+        (Zone::Graveyard(0), false, 0, 1), (Zone::Graveyard(0), true, 0, 1),
+        (Zone::Hand(0), false, 0, 0), (Zone::Hand(0), true, 0, 0),
+        (Zone::Graveyard(1), false, 1, 0),
+    ] {
+        let mut s = table(&reg);
+        put_named(&mut s, &reg, 0, Zone::Battlefield, "Twilight Diviner");
+        let id = put_named(&mut s, &reg, owner, from, name);
+        if !cast { s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution); }
+        else if from == Zone::Hand(0) { Effect::CastFromHandFree { player: 0, target: id }.execute(&mut s); }
+        else { Effect::CastFromGraveyard { player: 0, target: id }.execute(&mut s); }
+        let s = settle(s, &reg, false).expect("it settles");
+        assert_eq!(named(&s, &reg, name).len(), 1 + copies, "from {from:?}, cast {cast}");
+        assert_eq!(resolved(&s), copies, "from {from:?}, cast {cast}");
+    }
+    // Its own return from the graveyard is not another creature's, but another
+    // Diviner's is.
+    for watching in [false, true] {
+        let mut s = table(&reg);
+        if watching { put_named(&mut s, &reg, 0, Zone::Battlefield, "Twilight Diviner"); }
+        let id = put_named(&mut s, &reg, 0, Zone::Graveyard(0), "Twilight Diviner");
+        s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
+        assert_eq!(tokens_made(&settle(s, &reg, false).unwrap()), watching as usize);
+    }
+}
+
+/// Dutiful Replicator copies a token of any type that isn't a Replicator, for {1}.
+#[test]
+fn dutiful_replicator_pays_for_a_copy_of_another_token() {
+    let reg = registry();
+    let name = "Dutiful Replicator";
+    for (token, mana, copies) in [("Sol Ring", 1, 1), ("Savannah Lions", 1, 1), ("Sol Ring", 0, 0), (name, 1, 0)] {
+        let mut s = table(&reg);
+        let id = put_named(&mut s, &reg, 0, Zone::Battlefield, token);
+        s.objects.get_mut(id).unwrap().is_token = true;
+        s.player_mut(0).mana_pool.add_mana(ManaColor::Colorless, mana, 0);
+        let id = put_named(&mut s, &reg, 0, Zone::Hand(0), name);
+        s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
+        let s = settle(s, &reg, false).expect("it settles");
+        assert_eq!(tokens_made(&s), copies, "{token} with {mana} mana");
+    }
+}
+
+/// Set up `cases` of every registered card's board and let it settle; the names
+/// of the cards that never do.
+fn endless(reg: &CardRegistry, cases: &[bool], board: impl Fn(CardId, bool) -> GameState + Sync) -> BTreeSet<String> {
     let ids: Vec<CardId> = reg.iter().map(|(id, _)| id).collect();
+    assert!(ids.len() > 20_000);
     let (next, endless) = (AtomicUsize::new(0), Mutex::new(BTreeSet::new()));
     std::thread::scope(|scope| for _ in 0..8 {
         scope.spawn(|| while let Some(&card) = ids.get(next.fetch_add(1, Ordering::Relaxed)) {
-            for (cast, greedy) in [(true, false), (true, true), (false, true)] {
-                let mut s = table(&reg);
-                if cast { cast_free(&mut s, &reg, card); } else {
-                    let id = put(&mut s, &reg, 0, Zone::Hand(0), card);
-                    s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
-                }
-                if settle(s, &reg, greedy).is_none() {
+            for &case in cases { for greedy in [false, true] {
+                if settle(board(card, case), reg, greedy).is_none() {
                     let name = reg.get(card).unwrap().initial_characteristics().name;
                     endless.lock().unwrap().insert(reg.interner().resolve(name).unwrap_or("?").to_string());
                 }
-            }
+            } }
         });
     });
-    let endless = endless.into_inner().unwrap();
-    assert!(ids.len() > 20_000);
+    endless.into_inner().unwrap()
+}
+
+/// Every registered card enters, by being cast and by being put onto the
+/// battlefield, on an empty board, and its triggers come to an end. One that
+/// does not freezes any game it is played in.
+#[test]
+fn every_card_settles_after_it_enters() {
+    let reg = registry();
+    let endless = endless(&reg, &[true, false], |card, cast| {
+        let mut s = table(&reg);
+        if cast { cast_free(&mut s, &reg, card); } else {
+            let id = put(&mut s, &reg, 0, Zone::Hand(0), card);
+            s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
+        }
+        s
+    });
     assert!(endless.is_empty(), "never settle: {endless:?}");
+}
+
+/// The same with two on the battlefield, a second card or a token copy
+/// (A1.5ew). Cheer never ends by its printed text: each copy of "target token"
+/// that is itself a Cheer makes two more.
+#[test]
+fn every_card_settles_beside_a_second_copy() {
+    let reg = registry();
+    let endless = endless(&reg, &[true, false], |card, token| {
+        let mut s = table(&reg);
+        let first = put(&mut s, &reg, 0, Zone::Battlefield, card);
+        if token {
+            Effect::CopyPermanentFor { target: first, controller: 0 }.execute(&mut s);
+        } else {
+            let id = put(&mut s, &reg, 0, Zone::Hand(0), card);
+            s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
+        }
+        s
+    });
+    assert_eq!(endless, BTreeSet::from(["Cheer".to_string()]));
 }

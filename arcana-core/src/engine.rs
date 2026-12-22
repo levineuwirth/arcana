@@ -2971,10 +2971,14 @@ fn triggered_ability_requirements(
             .find(|g| g.def.id == pt.trigger_id)
             .map(|g| g.def.target_requirements.clone());
     }
-    registry.get(obj.card_id)?
-        .triggered_abilities.iter()
-        .find(|a| a.id == pt.trigger_id)
-        .map(|a| a.target_requirements.clone())
+    let def = registry.get(obj.card_id)?;
+    let mut requirements = def.triggered_abilities.iter()
+        .find(|a| a.id == pt.trigger_id)?
+        .target_requirements.clone();
+    if let Some((_, narrow)) = def.trigger_targets.iter().find(|(id, _)| *id == pt.trigger_id) {
+        narrow(state, pt, &mut requirements);
+    }
+    Some(requirements)
 }
 
 /// Push a plain triggered-ability stack entry and record its frequency
@@ -4310,6 +4314,8 @@ fn relink_moved_card(
             E::ReturnFromGraveyardToBattlefield { target: to(target) },
         E::ReturnFromGraveyardWithCounters { target, kind, count } =>
             E::ReturnFromGraveyardWithCounters { target: to(target), kind, count },
+        E::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters } =>
+            E::ReturnFromGraveyardAs { target: to(target), controller, tapped, transformed, counters },
         E::ReturnFromExileToBattlefield { target } =>
             E::ReturnFromExileToBattlefield { target: to(target) },
         E::ExileFromGraveyard { target } => E::ExileFromGraveyard { target: to(target) },

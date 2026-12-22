@@ -15,9 +15,6 @@
 //! GAP: Rebound (instant gains rebound when cast from hand) — no Effect::GrantRebound variant.
 //! GAP: "cast from your hand" qualifier on the trigger condition not modeled;
 //!      SpellCast filter used for instant-type spells.
-//! GAP: Dies trigger returning tapped+transformed with 3 time counters — "return tapped and
-//!      transformed" from graveyard is not a single expressible effect; approximated as
-//!      ReturnFromGraveyardToBattlefield + Transform + AddCounters (may have ordering issues).
 //! GAP: Back-face land mana ability ({T}: Add {U}, remove time counter) not modeled.
 //! GAP: Back-face activated transform ability ({2}{U},{T}: transform if no time counters) not modeled.
 //! GAP: Back-face-only triggered/activated abilities not modeled.
@@ -78,21 +75,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            // Trigger 1 belongs to the front face only.
+            .with_trigger_face_gate(1, 0)
         // GAP: instant rebound grant trigger not modeled (no Effect::GrantRebound variant)
         // GAP: back-face land activations not modeled
     )
 }
 
 fn on_dies(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "return tapped and transformed with 3 time counters" from graveyard.
-    // Best-effort approximation: return from graveyard, then transform, then add counters.
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-        Effect::AddCounters {
-            target: trig.source,
-            kind: CounterKind::Time,
-            count: 3,
-        },
-    ]
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: None,
+        tapped: true,
+        transformed: true,
+        counters: vec![(CounterKind::Time, 3)],
+    }]
 }

@@ -10,9 +10,7 @@
 //!   mana value from your graveyard to the battlefield tapped.
 //!
 //! The death trigger is modeled as a ZoneChange (battlefield →
-//! graveyard) of a legendary creature you control. The "lesser mana
-//! value" restriction (relative to the dying creature) and the "tapped"
-//! re-entry rider are not expressible, so both are documented GAPs.
+//! graveyard) of a legendary creature you control.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -24,7 +22,7 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    lesser_mana_value_than_the_dying, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -66,9 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: reanimate_legend,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: "with lesser mana value" (relative to the dying
-            // creature) not expressible; target is any legendary
-            // creature card in your graveyard.
+            // "With lesser mana value": see `with_trigger_targets` below.
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Card {
                     zone: Zone::Graveyard(0),
@@ -78,7 +74,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],
-        }),
+        })
+        .with_trigger_targets(1, lesser_mana_value_than_the_dying),
     )
 }
 
@@ -86,7 +83,11 @@ fn reanimate_legend(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: "tapped" re-entry rider not expressible (no tapped variant of
-    // ReturnFromGraveyardToBattlefield).
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs {
+        target: *id,
+        controller: Some(trig.controller),
+        tapped: true,
+        transformed: false,
+        counters: Vec::new(),
+    }]
 }

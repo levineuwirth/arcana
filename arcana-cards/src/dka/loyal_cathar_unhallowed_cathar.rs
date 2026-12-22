@@ -11,10 +11,8 @@
 //!   This creature can't block.
 //!
 //! # GAP
-//! - The dies-return is a delayed "at the beginning of the next end step" return.
-//!   DelayedAction has no "return from graveyard to battlefield (transformed)"
-//!   variant, so this returns immediately (no end-step delay) via
-//!   ReturnFromGraveyardToBattlefield + Transform. (Same posture as Phytotitan.)
+//! - The dies-return happens at once, not "at the beginning of the next end
+//!   step".
 //! - Back-face static "this creature can't block" is a continuous self-restriction
 //!   active only on the back face; there is no static can't-block characteristic
 //!   field, only the targeted Effect::ForbidBlocking. Documented as a GAP.
@@ -96,12 +94,12 @@ fn on_dies_return_transformed(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let dying = trig.dying_object().unwrap_or(trig.source);
-    // GAP: "at the beginning of the next end step" delayed return from graveyard
-    // not supported (DelayedAction has no graveyard-return). Returning immediately,
-    // transformed.
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: dying },
-        Effect::Transform { target: dying },
-    ]
+    // GAP: returned at once, not at the beginning of the next end step.
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: Some(trig.controller),
+        tapped: false,
+        transformed: true,
+        counters: Vec::new(),
+    }]
 }
