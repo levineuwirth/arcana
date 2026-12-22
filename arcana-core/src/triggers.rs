@@ -98,6 +98,30 @@ pub type InterveningIfFn =
 /// / "X is the damage dealt" / "X = the discarded card's mana value".
 pub type DynamicXFn = fn(&PendingTrigger) -> u32;
 
+/// Narrows a triggered ability's target requirements by the event that fired
+/// it. See [`crate::registry::CardDefinition::with_trigger_targets`].
+pub type TriggerTargetsFn =
+    fn(&GameState, &PendingTrigger, &mut Vec<crate::targets::TargetRequirement>);
+
+/// "Whenever a creature dies, return target creature card with lesser mana
+/// value": each targeted card's mana value is less than that of the permanent
+/// that died, as it last existed.
+pub fn lesser_mana_value_than_the_dying(
+    state: &GameState,
+    trig: &PendingTrigger,
+    requirements: &mut Vec<crate::targets::TargetRequirement>,
+) {
+    let dying = trig.dying_object().and_then(|id| state.object_or_lki(id));
+    let mana_value = dying.map_or(0, |o| state.mana_value_of(o));
+    for requirement in requirements {
+        let mut target = &mut requirement.filter;
+        while let crate::targets::TargetFilter::OwnedBy { filter, .. } = target { target = filter; }
+        if let crate::targets::TargetFilter::Card { filter, .. } = target {
+            filter.cmc_condition = Some(crate::targets::CmcCondition::Lt(mana_value));
+        }
+    }
+}
+
 // TODO(serialize): `TriggeredAbilityDef` carries bare `fn` pointers
 // (`intervening_if`, `effect`). Migrate to `ConditionFnId` /
 // `EffectFnId` (addendum Section 12) in Phase 3.
@@ -494,6 +518,27 @@ pub fn self_entered_by_cast(event: &GameEvent, _state: &GameState, source: Objec
 pub fn self_entered_from_your_hand(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
     matches!(event, GameEvent::EntersBattlefield { object_id, from_zone: Zone::Hand(p), .. }
         if *object_id == source && state.object_or_lki(source).is_some_and(|o| o.controller == *p))
+}
+
+/// "Whenever one or more other creatures you control enter, if they entered or
+/// were cast from a graveyard": matches each such creature. A spell keeps its
+/// origin in the zone change that put it on the stack; a token has none. For
+/// [`TriggerCondition::Custom`].
+pub fn another_creature_of_yours_entered_from_a_graveyard(
+    event: &GameEvent, state: &GameState, source: ObjectId,
+) -> bool {
+    let &GameEvent::ZoneChange { object_id, from, to: Zone::Battlefield, new_id, .. } = event
+        else { return false };
+    let origin = if from != Zone::Stack { Some(from) } else {
+        state.event_log.iter().rev().find_map(|e| match e {
+            GameEvent::ZoneChange { from, to: Zone::Stack, new_id, .. } if *new_id == object_id => Some(*from),
+            _ => None,
+        })
+    };
+    matches!(origin, Some(Zone::Graveyard(_)))
+        && state.object_or_lki(source).is_some_and(|s| match_filter_from(state, new_id,
+            &ObjectFilter::creature().controlled_by(crate::targets::ControllerConstraint::You).excluding_source(),
+            source, s.controller))
 }
 
 /// "Whenever you draw your second card each turn" is
@@ -1354,6 +1399,32 @@ mod tests {
         obj.controller = owner;
         state.objects.insert(obj);
         id
+    }
+
+    /// The limit reaches a card filter inside "you own" wrappers, and leaves a
+    /// target that is no card alone.
+    #[test]
+    fn a_lesser_mana_value_reaches_the_wrapped_card_filter() {
+        use crate::targets::{CmcCondition, ControllerConstraint, TargetCount, TargetFilter, TargetRequirement};
+        let mut s = GameState::new(2, 0);
+        let dying = put_creature(&mut s, 0, Zone::Battlefield);
+        s.objects.get_mut(dying).unwrap().characteristics.mana_cost =
+            Some(crate::mana::ManaCost::parse("{2}{W}").unwrap());
+        let trig = PendingTrigger {
+            source: 999, trigger_id: 1, controller: 0, trigger_event: GameEvent::Dies { object_id: dying },
+            targets: Default::default(), effect_override: None, intervening_if: None, affected: None,
+        };
+        let card = || TargetFilter::Card { zone: Zone::Graveyard(0), filter: ObjectFilter::creature() };
+        let owned = |f: TargetFilter| f.owned_by(ControllerConstraint::You);
+        let mut requirements: Vec<_> = [card(), owned(card()), owned(owned(card())), TargetFilter::Creature]
+            .map(|filter| TargetRequirement { filter, count: TargetCount::Exactly(1), controller: None }).into();
+        lesser_mana_value_than_the_dying(&s, &trig, &mut requirements);
+        let limits: Vec<_> = requirements.iter().map(|r| {
+            let mut filter = &r.filter;
+            while let TargetFilter::OwnedBy { filter: inner, .. } = filter { filter = inner; }
+            match filter { TargetFilter::Card { filter, .. } => filter.cmc_condition, _ => None }
+        }).collect();
+        assert_eq!(limits, [Some(CmcCondition::Lt(3)), Some(CmcCondition::Lt(3)), Some(CmcCondition::Lt(3)), None]);
     }
 
     fn no_effect(_: &GameState, _: &PendingTrigger, _: &crate::registry::CardRegistry) -> Vec<Effect> {

@@ -9,7 +9,6 @@
 //! (GAP: token-tripling replacement effect not modeled — no replacement Effect variant.)
 //! When Ojer Taq dies, return it to the battlefield tapped and transformed under its
 //! owner's control.
-//! (GAP: "return tapped" not expressible — ReturnFromGraveyardToBattlefield places untapped.)
 //!
 //! Back: Temple of Civilization — Legendary Land (no mana cost, transforms from front).
 //! {T}: Add {W}.
@@ -76,7 +75,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            // Trigger 1 belongs to the front face only.
+            .with_trigger_face_gate(1, 0),
     )
 }
 
@@ -85,10 +86,11 @@ fn on_dies(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Return to battlefield (untapped — GAP: "tapped" not expressible),
-    // then transform to back face (Temple of Civilization).
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: None,
+        tapped: true,
+        transformed: true,
+        counters: Vec::new(),
+    }]
 }

@@ -4,7 +4,8 @@
 //! own entry out, and which once answered it because an arrival's filter could
 //! not say so. The list was taken from the printed text. "This creature or
 //! another" and "Anje and/or one or more other Vampires" are not on it. City of
-//! Traitors says "when you play another land".
+//! Traitors says "when you play another land". Twilight Diviner's condition is a
+//! function rather than a filter, and is tested in `token_copies.rs`.
 
 use arcana_core::events::{GameEvent, MoveCause};
 use arcana_core::objects::{GameObject, ObjectId};
@@ -61,7 +62,7 @@ const ANOTHER: &[&str] = &[
     "Sunstrike Legionnaire", "Surge Conductor", "Surrak and Goreclaw", "Suture Priest",
     "Tainted Observer", "Terror of the Peaks", "Thalia's Lieutenant", "The Knight of Weeks",
     "The Neutrinos", "Timid Drake", "Towashi Songshaper", "Trostani, Selesnya's Voice",
-    "Twilight Diviner", "Valley Mightcaller", "Valley Questcaller",
+    "Valley Mightcaller", "Valley Questcaller",
     "Vial Smasher, Gleeful Grenadier", "Vicious Clown", "Virulent Emissary", "Wartime Protestors",
     "Watcher of the Spheres", "Wayward Servant", "Welcoming Vampire", "Wildborn Preserver",
     "Wingmantle Chaplain", "Wingnut, Bat on the Belfry", "Wirewood Hivemaster",

@@ -26,6 +26,8 @@ pub(crate) struct BattlefieldEntry {
     pub tapped: bool,
     pub attacking: bool,
     pub face_down: bool,
+    /// Enters with its back face up (CR 712.14a), which is not transforming.
+    pub transformed: bool,
     pub counters: Vec<(CounterKind, u32)>,
     pub colors_spent: Option<ColorSet>,
     pub attached_to: Option<ObjectId>,
@@ -49,6 +51,7 @@ impl BattlefieldEntry {
             tapped: false,
             attacking: false,
             face_down: false,
+            transformed: false,
             counters: Vec::new(),
             colors_spent: None,
             attached_to: None,
@@ -182,8 +185,9 @@ impl GameState {
                     .unwrap_or_default(),
             );
         }
-        // A manifested card has no printed abilities as it enters.
-        if request.face_down {
+        // A manifested card has no printed abilities as it enters, and a card
+        // that enters transformed does not have its front face's.
+        if request.face_down || request.transformed {
             request.clauses = Some(Vec::new());
         }
         let decisions = EntryDecision::asked_by(request.clauses.as_ref().unwrap());
@@ -237,7 +241,7 @@ impl GameState {
                         .unwrap_or_default(),
                 );
             }
-            if request.face_down {
+            if request.face_down || request.transformed {
                 request.clauses = Some(Vec::new());
             }
             let decisions = EntryDecision::asked_by(request.clauses.as_ref().unwrap());
@@ -445,6 +449,9 @@ impl GameState {
                 types: crate::types::TypeLine::new().with(crate::types::TypeLine::CREATURE),
                 ..Default::default()
             };
+        }
+        if request.transformed {
+            obj.show_back_face();
         }
         self.emit(GameEvent::ZoneChange {
             object_id: id,

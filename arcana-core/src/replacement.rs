@@ -330,6 +330,7 @@ fn source_filter_matches_by_default(f: &ObjectFilter) -> bool {
         && f.subtypes.is_none() && f.controller.is_none()
         && f.cmc_condition.is_none() && f.power_condition.is_none()
         && f.toughness_condition.is_none() && f.name.is_none()
+        && f.not_name.is_none()
         && f.is_token.is_none() && f.has_counter.is_none()
         && f.custom.is_none()
 }

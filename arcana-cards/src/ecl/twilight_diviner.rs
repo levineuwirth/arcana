@@ -6,22 +6,18 @@
 //!   trigger emitting `Effect::Surveil { count: 2 }`.
 //! * "Whenever one or more other creatures you control enter, if they
 //!   entered or were cast from a graveyard, create a token that's a copy
-//!   of one of them. This ability triggers only once each turn." →
-//!   `ZoneChange` for a creature entering under your control,
-//!   `frequency: OncePerTurn`, creating a token copy of the entering
-//!   creature via `Effect::CopyPermanent`. GAP: the "if they entered or
-//!   were cast from a graveyard" intervening-if has no condition helper
-//!   (no graveyard-origin predicate), so the trigger fires
-//!   unconditionally on any creature ETB — a documented over-fire.
+//!   of one of them. This ability triggers only once each turn." → a custom
+//!   condition on the creature's entry, `frequency: OncePerTurn`, creating a
+//!   token copy of the entering creature via `Effect::CopyPermanent`.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    another_creature_of_yours_entered_from_a_graveyard, PendingTrigger, TriggerCondition,
+    TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -58,15 +54,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You)
-                        .excluding_source(),
-                    from: None,
-                    to: Zone::Battlefield,
-                },
-                // GAP: "if they entered or were cast from a graveyard" —
-                // no graveyard-origin intervening-if predicate exists.
+                trigger_condition: TriggerCondition::Custom(
+                    another_creature_of_yours_entered_from_a_graveyard),
                 intervening_if: None,
                 effect: copy_entering_creature,
                 trigger_zones: vec![Zone::Battlefield],
@@ -93,9 +82,5 @@ fn copy_entering_creature(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(id) = trig.entering_object() else { return Vec::new(); };
-    // "another" — exclude this creature's own ETB.
-    if id == trig.source {
-        return Vec::new();
-    }
     vec![Effect::CopyPermanent { target: id }]
 }

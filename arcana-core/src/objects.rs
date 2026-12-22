@@ -718,6 +718,18 @@ impl GameObject {
 
     pub fn detach(&mut self) { self.attached_to = None; }
 
+    /// Show the back face of a transforming double-faced card that is front
+    /// face up (CR 712). `false`, and nothing changes, if there is none.
+    pub(crate) fn show_back_face(&mut self) -> bool {
+        debug_assert_eq!(self.visible_face, 0, "already back face up");
+        let Some(back) = self.back_face_characteristics.clone() else { return false };
+        let front = std::mem::replace(&mut self.characteristics, back);
+        self.default_face_characteristics = Some(front);
+        self.visible_face = 1;
+        self.status.transformed = true;
+        true
+    }
+
     /// Reset per-zone transient fields when this object changes zones
     /// (CR 400.7). Called by the zone-transition helper.
     pub fn reset_on_zone_change(&mut self) {

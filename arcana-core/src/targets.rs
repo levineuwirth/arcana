@@ -687,6 +687,8 @@ pub struct ObjectFilter {
     /// don't carry a transform back, so they read as not double-faced.
     pub is_double_faced: Option<bool>,
     pub name: Option<SmallString>,
+    /// "Not named [name]".
+    pub not_name: Option<SmallString>,
     pub is_token: Option<bool>,
     pub has_counter: Option<CounterKind>,
     /// "With a counter on it": at least one counter of any kind
@@ -1264,6 +1266,7 @@ impl ObjectFilter {
         }
 
         // --- name ---
+        if self.not_name == Some(chars.name) { return false; }
         if let Some(name) = self.name {
             if chars.name != name {
                 return false;

@@ -213,6 +213,9 @@ pub struct CardDefinition {
     /// so card files don't need to thread a new field into every
     /// `TriggeredAbilityDef` literal (1,800+ files).
     pub dynamic_x: Vec<(crate::types::TriggerId, crate::triggers::DynamicXFn)>,
+    /// Triggered abilities whose legal targets depend on the event ("with
+    /// lesser mana value"). Wire via `with_trigger_targets(id, fn)`.
+    pub trigger_targets: Vec<(crate::types::TriggerId, crate::triggers::TriggerTargetsFn)>,
     /// Ids of triggered abilities whose `intervening_if` is part of the
     /// trigger event and is not checked again on resolution. Wire via
     /// [`Self::with_trigger_time_condition`].
@@ -430,6 +433,7 @@ impl CardDefinition {
             alternate_face: None,
             combined_characteristics: None,
             dynamic_x: Vec::new(),
+            trigger_targets: Vec::new(),
             trigger_time_conditions: Vec::new(),
             trigger_modes: Vec::new(),
             mode_effects: None,
@@ -548,6 +552,17 @@ impl CardDefinition {
         self.trigger_face_gates.iter()
             .find(|(id, _)| *id == trigger_id)
             .map(|(_, face)| *face)
+    }
+
+    /// Narrow the `target_requirements` of triggered ability `trigger_id` by
+    /// the event that fired it, as it goes on the stack (CR 603.3d).
+    pub fn with_trigger_targets(
+        mut self,
+        trigger_id: crate::types::TriggerId,
+        narrow: crate::triggers::TriggerTargetsFn,
+    ) -> Self {
+        self.trigger_targets.push((trigger_id, narrow));
+        self
     }
 
     /// Attach a dynamic-X resolver to a triggered-ability id on this

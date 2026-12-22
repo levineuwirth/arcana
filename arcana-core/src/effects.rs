@@ -176,6 +176,18 @@ pub enum Effect {
         kind: CounterKind,
         count: u32,
     },
+    /// "Return it to the battlefield tapped / transformed / under your
+    /// control / with counters on it": what each says holds as the card
+    /// enters. `controller` is `None` for its owner. A card with no back face
+    /// cannot enter transformed and stays where it is (CR 712.14a). No-op if
+    /// `target` isn't in a graveyard.
+    ReturnFromGraveyardAs {
+        target: ObjectId,
+        controller: Option<PlayerId>,
+        tapped: bool,
+        transformed: bool,
+        counters: Vec<(CounterKind, u32)>,
+    },
     /// Regrowth-style: return a specific graveyard card to its
     /// owner's hand. No-op if `target` isn't in a graveyard.
     ReturnFromGraveyardToHand { target: ObjectId },
@@ -1267,6 +1279,7 @@ impl Effect {
             | Effect::ReturnFromGraveyardToBattlefield { target }
             | Effect::ReturnFromExileToBattlefield { target, .. }
             | Effect::ReturnFromGraveyardWithCounters { target, .. }
+            | Effect::ReturnFromGraveyardAs { target, .. }
             | Effect::ExileFromGraveyard { target, .. }
             | Effect::PutOnTopOfLibrary { target, .. }
             | Effect::PutOnBottomOfLibrary { target, .. }
@@ -1533,6 +1546,7 @@ impl Effect {
             | Effect::ReturnFromGraveyardToBattlefield { .. }
             | Effect::ReturnFromExileToBattlefield { .. }
             | Effect::ReturnFromGraveyardWithCounters { .. }
+            | Effect::ReturnFromGraveyardAs { .. }
             | Effect::ReturnFromGraveyardToHand { .. }
             | Effect::ExileFromGraveyard { .. }
             | Effect::PutOntoBattlefieldTappedAttacking { .. }
@@ -1855,6 +1869,18 @@ impl Effect {
                 if !matches!(obj.zone, Zone::Graveyard(_)) { return; }
                 let mut entry = crate::entry::BattlefieldEntry::new(*target, obj.controller, MoveCause::SpellResolution);
                 entry.counters.push((*kind, *count));
+                state.enter_battlefield(entry);
+            }
+            Effect::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters } => {
+                let Some(obj) = state.objects.get(*target) else { return; };
+                if !matches!(obj.zone, Zone::Graveyard(_)) { return; }
+                if *transformed && obj.back_face_characteristics.is_none() { return; }
+                let controller = controller.unwrap_or(obj.owner);
+                if !valid_player(state, controller) { return; }
+                let mut entry = crate::entry::BattlefieldEntry::new(*target, controller, MoveCause::SpellResolution);
+                entry.tapped = *tapped;
+                entry.transformed = *transformed;
+                entry.counters.clone_from(counters);
                 state.enter_battlefield(entry);
             }
             Effect::ReturnFromGraveyardToHand { target } => {
@@ -2250,12 +2276,8 @@ impl Effect {
                 {
                     let Some(obj) = state.objects.get_mut(*target) else { return; };
                     if obj.visible_face == 0 {
-                        match obj.back_face_characteristics.clone() {
-                            Some(back) => {
-                                let front = std::mem::replace(&mut obj.characteristics, back);
-                                obj.default_face_characteristics = Some(front);
-                                obj.visible_face = 1;
-                                obj.status.transformed = true;
+                        match obj.show_back_face() {
+                            true => {
                                 // CR 113.3c — a permanent transforming
                                 // into a planeswalker enters with loyalty
                                 // equal to its printed value. Only seed
@@ -2269,7 +2291,7 @@ impl Effect {
                                         .map(|n| n as u32);
                                 }
                             }
-                            None => {
+                            false => {
                                 obj.status.transformed = !obj.status.transformed;
                             }
                         }

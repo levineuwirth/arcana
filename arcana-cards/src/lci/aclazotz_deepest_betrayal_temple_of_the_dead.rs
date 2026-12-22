@@ -21,8 +21,6 @@
 //!      unconditional opponent discard only modeled.
 //! GAP: "Whenever an opponent discards a land card" — discard-type tracking not in engine;
 //!      trigger not modeled.
-//! GAP: On-death "return tapped and transformed" — ReturnFromGraveyardToBattlefield doesn't
-//!      support tapped+transformed; modeled as untapped transform (closest approximation).
 use arcana_core::conditions;
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -102,6 +100,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            // Both triggers belong to the front face only.
+            .with_trigger_face_gate(1, 0)
+            .with_trigger_face_gate(2, 0)
             // Back face (Temple of the Dead — Land): {T}: Add {B}.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}: Add {B}.".into(),
@@ -159,22 +160,19 @@ fn attack_discard(
     effects
 }
 
-/// When Aclazotz dies, return it to the battlefield transformed.
-/// GAP: should enter tapped; ReturnFromGraveyardToBattlefield doesn't support tapped flag.
-/// GAP: Transform effect after ETB not auto-chained; modeled as return then transform
-///      (best-effort, will need manual follow-up).
+/// When Aclazotz dies, return it to the battlefield tapped and transformed.
 fn on_death_return_transformed(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // We return the card from graveyard to battlefield. The engine doesn't support
-    // returning tapped+transformed directly; best-effort: return then transform.
-    // GAP: the transform effect on a just-returned permanent may not be sequenced correctly.
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: None,
+        tapped: true,
+        transformed: true,
+        counters: Vec::new(),
+    }]
 }
 
 /// "Activate only if a player has one or fewer cards in hand" — ANY player

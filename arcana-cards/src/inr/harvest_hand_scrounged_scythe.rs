@@ -120,11 +120,11 @@ fn harvest_hand_dies(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Return to the battlefield transformed under your control.
-    // Approximate as ReturnFromGraveyardToBattlefield + Transform.
-    // The engine handles the transform flag on entry when the card resolves transformed.
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: Some(trig.controller),
+        tapped: false,
+        transformed: true,
+        counters: Vec::new(),
+    }]
 }
