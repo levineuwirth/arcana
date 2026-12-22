@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10299
+selected	10308
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrade.yaml	instant-speed-on-opponents-turn-and-target-removed-in-response	unsupported	adapter	cast.mode
 scenarios/cards/abrade.yaml	mode-1-and-mode-2-target-restrictions	unsupported	adapter	cast.mode
@@ -4517,6 +4517,10 @@ scenarios/core/hidden-information.yaml	targeting-yourself-with-reveal-hand-spell
 scenarios/core/horsemanship.yaml	horsemanship-attacker-refuses-nonhorsemanship-and-accepts-horsemanship-blocker	partial	adapter	object.has, object.lacks
 scenarios/core/horsemanship.yaml	horsemanship-combines-independently-with-flying	partial	adapter	object.has
 scenarios/core/horsemanship.yaml	losing-horsemanship-before-blockers-allows-normal-blocking	fail	untriaged	step 5 block: refused a legal move: Block([("cub", "gen")])
+scenarios/core/improvise.yaml	improvise-basic-generic-summoning-sick-artifact-creature-and-tokens	unsupported	adapter	setup.object.token_of
+scenarios/core/improvise.yaml	improvise-cannot-pay-non-casting-mana-payments	unsupported	adapter	cast.improvise
+scenarios/core/improvise.yaml	improvise-mana-ability-tapped-or-sacrificed-in-601-2g-cannot-also-improvise	unsupported	adapter	cast.improvise
+scenarios/core/improvise.yaml	improvise-tapping-artifact-keeps-static-abilities-and-equipment-independent	unsupported	adapter	cast.improvise
 scenarios/core/infect.yaml	infect-combat-damage-to-player-gives-poison-without-life-loss-or-life-loss-triggers	unsupported	adapter	step 0 activate: which ability
 scenarios/core/infect.yaml	infect-exact-ten-poison-counters-loses-immediately	unsupported	adapter	setup.player.counters
 scenarios/core/infect.yaml	infect-prevented-damage-to-creature-places-no-or-reduced-minus-counters	unsupported	adapter	step 0 activate: which ability
@@ -4993,6 +4997,8 @@ scenarios/templates/attack-restrictions-and-cda-1.yaml	vow-of-duty-destroyed-end
 scenarios/templates/attack-restrictions-and-cda-1.yaml	vow-of-duty-later-ability-removal-removes-vigilance-but-keeps-buff-and-restriction	fail	untriaged	step 4 expect: bob_cub has vigilance
 scenarios/templates/attack-restrictions-and-cda-1.yaml	vow-of-duty-on-opponents-creature-buffs-grants-vigilance-and-restricts-attacks	fail	untriaged	step 1 illegal: accepted an illegal move: Attack([("bob_cub", Some("alice"))])
 scenarios/templates/becomes-1.yaml	creeperhulk-sets-base-pt-and-grants-trample-until-eot	partial	adapter	object.colors, object.subtypes, object.types
+scenarios/templates/becomes-1.yaml	iron-man-animates-artifact-with-flying-until-eot	partial	adapter	object.colors, object.subtypes, object.types
+scenarios/templates/becomes-1.yaml	iron-man-turns-opponents-creature-into-artifact-creature-base-pt	partial	adapter	object.colors, object.subtypes, object.types
 scenarios/templates/becomes-1.yaml	living-brain-animates-and-untaps-artifact-until-eot	fail	untriaged	step 4 attack: refused a legal move: Attack([("tome", None)])
 scenarios/templates/becomes-1.yaml	living-brain-cannot-target-equipment	fail	untriaged	step 0 pass_until: accepted targets ["gear"] for brain
 scenarios/templates/becomes-1.yaml	living-brain-cannot-target-nonartifact	partial	adapter	object.types
@@ -5126,6 +5132,8 @@ scenarios/templates/copies-and-conditionals-1.yaml	deceptive-frostkite-refuses-p
 scenarios/templates/copies-and-conditionals-1.yaml	deceptive-frostkite-with-no-legal-candidate-asks-no-choice	partial	adapter	object.colors, object.mana_value, object.name, object.subtypes, object.types
 scenarios/templates/cost-helpers-1.yaml	ancient-imperiosaur-counts-convoking-creature-that-died-before-resolution	unsupported	adapter	cast.convoke
 scenarios/templates/cost-helpers-1.yaml	ancient-imperiosaur-enters-with-two-counters-per-convoking-creature	unsupported	adapter	cast.convoke
+scenarios/templates/cost-helpers-1.yaml	arc-reactor-improvise-refuses-nonartifact-tapped-opponent-and-double-tapped-mana-artifact	unsupported	adapter	cast.improvise
+scenarios/templates/cost-helpers-1.yaml	arc-reactor-improvise-taps-artifacts-including-summoning-sick-artifact-creature	unsupported	adapter	cast.improvise
 scenarios/templates/cost-increases-and-fuse-1.yaml	boreal-elemental-does-not-increase-spell-targeting-other-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "unsummon", targets: Some(["elemental"]), pay: None, x: None })
 scenarios/templates/cost-increases-and-fuse-1.yaml	boreal-elemental-increases-opponents-aura-spell	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "pacifism", targets: Some(["elemental"]), pay: Some(["p1", "p2", "p3"]), x: None })
 scenarios/templates/cost-increases-and-fuse-1.yaml	boreal-elemental-increases-opponents-targeting-spell	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "unsummon", targets: Some(["elemental"]), pay: Some(["i1", "i2"]), x: None })
