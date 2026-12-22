@@ -763,34 +763,26 @@ fn run_worker(
                             })
                         }
                     });
-                match built {
-                    Ok(c) => {
-                        core = c;
-                        core.keep_in(games.clone());
-                        core.review_in(reviewer.clone());
-                        core.set_auto_pass(auto_pass); // preserve the player's choice
-                        core.set_stops_for(arcana_web::HUMAN, stops);
-                        let _ = reply.send(Ok(core.snapshot()));
-                    }
-                    // Keep the prior game on a bad config; report the error.
-                    Err(e) => { let _ = reply.send(Err(e)); }
-                }
+                // Keep the prior game on a bad config, or on an opening that
+                // panics; report the error.
+                let _ = reply.send(built.and_then(|c| arcana_web::deal(&mut core, c, WHAT, |c| {
+                    c.keep_in(games.clone());
+                    c.review_in(reviewer.clone());
+                    c.set_auto_pass(auto_pass); // preserve the player's choice
+                    c.set_stops_for(arcana_web::HUMAN, stops);
+                })));
             }
             Command::PlayOn { summary, game, upto, reply } => {
                 let built = arcana_web::contain(WHAT,
                     || GameCore::play_on(reg, &summary, &game, upto, time_seed()));
-                match built {
-                    Ok(c) => {
-                        core = c;
-                        core.keep_in(games.clone());
-                        core.review_in(reviewer.clone());
-                        core.set_auto_pass(auto_pass);
-                        core.set_stops_for(arcana_web::HUMAN, stops);
-                        let _ = reply.send(arcana_web::contain(WHAT, || Ok(core.snapshot())));
-                    }
-                    // The game on the table stays as it was.
-                    Err(e) => { let _ = reply.send(Err(e)); }
-                }
+                // The game on the table stays as it was if this one cannot be
+                // built or panics in its first snapshot.
+                let _ = reply.send(built.and_then(|c| arcana_web::deal(&mut core, c, WHAT, |c| {
+                    c.keep_in(games.clone());
+                    c.review_in(reviewer.clone());
+                    c.set_auto_pass(auto_pass);
+                    c.set_stops_for(arcana_web::HUMAN, stops);
+                })));
             }
         }
     }
