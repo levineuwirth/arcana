@@ -287,6 +287,9 @@
   /* The halo behind the halls' titles, a text-shadow of --link: the
      strongest at which a title still holds 3:1 over the glow. */
   --glow-title: 45%;
+  /* The halo on the name of the player whose turn it is (their life takes
+     --glow-title): the name, not large text, holds 4.5:1 on it. */
+  --glow-turn: 30%;
 
   /* Mana — parchment-harmonised (desaturated) WUBRG + colorless. The ONLY
      sanctioned chrome colour. Muted so it sits calmly within the warm frame. */
@@ -399,6 +402,8 @@
      brightest faction glow, --text itself holds 4.53:1. */
   --text-on-glow: var(--text);
   --glow-title: 28%;
+  /* Its --text is its --link: the name holds 4.5:1 only under 19%. */
+  --glow-turn: 18%;
 
   --mana-w: #e2cfa0;
   --mana-u: #9bb3bf;
@@ -755,7 +760,7 @@ button.ghost, .btn.ghost { background: transparent; }
 }
 
 /* ---- Shared top bar ------------------------------------------------------- */
-/* One brand bar across the Stage, cockpit, and deckbuilder. `.wordmark` is the
+/* One brand bar across the Stage, play screen, and deckbuilder. `.wordmark` is the
    "Arcana" lockup (the "ana" tinted with --link); `.sub` is a small page label. */
 .topbar {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;

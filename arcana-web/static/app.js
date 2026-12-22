@@ -70,7 +70,8 @@
   // The illustration crop (no frame/title) — Scryfall art_crop, cached the same
   // way as the full card.
   Arcana.artCrop = function (name) {
-    return "/art?crop=art&name=" + encodeURIComponent(name);
+    // A rebalanced card ("A-Akki Ronin") shares its picture with the original.
+    return "/art?crop=art&name=" + encodeURIComponent(name.replace(/^A-/, ""));
   };
 
   /* ---- Mana symbols ------------------------------------------------------ */
@@ -332,7 +333,7 @@
   }
 
   /* ---- Networked-match context -------------------------------------------
-     When the cockpit is opened for a networked duel it carries (code, seat,
+     When the play screen is opened for a networked duel it carries (code, seat,
      token) in the URL; we hold them here so the game Api routes to the
      authenticated `/m/*` endpoints instead of the solo ones. A solo game leaves
      this null and everything uses the original routes unchanged. */
@@ -377,9 +378,10 @@
     activate: (objectId) => M.active() ? call("POST", "/m/activate" + M.qs(), { object_id: objectId }) : call("POST", "/activate", { object_id: objectId }),
     // a suggested play (its taps, then its cast), applied in one request
     play: (plan) => M.active() ? call("POST", "/m/play" + M.qs(), { plan }) : call("POST", "/play", { plan }),
-    autoPass: (level) => M.active()
-      ? call("POST", "/m/autopass" + M.qs(), { level })
-      : call("POST", "/autopass", { level }),
+    // `stops`, when given, is the player's stops code (the play screen's strip).
+    autoPass: (level, stops) => M.active()
+      ? call("POST", "/m/autopass" + M.qs(), stops ? { level, stops } : { level })
+      : call("POST", "/autopass", stops ? { level, stops } : { level }),
     passUntil: (until) => M.active()
       ? call("POST", "/m/pass-until" + M.qs(), { until })
       : call("POST", "/pass-until", { until }),
@@ -672,6 +674,47 @@
       deck lists await this so a newer server copy lands before first paint. */
   Decks.ready = pullStore();
 
+  /* ---- Full screen -------------------------------------------------------- */
+  // A browser leaves full screen when it loads another page, and only a click
+  // or a key may enter it. So a game that should start in full screen opens
+  // inside the page that started it, in a frame over everything, and the pages
+  // in and around the frame share the outermost one's full screen and address.
+  const FULL_KEY = "arcana.fullscreen";
+  const outer = (() => { try { return window.top.document ? window.top : window; } catch (e) { return window; } })();
+  const framed = outer !== window;
+  if (framed) { const b = document.createElement("base"); b.target = "_top"; document.head.appendChild(b); }
+  Arcana.Full = {
+    possible: () => !!outer.document.fullscreenEnabled,
+    on: () => !!outer.document.fullscreenElement,
+    /** Whether games should start in full screen. */
+    wanted() { try { return this.possible() && localStorage.getItem(FULL_KEY) === "1"; } catch (e) { return false; } },
+    want(yes) { try { localStorage.setItem(FULL_KEY, yes ? "1" : "0"); } catch (e) { /* not kept */ } },
+    async enter() {
+      if (this.on()) return;
+      await outer.document.documentElement.requestFullscreen();
+      // Where the browser allows it (Chrome), Escape keeps closing menus and
+      // has to be held to leave full screen.
+      try { await outer.navigator.keyboard.lock(["Escape"]); } catch (e) { /* Escape leaves */ }
+    },
+    async exit() { if (this.on()) await outer.document.exitFullscreen(); },
+    toggle() { return this.on() ? this.exit() : this.enter(); },
+    onchange(f) { outer.document.addEventListener("fullscreenchange", () => f(this.on())); },
+    /** Open a page as a link would, from inside a frame too. */
+    go(url) { outer.location.href = url; },
+    /** Open a page without leaving full screen, if that is where we are. */
+    open(url) {
+      if (!this.on() || framed) return this.go(url);
+      const frame = document.createElement("iframe");
+      frame.src = url; frame.title = "The game"; frame.allow = "fullscreen";
+      frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1000;background:var(--bg)";
+      frame.onload = () => { document.title = frame.contentDocument.title; frame.contentWindow.focus(); };
+      document.body.appendChild(frame);
+      document.body.style.overflow = "hidden";
+      history.pushState({ framed: true }, "", url);
+      addEventListener("popstate", () => location.reload(), { once: true });
+    },
+  };
+
   /* ---- Top bar ----------------------------------------------------------- */
   // One bar on every page, built here: the wordmark and the page's label
   // (`data-label` on its <header class="topbar">), the one link set, then the
@@ -723,7 +766,7 @@
   // button and stays inside (Tab cycles); Escape or a click on the backdrop
   // cancels; Enter in the field accepts, and Enter or Space on a button
   // presses it; focus returns where it was. While one is open no other key
-  // handler sees a keystroke (the cockpit's hotkeys listen on document).
+  // handler sees a keystroke (the play screen's keys listen on document).
   // Each call returns a Promise; requests made together are shown one at a
   // time, in order.
   let dialogs = 0;  // numbers each dialog's element ids

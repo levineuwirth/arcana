@@ -46,7 +46,7 @@ const GLOW_TEXT: &[&str] = &["--text", "--text-on-glow", "--link", "--link-hover
 /// The page surfaces text sits on.
 const SURFACES: &[&str] = &["--bg", "--bg-nav", "--bg-offset"];
 /// Text on a filled control: inverted buttons and chips, the selection, and
-/// the cockpit's target chip and combat badges.
+/// the play screen's combat and target colours.
 const INK_ON_FILL: &[(&str, &str)] = &[
     ("--bg", "--text"),
     ("--bg", "--text-muted"),
@@ -327,11 +327,7 @@ fn hold(fails: &mut Vec<String>, theme: &Theme, what: &str, fg_name: &str, fg: R
     }
 }
 
-/// Every text colour on every sampled point of a surface.
-fn any_text(t: &Theme, what: &str, surfaces: &[Rgb]) -> Vec<String> {
-    inks_on(t, TEXT, what, surfaces)
-}
-
+/// Each of `inks` on every sampled point of a surface.
 fn inks_on(t: &Theme, inks: &[&str], what: &str, surfaces: &[Rgb]) -> Vec<String> {
     let mut fails = Vec::new();
     for &s in surfaces {
@@ -379,6 +375,21 @@ fn halo(t: &Theme, s: &Sheets, file: &str, selector: &str, hall_w: f64) -> Vec<S
     fails
 }
 
+/// The active player's life and name on their halo: `--link` at
+/// `strength` (`--glow-title` for the life, `--glow-turn` for the name) over the table (`--bg`, or `--bg-offset` under a target's
+/// hover). The life is large text (3:1); the name is not (4.5:1).
+fn turn_halo(t: &Theme, s: &Sheets, selector: &str, strength: &str, floor: f64) -> Vec<String> {
+    let mut fails = Vec::new();
+    let ink = s.own_color("index.html", selector);
+    for base in ["--bg", "--bg-offset"] {
+        for bg in glow(t.color("--link"), t.color(base), t.fraction(strength)) {
+            hold(&mut fails, t, &format!("index.html {selector}'s halo on {base}"), ink, t.color(ink), bg, floor);
+        }
+    }
+    fails.truncate(1);
+    fails
+}
+
 /// The rule's own text on a dark scrim of `alpha` (its weakest under the
 /// text) over white, the brightest art a scrim can sit on.
 fn scrim(t: &Theme, s: &Sheets, file: &str, selector: &str, rgb: Rgb, alpha: f64) -> Vec<String> {
@@ -411,6 +422,17 @@ const COMPOSITES: &[Composite] = &[
         value: "0 0 24px color-mix(in srgb, var(--link) var(--glow-title), transparent)",
         check: |t, s| halo(t, s, "stage.html", ".hall-title h1", 0.12),
     },
+    // Whose turn it is, on the play screen.
+    Composite {
+        file: "index.html", selector: ".who.active .life", property: "text-shadow",
+        value: "0 0 24px color-mix(in srgb, var(--link) var(--glow-title), transparent)",
+        check: |t, s| turn_halo(t, s, ".who.active .life", "--glow-title", 3.0),
+    },
+    Composite {
+        file: "index.html", selector: ".who.active .name", property: "text-shadow",
+        value: "0 0 14px color-mix(in srgb, var(--link) var(--glow-turn), transparent)",
+        check: |t, s| turn_halo(t, s, ".who.active .name", "--glow-turn", 4.5),
+    },
     // The champion panel: a glow of the deck's colour, whichever it is. Text
     // on it takes a glow ink.
     Composite {
@@ -428,29 +450,6 @@ const COMPOSITES: &[Composite] = &[
                 let surfaces = glow(t.color(f), t.color("--bg-offset"), PANEL_PEAK);
                 fails.extend(inks_on(t, GLOW_TEXT, &format!("the champion panel's {f} glow"), &surfaces));
             }
-            fails
-        },
-    },
-    // A face-down card in the zone viewer: between two flat surfaces.
-    Composite {
-        file: "index.html", selector: ".zv-back", property: "background",
-        value: "linear-gradient(145deg, var(--bg) 0%, var(--bg-offset) 100%)",
-        check: |t, _| {
-            let (a, b) = (t.color("--bg"), t.color("--bg-offset"));
-            any_text(t, ".zv-back", &(0..=32).map(|k| mix(a, b, k as f64 / 32.0)).collect::<Vec<_>>())
-        },
-    },
-    // The decision prompt carries only its own text, on a wash of it.
-    Composite {
-        file: "index.html", selector: ".decision-prompt", property: "background",
-        value: "color-mix(in srgb, var(--link) 10%, transparent)",
-        check: |t, s| {
-            let ink = s.own_color("index.html", ".decision-prompt");
-            let mut fails = Vec::new();
-            for bg in glow(t.color("--link"), t.color("--bg-offset"), 0.10) {
-                hold(&mut fails, t, ".decision-prompt's wash", ink, t.color(ink), bg, 4.5);
-            }
-            fails.truncate(1);
             fails
         },
     },
@@ -491,7 +490,7 @@ const COMPOSITES: &[Composite] = &[
     },
     // Backdrops behind modals, and a decoration: no text is drawn on them.
     // The shared modal (A5.2): every modal's backdrop (My Decks' inspector,
-    // the deckbuilder's import, the cockpit's zone viewer and search, the
+    // the deckbuilder's import, the play screen's piles and search, the
     // dialog). Its card draws on a flat surface.
     Composite {
         file: "theme.css", selector: ".modal", property: "background",
@@ -586,7 +585,7 @@ fn every_composited_background_is_modelled() {
 }
 
 /// Elements that pulse their opacity indefinitely without drawing text.
-const DECORATIVE_PULSES: &[(&str, &str)] = &[("index.html", "#netwait .dot")];
+const DECORATIVE_PULSES: &[(&str, &str)] = &[("index.html", "#dock .dot")];
 
 /// No text fades in a sustained animation: one that lowers opacity and runs
 /// forever may only animate an empty pseudo-element or a listed decoration.
@@ -624,11 +623,11 @@ fn no_text_fades_in_a_sustained_animation() {
 #[test]
 fn lethal_poison_stays_opaque() {
     let sheets = Sheets::load();
-    let count = sheets.rule("index.html", ".phud .poison.lethal");
+    let count = sheets.rule("index.html", ".who .poison.lethal");
     assert_eq!(count.get("color"), Some("var(--lethal)"));
     assert_eq!(count.get("opacity"), None);
     assert_eq!(count.get("animation"), None, "the count itself must not animate");
-    let ring = sheets.rule("index.html", ".phud .poison.lethal::after");
+    let ring = sheets.rule("index.html", ".who .poison.lethal::after");
     assert!(ring.get("animation").is_some_and(|a| a.starts_with("poison-pulse ")));
     assert_eq!(ring.get("content"), Some("\"\""));
 }

@@ -4042,9 +4042,30 @@ pub fn activatable_sources(
     player: PlayerId,
     registry: &CardRegistry,
 ) -> crate::collections::HashSet<ObjectId> {
+    activation_sources(state, player, registry, true)
+}
+
+/// As [`activatable_sources`], leaving out mana abilities: a land that only
+/// taps for mana is not a source here, and one that can also become a creature
+/// is one when that can be paid for. What a UI marks as usable.
+pub fn usable_sources(
+    state: &GameState,
+    player: PlayerId,
+    registry: &CardRegistry,
+) -> crate::collections::HashSet<ObjectId> {
+    activation_sources(state, player, registry, false)
+}
+
+fn activation_sources(
+    state: &GameState,
+    player: PlayerId,
+    registry: &CardRegistry,
+    mana_too: bool,
+) -> crate::collections::HashSet<ObjectId> {
     let mut set: crate::collections::HashSet<ObjectId> =
         potential_actions(state, player, registry)
             .into_iter()
+            .filter(|a| mana_too || !is_mana_activation(state, a, registry))
             .filter_map(|a| match a {
                 Action::ActivateAbility { source, .. } => Some(source),
                 _ => None,

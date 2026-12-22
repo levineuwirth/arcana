@@ -26,7 +26,7 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 use tokio::sync::{mpsc, oneshot};
 
-use arcana_ai::session::AutoPass;
+use arcana_ai::session::{AutoPass, Stops};
 use arcana_core::actions::Action;
 
 use arcana_core::objects::ObjectId;
@@ -113,6 +113,15 @@ struct PersistedMatch {
     /// one per match, when it applied to both seats.
     #[serde(default, deserialize_with = "seat_levels")]
     auto_pass: [PersistedAutoPass; 2],
+    /// Each seat's stops in [`Stops::code`]'s form, indexed by seat. Empty in
+    /// transcripts written before stops existed, which load as the default.
+    #[serde(default)]
+    stops: [String; 2],
+}
+
+/// A persisted seat's stops: the default when absent or unreadable.
+fn stops_of(code: &str) -> Stops {
+    Stops::from_code(code).unwrap_or_default()
 }
 
 /// Reads [`PersistedMatch::auto_pass`] in either stored shape: a level per
@@ -186,7 +195,7 @@ enum MatchCmd {
     Play { seat: PlayerId, plan: Vec<Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Activate { seat: PlayerId, source: ObjectId, reply: oneshot::Sender<Result<StateResponse, String>> },
     Bottom { seat: PlayerId, ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
-    SetAutoPass { seat: PlayerId, level: arcana_ai::session::AutoPass, reply: oneshot::Sender<Result<StateResponse, String>> },
+    SetAutoPass { seat: PlayerId, level: arcana_ai::session::AutoPass, stops: Option<Stops>, reply: oneshot::Sender<Result<StateResponse, String>> },
     PassUntil { seat: PlayerId, target: arcana_ai::session::PassUntil, reply: oneshot::Sender<Result<StateResponse, String>> },
     Suggest { seat: PlayerId, deep: bool, reply: oneshot::Sender<Vec<Suggestion>> },
 }
@@ -237,9 +246,12 @@ fn run_match(
                 let _ = reply.send(contain(&what,
                     || core.bottom_cards_for(seat, ids).map_err(|e| e.to_string())));
             }
-            MatchCmd::SetAutoPass { seat, level, reply } => {
+            MatchCmd::SetAutoPass { seat, level, stops, reply } => {
                 let _ = reply.send(contain(&what, || {
                     core.set_auto_pass_for(seat, level);
+                    if let Some(stops) = stops {
+                        core.set_stops_for(seat, stops);
+                    }
                     Ok(core.snapshot_for(seat))
                 }));
             }
@@ -257,6 +269,7 @@ fn run_match(
                 let mut pm = meta.clone();
                 pm.actions = core.record().actions.clone();
                 pm.auto_pass = [0, 1].map(|seat| core.auto_pass_for(seat).into());
+                pm.stops = [0, 1].map(|seat| core.stops_for(seat).code());
                 write_transcript(path, &pm, &what);
             }
         }
@@ -304,9 +317,9 @@ impl MatchSender {
         self.ask(|reply| MatchCmd::Bottom { seat, ids, reply }).await
     }
     pub async fn set_auto_pass(
-        &self, seat: PlayerId, level: arcana_ai::session::AutoPass,
+        &self, seat: PlayerId, level: arcana_ai::session::AutoPass, stops: Option<Stops>,
     ) -> Result<StateResponse, String> {
-        self.ask(|reply| MatchCmd::SetAutoPass { seat, level, reply }).await
+        self.ask(|reply| MatchCmd::SetAutoPass { seat, level, stops, reply }).await
     }
     pub async fn pass_until(
         &self, seat: PlayerId, target: arcana_ai::session::PassUntil,
@@ -415,6 +428,7 @@ impl Matches {
         Some((path, PersistedMatch {
             code: code.to_string(), seed, seats: pseats, actions: Vec::new(),
             auto_pass: Default::default(),
+            stops: Default::default(),
         }))
     }
 
@@ -426,12 +440,14 @@ impl Matches {
     }
 
     /// Spawn a match's game thread. `actions` empty → a fresh game; non-empty →
-    /// resume by replaying the transcript. `auto_pass` is each seat's level.
+    /// resume by replaying the transcript. `auto_pass` is each seat's level,
+    /// `stops` each seat's stops.
     /// The `GameCore` (`!Send` via bots, though two-human has none) is BUILT
     /// INSIDE the thread from `Send` inputs.
     fn spawn_match(
         reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
-        actions: Vec<Action>, auto_pass: [AutoPass; 2], code: &str, persist: Option<PersistWriter>,
+        actions: Vec<Action>, auto_pass: [AutoPass; 2], stops: [Stops; 2], code: &str,
+        persist: Option<PersistWriter>,
     ) -> Result<mpsc::UnboundedSender<MatchCmd>, String> {
         let (tx, rx) = mpsc::unbounded_channel::<MatchCmd>();
         let code = code.to_string();
@@ -450,6 +466,9 @@ impl Matches {
                     };
                     for (seat, level) in (0..).zip(auto_pass) {
                         core.set_auto_pass_for(seat, level);
+                    }
+                    for (seat, chosen) in (0..).zip(stops) {
+                        core.set_stops_for(seat, chosen);
                     }
                     Ok(core)
                 });
@@ -512,7 +531,7 @@ impl Matches {
                 let persist = self.persist_writer(&pm.code, pm.seed, &seats);
                 match Self::spawn_match(
                     self.reg, pm.seed, deck0, deck1, pm.actions, pm.auto_pass.map(AutoPass::from),
-                    &pm.code, persist) {
+                    pm.stops.each_ref().map(|c| stops_of(c)), &pm.code, persist) {
                     Ok(tx) => (MatchStatus::Active, seats, Some(tx)),
                     Err(e) => {
                         eprintln!("[arcana-web] couldn't restore match {}: {e}", pm.code);
@@ -676,7 +695,8 @@ impl Matches {
         let persist = self.persist_writer(code, seed, &m_ref.seats);
         let kickoff = persist.clone();
         let tx = match Self::spawn_match(
-            reg, seed, deck0, deck1, Vec::new(), [AutoPass::default(); 2], code, persist) {
+            reg, seed, deck0, deck1, Vec::new(), [AutoPass::default(); 2], [Stops::default(); 2],
+            code, persist) {
             Ok(tx) => tx,
             Err(e) => {
                 // Roll the lobby back so the guest can retry (spawn failure is
@@ -796,9 +816,12 @@ impl Matches {
         rx.blocking_recv().map_err(|_| "match ended".to_string())?
     }
     fn set_auto_pass(&mut self, code: &str, seat: PlayerId, token: &str, level: AutoPass) -> Result<StateResponse, String> {
+        self.set_pass(code, seat, token, level, None)
+    }
+    fn set_pass(&mut self, code: &str, seat: PlayerId, token: &str, level: AutoPass, stops: Option<Stops>) -> Result<StateResponse, String> {
         let s = self.route(code, seat, token)?;
         let (reply, rx) = oneshot::channel();
-        s.0.send(MatchCmd::SetAutoPass { seat, level, reply }).map_err(|_| "match ended".to_string())?;
+        s.0.send(MatchCmd::SetAutoPass { seat, level, stops, reply }).map_err(|_| "match ended".to_string())?;
         rx.blocking_recv().map_err(|_| "match ended".to_string())?
     }
 }
@@ -917,6 +940,7 @@ mod tests {
             ],
             actions: Vec::new(),
             auto_pass: Default::default(),
+            stops: Default::default(),
         };
         std::fs::write(dir.join("RSTR.json"), serde_json::to_string(&pm).unwrap()).unwrap();
 
@@ -965,11 +989,16 @@ mod tests {
         };
 
         let levels = serde_json::json!(["default", "full_control"]);
-        m.set_auto_pass(&host.code, 1, &guest.token, AutoPass::FullControl).unwrap();
+        // The guest also sets stops of their own: every step of the host's
+        // turn, none of the guest's.
+        let mine = Stops::from_code("..........aaaaaaaaaa").unwrap();
+        m.set_pass(&host.code, 1, &guest.token, AutoPass::FullControl, Some(mine)).unwrap();
         // The join wrote both seats' defaults; wait for this command's write.
         let joined = serde_json::json!(["default", "default"]);
         let before = persisted_when(&|v| v["auto_pass"] != joined);
         assert_eq!(before["auto_pass"], levels, "the guest's choice is the guest's alone");
+        let stops = serde_json::json!([Stops::default().code(), mine.code()]);
+        assert_eq!(before["stops"], stops, "so are the guest's stops");
         let n = before["actions"].as_array().unwrap().len();
 
         drop(m);
@@ -982,10 +1011,15 @@ mod tests {
         let after = persisted_when(&|v| v["actions"].as_array().unwrap().len() > n);
         assert_eq!(after["auto_pass"], levels,
             "the restored match kept each seat's level and wrote them back");
+        assert_eq!(after["stops"], stops, "and each seat's stops");
+        let seat1 = m.snapshot(&host.code, 1, &guest.token).unwrap();
+        assert_eq!(seat1.stops, mine.code(), "the guest's page is told its own stops");
 
         let old: PersistedMatch = serde_json::from_str(
             r#"{"code":"OLDT","seed":1,"seats":[],"actions":[]}"#).unwrap();
         assert_eq!(old.auto_pass, [PersistedAutoPass::Default; 2]);
+        assert_eq!(old.stops.each_ref().map(|c| stops_of(c)), [Stops::default(); 2],
+            "a transcript from before stops loads with the default stops");
         let shared: PersistedMatch = serde_json::from_str(
             r#"{"code":"SHRD","seed":1,"seats":[],"actions":[],"auto_pass":"full_control"}"#).unwrap();
         assert_eq!(shared.auto_pass, [PersistedAutoPass::FullControl; 2]);

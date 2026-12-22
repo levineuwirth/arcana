@@ -25,10 +25,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use arcana_core::actions::Action;
 use arcana_core::engine::{new_game_first_player, step, EngineYield};
 use arcana_core::legal_actions::is_mana_activation;
-use arcana_core::objects::ObjectId;
+use arcana_core::objects::{GameObject, ObjectId};
 use arcana_core::record::GameRecord;
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::{describe_action, object_label};
+use arcana_core::stack::StackEntryKind;
 use arcana_core::state::{GameResult, GameState};
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice};
 use arcana_core::types::{CounterKind, PlayerId};
@@ -139,6 +140,13 @@ pub struct PermanentLook {
     pub id: ObjectId,
     /// Index into [`SavedGame::cards`].
     pub card: usize,
+    #[serde(flatten)]
+    pub marks: Marks,
+}
+
+/// What is true of a permanent now, beside how its card looks.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
+pub struct Marks {
     #[serde(default, skip_serializing_if = "is_false")]
     pub tapped: bool,
     #[serde(default, skip_serializing_if = "is_zero")]
@@ -164,6 +172,13 @@ pub struct StackLook {
     /// What it targets: a card's name, or "P0" and "P1" for the players.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub targets: Vec<String>,
+    /// An ability's printed text, so it reads as what it does, not only
+    /// whose it is. `None` for a spell, and for an ability with no text.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    /// A triggered ability, as against an activated one.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub triggered: bool,
 }
 
 /// One move, with the choices there were.
@@ -217,6 +232,44 @@ fn counter_name(k: &CounterKind, reg: &CardRegistry) -> String {
     }
 }
 
+pub(crate) fn marks(state: &GameState, reg: &CardRegistry, o: &GameObject) -> Marks {
+    let combat = state.combat.as_ref();
+    let mut counters: Vec<(String, u32)> = o.counters.iter()
+        .filter(|(_, n)| **n > 0).map(|(k, n)| (counter_name(k, reg), *n)).collect();
+    counters.sort();
+    Marks {
+        tapped: o.is_tapped(),
+        damage: o.damage_marked,
+        counters,
+        attached_to: o.attached_to,
+        attacking: combat.is_some_and(|c| c.attackers.iter().any(|a| a.object_id == o.id)),
+        blocking: combat.and_then(|c| c.blockers.iter()
+            .find(|b| b.object_id == o.id).map(|b| b.blocking)),
+    }
+}
+
+/// The stack, top first.
+pub(crate) fn stack_looks(state: &GameState, reg: &CardRegistry) -> Vec<StackLook> {
+    state.stack.iter().rev().map(|e| StackLook {
+        by: e.controller,
+        name: match state.objects.get(e.source) {
+            Some(_) => object_label(state, reg, e.source),
+            // Sacrificed or destroyed since: by its last look.
+            None => Some(object_view(state, reg, e.source).name).filter(|n| !n.is_empty())
+                .unwrap_or_else(|| "a card that has left".into()),
+        },
+        spell: e.card_id().is_some(),
+        targets: e.targets.targets.iter().map(|t| match t {
+            TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) =>
+                object_label(state, reg, *id),
+            TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) =>
+                format!("P{p}"),
+        }).collect(),
+        text: arcana_core::render::stack_ability_text(state, reg, e),
+        triggered: matches!(e.kind, StackEntryKind::TriggeredAbility { .. }),
+    }).collect()
+}
+
 /// Collects positions and card looks, each distinct one once.
 #[derive(Default)]
 struct Album {
@@ -238,7 +291,6 @@ impl Album {
     }
 
     fn position(&mut self, state: &GameState, reg: &CardRegistry) -> usize {
-        let combat = state.combat.as_ref();
         let seats = (0..state.num_players()).map(|p| {
             let ps = state.player(p);
             let mut pile = |zone: Zone| -> Vec<usize> {
@@ -250,21 +302,8 @@ impl Album {
                 (pile(Zone::Hand(p)), pile(Zone::Graveyard(p)), pile(Zone::Exile));
             let battlefield = state.objects.objects_in_zone(Zone::Battlefield)
                 .filter(|o| o.controller == p)
-                .map(|o| {
-                    let mut counters: Vec<(String, u32)> = o.counters.iter()
-                        .filter(|(_, n)| **n > 0).map(|(k, n)| (counter_name(k, reg), *n)).collect();
-                    counters.sort();
-                    PermanentLook {
-                        id: o.id,
-                        card: self.card(state, reg, o.id),
-                        tapped: o.is_tapped(),
-                        damage: o.damage_marked,
-                        counters,
-                        attached_to: o.attached_to,
-                        attacking: combat.is_some_and(|c| c.attackers.iter().any(|a| a.object_id == o.id)),
-                        blocking: combat.and_then(|c| c.blockers.iter()
-                            .find(|b| b.object_id == o.id).map(|b| b.blocking)),
-                    }
+                .map(|o| PermanentLook {
+                    id: o.id, card: self.card(state, reg, o.id), marks: marks(state, reg, o),
                 }).collect();
             SeatLook {
                 life: ps.life, poison: ps.poison_counters, energy: ps.energy,
@@ -273,17 +312,7 @@ impl Album {
                 hand, graveyard, exile, battlefield,
             }
         }).collect();
-        let stack = state.stack.iter().rev().map(|e| StackLook {
-            by: e.controller,
-            name: object_label(state, reg, e.source),
-            spell: e.card_id().is_some(),
-            targets: e.targets.targets.iter().map(|t| match t {
-                TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) =>
-                    object_label(state, reg, *id),
-                TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) =>
-                    format!("P{p}"),
-            }).collect(),
-        }).collect();
+        let stack = stack_looks(state, reg);
         let look = Position {
             turn: state.turn.turn_number,
             phase: format!("{:?}", state.turn.phase),
@@ -591,7 +620,7 @@ mod tests {
                 assert_eq!((look.life, look.library, look.hand.len()), (p.life, p.library_count, p.hand_count), "move {n}");
                 let got: Vec<_> = look.battlefield.iter().map(|c| {
                     let card = &g.cards[c.card];
-                    (c.id, card.name.clone(), card.power, card.toughness, c.tapped)
+                    (c.id, card.name.clone(), card.power, card.toughness, c.marks.tapped)
                 }).collect();
                 let want: Vec<_> = p.battlefield.iter()
                     .map(|c| (c.id, c.name.clone(), c.power, c.toughness, c.tapped)).collect();
