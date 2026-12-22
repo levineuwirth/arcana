@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10352
+selected	10362
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrade.yaml	instant-speed-on-opponents-turn-and-target-removed-in-response	unsupported	adapter	cast.mode
 scenarios/cards/abrade.yaml	mode-1-and-mode-2-target-restrictions	unsupported	adapter	cast.mode
@@ -1081,6 +1081,8 @@ scenarios/cards/dryad-militant.yaml	lethal-damage-spell-is-exiled-before-sba-kil
 scenarios/cards/dryad-militant.yaml	zero-toughness-spell-is-exiled-before-sba-kills-militant	fail	untriaged	step 3 expect: stab zone is graveyard, not exile
 scenarios/cards/dryad-sophisticate.yaml	blockable-against-basic-lands-unblockable-against-nonbasic-land	fail	untriaged	step 8 illegal: accepted an illegal move: Block([("turtle", "dryad")])
 scenarios/cards/dryad-sophisticate.yaml	nonbasic-land-with-basic-land-type-makes-unblockable	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("cub", "dryad")])
+scenarios/cards/dubious-delicacy.yaml	cannot-sacrifice-dubious-delicacy-for-multiple-costs	unsupported	adapter	activate.sacrifice
+scenarios/cards/dubious-delicacy.yaml	nontoken-food-pays-sacrifice-a-food-cost	unsupported	adapter	activate.sacrifice
 scenarios/cards/dundoolin-weaver.yaml	does-not-trigger-with-fewer-than-three-creatures	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/dune-diviner.yaml	single-desert-cannot-pay-both-mana-and-tap-cost	unsupported	adapter	activate.tap
 scenarios/cards/dune-diviner.yaml	two-deserts-pay-mana-and-tap-cost-separately	unsupported	adapter	activate.tap
@@ -2587,6 +2589,8 @@ scenarios/cards/numot-the-devastator.yaml	targets-chosen-then-payment-declined	f
 scenarios/cards/numot-the-devastator.yaml	zero-targets-chosen-and-mana-still-paid	fail	untriaged	step 5 expect: m1 tapped is false, not true; p1 tapped is false, not true; p2 tapped is false, not true
 scenarios/cards/nurturing-presence.yaml	enchanting-opponents-creature-triggers-only-for-its-controller	fail	untriaged	step 11 expect: 0 on the stack, not 1
 scenarios/cards/nurturing-presence.yaml	spirit-token-triggers-granted-ability-on-enchanted-creature	fail	untriaged	step 6 expect: 0 on the stack, not 1
+scenarios/cards/nutrient-block.yaml	cannot-sacrifice-nutrient-block-to-pay-two-costs	unsupported	adapter	activate.sacrifice
+scenarios/cards/nutrient-block.yaml	nontoken-food-pays-sacrifice-a-food-cost-and-draws	unsupported	adapter	activate.sacrifice
 scenarios/cards/oath-of-the-ancient-wood.yaml	entering-enchantment-creature-can-be-targeted-by-trigger	partial	untriaged	never asked for may, object.types
 scenarios/cards/ob-nixiliss-cruelty.yaml	exiles-creature-destroyed-later-same-turn	fail	untriaged	step 5 expect: ceratops zone is graveyard, not exile; bob's graveyard has 1 cards, not 0
 scenarios/cards/ob-nixiliss-cruelty.yaml	replacement-effect-expires-after-this-turn	partial	adapter	player.exile
@@ -3014,6 +3018,7 @@ scenarios/cards/ruby-daring-tracker.yaml	mana-ability-adds-green	unsupported	ada
 scenarios/cards/ruin-ghost.yaml	returned-land-enters-untapped-or-applies-enters-tapped-and-etb-trigger	fail	untriaged	step 3 expect: tapped_plains zone is exile, not battlefield
 scenarios/cards/ruin-ghost.yaml	returned-land-is-new-object-dropping-counters-aura-tapped-and-targeting	unsupported	adapter	step 1 activate: which ability
 scenarios/cards/ruin-ghost.yaml	stolen-land-returns-under-your-control-not-owners	fail	untriaged	step 6 expect: bob_mtn zone is exile, not battlefield; bob_mtn controller is player 1, not alice
+scenarios/cards/ruinous-rampage.yaml	x-artifacts-have-x-zero-on-battlefield-and-are-exiled	unsupported	adapter	cast.mode
 scenarios/cards/rummaging-goblin.yaml	cannot-activate-with-empty-hand	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "goblin", targets: None, pay: None, x: None })
 scenarios/cards/rummaging-goblin.yaml	discard-is-paid-as-cost-before-draw-resolves	fail	untriaged	step 1 expect: goblin tapped is false, not true; fodder zone is hand, not graveyard
 scenarios/cards/rune-scarred-demon.yaml	has-flying	partial	adapter	object.colors, object.subtypes, object.types
@@ -4002,6 +4007,8 @@ scenarios/cards/vona-butcher-of-magan.yaml	attack-then-activate-before-blockers-
 scenarios/cards/voracious-greatshark.yaml	uncounterable-creature-spell-still-resolves	fail	untriaged	step 4 expect: koma zone is graveyard, not battlefield
 scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2220): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
 scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2220): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
+scenarios/cards/vote-out.yaml	mana-ability-tapped-or-sacrificed-cannot-also-convoke	unsupported	adapter	cast.convoke
+scenarios/cards/vote-out.yaml	multicolored-creature-pays-colored-or-generic-only-one-mana	unsupported	adapter	cast.convoke
 scenarios/cards/vryn-wingmare.yaml	cost-increase-applied-before-cost-reduction-on-colored-mana-cost	partial	adapter	object.mana_value
 scenarios/cards/vryn-wingmare.yaml	taxes-both-players-noncreature-spells-not-creature-or-artifact-creature-spells	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["bob"]), pay: None, x: None })
 scenarios/cards/wake-of-vultures.yaml	sacrifice-itself-as-only-creature-has-no-effect	unsupported	adapter	activate.sacrifice
@@ -4558,6 +4565,7 @@ scenarios/core/land-subtypes.yaml	common-land-with-basic-land-type-is-not-basic	
 scenarios/core/land-subtypes.yaml	desert-can-sacrifice-itself-for-sacrifice-a-desert-cost	unsupported	adapter	activate.sacrifice
 scenarios/core/land-subtypes.yaml	desert-subtype-recognized-by-cards-and-grants-no-intrinsic-mana	fail	untriaged	step 3 pass_until: accepted search ["passage"]
 scenarios/core/land-subtypes.yaml	effect-putting-common-land-onto-battlefield-tapped-overrides-type-count	fail	untriaged	step 3 expect: alice's tokens are {"": 1}, not {"Food": 1}
+scenarios/core/land-subtypes.yaml	planet-subtype-has-no-intrinsic-abilities-and-is-recognized-by-cards	unsupported	adapter	cast.mode
 scenarios/core/land-subtypes.yaml	ramunap-ruins-can-sacrifice-itself-for-sacrifice-a-desert-cost	unsupported	adapter	activate.sacrifice
 scenarios/core/landfall.yaml	controller-orders-several-landfall-triggers	fail	untriaged	step 4 expect: bob has 20 life, not 19; alice's tokens are {"Elf": 1}, not {}
 scenarios/core/landfall.yaml	landfall-trigger-order-changes-outcome-counters-and-doubling	fail	untriaged	step 4 expect: hydra lacks vigilance
