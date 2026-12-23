@@ -25,6 +25,7 @@ pub mod deckstore;
 pub mod matchmaking;
 pub mod savedgame;
 pub mod review;
+pub mod library;
 #[cfg(test)]
 mod theme_contrast;
 #[cfg(test)]
@@ -75,7 +76,11 @@ pub struct ImportedDeck {
     pub name: String,
     pub main: Vec<DeckEntry>,
     pub sideboard: Vec<DeckEntry>,
+    /// Every name the catalog lacks, with its copies in the whole list.
     pub unresolved: Vec<(String, u32)>,
+    /// Those that stood in the sideboard, with their copies there; the rest
+    /// leave the maindeck short.
+    pub unresolved_sideboard: Vec<(String, u32)>,
     /// The lines of the list that could not be read, as written.
     pub skipped: Vec<String>,
 }
@@ -94,6 +99,7 @@ pub fn resolve_import(reg: &CardRegistry, text: &str) -> ImportedDeck {
         main: proj(&p.main),
         sideboard: proj(&p.sideboard),
         unresolved: p.unresolved,
+        unresolved_sideboard: p.unresolved_sideboard,
         skipped: p.skipped,
     }
 }

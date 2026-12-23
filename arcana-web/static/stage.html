@@ -113,6 +113,9 @@
   .foe .ag { font-size: 12px; color: var(--text-faint); font-style: italic; line-height: 1.35; min-height: 2.6em; }
   .foe .ftr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .foe.custom .art { display: flex; align-items: center; justify-content: center; color: var(--text-faint); font-size: 28px; }
+  /* Its two lists each take a line: a library list's name is long. */
+  .foe.custom .ftr { flex-direction: column; align-items: stretch; gap: 6px; }
+  .foe.custom .ftr select { width: 100%; min-width: 0; }
 
   /* ---- Config band + Begin ------------------------------------------------ */
   .band {
@@ -266,7 +269,37 @@
     for (const c of ls) { const d = document.createElement("span"); d.className = "pip " + c; into.appendChild(d); }
   }
 
-  // ---- deck options (saved decks via Arcana.Decks + sample) ----
+  // ---- what was chosen, kept across a visit to the library ----
+  const KEEP = "arcana.stage";
+  function kept() { try { return JSON.parse(sessionStorage.getItem(KEEP) || "{}"); } catch (e) { return {}; } }
+  function keep(part) { try { sessionStorage.setItem(KEEP, JSON.stringify(Object.assign(kept(), part))); } catch (e) { /* not kept */ } }
+
+  // ---- the deck library: lists the player did not write ----
+  // Its groups, or none where there is no library or it is not this machine's.
+  let libraryGroups = [];
+  const libraryDecks = new Map(); // id -> { deck, list }
+  async function loadLibrary() {
+    try { libraryGroups = (await A.Api.library({ limit: 1 })).groups.filter((g) => g.ready > 0); }
+    catch (e) { libraryGroups = []; }
+  }
+  async function libraryDeck(id) {
+    if (!libraryDecks.has(id)) libraryDecks.set(id, await A.Api.libraryDeck(id));
+    return libraryDecks.get(id);
+  }
+  function cardIds(entries) {
+    const out = [];
+    for (const e of entries || []) for (let n = 0; n < e.count; n++) out.push(e.info.id);
+    return out;
+  }
+  /** A select's option for a library list, made if it is not there. */
+  function libraryOption(sel, got, before) {
+    const value = "lib:" + got.deck.id;
+    if (![...sel.options].some((o) => o.value === value)) sel.add(new Option(got.deck.name + " (library)", value), before);
+    return value;
+  }
+  const toLibrary = (side) => { location.href = "/library?pick=" + side; };
+
+  // ---- deck options (saved decks via Arcana.Decks + sample + the library) ----
   let sampleIds = null;
   async function deckOptions() {
     const sel = document.getElementById("your-deck");
@@ -274,14 +307,21 @@
     const decks = A.Decks.list();
     for (const d of decks) sel.add(new Option(d.name, "saved:" + d.id));
     sel.add(new Option("— Sample deck —", "sample"));
+    if (libraryGroups.length) sel.add(new Option("Choose from the library…", "__library"));
     sel.value = decks.length ? "saved:" + decks[0].id : "sample";
   }
 
-  // → { ids:[cardId…], name, deckId } ; deckId is null for the sample.
+  // → { ids:[cardId…], name, deckId } ; deckId is null for a deck that is not
+  // one of the player's own (the sample, a library list).
   async function idsForSelection(value) {
     if (value === "sample") {
       if (!sampleIds) sampleIds = await A.Api.sampleDeck();
       return { ids: sampleIds, name: "Sample deck", deckId: null };
+    }
+    if (value.startsWith("lib:")) {
+      const got = await libraryDeck(value.slice(4));
+      if (got.deck.missing) return { ids: null, name: got.deck.name, deckId: null, short: got.deck.missing };
+      return { ids: cardIds(got.list.main), name: got.deck.name, deckId: null };
     }
     const id = value.slice(6);
     const d = A.Decks.get(id);
@@ -308,7 +348,15 @@
   // ---- your deck -> identity ----
   async function loadYourDeck() {
     const value = document.getElementById("your-deck").value;
-    const { ids, name, deckId } = await idsForSelection(value);
+    if (value === "__library") {
+      // Leave the list on what is played, for when the player comes back.
+      const sel = document.getElementById("your-deck"), was = kept().you;
+      sel.value = was && [...sel.options].some((o) => o.value === was) ? was : "sample";
+      return toLibrary("you");
+    }
+    keep({ you: value });
+    const { ids, name, deckId, short } = await idsForSelection(value);
+    if (short) { setHint("That list has " + short + " cards Arcana doesn't have yet."); G.your = null; refreshBegin(); return; }
     if (!ids || ids.length < 7) { setHint("That deck has fewer than 7 cards."); G.your = null; refreshBegin(); return; }
     const view = await A.Api.deckIdentity(ids, name);     // { identity, portrait_name, colors, portrait_candidates }
     const identity = Object.assign({}, view.identity);
@@ -387,42 +435,91 @@
     }
     ftr.append(pips, tags);
     body.append(nm, ag, ftr); el.appendChild(body);
-    el.onclick = () => selectFoe(el, {
-      profile: p.profile, agenda: p.agenda, deck: p.deck, identity: p.identity, difficulty: p.difficulty,
-    });
+    el.onclick = () => {
+      keep({ foe: "rival:" + p.id });
+      selectFoe(el, { profile: p.profile, agenda: p.agenda, deck: p.deck, identity: p.identity, difficulty: p.difficulty });
+    };
     return el;
   }
 
+  /** Any deck as the rival: one of the player's own, the sample, or a list
+      from the library, chosen there or drawn at random. */
   function customCard() {
     const el = document.createElement("button");
     el.className = "foe custom"; el.dataset.id = "__custom";
     const art = document.createElement("div"); art.className = "art"; art.textContent = "+";
     const body = document.createElement("div"); body.className = "body";
-    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = "Custom deck";
-    const ag = document.createElement("div"); ag.className = "ag"; ag.textContent = "Spar against one of your saved decks.";
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = "Any deck";
+    const ag = document.createElement("div"); ag.className = "ag";
+    ag.textContent = libraryGroups.length ? "Play against one of your decks, or a list from the library."
+                                          : "Spar against one of your saved decks.";
     const ftr = document.createElement("div"); ftr.className = "ftr";
     const pick = document.createElement("select"); pick.style.maxWidth = "100%";
+    pick.setAttribute("aria-label", "The rival's deck");
     for (const d of A.Decks.list()) pick.add(new Option(d.name, d.id));
     pick.add(new Option("— Sample —", "__sample"));
+    const firstLibrary = pick.options.length;
+    if (libraryGroups.length) {
+      if (libraryGroups.length > 1) pick.add(new Option("A random list", "rand:*"));
+      for (const g of libraryGroups) pick.add(new Option("A random " + g.name + " list", "rand:" + g.key));
+      pick.add(new Option("Choose from the library…", "__library"));
+    }
     const diff = document.createElement("select");
+    diff.setAttribute("aria-label", "How well the rival plays");
     for (const d of ["Easy", "Normal", "Hard"]) diff.add(new Option(d, d));
     diff.value = "Normal";
     ftr.append(pick, diff);
     body.append(nm, ag, ftr); el.append(art, body);
+    let shown = pick.value;
     const choose = async () => {
-      const v = pick.value;
-      const { ids, name } = v === "__sample"
-        ? { ids: (sampleIds ||= await A.Api.sampleDeck()), name: "Sample deck" }
-        : { ids: A.Decks.ids(v).main, name: (A.Decks.get(v) || {}).name || "Deck" };
-      if (!ids || ids.length < 7) { setHint("That custom deck has fewer than 7 cards."); return; }
-      const view = await A.Api.deckIdentity(ids, name);
-      selectFoe(el, {
-        profile: { name: name }, agenda: "A challenger of your own making.",
-        deck: ids, identity: view.identity, difficulty: diff.value,
-      });
+      let v = pick.value;
+      if (v === "__library") { pick.value = shown; keep({ foeDifficulty: diff.value }); return toLibrary("foe"); }
+      try {
+        if (v.startsWith("rand:")) {
+          const got = await A.Api.libraryRandom(v === "rand:*" ? null : v.slice(5));
+          libraryDecks.set(got.deck.id, got);
+          v = pick.value = libraryOption(pick, got, pick.options[firstLibrary] || null);
+        }
+        let ids, name, agenda = "A challenger of your own making.";
+        if (v.startsWith("lib:")) {
+          const got = await libraryDeck(v.slice(4));
+          if (got.deck.missing) { setHint("That list has " + got.deck.missing + " cards Arcana doesn't have yet."); return; }
+          ids = cardIds(got.list.main); name = got.deck.name; agenda = "A " + got.deck.format + " list from the library.";
+        } else if (v === "__sample") {
+          ids = (sampleIds ||= await A.Api.sampleDeck()); name = "Sample deck";
+        } else {
+          ids = A.Decks.ids(v).main; name = (A.Decks.get(v) || {}).name || "Deck";
+        }
+        if (!ids || ids.length < 7) { setHint("That deck has fewer than 7 cards."); return; }
+        const view = await A.Api.deckIdentity(ids, name);
+        shown = v;
+        ag.textContent = "Against " + name + ".";
+        // The deck's own picture, as the rivals have theirs.
+        art.replaceChildren();
+        if (view.portrait_name) {
+          const img = document.createElement("img");
+          img.src = A.artCrop(view.portrait_name); img.alt = view.portrait_name;
+          img.onerror = () => { img.onerror = null; img.src = A.art(view.portrait_name); };
+          art.appendChild(img);
+        } else art.textContent = "+";
+        keep({ foe: "deck:" + v, foeDifficulty: diff.value });
+        selectFoe(el, { profile: { name: name }, agenda, deck: ids, identity: view.identity, difficulty: diff.value });
+      } catch (e) {
+        setHint("That deck couldn't be loaded — " + (e && e.message ? e.message : "try another."));
+      }
     };
     pick.onchange = choose; diff.onchange = () => { if (el.classList.contains("sel")) choose(); };
     el.onclick = (e) => { if (e.target === pick || e.target === diff) return; choose(); };
+    // Take a deck by its value in the list: a library list is added first.
+    el.take = async (value, difficulty) => {
+      if (value.startsWith("lib:")) {
+        try { libraryOption(pick, await libraryDeck(value.slice(4)), pick.options[firstLibrary] || null); } catch (e) { return; }
+      }
+      if (![...pick.options].some((o) => o.value === value)) return;
+      pick.value = value;
+      if (difficulty) diff.value = difficulty;
+      await choose();
+    };
     return el;
   }
 
@@ -591,11 +688,28 @@
   (async function init() {
     try {
       await A.Decks.ready; // let a newer server deck store land first
+      await loadLibrary();
       await deckOptions();
-      // Preselect a deck if linked from My Decks (/?deck=<id>).
-      const wanted = new URLSearchParams(location.search).get("deck");
-      if (wanted && A.Decks.get(wanted)) document.getElementById("your-deck").value = "saved:" + wanted;
+      // What this visit asks for: a deck linked from My Decks (/?deck=<id>),
+      // or a list chosen in the library for one side (/?lib=<id>, /?foe=<id>).
+      // Then what was chosen before the library was opened.
+      const asked = new URLSearchParams(location.search), was = kept();
+      const sel = document.getElementById("your-deck");
+      let you = asked.get("lib") ? "lib:" + asked.get("lib")
+              : asked.get("deck") && A.Decks.get(asked.get("deck")) ? "saved:" + asked.get("deck") : was.you;
+      if (you && you.startsWith("lib:")) {
+        try { you = libraryOption(sel, await libraryDeck(you.slice(4)), sel.options[sel.options.length - 1]); } catch (e) { you = null; }
+      }
+      if (you && [...sel.options].some((o) => o.value === you)) sel.value = you;
+      const foe = asked.get("foe") ? "deck:lib:" + asked.get("foe") : was.foe;
+      if (asked.has("lib") || asked.has("foe") || asked.has("deck")) history.replaceState(null, "", "/");
       await Promise.all([loadYourDeck(), loadFoes()]);
+      if (foe && foe.startsWith("rival:")) {
+        const card = document.querySelector('.foe[data-id="' + CSS.escape(foe.slice(6)) + '"]');
+        if (card) card.click();
+      } else if (foe && foe.startsWith("deck:")) {
+        await document.querySelector(".foe.custom").take(foe.slice(5), was.foeDifficulty);
+      }
     } catch (e) {
       setHint("Failed to load the Stage. Is the server running?");
     }

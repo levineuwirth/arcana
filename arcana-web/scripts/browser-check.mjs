@@ -12,13 +12,14 @@
 // deck-store, game-store and art-cache directories and Scryfall unreachable (the proxy
 // variables point at a closed port), so the check is offline and leaves
 // nothing behind, and seeds three decks (a list, its variation and a fork)
-// so My Decks and the Stage have something to lay out, and plays a short game
+// so My Decks and the Stage have something to lay out, three lists in a deck
+// library (two ready to play, one with a missing card), and plays a short game
 // so Games has one to list and to open; with --base it checks
 // a server already running and seeds nothing. Chrome is
 // --chrome, $CHROME, or the Playwright cache's Chrome for Testing; it is
 // driven over the DevTools protocol with Node's own WebSocket, no package.
 //
-// For each of /, /duel, /deck, /decks, /games and the seeded game's own page,
+// For each of /, /duel, /deck, /decks, /library, /games and the seeded game's own page,
 // in dark, light and cappuccino, at
 // 390x844, 1000x800 and 1440x900, it requires:
 //   - no uncaught exception;
@@ -41,7 +42,7 @@
 //     holds there: --text, --text-on-glow, --link or --link-hover;
 //   - on the play screen, lethal poison drawn opaque through its whole pulse,
 //     with the pulse on its ring;
-//   - one top bar built by app.js (A5.2): one wordmark, the one link set (Stage, Games, My Decks, Deckbuilder, in that order) with
+//   - one top bar built by app.js (A5.2): one wordmark, the one link set (Stage, Games, My Decks, Library, Deckbuilder, in that order) with
 //     aria-current on the page's own link and on no other; and one theme
 //     switcher, in the bar or (on the play screen) its menu;
 //   - on each page, once (dark, 1000 px), Arcana.Dialog: a confirm opens as an
@@ -61,6 +62,12 @@
 //   - in the deckbuilder, once (dark, 1000 px), with a seeded deck open: every
 //     stat meter's fill is drawn, with a height and a width in proportion to
 //     the share it was given;
+//   - in the library, once (dark, 1000 px): only the lists that can be played
+//     are shown until the rest are asked for; a list opens to its cards;
+//     "Play against" and the Stage's "Choose from the library" set the two
+//     sides on the Stage, each kept while the other is chosen;
+//   - on My Decks, once (dark, 1000 px): importing a list with missing cards
+//     says which, apart for the sideboard, and keeps nothing until told to;
 //   - on the saved game, once (dark, 1000 px): its review counts the choices
 //     checked, draws one curve with the place in the game marked on it, and
 //     shows a choice's options with the move made among them; the other
@@ -74,9 +81,9 @@
 //     "Every step" adds the passes, and Delete, once confirmed, empties Games;
 //   - on the Stage, once: with "Start games in full screen" on, Begin enters
 //     full screen and opens the game without leaving it; Back returns;
-//   - no sideways scroll at 1000 px and wider, nor on the play screen at 390. At 390 px it reports the
-//     overflow and fails only with --require-narrow (A5.3 makes it a
-//     requirement).
+//   - no sideways scroll at 1000 px and wider, nor at 390 on any page but
+//     the deckbuilder, whose overflow at 390 px is reported and fails only
+//     with --require-narrow (A5.3 makes it a requirement).
 // --shots DIR writes a PNG per case as <page>-<theme>-<width>.png, and one
 // with a dialog open as <page>-<theme>-<width>-dialog.png. For
 // screenshots with card art, --online lets the server reach Scryfall and
@@ -90,7 +97,7 @@ import { inflateSync } from "node:zlib";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = [["stage", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["games", "/games"]];
+const PAGES = [["stage", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["library", "/library"], ["games", "/games"]];
 const THEMES = ["dark", "light", "cappuccino"];
 const WIDTHS = [[390, 844], [1000, 800], [1440, 900]];
 // A served face may be reported by its CSS family or by the name in the font
@@ -134,6 +141,7 @@ async function startServer(bin, scratch) {
   const port = await freePort();
   const env = { ...process.env, HOST: "127.0.0.1", PORT: String(port),
     ARCANA_DECK_STORE: join(scratch, "decks"), ARCANA_GAME_STORE: join(scratch, "games"),
+    ARCANA_DECK_LIBRARY: seedLibrary(join(scratch, "library")),
     ARCANA_ART_CACHE: opt("--art-cache") || join(scratch, "art") };
   if (!flag("--online")) {
     for (const k of ["HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"]) env[k] = "http://127.0.0.1:9";
@@ -433,7 +441,7 @@ const SEED_DECKS = `(async () => {
   return Arcana.Decks.list().length;
 })()`;
 
-const LINKS = [["Stage", "/"], ["Games", "/games"], ["My Decks", "/decks"], ["Deckbuilder", "/deck"]];
+const LINKS = [["Stage", "/"], ["Games", "/games"], ["My Decks", "/decks"], ["Library", "/library"], ["Deckbuilder", "/deck"]];
 
 // The shared top bar, as the page renders it.
 async function topBar(cdp, path, fail) {
@@ -810,6 +818,101 @@ async function review(cdp, fail) {
   }
 }
 
+/** Three lists for the deck library: two that can be played, in two
+    formats, and one with a card no build has. */
+let seededLibrary = false;
+function seedLibrary(dir) {
+  seededLibrary = true;
+  const lists = {
+    "PI/burn.txt": "About\nName Library Burn\n\nDeck\n20 Mountain\n4 Shock\n4 Goblin Guide\n4 Lava Spike\n",
+    "MO/elves.txt": "About\nName Library Elves\n\nDeck\n20 Forest\n4 Llanowar Elves\n4 Elvish Mystic\n",
+    "MO/short.txt": "About\nName Library Short\n\nDeck\n20 Island\n4 Opt\n3 No Such Card At All\n",
+  };
+  for (const [path, text] of Object.entries(lists)) {
+    mkdirSync(join(dir, path.split("/")[0]), { recursive: true });
+    writeFileSync(join(dir, path), text);
+  }
+  return dir;
+}
+
+/** The deck library: only lists that can be played are shown until the rest
+    are asked for; a list opens to its cards; "Play against" and, from the
+    Stage, "Choose from the library" set the two sides there, each kept while
+    the other is chosen. Leaves the page on the Stage. */
+async function libraryCheck(cdp, fail) {
+  const rows = `[...document.querySelectorAll(".lists .name button")].map((b) => b.textContent)`;
+  const settle = async (want, what) => {
+    const got = await cdp.eval(`(async () => {
+      for (let n = 0; n < 60; n++) { if (${want}) return true; await new Promise((r) => setTimeout(r, 100)); }
+      return false;
+    })()`);
+    if (!got) fail(what);
+    return got;
+  };
+  if (!await settle(`document.querySelectorAll(".lists > li").length === 2`, "the library does not list its two ready lists")) return;
+  const first = await cdp.eval(`({ names: ${rows}, lead: document.querySelector(".lead").textContent,
+    acts: [...document.querySelectorAll(".lists > li")[0].querySelectorAll(".acts a, .acts button")].map((e) => e.textContent) })`);
+  if (String(first.names) !== "Library Burn,Library Elves" || !/^2 lists ready to play, of 3 /.test(first.lead)
+      || String(first.acts) !== "Play,Play against,Add to My Decks") fail(`the library shows ${JSON.stringify(first)}`);
+  await cdp.eval(`document.querySelector(".filters input[type=checkbox]").click()`);
+  await settle(`document.querySelectorAll(".lists > li").length === 3`, "the list with a missing card is not shown when asked for");
+  const short = await cdp.eval(`(() => {
+    const li = [...document.querySelectorAll(".lists > li")].find((l) => l.textContent.includes("Library Short"));
+    return li && { said: (li.querySelector(".what .short") || {}).textContent, acts: [...li.querySelectorAll(".acts a")].length };
+  })()`);
+  if (!short || !/^3 cards missing/.test(short.said || "") || short.acts) fail(`the short list shows ${JSON.stringify(short)}`);
+  await cdp.eval(`document.querySelector(".lists .name button").click()`);
+  await settle(`!!document.querySelector(".lists .cards")`, "a list does not open to its cards");
+  const cards = await cdp.eval(`document.querySelector(".lists .cards").textContent`);
+  if (!cards.includes("Goblin Guide") || !cards.includes("Lands (20)")) fail(`the opened list shows: ${cards.slice(0, 120)}`);
+
+  // Against a list: the Stage has it as the rival.
+  let loaded = cdp.once("Page.loadEventFired", 60000);
+  await cdp.eval(`[...document.querySelectorAll(".lists > li")].find((l) => l.textContent.includes("Library Elves"))
+    .querySelector('.acts a[href^="/?foe="]').click()`);
+  await loaded;
+  await settle(`!document.getElementById("begin").disabled && !!document.querySelector(".foe.custom.sel")`, "Play against did not choose the rival on the Stage");
+  const foe = await cdp.eval(`document.querySelector(".foe.custom select").selectedOptions[0].textContent`);
+  if (foe !== "Library Elves (library)") fail(`the rival's deck is ${foe}`);
+  // And mine from the library, with the rival kept.
+  loaded = cdp.once("Page.loadEventFired", 60000);
+  await cdp.eval(`(() => { const s = document.getElementById("your-deck"); s.value = "__library"; s.dispatchEvent(new Event("change")); })()`);
+  await loaded;
+  if (!await settle(`!!document.querySelector(".picking") && document.querySelectorAll(".lists > li").length === 2`, "the library did not open to choose a deck")) return;
+  const pick = await cdp.eval(`[...document.querySelectorAll(".lists > li")[0].querySelectorAll(".acts a, .acts button")].map((e) => e.textContent)`);
+  if (String(pick) !== "Choose") fail(`choosing a deck offers ${pick}`);
+  loaded = cdp.once("Page.loadEventFired", 60000);
+  await cdp.eval(`document.querySelector(".lists .acts a").click()`);
+  await loaded;
+  await settle(`!document.getElementById("begin").disabled && !!document.querySelector(".foe.custom.sel")`, "the chosen deck and the kept rival are not both set");
+  const both = await cdp.eval(`({ you: document.getElementById("your-deck").selectedOptions[0].textContent,
+    foe: document.querySelector(".foe.custom select").selectedOptions[0].textContent,
+    hint: document.getElementById("hint").textContent, path: location.pathname + location.search })`);
+  if (both.you !== "Library Burn (library)" || both.foe !== "Library Elves (library)" || !both.hint.includes("Library Elves") || both.path !== "/") {
+    fail(`after choosing both decks the Stage shows ${JSON.stringify(both)}`);
+  }
+}
+
+/** My Decks' import says what it found before it keeps a list that is short. */
+async function importCheck(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    const before = Arcana.Decks.list().length;
+    document.getElementById("import").click();
+    const t = document.getElementById("imp-text");
+    t.value = "Deck\\n4 Shock\\n3 No Such Card At All\\n20 Mountain\\n\\nSideboard\\n2 Nor This One\\n";
+    t.dispatchEvent(new Event("input"));
+    document.getElementById("imp-do").click();
+    for (let n = 0; n < 50 && !document.getElementById("imp-report").textContent; n++) await new Promise((r) => setTimeout(r, 100));
+    const out = { report: document.getElementById("imp-report").textContent, button: document.getElementById("imp-do").textContent,
+                  open: !document.getElementById("imp").hidden, kept: Arcana.Decks.list().length - before };
+    document.getElementById("imp-close").click();
+    return out;
+  })()`);
+  if (!seen.open || seen.kept !== 0 || seen.button !== "Save it 3 short"
+      || !seen.report.includes("24 of 27 main-deck cards found") || !seen.report.includes("3 No Such Card At All")
+      || !seen.report.includes("from the sideboard: 2 Nor This One")) fail(`an import with missing cards shows ${JSON.stringify(seen)}`);
+}
+
 async function seed(cdp, base) {
   const loaded = cdp.once("Page.loadEventFired", 60000);
   await cdp.send("Page.navigate", { url: base + "/decks" });
@@ -868,7 +971,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     }
     if (m.sw > w) {
       const what = `overflows sideways: ${m.sw}px of content in ${w}px`;
-      if (w >= 1000 || requireNarrow || pageName === "play") fail(what); else notes.push(`${label}: ${what}`);
+      if (w >= 1000 || requireNarrow || pageName !== "deckbuilder") fail(what); else notes.push(`${label}: ${what}`);
     }
     const found = await cdp.eval(MARK_SAMPLES);
     const { root } = await cdp.send("DOM.getDocument", { depth: 0 });
@@ -911,6 +1014,9 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("Concede check", () => staleConcede(cdp, fail));
     }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
+    if (pageName === "decks" && theme === "dark" && w === 1000) await guard("import", () => importCheck(cdp, fail));
+    // Only against the library this script seeded.
+    if (pageName === "library" && theme === "dark" && w === 1000 && seededLibrary) await guard("library", () => libraryCheck(cdp, fail));
   } finally {
     cdp.listeners.splice(cdp.listeners.indexOf(listener), 1);
     await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });

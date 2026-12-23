@@ -404,6 +404,16 @@
     import: (text) => call("POST", "/import", { text }),
     legality: (body) => call("POST", "/legality", body),
     sampleDeck: () => call("GET", "/sample-deck"),
+    // The deck library: its lists (group, q, colors, all, offset, limit), one
+    // in full, and one that is ready to play, of a group or of any.
+    library: (query) => {
+      const qs = new URLSearchParams();
+      // The lists in no folder are the group with the empty name.
+      for (const [k, v] of Object.entries(query || {})) if (v != null && v !== false && (v !== "" || k === "group")) qs.set(k, v);
+      return call("GET", "/library/store" + (qs.size ? "?" + qs : ""));
+    },
+    libraryDeck: (id) => call("GET", "/library/store/deck?id=" + encodeURIComponent(id)),
+    libraryRandom: (group) => call("GET", "/library/store/random" + (group == null ? "" : "?group=" + encodeURIComponent(group))),
     glossary: () => call("GET", "/glossary"),
     // World Stage: derive a decklist's faction identity, and the rival roster.
     deckIdentity: (deck, name) => call("POST", "/deck-identity", { deck, name }),
@@ -565,6 +575,31 @@
   };
   Arcana.Decks = Decks;
 
+  /* ---- What an import found ----------------------------------------------
+     `/import` answers with the cards the catalog has, the names it lacks,
+     those of the sideboard apart, and the lines it could not read. This says
+     so in words: `lines` to show, `found` and `missing` main-deck copies,
+     `skipped` lines. */
+  Arcana.importReport = function (d) {
+    const total = (entries) => (entries || []).reduce((n, e) => n + e.count, 0);
+    const side = new Map(d.unresolved_sideboard || []);
+    const main = [], sb = [];
+    let missing = 0;
+    for (const [name, n] of d.unresolved || []) {
+      const inSide = side.get(name) || 0;
+      if (n > inSide) { main.push((n - inSide) + " " + name); missing += n - inSide; }
+      if (inSide) sb.push(inSide + " " + name);
+    }
+    const found = total(d.main), foundSide = total(d.sideboard), lines = [];
+    if (!found && !missing) lines.push("No cards were found in that text.");
+    else if (!missing) lines.push("All " + found + " main-deck cards found" + (foundSide ? ", and " + foundSide + " in the sideboard." : "."));
+    else lines.push(found + " of " + (found + missing) + " main-deck cards found. Arcana doesn't have these yet: " + main.join(", ") + ".");
+    if (sb.length) lines.push("Not found, from the sideboard: " + sb.join(", ") + ".");
+    const skipped = (d.skipped || []).length;
+    if (skipped) lines.push((skipped === 1 ? "One line was not read: " : skipped + " lines were not read: ") + d.skipped.join(" | "));
+    return { lines, found, missing, missingSide: sb.length, skipped };
+  };
+
   /* ---- Deck sync (server mirror) ------------------------------------------
      The whole store round-trips to `/decks/store?profile=<id>` so decks roam
      across browsers/devices and survive a cleared profile. localStorage stays
@@ -720,7 +755,7 @@
   // (`data-label` on its <header class="topbar">), the one link set, then the
   // page's own tools (whatever the header held, in order), then the theme
   // switcher. A page writes only its tools.
-  const NAV = [["/", "Stage"], ["/games", "Games"], ["/decks", "My Decks"], ["/deck", "Deckbuilder"]];
+  const NAV = [["/", "Stage"], ["/games", "Games"], ["/decks", "My Decks"], ["/library", "Library"], ["/deck", "Deckbuilder"]];
   Arcana.NAV = NAV.map((link) => link.slice());
 
   Arcana.mountTopbar = function (header) {

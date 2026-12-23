@@ -19,12 +19,26 @@ pub struct ParsedDeck {
     pub name: String,
     pub main: Vec<(CardId, u32)>,
     pub sideboard: Vec<(CardId, u32)>,
+    /// Every name that did not resolve, wherever in the list it stood.
     pub unresolved: Vec<(String, u32)>,
+    /// Those of them, and how many copies, that stood in the sideboard (a
+    /// companion's among them): the rest are missing from the deck that is
+    /// played.
+    #[serde(default)]
+    pub unresolved_sideboard: Vec<(String, u32)>,
     /// Lines that are neither a header nor a count and a name, as written.
     /// They hold no card the parser could count, so they are reported
     /// here where `unresolved` reports a card it could not find.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub skipped: Vec<String>,
+}
+
+impl ParsedDeck {
+    /// How many maindeck copies did not resolve.
+    pub fn missing_main(&self) -> u32 {
+        let copies = |l: &[(String, u32)]| l.iter().fold(0u32, |n, (_, c)| n.saturating_add(*c));
+        copies(&self.unresolved).saturating_sub(copies(&self.unresolved_sideboard))
+    }
 }
 
 // Counts come from text a player typed or pasted, so they are added
@@ -115,10 +129,9 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
     let mut section = Section::Main;
     let mut headers_used = false;
     let mut companions: Vec<(CardId, u32)> = Vec::new();
-    // The same two lists for names the catalog lacks, which `unresolved`
-    // does not keep apart by section.
+    // The companions the catalog lacks. The sideboard's lost names are kept
+    // in `unresolved_sideboard`.
     let mut lost_companions: Vec<(String, u32)> = Vec::new();
-    let mut lost_sideboard: Vec<(String, u32)> = Vec::new();
 
     for raw in text.lines() {
         let line = raw.trim();
@@ -160,7 +173,7 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
             (Some(id), Section::Main | Section::About) => add_entry(&mut d.main, id, count),
             (None, Section::Companion) => add_unresolved(&mut lost_companions, name, count),
             (None, Section::Sideboard) => {
-                add_unresolved(&mut lost_sideboard, name.clone(), count);
+                add_unresolved(&mut d.unresolved_sideboard, name.clone(), count);
                 add_unresolved(&mut d.unresolved, name, count);
             }
             (None, Section::Main | Section::About) => add_unresolved(&mut d.unresolved, name, count),
@@ -175,9 +188,11 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
     // A companion the catalog lacks is counted once too: only the copies
     // the sideboard's own lines did not already report.
     for (name, count) in lost_companions {
-        let listed = lost_sideboard.iter().find(|(n, _)| *n == name).map_or(0, |(_, c)| *c);
+        let listed = d.unresolved_sideboard.iter().find(|(n, _)| *n == name).map_or(0, |(_, c)| *c);
         let more = count.saturating_sub(listed);
         if more > 0 {
+            // A companion starts in the sideboard: it is missing from there.
+            add_unresolved(&mut d.unresolved_sideboard, name.clone(), more);
             add_unresolved(&mut d.unresolved, name, more);
         }
     }
@@ -357,6 +372,24 @@ mod tests {
         assert_eq!(d.main.iter().map(|(_, c)| c).sum::<u32>(), 24);
         assert_eq!(d.sideboard.iter().map(|(_, c)| c).sum::<u32>(), 2, "set annotation stripped + resolved");
         assert_eq!(d.unresolved, vec![("Nonexistent Card".to_string(), 1)]);
+        // It stood in the sideboard, so the deck that is played is whole.
+        assert_eq!(d.unresolved_sideboard, d.unresolved);
+        assert_eq!(d.missing_main(), 0);
+    }
+
+    /// A name the catalog lacks is told apart by where it stood: only the
+    /// maindeck copies leave the deck short.
+    #[test]
+    fn unresolved_names_are_told_apart_by_section() {
+        let r = reg();
+        let text = "Deck\n4 Lightning Bolt\n3 No Such Card\n20 Mountain\n\nSideboard\n2 No Such Card\n1 Another Missing\n";
+        let d = parse_deck_text(text, &r);
+        assert_eq!(d.unresolved, vec![("No Such Card".to_string(), 5), ("Another Missing".to_string(), 1)]);
+        assert_eq!(d.unresolved_sideboard, vec![("No Such Card".to_string(), 2), ("Another Missing".to_string(), 1)]);
+        assert_eq!(d.missing_main(), 3);
+        // Without headers the blank line starts the sideboard.
+        let d = parse_deck_text("4 Lightning Bolt\n1 No Such Card\n\n2 No Such Card\n", &r);
+        assert_eq!((d.missing_main(), d.unresolved_sideboard.clone()), (1, vec![("No Such Card".to_string(), 2)]));
     }
 
     #[test]
