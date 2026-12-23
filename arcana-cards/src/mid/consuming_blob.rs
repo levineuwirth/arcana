@@ -5,16 +5,16 @@
 //!   cards in your graveyard and its toughness is equal to that number
 //!   plus 1." — a characteristic-defining ability (*/*+1). The base
 //!   P/T are transcribed as Star / StarPlus(1); the CDA is wired at
-//!   Layer 7a via a `self_pt_cda` installed on ETB.
+//!   Layer 7a via a `self_pt_cda` as a printed static.
 //! * "At the beginning of your end step, create a green Ooze creature
 //!   token with [the same CDA]." The token is minted as a */*+1 Ooze;
-//!   the token's CDA computation is GAP'd (a minted token carries no
-//!   install-on-ETB trigger in this surface).
+//!   the token's CDA computation is GAP'd (the minted token's definition
+//!   carries no static for it).
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -42,6 +42,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // CDA: power = card types in your graveyard, toughness = +1.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -56,27 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // CDA: power = card types in your graveyard, toughness = +1.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power = number of card types among cards in YOUR graveyard;

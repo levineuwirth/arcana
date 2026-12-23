@@ -7,7 +7,7 @@
 //!   `Devoid` is not a modeled `KeywordAbility`).
 //! * Vile Aggregate's power is equal to the number of colorless creatures you
 //!   control — a characteristic-defining ability wired at Layer 7a via a
-//!   `SelfEntersBattlefield` `self_pt_cda`. Power `*` resolves to the count of
+//!   printed-static `self_pt_cda`. Power `*` resolves to the count of
 //!   colorless creatures the controller has; toughness is the printed fixed 5.
 //! * Trample — keyword.
 //! * Ingest (Whenever this creature deals combat damage to a player, that player
@@ -18,7 +18,7 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
@@ -47,24 +47,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         // `*/5` — power is a CDA (`*` = colorless creatures you control),
-        // toughness is the printed fixed 5. Resolved at Layer 7a by install_cda.
+        // toughness is the printed fixed 5. Resolved at Layer 7a by the printed static.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(5)),
         keywords: vec![KeywordAbility::Trample],
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: power = colorless creatures you control, toughness = 5.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(star)
             // Ingest: whenever this creature deals combat damage to a player.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -80,17 +78,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-/// Layer 7a self-CDA: power = colorless creatures you control, toughness = 5.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = number of colorless creatures you control; toughness = printed 5.

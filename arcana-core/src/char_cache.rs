@@ -28,6 +28,12 @@
 //! combat is under way, nothing is cached. A clone of the state starts with
 //! an empty cache.
 //!
+//! A printed `*` applies off the battlefield too (CR 604.3), from the
+//! card's definition and not from the list
+//! ([`crate::layers::pt_cda_off_battlefield`]). The key covers what it
+//! reads only as far as a listed kind reads the same, so a card whose `*`
+//! reads more than the list does is computed on every query and never kept.
+//!
 //! `ARCANA_CHAR_CACHE`: unset or `on`, the cache serves; `off`, it is not
 //! used; `verify`, it serves and every hit is recomputed and compared.
 //!
@@ -194,7 +200,8 @@ thread_local! {
 pub struct Stats {
     pub hits: u64,
     pub misses: u64,
-    /// Queries not cached: combat under way with a combat-reading kind.
+    /// Queries not cached: combat under way with a combat-reading kind, or
+    /// an off-battlefield `*` that reads what the key leaves out.
     pub bypassed: u64,
 }
 
@@ -249,6 +256,14 @@ impl Running {
 
 impl Drop for Running {
     fn drop(&mut self) { RUNNING.with(|r| { r.borrow_mut().pop(); }); }
+}
+
+/// `compute`'s result, kept nowhere: for a query whose answer reads what
+/// the key leaves out ([`GameState`]'s off-battlefield `*`, which is in no
+/// effect list). Counted as bypassed.
+pub(crate) fn uncached(compute: impl Fn() -> Option<Characteristics>) -> Option<Arc<Characteristics>> {
+    if mode() != Mode::Off { count(|s| s.bypassed += 1); }
+    compute().map(Arc::new)
 }
 
 /// `id`'s characteristics on `state`: from the cache when its key matches,
@@ -389,6 +404,76 @@ mod tests {
             assert_eq!(hits(), 1);
             s.players[0].life = 30;
             assert_eq!(power(&s, c), Some(PtValue::Fixed(3)), "a life change under a card function");
+        });
+    }
+
+    /// A card in hand printed `*`, its value `part`.
+    fn star_in_hand(s: &mut GameState, part: ContinuousEffect) -> ObjectId {
+        let id = s.allocate_object_id();
+        let mut chars = Characteristics {
+            types: TypeLine::CREATURE.into(),
+            power: Some(PtValue::Star),
+            toughness: Some(PtValue::Star),
+            ..Default::default()
+        };
+        crate::layers::push_static_ability(&mut chars,
+            crate::layers::StaticAbilityDef::new(vec![part]));
+        s.objects.insert(GameObject::new(id, 0, Zone::Hand(0), 1, chars));
+        id
+    }
+
+    /// A printed `*` off the battlefield is in no effect list, so the key
+    /// covers its reads only where a listed kind reads the same (A1.5ef).
+    /// What the key covers is served; what it does not is computed fresh.
+    #[test]
+    fn an_off_battlefield_star_is_cached_only_under_a_key_that_covers_it() {
+        use crate::objects::NULL_OBJECT_ID;
+        // Objects alone: the arena's version covers it.
+        with_cache(|| {
+            let mut s = GameState::new(2, 0);
+            put_creature(&mut s, 2, 2);
+            let card = star_in_hand(&mut s, ContinuousEffect::self_pt_from_match(
+                NULL_OBJECT_ID, ObjectFilter::creature(), Duration::WhileSourceOnBattlefield));
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(1)));
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(1)));
+            assert_eq!((hits(), stats().bypassed), (1, 0));
+            put_creature(&mut s, 2, 2);
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(2)), "a new object moves the key");
+        });
+        // Tapped status, which no listed effect reads: a tap moves nothing
+        // in the key, so a kept result would stay 2.
+        with_cache(|| {
+            let mut s = GameState::new(2, 0);
+            let a = put_creature(&mut s, 2, 2);
+            put_creature(&mut s, 2, 2);
+            let mut untapped = ObjectFilter::creature();
+            untapped.tapped = Some(false);
+            let card = star_in_hand(&mut s, ContinuousEffect::self_pt_from_match(
+                NULL_OBJECT_ID, untapped.clone(), Duration::WhileSourceOnBattlefield));
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(2)));
+            s.objects.tap(a);
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(1)), "a tap, outside the key");
+            assert_eq!((hits(), stats().bypassed), (0, 2));
+            // Once a listed effect reads tapped status too, the key has it.
+            let source = put_creature(&mut s, 0, 1);
+            s.add_continuous_effect(ContinuousEffect::filtered_pump(source, untapped, 0, 0, Duration::EndOfTurn));
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(2)));
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(2)));
+            assert_eq!(hits(), 1);
+            s.objects.tap(source);
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(1)), "a tap, inside the key");
+        });
+        // A card-supplied function, here reading a life total.
+        with_cache(|| {
+            fn life(s: &GameState, _source: ObjectId) -> (i32, i32) { (s.players[0].life, 1) }
+            let mut s = GameState::new(2, 0);
+            s.players[0].life = 20;
+            let card = star_in_hand(&mut s, ContinuousEffect::self_pt_cda(
+                NULL_OBJECT_ID, life, Duration::WhileSourceOnBattlefield));
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(20)));
+            s.players[0].life = 17;
+            assert_eq!(power(&s, card), Some(PtValue::Fixed(17)), "a life change, outside the key");
+            assert_eq!((hits(), stats().bypassed), (0, 2));
         });
     }
 

@@ -180,7 +180,9 @@ pub struct PrintedStatic {
 }
 
 /// A printed static ability (CR 604): the continuous effects it generates
-/// while its permanent is on the battlefield. Built at registration with
+/// while its permanent is on the battlefield, and, for a part that defines
+/// the card's own power and toughness, in every other zone as well
+/// ([`pt_cda_off_battlefield`]). Built at registration with
 /// [`crate::objects::NULL_OBJECT_ID`] as each part's source; the engine
 /// points the parts at the permanent as it enters
 /// ([`GameState::install_printed_statics`]). Use kinds that read their
@@ -203,6 +205,37 @@ pub fn push_static_ability(chars: &mut Characteristics, def: StaticAbilityDef) {
         .cloned().unwrap_or_default();
     defs.push(def);
     chars.static_abilities = Some(defs.into());
+}
+
+/// The parts of `obj`'s printed statics that define its own power and
+/// toughness while it is off the battlefield, where no static is installed.
+/// A characteristic-defining ability works in every zone (CR 604.3), and a
+/// printed Layer 7a part that sets its source's base power and toughness is
+/// one, so the pipeline applies these to a card in a hand, library,
+/// graveyard or exile and to a spell on the stack. Only a card printed with
+/// a `*` is asked, and only the parts that last while the source is on the
+/// battlefield or shows the face the card shows now: a part bound to the
+/// controller's turn states a condition, and a condition is not
+/// characteristic-defining (CR 604.3a).
+pub(crate) fn pt_cda_off_battlefield(
+    obj: &crate::objects::GameObject,
+) -> impl Iterator<Item = &ContinuousEffect> {
+    let chars = &obj.characteristics;
+    let star = |v: Option<PtValue>| matches!(v, Some(PtValue::Star | PtValue::StarPlus(_)));
+    let asked = !obj.zone.is_battlefield() && (star(chars.power) || star(chars.toughness));
+    let face = obj.visible_face;
+    chars.static_abilities.as_deref()
+        .filter(|_| asked)
+        .into_iter()
+        .flatten()
+        .flat_map(|def| def.parts.iter())
+        .filter(move |part| part.layer == Layer::L7aPTCharacteristicDefining
+            && part.kind.sets_own_base_pt()
+            && match part.duration {
+                Duration::WhileSourceOnBattlefield => true,
+                Duration::WhileSourceShowsFace(f) => f == face,
+                _ => false,
+            })
 }
 
 impl StaticAbilityDef {
@@ -1908,6 +1941,16 @@ impl ContinuousEffect {
 }
 
 impl ContinuousEffectKind {
+    /// Does this kind set its own source's base power and toughness, as a
+    /// printed `*` does (the `self_pt_*` builders)?
+    pub fn sets_own_base_pt(&self) -> bool {
+        matches!(self,
+            Self::SetBasePtFromCda { .. }
+            | Self::SetBasePtFromMatch { .. }
+            | Self::SetBasePtFromMatchAsym { .. }
+            | Self::SetBasePtFromSum { .. })
+    }
+
     /// A marker changes no characteristic: its own scanner reads it (the
     /// combat restrictions, cost modifiers, granted abilities and the
     /// rest), and the layer pipeline passes over it. Keep this list in
@@ -3157,14 +3200,17 @@ impl GameState {
     /// unchanged? It does when nothing it applies can touch them: no live
     /// effect outside layer 7d whose [`ContinuousEffectKind::reach`] can
     /// include the object, no net +1/+1 or -1/-1 counters (layer 7d folds
-    /// their difference, and adds nothing when it is zero), and no printed
-    /// Changeling still to set the every-creature-type flag (CR 702.73a).
+    /// their difference, and adds nothing when it is zero), no printed
+    /// Changeling still to set the every-creature-type flag (CR 702.73a),
+    /// and no printed `*` to resolve off the battlefield
+    /// ([`pt_cda_off_battlefield`]).
     fn printed_is_final(&self, object_id: ObjectId, obj: &crate::objects::GameObject) -> bool {
         let chars = &obj.characteristics;
         if !chars.every_creature_type
             && chars.keywords.contains(&KeywordAbility::Changeling) { return false; }
         if obj.count_counters(CounterKind::PlusOnePlusOne)
             != obj.count_counters(CounterKind::MinusOneMinusOne) { return false; }
+        if pt_cda_off_battlefield(obj).next().is_some() { return false; }
         self.continuous_effects.iter().all(|e| {
             e.layer == Layer::L7dPTCounters
                 || match e.kind.reach(e.source, self) {
@@ -3236,7 +3282,7 @@ impl GameState {
             crate::exact::count(|n| n.printed_views += 1);
             return Some(CharsView::Printed(&obj.characteristics));
         }
-        self.computed_shared(object_id).map(CharsView::Computed)
+        self.computed_shared(object_id, obj).map(CharsView::Computed)
     }
 
     /// The characteristics a power or toughness filter reads for `object_id`:
@@ -3266,12 +3312,16 @@ impl GameState {
     /// current computed characteristics. Returns `None` if the object
     /// isn't in the arena.
     pub fn compute_characteristics(&self, object_id: ObjectId) -> Option<Characteristics> {
-        self.computed_shared(object_id).map(std::sync::Arc::unwrap_or_clone)
+        let obj = self.objects.get(object_id)?;
+        self.computed_shared(object_id, obj).map(std::sync::Arc::unwrap_or_clone)
     }
 
     /// [`Self::compute_characteristics`], shared with the memo and the
-    /// characteristics cache rather than copied out of them.
-    fn computed_shared(&self, object_id: ObjectId) -> Option<std::sync::Arc<Characteristics>> {
+    /// characteristics cache rather than copied out of them. `obj` is the
+    /// object `object_id` names.
+    fn computed_shared(&self, object_id: ObjectId, obj: &crate::objects::GameObject)
+        -> Option<std::sync::Arc<Characteristics>>
+    {
         // Re-entrancy guard (A1.5cm): if `object_id` is already inside Layer-7
         // evaluation further out on this thread (self or mutual CDA recursion),
         // answer with Layers 1–6 only and bypass caches so no truncated result
@@ -3286,10 +3336,31 @@ impl GameState {
             return Some(c);
         }
         let noted = crate::exact::memo_begin(self, object_id);
-        let c = crate::char_cache::cached(self, object_id,
-            || self.compute_characteristics_partitioned(object_id));
+        let c = if self.off_battlefield_star_reads_past_the_cache_key(obj) {
+            crate::char_cache::uncached(|| self.compute_characteristics_partitioned(object_id))
+        } else {
+            crate::char_cache::cached(self, object_id,
+                || self.compute_characteristics_partitioned(object_id))
+        };
         if noted { crate::exact::memo_end(self, object_id, c.as_ref()); }
         c
+    }
+
+    /// Does `obj` carry a printed `*` that applies off the battlefield
+    /// ([`pt_cda_off_battlefield`]) and reads something the characteristics
+    /// cache's key leaves out? The key is built from what the installed
+    /// effects read ([`CacheReads`]); such a `*` is not in the list, so a
+    /// read of its own (tapped status, combat, what a card-supplied
+    /// function may read) is in the key only if a listed effect reads it
+    /// too. When none does, the result is computed fresh.
+    fn off_battlefield_star_reads_past_the_cache_key(&self, obj: &crate::objects::GameObject) -> bool {
+        let mut parts = pt_cda_off_battlefield(obj).peekable();
+        if parts.peek().is_none() { return false; }
+        let own = parts.fold(CacheReads::default(), |r, part| r.or(CacheReads::of(&part.kind)));
+        let listed = self.continuous_effects.cache_reads();
+        (own.tapped && !listed.tapped)
+            || (own.combat && !listed.combat)
+            || (own.opaque && !listed.opaque)
     }
 
     /// The CR 613 pipeline over the effect list as [`EffectList`] partitions
@@ -3470,6 +3541,14 @@ impl GameState {
                 add_to_pt(&mut chars, delta, delta);
                 continue;
             }
+            if layer == Layer::L7aPTCharacteristicDefining {
+                // A printed `*` off the battlefield, where nothing is
+                // installed (CR 604.3). No list effect sets the base power
+                // of a card there, so the order within the layer is moot.
+                for part in pt_cda_off_battlefield(obj) {
+                    part.kind.apply(object_id, object_id, &mut chars, self);
+                }
+            }
             for e in self.continuous_effects.layer(li) {
                 if !e.duration_is_live(self) { continue; }
                 // A printed static whose source has lost its abilities is
@@ -3518,16 +3597,16 @@ impl GameState {
     // --- Replaced stubs: computed P/T / lethal damage ---------------------
 
     /// Effective power for `object_id`, accounting for the full layer
-    /// system (CR 613). Returns `None` when the object has no base
-    /// power (not a creature), doesn't exist, or its base P is a
-    /// still-unresolved CDA (`PtValue::Star`).
+    /// system (CR 613), in whatever zone it is. Returns `None` when the
+    /// object has no base power (not a creature), doesn't exist, or its
+    /// base P is a `*` nothing resolves: a card whose definition carries
+    /// no printed static for it, or one that sets it another way and is
+    /// off the battlefield.
     pub fn computed_power(&self, object_id: ObjectId) -> Option<i32> {
         let chars = self.characteristics_view(object_id)?;
         match chars.power? {
             PtValue::Fixed(n) => Some(n),
-            // Star / StarPlus require the CDA to have been resolved
-            // at Layer 7a. For Phase 1 we return None and let callers
-            // decide.
+            // A `*` left standing after Layer 7a.
             _ => None,
         }
     }
@@ -5048,6 +5127,102 @@ mod tests {
         assert_eq!(s.computed_power(mob), Some(3), "its controller's turn");
         s.turn.active_player = 1;
         assert_eq!(s.computed_power(mob), Some(2), "another turn");
+    }
+
+    /// A card with a printed `*` in `zone`, owned by `owner`, its statics
+    /// `parts`, one ability each.
+    fn star_card(s: &mut GameState, owner: PlayerId, zone: Zone,
+                 parts: Vec<ContinuousEffect>) -> ObjectId {
+        let id = s.allocate_object_id();
+        let mut chars = creature_chars(0, 0);
+        chars.power = Some(PtValue::Star);
+        chars.toughness = Some(PtValue::Star);
+        for part in parts {
+            push_static_ability(&mut chars, StaticAbilityDef::new(vec![part]));
+        }
+        let mut o = GameObject::new(id, owner, zone, 0, chars);
+        o.controller = owner;
+        s.objects.insert(o);
+        id
+    }
+
+    fn pt(s: &GameState, id: ObjectId) -> (Option<i32>, Option<i32>) {
+        (s.computed_power(id), s.computed_toughness(id))
+    }
+
+    /// CR 604.3 (A1.5ef): a printed `*` is defined in every zone, from the
+    /// card's definition, for its owner; on the battlefield the installed
+    /// static defines it, once.
+    #[test]
+    fn a_printed_star_is_defined_in_every_zone() {
+        use crate::objects::NULL_OBJECT_ID;
+        use crate::targets::{ControllerConstraint, ObjectFilter};
+        let mut s = GameState::new(2, 0);
+        let yours = || ContinuousEffect::self_pt_from_match(NULL_OBJECT_ID,
+            ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            Duration::WhileSourceOnBattlefield);
+        let bear = put_creature(&mut s, 0, 2, 2);
+        put_creature(&mut s, 0, 2, 2);
+        put_creature(&mut s, 1, 2, 2);
+        let zones = [Zone::Hand(0), Zone::Library(0), Zone::Graveyard(0), Zone::Exile, Zone::Stack];
+        let cards: Vec<ObjectId> = zones.iter()
+            .map(|&z| star_card(&mut s, 0, z, vec![yours()])).collect();
+        for (&card, zone) in cards.iter().zip(zones) {
+            assert_eq!(pt(&s, card), (Some(2), Some(2)), "{zone:?}");
+        }
+        // "You" is the card's owner there (CR 109.5).
+        let theirs = star_card(&mut s, 1, Zone::Hand(1), vec![yours()]);
+        assert_eq!(pt(&s, theirs), (Some(1), Some(1)));
+        // It follows the board.
+        s.objects.remove(bear);
+        for (&card, zone) in cards.iter().zip(zones) {
+            assert_eq!(pt(&s, card), (Some(1), Some(1)), "{zone:?} after a creature left");
+        }
+        assert!(s.continuous_effects.is_empty(), "nothing is installed for a card off the battlefield");
+
+        // On the battlefield the installed static is the one that applies:
+        // none until the engine installs it, then the count, itself included.
+        let entered = star_card(&mut s, 0, Zone::Battlefield, vec![yours()]);
+        assert_eq!(pt(&s, entered), (None, None));
+        s.install_printed_statics(entered);
+        assert_eq!(pt(&s, entered), (Some(2), Some(2)));
+        assert_eq!(pt(&s, cards[0]), (Some(2), Some(2)), "the card in hand counts it too");
+
+        // A +1/+1 counter cannot be on a card in hand, but a Layer 7b effect
+        // aimed at one is over its `*`, as on the battlefield.
+        s.add_continuous_effect(ContinuousEffect::set_pt(0, cards[0], 7, 7, Duration::EndOfTurn));
+        assert_eq!(pt(&s, cards[0]), (Some(7), Some(7)));
+    }
+
+    /// Only a part that holds while the card shows its present face, or
+    /// while it is on the battlefield, is the card's `*` elsewhere. One
+    /// bound to its controller's turn states a condition (CR 604.3a), and
+    /// one for the other face is not this face's. A card printed with
+    /// numbers is not asked at all.
+    #[test]
+    fn a_star_off_the_battlefield_takes_only_its_unconditional_parts() {
+        use crate::objects::NULL_OBJECT_ID;
+        let mut s = GameState::new(2, 0);
+        let sum = |n, d| ContinuousEffect::self_pt_from_sum(NULL_OBJECT_ID, n, vec![], d);
+        let front = star_card(&mut s, 0, Zone::Hand(0), vec![sum(3, Duration::WhileSourceShowsFace(0))]);
+        assert_eq!(pt(&s, front), (Some(3), Some(3)));
+        let back = star_card(&mut s, 0, Zone::Hand(0), vec![sum(3, Duration::WhileSourceShowsFace(1))]);
+        assert_eq!(pt(&s, back), (None, None));
+        // Angry Mob's shape: a number at all times, more on its controller's turn.
+        let mob = star_card(&mut s, 0, Zone::Graveyard(0), vec![
+            sum(2, Duration::WhileSourceOnBattlefield), sum(9, Duration::WhileControllerTurn)]);
+        s.turn.active_player = 0;
+        assert_eq!(pt(&s, mob), (Some(2), Some(2)));
+        let turn_only = star_card(&mut s, 0, Zone::Graveyard(0), vec![sum(9, Duration::WhileControllerTurn)]);
+        assert_eq!(pt(&s, turn_only), (None, None));
+        // A card printed 2/2 whose other face has the `*`.
+        let numbered = star_card(&mut s, 0, Zone::Hand(0), vec![sum(5, Duration::WhileSourceOnBattlefield)]);
+        {
+            let o = s.objects.get_mut(numbered).unwrap();
+            o.characteristics.power = Some(PtValue::Fixed(2));
+            o.characteristics.toughness = Some(PtValue::Fixed(2));
+        }
+        assert_eq!(pt(&s, numbered), (Some(2), Some(2)));
     }
 
     #[test]

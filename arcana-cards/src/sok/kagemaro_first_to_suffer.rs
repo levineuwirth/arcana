@@ -3,8 +3,7 @@
 //! Kagemaro, First to Suffer — `{3}{B}{B}` */* Legendary Demon Spirit.
 //! Kagemaro's power and toughness are each equal to the number of cards
 //! in your hand (CDA — recorded as */* via PtValue::Star; wired at Layer
-//! 7a via `ContinuousEffect::self_pt_cda` on a `SelfEntersBattlefield`
-//! trigger).
+//! 7a via `ContinuousEffect::self_pt_cda` as a printed static).
 //! {B}, Sacrifice Kagemaro: All creatures get -X/-X until end of turn,
 //! where X is the number of cards in your hand.
 
@@ -19,11 +18,7 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Kagemaro, First to Suffer");
@@ -45,17 +40,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        hand_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-        .with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        })
+        .with_static(star)
         .with_activated_ability(ActivatedAbilityDef {
             text: "{B}, Sacrifice Kagemaro: All creatures get -X/-X until end of turn, where X is the number of cards in your hand.".into(),
             cost: ActivationCost {
@@ -72,18 +65,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: all_creatures_minus_x,
         }),
     )
-}
-
-/// "Kagemaro's power and toughness are each equal to the number of cards
-/// in your hand" — install the self-CDA at Layer 7a.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            hand_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power and toughness each equal to cards in your hand.

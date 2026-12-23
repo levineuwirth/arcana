@@ -6,7 +6,7 @@
 //! * Trample.
 //! * "Splinterfright's power and toughness are each equal to the number of
 //!   creature cards in your graveyard." — a characteristic-defining
-//!   ability installed as a Layer 7a self-CDA on ETB via
+//!   ability, a Layer 7a self-CDA, a printed static via
 //!   `ContinuousEffect::self_pt_cda`; PtValue::Star marks the `*/*` bones.
 //! * "At the beginning of your upkeep, mill two cards." — an upkeep
 //!   StepBegins trigger milling two cards. (Scryfall lists "Mill" as a
@@ -16,7 +16,7 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -45,6 +45,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // CDA: P/T each equal to creature cards in your graveyard.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -59,28 +65,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // CDA: P/T each equal to creature cards in your graveyard.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: P/T each equal to creature cards in your graveyard.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// P/T = number of creature cards in your graveyard.

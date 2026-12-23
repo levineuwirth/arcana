@@ -5,7 +5,7 @@
 //! * Trample.
 //! * Abominable Treefolk's power and toughness are each equal to the
 //!   number of snow permanents you control. (CDA — wired at Layer 7a via a
-//!   SelfEntersBattlefield self_pt_from_match; bones recorded as */* via
+//!   printed-static self_pt_from_match; bones recorded as */* via
 //!   PtValue::Star.)
 //! * When this creature enters, tap target creature an opponent
 //!   controls. That creature doesn't untap during its controller's
@@ -14,7 +14,7 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(treefolk);
 
     // P/T "each equal to the number of snow permanents you control" is a
-    // CDA, installed at Layer 7a by install_cda (id 2); bones recorded as */*.
+    // CDA, set at Layer 7a by the printed static; bones recorded as */*.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{G}{U}").expect("valid cost")),
@@ -50,6 +50,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: P/T each equal to the number of snow permanents you
+    // control.
+    let star = {
+        let filter = ObjectFilter::permanent()
+            .with_supertypes(SupertypeSet::new().with(SupertypeSet::SNOW))
+            .controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match(
+            NULL_OBJECT_ID,
+            filter,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -68,31 +80,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: P/T each equal to the number of snow permanents you
-/// control.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let filter = ObjectFilter::permanent()
-        .with_supertypes(SupertypeSet::new().with(SupertypeSet::SNOW))
-        .controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match(
-            trig.source,
-            filter,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn etb_tap_and_stun(

@@ -5,24 +5,21 @@
 //! Oracle:
 //! * Flying — keyword.
 //! * Haughty Djinn's power is equal to the number of instant and sorcery cards
-//!   in your graveyard — a characteristic-defining ability wired at Layer 7a
-//!   via a `SelfEntersBattlefield` `self_pt_cda`. Power `*` resolves to the
-//!   count of instant/sorcery cards in the controller's graveyard; toughness is
-//!   the printed fixed 4.
-//! * Instant and sorcery spells you cast cost {1} less to cast — installed as a
-//!   Layer 6 `spell_cost_modifier` (caster = You, generic_delta = -1) by the
-//!   same ETB trigger, lasting `WhileSourceOnBattlefield`.
+//!   in your graveyard — a characteristic-defining ability, a printed static
+//!   at Layer 7a (`self_pt_cda`). Power `*` resolves to the count of
+//!   instant/sorcery cards in the controller's graveyard; toughness is the
+//!   printed fixed 4.
+//! * Instant and sorcery spells you cast cost {1} less to cast — a printed
+//!   static, a Layer 6 `spell_cost_modifier` (caster = You, generic_delta =
+//!   -1).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -40,50 +37,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         // `*/4` — power is a CDA (`*` = instant/sorcery cards in your
         // graveyard), toughness is the printed fixed 4. Resolved at Layer 7a by
-        // install_effects.
+        // the printed static below.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
 
-    reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_effects,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
-    )
-}
-
-/// Install both continuous effects on ETB: the Layer 7a self-CDA (power =
-/// instant/sorcery cards in your graveyard, toughness = 4) and the Layer 6
-/// spell cost reduction (instant/sorcery you cast cost {1} less).
-fn install_effects(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let spell_filter =
-        ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
-    vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::self_pt_cda(
-                trig.source,
-                cda_pt,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::spell_cost_modifier(
-                trig.source,
-                spell_filter,
-                ControllerConstraint::You,
-                -1,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    // Instant and sorcery spells you cast cost {1} less.
+    let cheaper = vec![ContinuousEffect::spell_cost_modifier(
+        NULL_OBJECT_ID,
+        ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY)),
+        ControllerConstraint::You,
+        -1,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(star).with_static(cheaper))
 }
 
 /// Power = number of instant and sorcery cards in your graveyard; toughness =

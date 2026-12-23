@@ -524,7 +524,10 @@ impl CardDefinition {
     /// the parts of one call are one ability, and stay one group across
     /// layers. Written into the card's characteristics, as
     /// [`Self::with_cast_timing`] is, so every object made from the card,
-    /// and every copy of it, carries the definition.
+    /// and every copy of it, carries the definition. A printed `*` goes
+    /// here (a `self_pt_*` part): the engine reads it from the definition
+    /// in every zone (CR 604.3), which an effect installed by an enters
+    /// trigger cannot give.
     pub fn with_static(mut self, parts: Vec<crate::layers::ContinuousEffect>) -> Self {
         let def = crate::layers::StaticAbilityDef::new(parts);
         crate::layers::push_static_ability(&mut self.base_characteristics, def.clone());

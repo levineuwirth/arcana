@@ -6,15 +6,11 @@
 //!  number of permanent cards in your graveyard and its toughness is equal to
 //!  that number plus 1."
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -34,34 +30,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::StarPlus(1)),
         ..Default::default()
     };
+    // Layer 7a self-CDA: power = permanent cards in your graveyard, toughness =
+    // that number plus 1.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: "As an additional cost to cast this spell, discard a card or sacrifice
     // a permanent." — additional cast cost, not a triggered/activated ability and
     // not expressible on this card class.
     // Fathomless descent — power = permanent cards in your graveyard, toughness
-    // = that number plus 1 — installed as a Layer 7a self-CDA on ETB.
+    // = that number plus 1 — a Layer 7a self-CDA, a printed static.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: power = permanent cards in your graveyard, toughness =
-/// that number plus 1.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = number of permanent cards in your graveyard; toughness = +1.

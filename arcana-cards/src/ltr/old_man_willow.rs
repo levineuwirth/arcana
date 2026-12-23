@@ -8,7 +8,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -27,8 +27,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(treefolk);
 
-    // CDA — "*/* equal to the number of lands you control" — installed at
-    // Layer 7a via a SelfEntersBattlefield self_pt_from_match (id 2 below).
+    // CDA — "*/* equal to the number of lands you control" — set at
+    // Layer 7a by a printed-static self_pt_from_match.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{B}{G}").expect("valid cost")),
@@ -41,6 +41,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: P/T each equal to the number of lands you control.
+    let star = {
+        let filter = ObjectFilter::permanent()
+            .with_types(TypeLine::LAND.into())
+            .controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match(
+            NULL_OBJECT_ID,
+            filter,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -57,30 +68,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 controller: None,
             }],
         })
-        .with_triggered_ability(TriggeredAbilityDef {
-            id: 2,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        .with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: P/T each equal to the number of lands you control.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let filter = ObjectFilter::permanent()
-        .with_types(TypeLine::LAND.into())
-        .controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match(
-            trig.source,
-            filter,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn on_attack_minus_two(

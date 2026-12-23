@@ -10,7 +10,7 @@
 //! The power is `*` (PtValue::Star): an ASYMMETRIC subtype CDA — power = the
 //! number of Crabs, Oozes, and/or Horrors you control, toughness fixed 4 —
 //! wired at Layer 7a via `self_pt_from_match_asym` over a multi-subtype filter
-//! (the Crab/Ooze/Horror symbols are resolved by name in the install fn, which
+//! (the Crab/Ooze/Horror symbols are built in `register`, which
 //! has the interner). The end-step ability is implemented: exile up to one
 //! target creature card from an opponent's graveyard, then create a token copy
 //! of this creature.
@@ -18,7 +18,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -53,6 +53,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Power = Crabs/Oozes/Horrors you control; toughness fixed 4.
+    let star = {
+        let syms: Vec<u32> = ["Crab", "Ooze", "Horror"]
+            .iter()
+            .map(|s| reg.interner_mut().intern(s))
+            .collect();
+        let filter = ObjectFilter::creature()
+            .with_subtypes_any(syms)
+            .controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match_asym(
+            NULL_OBJECT_ID,
+            filter,
+            /*count_is_power=*/ true,
+            /*other_fixed=*/ 4,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -75,36 +92,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-/// Power = Crabs/Oozes/Horrors you control; toughness fixed 4.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let syms: Vec<u32> = ["Crab", "Ooze", "Horror"]
-        .iter()
-        .filter_map(|s| reg.interner().lookup(s))
-        .collect();
-    let filter = ObjectFilter::creature()
-        .with_subtypes_any(syms)
-        .controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match_asym(
-            trig.source,
-            filter,
-            /*count_is_power=*/ true,
-            /*other_fixed=*/ 4,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn exile_gy_creature_and_copy_self(

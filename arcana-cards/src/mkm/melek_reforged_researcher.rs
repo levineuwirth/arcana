@@ -5,26 +5,21 @@
 //!
 //! Melek's power and toughness are each equal to twice the number of
 //! instant and sorcery cards in your graveyard.  (CDA — wired at Layer 7a
-//! via a `self_pt_cda` installed on ETB.)
+//! via a `self_pt_cda` as a printed static.)
 //! The first instant or sorcery spell you cast each turn costs {3} less
 //! to cast.  (cost-reduction static — GAP)
 //!
 //! The cost-reduction static has no triggered/activated surface. Bones are
 //! recorded; the `*/*` P/T is `PtValue::Star`.
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Melek, Reforged Researcher");
@@ -46,31 +41,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     // CDA: "power and toughness equal to twice the instant/sorcery cards in
-    // your graveyard" — wired at Layer 7a via install_cda on ETB.
+    // your graveyard" — wired at Layer 7a by the printed static.
     // GAP: "first instant or sorcery spell you cast each turn costs {3}
     // less" — cost-reduction static, not expressible here.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // P/T each equal to TWICE the instant and sorcery cards in your graveyard.
