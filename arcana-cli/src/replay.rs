@@ -47,12 +47,17 @@ pub fn selfplay(args: &[String]) -> Result<()> {
     let mut a = make_policy(kind, seed * 2 + 1, &decks);
     let mut b = make_policy(kind, seed * 2 + 2, &decks);
     let mut slots: Vec<&mut dyn StatePolicy> = vec![a.as_mut(), b.as_mut()];
-    let (result, record) =
-        play_match_recorded(decks, &reg, seed, &mut slots, 4000);
+    let (_, record) = play_match_recorded(decks, &reg, seed, &mut slots, 4000);
     std::fs::write(path, serde_json::to_string_pretty(&record)?)
         .with_context(|| format!("writing {path}"))?;
+    // The record says whether the game ended; `result` alone calls a game
+    // stopped at the step cap a draw.
+    let ending = match &record.result {
+        Some(r) => format!("result {r:?}"),
+        None => "unfinished (stopped at the step cap)".to_string(),
+    };
     println!(
-        "Wrote {path}: seed {seed}, {kind} vs {kind}, {} actions, result {result:?}",
+        "Wrote {path}: seed {seed}, {kind} vs {kind}, {} actions, {ending}",
         record.actions.len()
     );
     Ok(())
