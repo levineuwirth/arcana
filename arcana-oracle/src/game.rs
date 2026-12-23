@@ -207,6 +207,7 @@ impl<'a> Game<'a> {
             g.state.objects.get_mut(host).expect("a label's object").attachments.push(id);
         }
         let placed: Vec<_> = g.state.objects.objects_in_zone(Zone::Battlefield).map(|o| o.id).collect();
+        for id in &placed { g.state.install_printed_replacements(*id); }
         for id in placed { g.install_statics(id); }
         g.events_seen = g.state.event_log.len();
         Ok(g)
@@ -283,7 +284,10 @@ impl<'a> Game<'a> {
             let id = self.put(card, p, to)?;
             if let Some(l) = label { self.labels.insert(l.to_string(), vec![id]); }
             if to != Zone::Battlefield { continue; }
-            self.state.after_enter_battlefield(id);
+            // Its printed replacement effects wait until the whole board is
+            // down (`set_up`): a Doubling Season listed first would double the
+            // loyalty of a planeswalker listed after it.
+            self.state.after_placed_on_battlefield(id);
             let flag = |k: &str| spec.get(k).and_then(Value::as_bool).unwrap_or(false);
             let (tapped, sick) = (flag("tapped"), flag("sick"));
             let own_counters = spec.get("counters").is_none();
@@ -1291,4 +1295,27 @@ impl<'a> Game<'a> {
 /// A value as it would be written on one line.
 fn show(v: &Value) -> String {
     serde_yaml_ng::to_string(v).unwrap_or_default().trim().replace('\n', ", ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A board is put down, not entered: a replacement effect printed on one
+    /// permanent does not change the counters another is placed with, in
+    /// either order, and is in force once the board is down.
+    #[test]
+    fn setup_places_a_board_without_one_card_changing_another() {
+        let mut registry = CardRegistry::new();
+        arcana_cards::register_all::register_all(&mut registry);
+        for order in ["[Doubling Season, {walker: Basri Ket}]", "[{walker: Basri Ket}, Doubling Season]"] {
+            let setup: Value = serde_yaml_ng::from_str(&format!(
+                "turn: {{active: alice}}\nalice: {{battlefield: {order}}}\nbob: {{}}\n")).unwrap();
+            let g = Game::set_up(&setup, &registry).unwrap_or_else(|_| panic!("{order} sets up"));
+            let walker = g.id("walker").unwrap_or_else(|_| panic!("{order} labels the walker"));
+            let loyalty = g.state.objects.get(walker).unwrap().count_counters(CounterKind::Loyalty);
+            assert_eq!(loyalty, 3, "{order}: Basri Ket is placed with his printed loyalty");
+            assert!(!g.state.replacement_effects.is_empty(), "{order}: Doubling Season is in force");
+        }
+    }
 }

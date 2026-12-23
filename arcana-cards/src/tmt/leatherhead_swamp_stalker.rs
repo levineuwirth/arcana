@@ -2,20 +2,21 @@
 // SPDX-License-Identifier: MIT
 //! Leatherhead, Swamp Stalker — `{2}{G}{G}` 5/4 Legendary Crocodile Mutant
 //! Rogue with Trample.
-//! - "Leatherhead enters with a hexproof counter on her" → ETB trigger that
-//!   adds a named "hexproof" counter to herself.
+//! - "Leatherhead enters with a hexproof counter on her".
 //! - "Whenever Leatherhead deals combat damage to a player, you may remove a
 //!   counter from her. When you do, destroy target artifact or enchantment
 //!   that player controls." Modeled as a combat-damage trigger that destroys
 //!   a target artifact/enchantment. GAP: the optional "remove a counter"
 //!   reflexive gate and the "that player controls" restriction are not
 //!   expressible (no per-player target filter / reflexive cost).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -52,17 +53,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("hexproof"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: add_hexproof_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 1 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -84,21 +78,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn add_hexproof_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(kind) = reg.interner().lookup("hexproof").map(CounterKind::Named) else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind,
-        count: 1,
-    }]
 }
 
 fn destroy_artifact_or_enchantment(

@@ -6,20 +6,19 @@
 //!  counters on it." — wired as an `{X}, {T}` activated ability. X is read
 //!  from `ctx.x_value`; "remove all" reads the source's current +1/+1 count
 //!  from state and removes exactly that many, then adds X.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Anthroplasm");
@@ -40,16 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // "enters with two +1/+1 counters" — modeled as a self-ETB trigger
-            // that adds the counters.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_two_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            // "enters with two +1/+1 counters".
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{X}, {T}: Remove all +1/+1 counters from this creature \
@@ -69,18 +62,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: reset_counters_to_x,
             }),
     )
-}
-
-fn enters_with_two_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 2,
-    }]
 }
 
 /// "Remove all +1/+1 counters from this creature, then put X +1/+1 counters

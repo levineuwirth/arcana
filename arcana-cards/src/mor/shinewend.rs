@@ -3,26 +3,26 @@
 //! Shinewend — `{1}{W}` 0/0 white Elemental with Flying.
 //!
 //! * Flying — keyword line.
-//! * "This creature enters with a +1/+1 counter on it." — modelled as a
-//!   `SelfEntersBattlefield` trigger that puts one +1/+1 counter on the source.
+//! * "This creature enters with a +1/+1 counter on it."
 //! * "{1}{W}, Remove a +1/+1 counter from this creature: Destroy target
 //!   enchantment." — an activated ability with a mana + remove-self-counter
 //!   cost targeting an enchantment permanent.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shinewend");
@@ -44,14 +44,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{W}, Remove a +1/+1 counter from this creature: Destroy target enchantment.".into(),
@@ -75,18 +70,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: destroy_target_enchantment,
             }),
     )
-}
-
-fn enters_with_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
 }
 
 fn destroy_target_enchantment(

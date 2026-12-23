@@ -7,26 +7,26 @@
 //!  When the last cage counter is removed this way, destroy target creature an
 //!  opponent controls."
 //!
-//! ETB cage counters are modeled as a SelfEntersBattlefield trigger adding two
-//! Named("cage") counters. The upkeep trigger removes one cage counter. The
-//! static "can't attack or block while it has a cage counter" and the
-//! conditional "when the last is removed, destroy target creature" are GAP'd
-//! (no static-restriction-gated-on-counter primitive; no "only on last counter
+//! The upkeep trigger removes one cage counter. The static "can't attack or
+//! block while it has a cage counter" and the conditional "when the last is
+//! removed, destroy target creature" are GAP'd (no
+//! static-restriction-gated-on-counter primitive; no "only on last counter
 //! removed" intervening condition).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine,
-};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,17 +48,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // GAP: static "can't attack or block as long as it has a cage counter".
         ..Default::default()
     };
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("cage"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enter_with_cage_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 2 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::StepBegins {
@@ -72,19 +65,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn enter_with_cage_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(cage) = reg.interner().lookup("cage") else { return Vec::new(); };
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Named(cage),
-        count: 2,
-    }]
 }
 
 fn upkeep_remove_cage(

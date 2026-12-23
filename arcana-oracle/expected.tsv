@@ -982,7 +982,6 @@ scenarios/cards/diplomatic-immunity.yaml	can-be-targeted-and-countered-on-stack-
 scenarios/cards/dire-fleet-warmonger.yaml	cannot-sacrifice-multiple-creatures	fail	untriaged	step 4 expect: cub_a zone is battlefield, not graveyard
 scenarios/cards/dire-fleet-warmonger.yaml	cannot-sacrifice-self-and-may-decline	fail	untriaged	step 3 expect: warmonger power is Some(5), not 3; warmonger toughness is Some(5), not 3; warmonger has trample
 scenarios/cards/dire-fleet-warmonger.yaml	sacrifice-chosen-on-resolution-and-bonus-is-immediate	unsupported	adapter	cast.mode
-scenarios/cards/diregraf-ghoul.yaml	enters-tapped-from-graveyard	fail	untriaged	step 3 expect: ghoul tapped is false, not true
 scenarios/cards/diregraf-ghoul.yaml	enters-tapped-without-using-stack	partial	adapter	object.subtypes
 scenarios/cards/dirgur-nemesis.yaml	turning-face-up-while-attacking-keeps-attacking-despite-defender	unsupported	adapter	cast.using
 scenarios/cards/disciple-of-griselbrand.yaml	uses-last-known-toughness-on-battlefield-not-graveyard	unsupported	adapter	activate.sacrifice
@@ -993,7 +992,6 @@ scenarios/cards/donatello-turtle-techie.yaml	rechecks-on-resolution-and-does-not
 scenarios/cards/doomskar-titan.yaml	affects-only-creatures-controlled-at-resolution-including-self-and-flashed-in	fail	untriaged	step 17 expect: bob has 8 life, not 9
 scenarios/cards/doomskar-titan.yaml	creature-gained-control-of-later-does-not-get-bonus	fail	untriaged	step 6 illegal: accepted an illegal move: Attack([("bob_cub", None)])
 scenarios/cards/doubling-season.yaml	does-not-double-counters-on-opponents-permanent-or-players	partial	adapter	player.counters
-scenarios/cards/doubling-season.yaml	doubles-counters-on-permanent-entering-with-counters	fail	untriaged	step 2 expect: bane zone is graveyard, not battlefield; bane counters is {}, not +1/+1: 8; bane power is Some(0), not 8; bane toughness is Some(0), not 8
 scenarios/cards/doubling-season.yaml	doubles-opponents-effect-creating-your-token-not-opponents-tokens	unsupported	adapter	cast.mode
 scenarios/cards/doubling-season.yaml	doubles-tokens-created-under-your-control	unsupported	adapter	cast.mode
 scenarios/cards/doubling-season.yaml	planeswalker-enters-with-double-loyalty-but-loyalty-cost-not-doubled	unsupported	adapter	step 3 activate: which ability
@@ -1155,7 +1153,7 @@ scenarios/cards/empyrial-armor.yaml	losing-cards-in-hand-can-make-marked-damage-
 scenarios/cards/encase-in-ice.yaml	falls-off-when-enchanted-creature-stops-being-red-or-green	fail	untriaged	step 3 expect: encase zone is battlefield, not graveyard; alice's graveyard: encase breaks includes
 scenarios/cards/encase-in-ice.yaml	stays-tapped-in-untap-step-but-can-be-untapped-by-spells-and-abilities	fail	untriaged	step 1 expect: goblin tapped is false, not true
 scenarios/cards/end-raze-forerunners.yaml	creature-gained-control-of-later-gets-no-bonus	fail	untriaged	step 5 expect: bob_cub controller is player 1, not alice
-scenarios/cards/enduring-scalelord.yaml	creature-entering-with-counters-triggers-scalelord-once	fail	untriaged	step 7 expect: bane zone is graveyard, not battlefield; bane counters is {}, not +1/+1: 4; bane power is Some(0), not 4; bane toughness is Some(0), not 4
+scenarios/cards/enduring-scalelord.yaml	creature-entering-with-counters-triggers-scalelord-once	partial	untriaged	never asked for may
 scenarios/cards/enduring-scalelord.yaml	simultaneous-counters-on-multiple-other-creatures-triggers-once-each	partial	untriaged	never asked for may
 scenarios/cards/enduring-scalelord.yaml	two-scalelords-loop-until-declined	fail	untriaged	step 15 expect: scalelord_a counters is {PlusOnePlusOne: 3}, not +1/+1: 2; scalelord_a power is Some(7), not 6; scalelord_a toughness is Some(7), not 6; 1 on th
 scenarios/cards/entangling-vines.yaml	entering-without-cast-cannot-enchant-untapped-creature	fail	untriaged	step 9 expect: vines zone is graveyard, not exile
@@ -1727,7 +1725,6 @@ scenarios/cards/hero-of-precinct-one.yaml	trigger-resolves-even-if-multicolored-
 scenarios/cards/hero-of-the-games.yaml	copy-created-targeting-hero-does-not-trigger	partial	adapter	bind
 scenarios/cards/hero-of-the-games.yaml	copying-spell-already-targeting-hero-triggers-only-once	fail	untriaged	step 7 expect: 2 on the stack, not 3
 scenarios/cards/hero-of-the-games.yaml	creature-gained-control-of-after-resolution-gets-no-bonus	fail	untriaged	step 5 expect: bob_cub controller is player 1, not alice
-scenarios/cards/heroes-bane.yaml	enters-with-four-counters	fail	untriaged	step 3 expect: 1 on the stack, not 0; bane zone is graveyard, not battlefield; bane counters is {}, not +1/+1: 4; bane power is Some(0), not 4; bane toughness i
 scenarios/cards/heroes-of-the-revel.yaml	copying-spell-already-targeting-heroes-triggers-only-once	unsupported	adapter	step 5 pass: label keep
 scenarios/cards/heroes-of-the-revel.yaml	copying-spell-onto-heroes-does-not-trigger	fail	untriaged	step 3 expect: 3 on the stack, not 2
 scenarios/cards/heroes-of-the-revel.yaml	creature-gained-control-of-later-does-not-get-bonus	fail	untriaged	step 5 expect: bob_cub controller is player 1, not alice; heroes power is Some(9), not 8
@@ -2422,8 +2419,6 @@ scenarios/cards/moonstone-eulogist.yaml	dies-with-opponents-creatures-triggers-f
 scenarios/cards/moonstone-eulogist.yaml	sacrificing-created-blood-token-triggers-third-ability	fail	untriaged	step 2 expect: alice's tokens are {"": 1}, not {"Blood": 1}
 scenarios/cards/mortify.yaml	destroys-animated-noncreature-permanent	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/mortus-strider.yaml	stays-on-battlefield-if-reanimated-before-trigger-resolves	fail	untriaged	step 5 cast: refused a legal move: Cast(Play { card: "zombify", targets: Some(["strider"]), pay: None, x: None })
-scenarios/cards/mossborn-hydra.yaml	doubling-season-interacts-with-doubling	fail	untriaged	step 2 expect: hydra counters is {}, not +1/+1: 2; hydra power is Some(0), not 2; hydra toughness is Some(0), not 2
-scenarios/cards/mossborn-hydra.yaml	enters-with-one-counter-without-triggering	fail	untriaged	step 3 expect: 1 on the stack, not 0; hydra zone is graveyard, not battlefield; hydra counters is {}, not +1/+1: 1; hydra power is Some(0), not 1; hydra toughne
 scenarios/cards/mothdust-changeling.yaml	can-tap-another-summoning-sick-creature-to-grant-flying	unsupported	adapter	activate.tap
 scenarios/cards/mothdust-changeling.yaml	summoning-sick-mothdust-can-tap-itself-for-its-ability	unsupported	adapter	activate.tap
 scenarios/cards/mountain.yaml	enters-untapped	partial	adapter	object.subtypes
@@ -2533,7 +2528,7 @@ scenarios/cards/nobody.yaml	no-other-artifact-still-triggers-and-scries	prompt	u
 scenarios/cards/nobody.yaml	zero-targets-chosen-still-scries	partial	adapter	object.shown_to, object.visible_to, player.library
 scenarios/cards/noosegraf-mob.yaml	mob-leaves-battlefield-before-resolution-creates-no-token	fail	untriaged	step 9 expect: alice's tokens are {"Zombie": 1}, not {}
 scenarios/cards/noosegraf-mob.yaml	mob-on-battlefield-with-no-counters-on-resolution-creates-no-token	fail	untriaged	step 13 expect: alice's tokens are {"Zombie": 2}, not {"Zombie": 1}
-scenarios/cards/noosegraf-mob.yaml	trigger-resolves-before-triggering-spell-and-removes-exactly-one-counter	fail	untriaged	step 3 expect: mob zone is graveyard, not battlefield; mob counters is {}, not +1/+1: 5; mob power is Some(0), not 5; mob toughness is Some(0), not 5; 1 on the
+scenarios/cards/noosegraf-mob.yaml	trigger-resolves-before-triggering-spell-and-removes-exactly-one-counter	partial	adapter	bind, zombie
 scenarios/cards/novablast-wurm.yaml	two-novablast-wurms-destroy-each-other-before-combat-damage	fail	untriaged	step 4 expect: wurm_a zone is graveyard, not battlefield; wurm_b zone is battlefield, not graveyard
 scenarios/cards/noxious-grasp.yaml	indestructible-target-not-destroyed-still-gains-life	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "grasp", targets: Some(["zetalpa"]), pay: None, x: None })
 scenarios/cards/noxious-grasp.yaml	target-changes-color-before-resolution-no-life-gained	fail	untriaged	step 5 expect: cub power is Some(2), not 1; cub toughness is Some(2), not 1; 2 on the stack, not 1
@@ -3985,7 +3980,6 @@ scenarios/cards/weakstones-subjugation.yaml	paying-three-taps-permanent-and-stop
 scenarios/cards/werebear.yaml	marked-damage-becomes-lethal-when-threshold-is-lost	fail	untriaged	step 0 expect: werebear power is Some(1), not 4; werebear toughness is Some(1), not 4
 scenarios/cards/werefox-bodyguard.yaml	destroyed-before-trigger-resolves-never-exiles-token	unsupported	adapter	setup.object.token_of
 scenarios/cards/where-ancients-tread.yaml	enters-with-counters-count-at-entry	fail	untriaged	step 7 expect: 2 on the stack, not 1
-scenarios/cards/where-ancients-tread.yaml	post-entry-spell-and-activated-boosts-do-not-trigger	fail	untriaged	step 11 expect: bane zone is graveyard, not battlefield; bane power is Some(0), not 4; bane toughness is Some(0), not 4; 1 on the stack, not 0
 scenarios/cards/whirler-rogue.yaml	activating-after-blocked-does-not-unblock	unsupported	adapter	setup.object.token_of
 scenarios/cards/whirler-rogue.yaml	may-tap-summoning-sick-artifact-creatures	unsupported	adapter	activate.tap
 scenarios/cards/whisper-blood-liturgist.yaml	sacrificed-creatures-cannot-be-targeted	unsupported	adapter	activate.sacrifice
@@ -4164,7 +4158,6 @@ scenarios/core/choose-and-move.yaml	non-targeting-hand-exile-ignores-player-hexp
 scenarios/core/choose-and-move.yaml	put-any-number-allows-choosing-zero-and-refuses-instant	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/choose-and-move.yaml	put-any-number-creatures-enter-simultaneously-and-refuse-noncreatures	fail	untriaged	step 6 expect: sanc_b zone is hand, not battlefield; cub zone is hand, not battlefield; 0 on the stack, not 4
 scenarios/core/choose-and-move.yaml	put-from-hand-you-may-allows-declining-even-with-matching-card	partial	adapter	object.shown_to, object.visible_to
-scenarios/core/choose-and-move.yaml	put-land-from-hand-does-not-count-as-playing-a-land-and-applies-etb	fail	untriaged	step 3 expect: guildgate tapped is false, not true
 scenarios/core/choose-and-move.yaml	return-another-excludes-self-and-does-nothing-when-alone	fail	untriaged	step 6 expect: wave_a zone is hand, not battlefield
 scenarios/core/combat.yaml	ability-damage-by-attacking-creature-during-combat-is-noncombat-damage	fail	untriaged	step 10 expect: 2 on the stack, not 0
 scenarios/core/combat.yaml	animated-land-without-continuous-control-has-summoning-sickness	unsupported	adapter	step 1 activate: which ability
@@ -4581,10 +4574,8 @@ scenarios/core/persist-and-undying.yaml	losing-persist-or-undying-before-dying-p
 scenarios/core/persist-and-undying.yaml	multiple-instances-of-persist-each-trigger-second-does-nothing	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/core/persist-and-undying.yaml	multiple-persist-creatures-die-simultaneously-apnap-order	partial	untriaged	never asked for trigger_order
 scenarios/core/persist-and-undying.yaml	non-death-zone-changes-do-not-trigger-persist-or-undying	unsupported	adapter	cast.mode
-scenarios/core/persist-and-undying.yaml	persist-and-undying-ignore-other-counter-kinds	fail	untriaged	step 16 expect: messenger tapped is false, not true
 scenarios/core/persist-and-undying.yaml	stolen-persist-and-undying-creatures-return-under-owners-control	fail	untriaged	step 8 expect: 4 on the stack, not 2
 scenarios/core/persist-and-undying.yaml	token-with-persist-triggers-then-ceases-to-exist-and-cannot-return	unsupported	adapter	setup.object.token_of
-scenarios/core/persist-and-undying.yaml	undying-return-triggers-enters-abilities-and-enters-tapped	fail	untriaged	step 7 expect: messenger tapped is false, not true
 scenarios/core/planeswalkers.yaml	blocking-protects-planeswalker-and-trample-spills-to-planeswalker	fail	untriaged	step 2 pass_until: refused the damage [("pathwarden", [("bob_cub", 2), ("ajani", 3)])]
 scenarios/core/planeswalkers.yaml	cast-planeswalker-enters-with-printed-loyalty	partial	adapter	object.subtypes, object.supertypes, object.types
 scenarios/core/planeswalkers.yaml	doubling-season-doubles-entering-loyalty-not-activation-cost	unsupported	adapter	step 3 activate: which ability

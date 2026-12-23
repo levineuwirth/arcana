@@ -4,30 +4,27 @@
 //!
 //! Oracle:
 //! * Trample.
-//! * "This creature enters with two +1/+1 counters on it." — wired as a
-//!   self-ETB trigger that adds two +1/+1 counters (faithful for the
-//!   unconditional enters-with form).
+//! * "This creature enters with two +1/+1 counters on it."
 //! * "{T}, Sacrifice another creature: Put a number of +1/+1 counters on
 //!   this creature equal to the sacrificed creature's toughness." — the
 //!   tap + sacrifice-another-creature cost is wired, but GAP: the count
 //!   equals the SACRIFICED creature's toughness, which is gone by
 //!   resolution (no accessor surfaces a cost-sacrificed object's
 //!   toughness), so the counter amount is not computable.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Scourge of Skola Vale");
@@ -49,14 +46,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice another creature: Put a number of +1/+1 counters on this creature equal to the sacrificed creature's toughness."
@@ -75,18 +67,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: counters_from_sacrifice,
             }),
     )
-}
-
-fn enters_with_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 2,
-    }]
 }
 
 fn counters_from_sacrifice(

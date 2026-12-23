@@ -11,26 +11,23 @@
 //! The "indestructible counter" and "lifelink counter" are keyword
 //! counters modeled as named counters; their static ability grants are a
 //! known engine gap (the counters themselves are tracked / consumable).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    TargetChoice, TargetCount, TargetFilter, TargetRequirement,
-};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Arwen, Mortal Queen");
@@ -58,17 +55,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let indestructible_counter =
         CounterKind::Named(reg.interner_mut().intern("indestructible"));
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("indestructible"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_indestructible_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 1 })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Remove an indestructible counter from Arwen: Another target creature gains indestructible until end of turn. Put a +1/+1 counter and a lifelink counter on that creature and a +1/+1 counter and a lifelink counter on Arwen."
                     .into(),
@@ -90,18 +80,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: bestow_counters,
             }),
     )
-}
-
-/// ETB: place one indestructible (named) counter on Arwen.
-fn etb_indestructible_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(kind) = reg.interner().lookup("indestructible").map(CounterKind::Named) else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters { target: trig.source, kind, count: 1 }]
 }
 
 /// Activated: grant indestructible EOT to the target and distribute +1/+1

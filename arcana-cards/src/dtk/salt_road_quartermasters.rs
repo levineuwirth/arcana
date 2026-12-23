@@ -1,24 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Salt Road Quartermasters — `{2}{G}` 1/1 Human Soldier.
-//! Enters with two +1/+1 counters on it (modeled as an ETB counter add).
-//! {2}{G}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on
-//! target creature.
+//! Salt Road Quartermasters — `{2}{G}` 1/1 Human Soldier. Enters with two
+//! +1/+1 counters on it. {2}{G}, Remove a +1/+1 counter from this creature:
+//! Put a +1/+1 counter on target creature.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Salt Road Quartermasters");
@@ -39,14 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_two_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{G}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on target creature.".into(),
@@ -64,14 +57,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: counter_to_target,
             }),
     )
-}
-
-fn etb_two_counters(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 2,
-    }]
 }
 
 fn counter_to_target(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

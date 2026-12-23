@@ -2,20 +2,20 @@
 // SPDX-License-Identifier: MIT
 //! Dockworker Drone — `{1}{W}` 1/1 white Artifact Creature — Robot.
 //!
-//! * "This creature enters with a +1/+1 counter on it." — modeled as a
-//!   `SelfEntersBattlefield` trigger that adds one +1/+1 counter to
-//!   itself (the engine has no as-enters counter replacement field;
-//!   the ETB-trigger form is the established best-effort).
+//! * "This creature enters with a +1/+1 counter on it."
 //! * "When this creature dies, put its counters on target creature you
 //!   control." — a `SelfDies` trigger; reads the +1/+1 counter count
 //!   from the dying object and adds that many +1/+1 counters to the
 //!   chosen creature. (Only +1/+1 counters are modeled; the card never
 //!   carries other counter kinds in practice.)
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
@@ -24,9 +24,7 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine,
-};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,14 +46,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_add_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -74,18 +67,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn etb_add_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
 }
 
 fn dies_move_counters(

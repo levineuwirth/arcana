@@ -8,18 +8,21 @@
 //! any target."
 //!
 //! Spaceship is not a modeled keyword. Its enters-with-six-counters part
-//! is wired as an ETB trigger; the damage-removes-counters replacement is
-//! a GAP. Thrusters (Flying while ≥6 counters) is a counter-gated static
+//! is declared; the damage-removes-counters replacement is a GAP.
+//! Thrusters (Flying while ≥6 counters) is a counter-gated static
 //! keyword grant with no install hook, so it is GAP'd. Lasers is wired:
 //! the attack trigger is gated by an intervening-if requiring at least 3
 //! +1/+1 counters, and deals 1 damage to any target.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
@@ -51,14 +54,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enter_with_six_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 6,
             })
             .with_trigger_time_condition(2)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -71,18 +69,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement::any_target()],
             }),
     )
-}
-
-fn enter_with_six_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 6,
-    }]
 }
 
 fn if_lasers_online(

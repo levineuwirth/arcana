@@ -10,17 +10,20 @@
 //! The ETB four-shell-counter and the upkeep remove-a-shell-counter are
 //! wired. The "no shell counters → +3/+2 and flying" line is a static
 //! continuous ability gated on a counter count — GAP'd.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -43,17 +46,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("shell"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_shells,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 4 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::StepBegins {
@@ -70,17 +66,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // it gets +3/+2 and has flying" is a counter-gated continuous
         // static ability, not expressible here.
     )
-}
-
-fn enters_with_shells(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(shell) = reg.interner().lookup("shell").map(CounterKind::Named) else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters { target: trig.source, kind: shell, count: 4 }]
 }
 
 fn remove_a_shell(

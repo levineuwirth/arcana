@@ -4,13 +4,16 @@
 //! "Enters with four +1/+0 counters. At end of combat, if it attacked or
 //! blocked this combat, remove a +1/+0 counter from it. {X}, {T}: Put up to X
 //! +1/+0 counters on it (max four total); activate only during your upkeep."
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -41,17 +44,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("p1p0"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_four_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 4 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 // GAP (intervening-if): "if this creature attacked or blocked
@@ -85,17 +81,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: add_up_to_x_counters,
             }),
     )
-}
-
-fn etb_four_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(kind) = reg.interner().lookup("p1p0").map(CounterKind::Named) else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters { target: trig.source, kind, count: 4 }]
 }
 
 fn end_combat_remove_counter(

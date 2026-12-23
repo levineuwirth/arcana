@@ -1,17 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Big Mother Mouser — `{4}` 0/0 Artifact Creature — Robot.
-//! "This creature enters with two +1/+1 counters on it." (modeled as an ETB
-//!  trigger that adds two +1/+1 counters to itself)
-//! "Whenever this creature attacks, double the number of +1/+1 counters on
-//!  it." (add a number of +1/+1 counters equal to the current count)
-//! "When this creature dies, create a number of 1/1 colorless Robot artifact
-//!  creature tokens equal to the number of +1/+1 counters on this creature."
+//! Big Mother Mouser — `{4}` 0/0 Artifact Creature — Robot. "This creature
+//! enters with two +1/+1 counters on it." "Whenever this creature attacks,
+//! double the number of +1/+1 counters on it." (add a number of +1/+1
+//! counters equal to the current count) "When this creature dies, create a
+//! number of 1/1 colorless Robot artifact creature tokens equal to the
+//! number of +1/+1 counters on this creature."
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -37,14 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enter_with_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -65,18 +62,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn enter_with_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 2,
-    }]
 }
 
 fn double_counters(

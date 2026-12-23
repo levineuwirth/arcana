@@ -7,17 +7,17 @@
 //! You may look at the top card of your library any time.
 //! You may cast spells from the top of your library by removing a counter from a
 //! creature you control in addition to paying their other costs.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Falco Spara, Pactweaver");
@@ -43,31 +43,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             // "Falco Spara enters with a shield counter on it."
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_shield,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_enters_with(EntersWithSpec::Counters { kind: CounterKind::Shield, count: 1 }),
         // GAP: static "you may look at the top card of your library any time" —
         // a card-visibility static, no expressible primitive.
         // GAP: static "you may cast spells from the top of your library by
         // removing a counter from a creature you control" — a top-of-library
         // casting permission with an alternate counter cost, not expressible.
     )
-}
-
-fn enters_with_shield(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Shield,
-        count: 1,
-    }]
 }

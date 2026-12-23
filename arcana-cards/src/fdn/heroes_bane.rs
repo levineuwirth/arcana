@@ -1,25 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Heroes' Bane — `{3}{G}{G}` 0/0 green Hydra.
-//! "This creature enters with four +1/+1 counters on it." (Modeled as an ETB
-//!  trigger + AddCounters, since the usable catalog has no enters-with
-//!  replacement.)
-//! "{2}{G}{G}: Put X +1/+1 counters on this creature, where X is its power."
+//! Heroes' Bane — `{3}{G}{G}` 0/0 green Hydra. "This creature enters with
+//! four +1/+1 counters on it." "{2}{G}{G}: Put X +1/+1 counters on this
+//! creature, where X is its power."
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
+    CardRegistry, EntersWithSpec,
 };
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Heroes' Bane");
@@ -40,14 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_four_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 4,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{G}{G}: Put X +1/+1 counters on this creature, where X is its power."
@@ -65,14 +57,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: pump_counters_by_power,
             }),
     )
-}
-
-fn etb_four_counters(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 4,
-    }]
 }
 
 fn pump_counters_by_power(

@@ -9,20 +9,19 @@
 //!   other Heroes you control have hexproof. (Static; GAP'd, no
 //!   expressible conditional anthem/hexproof-grant primitive.)
 //!
-//! "Enters with a shield counter" is modeled as an ETB trigger adding a
-//! Shield counter to itself (the shield-counter damage-prevention
-//! behavior is engine-side once the counter is present).
+//! The shield counter's damage prevention is engine-side once the
+//! counter is present.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Captain America, Super-Soldier");
@@ -52,22 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // hexproof-grant static.
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: enters_with_shield,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_enters_with(EntersWithSpec::Counters { kind: CounterKind::Shield, count: 1 }),
     )
-}
-
-fn enters_with_shield(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Shield,
-        count: 1,
-    }]
 }

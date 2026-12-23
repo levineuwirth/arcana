@@ -5,16 +5,19 @@
 //! Whenever you sacrifice a land, create a tapped 4/4 green Beast token
 //! and untap this creature.
 //! `{4}, Sacrifice a land`: You gain 2 life.
+//!
+//! That it enters tapped, and the counters it enters with, are declared
+//! with [`EntersWithSpec`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, ControllerConstraint};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -38,17 +41,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // "Enters tapped with six stun counters." The stun counters are added
-            // on ETB. GAP: "enters tapped" — no enters-tapped hook in this API.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_stun_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            // "Enters tapped with six stun counters."
+            .with_enters_with(EntersWithSpec::Tapped)
+            .with_enters_with(EntersWithSpec::Counters { kind: CounterKind::Stun, count: 6 })
             // "Whenever you sacrifice a land, create a tapped 4/4 Beast and untap."
             // GAP: the created token's "tapped" status is not expressible via a
             // plain CreateToken; the token is created untapped.
@@ -84,18 +79,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: gain_two_life,
             }),
     )
-}
-
-fn etb_stun_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Stun,
-        count: 6,
-    }]
 }
 
 fn on_sac_land(

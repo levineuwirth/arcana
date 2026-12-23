@@ -6,27 +6,23 @@
 //! * {G}, Remove a -1/-1 counter from this creature: Destroy target artifact or
 //!   enchantment.
 //!
-//! The "enters with a -1/-1 counter" is modeled as an ETB trigger that adds the
-//! counter (fidelity note: the true rule is an as-enters replacement; the engine
-//! has no "enters with counter" primitive in this catalog, so an ETB add is the
-//! best-effort approximation). The activated ability is fully wired.
+//! The activated ability is fully wired.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Wickerbough Elder");
@@ -49,14 +45,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_minus_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::MinusOneMinusOne,
+                count: 1,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{G}, Remove a -1/-1 counter from this creature: Destroy target artifact or enchantment.".into(),
@@ -81,14 +72,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: destroy_target,
             }),
     )
-}
-
-fn etb_minus_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::MinusOneMinusOne,
-        count: 1,
-    }]
 }
 
 fn destroy_target(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

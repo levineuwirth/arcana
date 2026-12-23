@@ -5,8 +5,7 @@
 //! Oracle:
 //! * Ninjutsu {1}{G} — alternative-cast keyword, NOT in the usable
 //!   `KeywordAbility` surface; GAP'd (no ninjutsu cast primitive).
-//! * "This creature enters with a deathtouch counter on it." — modeled as an
-//!   ETB trigger that adds a deathtouch counter to itself.
+//! * "This creature enters with a deathtouch counter on it."
 //! * "Whenever this creature deals combat damage to a player, you may remove a
 //!   deathtouch counter from it. When you do, exile target artifact or
 //!   enchantment that player controls." — wired as a combat-damage trigger that
@@ -14,14 +13,18 @@
 //!   GAP (partial): the "you may remove a deathtouch counter" reflexive gate
 //!   and the strict "that player controls" restriction are not expressible —
 //!   best-effort targets an opponent-controlled artifact/enchantment.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -52,17 +55,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("deathtouch"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_deathtouch_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 1 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -85,23 +81,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn etb_deathtouch_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP (fidelity): "enters with a deathtouch counter" is an entering
-    // replacement; modeled as an ETB add of a deathtouch counter on itself.
-    let Some(kind) = reg.interner().lookup("deathtouch").map(CounterKind::Named) else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind,
-        count: 1,
-    }]
 }
 
 fn combat_damage_exile(
