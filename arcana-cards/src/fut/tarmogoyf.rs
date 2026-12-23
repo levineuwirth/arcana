@@ -45,6 +45,6 @@ fn star_value(s: &GameState, _source: ObjectId) -> (i32, i32) {
     for o in s.objects.objects_in_zone_kind(ZoneKind::Graveyard).filter(|o| !o.is_token) {
         seen |= o.characteristics.types.0;
     }
-    let n = seen.count_ones() as i32;
+    let n = TypeLine(seen).card_type_count() as i32;
     (n, n + 1)
 }

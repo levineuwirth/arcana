@@ -71,19 +71,11 @@ fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Ve
 // Power = number of card types among cards in all graveyards;
 // toughness = that number plus 1.
 fn cda_pt(s: &GameState, _source: ObjectId) -> (i32, i32) {
-    // The eight real card types (Kindred is not a card type for this count).
-    const CARD_TYPE_BITS: u16 = TypeLine::CREATURE
-        | TypeLine::INSTANT
-        | TypeLine::SORCERY
-        | TypeLine::ENCHANTMENT
-        | TypeLine::ARTIFACT
-        | TypeLine::LAND
-        | TypeLine::PLANESWALKER
-        | TypeLine::BATTLE;
+    // Kindred is a card type too (CR 300.1); a token is not a card (CR 111.6).
     let mut seen: u16 = 0;
-    for o in s.objects.objects_in_zone_kind(ZoneKind::Graveyard) {
-        seen |= o.characteristics.types.0 & CARD_TYPE_BITS;
+    for o in s.objects.objects_in_zone_kind(ZoneKind::Graveyard).filter(|o| !o.is_token) {
+        seen |= o.characteristics.types.0;
     }
-    let n = seen.count_ones() as i32;
+    let n = TypeLine(seen).card_type_count() as i32;
     (n, n + 1)
 }

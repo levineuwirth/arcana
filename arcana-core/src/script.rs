@@ -719,20 +719,10 @@ pub fn name_of(state: &GameState, id: ObjectId) -> Option<crate::types::SmallStr
 
 /// Number of DISTINCT card types among cards in `player`'s graveyard (delirium —
 /// "four or more card types"; "draw for each card type in your graveyard").
-/// Counts the eight card-type categories present at least once.
+/// The count behind [`crate::conditions::delirium`], under the name cards
+/// call it by here: nine card types, Kindred among them, and no token.
 pub fn distinct_card_types_in_graveyard(state: &GameState, player: PlayerId) -> u32 {
-    if !valid(state, player) { return 0; }
-    let g: Vec<_> = state.objects.objects_in_zone(Zone::Graveyard(player)).collect();
-    let mut n = 0u32;
-    if g.iter().any(|o| o.characteristics.types.is_artifact()) { n += 1; }
-    if g.iter().any(|o| o.characteristics.types.is_battle()) { n += 1; }
-    if g.iter().any(|o| o.characteristics.types.is_creature()) { n += 1; }
-    if g.iter().any(|o| o.characteristics.types.is_enchantment()) { n += 1; }
-    if g.iter().any(|o| o.characteristics.types.is_instant()) { n += 1; }
-    if g.iter().any(|o| o.characteristics.types.is_land()) { n += 1; }
-    if g.iter().any(|o| o.characteristics.types.is_planeswalker()) { n += 1; }
-    if g.iter().any(|o| o.characteristics.types.is_sorcery()) { n += 1; }
-    n
+    crate::conditions::graveyard_card_type_count(state, player)
 }
 
 /// Number of DISTINCT mana values among battlefield permanents matching `filter`
@@ -1112,6 +1102,16 @@ mod tests {
             "creature + instant + land + artifact");
         assert_eq!(distinct_card_types_in_graveyard(&s, 1), 1);
         assert_eq!(distinct_card_types_in_graveyard(&s, 99), 0, "invalid → 0");
+        // Kindred is a card type (CR 300.1): a kindred sorcery is two, and
+        // the sorcery was there already. It was left out of this count, and
+        // 31 cards have had the type since A1.5fr (A1.5ga).
+        put(&mut s, Zone::Graveyard(1), 1, chars(TypeLine(TypeLine::KINDRED | TypeLine::SORCERY)));
+        assert_eq!(distinct_card_types_in_graveyard(&s, 1), 2, "sorcery + kindred");
+        assert_eq!(crate::conditions::graveyard_card_type_count(&s, 1), 2, "one count under two names");
+        // A token is not a card (CR 111.6).
+        let token = put(&mut s, Zone::Graveyard(1), 1, chars(TypeLine::CREATURE.into()));
+        s.objects.get_mut(token).unwrap().is_token = true;
+        assert_eq!(distinct_card_types_in_graveyard(&s, 1), 2, "a token in a graveyard is not counted");
     }
 
     #[test]

@@ -4205,10 +4205,8 @@ scenarios/core/card-draw.yaml	permanent-absent-for-second-draw-cannot-trigger-on
 scenarios/core/card-draw.yaml	permanent-entering-or-gained-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/core/card-draw.yaml	put-into-hand-from-library-is-not-a-card-drawn	unsupported	adapter	cast.mode
 scenarios/core/card-draw.yaml	simultaneous-each-player-draw-from-empty-libraries-ends-in-draw	unsupported	adapter	start in end
-scenarios/core/card-type-counts.yaml	all-eight-supported-card-types-count-and-exiling-one-reduces-count	fail	untriaged	step 0 expect: scavenger power is Some(8), not 9
 scenarios/core/card-type-counts.yaml	cda-functions-in-all-zones-counts-itself-and-updates-dynamically	fail	untriaged	step 0 expect: goyf_hand power is None, not 1; goyf_hand toughness is None, not 2; goyf_gy power is None, not 1; goyf_gy toughness is None, not 2; goyf_exile po
 scenarios/core/card-type-counts.yaml	graveyard-scope-all-graveyards-vs-opponents-graveyards-in-all-zones	fail	untriaged	step 0 expect: scav_hand power is None, not 1; scav_lib power is None, not 1; scav_gy power is None, not 1; scav_exile power is None, not 1
-scenarios/core/card-type-counts.yaml	multi-type-cards-count-all-their-card-types-without-double-counting	fail	untriaged	step 4 expect: scavenger power is Some(4), not 5
 scenarios/core/card-type-counts.yaml	tarmogoyf-survives-damage-from-new-type-instant-before-sba-and-dies-when-type-present	unsupported	adapter	cast.mode
 scenarios/core/card-types.yaml	creature-card-includes-artifact-enchantment-and-land-creatures	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "waltz", targets: Some(["arbor", "lions"]), pay: Some(["s1", "s2"]), x: None })
 scenarios/core/card-types.yaml	creature-spell-includes-multi-type-and-former-summon-creatures	partial	adapter	object.types

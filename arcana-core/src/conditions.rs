@@ -319,24 +319,17 @@ pub fn graveyard_has_subtype(
 /// graveyard (artifact, battle, creature, enchantment, instant, kindred,
 /// land, planeswalker, sorcery). The raw count behind [`delirium`].
 pub fn graveyard_card_type_count(state: &GameState, you: PlayerId) -> u32 {
-    use crate::types::TypeLine;
-    const CARD_TYPES: u16 = TypeLine::CREATURE
-        | TypeLine::INSTANT
-        | TypeLine::SORCERY
-        | TypeLine::ENCHANTMENT
-        | TypeLine::ARTIFACT
-        | TypeLine::LAND
-        | TypeLine::PLANESWALKER
-        | TypeLine::KINDRED
-        | TypeLine::BATTLE;
     if !valid(state, you) {
         return 0;
     }
+    // A token is not a card (CR 111.6): one that is here until state-based
+    // actions remove it is not counted.
     let union = state
         .objects
         .objects_in_zone(Zone::Graveyard(you))
+        .filter(|o| !o.is_token)
         .fold(0u16, |acc, o| acc | o.characteristics.types.0);
-    (union & CARD_TYPES).count_ones()
+    crate::types::TypeLine(union).card_type_count()
 }
 
 /// "if there are four or more card types among cards in your graveyard"

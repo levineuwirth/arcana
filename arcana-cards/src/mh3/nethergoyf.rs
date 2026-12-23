@@ -71,19 +71,7 @@ fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Ve
 // toughness = that number plus 1.
 fn cda_pt(s: &GameState, source: ObjectId) -> (i32, i32) {
     let who = s.objects.get(source).map(|o| o.controller).unwrap_or(0);
-    // The eight real card types (Kindred is not a card type for this count).
-    const CARD_TYPE_BITS: u16 = TypeLine::CREATURE
-        | TypeLine::INSTANT
-        | TypeLine::SORCERY
-        | TypeLine::ENCHANTMENT
-        | TypeLine::ARTIFACT
-        | TypeLine::LAND
-        | TypeLine::PLANESWALKER
-        | TypeLine::BATTLE;
-    let mut seen: u16 = 0;
-    for o in s.objects.objects_in_zone(Zone::Graveyard(who)) {
-        seen |= o.characteristics.types.0 & CARD_TYPE_BITS;
-    }
-    let n = seen.count_ones() as i32;
+    // The delirium count: Kindred is a card type, a token is not a card.
+    let n = arcana_core::conditions::graveyard_card_type_count(s, who) as i32;
     (n, n + 1)
 }

@@ -289,6 +289,10 @@ impl TypeLine {
     const PERMANENT_MASK: u16 = Self::CREATURE | Self::ENCHANTMENT
         | Self::ARTIFACT | Self::LAND | Self::PLANESWALKER | Self::BATTLE;
     const SPELL_MASK: u16 = Self::INSTANT | Self::SORCERY;
+    /// The nine card types a `TypeLine` holds (CR 300.1). Kindred is one.
+    const CARD_TYPE_MASK: u16 = Self::CREATURE | Self::INSTANT | Self::SORCERY
+        | Self::ENCHANTMENT | Self::ARTIFACT | Self::LAND | Self::PLANESWALKER
+        | Self::KINDRED | Self::BATTLE;
 
     pub const fn new() -> Self { Self(0) }
     pub const fn with(self, t: u16) -> Self { Self(self.0 | t) }
@@ -309,6 +313,12 @@ impl TypeLine {
     /// True if this card can exist on the battlefield (CR 110.4).
     pub const fn is_permanent(&self) -> bool {
         self.0 & Self::PERMANENT_MASK != 0
+    }
+    /// How many card types this line has. On the union of several cards'
+    /// lines it is "the number of card types among" them: an artifact
+    /// creature is two, a kindred instant two (A1.5ga).
+    pub const fn card_type_count(&self) -> u32 {
+        (self.0 & Self::CARD_TYPE_MASK).count_ones()
     }
     /// True if this card is an instant or sorcery.
     pub const fn is_spell(&self) -> bool {
@@ -530,6 +540,23 @@ impl ManaColor {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Nine card types, Kindred among them (A1.5ga). The other bits of the
+    /// word are no card type.
+    #[test]
+    fn card_type_count_counts_the_nine_card_types() {
+        assert_eq!(TypeLine(0).card_type_count(), 0);
+        assert_eq!(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE).card_type_count(), 2);
+        assert_eq!(TypeLine(TypeLine::KINDRED | TypeLine::INSTANT).card_type_count(), 2);
+        let each = [TypeLine::CREATURE, TypeLine::INSTANT, TypeLine::SORCERY, TypeLine::ENCHANTMENT,
+            TypeLine::ARTIFACT, TypeLine::LAND, TypeLine::PLANESWALKER, TypeLine::KINDRED, TypeLine::BATTLE];
+        for bit in each {
+            assert_eq!(TypeLine(bit).card_type_count(), 1, "{bit:#b}");
+        }
+        let all = each.iter().fold(0, |acc, bit| acc | bit);
+        assert_eq!(TypeLine(all).card_type_count(), 9);
+        assert_eq!(TypeLine(u16::MAX).card_type_count(), 9, "a bit that is no card type is not counted");
+    }
 
     // --- String interner -----------------------------------------------------
 
