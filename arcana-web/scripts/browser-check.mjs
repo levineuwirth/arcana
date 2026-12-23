@@ -19,7 +19,8 @@
 // --chrome, $CHROME, or the Playwright cache's Chrome for Testing; it is
 // driven over the DevTools protocol with Node's own WebSocket, no package.
 //
-// For each of /, /duel, /deck, /decks, /library, /games and the seeded game's own page,
+// For each of /, /duel, /deck, /decks, /library, /games, /records, the record
+// of the seeded game's deck and the seeded game's own page,
 // in dark, light and cappuccino, at
 // 390x844, 1000x800 and 1440x900, it requires:
 //   - no uncaught exception;
@@ -42,7 +43,7 @@
 //     holds there: --text, --text-on-glow, --link or --link-hover;
 //   - on the play screen, lethal poison drawn opaque through its whole pulse,
 //     with the pulse on its ring;
-//   - one top bar built by app.js (A5.2): one wordmark, the one link set (Stage, Games, My Decks, Library, Deckbuilder, in that order) with
+//   - one top bar built by app.js (A5.2): one wordmark, the one link set (Stage, Games, Records, My Decks, Library, Deckbuilder, in that order) with
 //     aria-current on the page's own link and on no other; and one theme
 //     switcher, in the bar or (on the play screen) its menu;
 //   - on each page, once (dark, 1000 px), Arcana.Dialog: a confirm opens as an
@@ -100,7 +101,8 @@ import { inflateSync } from "node:zlib";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = [["stage", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["library", "/library"], ["games", "/games"]];
+const PAGES = [["stage", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["library", "/library"], ["games", "/games"],
+               ["records", "/records"]];
 const THEMES = ["dark", "light", "cappuccino"];
 const WIDTHS = [[390, 844], [1000, 800], [1440, 900]];
 // A served face may be reported by its CSS family or by the name in the font
@@ -444,7 +446,8 @@ const SEED_DECKS = `(async () => {
   return Arcana.Decks.list().length;
 })()`;
 
-const LINKS = [["Stage", "/"], ["Games", "/games"], ["My Decks", "/decks"], ["Library", "/library"], ["Deckbuilder", "/deck"]];
+const LINKS = [["Stage", "/"], ["Games", "/games"], ["Records", "/records"], ["My Decks", "/decks"], ["Library", "/library"],
+               ["Deckbuilder", "/deck"]];
 
 // The shared top bar, as the page renders it.
 async function topBar(cdp, path, fail) {
@@ -1008,6 +1011,86 @@ async function libraryCheck(cdp, fail) {
   }
 }
 
+// The record of the list the player lost the seeded game with.
+const RECORD_PATH = `(async () => {
+  const got = await (await fetch("/records/store")).json();
+  const me = got.rows.find((r) => r.human);
+  return "/records?deck=" + me.deck + "&pilot=you";
+})()`;
+
+/** Records lists each list under each pilot, and a line opens that record. */
+async function recordsList(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    const rows = (await (await fetch("/records/store")).json()).rows;
+    const lines = [...document.querySelectorAll(".decks a")];
+    return { rows: rows.length, heads: [...document.querySelectorAll("main h2")].map((e) => e.textContent),
+      lines: lines.map((a) => [a.querySelector(".name").textContent, a.querySelector(".score").textContent, a.getAttribute("href")]),
+      want: rows.map((r) => [r.deck_name, r.won ? "1 to 0" : "0 to 1",
+        "/records?deck=" + r.deck + "&pilot=" + encodeURIComponent(r.human ? "you" : "bot:" + r.difficulty.toLowerCase())]) };
+  })()`);
+  if (seen.rows !== 2 || JSON.stringify(seen.lines) !== JSON.stringify(seen.want)
+      || String(seen.heads) !== "Lists you played,Lists the bot played") fail(`the list of records shows ${JSON.stringify(seen)}`);
+}
+
+/** A list's record says what its one game's row says: the result, the lands
+    at the end of each turn against the list's odds, and the game itself. */
+async function recordCheck(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    const rows = (await (await fetch("/records/store")).json()).rows;
+    const me = rows.find((r) => r.human), bot = rows.find((r) => !r.human);
+    const odds = await (await fetch("/records/store/deck?key=" + me.deck)).json();
+    const text = (sel) => [...document.querySelectorAll(sel)].map((e) => e.textContent.replace(/\\s+/g, " ").trim());
+    const lands = [...document.querySelectorAll("main table")].find((t) => t.textContent.includes("Land drop"));
+    // What the row says of each drop, worked out apart from the page.
+    const pct = (p) => p >= 0.995 && p < 1 ? "over 99%" : p > 0 && p < 0.005 ? "under 1%" : Math.round(p * 100) + "%";
+    const want = [2, 3, 4, 5].map((n) => {
+      const t = me.turns[n - 1];
+      if (!t || !t.finished) return null;
+      const p = (me.on_play ? odds.land_by_turn[n - 2].on_play : odds.land_by_turn[n - 2].on_draw);
+      return [(t.eot_lands_in_play >= n ? 1 : 0) + " of 1", pct(p), pct(me.land_odds[n - 2])];
+    });
+    const got = [...lands.querySelectorAll("tbody tr")].map((tr) => {
+      const td = [...tr.querySelectorAll("td")].map((c) => c.textContent.trim());
+      return td[0] === "No game reached it." ? null : [td[0], td[2], td[3]];
+    });
+    const game = document.querySelector(".played li");
+    return { h1: document.querySelector("h1").textContent, name: me.deck_name, facts: text(".facts li"), heads: text("main h2"),
+      want, got, played: document.querySelectorAll(".played li").length, res: game.querySelector(".res").textContent,
+      open: game.querySelector("a").getAttribute("href"), id: me.game, play: me.on_play,
+      hand: game.textContent.includes("Kept seven, " + me.opening_hand_lands + " land"),
+      chips: text(".whose .chip"), current: text('.whose [aria-current="true"]'), same: me.deck === bot.deck,
+      spells: document.querySelectorAll("main table .cost").length, listed: odds.spells.length,
+      mana: document.querySelectorAll("main table .cost i.ms, main table .cost .ms").length,
+      bot: [...document.querySelectorAll(".whose a")].map((a) => a.getAttribute("href"))[1] || null };
+  })()`);
+  const where = seen.play ? "on the play" : "on the draw";
+  if (seen.h1 !== seen.name || seen.facts[0] !== "0 to 1 overall" || !seen.facts.includes("0 to 1 " + where)
+      || String(seen.heads) !== "Record,Lands on time,Colors,Games") fail(`the record's head shows ${JSON.stringify(seen)}`);
+  if (JSON.stringify(seen.got) !== JSON.stringify(seen.want) || !seen.want.some(Boolean)) {
+    fail(`the land drops show ${JSON.stringify(seen.got)}, and the row says ${JSON.stringify(seen.want)}`);
+  }
+  if (seen.played !== 1 || seen.res !== "Lost" || seen.open !== "/games?game=" + seen.id || !seen.hand) {
+    fail(`the record's game shows ${JSON.stringify(seen)}`);
+  }
+  if (!seen.spells || seen.spells !== Math.min(8, seen.listed) || !seen.mana) fail(`the spells' table has ${seen.spells} of ${seen.listed} rows and ${seen.mana} mana symbols`);
+  // Both seats played the one list: the bot's games with it are a page apart.
+  if (seen.same) {
+    if (seen.chips.length !== 2 || String(seen.current) !== "You 1" || !seen.bot) return fail(`the pilots show ${JSON.stringify(seen.chips)}`);
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: new URL(seen.bot, await cdp.eval("location.href")).href });
+    await loaded;
+    const theirs = await cdp.eval(`(async () => {
+      for (let n = 0; n < 50 && !document.querySelector(".facts"); n++) await new Promise((r) => setTimeout(r, 100));
+      return { fact: document.querySelector(".facts li").textContent, res: document.querySelector(".played .res").textContent,
+               said: [...document.querySelectorAll(".hint")].some((p) => p.textContent.includes("the bot's games")),
+               current: document.querySelector('.whose [aria-current="true"]').textContent };
+    })()`);
+    if (theirs.fact.replace(/\s+/g, " ") !== "1 to 0 overall" || theirs.res !== "Won" || !theirs.said || !theirs.current.startsWith("The bot")) {
+      fail(`the bot's record with the list shows ${JSON.stringify(theirs)}`);
+    }
+  } else if (seen.chips.length) fail(`one pilot, and the page offers ${JSON.stringify(seen.chips)}`);
+}
+
 /** My Decks' import says what it found before it keeps a list that is short. */
 async function importCheck(cdp, fail) {
   const seen = await cdp.eval(`(async () => {
@@ -1133,6 +1216,9 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
     if (pageName === "decks" && theme === "dark" && w === 1000) await guard("import", () => importCheck(cdp, fail));
+    // Only against the one game this script played.
+    if (pageName === "records" && theme === "dark" && w === 1000 && seededLibrary) await guard("records", () => recordsList(cdp, fail));
+    if (pageName === "record" && theme === "dark" && w === 1000) await guard("record", () => recordCheck(cdp, fail));
     // Only against the library this script seeded.
     if (pageName === "library" && theme === "dark" && w === 1000 && seededLibrary) await guard("library", () => libraryCheck(cdp, fail));
   } finally {
@@ -1157,7 +1243,11 @@ async function main() {
     const cdp = await Cdp.open(chrome.wsUrl);
     for (const domain of ["Page", "Runtime", "Network", "DOM", "CSS"]) await cdp.send(domain + ".enable");
     const pages = PAGES.slice();
-    if (server) pages.push(["game", "/games?game=" + await seed(cdp, base)]);
+    if (server) {
+      // The saved game's page stays last: its checks delete the game.
+      const game = await seed(cdp, base);
+      pages.push(["record", await cdp.eval(RECORD_PATH)], ["game", "/games?game=" + game]);
+    }
     const failures = [], notes = [], tally = { boxes: 0 };
     let cases = 0;
     for (const page of pages) for (const theme of THEMES) for (const size of WIDTHS) {

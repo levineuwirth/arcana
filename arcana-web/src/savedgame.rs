@@ -510,6 +510,27 @@ impl GameStore {
         Ok((summary, body))
     }
 
+    /// Every game file's id, with its size and when it was written: enough to
+    /// tell a file that has not changed since it was last read.
+    pub fn files(&self) -> Result<Vec<(String, (u64, u128))>, String> {
+        let dir = self.dir.as_ref().ok_or("this server is not keeping games")?;
+        let mut files = Vec::new();
+        for entry in std::fs::read_dir(dir).map_err(|e| format!("couldn't read the saved games: {e}"))? {
+            let Ok(entry) = entry else { continue };
+            let name = entry.file_name();
+            let Some(id) = name.to_str().and_then(|n| n.strip_suffix(SUFFIX)) else { continue };
+            let Ok(meta) = entry.metadata() else { continue };
+            let written = meta.modified().ok().and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+                .map_or(0, |d| d.as_nanos());
+            files.push((id.to_string(), (meta.len(), written)));
+        }
+        Ok(files)
+    }
+
+    /// A game's summary and its second line, the whole game, as it stands in
+    /// the file.
+    pub fn lines(&self, id: &str) -> Result<(Summary, String), String> { self.read(id, true) }
+
     /// One game as JSON, `{"summary": …, "game": …}`.
     pub fn load(&self, id: &str) -> Result<String, String> {
         let (summary, body) = self.read(id, true)?;
