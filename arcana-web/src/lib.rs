@@ -76,6 +76,8 @@ pub struct ImportedDeck {
     pub main: Vec<DeckEntry>,
     pub sideboard: Vec<DeckEntry>,
     pub unresolved: Vec<(String, u32)>,
+    /// The lines of the list that could not be read, as written.
+    pub skipped: Vec<String>,
 }
 
 /// Parse an Arena/MTGO deck list and project each resolved id to a [`CardInfo`]
@@ -92,6 +94,7 @@ pub fn resolve_import(reg: &CardRegistry, text: &str) -> ImportedDeck {
         main: proj(&p.main),
         sideboard: proj(&p.sideboard),
         unresolved: p.unresolved,
+        skipped: p.skipped,
     }
 }
 
