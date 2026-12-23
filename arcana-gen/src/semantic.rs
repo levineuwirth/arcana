@@ -306,7 +306,10 @@ pub fn dynamic_literal_reason(
     let cue = DYNAMIC_CUES.iter().find(|c| ol.contains(**c))?;
     let clean = strip_comments(source);
     // The resolver computed the magnitude the sanctioned way.
-    if clean.contains("script::") || clean.contains("x_value") {
+    if clean.contains("script::")
+        || clean.contains("x_value")
+        || clean.contains(".mana_spent()")
+    {
         return None;
     }
     // Builders whose "for each" scaling is INTRINSIC and engine-side, so a
@@ -867,6 +870,21 @@ mod tests {
         "#;
         assert!(
             dynamic_literal_reason(Some("MultiAbilityCreature"), djinn_oracle, djinn_src)
+                .is_none()
+        );
+
+        // `PendingTrigger::mana_spent()` is a sanctioned runtime-computed
+        // amount (e.g. Shantotto, Tactician Magician's "where X is the amount
+        // of mana spent to cast that spell").
+        let shantotto_oracle =
+            "Whenever you cast a noncreature spell, this creature gets +X/+0 until end of turn, \
+             where X is the amount of mana spent to cast that spell. If X is 4 or more, draw a card.";
+        let shantotto_src = r#"
+            let x = trig.mana_spent().unwrap_or(0);
+            vec![Effect::Pump { target: trig.source, power: x as i32, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![] }]
+        "#;
+        assert!(
+            dynamic_literal_reason(Some("TriggeredAbilityCreature"), shantotto_oracle, shantotto_src)
                 .is_none()
         );
     }
