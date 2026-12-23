@@ -3420,7 +3420,8 @@ impl GameState {
             ContinuousEffectKind::ConditionalSelf { condition,
                 modification: SelfModification::CantAttackOrBlock } =>
                 e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
-            ContinuousEffectKind::CantAttack { target } => *target == object_id,
+            ContinuousEffectKind::CantAttack { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::AttachedCreatureCantAttack =>
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -3446,7 +3447,8 @@ impl GameState {
     pub fn must_attack(&self, object_id: ObjectId) -> bool {
         if !self.goaders_of(object_id).is_empty() { return true; }
         self.continuous_effects.iter().any(|e| match &e.kind {
-            ContinuousEffectKind::MustAttack { target } => *target == object_id,
+            ContinuousEffectKind::MustAttack { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::FilteredMustAttack { filter } => {
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -3660,7 +3662,8 @@ impl GameState {
     /// Consumed by [`crate::combat`]'s `block_constraints`.
     pub fn cant_be_blocked(&self, object_id: ObjectId) -> bool {
         self.continuous_effects.iter().any(|e| match &e.kind {
-            ContinuousEffectKind::CantBeBlocked { target } => *target == object_id,
+            ContinuousEffectKind::CantBeBlocked { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::AttachedCreatureCantBeBlocked =>
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -3735,7 +3738,8 @@ impl GameState {
             ContinuousEffectKind::ConditionalSelf { condition,
                 modification: SelfModification::CantAttackOrBlock } =>
                 e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
-            ContinuousEffectKind::CantBlock { target } => *target == object_id,
+            ContinuousEffectKind::CantBlock { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::AttachedCreatureCantBlock =>
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -4824,6 +4828,40 @@ mod tests {
             humility, goyf, 1, 1, Duration::WhileSourceOnBattlefield));
         assert_eq!(s.computed_power(goyf), Some(1));
         assert_eq!(s.computed_toughness(goyf), Some(1));
+    }
+
+    /// A restriction aimed at one creature is live only while its
+    /// duration is, like the attached and filtered forms beside it. The
+    /// four single-target arms answered from the target alone (roadmap
+    /// A1.5hg).
+    #[test]
+    fn a_restriction_on_one_creature_dims_with_its_duration() {
+        type Make = fn(ObjectId, ObjectId, Duration) -> ContinuousEffect;
+        type Ask = fn(&GameState, ObjectId) -> bool;
+        let cases: [(&str, Make, Ask); 4] = [
+            ("can't attack", ContinuousEffect::cant_attack, GameState::cant_attack),
+            ("must attack", ContinuousEffect::must_attack, GameState::must_attack),
+            ("can't be blocked", ContinuousEffect::cant_be_blocked, GameState::cant_be_blocked),
+            ("can't block", ContinuousEffect::cant_block, GameState::cant_block),
+        ];
+        for (what, make, ask) in cases {
+            let mut s = GameState::new(2, 0);
+            let src = put_creature(&mut s, 0, 0, 0);
+            let aimed_at = put_creature(&mut s, 1, 2, 2);
+            s.add_continuous_effect(make(src, aimed_at, Duration::WhileControllerTurn));
+            assert!(ask(&s, aimed_at), "{what}: live on its controller's turn");
+            s.turn.active_player = 1;
+            assert!(!ask(&s, aimed_at), "{what}: dims on the other player's turn");
+            s.turn.active_player = 0;
+            assert!(ask(&s, aimed_at), "{what}: and is back on the next");
+            // The ordinary durations are untouched.
+            let mut s = GameState::new(2, 0);
+            let src = put_creature(&mut s, 0, 0, 0);
+            let aimed_at = put_creature(&mut s, 1, 2, 2);
+            s.add_continuous_effect(make(src, aimed_at, Duration::EndOfTurn));
+            s.turn.active_player = 1;
+            assert!(ask(&s, aimed_at), "{what}: until end of turn holds on either turn");
+        }
     }
 
     #[test]

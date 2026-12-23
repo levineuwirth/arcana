@@ -1921,11 +1921,7 @@ fn can_block(state: &GameState, obj: &crate::objects::GameObject) -> bool {
     // here claimed evasion was unimplemented; it isn't).
     // TODO(keywords): Landwalk (CR 702.14) is genuinely not enforced yet —
     // it needs a defending-player land-type check in `blocker_eligible`.
-    // CR 702.176 — suspected creatures can't block.
-    state.is_creature_now(obj.id)
-        && obj.zone.is_battlefield()
-        && !obj.is_tapped()
-        && !obj.status.suspected
+    state.can_block_at_all(obj.id)
 }
 
 // =============================================================================
