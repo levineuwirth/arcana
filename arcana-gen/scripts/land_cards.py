@@ -114,6 +114,32 @@ def mod_slug(slug: str) -> str:
     return f"r#{slug}" if slug in RUST_KEYWORDS else slug
 
 
+def landed_filename(slug: str) -> str:
+    """The file a card with this slug is landed as. A digit-leading
+    slug takes the same prefix `mod_slug` gives its module ("+2 Mace"
+    -> plus_2_mace.rs); a keyword's raw escape (r#override) is in the
+    `pub mod` line only and the file keeps the plain slug. Anything
+    that looks for a landed card asks here."""
+    return f"plus_{slug}.rs" if slug and slug[0].isdigit() else f"{slug}.rs"
+
+
+def registered_name(name: str) -> str:
+    """The name a card registers under, from its manifest name. The
+    manifest carries the full `Front // Back` of a card with two
+    faces or halves; its file registers the front name alone (no file
+    in the catalog interns a name with ` // ` in it)."""
+    return name.split(" // ")[0]
+
+
+def name_collision(existing_names: dict[str, str], name: str,
+                   rel_dst: str) -> str | None:
+    """The path of a card already registered under `name`'s
+    registered name at some other path, or None. `CardRegistry::
+    register` panics on a second card of one name."""
+    prior = existing_names.get(registered_name(name))
+    return prior if prior is not None and prior != rel_dst else None
+
+
 def ensure_set_module(set_code: str, apply: bool) -> list[str]:
     ident = mod_ident(set_code)
     """Ensure src/<set>/mod.rs exists and lib.rs declares the set.
@@ -167,11 +193,13 @@ def ensure_mod_line(set_code: str, slug: str, apply: bool) -> list[str]:
     return [f"add `{decl}` to {set_code}/mod.rs"]
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", required=True, type=Path,
+    ap.add_argument("--dir", type=Path,
                     help="dump dir (holds manifest.jsonl + verify-report.jsonl + candidates)")
+    ap.add_argument("--self-test", action="store_true",
+                    help="run the internal name and path self-tests and exit")
     ap.add_argument("--report", type=Path,
                     help="verify report JSONL (default: <dir>/verify-report.jsonl)")
     ap.add_argument("--cards-dir", type=Path,
@@ -185,7 +213,11 @@ def main() -> int:
                          "(restricts to these; everything else is ignored). "
                          "Lets you safely --force against a full run dir "
                          "without re-landing unrelated passed cards.")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    if args.self_test:
+        return _self_test()
+    if args.dir is None:
+        ap.error("--dir is required unless --self-test is passed")
 
     only: set[int] | None = None
     if args.only is not None:
@@ -250,15 +282,11 @@ def main() -> int:
     for r in passed:
         set_code, slug, name = r["set"], r["slug"], r["name"]
         src = cards_dir / f"{r['idx']:03d}_{slug}.rs"
-        # Keep the on-disk filename in lockstep with mod_slug's
-        # digit-prefix rule ("+2 Mace" -> plus_2_mace.rs); keyword
-        # raw-escapes (r#override) keep the unprefixed filename.
-        fname = f"plus_{slug}.rs" if slug and slug[0].isdigit() else f"{slug}.rs"
-        dst = CARDS_SRC / mod_ident(set_code) / fname
+        dst = CARDS_SRC / mod_ident(set_code) / landed_filename(slug)
         rel_dst = dst.relative_to(REPO)
 
-        prior = existing_names.get(name)
-        if prior is not None and prior != str(rel_dst):
+        prior = name_collision(existing_names, name, str(rel_dst))
+        if prior is not None:
             print(f"  SKIP  {name}: name already in catalog as {prior} "
                   f"(would collide with the register-name invariant)")
             continue
@@ -277,6 +305,9 @@ def main() -> int:
         actions.append(f"{'write' if args.apply else 'would write'} {rel_dst}")
         if args.apply:
             dst.write_text(with_header(src.read_text(), ".rs"))
+        # A later row of this run with the same name collides with this
+        # one, landed or planned, as it would with one landed before.
+        existing_names[registered_name(name)] = str(rel_dst)
 
         verb = "LAND " if args.apply else "PLAN "
         print(f"  {verb} {name}  [{set_code}]")
@@ -299,6 +330,79 @@ def main() -> int:
     if failures:
         print(f"{failures} card(s) could not be landed.", file=sys.stderr)
         return 1
+    return 0
+
+
+def _self_test() -> int:
+    # A digit-leading slug is landed under the prefix its module has.
+    assert landed_filename("2_mace") == "plus_2_mace.rs"
+    assert landed_filename("grizzly_bears") == "grizzly_bears.rs"
+    assert landed_filename("override") == "override.rs"
+    assert mod_slug("2_mace") == "plus_2_mace"
+
+    # A card with two faces registers its front name.
+    assert registered_name("Bonecrusher Giant // Stomp") == "Bonecrusher Giant"
+    assert registered_name("Grizzly Bears") == "Grizzly Bears"
+
+    names = {"Bonecrusher Giant": "arcana-cards/src/eld/bonecrusher_giant.rs"}
+    # The same card from a later set collides, by its manifest name.
+    assert name_collision(
+        names, "Bonecrusher Giant // Stomp",
+        "arcana-cards/src/woc/bonecrusher_giant_stomp.rs",
+    ) == "arcana-cards/src/eld/bonecrusher_giant.rs"
+    # Landing over its own file does not.
+    assert name_collision(
+        names, "Bonecrusher Giant // Stomp",
+        "arcana-cards/src/eld/bonecrusher_giant.rs") is None
+    assert name_collision(names, "Grizzly Bears", "x.rs") is None
+
+    # Two cards of one name in one run: the second collides once the
+    # first is recorded, as main() records each row it lands or plans.
+    first = "arcana-cards/src/cmb2/pick_your_poison.rs"
+    second = "arcana-cards/src/mkm/pick_your_poison.rs"
+    assert name_collision(names, "Pick Your Poison", first) is None
+    names[registered_name("Pick Your Poison")] = first
+    assert name_collision(names, "Pick Your Poison", second) == first
+
+    # The same two cases through main(), as a dry run over the catalog
+    # as it stands: nothing is written. Three passed rows; the first is
+    # a card the catalog holds under its front name, the other two share
+    # a name no card has.
+    import contextlib
+    import io
+    import tempfile
+    assert (CARDS_SRC / "eld" / "bonecrusher_giant.rs").exists()
+    rows = [
+        (0, "woc", "bonecrusher_giant_stomp", "Bonecrusher Giant // Stomp"),
+        (1, "zz1", "land_cards_self_test", "Land Cards Self Test"),
+        (2, "zz2", "land_cards_self_test", "Land Cards Self Test"),
+    ]
+    with tempfile.TemporaryDirectory(prefix="land_cards_") as td:
+        dump = Path(td)
+        (dump / "manifest.jsonl").write_text("".join(
+            json.dumps({"idx": i, "set": st, "slug": sl, "name": nm}) + "\n"
+            for i, st, sl, nm in rows))
+        (dump / "verify-report.jsonl").write_text("".join(
+            json.dumps({"idx": i, "slug": sl, "name": nm,
+                        "outcome": "passed"}) + "\n"
+            for i, st, sl, nm in rows))
+        for i, _, sl, _ in rows:
+            (dump / f"{i:03d}_{sl}.rs").write_text("// self-test\n")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = main(["--dir", td])
+    lines = [l.strip() for l in out.getvalue().splitlines()]
+    assert code == 0, out.getvalue()
+    assert any(l.startswith("SKIP  Bonecrusher Giant // Stomp: name already "
+                            "in catalog as arcana-cards/src/eld/"
+                            "bonecrusher_giant.rs") for l in lines), lines
+    assert "PLAN  Land Cards Self Test  [zz1]" in lines, lines
+    assert any(l.startswith("SKIP  Land Cards Self Test: name already in "
+                            "catalog as arcana-cards/src/zz1/"
+                            "land_cards_self_test.rs") for l in lines), lines
+    assert not any("[zz2]" in l for l in lines), lines
+
+    print("land_cards.py self-test OK")
     return 0
 
 

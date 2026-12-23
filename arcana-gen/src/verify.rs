@@ -519,6 +519,35 @@ pub fn restore_all_slots() -> std::io::Result<()> {
     Ok(())
 }
 
+/// Restores every scratch slot when dropped, however its holder is left:
+/// a return, an error passed up with `?`, or a panic. Anything that writes
+/// candidates into the slots holds one for as long as it does, so that a
+/// candidate that does not compile is never what the next build of the
+/// workspace finds there.
+#[must_use = "the slots are restored when this is dropped; bind it to a name"]
+pub struct ScratchGuard(());
+
+impl ScratchGuard {
+    pub fn new() -> Self {
+        ScratchGuard(())
+    }
+}
+
+impl Default for ScratchGuard {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Drop for ScratchGuard {
+    fn drop(&mut self) {
+        match restore_all_slots() {
+            Ok(()) => eprintln!("all scratch slots restored to known-good."),
+            Err(e) => eprintln!("warn: failed to restore scratch slots: {e}"),
+        }
+    }
+}
+
 pub(crate) fn scratch_path_for(slug: &str) -> PathBuf {
     let mut p = workspace_root();
     p.push("arcana-cards");
@@ -540,12 +569,17 @@ fn workspace_root() -> PathBuf {
         .to_path_buf()
 }
 
+/// `s`, or its first `max` bytes with a note that it was cut. A cut that
+/// would fall inside a character moves back to the start of it.
 fn truncate(s: &str, max: usize) -> String {
     if s.len() <= max {
-        s.to_string()
-    } else {
-        format!("{}…(truncated at {} chars)", &s[..max], max)
+        return s.to_string();
     }
+    let mut cut = max;
+    while !s.is_char_boundary(cut) {
+        cut -= 1;
+    }
+    format!("{}…(truncated at {} bytes)", &s[..cut], max)
 }
 
 // =============================================================================
@@ -579,6 +613,18 @@ mod tests {
                 KNOWN_GOOD_CANDIDATE,
             );
         }
+    }
+
+    /// Cargo's output is cut at a byte count, and a path or a message in
+    /// it need not be ASCII. A cut inside a character panicked (roadmap
+    /// A1.5ht).
+    #[test]
+    fn a_cut_inside_a_character_moves_back_to_its_start() {
+        let s = "ab\u{e9}cd"; // the e-acute is bytes 2 and 3
+        assert_eq!(truncate(s, 3), "ab…(truncated at 3 bytes)");
+        assert_eq!(truncate(s, 4), "ab\u{e9}…(truncated at 4 bytes)");
+        assert_eq!(truncate(s, 6), s, "a string that fits is returned whole");
+        assert_eq!(truncate("\u{1f600}", 2), "…(truncated at 2 bytes)");
     }
 
     #[test]
