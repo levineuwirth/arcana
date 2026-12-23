@@ -429,8 +429,12 @@ const MAX_MATCHES: usize = 64;
 pub struct Matches {
     reg: &'static CardRegistry,
     by_code: HashMap<String, NetMatch>,
-    /// splitmix64 state for codes / tokens / seeds (no `rand` dependency).
+    /// splitmix64 state for join codes (no `rand` dependency), and for game
+    /// seeds unless [`Self::with_secret_seeds`] was asked for.
     rng: u64,
+    /// Draw each game's seed from the operating system. See
+    /// [`Self::with_secret_seeds`].
+    secret_seeds: bool,
     /// Monotonic match-creation counter (recency for [`prune`](Self::prune)).
     next_seq: u64,
     /// When set, open lobbies and Active matches are persisted here (one
@@ -443,10 +447,26 @@ impl Matches {
     /// `seed` initializes the code/token RNG (the server passes a time seed).
     /// `state_dir`, when set, enables on-disk match persistence + startup resume.
     pub fn new(reg: &'static CardRegistry, seed: u64, state_dir: Option<PathBuf>) -> Self {
-        let mut m = Self { reg, by_code: HashMap::new(), rng: seed | 1, next_seq: 0, state_dir };
+        let mut m = Self {
+            reg, by_code: HashMap::new(), rng: seed | 1, secret_seeds: false, next_seq: 0, state_dir,
+        };
         m.load_persisted();
         m
     }
+
+    /// Draw each new game's seed from the operating system and not from the
+    /// stream that makes the join codes. A seed fixes both players'
+    /// shuffles and is never sent to a client, but the codes are public and
+    /// the stream starts from the server's clock: a few codes and a rough
+    /// start time were enough to work a seed out (roadmap A1.5gl). The
+    /// server asks for this; a test that needs the same game twice does not.
+    pub fn with_secret_seeds(mut self) -> Self {
+        self.secret_seeds = true;
+        self
+    }
+
+    /// Was [`Self::with_secret_seeds`] asked for?
+    pub fn secret_seeds(&self) -> bool { self.secret_seeds }
 
     /// Path of a match's persistence file (`<state_dir>/<code>.json`), if enabled.
     fn persist_path(&self, code: &str) -> Option<PathBuf> {
@@ -683,13 +703,23 @@ impl Matches {
         z ^ (z >> 31)
     }
 
-    /// Seat-secret token: 128 bits of OS entropy (W-4). Codes and game seeds
-    /// stay on the fast splitmix stream (they're public); the auth token must
-    /// not be derivable from a timestamp-seeded generator.
+    /// Seat-secret token: 128 bits of OS entropy (W-4). Join codes stay on
+    /// the fast splitmix stream (they're public); the auth token must not be
+    /// derivable from a timestamp-seeded generator, and neither must a game
+    /// seed ([`Self::game_seed`]).
     fn token(&mut self) -> String {
         let mut b = [0u8; 16];
         getrandom::getrandom(&mut b).expect("OS entropy unavailable");
         b.iter().map(|x| format!("{x:02x}")).collect()
+    }
+
+    /// The seed of a new game: 64 bits of OS entropy when the server asked
+    /// for secret seeds, the next output of the code stream otherwise.
+    fn game_seed(&mut self) -> u64 {
+        if !self.secret_seeds { return self.next_rand(); }
+        let mut b = [0u8; 8];
+        getrandom::getrandom(&mut b).expect("OS entropy unavailable");
+        u64::from_le_bytes(b)
     }
 
     fn fresh_code(&mut self) -> String {
@@ -715,7 +745,7 @@ impl Matches {
         self.prune();
         let code = self.fresh_code();
         let token = self.token();
-        let seed = self.next_rand();
+        let seed = self.game_seed();
         let seq = self.next_seq;
         self.next_seq += 1;
         let host = SeatSlot {
@@ -908,6 +938,28 @@ mod tests {
 
     fn profile(name: &str) -> PlayerProfile {
         PlayerProfile { name: name.to_string() }
+    }
+
+    /// With secret seeds a game's seed is not an output of the stream that
+    /// makes the public join codes, and asking for them changes no code.
+    #[test]
+    fn a_secret_seed_is_not_on_the_join_code_stream() {
+        let reg = leaked_catalog();
+        let mut open = Matches::new(reg, 2024, None);
+        let mut secret = Matches::new(reg, 2024, None).with_secret_seeds();
+        let a = open.create(profile("Alice"), DeckIdentity::default(), deck(reg)).unwrap();
+        let b = secret.create(profile("Alice"), DeckIdentity::default(), deck(reg)).unwrap();
+        assert_eq!(a.code, b.code, "the first code is the stream's first output either way");
+
+        // What the stream gives next is the open registry's seed, and what
+        // someone who knows the stream would guess for the secret one.
+        let guess = secret.next_rand();
+        assert_eq!(open.by_code[&a.code].seed, guess);
+        assert_ne!(secret.by_code[&b.code].seed, guess);
+
+        let again = Matches::new(reg, 2024, None).with_secret_seeds()
+            .create(profile("Alice"), DeckIdentity::default(), deck(reg)).unwrap();
+        assert_eq!(again.code, b.code);
     }
 
     /// Host → join builds an Active two-human game; each seat can poll its own
