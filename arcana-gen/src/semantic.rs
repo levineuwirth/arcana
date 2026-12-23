@@ -297,11 +297,15 @@ pub fn dynamic_literal_reason(
     //  - self_pt_cda(src, compute, dur): a `*/*` CDA whose value is a free
     //    compute fn; the "equal to …" lives in that fn (which may read scalars
     //    inline without `script::`), so the install IS the sanctioned form.
+    //  - self_pt_from_sum(src, base, terms, dur): a `*` that is a number plus
+    //    engine-side counts and counters (Katilda, Dauntless Dourbark); the
+    //    number is the card's own, not a placeholder (A1.5gb).
     if clean.contains("attack_tax(")
         || clean.contains("_per_match(")
         || clean.contains("self_pt_from_match(")
         || clean.contains("self_pt_from_match_asym(")
         || clean.contains("self_pt_cda(")
+        || clean.contains("self_pt_from_sum(")
     {
         return None;
     }
@@ -494,6 +498,22 @@ mod tests {
             Some("MultiAbilityCreature"),
             "Avatar's power and toughness are each equal to your life total.",
             cda).is_none());
+        // self_pt_from_sum: the counts are in its terms and the number is the
+        // card's own (A1.5gb).
+        let sum = r#"pub fn register(reg: &mut CardRegistry) -> CardId {
+            let star = vec![ContinuousEffect::self_pt_from_sum(NULL_OBJECT_ID, 0,
+                vec![StarTerm::Matching(vec![
+                    ObjectFilter::permanent().with_subtype_sym(spirit).controlled_by(ControllerConstraint::You),
+                    ObjectFilter::permanent().with_types(TypeLine::ENCHANTMENT.into()).controlled_by(ControllerConstraint::You),
+                ])],
+                Duration::WhileSourceOnBattlefield)];
+            reg.register(CardDefinition::new(name, chars).with_static(star)) }"#;
+        let katilda = "Katilda's power and toughness are each equal to the number of permanents you control that are Spirits and/or enchantments.";
+        assert!(dynamic_literal_reason(Some("MultiAbilityCreature"), katilda, sum).is_none());
+        // The same card with a number where the count belongs is still caught.
+        let number = r#"pub fn register(reg: &mut CardRegistry) -> CardId {
+            reg.register(CardDefinition::new(name, chars)) }"#;
+        assert!(dynamic_literal_reason(Some("MultiAbilityCreature"), katilda, number).is_some());
     }
 
     #[test]
