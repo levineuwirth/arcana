@@ -34,7 +34,7 @@ fn symbols(cost: &str) -> Vec<&str> {
 /// Faces whose printed power, toughness or loyalty varies (`*`, `1+*`, `X`)
 /// and that are registered with a number in its place (A1.5fr). Drop a face
 /// from the list when it gets its `*`.
-const NUMBER_FOR_A_STAR: [&str; 20] = [
+const NUMBER_FOR_A_STAR: [&str; 17] = [
     // Half a point: 3½, 1½, ½. Power and toughness are whole numbers here.
     "Assquatch", "Bad Ass", "Dumb Ass", "Fraction Jackson", "Little Girl",
     // Loyalty is held as a number: X, `*` and "1d4+1" have nowhere to go.
@@ -44,10 +44,6 @@ const NUMBER_FOR_A_STAR: [&str; 20] = [
     // prints `?/?`.
     "Chameleon Spirit", "Nameless Race", "Mastercraft Raptor", "Sunbird Effigy", "Wretched Bonemass",
     "Roxi, Publicist to the Stars", "Knight of the Widget", "Shellephant",
-    // The value needs a name where a computed value has no registry to find
-    // one: Swamps plus two, on your turn only; age counters; Spirits or
-    // enchantments, which one filter cannot join.
-    "Angry Mob", "Mwonvuli Ooze", "Katilda, Dawnhart Martyr",
 ];
 
 /// A printed number; `1+*` for a star with a number added, also printed
@@ -383,6 +379,12 @@ fn a_printed_star_counts_what_the_card_says() {
         ("Rimefeather Owl", "CCCCCUU", (2, 2), (0, Battlefield, "Boreal Druid"), (3, 3)),
         // Two Forests and one Treefolk, itself.
         ("Dauntless Dourbark", "CCCG", (3, 3), (0, Battlefield, "Forest"), (4, 4)),
+        // Two, and on your turn the Swamps your opponent controls.
+        ("Angry Mob", "CCWW", (3, 3), (1, Battlefield, "Swamp"), (4, 4)),
+        // One, with no age counter on it.
+        ("Mwonvuli Ooze", "G", (1, 1), (0, Battlefield, "Forest"), (1, 1)),
+        // Spirits and enchantments you control: itself, then Pacifism.
+        ("Katilda, Dawnhart Martyr", "CWW", (1, 1), (0, Battlefield, "Pacifism"), (2, 2)),
         ("Sharpshooter Elf", "CCG", (6, 2), (0, Battlefield, "Colossal Dreadmaw"), (7, 2)),
         ("Zurgo's Vanguard", "CCR", (6, 3), (0, Battlefield, "Colossal Dreadmaw"), (7, 3)),
         // The back face, Aetherwing: Memnite, the Thopter token and itself.
@@ -404,6 +406,7 @@ fn a_printed_star_counts_what_the_card_says() {
         ("Monstrous War-Leech", "CCCB", (6, 6), (0, Graveyard(0), "Ulamog's Crusher"), (8, 8)),
     ];
     assert_eq!(cases.len() + NUMBER_FOR_A_STAR.len(), 48, "every face A1.5fr named is here or there");
+    assert_eq!(cases.len(), 31, "A1.5gb moved three here");
     for (card, mana, first, more, second) in cases {
         let (mut s, id) = cast_onto(&reg, &board, card, mana);
         if ["Invasion of Kaladesh", "Exdeath, Void Warlock"].contains(&card) {
@@ -424,6 +427,78 @@ fn a_printed_star_counts_what_the_card_says() {
         put(&mut s, &reg, more);
         for value in read(&s) { assert_eq!(value, second, "{card} with one more {}", more.2); }
     }
+}
+
+/// A `*` that one filter cannot count is a sum (A1.5gb): a number added, on
+/// some turns only; counters on the card; two counts added, where a permanent
+/// in both is counted twice; one count over "and/or", where it is counted once.
+#[test]
+fn a_star_that_is_a_sum_adds_what_the_card_adds() {
+    use Zone::Battlefield;
+    let mut reg = CardRegistry::new();
+    arcana_cards::register_all::register_all(&mut reg);
+    let age = reg.interner_mut().intern("age");
+    let treefolk = reg.interner_mut().intern("Treefolk");
+    let mut wrong = Vec::new();
+    let mut check = |s: &GameState, id: ObjectId, want: (i32, i32), what: &str| {
+        let read = (s.computed_power(id).unwrap_or(-1), s.computed_toughness(id).unwrap_or(-1));
+        if read != want { wrong.push(format!("{what}: {read:?}, not {want:?}")); }
+    };
+    let find = |s: &GameState, card: &str, controller: u8| {
+        let card_id = reg.card_id_by_name(card).expect(card);
+        s.objects.objects_in_zone(Battlefield).find(|o| o.card_id == card_id && o.controller == controller).expect(card).id
+    };
+
+    // Angry Mob: 2 plus the Swamps your opponents control during your turn,
+    // and 2 during any other.
+    let swamps = [(1, Battlefield, "Swamp"), (1, Battlefield, "Swamp"), (0, Battlefield, "Swamp")];
+    let (mut s, mob) = cast_onto(&reg, &swamps, "Angry Mob", "CCWW");
+    check(&s, mob, (4, 4), "Angry Mob on your turn");
+    s.turn.active_player = 1;
+    check(&s, mob, (2, 2), "Angry Mob on your opponent's turn");
+    s.turn.active_player = 0;
+    check(&s, mob, (4, 4), "Angry Mob on your next turn");
+
+    // Mwonvuli Ooze: 1 plus twice its age counters; a +1/+1 counter is over that.
+    let (mut s, ooze) = cast_onto(&reg, &[], "Mwonvuli Ooze", "G");
+    check(&s, ooze, (1, 1), "Mwonvuli Ooze with no age counter");
+    s.objects.get_mut(ooze).unwrap().add_counters(CounterKind::Named(age), 2);
+    check(&s, ooze, (5, 5), "Mwonvuli Ooze with two age counters");
+    s.objects.get_mut(ooze).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1);
+    check(&s, ooze, (6, 6), "Mwonvuli Ooze with a +1/+1 counter too");
+
+    // Katilda: itself and Mausoleum Wanderer are Spirits, Ghostly Prison is
+    // an enchantment; your opponent's are not yours. A Spirit that becomes
+    // an enchantment is still one permanent.
+    let board = [(0, Battlefield, "Mausoleum Wanderer"), (0, Battlefield, "Ghostly Prison"),
+        (1, Battlefield, "Mausoleum Wanderer"), (1, Battlefield, "Ghostly Prison")];
+    let (mut s, katilda) = cast_onto(&reg, &board, "Katilda, Dawnhart Martyr", "CWW");
+    check(&s, katilda, (3, 3), "Katilda with a Spirit and an enchantment");
+    let wanderer = find(&s, "Mausoleum Wanderer", 0);
+    s.add_continuous_effect(ContinuousEffect::add_type(wanderer, wanderer, TypeLine::ENCHANTMENT.into(), Duration::EndOfTurn));
+    check(&s, katilda, (3, 3), "Katilda with a Spirit that is an enchantment");
+    let memnite = put(&mut s, &reg, (0, Battlefield, "Memnite"));
+    check(&s, katilda, (3, 3), "Katilda with a Memnite");
+    s.add_continuous_effect(ContinuousEffect::add_type(memnite, memnite, TypeLine::ENCHANTMENT.into(), Duration::EndOfTurn));
+    check(&s, katilda, (4, 4), "Katilda with a Memnite that is an enchantment");
+    // The `*` is the front face's: the back is an Aura, with no power.
+    Effect::Transform { target: katilda }.execute(&mut s);
+    assert_eq!(s.objects.get(katilda).unwrap().visible_face, 1, "Katilda turns over");
+    assert_eq!(s.objects.get(katilda).unwrap().characteristics.power, None, "the back face prints none");
+    check(&s, katilda, (-1, -1), "Katilda's Rising Dawn, which has neither (-1 here)");
+
+    // Dauntless Dourbark: one Forest, plus two Treefolk with itself. A
+    // Forest that becomes a Treefolk is in both counts.
+    let board = [(0, Battlefield, "Forest"), (0, Battlefield, "Treefolk Harbinger"), (1, Battlefield, "Forest")];
+    let (mut s, dourbark) = cast_onto(&reg, &board, "Dauntless Dourbark", "CCCG");
+    check(&s, dourbark, (3, 3), "Dauntless Dourbark with a Forest and a Treefolk");
+    let forest = find(&s, "Forest", 0);
+    let mut gains = arcana_core::types::SubtypeSet::default();
+    gains.0.insert(treefolk);
+    s.add_continuous_effect(ContinuousEffect::add_subtypes(forest, forest, gains, Duration::EndOfTurn));
+    check(&s, dourbark, (4, 4), "Dauntless Dourbark with a Forest that is a Treefolk");
+
+    assert!(wrong.is_empty(), "{wrong:#?}");
 }
 
 /// A computed `*` counts what a permanent is now, not what is printed on it:
