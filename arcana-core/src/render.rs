@@ -492,7 +492,7 @@ pub fn render_action(action: &Action, state: &GameState, registry: &CardRegistry
             }
             s
         }
-        Action::ActivateAbility { source, ability_index, targets, .. } => {
+        Action::ActivateAbility { source, ability_index, targets, additional_costs, .. } => {
             // Prefer the ability's own text ("{2}: Regenerate this creature.")
             // over the opaque "[ability N]" so the player knows what they're
             // activating / choosing a target for.
@@ -501,6 +501,12 @@ pub fn render_action(action: &Action, state: &GameState, registry: &CardRegistry
                 Some(t) => format!("{name} — {t}"),
                 None => format!("Activate {name} [ability {ability_index}]"),
             };
+            // The X chosen for an `{X}` in the cost, as a cast shows its own:
+            // without it every X reads the same.
+            if let Some(x) = additional_costs.iter().find_map(|c| match c {
+                crate::actions::AdditionalCostPayment::ActivationX(x) => Some(*x),
+                _ => None,
+            }) { let _ = write!(s, " (X={x})"); }
             s.push_str(&render_targets(targets, state, registry));
             s
         }

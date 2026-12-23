@@ -36,6 +36,11 @@
 //!   resolved `ImportedDeck` (main/sideboard CardInfos + unresolved names).
 //! * `POST /legality`→ body `{ main, sideboard, spec }` → `LegalityReport`.
 //! * `GET  /sample-deck` → the baseline sample deck as `[CardId]` (opponent picker).
+//! * `GET  /library` → the deck library's page; `GET /library/store` → its
+//!   lists (`group`, `q`, `colors`, `all`, `offset`, `limit`), `GET
+//!   /library/store/deck?id=…` → one in full, `GET /library/store/random` →
+//!   one that is ready to play, of `group` or of any. Host only: the lists
+//!   are files on the host's disk ([`arcana_web::library`]).
 //! * `GET  /games` → the finished solo games, and a viewer for one.
 //! * `GET  /games/store` → their summaries, newest first; `GET` or `DELETE
 //!   /games/store/{id}` → one whole game, or its removal; `GET
@@ -94,6 +99,7 @@ const STAGE_HTML: &str = include_str!("../static/stage.html");
 const DECKS_HTML: &str = include_str!("../static/decks.html");
 /// The finished games, and a viewer that steps through one.
 const GAMES_HTML: &str = include_str!("../static/games.html");
+const LIBRARY_HTML: &str = include_str!("../static/library.html");
 /// The deckbuilder page (browse the catalog, build a deck, play it).
 const DECK_HTML: &str = include_str!("../static/deck.html");
 /// Shared design-token stylesheet (themes, type, mana palette, card component).
@@ -181,6 +187,9 @@ struct AppState {
     games: Arc<GameStore>,
     /// The thread that scores them.
     reviewer: Arc<Reviewer>,
+    /// Deck lists to play with and against, read from a folder.
+    library: Arc<arcana_web::library::Library>,
+    reg: &'static CardRegistry,
 }
 
 /// Card-art proxy with a persistent on-disk cache. The browser requests
@@ -930,6 +939,59 @@ async fn post_play_on(
 
 async fn deckbuilder() -> Html<&'static str> {
     Html(DECK_HTML)
+}
+
+async fn library_page() -> Html<&'static str> {
+    Html(LIBRARY_HTML)
+}
+
+/// Something from the library, read off the async threads: the first look
+/// reads every list in the folder.
+async fn with_library<T: Send + 'static>(
+    app: &AppState, f: impl FnOnce(&arcana_web::library::Library, &CardRegistry) -> T + Send + 'static,
+) -> Result<T, Response> {
+    let (library, reg) = (app.library.clone(), app.reg);
+    tokio::task::spawn_blocking(move || f(&library, reg)).await
+        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, err(e.to_string())).into_response())
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+struct LibraryQuery {
+    group: Option<String>,
+    q: String,
+    colors: String,
+    all: bool,
+    offset: usize,
+    limit: usize,
+    id: String,
+}
+
+async fn list_library(State(app): State<AppState>, Query(q): Query<LibraryQuery>) -> Response {
+    let query = arcana_web::library::Query {
+        group: q.group, q: q.q, colors: q.colors, all: q.all, offset: q.offset, limit: q.limit,
+    };
+    match with_library(&app, move |lib, reg| lib.find(reg, &query)).await {
+        Ok(found) => Json(found).into_response(),
+        Err(e) => e,
+    }
+}
+
+async fn get_library_deck(State(app): State<AppState>, Query(q): Query<LibraryQuery>) -> Response {
+    match with_library(&app, move |lib, reg| lib.open(reg, &q.id)).await {
+        Ok(Ok(opened)) => Json(opened).into_response(),
+        Ok(Err(e)) => (StatusCode::NOT_FOUND, err(e)).into_response(),
+        Err(e) => e,
+    }
+}
+
+async fn get_library_random(State(app): State<AppState>, Query(q): Query<LibraryQuery>) -> Response {
+    let seed = time_seed();
+    match with_library(&app, move |lib, reg| lib.random(reg, q.group.as_deref(), seed)).await {
+        Ok(Ok(opened)) => Json(opened).into_response(),
+        Ok(Err(e)) => (StatusCode::NOT_FOUND, err(e)).into_response(),
+        Err(e) => e,
+    }
 }
 
 /// The shared design-token stylesheet, served with the right content-type so the
@@ -1784,7 +1846,17 @@ async fn main() {
             |_| std::env::temp_dir().join("arcana-games"),
             |h| PathBuf::from(h).join(".local/share/arcana/games"))),
     };
-    let state = build_state(reg, art_dir, match_state_dir, deck_dir, game_dir);
+    // Deck lists to play with and against: a folder of Arena or MTGO text
+    // files, one folder inside it per format. `ARCANA_DECK_LIBRARY` names
+    // another folder; an empty string keeps no library.
+    let library_dir = match std::env::var("ARCANA_DECK_LIBRARY") {
+        Ok(v) if v.is_empty() => None,
+        Ok(v) => Some(PathBuf::from(v)),
+        Err(_) => Some(std::env::var("HOME").map_or_else(
+            |_| std::env::temp_dir().join("arcana-library"),
+            |h| PathBuf::from(h).join(".local/share/arcana/library"))),
+    };
+    let state = build_state(reg, art_dir, match_state_dir, deck_dir, game_dir, library_dir);
     // Warm the bulk name→CDN-URL map in the background so on-demand art resolves
     // from the (unthrottled) CDN instead of the rate-limited API. Instant once
     // the map is cached to disk; ~30–60s the very first time.
@@ -1849,6 +1921,7 @@ fn build_state(
     match_state_dir: Option<PathBuf>,
     deck_dir: Option<PathBuf>,
     game_dir: Option<PathBuf>,
+    library_dir: Option<PathBuf>,
 ) -> AppState {
     let games = Arc::new(GameStore::new(game_dir));
     let reviewer = Reviewer::start(games.clone(), reg, Default::default());
@@ -1874,6 +1947,8 @@ fn build_state(
         decks: Arc::new(arcana_web::deckstore::DeckStore::new(deck_dir)),
         games,
         reviewer,
+        library: Arc::new(arcana_web::library::Library::new(library_dir)),
+        reg,
     }
 }
 
@@ -1900,6 +1975,9 @@ fn router(state: AppState) -> Router {
         .route("/games/store/{id}/review", get(get_review))
         .route("/games/store/{id}/review/opponent", get(get_opponent_review).post(post_opponent_review))
         .route("/games/store/{id}/play-on", post(post_play_on))
+        .route("/library/store", get(list_library))
+        .route("/library/store/deck", get(get_library_deck))
+        .route("/library/store/random", get(get_library_random))
         .layer(middleware::from_fn(guard_local_only));
 
     Router::new()
@@ -1907,6 +1985,7 @@ fn router(state: AppState) -> Router {
         .route("/duel", get(index))
         .route("/decks", get(decks))
         .route("/games", get(games_page))
+        .route("/library", get(library_page))
         .route("/deck", get(deckbuilder))
         .route("/theme.css", get(theme_css))
         .route("/app.js", get(app_js))
@@ -2018,7 +2097,7 @@ mod http_tests {
         let _ = std::fs::remove_dir_all(&dir);
         let decks = deck_store.then(|| dir.join("decks"));
         let games = game_store.then(|| dir.join("games"));
-        Server { app: router(build_state(catalog(), dir.join("art"), None, decks, games)), dir }
+        Server { app: router(build_state(catalog(), dir.join("art"), None, decks, games, Some(dir.join("library")))), dir }
     }
 
     /// One request from `peer`: the status and the body as text.
@@ -2471,6 +2550,85 @@ mod http_tests {
             let (status, body) = send(&s, LOOPBACK, method, &uri, "").await;
             assert_eq!(status, StatusCode::NOT_FOUND, "{method} {uri}: {body}");
         }
+    }
+
+    /// The library's folder is listed, a list in it is opened by its id, and
+    /// two of its lists are put on the table against each other.
+    #[tokio::test]
+    async fn the_library_is_listed_and_its_lists_are_played() {
+        use serde_json::Value;
+        let s = server("library", true);
+        let shelf = s.dir.join("library");
+        for (path, text) in [
+            ("PI/red.txt", "About\nName Mono-Red Burn\n\nDeck\n20 Mountain\n4 Shock\n4 Goblin Guide\n\nSideboard\n2 No Such Card\n"),
+            ("PI/short.txt", "About\nName Short Stack\n\nDeck\n20 Forest\n4 Llanowar Elves\n3 No Such Card\n"),
+            ("MO/elves.txt", "About\nName Elves\n\nDeck\n20 Forest\n4 Llanowar Elves\n4 Elvish Mystic\n"),
+        ] {
+            std::fs::create_dir_all(shelf.join(path).parent().unwrap()).unwrap();
+            std::fs::write(shelf.join(path), text).unwrap();
+        }
+        let get = |uri: &'static str| send(&s, LOOPBACK, "GET", uri, "");
+        let (status, body) = get("/library/store").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let found: Value = serde_json::from_str(&body).unwrap();
+        let names = |v: &Value| v["decks"].as_array().unwrap().iter().map(|d| d["name"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+        assert_eq!(names(&found), ["Mono-Red Burn", "Elves"], "only the lists that can be played");
+        assert_eq!(found["groups"][0], serde_json::json!({ "key": "PI", "name": "Pioneer", "lists": 2, "ready": 1 }));
+        let (_, body) = get("/library/store?all=true&group=PI&q=stack").await;
+        assert_eq!(names(&serde_json::from_str(&body).unwrap()), ["Short Stack"]);
+
+        /// A list and its maindeck as card ids.
+        async fn open(s: &Server, uri: &str) -> (Value, Vec<u64>) {
+            let (status, body) = send(s, LOOPBACK, "GET", uri, "").await;
+            assert_eq!(status, StatusCode::OK, "{uri}: {body}");
+            let v: Value = serde_json::from_str(&body).unwrap();
+            let ids: Vec<u64> = v["list"]["main"].as_array().unwrap().iter()
+                .flat_map(|e| std::iter::repeat_n(e["info"]["id"].as_u64().unwrap(), e["count"].as_u64().unwrap() as usize)).collect();
+            (v, ids)
+        }
+        let (burn, red) = open(&s, "/library/store/deck?id=PI/red").await;
+        assert_eq!((burn["deck"]["missing"].as_u64(), burn["deck"]["missing_sideboard"].as_u64(), red.len()), (Some(0), Some(2), 28));
+        assert_eq!(burn["list"]["unresolved_sideboard"], serde_json::json!([["No Such Card", 2]]));
+        let (drawn, green) = open(&s, "/library/store/random?group=MO").await;
+        assert_eq!(drawn["deck"]["name"], "Elves");
+        for uri in ["/library/store/deck?id=PI/none", "/library/store/deck?id=../decks", "/library/store/deck", "/library/store/random?group=VI"] {
+            let (status, body) = get(uri).await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "{uri}: {body}");
+        }
+
+        // Any list against any list: the bot takes the other one.
+        let config = serde_json::json!({ "config": {
+            "seats": [ { "kind": "Local", "profile": { "name": "Robin" }, "deck": red },
+                       { "kind": "Bot", "profile": { "name": "Elves" }, "deck": green, "difficulty": "Easy" } ],
+            "first_player": { "kind": "Seat", "index": 0 }, "seed": 3 } });
+        let (status, body) = send(&s, LOOPBACK, "POST", "/new", config.to_string()).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let state: Value = serde_json::from_str(&body).unwrap();
+        assert!(state["view"]["game_over"].is_null(), "{body}");
+        let hand: Vec<&str> = state["view"]["players"][0]["hand"].as_array().unwrap().iter().map(|c| c["name"].as_str().unwrap()).collect();
+        assert!(hand.len() == 7 && hand.iter().all(|n| ["Mountain", "Shock", "Goblin Guide"].contains(n)), "{hand:?}");
+
+        // The page is anyone's; the lists are files on the host's disk.
+        let (status, body) = send(&s, LAN_PEER, "GET", "/library", "").await;
+        assert!(status == StatusCode::OK && body.contains("Deck library"), "{status}");
+        for uri in ["/library/store", "/library/store/deck?id=PI/red", "/library/store/random"] {
+            let (status, body) = send(&s, LAN_PEER, "GET", uri, "").await;
+            assert_eq!(status, StatusCode::FORBIDDEN, "{uri}: {body}");
+        }
+    }
+
+    /// An import says which names it could not find, and which of them stood
+    /// in the sideboard.
+    #[tokio::test]
+    async fn an_import_tells_the_sideboards_missing_cards_apart() {
+        let s = server("import", true);
+        let text = "Deck\n4 Shock\n3 No Such Card\n20 Mountain\n\nSideboard\n1 No Such Card\n2 Another Missing\n";
+        let (status, body) = send(&s, LOOPBACK, "POST", "/import", serde_json::json!({ "text": text }).to_string()).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let d: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(d["unresolved"], serde_json::json!([["No Such Card", 4], ["Another Missing", 2]]));
+        assert_eq!(d["unresolved_sideboard"], serde_json::json!([["No Such Card", 1], ["Another Missing", 2]]));
+        assert_eq!(d["main"].as_array().unwrap().iter().map(|e| e["count"].as_u64().unwrap()).sum::<u64>(), 24);
     }
 
     #[tokio::test]
