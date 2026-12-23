@@ -648,6 +648,85 @@ async function xStepper(cdp, fail) {
   if (JSON.stringify(seen.sent) !== '[["x1"]]') fail(`the X shown is not the one played: ${JSON.stringify(seen.sent)}`);
 }
 
+// What the X shown would tap is lit on the table and said under the play;
+// the ends of the stepper jump to the least and the most; a lit land that is
+// selected is kept untapped, the ways are asked for again without it, and
+// selecting it again lets it pay. Three Forests and their mana are put on
+// the table for it, beside whatever the game has there (`base` permanents
+// that make mana), with a server that answers as the real one does.
+async function payingLands(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    const quiet = () => ({ ...G.resp, ways: [], recent: [], seen: [], events: [], shown: false });
+    const v = G.resp.view, me = v.players[v.perspective], card = [...G.card.values()][0], ids = [90001, 90002, 90003], asked = [];
+    const top = Math.max(0, ...v.legal.map((a) => a.index)), base = new Set(v.legal.filter((a) => a.mana).map((a) => a.source)).size;
+    me.battlefield.push(...ids.map((id) => ({ id, name: "Forest", is_land: true, type_line: "Basic Land — Forest", tapped: false })));
+    v.legal.push(...ids.map((id, i) => ({ index: top + 1 + i, label: "Tap Forest for mana", source: id, mana: true })));
+    adopt(quiet(), false);
+    const ways = (keep) => { const free = ids.filter((id) => !keep.includes(id));
+      return free.concat(0).map((_, x) => ({ index: x, label: "Cast " + card.name + " (X=" + x + ")", x, taps: free.slice(0, x), plan: ["x" + x] })); };
+    const again = (keep) => { asked.push(keep); return Promise.resolve({ ...quiet(), ways: ways(keep) }); };
+    G.pick = { card, chosen: [], keep: new Set(), whole: true, again, acts: ways([]) };
+    draw();
+    const at = (k) => document.querySelector('[data-k="' + k + '"]'), text = (q) => (document.querySelector(q) || {}).textContent;
+    const lands = (cls) => [...document.querySelectorAll("#mine .land" + cls)].filter((b) => /Forest/.test(b.textContent)).map((b) => b.querySelectorAll("i").length + " " + b.textContent);
+    const read = () => ({ x: text(".xstep output"), lit: lands(".pay"), kept: lands(".kept"), other: lands(":not(.pay):not(.kept)"), note: text(".xstep .foot") });
+    const wait = () => new Promise((r) => setTimeout(r, 120));
+    const out = { q: question(), base, say: text("#dock .say"), name: card.name, sub: text("#dock .sub"), first: read() };
+    at("xless0").click(); out.down = read();
+    at("xleast0").click(); out.least = read();
+    at("xmost0").click(); out.most = read();
+    document.querySelector("#mine .land.pay").click(); await wait(); out.keeping = read();
+    document.querySelector("#mine .land.kept").click(); await wait(); out.released = read();
+    for (let i = 0; i < 3; i++) { document.querySelector("#mine .land.pay").click(); await wait(); }
+    out.none = { ...read(), say: text("#dock .say"), sub: text("#dock .sub"), buttons: [...document.querySelectorAll("#dock .opts button")].map((b) => b.textContent) };
+    out.asked = asked;
+    for (const list of [me.battlefield, v.legal]) list.splice(list.length - 3, 3);
+    adopt(quiet(), false); G.hint = ""; draw();
+    return out;
+  })()`);
+  const is = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail(`${what}: ${JSON.stringify(got)}`); };
+  const note = (taps, left, kept) => !taps ? "Taps nothing." : !left ? "Taps everything you have."
+    : "Taps " + taps + " and leaves " + left + " untapped" + (kept ? ", " + kept + " of them kept." : ".");
+  if (seen.q !== "pick") return fail(`choosing an X with lands to pay asks ${seen.q}`);
+  is(seen.say, "Choose X for " + seen.name, "with only an X to choose the question reads");
+  is(seen.sub, "The lit lands pay for it. Select one to keep it untapped.", "the line under the question, with lands lit");
+  is(seen.first, { x: "X = 3", lit: ["3 Forest"], kept: [], other: [], note: note(3, seen.base) }, "at the most X the table shows");
+  is(seen.down, { x: "X = 2", lit: ["2 Forest"], kept: [], other: ["1 Forest"], note: note(2, seen.base + 1) }, "one step down the table shows");
+  is(seen.least, { x: "X = 0", lit: [], kept: [], other: ["3 Forest"], note: "Taps nothing." }, "the stepper's first end gives");
+  is(seen.most, seen.first, "the stepper's last end gives");
+  is(seen.keeping, { x: "X = 2", lit: ["2 Forest"], kept: ["1 Forest, kept"], other: [], note: note(2, seen.base + 1, 1) }, "with a lit land selected the table shows");
+  is(seen.released, seen.first, "with the kept land selected again the table shows");
+  is(seen.none, { lit: [], kept: ["3 Forest, kept"], other: [], say: "Choose X for " + seen.name,
+    sub: "Only X = 0 can be paid for. Select what you kept to let it pay again.", buttons: ["Cast " + seen.name + " (X=0)"] }, "with every land kept the table shows");
+  is(seen.asked, [[90001], [], [90001], [90001, 90002], [90001, 90002, 90003]], "the ways were asked for again with");
+}
+
+// Dividing combat damage uses the same stepper: less and more for each
+// blocker, no more than is left to give, and the main button only when it
+// is all assigned.
+async function dealSteppers(cdp, fail) {
+  const seen = await cdp.eval(`(() => {
+    const had = G.resp.combat, names = { 91001: "Attacker", 91002: "First", 91003: "Second" };
+    for (const id in names) G.card.set(Number(id), { id: Number(id), name: names[id] });
+    G.resp.combat = { kind: "assigndamage", damage: [{ attacker: 91001, power: 3, targets: [91002, 91003], auto: [3, 0], lethal: [2, 2], trample: false }] };
+    G.damage.clear(); draw();
+    const at = (k) => document.querySelector('[data-k="' + k + '"]');
+    const read = () => ({ rows: [...document.querySelectorAll("#dock .deal")].map((r) => r.querySelector("span").textContent + " " + r.querySelector("output").textContent),
+      off: ["d91001/91002-1", "d91001/91002" + "1", "d91001/91003-1", "d91001/91003" + "1"].map((k) => !at(k) || at(k).disabled),
+      go: document.getElementById("go").disabled, left: [...document.querySelectorAll("#dock .opts .foot")].pop().textContent });
+    const out = { q: question(), first: read() };
+    at("d91001/91002-1").click(); out.less = read();
+    at("d91001/91003" + "1").click(); out.moved = read();
+    G.resp.combat = had; G.damage.clear(); for (const id in names) G.card.delete(Number(id)); draw();
+    return out;
+  })()`);
+  const is = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail(`${what}: ${JSON.stringify(got)}`); };
+  if (seen.q !== "assigndamage") return fail(`dividing damage asks ${seen.q}`);
+  is(seen.first, { rows: ["First, dies 3", "Second 0"], off: [false, true, true, true], go: false, left: "All of it is assigned." }, "dividing 3 damage starts as");
+  is(seen.less, { rows: ["First, dies 2", "Second 0"], off: [false, false, true, false], go: true, left: "1 left to assign." }, "with one taken back it shows");
+  is(seen.moved, { rows: ["First, dies 2", "Second 1"], off: [false, true, false, true], go: false, left: "All of it is assigned." }, "with that one given to the other it shows");
+}
+
 async function staleConcede(cdp, fail) {
   const button = `document.getElementById("leave")`;
   // Conceding is not among the choices of a declaration or a mulligan.
@@ -1047,6 +1126,8 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     // These change the page (a move, a stubbed action, another URL): last.
     if (pageName === "play" && theme === "dark" && w === 1000) {
       await guard("X stepper", () => xStepper(cdp, fail));
+      await guard("lands that pay", () => payingLands(cdp, fail));
+      await guard("damage steppers", () => dealSteppers(cdp, fail));
       await guard("table check", () => tableCheck(cdp, fail));
       await guard("Concede check", () => staleConcede(cdp, fail));
     }
