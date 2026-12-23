@@ -457,7 +457,9 @@ mod tests {
     /// vmc), `CORPUS_DUELS` (paired duels/pair, default 5), `CORPUS_BASE_SEED`
     /// (root seed, default 0 — vary it to get an INDEPENDENT re-measurement of the
     /// same decks under the same referee, i.e. the regression-to-the-mean control
-    /// null for a referee arm). Run:
+    /// null for a referee arm), `CORPUS_MANIFEST` (when set, the gauntlet is
+    /// the manifest's field, as in the shard runners; when not, every playable
+    /// deck). A value that cannot be read stops the run. Run:
     /// `KAGGLE_DECKS=/path CORPUS_FORMAT=PI cargo test -p arcana-ai --release corpus_gauntlet -- --ignored --nocapture`
     #[test]
     #[ignore]
@@ -465,19 +467,9 @@ mod tests {
         use crate::deckeval_runner::{run_gauntlet, ExperimentConfig, Referee, RefereeBudgets};
         let base = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let format = std::env::var("CORPUS_FORMAT").unwrap_or_else(|_| "PI".into());
-        let referee = match std::env::var("CORPUS_REFEREE").as_deref() {
-            Ok("random") => Referee::Random,
-            Ok("pimc") => Referee::Pimc,
-            _ => Referee::VmcMaterial,
-        };
-        let duels: u32 = std::env::var("CORPUS_DUELS")
-            .ok()
-            .and_then(|s| s.parse().ok())
-            .unwrap_or(5);
-        let base_seed: u64 = std::env::var("CORPUS_BASE_SEED")
-            .ok()
-            .and_then(|s| s.parse().ok())
-            .unwrap_or(0);
+        let referee = Referee::from_env();
+        let duels: u32 = crate::settings::or("CORPUS_DUELS", 5);
+        let base_seed: u64 = crate::settings::or("CORPUS_BASE_SEED", 0);
 
         let reg = arcana_cards::build_catalog();
         let dir = std::path::Path::new(&base).join(&format);
@@ -485,8 +477,16 @@ mod tests {
         let report = coverage_report(&loaded, 60, 60);
         println!("\n{}", report.format_table());
 
-        let decks = playable_decks(&loaded, 60, 60);
-        println!("\nplayable {format} decks: {}", decks.len());
+        let playable = playable_decks(&loaded, 60, 60);
+        println!("\nplayable {format} decks: {}", playable.len());
+        // As the shard runners: with `CORPUS_MANIFEST` set, the manifest's
+        // field in the manifest's order, and not every playable deck in
+        // directory order. Seeds derive from deck indices, so the two are
+        // different experiments.
+        let decks = require_manifest(playable);
+        println!("in the gauntlet: {} ({})", decks.len(),
+            if crate::settings::var("CORPUS_MANIFEST").is_some() { "the field of CORPUS_MANIFEST" }
+            else { "every playable deck; CORPUS_MANIFEST is not set" });
         if decks.len() < 2 {
             println!("not enough playable decks to run a gauntlet");
             return;
@@ -528,13 +528,9 @@ mod tests {
         use std::time::Instant;
         let base = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let format = std::env::var("CORPUS_FORMAT").unwrap_or_else(|_| "PI".into());
-        let referee = match std::env::var("CORPUS_REFEREE").as_deref() {
-            Ok("random") => Referee::Random,
-            Ok("pimc") => Referee::Pimc,
-            _ => Referee::VmcMaterial,
-        };
+        let referee = Referee::from_env();
         let env = |k: &str, default: u64| -> u64 {
-            std::env::var(k).ok().and_then(|s| s.parse().ok()).unwrap_or(default)
+            crate::settings::or(k, default)
         };
         let duels = env("CORPUS_DUELS", 1) as u32;
         let (k, shards) = std::env::var("CORPUS_SHARD")
@@ -848,7 +844,7 @@ mod tests {
         let base = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let format = std::env::var("CORPUS_FORMAT").unwrap_or_else(|_| "PI".into());
         let env = |k: &str, default: u64| -> u64 {
-            std::env::var(k).ok().and_then(|s| s.parse().ok()).unwrap_or(default)
+            crate::settings::or(k, default)
         };
         let blocks = env("CORPUS_BLOCKS", 1) as u32;
         let (k, shards) = std::env::var("CORPUS_SHARD")
@@ -1010,10 +1006,7 @@ mod tests {
         let in_dir = std::env::var("CONTROL_IN")
             .expect("set CONTROL_IN to the relaxed fidelity field (…/relaxed/PI)");
         let out = std::env::var("CONTROL_OUT").expect("set CONTROL_OUT");
-        let per_bucket: usize = std::env::var("CONTROL_PER_BUCKET")
-            .ok()
-            .and_then(|s| s.parse().ok())
-            .unwrap_or(2);
+        let per_bucket: usize = crate::settings::or("CONTROL_PER_BUCKET", 2);
         let reg = arcana_cards::build_catalog();
 
         // (bucket label, archetype-name substrings). First match by priority wins.
@@ -1124,7 +1117,7 @@ mod tests {
 
         let var = |k: &str| std::env::var(k).ok();
         let base: u64 = var("CORPUS_BASE_SEED").expect("set CORPUS_BASE_SEED").parse().expect("seed");
-        let registered = [1000u64, 2000, 3000, 4000].contains(&base);
+        let registered = crate::settings::is_registered_seed(base);
         let pair: usize = var("DIAG_PAIR").expect("set DIAG_PAIR").parse().expect("DIAG_PAIR");
         let d: u32 = var("DIAG_BLOCK").map(|s| s.parse().expect("DIAG_BLOCK")).unwrap_or(0);
 

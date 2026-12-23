@@ -351,15 +351,15 @@ mod tests {
         println!("capsule field: {} seed decks", seeds.len());
         let cap = Capsule::from_decks("pioneer-capsule", seeds, &reg, 60, 17, 27);
         println!("legal pool: {} distinct cards", cap.pool.len());
-        let iters: u32 = std::env::var("CAPSULE_ITERS").ok().and_then(|s| s.parse().ok()).unwrap_or(80);
-        let games: u32 = std::env::var("CAPSULE_GAMES").ok().and_then(|s| s.parse().ok()).unwrap_or(6);
-        let referee = std::env::var("CAPSULE_REFEREE").unwrap_or_default();
-        let mk: Box<dyn Fn(u64) -> Box<dyn StatePolicy>> = if referee == "v2" {
+        let iters: u32 = crate::settings::or("CAPSULE_ITERS", 80);
+        let games: u32 = crate::settings::or("CAPSULE_GAMES", 6);
+        let v2 = crate::settings::choice("CAPSULE_REFEREE", &[("v1", false), ("v2", true)], false);
+        let mk: Box<dyn Fn(u64) -> Box<dyn StatePolicy>> = if v2 {
             Box::new(|s| crate::deckeval::fixed_policy_v2(s))
         } else {
             Box::new(|s| fixed_policy(s))
         };
-        println!("referee: {}", if referee == "v2" { "VmcMaterial-v2" } else { "VmcMaterial" });
+        println!("referee: {}", if v2 { "VmcMaterial-v2" } else { "VmcMaterial" });
         let res = optimize(&cap, &reg, iters, games, 4000, 0, mk.as_ref());
         println!("\nfitness: start {:.3} -> best {:.3} (accepted improvements: {})",
                  res.start_fitness, res.best_fitness, res.history.len() - 1);
@@ -398,8 +398,8 @@ mod tests {
         }
         // Reproduce the committed optimized deck deterministically (seed 0).
         let cap = Capsule::from_decks("pioneer-capsule", seeds.clone(), &reg, 60, 17, 27);
-        let iters: u32 = std::env::var("CAPSULE_ITERS").ok().and_then(|s| s.parse().ok()).unwrap_or(80);
-        let games: u32 = std::env::var("CAPSULE_GAMES").ok().and_then(|s| s.parse().ok()).unwrap_or(6);
+        let iters: u32 = crate::settings::or("CAPSULE_ITERS", 80);
+        let games: u32 = crate::settings::or("CAPSULE_GAMES", 6);
         // Optimize once under EACH referee (deterministic seed 0). v1 reproduces
         // the committed deck; v2 is the rebalanced-leaf optimizer's output.
         let res_v1 = optimize(&cap, &reg, iters, games, 4000, 0, &|s| fixed_policy(s));
@@ -409,9 +409,9 @@ mod tests {
         println!("v2-optimized:\n{}", describe(&res_v2.best, &reg));
 
         // Higher-budget PIMC than the gauntlet screening budget (few decks scored).
-        let pimc_samples: u32 = std::env::var("CAPSULE_PIMC_SAMPLES").ok().and_then(|s| s.parse().ok()).unwrap_or(16);
-        let pimc_cap: u32 = std::env::var("CAPSULE_PIMC_CAP").ok().and_then(|s| s.parse().ok()).unwrap_or(160);
-        let val_games: u32 = std::env::var("CAPSULE_VAL_GAMES").ok().and_then(|s| s.parse().ok()).unwrap_or(4);
+        let pimc_samples: u32 = crate::settings::or("CAPSULE_PIMC_SAMPLES", 16);
+        let pimc_cap: u32 = crate::settings::or("CAPSULE_PIMC_CAP", 160);
+        let val_games: u32 = crate::settings::or("CAPSULE_VAL_GAMES", 4);
         let max_steps = 4000u32;
 
         // One matchup's point-rate for `cand` vs `opp`, seat-alternating, under
@@ -509,12 +509,12 @@ mod tests {
             }
         }
         let cap = Capsule::from_decks("pioneer-capsule", seeds.clone(), &reg, 60, 17, 27);
-        let iters: u32 = std::env::var("CAPSULE_ITERS").ok().and_then(|s| s.parse().ok()).unwrap_or(80);
-        let games: u32 = std::env::var("CAPSULE_GAMES").ok().and_then(|s| s.parse().ok()).unwrap_or(5);
-        let cands: u32 = std::env::var("CAPSULE_CANDIDATES").ok().and_then(|s| s.parse().ok()).unwrap_or(3);
-        let pimc_samples: u32 = std::env::var("CAPSULE_PIMC_SAMPLES").ok().and_then(|s| s.parse().ok()).unwrap_or(16);
-        let pimc_cap: u32 = std::env::var("CAPSULE_PIMC_CAP").ok().and_then(|s| s.parse().ok()).unwrap_or(160);
-        let val_games: u32 = std::env::var("CAPSULE_VAL_GAMES").ok().and_then(|s| s.parse().ok()).unwrap_or(6);
+        let iters: u32 = crate::settings::or("CAPSULE_ITERS", 80);
+        let games: u32 = crate::settings::or("CAPSULE_GAMES", 5);
+        let cands: u32 = crate::settings::or("CAPSULE_CANDIDATES", 3);
+        let pimc_samples: u32 = crate::settings::or("CAPSULE_PIMC_SAMPLES", 16);
+        let pimc_cap: u32 = crate::settings::or("CAPSULE_PIMC_CAP", 160);
+        let val_games: u32 = crate::settings::or("CAPSULE_VAL_GAMES", 6);
         let max_steps = 4000u32;
 
         // Candidate pool: cheap optimization under BOTH leaves, `cands` seeds each.

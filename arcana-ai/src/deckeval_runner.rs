@@ -181,17 +181,30 @@ impl RefereeBudgets {
     }
 
     /// As the field tests read the environment: `CORPUS_POLICIES=capsule`
-    /// selects [`Self::capsule`], anything else the default, and
-    /// `CORPUS_PIMC_SAMPLES` and `CORPUS_PIMC_CAP` set PIMC's budget either way.
+    /// selects [`Self::capsule`], `field` or no value the default, and
+    /// `CORPUS_PIMC_SAMPLES` and `CORPUS_PIMC_CAP` set PIMC's budget either
+    /// way. A value that cannot be read stops the run ([`crate::settings`]).
     pub fn from_env() -> Self {
-        let num = |k: &str, d: u32| std::env::var(k).ok().and_then(|s| s.parse().ok()).unwrap_or(d);
+        let num = |k: &str, d: u32| crate::settings::or(k, d);
         let samples = num("CORPUS_PIMC_SAMPLES", PIMC_SAMPLES);
         let cap = num("CORPUS_PIMC_CAP", PIMC_CAP);
-        if std::env::var("CORPUS_POLICIES").as_deref() == Ok("capsule") {
+        if crate::settings::choice("CORPUS_POLICIES", &[("capsule", true), ("field", false)], false) {
             Self::capsule(samples, cap)
         } else {
             Self { pimc_samples: samples, pimc_cap: cap, ..Self::default() }
         }
+    }
+}
+
+impl Referee {
+    /// The names `CORPUS_REFEREE` takes.
+    pub const NAMES: [(&'static str, Referee); 3] =
+        [("random", Referee::Random), ("vmc", Referee::VmcMaterial), ("pimc", Referee::Pimc)];
+
+    /// `CORPUS_REFEREE`: `random`, `vmc` or `pimc`; `vmc` when it is not
+    /// set. Any other name stops the run ([`crate::settings`]).
+    pub fn from_env() -> Self {
+        crate::settings::choice("CORPUS_REFEREE", &Self::NAMES, Referee::VmcMaterial)
     }
 }
 
@@ -806,6 +819,23 @@ mod tests {
     }
 
     use super::*;
+
+    /// `CORPUS_REFEREE` names a referee or stops the run; `vmc` is a name,
+    /// and was once reached only as "anything else" (roadmap A1.5hm).
+    #[test]
+    fn the_referee_setting_takes_its_three_names() {
+        let named = |v| crate::settings::choose("CORPUS_REFEREE", Some(v), &Referee::NAMES);
+        assert_eq!(named("random"), Some(Referee::Random));
+        assert_eq!(named("vmc"), Some(Referee::VmcMaterial));
+        assert_eq!(named("pimc"), Some(Referee::Pimc));
+        assert_eq!(crate::settings::choose("CORPUS_REFEREE", None, &Referee::NAMES), None);
+    }
+
+    #[test]
+    #[should_panic(expected = "CORPUS_REFEREE=\"vmc-material\" is not one of: random, vmc, pimc")]
+    fn a_referee_that_is_not_named_stops_the_run() {
+        crate::settings::choose("CORPUS_REFEREE", Some("vmc-material"), &Referee::NAMES);
+    }
     use crate::deckeval::{mono_color_creature_deck, standard_deck_set};
 
     /// Three tiny mono decks — fast to play under the random referee.

@@ -861,19 +861,11 @@ mod tests {
     use std::path::Path;
 
     fn parse_env_u64(key: &str, default: u64) -> u64 {
-        match std::env::var(key) {
-            Err(std::env::VarError::NotPresent) => default,
-            Ok(v) => v.parse::<u64>().unwrap_or_else(|_| panic!("{key}={v:?} is not a valid u64")),
-            Err(e) => panic!("failed reading {key}: {e}"),
-        }
+        crate::settings::or(key, default)
     }
 
     fn parse_env_usize(key: &str, default: usize) -> usize {
-        match std::env::var(key) {
-            Err(std::env::VarError::NotPresent) => default,
-            Ok(v) => v.parse::<usize>().unwrap_or_else(|_| panic!("{key}={v:?} is not a valid usize")),
-            Err(e) => panic!("failed reading {key}: {e}"),
-        }
+        crate::settings::or(key, default)
     }
 
     /// Build a real 2-game synthetic corpus TSV using genuine `PimcPolicy::score_actions`
@@ -1448,7 +1440,7 @@ mod tests {
         let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL");
         let base_seed = parse_env_u64("S2_SHIFT_SEED", 9998);
         assert!(
-            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000].contains(&base_seed),
+            !crate::settings::is_registered_seed(base_seed),
             "S2_SHIFT_SEED collides with registered seed"
         );
         let pimc_seed = parse_env_u64("S2_PIMC_SEED", 20261211);

@@ -971,14 +971,12 @@ mod tests {
         use std::rc::Rc;
         use std::time::Instant;
 
-        let base_seed: u64 = std::env::var("PILOT_SEED")
-            .ok().and_then(|s| s.parse().ok()).unwrap_or(9999);
+        let base_seed: u64 = crate::settings::or("PILOT_SEED", 9999);
         assert!(
-            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000].contains(&base_seed),
+            !crate::settings::is_registered_seed(base_seed),
             "PILOT_SEED {base_seed} collides with a registered A2 seed"
         );
-        let hidden: usize = std::env::var("PILOT_HIDDEN")
-            .ok().and_then(|s| s.parse().ok()).unwrap_or(128);
+        let hidden: usize = crate::settings::or("PILOT_HIDDEN", 128);
         let encoder: LeafEncoderKind = match std::env::var("PILOT_ENCODER") {
             Err(std::env::VarError::NotPresent) => LeafEncoderKind::BasicE2Printed,
             Ok(s) => LeafEncoderKind::from_tag(&s).unwrap_or_else(|e| panic!("PILOT_ENCODER: {e}")),
