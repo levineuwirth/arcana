@@ -415,6 +415,9 @@
     },
     libraryDeck: (id) => call("GET", "/library/store/deck?id=" + encodeURIComponent(id)),
     libraryRandom: (group) => call("GET", "/library/store/random" + (group == null ? "" : "?group=" + encodeURIComponent(group))),
+    // What each kept game says of its two decks, and what one list entails.
+    records: () => call("GET", "/records/store"),
+    recordOdds: (key) => call("GET", "/records/store/deck?key=" + encodeURIComponent(key)),
     glossary: () => call("GET", "/glossary"),
     // World Stage: derive a decklist's faction identity, and the rival roster.
     deckIdentity: (deck, name) => call("POST", "/deck-identity", { deck, name }),
@@ -756,7 +759,7 @@
   // (`data-label` on its <header class="topbar">), the one link set, then the
   // page's own tools (whatever the header held, in order), then the theme
   // switcher. A page writes only its tools.
-  const NAV = [["/", "Stage"], ["/games", "Games"], ["/decks", "My Decks"], ["/library", "Library"], ["/deck", "Deckbuilder"]];
+  const NAV = [["/", "Stage"], ["/games", "Games"], ["/records", "Records"], ["/decks", "My Decks"], ["/library", "Library"], ["/deck", "Deckbuilder"]];
   Arcana.NAV = NAV.map((link) => link.slice());
 
   Arcana.mountTopbar = function (header) {

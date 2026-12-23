@@ -259,9 +259,10 @@
     body > .topbar { padding: 5px 12px; gap: 8px; flex-wrap: nowrap; }
     .topbar .wordmark, .topbar .sub, .topbar #fs { display: none; }
     .topbar .topnav { gap: 2px; } .topnav a { padding: 8px 5px; white-space: nowrap; }
-    /* Five links, Log and Menu do not fit a phone's one row. The deckbuilder
-       is the one not wanted in the middle of a game; My Decks leads to it. */
-    .topnav a[href="/deck"] { display: none; }
+    /* Six links, Log and Menu do not fit a phone's one row. Records and the
+       deckbuilder are the ones not wanted in the middle of a game; every
+       other page's bar has both. */
+    .topnav a[href="/deck"], .topnav a[href="/records"] { display: none; }
     .topbar button { padding: 8px 7px; }
     #menu .full { display: block; width: 100%; margin-bottom: 10px; } #menu .keys { display: none; }
     #table { --u: clamp(72px, 11.5vh, 104px); padding: 8px 14px 12px; row-gap: 6px;

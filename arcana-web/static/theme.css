@@ -782,8 +782,8 @@ button.ghost, .btn.ghost { background: transparent; }
 
 /* The top bar's one link set, built by app.js (Arcana.mountTopbar) after the
    wordmark and the page's label; the page's own tools follow it. */
-.topnav { display: inline-flex; align-items: center; gap: 14px; }
-.topnav a, .topnav a:visited { font-size: 13px; color: var(--text-muted); text-decoration: none; }
+.topnav { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.topnav a, .topnav a:visited { font-size: 13px; color: var(--text-muted); text-decoration: none; white-space: nowrap; }
 .topnav a:hover { color: var(--link-hover); }
 .topnav a[aria-current="page"] {
   color: var(--text);

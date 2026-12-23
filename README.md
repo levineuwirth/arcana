@@ -80,6 +80,16 @@ Solo-game routes (`/state`, `/action`, `/new`, `/games/store`, …) are restrict
 machine even on a LAN bind; the `/lobby/*` and `/m/*` networked-match routes
 are the ones meant to be reachable by a guest.
 
+`/records` reads the kept games as one row per seat per game (`/records/store`,
+host only; column names follow 17Lands' public game data where the two agree)
+and shows each list's record, how often its land drops for turns two to five
+were made, and the games in which a card was stuck in hand on colors, beside
+the odds the list alone entails. A list is its cards, whatever it is called;
+a person's games and the bot's at each strength are never counted together.
+The mana model on both sides is one mana of any color a land can make (a land
+that finds another counts for each color it can find in the list), and no
+mana from anything else.
+
 ## Quickstart: terminal play
 
 ```bash

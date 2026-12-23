@@ -100,6 +100,7 @@ const DECKS_HTML: &str = include_str!("../static/decks.html");
 /// The finished games, and a viewer that steps through one.
 const GAMES_HTML: &str = include_str!("../static/games.html");
 const LIBRARY_HTML: &str = include_str!("../static/library.html");
+const RECORDS_HTML: &str = include_str!("../static/records.html");
 /// The deckbuilder page (browse the catalog, build a deck, play it).
 const DECK_HTML: &str = include_str!("../static/deck.html");
 /// Shared design-token stylesheet (themes, type, mana palette, card component).
@@ -189,6 +190,8 @@ struct AppState {
     reviewer: Arc<Reviewer>,
     /// Deck lists to play with and against, read from a folder.
     library: Arc<arcana_web::library::Library>,
+    /// What each kept game says of its two decks, read once a file.
+    rows: Arc<arcana_web::deckrecord::RowCache>,
     reg: &'static CardRegistry,
 }
 
@@ -1035,6 +1038,48 @@ async fn get_library_random(State(app): State<AppState>, Query(q): Query<Library
         Ok(Ok(opened)) => Json(opened).into_response(),
         Ok(Err(e)) => (StatusCode::NOT_FOUND, err(e)).into_response(),
         Err(e) => e,
+    }
+}
+
+/// How each deck did in the kept games. The page is open like the others; the
+/// rows it asks for hold both players' hands, so they are the host's alone.
+async fn records_page() -> Html<&'static str> {
+    Html(RECORDS_HTML)
+}
+
+/// Something read from the kept games' rows, off the async threads: the first
+/// look reads every game.
+async fn with_rows<T: Send + 'static>(
+    app: &AppState,
+    f: impl FnOnce(&arcana_web::deckrecord::RowCache, &GameStore, &CardRegistry) -> Result<T, String> + Send + 'static,
+) -> Result<T, String> {
+    let (rows, games, reg) = (app.rows.clone(), app.games.clone(), app.reg);
+    tokio::task::spawn_blocking(move || f(&rows, &games, reg)).await.unwrap_or_else(|e| Err(e.to_string()))
+}
+
+async fn list_records(State(app): State<AppState>) -> Response {
+    if !app.games.enabled() {
+        return Json(arcana_web::deckrecord::Records { keeping: false, rows: Vec::new(), unreadable: 0 })
+            .into_response();
+    }
+    match with_rows(&app, |rows, games, reg| rows.rows(games, reg)).await {
+        Ok(records) => Json(records).into_response(),
+        Err(e) => (StatusCode::INTERNAL_SERVER_ERROR, err(e)).into_response(),
+    }
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(default)]
+struct RecordQuery {
+    /// A list's key, as its rows give it.
+    key: String,
+}
+
+/// What the list with this key entails, from the newest game that played it.
+async fn get_record_odds(State(app): State<AppState>, Query(q): Query<RecordQuery>) -> Response {
+    match with_rows(&app, move |rows, games, reg| rows.odds(games, reg, &q.key)).await {
+        Ok(odds) => Json(odds).into_response(),
+        Err(e) => (StatusCode::NOT_FOUND, err(e)).into_response(),
     }
 }
 
@@ -1993,6 +2038,7 @@ fn build_state(
         games,
         reviewer,
         library: Arc::new(arcana_web::library::Library::new(library_dir)),
+        rows: Arc::default(),
         reg,
     }
 }
@@ -2023,6 +2069,8 @@ fn router(state: AppState) -> Router {
         .route("/library/store", get(list_library))
         .route("/library/store/deck", get(get_library_deck))
         .route("/library/store/random", get(get_library_random))
+        .route("/records/store", get(list_records))
+        .route("/records/store/deck", get(get_record_odds))
         .layer(middleware::from_fn(guard_local_only));
 
     Router::new()
@@ -2031,6 +2079,7 @@ fn router(state: AppState) -> Router {
         .route("/decks", get(decks))
         .route("/games", get(games_page))
         .route("/library", get(library_page))
+        .route("/records", get(records_page))
         .route("/deck", get(deckbuilder))
         .route("/theme.css", get(theme_css))
         .route("/app.js", get(app_js))
@@ -2826,6 +2875,59 @@ mod http_tests {
         assert!(end.get("saved").is_none(), "{}", end["saved"]);
         let (status, body) = send(&s, LOOPBACK, "GET", "/games/store", "").await;
         assert_eq!((status, body.as_str()), (StatusCode::OK, r#"{"keeping":false,"games":[],"unreadable":0}"#));
+        let (status, body) = send(&s, LOOPBACK, "GET", "/records/store", "").await;
+        assert_eq!((status, body.as_str()), (StatusCode::OK, r#"{"keeping":false,"rows":[],"unreadable":0}"#));
+    }
+
+    /// A finished game gives each of its decks a row, and a list's odds are
+    /// asked for by the key its rows carry.
+    #[tokio::test]
+    async fn a_kept_game_gives_its_decks_a_record() {
+        let s = server("records", true);
+        let (status, body) = send(&s, LOOPBACK, "GET", "/records/store", "").await;
+        assert_eq!((status, body.as_str()), (StatusCode::OK, r#"{"keeping":true,"rows":[],"unreadable":0}"#));
+        let end = concede(&s).await;
+        let id = end["saved"]["id"].as_str().expect("saved").to_string();
+        let (status, body) = send(&s, LOOPBACK, "GET", "/records/store", "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let got: serde_json::Value = serde_json::from_str(&body).unwrap();
+        let rows = got["rows"].as_array().unwrap();
+        assert_eq!(rows.len(), 2, "{body}");
+        let (me, bot) = (&rows[0], &rows[1]);
+        assert_eq!((&me["game"], &me["seat"], &me["human"], &me["won"]),
+                   (&serde_json::json!(id), &serde_json::json!(0), &serde_json::json!(true), &serde_json::json!(false)));
+        assert_eq!((&bot["human"], &bot["won"], &bot["reason"]),
+                   (&serde_json::json!(false), &serde_json::json!(true), &serde_json::json!("conceded")));
+        assert!(bot["difficulty"].is_string(), "{bot}");
+        assert_eq!(me["on_play"].as_bool(), bot["on_play"].as_bool().map(|b| !b));
+        assert_eq!(me["opening_hand"].as_array().unwrap().len(), 7);
+        assert_eq!(me["land_odds"].as_array().unwrap().len(), 4);
+        assert_eq!((&me["opp_deck"], &me["deck"]), (&bot["deck"], &bot["opp_deck"]));
+        let key = me["deck"].as_str().unwrap();
+        assert_eq!(key.len(), 16);
+
+        let (status, body) = send(&s, LOOPBACK, "GET", &format!("/records/store/deck?key={key}"), "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let odds: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(odds["list"].as_array().unwrap().iter().map(|e| e[1].as_u64().unwrap()).sum::<u64>(),
+                   odds["cards"].as_u64().unwrap());
+        assert!(odds["lands"].as_u64().unwrap() > 0 && odds["land_by_turn"].as_array().unwrap().len() == 4, "{body}");
+        for uri in ["/records/store/deck?key=0000000000000000", "/records/store/deck"] {
+            let (status, body) = send(&s, LOOPBACK, "GET", uri, "").await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "{uri}: {body}");
+        }
+        // The page is open; a row holds both hands, so the rows are the host's.
+        let (status, body) = send(&s, LAN_PEER, "GET", "/records", "").await;
+        assert!(status == StatusCode::OK && body.contains("Deck records"), "{status}");
+        for uri in ["/records/store", "/records/store/deck?key=0000000000000000"] {
+            let (status, body) = send(&s, LAN_PEER, "GET", uri, "").await;
+            assert_eq!(status, StatusCode::FORBIDDEN, "{uri}: {body}");
+        }
+        // Deleting the game takes its rows with it.
+        let (status, _) = send(&s, LOOPBACK, "DELETE", &format!("/games/store/{id}"), "").await;
+        assert_eq!(status, StatusCode::OK);
+        let (_, body) = send(&s, LOOPBACK, "GET", "/records/store", "").await;
+        assert_eq!(body, r#"{"keeping":true,"rows":[],"unreadable":0}"#);
     }
 
     #[tokio::test]

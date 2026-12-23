@@ -34,6 +34,7 @@ pub(crate) const FILES: &[(&str, &str)] = &[
     ("decks.html", include_str!("../static/decks.html")),
     ("games.html", include_str!("../static/games.html")),
     ("library.html", include_str!("../static/library.html")),
+    ("records.html", include_str!("../static/records.html")),
 ];
 
 /// Colors the client sets text in, on any of the page surfaces.
