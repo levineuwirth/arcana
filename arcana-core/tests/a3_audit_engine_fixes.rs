@@ -182,14 +182,9 @@ fn an_ordinary_card_discarded_at_cleanup_goes_to_the_graveyard() {
 /// create a token under their control creates two (CR 614.1).
 fn doubled(r: &CardRegistry, phase: Phase) -> GameState {
     let mut s = table(r, 0, phase, Step::Main);
-    // Parallel Lives installs its doubling when its enters trigger resolves.
+    // Parallel Lives doubles from the moment it has entered (A1.5ig).
     let lives = add(&mut s, r, 0, "Parallel Lives", Zone::Hand(0));
     s.move_object_to_zone(lives, Zone::Battlefield, MoveCause::SpellResolution).expect("entered");
-    let mut s = pass(s, r);
-    for _ in 0..4 {
-        if s.stack_is_empty() { break; }
-        s = pass(s, r);
-    }
     assert!(s.stack_is_empty());
     assert_eq!(s.priority_player(), 0);
     s

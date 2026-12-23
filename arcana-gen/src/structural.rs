@@ -569,6 +569,23 @@ fn is_spell_delayed_trigger_line(line: &str) -> bool {
             && !line.starts_with("when you cycle "))
 }
 
+/// Strip `"quoted ability text"` from a trigger line so triggers granted to
+/// tokens or other objects (e.g. Queen Brahne's Wizard token with `"Whenever
+/// you cast a noncreature spell, ..."`) don't register as expected trigger
+/// kinds on the parent card itself.
+fn strip_quoted(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut in_quotes = false;
+    for ch in s.chars() {
+        if ch == '"' {
+            in_quotes = !in_quotes;
+        } else if !in_quotes {
+            out.push(ch);
+        }
+    }
+    out
+}
+
 /// Map trigger lines to `TriggerCondition` variant idents, keeping
 /// only the phrasings that pin to exactly one variant. `card_name`
 /// disambiguates a *self* trigger ("When <name> enters") from a
@@ -585,7 +602,8 @@ fn confident_trigger_kinds(lines: &[String], card_name: &str) -> Vec<&'static st
             kinds.push(k);
         }
     };
-    for line in lines {
+    for raw_line in lines {
+        let line = strip_quoted(raw_line);
         let self_verb = |verb: &str| {
             line.contains(&format!("{name} {verb}"))
                 || line.contains(&format!("this creature {verb}"))
@@ -1480,6 +1498,26 @@ mod tests {
         ));
         assert!(plain_h.contains("matches!(t.trigger_condition, TriggerCondition::SelfEntersBattlefield)"));
         assert!(!plain_h.contains("TriggerCondition::SelfEntersBattlefield | TriggerCondition::Custom(_)"));
+    }
+
+    #[test]
+    fn quoted_token_trigger_does_not_demand_parent_trigger_kind() {
+        // Queen Brahne creates a Wizard token with a quoted "Whenever you cast
+        // a noncreature spell, ..." trigger. That text belongs to the token,
+        // not Queen Brahne's own `CardDefinition::triggered_abilities`.
+        let e = Expected::from_row(
+            &row(|r| {
+                r.name = "Queen Brahne".into();
+                r.type_line = "Legendary Creature — Human Noble".into();
+            }),
+            "Prowess\nWhenever Queen Brahne attacks, create a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"",
+        );
+        assert_eq!(e.min_triggered_abilities, 1);
+        assert!(
+            !e.trigger_kinds.contains(&"SpellCast"),
+            "quoted token trigger should not require SpellCast on parent: {:?}",
+            e.trigger_kinds
+        );
     }
 }
 

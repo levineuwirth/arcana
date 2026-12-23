@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10362
+selected	10378
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrade.yaml	instant-speed-on-opponents-turn-and-target-removed-in-response	unsupported	adapter	cast.mode
 scenarios/cards/abrade.yaml	mode-1-and-mode-2-target-restrictions	unsupported	adapter	cast.mode
@@ -661,6 +661,7 @@ scenarios/cards/child-of-gaea.yaml	upkeep-choice-on-resolution-pay-keeps-decline
 scenarios/cards/cho-mannos-blessing.yaml	choosing-white-keeps-blessing-attached-but-removes-other-white-aura	fail	untriaged	step 3 expect: pacifism_a zone is battlefield, not graveyard
 scenarios/cards/cho-mannos-blessing.yaml	chosen-color-grants-protection-from-that-color-only	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/cho-mannos-blessing.yaml	reentering-resets-linked-chosen-color	prompt	untriaged	step 5 pass_until: ChooseColor asked of alice
+scenarios/cards/choco-comet.yaml	legal-target-deals-damage-and-creates-bird-token	partial	adapter	bind, bird
 scenarios/cards/choked-estuary.yaml	put-onto-battlefield-tapped-still-enters-tapped-when-revealing	unsupported	adapter	activate.mana
 scenarios/cards/chomping-kavu.yaml	backup-grants-evasion-and-shrinking-blocker-does-not-undo-block	fail	untriaged	step 6 illegal: accepted an illegal move: Block([("bob_cub", "bear_a")])
 scenarios/cards/chomping-kavu.yaml	shrinking-blocker-does-not-undo-block	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("cub", "kavu")])
@@ -1904,7 +1905,7 @@ scenarios/cards/ironclaw-buzzardiers.yaml	pumping-attacker-before-blockers-preve
 scenarios/cards/ironclaw-buzzardiers.yaml	pumping-blocked-attacker-after-block-keeps-it-blocked	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("buzzardiers", "lions")])
 scenarios/cards/ironroot-warlord.yaml	counts-itself-on-battlefield-and-scales-with-token-ability	unsupported	adapter	step 6 cast: label soldier
 scenarios/cards/island.yaml	enters-untapped	partial	adapter	object.subtypes
-scenarios/cards/isolation-zone.yaml	returns-immediately-mid-resolution-before-later-instruction	fail	untriaged	step 7 expect: 2 on the stack, not 1
+scenarios/cards/isolation-zone.yaml	returns-immediately-mid-resolution-before-later-instruction	partial	adapter	bind, human
 scenarios/cards/isolation-zone.yaml	returns-immediately-without-using-the-stack	fail	untriaged	step 8 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3; 2 on the stack, not 1
 scenarios/cards/izzet-charm.yaml	last-mode-discards-before-state-based-actions-on-empty-library	unsupported	adapter	cast.mode
 scenarios/cards/izzet-charm.yaml	last-mode-draws-and-discards-in-one-resolution-before-triggers	unsupported	adapter	cast.mode
@@ -3503,6 +3504,7 @@ scenarios/cards/sunken-field.yaml	spell-controller-pays-or-declines-when-ability
 scenarios/cards/sunscape-master.yaml	checks-control-at-resolution-not-activation-and-bonus-persists-after-control-loss	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/sunscape-master.yaml	only-affects-creatures-controlled-at-resolution-not-later-arrivals-or-steals	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/supernatural-stamina.yaml	returns-once-then-new-object-does-not-return-again	fail	untriaged	step 6 expect: 0 on the stack, not 1
+scenarios/cards/suplex.yaml	exiles-creature-with-zero-toughness-even-if-damage-prevented	unsupported	adapter	cast.mode
 scenarios/cards/supreme-phantom.yaml	damage-removed-at-cleanup-so-leaving-next-turn-does-not-kill-spirit	unsupported	adapter	cast.mode
 scenarios/cards/supreme-phantom.yaml	nonlethal-damage-becomes-lethal-when-phantom-leaves-same-turn	unsupported	adapter	cast.mode
 scenarios/cards/sure-footed-infiltrator.yaml	activating-after-blocked-does-not-unblock	unsupported	adapter	activate.tap
@@ -4261,6 +4263,8 @@ scenarios/core/cumulative-upkeep.yaml	cumulative-upkeep-source-leaves-before-res
 scenarios/core/cycling.yaml	basic-landcycling-is-activated-ability-stifle-counters-cancel-and-spell-triggers-ignore	unsupported	adapter	cast.targets by description
 scenarios/core/cycling.yaml	basic-landcycling-searches-reveals-shuffles-and-allows-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/cycling.yaml	cleanup-step-discard-triggers-cycle-or-discard-grants-priority-and-second-cleanup	unsupported	adapter	start in end
+scenarios/core/cycling.yaml	cycle-or-discard-triggers-once-on-cycling-and-matches-discard-triggers	fail	card	fdn/tinybones_bauble_burglar.rs GAP: discard trigger does not exile discarded card with stash counter (no roadmap item yet)
+scenarios/core/cycling.yaml	cycling-discard-is-paid-as-cost-and-countering-does-not-return-card	unsupported	adapter	cast.targets by description
 scenarios/core/cycling.yaml	discard-trigger-gives-no-permission-and-triggers-on-normal-discard	partial	untriaged	never asked for trigger_order, refused for want of any activated ability
 scenarios/core/cycling.yaml	effect-looking-for-card-with-cycling-finds-typecycling	fail	card	A1.5dz: akh/sacred_excavation.rs accepts any graveyard card
 scenarios/core/cycling.yaml	granted-cycling-from-rhet-tomb-mystic-applies-only-to-your-creature-cards	unsupported	adapter	activate.from
@@ -4481,6 +4485,7 @@ scenarios/core/land-subtypes.yaml	desert-subtype-recognized-by-cards-and-grants-
 scenarios/core/land-subtypes.yaml	effect-putting-common-land-onto-battlefield-tapped-overrides-type-count	fail	untriaged	step 3 expect: alice's tokens are {"": 1}, not {"Food": 1}
 scenarios/core/land-subtypes.yaml	planet-subtype-has-no-intrinsic-abilities-and-is-recognized-by-cards	unsupported	adapter	cast.mode
 scenarios/core/land-subtypes.yaml	ramunap-ruins-can-sacrifice-itself-for-sacrifice-a-desert-cost	unsupported	adapter	activate.sacrifice
+scenarios/core/land-subtypes.yaml	town-subtype-recognized-by-cards-and-grants-no-intrinsic-abilities	partial	adapter	object.subtypes, object.supertypes, object.types
 scenarios/core/landfall.yaml	controller-orders-several-landfall-triggers	fail	untriaged	step 4 expect: bob has 20 life, not 19; alice's tokens are {"Elf": 1}, not {}
 scenarios/core/landfall.yaml	landfall-trigger-order-changes-outcome-counters-and-doubling	fail	untriaged	step 4 expect: hydra lacks vigilance
 scenarios/core/landfall.yaml	landfall-trigger-order-token-created-before-team-counters	fail	untriaged	step 3 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
@@ -4745,6 +4750,7 @@ scenarios/core/treasure-and-food.yaml	food-ability-uses-stack-costs-two-and-gain
 scenarios/core/treasure-and-food.yaml	food-characteristics	partial	adapter	bind, food, player.battlefield
 scenarios/core/treasure-and-food.yaml	food-is-an-artifact-not-a-creature	unsupported	adapter	setup.object.token_of
 scenarios/core/treasure-and-food.yaml	food-no-summoning-sickness-and-instant-speed	unsupported	adapter	step 5 activate: label food
+scenarios/core/treasure-and-food.yaml	nontoken-food-satisfies-sacrifice-a-food-and-one-food-pays-only-one-cost	unsupported	adapter	setup.object.token_of
 scenarios/core/treasure-and-food.yaml	tapped-food-and-opponents-food-cannot-be-activated	unsupported	adapter	setup.object.token_of
 scenarios/core/treasure-and-food.yaml	tapped-treasure-cannot-be-activated	unsupported	adapter	setup.object.token_of
 scenarios/core/treasure-and-food.yaml	treasure-characteristics	fail	untriaged	step 2 expect: alice's tokens are {"": 1}, not {"Treasure": 1}
@@ -5120,6 +5126,7 @@ scenarios/templates/creature-keywords-1.yaml	intimidate-nonblack-attacker-refuse
 scenarios/templates/creature-keywords-1.yaml	intimidate-refuses-nonartifact-different-color-allows-shared-color	partial	adapter	object.colors, object.has
 scenarios/templates/creature-keywords-1.yaml	unleash-decline-counter-can-block	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/templates/creature-keywords-1.yaml	unleash-enter-with-counter-cannot-block	fail	untriaged	step 3 expect: 1 on the stack, not 0; giant counters is {}, not +1/+1: 1; giant power is Some(4), not 5; giant toughness is Some(3), not 4
+scenarios/templates/cycling-1.yaml	airship-crash-cycling-pays-mana-discards-and-draws	partial	adapter	object.visible_to
 scenarios/templates/cycling-1.yaml	apex-witchstalker-basic-landcycling-at-most-one-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/cycling-1.yaml	apex-witchstalker-basic-landcycling-rejects-nonbasic-and-nonland	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/cycling-1.yaml	apex-witchstalker-basic-landcycling-searches-reveals-and-puts-in-hand	partial	adapter	object.shown_to, object.visible_to
@@ -5373,6 +5380,11 @@ scenarios/templates/library-search-1.yaml	bant-panorama-may-fail-to-find	unsuppo
 scenarios/templates/library-search-1.yaml	bant-panorama-refuses-more-than-one-card	unsupported	adapter	step 0 activate: which ability
 scenarios/templates/library-search-1.yaml	bant-panorama-refuses-nonbasic-with-matching-types-and-nonland	unsupported	adapter	step 0 activate: which ability
 scenarios/templates/library-search-1.yaml	bant-panorama-refuses-other-basic-land-types	unsupported	adapter	step 0 activate: which ability
+scenarios/templates/library-search-1.yaml	chocobo-finds-mountain-reveals-to-hand-and-makes-bird	partial	adapter	bind, bird, object.shown_to, object.visible_to
+scenarios/templates/library-search-1.yaml	chocobo-finds-nonbasic-mountain	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/library-search-1.yaml	chocobo-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/library-search-1.yaml	chocobo-refuses-non-mountain-lands	partial	engine	skips empty PickCards prompt when 0 matching cards in library (never asked for search)
+scenarios/templates/library-search-1.yaml	chocobo-refuses-nonland-card	partial	engine	skips empty PickCards prompt when 0 matching cards in library (never asked for search)
 scenarios/templates/library-search-1.yaml	hartebeest-enters-finds-aura-and-reveals	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/library-search-1.yaml	hartebeest-may-decline-search	partial	adapter	object.shown_to, object.visible_to, player.library
 scenarios/templates/library-search-1.yaml	hartebeest-may-search-and-find-nothing	partial	adapter	object.shown_to, object.visible_to
@@ -5821,7 +5833,7 @@ scenarios/templates/triggers-2.yaml	counters-put-on-self-triggers-when-entering-
 scenarios/templates/triggers-2.yaml	each-step-begins-does-not-trigger-on-other-steps	unsupported	adapter	start in upkeep
 scenarios/templates/triggers-2.yaml	each-step-begins-triggers-on-both-players-upkeeps	partial	adapter	bind, player.battlefield, sap
 scenarios/templates/triggers-3.yaml	another-white-creature-ignores-nonwhite-and-colorless-creatures	partial	adapter	object.colors
-scenarios/templates/triggers-3.yaml	another-white-creature-ignores-white-noncreature-permanent	fail	untriaged	step 3 expect: 1 on the stack, not 0
+scenarios/templates/triggers-3.yaml	another-white-creature-ignores-white-noncreature-permanent	partial	adapter	object.colors, object.types
 scenarios/templates/triggers-3.yaml	another-white-creature-multicolored-triggers	partial	adapter	object.colors
 scenarios/templates/triggers-3.yaml	any-artifact-dies-artifact-token-and-artifact-creature-trigger	unsupported	adapter	setup.object.token_of
 scenarios/templates/triggers-3.yaml	any-artifact-dies-triggers-for-both-controllers-and-is-optional	unsupported	adapter	cast.mode
