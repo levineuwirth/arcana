@@ -238,8 +238,11 @@ impl<'a> Game<'a> {
                 Effect::InstallContinuousEffect { effect } => matches!(effect.duration,
                     Duration::WhileSourceOnBattlefield | Duration::WhileSourceShowsFace(_)
                         | Duration::WhileControllerTurn | Duration::WhileCondition(_)),
-                Effect::InstallReplacementEffect { effect } =>
-                    effect.duration == ReplacementDuration::WhileSourceOnBattlefield,
+                Effect::InstallReplacementEffect { effect } => matches!(
+                    effect.duration,
+                    ReplacementDuration::WhileSourceOnBattlefield
+                        | ReplacementDuration::WhileSourceShowsFace(_)
+                ),
                 _ => false,
             })
             .collect();

@@ -253,6 +253,9 @@ impl TargetRequirement {
 pub enum TargetCount {
     Exactly(u32),
     UpTo(u32),
+    /// Inclusive range `[min, max]` — e.g. `Between(1, 2)` for
+    /// "one or two target …" (CR 115.3 distinct targets per selection).
+    Between(u32, u32),
     /// "Any number of" — including zero.
     Any,
     /// X from the spell's X value; the caller supplies the `x_value`.
@@ -264,10 +267,11 @@ impl TargetCount {
     /// For the `X` variant, `x_value` must be provided.
     pub fn is_valid_count(&self, n: u32, x_value: Option<u32>) -> bool {
         match self {
-            Self::Exactly(k) => n == *k,
-            Self::UpTo(k)    => n <= *k,
-            Self::Any        => true,
-            Self::X          => x_value.map_or(false, |x| n == x),
+            Self::Exactly(k)       => n == *k,
+            Self::UpTo(k)          => n <= *k,
+            Self::Between(min, max) => n >= *min && n <= *max,
+            Self::Any              => true,
+            Self::X                => x_value.map_or(false, |x| n == x),
         }
     }
 }

@@ -127,6 +127,10 @@ pub enum ReplacementDuration {
     EndOfTurn,
     /// Removed when `source` leaves the battlefield.
     WhileSourceOnBattlefield,
+    /// CR 712 — active only while `source` is on the battlefield AND showing
+    /// face `n` (0 = front, 1 = back); removed when `source` leaves the
+    /// battlefield. Mirrors [`crate::layers::Duration::WhileSourceShowsFace`].
+    WhileSourceShowsFace(u8),
 }
 
 // =============================================================================
@@ -522,19 +526,69 @@ impl GameState {
     /// effect's installer for [`source_controller_of`]. An effect with no
     /// source to read, such as the shield a resolving spell sets up, is
     /// the resolving spell's or ability's controller's (A1.5et).
-    pub fn add_replacement_effect(&mut self, mut effect: ReplacementEffect) {
-        if matches!(effect.duration, ReplacementDuration::WhileSourceOnBattlefield)
-            && !self.objects.get(effect.source).is_some_and(|o| o.zone.is_battlefield())
+    pub fn add_replacement_effect(&mut self, effect: ReplacementEffect) {
+        self.add_replacement_effect_returning_id(effect);
+    }
+
+    /// Internal helper shared by [`Self::add_replacement_effect`] and
+    /// [`Self::install_printed_replacements`], returning the assigned effect
+    /// id when installed (`None` if rejected because a battlefield-scoped
+    /// source is no longer on the battlefield).
+    pub(crate) fn add_replacement_effect_returning_id(
+        &mut self,
+        mut effect: ReplacementEffect,
+    ) -> Option<u64> {
+        if matches!(
+            effect.duration,
+            ReplacementDuration::WhileSourceOnBattlefield
+                | ReplacementDuration::WhileSourceShowsFace(_)
+        ) && !self
+            .objects
+            .get(effect.source)
+            .is_some_and(|o| o.zone.is_battlefield())
         {
-            return;
+            return None;
         }
-        effect.id = self.next_timestamp();
+        let assigned = self.next_timestamp();
+        effect.id = assigned;
         if let Some(installer) = self.object_or_lki(effect.source).map(|o| o.controller)
             .or(self.currently_resolving_controller)
         {
             self.replacement_controllers.insert(effect.id, installer);
         }
         self.replacement_effects.push(effect);
+        Some(assigned)
+    }
+
+    /// Is replacement effect `e` inactive right now — either because it is
+    /// face-gated and its source is showing another face (CR 712), or because
+    /// it is a printed static replacement whose source has lost all abilities
+    /// (CR 613.6) or transformed away from the face that defined it?
+    #[inline]
+    pub(crate) fn is_replacement_suppressed(&self, e: &ReplacementEffect) -> bool {
+        if let ReplacementDuration::WhileSourceShowsFace(face) = e.duration {
+            if !self
+                .objects
+                .get(e.source)
+                .is_some_and(|o| o.zone.is_battlefield() && o.visible_face == face)
+            {
+                return true;
+            }
+        }
+        if let Some(&(_, installed_face, _, _)) = self.printed_replacement_tags.get(&e.id) {
+            if self.has_lost_all_abilities(e.source) {
+                return true;
+            }
+            if e.duration == ReplacementDuration::WhileSourceOnBattlefield
+                && self
+                    .objects
+                    .get(e.source)
+                    .is_some_and(|o| o.visible_face != installed_face)
+            {
+                return true;
+            }
+        }
+        false
     }
 
     /// Remove every replacement effect matching `pred`. Returns count.
@@ -546,6 +600,7 @@ impl GameState {
         for e in std::mem::take(&mut self.replacement_effects) {
             if pred(&e) {
                 self.replacement_controllers.remove(&e.id);
+                self.printed_replacement_tags.remove(&e.id);
             } else {
                 keep.push(e);
             }
@@ -562,9 +617,14 @@ impl GameState {
 
     /// Expire replacements sourced from a leaving object.
     pub fn expire_replacements_from_source(&mut self, source: ObjectId) {
-        self.remove_replacement_effects(|e|
+        self.remove_replacement_effects(|e| {
             e.source == source
-            && matches!(e.duration, ReplacementDuration::WhileSourceOnBattlefield));
+                && matches!(
+                    e.duration,
+                    ReplacementDuration::WhileSourceOnBattlefield
+                        | ReplacementDuration::WhileSourceShowsFace(_)
+                )
+        });
     }
 
     /// Route (source, target, amount) through all applicable
@@ -591,7 +651,7 @@ impl GameState {
         loop {
             let candidates: Vec<&ReplacementEffect> = self.replacement_effects.iter()
                 .filter(|e| {
-                    if used.contains(&e.id) { return false; }
+                    if used.contains(&e.id) || self.is_replacement_suppressed(e) { return false; }
                     let source_ctrl = source_controller_of(e, self);
                     if let Some(gate) = e.state_gate {
                         if !gate(self, e.source, source_ctrl) { return false; }
@@ -631,7 +691,7 @@ impl GameState {
         loop {
             let candidates: Vec<&ReplacementEffect> = self.replacement_effects.iter()
                 .filter(|e| {
-                    if used.contains(&e.id) { return false; }
+                    if used.contains(&e.id) || self.is_replacement_suppressed(e) { return false; }
                     let source_ctrl = source_controller_of(e, self);
                     if let Some(gate) = e.state_gate {
                         if !gate(self, e.source, source_ctrl) { return false; }
@@ -688,7 +748,7 @@ impl GameState {
         loop {
             let candidates: Vec<u64> = self.replacement_effects.iter()
                 .filter(|e| {
-                    if used.contains(&e.id) { return false; }
+                    if used.contains(&e.id) || self.is_replacement_suppressed(e) { return false; }
                     // "You" in the filter refers to the replacement's
                     // own controller (Hardened Scales' controller, not
                     // the player whose counter is being placed).
@@ -766,7 +826,7 @@ impl GameState {
         loop {
             let candidates: Vec<u64> = self.replacement_effects.iter()
                 .filter(|e| {
-                    if used.contains(&e.id) { return false; }
+                    if used.contains(&e.id) || self.is_replacement_suppressed(e) { return false; }
                     let source_ctrl = source_controller_of(e, self);
                     if let Some(gate) = e.state_gate {
                         if !gate(self, e.source, source_ctrl) { return false; }
@@ -807,6 +867,7 @@ impl GameState {
 
         let mut applicable: Vec<&ReplacementEffect> = self.replacement_effects.iter()
             .filter(|e| {
+                if self.is_replacement_suppressed(e) { return false; }
                 let source_ctrl = source_controller_of(e, self);
                 if let Some(gate) = e.state_gate {
                     if !gate(self, e.source, source_ctrl) { return false; }
@@ -901,6 +962,7 @@ impl GameState {
 
         let mut applicable_ids: Vec<u64> = self.replacement_effects.iter()
             .filter(|e| {
+                if self.is_replacement_suppressed(e) { return false; }
                 let source_ctrl = source_controller_of(e, self);
                 if let Some(gate) = e.state_gate {
                     if !gate(self, e.source, source_ctrl) { return false; }

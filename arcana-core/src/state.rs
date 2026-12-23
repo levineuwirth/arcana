@@ -105,6 +105,13 @@ pub struct GameState {
     /// in the arena, and this player once it has gone, so an effect a
     /// resolved spell installed never falls back to player 0 (A1.5ab).
     pub replacement_controllers: HashMap<u64, PlayerId>,
+    /// Bookkeeping for printed static replacement effects installed by
+    /// [`Self::install_printed_replacements`] (A1.5ec): maps the live
+    /// replacement's `id` to
+    /// `(source_id, installed_visible_face, static_def_index, replacement_index)`
+    /// for idempotent installation, face gating on transform, and ability-loss
+    /// suppression (CR 613.6).
+    pub(crate) printed_replacement_tags: HashMap<u64, (ObjectId, u8, u16, u16)>,
     /// Delayed triggers waiting to fire.
     pub delayed_triggers: Vec<DelayedTrigger>,
     /// Fires-per-turn ledger for `TriggerFrequency::OncePerTurn`
@@ -377,6 +384,7 @@ impl GameState {
             char_cache: Default::default(),
             replacement_effects: Vec::new(),
             replacement_controllers: HashMap::default(),
+            printed_replacement_tags: HashMap::default(),
             delayed_triggers: Vec::new(),
             triggers_fired_this_turn: TriggerLedger::default(),
             triggers_fired_this_game: TriggerLedger::default(),
@@ -766,6 +774,43 @@ impl GameState {
         }
     }
 
+    /// Untap `id`, honoring CR 122.1d stun counters ("If a permanent with a
+    /// stun counter on it would become untapped, instead remove a stun counter
+    /// from it").
+    ///
+    /// Returns `true` iff the permanent actually became untapped (emitting
+    /// [`GameEvent::Untapped`]). If the permanent was tapped and had at least
+    /// one [`crate::types::CounterKind::Stun`] counter, removes one stun
+    /// counter, emits [`GameEvent::CounterRemoved`], leaves it tapped, and
+    /// returns `false`. An already-untapped or absent object is a no-op
+    /// returning `false` (no stun counter is removed).
+    pub fn untap_object(&mut self, id: ObjectId) -> bool {
+        let Some(obj) = self.objects.get(id) else { return false; };
+        if !obj.is_tapped() {
+            return false;
+        }
+        if obj.zone.is_battlefield()
+            && obj.has_counter(crate::types::CounterKind::Stun)
+        {
+            let removed = self.objects.get_mut(id)
+                .map_or(0, |o| o.remove_counters(crate::types::CounterKind::Stun, 1));
+            if removed > 0 {
+                self.emit(GameEvent::CounterRemoved {
+                    object_id: id,
+                    kind: crate::types::CounterKind::Stun,
+                    count: removed,
+                });
+            }
+            return false;
+        }
+        if self.objects.untap(id) {
+            self.emit(GameEvent::Untapped { object_id: id });
+            true
+        } else {
+            false
+        }
+    }
+
     // --- ETB lifecycle hook -------------------------------------------------
 
     /// Unified ETB lifecycle hook. Every code path that puts a fresh
@@ -805,6 +850,20 @@ impl GameState {
     /// timestamps are given in APNAP order before any of them is finished
     /// (CR 613.7m). `None` draws the next one.
     pub(crate) fn after_enter_battlefield_at(&mut self, id: ObjectId, timestamp: Option<u64>) {
+        self.after_enter_battlefield_with_options(id, timestamp, true);
+    }
+
+    /// Core of [`Self::after_enter_battlefield_at`]. Batch entries pass
+    /// `install_replacements = false` and install every entrant's printed
+    /// replacements together once the whole batch has entered (CR 614.12 —
+    /// permanents entering simultaneously do not apply their replacement
+    /// effects to one another's entry).
+    pub(crate) fn after_enter_battlefield_with_options(
+        &mut self,
+        id: ObjectId,
+        timestamp: Option<u64>,
+        install_replacements: bool,
+    ) {
         // A1.5br: the permanent gets its timestamp (CR 613.7d) and its
         // printed statics here, the one hook every entry route runs, so
         // they exist before any state-based action or priority.
@@ -844,6 +903,13 @@ impl GameState {
             // permanent is a creature, so a land animated or a Vehicle crewed
             // the turn it entered can't attack or use {T} abilities (A1.5x).
             obj.status.summoning_sick = true;
+        }
+        // A1.5ec: install printed replacement statics synchronously after the
+        // permanent's own entry replacements finish (CR 614.12 — a permanent's
+        // general replacement does not modify its own entry, but is live
+        // before SBAs, ETB triggers, or priority).
+        if install_replacements {
+            self.install_printed_replacements(id);
         }
     }
 

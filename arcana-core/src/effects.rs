@@ -271,6 +271,21 @@ pub enum Effect {
     /// on the SBA tick after it hits the graveyard) and consistent
     /// with `DelayedAction::Sacrifice`.
     CreateTokenSacEot { controller: PlayerId, token: TokenDefinition },
+    /// Like [`Self::CreateToken`] but the token enters TAPPED (without
+    /// attacking, and without firing "becomes tapped" triggers). Token
+    /// multipliers (Doubling Season / Parallel Lives) apply, and every
+    /// multiplied token enters tapped too.
+    CreateTokenTapped { controller: PlayerId, token: TokenDefinition },
+    /// Create `token` under `controller` (honoring token multipliers), then
+    /// attach `attachment` (e.g. a Job Select / Living Weapon / For Mirrodin!
+    /// Equipment) to the first created token if `attachment` is still on the
+    /// battlefield (CR 701.3b). If `attachment` left the battlefield before
+    /// resolution, the token is still created and attaching is skipped.
+    CreateTokenAndAttach {
+        controller: PlayerId,
+        token: TokenDefinition,
+        attachment: ObjectId,
+    },
     /// Like [`Self::CreateToken`] but the token enters TAPPED AND
     /// ATTACKING (Falconer Adept, Kessig Cagebreakers, Goblin
     /// Traprunner — riders on attack triggers). CR 508.3a — a creature
@@ -1376,6 +1391,8 @@ impl Effect {
             | Effect::RevealUntil { .. }
             | Effect::CreateToken { .. }
             | Effect::CreateTokenSacEot { .. }
+            | Effect::CreateTokenTapped { .. }
+            | Effect::CreateTokenAndAttach { .. }
             | Effect::CreateTokenTappedAttacking { .. }
             | Effect::CreateTokenTappedAttackingExileEoc { .. }
             | Effect::CreateCommodityToken { .. }
@@ -1552,6 +1569,8 @@ impl Effect {
             | Effect::PutOntoBattlefieldTappedAttacking { .. }
             | Effect::CreateToken { .. }
             | Effect::CreateTokenSacEot { .. }
+            | Effect::CreateTokenTapped { .. }
+            | Effect::CreateTokenAndAttach { .. }
             | Effect::CreateTokenTappedAttacking { .. }
             | Effect::CreateTokenTappedAttackingExileEoc { .. }
             | Effect::CreateCommodityToken { .. }
@@ -1991,6 +2010,17 @@ impl Effect {
             Effect::CreateToken { controller, token } => {
                 create_token(state, *controller, token);
             }
+            Effect::CreateTokenTapped { controller, token } => {
+                create_token_impl(state, *controller, token, true);
+            }
+            Effect::CreateTokenAndAttach { controller, token, attachment } => {
+                let made = create_token(state, *controller, token);
+                if let Some(&tok) = made.first() {
+                    if state.objects.get(*attachment).is_some_and(|o| o.zone.is_battlefield()) {
+                        attach(state, *attachment, tok);
+                    }
+                }
+            }
             Effect::CreateTokenTappedAttacking { controller, token } => {
                 for new_id in create_token(state, *controller, token) {
                     enter_tapped_attacking(state, new_id, *controller);
@@ -2308,6 +2338,11 @@ impl Effect {
                         crate::replacement::CounterTarget::Object(*target),
                         CounterKind::Loyalty, n);
                 }
+                // A1.5ec: if the newly-shown face carries printed replacements
+                // on its own characteristics, install them now (idempotent per
+                // face; replacements from the prior face auto-deactivate via
+                // `is_replacement_suppressed`).
+                state.install_printed_replacements(*target);
                 state.emit(GameEvent::Transformed { object_id: *target });
             }
             Effect::Tap { target } => {
@@ -2316,9 +2351,7 @@ impl Effect {
                 }
             }
             Effect::Untap { target } => {
-                if state.objects.untap(*target) {
-                    state.emit(GameEvent::Untapped { object_id: *target });
-                }
+                state.untap_object(*target);
             }
             Effect::WardPrompt { caster, cost, counter_target } => {
                 if !valid_player(state, *caster) { return; }
@@ -3367,6 +3400,24 @@ impl TokenDefinition {
         self
     }
 
+    /// Add a printed static replacement effect of the token (CR 614 / A1.5ec).
+    /// Same contract as `CardDefinition::with_replacement`.
+    pub fn with_replacement(mut self, effect: crate::replacement::ReplacementEffect) -> Self {
+        fn no_effect(_: &GameState, _: &crate::triggers::PendingTrigger,
+                     _: &crate::registry::CardRegistry) -> Vec<Effect> { Vec::new() }
+        self.abilities.push(crate::triggers::TriggeredAbilityDef {
+            id: 0,
+            trigger_condition: crate::triggers::TriggerCondition::PrintedStatic(
+                crate::layers::StaticAbilityDef::from_replacements(vec![effect])),
+            intervening_if: None,
+            effect: no_effect,
+            trigger_zones: Vec::new(),
+            frequency: crate::triggers::TriggerFrequency::EachTime,
+            target_requirements: Vec::new(),
+        });
+        self
+    }
+
     /// The token's printed triggered abilities: `abilities` without the
     /// static carriers.
     pub fn triggered_abilities(&self)
@@ -3938,8 +3989,17 @@ fn create_token(
     controller: PlayerId,
     token: &TokenDefinition,
 ) -> Vec<ObjectId> {
+    create_token_impl(state, controller, token, false)
+}
+
+fn create_token_impl(
+    state: &mut GameState,
+    controller: PlayerId,
+    token: &TokenDefinition,
+    tapped: bool,
+) -> Vec<ObjectId> {
     if !valid_player(state, controller) { return Vec::new(); }
-    let Some(first) = mint_one_token(state, controller, token)
+    let Some(first) = mint_one_token(state, controller, token, tapped)
         else { return Vec::new(); };
     // CR 614.5 — token-creation multipliers (Parallel Lives /
     // Anointed Procession / Doubling Season): each matching
@@ -3954,6 +4014,10 @@ fn create_token(
         };
         let factors: Vec<u64> = state.replacement_effects.iter()
             .filter_map(|e| {
+                // CR 614.12: a token's own printed token-doubling replacement
+                // was installed as `first` entered and must not multiply the
+                // event that created `first` itself.
+                if e.source == first || state.is_replacement_suppressed(e) { return None; }
                 let crate::replacement::ReplacementKind::MultiplyTokens(m) =
                     e.kind else { return None; };
                 let src_ctrl =
@@ -3969,7 +4033,7 @@ fn create_token(
     }
     let mut made = vec![first];
     for _ in 1..multiplier.min(64) {
-        made.extend(mint_one_token(state, controller, token));
+        made.extend(mint_one_token(state, controller, token, tapped));
     }
     made
 }
@@ -3981,6 +4045,7 @@ fn mint_one_token(
     state: &mut GameState,
     controller: PlayerId,
     token: &TokenDefinition,
+    tapped: bool,
 ) -> Option<ObjectId> {
     let id = state.allocate_object_id();
     // Token owner = controller (CR 110.5a — "the player who created
@@ -4026,6 +4091,9 @@ fn mint_one_token(
     // Scales, enter-tapped fields, etc.); route through the same
     // hook the cast/SBA paths use.
     state.after_enter_battlefield(id);
+    if tapped {
+        state.objects.tap(id);
+    }
     state.emit(GameEvent::EntersBattlefield {
         object_id: id, from_zone: Zone::Stack, was_cast: false,
     });
