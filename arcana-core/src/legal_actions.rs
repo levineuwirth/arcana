@@ -1543,7 +1543,7 @@ fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<A
     let mut extra_defenders: Vec<DefendingEntity> = Vec::new();
     for &opp in &opponents {
         let mut pws: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-            .filter(|o| o.controller == opp && o.is_planeswalker()).map(|o| o.id).collect();
+            .filter(|o| o.controller == opp && state.is_planeswalker_now(o.id)).map(|o| o.id).collect();
         pws.sort();
         extra_defenders.extend(pws.into_iter().map(DefendingEntity::Planeswalker));
         let mut battles: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
@@ -5696,6 +5696,32 @@ mod tests {
             matches!(a, Action::DeclareAttackers { attackers }
                 if attackers.len() == 1
                 && matches!(attackers[0].defending, DefendingEntity::Planeswalker(id) if id == pw))));
+    }
+
+    /// A defender is what is a planeswalker now: a permanent an effect has
+    /// made one can be attacked (roadmap A1.5hf).
+    #[test]
+    fn a_permanent_that_is_a_planeswalker_now_can_be_attacked() {
+        let mut s = GameState::new(2, 0);
+        s.combat = Some(CombatState {
+            phase: CombatPhase::DeclareAttackers,
+            ..CombatState::new()
+        });
+        let atk = put(&mut s, 0, Zone::Battlefield, creature_chars(2, 2));
+        s.objects.get_mut(atk).unwrap().status.summoning_sick = false;
+        let relic = put(&mut s, 1, Zone::Battlefield, Characteristics {
+            types: TypeLine::ARTIFACT.into(),
+            loyalty: Some(3),
+            ..Default::default()
+        });
+        let attacks_it = |s: &GameState| legal_actions(s, &CardRegistry::new()).iter().any(|a|
+            matches!(a, Action::DeclareAttackers { attackers }
+                if attackers.iter().any(|d|
+                    matches!(d.defending, DefendingEntity::Planeswalker(id) if id == relic))));
+        assert!(!attacks_it(&s), "an artifact is not a defender");
+        s.add_continuous_effect(crate::layers::ContinuousEffect::add_type(
+            relic, relic, TypeLine::PLANESWALKER.into(), crate::layers::Duration::EndOfTurn));
+        assert!(attacks_it(&s), "one that is a planeswalker now is");
     }
 
     #[test]

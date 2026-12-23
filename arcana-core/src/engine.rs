@@ -3602,7 +3602,7 @@ fn collect_pending_triggers(
                         if let crate::events::GameEvent::EntersBattlefield { object_id, .. } = event {
                             use crate::effects::KeywordAbility as KA;
                             if let Some(entrant) = state.objects.get(*object_id) {
-                                if entrant.is_creature() && entrant.zone.is_battlefield() {
+                                if entrant.zone.is_battlefield() && state.is_creature_now(*object_id) {
                                     let ctrl = entrant.controller;
                                     let ep = state.computed_power(*object_id).unwrap_or(0);
                                     let et = state.computed_toughness(*object_id).unwrap_or(0);
@@ -8631,6 +8631,30 @@ mod tests {
             1);
     }
 
+    /// Evolve watches for a creature entering, by what the entrant is as
+    /// the trigger is found: a creature card that is not a creature on the
+    /// battlefield (a God short of its devotion) does not evolve anything
+    /// (roadmap A1.5hd).
+    #[test]
+    fn evolve_ignores_an_entrant_that_is_not_a_creature_now() {
+        use crate::effects::KeywordAbility::Evolve;
+        use crate::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
+        let mut registry = crate::registry::CardRegistry::new();
+        let ev = register_kw_pt(&mut registry, vec![Evolve], 2, 2);
+        let big = register_kw_pt(&mut registry, vec![], 5, 5);
+        let mut state = GameState::new(2, 0);
+        let _evolver = deploy(&mut state, &registry, ev);
+        let god = deploy(&mut state, &registry, big);
+        state.add_continuous_effect(ContinuousEffect::conditional_self(
+            god, SourceCondition::Always,
+            SelfModification::RemoveTypes {
+                types: TypeLine::CREATURE.into(), subtypes: Default::default() },
+            Duration::WhileSourceOnBattlefield));
+        assert!(!state.is_creature_now(god));
+        run_sba_and_triggers(&mut state, &registry);
+        assert_eq!(state.stack_size(), 0, "nothing that is a creature entered");
+    }
+
     #[test]
     fn fading_enters_with_counters_then_ticks_to_sacrifice() {
         use crate::effects::KeywordAbility::Fading;
@@ -9138,6 +9162,38 @@ mod tests {
         state.apply_declared_blockers(vec![crate::combat::BlockerDeclaration {
             blocker: target, blocking: provoker }]);
         assert!(!state.combat.as_ref().unwrap().attacker(provoker).unwrap().is_blocked);
+    }
+
+    /// Provoke targets a creature the defending player controls, by what
+    /// it is now: a crewed Vehicle can be provoked and an artifact nobody
+    /// crewed cannot (roadmap A1.5hd).
+    #[test]
+    fn provoke_offers_what_is_a_creature_now() {
+        use crate::effects::KeywordAbility::Provoke;
+        let mut registry = crate::registry::CardRegistry::new();
+        let pv = register_kw_pt(&mut registry, vec![Provoke], 3, 3);
+        let body = register_kw_pt(&mut registry, vec![], 4, 4);
+        let mut state = GameState::new(2, 0);
+        let provoker = deploy_ready(&mut state, &registry, pv);
+        // Two permanents of the defender, both printed as artifacts only;
+        // an effect makes the first a creature.
+        let vehicle = deploy_owned(&mut state, &registry, body, 1);
+        let trinket = deploy_owned(&mut state, &registry, body, 1);
+        for id in [vehicle, trinket] {
+            state.objects.get_mut(id).unwrap().characteristics.types = TypeLine::ARTIFACT.into();
+        }
+        state.add_continuous_effect(crate::layers::ContinuousEffect::add_type(
+            vehicle, vehicle, TypeLine::CREATURE.into(), crate::layers::Duration::EndOfTurn));
+        // And a creature card that is not a creature now.
+        let god = deploy_owned(&mut state, &registry, body, 1);
+        state.add_continuous_effect(crate::layers::ContinuousEffect::conditional_self(
+            god, crate::layers::SourceCondition::Always,
+            crate::layers::SelfModification::RemoveTypes {
+                types: TypeLine::CREATURE.into(), subtypes: Default::default() },
+            crate::layers::Duration::WhileSourceOnBattlefield));
+
+        let (_, cands) = drive_to_provoke_choice(&mut state, &registry, provoker);
+        assert_eq!(cands, vec![vehicle]);
     }
 
     // --- Targeted triggered abilities (CR 603.3d) -------------------------

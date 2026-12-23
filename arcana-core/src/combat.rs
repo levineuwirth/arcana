@@ -917,14 +917,16 @@ impl GameState {
                     .find(|a| a.object_id == attacker)
                     .map(|a| a.defending_player))
             {
-                let land_ids: Vec<ObjectId> = self.objects
+                // A land by what it is now: a permanent an effect has
+                // made a Forest land is walked past (A1.5hd).
+                let permanents: Vec<ObjectId> = self.objects
                     .objects_controlled_by(dp)
-                    .filter(|o| o.zone.is_battlefield() && o.is_land())
+                    .filter(|o| o.zone.is_battlefield())
                     .map(|o| o.id)
                     .collect();
-                let walked = land_ids.iter().any(|&lid| {
+                let walked = permanents.iter().any(|&lid| {
                     self.characteristics_view(lid)
-                        .is_some_and(|ch| landwalk_types.iter()
+                        .is_some_and(|ch| ch.types.is_land() && landwalk_types.iter()
                             .any(|t| ch.subtypes.contains(*t)))
                 });
                 if walked {
@@ -1937,6 +1939,24 @@ mod tests {
         // Landwalk: the declared blocker is dropped.
         assert!(s.combat.as_ref().unwrap().blockers.is_empty());
         assert!(!s.combat.as_ref().unwrap().attacker(atk).unwrap().is_blocked);
+    }
+
+    /// Landwalk reads the defender's lands as they are now: an artifact an
+    /// effect has made a Forest land is one, and an artifact that only
+    /// carries the subtype is not (roadmap A1.5hd).
+    #[test]
+    fn landwalk_sees_a_permanent_that_is_a_land_now() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let mut s = GameState::new(2, 0);
+        s.begin_combat();
+        let atk = forestwalker_attacking_p1(&mut s);
+        let relic = put_land(&mut s, 1, FOREST);
+        s.objects.get_mut(relic).unwrap().characteristics.types = TypeLine::ARTIFACT.into();
+        assert_eq!(s.block_constraints(atk).max_blockers, None, "an artifact is not a land");
+
+        s.add_continuous_effect(ContinuousEffect::add_type(
+            relic, relic, TypeLine::LAND.into(), Duration::EndOfTurn));
+        assert_eq!(s.block_constraints(atk).max_blockers, Some(0));
     }
 
     #[test]
