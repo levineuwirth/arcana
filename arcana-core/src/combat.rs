@@ -298,13 +298,7 @@ pub fn legal_block_declaration(
     let mut per_attacker: HashMap<ObjectId, u32> = HashMap::default();
     for d in chosen {
         let blk = state.objects.get(d.blocker)?;
-        // Mirror can_block (legal_actions) + apply_declared_blockers' gate.
-        if blk.controller != defender
-            || !state.is_creature_now(d.blocker)
-            || !blk.zone.is_battlefield()
-            || blk.is_tapped()
-            || blk.status.suspected
-        {
+        if blk.controller != defender || !state.can_block_at_all(d.blocker) {
             return None;
         }
         if !combat.is_attacker(d.blocking) {
@@ -764,6 +758,18 @@ impl GameState {
         combat.phase = CombatPhase::PostDeclareAttackers;
     }
 
+    /// Whether `id` can block at all, whatever it would block: a creature
+    /// on the battlefield, untapped (CR 509.1a) and not suspected (a
+    /// suspected creature can't block). The enumerator, the check of a
+    /// player-built block, the declaration and the forced Provoke block
+    /// all ask this one gate; which attacker it may block is
+    /// [`Self::blocker_eligible`].
+    pub fn can_block_at_all(&self, id: ObjectId) -> bool {
+        self.is_creature_now(id)
+            && self.objects.get(id).is_some_and(|o|
+                o.zone.is_battlefield() && !o.is_tapped() && !o.status.suspected)
+    }
+
     /// CR 509.1b — is `blocker` a legal blocker for `attacker` on the
     /// per-pairing evasion axis (Flying/Reach, Protection, Fear,
     /// Intimidate, Shadow, Horsemanship, Skulk)? Aggregate count
@@ -977,11 +983,7 @@ impl GameState {
         // First pass: validate against current state + combat.attackers.
         let mut valid: Vec<BlockerDeclaration> = Vec::with_capacity(decls.len());
         for d in &decls {
-            let Some(blk) = self.objects.get(d.blocker) else { continue; };
-            if !self.is_creature_now(d.blocker)
-                || !blk.zone.is_battlefield()
-                || blk.is_tapped()
-            { continue; }
+            if !self.can_block_at_all(d.blocker) { continue; }
             let combat = self.combat.as_ref().unwrap();
             if !combat.is_attacker(d.blocking) { continue; }
             // A creature can only block once; skip duplicates.
@@ -1005,8 +1007,7 @@ impl GameState {
         for (b, a) in forced {
             let already = valid.iter().any(|v| v.blocker == b);
             if already { continue; }
-            let able = self.is_creature_now(b)
-                && self.objects.get(b).is_some_and(|o| o.zone.is_battlefield() && !o.is_tapped())
+            let able = self.can_block_at_all(b)
                 && self.combat.as_ref().is_some_and(|c| c.is_attacker(a))
                 && self.blocker_eligible(b, a);
             if able {
