@@ -8,7 +8,7 @@
 //!
 //! Flying and Ward {1} are base keywords. The CDA (power = noncreature,
 //! nonland cards in your graveyard, toughness = the printed fixed 3) is wired
-//! at Layer 7a via a SelfEntersBattlefield self_pt_cda returning `(n, 3)`;
+//! at Layer 7a via a printed-static self_pt_cda returning `(n, 3)`;
 //! bones are `*`/`Fixed(3)`. The dies-trigger draw is gated by an
 //! intervening-if (Lesson card in your graveyard).
 
@@ -16,7 +16,7 @@ use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -51,17 +51,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: power = noncreature, nonland cards in your graveyard;
+    // toughness is the printed fixed 3.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        noncreature_nonland_gy_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(star)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfDies,
@@ -72,18 +71,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-/// Layer 7a self-CDA: power = noncreature, nonland cards in your graveyard;
-/// toughness is the printed fixed 3.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            noncreature_nonland_gy_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = noncreature, nonland cards in your graveyard; toughness fixed 3.

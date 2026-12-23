@@ -8,7 +8,7 @@
 //! * "Adeline's power is equal to the number of creatures you control."
 //!   — a characteristic-defining ability; power is marked `*`
 //!   (PtValue::Star) and wired at Layer 7a via
-//!   `ContinuousEffect::self_pt_cda` on an ETB trigger (toughness stays the
+//!   `ContinuousEffect::self_pt_cda` as a printed static (toughness stays the
 //!   printed fixed 4, so the asymmetric CDA can't use `self_pt_from_match`).
 //! * "Whenever you attack, for each opponent, create a 1/1 white Human
 //!   creature token that's tapped and attacking that player or a
@@ -22,7 +22,7 @@
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -49,13 +49,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         // Power is a self-CDA "equal to the number of creatures you control"
-        // (marked `*`, installed at Layer 7a on ETB below).
+        // (marked `*`, set at Layer 7a by the printed static below).
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![KeywordAbility::Vigilance],
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -68,28 +74,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         })
-        .with_triggered_ability(TriggeredAbilityDef {
-            id: 2,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        .with_static(star),
     )
-}
-
-/// "Adeline's power is equal to the number of creatures you control" —
-/// install the self-CDA at Layer 7a; toughness stays the printed 4.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power = number of creatures you control; toughness = 4.

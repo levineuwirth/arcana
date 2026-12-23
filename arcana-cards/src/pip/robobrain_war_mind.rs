@@ -9,8 +9,8 @@
 //!  draw a card."
 //!
 //! Power is recorded as `*` (Star); the CDA "power = cards in hand" is
-//! wired at Layer 7a via `ContinuousEffect::self_pt_cda` on a
-//! `SelfEntersBattlefield` trigger (only power is `*`, so the compute
+//! wired at Layer 7a via `ContinuousEffect::self_pt_cda` as a printed static
+//! (only power is `*`, so the compute
 //! returns the printed fixed toughness 5 as the second tuple element).
 //! The ETB energy gain is wired fully with a dynamic amount. The attacks
 //! trigger is wired but its body is GAP'd: OptionalPayment only supports
@@ -19,7 +19,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -47,6 +47,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        hand_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -67,29 +73,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 3,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-/// "Robobrain War Mind's power is equal to the number of cards in your
-/// hand" — install the self-CDA at Layer 7a. Only power is `*`, so the
-/// compute returns the printed fixed toughness (5).
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            hand_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = cards in your hand; toughness fixed 5.

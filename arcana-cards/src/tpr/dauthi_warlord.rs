@@ -5,21 +5,18 @@
 //! Oracle:
 //! * Shadow.
 //! * Dauthi Warlord's power is equal to the number of creatures on the
-//!   battlefield with shadow. (Installed at Layer 7a via an ETB self-CDA —
+//!   battlefield with shadow. (Set at Layer 7a by a printed static —
 //!   `self_pt_cda` returning `(count of shadow creatures, 1)`. Asymmetric
 //!   `*`/1; the `*` axis counts a KEYWORD (not a subtype name), which the
 //!   no-registry compute resolves via a base-characteristic keyword filter.)
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -43,27 +40,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        shadow_creatures,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            shadow_creatures,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn shadow_creatures(s: &GameState, source: ObjectId) -> (i32, i32) {

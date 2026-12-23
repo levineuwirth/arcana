@@ -3,7 +3,7 @@
 //! Eluge, the Shoreless Sea — `{1}{U}{U}{U}` */* legendary Elemental Fish.
 //! "Eluge's power and toughness are each equal to the number of Islands
 //!  you control." (CDA — wired via a self_pt_from_match on Islands you
-//!  control, installed on ETB.)
+//!  control, a printed static.)
 //! "Whenever Eluge enters or attacks, put a flood counter on target
 //!  land. It's an Island in addition to its other types for as long as
 //!  it has a flood counter on it." (counter placed; the conferred
@@ -14,9 +14,8 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
@@ -46,12 +45,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         // P/T are each equal to the number of Islands you control (CDA);
-        // resolved at Layer 7a by the install_cda ETB trigger below.
+        // resolved at Layer 7a by the printed static below.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
+    // P/T = number of Islands you control (CDA).
+    let star = {
+        let filter =
+        ObjectFilter::permanent().with_subtype_sym(reg.interner_mut().intern("Island")).controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match(
+            NULL_OBJECT_ID,
+            filter,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars)
             // "enters or attacks" → two triggers, same effect.
@@ -73,31 +82,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![flood_target()],
             })
-            // P/T = number of Islands you control (CDA).
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 3,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
         // GAP: continuous "it's an Island while it has a flood counter".
         // GAP: first instant/sorcery you cast each turn costs less.
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let filter =
-        script::subtype_filter(reg, "Island").controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match(
-            trig.source,
-            filter,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn flood_target() -> TargetRequirement {

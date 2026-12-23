@@ -6,7 +6,7 @@
 //! * Flying — keyword.
 //! * "Soramaro's power and toughness are each equal to the number of cards in
 //!   your hand." — a characteristic-defining ability wired at Layer 7a via a
-//!   SelfEntersBattlefield `self_pt_cda`: the compute reads the controller's
+//!   printed-static `self_pt_cda`: the compute reads the controller's
 //!   hand size and sets base P/T to `(hand, hand)` (symmetric scalar).
 //! * `{4}, Return a land you control to its owner's hand: Draw a card.` — the
 //!   draw is implemented under the `{4}` mana cost; the additional cost "Return
@@ -17,18 +17,14 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Soramaro, First to Dream");
@@ -50,17 +46,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(star)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{4}, Return a land you control to its owner's hand: Draw a card."
                     .into(),
@@ -79,16 +73,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: draw_a_card,
             }),
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power and toughness each = number of cards in the controller's hand.

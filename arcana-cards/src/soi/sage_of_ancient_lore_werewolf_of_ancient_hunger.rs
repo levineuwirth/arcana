@@ -16,8 +16,8 @@
 //!   At the beginning of each upkeep, if a player cast two or more spells last turn,
 //!   transform this creature.
 //!
-//! Both faces' */* P/T are wired as Layer-7a self-CDAs (`self_pt_cda`) installed
-//!      on `SelfEntersBattlefield`, each with a face-gated duration so only the
+//! Both faces' */* P/T are Layer-7a self-CDAs (`self_pt_cda`), printed
+//!      statics, each with a face-gated duration so only the
 //!      live face's value applies: front = cards in YOUR hand
 //!      (`WhileSourceShowsFace(0)`); back = total cards in ALL players' hands
 //!      (`WhileSourceShowsFace(1)`). Both faces' bones are `PtValue::Star`.
@@ -30,8 +30,7 @@ use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
-use arcana_core::objects::ObjectId;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -59,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         supertypes: SupertypeSet::default(),
-        // */* — defined by the front-face CDA (cards in your hand) installed below.
+        // */* — defined by the front-face CDA (cards in your hand) set by the printed static below.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),
         keywords: vec![KeywordAbility::Vigilance],
@@ -79,8 +78,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
-            // */* — defined by the back-face CDA (total cards in all hands)
-            // installed below, face-gated to the back face.
+            // */* — defined by the back-face CDA (total cards in all hands),
+            // a printed static below, face-gated to the back face.
             power: Some(PtValue::Star),
             toughness: Some(PtValue::Star),
             keywords: vec![KeywordAbility::Vigilance, KeywordAbility::Trample],
@@ -89,21 +88,37 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
+    // The printed `*` of each face, a characteristic-defining ability
+    // (CR 604.3), face-gated so only the live face's value applies.
+    // Front (Sage of Ancient Lore): P/T = cards in your hand.
+    let front_star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cards_in_your_hand,
+        Duration::WhileSourceShowsFace(0),
+    )];
+    // Back (Werewolf of Ancient Hunger): P/T = total cards in all hands.
+    let back_star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cards_in_all_hands,
+        Duration::WhileSourceShowsFace(1),
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
-            // ETB: install both faces' P/T CDAs (each face-gated so only the
-            // live face's value applies) and draw a card.
+            .with_static(front_star)
+            .with_static(back_star)
+            // When this creature enters, draw a card.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: etb_install_cdas_and_draw,
+                effect: etb_draw,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![],
             })
-            // Front: at beginning of each upkeep, if no spells were cast last turn, transform (face 0).
+            // Front: at beginning of each upkeep, if no spells were cast last
+            // turn, transform (face 0).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::StepBegins {
@@ -136,33 +151,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_install_cdas_and_draw(
+fn etb_draw(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![
-        // Front (Sage of Ancient Lore): P/T = cards in your hand.
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::self_pt_cda(
-                trig.source,
-                cards_in_your_hand,
-                Duration::WhileSourceShowsFace(0),
-            ),
-        },
-        // Back (Werewolf of Ancient Hunger): P/T = total cards in all hands.
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::self_pt_cda(
-                trig.source,
-                cards_in_all_hands,
-                Duration::WhileSourceShowsFace(1),
-            ),
-        },
-        Effect::DrawCards {
-            player: trig.controller,
-            count: 1,
-        },
-    ]
+    vec![Effect::DrawCards {
+        player: trig.controller,
+        count: 1,
+    }]
 }
 
 /// Front CDA: P/T = the number of cards in your hand.

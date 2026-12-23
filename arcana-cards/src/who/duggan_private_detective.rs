@@ -9,7 +9,7 @@ use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::events::DamageTarget;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -39,12 +39,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         // */* — power and toughness are characteristic-defined (= cards in
-        // your hand), installed as a Layer 7a self-CDA on ETB (id 3 below).
+        // your hand), a Layer 7a self-CDA, a printed static.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: P/T each equal to the number of cards in your hand.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -65,15 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 3,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(star)
             .with_activated_ability(ActivatedAbilityDef {
                 // GAP: "Activate only once" lifetime restriction is not
                 // expressible.
@@ -103,17 +101,6 @@ fn investigate(
         controller: trig.controller,
         kind: CommodityToken::Clue,
         count: 1,
-    }]
-}
-
-/// Layer 7a self-CDA: P/T each equal to the number of cards in your hand.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
     }]
 }
 

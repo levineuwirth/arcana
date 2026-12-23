@@ -6,20 +6,15 @@
 //!
 //! Asymmetric subtype CDA (power fixed 0, toughness = the count): wired at
 //! Layer 7a via `self_pt_from_match_asym` over a Forest-subtype filter (the
-//! filter is built in the ETB fn, which has the interner to name "Forest").
+//! filter is built in `register`, which has the interner to name "Forest").
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Traproot Kami");
@@ -39,25 +34,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars).with_triggered_ability(
-        TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        },
-    ))
-}
-
-/// Toughness = Forests on the battlefield (all controllers); power fixed 0.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let forests = script::subtype_filter(reg, "Forest");
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match_asym(
-            trig.source, forests, /*count_is_power=*/ false, /*other_fixed=*/ 0,
-            Duration::WhileSourceOnBattlefield),
-    }]
+    // Toughness = Forests on the battlefield (all controllers); power fixed 0.
+    let star = {
+        let forests = ObjectFilter::permanent().with_subtype_sym(reg.interner_mut().intern("Forest"));
+        vec![ContinuousEffect::self_pt_from_match_asym(
+            NULL_OBJECT_ID,
+            forests,
+            /*count_is_power=*/ false,
+            /*other_fixed=*/ 0,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
+    reg.register(CardDefinition::new(name, chars).with_static(star))
 }

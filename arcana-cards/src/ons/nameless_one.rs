@@ -6,23 +6,17 @@
 //! * "Nameless One's power and toughness are each equal to the number
 //!   of Wizards on the battlefield." — a characteristic-defining
 //!   ability; P/T are marked as `*` (PtValue::Star). Wired at Layer 7a
-//!   via `ContinuousEffect::self_pt_from_match` on a
-//!   `SelfEntersBattlefield` trigger. The filter is uncontrolled
+//!   via `ContinuousEffect::self_pt_from_match` as a printed static. The filter is uncontrolled
 //!   (Wizards on the battlefield = both players' Wizards).
 //! * "Morph {2}{U}." — the morph keyword with its mana cost.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nameless One");
@@ -46,28 +40,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
-    )
-}
-
-/// Layer 7a self-CDA: P/T each equal to the number of Wizards on the
-/// battlefield (all players — no controller constraint).
-fn install_cda(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Wizard");
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match(
-            trig.source,
+    // Layer 7a self-CDA: P/T each equal to the number of Wizards on the
+    // battlefield (all players — no controller constraint).
+    let star = {
+        let filter = ObjectFilter::permanent().with_subtype_sym(reg.interner_mut().intern("Wizard"));
+        vec![ContinuousEffect::self_pt_from_match(
+            NULL_OBJECT_ID,
             filter,
             Duration::WhileSourceOnBattlefield,
-        ),
-    }]
+        )]
+    };
+    reg.register(
+        CardDefinition::new(name, chars).with_static(star),
+    )
 }

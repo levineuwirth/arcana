@@ -2,22 +2,17 @@
 // SPDX-License-Identifier: MIT
 //! Renata, Called to the Hunt — `{2}{G}{G}` */3 Legendary Enchantment
 //! Creature — Demigod. Power equals your devotion to green (a self-CDA wired
-//! at Layer 7a via `ContinuousEffect::self_pt_cda` on an ETB trigger;
+//! at Layer 7a via `ContinuousEffect::self_pt_cda` as a printed static;
 //! toughness stays the printed 3), and each other creature you control enters
 //! with an extra +1/+1 counter (an enters-with replacement static, still GAP).
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Renata, Called to the Hunt");
@@ -38,31 +33,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: "Each other creature you control enters with an additional +1/+1
     //      counter on it" — enters-with replacement static; not expressible.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-/// "Renata's power is equal to your devotion to green" — install the self-CDA
-/// at Layer 7a; toughness stays the printed 3.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power = your devotion to green; toughness = 3 (printed).

@@ -3,7 +3,7 @@
 //! Daretti, Rocketeer Engineer — `{4}{R}` */5 Legendary Goblin Artificer.
 //!
 //! "Daretti's power is equal to the greatest mana value among artifacts you
-//! control." (a `*` power CDA — wired via a self-CDA installed on ETB,
+//! control." (a `*` power CDA — wired via a printed static,
 //! ContinuousEffect::self_pt_cda at Layer 7a; only POWER is `*`, so the scalar
 //! compute returns the greatest mana value among artifacts you control for
 //! power and the printed fixed `5` toughness.)
@@ -20,7 +20,7 @@ use arcana_core::actions::{OptionalPaymentKind, SacrificeFilter};
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -66,6 +66,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         }
     }
 
+    // Layer 7a self-CDA. Only POWER is `*` (= the greatest mana value among
+    // artifacts you control); toughness is the printed fixed `5`.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -86,28 +93,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![artifact_card_target()],
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 3,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-/// Layer 7a self-CDA. Only POWER is `*` (= the greatest mana value among
-/// artifacts you control); toughness is the printed fixed `5`.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = greatest mana value among artifacts you control (0 if none);
