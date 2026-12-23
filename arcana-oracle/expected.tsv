@@ -1905,7 +1905,7 @@ scenarios/cards/ironclaw-buzzardiers.yaml	pumping-attacker-before-blockers-preve
 scenarios/cards/ironclaw-buzzardiers.yaml	pumping-blocked-attacker-after-block-keeps-it-blocked	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("buzzardiers", "lions")])
 scenarios/cards/ironroot-warlord.yaml	counts-itself-on-battlefield-and-scales-with-token-ability	unsupported	adapter	step 6 cast: label soldier
 scenarios/cards/island.yaml	enters-untapped	partial	adapter	object.subtypes
-scenarios/cards/isolation-zone.yaml	returns-immediately-mid-resolution-before-later-instruction	fail	untriaged	step 7 expect: 2 on the stack, not 1
+scenarios/cards/isolation-zone.yaml	returns-immediately-mid-resolution-before-later-instruction	partial	adapter	bind, human
 scenarios/cards/isolation-zone.yaml	returns-immediately-without-using-the-stack	fail	untriaged	step 8 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3; 2 on the stack, not 1
 scenarios/cards/izzet-charm.yaml	last-mode-discards-before-state-based-actions-on-empty-library	unsupported	adapter	cast.mode
 scenarios/cards/izzet-charm.yaml	last-mode-draws-and-discards-in-one-resolution-before-triggers	unsupported	adapter	cast.mode
@@ -5833,7 +5833,7 @@ scenarios/templates/triggers-2.yaml	counters-put-on-self-triggers-when-entering-
 scenarios/templates/triggers-2.yaml	each-step-begins-does-not-trigger-on-other-steps	unsupported	adapter	start in upkeep
 scenarios/templates/triggers-2.yaml	each-step-begins-triggers-on-both-players-upkeeps	partial	adapter	bind, player.battlefield, sap
 scenarios/templates/triggers-3.yaml	another-white-creature-ignores-nonwhite-and-colorless-creatures	partial	adapter	object.colors
-scenarios/templates/triggers-3.yaml	another-white-creature-ignores-white-noncreature-permanent	fail	untriaged	step 3 expect: 1 on the stack, not 0
+scenarios/templates/triggers-3.yaml	another-white-creature-ignores-white-noncreature-permanent	partial	adapter	object.colors, object.types
 scenarios/templates/triggers-3.yaml	another-white-creature-multicolored-triggers	partial	adapter	object.colors
 scenarios/templates/triggers-3.yaml	any-artifact-dies-artifact-token-and-artifact-creature-trigger	unsupported	adapter	setup.object.token_of
 scenarios/templates/triggers-3.yaml	any-artifact-dies-triggers-for-both-controllers-and-is-optional	unsupported	adapter	cast.mode

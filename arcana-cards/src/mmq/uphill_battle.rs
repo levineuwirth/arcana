@@ -3,25 +3,19 @@
 //! Uphill Battle — `{2}{R}` enchantment. "Creatures played by your
 //! opponents enter tapped."
 //!
-//! Implementation: an ETB trigger installs a `WouldEnterBattlefield` /
+//! Implementation: the card declares a `WouldEnterBattlefield` /
 //! `EtbTapped` replacement effect scoped to opponent-controlled
 //! creatures, lasting while this enchantment is on the battlefield
 //! (the Kismet / Frozen Aether pattern).
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::replacement::{
     ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
 };
-use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Uphill Battle");
@@ -34,37 +28,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_static,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldEnterBattlefield {
+                    object_filter: ObjectFilter::creature()
+                        .controlled_by(ControllerConstraint::Opponent),
+                },
+                kind: ReplacementKind::EtbTapped,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: None,
             }),
     )
-}
-
-/// ETB trigger: opponents' creatures enter the battlefield tapped while
-/// this enchantment remains on the battlefield.
-fn etb_install_static(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::InstallReplacementEffect {
-        effect: Box::new(ReplacementEffect {
-            source: trig.source,
-            id: 0,
-            condition: ReplacementCondition::WouldEnterBattlefield {
-                object_filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::Opponent),
-            },
-            kind: ReplacementKind::EtbTapped,
-            is_self_replacement: false,
-            duration: ReplacementDuration::WhileSourceOnBattlefield,
-            state_gate: None,
-        }),
-    }]
 }
