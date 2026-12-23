@@ -158,8 +158,8 @@ pub fn domain(state: &GameState, you: PlayerId, reg: &CardRegistry) -> u32 {
                 .objects_in_zone(Zone::Battlefield)
                 .any(|o| {
                     o.controller == you
-                        && o.is_land()
-                        && o.characteristics.subtypes.contains(sym)
+                        && state.characteristics_view(o.id)
+                            .is_some_and(|c| c.types.is_land() && c.subtypes.contains(sym))
                 })
         })
         .count() as u32
@@ -791,6 +791,37 @@ mod tests {
             toughness: Some(PtValue::Fixed(t)),
             ..Default::default()
         }
+    }
+
+    /// Domain counts the basic land types among the lands a player
+    /// controls as they are now, as its comment says: a type an effect gave
+    /// a land counts, and so does one on a permanent an effect made a land
+    /// (roadmap A1.5hd).
+    #[test]
+    fn domain_counts_the_land_types_lands_have_now() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let mut reg = CardRegistry::new();
+        let forest = reg.interner_mut().intern("Forest");
+        let island = reg.interner_mut().intern("Island");
+        let mut s = GameState::new(2, 0);
+        let land = put(&mut s, Zone::Battlefield, 0,
+            Characteristics { types: TypeLine::LAND.into(), ..Default::default() });
+        assert_eq!(domain(&s, 0, &reg), 0, "a land with no basic land type");
+
+        let mut subtypes = crate::types::SubtypeSet::default();
+        subtypes.insert(forest);
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(land, land, subtypes, Duration::EndOfTurn));
+        assert_eq!(domain(&s, 0, &reg), 1, "which an effect makes a Forest");
+
+        // An artifact printed with a land type is not a land until an
+        // effect makes it one.
+        let mut printed = crate::types::SubtypeSet::default();
+        printed.insert(island);
+        let relic = put(&mut s, Zone::Battlefield, 0,
+            Characteristics { types: TypeLine::ARTIFACT.into(), subtypes: printed, ..Default::default() });
+        assert_eq!(domain(&s, 0, &reg), 1);
+        s.add_continuous_effect(ContinuousEffect::add_type(relic, relic, TypeLine::LAND.into(), Duration::EndOfTurn));
+        assert_eq!(domain(&s, 0, &reg), 2);
     }
 
     fn put(state: &mut GameState, zone: Zone, owner: PlayerId,

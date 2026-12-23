@@ -133,7 +133,7 @@ fn render_permanent(state: &GameState, registry: &CardRegistry,
                     id: crate::objects::ObjectId) -> String {
     let mut s = card_name(state, registry, id);
     if let Some(obj) = state.objects.get(id) {
-        if obj.characteristics.types.is_creature() {
+        if state.is_creature_now(id) {
             let p = state.computed_power(id).unwrap_or(0);
             let t = state.computed_toughness(id).unwrap_or(0);
             let _ = write!(s, " {p}/{t}");
@@ -222,12 +222,10 @@ pub fn render_for(state: &GameState, registry: &CardRegistry, perspective: Playe
 pub fn render_object_brief(state: &GameState, registry: &CardRegistry,
                            id: crate::objects::ObjectId) -> String {
     let mut s = card_name(state, registry, id);
-    if let Some(obj) = state.objects.get(id) {
-        if obj.characteristics.types.is_creature() {
-            let p = state.computed_power(id).unwrap_or(0);
-            let t = state.computed_toughness(id).unwrap_or(0);
-            let _ = write!(s, " {p}/{t}");
-        }
+    if state.is_creature_now(id) {
+        let p = state.computed_power(id).unwrap_or(0);
+        let t = state.computed_toughness(id).unwrap_or(0);
+        let _ = write!(s, " {p}/{t}");
     }
     s
 }
@@ -555,6 +553,30 @@ mod tests {
     use crate::events::GameEvent;
     use crate::registry::CardRegistry;
     use crate::state::GameState;
+
+    /// The text renderers show a power and toughness for what is a
+    /// creature now (roadmap A1.5hi).
+    #[test]
+    fn a_crewed_vehicle_is_rendered_with_its_power_and_toughness() {
+        use crate::layers::{ContinuousEffect, Duration};
+        use crate::objects::{Characteristics, GameObject};
+        use crate::types::{PtValue, TypeLine};
+        let reg = CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        let id = s.allocate_object_id();
+        let mut o = GameObject::new(id, 0, crate::zones::Zone::Battlefield, 1, Characteristics {
+            types: TypeLine::ARTIFACT.into(),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
+            ..Default::default()
+        });
+        o.controller = 0;
+        s.objects.insert(o);
+        assert!(!super::render_object_brief(&s, &reg, id).ends_with("4/4"), "nobody has crewed it");
+        s.add_continuous_effect(ContinuousEffect::add_type(id, id, TypeLine::CREATURE.into(), Duration::EndOfTurn));
+        assert!(super::render_object_brief(&s, &reg, id).ends_with(" 4/4"));
+        assert!(super::render_permanent(&s, &reg, id).contains(" 4/4"));
+    }
 
     #[test]
     fn describe_event_renders_outcomes_from_perspective() {

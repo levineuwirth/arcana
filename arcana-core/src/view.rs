@@ -540,7 +540,17 @@ fn card_view(state: &GameState, registry: &CardRegistry, id: ObjectId) -> CardVi
             face_down: true,
         };
     }
-    let c = &o.characteristics;
+    // A permanent is shown as what it is now (CR 613): an animated land or a
+    // crewed Vehicle is a creature with a power and toughness, and a creature
+    // an effect has made something else is not. Anywhere else, and for a
+    // source that has left, the card's own characteristics are what there is.
+    let now = (o.zone.is_battlefield() && state.objects.get(id).is_some())
+        .then(|| state.characteristics_view(id))
+        .flatten();
+    let c: &crate::objects::Characteristics = match &now {
+        Some(view) => view,
+        None => &o.characteristics,
+    };
     let mut name = registry.interner().resolve(c.name)
         .filter(|s| !s.is_empty())
         .map(|s| s.to_string())
@@ -703,6 +713,45 @@ mod tests {
     use super::*;
     use crate::actions::{ChoiceContext, ChoiceKind, ChoiceResponse};
     use crate::objects::{Characteristics, GameObject};
+
+    /// A permanent is shown as what it is now. A crewed Vehicle is printed
+    /// an artifact and reached the browser with no power or toughness and
+    /// no "Creature" in its type line; an animated land is still a land,
+    /// and a creature too (roadmap A1.5hi).
+    #[test]
+    fn a_permanent_is_shown_as_what_it_is_now() {
+        use crate::layers::{ContinuousEffect, Duration};
+        use crate::types::{PtValue, TypeLine};
+        let reg = CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        let put = |s: &mut GameState, types: u16| {
+            let id = s.allocate_object_id();
+            let mut o = GameObject::new(id, 0, Zone::Battlefield, 1, Characteristics {
+                types: types.into(),
+                power: Some(PtValue::Fixed(4)),
+                toughness: Some(PtValue::Fixed(4)),
+                ..Default::default()
+            });
+            o.controller = 0;
+            s.objects.insert(o);
+            id
+        };
+        let vehicle = put(&mut s, TypeLine::ARTIFACT);
+        let land = put(&mut s, TypeLine::LAND);
+        let before = card_view(&s, &reg, vehicle);
+        assert_eq!((before.power, before.toughness), (None, None), "nobody has crewed it");
+        assert!(!before.type_line.contains("Creature"), "{}", before.type_line);
+
+        for id in [vehicle, land] {
+            s.add_continuous_effect(ContinuousEffect::add_type(id, id, TypeLine::CREATURE.into(), Duration::EndOfTurn));
+        }
+        let crewed = card_view(&s, &reg, vehicle);
+        assert_eq!((crewed.power, crewed.toughness), (Some(4), Some(4)));
+        assert!(crewed.type_line.contains("Creature"), "{}", crewed.type_line);
+        let animated = card_view(&s, &reg, land);
+        assert!(animated.is_land, "an animated land is still a land");
+        assert_eq!((animated.power, animated.toughness), (Some(4), Some(4)));
+    }
 
     /// A pending `PickCards` over a subset of the library projects into
     /// `ViewState.choice` as a visual search: the matching candidates become

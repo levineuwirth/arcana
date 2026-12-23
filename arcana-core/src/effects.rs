@@ -2926,7 +2926,7 @@ fn each_cast_counter_your_creature(
     _r: &crate::registry::CardRegistry,
 ) -> Vec<Effect> {
     let pick = s.objects.objects_in_zone(crate::zones::Zone::Battlefield)
-        .filter(|o| o.controller == pt.controller && o.is_creature())
+        .filter(|o| o.controller == pt.controller && s.is_creature_now(o.id))
         .map(|o| o.id)
         .min();
     match pick {
@@ -2957,7 +2957,7 @@ fn each_cast_copy_your_token(
     let saga = r.interner().lookup("Saga");
     let pick = s.objects.objects_in_zone(crate::zones::Zone::Battlefield)
         .filter(|o| o.controller == pt.controller && o.is_token)
-        .filter(|o| saga.is_none_or(|sym| !o.characteristics.subtypes.contains(sym)))
+        .filter(|o| saga.is_none_or(|sym| !s.has_subtype_now(o.id, sym)))
         .map(|o| o.id)
         .min();
     match pick {
@@ -4998,7 +4998,7 @@ fn amass_resolve(
     let mut existing: Vec<ObjectId> = state.objects.iter()
         .filter(|o| o.controller == controller
             && o.zone == Zone::Battlefield
-            && o.characteristics.subtypes.contains(army_subtype))
+            && state.has_subtype_now(o.id, army_subtype))
         .map(|o| o.id)
         .collect();
     existing.sort();
@@ -5531,8 +5531,8 @@ fn push_enlist_choice(state: &mut GameState, enlister: ObjectId) {
     let candidates: Vec<ObjectId> = state.objects.iter()
         .filter(|o| o.controller == controller
             && o.id != enlister
-            && o.is_creature()
             && o.zone.is_battlefield()
+            && state.is_creature_now(o.id)
             && !o.is_tapped()
             && !o.status.summoning_sick
             && !attacking.contains(&o.id))
@@ -5593,8 +5593,8 @@ fn push_devour_choice(state: &mut GameState, devourer: ObjectId, per: u8) {
     let candidates: Vec<ObjectId> = state.objects.iter()
         .filter(|o| o.controller == controller
             && o.id != devourer
-            && o.is_creature()
-            && o.zone.is_battlefield())
+            && o.zone.is_battlefield()
+            && state.is_creature_now(o.id))
         .map(|o| o.id)
         .collect();
     if candidates.is_empty() { return; }
@@ -5679,8 +5679,8 @@ fn push_provoke_choice(state: &mut GameState, provoker: ObjectId) {
         .map(|o| o.controller).unwrap_or_else(|| state.active_player());
     let candidates: Vec<ObjectId> = state.objects.iter()
         .filter(|o| o.controller == defender
-            && o.is_creature()
-            && o.zone.is_battlefield())
+            && o.zone.is_battlefield()
+            && state.is_creature_now(o.id))
         .map(|o| o.id)
         .collect();
     if candidates.is_empty() { return; }
@@ -5812,6 +5812,131 @@ mod tests {
         assert_eq!(s.objects.get(a).unwrap().damage_marked, 2);
         assert_eq!(s.objects.get(b).unwrap().damage_marked, 1);
         assert_eq!(s.objects.get(c).unwrap().damage_marked, 1);
+    }
+
+    // --- A1.5hd: what a permanent is now, not what is printed on it --------
+
+    /// A Vehicle an effect has made a creature: printed an artifact only.
+    fn put_crewed_vehicle(s: &mut GameState, owner: PlayerId) -> ObjectId {
+        let id = put_artifact(s, owner);
+        s.add_continuous_effect(crate::layers::ContinuousEffect::add_type(
+            id, id, TypeLine::CREATURE.into(), crate::layers::Duration::EndOfTurn));
+        id
+    }
+
+    fn put_artifact(s: &mut GameState, owner: PlayerId) -> ObjectId {
+        let id = s.allocate_object_id();
+        let chars = Characteristics {
+            types: TypeLine::ARTIFACT.into(),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
+            ..Default::default()
+        };
+        let mut obj = GameObject::new(id, owner, Zone::Battlefield, 1, chars);
+        obj.controller = owner;
+        obj.status.summoning_sick = false;
+        s.objects.insert(obj);
+        id
+    }
+
+    /// The candidates of the choice just posted, which is then taken away.
+    fn posted_candidates(s: &mut GameState) -> Vec<ObjectId> {
+        let pc = s.pending_choice.take().expect("a choice was posted");
+        s.pending_choice_follow_up = None;
+        match pc.kind {
+            crate::actions::ChoiceKind::PickCards { candidates, .. } => candidates,
+            other => panic!("expected PickCards, got {other:?}"),
+        }
+    }
+
+    fn a_trigger_of(controller: PlayerId) -> crate::triggers::PendingTrigger {
+        crate::triggers::PendingTrigger {
+            source: 0, trigger_id: 0, controller,
+            trigger_event: GameEvent::StepBegins { step: crate::turn::Step::End },
+            targets: crate::targets::TargetSelection::new(),
+            effect_override: None,
+            intervening_if: None,
+            affected: None,
+        }
+    }
+
+    /// Devour and Enlist offer the creatures their controller has now. A
+    /// crewed Vehicle is one; an artifact nobody crewed is not.
+    #[test]
+    fn devour_and_enlist_offer_what_is_a_creature_now() {
+        let mut s = GameState::new(2, 0);
+        let source = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        let vehicle = put_crewed_vehicle(&mut s, 0);
+        let _trinket = put_artifact(&mut s, 0);
+        // And a creature card that is not a creature now, as a God short
+        // of its devotion is not.
+        let god = put_creature(&mut s, 0, Zone::Battlefield, 5, 5);
+        s.objects.get_mut(god).unwrap().status.summoning_sick = false;
+        s.add_continuous_effect(crate::layers::ContinuousEffect::conditional_self(
+            god, crate::layers::SourceCondition::Always,
+            crate::layers::SelfModification::RemoveTypes {
+                types: TypeLine::CREATURE.into(), subtypes: Default::default() },
+            crate::layers::Duration::WhileSourceOnBattlefield));
+        assert!(s.is_creature_now(vehicle) && !s.objects.get(vehicle).unwrap().is_creature(),
+            "a creature now, and not by what is printed on it");
+        assert!(!s.is_creature_now(god) && s.objects.get(god).unwrap().is_creature(),
+            "printed a creature, and not one now");
+
+        push_devour_choice(&mut s, source, 1);
+        assert_eq!(posted_candidates(&mut s), vec![vehicle]);
+        push_enlist_choice(&mut s, source);
+        assert_eq!(posted_candidates(&mut s), vec![vehicle]);
+    }
+
+    /// "Put a +1/+1 counter on a creature you control" finds a crewed
+    /// Vehicle when it is the only creature there is.
+    #[test]
+    fn the_counter_on_cast_finds_a_creature_by_what_it_is_now() {
+        let mut s = GameState::new(2, 0);
+        let vehicle = put_crewed_vehicle(&mut s, 0);
+        let _trinket = put_artifact(&mut s, 0);
+        let effects = each_cast_counter_your_creature(
+            &s, &a_trigger_of(0), &crate::registry::CardRegistry::new());
+        assert!(matches!(effects.as_slice(),
+            [Effect::AddCounters { target, .. }] if *target == vehicle), "{effects:?}");
+    }
+
+    /// "Copy a non-Saga token you control" passes over a token an effect
+    /// has made a Saga.
+    #[test]
+    fn the_copy_on_cast_passes_over_a_token_that_is_a_saga_now() {
+        let mut reg = crate::registry::CardRegistry::new();
+        let saga = reg.interner_mut().intern("Saga");
+        let mut s = GameState::new(2, 0);
+        let token = put_creature(&mut s, 0, Zone::Battlefield, 1, 1);
+        s.objects.get_mut(token).unwrap().is_token = true;
+        let copy = |s: &GameState| each_cast_copy_your_token(s, &a_trigger_of(0), &reg);
+        assert!(matches!(copy(&s).as_slice(),
+            [Effect::CopyPermanent { target }] if *target == token), "a plain token is copied");
+
+        let mut subtypes = crate::types::SubtypeSet::default();
+        subtypes.insert(saga);
+        s.add_continuous_effect(crate::layers::ContinuousEffect::add_subtypes(
+            token, token, subtypes, crate::layers::Duration::EndOfTurn));
+        assert!(copy(&s).is_empty(), "a token that is a Saga now is not: {:?}", copy(&s));
+    }
+
+    /// Amass grows an Army its controller has, and a creature an effect
+    /// has made an Army is one.
+    #[test]
+    fn amass_grows_a_creature_that_is_an_army_now() {
+        const ARMY: SmallString = 100;
+        const ZOMBIE: SmallString = 101;
+        let mut s = GameState::new(2, 0);
+        let existing = put_creature(&mut s, 0, Zone::Battlefield, 1, 1);
+        let mut subtypes = crate::types::SubtypeSet::default();
+        subtypes.insert(ARMY);
+        s.add_continuous_effect(crate::layers::ContinuousEffect::add_subtypes(
+            existing, existing, subtypes, crate::layers::Duration::EndOfTurn));
+        Effect::Amass { controller: 0, count: 2, army_subtype: ARMY, race_subtype: ZOMBIE }
+            .execute(&mut s);
+        assert_eq!(s.objects.iter().filter(|o| o.is_token).count(), 0, "no new Army token");
+        assert_eq!(s.objects.get(existing).unwrap().count_counters(CounterKind::PlusOnePlusOne), 2);
     }
 
     #[test]

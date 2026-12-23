@@ -3114,6 +3114,14 @@ impl GameState {
             .is_some_and(|c| c.types.is_creature())
     }
 
+    /// Does `object_id` have `subtype` right now, by its computed
+    /// characteristics? A subtype an effect gave it counts and one an
+    /// effect took away does not. Printed when nothing can change it
+    /// ([`Self::characteristics_view`]).
+    pub fn has_subtype_now(&self, object_id: ObjectId, subtype: crate::types::SmallString) -> bool {
+        self.characteristics_view(object_id).is_some_and(|c| c.subtypes.contains(subtype))
+    }
+
     /// Is `object_id` a planeswalker right now after copy and type-changing
     /// effects? Fast-pathed to printed types when no type-changing effect is
     /// in play, matching [`Self::is_creature_now`].
