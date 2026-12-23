@@ -4,8 +4,8 @@
 //!
 //! Oracle:
 //! * Fungal Behemoth's power and toughness are each equal to the number of
-//!   +1/+1 counters on creatures you control. (Installed at Layer 7a via an
-//!   ETB self-CDA — `self_pt_cda` summing +1/+1 counters across the
+//!   +1/+1 counters on creatures you control. (Set at Layer 7a by a printed
+//!   static — `self_pt_cda` summing +1/+1 counters across the
 //!   controller's creatures; symmetric `*`/`*`.)
 //! * Suspend X—{X}{G}{G}. X can't be 0. — GAP: "Suspend" is not a usable
 //!   `KeywordAbility` variant (suspend cast / time-counter mechanic unmodeled).
@@ -13,15 +13,11 @@
 //!   you may put a +1/+1 counter on target creature. — GAP: no
 //!   counter-removed / exile-zone time-counter `TriggerCondition` variant.
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -42,27 +38,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        plus_one_counters_on_your_creatures,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            plus_one_counters_on_your_creatures,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn plus_one_counters_on_your_creatures(s: &GameState, source: ObjectId) -> (i32, i32) {

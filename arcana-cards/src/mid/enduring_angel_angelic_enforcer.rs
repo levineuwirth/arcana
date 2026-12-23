@@ -21,14 +21,14 @@
 //!      replacement effect for life-total reduction; not expressible.
 //!
 //! Back-face "power and toughness are each equal to your life total" is a Layer 7a self-CDA
-//! (`ContinuousEffect::self_pt_cda` reading your life total — a state scalar), installed on ETB
+//! (`ContinuousEffect::self_pt_cda` reading your life total — a state scalar), a printed static
 //! and gated to the back face via `Duration::WhileSourceShowsFace(1)`; the back bones carry
 //! PtValue::Star.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -68,8 +68,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            // P/T each equal to your life total (Layer 7a self-CDA, installed on
-            // ETB, gated to the back face); Star marks the bones.
+            // P/T each equal to your life total (Layer 7a self-CDA, a printed
+            // static, gated to the back face); Star marks the bones.
             power: Some(PtValue::Star),
             toughness: Some(PtValue::Star),
             keywords: vec![KeywordAbility::Flying],
@@ -78,6 +78,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
+    // Layer 7a self-CDA gated to the back face (Angelic Enforcer): P/T each equal
+    // to your life total.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        life_total_pt,
+        Duration::WhileSourceShowsFace(1),
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
@@ -92,32 +99,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             .with_trigger_face_gate(1, 1)
-            // Back-face CDA: P/T each equal to your life total (live only while
-            // showing the back face). Installed on ETB; the Duration gates it.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_life_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
         // GAP: "You have hexproof" on both faces — player-granted keyword not expressible.
         // GAP: front-face life-reduction replacement → transform / lose the game not expressible.
     )
-}
-
-/// Layer 7a self-CDA gated to the back face (Angelic Enforcer): P/T each equal
-/// to your life total.
-fn install_life_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            life_total_pt,
-            Duration::WhileSourceShowsFace(1),
-        ),
-    }]
 }
 
 /// P/T = your (the source controller's) life total, clamped at 0.

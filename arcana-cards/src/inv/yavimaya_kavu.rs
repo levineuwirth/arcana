@@ -4,22 +4,17 @@
 //!
 //! Power = the number of red creatures on the battlefield; toughness = the
 //! number of green creatures on the battlefield. This is an ASYMMETRIC CDA
-//! (different filter per axis), wired at Layer 7a via a SelfEntersBattlefield
+//! (different filter per axis), wired at Layer 7a via a printed-static
 //! self_pt_cda whose compute returns `(red_creatures, green_creatures)`. The
 //! color filters carry no subtype name, so the no-registry compute fn can
 //! count them directly. Bones are `*/*` (`PtValue::Star`).
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Yavimaya Kavu");
@@ -39,29 +34,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: power = red creatures, toughness = green creatures
+    // (both across the whole battlefield — no controller restriction).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        red_green_creature_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: power = red creatures, toughness = green creatures
-/// (both across the whole battlefield — no controller restriction).
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            red_green_creature_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = red creatures on the battlefield; toughness = green creatures on

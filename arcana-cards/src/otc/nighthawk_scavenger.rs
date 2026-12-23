@@ -13,22 +13,19 @@
 //!
 //! The CDA "power is equal to 1 plus the number of card types among cards
 //! in your opponents' graveyards" is wired at Layer 7a via
-//! `ContinuousEffect::self_pt_cda` on a `SelfEntersBattlefield` trigger:
+//! `ContinuousEffect::self_pt_cda` as a printed static:
 //! the compute ORs the card-type bits of every card in each opponent's
 //! graveyard, counts the distinct bits `n`, and sets base power to
 //! `n + 1` (toughness fixed 3 — only power is `*`).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::{Zone, ZoneKind};
+use arcana_core::zones::ZoneKind;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nighthawk Scavenger");
@@ -54,29 +51,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        opp_gy_types_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-/// "Power is equal to 1 plus the number of card types among cards in your
-/// opponents' graveyards" — install the self-CDA at Layer 7a.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            opp_gy_types_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = 1 + distinct card types among cards in your opponents'

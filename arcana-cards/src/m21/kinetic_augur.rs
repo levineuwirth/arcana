@@ -10,14 +10,14 @@
 //!
 //! Trample is wired and the `*` power is set via PtValue::Star. The CDA
 //! ("power equal to instant/sorcery cards in your graveyard") is wired at
-//! Layer 7a via a SelfEntersBattlefield self_pt_cda (id 2). The ETB "discard
+//! Layer 7a via a printed-static self_pt_cda. The ETB "discard
 //! up to two, then draw that many" couples a variable draw count to a
 //! player-chosen discard count, which is not expressible (GAP).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -43,13 +43,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         // CDA "power = instant/sorcery cards in your graveyard" — resolved at
-        // Layer 7a by install_cda (id 2); toughness is the printed fixed 4.
+        // Layer 7a by the printed static; toughness is the printed fixed 4.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![KeywordAbility::Trample],
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: power = instant/sorcery cards in your graveyard.
+    // The CDA SETS both base power and toughness, so the compute returns the
+    // printed fixed toughness (4) for the second tuple element.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        instant_sorcery_gy_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -60,29 +68,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         })
-        .with_triggered_ability(TriggeredAbilityDef {
-            id: 2,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        .with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: power = instant/sorcery cards in your graveyard.
-/// The CDA SETS both base power and toughness, so the compute returns the
-/// printed fixed toughness (4) for the second tuple element.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            instant_sorcery_gy_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = instant and sorcery cards in your graveyard; toughness fixed 4.

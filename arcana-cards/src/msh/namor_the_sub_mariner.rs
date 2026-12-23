@@ -10,7 +10,7 @@
 //!
 //! CDA: the `*` power counts a SUBTYPE (Merfolk you control) on an ASYMMETRIC
 //! card (*/4) — wired at Layer 7a via `self_pt_from_match_asym` (power = Merfolk
-//! count, toughness fixed 4) over a Merfolk-subtype filter built in the ETB fn,
+//! count, toughness fixed 4) over a Merfolk-subtype filter built in `register`,
 //! which has the interner to name "Merfolk".
 //!
 //! The spell-cast trigger IS wired: the noncreature filter, and the "that
@@ -21,9 +21,8 @@ use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::events::GameEvent;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -57,6 +56,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Power = Merfolk you control; toughness fixed 4.
+    let star = {
+        let merfolk =
+        ObjectFilter::permanent().with_subtype_sym(reg.interner_mut().intern("Merfolk")).controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match_asym(
+            NULL_OBJECT_ID,
+            merfolk,
+            /*count_is_power=*/ true,
+            /*other_fixed=*/ 4,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -71,31 +82,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-/// Power = Merfolk you control; toughness fixed 4.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let merfolk =
-        script::subtype_filter(reg, "Merfolk").controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match_asym(
-            trig.source,
-            merfolk,
-            /*count_is_power=*/ true,
-            /*other_fixed=*/ 4,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn make_merfolk_tokens(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {

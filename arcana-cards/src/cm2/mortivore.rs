@@ -5,7 +5,7 @@
 //! Oracle:
 //! * "Mortivore's power and toughness are each equal to the number of creature
 //!   cards in all graveyards." — a characteristic-defining ability wired at
-//!   Layer 7a via a SelfEntersBattlefield `self_pt_cda`: the compute counts the
+//!   Layer 7a via a printed-static `self_pt_cda`: the compute counts the
 //!   CREATURE-typed cards across every graveyard and sets base P/T to
 //!   `(n, n)` (symmetric). "creature card" is a base TYPE (not a subtype), so
 //!   the no-registry compute can read `characteristics.types` directly.
@@ -15,17 +15,14 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::{Zone, ZoneKind};
+use arcana_core::zones::ZoneKind;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mortivore");
@@ -45,17 +42,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(star)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{B}: Regenerate Mortivore.".into(),
                 cost: ActivationCost {
@@ -71,16 +66,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: regenerate_self,
             }),
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power and toughness each = number of creature cards in all graveyards.

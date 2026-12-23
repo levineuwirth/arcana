@@ -8,19 +8,19 @@
 //!
 //! Toughness is `PtValue::Star`: an ASYMMETRIC subtype CDA — power fixed 2,
 //! toughness = the number of Knights you control — wired at Layer 7a via
-//! `self_pt_from_match_asym` over a Knight-subtype filter (built in the ETB fn,
+//! `self_pt_from_match_asym` over a Knight-subtype filter (built in `register`,
 //! which has the interner to name "Knight"). The attack trigger grants
 //! indestructible to another target Knight you control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement, ObjectFilter,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -52,6 +52,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let knight_filter =
         script::subtype_filter(reg, "Knight").controlled_by(ControllerConstraint::You);
 
+    // Toughness = Knights you control; power fixed 2.
+    let star = {
+        let knights =
+        ObjectFilter::permanent().with_subtype_sym(reg.interner_mut().intern("Knight")).controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match_asym(
+            NULL_OBJECT_ID,
+            knights,
+            /*count_is_power=*/ false,
+            /*other_fixed=*/ 2,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -67,31 +79,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-/// Toughness = Knights you control; power fixed 2.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let knights =
-        script::subtype_filter(reg, "Knight").controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match_asym(
-            trig.source,
-            knights,
-            /*count_is_power=*/ false,
-            /*other_fixed=*/ 2,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn grant_indestructible(

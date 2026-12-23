@@ -6,7 +6,7 @@
 //! Whenever this creature deals combat damage to a player, populate.
 //!
 //! The `*/*` characteristic-defining P/T is wired at Layer 7a via a
-//! SelfEntersBattlefield self_pt_from_match counting creatures you control
+//! printed-static self_pt_from_match counting creatures you control
 //! (symmetric — both axes are `*`). Bones use `PtValue::Star`.
 //!
 //! GAP: populate — there is no `Effect::Populate` variant; the combat-damage
@@ -15,7 +15,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
@@ -42,17 +42,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Star),
         ..Default::default()
     };
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = {
+        let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match(
+            NULL_OBJECT_ID,
+            filter,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(star)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -67,17 +68,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match(
-            trig.source,
-            filter,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn combat_damage_populate(

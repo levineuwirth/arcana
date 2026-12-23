@@ -8,22 +8,19 @@
 //!   is not expressible, so it is GAP'd.)
 //! * Polygoyf's power is equal to the number of card types among cards in
 //!   all graveyards and its toughness is equal to that number plus 1. — a
-//!   characteristic-defining ability, wired at Layer 7a via a
-//!   SelfEntersBattlefield self_pt_cda: the compute ORs the TypeLine bits of
+//!   characteristic-defining ability, wired at Layer 7a via a printed-static
+//!   self_pt_cda: the compute ORs the TypeLine bits of
 //!   every card in every graveyard and counts the distinct card-type bits
 //!   `n`, setting base P/T to `(n, n + 1)`.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::{Zone, ZoneKind};
+use arcana_core::zones::ZoneKind;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Polygoyf");
@@ -38,34 +35,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         // CDA — power = card types among all graveyards, toughness = +1 —
-        // resolved at Layer 7a by install_cda.
+        // resolved at Layer 7a by the printed static.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::StarPlus(1)),
         keywords: vec![KeywordAbility::Trample],
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power = number of card types among cards in all graveyards;

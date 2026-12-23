@@ -6,25 +6,21 @@
 //! * Flying, vigilance — evergreen keywords.
 //! * "Duelist of the Mind's power is equal to the number of cards you've drawn
 //!   this turn." — an ASYMMETRIC characteristic-defining ability (power `*`,
-//!   toughness fixed 3) wired at Layer 7a via a SelfEntersBattlefield
-//!   `self_pt_cda`: the compute reads cards drawn this turn for power and
+//!   toughness fixed 3) wired at Layer 7a via a printed-static `self_pt_cda`:
+//!   the compute reads cards drawn this turn for power and
 //!   returns the printed fixed toughness 3 on the non-`*` axis → `(drawn, 3)`.
 //! * "Whenever you commit a crime, you may draw a card. If you do, discard a
 //!   card. This ability triggers only once each turn." — GAP: "commit a crime"
 //!   has no matching `TriggerCondition` variant.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Duelist of the Mind");
@@ -47,28 +43,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: "Whenever you commit a crime ..." has no matching TriggerCondition.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power = cards drawn this turn by the controller; toughness is the fixed 3.

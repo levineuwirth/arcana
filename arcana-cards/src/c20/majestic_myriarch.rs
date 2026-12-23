@@ -5,7 +5,7 @@
 //! Oracle:
 //! * Majestic Myriarch's power and toughness are each equal to twice the
 //!   number of creatures you control — a characteristic-defining ability wired
-//!   at Layer 7a via a `SelfEntersBattlefield` `self_pt_cda`. Both `*` axes
+//!   at Layer 7a via a printed-static `self_pt_cda`. Both `*` axes
 //!   resolve to `2 × (creatures you control)`. (`self_pt_from_match` counts a
 //!   filter 1:1 and so cannot express the ×2 multiplier — `self_pt_cda` reads
 //!   the live battlefield and doubles the count.)
@@ -16,15 +16,11 @@
 //!   outside the demonstrated trigger/effect surface, so the begin-combat
 //!   ability is GAP'd whole.
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -41,36 +37,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         // `*/*` — both axes are a CDA: twice the number of creatures you
-        // control. Resolved at Layer 7a by install_cda.
+        // control. Resolved at Layer 7a by the printed static.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),
         keywords: vec![],
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: P/T each equal to twice the number of creatures you
+    // control.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: P/T each equal to twice the number of creatures you
-/// control.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// P/T = twice the number of creatures you control.

@@ -6,25 +6,20 @@
 //! kicked. Its power is equal to the number of creature cards in your
 //! graveyard, and its toughness is that number plus 1.
 //!
-//! The CDA is wired at Layer 7a via a SelfEntersBattlefield self_pt_cda:
+//! The CDA is wired at Layer 7a via a printed-static self_pt_cda:
 //! power = creature cards in your graveyard, toughness = power + 1 (bones
 //! `Star` / `StarPlus(1)`). The Kicker cost and the "mill three per time it
 //! was kicked" ETB are GAP'd — there is no kicker primitive nor a
 //! times-kicked count to drive the mill amount.
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Urborg Lhurgoyf");
@@ -48,28 +43,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: power = creature cards in your graveyard, toughness = +1.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        creature_cards_in_gy_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: power = creature cards in your graveyard, toughness = +1.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            creature_cards_in_gy_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// Power = creature cards in your graveyard; toughness = that number plus 1.

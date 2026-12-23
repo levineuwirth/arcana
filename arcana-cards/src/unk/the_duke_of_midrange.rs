@@ -10,7 +10,7 @@
 //!
 //! The `*` / `1+*` characteristic-defining P/T is recorded as
 //! `PtValue::Star` / `PtValue::StarPlus(1)` and wired at Layer 7a via a
-//! SelfEntersBattlefield self_pt_cda (Polygoyf pattern): the compute ORs the
+//! printed-static self_pt_cda (Polygoyf pattern): the compute ORs the
 //! TypeLine bits of every card in every graveyard, counts the distinct
 //! card-type bits `n`, and sets base P/T to `(n, n + 1)`.
 //!
@@ -22,7 +22,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -49,6 +49,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::StarPlus(1)),
         ..Default::default()
     };
+    // The printed `*`, a characteristic-defining ability (CR 604.3).
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        cda_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -60,26 +66,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(star),
     )
-}
-
-fn install_cda(_s: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            cda_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 // Power = number of card types among cards in all graveyards;

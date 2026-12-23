@@ -9,7 +9,7 @@
 //!
 //! Vigilance is a base keyword. The "*" power is an ASYMMETRIC subtype CDA
 //! (power = number of Robots you control, toughness fixed 6) — wired at Layer 7a
-//! via `self_pt_from_match_asym` over a Robot-subtype filter built in the ETB fn,
+//! via `self_pt_from_match_asym` over a Robot-subtype filter built in `register`,
 //! which has the interner to name "Robot"; power printed as PtValue::Star.
 //! The token-on-cast trigger fires on a `SpellCast` you cast (`caster: You`);
 //! the "with an artifact creature in its art" restriction is an art-based
@@ -20,11 +20,10 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -53,17 +52,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // Power = Robots you control; toughness fixed 6.
+    let star = {
+        let robots =
+        ObjectFilter::permanent().with_subtype_sym(reg.interner_mut().intern("Robot")).controlled_by(ControllerConstraint::You);
+        vec![ContinuousEffect::self_pt_from_match_asym(
+            NULL_OBJECT_ID,
+            robots,
+            /*count_is_power=*/ true,
+            /*other_fixed=*/ 6,
+            Duration::WhileSourceOnBattlefield,
+        )]
+    };
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cda,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(star)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 // "Whenever you cast a spell …" — the cast-by-you condition is
@@ -89,19 +92,4 @@ fn cast_gap(_s: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<
     // with no expressible filter. Firing on every cast would over-create the
     // token, so the effect is GAP'd rather than approximated.
     Vec::new()
-}
-
-/// Power = Robots you control; toughness fixed 6.
-fn install_cda(_s: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let robots =
-        script::subtype_filter(reg, "Robot").controlled_by(ControllerConstraint::You);
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_from_match_asym(
-            trig.source,
-            robots,
-            /*count_is_power=*/ true,
-            /*other_fixed=*/ 6,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }

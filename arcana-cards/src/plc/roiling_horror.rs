@@ -4,7 +4,7 @@
 //!
 //! * "Roiling Horror's power and toughness are each equal to your life
 //!   total minus the life total of an opponent with the most life." —
-//!   wired at Layer 7a via a SelfEntersBattlefield self_pt_cda whose compute
+//!   wired at Layer 7a via a printed-static self_pt_cda whose compute
 //!   returns `(diff, diff)` where diff = your life minus the max opponent
 //!   life. Bones `*/*` (PtValue::Star).
 //! * Suspend X—{X}{B}{B}{B}. — GAP: the `Suspend` keyword is not in the
@@ -13,18 +13,13 @@
 //!   exiled, target player loses 1 life and you gain 1 life." — GAP: there
 //!   is no counter-removal / time-counter-while-exiled trigger condition.
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Roiling Horror");
@@ -38,35 +33,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // `*/*` — value defined by the CDA installed below.
+        // `*/*` — value defined by the printed static below.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
+    // Layer 7a self-CDA: P/T each equal to your life total minus the life total
+    // of an opponent with the most life.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        life_differential_pt,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cda,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(star),
     )
-}
-
-/// Layer 7a self-CDA: P/T each equal to your life total minus the life total
-/// of an opponent with the most life.
-fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::self_pt_cda(
-            trig.source,
-            life_differential_pt,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 /// P/T = your life total minus the life total of an opponent with the most
