@@ -2377,7 +2377,7 @@ fn apply_choice_follow_up_to(
         }
         ChoiceFollowUp::Provoke { provoker } => {
             if let Some(&target) = chosen.first() {
-                state.objects.untap(target);
+                state.untap_object(target);
                 if let Some(c) = state.combat.as_mut() {
                     c.must_block.push((target, provoker));
                 }
@@ -3141,6 +3141,12 @@ fn collect_pending_triggers(
 ) -> Vec<crate::triggers::PendingTrigger> {
     let _diag = crate::diag::scope(crate::diag::Scope::Triggers);
     let mut pending: Vec<crate::triggers::PendingTrigger> = Vec::new();
+    // A1.5ft — a `OncePerTurn` or `OncePerGame` trigger can fire at most once
+    // across a single simultaneous event batch (board wipes, combat trades,
+    // mass exile): `record_trigger_fired` runs only when the queue drains onto
+    // the stack, so track already-triggered `(source, trigger_id)` pairs here.
+    let mut batch_fired: crate::collections::HashSet<(ObjectId, crate::types::TriggerId)> =
+        crate::collections::HashSet::default();
 
     // 1. The trigger sources, as in the tag: every object, then every LKI
     //    entry under its pre-move id.
@@ -3222,9 +3228,17 @@ fn collect_pending_triggers(
                                     if let Some(face) = def.trigger_face_gate(ability.id) {
                                         if visible_face != face { continue; }
                                     }
+                                    let limited = ability.frequency
+                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    if limited && batch_fired.contains(&(source, ability.id)) {
+                                        continue;
+                                    }
                                     if let Some(pt) = ability.should_fire(
                                         event, source, controller, state, registry)
                                     {
+                                        if limited {
+                                            batch_fired.insert((pt.source, pt.trigger_id));
+                                        }
                                         pending.push(pt);
                                     }
                                 }
@@ -3237,9 +3251,17 @@ fn collect_pending_triggers(
                             // dies" read only live objects and never fired (A1.5bg).
                             if let Some(obj) = state.object_or_lki(source) {
                                 for granted in &obj.granted_triggered_abilities {
+                                    let limited = granted.def.frequency
+                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    if limited && batch_fired.contains(&(source, granted.def.id)) {
+                                        continue;
+                                    }
                                     if let Some(pt) = granted.def.should_fire(
                                         event, source, controller, state, registry)
                                     {
+                                        if limited {
+                                            batch_fired.insert((pt.source, pt.trigger_id));
+                                        }
                                         pending.push(pt);
                                     }
                                 }
@@ -3251,9 +3273,17 @@ fn collect_pending_triggers(
                         // current attachment nor current ability loss can undo the match.
                         while attached.peek().is_some_and(|c| c.event_index == event_start + offset) {
                             let captured = attached.next().unwrap();
+                            let limited = captured.ability.frequency
+                                != crate::triggers::TriggerFrequency::EachTime;
+                            if limited && batch_fired.contains(&(captured.source, captured.ability.id)) {
+                                continue;
+                            }
                             if let Some(mut pt) = captured.ability.after_event_match(
                                 event, captured.source, captured.controller, state, registry)
                             {
+                                if limited {
+                                    batch_fired.insert((pt.source, pt.trigger_id));
+                                }
                                 pt.effect_override = Some(captured.ability.effect);
                                 pending.push(pt);
                             }
@@ -3281,7 +3311,12 @@ fn collect_pending_triggers(
                                 .collect();
                             for (filter, ability, grant_src, grant_ts) in &grants {
                                 let Some(src) = state.objects.get(*grant_src) else { continue; };
+                                let limited = ability.frequency
+                                    != crate::triggers::TriggerFrequency::EachTime;
                                 for &(oid, octrl) in &bf {
+                                    if limited && batch_fired.contains(&(oid, ability.id)) {
+                                        continue;
+                                    }
                                     if !state.objects.get(oid).is_some_and(|o|
                                         filter.matches_base_with_source(o, state, *grant_src, src.controller))
                                     { continue; }
@@ -3290,6 +3325,9 @@ fn collect_pending_triggers(
                                     if let Some(mut pt) = ability.should_fire(
                                         event, oid, octrl, state, registry)
                                     {
+                                        if limited {
+                                            batch_fired.insert((pt.source, pt.trigger_id));
+                                        }
                                         pt.effect_override = Some(ability.effect);
                                         pending.push(pt);
                                     }
@@ -4009,10 +4047,7 @@ fn untap_step(state: &mut GameState) {
         }
         if blocked { continue; }
         for i in matched { cap_used[i] += 1; }
-        let untapped = state.objects.untap(id);
-        if untapped {
-            state.emit(GameEvent::Untapped { object_id: id });
-        }
+        state.untap_object(id);
     }
 }
 

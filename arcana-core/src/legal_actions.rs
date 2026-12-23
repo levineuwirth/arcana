@@ -2928,6 +2928,7 @@ fn enumerate_multi_target_selections(
         let sizes: Vec<usize> = match req.count {
             TargetCount::Exactly(k) => vec![k as usize],
             TargetCount::UpTo(k) => (0..=k as usize).collect(),
+            TargetCount::Between(min, max) => (min as usize..=max as usize).collect(),
             TargetCount::Any => (0..=n).collect(),
             TargetCount::X => vec![x_value.unwrap_or(0) as usize],
         };

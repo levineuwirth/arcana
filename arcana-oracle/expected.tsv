@@ -321,9 +321,8 @@ scenarios/cards/barbed-field.yaml	enchanted-land-damage-not-prevented-by-red-sou
 scenarios/cards/bard-the-bowman.yaml	absent-for-second-draw-cannot-trigger-until-next-turn	unsupported	adapter	start in upkeep
 scenarios/cards/bard-the-bowman.yaml	enters-after-first-draw-triggers-on-second-not-third-or-fourth	unsupported	adapter	start in upkeep
 scenarios/cards/bard-the-bowman.yaml	token-created-during-second-draw-resolution-can-be-targeted	prompt	engine	A1.5ac (Shroud not enforced in targets.rs, so shrouded Bard stays targetable alongside the Glimmer token)
-scenarios/cards/barls-cage.yaml	can-target-untapped-creature	fail	untriaged	step 7 expect: elves tapped is false, not true
-scenarios/cards/barls-cage.yaml	controller-change-applies-to-new-controllers-next-untap-step	fail	untriaged	step 6 expect: cub tapped is false, not true
-scenarios/cards/barls-cage.yaml	does-not-prevent-untapping-from-other-effects	fail	untriaged	step 11 expect: elves tapped is false, not true
+scenarios/cards/barls-cage.yaml	does-not-prevent-untapping-from-other-effects	fail	card	GAP in me3/barl_s_cage.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
+scenarios/cards/barls-cage.yaml	untapped-at-next-untap-step-expires-without-effect	fail	card	GAP in me3/barl_s_cage.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
 scenarios/cards/barrenton-medic.yaml	minus-counter-placed-immediately-as-activation-cost	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/barrenton-medic.yaml	zero-toughness-from-cost-kills-medic-before-untap-or-reactivation	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/barret-avalanche-leader.yaml	cannot-attach-equipment-to-rebel-with-protection	fail	untriaged	step 5 expect: armor attached_to is Some(41), not cub; cub power is Some(2), not 4; cub lacks flying; barret power is Some(6), not 4; barret has flying
@@ -669,7 +668,6 @@ scenarios/cards/chartooth-cougar.yaml	mountaincycling-searches-and-reveals-witho
 scenarios/cards/chieftain-en-dal.yaml	gives-itself-and-other-attackers-first-strike	fail	untriaged	step 3 expect: staying_cub has first strike
 scenarios/cards/child-of-gaea.yaml	control-lost-before-resolution-decline-cannot-sacrifice	unsupported	adapter	start in end
 scenarios/cards/child-of-gaea.yaml	upkeep-choice-on-resolution-pay-keeps-decline-sacrifices	unsupported	adapter	start in end
-scenarios/cards/chillbringer.yaml	targets-already-tapped-creature-and-keeps-it-tapped	fail	untriaged	step 7 expect: cub_a tapped is false, not true
 scenarios/cards/cho-mannos-blessing.yaml	choosing-white-keeps-blessing-attached-but-removes-other-white-aura	fail	untriaged	step 3 expect: pacifism_a zone is battlefield, not graveyard
 scenarios/cards/cho-mannos-blessing.yaml	chosen-color-grants-protection-from-that-color-only	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/cho-mannos-blessing.yaml	reentering-resets-linked-chosen-color	prompt	untriaged	step 5 pass_until: ChooseColor asked of alice
@@ -697,7 +695,6 @@ scenarios/cards/clash-of-titans.yaml	can-target-two-creatures-controlled-by-same
 scenarios/cards/claws-out.yaml	affinity-cannot-reduce-colored-mana	unsupported	adapter	setup.object.token_of
 scenarios/cards/claws-out.yaml	affinity-reduces-nonzero-alternative-cost	unsupported	adapter	cast.using
 scenarios/cards/claws-out.yaml	stacked-reductions-keep-mana-value-five	partial	adapter	object.mana_value
-scenarios/cards/cleric-of-chill-depths.yaml	blocked-creature-stays-tapped-even-after-cleric-leaves-battlefield	fail	untriaged	step 8 expect: elemental tapped is false, not true
 scenarios/cards/cliffhaven-vampire.yaml	one-lifelinker-damaging-multiple-recipients-triggers-once	fail	untriaged	step 2 pass_until: refused the damage [("cub", [("lions_a", 1), ("lions_b", 1), ("ajani", 2)])]
 scenarios/cards/cliffhaven-vampire.yaml	single-lifegain-event-triggers-once-regardless-of-amount	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
 scenarios/cards/clinquant-skymage.yaml	draw-step-triggers-counter	unsupported	adapter	start in upkeep
@@ -1620,8 +1617,7 @@ scenarios/cards/grand-arbiter-augustin-iv.yaml	white-and-blue-spells-reduced-by-
 scenarios/cards/grapple-with-the-past.yaml	casts-with-empty-graveyard-and-returns-newly-milled-card	fail	untriaged	step 3 expect: cub zone is graveyard, not hand; alice's hand has 0 cards, not 1; alice's hand: cub breaks includes
 scenarios/cards/grapple-with-the-past.yaml	exiling-existing-graveyard-card-in-response-does-not-fizzle	fail	untriaged	step 8 expect: cub zone is graveyard, not hand; alice's hand has 0 cards, not 1; alice's hand: cub breaks includes
 scenarios/cards/grapple-with-the-past.yaml	may-return-card-already-in-graveyard-before-milling	fail	untriaged	step 3 expect: old_plains zone is graveyard, not hand; alice's hand has 0 cards, not 1; alice's hand: old_plains breaks includes
-scenarios/cards/grappling-kraken.yaml	landfall-taps-stuns-and-skips-one-untap	fail	untriaged	step 5 expect: cub tapped is false, not true; cub counters is {Stun: 1}, not {}
-scenarios/cards/grappling-kraken.yaml	stun-counter-replaces-spell-untap	fail	untriaged	step 5 expect: cub controller is player 1, not alice; cub tapped is false, not true; cub counters is {Stun: 1}, not {}
+scenarios/cards/grappling-kraken.yaml	stun-counter-replaces-spell-untap	fail	untriaged	step 5 expect: cub controller is player 1, not alice
 scenarios/cards/grasp-of-the-hieromancer.yaml	taps-defending-creature-before-blockers-are-declared	unsupported	adapter	choices.trigger_targets of this shape
 scenarios/cards/gratuitous-violence.yaml	does-not-double-life-loss-from-creature	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/gratuitous-violence.yaml	doubles-noncombat-damage-to-controller	unsupported	adapter	start in end
@@ -1811,12 +1807,11 @@ scenarios/cards/holy-mantle.yaml	protection-from-creatures-prevents-combat-and-n
 scenarios/cards/holy-mantle.yaml	protection-from-creatures-stops-blocking-and-targeting-by-creatures-and-creature-cards	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "maverick", targets: Some(["cub_a"]), pay: Some(["f1"]), x: None })
 scenarios/cards/homarid-warrior.yaml	gaining-shroud-does-not-remove-existing-auras	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["warrior"]), pay: None, x: None })
 scenarios/cards/homarid-warrior.yaml	taps-on-resolution-not-activation-and-activatable-while-tapped	fail	untriaged	step 10 expect: warrior_b power is Some(1), not 3; warrior_b toughness is Some(1), not 3
-scenarios/cards/homunculus-horde.yaml	drawing-three-cards-at-once-triggers-once	fail	untriaged	step 3 expect: 3 on the stack, not 1
 scenarios/cards/homunculus-horde.yaml	entering-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/cards/homunculus-horde.yaml	first-and-third-draws-do-not-trigger-second-creates-copy	fail	card	GAP in fdn/homunculus_horde.rs: triggers on the first draw
-scenarios/cards/homunculus-horde.yaml	leaves-battlefield-before-resolution-uses-last-known-values	fail	untriaged	step 3 expect: 2 on the stack, not 1
-scenarios/cards/homunculus-horde.yaml	token-copy-has-ability-and-triggers-on-opponents-turn	fail	untriaged	step 2 expect: alice's tokens are {"Homunculus Horde": 2}, not {"Homunculus Horde": 1}
-scenarios/cards/homunculus-horde.yaml	token-does-not-copy-tapped-counters-auras-or-noncopy-effects	fail	untriaged	step 4 expect: 2 on the stack, not 1
+scenarios/cards/homunculus-horde.yaml	leaves-battlefield-before-resolution-uses-last-known-values	fail	untriaged	step 7 expect: alice's tokens are {}, not {"Homunculus Horde": 1}
+scenarios/cards/homunculus-horde.yaml	token-copy-has-ability-and-triggers-on-opponents-turn	partial	adapter	bind
+scenarios/cards/homunculus-horde.yaml	token-does-not-copy-tapped-counters-auras-or-noncopy-effects	fail	untriaged	step 9 expect: horde power is Some(7), not 6; horde toughness is Some(7), not 6; horde has flying; horde has first strike; 2 on the stack, not 1
 scenarios/cards/honest-rutstein.yaml	cost-reduction-does-not-change-mana-value	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["f1"]), x: None })
 scenarios/cards/honest-rutstein.yaml	reduces-only-generic-mana-not-colored-mana	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["f1"]), x: None })
 scenarios/cards/hoofprints-of-the-stag.yaml	four-hoofprint-counters-from-draws-activate-elemental-token	unsupported	adapter	start in upkeep
@@ -2108,8 +2103,7 @@ scenarios/cards/kykar-zephyr-awakener.yaml	trigger-resolves-before-spell-saving-
 scenarios/cards/kyoki-sanitys-eclipse.yaml	exiled-card-is-face-up-and-stays-exiled-after-kyoki-leaves	fail	untriaged	step 4 expect: cub zone is graveyard, not exile
 scenarios/cards/labyrinth-adversary.yaml	opponent-responds-to-reflexive-trigger-and-decline-creates-no-trigger	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/labyrinth-adversary.yaml	reflexive-trigger-targets-creature-entered-after-attack-trigger	fail	untriaged	step 9 expect: 0 on the stack, not 1
-scenarios/cards/labyrinth-minotaur.yaml	control-change-applies-to-new-controllers-next-untap-step	fail	untriaged	step 11 expect: cub tapped is false, not true
-scenarios/cards/labyrinth-minotaur.yaml	untapped-at-next-untap-step-expires-effect	partial	untriaged	never asked for trigger_targets
+scenarios/cards/labyrinth-minotaur.yaml	untapped-at-next-untap-step-expires-effect	fail	card	GAP in me3/labyrinth_minotaur.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
 scenarios/cards/lakeshore-apothecary.yaml	absent-on-second-draw-never-triggers-that-turn-resets-next-turn	unsupported	adapter	start in upkeep
 scenarios/cards/lakeshore-apothecary.yaml	enters-after-first-draw-triggers-on-second-not-third-or-fourth	unsupported	adapter	start in upkeep
 scenarios/cards/lambholt-harrier.yaml	activated-before-blockers-prevents-blocking	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub", "vampire")])
@@ -2391,8 +2385,7 @@ scenarios/cards/mild-mannered-librarian.yaml	cannot-activate-a-second-time-same-
 scenarios/cards/mild-mannered-librarian.yaml	cannot-activate-without-green-mana	partial	adapter	object.subtypes
 scenarios/cards/mild-mannered-librarian.yaml	new-object-after-leaving-can-activate-again	partial	adapter	object.subtypes
 scenarios/cards/mild-mannered-librarian.yaml	restriction-persists-across-control-change	fail	untriaged	step 6 illegal: accepted an illegal move: Activate(Play { card: "librarian", targets: None, pay: None, x: None })
-scenarios/cards/military-intelligence.yaml	split-attack-between-player-and-planeswalker-triggers-once	fail	untriaged	step 1 expect: 2 on the stack, not 1
-scenarios/cards/military-intelligence.yaml	still-draws-when-all-attackers-removed-before-resolution	fail	untriaged	step 1 expect: 2 on the stack, not 1
+scenarios/cards/military-intelligence.yaml	split-attack-between-player-and-planeswalker-triggers-once	fail	untriaged	step 10 expect: 1 on the stack, not 0
 scenarios/cards/mina-and-denn-wildborn.yaml	land-returned-as-cost-cannot-be-removed-in-response	fail	untriaged	step 1 expect: passage zone is battlefield, not hand
 scenarios/cards/mindless-automaton.yaml	removing-counters-makes-marked-damage-lethal-before-reactivation-or-draw	unsupported	adapter	step 4 activate: which ability
 scenarios/cards/mindsparker.yaml	does-not-trigger-on-non-white-non-blue-instants-or-sorceries	fail	untriaged	step 1 expect: 2 on the stack, not 1
@@ -2614,9 +2607,7 @@ scenarios/cards/ohran-frostfang.yaml	triggers-for-each-creature-when-frostfang-t
 scenarios/cards/ojutai-exemplars.yaml	destroyed-before-mode-three-resolves-stays-in-graveyard	partial	untriaged	never asked for mode
 scenarios/cards/ojutai-exemplars.yaml	exile-and-return-creates-new-object-out-of-combat-without-counters-auras-or-abilities	fail	untriaged	step 8 expect: exemplars counters is {PlusOnePlusOne: 1}, not {}; exemplars power is Some(7), not 4; exemplars toughness is Some(6), not 4; exemplars has first
 scenarios/cards/ojutai-exemplars.yaml	exiled-before-mode-three-resolves-stays-in-exile	partial	untriaged	never asked for mode
-scenarios/cards/ojutai-soul-of-winter.yaml	already-tapped-nonland-permanent-can-be-targeted-and-stays-tapped	fail	untriaged	step 7 expect: cub tapped is false, not true
-scenarios/cards/ojutai-soul-of-winter.yaml	control-change-before-untap-applies-to-new-controllers-next-untap-step	fail	untriaged	step 11 expect: cub tapped is false, not true
-scenarios/cards/ojutai-soul-of-winter.yaml	multiple-triggers-on-same-permanent-apply-only-to-next-untap-step	fail	untriaged	step 7 expect: cub tapped is false, not true
+scenarios/cards/ojutai-soul-of-winter.yaml	multiple-triggers-on-same-permanent-apply-only-to-next-untap-step	fail	untriaged	step 11 expect: cub tapped is true, not false
 scenarios/cards/okiba-gang-shinobi.yaml	ninjutsu-combat-damage-forces-two-discards-from-three-cards	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "shinobi", targets: None, pay: Some(["s1", "s2", "s3", "s4"]), x: None })
 scenarios/cards/okiba-gang-shinobi.yaml	two-cards-and-one-card-in-hand-discards-all	fail	untriaged	step 7 expect: c1 zone is graveyard, not exile; c1 counters is {}, not stash: 1; c2 zone is graveyard, not exile; c2 counters is {}, not stash: 1
 scenarios/cards/old-flitterfang.yaml	death-before-end-step-triggers-on-each-players-end-step	fail	untriaged	step 7 expect: alice's tokens are {"": 1}, not {"Food": 1}
@@ -2830,9 +2821,6 @@ scenarios/cards/quick-draw-katana.yaml	equip-attaches-and-moves-for-two	fail	unt
 scenarios/cards/quick-draw-katana.yaml	grants-bonus-and-first-strike-during-your-turn	fail	untriaged	step 0 expect: cub power is Some(2), not 4; cub lacks first strike
 scenarios/cards/quick-draw-katana.yaml	your-turn-follows-katanas-controller	fail	untriaged	step 3 expect: cub power is Some(2), not 4; cub lacks first strike
 scenarios/cards/quicksilver-dagger.yaml	enchanted-creature-is-source-of-damage	unsupported	adapter	activate.from
-scenarios/cards/quiet-contemplation.yaml	already-tapped-creature-can-be-targeted-and-skips-next-untap	fail	untriaged	step 6 expect: bob_cub tapped is false, not true
-scenarios/cards/quiet-contemplation.yaml	control-change-before-untap-skips-new-controllers-next-untap	fail	untriaged	step 13 expect: bob_cub tapped is false, not true
-scenarios/cards/quiet-contemplation.yaml	decide-to-pay-on-resolution-not-on-trigger	fail	untriaged	step 27 expect: bob_lions tapped is false, not true
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-accepts-any-counter-kinds-across-multiple-creatures	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "wurm", targets: None, pay: None, x: None })
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-chooses-which-six-counters-to-remove	unsupported	adapter	choices.illegal.remove_counters
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-refuses-removing-more-than-six-counters	unsupported	adapter	choices.illegal.remove_counters
@@ -2926,7 +2914,6 @@ scenarios/cards/redcap-gutter-dweller.yaml	upkeep-decline-sacrifice-does-nothing
 scenarios/cards/redcap-gutter-dweller.yaml	upkeep-sacrifice-adds-counter-and-exiles-playable-instant	unsupported	adapter	start in end
 scenarios/cards/reduce-to-ashes.yaml	exiles-creature-dying-to-zero-toughness-even-when-damage-prevented	fail	untriaged	step 2 expect: cub zone is graveyard, not battlefield
 scenarios/cards/reduce-to-ashes.yaml	exiles-surviving-creature-destroyed-later-this-turn	prompt	untriaged	step 5 pass: ChooseTargets asked of bob
-scenarios/cards/referee-squad.yaml	enters-trigger-targets-already-tapped-creature-and-puts-stun-counter	fail	untriaged	step 7 expect: cub tapped is false, not true; cub counters is {Stun: 1}, not {}
 scenarios/cards/refute.yaml	uncounterable-spell-still-draws-and-discards	fail	untriaged	step 4 expect: sphinx zone is graveyard, not battlefield
 scenarios/cards/regal-caracal.yaml	buffs-all-other-cats-you-control-not-just-tokens	fail	untriaged	step 0 expect: lions power is Some(2), not 3; lions toughness is Some(1), not 2; lions lacks lifelink
 scenarios/cards/regal-caracal.yaml	does-not-buff-itself-but-two-caracals-buff-each-other	fail	untriaged	step 7 expect: caracal_a power is Some(3), not 4; caracal_a toughness is Some(3), not 4; caracal_a lacks lifelink; caracal_b power is Some(3), not 4; caracal_b
@@ -3423,7 +3410,6 @@ scenarios/cards/spinner-of-souls.yaml	noncreature-permanent-dying-does-not-trigg
 scenarios/cards/spinner-of-souls.yaml	reach-blocks-flyer	partial	adapter	object.colors, object.subtypes
 scenarios/cards/spinner-of-souls.yaml	token-creature-dying-does-not-trigger	unsupported	adapter	setup.object.token_of
 scenarios/cards/spire-mangler.yaml	can-target-itself-with-enters-trigger	fail	untriaged	step 2 pass: accepted targets ["cub"] for mangler
-scenarios/cards/spire-patrol.yaml	targets-already-tapped-creature-and-skips-only-next-untap	fail	untriaged	step 7 expect: cub tapped is false, not true
 scenarios/cards/spireside-infiltrator.yaml	cannot-activate-to-tap-at-will-but-attacking-triggers-it	partial	untriaged	refused for want of any activated ability
 scenarios/cards/spirit-of-the-spires.yaml	damage-removed-at-cleanup-survives-spirit-leaving-next-turn	fail	untriaged	step 3 expect: skyhunter zone is graveyard, not battlefield; skyhunter toughness is Some(2), not 3; skyhunter damage is 0, not 2
 scenarios/cards/spirit-of-the-spires.yaml	marked-damage-becomes-lethal-when-spirit-leaves	fail	untriaged	step 0 expect: skyhunter toughness is Some(2), not 3
@@ -3767,7 +3753,6 @@ scenarios/cards/tragic-banshee.yaml	own-token-dying-enables-morbid-and-kills-ind
 scenarios/cards/traitorous-instinct.yaml	target-own-and-already-untapped-creatures	fail	untriaged	step 5 expect: bob_lions controller is player 1, not alice
 scenarios/cards/tranquil-cove.yaml	taps-for-blue	unsupported	adapter	activate.mana
 scenarios/cards/tranquil-cove.yaml	taps-for-white	unsupported	adapter	activate.mana
-scenarios/cards/tranquilize.yaml	targets-already-tapped-creature-and-puts-stun-counters	fail	untriaged	step 4 expect: cub tapped is false, not true; cub counters is {Stun: 3}, not stun: 2
 scenarios/cards/treetop-snarespinner.yaml	blocks-flyer-and-destroys-with-deathtouch	partial	adapter	object.colors, object.subtypes
 scenarios/cards/trespasser-il-vec.yaml	activate-multiple-times-even-with-shadow-and-instances-redundant	fail	untriaged	step 2 expect: c1 zone is hand, not graveyard
 scenarios/cards/tricksters-elk.yaml	crewed-vehicle-remains-elk-creature-and-loses-vehicle-subtype	unsupported	adapter	activate.tap
@@ -3919,8 +3904,7 @@ scenarios/cards/verdant-outrider.yaml	activating-before-blockers-prevents-blocki
 scenarios/cards/verduran-emissary.yaml	kicked-destroys-artifact-through-regeneration-and-refuses-nonartifact	unsupported	adapter	cast.kicked
 scenarios/cards/verduran-emissary.yaml	kicked-with-no-artifacts-removes-trigger	unsupported	adapter	cast.kicked
 scenarios/cards/verduran-emissary.yaml	unkicked-emissary-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/cards/vertigo-spawn.yaml	already-tapped-attacker-still-does-not-untap-next-untap-step	fail	untriaged	step 9 expect: cub tapped is false, not true
-scenarios/cards/vertigo-spawn.yaml	two-vertigo-spawns-blocking-same-creature-both-expire-after-next-untap	fail	engine	A1.5cw
+scenarios/cards/vertigo-spawn.yaml	two-vertigo-spawns-blocking-same-creature-both-expire-after-next-untap	fail	card	GAP in cn2/vertigo_spawn.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
 scenarios/cards/veteran-of-the-depths.yaml	already-tapped-veteran-does-not-trigger	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/veteran-of-the-depths.yaml	declining-optional-counter-leaves-no-counter	fail	untriaged	step 3 expect: veteran counters is {PlusOnePlusOne: 1}, not {}; veteran power is Some(3), not 2; veteran toughness is Some(3), not 2
 scenarios/cards/veteran-of-the-depths.yaml	triggered-not-activated-attacking-taps-and-adds-counter	partial	untriaged	never asked for may, refused for want of any activated ability
@@ -4066,7 +4050,6 @@ scenarios/cards/whisper-blood-liturgist.yaml	sacrificed-creatures-cannot-be-targ
 scenarios/cards/whisper-blood-liturgist.yaml	whisper-can-sacrifice-itself-as-one-of-the-two-creatures	unsupported	adapter	activate.sacrifice
 scenarios/cards/white-auracite.yaml	leaves-before-trigger-resolves-does-not-exile	unsupported	adapter	cast.mode
 scenarios/cards/white-auracite.yaml	stays-on-battlefield-exiles-until-it-leaves	unsupported	adapter	cast.mode
-scenarios/cards/white-dragon.yaml	cold-breath-targets-already-tapped-creature-and-keeps-it-tapped	fail	untriaged	step 7 expect: cub tapped is false, not true
 scenarios/cards/whitemane-lion.yaml	choice-made-on-resolution-after-responses	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/whitemane-lion.yaml	may-return-self-when-controlling-another-creature	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/whitemane-lion.yaml	returns-untargetable-creature-without-targeting	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
@@ -4320,10 +4303,9 @@ scenarios/core/counters.yaml	entering-with-counters-counts-as-putting-counters-o
 scenarios/core/counters.yaml	nine-poison-counters-survive-eleven-lose	unsupported	adapter	setup.player.counters
 scenarios/core/counters.yaml	poison-counters-lose-the-game-at-ten	partial	adapter	player.counters
 scenarios/core/counters.yaml	simultaneous-sba-death-and-counter-annihilation-keeps-both-counters-in-lki	fail	untriaged	step 6 expect: 1 on the stack, not 0
-scenarios/core/counters.yaml	stun-counter-not-removed-when-permanent-would-not-untap	fail	untriaged	step 1 expect: cerberus tapped is false, not true
+scenarios/core/counters.yaml	stun-counter-not-removed-when-permanent-would-not-untap	fail	untriaged	step 1 expect: cerberus counters is {}, not stun: 1
 scenarios/core/counters.yaml	stun-counter-on-untapped-permanent-is-not-removed	fail	untriaged	step 2 expect: cub controller is player 1, not alice
-scenarios/core/counters.yaml	stun-counter-replaces-spell-and-ability-untap	fail	untriaged	step 2 expect: cub controller is player 1, not alice; cub tapped is false, not true; cub counters is {Stun: 2}, not stun: 1
-scenarios/core/counters.yaml	stun-counter-replaces-untap-step-one-at-a-time	fail	engine	A1.5cw
+scenarios/core/counters.yaml	stun-counter-replaces-spell-and-ability-untap	fail	untriaged	step 2 expect: cub controller is player 1, not alice
 scenarios/core/counters.yaml	who-puts-counters-on-object-matters	fail	untriaged	step 3 expect: alice's hand has 2 cards, not 1
 scenarios/core/crew.yaml	cant-crew-vehicles-restriction-blocks-tapping-for-crew	unsupported	adapter	activate.tap
 scenarios/core/crew.yaml	crew-cost-paid-upfront-cannot-be-stopped-by-shrinking-or-removing-creature	unsupported	adapter	activate.tap

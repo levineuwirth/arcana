@@ -92,6 +92,26 @@ pub fn stub_reason(shape: Option<&str>, source: &str) -> Option<String> {
     stub_reason_with_oracle(shape, "", source)
 }
 
+/// True when `clean` constructs at least one `ReplacementEffect { ... }`
+/// struct literal (ignoring import lines such as
+/// `use arcana_core::replacement::ReplacementEffect;`).
+fn has_replacement_effect_construction(clean: &str) -> bool {
+    const NEEDLE: &str = "ReplacementEffect";
+    let bytes = clean.as_bytes();
+    let mut from = 0;
+    while let Some(rel) = clean[from..].find(NEEDLE) {
+        let start = from + rel;
+        let before_ok = start == 0
+            || !(bytes[start - 1] as char).is_alphanumeric() && bytes[start - 1] != b'_';
+        let after = start + NEEDLE.len();
+        if before_ok && clean[after..].trim_start().starts_with('{') {
+            return true;
+        }
+        from = after;
+    }
+    false
+}
+
 /// Oracle-aware stub check used by `verify_dir`. In addition to
 /// [`stub_reason`], exempts `.with_enters_with(...)` when the card's
 /// stripped oracle text has no rules beyond evergreen keywords and its
@@ -121,6 +141,16 @@ pub fn stub_reason_with_oracle(
         return None;
     }
     if clean.contains("Effect::") {
+        return None;
+    }
+    // Printed static replacement effects (`.with_replacement(...)` /
+    // `.with_replacements(vec![ReplacementEffect { ... }])`, A1.5ec) install
+    // synchronously without constructing an `Effect::` variant. Require an
+    // actual `ReplacementEffect {` construction (not merely an import line) so
+    // an empty `.with_replacements(vec![])` still quarantines as a stub.
+    if (clean.contains(".with_replacement(") || clean.contains(".with_replacements("))
+        && has_replacement_effect_construction(&clean)
+    {
         return None;
     }
     // Equipment whose only printed text is the equip line (or whose
@@ -670,6 +700,33 @@ mod tests {
             reg.register(CardDefinition::new(name, chars).with_static(vec![]))
         "#;
         assert!(stub_reason(Some("StaticEnchantment"), empty_static).is_some());
+    }
+
+    #[test]
+    fn printed_replacement_passes_stub_gate_while_empty_fails() {
+        let printed_replacement = r#"
+            reg.register(CardDefinition::new(name, chars).with_replacement(
+                ReplacementEffect {
+                    source: NULL_OBJECT_ID,
+                    id: 0,
+                    condition: ReplacementCondition::WouldGainLife {
+                        player: ControllerConstraint::You,
+                    },
+                    kind: ReplacementKind::MultiplyLifeGain(2),
+                    is_self_replacement: false,
+                    duration: ReplacementDuration::WhileSourceOnBattlefield,
+                    state_gate: None,
+                }
+            ))
+        "#;
+        assert!(stub_reason(Some("StaticEnchantment"), printed_replacement).is_none());
+        assert!(stub_reason(Some("MultiAbilityEnchantment"), printed_replacement).is_none());
+
+        let empty_replacements = r#"
+            use arcana_core::replacement::ReplacementEffect;
+            reg.register(CardDefinition::new(name, chars).with_replacements(vec![]))
+        "#;
+        assert!(stub_reason(Some("StaticEnchantment"), empty_replacements).is_some());
     }
 
     #[test]

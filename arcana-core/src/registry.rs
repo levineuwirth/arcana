@@ -534,6 +534,29 @@ impl CardDefinition {
         self
     }
 
+    /// Add a printed static replacement effect (CR 614 / A1.5ec): installed
+    /// synchronously as the permanent enters the battlefield (before SBAs,
+    /// ETB triggers, or priority — no ETB trigger needed). Build the effect
+    /// with [`crate::objects::NULL_OBJECT_ID`] as its source, `id: 0`, and
+    /// [`crate::replacement::ReplacementDuration::WhileSourceOnBattlefield`]
+    /// (or [`crate::replacement::ReplacementDuration::WhileSourceShowsFace`]
+    /// for a back-face replacement on a transforming DFC).
+    /// Stored on `Characteristics::static_abilities` so copies carry it too.
+    pub fn with_replacement(self, effect: crate::replacement::ReplacementEffect) -> Self {
+        self.with_replacements(vec![effect])
+    }
+
+    /// Add multiple printed static replacement effects (CR 614 / A1.5ec).
+    /// See [`Self::with_replacement`].
+    pub fn with_replacements(mut self, effects: Vec<crate::replacement::ReplacementEffect>) -> Self {
+        let def = crate::layers::StaticAbilityDef::from_replacements(effects);
+        crate::layers::push_static_ability(&mut self.base_characteristics, def.clone());
+        if let Some(combined) = self.combined_characteristics.as_mut() {
+            crate::layers::push_static_ability(combined, def);
+        }
+        self
+    }
+
     /// Gate a triggered ability to a specific face (CR 712). `face` is
     /// 0 (front) or 1 (back); the trigger fires only while the object's
     /// `visible_face` matches. Use for a transforming DFC's back-face-

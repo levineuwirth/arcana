@@ -192,7 +192,7 @@ impl GameState {
         }
         let decisions = EntryDecision::asked_by(request.clauses.as_ref().unwrap());
         if decisions.is_empty() {
-            return self.finish_battlefield_entry(request);
+            return self.finish_battlefield_entry(request, true);
         }
         self.pending_entry = Some(PendingEntry {
             request,
@@ -273,8 +273,17 @@ impl GameState {
                 ready[i].timestamp = Some(self.next_timestamp());
             }
         }
+        // CR 614.12: permanents entering simultaneously do not apply their own
+        // printed replacement effects to one another's entry, regardless of
+        // batch order. Defer installation until every entrant has landed.
+        let mut entered = Vec::with_capacity(ready.len());
         for request in ready {
-            self.finish_battlefield_entry(request);
+            if let Some(new_id) = self.finish_battlefield_entry(request, false) {
+                entered.push(new_id);
+            }
+        }
+        for new_id in entered {
+            self.install_printed_replacements(new_id);
         }
     }
 
@@ -414,7 +423,11 @@ impl GameState {
         self.continue_pending_entry(entry);
     }
 
-    fn finish_battlefield_entry(&mut self, request: BattlefieldEntry) -> Option<ObjectId> {
+    fn finish_battlefield_entry(
+        &mut self,
+        request: BattlefieldEntry,
+        install_replacements: bool,
+    ) -> Option<ObjectId> {
         let id = request.object_id;
         let from = self.objects.get(id)?.zone;
         if from == Zone::Battlefield {
@@ -474,7 +487,7 @@ impl GameState {
                 count,
             );
         }
-        self.after_enter_battlefield_at(new_id, request.timestamp);
+        self.after_enter_battlefield_with_options(new_id, request.timestamp, install_replacements);
         if request.tapped {
             self.objects.get_mut(new_id).unwrap().tap();
         }

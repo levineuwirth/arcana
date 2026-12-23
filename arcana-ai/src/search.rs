@@ -2942,6 +2942,11 @@ mod tests {
     /// both games part at decision 4: player 0, who plays first, has no draw
     /// step on turn 1, where both players used to pass. They are re-recorded
     /// at 1075 and 1101 decisions.
+    /// With stun counters enforced on untap (A1.5cw, CR 122.1d), Deck B's
+    /// Mana Skimmer actually keeps the stunned land tapped for a turn instead
+    /// of untapping immediately (verified by bypassing only the stun check,
+    /// which reproduces 1075/1101 bit-for-bit). Re-recorded at 1003 and 1091
+    /// decisions.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -2962,15 +2967,15 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1101, GameResult::Win(0)));
-        assert_eq!(every.2, 0x6ef7_b12a_cca7_1b78, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0x4100_f5b1_cacd_b060, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1091, GameResult::Win(0)));
+        assert_eq!(every.2, 0x6931_ccad_083c_f23f, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0x4b0e_d332_1360_3fa8, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and
     /// two fingerprints.
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
-        (1075, GameResult::Win(0), 0x27b9_1498_3205_962f, 0xfb60_42f5_28d8_c3bb);
+        (1003, GameResult::Win(0), 0x7663_d0a9_ddad_12a4, 0xd7a4_b2e8_d1f3_574f);
 
     /// The fixture game's two decks, by name, in deck order: what
     /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the

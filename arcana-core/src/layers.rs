@@ -191,6 +191,10 @@ pub struct PrintedStatic {
 #[derive(Clone, Debug)]
 pub struct StaticAbilityDef {
     pub parts: Vec<ContinuousEffect>,
+    /// Printed static replacement effects (A1.5ec — Hardened Scales, Doubling
+    /// Season, Rest in Peace, Boon Reflection, Authority of the Consuls, etc.)
+    /// installed synchronously as the permanent enters the battlefield.
+    pub replacements: Vec<crate::replacement::ReplacementEffect>,
 }
 
 /// Append one printed static ability to a characteristics block.
@@ -208,7 +212,20 @@ impl StaticAbilityDef {
             | Duration::WhileSourceShowsFace(_)
             | Duration::WhileControllerTurn)),
             "a printed static lasts while its source is on the battlefield");
-        Self { parts }
+        Self { parts, replacements: Vec::new() }
+    }
+
+    /// Build a printed static ability carrying one or more replacement effects
+    /// (A1.5ec). Every replacement must last while its source is on the
+    /// battlefield (optionally gated to one face of a transforming DFC).
+    pub fn from_replacements(replacements: Vec<crate::replacement::ReplacementEffect>) -> Self {
+        debug_assert!(replacements.iter().all(|r| matches!(
+            r.duration,
+            crate::replacement::ReplacementDuration::WhileSourceOnBattlefield
+                | crate::replacement::ReplacementDuration::WhileSourceShowsFace(_)
+        )),
+            "a printed replacement static lasts while its source is on the battlefield");
+        Self { parts: Vec::new(), replacements }
     }
 }
 
@@ -220,6 +237,9 @@ impl ContinuousEffect {
             SelfModification::ModifyPt { .. } => Layer::L7cPTModifying,
             SelfModification::RemoveTypes { .. } => Layer::L4Type,
             SelfModification::CantAttackOrBlock
+            | SelfModification::CantBeBlocked
+            | SelfModification::MustAttack
+            | SelfModification::DontUntap
             | SelfModification::GrantKeyword(_) => Layer::L6Ability,
         };
         Self { source, layer, timestamp: 0, duration, dependency: None, printed: None,
@@ -1749,6 +1769,11 @@ pub enum ContinuousEffectKind {
 /// Keeping these typed avoids a predicate recursively asking for its own P/T.
 #[derive(Clone, Debug)]
 pub enum SourceCondition {
+    /// Always true while `source` is on the battlefield — lets unconditional
+    /// self-statics ("~ can't be blocked", "~ attacks each combat if able",
+    /// "~ doesn't untap during your untap step") use `.with_static` +
+    /// `NULL_OBJECT_ID` without an ETB trigger.
+    Always,
     ControllerHandSizeAtLeast(u32),
     Attacking,
     ControllerDevotionBelow { colors: ColorSet, threshold: u32 },
@@ -1780,6 +1805,7 @@ impl SourceCondition {
         let Some(obj) = state.objects.get(source).filter(|o| o.zone.is_battlefield())
             else { return false; };
         match self {
+            Self::Always => true,
             Self::ControllerHandSizeAtLeast(n) =>
                 state.objects.count_in_zone(crate::zones::Zone::Hand(obj.controller)) >= *n as usize,
             Self::Attacking => state.combat.as_ref().is_some_and(|c| c.is_attacker(source)),
@@ -1808,6 +1834,13 @@ pub enum SelfModification {
     /// Remove the named card types and their associated subtype symbols.
     RemoveTypes { types: TypeLine, subtypes: SubtypeSet },
     CantAttackOrBlock,
+    /// "~ can't be blocked" (unconditional via `SourceCondition::Always` or
+    /// gated by a `SourceCondition`).
+    CantBeBlocked,
+    /// "~ attacks each combat if able."
+    MustAttack,
+    /// "~ doesn't untap during your untap step."
+    DontUntap,
     /// Grant `keyword` to `source` in Layer 6 while the condition holds
     /// (e.g. Etched Champion's Metalcraft protection from each color).
     GrantKeyword(KeywordAbility),
@@ -1920,7 +1953,11 @@ impl ContinuousEffectKind {
         let layer = match self {
             Self::ConditionalSelf { modification: SelfModification::RemoveTypes { .. }, .. } => Layer::L4Type,
             Self::ConditionalSelf {
-                modification: SelfModification::CantAttackOrBlock | SelfModification::GrantKeyword(_),
+                modification: SelfModification::CantAttackOrBlock
+                    | SelfModification::CantBeBlocked
+                    | SelfModification::MustAttack
+                    | SelfModification::DontUntap
+                    | SelfModification::GrantKeyword(_),
                 ..
             } => Layer::L6Ability,
             _ => Layer::L7cPTModifying,
@@ -2273,7 +2310,10 @@ impl ContinuousEffectKind {
                     chars.types.0 &= !types.0;
                     chars.subtypes.0.retain(|subtype| !subtypes.contains(*subtype));
                 }
-                SelfModification::CantAttackOrBlock => {}
+                SelfModification::CantAttackOrBlock
+                | SelfModification::CantBeBlocked
+                | SelfModification::MustAttack
+                | SelfModification::DontUntap => {}
                 SelfModification::GrantKeyword(kw) => {
                     if !chars.keywords.contains(kw) {
                         chars.keywords.push(kw.clone());
@@ -2558,7 +2598,8 @@ impl CacheReads {
                 match condition {
                     SourceCondition::Attacking => r.combat = true,
                     SourceCondition::ControllerControlsAtLeast { filter, .. } => r.add_filter(filter),
-                    SourceCondition::ControllerHandSizeAtLeast(_)
+                    SourceCondition::Always
+                    | SourceCondition::ControllerHandSizeAtLeast(_)
                     | SourceCondition::ControllerDevotionBelow { .. } => {}
                 }
             }
@@ -2933,6 +2974,58 @@ impl GameState {
         if !added.is_empty() {
             self.continuous_effects.modify(|v| v.extend(added));
         }
+    }
+
+    /// Install the printed static replacement effects of the permanent `id`
+    /// (A1.5ec). Called at the end of [`Self::after_enter_battlefield_with_options`]
+    /// (or after a simultaneous batch finishes entering) and after
+    /// [`crate::effects::Effect::Transform`] swaps faces, so each replacement is
+    /// active before SBAs, ETB triggers, or priority while not prematurely
+    /// modifying its own or a co-entrant's entry (CR 614.12). Idempotent per
+    /// `(id, visible_face, static_def_index, replacement_index)` tag.
+    pub fn install_printed_replacements(&mut self, id: ObjectId) {
+        let Some(obj) = self.objects.get(id) else { return; };
+        if !obj.zone.is_battlefield() { return; }
+        let face = obj.visible_face;
+        let current_defs = obj.characteristics.static_abilities.clone();
+        // If the permanent entered directly back-face-up (`visible_face == 1`),
+        // any `WhileSourceShowsFace(_)` replacements registered on the front
+        // face's `CardDefinition` live in `default_face_characteristics`.
+        let front_face_gated = if face == 1 {
+            obj.default_face_characteristics
+                .as_ref()
+                .and_then(|c| c.static_abilities.clone())
+        } else {
+            None
+        };
+        let mut install = |source_face: u8,
+                           defs: Option<std::sync::Arc<Vec<StaticAbilityDef>>>,
+                           face_gated_only: bool| {
+            let Some(defs) = defs else { return; };
+            for (def_idx, def) in defs.iter().enumerate() {
+                for (rep_idx, rep) in def.replacements.iter().enumerate() {
+                    if face_gated_only
+                        && !matches!(
+                            rep.duration,
+                            crate::replacement::ReplacementDuration::WhileSourceShowsFace(_)
+                        )
+                    {
+                        continue;
+                    }
+                    let tag = (id, source_face, def_idx as u16, rep_idx as u16);
+                    if self.printed_replacement_tags.values().any(|&t| t == tag) {
+                        continue;
+                    }
+                    let mut effect = rep.clone();
+                    effect.source = id;
+                    if let Some(eff_id) = self.add_replacement_effect_returning_id(effect) {
+                        self.printed_replacement_tags.insert(eff_id, tag);
+                    }
+                }
+            }
+        };
+        install(face, current_defs, false);
+        install(0, front_face_gated, true);
     }
 
     /// Give the permanent `id` a new timestamp from the shared clock, and
@@ -3544,6 +3637,10 @@ impl GameState {
     pub fn must_attack(&self, object_id: ObjectId) -> bool {
         if !self.goaders_of(object_id).is_empty() { return true; }
         self.continuous_effects.iter().any(|e| match &e.kind {
+            ContinuousEffectKind::ConditionalSelf {
+                condition,
+                modification: SelfModification::MustAttack,
+            } => e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
             ContinuousEffectKind::MustAttack { target } =>
                 *target == object_id && e.is_live(self),
             ContinuousEffectKind::FilteredMustAttack { filter } => {
@@ -3562,6 +3659,10 @@ impl GameState {
     /// by `engine::untap_step` (CR 502.1 "doesn't untap" effects).
     pub fn skips_untap(&self, object_id: ObjectId) -> bool {
         self.continuous_effects.iter().any(|e| match &e.kind {
+            ContinuousEffectKind::ConditionalSelf {
+                condition,
+                modification: SelfModification::DontUntap,
+            } => e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
             ContinuousEffectKind::DontUntapTarget { target } =>
                 e.is_live(self) && *target == object_id,
             ContinuousEffectKind::AttachedCreatureDontUntap =>
@@ -3759,6 +3860,10 @@ impl GameState {
     /// Consumed by [`crate::combat`]'s `block_constraints`.
     pub fn cant_be_blocked(&self, object_id: ObjectId) -> bool {
         self.continuous_effects.iter().any(|e| match &e.kind {
+            ContinuousEffectKind::ConditionalSelf {
+                condition,
+                modification: SelfModification::CantBeBlocked,
+            } => e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
             ContinuousEffectKind::CantBeBlocked { target } =>
                 *target == object_id && e.is_live(self),
             ContinuousEffectKind::AttachedCreatureCantBeBlocked =>
