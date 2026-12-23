@@ -292,6 +292,11 @@ pub fn run(
         return Err(anyhow!("max_attempts must be >= 1"));
     }
 
+    // Every candidate below is written into the scratch slot that
+    // `arcana-cards` always compiles. Whatever the last one was, and
+    // however this function is left, the slot goes back to known-good.
+    let _restore = crate::verify::ScratchGuard::new();
+
     // 1. Precheck
     eprintln!("bakeoff: running precheck (Grizzly Bears canary)…");
     let pre = precheck(&VerifyConfig::default());
@@ -1306,6 +1311,31 @@ mod tests {
             "never passed"
         );
         assert_eq!(mock_summary.failed_all_attempts, 1);
+    }
+
+    /// A bake-off ends on whatever its last candidate was, and one that
+    /// does not compile was left in the slot `arcana-cards` always
+    /// compiles, so the workspace no longer built (roadmap A1.5hs). The
+    /// guard here is only for a failing assertion; the slot is read while
+    /// it is still held.
+    #[test]
+    #[ignore]
+    fn a_bakeoff_that_ends_on_a_broken_candidate_leaves_the_slot_compiling() {
+        let _guard = RestoreScratch;
+        let pool = ScryfallPool::from_json_str(FIXTURE_POOL).expect("fixture parses");
+        let mock = MockClient::new(
+            "mock",
+            vec![BROKEN_SOURCE.to_string(), BROKEN_SOURCE.to_string()],
+        );
+        let config = mk_config(tmp_jsonl_path("leaves_slot"));
+        let models: Vec<&dyn LlmClient> = vec![&mock];
+        let report = run(&pool, &models, &config).expect("run");
+        assert_eq!(report.per_model["mock"].failed_all_attempts, 1, "it did end on the broken one");
+
+        let left = std::fs::read_to_string(crate::verify::scratch_path_for("candidate"))
+            .expect("the slot is readable");
+        assert_eq!(left, crate::verify::known_good_source(),
+            "the slot holds the known-good card when the run returns");
     }
 
     // Note: a "precheck failure aborts run" test would require
