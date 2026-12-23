@@ -230,9 +230,9 @@ enum MatchCmd {
     State { seat: PlayerId, reply: oneshot::Sender<Result<StateResponse, String>> },
     Action { seat: PlayerId, index: usize, reply: oneshot::Sender<Result<StateResponse, String>> },
     Combat { seat: PlayerId, sub: CombatSubmission, reply: oneshot::Sender<Result<StateResponse, String>> },
-    AutoTap { seat: PlayerId, target: ObjectId, reply: oneshot::Sender<Result<StateResponse, String>> },
+    AutoTap { seat: PlayerId, target: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Play { seat: PlayerId, plan: Vec<Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
-    Activate { seat: PlayerId, source: ObjectId, reply: oneshot::Sender<Result<StateResponse, String>> },
+    Activate { seat: PlayerId, source: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Bottom { seat: PlayerId, ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
     SetAutoPass { seat: PlayerId, level: arcana_ai::session::AutoPass, stops: Option<Stops>, reply: oneshot::Sender<Result<StateResponse, String>> },
     PassUntil { seat: PlayerId, target: arcana_ai::session::PassUntil, reply: oneshot::Sender<Result<StateResponse, String>> },
@@ -269,17 +269,21 @@ fn run_match(
                 let _ = reply.send(contain(&what,
                     || core.apply_combat_for(seat, sub).map_err(|e| e.to_string())));
             }
-            MatchCmd::AutoTap { seat, target, reply } => {
-                let _ = reply.send(contain(&what,
-                    || core.auto_tap_and_cast_for(seat, target).map_err(|e| e.to_string())));
+            MatchCmd::AutoTap { seat, target, keep, reply } => {
+                let _ = reply.send(contain(&what, || match &keep {
+                    None => core.auto_tap_and_cast_for(seat, target),
+                    Some(keep) => core.ways_to_cast_keeping(seat, target, keep),
+                }.map_err(|e| e.to_string())));
             }
             MatchCmd::Play { seat, plan, reply } => {
                 let _ = reply.send(contain(&what,
                     || core.apply_plan_for(seat, &plan).map_err(|e| e.to_string())));
             }
-            MatchCmd::Activate { seat, source, reply } => {
-                let _ = reply.send(contain(&what,
-                    || core.auto_tap_and_activate_for(seat, source).map_err(|e| e.to_string())));
+            MatchCmd::Activate { seat, source, keep, reply } => {
+                let _ = reply.send(contain(&what, || match &keep {
+                    None => core.auto_tap_and_activate_for(seat, source),
+                    Some(keep) => core.ways_to_activate_keeping(seat, source, keep),
+                }.map_err(|e| e.to_string())));
             }
             MatchCmd::Bottom { seat, ids, reply } => {
                 let _ = reply.send(contain(&what,
@@ -343,14 +347,14 @@ impl MatchSender {
     pub async fn combat(&self, seat: PlayerId, sub: CombatSubmission) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::Combat { seat, sub, reply }).await
     }
-    pub async fn auto_tap(&self, seat: PlayerId, target: ObjectId) -> Result<StateResponse, String> {
-        self.ask(|reply| MatchCmd::AutoTap { seat, target, reply }).await
+    pub async fn auto_tap(&self, seat: PlayerId, target: ObjectId, keep: Option<Vec<ObjectId>>) -> Result<StateResponse, String> {
+        self.ask(|reply| MatchCmd::AutoTap { seat, target, keep, reply }).await
     }
     pub async fn play(&self, seat: PlayerId, plan: Vec<Action>) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::Play { seat, plan, reply }).await
     }
-    pub async fn activate(&self, seat: PlayerId, source: ObjectId) -> Result<StateResponse, String> {
-        self.ask(|reply| MatchCmd::Activate { seat, source, reply }).await
+    pub async fn activate(&self, seat: PlayerId, source: ObjectId, keep: Option<Vec<ObjectId>>) -> Result<StateResponse, String> {
+        self.ask(|reply| MatchCmd::Activate { seat, source, keep, reply }).await
     }
     pub async fn bottom(&self, seat: PlayerId, ids: Vec<ObjectId>) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::Bottom { seat, ids, reply }).await

@@ -112,9 +112,9 @@ enum Command {
     State(oneshot::Sender<StateResponse>),
     Action { index: usize, reply: oneshot::Sender<Result<StateResponse, String>> },
     Combat { sub: CombatSubmission, reply: oneshot::Sender<Result<StateResponse, String>> },
-    AutoTap { target: ObjectId, reply: oneshot::Sender<Result<StateResponse, String>> },
+    AutoTap { target: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Play { plan: Vec<arcana_core::actions::Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
-    Activate { source: ObjectId, reply: oneshot::Sender<Result<StateResponse, String>> },
+    Activate { source: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     SetAutoPass { level: AutoPass, stops: Option<Stops>, reply: oneshot::Sender<StateResponse> },
     PassUntil { target: PassUntil, reply: oneshot::Sender<StateResponse> },
     AllCardNames { reply: oneshot::Sender<Vec<String>> },
@@ -526,6 +526,10 @@ struct ActionRequest {
 #[derive(Debug, Deserialize)]
 struct AutoTapRequest {
     object_id: ObjectId,
+    /// Permanents to leave untapped. With this, even an empty list, the
+    /// answer only offers the ways and nothing is tapped or played.
+    #[serde(default)]
+    keep: Option<Vec<ObjectId>>,
 }
 
 /// `POST /play` and `/m/play` body: a suggested play's actions, in order.
@@ -680,9 +684,11 @@ fn run_worker(
                     || core.apply_combat(sub).map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
-            Command::AutoTap { target, reply } => {
-                let res = arcana_web::contain(WHAT,
-                    || core.auto_tap_and_cast(target).map_err(|e| e.to_string()));
+            Command::AutoTap { target, keep, reply } => {
+                let res = arcana_web::contain(WHAT, || match &keep {
+                    None => core.auto_tap_and_cast(target),
+                    Some(keep) => core.ways_to_cast_keeping(arcana_web::HUMAN, target, keep),
+                }.map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
             Command::Play { plan, reply } => {
@@ -690,9 +696,11 @@ fn run_worker(
                     || core.apply_plan(&plan).map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
-            Command::Activate { source, reply } => {
-                let res = arcana_web::contain(WHAT,
-                    || core.auto_tap_and_activate(source).map_err(|e| e.to_string()));
+            Command::Activate { source, keep, reply } => {
+                let res = arcana_web::contain(WHAT, || match &keep {
+                    None => core.auto_tap_and_activate(source),
+                    Some(keep) => core.ways_to_activate_keeping(arcana_web::HUMAN, source, keep),
+                }.map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
             Command::SetAutoPass { level, stops: chosen, reply } => {
@@ -1210,7 +1218,7 @@ async fn match_autotap(State(app): State<AppState>, Query(at): Query<MatchRef>, 
         Err(e) => return (StatusCode::BAD_REQUEST, err(format!("invalid /m/autotap body: {e}"))).into_response(),
     };
     let sender = match route_match(&app, &at) { Ok(s) => s, Err(r) => return r };
-    match_play_response(&app, &at.code, sender.auto_tap(at.seat, req.object_id).await)
+    match_play_response(&app, &at.code, sender.auto_tap(at.seat, req.object_id, req.keep).await)
 }
 
 async fn match_play(State(app): State<AppState>, Query(at): Query<MatchRef>, body: String) -> Response {
@@ -1228,7 +1236,7 @@ async fn match_activate(State(app): State<AppState>, Query(at): Query<MatchRef>,
         Err(e) => return (StatusCode::BAD_REQUEST, err(format!("invalid /m/activate body: {e}"))).into_response(),
     };
     let sender = match route_match(&app, &at) { Ok(s) => s, Err(r) => return r };
-    match_play_response(&app, &at.code, sender.activate(at.seat, req.object_id).await)
+    match_play_response(&app, &at.code, sender.activate(at.seat, req.object_id, req.keep).await)
 }
 
 async fn match_bottom(State(app): State<AppState>, Query(at): Query<MatchRef>, body: String) -> Response {
@@ -1421,7 +1429,7 @@ async fn post_autotap(State(app): State<AppState>, body: String) -> Response {
         }
     };
     let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::AutoTap { target: req.object_id, reply }).is_err() {
+    if app.tx.send(Command::AutoTap { target: req.object_id, keep: req.keep, reply }).is_err() {
         return worker_gone();
     }
     match rx.await {
@@ -1689,7 +1697,7 @@ async fn post_activate(State(app): State<AppState>, body: String) -> Response {
         }
     };
     let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::Activate { source: req.object_id, reply }).is_err() {
+    if app.tx.send(Command::Activate { source: req.object_id, keep: req.keep, reply }).is_err() {
         return worker_gone();
     }
     match rx.await {
@@ -2406,6 +2414,80 @@ mod http_tests {
             }
         }
         assert!(played, "the networked panel offered a play");
+    }
+
+    /// `/autotap` and `/m/autotap` with a `keep` list only offer the ways.
+    /// A land that selecting would play at once is still in hand afterwards;
+    /// the same request without `keep` plays it. The list is how the page
+    /// asks again when the player holds a land back, and it reaches the game
+    /// in both modes.
+    #[tokio::test]
+    async fn asking_with_lands_kept_only_offers_in_both_modes() {
+        use serde_json::Value;
+        let land = |st: &Value, seat: usize| st["view"]["players"][seat]["hand"].as_array().unwrap().iter()
+            .find(|c| c["playable"] == true && c["is_land"] == true).map(|c| c["id"].as_u64().unwrap());
+        let holds = |st: &Value, seat: usize, id: u64| st["view"]["players"][seat]["hand"].as_array().unwrap().iter()
+            .any(|c| c["id"].as_u64() == Some(id));
+        let step = |st: &Value| {
+            let legal = st["view"]["legal"].as_array().unwrap();
+            legal.iter().position(|a| matches!(a["label"].as_str(), Some("Keep this hand" | "Pass" | "Pass priority"))).unwrap_or(0)
+        };
+        let s = server("keep", true);
+        // Solo.
+        let (_, body) = send(&s, LOOPBACK, "POST", "/new", r#"{"seed":5}"#).await;
+        let mut state: Value = serde_json::from_str(&body).unwrap();
+        let mut asked = false;
+        for _ in 0..200 {
+            if let Some(id) = land(&state, 0) {
+                let (status, body) = send(&s, LOOPBACK, "POST", "/autotap", format!(r#"{{"object_id":{id},"keep":[]}}"#)).await;
+                assert_eq!(status, StatusCode::OK, "{body}");
+                let offered: Value = serde_json::from_str(&body).unwrap();
+                assert_eq!(offered["ways"].as_array().map(Vec::len), Some(1), "{body}");
+                assert!(holds(&offered, 0, id), "the land was offered, not played");
+                let (status, body) = send(&s, LOOPBACK, "POST", "/autotap", format!(r#"{{"object_id":{id}}}"#)).await;
+                assert_eq!(status, StatusCode::OK, "{body}");
+                let played: Value = serde_json::from_str(&body).unwrap();
+                assert!(!holds(&played, 0, id), "without the list it is played");
+                asked = true;
+                break;
+            }
+            let (status, body) = send(&s, LOOPBACK, "POST", "/action", format!(r#"{{"index":{}}}"#, step(&state))).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            state = serde_json::from_str(&body).unwrap();
+        }
+        assert!(asked, "the solo game came to a land to play");
+
+        // Networked: the host on the loopback, the guest a LAN peer.
+        let (_, body) = send(&s, LOOPBACK, "POST", "/lobby/create", lobby_body(good_deck(), None)).await;
+        let host: Value = serde_json::from_str(&body).unwrap();
+        let code = host["code"].as_str().unwrap().to_string();
+        let (_, body) = send(&s, LAN_PEER, "POST", "/lobby/join", lobby_body(good_deck(), Some(&code))).await;
+        let guest: Value = serde_json::from_str(&body).unwrap();
+        let seats = [(LOOPBACK, host["token"].as_str().unwrap().to_string()),
+                     (LAN_PEER, guest["token"].as_str().unwrap().to_string())];
+        let at = |seat: usize| format!("code={code}&seat={seat}&token={}", seats[seat].1);
+        let mut asked = false;
+        'game: for _ in 0..400 {
+            for (seat, &(peer, _)) in seats.iter().enumerate() {
+                let (_, body) = send(&s, peer, "GET", &format!("/m/state?{}", at(seat)), "").await;
+                let st: Value = serde_json::from_str(&body).unwrap();
+                if st["view"]["legal"].as_array().unwrap().is_empty() { continue; }
+                if let Some(id) = land(&st, seat) {
+                    let uri = format!("/m/autotap?{}", at(seat));
+                    let (status, body) = send(&s, peer, "POST", &uri, format!(r#"{{"object_id":{id},"keep":[]}}"#)).await;
+                    assert_eq!(status, StatusCode::OK, "seat {seat}: {body}");
+                    let offered: Value = serde_json::from_str(&body).unwrap();
+                    assert_eq!(offered["ways"].as_array().map(Vec::len), Some(1), "{body}");
+                    assert!(holds(&offered, seat, id), "seat {seat}: the land was offered, not played");
+                    asked = true;
+                    break 'game;
+                }
+                let (status, body) = send(&s, peer, "POST", &format!("/m/action?{}", at(seat)),
+                    format!(r#"{{"index":{}}}"#, step(&st))).await;
+                assert_eq!(status, StatusCode::OK, "{body}");
+            }
+        }
+        assert!(asked, "the networked game came to a land to play");
     }
 
     /// A1.5cj: `/m/suggest` ranks a deciding seat's choice, at both budgets.

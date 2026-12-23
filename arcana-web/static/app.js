@@ -374,8 +374,9 @@
     state: () => M.active() ? call("GET", "/m/state" + M.qs()) : call("GET", "/state"),
     action: (index) => M.active() ? call("POST", "/m/action" + M.qs(), { index }) : call("POST", "/action", { index }),
     combat: (body) => M.active() ? call("POST", "/m/combat" + M.qs(), body) : call("POST", "/combat", body),
-    autotap: (objectId) => M.active() ? call("POST", "/m/autotap" + M.qs(), { object_id: objectId }) : call("POST", "/autotap", { object_id: objectId }),
-    activate: (objectId) => M.active() ? call("POST", "/m/activate" + M.qs(), { object_id: objectId }) : call("POST", "/activate", { object_id: objectId }),
+    // With `keep` (permanents to leave untapped) the answer only offers the ways.
+    autotap: (objectId, keep) => call("POST", M.active() ? "/m/autotap" + M.qs() : "/autotap", keep ? { object_id: objectId, keep } : { object_id: objectId }),
+    activate: (objectId, keep) => call("POST", M.active() ? "/m/activate" + M.qs() : "/activate", keep ? { object_id: objectId, keep } : { object_id: objectId }),
     // a suggested play (its taps, then its cast), applied in one request
     play: (plan) => M.active() ? call("POST", "/m/play" + M.qs(), { plan }) : call("POST", "/play", { plan }),
     // `stops`, when given, is the player's stops code (the play screen's strip).

@@ -131,6 +131,10 @@
   .land i.any { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-muted); background: var(--bg-offset); }
   .land.tapped .ms, .land.tapped i.any { opacity: .35; }
   .land.can { border-color: var(--target); }
+  /* What the play being chosen would tap, and what was kept out of it. */
+  .land.pay { border-color: var(--text); background: var(--bg-offset); color: var(--text); }
+  .land.kept { border: 1px dashed var(--text-muted); }
+  .unit.pay { border: 2px solid var(--text); }
 
   /* ---- the hand ---- */
   #hand { grid-area: hand; display: flex; justify-content: center; gap: 11px; min-width: 0; padding-top: 18px; min-height: calc(var(--u) * 1.24 + 18px); }
@@ -165,11 +169,15 @@
   .opts button { position: relative; min-height: 40px; padding: 7px 12px; font-size: 14px; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
   .opts.two button { min-height: 50px; font-size: 16px; text-align: center; }
   .opts + .go { margin-top: 10px; }
+  /* A number chosen by steps; with far to go, the least and the most at its ends. */
+  .step { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 8px; }
+  .step.far { grid-template-columns: 44px 52px 1fr 52px 44px; }
+  .step button { height: 44px; padding: 0; font-size: 22px; line-height: 1; text-align: center; }
+  .step button.end { font-size: 15px; }
+  .step output { text-align: center; font-family: var(--font-serif); font-size: 24px; }
   /* Choosing an X. */
   .xstep { display: grid; gap: 8px; margin-bottom: 10px; }
-  .xrow { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 8px; }
-  .xrow button { height: 44px; padding: 0; font-size: 22px; line-height: 1; }
-  .xrow output { text-align: center; font-family: var(--font-serif); font-size: 24px; }
+  .xstep .foot { margin: 0; text-align: center; }
   .xstep > button { position: relative; min-height: 48px; padding: 7px 12px; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
   .xstep + .go { margin-top: 0; }
   .go { flex: none; position: relative; display: flex; }
@@ -186,8 +194,9 @@
   .foot { flex: none; margin: 9px 0 0; font-size: 13px; color: var(--text-muted); }
   .deal { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0; }
   .deal span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .deal b { min-width: 20px; text-align: center; }
-  .deal button { min-width: 34px; min-height: 34px; text-align: center; padding: 0; }
+  .deal .step { grid-template-columns: 34px 24px 34px; }
+  .deal .step button { height: 34px; font-size: 18px; }
+  .deal .step output { font: inherit; font-weight: 700; }
   #dock .dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--text-muted); animation: wait-pulse 1.1s ease-in-out infinite; }
   @keyframes wait-pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
   body.busy #table button:not(.pile) { cursor: progress; }
@@ -456,14 +465,69 @@ function narrowing(acts, chosen, heads) {
   if (!inSight) return { buttons: distinct(rest.map((r) => r.a), (a) => a.label).map((a) => ({ label: a.label, act: a })), targets: new Map() };
   return { buttons: done.map((a) => ({ label: a.label, act: a })), targets };
 }
-function beginPick(card, acts, title, said) {
+function beginPick(card, acts, title, said, again) {
   acts = distinct(acts, (a) => a.label);
   if (!acts.length) return;
   // One way with nothing to aim: selecting the card was the choice. A
   // target is always chosen, even the only one, and so is an X (`said`:
   // it just was).
   if (acts.length === 1 && !(acts[0].targets || []).length && (said || acts[0].x == null)) return send(acts[0]);
-  G.pick = { card, acts, title, chosen: [] };
+  // `again` asks the server for the card's ways with some permanents kept
+  // untapped; a narrower choice among the same ways keeps what was kept.
+  const from = !again && G.pick && G.pick.card && card && G.pick.card.id === card.id ? G.pick : null;
+  G.pick = { card, acts, title, chosen: [], again: again || (from && from.again) || null, keep: from ? from.keep : new Set(), whole: !!again };
+  draw();
+}
+/** What a pick or a choice offers now: targets on the table, buttons, and
+    for ways that differ only in their X one stepper (`steps`), least first. */
+function offered(q) {
+  const p = G.pick, n = q === "pick" ? narrowing(p.acts, p.chosen, !p.asked) : narrowing(choices(), [], false);
+  if (q === "pick" && p.ways) n.buttons = p.ways;
+  const stem = (o) => o.acts && o.acts[0].x != null ? o.label.replace(/ \(X=\d+\)/, "") : null;
+  const byStem = new Map();
+  for (const o of n.buttons) if (stem(o) != null) byStem.set(stem(o), (byStem.get(stem(o)) || []).concat(o));
+  n.steps = [...byStem].filter(([, os]) => os.length > 1).map(([name, os]) => [name, os.sort((a, b) => a.acts[0].x - b.acts[0].x)]);
+  n.buttons = n.buttons.filter((o) => !n.steps.some(([, os]) => os.includes(o)));
+  return n;
+}
+/** Where a stepper stands among its ways: at the X last shown, or the most
+    below it that can still be paid for; at first, the most there is. */
+function xAt(name, os) {
+  const want = (G.pick.xs || {})[name];
+  let k = os.length - 1;
+  while (want != null && k > 0 && os[k].acts[0].x > want) k--;
+  return k;
+}
+/** The permanents the play being chosen would tap for mana, known once
+    every way still open taps the same ones. Null before that, and for a
+    choice whose ways carry no plan. */
+function paying(q) {
+  if (q !== "pick" || !G.pick.again) return null;
+  const n = offered(q), open = [];
+  for (const [name, os] of n.steps) open.push(...os[xAt(name, os)].acts);
+  for (const o of n.buttons) open.push(...(o.acts || (o.act ? [o.act] : [])));
+  for (const acts of n.targets.values()) open.push(...acts);
+  const each = new Set(open.map((a) => [...(a.taps || [])].sort((x, y) => x - y).join()));
+  return each.size === 1 ? new Set(open[0].taps || []) : null;
+}
+const pays = (id) => !!G.paying && G.paying.has(id);
+const isKept = (id) => !!(G.pick && G.pick.again && G.pick.keep.has(id));
+/** Keep a permanent untapped for the play being chosen, or let it pay
+    again. The server finds the ways anew, and the choice so far stands
+    where it still can. */
+async function keepBack(id) {
+  const p = G.pick, keep = new Set(p.keep), heads = new Set(p.acts.map(head));
+  keep.delete(id) || keep.add(id);
+  if (!(await ask(() => p.again([...keep])))) {
+    if (keep.has(id) && G.pick === p) { G.hint = "Nothing else can pay for " + p.card.name + ", so that one has to be tapped."; draw(); }
+    return;
+  }
+  if (G.pick !== p) return;
+  const ways = distinct(G.resp.ways || [], (a) => a.label), same = ways.filter((w) => heads.has(head(w)));
+  p.keep = keep;
+  if (p.whole || !same.length) { p.acts = ways; p.whole = true; } else p.acts = same;
+  const n = narrowing(p.acts, p.chosen, false);
+  if (p.chosen.length && !n.targets.size && !n.buttons.length) p.chosen = [];
   draw();
 }
 function choose(key) {
@@ -652,6 +716,7 @@ function draw() {
   hidePeek();
   pictured = new Set();
   const on = usable(q), aimed = new Set(), aimedAt = new Set();
+  G.paying = paying(q);
   for (const s of G.resp.table.stack) for (const t of s.aims || []) (t.player != null ? aimedAt : aimed).add(t.player != null ? t.player : t.object);
 
   drawPlayer($("foe"), foe, foeName(), q, aimedAt);
@@ -815,7 +880,7 @@ function drawField(box, p, on, aimed, q) {
   for (const c of p.battlefield) {
     const m = G.marks.get(c.id), how = on.get(c.id);
     if (c.is_land && c.power == null && !m && !aimed.has(c.id) && !(how && how.can && !how.mana)) {
-      const k = c.name + (c.tapped ? "/t" : "") + (how && how.can ? "/c" : "");
+      const k = c.name + (c.tapped ? "/t" : "") + (how && how.can ? "/c" : "") + (pays(c.id) ? "/w" : isKept(c.id) ? "/k" : "");
       lands.has(k) ? lands.get(k).push(c) : lands.set(k, [c]);
       continue;
     }
@@ -840,12 +905,15 @@ function drawField(box, p, on, aimed, q) {
   const rear = two ? h("div", "units rear", null, ...back.map(tile)) : null;
   const strip = h("div", "lands", null, ...[...lands.values()].sort((a, b) => a[0].tapped - b[0].tapped).map((g) => {
     const c = g[0], how = on.get(c.id), sym = Object.keys(BASIC).filter((t) => c.type_line.includes(t)).map((t) => BASIC[t]);
-    const b = cardButton("land" + (c.tapped ? " tapped" : "") + (how && how.can ? " can" : ""), c, "l" + p.id + c.name + c.tapped);
+    const pay = pays(c.id), kept = isKept(c.id);
+    const b = cardButton("land" + (c.tapped ? " tapped" : "") + (how && how.can ? " can" : "") + (pay ? " pay" : kept ? " kept" : ""), c,
+      "l" + p.id + c.name + c.tapped + (pay ? "w" : kept ? "k" : ""));
     const icon = () => sym.length === 1 ? A.renderMana("{" + sym[0] + "}") : h("i", "any");
     for (let i = 0; i < Math.min(g.length, 6); i++) b.append(icon());
-    b.append(c.name + (g.length > 6 ? " ×" + g.length : ""));
-    b.setAttribute("aria-label", g.length + " " + c.name + (c.tapped ? ", tapped" : ", ready") + (how ? (how.mana ? ", tap one for mana" : ", you can choose this") : ""));
-    b.onclick = how ? () => act(how.run) : () => enlarge(c);
+    b.append(c.name + (g.length > 6 ? " ×" + g.length : "") + (kept ? ", kept" : ""));
+    b.setAttribute("aria-label", g.length + " " + c.name + (c.tapped ? ", tapped" : ", ready")
+      + (pay ? ", pays for this; select to keep one untapped" : kept ? ", kept untapped; select to let one pay" : how ? (how.mana ? ", tap one for mana" : ", you can choose this") : ""));
+    b.onclick = pay || kept ? () => act(() => keepBack(c.id)) : how ? () => act(how.run) : () => enlarge(c);
     return b;
   }));
   box.replaceChildren(...[strip, rear, row].filter(Boolean));
@@ -860,6 +928,8 @@ function unit(c, n, how, aimed, q) {
   else if (q === "pick" && how && how.on) state = "Chosen";
   else if (G.blocker === c.id) state = "Blocks which?";
   else if (aimed) state = "Targeted";
+  else if (pays(c.id)) { cls += " pay"; state = "Pays for this"; }
+  else if (isKept(c.id)) state = "Kept";
   else if (c.tapped) state = "Tapped";
   if (aimed) cls += " aim";
   if (c.tapped && !m.attacking) cls += " tapped";
@@ -877,7 +947,7 @@ function unit(c, n, how, aimed, q) {
   if (how && how.on != null) b.setAttribute("aria-pressed", how.on);
   for (const x of [n > 1 ? n + " " + name : name, corner, state, ...more, how && how.can ? "you can choose this" : ""]) if (x) bits.push(x);
   b.setAttribute("aria-label", bits.join(", "));
-  b.onclick = how ? () => act(how.run) : () => enlarge(c);
+  b.onclick = how ? () => act(how.run) : pays(c.id) || isKept(c.id) ? () => act(() => keepBack(c.id)) : () => enlarge(c);
   return b;
 }
 const at = (d) => d.Player !== undefined ? "" : " " + (G.card.get(d.Planeswalker !== undefined ? d.Planeswalker : d.Battle) || { name: "" }).name;
@@ -961,7 +1031,17 @@ function asking(q, on) {
     if (p.asked) return [words(v.prompt || "Choose what else"), p.chosen.length + " chosen."];
     if (p.title) return [p.title, ""];
     const modes = !p.chosen.length && distinct(p.acts, head).length > 1;
-    return [modes ? "How do you want to use " + p.card.name + "?" : (p.chosen.length ? "Choose another target for " : "Choose a target for ") + p.card.name, ""];
+    const lit = G.paying ? [...G.paying] : [], what = lit.every((id) => (G.card.get(id) || {}).is_land) ? "lands" : "permanents";
+    const pay = lit.length ? "The lit " + what + " pay for it. Select one to keep it untapped."
+      : p.again && p.keep.size ? "Select what you kept to let it pay again." : "";
+    // Nothing but an X to choose is asked for as that, even when only one
+    // X can be paid for.
+    const n = offered(q), one = !n.steps.length && n.buttons.length === 1 ? n.buttons[0].act || n.buttons[0].acts[0] : null;
+    const lone = one && one.x != null && !(one.targets || []).length ? one.x : null;
+    const onlyX = !n.targets.size && (lone != null || n.steps.length === 1 && !n.buttons.length);
+    return [onlyX ? "Choose X for " + p.card.name : modes ? "How do you want to use " + p.card.name + "?"
+      : (p.chosen.length ? "Choose another target for " : "Choose a target for ") + p.card.name,
+      [lone != null ? "Only X = " + lone + " can be paid for." : "", pay].filter(Boolean).join(" ")];
   }
   if (q === "choice") {
     if (v.prompt) return [v.prompt, ""];
@@ -1033,15 +1113,9 @@ function drawDock(q, on) {
   if (q === "assigndamage") kids.push(dealBox(r.combat.damage));
   if (q === "pick" || q === "choice") {
     if (!G.pick || G.pick.asked) kids.push(...(r.looking || []).map((c) => cardLine(c, "k")));
-    const n = q === "pick" ? narrowing(G.pick.acts, G.pick.chosen, !G.pick.asked) : narrowing(choices(), [], false);
-    if (q === "pick" && G.pick.ways) n.buttons = G.pick.ways;
     // Ways that differ only in their X are one stepper, not a button each.
-    const stem = (o) => o.acts && o.acts[0].x != null ? o.label.replace(/ \(X=\d+\)/, "") : null;
-    const byStem = new Map();
-    for (const o of n.buttons) if (stem(o) != null) byStem.set(stem(o), (byStem.get(stem(o)) || []).concat(o));
-    const steps = [...byStem].filter(([, os]) => os.length > 1);
-    n.buttons = n.buttons.filter((o) => !steps.some(([, os]) => os.includes(o)));
-    kids.push(...steps.map(([name, os], i) => xStepper(name, os, i)));
+    const n = offered(q);
+    kids.push(...n.steps.map(([name, os], i) => xStepper(name, os, i)));
     const list = n.buttons.map((o, i) => {
       const done = q === "pick" && G.pick.chosen.length > 0 && n.targets.size > 0;
       const b = button(null, "", "opt" + i, () => {
@@ -1090,24 +1164,50 @@ function drawDock(q, on) {
   if (notes.length) kids.push(p("foot", notes.join(" ")));
   $("dock").replaceChildren(...kids);
 }
-/** Choosing an X: less, more, and the play at the X shown. It starts at the
-    most that can be paid for. */
-function xStepper(name, os, i) {
-  os.sort((a, b) => a.acts[0].x - b.acts[0].x);
-  const at = G.pick.xs || (G.pick.xs = {});
-  const k = Math.min(at[name] ?? os.length - 1, os.length - 1), o = os[k], x = o.acts[0].x;
-  const turn = (by, sign, key, label) => {
-    const b = button(sign, "", key + i, () => { at[name] = k + by; draw(); });
-    b.disabled = k + by < 0 || k + by >= os.length; b.setAttribute("aria-label", label + " (X = " + x + ")");
-    return b;
+/** A number chosen by steps: less, the number, more, and with far to go
+    the least and the most, each showing the number it gives. `o`: where it
+    stands (`n`) between `least` and `most`, its `text`, `show(n)` for an
+    end's face, `what` it counts for a screen reader, `keys` for its buttons
+    (least, less, more, most) and `to(n)`, which takes the number chosen. */
+function stepper(o) {
+  const [kLeast, kLess, kMore, kMost] = o.keys;
+  const b = (to, face, key, label, cls) => {
+    const e = button(face, cls || "", key, () => o.to(to));
+    e.disabled = to < o.least || to > o.most || to === o.n; e.setAttribute("aria-label", label);
+    return e;
   };
-  const value = h("output", "tnum", "X = " + x); value.setAttribute("aria-live", "polite");
+  const value = h("output", "tnum", o.text); value.setAttribute("aria-live", "polite");
+  const far = !!kLeast && o.most - o.least > 2;
+  const kids = [b(o.n - 1, "−", kLess, "Less " + o.what), value, b(o.n + 1, "+", kMore, "More " + o.what)];
+  if (far) {
+    kids.unshift(b(o.least, String(o.show(o.least)), kLeast, "The least " + o.what + ": " + o.show(o.least), "end"));
+    kids.push(b(o.most, String(o.show(o.most)), kMost, "The most " + o.what + ": " + o.show(o.most), "end"));
+  }
+  return h("div", "step" + (far ? " far" : ""), null, ...kids);
+}
+/** Choosing an X: the stepper, the play at the X shown, and what that
+    taps. It starts at the most that can be paid for; what it would tap is
+    lit on the table. */
+function xStepper(name, os, i) {
+  const at = G.pick.xs || (G.pick.xs = {}), k = xAt(name, os), o = os[k], x = (j) => os[j].acts[0].x;
+  const row = stepper({ n: k, least: 0, most: os.length - 1, text: "X = " + x(k), show: x, what: "X",
+    keys: ["xleast" + i, "xless" + i, "xmore" + i, "xmost" + i], to: (j) => { at[name] = x(j); draw(); } });
   const own = G.pick.card ? G.pick.card.name + " — " : null;
   const go = button(null, "primary", "xgo" + i, () => beginPick(G.pick.card, o.acts, undefined, true));
   go.append(...drawn(own && o.label.startsWith(own) ? o.label.slice(own.length) : o.label));
   const c = G.pick.card ? chance((l) => l.source === G.pick.card.id && l.label.split(" → ")[0] === o.label) : null;
   if (c) go.append(c);
-  return h("div", "xstep", null, h("div", "xrow", null, turn(-1, "−", "xless", "Less"), value, turn(1, "+", "xmore", "More")), go);
+  const cost = G.pick.again ? tapsNote(o.acts[0]) : null;
+  return h("div", "xstep", null, row, go, cost ? h("p", "foot", cost) : null);
+}
+/** What a way's taps leave: "Taps 3 and leaves 2 untapped." Counted in
+    the permanents that could be tapped for mana now. */
+function tapsNote(a) {
+  const taps = a.taps || [], free = new Set(legal().filter((l) => l.mana).map((l) => l.source));
+  const left = [...free].filter((id) => !taps.includes(id)).length, kept = G.pick.keep.size;
+  if (!taps.length) return view().players[mySeat()].mana_pool ? "Paid with the mana you have made." : "Taps nothing.";
+  if (!left) return "Taps everything you have.";
+  return "Taps " + taps.length + " and leaves " + left + " untapped" + (kept ? ", " + kept + " of them kept." : ".");
 }
 function button(label, cls, key, run) {
   const b = h("button", cls, label); b.type = "button"; b.dataset.k = key; b.onclick = () => act(run);
@@ -1136,9 +1236,9 @@ function dealBox(groups) {
     const m = dealt(g), left = g.power - total(g);
     box.append(h("p", "foot", G.card.get(g.attacker).name + " deals " + g.power));
     for (const [i, t] of g.targets.entries()) {
-      const step = (by, text) => { const b = button(text, "", "d" + g.attacker + "/" + t + by, () => { m.set(t, m.get(t) + by); draw(); });
-        b.disabled = by < 0 ? m.get(t) < 1 : left < 1; b.setAttribute("aria-label", (by < 0 ? "Less to " : "More to ") + G.card.get(t).name); return b; };
-      box.append(h("div", "deal", null, h("span", "", G.card.get(t).name + (m.get(t) >= g.lethal[i] ? ", dies" : "")), step(-1, "−"), h("b", "tnum", m.get(t)), step(1, "+")));
+      const n = m.get(t), key = "d" + g.attacker + "/" + t;
+      box.append(h("div", "deal", null, h("span", "", G.card.get(t).name + (n >= g.lethal[i] ? ", dies" : "")),
+        stepper({ n, least: 0, most: n + left, text: n, what: "to " + G.card.get(t).name, keys: [null, key + "-1", key + "1", null], to: (v) => { m.set(t, v); draw(); } })));
     }
     box.append(h("p", "foot", !left ? "All of it is assigned." : g.trample && dealOk(g) ? left + " tramples over."
       : g.trample ? left + " left. Each blocker needs enough to die before the rest tramples over." : left + " left to assign."));
@@ -1296,12 +1396,15 @@ function openWays(c, ways) {
 }
 async function castCard(c) {
   if (!(await ask(() => A.Api.autotap(c.id), (c.is_land ? "Play " : "Cast ") + c.name))) return;
-  beginPick(c, G.resp.ways || []);
+  beginPick(c, G.resp.ways || [], undefined, false, (keep) => A.Api.autotap(c.id, keep));
 }
 async function usePermanent(c) {
   const now = () => legal().filter((a) => a.source === c.id && !a.mana && !/^(Cast|Play) /.test(a.label));
-  if (!now().length && !(await ask(() => A.Api.activate(c.id), "Use " + c.name))) return;
-  beginPick(c, G.resp.ways && G.resp.ways.length ? G.resp.ways : now());
+  // The ways are this answer's. An earlier answer's ways belong to
+  // another card.
+  let ways = [];
+  if (!now().length) { if (!(await ask(() => A.Api.activate(c.id), "Use " + c.name))) return; ways = G.resp.ways || []; }
+  if (ways.length) beginPick(c, ways, undefined, false, (keep) => A.Api.activate(c.id, keep)); else beginPick(c, now());
 }
 
 const SKIPS = [["combat", "C", "To combat"], ["end_of_turn", "E", "To the end of this turn"], ["my_next_turn", "N", "To your next turn"]];

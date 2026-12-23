@@ -4390,9 +4390,14 @@ pub fn auto_tap_for_keys<K: PartialEq>(
 /// payments of one cast) are one way, the first listed. In the order found:
 /// cheapest first. Empty if no play is ever legal. It plans on a clone and
 /// changes nothing.
+///
+/// `may_tap` says which mana abilities the walk may use: a person keeping a
+/// land untapped leaves its abilities out, and the walk pays with the rest
+/// or finds fewer ways.
 pub fn auto_tap_ways<K: PartialEq>(
     state: &GameState, registry: &CardRegistry, player: PlayerId,
     cost: Option<&crate::mana::ManaCost>, is_play: impl Fn(&Action) -> bool,
+    may_tap: impl Fn(&Action) -> bool,
     key_of: impl Fn(&GameState, &Action) -> K,
 ) -> Vec<(Vec<Action>, Action, K)> {
     crate::exact::count(|c| c.planner_walks += 1);
@@ -4409,7 +4414,7 @@ pub fn auto_tap_ways<K: PartialEq>(
             if !ways.iter().any(|(_, _, k)| *k == key) { ways.push((seq.clone(), a.clone(), key)); }
         }
         let candidates: Vec<Action> = legal.into_iter()
-            .filter(|a| is_mana_activation(&sim, a, registry)).collect();
+            .filter(|a| is_mana_activation(&sim, a, registry) && may_tap(a)).collect();
         if candidates.is_empty() { break; }
         let pick = choose_mana_source(&sim, player, &candidates, cost, registry);
         seq.push(pick.clone());
