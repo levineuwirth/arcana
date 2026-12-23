@@ -161,7 +161,9 @@ fn choose_attackers(
             decls.push(AttackerDeclaration { attacker: *id, defending });
         }
         if quit { return Ok(None); }
-        match match_attack(legal, &decls) {
+        // Checked against the rules: past 1,024 declarations the list
+        // holds only single attackers and everyone at once.
+        match arcana_core::legal_actions::legal_attack_declaration(state, state.active_player(), &decls) {
             Some(action) => return Ok(Some(action)),
             None => println!("  that attack isn't legal here — try again"),
         }

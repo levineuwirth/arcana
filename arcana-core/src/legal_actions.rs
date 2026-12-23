@@ -1519,15 +1519,26 @@ fn permute_capped(
     }
 }
 
-/// Emit the empty declaration (no attacks) plus one declaration per
-/// eligible attacker targeting each possible defender. Multi-attacker
-/// combinations are deferred (see module docs).
-fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<Action> {
-    // Declining to attack is always legal (CR 508.1 — declaring 0 attackers).
-    let mut out = vec![Action::DeclareAttackers { attackers: Vec::new() }];
+/// Who `active` may attack with and whom each may attack.
+struct AttackSlots {
+    opponents: Vec<PlayerId>,
+    /// Every opponent's planeswalkers, then battles, in id order.
+    extra_defenders: Vec<DefendingEntity>,
+    /// Each creature able to attack, in id order, with its legal defenders.
+    /// A creature with none is left out.
+    slots: Vec<(ObjectId, Vec<DefendingEntity>)>,
+}
 
-    let opponents: Vec<PlayerId> = state.opponents_of(active).collect();
-    if opponents.is_empty() { return out; }
+/// The attackers and defenders of a declaration by `active`: what the
+/// enumerator builds its list from and what [`legal_attack_declaration`]
+/// checks a declaration against.
+fn attack_slots(state: &GameState, active: PlayerId) -> AttackSlots {
+    let mut found = AttackSlots {
+        opponents: state.opponents_of(active).collect(),
+        extra_defenders: Vec::new(),
+        slots: Vec::new(),
+    };
+    if found.opponents.is_empty() { return found; }
 
     let mut eligible_ids: Vec<ObjectId> = state.objects
         .objects_in_zone(Zone::Battlefield)
@@ -1535,49 +1546,118 @@ fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<A
         .map(|o| o.id)
         .collect();
     eligible_ids.sort();
-    if eligible_ids.is_empty() { return out; }
+    if eligible_ids.is_empty() { return found; }
 
     // Planeswalker / battle defenders (shared across attackers; CR 508.4).
     // The Siege protector-designation rule (CR 310.6) is not modeled — any
     // opponent's battle is attackable, mirroring planeswalkers.
-    let mut extra_defenders: Vec<DefendingEntity> = Vec::new();
-    for &opp in &opponents {
+    for &opp in &found.opponents {
         let mut pws: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
             .filter(|o| o.controller == opp && state.is_planeswalker_now(o.id)).map(|o| o.id).collect();
         pws.sort();
-        extra_defenders.extend(pws.into_iter().map(DefendingEntity::Planeswalker));
+        found.extra_defenders.extend(pws.into_iter().map(DefendingEntity::Planeswalker));
         let mut battles: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
             .filter(|o| o.controller == opp && o.characteristics.types.is_battle())
             .map(|o| o.id).collect();
         battles.sort();
-        extra_defenders.extend(battles.into_iter().map(DefendingEntity::Battle));
+        found.extra_defenders.extend(battles.into_iter().map(DefendingEntity::Battle));
     }
 
     // Each attacker's legal defenders: opponent players NOT goading it
     // (CR 701.38a — Goad only restricts the choose-the-player branch) + every
     // planeswalker/battle defender.
-    let slots: Vec<(ObjectId, Vec<DefendingEntity>)> = eligible_ids.iter().filter_map(|&atk| {
+    found.slots = eligible_ids.iter().filter_map(|&atk| {
         let goaders = state.goaders_of(atk);
-        let mut defs: Vec<DefendingEntity> = opponents.iter()
+        let mut defs: Vec<DefendingEntity> = found.opponents.iter()
             .filter(|opp| !goaders.contains(opp))
             .map(|&opp| DefendingEntity::Player(opp))
             .collect();
-        defs.extend(extra_defenders.iter().copied());
+        defs.extend(found.extra_defenders.iter().copied());
         if defs.is_empty() { None } else { Some((atk, defs)) }
     }).collect();
+    found
+}
+
+/// The attack tax of one defender (Ghostly Prison, Propaganda): owed for
+/// each creature attacking a taxed player, nothing for a planeswalker or a
+/// battle.
+fn defender_tax(state: &GameState, defending: DefendingEntity) -> u32 {
+    match defending {
+        DefendingEntity::Player(opp) => state.attack_tax_total(opp),
+        _ => 0,
+    }
+}
+
+/// The whole attack tax of a declaration.
+fn attack_tax(state: &GameState, decl: &[AttackerDeclaration]) -> u32 {
+    decl.iter().map(|d| defender_tax(state, d.defending)).sum()
+}
+
+/// Is `chosen` a legal attack declaration by `active`, checked against the
+/// rules and not against the enumerated list? The list is complete only up
+/// to [`MAX_COMBAT_ENUM`]; past it, it holds no attack, each single
+/// attacker, and everyone at one defender, so a player who built any other
+/// attack was refused (roadmap A1.5gi). This is the attack's counterpart of
+/// [`crate::combat::legal_block_declaration`].
+///
+/// A declaration is legal when the attack is being declared by `active`,
+/// every attacker is able to attack and is named once, each attacks a
+/// defender it may attack, the tax can be paid from floating mana, and
+/// every creature that must attack does, unless no declaration with all of
+/// them can be paid for (CR 508.1a, the enumerator's own fallback). Where
+/// the list is complete, this accepts exactly its declarations. Returns the
+/// action with its attackers in id order, as the enumerator writes it.
+pub fn legal_attack_declaration(
+    state: &GameState,
+    active: PlayerId,
+    chosen: &[AttackerDeclaration],
+) -> Option<Action> {
+    let declaring = state.combat.as_ref()
+        .is_some_and(|c| c.phase == CombatPhase::DeclareAttackers);
+    if !declaring || !combat_declaration_pending(state, active) { return None; }
+
+    let AttackSlots { slots, .. } = attack_slots(state, active);
+    let mut seen: crate::collections::HashSet<ObjectId> = Default::default();
+    for d in chosen {
+        let (_, defs) = slots.iter().find(|(atk, _)| *atk == d.attacker)?;
+        if !defs.contains(&d.defending) || !seen.insert(d.attacker) { return None; }
+    }
+    let floated = state.player(active).mana_pool.total() as u32;
+    if attack_tax(state, chosen) > floated { return None; }
+
+    // CR 508.1a: the cheapest declaration holding every creature that must
+    // attack sends each at its cheapest defender. If that can be paid for,
+    // one of them left out makes this declaration illegal.
+    let required: Vec<&(ObjectId, Vec<DefendingEntity>)> = slots.iter()
+        .filter(|(atk, _)| state.must_attack(*atk))
+        .collect();
+    if required.iter().any(|(atk, _)| !seen.contains(atk)) {
+        let least: u32 = required.iter()
+            .map(|(_, defs)| defs.iter().map(|&d| defender_tax(state, d)).min().unwrap_or(0))
+            .sum();
+        if least <= floated { return None; }
+    }
+
+    let mut attackers = chosen.to_vec();
+    attackers.sort_by_key(|d| d.attacker);
+    Some(Action::DeclareAttackers { attackers })
+}
+
+/// Emit the empty declaration (no attacks) plus one declaration per
+/// eligible attacker targeting each possible defender. Multi-attacker
+/// combinations are deferred (see module docs).
+fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<Action> {
+    // Declining to attack is always legal (CR 508.1 — declaring 0 attackers).
+    let mut out = vec![Action::DeclareAttackers { attackers: Vec::new() }];
+
+    let AttackSlots { opponents, extra_defenders, slots } = attack_slots(state, active);
     if slots.is_empty() { return out; }
 
     // Attack tax (Ghostly Prison / Propaganda): a declaration is legal only if
     // its TOTAL tax (summed over attackers attacking a taxed player) fits the
     // active player's FLOATED mana pool (mirrors the apply-side gate).
     let floated = state.player(active).mana_pool.total() as u32;
-    let tax_ok = |decl: &[AttackerDeclaration]| -> bool {
-        let total: u32 = decl.iter().map(|d| match d.defending {
-            DefendingEntity::Player(opp) => state.attack_tax_total(opp),
-            _ => 0,
-        }).sum();
-        total <= floated
-    };
+    let tax_ok = |decl: &[AttackerDeclaration]| attack_tax(state, decl) <= floated;
 
     // Size of the full cross product = ∏(1 + |defenders_i|) (the +1 is the
     // "this attacker declines" option; the all-decline case = the empty
@@ -5496,6 +5576,191 @@ mod tests {
         let decls = actions.iter()
             .filter(|act| matches!(act, Action::DeclareAttackers { .. })).count();
         assert_eq!(decls, 4, "empty + {{a}} + {{b}} + {{a,b}}");
+    }
+
+    // --- A1.5gi: an attack checked against the rules, not the list ---------
+
+    /// A state in which player 0 is declaring attackers.
+    fn declaring_attackers(players: u8) -> GameState {
+        let mut s = GameState::new(players, 0);
+        s.combat = Some(CombatState {
+            phase: CombatPhase::DeclareAttackers, ..CombatState::new() });
+        s
+    }
+
+    fn ready_creature(s: &mut GameState, owner: PlayerId) -> ObjectId {
+        let id = put(s, owner, Zone::Battlefield, creature_chars(2, 2));
+        s.objects.get_mut(id).unwrap().status.summoning_sick = false;
+        id
+    }
+
+    fn attack_key(decl: &[AttackerDeclaration]) -> Vec<(ObjectId, DefendingEntity)> {
+        let mut key: Vec<_> = decl.iter().map(|d| (d.attacker, d.defending)).collect();
+        key.sort_by_key(|&(atk, _)| atk);
+        key
+    }
+
+    /// Every declaration a player could build: each of `creatures` stays
+    /// home or attacks one of `defenders`.
+    fn every_declaration(
+        creatures: &[ObjectId], defenders: &[DefendingEntity],
+    ) -> Vec<Vec<AttackerDeclaration>> {
+        let mut all: Vec<Vec<AttackerDeclaration>> = vec![Vec::new()];
+        for &attacker in creatures {
+            let mut next = all.clone();
+            for decl in &all {
+                for &defending in defenders {
+                    let mut with = decl.clone();
+                    with.push(AttackerDeclaration { attacker, defending });
+                    next.push(with);
+                }
+            }
+            all = next;
+        }
+        all
+    }
+
+    /// Where the list is complete, the checker accepts its declarations and
+    /// no other, and returns the listed action itself.
+    fn assert_the_checker_agrees_with_the_list(
+        s: &GameState, creatures: &[ObjectId], defenders: &[DefendingEntity], what: &str,
+    ) {
+        let listed: Vec<Action> = legal_actions(s, &CardRegistry::new()).into_iter()
+            .filter(|a| matches!(a, Action::DeclareAttackers { .. })).collect();
+        let keys: crate::collections::HashSet<Vec<(ObjectId, DefendingEntity)>> = listed.iter()
+            .map(|a| match a {
+                Action::DeclareAttackers { attackers } => attack_key(attackers),
+                _ => unreachable!(),
+            }).collect();
+        assert_eq!(keys.len(), listed.len(), "{what}: the list repeats no declaration");
+        let mut accepted = 0;
+        for decl in every_declaration(creatures, defenders) {
+            let got = legal_attack_declaration(s, 0, &decl);
+            assert_eq!(got.is_some(), keys.contains(&attack_key(&decl)), "{what}: {decl:?}");
+            if let Some(action) = got {
+                assert!(listed.contains(&action), "{what}: not as listed: {action:?}");
+                accepted += 1;
+            }
+        }
+        assert_eq!(accepted, listed.len(), "{what}: every listed declaration was tried");
+    }
+
+    #[test]
+    fn the_attack_checker_agrees_with_a_complete_list() {
+        use crate::layers::{ContinuousEffect, Duration};
+        // Three creatures able to attack, one that came in this turn and one
+        // tapped; the opponent has a planeswalker.
+        let board = |s: &mut GameState| {
+            let able = [ready_creature(s, 0), ready_creature(s, 0), ready_creature(s, 0)];
+            let sick = put(s, 0, Zone::Battlefield, creature_chars(2, 2));
+            let tapped = ready_creature(s, 0);
+            s.objects.get_mut(tapped).unwrap().tap();
+            let pw = put(s, 1, Zone::Battlefield, Characteristics {
+                types: TypeLine::PLANESWALKER.into(), loyalty: Some(3), ..Default::default() });
+            let creatures = vec![able[0], able[1], able[2], sick, tapped];
+            // The player, the planeswalker, and two that are no defender:
+            // the attacker's own player and a battle that is not there.
+            let defenders = vec![
+                DefendingEntity::Player(1), DefendingEntity::Planeswalker(pw),
+                DefendingEntity::Player(0), DefendingEntity::Battle(9_999),
+            ];
+            (creatures, defenders, pw)
+        };
+
+        let mut s = declaring_attackers(2);
+        let (creatures, defenders, _) = board(&mut s);
+        assert_the_checker_agrees_with_the_list(&s, &creatures, &defenders, "plain");
+
+        let mut s = declaring_attackers(2);
+        let (creatures, defenders, _) = board(&mut s);
+        s.add_continuous_effect(ContinuousEffect::must_attack(
+            creatures[1], creatures[1], Duration::EndOfTurn));
+        assert_the_checker_agrees_with_the_list(&s, &creatures, &defenders, "one must attack");
+
+        // The opponent taxes each attacker 2 and two mana is floating: one
+        // creature may attack the player, any may attack the planeswalker.
+        let mut s = declaring_attackers(2);
+        let (creatures, defenders, pw) = board(&mut s);
+        s.add_continuous_effect(ContinuousEffect::attack_tax(pw, 2, Duration::WhileSourceOnBattlefield));
+        add_mana(&mut s, 0, ManaColor::Red, 2);
+        assert_eq!(s.attack_tax_total(1), 2);
+        assert_the_checker_agrees_with_the_list(&s, &creatures, &defenders, "taxed");
+        s.add_continuous_effect(ContinuousEffect::must_attack(
+            creatures[0], creatures[0], Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::must_attack(
+            creatures[2], creatures[2], Duration::EndOfTurn));
+        assert_the_checker_agrees_with_the_list(&s, &creatures, &defenders, "taxed, two must attack");
+
+        // Taxed with nothing floating and no planeswalker to attack for
+        // free: the creature that must attack cannot, and not attacking is
+        // legal again (CR 508.1a).
+        let mut s = declaring_attackers(2);
+        let a = ready_creature(&mut s, 0);
+        let b = ready_creature(&mut s, 0);
+        let prison = put(&mut s, 1, Zone::Battlefield, Characteristics {
+            types: TypeLine::ENCHANTMENT.into(), ..Default::default() });
+        s.add_continuous_effect(ContinuousEffect::attack_tax(prison, 2, Duration::WhileSourceOnBattlefield));
+        s.add_continuous_effect(ContinuousEffect::must_attack(a, a, Duration::EndOfTurn));
+        assert!(legal_attack_declaration(&s, 0, &[]).is_some());
+        assert_the_checker_agrees_with_the_list(
+            &s, &[a, b], &[DefendingEntity::Player(1)], "taxed out of a must-attack");
+
+        // Three players; player 1 has goaded a creature, which then must
+        // attack and may not attack player 1.
+        let mut s = declaring_attackers(3);
+        let a = ready_creature(&mut s, 0);
+        let b = ready_creature(&mut s, 0);
+        s.add_continuous_effect(ContinuousEffect::goad(a, a, 1, Duration::UntilYourNextTurn(1)));
+        assert_the_checker_agrees_with_the_list(
+            &s, &[a, b], &[DefendingEntity::Player(1), DefendingEntity::Player(2)], "goaded");
+    }
+
+    /// Past the cap the list holds no attack, each single attacker and
+    /// everyone at once. An attack by any two of eleven creatures is legal
+    /// and was refused for not being listed.
+    #[test]
+    fn an_attack_the_capped_list_lacks_is_still_legal() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let reg = CardRegistry::new();
+        let mut s = declaring_attackers(2);
+        let able: Vec<ObjectId> = (0..11).map(|_| ready_creature(&mut s, 0)).collect();
+        let at = |attacker| AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) };
+        // Named out of id order, as a player might click them.
+        let two = [at(able[7]), at(able[2])];
+
+        let listed = legal_actions(&s, &reg);
+        assert_eq!(listed.iter().filter(|a| matches!(a, Action::DeclareAttackers { .. })).count(),
+            1 + 11 + 1, "the capped list");
+        assert!(crate::combat::match_attack(&listed, &two).is_none(), "which lacks the pair");
+
+        let action = legal_attack_declaration(&s, 0, &two).expect("two of eleven may attack");
+        assert_eq!(action, Action::DeclareAttackers { attackers: vec![at(able[2]), at(able[7])] },
+            "in id order, as the enumerator writes a declaration");
+        assert!(legal_attack_declaration(&s, 0, &[at(able[2]), at(able[2])]).is_none(),
+            "a creature attacks once");
+        let (after, _) = crate::engine::step(s.clone(), action, &reg);
+        let attacking: Vec<ObjectId> = after.combat.as_ref().unwrap()
+            .attackers.iter().map(|a| a.object_id).collect();
+        assert_eq!(attacking, vec![able[2], able[7]], "and the engine applies it");
+
+        // One that must attack is in every legal declaration, listed or not.
+        s.add_continuous_effect(ContinuousEffect::must_attack(able[0], able[0], Duration::EndOfTurn));
+        assert!(legal_attack_declaration(&s, 0, &two).is_none());
+        assert!(legal_attack_declaration(&s, 0, &[at(able[0]), at(able[7])]).is_some());
+    }
+
+    /// An attack is declared once, as the step begins.
+    #[test]
+    fn an_attack_is_declared_only_when_one_is_asked_for() {
+        let mut s = declaring_attackers(2);
+        let a = ready_creature(&mut s, 0);
+        let decl = [AttackerDeclaration { attacker: a, defending: DefendingEntity::Player(1) }];
+        assert!(legal_attack_declaration(&s, 0, &decl).is_some());
+        assert!(legal_attack_declaration(&s, 1, &decl).is_none(), "not by the other player");
+        s.combat.as_mut().unwrap().phase = CombatPhase::PostDeclareAttackers;
+        assert!(legal_attack_declaration(&s, 0, &decl).is_none(), "not once attackers are declared");
+        s.combat = None;
+        assert!(legal_attack_declaration(&s, 0, &decl).is_none(), "not outside combat");
     }
 
     #[test]

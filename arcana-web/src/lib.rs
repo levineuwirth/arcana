@@ -39,7 +39,7 @@ use arcana_core::catalog::{card_info, CardInfo};
 use arcana_core::deck::parse_deck_text;
 use arcana_core::combat::{
     attacker_options, blocker_options, damage_targets, legal_block_declaration,
-    lethal_assignment, match_attack, match_damage,
+    lethal_assignment, match_damage,
     AttackerDeclaration, BlockerDeclaration, DamageAssignment,
     DefendingEntity,
 };
@@ -1069,6 +1069,22 @@ fn panic_text(p: &(dyn std::any::Any + Send)) -> String {
 /// Brute / Goad / …) was left out — so "Declare no attackers" / a partial set is
 /// illegal. Names those creatures; `None` when the cause is something else (the
 /// caller then falls back to the generic "not legal" note).
+/// The action `sub` stands for, if `seat` may take it now. An attack or a
+/// block is checked against the rules, which also refuses one sent outside
+/// its step; the legal list is complete only up to 1,024 declarations, and
+/// past that it lacks most of what a player can build (roadmap A1.5gi). A
+/// damage assignment is matched against the list.
+fn combat_action(
+    state: &GameState, legal: &[Action], seat: PlayerId, sub: &CombatSubmission,
+) -> Option<Action> {
+    match sub {
+        CombatSubmission::Attackers { attackers } =>
+            arcana_core::legal_actions::legal_attack_declaration(state, seat, attackers),
+        CombatSubmission::Blockers { blockers } => legal_block_declaration(state, seat, blockers),
+        CombatSubmission::Damage { distributions } => match_damage(legal, distributions),
+    }
+}
+
 fn illegal_attack_reason(
     state: &GameState, registry: &CardRegistry, seat: PlayerId, attackers: &[AttackerDeclaration],
 ) -> Option<String> {
@@ -1749,12 +1765,14 @@ impl GameCore {
         Ok(())
     }
 
-    /// Apply an incremental combat declaration built by the frontend. The picked
-    /// set is matched against the cached legal enumeration via the
-    /// [`arcana_core::combat`] matchers (so all combat rules — menace,
-    /// trample, the 1024-declaration cap — stay engine-side); an empty set is the
-    /// always-legal "no attacks / no blocks". Returns [`ApplyError::IllegalCombat`]
-    /// if the set isn't a legal declaration, so the frontend can re-prompt.
+    /// Apply an incremental combat declaration built by the frontend. An
+    /// attack or a block is checked against the rules by the engine's own
+    /// checkers ([`arcana_core::legal_actions::legal_attack_declaration`],
+    /// [`legal_block_declaration`]), which also refuse one sent outside its
+    /// step: the cached list is complete only up to 1,024 declarations, and
+    /// a player may build any legal one. A damage assignment is matched
+    /// against the list. Returns [`ApplyError::IllegalCombat`] if the set
+    /// isn't a legal declaration, so the frontend can re-prompt.
     pub fn apply_combat(&mut self, sub: CombatSubmission) -> Result<StateResponse, ApplyError> {
         self.apply_combat_for(HUMAN, sub)
     }
@@ -1763,18 +1781,16 @@ impl GameCore {
     /// (validated against the pending decision).
     pub fn apply_combat_for(&mut self, seat: PlayerId, sub: CombatSubmission) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
-        // On rejection, try to explain WHY (e.g. a must-attack creature was
-        // omitted) instead of a bare "not legal".
-        let (action, reason) = match sub {
-            CombatSubmission::Attackers { attackers } => (
-                match_attack(&self.legal, &attackers),
-                illegal_attack_reason(self.session.state(), self.reg, seat, &attackers),
-            ),
-            CombatSubmission::Blockers { blockers } =>
-                (legal_block_declaration(self.session.state(), seat, &blockers), None),
-            CombatSubmission::Damage { distributions } => (match_damage(&self.legal, &distributions), None),
+        let Some(action) = combat_action(self.session.state(), &self.legal, seat, &sub) else {
+            // Try to explain WHY (e.g. a must-attack creature was omitted)
+            // instead of a bare "not legal".
+            let reason = match &sub {
+                CombatSubmission::Attackers { attackers } =>
+                    illegal_attack_reason(self.session.state(), self.reg, seat, attackers),
+                _ => None,
+            };
+            return Err(ApplyError::IllegalCombat { reason });
         };
-        let action = action.ok_or(ApplyError::IllegalCombat { reason })?;
         self.apply_to_session(action);
         Ok(self.snapshot_for(seat))
     }
@@ -2007,8 +2023,50 @@ mod tests {
 
         // The matcher recovers the declaration the prompt advertised, and the
         // empty set (declare no attackers) is always available here.
+        use arcana_core::combat::match_attack;
         assert!(match_attack(&legal, &[mk()]).is_some());
         assert!(match_attack(&legal, &[]).is_some());
+    }
+
+    /// With eleven creatures able to attack, the legal list holds no attack,
+    /// each one alone and all eleven; the host accepted an attack only if it
+    /// was listed, so attacking with two was "not legal". A block sent while
+    /// attackers are still being declared is refused.
+    #[test]
+    fn the_host_accepts_an_attack_the_capped_list_lacks() {
+        use arcana_core::combat::{CombatPhase, CombatState};
+        use arcana_core::objects::{Characteristics, GameObject};
+        use arcana_core::types::{PtValue, TypeLine};
+        use arcana_core::zones::Zone;
+        let reg = CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        s.combat = Some(CombatState { phase: CombatPhase::DeclareAttackers, ..CombatState::new() });
+        let able: Vec<ObjectId> = (0..11).map(|_| {
+            let id = s.allocate_object_id();
+            let mut obj = GameObject::new(id, 0, Zone::Battlefield, 0, Characteristics {
+                types: TypeLine::CREATURE.into(),
+                power: Some(PtValue::Fixed(2)),
+                toughness: Some(PtValue::Fixed(2)),
+                ..Default::default()
+            });
+            obj.status.summoning_sick = false;
+            s.objects.insert(obj);
+            id
+        }).collect();
+        let legal = arcana_core::legal_actions::legal_actions(&s, &reg);
+        let prompt = combat_prompt(&s, &legal).expect("an attacker prompt");
+        assert_eq!(prompt.attackers.len(), 11, "the player is offered all eleven");
+
+        let at = |attacker| AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) };
+        let two = CombatSubmission::Attackers { attackers: vec![at(able[3]), at(able[8])] };
+        assert!(!legal.contains(&Action::DeclareAttackers { attackers: vec![at(able[3]), at(able[8])] }),
+            "the list lacks the pair");
+        assert_eq!(combat_action(&s, &legal, 0, &two),
+            Some(Action::DeclareAttackers { attackers: vec![at(able[3]), at(able[8])] }));
+        let tapped_twice = CombatSubmission::Attackers { attackers: vec![at(able[3]), at(able[3])] };
+        assert_eq!(combat_action(&s, &legal, 0, &tapped_twice), None);
+        assert_eq!(combat_action(&s, &legal, 1, &CombatSubmission::Blockers { blockers: vec![] }), None,
+            "no block while attackers are being declared");
     }
 
     /// A damage prompt tells the client what each blocker is owed, pumps and

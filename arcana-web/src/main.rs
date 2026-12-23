@@ -428,7 +428,7 @@ impl ArtCache {
             s.push_str(u.full.as_deref().unwrap_or("")); s.push('\t');
             s.push_str(u.art.as_deref().unwrap_or("")); s.push('\n');
         }
-        let _ = tokio::fs::write(self.map_path(), s).await;
+        cache_file(&self.map_path(), s.as_bytes()).await;
     }
     async fn load_bulk(&self) -> Result<std::collections::HashMap<String, ArtUrls>, String> {
         // 1) bulk-data index → the oracle_cards download URI (on the CDN).
@@ -513,8 +513,44 @@ impl ArtCache {
             if !resp.status().is_success() { return None; }
             resp.bytes().await.ok()?.to_vec()
         };
-        let _ = tokio::fs::write(&path, &bytes).await;
+        cache_file(&path, &bytes).await;
         Some(bytes)
+    }
+}
+
+/// Write `bytes` to `path` so that whoever reads `path` finds the file that
+/// was there before or the whole new one, never part of one: the bytes go to
+/// a name of their own beside it and are renamed into place. A cached image
+/// is served for 30 days to whoever asks, so one cut short by a full disk or
+/// a stop mid-write was served from then on and never fetched again. On
+/// failure nothing is left at either name.
+async fn write_whole(path: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let mut name = path.file_name()
+        .ok_or_else(|| std::io::Error::other("no file name"))?
+        .to_os_string();
+    // Two requests for one card may be writing it at once.
+    name.push(format!(".{}.{}.part", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+    let part = path.with_file_name(name);
+    let written = match tokio::fs::write(&part, bytes).await {
+        Ok(()) => tokio::fs::rename(&part, path).await,
+        Err(e) => Err(e),
+    };
+    if written.is_err() {
+        let _ = tokio::fs::remove_file(&part).await;
+    }
+    written
+}
+
+/// [`write_whole`] for a cache: a file that cannot be written is fetched
+/// again next time, which is said once and not for every card of a warm-up.
+async fn cache_file(path: &std::path::Path, bytes: &[u8]) {
+    static SAID: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    if let Err(e) = write_whole(path, bytes).await {
+        if !SAID.swap(true, Ordering::Relaxed) {
+            eprintln!("[arcana-web] cannot write the art cache ({}): {e}; \
+                       images are fetched again until it can be", path.display());
+        }
     }
 }
 
@@ -1938,7 +1974,8 @@ fn build_state(
             move || run_worker(rx, reg, games, reviewer)
         })
         .expect("spawn game worker");
-    let matches = Arc::new(std::sync::Mutex::new(Matches::new(reg, time_seed(), match_state_dir)));
+    let matches = Arc::new(std::sync::Mutex::new(
+        Matches::new(reg, time_seed(), match_state_dir).with_secret_seeds()));
     AppState {
         tx,
         art: Arc::new(ArtCache::new(art_dir)),
@@ -2055,6 +2092,66 @@ async fn guard_local_only(req: Request, next: Next) -> Response {
 /// one, so every request here carries a peer address set by hand, loopback
 /// unless the test says otherwise.
 #[cfg(test)]
+mod cache_tests {
+    use super::write_whole;
+    use std::io::Read;
+
+    fn scratch(tag: &str) -> std::path::PathBuf {
+        let dir = std::env::temp_dir().join(format!("arcana-web-cache-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn names(dir: &std::path::Path) -> Vec<String> {
+        let mut names: Vec<String> = std::fs::read_dir(dir).unwrap()
+            .map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
+        names.sort();
+        names
+    }
+
+    /// A cached file is replaced whole: someone reading the old one while
+    /// the new one is written still reads the old one to its end, and no
+    /// other file is left beside it (roadmap A1.5gk).
+    #[tokio::test]
+    async fn a_cached_file_is_replaced_whole() {
+        let dir = scratch("whole");
+        let path = dir.join("card.jpg");
+        let old = vec![1u8; 300_000];
+        write_whole(&path, &old).await.unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), old);
+
+        let mut reader = std::fs::File::open(&path).unwrap();
+        let mut head = vec![0u8; 1000];
+        reader.read_exact(&mut head).unwrap();
+        write_whole(&path, &[2u8; 10]).await.unwrap();
+        let mut rest = Vec::new();
+        reader.read_to_end(&mut rest).unwrap();
+        assert_eq!(head.len() + rest.len(), old.len(), "the old file, to its end");
+        assert!(rest.iter().all(|&b| b == 1));
+
+        assert_eq!(std::fs::read(&path).unwrap(), vec![2u8; 10]);
+        assert_eq!(names(&dir), ["card.jpg"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A write that fails leaves nothing behind and says so.
+    #[tokio::test]
+    async fn a_failed_cache_write_leaves_nothing() {
+        let dir = scratch("failed");
+        let missing = dir.join("no-such-folder").join("card.jpg");
+        assert!(write_whole(&missing, b"image").await.is_err());
+        // The name is taken by a folder: the bytes are written beside it
+        // and cannot be renamed over it.
+        let taken = dir.join("card.jpg");
+        std::fs::create_dir(&taken).unwrap();
+        assert!(write_whole(&taken, b"image").await.is_err());
+        assert_eq!(names(&dir), ["card.jpg"], "no part file is left");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+#[cfg(test)]
 mod http_tests {
     use super::*;
     use axum::body::Body;
@@ -2098,6 +2195,15 @@ mod http_tests {
         let decks = deck_store.then(|| dir.join("decks"));
         let games = game_store.then(|| dir.join("games"));
         Server { app: router(build_state(catalog(), dir.join("art"), None, decks, games, Some(dir.join("library")))), dir }
+    }
+
+    /// The server's games are seeded from the operating system, not from the
+    /// stream that makes the join codes (roadmap A1.5gl).
+    #[tokio::test]
+    async fn the_server_asks_for_secret_game_seeds() {
+        let s = server("secret-seeds", false);
+        let state = build_state(catalog(), s.dir.join("art"), None, None, None, Some(s.dir.join("library")));
+        assert!(lock_matches(&state.matches).secret_seeds());
     }
 
     /// One request from `peer`: the status and the body as text.

@@ -294,6 +294,14 @@ pub fn legal_block_declaration(
 ) -> Option<Action> {
     use crate::collections::{HashMap, HashSet};
     let combat = state.combat.as_ref()?;
+    // Blocks are declared once, by the defender, as the step begins: not in
+    // the priority windows before and after, where the defender is also the
+    // one to act.
+    if combat.phase != CombatPhase::DeclareBlockers
+        || !crate::legal_actions::combat_declaration_pending(state, defender)
+    {
+        return None;
+    }
     let mut seen: HashSet<ObjectId> = HashSet::default();
     let mut per_attacker: HashMap<ObjectId, u32> = HashMap::default();
     for d in chosen {
@@ -1771,6 +1779,32 @@ mod tests {
 
         // The empty declaration (block nothing) is always legal.
         assert!(legal_block_declaration(&s, 1, &[]).is_some());
+    }
+
+    /// Blocks are declared once, as the step begins. The defender also acts
+    /// in the priority windows before and after, and a block sent then was
+    /// accepted: the checker never asked which step it was.
+    #[test]
+    fn a_block_is_declared_only_when_one_is_asked_for() {
+        let mut s = GameState::new(2, 0);
+        s.begin_combat();
+        let atk = put_creature(&mut s, 0, 2, 2); ready(atk, &mut s);
+        let blk = put_creature(&mut s, 1, 1, 1); ready(blk, &mut s);
+        s.apply_declared_attackers(vec![
+            AttackerDeclaration { attacker: atk, defending: DefendingEntity::Player(1) },
+        ]);
+        let block = vec![BlockerDeclaration { blocker: blk, blocking: atk }];
+        assert_eq!(s.combat.as_ref().unwrap().phase, CombatPhase::PostDeclareAttackers);
+        assert!(legal_block_declaration(&s, 1, &block).is_none(), "not before blocks are asked for");
+        assert!(legal_block_declaration(&s, 1, &[]).is_none());
+
+        s.enter_declare_blockers();
+        assert!(legal_block_declaration(&s, 0, &[]).is_none(), "not by the attacking player");
+        assert!(legal_block_declaration(&s, 1, &block).is_some());
+
+        s.apply_declared_blockers(block.clone());
+        assert_eq!(s.combat.as_ref().unwrap().phase, CombatPhase::PostDeclareBlockers);
+        assert!(legal_block_declaration(&s, 1, &block).is_none(), "not a second time");
     }
 
     #[test]
