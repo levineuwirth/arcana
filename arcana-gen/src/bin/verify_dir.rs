@@ -208,7 +208,7 @@ fn real_main() -> Result<bool> {
     }
 
     // Restore the scratch slot no matter how we leave.
-    let _restore = ScratchGuard;
+    let _restore = arcana_gen::verify::ScratchGuard::new();
 
     let supported: Vec<&DumpRow> = rows
         .iter()
@@ -683,17 +683,3 @@ fn extract_mismatches(stdout: &str, stderr: &str) -> String {
     }
 }
 
-/// Restores every scratch slot (single + all batch slots) on drop —
-/// even on `?`/panic — so an aborted run never leaves a broken
-/// candidate that would break every later cargo invocation in the
-/// workspace.
-struct ScratchGuard;
-impl Drop for ScratchGuard {
-    fn drop(&mut self) {
-        if let Err(e) = arcana_gen::verify::restore_all_slots() {
-            eprintln!("verify_dir: warn: failed to restore scratch slots: {e}");
-        } else {
-            eprintln!("verify_dir: all scratch slots restored to known-good.");
-        }
-    }
-}

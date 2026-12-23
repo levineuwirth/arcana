@@ -1921,11 +1921,7 @@ fn can_block(state: &GameState, obj: &crate::objects::GameObject) -> bool {
     // here claimed evasion was unimplemented; it isn't).
     // TODO(keywords): Landwalk (CR 702.14) is genuinely not enforced yet —
     // it needs a defending-player land-type check in `blocker_eligible`.
-    // CR 702.176 — suspected creatures can't block.
-    state.is_creature_now(obj.id)
-        && obj.zone.is_battlefield()
-        && !obj.is_tapped()
-        && !obj.status.suspected
+    state.can_block_at_all(obj.id)
 }
 
 // =============================================================================
@@ -4379,6 +4375,48 @@ pub fn auto_tap_for_keys<K: PartialEq>(
         sim = next;
     }
     (any.flatten(), each.into_iter().map(Option::flatten).collect())
+}
+
+/// Every way to make a play, each with the taps that first make it legal:
+/// what a person is offered when they select a card or a permanent.
+///
+/// [`auto_tap_for`] stops at the first legal play, which is the cheapest:
+/// X = 0 of a spell with `{X}` in its cost, the cheaper of a permanent's two
+/// abilities. This is the same walk (each tap is [`choose_mana_source`]'s
+/// pick on the walk's state and `cost` alone), but it goes on until no mana
+/// ability is left or the same guard runs out, and records each way the
+/// first time it is legal, with the taps made by then. `key_of` tells ways
+/// apart and is returned with each; two legal actions with one key (two
+/// payments of one cast) are one way, the first listed. In the order found:
+/// cheapest first. Empty if no play is ever legal. It plans on a clone and
+/// changes nothing.
+pub fn auto_tap_ways<K: PartialEq>(
+    state: &GameState, registry: &CardRegistry, player: PlayerId,
+    cost: Option<&crate::mana::ManaCost>, is_play: impl Fn(&Action) -> bool,
+    key_of: impl Fn(&GameState, &Action) -> K,
+) -> Vec<(Vec<Action>, Action, K)> {
+    crate::exact::count(|c| c.planner_walks += 1);
+    let mut sim = state.clone();
+    sim.priority.give_to(player);
+    let mut seq: Vec<Action> = Vec::new();
+    let mut ways: Vec<(Vec<Action>, Action, K)> = Vec::new();
+    let guard = sim.objects.objects_in_zone(Zone::Battlefield).count() + 4;
+
+    for _ in 0..guard {
+        let legal = legal_actions(&sim, registry);
+        for a in legal.iter().filter(|a| is_play(a)) {
+            let key = key_of(&sim, a);
+            if !ways.iter().any(|(_, _, k)| *k == key) { ways.push((seq.clone(), a.clone(), key)); }
+        }
+        let candidates: Vec<Action> = legal.into_iter()
+            .filter(|a| is_mana_activation(&sim, a, registry)).collect();
+        if candidates.is_empty() { break; }
+        let pick = choose_mana_source(&sim, player, &candidates, cost, registry);
+        seq.push(pick.clone());
+        let (next, _yld) = crate::engine::step(sim, pick, registry);
+        sim = next;
+    }
+    ways
 }
 
 /// The mana ability each basic land type gives (CR 305.6), in the

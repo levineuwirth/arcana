@@ -25,6 +25,7 @@ pub mod deckstore;
 pub mod matchmaking;
 pub mod savedgame;
 pub mod review;
+pub mod library;
 #[cfg(test)]
 mod theme_contrast;
 #[cfg(test)]
@@ -75,7 +76,11 @@ pub struct ImportedDeck {
     pub name: String,
     pub main: Vec<DeckEntry>,
     pub sideboard: Vec<DeckEntry>,
+    /// Every name the catalog lacks, with its copies in the whole list.
     pub unresolved: Vec<(String, u32)>,
+    /// Those that stood in the sideboard, with their copies there; the rest
+    /// leave the maindeck short.
+    pub unresolved_sideboard: Vec<(String, u32)>,
     /// The lines of the list that could not be read, as written.
     pub skipped: Vec<String>,
 }
@@ -94,6 +99,7 @@ pub fn resolve_import(reg: &CardRegistry, text: &str) -> ImportedDeck {
         main: proj(&p.main),
         sideboard: proj(&p.sideboard),
         unresolved: p.unresolved,
+        unresolved_sideboard: p.unresolved_sideboard,
         skipped: p.skipped,
     }
 }
@@ -395,7 +401,7 @@ pub struct StateResponse {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub ways: Vec<Way>,
     /// Cards that became public since this seat last looked, and the
-    /// opponent's abilities that went on the stack and are gone from it, for
+    /// opponent's spells and abilities that went on the stack and are gone from it, for
     /// the table to show a moment ([`Seen`]).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub seen: Vec<Seen>,
@@ -404,14 +410,14 @@ pub struct StateResponse {
 /// Something the table shows for a moment: a card that became public (milled,
 /// discarded, exiled from a library or hand, put onto the battlefield from a
 /// library, returned from a graveyard to a hand, or revealed), or an
-/// opponent's ability that went on the stack and has left it.
+/// opponent's spell or ability that went on the stack and has left it.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct Seen {
     /// Whose card or ability it is.
     pub by: PlayerId,
     /// `mill`, `discard`, `exile` (from a library), `exile_hand`,
     /// `battlefield`, `hand`, `reveal`,
-    /// `ability` or `trigger`.
+    /// `cast`, `ability` or `trigger`.
     pub how: String,
     pub card: CardView,
     /// An ability's text.
@@ -425,7 +431,23 @@ pub struct Seen {
 pub struct Way {
     #[serde(flatten)]
     pub view: ActionView,
+    /// The X this way chooses, when its cost has one. A way with an X is
+    /// never taken unasked.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub x: Option<u32>,
     pub plan: Vec<Action>,
+}
+
+/// The X a cast or an activation chooses for an `{X}` in its cost.
+fn chosen_x(a: &Action) -> Option<u32> {
+    match a {
+        Action::CastSpell { x_value, .. } => *x_value,
+        Action::ActivateAbility { additional_costs, .. } => additional_costs.iter().find_map(|c| match c {
+            arcana_core::actions::AdditionalCostPayment::ActivationX(x) => Some(*x),
+            _ => None,
+        }),
+        _ => None,
+    }
 }
 
 /// Whether a finished game was saved.
@@ -1523,6 +1545,19 @@ impl GameCore {
             .collect();
 
         let mut seen = Vec::new();
+        // The opponents' spells that were cast and have left the stack (one
+        // still there is on the table already): the card, where it is now.
+        for e in &state.event_log[start..] {
+            let GameEvent::SpellCast { object_id, controller, .. } = e else { continue };
+            if *controller == seat { continue; }
+            let mut id = *object_id;
+            for z in &state.event_log[start..] {
+                if let GameEvent::ZoneChange { object_id: was, new_id, .. } = z { if *was == id { id = *new_id; } }
+            }
+            let Some(o) = state.objects.get(id) else { continue };
+            if o.zone == Zone::Stack || o.status.face_down { continue; }
+            seen.push(Seen { by: *controller, how: "cast".into(), card: object_view(state, self.reg, id), text: None });
+        }
         // The opponents' abilities that went on the stack and have left it
         // (one still there is on the table already).
         let abilities = self.session.abilities();
@@ -1744,11 +1779,12 @@ impl GameCore {
         Ok(self.snapshot_for(seat))
     }
 
-    /// MTGA-style "click a card to play it": auto-tap the mana to make hand card
-    /// `target` castable, then cast/play it if there's a single way to — else
-    /// leave the mana floated and surface the now-available cast variants (e.g.
-    /// to choose targets). Returns [`ApplyError::NotPlayable`] if it can't be
-    /// played this turn. See [`arcana_core::legal_actions::auto_tap_sequence`].
+    /// Select a card to play it: the mana is tapped and the card is cast or
+    /// played when there is one way to do it and nothing to choose. Otherwise
+    /// nothing changes and the answer carries the ways ([`Way`]): every target,
+    /// every X that can be paid for, each with its own taps. Returns
+    /// [`ApplyError::NotPlayable`] if it can't be played now. See
+    /// [`arcana_core::legal_actions::auto_tap_ways`].
     pub fn auto_tap_and_cast(&mut self, target: ObjectId) -> Result<StateResponse, ApplyError> {
         self.auto_tap_and_cast_for(HUMAN, target)
     }
@@ -1756,58 +1792,44 @@ impl GameCore {
     /// As [`auto_tap_and_cast`](Self::auto_tap_and_cast) but for a specific `seat`.
     pub fn auto_tap_and_cast_for(&mut self, seat: PlayerId, target: ObjectId) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
-        let seq = arcana_core::legal_actions::auto_tap_sequence(
-            self.session.state(), self.reg, seat, target)
-            .ok_or(ApplyError::NotPlayable { id: target })?;
-        Ok(self.tap_or_ask(seat, seq, |_, a| matches!(a,
-            Action::CastSpell { object_id, .. } | Action::PlayLand { object_id, .. } if *object_id == target)))
+        let reg = self.reg;
+        let state = self.session.state();
+        let cost = state.objects.get(target).and_then(|o| o.characteristics.mana_cost.clone());
+        let found = arcana_core::legal_actions::auto_tap_ways(state, reg, seat, cost.as_ref(),
+            |a| matches!(a, Action::CastSpell { object_id, .. } | Action::PlayLand { object_id, .. } if *object_id == target),
+            |sim, a| arcana_core::render::render_action(a, sim, reg));
+        self.do_or_offer(seat, found).ok_or(ApplyError::NotPlayable { id: target })
     }
 
-    /// Make the mana and do the one play in `seq` when there is nothing to
-    /// choose. Otherwise change nothing and answer with the ways to do it,
-    /// each with its plan: the player chooses, then sends that plan to
-    /// `/play`. A target is always chosen, even the only one, and nothing is
-    /// tapped for a play the player may still call off.
-    fn tap_or_ask(&mut self, seat: PlayerId, seq: Vec<Action>,
-                  is_play: impl Fn(&GameState, &Action) -> bool) -> StateResponse {
-        let state = self.session.state();
-        if seq.last().is_some_and(|a| is_play(state, a) && action_targets(a).is_empty()) {
-            for action in seq {
-                self.apply_to_session(action);
+    /// Make the mana and do the play when `found` holds one way with nothing
+    /// to choose. Otherwise change nothing and answer with the ways, each
+    /// with its plan: the player chooses, then sends that plan to `/play`. A
+    /// target is always chosen, even the only one, and so is an X, even when
+    /// only X = 0 can be paid for; nothing is tapped for a play the player may
+    /// still call off. `None` when there is no way at all.
+    fn do_or_offer(&mut self, seat: PlayerId, found: Vec<(Vec<Action>, Action, String)>) -> Option<StateResponse> {
+        if found.is_empty() { return None; }
+        let nothing_to_choose = found.len() == 1
+            && action_targets(&found[0].1).is_empty() && chosen_x(&found[0].1).is_none();
+        if nothing_to_choose {
+            for (taps, play, _) in found {
+                for action in taps.into_iter().chain([play]) { self.apply_to_session(action); }
             }
-            return self.snapshot_for(seat);
+            return Some(self.snapshot_for(seat));
         }
-        let taps: Vec<Action> = seq.into_iter().filter(|a| !is_play(state, a)).collect();
-        let mut sim = state.clone();
-        let mut legal = self.legal.clone();
-        for a in &taps {
-            let (next, y) = arcana_core::engine::step(sim, a.clone(), self.reg);
-            sim = next;
-            legal = match y {
-                arcana_core::engine::EngineYield::PendingDecision { player, legal_actions, .. } if player == seat =>
-                    legal_actions,
-                _ => Vec::new(),
-            };
-        }
-        let ways = legal.iter().enumerate().filter(|(_, a)| is_play(&sim, a)).map(|(index, a)| Way {
-            view: ActionView {
-                index,
-                label: arcana_core::render::render_action(a, &sim, self.reg),
-                source: action_source(a),
-                targets: action_targets(a),
-                mana: false,
-            },
-            plan: taps.iter().cloned().chain([a.clone()]).collect(),
+        let ways = found.into_iter().enumerate().map(|(index, (taps, play, label))| Way {
+            view: ActionView { index, label, source: action_source(&play), targets: action_targets(&play), mana: false },
+            x: chosen_x(&play),
+            plan: taps.into_iter().chain([play]).collect(),
         }).collect();
         let mut resp = self.snapshot_for(seat);
         resp.ways = ways;
-        resp
+        Some(resp)
     }
 
-    /// Auto-tap mana for a permanent's (non-mana) activated ability, then activate
-    /// it — or, if the ability needs a target/mode choice, just float the mana so
-    /// the per-choice activations become legal (the frontend then surfaces them).
-    /// See [`arcana_core::legal_actions::auto_tap_activate_sequence`].
+    /// Select a permanent to use an ability of it that is not a mana ability:
+    /// as [`auto_tap_and_cast`](Self::auto_tap_and_cast), with each of its
+    /// abilities, each target and each X as a way.
     pub fn auto_tap_and_activate(&mut self, source: ObjectId) -> Result<StateResponse, ApplyError> {
         self.auto_tap_and_activate_for(HUMAN, source)
     }
@@ -1815,12 +1837,13 @@ impl GameCore {
     /// As [`auto_tap_and_activate`](Self::auto_tap_and_activate) but for a specific `seat`.
     pub fn auto_tap_and_activate_for(&mut self, seat: PlayerId, source: ObjectId) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
-        let seq = arcana_core::legal_actions::auto_tap_activate_sequence(
-            self.session.state(), self.reg, seat, source)
-            .ok_or(ApplyError::NotPlayable { id: source })?;
         let reg = self.reg;
-        Ok(self.tap_or_ask(seat, seq, |state, a| matches!(a, Action::ActivateAbility { source: s, .. } if *s == source)
-            && !arcana_core::legal_actions::is_mana_activation(state, a, reg)))
+        let state = self.session.state();
+        let found = arcana_core::legal_actions::auto_tap_ways(state, reg, seat, None,
+            |a| matches!(a, Action::ActivateAbility { source: s, .. } if *s == source)
+                && !arcana_core::legal_actions::is_mana_activation(state, a, reg),
+            |sim, a| arcana_core::render::render_action(a, sim, reg));
+        self.do_or_offer(seat, found).ok_or(ApplyError::NotPlayable { id: source })
     }
 
     /// Apply a London-mulligan bottoming: put the chosen `ids` on the bottom of
@@ -2721,8 +2744,113 @@ mod tests {
         assert!(cast.view.players[0].hand.iter().all(|c| c.id != duress), "Duress was cast");
     }
 
+    /// A spell with X in its cost is never cast unasked. Selecting Walking
+    /// Ballista ({X}{X}) answers with one way for each X the untapped lands
+    /// can pay for and taps nothing, where it used to cast the first legal
+    /// way, X = 0 with no mana floating, and the Ballista died at once. With
+    /// no land at all the one way, X = 0, is still only offered. The way
+    /// chosen taps for its own X and no more.
+    #[test]
+    fn a_spell_with_x_asks_for_it_and_taps_for_the_one_chosen() {
+        let reg = leaked_catalog();
+        let named = |n: &str| (1..).find(|&id| {
+            let def = reg.get(id).expect("the card is in the catalog");
+            reg.interner().resolve(def.name) == Some(n)
+        }).unwrap();
+        let deck: DeckList = [vec![named("Walking Ballista"); 20], vec![named("Mountain"); 20]].concat();
+        let mut core = GameCore::new_with_decks(reg, 5, deck.clone(), deck);
+        core.set_auto_pass(arcana_ai::session::AutoPass::FullControl);
+        let xs = |r: &StateResponse| r.ways.iter().map(|w| w.x).collect::<Vec<_>>();
+        let mut cur = core.snapshot();
+        let mut with_no_land = false;
+        let ballista = loop {
+            let me = &cur.view.players[0];
+            let lands = me.battlefield.iter().filter(|c| c.is_land).count();
+            let ballista = me.hand.iter().find(|c| c.playable && c.name == "Walking Ballista").map(|c| c.id);
+            let main = cur.table.stack.is_empty() && cur.view.active_player == 0;
+            if let (Some(id), 0, true, false) = (ballista, lands, main, with_no_land) {
+                with_no_land = true;
+                let asked = core.auto_tap_and_cast(id).expect("Walking Ballista is playable");
+                assert_eq!(xs(&asked), vec![Some(0)], "with no land, X = 0 is the one way: {:?}", asked.ways);
+                assert!(asked.view.players[0].hand.iter().any(|c| c.id == id), "and it is offered, not cast");
+            }
+            if let (Some(id), true, true) = (ballista, lands >= 5, main) { break id; }
+            assert!(cur.view.turn < 40, "five lands never came");
+            cur = match me.hand.iter().find(|c| c.playable && c.is_land) {
+                Some(c) => { let id = c.id; core.auto_tap_and_cast(id) }
+                None => core.apply_index(cur.view.legal.iter().position(|a| a.label.starts_with("Pass") || a.label.starts_with("Keep")).unwrap_or(0)),
+            }.expect("an offered move applies");
+        };
+        assert!(with_no_land, "the no-land case came up");
+        let asked = core.auto_tap_and_cast(ballista).expect("Walking Ballista is playable");
+        let me = &asked.view.players[0];
+        assert!(me.hand.iter().any(|c| c.id == ballista), "Walking Ballista is still in hand");
+        assert!(me.mana_pool == 0 && me.battlefield.iter().all(|c| !c.tapped), "nothing was tapped");
+        // Five lands pay for X = 0, 1 or 2.
+        assert_eq!(xs(&asked), vec![Some(0), Some(1), Some(2)], "{:?}", asked.ways);
+        let labels: Vec<&str> = asked.ways.iter().map(|w| w.view.label.as_str()).collect();
+        assert_eq!(labels, ["Cast Walking Ballista (X=0)", "Cast Walking Ballista (X=1)", "Cast Walking Ballista (X=2)"]);
+        let way = &asked.ways[2];
+        assert_eq!(way.plan.len(), 5, "four taps and the cast: {:?}", way.plan);
+        let mut cast = core.apply_plan(&way.plan).expect("the way's plan applies");
+        for _ in 0..4 {
+            if cast.table.stack.is_empty() { break; }
+            cast = core.apply_index(cast.view.legal.iter().position(|a| a.label.starts_with("Pass")).expect("a pass")).expect("it applies");
+        }
+        let me = &cast.view.players[0];
+        let it = me.battlefield.iter().find(|c| c.name == "Walking Ballista").expect("it resolved and lived");
+        assert_eq!((it.power, it.toughness), (Some(2), Some(2)), "with two counters");
+        assert_eq!(me.battlefield.iter().filter(|c| c.is_land && c.tapped).count(), 4, "four lands paid, one is left");
+    }
+
+    /// An ability with X in its cost is offered at every X that can be paid
+    /// for, each named. Thought Dissector's "{X}, {T}: Target opponent…" used
+    /// to read the same at every X, and selecting it floated no mana, so only
+    /// X = 0 could be had.
+    #[test]
+    fn an_ability_with_x_is_offered_at_each_x() {
+        let reg = leaked_catalog();
+        let named = |n: &str| (1..).find(|&id| {
+            let def = reg.get(id).expect("the card is in the catalog");
+            reg.interner().resolve(def.name) == Some(n)
+        }).unwrap();
+        let deck: DeckList = [vec![named("Thought Dissector"); 20], vec![named("Island"); 20]].concat();
+        let mut core = GameCore::new_with_decks(reg, 5, deck.clone(), deck);
+        core.set_auto_pass(arcana_ai::session::AutoPass::FullControl);
+        let mut cur = core.snapshot();
+        let dissector = loop {
+            let me = &cur.view.players[0];
+            let main = cur.table.stack.is_empty() && cur.view.active_player == 0;
+            let out = me.battlefield.iter().find(|c| c.name == "Thought Dissector");
+            let ready = me.battlefield.iter().filter(|c| c.is_land && !c.tapped).count();
+            if let (Some(c), true, true) = (out.filter(|c| c.activatable && !c.tapped), ready >= 5, main) { break c.id; }
+            assert!(cur.view.turn < 40, "the Dissector and five lands never came");
+            let cast = me.hand.iter().find(|c| c.playable && (c.is_land || (out.is_none() && main))).map(|c| c.id);
+            cur = match cast {
+                Some(id) => core.auto_tap_and_cast(id),
+                None => core.apply_index(cur.view.legal.iter().position(|a| a.label.starts_with("Pass") || a.label.starts_with("Keep")).unwrap_or(0)),
+            }.expect("an offered move applies");
+        };
+        let lands = cur.view.players[0].battlefield.iter().filter(|c| c.is_land && !c.tapped).count() as u32;
+        let asked = core.auto_tap_and_activate(dissector).expect("the Dissector can be used");
+        let me = &asked.view.players[0];
+        assert!(me.mana_pool == 0 && me.battlefield.iter().all(|c| !c.tapped), "nothing was tapped");
+        assert_eq!(asked.ways.iter().map(|w| w.x).collect::<Vec<_>>(), (0..=lands).map(Some).collect::<Vec<_>>(), "{:?}", asked.ways);
+        for w in &asked.ways {
+            let x = w.x.unwrap();
+            assert!(w.view.label.contains(&format!(" (X={x}) → ")), "{}", w.view.label);
+            assert_eq!(w.view.targets, vec![TargetRef { object: None, player: Some(1) }]);
+            assert_eq!(w.plan.len() as u32, x + 1, "X taps and the ability: {:?}", w.plan);
+        }
+        let used = core.apply_plan(&asked.ways[2].plan).expect("the way's plan applies");
+        let me = &used.view.players[0];
+        assert_eq!(me.battlefield.iter().filter(|c| c.is_land && c.tapped).count(), 2, "two lands paid for X = 2");
+        assert!(me.battlefield.iter().any(|c| c.id == dissector && c.tapped), "and the Dissector tapped");
+    }
+
     /// The table is shown what became public and what came and went: the
-    /// cards an opponent's Thought Scour mills, and an opponent's ability that
+    /// cards an opponent's Thought Scour mills, an opponent's spell that
+    /// resolved unanswered, and an opponent's ability that
     /// resolved while this seat was skipping ahead. Nobody is shown their own
     /// ability, and each thing is shown once.
     #[test]
@@ -2783,6 +2911,13 @@ mod tests {
         assert_eq!((pump[0].by, pump[0].card.name.as_str()), (1, "Basking Rootwalla"));
         assert!(pump[0].text.as_deref().is_some_and(|t| t.contains("+2/+2")), "{:?}", pump[0].text);
         assert!(theirs.iter().all(|s| s.how != "ability"), "nobody is shown their own ability: {theirs:?}");
+        // A spell seat 1 cast that resolved without stopping seat 0: the card,
+        // where it went, once. One that stopped a seat was on the table for
+        // it (the Ranger for seat 0, Thought Scour for seat 1) and is not
+        // shown again; nobody is shown their own.
+        let cast: Vec<_> = seen.iter().filter(|s| s.how == "cast").collect();
+        assert_eq!(cast.iter().map(|s| (s.by, s.card.name.as_str())).collect::<Vec<_>>(), [(1, "Basking Rootwalla")], "{seen:?}");
+        assert!(theirs.iter().all(|s| s.how != "cast"), "{theirs:?}");
         // Borderland Ranger's land, revealed on its way to their hand.
         let revealed: Vec<_> = seen.iter().filter(|s| s.how == "reveal").collect();
         assert!(!revealed.is_empty() && revealed.iter().all(|s| s.by == 1 && s.card.name == "Forest"), "{seen:?}");

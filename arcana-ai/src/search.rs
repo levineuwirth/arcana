@@ -1422,6 +1422,11 @@ pub fn play_match(
 /// (decks + seed + the action taken at each decision + the result). The record
 /// re-derives any intermediate state via `arcana_core::record::replay_to`, so
 /// self-play games are fully inspectable without serializing the live state.
+///
+/// The record's `result` is the game's own: a game stopped at the step cap,
+/// or at a decision with nothing legal, did not end, and its record says
+/// `None`, as [`GameRecord`] defines a partial one. The returned
+/// [`GameResult`] is still `Draw` for such a game, as [`play_match`] counts it.
 pub fn play_match_recorded(
     decks: Vec<Vec<CardId>>,
     registry: &CardRegistry,
@@ -1434,7 +1439,10 @@ pub fn play_match_recorded(
     let mut steps = 0u32;
     let result = loop {
         match yld {
-            EngineYield::GameOver(r) => break r,
+            EngineYield::GameOver(r) => {
+                record.result = Some(r.clone());
+                break r;
+            }
             EngineYield::PendingDecision { player, legal_actions, .. } => {
                 if steps >= max_steps || legal_actions.is_empty() {
                     break GameResult::Draw;
@@ -1447,7 +1455,6 @@ pub fn play_match_recorded(
             }
         }
     };
-    record.result = Some(result.clone());
     (result, record)
 }
 
@@ -2685,6 +2692,25 @@ mod tests {
 
     /// A recorded random match round-trips through JSON, replays to the same
     /// final state, and renders to a readable snapshot.
+    /// A game stopped at the step cap did not end: six actions in, nobody
+    /// has won, lost or drawn. Its record was stamped a draw, which a reader
+    /// cannot tell from a game that was one (roadmap A1.5gw).
+    #[test]
+    fn a_game_cut_off_at_the_step_cap_is_recorded_as_unfinished() {
+        let reg = arcana_cards::build_catalog();
+        let deck = crate::deckeval::sample_deck(&reg, 1);
+        let (mut a, mut b) = (RandomStatePolicy::new(1), RandomStatePolicy::new(2));
+        let mut slots: Vec<&mut dyn StatePolicy> = vec![&mut a, &mut b];
+        let cap = 6;
+        let (result, record) = play_match_recorded(vec![deck.clone(), deck], &reg, 7, &mut slots, cap);
+        assert_eq!(record.actions.len(), cap as usize, "the game ran to the cap and no further");
+        assert_eq!(record.result, None, "the record is partial");
+        assert_eq!(result, GameResult::Draw, "the caller still counts it as play_match does");
+        let json = serde_json::to_string(&record).expect("serialize");
+        let back: arcana_core::record::GameRecord = serde_json::from_str(&json).expect("deserialize");
+        assert_eq!(back.result, None, "and it is partial when read back");
+    }
+
     #[test]
     fn recorded_match_replays_and_renders() {
         use arcana_core::record::{replay, replay_to};
@@ -2697,6 +2723,7 @@ mod tests {
         let (result, record) =
             play_match_recorded(vec![deck.clone(), deck], &reg, 99, &mut slots, 4000);
 
+        assert!(record.result.is_some(), "this game ended inside the cap, so the record has its result");
         // Record round-trips through JSON.
         let json = serde_json::to_string(&record).expect("serialize");
         let back: arcana_core::record::GameRecord =

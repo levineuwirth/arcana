@@ -153,8 +153,8 @@ fn board_is_quiet(state: &GameState) -> bool {
     let mut legends: Vec<(PlayerId, SmallString)> = Vec::new();
     for obj in state.objects.iter() {
         if !obj.zone.is_battlefield() {
-            // CR 704.5d.
-            if obj.is_token { return false; }
+            // CR 704.5d, 704.5e.
+            if ceases_to_exist(obj) { return false; }
             continue;
         }
         // CR 704.5p.
@@ -230,9 +230,11 @@ pub fn has_pending_state_based_actions(state: &GameState) -> bool {
 /// Diagnostic variant of [`has_pending_state_based_actions`]: returns the
 /// CR clause + name of the first SBA that still applies, or `None` when
 /// the state is fully settled. Intended for assertions / fuzz harnesses
-/// that want an actionable message — and as the single source of truth so
-/// a checker can't drift from what the SBA pass actually does. Checked in
-/// the same order [`apply_state_based_actions`] applies them.
+/// that want an actionable message, so that a checker asks the engine and
+/// keeps no copy of its own. It is not the pass: it leaves out the removal
+/// from combat of a permanent that stopped being a creature (CR 506.4),
+/// and it names the first of its checks that applies in its own order,
+/// which is not the order [`apply_state_based_actions`] applies them in.
 pub fn pending_state_based_action_kind(state: &GameState) -> Option<&'static str> {
     if pending_player_loss(state) { return Some("704.5a/b/c player loss"); }
     if pending_creature_to_graveyard(state) {
@@ -542,6 +544,15 @@ fn pending_pt_annihilation(state: &GameState) -> bool {
 // 704.5d — tokens cease to exist in zones other than the battlefield
 // =============================================================================
 
+/// CR 704.5d, 704.5e — a token anywhere but the battlefield ceases to
+/// exist, and so does a copy of a spell anywhere but the stack (one that
+/// resolved onto the battlefield has become a token). The pass and the
+/// quiet-board check both ask this, so they cannot disagree on it.
+fn ceases_to_exist(o: &crate::objects::GameObject) -> bool {
+    !o.zone.is_battlefield()
+        && (o.is_token || (o.is_spell_copy && o.zone != crate::zones::Zone::Stack))
+}
+
 /// CR 704.5d — a token not on the battlefield ceases to exist. This
 /// runs after every zone-movement SBA in the same loop pass so a
 /// token that dies / gets exiled / is bounced is removed from the
@@ -550,10 +561,7 @@ fn pending_pt_annihilation(state: &GameState) -> bool {
 /// triggers read the pre-cease state normally.
 fn check_token_ceases_to_exist(state: &mut GameState) -> bool {
     let to_remove: Vec<ObjectId> = state.objects.iter()
-        .filter(|o| {
-            (o.is_token && !o.zone.is_battlefield())
-                || (o.is_spell_copy && o.zone != crate::zones::Zone::Stack && !o.zone.is_battlefield())
-        })
+        .filter(|o| ceases_to_exist(o))
         .map(|o| o.id)
         .collect();
     if to_remove.is_empty() { return false; }
@@ -568,10 +576,7 @@ fn check_token_ceases_to_exist(state: &mut GameState) -> bool {
 }
 
 fn pending_token_cease(state: &GameState) -> bool {
-    state.objects.iter().any(|o| {
-        (o.is_token && !o.zone.is_battlefield())
-            || (o.is_spell_copy && o.zone != crate::zones::Zone::Stack && !o.zone.is_battlefield())
-    })
+    state.objects.iter().any(ceases_to_exist)
 }
 
 // =============================================================================
@@ -897,6 +902,24 @@ mod tests {
         obj.controller = owner;
         s.objects.insert(obj);
         id
+    }
+
+    /// A copy of a spell that is neither on the stack nor on the
+    /// battlefield ceases to exist. The pass removed it, but the walk
+    /// that decides whether to run the pass looked for tokens only, so on
+    /// an otherwise quiet board the copy stayed (roadmap A1.5ha).
+    #[test]
+    fn a_spell_copy_off_the_stack_ceases_to_exist_on_a_quiet_board() {
+        let mut s = GameState::new(2, 0);
+        let stray = put_creature(&mut s, 0, Zone::Graveyard(0), 2, 2);
+        s.objects.get_mut(stray).unwrap().is_spell_copy = true;
+        let on_the_stack = put_creature(&mut s, 0, Zone::Stack, 2, 2);
+        s.objects.get_mut(on_the_stack).unwrap().is_spell_copy = true;
+        assert!(!board_is_quiet(&s), "a copy in a graveyard is something to do");
+        assert_eq!(apply_state_based_actions(&mut s), 1);
+        assert!(s.objects.get(stray).is_none(), "the copy in the graveyard is gone");
+        assert!(s.objects.get(on_the_stack).is_some(), "the one on the stack stays");
+        assert!(board_is_quiet(&s));
     }
 
     fn put_pw(s: &mut GameState, owner: PlayerId, loyalty: i32) -> ObjectId {

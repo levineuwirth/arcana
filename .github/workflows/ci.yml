@@ -29,6 +29,12 @@ jobs:
       - name: Install the pinned toolchain
         run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@v2
+      # The two scripts that land generated cards and attest the catalog
+      # check their own name and path rules; nothing else runs them.
+      - name: Landing scripts
+        run: |
+          python3 arcana-gen/scripts/land_cards.py --self-test
+          python3 arcana-gen/scripts/verify_catalog.py --self-test
       - name: Build
         run: cargo build --workspace --locked
       - name: Test

@@ -42,7 +42,7 @@ from pathlib import Path
 
 # Reuse the exact set→module-ident rule cards were landed with.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from land_cards import mod_ident  # noqa: E402
+from land_cards import landed_filename, mod_ident  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -94,6 +94,11 @@ def build_verify_dir(bin_path: Path | None = None) -> Path:
     return resolved
 
 
+def landed_path(cards_src: Path, set_code: str, slug: str) -> Path:
+    """Where landing wrote the card of this manifest row."""
+    return cards_src / mod_ident(set_code) / landed_filename(slug)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -138,7 +143,7 @@ def main() -> int:
         # run dirs are never touched.
         shutil.copyfile(args.manifest, stage / "manifest.jsonl")
         for r in supported:
-            landed = args.cards_src / mod_ident(r["set"]) / f"{r['slug']}.rs"
+            landed = landed_path(args.cards_src, r["set"], r["slug"])
             if not landed.exists():
                 not_landed += 1
                 continue
@@ -215,6 +220,12 @@ def _self_test() -> int:
     # Cargo metadata lookup on the live workspace resolves debug/verify_dir
     live = resolve_verify_dir_bin(REPO, env={}, use_cargo_metadata=True)
     assert live.parts[-2:] == ("debug", "verify_dir"), f"unexpected live path: {live}"
+    # A landed card is looked for where landing wrote it: a digit-leading
+    # slug under its prefix. "+2 Mace" is the one such card in the catalog.
+    src = REPO / "arcana-cards" / "src"
+    assert landed_path(src, "afr", "2_mace") == src / "afr" / "plus_2_mace.rs"
+    assert landed_path(src, "afr", "2_mace").exists(), "+2 Mace is landed"
+    assert landed_path(src, "lea", "grizzly_bears") == src / "lea" / "grizzly_bears.rs"
     print("verify_catalog.py self-test OK")
     return 0
 

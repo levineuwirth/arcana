@@ -20,13 +20,18 @@
   .hall-title h1 { font-size: 24px; margin: 0; }
   .hall-title p { color: var(--text-muted); margin: 4px 0 0; font-size: 13px; }
 
-  .toolbar { display: flex; gap: 12px; margin-bottom: 22px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
 
   /* a family: a root deck + its forks/variations */
   .family { margin: 0 0 26px; }
   .family-line { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: start; }
   .children { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
   .children:empty::before { content: "No forks or variations yet."; color: var(--text-faint); font-size: 12px; font-style: italic; }
+  /* A phone has no room for a deck beside its variations: they go under it. */
+  @media (max-width: 640px) {
+    .family-line { grid-template-columns: minmax(0, 1fr); }
+    .children { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
 
   .deck.panel { overflow: hidden; display: flex; flex-direction: column; --faction: var(--link); }
   .deck .banner { height: 4px; background: var(--faction); }
@@ -49,6 +54,13 @@
   .muted { color: var(--text-muted); }
 
   /* ---- inspector: version history + compare ---- */
+  #imp .modal-card { width: min(560px, 92vw); }
+  #imp textarea { width: 100%; height: 40vh; resize: vertical; font-family: var(--font-mono); font-size: 12px; }
+  #imp .report { margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
+  #imp .report p { margin: 0 0 6px; }
+  #imp .modal-foot { justify-content: space-between; gap: 10px; }
+  .said { margin: -10px 0 22px; font-size: 14px; color: var(--text-muted); }
+  .said:empty { display: none; }
   #inspect .modal-card { width: min(960px, 96vw); }
   #inspect .modal-body { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
   @media (max-width: 740px) { #inspect .modal-body { grid-template-columns: 1fr; } }
@@ -78,10 +90,26 @@
     </div>
     <div class="toolbar">
       <button class="primary" id="new">+ New deck</button>
+      <button id="import">Import a list</button>
+      <a class="btn" href="/library">Browse the library</a>
       <a class="btn" href="/deck">Open the deckbuilder</a>
     </div>
+    <p class="said" id="said" aria-live="polite"></p>
     <div id="families"></div>
   </main>
+
+  <div class="modal" id="imp" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="imp-title">
+      <div class="modal-head"><b id="imp-title">Import a list</b><span class="spacer"></span>
+        <button class="ghost sm" id="imp-close">✕ Close</button></div>
+      <div class="modal-body">
+        <textarea id="imp-text" spellcheck="false" aria-label="The deck list"
+          placeholder="Paste a deck list from Arena, MTGO or a deck site…&#10;&#10;Deck&#10;4 Lightning Bolt&#10;20 Mountain&#10;&#10;Sideboard&#10;2 Smash to Smithereens"></textarea>
+        <div class="report" id="imp-report" aria-live="polite"></div>
+      </div>
+      <div class="modal-foot"><span class="muted" id="imp-msg"></span><button class="primary" id="imp-do">Import</button></div>
+    </div>
+  </div>
 
   <div class="modal" id="inspect" hidden>
     <div class="modal-card">
@@ -254,7 +282,7 @@
     const wrap = document.getElementById("families");
     const decks = A.Decks.list();
     if (!decks.length) {
-      wrap.innerHTML = '<div class="empty block">No decks yet.<br>Create one, or build a list in the deckbuilder.</div>';
+      wrap.innerHTML = '<div class="empty block">No decks yet.<br>Import a list, take one from the library, or build one in the deckbuilder.</div>';
       return;
     }
     // Warm identities (parallel) so cards paint with colors/portrait at once.
@@ -384,6 +412,43 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInspect(); });
 
   document.getElementById("new").onclick = doNew;
+
+  // ---- import a pasted list: say what was found, then keep it ----
+  // A list with every main-deck card found is saved at once. One that is
+  // short is shown first, with what is missing, and saved if the player says.
+  const imp = { box: document.getElementById("imp"), text: document.getElementById("imp-text"),
+                report: document.getElementById("imp-report"), msg: document.getElementById("imp-msg"),
+                go: document.getElementById("imp-do"), held: null };
+  function openImport() {
+    imp.text.value = ""; imp.report.replaceChildren(); imp.msg.textContent = ""; imp.held = null;
+    imp.go.textContent = "Import"; imp.box.hidden = false; imp.text.focus();
+  }
+  function closeImport() { imp.box.hidden = true; }
+  function saveImport(d, report) {
+    const name = (d.name || "").trim() || "Imported deck";
+    A.Decks.create(name, d.main, d.sideboard || []);
+    closeImport();
+    document.getElementById("said").textContent = "Added " + name + ". " + report.lines.join(" ");
+    refresh();
+  }
+  imp.text.oninput = () => { if (imp.held) { imp.held = null; imp.go.textContent = "Import"; imp.report.replaceChildren(); } };
+  imp.go.onclick = async () => {
+    if (imp.held) return saveImport(imp.held.d, imp.held.report);
+    imp.msg.textContent = "";
+    let d;
+    try { d = await A.Api.import(imp.text.value); }
+    catch (e) { imp.msg.textContent = "The list couldn't be read: " + (e && e.message ? e.message : "try again") + "."; return; }
+    const report = A.importReport(d);
+    imp.report.replaceChildren(...report.lines.map((line) => { const p = document.createElement("p"); p.textContent = line; return p; }));
+    if (!report.found) return;
+    if (!d.unresolved.length && !report.skipped) return saveImport(d, report);
+    imp.held = { d, report };
+    imp.go.textContent = report.missing ? "Save it " + report.missing + " short" : "Save it";
+  };
+  document.getElementById("import").onclick = openImport;
+  document.getElementById("imp-close").onclick = closeImport;
+  imp.box.addEventListener("click", (e) => { if (e.target === imp.box) closeImport(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !imp.box.hidden) closeImport(); });
   // First paint waits for the server deck store to sync in (a newer copy from
   // another browser/device may replace localStorage); later adoptions re-render.
   A.Decks.ready.then(refresh);

@@ -23,3 +23,4 @@ pub mod calibrate;
 pub mod review;
 pub mod portable;
 pub mod benchmark;
+pub mod settings;

@@ -93,6 +93,8 @@
   #io .modal-card { width: min(560px, 92vw); }
   #io textarea { width: 100%; height: 48vh; resize: vertical; font-family: var(--font-mono); font-size: 12px; }
   #io .modal-foot { justify-content: space-between; }
+  #io .report { margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
+  #io .report p { margin: 0 0 6px; }
 </style>
 </head>
 <body>
@@ -153,7 +155,7 @@
   <div class="modal" id="io" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="iotitle">
       <div class="modal-head"><b id="iotitle">Import deck</b><span class="spacer"></span><button id="ioclose" class="ghost sm" aria-label="Close">✕</button></div>
-      <div class="modal-body"><textarea id="iotext" spellcheck="false" placeholder="Paste an Arena/MTGO deck list…&#10;&#10;Deck&#10;4 Lightning Bolt&#10;20 Mountain"></textarea></div>
+      <div class="modal-body"><textarea id="iotext" spellcheck="false" placeholder="Paste an Arena/MTGO deck list…&#10;&#10;Deck&#10;4 Lightning Bolt&#10;20 Mountain"></textarea><div id="ioreport" class="report" aria-live="polite"></div></div>
       <div class="modal-foot"><span id="iomsg" class="muted"></span><button id="iodo" class="primary">Import</button></div>
     </div>
   </div>
@@ -466,6 +468,7 @@ function openIo(mode) {
   document.getElementById("iotitle").textContent = mode === "export" ? "Export deck" : "Import deck";
   document.getElementById("iodo").textContent = mode === "export" ? "Copy" : "Import";
   document.getElementById("iomsg").textContent = "";
+  document.getElementById("ioreport").replaceChildren();
   const ta = document.getElementById("iotext");
   ta.value = mode === "export" ? exportText() : "";
   ta.readOnly = false;
@@ -489,19 +492,23 @@ async function ioAction() {
     catch { ta.select(); document.getElementById("iomsg").textContent = "select + copy manually"; }
     return;
   }
+  if (io.dataset.mode === "done") return closeIo();
   try {
     const d = await Arcana.Api.import(ta.value);
+    const report = Arcana.importReport(d);
+    const box = document.getElementById("ioreport");
+    box.replaceChildren(...report.lines.map((line) => { const p = document.createElement("p"); p.textContent = line; return p; }));
+    if (!report.found) return; // nothing to load: the deck on the page stays
     loadEntries(main, d.main); loadEntries(side, d.sideboard);
     if (d.name) document.getElementById("deckname").value = d.name;
     render();
-    const said = [];
-    if (d.unresolved.length) said.push("unresolved: " + d.unresolved.map(([n, c]) => c + " " + n).join(", "));
-    if (d.skipped && d.skipped.length) said.push("lines not read: " + d.skipped.join(" | "));
-    if (said.length) {
-      document.getElementById("iomsg").textContent = "imported; " + said.join("; ");
-    } else { closeIo(); }
+    // With every card found and every line read there is nothing to say;
+    // otherwise the report stays up until it is closed.
+    if (!d.unresolved.length && !report.skipped) return closeIo();
+    io.dataset.mode = "done";
+    document.getElementById("iodo").textContent = "Done";
   } catch (e) {
-    document.getElementById("iomsg").textContent = "import failed";
+    document.getElementById("iomsg").textContent = "The list couldn't be imported: " + (e && e.message ? e.message : "try again") + ".";
   }
 }
 

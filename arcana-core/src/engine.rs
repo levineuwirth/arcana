@@ -9102,6 +9102,44 @@ mod tests {
             "declining provoke leaves the attacker unblocked");
     }
 
+    /// Provoke has its target block "if able", and a suspected creature
+    /// is not able. The forced block was added without asking (roadmap
+    /// A1.5he).
+    #[test]
+    fn provoke_does_not_force_a_suspected_creature_to_block() {
+        use crate::effects::KeywordAbility::Provoke;
+        let mut registry = crate::registry::CardRegistry::new();
+        let pv = register_kw_pt(&mut registry, vec![Provoke], 3, 3);
+        let def = register_kw_pt(&mut registry, vec![], 2, 2);
+        let mut state = GameState::new(2, 0);
+        let provoker = deploy_ready(&mut state, &registry, pv);
+        let target = deploy_owned(&mut state, &registry, def, 1);
+        state.objects.get_mut(target).unwrap().tap();
+        state.objects.get_mut(target).unwrap().status.suspected = true;
+
+        let (id, cands) = drive_to_provoke_choice(&mut state, &registry, provoker);
+        assert_eq!(cands, vec![target], "a suspected creature can still be the target");
+        apply_resolution_choice(&mut state, &registry, id,
+            crate::actions::ChoiceResponse::PickCards { picked: vec![target] });
+        assert!(!state.objects.get(target).unwrap().is_tapped(), "and it untaps");
+
+        state.enter_declare_blockers();
+        state.apply_declared_blockers(vec![]);
+        let info = state.combat.as_ref().unwrap().attacker(provoker).unwrap().clone();
+        assert!(!info.is_blocked, "it cannot block, so it is not made to: {:?}", info.blocked_by);
+
+        // Nor does a block declared for it stand.
+        let mut state = GameState::new(2, 0);
+        let provoker = deploy_ready(&mut state, &registry, pv);
+        let target = deploy_owned(&mut state, &registry, def, 1);
+        state.objects.get_mut(target).unwrap().status.suspected = true;
+        declare_attackers(&mut state, vec![provoker]);
+        state.enter_declare_blockers();
+        state.apply_declared_blockers(vec![crate::combat::BlockerDeclaration {
+            blocker: target, blocking: provoker }]);
+        assert!(!state.combat.as_ref().unwrap().attacker(provoker).unwrap().is_blocked);
+    }
+
     // --- Targeted triggered abilities (CR 603.3d) -------------------------
 
     /// Register a card whose ETB trigger reads

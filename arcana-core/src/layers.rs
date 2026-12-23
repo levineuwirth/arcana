@@ -811,6 +811,28 @@ impl ContinuousEffect {
         }
     }
 
+    /// Build a SELF `*` (Layer 7a) that is a sum: `base` plus each of
+    /// `terms`, for power and toughness alike. Use it where one filter
+    /// cannot count the value: a number added to a count (Angry Mob, `2+*`),
+    /// two counts added (Dauntless Dourbark: Forests plus Treefolk, a Forest
+    /// Treefolk twice), one count over "and/or" (Katilda: Spirits and/or
+    /// enchantments, each permanent once), counters on the source (Mwonvuli
+    /// Ooze: 1 plus twice its age counters). With no terms it is the number
+    /// alone, for the turns a `*` reads a fixed value. Pair with
+    /// `Duration::WhileSourceOnBattlefield`; a later effect of the same
+    /// source with a narrower duration overrides it while it lasts.
+    pub fn self_pt_from_sum(source: ObjectId, base: i32, terms: Vec<StarTerm>,
+                            duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L7aPTCharacteristicDefining,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::SetBasePtFromSum { base, terms },
+        }
+    }
+
     /// Build a GLOBAL filtered keyword grant ("all [filter] have
     /// [keyword]"), layer 6.
     pub fn filtered_keyword(source: ObjectId,
@@ -1291,6 +1313,20 @@ pub enum ProtectionExemption {
     },
 }
 
+/// One part of the sum a printed `*` stands for
+/// ([`ContinuousEffectKind::SetBasePtFromSum`]).
+#[derive(Clone, Debug)]
+pub enum StarTerm {
+    /// The permanents that match any one of these filters, each counted
+    /// once: "permanents you control that are Spirits and/or enchantments"
+    /// is one term of two filters. Two terms count a permanent that matches
+    /// both twice: "the number of Forests you control plus the number of
+    /// Treefolk you control".
+    Matching(Vec<crate::targets::ObjectFilter>),
+    /// The counters of one kind on the source, `each` times over.
+    CountersOnSource { kind: CounterKind, each: i32 },
+}
+
 // TODO(serialize): `Custom` carries a bare fn pointer.
 #[derive(Clone, Debug)]
 pub enum ContinuousEffectKind {
@@ -1582,6 +1618,14 @@ pub enum ContinuousEffectKind {
         count_is_power: bool,
         other_fixed: i32,
     },
+    /// Layer 7a — a SELF `*` that is a sum: `base` plus each of `terms`
+    /// (A1.5gb). SETS the in-flight power and toughness to that one number.
+    /// For what one filter cannot count: a number added ("2 plus the number
+    /// of Swamps"), two counts added, a count over "and/or", counters on
+    /// the source. The terms carry interned names, which the registry-less
+    /// compute fn of [`Self::SetBasePtFromCda`] cannot; the counts read
+    /// Layers 1–6 and never enter Layer 7. Applies only to its own source.
+    SetBasePtFromSum { base: i32, terms: Vec<StarTerm> },
     /// Layer 6 — global filtered keyword grant ("all Zombies have
     /// menace", "creatures with power 2 or less have shroud"). Same
     /// in-flight-characteristics filter posture as
@@ -1931,7 +1975,8 @@ impl ContinuousEffectKind {
             Self::ConditionalSelf { .. }
             | Self::SetBasePtFromCda { .. }
             | Self::SetBasePtFromMatch { .. }
-            | Self::SetBasePtFromMatchAsym { .. } => Reach::Only(source),
+            | Self::SetBasePtFromMatchAsym { .. }
+            | Self::SetBasePtFromSum { .. } => Reach::Only(source),
             Self::PumpTarget { target, .. }
             | Self::SetPt { target, .. }
             | Self::GrantKeywordTarget { target, .. }
@@ -2047,7 +2092,8 @@ impl ContinuousEffectKind {
             // own source (CR 604.3).
             Self::SetBasePtFromCda { .. }
             | Self::SetBasePtFromMatch { .. }
-            | Self::SetBasePtFromMatchAsym { .. } => object_id == source,
+            | Self::SetBasePtFromMatchAsym { .. }
+            | Self::SetBasePtFromSum { .. } => object_id == source,
             Self::FilteredPump { filter, .. }
             | Self::FilteredPumpDynamic { filter, .. }
             | Self::FilteredPumpPerMatch { filter, .. }
@@ -2149,6 +2195,7 @@ impl ContinuousEffectKind {
             | Self::SetBasePtFromCda { .. }
             | Self::SetBasePtFromMatch { .. }
             | Self::SetBasePtFromMatchAsym { .. }
+            | Self::SetBasePtFromSum { .. }
             | Self::FilteredCantAttack { .. }
             | Self::FilteredCantBlock { .. }
             | Self::AttachedCreatureGrantsTriggered { .. }
@@ -2235,6 +2282,7 @@ impl ContinuousEffectKind {
             | Self::SetBasePtFromCda { .. }
             | Self::SetBasePtFromMatch { .. }
             | Self::SetBasePtFromMatchAsym { .. }
+            | Self::SetBasePtFromSum { .. }
             | Self::SetColor { .. }
             | Self::SetPt { .. }
             | Self::SpellCastLimit { .. }
@@ -2338,6 +2386,11 @@ impl ContinuousEffectKind {
                              else { (*other_fixed, n) };
                 chars.power = Some(PtValue::Fixed(p));
                 chars.toughness = Some(PtValue::Fixed(t));
+            }
+            Self::SetBasePtFromSum { base, terms } => {
+                let n = state.star_sum(*base, terms, source);
+                chars.power = Some(PtValue::Fixed(n));
+                chars.toughness = Some(PtValue::Fixed(n));
             }
             Self::FilteredPumpPerMatch {
                 count_filter, per_power, per_toughness, ..
@@ -2576,6 +2629,15 @@ impl CacheReads {
             }
             K::SetBasePtFromMatch { count_filter } | K::SetBasePtFromMatchAsym { count_filter, .. } => {
                 r.add_filter(count_filter);
+            }
+            // Counters are the object's own, read with it.
+            K::SetBasePtFromSum { terms, .. } => {
+                for term in terms {
+                    match term {
+                        StarTerm::Matching(filters) => filters.iter().for_each(|f| r.add_filter(f)),
+                        StarTerm::CountersOnSource { .. } => {}
+                    }
+                }
             }
             K::PumpTarget { .. } | K::AnthemForController { .. } | K::SetPt { .. }
             | K::GrantKeywordTarget { .. } | K::GrantKeywordToController { .. } | K::Goaded { .. }
@@ -3264,6 +3326,41 @@ impl GameState {
         controller: PlayerId,
         max_allowed: Option<Layer>,
     ) -> usize {
+        self.matching_pre_pt_through(filter, source, controller, max_allowed).count()
+    }
+
+    /// What a printed `*` that is a sum stands for: `base` plus each term
+    /// ([`ContinuousEffectKind::SetBasePtFromSum`]), read through Layer 6.
+    fn star_sum(&self, base: i32, terms: &[StarTerm], source: ObjectId) -> i32 {
+        let Some(obj) = self.objects.get(source) else { return base; };
+        let who = obj.controller;
+        let cap = Some(Layer::L6Ability);
+        terms.iter().fold(base, |n, term| n + match term {
+            StarTerm::Matching(filters) => match filters.as_slice() {
+                [one] => self.count_matching_pre_pt(one, source, who) as i32,
+                // "And/or": a permanent two of the filters match is one permanent.
+                many => {
+                    let mut ids: Vec<ObjectId> = many.iter()
+                        .flat_map(|f| self.matching_pre_pt_through(f, source, who, cap))
+                        .collect();
+                    ids.sort_unstable();
+                    ids.dedup();
+                    ids.len() as i32
+                }
+            },
+            StarTerm::CountersOnSource { kind, each } => each * obj.count_counters(*kind) as i32,
+        })
+    }
+
+    /// The battlefield permanents [`Self::count_matching_pre_pt_through`]
+    /// counts.
+    fn matching_pre_pt_through<'a>(
+        &'a self,
+        filter: &'a crate::targets::ObjectFilter,
+        source: ObjectId,
+        controller: PlayerId,
+        max_allowed: Option<Layer>,
+    ) -> impl Iterator<Item = ObjectId> + 'a {
         let checks_types = filter.types.is_some()
             || filter.types_any.is_some()
             || filter.not_types.is_some()
@@ -3295,7 +3392,7 @@ impl GameState {
 
         self.objects
             .objects_in_zone(crate::zones::Zone::Battlefield)
-            .filter(|o| {
+            .filter(move |o| {
                 // Cheap object-level rejection before any layer pipeline work.
                 if let Some(ctrl) = &filter.controller {
                     if !ctrl.matches(o.controller, controller) {
@@ -3322,7 +3419,7 @@ impl GameState {
                     filter.matches_base_with_source(o, self, source, controller)
                 }
             })
-            .count()
+            .map(|o| o.id)
     }
 
     /// Run the partitioned CR 613 pipeline up through `max_layer` (inclusive).
@@ -3513,7 +3610,8 @@ impl GameState {
             ContinuousEffectKind::ConditionalSelf { condition,
                 modification: SelfModification::CantAttackOrBlock } =>
                 e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
-            ContinuousEffectKind::CantAttack { target } => *target == object_id,
+            ContinuousEffectKind::CantAttack { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::AttachedCreatureCantAttack =>
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -3543,7 +3641,8 @@ impl GameState {
                 condition,
                 modification: SelfModification::MustAttack,
             } => e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
-            ContinuousEffectKind::MustAttack { target } => *target == object_id,
+            ContinuousEffectKind::MustAttack { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::FilteredMustAttack { filter } => {
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -3765,7 +3864,8 @@ impl GameState {
                 condition,
                 modification: SelfModification::CantBeBlocked,
             } => e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
-            ContinuousEffectKind::CantBeBlocked { target } => *target == object_id,
+            ContinuousEffectKind::CantBeBlocked { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::AttachedCreatureCantBeBlocked =>
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -3840,7 +3940,8 @@ impl GameState {
             ContinuousEffectKind::ConditionalSelf { condition,
                 modification: SelfModification::CantAttackOrBlock } =>
                 e.source == object_id && e.is_live(self) && condition.matches(self, e.source),
-            ContinuousEffectKind::CantBlock { target } => *target == object_id,
+            ContinuousEffectKind::CantBlock { target } =>
+                *target == object_id && e.is_live(self),
             ContinuousEffectKind::AttachedCreatureCantBlock =>
                 e.is_live(self)
                     && self.objects.get(e.source)
@@ -4879,6 +4980,76 @@ mod tests {
         assert_eq!(s.computed_power(goyf), Some(2));
     }
 
+    /// A `*` that is a sum (A1.5gb): the number, each term added, a
+    /// permanent two filters of one term match counted once and one that
+    /// two terms match counted twice, counters on the source `each` times.
+    #[test]
+    fn self_pt_from_sum_adds_a_number_counts_and_counters() {
+        use crate::targets::{ControllerConstraint, ObjectFilter};
+        let mut s = GameState::new(2, 0);
+        let star = |s: &mut GameState| {
+            let id = s.allocate_object_id();
+            let mut chars = creature_chars(0, 0);
+            chars.power = Some(PtValue::StarPlus(1));
+            chars.toughness = Some(PtValue::StarPlus(1));
+            chars.types = TypeLine(TypeLine::ARTIFACT);
+            let mut o = GameObject::new(id, 0, Zone::Battlefield, 0, chars);
+            o.controller = 0;
+            s.objects.insert(o);
+            id
+        };
+        let yours = |types: u16| ObjectFilter::permanent().with_types(TypeLine(types))
+            .controlled_by(ControllerConstraint::You);
+        // One term over two filters: your creatures and/or your artifacts.
+        let either = star(&mut s);
+        s.add_continuous_effect(ContinuousEffect::self_pt_from_sum(either, 1,
+            vec![StarTerm::Matching(vec![yours(TypeLine::CREATURE), yours(TypeLine::ARTIFACT)])],
+            Duration::WhileSourceOnBattlefield));
+        // Two terms: your creatures plus your artifacts.
+        let both = star(&mut s);
+        s.add_continuous_effect(ContinuousEffect::self_pt_from_sum(both, 1,
+            vec![StarTerm::Matching(vec![yours(TypeLine::CREATURE)]), StarTerm::Matching(vec![yours(TypeLine::ARTIFACT)])],
+            Duration::WhileSourceOnBattlefield));
+        // The two stars are artifacts: 1 + 2.
+        assert_eq!((s.computed_power(either), s.computed_toughness(either)), (Some(3), Some(3)));
+        assert_eq!((s.computed_power(both), s.computed_toughness(both)), (Some(3), Some(3)));
+        // A creature of yours, and one of your opponent's, which is not counted.
+        let bear = put_creature(&mut s, 0, 2, 2);
+        let _theirs = put_creature(&mut s, 1, 2, 2);
+        assert_eq!(s.computed_power(either), Some(4));
+        assert_eq!(s.computed_power(both), Some(4));
+        // The creature becomes an artifact too: one permanent, in two counts.
+        s.add_continuous_effect(ContinuousEffect::add_type(bear, bear, TypeLine(TypeLine::ARTIFACT), Duration::EndOfTurn));
+        assert_eq!(s.computed_power(either), Some(4), "and/or counts it once");
+        assert_eq!(s.computed_power(both), Some(5), "a sum of two counts has it twice");
+
+        // Counters on the source, three for each; a +1/+1 counter is over the sum.
+        let aged = star(&mut s);
+        s.add_continuous_effect(ContinuousEffect::self_pt_from_sum(aged, 1,
+            vec![StarTerm::CountersOnSource { kind: CounterKind::Charge, each: 3 }],
+            Duration::WhileSourceOnBattlefield));
+        assert_eq!(s.computed_power(aged), Some(1));
+        s.objects.get_mut(aged).unwrap().add_counters(CounterKind::Charge, 2);
+        assert_eq!((s.computed_power(aged), s.computed_toughness(aged)), (Some(7), Some(7)));
+        s.objects.get_mut(aged).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1);
+        assert_eq!(s.computed_power(aged), Some(8));
+        // Counters on another permanent are not its own.
+        s.objects.get_mut(bear).unwrap().add_counters(CounterKind::Charge, 5);
+        assert_eq!(s.computed_power(aged), Some(8));
+
+        // No terms: the number alone. A second effect of the same source,
+        // in force during its controller's turn only, is over the first.
+        let mob = star(&mut s);
+        s.add_continuous_effect(ContinuousEffect::self_pt_from_sum(mob, 2, vec![], Duration::WhileSourceOnBattlefield));
+        s.add_continuous_effect(ContinuousEffect::self_pt_from_sum(mob, 2,
+            vec![StarTerm::Matching(vec![ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)])],
+            Duration::WhileControllerTurn));
+        s.turn.active_player = 0;
+        assert_eq!(s.computed_power(mob), Some(3), "its controller's turn");
+        s.turn.active_player = 1;
+        assert_eq!(s.computed_power(mob), Some(2), "another turn");
+    }
+
     #[test]
     fn self_pt_from_match_asym_counts_one_axis_fixes_other() {
         // "0/* = number of creatures you control" (Traproot-class, asymmetric):
@@ -4929,6 +5100,40 @@ mod tests {
             humility, goyf, 1, 1, Duration::WhileSourceOnBattlefield));
         assert_eq!(s.computed_power(goyf), Some(1));
         assert_eq!(s.computed_toughness(goyf), Some(1));
+    }
+
+    /// A restriction aimed at one creature is live only while its
+    /// duration is, like the attached and filtered forms beside it. The
+    /// four single-target arms answered from the target alone (roadmap
+    /// A1.5hg).
+    #[test]
+    fn a_restriction_on_one_creature_dims_with_its_duration() {
+        type Make = fn(ObjectId, ObjectId, Duration) -> ContinuousEffect;
+        type Ask = fn(&GameState, ObjectId) -> bool;
+        let cases: [(&str, Make, Ask); 4] = [
+            ("can't attack", ContinuousEffect::cant_attack, GameState::cant_attack),
+            ("must attack", ContinuousEffect::must_attack, GameState::must_attack),
+            ("can't be blocked", ContinuousEffect::cant_be_blocked, GameState::cant_be_blocked),
+            ("can't block", ContinuousEffect::cant_block, GameState::cant_block),
+        ];
+        for (what, make, ask) in cases {
+            let mut s = GameState::new(2, 0);
+            let src = put_creature(&mut s, 0, 0, 0);
+            let aimed_at = put_creature(&mut s, 1, 2, 2);
+            s.add_continuous_effect(make(src, aimed_at, Duration::WhileControllerTurn));
+            assert!(ask(&s, aimed_at), "{what}: live on its controller's turn");
+            s.turn.active_player = 1;
+            assert!(!ask(&s, aimed_at), "{what}: dims on the other player's turn");
+            s.turn.active_player = 0;
+            assert!(ask(&s, aimed_at), "{what}: and is back on the next");
+            // The ordinary durations are untouched.
+            let mut s = GameState::new(2, 0);
+            let src = put_creature(&mut s, 0, 0, 0);
+            let aimed_at = put_creature(&mut s, 1, 2, 2);
+            s.add_continuous_effect(make(src, aimed_at, Duration::EndOfTurn));
+            s.turn.active_player = 1;
+            assert!(ask(&s, aimed_at), "{what}: until end of turn holds on either turn");
+        }
     }
 
     #[test]
