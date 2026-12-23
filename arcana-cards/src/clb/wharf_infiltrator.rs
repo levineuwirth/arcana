@@ -27,6 +27,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Wharf Infiltrator");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Horror");
     let human = reg.interner_mut().intern("Human");
     let horror = reg.interner_mut().intern("Horror");
     let mut subtypes = SubtypeSet::default();
@@ -109,7 +111,8 @@ fn discard_make_horror(
         then: Box::new(Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {
-                name: eldrazi,
+                name: reg.interner().lookup("Eldrazi Horror")
+                    .expect("Eldrazi Horror interned during register()"),
                 colors: ColorSet::colorless(),
                 types: TypeLine::CREATURE.into(),
                 subtypes,

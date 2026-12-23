@@ -32,6 +32,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tribute to Horobi");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Rat Rogue");
     let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(saga_sub);
@@ -150,7 +152,8 @@ fn chapter_i_ii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
             Effect::CreateToken {
                 controller: opp,
                 token: arcana_core::effects::TokenDefinition {
-                    name: rat,
+                    name: reg.interner().lookup("Rat Rogue")
+                        .expect("Rat Rogue interned during register()"),
                     colors: ColorSet::black(),
                     types: TypeLine::CREATURE.into(),
                     subtypes: sub,

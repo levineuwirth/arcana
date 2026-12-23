@@ -17,6 +17,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Enlightened Maniac");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Horror");
     let human = reg.interner_mut().intern("Human");
     let _eldrazi = reg.interner_mut().intern("Eldrazi");
     let _horror = reg.interner_mut().intern("Horror");
@@ -57,7 +59,8 @@ fn etb_eldrazi_token(
     subtypes.0.insert(eldrazi);
     subtypes.0.insert(horror);
     let token = TokenDefinition {
-        name: eldrazi,
+        name: reg.interner().lookup("Eldrazi Horror")
+            .expect("Eldrazi Horror interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine::CREATURE.into(),
         subtypes,

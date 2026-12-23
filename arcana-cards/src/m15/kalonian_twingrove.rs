@@ -23,6 +23,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Kalonian Twingrove");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Treefolk Warrior");
     let treefolk = reg.interner_mut().intern("Treefolk");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -70,7 +72,8 @@ fn etb_make_treefolk(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: treefolk,
+            name: reg.interner().lookup("Treefolk Warrior")
+                .expect("Treefolk Warrior interned during register()"),
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes,

@@ -29,6 +29,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Drownyard Lurker");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Spawn");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let trilobite = reg.interner_mut().intern("Trilobite");
     let mut subtypes = SubtypeSet::default();
@@ -91,7 +93,8 @@ fn make_spawn_token(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: spawn,
+            name: reg.interner().lookup("Eldrazi Spawn")
+                .expect("Eldrazi Spawn interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes,

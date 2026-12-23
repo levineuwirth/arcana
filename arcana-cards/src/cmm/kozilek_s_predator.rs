@@ -14,6 +14,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Kozilek's Predator");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Spawn");
     let eldrazi_sub = reg.interner_mut().intern("Eldrazi");
     let drone_sub = reg.interner_mut().intern("Drone");
     let _spawn = reg.interner_mut().intern("Spawn");
@@ -54,10 +56,16 @@ fn kozilek_s_predator_trigger(
     let spawn_tok = reg.interner().lookup("Spawn").expect("Spawn interned during register()");
     let mut subtypes_0 = SubtypeSet::default();
     subtypes_0.0.insert(spawn_tok);
+    subtypes_0.0.insert(
+        reg.interner().lookup("Eldrazi").expect("Eldrazi interned during register()"),
+    );
     let mut subtypes_1 = SubtypeSet::default();
     subtypes_1.0.insert(spawn_tok);
+    subtypes_1.0.insert(
+        reg.interner().lookup("Eldrazi").expect("Eldrazi interned during register()"),
+    );
     vec![
-        Effect::CreateToken { controller: trig.controller, token: TokenDefinition { name: spawn_tok, colors: ColorSet::colorless(), types: TypeLine::CREATURE.into(), subtypes: subtypes_0, power: Some(PtValue::Fixed(0)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] } },
-        Effect::CreateToken { controller: trig.controller, token: TokenDefinition { name: spawn_tok, colors: ColorSet::colorless(), types: TypeLine::CREATURE.into(), subtypes: subtypes_1, power: Some(PtValue::Fixed(0)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] } },
+        Effect::CreateToken { controller: trig.controller, token: TokenDefinition { name: reg.interner().lookup("Eldrazi Spawn").expect("Eldrazi Spawn interned during register()"), colors: ColorSet::colorless(), types: TypeLine::CREATURE.into(), subtypes: subtypes_0, power: Some(PtValue::Fixed(0)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] } },
+        Effect::CreateToken { controller: trig.controller, token: TokenDefinition { name: reg.interner().lookup("Eldrazi Spawn").expect("Eldrazi Spawn interned during register()"), colors: ColorSet::colorless(), types: TypeLine::CREATURE.into(), subtypes: subtypes_1, power: Some(PtValue::Fixed(0)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] } },
     ]
 }

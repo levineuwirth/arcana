@@ -37,6 +37,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tyvar Kell");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elf Warrior");
     let tyvar = reg.interner_mut().intern("Tyvar");
     let _elf = reg.interner_mut().intern("Elf");
     let _warrior = reg.interner_mut().intern("Warrior");
@@ -138,7 +140,8 @@ fn zero_elf_warrior(
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: elf,
+            name: reg.interner().lookup("Elf Warrior")
+                .expect("Elf Warrior interned during register()"),
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: token_subtypes,

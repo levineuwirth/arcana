@@ -23,6 +23,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Hazezon, Shaper of Sand");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Sand Warrior");
     let human = reg.interner_mut().intern("Human");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -80,7 +82,8 @@ fn make_sand_warriors(
     subtypes.0.insert(sand);
     subtypes.0.insert(warrior);
     let token = TokenDefinition {
-        name: sand,
+        name: reg.interner().lookup("Sand Warrior")
+            .expect("Sand Warrior interned during register()"),
         colors: ColorSet::red() | ColorSet::green() | ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,

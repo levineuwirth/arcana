@@ -30,6 +30,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Chancellor of the Forge");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Goblin");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let giant = reg.interner_mut().intern("Giant");
     let _goblin = reg.interner_mut().intern("Goblin");
@@ -84,7 +86,8 @@ fn etb_make_goblins(
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(goblin);
     let token = TokenDefinition {
-        name: goblin,
+        name: reg.interner().lookup("Phyrexian Goblin")
+            .expect("Phyrexian Goblin interned during register()"),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,

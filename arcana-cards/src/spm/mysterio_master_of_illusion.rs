@@ -23,6 +23,8 @@ use arcana_core::script;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mysterio, Master of Illusion");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Illusion Villain");
     let human = reg.interner_mut().intern("Human");
     let villain = reg.interner_mut().intern("Villain");
     let _illusion = reg.interner_mut().intern("Illusion");
@@ -72,7 +74,8 @@ fn on_etb(
     token_subtypes.0.insert(illusion);
     token_subtypes.0.insert(villain);
     let token = TokenDefinition {
-        name: illusion,
+        name: reg.interner().lookup("Illusion Villain")
+            .expect("Illusion Villain interned during register()"),
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

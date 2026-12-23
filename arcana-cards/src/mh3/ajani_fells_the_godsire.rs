@@ -21,6 +21,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ajani Fells the Godsire");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Cat Warrior");
     let saga_sub = reg.interner_mut().intern("Saga");
     let _cat = reg.interner_mut().intern("Cat");
     let _warrior = reg.interner_mut().intern("Warrior");
@@ -55,7 +57,7 @@ fn chapter_ii(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     let mut ts = SubtypeSet::default();
     ts.0.insert(cat);
     ts.0.insert(warrior);
-    let token = TokenDefinition { name: cat, colors: ColorSet::white(), types: TypeLine::CREATURE.into(), subtypes: ts, power: Some(PtValue::Fixed(2)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] };
+    let token = TokenDefinition { name: reg.interner().lookup("Cat Warrior").expect("Cat Warrior interned during register()"), colors: ColorSet::white(), types: TypeLine::CREATURE.into(), subtypes: ts, power: Some(PtValue::Fixed(2)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] };
     // GAP: "vigilance counter" — CounterKind::Vigilance not in catalog
     vec![Effect::CreateToken { controller: trig.controller, token }]
 }

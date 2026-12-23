@@ -17,6 +17,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tuktuk the Explorer");
+    // The token has the name its card gives it (CR 111.4).
+    let _ = reg.interner_mut().intern("Tuktuk the Returned");
     let goblin = reg.interner_mut().intern("Goblin");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(goblin);
@@ -52,7 +54,7 @@ fn make_tuktuk_returned(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let token_name = reg.interner().lookup("Goblin").unwrap_or_default();
+    let token_name = reg.interner().lookup("Tuktuk the Returned").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     if let Some(g) = reg.interner().lookup("Goblin") {
         subtypes.0.insert(g);

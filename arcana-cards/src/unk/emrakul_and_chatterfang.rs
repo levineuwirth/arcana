@@ -25,6 +25,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Emrakul and Chatterfang");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Squirrel Scion");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let squirrel = reg.interner_mut().intern("Squirrel");
     let forest = reg.interner_mut().intern("Forest");
@@ -81,7 +83,8 @@ fn make_scions(
     // GAP: token's "Sacrifice this creature: Add {G} or {B}" mana ability
     // is not authored on the TokenDefinition.
     let token = TokenDefinition {
-        name: scion,
+        name: reg.interner().lookup("Eldrazi Squirrel Scion")
+            .expect("Eldrazi Squirrel Scion interned during register()"),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,

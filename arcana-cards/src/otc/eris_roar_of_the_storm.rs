@@ -33,9 +33,11 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eris, Roar of the Storm");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dragon Elemental");
     let elemental = reg.interner_mut().intern("Elemental");
     let warlock = reg.interner_mut().intern("Warlock");
-    // Token primary subtype.
+    // The token's subtype.
     let _dragon = reg.interner_mut().intern("Dragon");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elemental);
@@ -97,7 +99,8 @@ fn on_second_spell(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: dragon,
+            name: reg.interner().lookup("Dragon Elemental")
+                .expect("Dragon Elemental interned during register()"),
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: token_subtypes,

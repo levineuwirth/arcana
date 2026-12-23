@@ -35,6 +35,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Marneus Calgar");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Astartes Warrior");
     let astartes = reg.interner_mut().intern("Astartes");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -111,7 +113,8 @@ fn chapter_master_tokens(
     tok_subtypes.0.insert(warrior);
 
     let token = TokenDefinition {
-        name: astartes,
+        name: reg.interner().lookup("Astartes Warrior")
+            .expect("Astartes Warrior interned during register()"),
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes: tok_subtypes,

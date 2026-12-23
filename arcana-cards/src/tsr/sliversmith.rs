@@ -15,6 +15,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Sliversmith");
+    // The token has the name its card gives it (CR 111.4).
+    let _ = reg.interner_mut().intern("Metallic Sliver");
     let spellshaper = reg.interner_mut().intern("Spellshaper");
     let _sliver = reg.interner_mut().intern("Sliver");
     let mut subtypes = SubtypeSet::default();
@@ -59,7 +61,8 @@ fn create_sliver_token(
     let mut token_subtypes = SubtypeSet::default();
     token_subtypes.0.insert(sliver);
     let token = TokenDefinition {
-        name: sliver,
+        name: reg.interner().lookup("Metallic Sliver")
+            .expect("Metallic Sliver interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes: token_subtypes,

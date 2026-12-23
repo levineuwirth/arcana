@@ -17,6 +17,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Brood Monitor");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Scion");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let drone = reg.interner_mut().intern("Drone");
     // Pre-intern the token's subtype so the resolver's read-only lookup
@@ -63,7 +65,8 @@ fn etb_make_scions(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry
         Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {
-                name: eldrazi,
+                name: reg.interner().lookup("Eldrazi Scion")
+                    .expect("Eldrazi Scion interned during register()"),
                 colors: ColorSet::colorless(),
                 types: TypeLine::CREATURE.into(),
                 subtypes,

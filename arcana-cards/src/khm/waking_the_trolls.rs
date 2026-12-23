@@ -27,6 +27,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Waking the Trolls");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Troll Warrior");
     let saga_sub = reg.interner_mut().intern("Saga");
     // Pre-intern Troll and Warrior for token creation.
     let _ = reg.interner_mut().intern("Troll");
@@ -180,7 +182,8 @@ fn chapter_iii(
     token_sub.0.insert(warrior_id);
 
     let token = TokenDefinition {
-        name: troll_id,
+        name: reg.interner().lookup("Troll Warrior")
+            .expect("Troll Warrior interned during register()"),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_sub,

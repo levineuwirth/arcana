@@ -169,6 +169,15 @@ impl ProbeResult {
 /// Probe a spell card. Returns `None` if the card has no spell ability
 /// (not in scope for this probe).
 pub fn probe_spell(reg: &CardRegistry, card_id: CardId) -> Option<ProbeResult> {
+    probe_spell_seeing(reg, card_id, &mut |_, _| true)
+}
+
+/// What a probe shows of each resolver it runs: the state it ran in and
+/// the effects it returned, before any of them is executed. `false` ends
+/// that ability's probe there, with nothing executed and no verdict.
+type Seen<'a> = &'a mut dyn FnMut(&GameState, &[Effect]) -> bool;
+
+fn probe_spell_seeing(reg: &CardRegistry, card_id: CardId, see: Seen) -> Option<ProbeResult> {
     let def = reg.get(card_id)?;
     let spell = def.spell_ability.as_ref()?;
 
@@ -194,6 +203,7 @@ pub fn probe_spell(reg: &CardRegistry, card_id: CardId) -> Option<ProbeResult> {
 
     let before = Snapshot::capture(&state);
     let effects: Vec<Effect> = (spell.effect)(&state, &entry, reg);
+    if !see(&state, &effects) { return None; }
     let had_effects = !effects.is_empty();
     // Flatten top-level Sequences exactly as the engine's resolution loop
     // does, so a multi-choice Sequence (e.g. Pox) parks step-by-step here
@@ -218,10 +228,19 @@ pub fn probe_spell(reg: &CardRegistry, card_id: CardId) -> Option<ProbeResult> {
 /// nothing and may show as no-ops — harness-limited, allowlisted, same
 /// posture as spell target shapes.
 pub fn probe_triggered(reg: &CardRegistry, card_id: CardId) -> Vec<ProbeResult> {
+    probe_triggered_seeing(reg, card_id, None, &mut |_, _| true)
+}
+
+/// `only` probes the one ability at that index, so that a caller can keep a
+/// resolver that panics from ending the probes of the abilities after it.
+fn probe_triggered_seeing(
+    reg: &CardRegistry, card_id: CardId, only: Option<usize>, see: Seen,
+) -> Vec<ProbeResult> {
     let Some(def) = reg.get(card_id) else { return Vec::new(); };
     if def.triggered_abilities.is_empty() { return Vec::new(); }
     let mut out = Vec::with_capacity(def.triggered_abilities.len());
-    for ability in &def.triggered_abilities {
+    for (i, ability) in def.triggered_abilities.iter().enumerate() {
+        if only.is_some_and(|k| k != i) { continue; }
         let mut state = populated_state(reg);
         // The triggering permanent itself, on the battlefield.
         let src = state.allocate_object_id();
@@ -285,6 +304,7 @@ pub fn probe_triggered(reg: &CardRegistry, card_id: CardId) -> Vec<ProbeResult> 
         };
         let before = Snapshot::capture(&state);
         let effects = (ability.effect)(&state, &pt, reg);
+        if !see(&state, &effects) { continue; }
         let had_effects = !effects.is_empty();
         // Always EXECUTE — this is what surfaces panics (e.g. Yukora's
         // ForEach-of-Sacrifice), regardless of trigger condition.
@@ -422,10 +442,17 @@ fn synth_event(
 /// may read as no-ops since no cost was actually paid — harness-limited,
 /// allowlisted, same posture as the spell/trigger probes.
 pub fn probe_activated(reg: &CardRegistry, card_id: CardId) -> Vec<ProbeResult> {
+    probe_activated_seeing(reg, card_id, None, &mut |_, _| true)
+}
+
+fn probe_activated_seeing(
+    reg: &CardRegistry, card_id: CardId, only: Option<usize>, see: Seen,
+) -> Vec<ProbeResult> {
     let Some(def) = reg.get(card_id) else { return Vec::new(); };
     if def.activated_abilities.is_empty() { return Vec::new(); }
     let mut out = Vec::with_capacity(def.activated_abilities.len());
     for (i, ability) in def.activated_abilities.iter().enumerate() {
+        if only.is_some_and(|k| k != i) { continue; }
         let mut state = populated_state(reg);
         let src = state.allocate_object_id();
         let chars = Characteristics {
@@ -471,6 +498,7 @@ pub fn probe_activated(reg: &CardRegistry, card_id: CardId) -> Vec<ProbeResult> 
         };
         let before = Snapshot::capture(&state);
         let effects = (ability.effect)(&state, &ctx, reg);
+        if !see(&state, &effects) { continue; }
         let had_effects = !effects.is_empty();
         for eff in flatten_sequences(effects) {
             eff.execute(&mut state);
@@ -480,6 +508,79 @@ pub fn probe_activated(reg: &CardRegistry, card_id: CardId) -> Vec<ProbeResult> 
         out.push(ProbeResult { had_effects, observable_delta: before != after });
     }
     out
+}
+
+/// Every token the card's spell, triggered and activated abilities make
+/// when each is run as the probes run it: the [`TokenDefinition`]s in the
+/// effects a resolver returns, through every branch, and in the effects of
+/// what it schedules for later. Nothing is executed, so whether a token
+/// is in fact created is not asked. Not reached: a token made only by the
+/// engine (Amass, Investigate), by a token's own ability, by a mode of a
+/// modal spell, or by a branch the resolver itself did not take in the
+/// probe's state. A resolver that panics loses only its own ability.
+///
+/// `unwalked` counts the definitions that the effects' debug form shows and
+/// [`Effect::walk`] did not reach. It is 0 unless an effect variant that
+/// nests effects, or carries a token, is missing from the walk.
+pub fn token_definitions(reg: &CardRegistry, card_id: CardId) -> TokensSeen {
+    let mut found = Vec::new();
+    let mut unwalked = 0;
+    let mut see = |state: &GameState, effects: &[Effect]| {
+        let mut later = Vec::new();
+        let before = found.len();
+        for e in effects {
+            e.walk(&mut |e| {
+                found.extend(e.token_definition().cloned());
+                match e {
+                    Effect::ScheduleDelayedEffect { source, controller, effect, .. }
+                    | Effect::ScheduleFloatingTrigger { source, controller, effect, .. } =>
+                        later.push((*source, *controller, *effect)),
+                    _ => {}
+                }
+            });
+        }
+        let shown = format!("{effects:?}").matches("TokenDefinition {").count();
+        unwalked += shown.saturating_sub(found.len() - before);
+        // What is scheduled for later is a function; run it once, as if it
+        // had come due at once.
+        for (source, controller, effect) in later {
+            let pt = crate::triggers::PendingTrigger {
+                effect_override: None, intervening_if: None, affected: None,
+                source, trigger_id: 0, controller,
+                trigger_event: crate::events::GameEvent::EntersBattlefield {
+                    object_id: source, from_zone: Zone::Stack, was_cast: true,
+                },
+                targets: TargetSelection::new(),
+            };
+            let due = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || effect(state, &pt, reg))).unwrap_or_default();
+            for e in &due {
+                e.walk(&mut |e| found.extend(e.token_definition().cloned()));
+            }
+        }
+        false
+    };
+    let quiet = |f: &mut dyn FnMut()| {
+        let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(f));
+    };
+    quiet(&mut || { probe_spell_seeing(reg, card_id, &mut see); });
+    let (triggered, activated) = reg.get(card_id)
+        .map(|d| (d.triggered_abilities.len(), d.activated_abilities.len()))
+        .unwrap_or_default();
+    for i in 0..triggered {
+        quiet(&mut || { probe_triggered_seeing(reg, card_id, Some(i), &mut see); });
+    }
+    for i in 0..activated {
+        quiet(&mut || { probe_activated_seeing(reg, card_id, Some(i), &mut see); });
+    }
+    TokensSeen { tokens: found, unwalked }
+}
+
+/// What [`token_definitions`] found for one card.
+#[derive(Clone, Debug, Default)]
+pub struct TokensSeen {
+    pub tokens: Vec<crate::effects::TokenDefinition>,
+    pub unwalked: usize,
 }
 
 /// Top-level variant name of an effect (e.g. `DealDamage`, `Destroy`),

@@ -17,6 +17,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Crawling Chorus");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Mite");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let horror = reg.interner_mut().intern("Horror");
     // Pre-intern the token subtype.
@@ -54,12 +56,16 @@ fn make_mite(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     let mite = reg.interner().lookup("Mite").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(mite);
+    subtypes.0.insert(
+        reg.interner().lookup("Phyrexian").expect("Phyrexian interned during register()"),
+    );
     // GAP: the token's "This token can't block" ability is not expressible
     // on a minted TokenDefinition; the Mite is created with toxic 1 only.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: mite,
+            name: reg.interner().lookup("Phyrexian Mite")
+                .expect("Phyrexian Mite interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes,

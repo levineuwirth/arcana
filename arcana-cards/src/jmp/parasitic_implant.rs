@@ -27,6 +27,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Parasitic Implant");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Myr");
     let aura = reg.interner_mut().intern("Aura");
     let _phyrexian = reg.interner_mut().intern("Phyrexian");
     let _myr = reg.interner_mut().intern("Myr");
@@ -89,7 +91,8 @@ fn upkeep_make_myr(
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(myr);
     let token = TokenDefinition {
-        name: myr,
+        name: reg.interner().lookup("Phyrexian Myr")
+            .expect("Phyrexian Myr interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,

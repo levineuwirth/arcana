@@ -117,7 +117,7 @@ scenarios/cards/alexis-cloak.yaml	flashing-in-cloak-fizzles-aura-on-stack-while-
 scenarios/cards/ambush-krotiq.yaml	no-other-creatures-on-entry-does-nothing	fail	untriaged	step 6 expect: krotiq zone is hand, not battlefield
 scenarios/cards/ambush-krotiq.yaml	only-other-creature-killed-in-response-leaves-krotiq-on-battlefield	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/ambush-wolf.yaml	target-leaves-graveyard-before-resolution	partial	adapter	player.exile
-scenarios/cards/amphin-mutineer.yaml	legal-target-exiled-and-controller-creates-salamander	fail	untriaged	step 5 expect: bob's tokens are {"Salamander": 1}, not {"Salamander Warrior": 1}
+scenarios/cards/amphin-mutineer.yaml	legal-target-exiled-and-controller-creates-salamander	partial	adapter	bind, salamander
 scenarios/cards/amphin-pathmage.yaml	activating-before-blockers-prevents-blocking	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub", "vampire")])
 scenarios/cards/an-offer-you-cant-refuse.yaml	counters-noncreature-spell-and-gives-controller-treasures	partial	adapter	bind_any, player.battlefield, treasure
 scenarios/cards/an-offer-you-cant-refuse.yaml	uncounterable-spell-still-creates-treasures	fail	untriaged	step 4 expect: alice has 20 life, not 18
@@ -174,7 +174,6 @@ scenarios/cards/apothecary-stomper.yaml	mode-one-puts-two-counters-on-another-cr
 scenarios/cards/apothecary-stomper.yaml	mode-two-gains-four-life	fail	untriaged	step 2 expect: alice has 20 life, not 24
 scenarios/cards/aragorn-the-uniter.yaml	chosen-order-deals-lethal-damage-before-second-trigger-resolves	fail	untriaged	step 4 expect: bob has 3 life, not 0; cub power is Some(6), not 2; cub toughness is Some(6), not 2; the winner is None
 scenarios/cards/aragorn-the-uniter.yaml	four-color-spell-triggers-all-four-in-chosen-order	fail	untriaged	step 0 cast: refused targets ["cub"] for aragorn
-scenarios/cards/aragorn-the-uniter.yaml	white-black-spell-triggers-only-white-ability	fail	untriaged	step 4 expect: alice's tokens are {"Soldier": 1}, not {"Human Soldier": 1}
 scenarios/cards/arahbo-the-first-fang.yaml	another-nontoken-cat-entering-triggers-arahbo	fail	untriaged	step 3 expect: lions power is Some(2), not 3; lions toughness is Some(1), not 2
 scenarios/cards/arahbo-the-first-fang.yaml	arahbo-enters-creates-cat-token-and-buffs-it	partial	adapter	bind, cat, player.battlefield
 scenarios/cards/arahbo-the-first-fang.yaml	other-cats-get-plus-one-and-bonus-ends-when-arahbo-leaves	unsupported	adapter	setup.object.token_of
@@ -745,9 +744,9 @@ scenarios/cards/corsair-captain.yaml	enters-creates-treasure-token	fail	untriage
 scenarios/cards/corsair-captain.yaml	nonlethal-damage-becomes-lethal-when-captain-leaves-same-turn	fail	untriaged	step 0 expect: goblin power is Some(2), not 3; goblin toughness is Some(2), not 3
 scenarios/cards/corsair-captain.yaml	two-captains-buff-each-other	fail	untriaged	step 0 expect: cap_a power is Some(2), not 3; cap_a toughness is Some(2), not 3; cap_b power is Some(2), not 3; cap_b toughness is Some(2), not 3; goblin power
 scenarios/cards/cosmogrand-zenith.yaml	counts-countered-first-spell-and-unresolved-spell-still-on-stack	fail	untriaged	step 8 expect: zenith counters is {}, not +1/+1: 1; zenith power is Some(2), not 3; zenith toughness is Some(4), not 5
-scenarios/cards/cosmogrand-zenith.yaml	counts-zenith-itself-as-first-spell	fail	untriaged	step 6 expect: alice's tokens are {"Soldier": 2}, not {"Human Soldier": 2}
+scenarios/cards/cosmogrand-zenith.yaml	counts-zenith-itself-as-first-spell	partial	untriaged	never asked for mode
 scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-before-second-spell-creature-gets-no-counter	fail	untriaged	step 7 expect: zenith counters is {}, not +1/+1: 1; zenith power is Some(2), not 3; zenith toughness is Some(4), not 5
-scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-even-if-second-spell-is-countered	fail	untriaged	step 10 expect: alice's tokens are {"Soldier": 2}, not {"Human Soldier": 2}
+scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-even-if-second-spell-is-countered	partial	untriaged	never asked for mode
 scenarios/cards/cosmos-charger.yaml	cost-reduction-applies-to-exiling-not-casting-from-exile	unsupported	adapter	special
 scenarios/cards/cosmos-charger.yaml	foretell-any-time-with-priority-on-opponents-turn	unsupported	adapter	start in upkeep
 scenarios/cards/cosmos-charger.yaml	third-ability-only-functions-on-battlefield	unsupported	adapter	special
@@ -1079,11 +1078,9 @@ scenarios/cards/dwynen-gilt-leaf-daen.yaml	attack-trigger-counts-attacking-elves
 scenarios/cards/dwynen-gilt-leaf-daen.yaml	buffs-only-other-elves-you-control	fail	untriaged	step 0 expect: alice_elves power is Some(1), not 2; alice_elves toughness is Some(1), not 2
 scenarios/cards/dwynen-gilt-leaf-daen.yaml	counts-attacking-elves-on-resolution-after-losing-elf-subtype	fail	untriaged	step 5 expect: alice has 22 life, not 21
 scenarios/cards/dwynen-gilt-leaf-daen.yaml	reach-blocks-flyer	partial	adapter	object.colors, object.subtypes, object.supertypes
-scenarios/cards/dwynens-elite.yaml	elite-killed-in-response-still-creates-token-if-other-elf-remains	fail	untriaged	step 7 expect: alice's tokens are {"Warrior": 1}, not {"Elf Warrior": 1}
-scenarios/cards/dwynens-elite.yaml	enters-with-another-elf-creates-token	fail	untriaged	step 5 expect: alice's tokens are {"Warrior": 1}, not {"Elf Warrior": 1}
+scenarios/cards/dwynens-elite.yaml	enters-with-another-elf-creates-token	partial	adapter	bind, token
 scenarios/cards/dwynens-elite.yaml	no-other-own-elf-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/cards/dwynens-elite.yaml	other-elf-removed-before-resolution-gives-no-token	fail	untriaged	step 7 expect: alice's tokens are {"Warrior": 1}, not {}
-scenarios/cards/dwynens-elite.yaml	second-dwynens-elite-counts-as-another-elf	fail	untriaged	step 5 expect: alice's tokens are {"Warrior": 1}, not {"Elf Warrior": 1}
+scenarios/cards/dwynens-elite.yaml	other-elf-removed-before-resolution-gives-no-token	fail	untriaged	step 7 expect: alice's tokens are {"Elf Warrior": 1}, not {}
 scenarios/cards/eager-trufflesnout.yaml	trample-excess-damage-triggers-food	fail	untriaged	step 5 expect: alice's tokens are {"": 1}, not {"Food": 1}
 scenarios/cards/eager-trufflesnout.yaml	unblocked-combat-damage-creates-one-food	fail	untriaged	step 5 expect: alice's tokens are {"": 1}, not {"Food": 1}
 scenarios/cards/eagles-of-the-north.yaml	only-creatures-controlled-at-resolution-are-affected	fail	untriaged	step 8 expect: bob_cub controller is player 1, not alice
@@ -1113,7 +1110,7 @@ scenarios/cards/elenda-the-dusk-rose.yaml	dies-simultaneously-with-another-creat
 scenarios/cards/elenda-the-dusk-rose.yaml	uses-last-known-power-on-battlefield	partial	adapter	bind_any, vamp
 scenarios/cards/elephant-guide.yaml	aura-controller-gets-elephant-when-opponents-enchanted-creature-dies	partial	adapter	bind, elephant
 scenarios/cards/elesh-norn-grand-cenobite.yaml	second-elesh-norn-sbas-occur-simultaneously	fail	untriaged	step 0 expect: hunter power is Some(5), not 3; hunter toughness is Some(3), not 1; elemental power is Some(5), not 3; elemental toughness is Some(4), not 2; tur
-scenarios/cards/elfsworn-giant.yaml	landfall-creates-elf-warrior-token	fail	untriaged	step 3 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
+scenarios/cards/elfsworn-giant.yaml	landfall-creates-elf-warrior-token	partial	adapter	bind, elf
 scenarios/cards/eliminate.yaml	x-in-mana-cost-is-zero-on-battlefield	partial	adapter	object.mana_value
 scenarios/cards/eloise-nephalia-sleuth.yaml	sacrificing-clue-surveils-before-drawing	unsupported	adapter	setup.object.token_of
 scenarios/cards/eloise-nephalia-sleuth.yaml	sacrificing-creature-token-to-other-ability-triggers-surveil-and-investigate	unsupported	adapter	setup.object.token_of
@@ -1124,8 +1121,7 @@ scenarios/cards/elspeths-smite.yaml	deals-three-damage-to-attacker-and-exiles-in
 scenarios/cards/elspeths-smite.yaml	deals-three-damage-to-blocker-and-exiles-it	fail	untriaged	step 4 expect: vampire zone is graveyard, not exile
 scenarios/cards/elspeths-smite.yaml	exiles-indestructible-attacker-killed-by-zero-toughness	fail	untriaged	step 10 expect: ooze zone is graveyard, not exile; bob's graveyard has 1 cards, not 0
 scenarios/cards/elusive-spellfist.yaml	trigger-before-blockers-prevents-blocking	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("cub", "spellfist")])
-scenarios/cards/elven-ambush.yaml	counts-elves-at-resolution-when-count-decreases	fail	untriaged	step 8 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
-scenarios/cards/elven-ambush.yaml	counts-elves-at-resolution-when-count-increases	fail	untriaged	step 5 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
+scenarios/cards/elven-ambush.yaml	counts-elves-at-resolution-when-count-decreases	partial	adapter	bind, token
 scenarios/cards/elvish-aberration.yaml	forestcycling-searches-basic-or-nonbasic-forest-instead-of-drawing	unsupported	adapter	step 1 activate: which ability
 scenarios/cards/elvish-champion.yaml	affects-opponents-elves-too	partial	adapter	object.has, object.lacks
 scenarios/cards/elvish-champion.yaml	does-not-buff-itself-but-two-champions-buff-each-other	partial	adapter	object.has, object.lacks, object.subtypes
@@ -1341,8 +1337,7 @@ scenarios/cards/floodbringer.yaml	can-return-the-targeted-land-as-cost	fail	untr
 scenarios/cards/floodbringer.yaml	can-tap-for-mana-and-return-the-targeted-land	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "floodbringer", targets: Some(["plains"]), pay: Some(["i1", "plains"]), x: None })
 scenarios/cards/floodbringer.yaml	taps-another-land-when-returning-own-land	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "floodbringer", targets: Some(["bob_mtn"]), pay: Some(["i1", "i2"]), x: None })
 scenarios/cards/flurry-of-wings.yaml	cast-before-attackers-or-after-combat-creates-no-tokens	unsupported	adapter	start in beginning_of_combat
-scenarios/cards/flurry-of-wings.yaml	counts-attackers-regardless-of-controller-or-what-they-attack	fail	untriaged	step 3 expect: alice's tokens are {"Bird": 2}, not {"Bird Soldier": 2}
-scenarios/cards/flurry-of-wings.yaml	counts-attacking-creatures-at-resolution-not-when-declared-or-cast	fail	untriaged	step 8 expect: alice's tokens are {"Bird": 2}, not {"Bird Soldier": 2}
+scenarios/cards/flurry-of-wings.yaml	counts-attacking-creatures-at-resolution-not-when-declared-or-cast	partial	adapter	bind_any, bird
 scenarios/cards/fog-bank.yaml	flying-blocks-flyer-and-prevents-combat-damage-to-it	fail	untriaged	step 3 expect: bank zone is graveyard, not battlefield
 scenarios/cards/fog-bank.yaml	noncombat-fight-damage-by-and-to-fog-bank-is-not-prevented	unsupported	adapter	cast.mode
 scenarios/cards/fog-bank.yaml	prevents-combat-damage-dealt-by-fog-bank-and-stops-lifelink	fail	untriaged	step 7 expect: soldier zone is graveyard, not battlefield; bank damage is 2, not 0; alice has 22 life, not 20
@@ -1566,7 +1561,7 @@ scenarios/cards/goblin-turncoat.yaml	activate-without-destruction-threat-sacrifi
 scenarios/cards/goblin-turncoat.yaml	regenerates-while-tapped-undamaged-and-outside-combat	unsupported	adapter	activate.sacrifice
 scenarios/cards/goblin-turncoat.yaml	shield-replaces-lethal-damage-and-only-next-destruction	unsupported	adapter	activate.sacrifice
 scenarios/cards/goblin-turncoat.yaml	unused-shield-expires-at-end-of-turn	unsupported	adapter	activate.sacrifice
-scenarios/cards/goblin-wizardry.yaml	tokens-have-goblin-wizard-token-name-and-both-subtypes	fail	untriaged	step 2 expect: alice's tokens are {"Goblin": 2}, not {"Goblin Wizard": 2}
+scenarios/cards/goblin-wizardry.yaml	tokens-have-goblin-wizard-token-name-and-both-subtypes	partial	adapter	bind, bind_any, tok_a, tok_b
 scenarios/cards/goblinslide.yaml	payment-decided-on-resolution-using-mana-gained-in-response	unsupported	adapter	activate.mana
 scenarios/cards/goldfury-strider.yaml	tap-artifact-and-creature-and-refuse-tapped-or-opponent	unsupported	adapter	activate.tap
 scenarios/cards/goldfury-strider.yaml	tap-summoning-sick-strider-and-sick-creature	unsupported	adapter	activate.tap
@@ -1624,9 +1619,9 @@ scenarios/cards/grove-of-the-guardian.yaml	cannot-tap-grove-for-both-abilities	u
 scenarios/cards/grove-of-the-guardian.yaml	tap-summoning-sick-creatures-for-second-ability	unsupported	adapter	activate.tap
 scenarios/cards/growth-curve.yaml	doubling-puts-counters-as-second-event-triggering-wildwood-scourge-twice	fail	untriaged	step 3 expect: cub counters is {PlusOnePlusOne: 1}, not +1/+1: 2; cub power is Some(3), not 4; cub toughness is Some(3), not 4; 1 on the stack, not 2
 scenarios/cards/growth-curve.yaml	doubling-puts-counters-so-doubling-season-applies-to-both-steps	fail	untriaged	step 2 expect: cub counters is {PlusOnePlusOne: 3}, not +1/+1: 9; cub power is Some(5), not 11; cub toughness is Some(5), not 11
-scenarios/cards/growth-spasm.yaml	finds-basic-land-tapped-and-creates-token	fail	untriaged	step 2 expect: alice's tokens are {"Spawn": 1}, not {"Eldrazi Spawn": 1}
-scenarios/cards/growth-spasm.yaml	token-created-when-failing-to-find-basic-land	fail	untriaged	step 2 expect: alice's tokens are {"Spawn": 1}, not {"Eldrazi Spawn": 1}
-scenarios/cards/growth-spasm.yaml	token-created-with-no-basic-lands-in-library	fail	untriaged	step 2 expect: alice's tokens are {"Spawn": 1}, not {"Eldrazi Spawn": 1}
+scenarios/cards/growth-spasm.yaml	finds-basic-land-tapped-and-creates-token	partial	adapter	object.shown_to, object.visible_to
+scenarios/cards/growth-spasm.yaml	token-created-when-failing-to-find-basic-land	unsupported	adapter	step 4 activate: label spawn
+scenarios/cards/growth-spasm.yaml	token-created-with-no-basic-lands-in-library	partial	untriaged	bind, never asked for search, object.shown_to, object.visible_to, spawn
 scenarios/cards/gruul-guildgate.yaml	enters-tapped	partial	adapter	object.subtypes
 scenarios/cards/gruul-guildgate.yaml	taps-for-green	unsupported	adapter	activate.mana
 scenarios/cards/gruul-guildgate.yaml	taps-for-red	unsupported	adapter	activate.mana
@@ -1837,8 +1832,7 @@ scenarios/cards/immortal-phoenix.yaml	returned-to-battlefield-before-trigger-res
 scenarios/cards/imoti-celebrant-of-bounty.yaml	removing-imoti-after-casting-still-resolves-cascade	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/cards/imoti-celebrant-of-bounty.yaml	sacrificing-imoti-while-casting-prevents-cascade	fail	untriaged	step 1 expect: sac_cub zone is battlefield, not graveyard; 1 on the stack, not 2
 scenarios/cards/impact-tremors.yaml	permanent-becoming-a-creature-does-not-trigger	unsupported	adapter	step 0 activate: which ability
-scenarios/cards/imperious-perfect.yaml	activated-ability-cost-sickness-tapped-and-instant-speed	fail	untriaged	step 8 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
-scenarios/cards/imperious-perfect.yaml	activated-ability-creates-elf-warrior-token	fail	untriaged	step 3 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
+scenarios/cards/imperious-perfect.yaml	activated-ability-creates-elf-warrior-token	partial	adapter	bind, token
 scenarios/cards/imperious-perfect.yaml	buffs-other-elves-you-control-only	fail	untriaged	step 0 expect: elves power is Some(1), not 2; elves toughness is Some(1), not 2
 scenarios/cards/imperious-perfect.yaml	damage-clears-at-end-of-turn-before-perfect-leaves-next-turn	fail	untriaged	step 3 expect: elite zone is graveyard, not battlefield; elite damage is 0, not 2
 scenarios/cards/imperious-perfect.yaml	nonlethal-damage-becomes-lethal-when-perfect-leaves	fail	untriaged	step 0 expect: elite power is Some(2), not 3; elite toughness is Some(2), not 3
@@ -1924,8 +1918,8 @@ scenarios/cards/jaspera-sentinel.yaml	sentinel-must-not-be-sick-but-other-creatu
 scenarios/cards/jayas-firenado.yaml	target-gains-hexproof-no-scry-and-legal-target-scries	partial	adapter	object.shown_to, object.visible_to, player.library
 scenarios/cards/jayas-firenado.yaml	target-leaves-before-resolution-no-scry	partial	adapter	object.shown_to, object.visible_to, player.library
 scenarios/cards/jayas-greeting.yaml	illegal-target-on-resolution-skips-scry	partial	adapter	object.shown_to, player.library
-scenarios/cards/jedit-ojanen-of-efrava.yaml	attack-trigger-token-cannot-attack-even-with-haste	fail	untriaged	step 3 expect: alice's tokens are {"Cat": 1}, not {"Cat Warrior": 1}
-scenarios/cards/jedit-ojanen-of-efrava.yaml	block-trigger-token-cannot-block-another-attacker	fail	untriaged	step 4 expect: alice's tokens are {"Cat": 1}, not {"Cat Warrior": 1}
+scenarios/cards/jedit-ojanen-of-efrava.yaml	attack-trigger-token-cannot-attack-even-with-haste	partial	adapter	bind, token
+scenarios/cards/jedit-ojanen-of-efrava.yaml	block-trigger-token-cannot-block-another-attacker	partial	adapter	bind, token
 scenarios/cards/jhessian-balmgiver.yaml	activating-after-blockers-declared-does-not-unblock	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/jhessian-balmgiver.yaml	activating-before-blockers-declared-prevents-blocking	unsupported	adapter	step 1 activate: which ability
 scenarios/cards/joiner-adept.yaml	each-land-you-control-gains-any-color-ability	unsupported	adapter	activate.from
@@ -2084,7 +2078,7 @@ scenarios/cards/lathliss-dragon-queen.yaml	another-nontoken-dragon-triggers-and-
 scenarios/cards/lathliss-dragon-queen.yaml	has-flying	partial	adapter	object.subtypes, object.supertypes
 scenarios/cards/lathliss-dragon-queen.yaml	pump-locks-in-affected-dragons-at-resolution	partial	adapter	bind, dragon
 scenarios/cards/lathril-blade-of-the-elves.yaml	cannot-count-lathril-tapped-non-elf-opponent-elf-or-fewer-than-ten	unsupported	adapter	setup.object.token_of
-scenarios/cards/lathril-blade-of-the-elves.yaml	combat-damage-to-player-creates-that-many-elves	fail	untriaged	step 6 expect: alice's tokens are {"Elf": 5}, not {"Elf Warrior": 5}
+scenarios/cards/lathril-blade-of-the-elves.yaml	combat-damage-to-player-creates-that-many-elves	partial	adapter	bind_any, elf
 scenarios/cards/lathril-blade-of-the-elves.yaml	summoning-sick-lathril-cannot-activate-tap-ability	unsupported	adapter	setup.object.token_of
 scenarios/cards/lathril-blade-of-the-elves.yaml	tap-ability-drains-ten-and-can-tap-summoning-sick-elves	unsupported	adapter	setup.object.token_of
 scenarios/cards/lava-coil.yaml	applies-even-when-damage-is-prevented	fail	untriaged	step 2 expect: cub zone is exile, not battlefield
@@ -2217,7 +2211,7 @@ scenarios/cards/magnigoth-sentry.yaml	cast-and-characteristics	partial	adapter	o
 scenarios/cards/magus-of-the-library.yaml	checked-only-at-activation-refuses-six-and-eight-resolves-at-six	unsupported	adapter	step 0 illegal: which ability
 scenarios/cards/magus-of-the-library.yaml	stacked-activations-at-seven-cards-both-resolve	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/maja-bretagard-protector.yaml	damage-cleared-in-cleanup-survives-maja-leaving-next-turn	fail	untriaged	step 3 expect: cub zone is graveyard, not battlefield; cub power is Some(2), not 3; cub toughness is Some(2), not 3; cub damage is 0, not 2
-scenarios/cards/maja-bretagard-protector.yaml	nonlethal-damage-becomes-lethal-when-maja-leaves	fail	untriaged	step 2 expect: alice's tokens are {"Human": 1}, not {"Human Warrior": 1}
+scenarios/cards/maja-bretagard-protector.yaml	nonlethal-damage-becomes-lethal-when-maja-leaves	fail	untriaged	step 3 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3
 scenarios/cards/make-a-stand.yaml	noncreature-permanents-do-not-gain-indestructible	unsupported	adapter	cast.mode
 scenarios/cards/make-it-so.yaml	mode-one-both-targets-illegal-on-resolution-does-not-resolve	unsupported	adapter	cast.mode
 scenarios/cards/make-it-so.yaml	mode-one-permanent-illegal-on-resolution-player-still-draws	unsupported	adapter	cast.mode
@@ -2269,7 +2263,7 @@ scenarios/cards/mazemind-tome.yaml	cannot-activate-while-tapped	unsupported	adap
 scenarios/cards/mazemind-tome.yaml	first-ability-scries-and-adds-page-counter-as-cost	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/mazemind-tome.yaml	fourth-page-counter-exiles-tome-gains-life-and-draw-still-resolves	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	leaves-battlefield-before-trigger-resolves-no-exile-no-life	unsupported	adapter	cast.mode
-scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2330): 3}, not page: 6; 0 on the stack, not 1
+scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2337): 3}, not page: 6; 0 on the stack, not 1
 scenarios/cards/mazemind-tome.yaml	second-ability-draws-and-needs-two-mana	unsupported	adapter	step 0 illegal: which ability
 scenarios/cards/mazemind-tome.yaml	state-trigger-does-not-retrigger-while-on-stack	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	three-page-counters-does-not-trigger-exile	unsupported	adapter	step 0 activate: which ability
@@ -2447,8 +2441,8 @@ scenarios/cards/murasa-rootgrazer.yaml	attack-then-activate-stays-in-combat-and-
 scenarios/cards/murasa-rootgrazer.yaml	middle-ability-does-not-count-as-land-play	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/murmuring-bosk.yaml	counts-as-nonbasic-forest-on-battlefield-with-intrinsic-forest-mana	unsupported	adapter	step 1 activate: which ability
 scenarios/cards/murmuring-bosk.yaml	forest-search-finds-bosk-while-basic-search-refuses-it	partial	adapter	object.shown_to, object.subtypes, object.supertypes, object.types, object.visible_to
-scenarios/cards/murmuring-mystic.yaml	trigger-resolves-before-triggering-spell	fail	untriaged	step 4 expect: alice's tokens are {"Bird": 1}, not {"Bird Illusion": 1}
-scenarios/cards/murmuring-mystic.yaml	trigger-resolves-even-if-spell-is-countered	fail	untriaged	step 9 expect: alice's tokens are {"Bird": 1}, not {"Bird Illusion": 1}
+scenarios/cards/murmuring-mystic.yaml	trigger-resolves-before-triggering-spell	partial	adapter	bind, bird
+scenarios/cards/murmuring-mystic.yaml	trigger-resolves-even-if-spell-is-countered	partial	adapter	bind, bird
 scenarios/cards/mutants-prey.yaml	first-target-loses-plus-one-counter-before-resolution-no-fight	fail	untriaged	step 4 expect: ramos counters is {PlusOnePlusOne: 4}, not +1/+1: 5; ramos power is Some(8), not 9; ramos toughness is Some(8), not 9
 scenarios/cards/mutants-prey.yaml	first-target-requires-plus-one-counter	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "prey", targets: Some(["plain_cub", "bob_lions"]), pay: Some(["f1"]), x: None })
 scenarios/cards/myojin-of-nights-reach.yaml	activating-with-two-divinity-counters-removes-only-one	fail	untriaged	step 2 expect: myojin lacks indestructible
@@ -2508,7 +2502,7 @@ scenarios/cards/nightmare.yaml	cda-works-in-all-zones	unsupported	adapter	step 5
 scenarios/cards/nightmare.yaml	pt-changes-as-swamp-count-changes	unsupported	adapter	step 4 activate: which ability
 scenarios/cards/nightmares-thirst.yaml	counts-total-life-gained-including-itself-ignoring-life-lost	unsupported	adapter	cast.kicked
 scenarios/cards/nightmarish-end.yaml	x-calculated-at-resolution-and-unchanged-when-hand-size-changes-later	unsupported	adapter	cast.using
-scenarios/cards/nightsquad-commando.yaml	two-attackers-dealing-no-damage-triggers-once	fail	untriaged	step 12 expect: alice's tokens are {"Soldier": 1}, not {"Human Soldier": 1}
+scenarios/cards/nightsquad-commando.yaml	two-attackers-dealing-no-damage-triggers-once	partial	adapter	bind, soldier
 scenarios/cards/nine-ringed-bo.yaml	exiles-spirit-after-bo-leaves-battlefield	unsupported	adapter	cast.mode
 scenarios/cards/nine-ringed-bo.yaml	exiles-spirit-when-bo-destroyed-with-ability-on-stack	unsupported	adapter	cast.mode
 scenarios/cards/ninja-of-the-deep-hours.yaml	ninjutsu-enters-attacking-same-planeswalker-no-player-draw	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "ninja", targets: None, pay: Some(["i1", "i2"]), x: None })
@@ -2826,7 +2820,7 @@ scenarios/cards/rancor.yaml	returns-to-hand-when-enchanted-creature-dies	fail	un
 scenarios/cards/rapacious-dragon.yaml	destroyed-in-response-still-creates-two-treasures	fail	untriaged	step 7 expect: alice's tokens are {"": 2}, not {"Treasure": 2}
 scenarios/cards/rapacious-dragon.yaml	enters-creates-two-treasure-tokens	fail	untriaged	step 5 expect: alice's tokens are {"": 2}, not {"Treasure": 2}
 scenarios/cards/rapacious-dragon.yaml	enters-without-being-cast-still-triggers	fail	untriaged	step 2 expect: alice's tokens are {"": 2}, not {"Treasure": 2}
-scenarios/cards/rapid-hybridization.yaml	indestructible-creature-not-destroyed-still-creates-token-for-controller	fail	untriaged	step 2 expect: bob's tokens are {"Frog": 1}, not {"Frog Lizard": 1}
+scenarios/cards/rapid-hybridization.yaml	indestructible-creature-not-destroyed-still-creates-token-for-controller	partial	adapter	bind, frog_lizard
 scenarios/cards/rat-out.yaml	cast-without-target-creates-rat-token	unsupported	adapter	step 6 illegal: label rat
 scenarios/cards/raven-familiar.yaml	not-a-draw-does-not-trigger-draw-abilities	partial	untriaged	never asked for library_order, object.shown_to, object.visible_to
 scenarios/cards/ravenous-baboons.yaml	no-nonbasic-land-trigger-removed-from-stack	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
@@ -3229,7 +3223,7 @@ scenarios/cards/skystrike-officer.yaml	taps-newly-created-soldier-token-and-reje
 scenarios/cards/skystrike-officer.yaml	taps-summoning-sick-soldiers-including-itself	unsupported	adapter	activate.tap
 scenarios/cards/skywhalers-shot.yaml	target-leaves-battlefield-does-not-scry-while-legal-target-destroys-and-scries	partial	adapter	object.shown_to, player.library
 scenarios/cards/skywhalers-shot.yaml	target-shrunk-below-power-three-does-not-destroy-or-scry	partial	adapter	object.shown_to
-scenarios/cards/skywise-teachings.yaml	cannot-pay-multiple-times-for-one-trigger	fail	untriaged	step 9 expect: alice's tokens are {"Djinn": 1}, not {"Djinn Monk": 1}
+scenarios/cards/skywise-teachings.yaml	cannot-pay-multiple-times-for-one-trigger	partial	adapter	bind, djinn
 scenarios/cards/slagstorm.yaml	mode-1-castable-with-no-creatures	unsupported	adapter	cast.mode
 scenarios/cards/slagstorm.yaml	mode-1-damages-each-creature	unsupported	adapter	cast.mode
 scenarios/cards/slagstorm.yaml	mode-2-damages-each-player	unsupported	adapter	cast.mode
@@ -3320,7 +3314,7 @@ scenarios/cards/sparkcaster.yaml	stack-return-trigger-above-damage-trigger	fail	
 scenarios/cards/sparring-construct.yaml	simultaneous-sweeper-lethal-damage-targets-only-surviving-creature	unsupported	adapter	cast.mode
 scenarios/cards/spawn-gang-commander.yaml	cast-trigger-resolves-before-commander	unsupported	adapter	step 6 activate: label spawn
 scenarios/cards/spawnbed-protector.yaml	legal-eldrazi-target-returns-and-creates-tokens	fail	untriaged	step 0 pass_until: accepted targets ["cub"] for protector
-scenarios/cards/spawnbed-protector.yaml	zero-targets-still-creates-eldrazi-scion-tokens	fail	untriaged	step 3 expect: alice's tokens are {"Scion": 2}, not {"Eldrazi Scion": 2}
+scenarios/cards/spawnbed-protector.yaml	zero-targets-still-creates-eldrazi-scion-tokens	partial	adapter	bind_any, scion
 scenarios/cards/spectral-procession.yaml	mana-value-is-six-even-when-cast-for-three-white	partial	adapter	object.colors, object.mana_value, player.battlefield
 scenarios/cards/spectral-procession.yaml	white-even-when-cast-with-six-blue-mana	partial	adapter	bind_any, object.colors, object.mana_value, player.battlefield, spirit
 scenarios/cards/sphinx-of-forgotten-lore.yaml	cannot-target-non-instant-non-sorcery-card	unsupported	adapter	cast.using
@@ -3868,7 +3862,7 @@ scenarios/cards/vineshaper-prodigy.yaml	unkicked-does-not-trigger	fail	untriaged
 scenarios/cards/vineweft.yaml	return-ability-only-activatable-from-your-graveyard	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "vw_gy", targets: None, pay: None, x: None })
 scenarios/cards/violent-ultimatum.yaml	must-target-three-different-permanents	fail	untriaged	step 4 cast: refused a legal move: Cast(Play { card: "ultimatum", targets: Some(["bob_cub", "bob_gear", "bob_anthem"]), pay: None, x: None })
 scenarios/cards/violent-ultimatum.yaml	some-targets-illegal-still-destroys-remaining-targets	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "ultimatum", targets: Some(["bob_cub", "bob_gear", "bob_plains"]), pay: None, x: None })
-scenarios/cards/violet-pall.yaml	caster-creates-faerie-token-not-creatures-controller	fail	untriaged	step 3 expect: alice's tokens are {"Faerie": 1}, not {"Faerie Rogue": 1}
+scenarios/cards/violet-pall.yaml	caster-creates-faerie-token-not-creatures-controller	partial	adapter	bind, faerie
 scenarios/cards/viridian-corrupter.yaml	enters-with-no-artifacts-trigger-removed-from-stack	partial	adapter	object.has
 scenarios/cards/virulent-plague.yaml	four-four-token-enters-as-two-two-and-does-not-trigger-power-four-enters	partial	adapter	beast, bind
 scenarios/cards/virulent-plague.yaml	one-toughness-token-enters-negative-dies-and-triggers-enters-and-dies	prompt	untriaged	step 5 pass: ChooseTargets asked of alice
@@ -3926,8 +3920,8 @@ scenarios/cards/volley-veteran.yaml	counts-goblins-you-control-including-itself	
 scenarios/cards/vona-butcher-of-magan.yaml	activate-in-upkeep-and-refused-on-opponents-turn	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/vona-butcher-of-magan.yaml	attack-then-activate-before-blockers-stays-in-combat	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/voracious-greatshark.yaml	uncounterable-creature-spell-still-resolves	fail	untriaged	step 4 expect: koma zone is graveyard, not battlefield
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2220): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2220): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2227): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2227): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
 scenarios/cards/vote-out.yaml	mana-ability-tapped-or-sacrificed-cannot-also-convoke	unsupported	adapter	cast.convoke
 scenarios/cards/vote-out.yaml	multicolored-creature-pays-colored-or-generic-only-one-mana	unsupported	adapter	cast.convoke
 scenarios/cards/vryn-wingmare.yaml	cost-increase-applied-before-cost-reduction-on-colored-mana-cost	partial	adapter	object.mana_value
@@ -3996,7 +3990,7 @@ scenarios/cards/wicker-warcrawler.yaml	block-deals-six-before-counter-at-end-of-
 scenarios/cards/wildborn-preserver.yaml	cannot-pay-more-x-than-available-mana	unsupported	adapter	choices.illegal.pay_cost of this shape
 scenarios/cards/wildborn-preserver.yaml	flash-cast-on-opponents-turn-blocks-flyer	partial	adapter	object.colors, object.subtypes
 scenarios/cards/wildborn-preserver.yaml	non-human-enters-triggers-and-declining-pays-nothing	partial	untriaged	never asked for pay_cost
-scenarios/cards/wildborn-preserver.yaml	non-human-token-enters-triggers	fail	untriaged	step 4 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
+scenarios/cards/wildborn-preserver.yaml	non-human-token-enters-triggers	partial	untriaged	never asked for pay_cost
 scenarios/cards/wildborn-preserver.yaml	opponent-kills-preserver-in-response-to-reflexive-trigger	unsupported	adapter	choices.pay_cost of this shape
 scenarios/cards/wildborn-preserver.yaml	pay-x-puts-counters-via-reflexive-trigger	unsupported	adapter	choices.pay_cost of this shape
 scenarios/cards/wildgrowth-walker.yaml	creature-leaves-before-exploring-still-triggers-walker	fail	untriaged	step 3 expect: 2 on the stack, not 1
@@ -4035,8 +4029,8 @@ scenarios/cards/workshop-assistant.yaml	cannot-target-itself-when-dying-alone	fa
 scenarios/cards/workshop-assistant.yaml	targets-artifact-dying-simultaneously-from-board-wipe	fail	untriaged	step 2 pass: accepted targets ["assistant"] for assistant
 scenarios/cards/world-breaker.yaml	return-ability-activates-only-from-graveyard	unsupported	adapter	activate.sacrifice
 scenarios/cards/worthy-knight.yaml	trigger-resolves-before-knight-spell	partial	adapter	bind, human, player.battlefield
-scenarios/cards/writhing-chrysalis.yaml	cast-trigger-resolves-before-chrysalis	fail	untriaged	step 4 expect: alice's tokens are {"Spawn": 2}, not {"Eldrazi Spawn": 2}
-scenarios/cards/writhing-chrysalis.yaml	cast-trigger-resolves-even-if-chrysalis-countered	fail	untriaged	step 10 expect: alice's tokens are {"Spawn": 2}, not {"Eldrazi Spawn": 2}
+scenarios/cards/writhing-chrysalis.yaml	cast-trigger-resolves-before-chrysalis	unsupported	adapter	step 5 activate: label spawn_a
+scenarios/cards/writhing-chrysalis.yaml	cast-trigger-resolves-even-if-chrysalis-countered	partial	adapter	bind_any, spawn
 scenarios/cards/wurms-tooth.yaml	trigger-resolves-on-top-before-the-green-spell	unsupported	adapter	cast.mode
 scenarios/cards/wurms-tooth.yaml	triggers-for-either-players-green-spell-not-nongreen	fail	untriaged	step 16 expect: alice has 23 life, not 22
 scenarios/cards/wurmweaver-coil.yaml	cannot-enter-attached-to-nongreen-creature-chooses-green	unsupported	adapter	choices.illegal.attach
@@ -4479,9 +4473,9 @@ scenarios/core/land-subtypes.yaml	effect-putting-common-land-onto-battlefield-ta
 scenarios/core/land-subtypes.yaml	planet-subtype-has-no-intrinsic-abilities-and-is-recognized-by-cards	unsupported	adapter	cast.mode
 scenarios/core/land-subtypes.yaml	ramunap-ruins-can-sacrifice-itself-for-sacrifice-a-desert-cost	unsupported	adapter	activate.sacrifice
 scenarios/core/land-subtypes.yaml	town-subtype-recognized-by-cards-and-grants-no-intrinsic-abilities	partial	adapter	object.subtypes, object.supertypes, object.types
-scenarios/core/landfall.yaml	controller-orders-several-landfall-triggers	fail	untriaged	step 4 expect: bob has 20 life, not 19; alice's tokens are {"Elf": 1}, not {}
+scenarios/core/landfall.yaml	controller-orders-several-landfall-triggers	fail	untriaged	step 4 expect: bob has 20 life, not 19; alice's tokens are {"Elf Warrior": 1}, not {}
 scenarios/core/landfall.yaml	landfall-trigger-order-changes-outcome-counters-and-doubling	fail	untriaged	step 4 expect: hydra lacks vigilance
-scenarios/core/landfall.yaml	landfall-trigger-order-token-created-before-team-counters	fail	untriaged	step 3 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
+scenarios/core/landfall.yaml	landfall-trigger-order-token-created-before-team-counters	partial	untriaged	bind, elf, never asked for trigger_order
 scenarios/core/landwalk.yaml	artifact-landwalk-requires-artifact-land-not-nonland-artifact	fail	untriaged	step 9 illegal: accepted an illegal move: Block([("turtle", "cub")])
 scenarios/core/landwalk.yaml	legendary-landwalk-requires-legendary-land-not-nonland-legendary	fail	untriaged	step 8 illegal: accepted an illegal move: Block([("lions", "ayumi")])
 scenarios/core/landwalk.yaml	losing-landwalk-allows-normal-blocking	fail	untriaged	step 5 block: refused a legal move: Block([("cub", "anaconda")])
@@ -4729,7 +4723,7 @@ scenarios/core/tokens.yaml	token-dies-triggers-creature-death-but-not-nontoken-t
 scenarios/core/tokens.yaml	token-returned-to-hand-ceases-to-exist	unsupported	adapter	setup.object.token_of
 scenarios/core/toxic.yaml	losing-toxic-before-combat-damage-gives-no-poison	partial	adapter	object.lacks, player.counters
 scenarios/core/toxic.yaml	multiple-instances-of-toxic-sum-to-total-toxic-value	partial	adapter	object.has, player.counters
-scenarios/core/toxic.yaml	phyrexian-mite-tokens-have-toxic-are-artifact-creatures-and-cannot-block	fail	untriaged	step 6 expect: alice's tokens are {"Mite": 2}, not {"Phyrexian Mite": 2}
+scenarios/core/toxic.yaml	phyrexian-mite-tokens-have-toxic-are-artifact-creatures-and-cannot-block	unsupported	adapter	step 18 illegal: label mite
 scenarios/core/toxic.yaml	toxic-combat-damage-causes-life-loss-and-independent-poison	partial	adapter	object.has, player.counters
 scenarios/core/toxic.yaml	toxic-damage-doubling-leaves-poison-count-unchanged	partial	adapter	player.counters
 scenarios/core/toxic.yaml	toxic-does-not-apply-to-creatures-planeswalkers-or-noncombat-damage	partial	adapter	object.has, player.counters
@@ -4901,7 +4895,7 @@ scenarios/interactions/target-legality-and-partial-resolution.yaml	felling-blow-
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-chandra-copies-mossborn-hydra-with-landfall	unsupported	adapter	step 0 activate: which ability
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-kiora-creates-two-new-scions-legend-rule-keeps-one	fail	card	fdn/kiora_the_rising_tide.rs leaves Scion of the Deep uninterned (name "") and TokenDefinition lacks legendary supertype
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-kiora-legend-rule-etb-and-death-triggers	unsupported	adapter	setup.object.token_of
-scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2330): 1}, not page: 3
+scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2337): 1}, not page: 3
 scenarios/interactions/triggered-ability-timing-and-stack-interactions.yaml	wildborn-preserver-reflexive-trigger-resolves-after-abilities-removed	unsupported	adapter	choices.pay_cost of this shape
 scenarios/interactions/zone-changes-and-lki.yaml	aurelia-reanimated-mid-combat-triggers-for-third-combat-phase	fail	untriaged	step 8 expect: 1 on the stack, not 2
 scenarios/interactions/zone-changes-and-lki.yaml	ayli-sacrificing-buffed-fiendish-panda-uses-lki-even-after-anthem-destroyed	unsupported	adapter	activate.sacrifice
@@ -5084,9 +5078,8 @@ scenarios/templates/counters-and-tokens-1.yaml	prickly-pair-token-ability-target
 scenarios/templates/counters-and-tokens-2.yaml	angelic-ascension-exiles-opponents-creature-opponent-creates-angel	partial	adapter	angel, bind, player.battlefield
 scenarios/templates/counters-and-tokens-2.yaml	angelic-ascension-exiles-own-planeswalker-alice-creates-angel	partial	adapter	angel, bind, player.battlefield
 scenarios/templates/counters-and-tokens-2.yaml	angelic-ascension-stolen-creature-gives-controller-not-owner-the-angel	fail	untriaged	step 3 expect: cub controller is player 1, not alice
-scenarios/templates/counters-and-tokens-2.yaml	boris-devilboon-creates-named-minor-demon-token	fail	untriaged	step 4 expect: alice's tokens are {"Demon": 1}, not {"Minor Demon": 1}
-scenarios/templates/counters-and-tokens-2.yaml	boris-devilboon-multiple-minor-demons-are-not-legendary	fail	untriaged	step 3 expect: alice's tokens are {"Demon": 1}, not {"Minor Demon": 1}
-scenarios/templates/counters-and-tokens-2.yaml	carrier-thrall-creates-eldrazi-scion-with-mana-ability	fail	untriaged	step 6 expect: alice's tokens are {"Scion": 1}, not {"Eldrazi Scion": 1}
+scenarios/templates/counters-and-tokens-2.yaml	boris-devilboon-creates-named-minor-demon-token	partial	adapter	bind, demon
+scenarios/templates/counters-and-tokens-2.yaml	carrier-thrall-creates-eldrazi-scion-with-mana-ability	unsupported	adapter	step 8 activate: label scion
 scenarios/templates/counters-and-tokens-2.yaml	trollbred-guardian-adapts-when-it-has-no-plus-one-counters	fail	untriaged	step 5 expect: guardian counters is {}, not +1/+1: 2; guardian power is Some(5), not 7; guardian toughness is Some(5), not 7; guardian lacks trample
 scenarios/templates/counters-and-tokens-2.yaml	trollbred-guardian-adapts-with-non-plus-one-counter	fail	untriaged	step 4 expect: guardian counters is {Stun: 1}, not stun: 1, +1/+1: 2; guardian power is Some(5), not 7; guardian toughness is Some(5), not 7; guardian lacks tra
 scenarios/templates/counters-and-tokens-2.yaml	trollbred-guardian-can-adapt-again-after-losing-all-plus-one-counters	fail	untriaged	step 3 expect: guardian counters is {}, not +1/+1: 2; guardian power is Some(5), not 7; guardian toughness is Some(5), not 7; guardian lacks trample
@@ -5098,8 +5091,6 @@ scenarios/templates/counters-and-tokens-3.yaml	storm-herd-creates-tokens-equal-t
 scenarios/templates/counters-and-tokens-4.yaml	battle-of-bywater-counts-indestructible-creature-that-survives	fail	untriaged	step 3 expect: alice's tokens are {}, not {"Food": 2}
 scenarios/templates/counters-and-tokens-4.yaml	battle-of-bywater-creates-food-for-each-surviving-creature-you-control	fail	untriaged	step 3 expect: alice's tokens are {}, not {"Food": 2}
 scenarios/templates/counters-and-tokens-4.yaml	battle-of-bywater-evaluates-creature-count-on-resolution	fail	untriaged	step 8 expect: alice's tokens are {}, not {"Food": 1}
-scenarios/templates/counters-and-tokens-4.yaml	elvish-promenade-counts-elves-on-resolution	fail	untriaged	step 8 expect: alice's tokens are {"Elf": 1}, not {"Elf Warrior": 1}
-scenarios/templates/counters-and-tokens-4.yaml	elvish-promenade-counts-noncreature-elf-permanent	fail	untriaged	step 3 expect: alice's tokens are {"Elf": 2}, not {"Elf Warrior": 2}
 scenarios/templates/counters-and-tokens-4.yaml	elvish-promenade-counts-permanent-with-all-creature-types	unsupported	adapter	step 0 activate: which ability
 scenarios/templates/counters-and-tokens-4.yaml	elvish-promenade-creates-elf-warrior-for-each-elf-you-control	unsupported	adapter	setup.object.token_of
 scenarios/templates/counters-and-tokens-4.yaml	hunted-bonebrute-opponent-hexproof-removes-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
@@ -5498,8 +5489,8 @@ scenarios/templates/player-mill-draw-life.yaml	ajanis-mantra-does-not-trigger-on
 scenarios/templates/poison-and-wither-1.yaml	aspirants-ascent-can-target-opponents-creature	partial	adapter	object.has
 scenarios/templates/poison-and-wither-1.yaml	aspirants-ascent-grants-pt-flying-and-toxic-until-end-of-turn	partial	adapter	object.has, object.lacks, player.counters
 scenarios/templates/poison-and-wither-1.yaml	aspirants-ascent-illegal-target-on-resolution-fizzles	partial	adapter	object.lacks
-scenarios/templates/poison-and-wither-1.yaml	basilica-shepherd-enters-creates-two-mite-tokens-with-toxic-and-cant-block	fail	untriaged	step 6 expect: alice's tokens are {"Mite": 2}, not {"Phyrexian Mite": 2}
-scenarios/templates/poison-and-wither-1.yaml	crawling-chorus-dies-creates-one-mite-token-with-toxic-and-cant-block	fail	untriaged	step 6 expect: alice's tokens are {"Mite": 1}, not {"Phyrexian Mite": 1}
+scenarios/templates/poison-and-wither-1.yaml	basilica-shepherd-enters-creates-two-mite-tokens-with-toxic-and-cant-block	unsupported	adapter	step 11 illegal: label mite_a
+scenarios/templates/poison-and-wither-1.yaml	crawling-chorus-dies-creates-one-mite-token-with-toxic-and-cant-block	unsupported	adapter	step 10 illegal: label mite
 scenarios/templates/poison-and-wither-1.yaml	infect-combat-damage-to-player-gives-poison-not-life-loss	partial	adapter	object.has, player.counters
 scenarios/templates/poison-and-wither-1.yaml	inkmoth-nexus-becomes-artifact-creature-with-flying-and-infect-until-eot	unsupported	adapter	step 1 activate: which ability
 scenarios/templates/poison-and-wither-1.yaml	inkmoth-nexus-stays-a-land-and-is-an-artifact-while-animated	unsupported	adapter	step 0 activate: which ability

@@ -27,6 +27,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Goro-Goro and Satoru");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dragon Spirit");
     let goblin = reg.interner_mut().intern("Goblin");
     let human = reg.interner_mut().intern("Human");
     let mut subtypes = SubtypeSet::default();
@@ -88,7 +90,8 @@ fn make_dragon(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: dragon,
+            name: reg.interner().lookup("Dragon Spirit")
+                .expect("Dragon Spirit interned during register()"),
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes,

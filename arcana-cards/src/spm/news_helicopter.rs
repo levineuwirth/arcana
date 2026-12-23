@@ -19,6 +19,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("News Helicopter");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Citizen");
     let construct = reg.interner_mut().intern("Construct");
     // Pre-intern the token subtypes so the resolver can look them up.
     let _human = reg.interner_mut().intern("Human");
@@ -64,7 +66,8 @@ fn etb_make_citizen(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: human,
+            name: reg.interner().lookup("Human Citizen")
+                .expect("Human Citizen interned during register()"),
             colors: ColorSet::green() | ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

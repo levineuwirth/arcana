@@ -42,6 +42,8 @@ use arcana_core::types::{
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Elspeth, Sun's Nemesis");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Soldier");
     let elspeth = reg.interner_mut().intern("Elspeth");
     let _human = reg.interner_mut().intern("Human");
     let _soldier = reg.interner_mut().intern("Soldier");
@@ -150,7 +152,8 @@ fn minus_two_tokens(
     subtypes.0.insert(human);
     subtypes.0.insert(soldier);
     let token = TokenDefinition {
-        name: human,
+        name: reg.interner().lookup("Human Soldier")
+            .expect("Human Soldier interned during register()"),
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,

@@ -27,6 +27,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Vrondiss, Rage of Ancients");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dragon Spirit");
     let dragon = reg.interner_mut().intern("Dragon");
     let barbarian = reg.interner_mut().intern("Barbarian");
     let _spirit = reg.interner_mut().intern("Spirit");
@@ -77,7 +79,8 @@ fn enrage_make_token(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: dragon,
+            name: reg.interner().lookup("Dragon Spirit")
+                .expect("Dragon Spirit interned during register()"),
             colors: ColorSet::red() | ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes,

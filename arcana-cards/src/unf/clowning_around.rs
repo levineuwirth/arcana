@@ -18,6 +18,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Clowning Around");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Clown Robot");
     let _clown = reg.interner_mut().intern("Clown");
     let _robot = reg.interner_mut().intern("Robot");
     let chars = Characteristics {
@@ -44,7 +46,7 @@ fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Ef
     subtypes.0.insert(clown);
     subtypes.0.insert(robot);
     let token = TokenDefinition {
-        name: clown,
+        name: reg.interner().lookup("Clown Robot").expect("Clown Robot interned during register()"),
         colors: ColorSet::white(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,

@@ -24,6 +24,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Relic Robber");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Goblin Construct");
     let goblin = reg.interner_mut().intern("Goblin");
     let rogue = reg.interner_mut().intern("Rogue");
     // Intern the token's secondary subtype so the resolver's lookup finds it.
@@ -77,7 +79,8 @@ fn damaged_player_creates_token(
     // static-ability surface). The upkeep self-ping is wired as a token
     // triggered ability below.
     let token = TokenDefinition {
-        name: goblin,
+        name: reg.interner().lookup("Goblin Construct")
+            .expect("Goblin Construct interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,

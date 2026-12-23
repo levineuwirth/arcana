@@ -29,6 +29,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Bloodsky Massacre");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Demon Berserker");
     let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(saga_sub);
@@ -125,7 +127,8 @@ fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     token_subtypes.0.insert(demon_sym);
     token_subtypes.0.insert(berserker_sym);
     let token = TokenDefinition {
-        name: demon_sym,
+        name: reg.interner().lookup("Demon Berserker")
+            .expect("Demon Berserker interned during register()"),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

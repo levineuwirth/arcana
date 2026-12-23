@@ -23,6 +23,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Wurmcoil Larva");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Wurm");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let wurm = reg.interner_mut().intern("Wurm");
     let mut subtypes = SubtypeSet::default();
@@ -66,7 +68,8 @@ fn make_wurm_tokens(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistr
         Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {
-                name: wurm,
+                name: reg.interner().lookup("Phyrexian Wurm")
+                    .expect("Phyrexian Wurm interned during register()"),
                 colors: ColorSet::black(),
                 types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
                 subtypes: subtypes.clone(),
@@ -79,7 +82,8 @@ fn make_wurm_tokens(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistr
         Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {
-                name: wurm,
+                name: reg.interner().lookup("Phyrexian Wurm")
+                    .expect("Phyrexian Wurm interned during register()"),
                 colors: ColorSet::black(),
                 types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
                 subtypes,

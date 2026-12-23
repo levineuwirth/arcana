@@ -25,6 +25,8 @@ use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, Typ
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Draconautics Engineer");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dinosaur Dragon");
     let goblin = reg.interner_mut().intern("Goblin");
     let artificer = reg.interner_mut().intern("Artificer");
     let mut subtypes = SubtypeSet::default();
@@ -120,7 +122,8 @@ fn make_dragon(
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: dragon,
+            name: reg.interner().lookup("Dinosaur Dragon")
+                .expect("Dinosaur Dragon interned during register()"),
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: tok_subtypes,

@@ -47,6 +47,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Fable of the Mirror-Breaker");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Goblin Shaman");
     let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(saga_sub);
@@ -191,7 +193,8 @@ fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     // GAP: token's "Whenever this token attacks, create a Treasure token" trigger is
     // not attachable to a TokenDefinition via the demonstrated API.
     let token = TokenDefinition {
-        name: goblin,
+        name: reg.interner().lookup("Goblin Shaman")
+            .expect("Goblin Shaman interned during register()"),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

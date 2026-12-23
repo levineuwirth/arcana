@@ -25,6 +25,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mite Overseer");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Mite");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let soldier = reg.interner_mut().intern("Soldier");
     // Pre-intern token subtypes so the resolver can recover them.
@@ -78,7 +80,8 @@ fn make_mite(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) ->
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: mite,
+            name: reg.interner().lookup("Phyrexian Mite")
+                .expect("Phyrexian Mite interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes,

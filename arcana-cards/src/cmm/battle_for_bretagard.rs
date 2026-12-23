@@ -28,6 +28,9 @@ use arcana_core::state::GameState;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Battle for Bretagard");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elf Warrior");
+    let _ = reg.interner_mut().intern("Human Warrior");
     let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(saga_sub);
@@ -120,7 +123,7 @@ fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     let mut token_subtypes = SubtypeSet::default();
     if let Some(s) = human_sym { token_subtypes.0.insert(s); }
     if let Some(s) = warrior_sym { token_subtypes.0.insert(s); }
-    let token_name = reg.interner().lookup("Human").unwrap_or_default();
+    let token_name = reg.interner().lookup("Human Warrior").unwrap_or_default();
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -142,7 +145,7 @@ fn chapter_ii(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     let mut token_subtypes = SubtypeSet::default();
     if let Some(s) = elf_sym { token_subtypes.0.insert(s); }
     if let Some(s) = warrior_sym { token_subtypes.0.insert(s); }
-    let token_name = reg.interner().lookup("Elf").unwrap_or_default();
+    let token_name = reg.interner().lookup("Elf Warrior").unwrap_or_default();
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {

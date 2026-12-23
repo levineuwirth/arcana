@@ -22,6 +22,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Gwyllion Hedge-Mage");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Kithkin Soldier");
     let hag = reg.interner_mut().intern("Hag");
     let wizard = reg.interner_mut().intern("Wizard");
     let _kithkin = reg.interner_mut().intern("Kithkin");
@@ -81,7 +83,8 @@ fn make_kithkin_soldier(_state: &GameState, trig: &PendingTrigger, reg: &CardReg
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: kithkin,
+            name: reg.interner().lookup("Kithkin Soldier")
+                .expect("Kithkin Soldier interned during register()"),
             colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

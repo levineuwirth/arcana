@@ -26,6 +26,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tarkiran Towelsbane");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Rebel");
     let shark = reg.interner_mut().intern("Shark");
     let rebel = reg.interner_mut().intern("Rebel");
     let mut subtypes = SubtypeSet::default();
@@ -87,7 +89,7 @@ fn make_five_rebels(
     subtypes.0.insert(human);
     subtypes.0.insert(rebel);
     let token = TokenDefinition {
-        name: human,
+        name: reg.interner().lookup("Human Rebel").expect("Human Rebel interned during register()"),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,

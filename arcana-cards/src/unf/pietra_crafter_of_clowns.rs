@@ -32,6 +32,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, Ty
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Pietra, Crafter of Clowns");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Clown Robot");
     let human = reg.interner_mut().intern("Human");
     let clown = reg.interner_mut().intern("Clown");
     let artificer = reg.interner_mut().intern("Artificer");
@@ -97,7 +99,8 @@ fn make_clown_robot(
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: robot,
+            name: reg.interner().lookup("Clown Robot")
+                .expect("Clown Robot interned during register()"),
             colors: ColorSet::white(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes,

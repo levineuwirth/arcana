@@ -34,6 +34,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Clavileño, First of the Blessed");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Vampire Demon");
     let vampire = reg.interner_mut().intern("Vampire");
     let cleric = reg.interner_mut().intern("Cleric");
     // Interned now so the granted dies-trigger resolver can mint the
@@ -116,7 +118,8 @@ fn granted_on_dies(
     subtypes.0.insert(vampire);
     subtypes.0.insert(demon);
     let token = TokenDefinition {
-        name: vampire,
+        name: reg.interner().lookup("Vampire Demon")
+            .expect("Vampire Demon interned during register()"),
         colors: ColorSet::white() | ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes,

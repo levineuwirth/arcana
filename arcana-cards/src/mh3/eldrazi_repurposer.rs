@@ -24,6 +24,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eldrazi Repurposer");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Spawn");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let drone = reg.interner_mut().intern("Drone");
     let _spawn = reg.interner_mut().intern("Spawn");
@@ -77,8 +79,12 @@ fn make_spawn(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     let spawn = reg.interner().lookup("Spawn").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spawn);
+    subtypes.0.insert(
+        reg.interner().lookup("Eldrazi").expect("Eldrazi interned during register()"),
+    );
     let token = TokenDefinition {
-        name: spawn,
+        name: reg.interner().lookup("Eldrazi Spawn")
+            .expect("Eldrazi Spawn interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine::CREATURE.into(),
         subtypes,

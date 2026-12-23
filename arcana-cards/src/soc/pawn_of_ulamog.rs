@@ -23,6 +23,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Pawn of Ulamog");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Spawn");
     let _eldrazi = reg.interner_mut().intern("Eldrazi");
     let _spawn = reg.interner_mut().intern("Spawn");
     let vampire = reg.interner_mut().intern("Vampire");
@@ -70,7 +72,8 @@ fn on_dies_spawn(
     // GAP: token ability "Sacrifice this token: Add {C}" not expressible in
     // the TokenDefinition abilities list.
     let token = TokenDefinition {
-        name: spawn,
+        name: reg.interner().lookup("Eldrazi Spawn")
+            .expect("Eldrazi Spawn interned during register()"),
         colors: ColorSet::default(),
         types: TypeLine::CREATURE.into(),
         subtypes,

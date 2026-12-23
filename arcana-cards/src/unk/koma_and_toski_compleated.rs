@@ -35,6 +35,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Koma and Toski, Compleated");
+    // The token has the name its card gives it (CR 111.4).
+    let _ = reg.interner_mut().intern("Toski's Coil");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let serpent = reg.interner_mut().intern("Serpent");
     let squirrel = reg.interner_mut().intern("Squirrel");
@@ -111,7 +113,8 @@ fn make_coil(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: serpent,
+            name: reg.interner().lookup("Toski's Coil")
+                .expect("Toski's Coil interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes,

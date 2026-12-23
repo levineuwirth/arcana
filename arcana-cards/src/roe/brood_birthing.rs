@@ -17,6 +17,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Brood Birthing");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Spawn");
     let _eldrazi = reg.interner_mut().intern("Eldrazi");
     let _spawn = reg.interner_mut().intern("Spawn");
     let chars = Characteristics {
@@ -52,7 +54,8 @@ fn resolve(
     // NOTE: the token's "Sacrifice: Add {C}" activated ability is not
     // expressible on a TokenDefinition — that rider is a GAP.
     let token = TokenDefinition {
-        name: spawn,
+        name: reg.interner().lookup("Eldrazi Spawn")
+            .expect("Eldrazi Spawn interned during register()"),
         colors: ColorSet::new(),
         types: TypeLine::CREATURE.into(),
         subtypes,

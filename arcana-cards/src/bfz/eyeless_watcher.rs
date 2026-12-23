@@ -17,6 +17,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eyeless Watcher");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Scion");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let drone = reg.interner_mut().intern("Drone");
     let mut subtypes = SubtypeSet::default();
@@ -55,6 +57,9 @@ fn etb_scions(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     let scion = reg.interner().lookup("Scion").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(scion);
+    subtypes.0.insert(
+        reg.interner().lookup("Eldrazi").expect("Eldrazi interned during register()"),
+    );
 
     // GAP: the token's activated ability "Sacrifice this token: Add {C}" cannot be
     // attached — TokenDefinition.abilities only holds triggered abilities, not
@@ -62,7 +67,8 @@ fn etb_scions(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     let make_token = || Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: scion,
+            name: reg.interner().lookup("Eldrazi Scion")
+                .expect("Eldrazi Scion interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: subtypes.clone(),

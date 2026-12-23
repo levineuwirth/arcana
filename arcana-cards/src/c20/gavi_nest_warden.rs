@@ -22,6 +22,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Gavi, Nest Warden");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dinosaur Cat");
     let human = reg.interner_mut().intern("Human");
     let shaman = reg.interner_mut().intern("Shaman");
     let _dino = reg.interner_mut().intern("Dinosaur");
@@ -70,7 +72,8 @@ fn make_dino_cat(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: dino,
+            name: reg.interner().lookup("Dinosaur Cat")
+                .expect("Dinosaur Cat interned during register()"),
             colors: ColorSet::red() | ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

@@ -25,6 +25,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Chainer's Torment");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Nightmare Horror");
     let saga_sub = reg.interner_mut().intern("Saga");
     let _nightmare = reg.interner_mut().intern("Nightmare");
     let _horror = reg.interner_mut().intern("Horror");
@@ -140,7 +142,8 @@ fn chapter_iii(
     token_subtypes.0.insert(nightmare);
     token_subtypes.0.insert(horror);
     let token = TokenDefinition {
-        name: nightmare,
+        name: reg.interner().lookup("Nightmare Horror")
+            .expect("Nightmare Horror interned during register()"),
         colors: ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

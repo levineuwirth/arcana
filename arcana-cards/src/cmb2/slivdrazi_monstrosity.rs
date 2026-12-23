@@ -24,6 +24,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Slivdrazi Monstrosity");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Sliver");
     let sliver = reg.interner_mut().intern("Sliver");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let mut subtypes = SubtypeSet::default();
@@ -70,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn make_token(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let sliver = reg.interner().lookup("Sliver").unwrap_or_default();
     let eldrazi = reg.interner().lookup("Eldrazi").unwrap_or_default();
-    let name = reg.interner().lookup("Eldrazi").unwrap_or_default();
+    let name = reg.interner().lookup("Eldrazi Sliver").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(eldrazi);
     subtypes.0.insert(sliver);

@@ -21,6 +21,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Conclave Guildmage");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elf Knight");
     let elf = reg.interner_mut().intern("Elf");
     let cleric = reg.interner_mut().intern("Cleric");
     // Pre-intern the token subtypes so the resolver can look them up.
@@ -111,7 +113,8 @@ fn make_elf_knight(
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: elf,
+            name: reg.interner().lookup("Elf Knight")
+                .expect("Elf Knight interned during register()"),
             colors: ColorSet::green() | ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

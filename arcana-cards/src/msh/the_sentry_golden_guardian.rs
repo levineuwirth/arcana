@@ -21,6 +21,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Sentry, Golden Guardian");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Horror Villain");
     let human = reg.interner_mut().intern("Human");
     let hero = reg.interner_mut().intern("Hero");
     let mut subtypes = SubtypeSet::default();
@@ -78,7 +80,8 @@ fn create_the_void(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry
     vec![Effect::CreateToken {
         controller: *p,
         token: TokenDefinition {
-            name: horror,
+            name: reg.interner().lookup("Horror Villain")
+                .expect("Horror Villain interned during register()"),
             colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes,

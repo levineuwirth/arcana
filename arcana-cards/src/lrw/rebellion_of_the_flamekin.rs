@@ -25,6 +25,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rebellion of the Flamekin");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elemental Shaman");
     let elemental = reg.interner_mut().intern("Elemental");
     let _shaman = reg.interner_mut().intern("Shaman");
     let mut subtypes = SubtypeSet::default();
@@ -77,7 +79,8 @@ fn pay_for_token(
         then: Box::new(Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {
-                name: elemental,
+                name: reg.interner().lookup("Elemental Shaman")
+                    .expect("Elemental Shaman interned during register()"),
                 colors: ColorSet::red(),
                 types: TypeLine::CREATURE.into(),
                 subtypes,

@@ -20,6 +20,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Vault 101: Birthday Party");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Soldier");
     let saga_sub = reg.interner_mut().intern("Saga");
     let _human = reg.interner_mut().intern("Human");
     let _soldier = reg.interner_mut().intern("Soldier");
@@ -46,7 +48,7 @@ fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     let mut ts = SubtypeSet::default();
     ts.0.insert(human);
     ts.0.insert(soldier);
-    let token = TokenDefinition { name: soldier, colors: ColorSet::white(), types: TypeLine::CREATURE.into(), subtypes: ts, power: Some(PtValue::Fixed(1)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] };
+    let token = TokenDefinition { name: reg.interner().lookup("Human Soldier").expect("Human Soldier interned during register()"), colors: ColorSet::white(), types: TypeLine::CREATURE.into(), subtypes: ts, power: Some(PtValue::Fixed(1)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] };
     vec![
         Effect::CreateToken { controller: trig.controller, token },
         Effect::CreateCommodityToken { controller: trig.controller, kind: CommodityToken::Food, count: 1 },

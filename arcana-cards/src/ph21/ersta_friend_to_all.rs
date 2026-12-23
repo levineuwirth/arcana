@@ -20,6 +20,8 @@ use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, Sup
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ersta, Friend to All");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Wizard");
     let sub = reg.interner_mut().intern("Ersta");
     let _human = reg.interner_mut().intern("Human");
     let _wizard = reg.interner_mut().intern("Wizard");
@@ -102,7 +104,8 @@ fn plus_one_token(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistr
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: wizard,
+            name: reg.interner().lookup("Human Wizard")
+                .expect("Human Wizard interned during register()"),
             colors: ColorSet::white() | ColorSet::blue() | ColorSet::black() | ColorSet::red()
                 | ColorSet::green(),
             types: TypeLine::CREATURE.into(),

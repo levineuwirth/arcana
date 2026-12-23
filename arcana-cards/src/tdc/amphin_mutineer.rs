@@ -23,6 +23,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Amphin Mutineer");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Salamander Warrior");
     let salamander = reg.interner_mut().intern("Salamander");
     let pirate = reg.interner_mut().intern("Pirate");
     let mut subtypes = SubtypeSet::default();
@@ -87,7 +89,8 @@ fn etb_exile_and_token(
         Effect::CreateToken {
             controller: owner,
             token: TokenDefinition {
-                name: salamander,
+                name: reg.interner().lookup("Salamander Warrior")
+                    .expect("Salamander Warrior interned during register()"),
                 colors: ColorSet::blue(),
                 types: TypeLine::CREATURE.into(),
                 subtypes: sub,

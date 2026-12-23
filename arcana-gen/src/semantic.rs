@@ -350,6 +350,73 @@ pub fn dynamic_literal_reason(
     ))
 }
 
+/// The creature types of each token the oracle text creates with two or
+/// more of them and no name of its own, as printed: `"Human Soldier"` for
+/// "create a 1/1 white Human Soldier creature token". A token "named
+/// Festering Goblin" is left out.
+fn printed_token_types(oracle: &str) -> Vec<String> {
+    let text = crate::classifier::strip_reminder_text(oracle);
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let bare = |w: &str| w.trim_matches(|c: char| !c.is_alphanumeric()).to_string();
+    let mut out = Vec::new();
+    for i in 1..words.len() {
+        let token = bare(words[i]);
+        if !(token == "token" || token == "tokens") || bare(words[i - 1]) != "creature" {
+            continue;
+        }
+        if words.get(i + 1).is_some_and(|w| bare(w) == "named") {
+            continue;
+        }
+        let mut at = i - 1;
+        while at > 0 && ["artifact", "enchantment", "legendary", "snow"].contains(&words[at - 1]) {
+            at -= 1;
+        }
+        let mut types = Vec::new();
+        while at > 0 {
+            let w = words[at - 1];
+            let is_type = w.chars().next().is_some_and(char::is_uppercase)
+                && w.chars().all(|c| c.is_alphabetic() || c == '-' || c == '\'');
+            if !is_type {
+                break;
+            }
+            types.push(w);
+            at -= 1;
+        }
+        // "create Tuktuk the Returned, a legendary 5/5 colorless Goblin
+        // Golem artifact creature token": the token has a name.
+        let article = (at.saturating_sub(6)..at).rev().find(|j| ["a", "an"].contains(&words[*j]));
+        let named = article.is_some_and(|j| j > 0 && words[j - 1].ends_with(','));
+        if types.len() >= 2 && !named {
+            types.reverse();
+            out.push(types.join(" "));
+        }
+    }
+    out
+}
+
+/// `Some(reason)` if the oracle text creates a creature token with two or
+/// more creature types and the source never spells that full name. A
+/// token is named for all its subtypes in the order printed (CR 111.4);
+/// the prompt once taught "its primary subtype", and some two hundred
+/// landed cards made a "Soldier" where the card prints a Human Soldier
+/// (A1.5ei). Heuristic, like [`stub_reason`]: the string literal
+/// `"Human Soldier"` anywhere in the code clears the card, and a card
+/// that only mentions such tokens without building one is not asked.
+pub fn token_name_reason(oracle: &str, source: &str) -> Option<String> {
+    let clean = strip_comments(source);
+    if !clean.contains("TokenDefinition") {
+        return None;
+    }
+    let missing = printed_token_types(oracle)
+        .into_iter()
+        .find(|name| !clean.contains(&format!("\"{name}\"")))?;
+    Some(format!(
+        "layer-3 token-name: oracle creates a \"{missing}\" creature token \
+         but the source never interns \"{missing}\" — a token is named for \
+         all its subtypes as printed (CR 111.4), not for one of them"
+    ))
+}
+
 /// Strip `//`/`///`/`//!` line comments and `/* … */` block
 /// comments so a `// GAP: needs Effect::Foo` note (which the spell
 /// prompt explicitly asks for) doesn't read as a real effect.
@@ -446,6 +513,52 @@ mod tests {
             vec![Effect::DrawCards { player: e.controller, count: n }]
         }
     "#;
+
+    #[test]
+    fn a_two_type_token_named_for_one_type_is_flagged() {
+        let oracle = "When this creature enters, create two 1/1 white Human Soldier creature tokens.";
+        let one = r#"
+            let soldier = reg.interner().lookup("Soldier").unwrap();
+            let human = reg.interner().lookup("Human").unwrap();
+            // a "Human Soldier" in a comment does not count
+            TokenDefinition { name: soldier, .. }
+        "#;
+        let reason = token_name_reason(oracle, one).expect("flagged");
+        assert!(reason.contains("\"Human Soldier\""), "{reason}");
+        let whole = r#"
+            let _ = reg.interner_mut().intern("Human Soldier");
+            TokenDefinition { name: reg.interner().lookup("Human Soldier").unwrap(), .. }
+        "#;
+        assert_eq!(token_name_reason(oracle, whole), None);
+    }
+
+    #[test]
+    fn the_token_name_gate_reads_only_two_type_unnamed_tokens() {
+        let built = r#"TokenDefinition { name: soldier, .. }"#;
+        for oracle in [
+            "Create a 1/1 white Soldier creature token.",
+            "Create a 1/1 colorless Thopter artifact creature token with flying.",
+            "Create a 1/1 black Zombie Goblin creature token named Festering Goblin.",
+            "When this creature dies, create Tuktuk the Returned, a legendary 5/5 colorless Goblin Golem artifact creature token.",
+            "Create a Treasure token.",
+            "Draw a card.",
+        ] {
+            assert_eq!(token_name_reason(oracle, built), None, "{oracle}");
+        }
+        assert_eq!(
+            printed_token_types(
+                "Create a 3/3 colorless Phyrexian Golem artifact creature token. \
+                 Create X 1/1 green and white Elf Warrior creature tokens, where X is two. \
+                 (Create a 0/1 Eldrazi Spawn creature token.)"
+            ),
+            vec!["Phyrexian Golem".to_string(), "Elf Warrior".to_string()],
+        );
+        // A card that only speaks of such tokens builds none.
+        assert_eq!(
+            token_name_reason("Eldrazi Scion creature tokens you control have haste.", "fn f() {}"),
+            None,
+        );
+    }
 
     #[test]
     fn dynamic_oracle_with_literal_resolver_is_flagged() {

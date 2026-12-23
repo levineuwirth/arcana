@@ -1258,6 +1258,47 @@ pub enum DelayedAction {
 // =============================================================================
 
 impl Effect {
+    /// Calls `f` on this effect and on every effect nested in it: the
+    /// branches of a choice or a condition, the steps of a sequence, the
+    /// body of a loop. A delayed or floating effect is a function, called
+    /// only when it comes due, and is not entered.
+    pub fn walk<'a>(&'a self, f: &mut dyn FnMut(&'a Effect)) {
+        f(self);
+        match self {
+            Effect::Sequence(steps) => steps.iter().for_each(|e| e.walk(f)),
+            Effect::ForEach { effect, .. } => effect.walk(f),
+            Effect::ExileTopMayCast { otherwise, .. } => otherwise.walk(f),
+            Effect::ChoosePlayerThen { then, .. } => then.walk(f),
+            Effect::May { then, otherwise, .. } | Effect::Conditional { then, otherwise, .. } => {
+                then.walk(f);
+                if let Some(e) = otherwise { e.walk(f); }
+            }
+            Effect::OptionalPayment { then, else_effect, .. } => {
+                then.walk(f);
+                if let Some(e) = else_effect { e.walk(f); }
+            }
+            Effect::FlipCoin { win, lose, .. } => {
+                win.walk(f);
+                if let Some(e) = lose { e.walk(f); }
+            }
+            _ => {}
+        }
+    }
+
+    /// The token this effect creates, when it is one of the effects that
+    /// carry a [`TokenDefinition`].
+    pub fn token_definition(&self) -> Option<&TokenDefinition> {
+        match self {
+            Effect::CreateToken { token, .. }
+            | Effect::CreateTokenSacEot { token, .. }
+            | Effect::CreateTokenTapped { token, .. }
+            | Effect::CreateTokenAndAttach { token, .. }
+            | Effect::CreateTokenTappedAttacking { token, .. }
+            | Effect::CreateTokenTappedAttackingExileEoc { token, .. } => Some(token),
+            _ => None,
+        }
+    }
+
     /// Return a clone of this effect with its single object target
     /// replaced by `id` — the per-iteration specialization used by
     /// [`Effect::ForEach`]. The canonical ForEach idiom nests an inner

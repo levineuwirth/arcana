@@ -24,6 +24,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Honored Knight-Captain");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Soldier");
     let human = reg.interner_mut().intern("Human");
     let advisor = reg.interner_mut().intern("Advisor");
     let knight = reg.interner_mut().intern("Knight");
@@ -83,10 +85,12 @@ fn etb_make_soldier(
     let soldier = reg.interner().lookup("Soldier").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(soldier);
+    subtypes.0.insert(reg.interner().lookup("Human").expect("Human interned during register()"));
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: soldier,
+            name: reg.interner().lookup("Human Soldier")
+                .expect("Human Soldier interned during register()"),
             colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

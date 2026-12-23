@@ -18,6 +18,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Goldmeadow Lookout");
+    // The token has the name its card gives it (CR 111.4).
+    let _ = reg.interner_mut().intern("Goldmeadow Harrier");
     let kithkin = reg.interner_mut().intern("Kithkin");
     let spellshaper = reg.interner_mut().intern("Spellshaper");
     let _soldier = reg.interner_mut().intern("Soldier");
@@ -69,7 +71,8 @@ fn create_kithkin_token(
     token_subtypes.0.insert(kithkin);
     token_subtypes.0.insert(soldier);
     let token = TokenDefinition {
-        name: soldier,
+        name: reg.interner().lookup("Goldmeadow Harrier")
+            .expect("Goldmeadow Harrier interned during register()"),
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

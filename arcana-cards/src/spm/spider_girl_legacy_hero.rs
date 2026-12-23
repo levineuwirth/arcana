@@ -20,6 +20,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Spider-Girl, Legacy Hero");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Citizen");
     let spider = reg.interner_mut().intern("Spider");
     let human = reg.interner_mut().intern("Human");
     let hero = reg.interner_mut().intern("Hero");
@@ -68,7 +70,8 @@ fn make_citizen(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: human,
+            name: reg.interner().lookup("Human Citizen")
+                .expect("Human Citizen interned during register()"),
             colors: ColorSet::green() | ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

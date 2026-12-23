@@ -31,6 +31,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Geralf, the Fleshwright");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Zombie Rogue");
     let human = reg.interner_mut().intern("Human");
     let warlock = reg.interner_mut().intern("Warlock");
     let mut subtypes = SubtypeSet::default();
@@ -111,7 +113,8 @@ fn make_zombie_rogue(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: zombie,
+            name: reg.interner().lookup("Zombie Rogue")
+                .expect("Zombie Rogue interned during register()"),
             colors: ColorSet::blue() | ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes,

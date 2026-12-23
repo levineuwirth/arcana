@@ -24,6 +24,8 @@ use arcana_core::effects::KeywordAbility;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Éomer of the Riddermark");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Soldier");
     let human = reg.interner_mut().intern("Human");
     let knight = reg.interner_mut().intern("Knight");
     let mut subtypes = SubtypeSet::default();
@@ -66,7 +68,7 @@ fn attack_make_soldier(_state: &GameState, trig: &PendingTrigger, reg: &CardRegi
     if let Some(s) = reg.interner().lookup("Soldier") {
         st.0.insert(s);
     }
-    let token_name = reg.interner().lookup("Soldier").unwrap_or_default();
+    let token_name = reg.interner().lookup("Human Soldier").unwrap_or_default();
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
