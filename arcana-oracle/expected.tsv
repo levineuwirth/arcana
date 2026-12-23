@@ -1040,7 +1040,7 @@ scenarios/cards/drogskol-reaver.yaml	four-life-event-draws-one-card	fail	untriag
 scenarios/cards/drogskol-reaver.yaml	one-lifelinker-multiple-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/dropkick-bomber.yaml	buffs-other-goblins-you-control-only	fail	untriaged	step 0 expect: swab power is Some(2), not 3; swab toughness is Some(2), not 3
 scenarios/cards/dropkick-bomber.yaml	cannot-target-self-non-goblin-or-opponents-goblin	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "bomber", targets: Some(["bomber"]), pay: None, x: None })
-scenarios/cards/dropkick-bomber.yaml	combat-damage-to-creature-while-blocking-also-sacrifices	fail	untriaged	step 6 expect: swab zone is graveyard, not battlefield; swab damage is 0, not 2; 0 on the stack, not 1
+scenarios/cards/dropkick-bomber.yaml	combat-damage-to-creature-while-blocking-also-sacrifices	fail	untriaged	step 6 expect: swab zone is graveyard, not battlefield; swab damage is 0, not 2; 2 on the stack, not 1
 scenarios/cards/dropkick-bomber.yaml	flying-and-sacrifice-trigger-end-at-cleanup	fail	untriaged	step 9 expect: bob has 18 life, not 17
 scenarios/cards/dropkick-bomber.yaml	granted-abilities-persist-if-bomber-leaves-this-turn	unsupported	adapter	cast.mode
 scenarios/cards/dropkick-bomber.yaml	grants-flying-and-sacrifices-after-combat-damage-to-player	fail	untriaged	step 2 expect: swab power is Some(2), not 3; swab toughness is Some(2), not 3
@@ -1252,7 +1252,7 @@ scenarios/cards/fallen-ferromancer.yaml	ability-damage-to-player-gives-poison-co
 scenarios/cards/fallowsage.yaml	already-tapped-fallowsage-does-not-trigger	prompt	untriaged	step 6 pass: YesNo asked of alice
 scenarios/cards/fallowsage.yaml	triggered-not-activated-attacking-taps-and-may-draw	partial	untriaged	refused for want of any activated ability
 scenarios/cards/famished-foragers.yaml	triggers-even-when-opponent-gained-more-life-same-turn	unsupported	adapter	setup.object.token_of
-scenarios/cards/fangren-marauder.yaml	triggers-for-itself-when-it-has-become-an-artifact	fail	untriaged	step 7 expect: 0 on the stack, not 1
+scenarios/cards/fangren-marauder.yaml	triggers-for-itself-when-it-has-become-an-artifact	partial	untriaged	never asked for may, object.types
 scenarios/cards/fateful-end.yaml	illegal-target-prevents-resolution-and-scry	partial	adapter	object.shown_to, object.visible_to, player.library
 scenarios/cards/fateful-end.yaml	legal-target-deals-damage-and-scries	partial	adapter	object.shown_to, player.library
 scenarios/cards/fearsome-temper.yaml	activating-after-blockers-declared-does-not-undo-block	unsupported	adapter	activate.from
@@ -1783,7 +1783,7 @@ scenarios/cards/homarid-warrior.yaml	gaining-shroud-does-not-remove-existing-aur
 scenarios/cards/homarid-warrior.yaml	taps-on-resolution-not-activation-and-activatable-while-tapped	fail	untriaged	step 10 expect: warrior_b power is Some(1), not 3; warrior_b toughness is Some(1), not 3
 scenarios/cards/homunculus-horde.yaml	entering-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/cards/homunculus-horde.yaml	first-and-third-draws-do-not-trigger-second-creates-copy	fail	card	GAP in fdn/homunculus_horde.rs: triggers on the first draw
-scenarios/cards/homunculus-horde.yaml	leaves-battlefield-before-resolution-uses-last-known-values	fail	untriaged	step 7 expect: alice's tokens are {}, not {"Homunculus Horde": 1}
+scenarios/cards/homunculus-horde.yaml	leaves-battlefield-before-resolution-uses-last-known-values	partial	adapter	bind, copy
 scenarios/cards/homunculus-horde.yaml	token-copy-has-ability-and-triggers-on-opponents-turn	partial	adapter	bind
 scenarios/cards/homunculus-horde.yaml	token-does-not-copy-tapped-counters-auras-or-noncopy-effects	fail	untriaged	step 9 expect: horde power is Some(7), not 6; horde toughness is Some(7), not 6; horde has flying; horde has first strike; 2 on the stack, not 1
 scenarios/cards/honest-rutstein.yaml	cost-reduction-does-not-change-mana-value	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["f1"]), x: None })
@@ -1791,7 +1791,6 @@ scenarios/cards/honest-rutstein.yaml	reduces-only-generic-mana-not-colored-mana	
 scenarios/cards/hoofprints-of-the-stag.yaml	four-hoofprint-counters-from-draws-activate-elemental-token	unsupported	adapter	start in upkeep
 scenarios/cards/hope-against-hope.yaml	enchanting-opponents-creature-counts-only-aura-controllers-creatures	fail	untriaged	step 2 expect: bob_cub power is Some(3), not 2; bob_cub toughness is Some(3), not 2
 scenarios/cards/hornswoggle.yaml	targets-uncounterable-creature-spell-and-creates-treasure	fail	untriaged	step 5 expect: 0 on the stack, not 1; alice's tokens are {}, not {"Treasure": 1}
-scenarios/cards/horrific-assault.yaml	deals-damage-to-opponent-planeswalker-without-eldrazi-no-lifegain	fail	untriaged	step 2 expect: ajani counters is {Loyalty: 4}, not loyalty: 2
 scenarios/cards/house-guildmage.yaml	targets-untapped-creature-does-not-tap-and-expires-at-next-untap	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/house-guildmage.yaml	untapped-target-that-taps-later-and-tapped-target-both-stay-tapped	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/huatli-dinosaur-knight.yaml	minus-three-opponents-creature-becomes-illegal-deals-no-damage	unsupported	adapter	step 0 activate: which ability
@@ -2378,7 +2377,6 @@ scenarios/cards/mirage-mesa.yaml	two-mirage-mesas-track-chosen-colors-independen
 scenarios/cards/mirkwood-channeler.yaml	counts-forests-on-resolution-not-trigger-and-stays-fixed	fail	untriaged	step 8 expect: elves power is Some(5), not 4; elves toughness is Some(5), not 4
 scenarios/cards/mirri-the-cursed.yaml	attacking-mirri-gets-counter-before-regular-combat-damage-and-survives	fail	untriaged	step 7 expect: 1 on the stack, not 0
 scenarios/cards/mirri-the-cursed.yaml	blocking-mirri-gets-counter-before-regular-combat-damage-and-survives	fail	untriaged	step 7 expect: 1 on the stack, not 0
-scenarios/cards/mirri-the-cursed.yaml	mirri-kills-blocker-in-first-strike-and-takes-no-damage	fail	untriaged	step 3 expect: 0 on the stack, not 1
 scenarios/cards/mischievous-mystic.yaml	entering-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/cards/mischievous-mystic.yaml	first-and-third-draws-do-not-trigger-second-creates-faerie	partial	adapter	bind, faerie
 scenarios/cards/mischievous-pup.yaml	cannot-target-self	fail	untriaged	step 1 pass_until: accepted targets ["pup"] for pup
@@ -2629,8 +2627,6 @@ scenarios/cards/path-of-discovery.yaml	triggers-alongside-creatures-own-explore-
 scenarios/cards/path-of-discovery.yaml	two-paths-trigger-separately-with-opponent-action-between	fail	untriaged	step 14 expect: c2 zone is library, not graveyard; alice's library: c3 breaks top
 scenarios/cards/pathmaker-initiate.yaml	power-raised-above-two-after-resolution-stays-unblockable	fail	untriaged	step 6 illegal: accepted an illegal move: Block([("bob_cub", "cub")])
 scenarios/cards/patron-of-the-vein.yaml	dies-trigger-gives-counters-even-when-creature-cant-be-exiled	unsupported	adapter	setup.object.token_of
-scenarios/cards/patron-of-the-vein.yaml	etb-destroy-triggers-dies-ability-when-patron-survives	fail	untriaged	step 9 expect: cub zone is graveyard, not exile
-scenarios/cards/patron-of-the-vein.yaml	simultaneous-death-triggers-for-surviving-vampires-only	fail	untriaged	step 6 expect: elemental zone is graveyard, not exile
 scenarios/cards/pearl-lake-ancient.yaml	counter-ability-can-target-without-countering	fail	untriaged	step 6 expect: 0 on the stack, not 1
 scenarios/cards/pearl-lake-ancient.yaml	counterspell-targets-and-additional-effects-happen	fail	untriaged	step 6 expect: 0 on the stack, not 1
 scenarios/cards/peer-through-depths.yaml	declining-to-reveal-puts-all-five-on-bottom-hidden-from-opponent	fail	card	A1.5dt
@@ -2787,12 +2783,11 @@ scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-accepts-any-counter-k
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-chooses-which-six-counters-to-remove	unsupported	adapter	choices.illegal.remove_counters
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-refuses-removing-more-than-six-counters	unsupported	adapter	choices.illegal.remove_counters
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-removes-six-counters-as-additional-cost	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "wurm", targets: None, pay: None, x: None })
-scenarios/cards/quilled-greatwurm.yaml	creature-that-dies-in-combat-does-not-get-saved-by-counters	fail	untriaged	step 3 expect: 0 on the stack, not 1
 scenarios/cards/quilled-greatwurm.yaml	does-not-trigger-on-noncombat-damage-or-opponents-creatures	unsupported	adapter	cast.mode
 scenarios/cards/quilled-greatwurm.yaml	double-strike-triggers-in-each-combat-damage-step	fail	untriaged	step 4 expect: redcap counters is {}, not +1/+1: 1; redcap power is Some(1), not 2; redcap toughness is Some(2), not 3
 scenarios/cards/quilled-greatwurm.yaml	graveyard-cast-follows-normal-creature-timing-rules	fail	untriaged	step 9 cast: refused a legal move: Cast(Play { card: "wurm", targets: None, pay: None, x: None })
-scenarios/cards/quilled-greatwurm.yaml	trample-and-single-trigger-for-split-combat-damage	fail	untriaged	step 6 expect: wurm counters is {}, not +1/+1: 7; wurm power is Some(7), not 14; wurm toughness is Some(7), not 14
-scenarios/cards/quilled-greatwurm.yaml	triggers-for-other-creatures-dealing-combat-damage-to-blocker-or-planeswalker	fail	untriaged	step 3 expect: 1 on the stack, not 2
+scenarios/cards/quilled-greatwurm.yaml	trample-and-single-trigger-for-split-combat-damage	fail	untriaged	step 4 expect: 2 on the stack, not 1
+scenarios/cards/quilled-greatwurm.yaml	triggers-for-other-creatures-dealing-combat-damage-to-blocker-or-planeswalker	fail	untriaged	step 5 expect: elemental counters is {}, not +1/+1: 5; elemental power is Some(5), not 10; elemental toughness is Some(4), not 9; alice_cub counters is {}, not
 scenarios/cards/quirion-elves.yaml	enters-chooses-color-and-third-ability-adds-only-chosen-color	fail	untriaged	step 10 expect: alice's mana is {"G": 1}, not R: 1
 scenarios/cards/quirion-elves.yaml	reentering-chooses-new-color	fail	untriaged	step 15 expect: alice's mana is {"G": 1}, not B: 1
 scenarios/cards/quirion-elves.yaml	two-quirion-elves-track-their-own-chosen-colors-independently	fail	untriaged	step 9 expect: alice's mana is {"G": 1}, not R: 1
@@ -4378,7 +4373,6 @@ scenarios/core/fight.yaml	both-creatures-deal-damage-equal-to-power	unsupported	
 scenarios/core/fight.yaml	fight-applies-deathtouch-and-lifelink-and-allows-tapped-sick-creatures	unsupported	adapter	cast.mode
 scenarios/core/fight.yaml	fight-ignores-combat-damage-prevention-and-combat-damage-triggers	unsupported	adapter	cast.mode
 scenarios/core/fight.yaml	fight-is-not-combat-damage-first-strike-and-double-strike-ignored	unsupported	adapter	cast.mode
-scenarios/core/fight.yaml	karplusan-yeti-leaves-before-resolution-still-deals-damage	fail	untriaged	step 8 expect: elemental damage is 0, not 3
 scenarios/core/fight.yaml	mutual-lethal-fight-kills-both-simultaneously	unsupported	adapter	cast.mode
 scenarios/core/fight.yaml	one-creature-leaves-before-resolution-neither-deals-damage	unsupported	adapter	cast.mode
 scenarios/core/fight.yaml	trigger-source-leaves-before-fight-neither-deals-damage	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
@@ -4831,7 +4825,7 @@ scenarios/interactions/combat-damage-assignment-and-keywords.yaml	double-strike-
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-lifelink-turns-on-twinblade-paladin-double-strike-mid-combat	fail	untriaged	step 0 expect: paladin lacks first strike; paladin lacks lifelink
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-poison-sba-ends-game-before-regular-damage	unsupported	adapter	setup.player.counters
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	fynn-double-strike-triggers-in-both-combat-damage-steps	partial	adapter	player.counters
-scenarios/interactions/combat-damage-assignment-and-keywords.yaml	prevented-combat-damage-suppresses-and-reduces-greatwurm-triggers	fail	untriaged	step 6 expect: bank zone is graveyard, not battlefield
+scenarios/interactions/combat-damage-assignment-and-keywords.yaml	prevented-combat-damage-suppresses-and-reduces-greatwurm-triggers	fail	untriaged	step 6 expect: bank zone is graveyard, not battlefield; 2 on the stack, not 1
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	trample-deathtouch-lifelink-vs-indestructible-and-fog-bank	fail	untriaged	step 2 pass_until: refused the damage [("colossus", [("ooze", 1), ("bank", 1), ("bob", 9)])]
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	attacking-status-persists-through-end-of-combat-and-clears-before-extra-combat	fail	untriaged	step 8 expect: cub zone is graveyard, not exile
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	aurelia-extra-combat-retriggers-beginning-of-combat-and-enables-ferocious	fail	untriaged	step 3 expect: aurelia power is Some(6), not 7; aurelia toughness is Some(7), not 8; aurelia counters is {PlusOnePlusOne: 3}, not +1/+1: 4

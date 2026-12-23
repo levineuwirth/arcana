@@ -3,8 +3,9 @@
 //! Dread Slaver — `{3}{B}{B}` 3/5 black Zombie Horror. "Whenever a creature dealt
 //! damage by this creature this turn dies, return it to the battlefield under your
 //! control. That creature is a black Zombie in addition to its other colors and types."
-//! GAP: "creature dealt damage by this creature this turn" tracking not in trigger catalog;
-//! using ZoneChange(BF->GY) as closest approximation. Type/color modification not in catalog.
+//! GAP: which creatures this one dealt damage to this turn is not recorded, so
+//! the ability does nothing: asked of every creature that dies, it would bring
+//! each of them back.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -39,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: "creature dealt damage by ~ this turn" tracking not in trigger catalog
+                // Any creature's death; the ability does nothing (see `on_creature_dies`).
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature(),
                     from: Some(Zone::Battlefield),
@@ -56,10 +57,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn on_creature_dies(
     _state: &GameState,
-    trig: &PendingTrigger,
+    _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(id) = trig.dying_object() else { return Vec::new(); };
-    // GAP: type/color modification (becomes black Zombie) not in engine effect catalog
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: id }]
+    // GAP: "dealt damage by this creature this turn" is not recorded, and
+    // without it every creature that died would come back. Nothing is
+    // returned.
+    Vec::new()
 }

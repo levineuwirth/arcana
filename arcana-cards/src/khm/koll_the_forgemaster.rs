@@ -6,10 +6,10 @@
 //! * Whenever another nontoken creature you control dies, if it was enchanted or
 //!   equipped, return it to its owner's hand. — modeled as a `ZoneChange`
 //!   (battlefield → graveyard) trigger over your nontoken creatures, returning
-//!   the dying card to its owner's hand. The intervening-if "if it was enchanted
-//!   or equipped" is not expressible (no enchanted/equipped condition helper),
-//!   so per guidance the gate is left `None` (the trigger over-fires — a known
-//!   fidelity gap, noted inline).
+//!   the dying card to its owner's hand. "If it was enchanted or equipped" is
+//!   asked as the ability resolves, of what was attached to the creature as it
+//!   left; the ability goes on the stack for one that had nothing attached and
+//!   then does nothing.
 //! * Creature tokens you control that are enchanted or equipped get +1/+1. — a
 //!   STATIC continuous anthem over your tokens; not a triggered/activated
 //!   ability and not expressible here. GAP'd.
@@ -57,8 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: intervening-if "if it was enchanted or equipped" left
-                // None (no enchanted/equipped condition); trigger over-fires.
+                // "If it was enchanted or equipped" is asked on resolution.
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: nontoken_creature.excluding_source(),
                     from: Some(Zone::Battlefield),
@@ -75,12 +74,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// Return the dying creature card to its owner's hand.
 fn dying_creature_to_hand(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(id) = trig.dying_object() else {
         return Vec::new();
     };
+    // "If it was enchanted or equipped": asked here, of what was attached to
+    // the creature as it left.
+    if !state.object_or_lki(id).is_some_and(|o| !o.attachments.is_empty()) {
+        return Vec::new();
+    }
     vec![Effect::ReturnFromGraveyardToHand { target: id }]
 }

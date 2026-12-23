@@ -57,16 +57,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn schedule_return(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the "multicolored" restriction isn't an available filter.
-    // Best-effort: schedule the dead creature's return to hand at the
-    // beginning of the next end step.
     let Some(dead) = trig.dying_object() else {
         return Vec::new();
     };
+    // "Multicolored" has no filter: it is asked here, of the creature as it
+    // last existed. One of a single color, or none, is left where it is.
+    let multicolored = state.last_known_characteristics(dead)
+        .is_some_and(|c| c.colors.0.count_ones() >= 2);
+    if !multicolored {
+        return Vec::new();
+    }
     vec![Effect::DelayedAction {
         source: dead,
         controller: trig.controller,

@@ -7,9 +7,8 @@
 //!
 //! AnotherMatching is not available on ZoneChange, but the source
 //! itself HAS flying so the without-flying filter already excludes it.
-//! The return is wired via the dying-object accessor. GAP (fidelity):
-//! the "with a flying counter on it" rider — the reanimated object has
-//! a fresh id, so a counter add can't be aimed at it from here.
+//! The card returns with a flying counter on it. GAP: the counter gives
+//! no flying; a creature that dies with one on it is not returned again.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -20,12 +19,13 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Luminous Broodmoth");
     let insect = reg.interner_mut().intern("Insect");
+    reg.interner_mut().intern("flying");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(insect);
 
@@ -61,14 +61,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn return_dying_creature(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(id) = trig.dying_object() else {
         return Vec::new();
     };
-    // GAP: "with a flying counter on it" rider — reanimated object has a
-    // fresh id, can't aim an AddCounters at it from this resolver.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: id }]
+    let Some(flying) = reg.interner().lookup("flying").map(CounterKind::Named) else {
+        return Vec::new();
+    };
+    // GAP: a flying counter gives no flying here, so the trigger's "without
+    // flying" would bring the same creature back each time it died. One that
+    // died with the counter on it is taken to have had flying.
+    if state.object_or_lki(id).is_some_and(|o| o.count_counters(flying.clone()) > 0) {
+        return Vec::new();
+    }
+    vec![Effect::ReturnFromGraveyardAs {
+        target: id,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: vec![(flying, 1)],
+    }]
 }

@@ -792,17 +792,16 @@ impl TriggerCondition {
                 {
                     return false;
                 }
-                let choice = crate::targets::TargetChoice::Object(match target {
-                    crate::events::DamageTarget::Object(id) => *id,
-                    crate::events::DamageTarget::Player(p) => {
-                        // Target is a player — translate to the target-
-                        // filter Player-shape choice.
-                        return target_filter.matches(
-                            &crate::targets::TargetChoice::Player(*p),
-                            state, source, source_controller);
-                    }
-                });
-                target_filter.matches(&choice, state, source, source_controller)
+                match target {
+                    // What was dealt lethal damage has left by the time the
+                    // event is read; it was damaged as what it then was
+                    // (A1.5fe).
+                    crate::events::DamageTarget::Object(id) => target_filter
+                        .matched_when_damaged(*id, state, source, source_controller),
+                    crate::events::DamageTarget::Player(p) => target_filter.matches(
+                        &crate::targets::TargetChoice::Player(*p),
+                        state, source, source_controller),
+                }
             }
 
             StepBegins { step, whose } => {
@@ -938,9 +937,12 @@ pub enum TriggerFrequency {
     OncePerGame,
 }
 
-/// Does the object with `id`, or what is last known of it, pass `filter` for
-/// an ability of `source`? A filter that says "another"
-/// ([`ObjectFilter::excluding_source`]) rejects the source itself.
+/// Does the object with `id` pass `filter` for an ability of `source`? One
+/// that has left the battlefield is judged as it last existed there, with
+/// every effect then on it (CR 603.10a): a creature that had been given
+/// flying died with flying, and one that had lost it died without (A1.5fi).
+/// A filter that says "another" ([`ObjectFilter::excluding_source`]) rejects
+/// the source itself.
 fn match_filter_from(
     state: &GameState,
     id: ObjectId,
@@ -948,8 +950,7 @@ fn match_filter_from(
     source: ObjectId,
     source_controller: PlayerId,
 ) -> bool {
-    state.object_or_lki(id)
-        .is_some_and(|o| filter.matches_with_source(o, state, source, source_controller))
+    filter.matches_or_last_known(id, state, source, source_controller).unwrap_or(false)
 }
 
 // =============================================================================

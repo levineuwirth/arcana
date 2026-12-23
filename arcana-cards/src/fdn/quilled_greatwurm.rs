@@ -8,24 +8,24 @@
 //!   trigger (combat-only) whose source is a creature you control.
 //!   GAP (effect): there is no accessor for the damage-SOURCE object at
 //!   resolution (no `trig.damage_source()`), so "put that many counters
-//!   on IT" cannot identify the damaging creature; and the trigger
-//!   itself can't be restricted to "during your turn". The trigger is
-//!   wired; its effect is GAP'd.
+//!   on IT" cannot identify the damaging creature. The trigger is wired,
+//!   in your turn only; its effect is GAP'd.
 //! * GAP: "You may cast this card from your graveyard by removing six
 //!   counters from among creatures you control in addition to paying its
 //!   other costs." — an alternate-cost cast-from-graveyard permission;
 //!   not a triggered/activated ability and not expressible here.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -56,13 +56,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: true,
                 },
-                intervening_if: None,
+                intervening_if: Some(during_your_turn),
                 effect: combat_damage_counters,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "During your turn": a creature of yours that deals combat damage as a
+/// blocker does not count.
+fn during_your_turn(s: &GameState, source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    conditions::is_your_turn(s, source, you)
 }
 
 fn combat_damage_counters(

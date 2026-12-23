@@ -6,12 +6,8 @@
 //! * "Whenever a creature an opponent controls with a -1/-1 counter on
 //!   it dies, you may return that card to the battlefield under your
 //!   control." — a `ZoneChange` (battlefield → graveyard) filtered to
-//!   an opponent-controlled creature that has a -1/-1 counter; on
-//!   resolution it returns the dying card to the battlefield. GAP: the
-//!   "under your control" clause (no documented graveyard-return effect
-//!   places the card under the controller rather than its owner) and
-//!   the "you may" optionality (resolution-time choice not modeled);
-//!   the card is returned under its owner's control.
+//!   an opponent-controlled creature that had a -1/-1 counter as it
+//!   left; on resolution you may return the card under your control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -73,6 +69,15 @@ fn reanimate_dying(
     let Some(id) = trig.dying_object() else {
         return Vec::new();
     };
-    // GAP: "under your control" + "you may" — returned under owner's control.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardAs {
+            target: id,
+            controller: Some(trig.controller),
+            tapped: false,
+            transformed: false,
+            counters: Vec::new(),
+        }),
+        otherwise: None,
+    }]
 }

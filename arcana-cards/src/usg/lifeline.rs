@@ -4,8 +4,12 @@
 //! "Whenever a creature dies, if another creature is on the battlefield,
 //! return the first card to the battlefield under its owner's control at
 //! the beginning of the next end step."
+//!
+//! The return is scheduled on the card in the graveyard; it does nothing if
+//! the card has left by then.
 
-use arcana_core::effects::Effect;
+use arcana_core::events::GameEvent;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -64,12 +68,28 @@ fn return_the_dead(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(dead) = trig.dying_object() else {
+    // The card is the object the creature became in the graveyard.
+    let GameEvent::ZoneChange { new_id, .. } = &trig.trigger_event else {
         return Vec::new();
     };
-    // GAP: timing fidelity — the return happens immediately on resolution
-    // rather than "at the beginning of the next end step" (DelayedAction has
-    // no return-from-GRAVEYARD action), and "under its owner's control" is
-    // whatever ReturnFromGraveyardToBattlefield does by default.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: dead }]
+    vec![Effect::ScheduleDelayedEffect {
+        source: *new_id,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndStep,
+        effect: return_that_card,
+    }]
+}
+
+fn return_that_card(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: Vec::new(),
+    }]
 }
