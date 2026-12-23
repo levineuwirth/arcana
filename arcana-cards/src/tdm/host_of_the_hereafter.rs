@@ -5,21 +5,22 @@
 //! Whenever this creature or another creature you control dies, if it had
 //! counters on it, put its counters on up to one target creature you control.
 //!
-//! Both abilities are wired. The "enters with two +1/+1 counters" replacement
-//! is modeled as an ETB trigger adding two +1/+1 counters to itself (the
-//! standard demonstrated idiom). The dies trigger watches any creature you
-//! control dying, reads the +1/+1 counter count off the dying object, and puts
-//! that many onto up to one target creature you control.
+//! Both abilities are wired. The dies trigger watches any creature you control
+//! dying, reads the +1/+1 counter count off the dying object, and puts that
+//! many onto up to one target creature you control.
 //!
 //! GAP: the intervening-if "if it had counters on it" has no matching
 //! `conditions` predicate keyed on the dying object's counters; left as `None`
 //! (resolution-time the count may read 0 if counters fall off in the graveyard
 //! — a documented fidelity gap on the counter transfer).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
@@ -52,14 +53,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -82,18 +78,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn enters_with_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 2,
-    }]
 }
 
 fn move_counters(

@@ -2,19 +2,22 @@
 // SPDX-License-Identifier: MIT
 //! Selfless Police Captain — `{1}{W}` 1/1 Creature — Human Detective.
 //!
-//! * "This creature enters with a +1/+1 counter on it." — modeled as an ETB
-//!   trigger placing one +1/+1 counter on itself.
+//! * "This creature enters with a +1/+1 counter on it."
 //! * "When this creature leaves the battlefield, put its +1/+1 counters on
 //!   target creature you control." — a `SelfLeavesBattlefield` trigger reading
 //!   this creature's +1/+1 counter count and adding that many to the target.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -43,14 +46,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -68,18 +66,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn etb_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
 }
 
 fn move_counters(

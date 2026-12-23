@@ -6,18 +6,19 @@
 //! artifact you control is put into a graveyard from the battlefield, put
 //! an oil counter on this creature."
 //!
-//! Keyword line: Flying. "Enters with two oil counters" is modeled as an
-//! ETB trigger that adds two oil counters (a named counter) to itself —
-//! the closest expressible shape for an enters-with-counters replacement.
-//! The "+1/+1 for each oil counter" line is a continuous characteristic-
-//! defining static (no enters-with/CDA-from-counters expressible here) —
-//! GAP. The death-watch trigger adds an oil counter whenever another
-//! creature/artifact you control hits the graveyard from the battlefield.
+//! Keyword line: Flying. The "+1/+1 for each oil counter" line is a
+//! continuous characteristic-defining static (no
+//! enters-with/CDA-from-counters expressible here) — GAP. The death-watch
+//! trigger adds an oil counter whenever another creature/artifact you
+//! control hits the graveyard from the battlefield.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -48,17 +49,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("oil"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_two_oil,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 2 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
@@ -76,17 +70,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn etb_two_oil(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(oil) = reg.interner().lookup("oil").map(CounterKind::Named) else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters { target: trig.source, kind: oil, count: 2 }]
 }
 
 fn add_one_oil(

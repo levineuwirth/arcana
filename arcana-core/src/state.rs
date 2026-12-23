@@ -853,6 +853,15 @@ impl GameState {
         self.after_enter_battlefield_with_options(id, timestamp, true);
     }
 
+    /// [`Self::after_enter_battlefield`] for a host that puts a whole board
+    /// down at once, as a scenario's setup does: the permanent's printed
+    /// replacement effects wait for the host to call
+    /// [`Self::install_printed_replacements`] once every permanent is down,
+    /// so that one of them does not change how the next is placed (A1.5ij).
+    pub fn after_placed_on_battlefield(&mut self, id: ObjectId) {
+        self.after_enter_battlefield_with_options(id, None, false);
+    }
+
     /// Core of [`Self::after_enter_battlefield_at`]. Batch entries pass
     /// `install_replacements = false` and install every entrant's printed
     /// replacements together once the whole batch has entered (CR 614.12 —

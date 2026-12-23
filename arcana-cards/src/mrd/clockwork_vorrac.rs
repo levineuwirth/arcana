@@ -6,17 +6,19 @@
 //!  at end of combat."
 //! "{T}: Put a +1/+1 counter on this creature."
 //!
-//! ETB-counters modeled as an ETB trigger adding four +1/+1 counters; the {T}
-//! activation adds one. The "remove a counter at end of combat" delayed effect
+//! The {T} activation adds a counter. The "remove a counter at end of combat" delayed effect
 //! has no DelayedAction representation and is GAP'd (the attack/block trigger
 //! shells are emitted with empty bodies noting the gap).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -47,14 +49,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_four_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 4,
             })
             // GAP: "Whenever this attacks or blocks, remove a +1/+1 counter at end of combat" —
             // no DelayedAction variant for removing a counter; trigger emitted with empty body.
@@ -88,18 +85,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: add_one_counter,
             }),
     )
-}
-
-fn enters_with_four_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 4,
-    }]
 }
 
 fn add_one_counter(

@@ -4,11 +4,14 @@
 //! "This creature enters with five +1/+1 counters on it.
 //!  Whenever an artifact enters, remove a +1/+1 counter from this
 //!  creature."
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -36,14 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enter_with_five,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 5,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -59,14 +57,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn enter_with_five(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 5,
-    }]
 }
 
 fn remove_one_counter(

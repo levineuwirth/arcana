@@ -14,27 +14,30 @@
 //! engine's Named counters carry no P/T semantics, so throughout this card the
 //! +1/+0 counters are tracked as `CounterKind::Named("+1/+0")` for their COUNT
 //! only — they do NOT grant +1/+0 to power (a documented fidelity GAP).
-//! - "enters with four +1/+0 counters" → ETB AddCounters ×4 (Named).
+//! - "enters with four +1/+0 counters".
 //! - "can't be blocked by Walls" → static evasion restriction; GAP'd.
 //! - "at end of combat … remove a counter" → EndCombat trigger; the "if
 //!   attacked or blocked" intervening-if has no helper, so it is GAP'd.
 //! - "{X}, {T}: put up to X counters; cap at four; upkeep only" → X-cost tap
 //!   activation adding X Named counters; the four-cap and upkeep-only timing
 //!   restriction are GAP'd.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -58,17 +61,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("+1/+0"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_four_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 4 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::StepBegins {
@@ -99,16 +95,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: add_x_counters,
             }),
     )
-}
-
-fn etb_four_counters(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let kind = reg
-        .interner()
-        .lookup("+1/+0")
-        .map(CounterKind::Named)
-        .unwrap_or(CounterKind::Charge);
-    // GAP (fidelity): Named "+1/+0" counters track count only, no P/T effect.
-    vec![Effect::AddCounters { target: trig.source, kind, count: 4 }]
 }
 
 fn end_combat_remove_counter(

@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Grakmaw, Skyclave Ravager — `{1}{B}{G}` 0/0 Legendary Creature — Hydra Horror.
 //!
-//! * Grakmaw enters with three +1/+1 counters on it. (Modeled as an
-//!   ETB trigger that places three +1/+1 counters on itself.)
+//! * Grakmaw enters with three +1/+1 counters on it.
 //! * Whenever another creature you control dies, if it had a +1/+1 counter
 //!   on it, put a +1/+1 counter on Grakmaw.
 //! * When Grakmaw dies, create an X/X black and green Hydra creature token,
@@ -13,17 +12,22 @@
 //! trigger has no expressible condition helper (the dying object's counter
 //! count is gone by resolution); the trigger fires whenever another creature
 //! you control dies.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -49,14 +53,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_three_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 3,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -82,18 +81,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn etb_three_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 3,
-    }]
 }
 
 fn another_creature_died(

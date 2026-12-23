@@ -4,22 +4,18 @@
 //! Enters with two +1/+1 counters. "If damage would be dealt to this
 //! creature, prevent that damage. Remove a +1/+1 counter from it."
 //!
-//! The enters-with-counters clause is a SelfEntersBattlefield trigger that
-//! adds the counters to itself. The damage-prevention replacement static is
-//! GAP'd — there is no static "if damage would be dealt to ~, prevent it and
-//! remove a counter" continuous/replacement primitive in the allowed API
+//! The damage-prevention replacement static is GAP'd — there is no static
+//! "if damage would be dealt to ~, prevent it and remove a counter"
+//! continuous/replacement primitive in the allowed API
 //! (Effect::PreventDamage is a one-shot, not a printed static ability).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Phantom Nomad");
@@ -43,26 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // replacement static is not expressible with the allowed primitives.
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_two_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
             }),
     )
-}
-
-fn etb_two_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 2,
-    }]
 }

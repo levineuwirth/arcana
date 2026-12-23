@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Rigo, Streetwise Mentor — `{G/W}{W}{W/U}` 2/2 Legendary Cat Citizen (G/U/W).
 //!
-//! * "Rigo enters with a shield counter on it." → an ETB trigger that
-//!   puts a `CounterKind::Shield` counter on Rigo (`trig.source`).
+//! * "Rigo enters with a shield counter on it."
 //! * "Whenever you attack a player or planeswalker with one or more
 //!   creatures with power 1 or less, draw a card." → modeled as a
 //!   `CreatureAttacks` trigger filtered to creatures you control with
@@ -13,11 +12,14 @@
 //!   (draws exactly one card per combat); this fires once per
 //!   qualifying attacker. No batched-attack trigger primitive is
 //!   available in the demonstrated API.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -50,15 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_shield,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: CounterKind::Shield, count: 1 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CreatureAttacks {
@@ -73,18 +67,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn enters_with_shield(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Shield,
-        count: 1,
-    }]
 }
 
 fn draw_on_attack(

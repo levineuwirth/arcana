@@ -3,20 +3,21 @@
 //! Phyrexian Seedling — `{2}{G}` 0/0 Phyrexian Plant.
 //!
 //! Oracle:
-//! * "Phyrexian Seedling enters the battlefield with a +1/+1 counter
-//!   on it." — wired as an ETB trigger that adds one +1/+1 counter to
-//!   itself. (Modeled as a trigger rather than a true CR 614 ETB
-//!   replacement — a brief 0/0 SBA window is a fidelity partial.)
+//! * "Phyrexian Seedling enters the battlefield with a +1/+1 counter on
+//!   it."
 //! * "Proliferatelink (Damage dealt by this creature also causes you
 //!   to proliferate that many times…)" — a damage-dealt trigger that
 //!   proliferates once per point of damage. The source-scope is a
 //!   fidelity partial: ObjectFilter has no "this object only" form, so
 //!   the source filter is "a creature you control".
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
@@ -46,14 +47,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -70,14 +66,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn etb_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
 }
 
 fn proliferate_per_damage(

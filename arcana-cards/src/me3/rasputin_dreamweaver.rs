@@ -8,14 +8,17 @@
 //! At the beginning of your upkeep, if Rasputin started the turn
 //! untapped, put a dream counter on it.
 //! Rasputin can't have more than seven dream counters on it.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::replacement::ReplacementDuration;
 use arcana_core::state::GameState;
@@ -53,17 +56,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("dream"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_seven_dream,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 7 })
             // GAP: the "if Rasputin started the turn untapped" intervening
             // condition is not expressible (no started-turn-untapped
             // predicate); the counter add fires unconditionally.
@@ -110,17 +106,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // GAP: static "can't have more than seven dream counters on it"
         // — no counter-cap static is expressible.
     )
-}
-
-fn etb_seven_dream(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(kind) = reg.interner().lookup("dream").map(CounterKind::Named) else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters { target: trig.source, kind, count: 7 }]
 }
 
 fn upkeep_add_dream(

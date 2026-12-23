@@ -7,18 +7,20 @@
 //! Whenever this creature attacks while saddled, put a +1/+1 counter on it.
 //! Saddle 1.
 //!
-//! Saddle is not a usable KeywordAbility variant — GAP'd. The "enters with a
-//! +1/+1 counter" is an ETB AddCounters; the destroy-artifact activated
-//! ability uses a remove-two-counters cost; the attack trigger adds a
-//! counter. The "while saddled" gate has no predicate and is GAP'd
-//! (over-fires).
+//! Saddle is not a usable KeywordAbility variant — GAP'd. The
+//! destroy-artifact activated ability uses a remove-two-counters cost;
+//! the attack trigger adds a counter. The "while saddled" gate has no
+//! predicate and is GAP'd (over-fires).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -52,14 +54,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enter_with_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -93,14 +90,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: destroy_artifact,
             }),
     )
-}
-
-fn enter_with_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
 }
 
 fn attack_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

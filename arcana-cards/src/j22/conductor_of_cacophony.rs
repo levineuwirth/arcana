@@ -2,30 +2,26 @@
 // SPDX-License-Identifier: MIT
 //! Conductor of Cacophony — `{3}{B}` 2/1 black Demon.
 //!
-//! * "This creature enters with two +1/+1 counters on it." — modeled as
-//!   an ETB trigger that adds two +1/+1 counters (the engine has no
-//!   enters-with replacement primitive; the post-ETB add is the
-//!   standard faithful approximation).
+//! * "This creature enters with two +1/+1 counters on it."
 //! * "{B}, Remove a +1/+1 counter from this creature: It deals 1 damage
 //!   to each other creature and each player." — a mana + remove-counter
 //!   activation that pings the board.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Conductor of Cacophony");
@@ -46,14 +42,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enters_with_two_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{B}, Remove a +1/+1 counter from this creature: It deals 1 damage to each other creature and each player.".into(),
@@ -71,18 +62,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: ping_board,
             }),
     )
-}
-
-fn enters_with_two_counters(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 2,
-    }]
 }
 
 fn ping_board(

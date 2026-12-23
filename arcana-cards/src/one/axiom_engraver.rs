@@ -4,24 +4,22 @@
 //! Enters with two oil counters.
 //! {T}, Remove an oil counter, Discard a card: Draw a card.
 //!
-//! "Enters with two oil counters" is modeled as an ETB trigger adding
-//! the counters. The activated ability pays tap + a removed oil
-//! counter + a discarded card.
+//! The activated ability pays tap + a removed oil counter + a discarded
+//! card.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Axiom Engraver");
@@ -43,17 +41,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("oil"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_oil_counters,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 2 })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Remove an oil counter from this creature, Discard a card: Draw a card."
                     .into(),
@@ -72,15 +63,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: draw_a_card,
             }),
     )
-}
-
-fn etb_oil_counters(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let Some(oil) = reg.interner().lookup("oil") else { return Vec::new(); };
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Named(oil),
-        count: 2,
-    }]
 }
 
 fn draw_a_card(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

@@ -1,25 +1,25 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Ghave, Guru of Spores — `{2}{W}{B}{G}` 0/0 Legendary Fungus Shaman.
-//! Enters with five +1/+1 counters (modeled as an ETB add-counters trigger).
-//! {1}, Remove a +1/+1 counter from a creature you control: Create a 1/1 green
-//! Saproling. {1}, Sacrifice a creature: Put a +1/+1 counter on target creature.
+//! Ghave, Guru of Spores — `{2}{W}{B}{G}` 0/0 Legendary Fungus Shaman. Enters
+//! with five +1/+1 counters. {1}, Remove a +1/+1 counter from a creature you
+//! control: Create a 1/1 green Saproling. {1}, Sacrifice a creature: Put a +1/+1
+//! counter on target creature.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::effects::TokenDefinition;
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ghave, Guru of Spores");
@@ -44,14 +44,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: enter_with_five,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 5,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Remove a +1/+1 counter from a creature you control: Create a 1/1 green Saproling creature token.".into(),
@@ -89,14 +84,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: counter_on_target,
             }),
     )
-}
-
-fn enter_with_five(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 5,
-    }]
 }
 
 fn make_saproling(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {

@@ -3,35 +3,33 @@
 //! The Duke, Rebel Sentry — `{W}` 0/1 Legendary Human Rebel Ally.
 //!
 //! Oracle:
-//! * The Duke enters with a +1/+1 counter on him. — ETB trigger placing a
-//!   +1/+1 counter on itself.
+//! * The Duke enters with a +1/+1 counter on him.
 //! * {T}, Remove a counter from The Duke: Put a +1/+1 counter on another
 //!   target creature you control. It gains hexproof until end of turn. —
 //!   activated ability; the counter-removal cost is modeled as removing a
 //!   +1/+1 counter (the only counter it can have). The target filter is
 //!   "creature you control"; the "another" exclusion is not expressible at
 //!   the filter level (no exclude-source field).
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Duke, Rebel Sentry");
@@ -57,14 +55,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Remove a counter from The Duke: Put a +1/+1 counter on \
@@ -91,14 +84,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: counter_and_hexproof,
             }),
     )
-}
-
-fn etb_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
 }
 
 fn counter_and_hexproof(

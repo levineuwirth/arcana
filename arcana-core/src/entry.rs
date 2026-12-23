@@ -75,14 +75,6 @@ pub(crate) enum EntryDecision {
 }
 
 impl EntryDecision {
-    /// Whether a declaration needs an answer before the move.
-    fn is_asked_by(spec: &EntersWithSpec) -> bool {
-        matches!(
-            spec,
-            EntersWithSpec::TappedUnlessPayLife { .. } | EntersWithSpec::TappedUnlessReveal { .. }
-        )
-    }
-
     /// The decisions a clause list asks for, in the list's order.
     fn asked_by(clauses: &[EntersWithSpec]) -> std::collections::VecDeque<EntryDecision> {
         clauses
@@ -130,18 +122,20 @@ pub(crate) enum EntryContinuation {
 
 impl GameState {
     /// The zone mover has no registry argument. Cache the declarations of
-    /// cards present in this game at the engine boundary. Only declarations
-    /// that ask for a decision are needed by generic entry routes; played
-    /// lands and permanent spells supply their full lists directly.
+    /// cards present in this game at the engine boundary. Every route onto
+    /// the battlefield reads them: a card that "enters with" counters or
+    /// "enters tapped" does so however it enters, returned from a graveyard
+    /// or put there by an effect as much as cast (CR 614.1c, 614.12;
+    /// A1.5il). Played lands and permanent spells supply their lists
+    /// directly, with the X and the delve count of the cast; without a cast
+    /// both are 0.
     pub(crate) fn cache_entry_specs(&mut self, registry: &CardRegistry) {
         let cards: Vec<CardId> = self.objects.iter().map(|o| o.card_id).collect();
         for card in cards {
             self.entry_specs.entry(card).or_insert_with(|| {
                 registry
                     .get(card)
-                    .map(|d| &d.enters_with)
-                    .filter(|specs| specs.iter().any(EntryDecision::is_asked_by))
-                    .cloned()
+                    .map(|d| d.enters_with.clone())
                     .unwrap_or_default()
             });
         }

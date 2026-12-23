@@ -9,15 +9,17 @@
 //!   menace counter from it. When you do, that player reveals their hand and you
 //!   choose a nonland card from it. Exile that card.
 //!
-//! The enters-with-a-counter clause is modeled as an ETB trigger adding a named
-//! "menace" counter to itself. The combat-damage reflexive (the "when you do"
-//! sub-trigger gated on removing the counter, then hand-reveal + nonland exile)
-//! is not expressible with the demonstrated API — GAP'd.
+//! The combat-damage reflexive (the "when you do" sub-trigger gated on removing
+//! the counter, then hand-reveal + nonland exile) is not expressible with the
+//! demonstrated API — GAP'd.
+//!
+//! The counters it enters with are declared with
+//! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -46,18 +48,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let enters_with = CounterKind::Named(reg.interner_mut().intern("menace"));
     reg.register(
         CardDefinition::new(name, chars)
             // "This creature enters with a menace counter on it."
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_menace_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 1 })
             // "Whenever this creature deals combat damage to a player, you may
             // remove a menace counter from it. When you do, ... exile a nonland."
             .with_triggered_ability(TriggeredAbilityDef {
@@ -74,19 +69,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn etb_menace_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let kind = reg
-        .interner()
-        .lookup("menace")
-        .map(CounterKind::Named)
-        .unwrap_or(CounterKind::Charge);
-    vec![Effect::AddCounters { target: trig.source, kind, count: 1 }]
 }
 
 fn combat_damage_reflexive(
