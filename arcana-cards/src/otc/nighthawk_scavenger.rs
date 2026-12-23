@@ -82,22 +82,14 @@ fn install_cda(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -
 /// Power = 1 + distinct card types among cards in your opponents'
 /// graveyards; toughness fixed 3.
 fn opp_gy_types_pt(s: &GameState, source: ObjectId) -> (i32, i32) {
-    // The eight real card types (Kindred is not a card type for this count).
-    const CARD_TYPE_BITS: u16 = TypeLine::CREATURE
-        | TypeLine::INSTANT
-        | TypeLine::SORCERY
-        | TypeLine::ENCHANTMENT
-        | TypeLine::ARTIFACT
-        | TypeLine::LAND
-        | TypeLine::PLANESWALKER
-        | TypeLine::BATTLE;
+    // Kindred is a card type too (CR 300.1); a token is not a card (CR 111.6).
     let who = s.objects.get(source).map(|o| o.controller).unwrap_or(0);
     let mut seen: u16 = 0;
-    for o in s.objects.objects_in_zone_kind(ZoneKind::Graveyard) {
+    for o in s.objects.objects_in_zone_kind(ZoneKind::Graveyard).filter(|o| !o.is_token) {
         if o.owner != who {
-            seen |= o.characteristics.types.0 & CARD_TYPE_BITS;
+            seen |= o.characteristics.types.0;
         }
     }
-    let n = seen.count_ones() as i32;
+    let n = TypeLine(seen).card_type_count() as i32;
     (n + 1, 3)
 }
