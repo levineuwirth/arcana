@@ -760,6 +760,6 @@ mod tests {
     }
 
     fn envu(k: &str, default: u32) -> u32 {
-        std::env::var(k).ok().and_then(|s| s.parse().ok()).unwrap_or(default)
+        crate::settings::or(k, default)
     }
 }

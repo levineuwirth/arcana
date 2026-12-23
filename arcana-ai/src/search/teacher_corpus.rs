@@ -69,11 +69,11 @@ fn mix4(a: u64, b: u64, c: u64, d: u64) -> u64 {
 }
 
 fn env_u64(k: &str) -> u64 {
-    std::env::var(k).unwrap_or_else(|_| panic!("set {k}")).parse().unwrap_or_else(|_| panic!("{k} is a number"))
+    crate::settings::required(k)
 }
 
 fn env_or(k: &str, d: u64) -> u64 {
-    std::env::var(k).map(|v| v.parse().unwrap_or_else(|_| panic!("{k} is a number"))).unwrap_or(d)
+    crate::settings::or(k, d)
 }
 
 /// The teacher's budget, `CT_PIMC` as `samples/cap`, 16/160 when unset.

@@ -208,7 +208,7 @@ fn play(t: &mut Tracer, reg: &CardRegistry, set: &str, game: &str, decks: Vec<Ve
 }
 
 fn env_u64(k: &str) -> u64 {
-    std::env::var(k).unwrap_or_else(|_| panic!("set {k}")).parse().unwrap_or_else(|_| panic!("{k} is a number"))
+    crate::settings::required(k)
 }
 
 /// PIMC's budget, `DT_PIMC` as `samples/cap`, 16/160 when unset.
