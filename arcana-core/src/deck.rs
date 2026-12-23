@@ -115,6 +115,10 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
     let mut section = Section::Main;
     let mut headers_used = false;
     let mut companions: Vec<(CardId, u32)> = Vec::new();
+    // The same two lists for names the catalog lacks, which `unresolved`
+    // does not keep apart by section.
+    let mut lost_companions: Vec<(String, u32)> = Vec::new();
+    let mut lost_sideboard: Vec<(String, u32)> = Vec::new();
 
     for raw in text.lines() {
         let line = raw.trim();
@@ -149,21 +153,32 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
             d.skipped.push(line.to_string());
             continue;
         };
-        let target = match section {
-            _ if marked => &mut d.sideboard,
-            Section::Sideboard => &mut d.sideboard,
-            Section::Companion => &mut companions,
-            Section::Main | Section::About => &mut d.main,
-        };
-        match resolve_name(reg, &name) {
-            Some(id) => add_entry(target, id, count),
-            None => add_unresolved(&mut d.unresolved, name, count),
+        let section = if marked { Section::Sideboard } else { section };
+        match (resolve_name(reg, &name), section) {
+            (Some(id), Section::Sideboard) => add_entry(&mut d.sideboard, id, count),
+            (Some(id), Section::Companion) => add_entry(&mut companions, id, count),
+            (Some(id), Section::Main | Section::About) => add_entry(&mut d.main, id, count),
+            (None, Section::Companion) => add_unresolved(&mut lost_companions, name, count),
+            (None, Section::Sideboard) => {
+                add_unresolved(&mut lost_sideboard, name.clone(), count);
+                add_unresolved(&mut d.unresolved, name, count);
+            }
+            (None, Section::Main | Section::About) => add_unresolved(&mut d.unresolved, name, count),
         }
     }
     for (id, count) in companions {
         match d.sideboard.iter_mut().find(|(i, _)| *i == id) {
             Some(e) => e.1 = e.1.max(count),
             None => d.sideboard.push((id, count)),
+        }
+    }
+    // A companion the catalog lacks is counted once too: only the copies
+    // the sideboard's own lines did not already report.
+    for (name, count) in lost_companions {
+        let listed = lost_sideboard.iter().find(|(n, _)| *n == name).map_or(0, |(_, c)| *c);
+        let more = count.saturating_sub(listed);
+        if more > 0 {
+            add_unresolved(&mut d.unresolved, name, more);
         }
     }
     d
@@ -377,6 +392,21 @@ mod tests {
         let named_once = "Companion\n1 Lightning Bolt\n\nDeck\n20 Mountain\n";
         let d = parse_deck_text(named_once, &r);
         assert_eq!((total(&d.main), total(&d.sideboard)), (20, 1));
+    }
+
+    /// The same for a companion the catalog lacks: named in both sections
+    /// it is reported as one missing card, beside any copies in the
+    /// maindeck.
+    #[test]
+    fn a_companion_the_catalog_lacks_is_reported_once() {
+        let r = reg();
+        let lurrus = |n: u32| vec![("Lurrus of the Dream-Den".to_string(), n)];
+        let named_twice = "Companion\n1 Lurrus of the Dream-Den\n\nDeck\n20 Mountain\n\nSideboard\n1 Lurrus of the Dream-Den\n";
+        assert_eq!(parse_deck_text(named_twice, &r).unresolved, lurrus(1));
+        let named_once = "Companion\n1 Lurrus of the Dream-Den\n\nDeck\n20 Mountain\n";
+        assert_eq!(parse_deck_text(named_once, &r).unresolved, lurrus(1));
+        let and_in_the_deck = "Companion\n1 Lurrus of the Dream-Den\n\nDeck\n2 Lurrus of the Dream-Den\n\nSideboard\nSB: 1 Lurrus of the Dream-Den\n";
+        assert_eq!(parse_deck_text(and_in_the_deck, &r).unresolved, lurrus(3));
     }
 
     /// A line the parser cannot read is reported, not dropped.
