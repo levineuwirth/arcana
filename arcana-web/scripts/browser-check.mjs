@@ -79,6 +79,9 @@
 //   - on the saved game, once (dark, 1000 px): the arrow keys and the move
 //     list step it, the opponent's hand stays face down until asked for,
 //     "Every step" adds the passes, and Delete, once confirmed, empties Games;
+//   - on the play screen, once: ways that differ only in their X are one
+//     stepper, which starts at the most that can be paid for and plays the
+//     X it shows;
 //   - on the Stage, once: with "Start games in full screen" on, Begin enters
 //     full screen and opens the game without leaving it; Back returns;
 //   - no sideways scroll at 1000 px and wider, nor at 390 on any page but
@@ -612,6 +615,39 @@ async function fullScreen(cdp, base, fail) {
 
 // The play screen's Concede confirms first; the legal list may change while it is
 // open, so the index sent is the current Concede's (A5.2 review, P1).
+/** An X is chosen on a stepper: it starts at the most that can be paid
+    for, steps down and up within what is offered, and plays the X shown.
+    The ways are made up and the request is caught: no game casts them. */
+async function xStepper(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    const card = [...G.card.values()][0], real = Arcana.Api.play, was = G.pick, sent = [];
+    Arcana.Api.play = (plan) => { sent.push(plan); return Promise.reject("stub"); };
+    G.pick = { card, chosen: [], acts: [0, 1, 2, 3].map((x) => ({ index: x, label: "Cast " + card.name + " (X=" + x + ")", x, plan: ["x" + x] })) };
+    draw();
+    const at = (k) => document.querySelector('[data-k="' + k + '"]');
+    const read = () => ({ value: (document.querySelector(".xstep output") || {}).textContent, go: (at("xgo0") || {}).textContent,
+      less: !!(at("xless0") || {}).disabled, more: !!(at("xmore0") || {}).disabled });
+    const out = { q: question(), name: card.name, loose: document.querySelectorAll("#dock .opts button").length, first: read() };
+    if (at("xless0")) {
+      at("xless0").click(); out.down = read();
+      at("xless0").click(); at("xless0").click(); out.bottom = read();
+      at("xmore0").click(); out.up = read();
+      at("xgo0").click();
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    out.sent = sent;
+    Arcana.Api.play = real; G.pick = was; G.hint = ""; draw();
+    return out;
+  })()`);
+  const want = (x, less, more) => JSON.stringify({ value: "X = " + x, go: "Cast " + seen.name + " (X=" + x + ")", less, more });
+  if (seen.q !== "pick" || seen.loose) return fail(`choosing an X shows ${JSON.stringify(seen)}`);
+  if (JSON.stringify(seen.first) !== want(3, false, true)) fail(`the X stepper starts at ${JSON.stringify(seen.first)}`);
+  if (JSON.stringify(seen.down) !== want(2, false, false)) fail(`one step down, the X stepper shows ${JSON.stringify(seen.down)}`);
+  if (JSON.stringify(seen.bottom) !== want(0, true, false)) fail(`at the least X the stepper shows ${JSON.stringify(seen.bottom)}`);
+  if (JSON.stringify(seen.up) !== want(1, false, false)) fail(`one step up, the X stepper shows ${JSON.stringify(seen.up)}`);
+  if (JSON.stringify(seen.sent) !== '[["x1"]]') fail(`the X shown is not the one played: ${JSON.stringify(seen.sent)}`);
+}
+
 async function staleConcede(cdp, fail) {
   const button = `document.getElementById("leave")`;
   // Conceding is not among the choices of a declaration or a mulligan.
@@ -1010,6 +1046,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     }
     // These change the page (a move, a stubbed action, another URL): last.
     if (pageName === "play" && theme === "dark" && w === 1000) {
+      await guard("X stepper", () => xStepper(cdp, fail));
       await guard("table check", () => tableCheck(cdp, fail));
       await guard("Concede check", () => staleConcede(cdp, fail));
     }

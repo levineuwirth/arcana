@@ -118,6 +118,13 @@
   @keyframes arrive { from { transform: translateY(12px); } }
   .unit.new { animation: arrive .28s ease; }
 
+  /* The row behind the creatures: planeswalkers and other permanents, smaller. */
+  .units.rear { min-height: 0; gap: 10px; }
+  .rear .unit { width: calc(var(--u) * .84); height: calc(var(--u) * .78); font-size: 12.5px; }
+  .rear .unit .nm { height: 32px; padding: 0 6px; }
+  .rear .unit .pt { bottom: 37px; font-size: 14px; line-height: 20px; }
+  .unit.apart { margin-left: 12px; }
+
   .lands { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 8px; }
   .land { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid transparent; background: none;
           font-size: 13.5px; line-height: 1.4; color: var(--text-muted); --sym: 14px; }
@@ -158,6 +165,13 @@
   .opts button { position: relative; min-height: 40px; padding: 7px 12px; font-size: 14px; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
   .opts.two button { min-height: 50px; font-size: 16px; text-align: center; }
   .opts + .go { margin-top: 10px; }
+  /* Choosing an X. */
+  .xstep { display: grid; gap: 8px; margin-bottom: 10px; }
+  .xrow { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 8px; }
+  .xrow button { height: 44px; padding: 0; font-size: 22px; line-height: 1; }
+  .xrow output { text-align: center; font-family: var(--font-serif); font-size: 24px; }
+  .xstep > button { position: relative; min-height: 48px; padding: 7px 12px; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+  .xstep + .go { margin-top: 0; }
   .go { flex: none; position: relative; display: flex; }
   .go > .btn, .go > button { flex: 1; position: relative; min-height: 52px; font-size: 16px; font-weight: 500; justify-content: center; }
   .go > button.more { flex: 0 0 46px; padding: 0; font-size: 13px; border-left-color: var(--border); margin-left: -1px; }
@@ -442,12 +456,13 @@ function narrowing(acts, chosen, heads) {
   if (!inSight) return { buttons: distinct(rest.map((r) => r.a), (a) => a.label).map((a) => ({ label: a.label, act: a })), targets: new Map() };
   return { buttons: done.map((a) => ({ label: a.label, act: a })), targets };
 }
-function beginPick(card, acts, title) {
+function beginPick(card, acts, title, said) {
   acts = distinct(acts, (a) => a.label);
   if (!acts.length) return;
   // One way with nothing to aim: selecting the card was the choice. A
-  // target is always chosen, even the only one.
-  if (acts.length === 1 && !(acts[0].targets || []).length) return send(acts[0]);
+  // target is always chosen, even the only one, and so is an X (`said`:
+  // it just was).
+  if (acts.length === 1 && !(acts[0].targets || []).length && (said || acts[0].x == null)) return send(acts[0]);
   G.pick = { card, acts, title, chosen: [] };
   draw();
 }
@@ -671,7 +686,7 @@ function fit() {
     for (const u of document.querySelectorAll(".units")) { u.classList.remove("many"); u.classList.toggle("many", u.scrollWidth > u.clientWidth + 2); }
     return;
   }
-  const tall = (s) => [...s.children].reduce((n, e) => n + e.offsetHeight, parseFloat(getComputedStyle(s).rowGap)) > s.clientHeight - 8;
+  const tall = (s) => [...s.children].reduce((n, e) => n + e.offsetHeight, parseFloat(getComputedStyle(s).rowGap) * (s.children.length - 1)) > s.clientHeight - 8;
   // --u is a clamp(); an element that high says what it came to.
   const probe = h("span"); probe.style.cssText = "position:absolute;height:var(--u)"; t.append(probe);
   let u = probe.offsetHeight; probe.remove();
@@ -720,8 +735,8 @@ function drawStack(on) {
 }
 
 // ----- what just became public ------------------------------------------------
-/** A milled, discarded, exiled or revealed card, or an opponent's ability
-    that came and went: shown in the corner for a moment, longer while the
+/** A milled, discarded, exiled or revealed card, or an opponent's spell or
+    ability that came and went: shown in the corner for a moment, longer while the
     pointer is on it, until closed if their spells wait for you. */
 let seenKey = 0, seenBatch = 0, seenTimer = 0, seenHover = false;
 function takeSeen(list) {
@@ -749,7 +764,7 @@ function seenHead(g) {
   const name = g.items[0].card.name || "a card";
   return { mill: who + " milled", discard: who + " discarded", exile: "Exiled from " + whose + " library", exile_hand: "Exiled from " + whose + " hand",
     battlefield: "Put onto the battlefield from " + whose + " library", hand: "Returned to " + whose + " hand", reveal: who + " revealed",
-    ability: who + " used " + name, trigger: (mine ? "Your " : foeName() + "'s ") + name + " triggered" }[g.how] || who;
+    cast: who + " cast", ability: who + " used " + name, trigger: (mine ? "Your " : foeName() + "'s ") + name + " triggered" }[g.how] || who;
 }
 function drawSeen() {
   // On a phone it lies over the opponent's side: out of the way of a choice made there.
@@ -812,10 +827,17 @@ function drawField(box, p, on, aimed, q) {
     const e = { c, n: 1 };
     piles.set(k, e); units.push(e);
   }
-  // Creatures first, then planeswalkers, then what helps them.
+  // Creatures in front. Planeswalkers, then what helps them, in a row of
+  // their own behind, between the creatures and the lands; a phone has one
+  // row, where they stand apart at its end.
   const rank = (c) => c.power != null ? 0 : /Planeswalker/.test(c.type_line) ? 1 : 2;
   units.sort((a, b) => rank(a.c) - rank(b.c));
-  const row = h("div", "units", null, ...units.map(({ c, n }) => unit(c, n, on.get(c.id), aimed.has(c.id), q)));
+  const tile = ({ c, n }) => unit(c, n, on.get(c.id), aimed.has(c.id), q);
+  const front = units.filter((e) => !rank(e.c)), back = units.filter((e) => rank(e.c));
+  const two = innerWidth > 860 && back.length > 0;
+  const row = h("div", "units", null, ...(two ? front : units).map(tile));
+  if (!two && front.length && back.length) row.children[front.length].classList.add("apart");
+  const rear = two ? h("div", "units rear", null, ...back.map(tile)) : null;
   const strip = h("div", "lands", null, ...[...lands.values()].sort((a, b) => a[0].tapped - b[0].tapped).map((g) => {
     const c = g[0], how = on.get(c.id), sym = Object.keys(BASIC).filter((t) => c.type_line.includes(t)).map((t) => BASIC[t]);
     const b = cardButton("land" + (c.tapped ? " tapped" : "") + (how && how.can ? " can" : ""), c, "l" + p.id + c.name + c.tapped);
@@ -826,7 +848,7 @@ function drawField(box, p, on, aimed, q) {
     b.onclick = how ? () => act(how.run) : () => enlarge(c);
     return b;
   }));
-  box.replaceChildren(strip, row);
+  box.replaceChildren(...[strip, rear, row].filter(Boolean));
 }
 function unit(c, n, how, aimed, q) {
   const m = G.marks.get(c.id) || {}, more = facts(c), bits = [];
@@ -1013,10 +1035,17 @@ function drawDock(q, on) {
     if (!G.pick || G.pick.asked) kids.push(...(r.looking || []).map((c) => cardLine(c, "k")));
     const n = q === "pick" ? narrowing(G.pick.acts, G.pick.chosen, !G.pick.asked) : narrowing(choices(), [], false);
     if (q === "pick" && G.pick.ways) n.buttons = G.pick.ways;
+    // Ways that differ only in their X are one stepper, not a button each.
+    const stem = (o) => o.acts && o.acts[0].x != null ? o.label.replace(/ \(X=\d+\)/, "") : null;
+    const byStem = new Map();
+    for (const o of n.buttons) if (stem(o) != null) byStem.set(stem(o), (byStem.get(stem(o)) || []).concat(o));
+    const steps = [...byStem].filter(([, os]) => os.length > 1);
+    n.buttons = n.buttons.filter((o) => !steps.some(([, os]) => os.includes(o)));
+    kids.push(...steps.map(([name, os], i) => xStepper(name, os, i)));
     const list = n.buttons.map((o, i) => {
       const done = q === "pick" && G.pick.chosen.length > 0 && n.targets.size > 0;
       const b = button(null, "", "opt" + i, () => {
-        if (!o.go) return o.act ? send(o.act) : beginPick(G.pick.card, o.acts);
+        if (!o.go) return o.act ? send(o.act) : beginPick(G.pick.card, o.acts, undefined, true);
         G.pick = null; o.go();
       });
       // "Yes" and the like, or a choice in full. Under a spell's own name the
@@ -1060,6 +1089,25 @@ function drawDock(q, on) {
   if (G.every && q === "priority") notes.push("Stopping at every step.");
   if (notes.length) kids.push(p("foot", notes.join(" ")));
   $("dock").replaceChildren(...kids);
+}
+/** Choosing an X: less, more, and the play at the X shown. It starts at the
+    most that can be paid for. */
+function xStepper(name, os, i) {
+  os.sort((a, b) => a.acts[0].x - b.acts[0].x);
+  const at = G.pick.xs || (G.pick.xs = {});
+  const k = Math.min(at[name] ?? os.length - 1, os.length - 1), o = os[k], x = o.acts[0].x;
+  const turn = (by, sign, key, label) => {
+    const b = button(sign, "", key + i, () => { at[name] = k + by; draw(); });
+    b.disabled = k + by < 0 || k + by >= os.length; b.setAttribute("aria-label", label + " (X = " + x + ")");
+    return b;
+  };
+  const value = h("output", "tnum", "X = " + x); value.setAttribute("aria-live", "polite");
+  const own = G.pick.card ? G.pick.card.name + " — " : null;
+  const go = button(null, "primary", "xgo" + i, () => beginPick(G.pick.card, o.acts, undefined, true));
+  go.append(...drawn(own && o.label.startsWith(own) ? o.label.slice(own.length) : o.label));
+  const c = G.pick.card ? chance((l) => l.source === G.pick.card.id && l.label.split(" → ")[0] === o.label) : null;
+  if (c) go.append(c);
+  return h("div", "xstep", null, h("div", "xrow", null, turn(-1, "−", "xless", "Less"), value, turn(1, "+", "xmore", "More")), go);
 }
 function button(label, cls, key, run) {
   const b = h("button", cls, label); b.type = "button"; b.dataset.k = key; b.onclick = () => act(run);
