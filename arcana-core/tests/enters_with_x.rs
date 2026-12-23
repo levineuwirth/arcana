@@ -112,7 +112,7 @@ fn a_winding_constrictor_adds_one_to_stonecoils_counters() {
     s.player_mut(0).mana_pool.add_mana(ManaColor::Black, 1, 0);
     let snake = add(&mut s, &reg, 0, constrictor, Zone::Hand(0));
     let (s, on) = cast_for_x_free(s, &reg, snake);
-    assert!(on.is_some(), "Winding Constrictor resolved and its trigger installed");
+    assert!(on.is_some(), "Winding Constrictor resolved");
     let mut s = s;
     let card = add(&mut s, &reg, 0, serpent, Zone::Hand(0));
     let (s, on) = cast_for_x(s, &reg, card, 2);

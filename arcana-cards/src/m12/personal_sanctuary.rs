@@ -3,28 +3,22 @@
 //! Personal Sanctuary — `{2}{W}` enchantment. "During your turn,
 //! prevent all damage that would be dealt to you."
 //!
-//! Implementation: an ETB trigger installs a
-//! `ReplacementCondition::WouldDealDamageToSpecific` replacement on
-//! the controller's player with `ReplacementKind::PreventAllDamage`;
+//! Implementation: the card declares a
+//! `ReplacementCondition::WouldDealDamage` replacement on damage to
+//! its controller (`TargetFilter::PlayerIs`) with `ReplacementKind::PreventAllDamage`;
 //! the "during your turn" half lives on
 //! `state_gate: Some(conditions::is_your_turn)`. Lasts while the
 //! enchantment is on the battlefield.
 
 use arcana_core::conditions;
-use arcana_core::effects::Effect;
-use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::replacement::{
     ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
 };
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Personal Sanctuary");
@@ -37,36 +31,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_prevention,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldDealDamage {
+                    source_filter: ObjectFilter::default(),
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
+                    combat: None,
+                },
+                kind: ReplacementKind::PreventAllDamage,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: Some(conditions::is_your_turn),
             }),
     )
-}
-
-/// ETB trigger: install "during your turn, prevent all damage that
-/// would be dealt to you" anchored to this enchantment.
-fn etb_install_prevention(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::InstallReplacementEffect {
-        effect: Box::new(ReplacementEffect {
-            source: trig.source,
-            id: 0,
-            condition: ReplacementCondition::WouldDealDamageToSpecific {
-                target: DamageTarget::Player(trig.controller),
-            },
-            kind: ReplacementKind::PreventAllDamage,
-            is_self_replacement: false,
-            duration: ReplacementDuration::WhileSourceOnBattlefield,
-            state_gate: Some(conditions::is_your_turn),
-        }),
-    }]
 }

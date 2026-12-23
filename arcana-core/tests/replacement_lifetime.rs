@@ -3,19 +3,27 @@
 //! A1.5ab: a replacement effect bound to its source's time on the
 //! battlefield ends when the source leaves, never starts if the source has
 //! left before the effect is installed, and keeps its installer as "you"
-//! from either seat. Winding Constrictor's enters trigger installs "if one or
-//! more counters would be put on an artifact or creature you control, that
-//! many plus one are put instead" for as long as it stays.
+//! from either seat. Winding Constrictor has "if one or more counters would
+//! be put on an artifact or creature you control, that many plus one are put
+//! instead" for as long as it stays. It is a static ability (A1.5ig); the
+//! same effect installed by an enters trigger, as the card once was written,
+//! is kept here as a test card for the trigger that resolves too late.
 
+use arcana_core::effects::Effect;
 use arcana_core::engine::step;
 use arcana_core::legal_actions::legal_actions;
-use arcana_core::objects::GameObject;
-use arcana_core::registry::CardRegistry;
-use arcana_core::replacement::CounterTarget;
+use arcana_core::mana::ManaCost;
+use arcana_core::objects::{Characteristics, GameObject};
+use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    CounterKindFilter, CounterTarget, ReplacementCondition, ReplacementDuration, ReplacementEffect,
+    ReplacementKind,
+};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetSelection};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetSelection};
+use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CardId, CounterKind, ManaColor, PlayerId};
+use arcana_core::types::{CardId, ColorSet, CounterKind, ManaColor, PlayerId, PtValue, TypeLine};
 use arcana_core::zones::Zone;
 use arcana_core::{Action, EngineYield, ObjectId};
 
@@ -25,10 +33,55 @@ struct Cards {
     bears: CardId,
 }
 
-fn registry() -> (CardRegistry, Cards) {
+/// A 2/3 for {B}{G} whose enters trigger installs Winding Constrictor's
+/// replacement effect.
+fn late_constrictor(reg: &mut CardRegistry) -> CardId {
+    let name = reg.interner_mut().intern("Late Constrictor");
+    let chars = Characteristics {
+        name,
+        mana_cost: Some(ManaCost::parse("{B}{G}").unwrap()),
+        colors: ColorSet::black() | ColorSet::green(),
+        types: TypeLine::CREATURE.into(),
+        power: Some(PtValue::Fixed(2)),
+        toughness: Some(PtValue::Fixed(3)),
+        ..Default::default()
+    };
+    fn install(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+        vec![Effect::InstallReplacementEffect {
+            effect: Box::new(ReplacementEffect {
+                source: trig.source,
+                id: 0,
+                condition: ReplacementCondition::WouldPlaceCounters {
+                    object_filter: ObjectFilter::permanent()
+                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
+                        .controlled_by(ControllerConstraint::You),
+                    kinds: CounterKindFilter::Any,
+                },
+                kind: ReplacementKind::AddAdditionalCounters(1),
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: None,
+            }),
+        }]
+    }
+    reg.register(CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        id: 1,
+        trigger_condition: TriggerCondition::SelfEntersBattlefield,
+        intervening_if: None,
+        effect: install,
+        trigger_zones: vec![Zone::Battlefield],
+        frequency: TriggerFrequency::EachTime,
+        target_requirements: Vec::new(),
+    }))
+}
+
+/// The cards, with Winding Constrictor itself or, if `late`, the test card
+/// that installs the same effect by an enters trigger.
+fn registry(late: bool) -> (CardRegistry, Cards) {
     let mut reg = CardRegistry::new();
     let cards = Cards {
-        constrictor: arcana_cards::aer::winding_constrictor::register(&mut reg),
+        constrictor: if late { late_constrictor(&mut reg) }
+            else { arcana_cards::aer::winding_constrictor::register(&mut reg) },
         bolt: arcana_cards::lea::lightning_bolt::register(&mut reg),
         bears: arcana_cards::lea::grizzly_bears::register(&mut reg),
     };
@@ -108,9 +161,9 @@ fn one_counter_becomes(s: &mut GameState, target: ObjectId) -> u32 {
         .unwrap_or(0)
 }
 
-/// Cast Constrictor and let its trigger resolve, then Bolt it.
-fn constrictor_installed_then_bolted(seat: PlayerId) -> (Table, u32) {
-    let (reg, c) = registry();
+/// Cast Constrictor and let the stack empty, then Bolt it.
+fn constrictor_installed_then_bolted(seat: PlayerId, late: bool) -> (Table, u32) {
+    let (reg, c) = registry(late);
     let mut t = table(&reg, &c, seat);
     let a = cast(&t.s, &reg, t.constrictor, |_| true);
     let (s, y) = step(t.s, a, &reg);
@@ -126,21 +179,21 @@ fn constrictor_installed_then_bolted(seat: PlayerId) -> (Table, u32) {
 
 #[test]
 fn a_departed_constrictor_adds_no_counters_from_either_seat() {
-    for seat in [0, 1] {
-        let (mut t, while_on) = constrictor_installed_then_bolted(seat);
+    for (seat, late) in [(0, false), (1, false), (0, true), (1, true)] {
+        let (mut t, while_on) = constrictor_installed_then_bolted(seat, late);
         assert_eq!(while_on, 2, "seat {seat}: while Constrictor is on the battlefield one counter becomes two");
         assert_eq!(one_counter_becomes(&mut t.s, t.own_bears), 1,
             "seat {seat}: after it has left, its controller's counter is one");
         assert_eq!(one_counter_becomes(&mut t.s, t.their_bears), 1,
             "seat {seat}: after it has left, the opponent's counter is one");
-        assert!(t.s.replacement_effects.is_empty(), "seat {seat}: its effect ended");
+        assert!(t.s.replacement_effects.is_empty(), "seat {seat}, late {late}: its effect ended");
     }
 }
 
 #[test]
 fn a_constrictor_bolted_in_response_to_its_trigger_installs_nothing() {
     for seat in [0, 1] {
-        let (reg, c) = registry();
+        let (reg, c) = registry(true);
         let t = table(&reg, &c, seat);
         let a = cast(&t.s, &reg, t.constrictor, |_| true);
         let (s, y) = step(t.s, a, &reg);
