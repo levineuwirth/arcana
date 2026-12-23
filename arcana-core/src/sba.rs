@@ -1389,6 +1389,56 @@ mod tests {
     }
 
     #[test]
+    fn a_card_that_transforms_into_an_aura_is_held_to_the_aura_rule() {
+        use crate::objects::{Characteristics, GameObject};
+        use crate::registry::{CardDefinition, CardFace, CardRegistry};
+        use crate::types::{SubtypeSet, TypeLine};
+        let mut r = CardRegistry::new();
+        let front_name = r.interner_mut().intern("Kindly Ancestor");
+        let back_name = r.interner_mut().intern("Ancestor's Embrace");
+        let aura = SubtypeSet::from_names(r.interner_mut(), ["Aura"]);
+        let card = r.register(CardDefinition::new(front_name, Characteristics {
+            name: front_name, types: TypeLine::CREATURE.into(),
+            power: Some(PtValue::Fixed(2)), toughness: Some(PtValue::Fixed(3)),
+            ..Default::default()
+        }).with_transform_back(CardFace {
+            name: back_name,
+            characteristics: Characteristics {
+                name: back_name, types: TypeLine::ENCHANTMENT.into(), subtypes: aura,
+                ..Default::default()
+            },
+            spell_ability: None,
+        }));
+        let def = r.get(card).unwrap();
+
+        // On the battlefield as the registry describes it, enchanting a
+        // creature, then turned to its back.
+        let mut s = GameState::new(2, 0);
+        let host = put_creature(&mut s, 1, Zone::Battlefield, 2, 2);
+        let id = s.allocate_object_id();
+        let mut obj = GameObject::new(id, 0, Zone::Battlefield, 1, def.base_characteristics.clone());
+        obj.controller = 0;
+        obj.back_face_characteristics = Some(
+            def.alternate_face.as_ref().unwrap().as_transform().unwrap().characteristics.clone());
+        assert!(obj.show_back_face());
+        obj.attached_to = Some(host);
+        s.objects.insert(obj);
+        s.objects.get_mut(host).unwrap().attachments.push(id);
+        apply_state_based_actions(&mut s);
+        assert!(s.objects.get(id).is_some_and(|o| o.zone.is_battlefield()),
+            "attached to a creature, it stays");
+
+        // What it enchants leaves: CR 704.5m puts the Aura into its
+        // owner's graveyard. Without the flag on the back face the pass
+        // never looked at it.
+        s.objects.remove(host);
+        s.objects.get_mut(id).unwrap().attached_to = None;
+        apply_state_based_actions(&mut s);
+        assert_eq!(s.zone_count(Zone::Graveyard(0)), 1, "the Aura went to its owner's graveyard");
+        assert!(!s.objects.iter().any(|o| o.zone.is_battlefield()), "and nothing is left on the battlefield");
+    }
+
+    #[test]
     fn defeated_battle_with_back_face_transforms() {
         use crate::objects::{Characteristics, GameObject};
         use crate::types::TypeLine;

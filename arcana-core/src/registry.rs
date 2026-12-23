@@ -1229,6 +1229,16 @@ pub enum AlternateFace {
 }
 
 impl AlternateFace {
+    /// The other face, whichever relationship this is.
+    pub fn face_mut(&mut self) -> &mut CardFace {
+        match self {
+            AlternateFace::Adventure(face)
+            | AlternateFace::Mdfc(face)
+            | AlternateFace::Split(face)
+            | AlternateFace::Transform(face) => face,
+        }
+    }
+
     /// Unwrap the Adventure face, if this relationship is Adventure.
     /// Returns `None` for MDFC / Split / Transform / Adventure-less
     /// registrations.
@@ -1718,15 +1728,27 @@ impl CardRegistry {
         // flags from the card's subtypes. Layer-effect subtype grants
         // don't feed this yet (no Phase 2 card does); on-battlefield
         // subtype changes would need to flip the flags as well.
+        //
+        // Every face gets them, not the front alone: the sheet of a
+        // back face is installed on the object as it is when the card
+        // transforms or is cast as that face, and a back face that is an
+        // Aura with no flag was never put into the graveyard when what
+        // it enchanted left.
         let aura_sym = self.interner.lookup("Aura")
             .expect("CardRegistry::new interns \"Aura\"");
-        if definition.base_characteristics.subtypes.contains(aura_sym) {
-            definition.base_characteristics.is_aura = true;
-        }
         let fort_sym = self.interner.lookup("Fortification")
             .expect("CardRegistry::new interns \"Fortification\"");
-        if definition.base_characteristics.subtypes.contains(fort_sym) {
-            definition.base_characteristics.is_fortification = true;
+        let flag = |c: &mut Characteristics| {
+            if c.subtypes.contains(aura_sym) {
+                c.is_aura = true;
+            }
+            if c.subtypes.contains(fort_sym) {
+                c.is_fortification = true;
+            }
+        };
+        flag(&mut definition.base_characteristics);
+        if let Some(other) = definition.alternate_face.as_mut() {
+            flag(&mut other.face_mut().characteristics);
         }
         // CR 716.5d — synthesize the Saga's final-chapter number by
         // taking the max over the card's chapter-keyed CounterAdded
@@ -2070,6 +2092,51 @@ mod tests {
 
         let free = ActivationCost::free();
         assert!(!free.tap);
+    }
+
+    /// The flags are on every face. A creature that transforms into an
+    /// Aura, or a card cast as its Aura back, had none (roadmap A1.5hb).
+    #[test]
+    fn an_aura_or_fortification_on_the_other_face_is_flagged_too() {
+        use crate::types::SubtypeSet;
+        let mut r = CardRegistry::new();
+        let other_face = |r: &mut CardRegistry, name: &str, subtype: &str| {
+            let name = r.interner_mut().intern(name);
+            let subtypes = SubtypeSet::from_names(r.interner_mut(), [subtype]);
+            CardFace {
+                name,
+                characteristics: Characteristics {
+                    name, types: TypeLine::ENCHANTMENT.into(), subtypes, ..Default::default()
+                },
+                spell_ability: None,
+            }
+        };
+        let front = |r: &mut CardRegistry, name: &str| {
+            let name = r.interner_mut().intern(name);
+            CardDefinition::new(name, Characteristics {
+                name, types: TypeLine::CREATURE.into(), ..Default::default()
+            })
+        };
+
+        let back = other_face(&mut r, "Ancestor's Embrace", "Aura");
+        let def = front(&mut r, "Kindly Ancestor").with_transform_back(back);
+        let id = r.register(def);
+        let def = r.get(id).unwrap();
+        assert!(!def.base_characteristics.is_aura, "the front is a creature");
+        assert!(def.alternate_face.as_ref().unwrap().as_transform().unwrap().characteristics.is_aura,
+            "the back it transforms into is an Aura");
+
+        let back = other_face(&mut r, "Back Aura", "Aura");
+        let def = front(&mut r, "Front Creature").with_mdfc_back(back);
+        let id = r.register(def);
+        assert!(r.get(id).unwrap().alternate_face.as_ref().unwrap().as_mdfc().unwrap()
+            .characteristics.is_aura, "and so is a back it is cast as");
+
+        let back = other_face(&mut r, "Back Fortification", "Fortification");
+        let def = front(&mut r, "Other Front").with_transform_back(back);
+        let id = r.register(def);
+        let back = &r.get(id).unwrap().alternate_face.as_ref().unwrap().as_transform().unwrap().characteristics;
+        assert!(back.is_fortification && !back.is_aura);
     }
 
     /// CR 704.5n — registering a card with "Aura" in its subtypes
