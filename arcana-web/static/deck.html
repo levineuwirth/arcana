@@ -494,8 +494,11 @@ async function ioAction() {
     loadEntries(main, d.main); loadEntries(side, d.sideboard);
     if (d.name) document.getElementById("deckname").value = d.name;
     render();
-    if (d.unresolved.length) {
-      document.getElementById("iomsg").textContent = "imported; unresolved: " + d.unresolved.map(([n, c]) => c + " " + n).join(", ");
+    const said = [];
+    if (d.unresolved.length) said.push("unresolved: " + d.unresolved.map(([n, c]) => c + " " + n).join(", "));
+    if (d.skipped && d.skipped.length) said.push("lines not read: " + d.skipped.join(" | "));
+    if (said.length) {
+      document.getElementById("iomsg").textContent = "imported; " + said.join("; ");
     } else { closeIo(); }
   } catch (e) {
     document.getElementById("iomsg").textContent = "import failed";

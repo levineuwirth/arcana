@@ -720,11 +720,20 @@ fn run_worker(
             Command::Search { query, reply } => {
                 let _ = reply.send(arcana_core::catalog::query(core.registry(), &query));
             }
+            // Both read text or numbers a player sent. A panic in either
+            // drops the reply (the route answers 500) and leaves the worker
+            // and its game running.
             Command::Import { text, reply } => {
-                let _ = reply.send(resolve_import(core.registry(), &text));
+                if let Ok(deck) = arcana_web::contain(WHAT, || Ok(resolve_import(core.registry(), &text))) {
+                    let _ = reply.send(deck);
+                }
             }
             Command::Legality { main, sideboard, spec, reply } => {
-                let _ = reply.send(check_legality(&main, &sideboard, &spec, core.registry()));
+                if let Ok(report) = arcana_web::contain(WHAT,
+                    || Ok(check_legality(&main, &sideboard, &spec, core.registry())))
+                {
+                    let _ = reply.send(report);
+                }
             }
             Command::SampleDeck { reply } => {
                 let _ = reply.send(arcana_ai::deckeval::sample_deck(reg, arcana_web::DECK_SEED));
@@ -2111,6 +2120,38 @@ mod http_tests {
             let (status, body) = send(&s, LOOPBACK, "POST", "/new", empty.to_string()).await;
             assert_eq!(status, StatusCode::OK, "{empty:?}: {body}");
         }
+    }
+
+    /// `/import` and `/legality` add counts a player typed. The sums
+    /// overflowed on the solo worker's thread, outside any containment:
+    /// a debug build lost the worker, and every solo route with it, to
+    /// "4294967295 Mountain" and one more. A list also says what was not
+    /// read from it.
+    #[tokio::test]
+    async fn import_and_legality_add_any_counts_and_say_what_was_not_read() {
+        let s = server("import", true);
+        let list = "4294967295 Mountain\n61 Mountain\nSB: 2 Mountain\nnot a card line\n";
+        let (status, body) = send(&s, LOOPBACK, "POST", "/import",
+            serde_json::json!({ "text": list }).to_string()).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let deck: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(deck["main"][0]["count"], u32::MAX, "{body}");
+        assert_eq!(deck["sideboard"][0]["count"], 2, "{body}");
+        assert_eq!(deck["skipped"], serde_json::json!(["not a card line"]), "{body}");
+
+        let mountain = deck["main"][0]["info"]["id"].clone();
+        let spec = serde_json::json!({ "name": "Sixty", "min_deck": 60, "max_deck": 60,
+            "max_sideboard": 15, "max_copies": 4, "banned": [] });
+        let (status, body) = send(&s, LOOPBACK, "POST", "/legality", serde_json::json!({
+            "main": [[mountain, u32::MAX], [mountain, 61]], "sideboard": [], "spec": spec,
+        }).to_string()).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let report: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(report["deck_size"], u32::MAX, "{body}");
+        assert_eq!(report["legal"], false, "4294967295 and 61 are not 60: {body}");
+
+        let (status, body) = send(&s, LOOPBACK, "GET", "/state", "").await;
+        assert_eq!(status, StatusCode::OK, "the solo worker is still there: {body}");
     }
 
     #[tokio::test]

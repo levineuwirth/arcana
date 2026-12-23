@@ -12,27 +12,42 @@ use crate::registry::CardRegistry;
 use crate::types::CardId;
 
 /// A parsed/built deck: maindeck + sideboard as `(card id, count)`, the deck
-/// name, and any list names that couldn't be resolved against the catalog.
+/// name, any list names that couldn't be resolved against the catalog, and
+/// the lines that could not be read at all.
 #[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
 pub struct ParsedDeck {
     pub name: String,
     pub main: Vec<(CardId, u32)>,
     pub sideboard: Vec<(CardId, u32)>,
     pub unresolved: Vec<(String, u32)>,
+    /// Lines that are neither a header nor a count and a name, as written.
+    /// They hold no card the parser could count, so they are reported
+    /// here where `unresolved` reports a card it could not find.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub skipped: Vec<String>,
 }
+
+// Counts come from text a player typed or pasted, so they are added
+// without overflow: a list that says 4294967295 of a card twice has that
+// many, not 4294967294 and not a panic.
 
 fn add_entry(into: &mut Vec<(CardId, u32)>, id: CardId, count: u32) {
     match into.iter_mut().find(|(i, _)| *i == id) {
-        Some(e) => e.1 += count,
+        Some(e) => e.1 = e.1.saturating_add(count),
         None => into.push((id, count)),
     }
 }
 
 fn add_unresolved(into: &mut Vec<(String, u32)>, name: String, count: u32) {
     match into.iter_mut().find(|(n, _)| *n == name) {
-        Some(e) => e.1 += count,
+        Some(e) => e.1 = e.1.saturating_add(count),
         None => into.push((name, count)),
     }
+}
+
+/// The cards in `entries`, counting copies, without overflow.
+fn total(entries: &[(CardId, u32)]) -> u32 {
+    entries.iter().fold(0, |n, (_, c)| n.saturating_add(*c))
 }
 
 /// Strip an Arena set/collector annotation: "Opt (M21) 59" / "Opt (M21)" -> "Opt".
@@ -75,16 +90,31 @@ fn resolve_name(reg: &CardRegistry, name: &str) -> Option<CardId> {
 }
 
 #[derive(Clone, Copy)]
-enum Section { About, Main, Sideboard }
+enum Section { About, Main, Sideboard, Companion }
+
+/// `line` without a leading `SB:`, MTGO's mark for a sideboard card
+/// (`SB: 2 Duress`), in any case.
+fn strip_sideboard_mark(line: &str) -> Option<&str> {
+    let head = line.get(..3)?;
+    head.eq_ignore_ascii_case("SB:").then(|| line[3..].trim_start())
+}
 
 /// Parse the Arena/MTGO deck list format. Recognizes the `About` / `Deck` /
-/// `Sideboard` headers and `Name <deck name>`; without headers (MTGO style), the
-/// first blank line after the maindeck starts the sideboard. Unknown names are
-/// collected in [`ParsedDeck::unresolved`] rather than dropped.
+/// `Sideboard` / `Companion` headers and `Name <deck name>`; without headers
+/// (MTGO style), the first blank line after the maindeck starts the sideboard,
+/// and a line marked `SB:` is a sideboard card wherever it stands. Unknown
+/// names are collected in [`ParsedDeck::unresolved`] and lines that cannot be
+/// read in [`ParsedDeck::skipped`], rather than dropped.
+///
+/// A companion starts the game in the sideboard (CR 702.139a), so the
+/// `Companion` section is not part of the maindeck. A list may name the
+/// companion there and again under `Sideboard`; the sideboard ends with at
+/// least the copies the `Companion` section names, not the sum of both.
 pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
     let mut d = ParsedDeck::default();
     let mut section = Section::Main;
     let mut headers_used = false;
+    let mut companions: Vec<(CardId, u32)> = Vec::new();
 
     for raw in text.lines() {
         let line = raw.trim();
@@ -98,9 +128,10 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
         }
         match line.to_ascii_lowercase().as_str() {
             "about" => { headers_used = true; section = Section::About; continue; }
-            "deck" | "maindeck" | "commander" | "companion" => {
+            "deck" | "maindeck" | "commander" => {
                 headers_used = true; section = Section::Main; continue;
             }
+            "companion" => { headers_used = true; section = Section::Companion; continue; }
             "sideboard" => { headers_used = true; section = Section::Sideboard; continue; }
             _ => {}
         }
@@ -110,15 +141,29 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
             }
             continue;
         }
-        if let Some((count, name)) = parse_card_line(line) {
-            let target = match section {
-                Section::Sideboard => &mut d.sideboard,
-                _ => &mut d.main,
-            };
-            match resolve_name(reg, &name) {
-                Some(id) => add_entry(target, id, count),
-                None => add_unresolved(&mut d.unresolved, name, count),
-            }
+        let (card_line, marked) = match strip_sideboard_mark(line) {
+            Some(rest) => (rest, true),
+            None => (line, false),
+        };
+        let Some((count, name)) = parse_card_line(card_line) else {
+            d.skipped.push(line.to_string());
+            continue;
+        };
+        let target = match section {
+            _ if marked => &mut d.sideboard,
+            Section::Sideboard => &mut d.sideboard,
+            Section::Companion => &mut companions,
+            Section::Main | Section::About => &mut d.main,
+        };
+        match resolve_name(reg, &name) {
+            Some(id) => add_entry(target, id, count),
+            None => add_unresolved(&mut d.unresolved, name, count),
+        }
+    }
+    for (id, count) in companions {
+        match d.sideboard.iter_mut().find(|(i, _)| *i == id) {
+            Some(e) => e.1 = e.1.max(count),
+            None => d.sideboard.push((id, count)),
         }
     }
     d
@@ -218,8 +263,8 @@ fn is_basic_land(reg: &CardRegistry, id: CardId) -> bool {
 pub fn check_legality(
     main: &[(CardId, u32)], sideboard: &[(CardId, u32)], spec: &FormatSpec, reg: &CardRegistry,
 ) -> LegalityReport {
-    let deck_size: u32 = main.iter().map(|(_, c)| c).sum();
-    let sb_size: u32 = sideboard.iter().map(|(_, c)| c).sum();
+    let deck_size = total(main);
+    let sb_size = total(sideboard);
     let mut violations = Vec::new();
 
     if (deck_size as usize) < spec.min_deck {
@@ -240,7 +285,7 @@ pub fn check_legality(
     for (id, count) in main.iter().chain(sideboard.iter()) {
         let name = card_name(reg, *id);
         let e = by_name.entry(name).or_insert((0, is_basic_land(reg, *id)));
-        e.0 += count;
+        e.0 = e.0.saturating_add(*count);
     }
     let banned: crate::collections::HashSet<&str> = spec.banned.iter().map(|s| s.as_str()).collect();
     let mut names: Vec<&str> = by_name.keys().copied().collect();
@@ -306,6 +351,63 @@ mod tests {
         let d = parse_deck_text(text, &r);
         assert_eq!(d.main.iter().map(|(_, c)| c).sum::<u32>(), 24);
         assert_eq!(d.sideboard.iter().map(|(_, c)| c).sum::<u32>(), 3);
+    }
+
+    /// MTGO marks a sideboard card `SB:`; the line was dropped whole,
+    /// with no record (roadmap A1.5hj).
+    #[test]
+    fn a_line_marked_sb_is_a_sideboard_card() {
+        let r = reg();
+        let d = parse_deck_text("4 Lightning Bolt\n20 Mountain\nSB: 2 Lightning Bolt\nsb: 1 Duress\n", &r);
+        assert_eq!(total(&d.main), 24);
+        assert_eq!(total(&d.sideboard), 2);
+        assert_eq!(d.unresolved, vec![("Duress".to_string(), 1)]);
+        assert!(d.skipped.is_empty(), "{:?}", d.skipped);
+    }
+
+    /// A companion is a sideboard card. Its section was read as more of
+    /// the maindeck, so a 60-card list with a companion had 61.
+    #[test]
+    fn a_companion_is_in_the_sideboard_and_counted_once() {
+        let r = reg();
+        let named_twice = "Companion\n1 Lightning Bolt\n\nDeck\n20 Mountain\n\nSideboard\n1 Lightning Bolt\n3 Mountain\n";
+        let d = parse_deck_text(named_twice, &r);
+        assert_eq!(total(&d.main), 20, "the companion is not in the maindeck");
+        assert_eq!(total(&d.sideboard), 4, "named in both sections, it is one card: {:?}", d.sideboard);
+        let named_once = "Companion\n1 Lightning Bolt\n\nDeck\n20 Mountain\n";
+        let d = parse_deck_text(named_once, &r);
+        assert_eq!((total(&d.main), total(&d.sideboard)), (20, 1));
+    }
+
+    /// A line the parser cannot read is reported, not dropped.
+    #[test]
+    fn a_line_that_cannot_be_read_is_reported() {
+        let r = reg();
+        let d = parse_deck_text("Deck\n4 Lightning Bolt\nLightning Bolt\nfour Mountain\n20 Mountain\n", &r);
+        assert_eq!(total(&d.main), 24);
+        assert_eq!(d.skipped, vec!["Lightning Bolt".to_string(), "four Mountain".to_string()]);
+        // The control: a list that is all cards and headers skips nothing.
+        let d = parse_deck_text("About\nName Burn\n\nDeck\n4 Lightning Bolt\n\nSideboard\n2 Mountain\n", &r);
+        assert!(d.skipped.is_empty(), "{:?}", d.skipped);
+    }
+
+    /// Counts from pasted text are added without overflow: in a debug
+    /// build the sum panicked, and in a release build 4294967295 and 61
+    /// of one card made a legal 60 (roadmap A1.5hk).
+    #[test]
+    fn counts_too_large_to_add_do_not_wrap_or_panic() {
+        let r = reg();
+        let mtn = r.card_id_by_name("Mountain").unwrap();
+        let bolt = r.card_id_by_name("Lightning Bolt").unwrap();
+        let d = parse_deck_text("4294967295 Mountain\n61 Mountain\n4294967295 Nope\n2 Nope\n", &r);
+        assert_eq!(d.main, vec![(mtn, u32::MAX)]);
+        assert_eq!(d.unresolved, vec![("Nope".to_string(), u32::MAX)]);
+        let con = builtin_formats().into_iter().find(|f| f.name.starts_with("Constructed")).unwrap();
+        let rep = check_legality(&[(mtn, u32::MAX), (mtn, 61), (bolt, u32::MAX), (bolt, 5)],
+            &[(mtn, u32::MAX), (bolt, 2)], &con, &r);
+        assert_eq!((rep.deck_size, rep.sideboard_size), (u32::MAX, u32::MAX));
+        assert!(!rep.legal);
+        assert!(rep.violations.iter().any(|v| v.contains("Lightning Bolt") && v.contains("limit is 4")), "{:?}", rep.violations);
     }
 
     #[test]
