@@ -4256,9 +4256,10 @@ fn mask_illegal_targets(
 /// An Aura's or Equipment's ability that triggers on its host leaving finds
 /// the host the same way. An Aura also finds itself, in the graveyard only,
 /// where it went along with its host or because it had none (CR 400.7;
-/// A1.5dp): Guardian Zendikon returns the land, Angelic Destiny itself. An
-/// ability that returns any other permanent's card does nothing (A1.5ed).
-/// Nothing else follows the card. Source attribution, last-known
+/// A1.5dp): Guardian Zendikon returns the land, Angelic Destiny itself.
+/// An ability that triggers on any other card moving there finds that card
+/// too (A1.5ed): Athreos returns the creature that died, Planar Void exiles
+/// the card that arrived. Nothing else follows the card. Source attribution, last-known
 /// information and general lookup keep the old id. Once the card has left
 /// that zone it is a new object again, its id gone, and the link finds
 /// nothing. The effect list is computed once per resolution, so a parked
@@ -4288,6 +4289,17 @@ fn follow_moved_source(
                         .is_some_and(|o| matches!(o.zone, crate::zones::Zone::Graveyard(_))))
                     .map(|moved| (entry.source, moved)));
             }
+        }
+    }
+    // "Return that card", "exile it": the card another permanent's ability
+    // watched leave is found where the event put it (A1.5ed).
+    if let GameEvent::ZoneChange { object_id: watched, .. }
+        | GameEvent::Dies { object_id: watched }
+        | GameEvent::LeavesBattlefield { object_id: watched, .. } = trigger_event
+    {
+        if *watched != entry.source && !links.iter().any(|(old, _)| old == watched) {
+            links.extend(first_public_destination(state, *watched, trigger_event)
+                .map(|moved| (*watched, moved)));
         }
     }
     links.into_iter().fold(effects, |effects, (old, new)|

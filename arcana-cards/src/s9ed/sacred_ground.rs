@@ -5,10 +5,9 @@
 //! be put into your graveyard from the battlefield, return that card to
 //! the battlefield."
 //!
-//! GAP: trigger — the "caused by a spell or ability an opponent
-//! controls" clause has no cause filter on ZoneChange; the trigger
-//! over-fires on any of your lands hitting your graveyard from the
-//! battlefield (e.g. your own sacrifices).
+//! GAP: the event does not say whose spell or ability put the land
+//! into the graveyard. The ability does nothing: asked of every land, it
+//! would return those you sacrificed yourself.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -53,11 +52,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "…return that card to the battlefield."
 fn reclaim_the_land(
     _state: &GameState,
-    trig: &PendingTrigger,
+    _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(land) = trig.dying_object() else {
-        return Vec::new();
-    };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: land }]
+    // GAP: the event does not say whose spell or ability put the land into
+    // the graveyard, and a land its own controller sacrificed (a fetch land)
+    // would come back. Nothing is returned.
+    Vec::new()
 }

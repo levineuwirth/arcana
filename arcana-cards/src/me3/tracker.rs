@@ -3,8 +3,11 @@
 //! Tracker — `{2}{G}` 2/2 green Human.
 //! "{G}{G}, {T}: This creature deals damage equal to its power to target creature. That
 //! creature deals damage equal to its power to this creature."
-//! This is essentially a Fight effect.
+//! Two damage events, not a fight: Tracker's is dealt from its last known
+//! power even if it has left.
 
+use arcana_core::script;
+use arcana_core::events::DamageTarget;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -52,11 +55,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn fight_target(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Fight { a: ctx.source, b: *id }]
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    // Two damage events, not a fight: this creature's is dealt even if it
+    // has left, from the power it last had (CR 608.2h).
+    vec![
+        Effect::DealDamage {
+            source: ctx.source,
+            target: DamageTarget::Object(*id),
+            amount: script::power_of(state, ctx.source).max(0) as u32,
+        },
+        Effect::DealDamage {
+            source: *id,
+            target: DamageTarget::Object(ctx.source),
+            amount: script::power_of(state, *id).max(0) as u32,
+        },
+    ]
 }

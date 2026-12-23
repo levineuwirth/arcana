@@ -10,6 +10,7 @@
 //!   a player, create a Tarmogoyf token." — combat-damage-to-player
 //!   trigger minting a green Lhurgoyf token.
 
+use arcana_core::events::GameEvent;
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -50,9 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: "from anywhere other than the battlefield" — ZoneChange has no
-            // "from anywhere except X" form; this over-fires on a Lhurgoyf that
-            // dies from the battlefield as well.
+            // "From anywhere other than the battlefield" is asked on resolution:
+            // the condition has no "from anywhere except" form.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
@@ -83,7 +83,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn reanimate_lhurgoyf(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+fn reanimate_lhurgoyf(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    // "From anywhere other than the battlefield": a Lhurgoyf that dies stays
+    // dead.
+    if matches!(trig.trigger_event, GameEvent::ZoneChange { from: Zone::Battlefield, .. }) {
+        return Vec::new();
+    }
     let Some(id) = trig.dying_object() else {
         return Vec::new();
     };

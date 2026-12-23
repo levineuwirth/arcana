@@ -86,14 +86,17 @@ fn reanimate_opponent_creature(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(id) = trig.dying_object() else { return Vec::new(); };
-    // GAP: "under your control" + "it's a Zombie in addition to its other
-    //      creature types" — the card returns to the battlefield (under its
-    //      owner's control by default); the control-grab and Zombie-type
-    //      riders are not faithfully threaded onto the returned (re-id'd) object.
+    // GAP: "it's a Zombie in addition to its other creature types".
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}{B}").expect("valid cost")),
-        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: id }),
+        then: Box::new(Effect::ReturnFromGraveyardAs {
+            target: id,
+            controller: Some(trig.controller),
+            tapped: false,
+            transformed: false,
+            counters: Vec::new(),
+        }),
         else_effect: None,
     }]
 }

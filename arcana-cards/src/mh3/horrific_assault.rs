@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Horrific Assault — `{G}` sorcery. Target creature you control deals
 //! damage = its power to target creature/planeswalker you don't control.
-//! If you control an Eldrazi, gain 3 life.
+//! If you control an Eldrazi, gain 3 life. The damage goes one way.
 
+use arcana_core::events::DamageTarget;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -64,10 +65,12 @@ fn resolve(
     let Some(b) = entry.targets.targets.get(1) else { return Vec::new(); };
     let TargetChoice::Object(a_id) = a else { return Vec::new(); };
     let TargetChoice::Object(b_id) = b else { return Vec::new(); };
-    // Use Fight as the closest one-sided proxy (catalog only has two-sided
-    // fight). GAP: real one-sided "deals damage equal to its power" not in
-    // catalog.
-    let mut effects: Vec<Effect> = vec![Effect::Fight { a: *a_id, b: *b_id }];
+    // One creature deals damage; the other deals none back.
+    let mut effects: Vec<Effect> = vec![Effect::DealDamage {
+        source: *a_id,
+        target: DamageTarget::Object(*b_id),
+        amount: script::power_of(state, *a_id).max(0) as u32,
+    }];
     let has_eldrazi = script::count_matching(
         state,
         &script::subtype_filter(reg, "Eldrazi").controlled_by(ControllerConstraint::You),

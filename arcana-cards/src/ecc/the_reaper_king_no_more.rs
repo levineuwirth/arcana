@@ -9,9 +9,9 @@
 //!  once each turn."
 //!
 //! Both abilities are expressible. The ETB targets up to two creatures and puts
-//! a -1/-1 counter on each chosen target. The dies-trigger reanimates the dying
-//! card to the battlefield (OncePerTurn frequency for "only once each turn"; the
-//! "you may" is a resolution-time choice).
+//! a -1/-1 counter on each chosen target. The dies-trigger asks, and puts the
+//! card onto the battlefield under your control (OncePerTurn frequency for
+//! "only once each turn").
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -105,6 +105,18 @@ fn steal_dying(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(id) = trig.dying_object() else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: id }]
+    let Some(id) = trig.dying_object() else {
+        return Vec::new();
+    };
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardAs {
+            target: id,
+            controller: Some(trig.controller),
+            tapped: false,
+            transformed: false,
+            counters: Vec::new(),
+        }),
+        otherwise: None,
+    }]
 }

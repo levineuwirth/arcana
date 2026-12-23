@@ -6,11 +6,9 @@
 //! +1/+1 counter on it. It has flying and is an Angel in addition to
 //! its other types."
 //!
-//! GAP: "non-Angel" cannot be expressed (the demonstrated ObjectFilter
-//! surface has no subtype EXCLUSION), so the trigger also fires for
-//! Angels. GAP: the permanent "has flying and is an Angel" grant has
-//! no permanent-duration grant and no add-subtype effect, so that
-//! rider is omitted; the return + counter are faithful.
+//! GAP: the card that returns cannot be made an Angel with flying, so it
+//! would never be the non-Angel exception and would return each time it
+//! died. The ability does nothing.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -21,7 +19,7 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
+use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,8 +35,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: "non-Angel" — subtype exclusion is not available on
-                // the demonstrated filter surface; fires for Angels too.
+                // Any nontoken creature of yours; the ability does nothing
+                // (see `valkyrie_raise`).
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
@@ -62,18 +60,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// effect).
 fn valkyrie_raise(
     _state: &GameState,
-    trig: &PendingTrigger,
+    _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(dead) = trig.dying_object() else {
-        return Vec::new();
-    };
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: dead },
-        Effect::AddCounters {
-            target: dead,
-            kind: CounterKind::PlusOnePlusOne,
-            count: 1,
-        },
-    ]
+    // GAP: the card that returns "has flying and is an Angel", which nothing
+    // here can give it, so it would not be the non-Angel exception the next
+    // time it died and would return without end. Nothing is returned.
+    Vec::new()
 }

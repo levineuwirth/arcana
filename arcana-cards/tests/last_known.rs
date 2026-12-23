@@ -3,10 +3,12 @@
 //! What an ability asks about a permanent that has left is answered as it last
 //! existed (CR 608.2h; A1.5el): its counters, its power and toughness, and who
 //! controlled it. So is what it was when it deals damage afterwards (A1.5ep).
+//! A trigger judges it the same way (A1.5fi, A1.5fe), a copy of it is a copy
+//! of what it was (A1.5ez), and "that card" is found where it went (A1.5ed).
 
 use arcana_core::actions::Action;
 use arcana_core::engine;
-use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
 use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -509,4 +511,392 @@ fn own_counters_are_counted_when_removed_in_response() {
         check("Spider-Man Noir", surveiled, 3 + more);
     }
     assert!(silent.is_empty() && wrong.is_empty(), "{silent:?} {wrong:?}");
+}
+
+// ---- what a trigger, a copy and "that card" know of the departed ------------
+
+fn name_of(reg: &CardRegistry, o: &GameObject) -> String {
+    reg.interner().resolve(o.characteristics.name).unwrap_or("?").to_string()
+}
+
+/// The names in `zone`, sorted; a token's is marked.
+fn names_in(s: &GameState, reg: &CardRegistry, zone: Zone) -> Vec<String> {
+    let mut names: Vec<_> = s.objects.objects_in_zone(zone)
+        .map(|o| format!("{}{}", name_of(reg, o), if o.is_token { " token" } else { "" })).collect();
+    names.sort();
+    names
+}
+
+/// The one permanent called `name`.
+fn on_battlefield<'a>(s: &'a GameState, reg: &CardRegistry, name: &str) -> Option<&'a GameObject> {
+    s.objects.objects_in_zone(Zone::Battlefield).find(|o| name_of(reg, o) == name)
+}
+
+/// Resolve everything, answering each yes-or-no with `yes`.
+fn resolve_answering(mut s: GameState, reg: &CardRegistry, yes: bool) -> GameState {
+    for _ in 0..200 {
+        if s.stack_is_empty() && s.pending_choice.is_none() { return s; }
+        let acts = legal_actions(&s, reg);
+        let naming = |what: &str| acts.iter().find(|a| format!("{a:?}").contains(what));
+        let act = naming(&format!("OptionalCost {{ pay: {yes} }}"))
+            .or_else(|| naming(&format!("YesNo {{ answer: {yes} }}")))
+            .or_else(|| acts.iter().find(|a| a.is_pass()))
+            .or_else(|| naming("Player(1)")).or_else(|| naming("Object("))
+            .or_else(|| acts.first()).expect("an action").clone();
+        (s, _) = engine::step(s, act, reg);
+    }
+    panic!("never resolved");
+}
+
+/// `watcher` is on player 0's battlefield; `victim`, prepared, dies under
+/// `owner`; everything resolves with each question answered `yes`.
+fn after_a_death(
+    reg: &CardRegistry, watcher: &str, owner: PlayerId, victim: &str, yes: bool,
+    prepare: impl Fn(&mut GameState, ObjectId),
+) -> GameState {
+    let mut s = table(reg);
+    enters(&mut s, reg, 0, watcher);
+    put(&mut s, reg, 0, Zone::Battlefield, GIANT);
+    s.player_mut(0).mana_pool.add_mana(ManaColor::Black, 6, 0);
+    s.player_mut(0).mana_pool.add_mana(ManaColor::White, 2, 0);
+    let x = put(&mut s, reg, owner, Zone::Battlefield, victim);
+    prepare(&mut s, x);
+    dies(&mut s, x);
+    resolve_answering(announce(s, reg, 0, INSTANT), reg, yes)
+}
+
+/// On to the next end step, and what triggers there resolved.
+fn to_the_end_step(s: GameState, reg: &CardRegistry) -> GameState {
+    let s = pass_until(s, reg, |s| s.turn.step == Step::End);
+    pass_until(s, reg, |s| s.stack_is_empty() && s.pending_choice.is_none())
+}
+
+fn flying(s: &mut GameState, id: ObjectId) {
+    s.add_continuous_effect(ContinuousEffect::grant_keyword(id, id, KeywordAbility::Flying, Duration::EndOfTurn));
+}
+
+fn no_abilities(s: &mut GameState, id: ObjectId) {
+    s.add_continuous_effect(ContinuousEffect::lose_all_abilities(id, id, Duration::EndOfTurn));
+}
+
+/// A trigger that watches for a kind of permanent leaving judges it as it
+/// last existed (CR 603.10a): with the flying it had been given, without the
+/// flying it had lost, with the type an effect had added.
+#[test]
+fn a_trigger_reads_the_dead_as_they_last_were() {
+    let reg = registry();
+    // Jackdaw Savior returns a creature card when another of yours with
+    // flying dies; Luminous Broodmoth returns one that died without.
+    for (victim, change, had_flying) in [
+        ("Craw Wurm", None, false),
+        ("Craw Wurm", Some(flying as fn(&mut GameState, ObjectId)), true),
+        ("Wind Drake", None, true),
+        ("Wind Drake", Some(no_abilities as fn(&mut GameState, ObjectId)), false),
+    ] {
+        let prepare = |s: &mut GameState, id: ObjectId| if let Some(f) = change { f(s, id) };
+        let mut s = table(&reg);
+        put(&mut s, &reg, 0, Zone::Battlefield, "Jackdaw Savior");
+        put(&mut s, &reg, 0, Zone::Graveyard(0), BEAR);
+        let x = put(&mut s, &reg, 0, Zone::Battlefield, victim);
+        prepare(&mut s, x);
+        dies(&mut s, x);
+        let s = cast(s, &reg, 0, INSTANT);
+        assert_eq!(on_battlefield(&s, &reg, BEAR).is_some(), had_flying,
+            "Jackdaw Savior, {victim}, changed {}", change.is_some());
+
+        let s = after_a_death(&reg, "Luminous Broodmoth", 0, victim, true, prepare);
+        assert_eq!(on_battlefield(&s, &reg, victim).is_some(), !had_flying,
+            "Luminous Broodmoth, {victim}, changed {}", change.is_some());
+    }
+    // Disciple of the Vault sees an artifact go, also a creature made one.
+    for artifact in [false, true] {
+        let s = after_a_death(&reg, "Disciple of the Vault", 0, BEAR, true, |s, id| if artifact {
+            s.add_continuous_effect(ContinuousEffect::add_type(id, id, TypeLine::ARTIFACT.into(), Duration::EndOfTurn));
+        });
+        assert_eq!(s.player(1).life, if artifact { 19 } else { 20 });
+    }
+}
+
+/// A creature dealt lethal damage has left by the time the damage is read,
+/// and was still a creature dealt damage (A1.5fe).
+#[test]
+fn lethal_damage_is_still_damage_to_a_creature() {
+    let reg = registry();
+    let plus = |s: &GameState, name: &str| on_battlefield(s, &reg, name).unwrap()
+        .count_counters(CounterKind::PlusOnePlusOne);
+    for lethal in [false, true] {
+        // "Deals combat damage to a creature"; "a creature an opponent
+        // controls is dealt damage", which a creature of yours is not.
+        for (watcher, victim_of, counters) in [("Mirri the Cursed", 1, 1), ("Kazarov, Sengir Pureblood", 1, 1),
+            ("Kazarov, Sengir Pureblood", 0, 0)]
+        {
+            let mut s = table(&reg);
+            let w = put(&mut s, &reg, 0, Zone::Battlefield, watcher);
+            let victim = put(&mut s, &reg, victim_of, Zone::Battlefield, BEAR);
+            if !lethal { pump(&mut s, victim, 0, 9); }
+            s.deal_damage(w, DamageTarget::Object(victim), 2, true);
+            let s = cast(s, &reg, 0, INSTANT);
+            assert_eq!(s.objects.get(victim).is_none(), lethal);
+            assert_eq!(plus(&s, watcher), counters, "{watcher}, lethal {lethal}, player {victim_of}'s");
+        }
+    }
+    // Quilled Greatwurm watches "during your turn": a blocker of yours that
+    // kills its attacker in the opponent's turn does not count.
+    for turn_of in [0, 1] {
+        let mut s = table(&reg);
+        s.turn.active_player = turn_of;
+        let wurm = put(&mut s, &reg, 0, Zone::Battlefield, "Quilled Greatwurm");
+        let victim = put(&mut s, &reg, 1, Zone::Battlefield, BEAR);
+        s.deal_damage(wurm, DamageTarget::Object(victim), 7, true);
+        let s = announce(s, &reg, 0, INSTANT);
+        assert_eq!(s.stack.iter().any(|e| e.source == wurm), turn_of == 0, "player {turn_of}'s turn");
+    }
+}
+
+/// A token that is a copy of what has left copies it as it last existed (CR
+/// 608.2h): its printed values, not its pump. A token multiplier doubles a
+/// copy as it does any token.
+#[test]
+fn the_dead_are_copied_as_they_were() {
+    let reg = registry();
+    // Chronozoa, with no time counter on it, leaves two of itself.
+    let mut s = table(&reg);
+    let zoa = put(&mut s, &reg, 0, Zone::Battlefield, "Chronozoa");
+    pump(&mut s, zoa, 2, 2);
+    dies(&mut s, zoa);
+    let s = cast(s, &reg, 0, INSTANT);
+    let copies: Vec<_> = s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).collect();
+    assert_eq!(copies.len(), 2);
+    for c in copies {
+        assert_eq!((name_of(&reg, c).as_str(), c.controller), ("Chronozoa", 0));
+        assert_eq!((s.computed_power(c.id), s.computed_toughness(c.id)), (Some(3), Some(3)));
+        assert!(s.has_keyword(c.id, &KeywordAbility::Flying));
+    }
+
+    // Hofri Ghostforge exiles the card and keeps a copy.
+    let s = after_a_death(&reg, "Hofri Ghostforge", 0, BEAR, true, |_, _| {});
+    assert!(on_battlefield(&s, &reg, BEAR).is_some_and(|o| o.is_token));
+    assert_eq!(names_in(&s, &reg, Zone::Exile), [BEAR]);
+
+    // A permanent that is still there is copied as before; Doubling Season
+    // makes it two.
+    for (doubled, tokens) in [(false, 1), (true, 2)] {
+        let mut s = table(&reg);
+        if doubled { enters(&mut s, &reg, 0, "Doubling Season"); }
+        let mut s = cast(s, &reg, 0, INSTANT);
+        let bear = put(&mut s, &reg, 0, Zone::Battlefield, BEAR);
+        Effect::CopyPermanent { target: bear }.execute(&mut s);
+        assert_eq!(s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).count(), tokens);
+    }
+}
+
+/// "Return that card", "exile it": the card another permanent's ability
+/// watched go is found in the graveyard it went to (CR 400.7; A1.5ed).
+#[test]
+fn that_card_is_found_where_it_went() {
+    let reg = registry();
+    let plain = |_: &mut GameState, _: ObjectId| {};
+    let hand = |s: &GameState, p: PlayerId| names_in(s, &reg, Zone::Hand(p));
+
+    // To its owner's hand: a legendary permanent for Yomiji, no other.
+    let s = after_a_death(&reg, "Yomiji, Who Bars the Way", 1, LEGEND, true, plain);
+    assert_eq!(hand(&s, 1), [LEGEND]);
+    let s = after_a_death(&reg, "Yomiji, Who Bars the Way", 1, BEAR, true, plain);
+    assert_eq!((hand(&s, 1).len(), names_in(&s, &reg, Zone::Graveyard(1))), (0, vec![BEAR.to_string()]));
+
+    // To the top of the library, and into exile.
+    let s = after_a_death(&reg, "Mortuary", 0, BEAR, true, plain);
+    let top = *s.player(0).library_top_to_bottom.first().unwrap();
+    assert_eq!(name_of(&reg, s.objects.get(top).unwrap()), BEAR);
+    let s = after_a_death(&reg, "Planar Void", 1, BEAR, true, plain);
+    assert_eq!(names_in(&s, &reg, Zone::Exile), [BEAR, INSTANT]);
+    let s = after_a_death(&reg, "Patron of the Vein", 1, BEAR, true, plain);
+    assert!(names_in(&s, &reg, Zone::Exile).contains(&BEAR.to_string()));
+
+    // Unless the opponent pays: Athreos returns it to hand, Prince of
+    // Thralls takes it.
+    for pays in [false, true] {
+        let s = after_a_death(&reg, "Athreos, God of Passage", 0, BEAR, pays, plain);
+        assert_eq!((hand(&s, 0).len(), s.player(1).life), if pays { (0, 17) } else { (1, 20) });
+        let s = after_a_death(&reg, "Prince of Thralls", 1, BEAR, pays, plain);
+        assert_eq!((on_battlefield(&s, &reg, BEAR).map(|o| (o.controller, o.owner)), s.player(1).life),
+            if pays { (None, 17) } else { (Some((0, 1)), 20) });
+    }
+
+    // If you pay, or if you choose to: under your control.
+    let weakened = |s: &mut GameState, id: ObjectId| {
+        s.objects.get_mut(id).unwrap().add_counters(CounterKind::MinusOneMinusOne, 1);
+    };
+    for (watcher, prepare) in [("Lim-Dûl the Necromancer", plain as fn(&mut GameState, ObjectId)),
+        ("Necroskitter", weakened), ("The Reaper, King No More", weakened)]
+    {
+        for yes in [false, true] {
+            let s = after_a_death(&reg, watcher, 1, GIANT, yes, prepare);
+            let taken = s.objects.objects_in_zone(Zone::Battlefield)
+                .any(|o| o.owner == 1 && o.controller == 0);
+            assert_eq!(taken, yes, "{watcher}");
+            assert_eq!(names_in(&s, &reg, Zone::Graveyard(1)).len(), if yes { 0 } else { 1 }, "{watcher}");
+        }
+    }
+    // Necroskitter wants the counter the creature had.
+    let s = after_a_death(&reg, "Necroskitter", 1, GIANT, true, plain);
+    assert_eq!(names_in(&s, &reg, Zone::Graveyard(1)), [GIANT]);
+}
+
+/// The other cards the link reaches, whose files were right as written.
+#[test]
+fn cards_that_waited_for_the_link_do_what_they_say() {
+    let reg = registry();
+    let plain = |_: &mut GameState, _: ObjectId| {};
+    let artifact = |s: &mut GameState, id: ObjectId| {
+        s.add_continuous_effect(ContinuousEffect::add_type(id, id, TypeLine::ARTIFACT.into(), Duration::EndOfTurn));
+    };
+    let hand = |s: &GameState, p: PlayerId| names_in(s, &reg, Zone::Hand(p));
+
+    for yes in [false, true] {
+        // You may pay {1}{W}: to your hand.
+        let s = after_a_death(&reg, "Sigil of the New Dawn", 0, BEAR, yes, plain);
+        assert_eq!(hand(&s, 0).contains(&BEAR.to_string()), yes);
+        // A nontoken artifact of yours, unless the opponent takes 3.
+        let s = after_a_death(&reg, "Pia's Revolution", 0, BEAR, yes, artifact);
+        assert_eq!((hand(&s, 0).contains(&BEAR.to_string()), s.player(1).life), if yes { (false, 17) } else { (true, 20) });
+    }
+
+    // Exiled: any nontoken creature for Koh, an opponent's for Mari.
+    for watcher in ["Koh, the Face Stealer", "Mari, the Killing Quill"] {
+        let s = after_a_death(&reg, watcher, 1, BEAR, true, plain);
+        assert!(names_in(&s, &reg, Zone::Exile).contains(&BEAR.to_string()), "{watcher}");
+    }
+
+    // Tiana: an Equipment of yours, to hand at the next end step.
+    let s = after_a_death(&reg, "Tiana, Ship's Caretaker", 0, "Bonesplitter", true, plain);
+    assert!(!hand(&s, 0).contains(&"Bonesplitter".to_string()));
+    assert!(hand(&to_the_end_step(s, &reg), 0).contains(&"Bonesplitter".to_string()));
+
+    // Undead Alchemist: a creature card milled from an opponent's library is
+    // exiled and replaced by a Zombie.
+    let mut s = table(&reg);
+    put(&mut s, &reg, 0, Zone::Battlefield, "Undead Alchemist");
+    let milled = put(&mut s, &reg, 1, Zone::Library(1), BEAR);
+    s.move_object_to_zone(milled, Zone::Graveyard(1), MoveCause::SpellResolution);
+    let s = cast(s, &reg, 0, INSTANT);
+    assert_eq!(names_in(&s, &reg, Zone::Exile), [BEAR]);
+    assert!(on_battlefield(&s, &reg, "Zombie").is_some_and(|o| o.is_token && o.controller == 0));
+
+    // Genestealer Patriarch: a copy of the infected creature that died.
+    let infection = CounterKind::Named(reg.interner().lookup("infection").expect("interned"));
+    let s = after_a_death(&reg, "Genestealer Patriarch", 1, BEAR, true,
+        |s, id| s.objects.get_mut(id).unwrap().add_counters(infection.clone(), 1));
+    assert!(on_battlefield(&s, &reg, BEAR).is_some_and(|o| o.is_token && o.controller == 0));
+}
+
+/// The cards the link reaches say more than "return it", and each says it.
+#[test]
+fn a_returned_card_meets_what_its_card_asks() {
+    let reg = registry();
+    let plain = |_: &mut GameState, _: ObjectId| {};
+    let hand = |s: &GameState, p: PlayerId| names_in(s, &reg, Zone::Hand(p));
+
+    // At the beginning of the next end step, not before.
+    for (watcher, to_hand) in [("Liesa, Forgotten Archangel", true), ("Lifeline", false)] {
+        let s = after_a_death(&reg, watcher, 0, BEAR, true, plain);
+        assert_eq!(names_in(&s, &reg, Zone::Graveyard(0)), [BEAR, INSTANT], "{watcher}");
+        let s = to_the_end_step(s, &reg);
+        assert_eq!(hand(&s, 0).contains(&BEAR.to_string()), to_hand, "{watcher}");
+        assert_eq!(on_battlefield(&s, &reg, BEAR).is_some(), !to_hand, "{watcher}");
+    }
+
+    // Rienne: a multicolored creature, as it last was.
+    for gold in [false, true] {
+        let s = after_a_death(&reg, "Rienne, Angel of Rebirth", 0, BEAR, true, |s, id| if gold {
+            let colors = ColorSet::red() | ColorSet::green();
+            s.add_continuous_effect(ContinuousEffect::set_color(id, id, colors, Duration::EndOfTurn));
+        });
+        assert_eq!(hand(&to_the_end_step(s, &reg), 0).contains(&BEAR.to_string()), gold);
+    }
+
+    // Koll: if it was enchanted or equipped.
+    for equipped in [false, true] {
+        let s = after_a_death(&reg, "Koll, the Forgemaster", 0, BEAR, true, |s, id| if equipped {
+            let blade = put(s, &reg, 0, Zone::Battlefield, "Bonesplitter");
+            s.objects.get_mut(blade).unwrap().attached_to = Some(id);
+            s.objects.get_mut(id).unwrap().attachments.push(blade);
+        });
+        assert_eq!(hand(&s, 0).contains(&BEAR.to_string()), equipped);
+    }
+
+    // Luminous Broodmoth: with a flying counter, and then no more.
+    let mut s = after_a_death(&reg, "Luminous Broodmoth", 0, BEAR, true, plain);
+    let back = on_battlefield(&s, &reg, BEAR).expect("returned");
+    assert_eq!((back.controller, back.counters.len()), (0, 1));
+    let back = back.id;
+    dies(&mut s, back);
+    let s = cast(s, &reg, 0, INSTANT);
+    assert!(on_battlefield(&s, &reg, BEAR).is_none());
+
+    // Disa: a Lhurgoyf card from anywhere other than the battlefield.
+    for from_battlefield in [false, true] {
+        let mut s = table(&reg);
+        put(&mut s, &reg, 0, Zone::Battlefield, "Disa the Restless");
+        let zone = if from_battlefield { Zone::Battlefield } else { Zone::Hand(0) };
+        let goyf = put(&mut s, &reg, 0, zone, "Tarmogoyf");
+        s.move_object_to_zone(goyf, Zone::Graveyard(0), MoveCause::StateBasedAction);
+        let s = cast(s, &reg, 0, INSTANT);
+        assert_eq!(on_battlefield(&s, &reg, "Tarmogoyf").is_some(), !from_battlefield);
+    }
+}
+
+/// Cards whose text cannot be met do nothing, rather than return every
+/// creature that dies. Each is a gap its file states.
+#[test]
+fn a_card_that_cannot_keep_its_condition_returns_nothing() {
+    let reg = registry();
+    for (watcher, owner, victim) in [("Dread Slaver", 1, BEAR), ("Valkyrie's Call", 0, BEAR),
+        ("Vraska, the Silencer", 1, BEAR), ("Ratadrabik of Urborg", 0, LEGEND),
+        ("Sacred Ground", 0, "Forest"), ("Thijarian Witness", 1, BEAR)]
+    {
+        let s = after_a_death(&reg, watcher, owner, victim, true, |_, _| {});
+        assert!(names_in(&s, &reg, Zone::Graveyard(owner)).contains(&victim.to_string()), "{watcher}");
+        assert!(on_battlefield(&s, &reg, victim).is_none(), "{watcher}");
+        assert!(names_in(&s, &reg, Zone::Exile).is_empty(), "{watcher}");
+    }
+}
+
+/// "This deals damage equal to its power to target creature. That creature
+/// deals damage equal to its power to this" is two damage events and not a
+/// fight: the first is dealt from the power the source last had (CR 608.2h),
+/// where a fighter that has left deals none (CR 701.14b; A1.5eu).
+#[test]
+fn two_damage_sentences_are_not_a_fight() {
+    let reg = registry();
+    for name in ["Karplusan Yeti", "Tracker", "Tahngarth, Talruum Hero"] {
+        for (dead, pumped) in [(false, 0), (true, 0), (true, 2)] {
+            let mut s = table(&reg);
+            let source = put(&mut s, &reg, 0, Zone::Battlefield, name);
+            let foe = put(&mut s, &reg, 1, Zone::Battlefield, BEAR);
+            pump(&mut s, foe, 0, 20);
+            pump(&mut s, source, pumped, 20);
+            s.player_mut(0).mana_pool.add_mana(ManaColor::Green, 2, 0);
+            s.player_mut(0).mana_pool.add_mana(ManaColor::Red, 2, 0);
+            let power = s.computed_power(source).unwrap() as u32;
+            let act = legal_actions(&s, &reg).into_iter()
+                .find(|a| matches!(a, Action::ActivateAbility { source: by, targets, .. }
+                    if *by == source && targets.targets.first() == Some(&TargetChoice::Object(foe))))
+                .unwrap_or_else(|| panic!("{name} taps"));
+            let (mut s, _) = engine::step(s, act, &reg);
+            if dead { dies(&mut s, source); }
+            let s = resolve_all(s, &reg);
+            assert_eq!(s.objects.get(foe).unwrap().damage_marked, power, "{name}, dead {dead}");
+            assert_eq!(s.objects.get(source).map(|o| o.damage_marked), (!dead).then_some(2), "{name}");
+        }
+    }
+    // Horrific Assault: one creature deals damage and takes none.
+    let mut s = table(&reg);
+    let mine = put(&mut s, &reg, 0, Zone::Battlefield, GIANT);
+    let foe = put(&mut s, &reg, 1, Zone::Battlefield, GIANT);
+    pump(&mut s, foe, 0, 9);
+    pump(&mut s, mine, 0, 9);
+    s.player_mut(0).mana_pool.add_mana(ManaColor::Green, 1, 0);
+    let s = cast(s, &reg, 0, "Horrific Assault");
+    assert_eq!((s.objects.get(foe).unwrap().damage_marked, s.objects.get(mine).unwrap().damage_marked), (4, 0));
 }

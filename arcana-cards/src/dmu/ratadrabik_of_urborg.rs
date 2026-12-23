@@ -6,9 +6,8 @@
 //! not expressible as a triggered/activated ability → GAP'd.
 //! "Whenever another legendary creature you control dies, create a
 //! token that's a copy of that creature, except it's not legendary and
-//! it's a 2/2 black Zombie …" — the token copy is emitted via
-//! CopyPermanent; the "except …" modifications ride on the minted token
-//! and are GAP'd.
+//! it's a 2/2 black Zombie …" — GAP: a copy cannot be given those
+//! exceptions, so no token is made.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -69,15 +68,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn copy_dying_legend(
     _state: &GameState,
-    trig: &PendingTrigger,
+    _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "except it's not legendary and it's a 2/2 black Zombie in
-    // addition to its other colors and types" — CopyPermanent mints a
-    // faithful copy with no modifier hook, so the printed exceptions are
-    // not applied.
-    let Some(id) = trig.dying_object() else {
-        return Vec::new();
-    };
-    vec![Effect::CopyPermanent { target: id }]
+    // GAP: "except it's not legendary and it's a 2/2 black Zombie in addition
+    // to its other colors and types". A plain copy keeps the legend's size
+    // and is legendary, so its own death would make another. No token is
+    // made.
+    Vec::new()
 }

@@ -3,10 +3,9 @@
 //! Vraska, the Silencer — `{1}{B}{G}` 3/3 Legendary Gorgon Assassin.
 //! Deathtouch. "Whenever a nontoken creature an opponent controls dies, you may
 //! pay {1}. If you do, return that card to the battlefield tapped under your
-//! control..." The reanimation-as-Treasure rider is GAP'd; the optional {1}
-//! payment is wired with a best-effort reanimate of the dying card.
+//! control..." GAP: the card cannot be returned as the Treasure the text
+//! makes of it, so the ability does nothing and asks for no payment.
 
-use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -61,20 +60,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn maybe_reanimate(
     _state: &GameState,
-    trig: &PendingTrigger,
+    _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(card) = trig.dying_object() else {
-        return Vec::new();
-    };
-    // GAP: the returned card becomes a Treasure artifact that loses all other
-    // card types and enters tapped under your control — turning a reanimated
-    // creature into a typed Treasure is not expressible. Best-effort: pay {1}
-    // to return the dying card to the battlefield under your control.
-    vec![Effect::OptionalPayment {
-        chooser: trig.controller,
-        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
-        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: card }),
-        else_effect: None,
-    }]
+    // GAP: the card returns as a Treasure that has lost its other card types,
+    // which nothing here can make of it; returned as the creature it is, it
+    // would be far more than the card gives. Nothing is returned, and no
+    // payment is asked.
+    Vec::new()
 }

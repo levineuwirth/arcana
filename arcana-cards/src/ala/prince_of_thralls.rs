@@ -5,10 +5,10 @@
 //! that card onto the battlefield under your control unless that opponent
 //! pays 3 life."
 //!
-//! GAP: "unless opponent pays 3 life" — optional cost for opponent is not
-//! expressible. Emitting ChangeControl (steal the dying permanent) without
-//! the opt-out clause.
+//! The opponent who controlled the permanent is asked to pay; the card comes
+//! back under your control if they do not.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -41,7 +41,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
+                // A token leaves no card to put onto the battlefield.
                 filter: ObjectFilter::permanent()
+                    .nontoken()
                     .controlled_by(ControllerConstraint::Opponent),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
@@ -56,13 +58,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn on_opponent_permanent_dies(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(id) = trig.dying_object() else {
         return Vec::new();
     };
-    // GAP: "unless that opponent pays 3 life" opt-out not expressible.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: id }]
+    // "That opponent" is whoever controlled the permanent as it left.
+    let Some(opponent) = state.object_or_lki(id).map(|o| o.controller) else {
+        return Vec::new();
+    };
+    vec![Effect::OptionalPayment {
+        chooser: opponent,
+        cost: OptionalPaymentKind::Life(3),
+        then: Box::new(Effect::Sequence(vec![])),
+        else_effect: Some(Box::new(Effect::ReturnFromGraveyardAs {
+            target: id,
+            controller: Some(trig.controller),
+            tapped: false,
+            transformed: false,
+            counters: Vec::new(),
+        })),
+    }]
 }

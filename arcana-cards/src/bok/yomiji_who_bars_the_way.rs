@@ -36,7 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::permanent().excluding_source(),
+                filter: ObjectFilter::permanent()
+                    .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY))
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

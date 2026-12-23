@@ -3,6 +3,9 @@
 //! Thijarian Witness — `{1}{G}` 0/4 Alien Cleric with Flash.
 //! "Bear Witness — Whenever another creature dies, if it was attacking or
 //! blocking alone, exile it and investigate."
+//!
+//! GAP: the condition is not asked. The Clue is made for any other creature's
+//! death; the exile is left out.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -56,19 +59,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn bear_witness(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let mut effects = Vec::new();
-    // "exclude self" — only fire for OTHER creatures.
-    if let Some(id) = trig.dying_object() {
-        if id == trig.source {
-            return Vec::new();
-        }
-        effects.push(Effect::ExileFromGraveyard { target: id });
-    }
-    effects.push(Effect::CreateCommodityToken {
+fn bear_witness(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    // GAP: "if it was attacking or blocking alone" is not asked, so the Clue
+    // is made for any other creature's death. The exile is left out: asked
+    // of every creature, it would empty the graveyards.
+    vec![Effect::CreateCommodityToken {
         controller: trig.controller,
         kind: CommodityToken::Clue,
         count: 1,
-    });
-    effects
+    }]
 }

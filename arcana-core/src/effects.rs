@@ -4001,41 +4001,36 @@ fn create_token_impl(
     if !valid_player(state, controller) { return Vec::new(); }
     let Some(first) = mint_one_token(state, controller, token, tapped)
         else { return Vec::new(); };
-    // CR 614.5 — token-creation multipliers (Parallel Lives /
-    // Anointed Procession / Doubling Season): each matching
-    // MultiplyTokens replacement applies once; multipliers compound.
-    // Computed against the FIRST minted token (so the condition's
-    // token_filter matches a real object); extra copies mint through
-    // the non-replacing inner path so they don't re-multiply.
-    let mut multiplier: u64 = 1;
-    {
-        let event = crate::replacement::ReplacementEvent::CreateToken {
-            object_id: first,
-        };
-        let factors: Vec<u64> = state.replacement_effects.iter()
-            .filter_map(|e| {
-                // CR 614.12: a token's own printed token-doubling replacement
-                // was installed as `first` entered and must not multiply the
-                // event that created `first` itself.
-                if e.source == first || state.is_replacement_suppressed(e) { return None; }
-                let crate::replacement::ReplacementKind::MultiplyTokens(m) =
-                    e.kind else { return None; };
-                let src_ctrl =
-                    crate::replacement::source_controller_of(e, state);
-                if let Some(gate) = e.state_gate {
-                    if !gate(state, e.source, src_ctrl) { return None; }
-                }
-                e.condition.matches(&event, src_ctrl, state)
-                    .then_some(m as u64)
-            })
-            .collect();
-        for f in factors { multiplier = multiplier.saturating_mul(f); }
-    }
     let mut made = vec![first];
-    for _ in 1..multiplier.min(64) {
+    for _ in 1..token_multiplier(state, first) {
         made.extend(mint_one_token(state, controller, token, tapped));
     }
     made
+}
+
+/// How many tokens the creation of `first` makes in all (CR 614.5): each
+/// token multiplier in force (Parallel Lives, Anointed Procession, Doubling
+/// Season) applies once and they compound, to at most 64. Asked of the token
+/// already made, so that a multiplier's token filter has an object to judge;
+/// the further tokens are made without asking again.
+fn token_multiplier(state: &GameState, first: ObjectId) -> u64 {
+    let event = crate::replacement::ReplacementEvent::CreateToken { object_id: first };
+    state.replacement_effects.iter()
+        .filter_map(|e| {
+            // CR 614.12: a token's own printed token-doubling replacement
+            // was installed as `first` entered and must not multiply the
+            // event that created `first` itself.
+            if e.source == first || state.is_replacement_suppressed(e) { return None; }
+            let crate::replacement::ReplacementKind::MultiplyTokens(m) = e.kind
+                else { return None; };
+            let src_ctrl = crate::replacement::source_controller_of(e, state);
+            if let Some(gate) = e.state_gate {
+                if !gate(state, e.source, src_ctrl) { return None; }
+            }
+            e.condition.matches(&event, src_ctrl, state).then_some(m as u64)
+        })
+        .fold(1u64, u64::saturating_mul)
+        .min(64)
 }
 
 /// Mint exactly one token — the non-replacing inner body of
@@ -5174,12 +5169,27 @@ fn venture(state: &mut GameState, player: PlayerId) {
 /// given, e.g. `CopyPermanentFor`) or the resolving spell or ability's
 /// controller (CR 111.2). A direct call outside a resolution falls back to the
 /// controller of the permanent copied.
+///
+/// A permanent that has left is copied as it last existed (CR 608.2h), so
+/// "when it dies, create a token that's a copy of it" makes one (A1.5ez). A
+/// token multiplier makes further copies, as it does of any token (CR 614.5).
 fn copy_permanent(state: &mut GameState, target: ObjectId, explicit_controller: Option<PlayerId>) {
-    let Some(src) = state.objects.get(target).cloned() else { return; };
+    let Some(src) = state.object_or_lki(target).cloned() else { return; };
     let controller = explicit_controller
         .or(state.currently_resolving_controller)
         .unwrap_or(src.controller);
     if !can_receive_control(state, controller) { return; }
+    let first = mint_one_copy(state, &src, target, controller);
+    for _ in 1..token_multiplier(state, first) {
+        mint_one_copy(state, &src, target, controller);
+    }
+}
+
+/// One token that is a copy of `src`, which had the id `target`.
+fn mint_one_copy(
+    state: &mut GameState, src: &GameObject, target: ObjectId, controller: PlayerId,
+) -> ObjectId {
+    let src = src.clone();
     let id = state.allocate_object_id();
     // Preserve `card_id`, face state, and intrinsic token abilities so the
     // token copy retains the copied permanent's triggered and activated
@@ -5208,6 +5218,7 @@ fn copy_permanent(state: &mut GameState, target: ObjectId, explicit_controller: 
     state.emit(GameEvent::EntersBattlefield {
         object_id: id, from_zone: Zone::Stack, was_cast: false,
     });
+    id
 }
 
 fn counter_stack_entry_to(

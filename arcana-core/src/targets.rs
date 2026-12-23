@@ -351,6 +351,31 @@ impl TargetFilter {
         Self::OwnedBy { filter: Box::new(self), owner }
     }
 
+    /// Was `id` one of these when it was dealt damage? What is still where it
+    /// was is asked as a target is. A permanent that has since left the
+    /// battlefield, as one dealt lethal damage has by the time the damage is
+    /// read, is judged as it last existed there (CR 603.10a; A1.5fe).
+    pub(crate) fn matched_when_damaged(
+        &self, id: ObjectId, state: &GameState, source: ObjectId, source_controller: PlayerId,
+    ) -> bool {
+        if state.objects.get(id).is_some() {
+            return self.matches(&TargetChoice::Object(id), state, source, source_controller);
+        }
+        let (Some(o), Some(chars)) = (state.lki(id), state.last_known_characteristics(id))
+            else { return false; };
+        if !o.zone.is_battlefield() { return false; }
+        let is = |t: u16| chars.types.0 & t != 0;
+        match self {
+            TargetFilter::OwnedBy { filter, owner } => owner.matches(o.owner, source_controller)
+                && filter.matched_when_damaged(id, state, source, source_controller),
+            TargetFilter::Creature | TargetFilter::CreatureOrPlayer => is(TypeLine::CREATURE),
+            TargetFilter::AnyTarget => is(TypeLine::CREATURE | TypeLine::PLANESWALKER),
+            TargetFilter::Permanent(f) =>
+                f.matches_in_layer(o, chars, state, source, source_controller),
+            _ => false,
+        }
+    }
+
     /// Is `choice` a legal target under this filter, given current state?
     ///
     /// Pure filter check — does not consult any outer controller
