@@ -74,13 +74,24 @@ Environment variables (all optional):
 | `PORT` | Bind port. | `8080` |
 | `ARCANA_ART_CACHE` | Directory for cached Scryfall card-art images. | `$HOME/.cache/arcana/art` (or a temp dir if `$HOME` is unset) |
 | `ARCANA_GAME_STORE` | Directory of finished solo games, shown at `/games` (about 10 KB each), each with a review of the player's choices that the server makes once the game is over (`<id>.review.gz`, a few seconds of one core) and, once asked for on the game's page, one of the opponent's (`<id>.review-opponent.gz`). Empty keeps none. | `$HOME/.local/share/arcana/games` |
-| `ARCANA_DECK_LIBRARY` | Directory of deck lists to play with and against, shown at `/library`: Arena or MTGO text files (`.txt`), one folder inside it per format, named for the format or its code (`Pioneer` or `PI`). Read once, when the library is first opened. Empty keeps none. | `$HOME/.local/share/arcana/library` |
+| `ARCANA_DECK_LIBRARY` | Directory of deck lists to play with and against, shown under Library on `/decks`: Arena or MTGO text files (`.txt`), one folder inside it per format, named for the format or its code (`Pioneer` or `PI`). Read once, when the library is first opened. Empty keeps none. | `$HOME/.local/share/arcana/library` |
 | `MATCH_STATE_DIR` | Directory to persist networked matches and open lobbies to (opt-in; unset means both are memory-only and don't survive a restart). | unset |
 | `MATCH_TIMEOUT_SECS` | How long a networked match waits for a vanished peer before reaping it, and how long an open lobby outlives its host's last poll. | `60` |
 
 Solo-game routes (`/state`, `/action`, `/new`, `/games/store`, …) are restricted to the host
 machine even on a LAN bind; the `/lobby/*` and `/m/*` networked-match routes
 are the ones meant to be reachable by a guest.
+
+The deckbuilder (`/deck`) searches the catalog with one line in Scryfall's
+syntax, as far as the catalog answers it: a name, `t:`, `c:`, `id:`, `mv`,
+`pow`, `tou`, `loy`, `r:` and `kw:`, with `-`, `or` and brackets. Rarity,
+color identity and the mana a land makes come from
+`arcana-web/data/card-facts.tsv`, made from Scryfall's oracle-cards file by
+
+    SCRYFALL_ORACLE=<oracle-cards.jsonl.gz> \
+      cargo test -p arcana-web --lib -- --ignored regenerate_card_facts
+
+A card landed since the table was made is found by everything but rarity.
 
 `/analysis` (`/records` until the hub, and still answered from there) reads
 the kept games as one row per seat per game (`/records/store`, host only; column names follow 17Lands' public game data where the two agree)

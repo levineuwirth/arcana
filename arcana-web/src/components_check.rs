@@ -11,7 +11,7 @@
 use crate::theme_contrast::{rules, stylesheet, FILES};
 
 const APP_JS: &str = include_str!("../static/app.js");
-const PAGES: &[&str] = &["index.html", "hub.html", "deck.html", "decks.html", "games.html", "library.html", "analysis.html"];
+const PAGES: &[&str] = &["index.html", "hub.html", "deck.html", "decks.html", "games.html", "analysis.html"];
 
 fn page(name: &str) -> &'static str {
     FILES.iter().find(|f| f.0 == name).map(|f| f.1).expect("a page in FILES")

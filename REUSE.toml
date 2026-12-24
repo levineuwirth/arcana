@@ -13,9 +13,10 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Levi Neuwirth"
 SPDX-License-Identifier = "MIT"
 
-# Card data from Scryfall, kept as test fixtures.
+# Card data from Scryfall: test fixtures, and the deckbuilder's table of
+# rarities, color identities and the mana lands make.
 [[annotations]]
-path = ["arcana-gen/testdata/oracle-cards-sample.jsonl.gz", "arcana-cards/tests/printed_faces.tsv"]
+path = ["arcana-gen/testdata/oracle-cards-sample.jsonl.gz", "arcana-cards/tests/printed_faces.tsv", "arcana-web/data/card-facts.tsv"]
 SPDX-FileCopyrightText = "Wizards of the Coast LLC"
 SPDX-License-Identifier = "LicenseRef-Wizards-Fan-Content"
 

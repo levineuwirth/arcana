@@ -61,6 +61,43 @@
     return wrap;
   };
 
+  /* ---- A deck's tile ------------------------------------------------------ */
+  // Its colors, and over them the card that stands for it. The hub and Decks
+  // draw a deck the same way; where the art cannot be had the colors stand alone.
+  const MANA_VAR = { W: "--mana-w", U: "--mana-u", B: "--mana-b", R: "--mana-r", G: "--mana-g", C: "--mana-c" };
+  Arcana.paintTile = function (box, letters, cardName) {
+    const ls = (letters && letters.length) ? letters : ["C"];
+    const vars = ls.map((c) => "var(" + (MANA_VAR[c] || "--mana-c") + ")");
+    const step = 100 / vars.length;
+    box.style.background = vars.length === 1 ? vars[0]
+      : "linear-gradient(135deg, " + vars.map((v, i) => v + " " + (i * step) + "% " + ((i + 1) * step) + "%").join(", ") + ")";
+    box.replaceChildren();
+    if (!cardName) return;
+    const img = document.createElement("img");
+    img.alt = cardName; img.src = Arcana.art(cardName);
+    img.onerror = () => img.remove();
+    box.appendChild(img);
+  };
+
+  /* ---- How this is read --------------------------------------------------- */
+  // What a table's columns mean, closed until it is asked for (D58): a list
+  // of [term, meaning] pairs. Styled by `.how` in theme.css.
+  Arcana.how = function (items) {
+    const list = document.createElement("ul");
+    for (const [term, text] of items) {
+      const li = document.createElement("li"), b = document.createElement("b");
+      b.textContent = term + ".";
+      li.append(b, " " + text);
+      list.append(li);
+    }
+    const summary = document.createElement("summary");
+    summary.textContent = "How this is read";
+    const box = document.createElement("details");
+    box.className = "how";
+    box.append(summary, list);
+    return box;
+  };
+
   /* ---- Card art ---------------------------------------------------------- */
   // Go through our own /art proxy, which caches images to disk and throttles the
   // Scryfall fetch — so browsing many cards doesn't hit Scryfall's rate limit.

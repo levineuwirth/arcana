@@ -51,15 +51,6 @@
   .more { margin-top: 10px; }
   .note { color: var(--text-muted); font-size: 14px; line-height: 1.5; margin: 28px 0 0; }
 
-  /* ---- what a column means: closed until asked for ---- */
-  details.how { margin-top: 2px; }
-  details.how summary { display: inline-block; padding: 10px 0; font-size: 15px; color: var(--text-muted); cursor: pointer;
-                        text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
-  details.how summary:hover { color: var(--text); }
-  details.how ul { margin: 0 0 8px; padding-left: 20px; font-size: 15px; line-height: 1.5; max-width: 68ch; }
-  details.how li { margin: 6px 0; }
-  details.how b { font-weight: 600; }
-
   /* ---- a list's games ---- */
   .played .res { font-family: var(--font-serif); font-weight: 600; }
   .played .res.lost { color: var(--danger); }
@@ -160,12 +151,7 @@
   }
   /** A share and the count behind it: "93% 304 of 327". */
   const share = (k, n, cls) => h("td", "num tnum" + (cls ? " " + cls : ""), pct(k / n) + " ", h("span", "of", k.toLocaleString() + " of " + n.toLocaleString()));
-  /** What each column means, closed until it is asked for: [term, meaning] pairs. */
-  function how(items) {
-    const list = h("ul");
-    for (const [term, text] of items) list.append(h("li", "", null, h("b", "", term + "."), " " + text));
-    return h("details", "how", null, h("summary", "", "How this is read"), list);
-  }
+  const how = A.how;
   const won = (t) => t.w + " of " + t.n + (t.d ? ", " + t.d + " drawn" : "");
   /** "second", "second and third", "second, third and fourth". */
   const series = (xs) => xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];

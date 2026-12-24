@@ -29,8 +29,11 @@
 //!   nothing is applied.
 //! * `POST /bottom` → body `{ "ids": [N, …] }`, the London-mulligan bottoming:
 //!   put the chosen cards on the bottom of the library. Malformed → 400.
-//! * `POST /search` → body `CardQuery` (name/colors/types/keywords/cmc/limit), the
-//!   catalog query for deckbuilding; returns `[CardInfo, …]` (capped at 200).
+//! * `POST /search` → body `{ q, colors, lands, limit }`, the deckbuilder's card
+//!   search (`cardsearch`): `q` is a line in Scryfall's syntax, `colors` the
+//!   color buttons that are down, `lands` the land button. Returns
+//!   `{ cards: [CardInfo, …], total }`, the cards capped at 200; a line that
+//!   cannot be read → 400 with the reason.
 //! * `GET  /formats`→ built-in `[FormatSpec]` for the legality selector.
 //! * `POST /import` → body `{ "text": "<deck list>" }`, parse Arena/MTGO format →
 //!   resolved `ImportedDeck` (main/sideboard CardInfos + unresolved names).
@@ -69,7 +72,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use arcana_core::catalog::{CardInfo, CardQuery};
+use arcana_web::cardsearch::{CardSearch, Found};
 use arcana_core::deck::{check_legality, builtin_formats, FormatSpec, LegalityReport};
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
@@ -99,7 +102,6 @@ const HUB_HTML: &str = include_str!("../static/hub.html");
 const DECKS_HTML: &str = include_str!("../static/decks.html");
 /// The finished games, and a viewer that steps through one.
 const GAMES_HTML: &str = include_str!("../static/games.html");
-const LIBRARY_HTML: &str = include_str!("../static/library.html");
 const ANALYSIS_HTML: &str = include_str!("../static/analysis.html");
 /// The deckbuilder page (browse the catalog, build a deck, play it).
 const DECK_HTML: &str = include_str!("../static/deck.html");
@@ -120,7 +122,7 @@ enum Command {
     PassUntil { target: PassUntil, reply: oneshot::Sender<StateResponse> },
     AllCardNames { reply: oneshot::Sender<Vec<String>> },
     Bottom { ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
-    Search { query: CardQuery, reply: oneshot::Sender<Vec<CardInfo>> },
+    Search { query: CardSearch, reply: oneshot::Sender<Result<Found, String>> },
     Import { text: String, reply: oneshot::Sender<ImportedDeck> },
     Legality {
         main: Vec<(CardId, u32)>,
@@ -774,7 +776,7 @@ fn run_worker(
                 let _ = reply.send(res);
             }
             Command::Search { query, reply } => {
-                let _ = reply.send(arcana_core::catalog::query(core.registry(), &query));
+                let _ = reply.send(arcana_web::cardsearch::find(core.registry(), &query));
             }
             // Both read text or numbers a player sent. A panic in either
             // drops the reply (the route answers 500) and leaves the worker
@@ -988,8 +990,10 @@ async fn deckbuilder() -> Html<&'static str> {
     Html(DECK_HTML)
 }
 
-async fn library_page() -> Html<&'static str> {
-    Html(LIBRARY_HTML)
+/// `/library` was the library's own page before it became a switch on Decks
+/// (D58): a link kept from then opens the library there, with what it asked.
+async fn library_moved(uri: axum::http::Uri) -> Redirect {
+    Redirect::permanent(&uri.query().map_or("/decks?view=library".to_string(), |q| format!("/decks?view=library&{q}")))
 }
 
 /// Something from the library, read off the async threads: the first look
@@ -1828,18 +1832,17 @@ async fn post_bottom(State(app): State<AppState>, body: String) -> Response {
 }
 
 async fn post_search(State(app): State<AppState>, body: String) -> Response {
-    // Lenient: empty body is an unconstrained query. Cap results for the UI
-    // unless the client asked for a specific limit (the catalog is huge).
-    let mut query: CardQuery = serde_json::from_str(&body).unwrap_or_default();
-    if query.limit.is_none() {
-        query.limit = Some(200);
-    }
+    // Lenient: an empty body asks for every card. What is sent is capped
+    // (the catalog is some twenty thousand cards); the count is not.
+    let mut query: CardSearch = serde_json::from_str(&body).unwrap_or_default();
+    query.limit = Some(query.limit.unwrap_or(200).min(2000));
     let (reply, rx) = oneshot::channel();
     if app.tx.send(Command::Search { query, reply }).is_err() {
         return worker_gone();
     }
     match rx.await {
-        Ok(results) => Json(results).into_response(),
+        Ok(Ok(found)) => Json(found).into_response(),
+        Ok(Err(why)) => (StatusCode::BAD_REQUEST, err(why)).into_response(),
         Err(_) => worker_gone(),
     }
 }
@@ -2099,7 +2102,7 @@ fn router(state: AppState) -> Router {
         .route("/duel", get(index))
         .route("/decks", get(decks))
         .route("/games", get(games_page))
-        .route("/library", get(library_page))
+        .route("/library", get(library_moved))
         .route("/analysis", get(analysis_page))
         .route("/records", get(records_moved))
         .route("/deck", get(deckbuilder))
@@ -2304,7 +2307,7 @@ mod http_tests {
     /// The front page is the hub, with the four places and no others, and the
     /// address Analysis had before it still opens it with what was asked (D58).
     #[tokio::test]
-    async fn the_hub_is_the_front_page_and_records_still_opens_analysis() {
+    async fn the_hub_is_the_front_page_and_the_old_addresses_still_open() {
         let s = server("hub", false);
         let (status, body) = send(&s, LAN_PEER, "GET", "/", "").await;
         assert_eq!(status, StatusCode::OK);
@@ -2314,7 +2317,8 @@ mod http_tests {
         assert_eq!(places, ["/games", "/analysis", "/decks", "/deck"]);
         assert!(body.contains("id=\"begin\"") && body.contains(">Play</button>"), "the one action");
 
-        for (asked, sent_to) in [("/records", "/analysis"), ("/records?deck=9342aaed4405ac21&pilot=bot:easy", "/analysis?deck=9342aaed4405ac21&pilot=bot:easy")] {
+        for (asked, sent_to) in [("/records", "/analysis"), ("/records?deck=9342aaed4405ac21&pilot=bot:easy", "/analysis?deck=9342aaed4405ac21&pilot=bot:easy"),
+                                 ("/library", "/decks?view=library"), ("/library?pick=foe", "/decks?view=library&pick=foe")] {
             let mut req = axum::http::Request::builder().uri(asked).body(Body::empty()).unwrap();
             req.extensions_mut().insert(ConnectInfo(SocketAddr::from((LAN_PEER, 40000))));
             let resp = s.app.clone().oneshot(req).await.unwrap();
@@ -2937,8 +2941,8 @@ mod http_tests {
         assert!(hand.len() == 7 && hand.iter().all(|n| ["Mountain", "Shock", "Goblin Guide"].contains(n)), "{hand:?}");
 
         // The page is anyone's; the lists are files on the host's disk.
-        let (status, body) = send(&s, LAN_PEER, "GET", "/library", "").await;
-        assert!(status == StatusCode::OK && body.contains("Deck library"), "{status}");
+        let (status, body) = send(&s, LAN_PEER, "GET", "/decks?view=library", "").await;
+        assert!(status == StatusCode::OK && body.contains("id=\"see-library\""), "{status}");
         for uri in ["/library/store", "/library/store/deck?id=PI/red", "/library/store/random"] {
             let (status, body) = send(&s, LAN_PEER, "GET", uri, "").await;
             assert_eq!(status, StatusCode::FORBIDDEN, "{uri}: {body}");

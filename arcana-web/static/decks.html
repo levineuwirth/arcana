@@ -5,62 +5,85 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Arcana — My Decks</title>
+<title>Arcana — Decks</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("arcana.theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <link rel="stylesheet" href="/theme.css" />
 <link rel="stylesheet" href="/assets/mana.css" />
 <style>
-  /* My Decks is a working page (D15): a plain register on a flat page.
-     The top bar, buttons, badges, modal, identity dots and empty state are
-     shared (theme.css); this keeps the page's layout and its own variants. */
-  html, body { height: 100%; }
+  /* Decks is a working page (D15, D58): the player's own lists and the
+     library's, one switch between them and one search over both. A row
+     opens to its cards; what a deck is called in a game, and the card that
+     stands for it, are set there. */
   body { min-height: 100dvh; display: flex; flex-direction: column; }
-  .hall { flex: 1; width: min(1180px, 94vw); margin: 0 auto; padding: 22px 0 48px; }
-  .hall-title { margin: 4px 0 16px; }
-  .hall-title h1 { font-size: 24px; margin: 0; }
-  .hall-title p { color: var(--text-muted); margin: 4px 0 0; font-size: 13px; }
+  /* What is hidden stays hidden, whatever its class lays out. */
+  [hidden] { display: none !important; }
+  main { flex: 1; width: min(1040px, 92vw); margin: 0 auto; padding: 36px 0 64px; }
+  h1 { font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .which { display: flex; gap: 6px; }
+  .which .n { margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .tools input[type="search"] { width: min(240px, 92vw); }
+  .lead { color: var(--text-muted); font-size: 15px; line-height: 1.5; margin: 0; max-width: 68ch; }
+  .said { margin: 14px 0 0; font-size: 15px; color: var(--text-muted); }
+  .said:empty { display: none; }
+  .picking { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 18px 0 0; padding: 10px 14px;
+             border: 1px solid var(--link); border-radius: var(--radius-panel); font-size: 15px; }
+  #view { margin-top: 24px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 14px; }
+  .filters .set { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filters .chip .n { color: var(--text-muted); margin-left: 5px; font-variant-numeric: tabular-nums; }
+  .filters .chip.active .n { color: inherit; }
+  .filters label { display: inline-flex; gap: 7px; align-items: center; font-size: 14px; color: var(--text-muted); }
+  .filters .lead { margin-left: auto; }
 
-  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  /* ---- the lists ---- */
+  .lists { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .lists > li { border-bottom: 1px solid var(--border-muted); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 0; }
+  .lists > li.child .row { padding-left: 34px; }
+  .tile { flex: none; width: 46px; height: 64px; border-radius: 3px; border: 1px solid var(--border); overflow: hidden; background: var(--bg-offset); }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .lists > li.child .tile { width: 36px; height: 50px; }
+  .main { flex: 1 1 260px; min-width: 0; }
+  .name { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-width: 0; }
+  .name button { border: 0; background: none; padding: 0; text-align: left; color: var(--text);
+                 font-family: var(--font-serif); font-weight: 500; font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+  .lists > li.child .name button, .lists.library .name button { font-size: 19px; }
+  .name button:hover:not(:disabled) { background: none; color: var(--link-hover); }
+  .what, .keys { color: var(--text-muted); font-size: 15px; line-height: 1.45; margin-top: 2px; overflow-wrap: anywhere; }
+  .what .short { color: var(--danger); }
+  .what .add { color: var(--added); } .what .rem { color: var(--removed); }
+  .record { flex: 0 1 170px; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .record.none { color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: flex-end; }
+  .acts a.plain { font-size: 15px; }
+  .more { margin-top: 16px; }
 
-  /* a family: a root deck + its forks/variations */
-  .family { margin: 0 0 26px; }
-  .family-line { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: start; }
-  .children { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-  .children:empty::before { content: "No forks or variations yet."; color: var(--text-faint); font-size: 12px; font-style: italic; }
-  /* A phone has no room for a deck beside its variations: they go under it. */
-  @media (max-width: 640px) {
-    .family-line { grid-template-columns: minmax(0, 1fr); }
-    .children { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-  }
-
-  .deck.panel { overflow: hidden; display: flex; flex-direction: column; --faction: var(--link); }
-  .deck .banner { height: 4px; background: var(--faction); }
-  .deck .art { aspect-ratio: 1.5; background: var(--bg-nav); overflow: hidden; }
-  .deck .art img { width: 100%; height: 100%; object-fit: cover; }
-  .deck .art.ph { display: flex; align-items: center; justify-content: center; color: var(--text-faint); font-size: 12px; }
-  .deck .body { padding: 11px 13px 12px; display: flex; flex-direction: column; gap: 7px; }
-  .deck .nm { font-family: var(--font-serif); font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .deck.child .nm { font-size: 15px; }
-  .meta { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: 12px; flex-wrap: wrap; }
-  .ddiff { font-size: 11px; color: var(--text-faint); }
-  .ddiff .add { color: var(--added); } .ddiff .rem { color: var(--removed); }
-
-  .actions { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 2px; }
-  .actions a { cursor: pointer; font-size: 12px; color: var(--text-muted); }
-  .actions a:hover { color: var(--link-hover); }
-  .actions a.primary { color: var(--link); font-weight: 600; }
-  .actions a.danger:hover { color: var(--danger); }
+  /* ---- one list, opened ---- */
+  .detail { padding: 2px 0 20px; }
+  .lists > li.child .detail { padding-left: 34px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 28px; }
+  .cards h3 { margin: 8px 0 4px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .cards ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.7; }
+  .cards li { display: flex; gap: 8px; align-items: baseline; }
+  .cards .n { min-width: 1.4em; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cards .c { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .cards .cost { white-space: nowrap; font-size: 12px; }
+  .cards .gone h3, .cards .gone .c { color: var(--danger); }
+  .about { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; margin-top: 16px; }
+  .about label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-muted); }
+  .about input, .about select { width: 200px; max-width: 80vw; }
+  .does { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
   .muted { color: var(--text-muted); }
 
-  /* ---- inspector: version history + compare ---- */
+  /* ---- import, and the inspector: version history + compare ---- */
   #imp .modal-card { width: min(560px, 92vw); }
   #imp textarea { width: 100%; height: 40vh; resize: vertical; font-family: var(--font-mono); font-size: 12px; }
   #imp .report { margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
   #imp .report p { margin: 0 0 6px; }
   #imp .modal-foot { justify-content: space-between; gap: 10px; }
-  .said { margin: -10px 0 22px; font-size: 14px; color: var(--text-muted); }
-  .said:empty { display: none; }
   #inspect .modal-card { width: min(960px, 96vw); }
   #inspect .modal-body { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
   @media (max-width: 740px) { #inspect .modal-body { grid-template-columns: 1fr; } }
@@ -76,26 +99,38 @@
   .diffcol .none { color: var(--text-faint); font-size: 12px; font-style: italic; }
   .ver { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border-muted); flex-wrap: wrap; }
   .ver .vlabel { font-size: 13px; } .ver .spacer { flex: 1; }
+
+  @media (max-width: 700px) {
+    main { padding-top: 22px; }
+    .tools input[type="search"] { width: 100%; }
+    .name button { font-size: 21px; }
+    .record { flex-basis: auto; }
+    .acts { justify-content: flex-start; }
+    .lists > li.child .row, .lists > li.child .detail { padding-left: 16px; }
+  }
 </style>
 </head>
 <body>
-  <header class="topbar" data-label="my decks">
+  <header class="topbar" data-label="decks">
     <span class="spacer"></span>
   </header>
 
-  <main class="hall">
-    <div class="hall-title">
-      <h1>My Decks</h1>
-      <p>Your collection — fork a list, spin variations, and track the lineage.</p>
-    </div>
-    <div class="toolbar">
-      <button class="primary" id="new">+ New deck</button>
-      <button id="import">Import a list</button>
-      <a class="btn" href="/library">Browse the library</a>
-      <a class="btn" href="/deck">Open the deckbuilder</a>
+  <main>
+    <div class="top">
+      <h1>Decks</h1>
+      <div class="tools">
+        <div class="which" id="which" role="group" aria-label="Which lists">
+          <button class="chip" id="see-yours" aria-pressed="true">Yours <span class="n" id="n-yours"></span></button>
+          <button class="chip" id="see-library" aria-pressed="false">Library <span class="n" id="n-library"></span></button>
+        </div>
+        <input type="search" id="search" placeholder="Deck or card name" aria-label="Search by deck or card name" />
+        <button id="import">Import a list</button>
+        <button class="primary" id="new">New deck</button>
+      </div>
     </div>
     <p class="said" id="said" aria-live="polite"></p>
-    <div id="families"></div>
+    <div class="picking" id="picking" hidden></div>
+    <div id="view"><p class="lead">Loading…</p></div>
   </main>
 
   <div class="modal" id="imp" hidden>
@@ -139,103 +174,187 @@
   <script src="/app.js"></script>
   <script>
   const A = window.Arcana;
+  const view = document.getElementById("view");
+  const search = document.getElementById("search");
+  const ASKED = new URLSearchParams(location.search);
+  /** Reached from the hub to choose a deck there: "you" or "foe". */
+  const PICK = { you: "you", foe: "foe" }[ASKED.get("pick")] || null;
+  const PAGE = 60;
 
-  const MANA_VAR = { W:"--mana-w", U:"--mana-u", B:"--mana-b", R:"--mana-r", G:"--mana-g", C:"--mana-c" };
-  const identityCache = new Map(); // deckId -> view
-  let sampleEmpty = null;
-
-  function renderPips(letters) {
-    const span = document.createElement("span"); span.className = "pips";
-    for (const c of (letters && letters.length ? letters : ["C"])) {
-      const d = document.createElement("span"); d.className = "pip " + c; span.appendChild(d);
-    }
-    return span;
+  /** An element with a class, text and children. All text goes in as text: a
+      list's name is whatever its player or its file says. */
+  function h(tag, cls, text, ...kids) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    e.append(...kids);
+    return e;
   }
+  const plural = (n, one, many) => n.toLocaleString() + " " + (n === 1 ? one : many || one + "s");
+  const COLOR = { W: "white", U: "blue", B: "black", R: "red", G: "green", C: "colorless" };
+  const series = (xs) => xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const link = (text, href, cls) => { const a = h("a", cls || "", text); a.href = href; return a; };
+  const hub = (side, id) => "/?" + (side === "foe" ? "foe" : "lib") + "=" + encodeURIComponent(id);
+
+  const S = {
+    view: PICK || ASKED.get("view") === "library" ? "library" : "yours",
+    typed: "",                        // what is in the search box
+    open: new Set(ASKED.get("open") ? [ASKED.get("open")] : []),   // the player's decks that are opened
+    records: null,                    // deck key -> { w, l, d }, on the computer that keeps the games
+    lib: { group: null, q: "", colors: new Set(), all: false, found: null, decks: [], opened: new Map(), asked: 0 },
+  };
+
+  /* ---- the cards of a list, by kind ------------------------------------- */
+  /** A list's cards by kind, its sideboard, and what Arcana lacks. */
+  function cards(list) {
+    const box = h("div", "cards");
+    const part = (title, entries, cls) => {
+      if (!entries.length) return;
+      const ul = h("ul");
+      let n = 0;
+      for (const e of entries) {
+        n += e.count;
+        const li = h("li", "", null, h("span", "n", e.count), h("span", "c", e.name));
+        if (e.cost) { const cost = h("span", "cost"); cost.append(A.renderMana(e.cost)); li.append(cost); }
+        ul.append(li);
+      }
+      box.append(h("div", cls || "", null, h("h3", "", title + " (" + n + ")"), ul));
+    };
+    const known = (entries) => entries.filter((e) => e.info);
+    const of = (entries, keep) => known(entries).filter((e) => keep(e.info)).map((e) => ({ count: e.count, name: e.info.name, cost: e.info.mana_cost }));
+    part("Creatures", of(list.main, (i) => i.is_creature && !i.is_land));
+    part("Other spells", of(list.main, (i) => !i.is_creature && !i.is_land));
+    part("Lands", of(list.main, (i) => i.is_land));
+    part("Sideboard", of(list.sideboard || [], () => true));
+    const side = new Map(list.unresolved_sideboard || []);
+    const gone = (list.unresolved || []).map(([name, n]) => {
+      const inSide = side.get(name) || 0;
+      return { count: n, name: name + (inSide === n ? " (sideboard)" : inSide ? " (" + inSide + " in the sideboard)" : "") };
+    });
+    part("Not in Arcana yet", gone, "gone");
+    if (!box.children.length) box.append(h("p", "muted", "No cards yet."));
+    return box;
+  }
+
+  /* ---- Yours ------------------------------------------------------------- */
+  const identityCache = new Map(); // deckId -> view
 
   async function identityFor(deck) {
     if (identityCache.has(deck.id)) return identityCache.get(deck.id);
     const ids = A.Decks.ids(deck.id).main;
-    let view = { identity: { name: deck.name, archetype: "", colors: 0 }, colors: [], portrait_name: null };
+    let got = { identity: { name: deck.name, archetype: "", colors: 0 }, colors: [], portrait_name: null, portrait_candidates: [], key: null };
     if (ids.length) {
-      try { view = await A.Api.deckIdentity(ids, deck.name); } catch {}
+      try { got = await A.Api.deckIdentity(ids, deck.name); } catch {}
     }
     // apply this deck's saved identity overrides
     if (deck.identity) {
-      if (deck.identity.name) view.identity.name = deck.identity.name;
-      if (deck.identity.archetype) view.identity.archetype = deck.identity.archetype;
+      if (deck.identity.name) got.identity.name = deck.identity.name;
+      if (deck.identity.archetype) got.identity.archetype = deck.identity.archetype;
       if (deck.identity.portrait != null) {
-        view.identity.portrait = deck.identity.portrait;
-        const c = (view.portrait_candidates || []).find((c) => c.id === deck.identity.portrait);
-        if (c) view.portrait_name = c.name;
+        got.identity.portrait = deck.identity.portrait;
+        const c = (got.portrait_candidates || []).find((c) => c.id === deck.identity.portrait);
+        if (c) got.portrait_name = c.name;
       }
     }
-    identityCache.set(deck.id, view);
-    return view;
+    identityCache.set(deck.id, got);
+    return got;
   }
 
-  function countOf(deck) { return A.Decks.ids(deck.id).main.length; }
+  /** Each list's record in the kept games, the player's own games only. The
+      games are the host computer's: elsewhere there is no record to show. */
+  async function loadRecords() {
+    try {
+      const by = new Map();
+      for (const r of (await A.Api.records()).rows) {
+        if (!r.human) continue;
+        const t = by.get(r.deck) || { w: 0, l: 0, d: 0 };
+        if (r.won === true) t.w++; else if (r.won === false) t.l++; else t.d++;
+        by.set(r.deck, t);
+      }
+      S.records = by;
+    } catch (e) { S.records = null; }
+  }
 
-  function deckCard(deck, isRoot) {
-    const view = identityCache.get(deck.id) || { identity: { name: deck.name }, colors: [] };
-    const el = document.createElement("div");
-    el.className = "deck panel " + (isRoot ? "root" : "child");
-    const f = (view.colors && view.colors[0]) ? "var(" + MANA_VAR[view.colors[0]] + ")" : "var(--link)";
-    el.style.setProperty("--faction", f);
+  /** What changed from a deck's parent: cards in, cards out. */
+  function delta(deck) {
+    const d = A.Decks.diff(A.Decks.content(deck.parent).main, A.Decks.content(deck.id).main);
+    const add = d.added.reduce((n, e) => n + e.count, 0) + d.changed.reduce((n, e) => n + Math.max(0, e.to - e.from), 0);
+    const rem = d.removed.reduce((n, e) => n + e.count, 0) + d.changed.reduce((n, e) => n + Math.max(0, e.from - e.to), 0);
+    return { add, rem };
+  }
 
-    const banner = document.createElement("div"); banner.className = "banner"; el.appendChild(banner);
+  function deckRow(deck, isRoot) {
+    const got = identityCache.get(deck.id) || { identity: { name: deck.name }, colors: [] };
+    const content = A.Decks.content(deck.id);
+    const count = (entries) => entries.reduce((n, e) => n + e.count, 0);
+    const li = h("li", isRoot ? "" : "child");
+    li.dataset.id = deck.id;
 
-    const art = document.createElement("div"); art.className = "art";
-    if (view.portrait_name) {
-      const img = document.createElement("img"); img.src = A.artCrop(view.portrait_name); img.alt = view.portrait_name;
-      img.onerror = () => { img.onerror = null; img.src = A.art(view.portrait_name); };
-      art.appendChild(img);
-    } else { art.classList.add("ph"); art.textContent = "no cards yet"; }
-    el.appendChild(art);
-
-    const body = document.createElement("div"); body.className = "body";
-    const nm = document.createElement("div"); nm.className = "nm";
-    nm.appendChild(document.createTextNode(view.identity.name || deck.name));
-    const badge = document.createElement("span");
-    badge.className = "badge " + deck.relation + (deck.relation === "native" ? " accent" : "");
-    badge.textContent = deck.relation;
-    nm.appendChild(badge);
-    body.appendChild(nm);
-
-    const meta = document.createElement("div"); meta.className = "meta";
-    meta.appendChild(renderPips(view.colors));
-    const arch = (view.identity.archetype || "").trim();
-    meta.appendChild(document.createTextNode((arch ? arch + " · " : "") + countOf(deck) + " cards"));
-    body.appendChild(meta);
-
-    // diff vs parent (forks/variations) — a teaser of the compare view
-    if (deck.parent) {
-      const pc = A.Decks.content(deck.parent).main, cc = A.Decks.content(deck.id).main;
-      const d = A.Decks.diff(pc, cc);
-      const add = d.added.reduce((n, e) => n + e.count, 0) + d.changed.reduce((n, e) => n + Math.max(0, e.to - e.from), 0);
-      const rem = d.removed.reduce((n, e) => n + e.count, 0) + d.changed.reduce((n, e) => n + Math.max(0, e.from - e.to), 0);
-      const dd = document.createElement("div"); dd.className = "ddiff";
-      dd.innerHTML = (add || rem)
-        ? 'vs parent: <span class="add">+' + add + '</span> <span class="rem">−' + rem + '</span>'
-        : "identical to parent";
-      body.appendChild(dd);
+    const tile = h("div", "tile");
+    tile.setAttribute("aria-hidden", "true");
+    A.paintTile(tile, got.colors, got.portrait_name);
+    const open = h("button", "", got.identity.name || deck.name);
+    open.setAttribute("aria-expanded", S.open.has(deck.id));
+    const main = count(content.main), side = count(content.side || []);
+    const what = h("div", "what", plural(main, "card") + (side ? " and a " + side + "-card sideboard" : "") +
+      (main ? ", " + (got.colors && got.colors.length ? series(got.colors.map((c) => COLOR[c])) : "colorless") : ""));
+    const parent = deck.parent && A.Decks.get(deck.parent);
+    if (parent) {
+      const d = delta(deck);
+      what.append(h("div", "", (deck.relation === "variation" ? "A variation of " : "A fork of ") + parent.name + (d.add || d.rem ? ", " : ", the same cards"),
+        ...(d.add || d.rem ? [h("span", "add", "+" + d.add), " ", h("span", "rem", "−" + d.rem)] : [])));
     }
+    const kids = [tile, h("div", "main", null, h("div", "name", null, open), what)];
+    const acts = h("div", "acts");
+    if (S.records) {
+      const t = got.key && S.records.get(got.key);
+      kids.push(h("div", "record" + (t ? "" : " none"), t ? t.w + " won, " + t.l + " lost" + (t.d ? ", " + t.d + " drawn" : "") : "No games yet"));
+      if (t) acts.append(link("Analysis", "/analysis?deck=" + encodeURIComponent(got.key) + "&pilot=you", "plain"));
+    }
+    if (main >= 7) acts.append(link("Play this", "/?deck=" + encodeURIComponent(deck.id), "btn"));
+    else acts.append(link("Edit", "/deck?deck=" + encodeURIComponent(deck.id), "btn"));
+    kids.push(acts);
+    li.append(h("div", "row", null, ...kids));
 
-    const actions = document.createElement("div"); actions.className = "actions";
-    const link = (label, fn, cls) => { const a = document.createElement("a"); a.textContent = label; if (cls) a.className = cls; a.onclick = fn; return a; };
-    actions.append(
-      link("Open", () => { location.href = "/deck?deck=" + deck.id; }, "primary"),
-      link("Play", () => { location.href = "/?deck=" + deck.id; }),
-      link("History", () => openInspect(deck)),
-      link("Fork", () => doFork(deck, "fork")),
-      link("Vary", () => doFork(deck, "variation")),
-      link("Rename", () => doRename(deck)),
-      link("Duplicate", () => { A.Decks.duplicate(deck.id); refresh(); }),
-      link("Export", () => doExport(deck)),
-      link("Delete", () => doDelete(deck), "danger"),
-    );
-    body.appendChild(actions);
-    el.appendChild(body);
-    return el;
+    open.onclick = () => {
+      if (!S.open.delete(deck.id)) S.open.add(deck.id);
+      paintYours();
+    };
+    if (S.open.has(deck.id)) li.append(detail(deck, got, content));
+    return li;
+  }
+
+  /** A deck opened: its cards, what it is called in a game, and what can be done with it. */
+  function detail(deck, got, content) {
+    const box = h("div", "detail", null, cards({ main: content.main, sideboard: content.side || [] }));
+    const set = (part) => {
+      const id = got.identity;
+      A.Decks.setIdentity(deck.id, Object.assign({ name: id.name, archetype: id.archetype, portrait: id.portrait }, part));
+      identityCache.delete(deck.id);
+      refresh();
+    };
+    const field = (label, control) => h("label", "", label, control);
+    const name = h("input"); name.type = "text"; name.maxLength = 40; name.value = got.identity.name || deck.name;
+    name.onchange = () => set({ name: name.value.trim() || deck.name });
+    const arch = h("select");
+    for (const a of ["aggro", "midrange", "control"]) arch.add(new Option(cap(a), a));
+    arch.value = got.identity.archetype || "midrange";
+    arch.onchange = () => set({ archetype: arch.value });
+    const card = h("select");
+    for (const c of got.portrait_candidates || []) card.add(new Option(c.name, String(c.id)));
+    if (got.identity.portrait != null) card.value = String(got.identity.portrait);
+    card.onchange = () => set({ portrait: Number(card.value) });
+    const about = h("div", "about", null, field("Its name in a game", name), field("Archetype", arch));
+    if (card.options.length) about.append(field("Its card", card));
+    const does = h("div", "does");
+    const act = (label, fn, cls) => { const b = h("button", "sm" + (cls ? " " + cls : ""), label); b.onclick = fn; return b; };
+    does.append(link("Open in the deckbuilder", "/deck?deck=" + encodeURIComponent(deck.id), "btn sm"),
+      act("History", () => openInspect(deck)), act("Fork", () => doFork(deck, "fork")), act("Vary", () => doFork(deck, "variation")),
+      act("Rename", () => doRename(deck)), act("Duplicate", () => { A.Decks.duplicate(deck.id); refresh(); }),
+      act("Export", () => doExport(deck)), act("Delete", () => doDelete(deck), "danger"));
+    box.append(about, does);
+    return box;
   }
 
   async function doFork(deck, relation) {
@@ -278,32 +397,198 @@
     if (id) location.href = "/deck?deck=" + id; // open the empty deck to build it
   }
 
-  async function refresh() {
-    const wrap = document.getElementById("families");
+
+  /** Whether a deck is found by what is typed: its name, or a card in it. */
+  function found(deck, q) {
+    if (!q) return true;
+    const got = identityCache.get(deck.id);
+    if (deck.name.toLowerCase().includes(q) || (got && (got.identity.name || "").toLowerCase().includes(q))) return true;
+    const c = A.Decks.content(deck.id);
+    return [...c.main, ...(c.side || [])].some((e) => e.info && e.info.name.toLowerCase().includes(q));
+  }
+
+  function paintYours() {
     const decks = A.Decks.list();
     if (!decks.length) {
-      wrap.innerHTML = '<div class="empty block">No decks yet.<br>Import a list, take one from the library, or build one in the deckbuilder.</div>';
+      view.replaceChildren(h("p", "empty block", "No decks yet. Import a list, take one from the library, or build one."));
       return;
     }
-    // Warm identities (parallel) so cards paint with colors/portrait at once.
-    await Promise.all(decks.map(identityFor));
-    // Roots = decks with no (live) parent; each root owns a family block.
-    const byId = A.Decks.all();
-    const roots = decks.filter((d) => !d.parent || !byId[d.parent]);
-    wrap.innerHTML = "";
-    for (const root of roots) {
-      const fam = document.createElement("div"); fam.className = "family";
-      const line = document.createElement("div"); line.className = "family-line";
-      line.appendChild(deckCard(root, true));
-      const kids = document.createElement("div"); kids.className = "children";
-      for (const child of A.Decks.family(root.id).filter((d) => d.id !== root.id)) {
-        kids.appendChild(deckCard(child, false));
-      }
-      line.appendChild(kids);
-      fam.appendChild(line);
-      wrap.appendChild(fam);
+    // Roots are decks with no (live) parent; each is followed by its forks and variations.
+    const byId = A.Decks.all(), q = S.typed.trim().toLowerCase();
+    const list = h("ul", "lists yours");
+    for (const root of decks.filter((d) => !d.parent || !byId[d.parent])) {
+      const family = A.Decks.family(root.id).filter((d) => d.id !== root.id);
+      // A fork that is found is shown under its root, found or not.
+      const kids = family.filter((d) => found(d, q));
+      if (!found(root, q) && !kids.length) continue;
+      list.append(deckRow(root, true), ...kids.map((d) => deckRow(d, false)));
     }
+    view.replaceChildren(list.children.length ? list : h("p", "empty block", "None of your decks is like that."));
   }
+
+  async function refresh() {
+    const decks = A.Decks.list();
+    document.getElementById("n-yours").textContent = decks.length.toLocaleString();
+    // Identities first, so the rows paint with their colors and card at once.
+    await Promise.all(decks.map(identityFor));
+    if (S.view === "yours") paintYours();
+  }
+
+  /* ---- The library --------------------------------------------------------- */
+  const L = S.lib;
+  let typing = 0;
+
+  /** Ask for the lists the filters find: from the top, or the next page. */
+  async function loadLibrary(more) {
+    const turn = ++L.asked;
+    let got;
+    try {
+      got = await A.Api.library({ group: L.group, q: L.q, colors: [...L.colors].join(""), all: L.all,
+                                  offset: more ? L.decks.length : 0, limit: PAGE });
+    } catch (e) {
+      if (turn !== L.asked) return;
+      L.found = null;
+      L.error = e.status === 403 ? "The library can only be opened on the computer that runs the server."
+                                 : "Something went wrong: " + e.message + ".";
+      document.getElementById("n-library").textContent = "";
+      if (S.view === "library") paintLibrary();
+      return;
+    }
+    if (turn !== L.asked) return; // a later question was asked meanwhile
+    L.found = got; L.error = null;
+    L.decks = more ? L.decks.concat(got.decks) : got.decks;
+    document.getElementById("n-library").textContent = got.groups.reduce((n, g) => n + (L.all ? g.lists : g.ready), 0).toLocaleString();
+    if (S.view === "library") paintLibrary();
+  }
+
+  function paintLibrary() {
+    const f = L.found;
+    if (!f) return view.replaceChildren(h("p", "lead", L.error || "Loading…"));
+    const lists = f.groups.reduce((n, g) => n + g.lists, 0), ready = f.groups.reduce((n, g) => n + g.ready, 0);
+    if (!f.dir) return view.replaceChildren(h("p", "lead", "This server was started without a deck library."));
+    if (!lists) {
+      return view.replaceChildren(h("p", "lead", "The library is empty. It reads Arena or MTGO text files from this folder, one folder inside it for each format:"),
+        h("p", "lead tnum", f.dir));
+    }
+    const filters = h("div", "filters");
+    const chip = (label, n, on, go) => {
+      const b = h("button", "chip" + (on ? " active" : ""), label, h("span", "n", n.toLocaleString()));
+      b.setAttribute("aria-pressed", on);
+      b.onclick = go;
+      return b;
+    };
+    const count = (g) => L.all ? g.lists : g.ready;
+    if (f.groups.length > 1) {
+      const groups = h("div", "set");
+      groups.append(chip("All", L.all ? lists : ready, L.group == null, () => { L.group = null; loadLibrary(false); }));
+      for (const g of f.groups) groups.append(chip(g.name, count(g), L.group === g.key, () => { L.group = g.key; loadLibrary(false); }));
+      filters.append(groups);
+    }
+    const colors = h("div", "set");
+    for (const c of "WUBRG") {
+      const b = h("button", "chip" + (L.colors.has(c) ? " active" : ""));
+      b.append(A.renderMana("{" + c + "}"));
+      b.setAttribute("aria-label", cap(COLOR[c])); b.setAttribute("aria-pressed", L.colors.has(c)); b.title = cap(COLOR[c]);
+      b.onclick = () => { if (!L.colors.delete(c)) L.colors.add(c); loadLibrary(false); };
+      colors.append(b);
+    }
+    const every = h("input"); every.type = "checkbox"; every.checked = L.all;
+    every.onchange = () => { L.all = every.checked; loadLibrary(false); };
+    filters.append(colors, h("label", "", null, every, "Show lists with missing cards"),
+      h("p", "lead tnum", plural(ready, "list") + " ready to play, of " + lists.toLocaleString() + " in the library."));
+
+    const kids = [filters];
+    if (L.decks.length) {
+      const list = h("ul", "lists library");
+      for (const d of L.decks) list.append(libraryRow(d));
+      kids.push(list);
+      if (L.decks.length < f.total) {
+        const more = h("button", "", "Show " + Math.min(PAGE, f.total - L.decks.length) + " more of " + f.total.toLocaleString());
+        more.onclick = () => { more.disabled = true; loadLibrary(true); };
+        kids.push(h("div", "more", null, more));
+      }
+    } else kids.push(h("p", "empty block", "No lists like that."));
+    kids.push(A.how([
+      ["Ready to play", "Arcana has every card in the list's main deck"],
+      ["Not marked yet", "Cards whose rules are unfinished"],
+      ...(f.unreadable ? [["Left out", plural(f.unreadable, "file") + " in the folder that " + (f.unreadable === 1 ? "is" : "are") + " not a deck list"]] : []),
+    ]));
+    view.replaceChildren(...kids);
+  }
+
+  function libraryRow(d) {
+    const ready = d.missing === 0;
+    const open = h("button", "", d.name);
+    open.setAttribute("aria-expanded", L.opened.has(d.id));
+    const name = h("div", "name", null, open);
+    if (d.colors.length) {
+      const pips = h("span", "pips");
+      pips.setAttribute("aria-label", d.colors.map((c) => COLOR[c]).join(", "));
+      for (const c of d.colors) pips.append(h("span", "pip " + c));
+      name.append(pips);
+    }
+    const what = h("div", "what", d.format + ", " + plural(d.cards, "card") + (d.sideboard ? " and a " + d.sideboard + "-card sideboard" : ""));
+    if (!ready) what.append(h("div", "short", plural(d.missing, "card") + " missing from the main deck"));
+    const acts = h("div", "acts");
+    const btn = (text, href, cls) => link(text, href, "btn sm" + (cls ? " " + cls : ""));
+    if (PICK) {
+      if (ready) acts.append(btn("Choose", hub(PICK, d.id), "primary"));
+    } else {
+      if (ready) acts.append(btn("Play", hub("you", d.id), "primary"), btn("Play against", hub("foe", d.id)));
+      const add = h("button", "sm", "Add to yours");
+      add.onclick = async () => {
+        add.disabled = true;
+        try {
+          const got = await A.Api.libraryDeck(d.id);
+          const id = A.Decks.create(got.deck.name, got.list.main, got.list.sideboard);
+          if (!id) { add.disabled = false; return; }   // not kept: the store says so
+          add.replaceWith(btn("Added: open it", "/decks?open=" + encodeURIComponent(id)));
+          refresh();
+        } catch (e) { add.disabled = false; await A.Dialog.alert("The list couldn't be added: " + e.message + "."); }
+      };
+      acts.append(add);
+    }
+    const li = h("li", "", null, h("div", "row", null, h("div", "main", null, name, what), h("div", "keys main", d.key.join(", ")), acts));
+    const show = async () => {
+      let got = L.opened.get(d.id);
+      if (!got) {
+        try { got = await A.Api.libraryDeck(d.id); } catch (e) { return A.Dialog.alert("The list couldn't be read: " + e.message + "."); }
+        L.opened.set(d.id, got);
+      }
+      open.setAttribute("aria-expanded", "true");
+      li.append(h("div", "detail", null, cards(got.list)));
+    };
+    open.onclick = () => {
+      const shown = li.querySelector(".detail");
+      if (shown) { shown.remove(); L.opened.delete(d.id); open.setAttribute("aria-expanded", "false"); } else show();
+    };
+    if (L.opened.has(d.id)) li.append(h("div", "detail", null, cards(L.opened.get(d.id).list)));
+    return li;
+  }
+
+  /* ---- the switch, and the one search ------------------------------------ */
+  function see(which, push) {
+    S.view = which;
+    for (const [id, v] of [["see-yours", "yours"], ["see-library", "library"]]) {
+      const b = document.getElementById(id), on = v === which;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on);
+    }
+    if (push && !PICK) history.replaceState(null, "", which === "library" ? "/decks?view=library" : "/decks");
+    // What is typed is the search of the view shown.
+    if (which === "library") {
+      if (L.q !== S.typed) { L.q = S.typed; loadLibrary(false); } else paintLibrary();
+    } else paintYours();
+  }
+  document.getElementById("see-yours").onclick = () => see("yours", true);
+  document.getElementById("see-library").onclick = () => see("library", true);
+  search.oninput = () => {
+    S.typed = search.value;
+    if (S.view === "yours") return paintYours();
+    // An answer that lands while the player types does not undo their typing: the box is not redrawn.
+    clearTimeout(typing);
+    typing = setTimeout(() => { L.q = S.typed; loadLibrary(false); }, 220);
+  };
 
   // ---- inspector: version history + compare ----
   function rel(ts) {
@@ -429,6 +714,7 @@
     if (!A.Decks.create(name, d.main, d.sideboard || [])) return;   // not kept: the store says so, the list stays here
     closeImport();
     document.getElementById("said").textContent = "Added " + name + ". " + report.lines.join(" ");
+    see("yours", true);
     refresh();
   }
   imp.text.oninput = () => { if (imp.held) { imp.held = null; imp.go.textContent = "Import"; imp.report.replaceChildren(); } };
@@ -449,9 +735,29 @@
   document.getElementById("imp-close").onclick = closeImport;
   imp.box.addEventListener("click", (e) => { if (e.target === imp.box) closeImport(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !imp.box.hidden) closeImport(); });
+
+  if (PICK) {
+    // Choosing for the hub: the library's lists, and the way back.
+    document.getElementById("which").hidden = true;
+    document.getElementById("import").hidden = true;
+    document.getElementById("new").hidden = true;
+    const back = link("Back to the front page", "/", "btn sm");
+    const box = document.getElementById("picking");
+    box.append(h("span", "", PICK === "foe" ? "Choose the deck your opponent plays." : "Choose the deck you play."), back);
+    box.hidden = false;
+  }
   // First paint waits for the server deck store to sync in (a newer copy from
   // another browser/device may replace localStorage); later adoptions re-render.
-  A.Decks.ready.then(refresh);
+  see(S.view, false);
+  loadLibrary(false);
+  A.Decks.ready.then(async () => {
+    await Promise.all([loadRecords(), refresh()]);
+    if (S.view === "yours") {
+      paintYours();
+      const opened = S.open.size && view.querySelector('li[data-id="' + CSS.escape([...S.open][0]) + '"]');
+      if (opened) opened.scrollIntoView({ block: "start" });
+    }
+  });
   window.addEventListener("arcana-decks-synced", refresh);
   </script>
 </body>
