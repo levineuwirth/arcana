@@ -6,13 +6,14 @@
 //!   can't attack unless defending player controls an Island. (GAP —
 //!   conditional attack restriction with no primitive.) {U}, Remove a
 //!   +1/+1 counter from this creature: Target land becomes an Island
-//!   until end of turn. (Cost + target wired; the "becomes an Island"
-//!   subtype change has no Effect primitive — GAP'd.)
+//!   until end of turn. (The land's land types are set, CR 305.7; GAP:
+//!   it keeps the abilities it was printed with.)
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -20,7 +21,9 @@ use arcana_core::registry::{
     CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -72,11 +75,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn land_becomes_island(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "target land becomes an Island until end of turn" — adding a
-    // land subtype is not an expressible Effect (AddType adds a card
-    // type, not a subtype).
-    Vec::new()
+    // "Target land becomes an Island": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Island") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::EndOfTurn),
+    }]
 }

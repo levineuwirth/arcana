@@ -6,7 +6,7 @@
 //! gains swampwalk until end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -84,13 +84,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn land_becomes_swamp(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Target land becomes a Swamp until end of turn." There is no
-    // effect that adds a land subtype (and no mana-type rewrite); the type
-    // change is unexpressible.
-    Vec::new()
+    // "Target land becomes a Swamp": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Swamp") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::EndOfTurn),
+    }]
 }
 
 fn grant_swampwalk(

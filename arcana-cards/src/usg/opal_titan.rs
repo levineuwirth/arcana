@@ -4,18 +4,23 @@
 //! "When an opponent casts a creature spell, if this permanent is an
 //! enchantment, it becomes a 4/4 Giant creature with protection from each
 //! of that spell's colors."
+//!
+//! The trigger sets this permanent's card types to creature and its
+//! creature types to Giant (CR 205.1a). It is no enchantment
+//! afterwards, so the "if this permanent is an enchantment" check keeps
+//! it from waking twice.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,10 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ),
                     caster: ControllerConstraint::Opponent,
                 },
-                // GAP: intervening-if "if this permanent is an enchantment"
-                // — no conditions:: predicate reads the source's own current
-                // types; fires unconditionally.
-                intervening_if: None,
+                intervening_if: Some(is_an_enchantment),
                 effect: animate_titan,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -56,17 +58,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn animate_titan(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the Giant subtype cannot be added by an effect, and "protection
-    // from each of that spell's colors" is not expressible (no protection
-    // grant and no accessor for the triggering spell's colors). The 4/4
-    // creature animation itself is modeled.
+    // GAP: "protection from each of that spell's colors" is not
+    // expressible (no protection grant and no accessor for the
+    // triggering spell's colors).
+    // Its card types are set to creature and its creature types to
+    // Giant: it is no enchantment afterwards (CR 205.1a).
+    let mut kinds = SubtypeSet::default();
+    for name in ["Giant"] {
+        if let Some(sym) = reg.interner().lookup(name) { kinds.0.insert(sym); }
+    }
     vec![
-        Effect::AddType {
-            target: trig.source,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::WhileSourceOnBattlefield,
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                trig.source, trig.source, TypeLine::CREATURE.into(),
+                Duration::WhileSourceOnBattlefield),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                trig.source, trig.source, kinds,
+                Duration::WhileSourceOnBattlefield),
         },
         Effect::SetBasePT {
             target: trig.source,
@@ -75,4 +87,15 @@ fn animate_titan(
             duration: Duration::WhileSourceOnBattlefield,
         },
     ]
+}
+
+/// "…if this permanent is an enchantment…"
+fn is_an_enchantment(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    s.compute_characteristics(src)
+        .is_some_and(|c| c.types.0 & TypeLine::ENCHANTMENT != 0)
 }

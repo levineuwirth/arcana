@@ -8,6 +8,7 @@
 //!   its owner's hand.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -82,12 +83,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn on_dies(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "two target lands become Swamps" requires a subtype-setting
-    // effect (becomes a Swamp); no Effect variant sets a permanent's
-    // creature/land subtype. The exile-self half is expressible.
-    vec![Effect::ExilePermanent { target: trig.source }]
+    // "Two target lands become Swamps": each land's land types are set,
+    // with no end (CR 305.7). GAP: it keeps the abilities it was printed
+    // with.
+    let mut swamp = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Swamp") { swamp.0.insert(sym); }
+    let mut effects: Vec<Effect> = trig.targets.targets.iter().filter_map(|t| match t {
+        TargetChoice::Object(land) => Some(Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_land_types(
+                trig.source, *land, swamp.clone(), Duration::Permanent),
+        }),
+        _ => None,
+    }).collect();
+    effects.push(Effect::ExilePermanent { target: trig.source });
+    effects
 }
 
 fn tap_then_bounce_self(

@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Slimy Kavu — `{2}{R}` 2/2 Kavu.
 //! `{T}:` Target land becomes a Swamp until end of turn.
-//! GAP: "target land becomes a Swamp" — no Effect variant for subtype
-//! changing on a land.
+//! The land's land types are set (CR 305.7). GAP: it keeps the abilities
+//! it was printed with.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,7 +14,9 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -55,10 +58,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn land_becomes_swamp(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "target land becomes a Swamp until end of turn" — no Effect variant
-    // for changing land subtype/type temporarily.
-    Vec::new()
+    // "Target land becomes a Swamp": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Swamp") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::EndOfTurn),
+    }]
 }

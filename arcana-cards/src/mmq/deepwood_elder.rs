@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Deepwood Elder — `{G}{G}` 2/2 Creature — Dryad Spellshaper.
 //! `{X}{G}{G}, {T}, Discard a card: X target lands become Forests until end of turn.`
-//! GAP: "become Forests until end of turn" — no Effect variant for land type-changing.
-//! GAP: X-target lands (TargetCount::X from x_value, but land type-change not implementable).
+//! X target lands' land types are set to Forest until end of turn (CR 305.7).
+//! GAP: each keeps the abilities it was printed with.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,6 +14,9 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,9 +43,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{X}{G}{G}").unwrap(),
                     tap: true,
+                    discard_other: Some(ObjectFilter::default()),
                     ..ActivationCost::default()
                 },
-                target_requirements: Vec::new(),
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::new().with_types(TypeLine::LAND.into()),
+                    ),
+                    count: TargetCount::X,
+                    controller: None,
+                }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Battlefield,
@@ -54,9 +65,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn make_forests(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no Effect variant for "land becomes Forest until end of turn" (subtype/type layer change)
-    Vec::new()
+    // "X target lands become Forests": each land's land types are set
+    // (CR 305.7). GAP: it keeps the abilities it was printed with.
+    let mut forest = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Forest") { forest.0.insert(sym); }
+    ctx.targets
+        .targets
+        .iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(land) => Some(Effect::InstallContinuousEffect {
+                effect: ContinuousEffect::set_land_types(
+                    ctx.source, *land, forest.clone(), Duration::EndOfTurn),
+            }),
+            _ => None,
+        })
+        .collect()
 }

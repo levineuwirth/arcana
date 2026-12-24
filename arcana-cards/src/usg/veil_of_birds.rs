@@ -4,24 +4,22 @@
 //! "When an opponent casts a spell, if this permanent is an enchantment,
 //! it becomes a 1/1 Bird creature with flying."
 //!
-//! // GAP: intervening-if — "if this permanent is an enchantment" (a
-//! // source-type check) has no `conditions::` predicate; the trigger
-//! // fires unconditionally (re-firing after animation re-applies the
-//! // same characteristics, which is idempotent here).
-//! // GAP: the animated creature should gain the Bird subtype; no effect
-//! // sets subtypes.
+//! The trigger sets this permanent's card types to creature and its
+//! creature types to Bird (CR 205.1a). It is no enchantment afterwards,
+//! so the "if this permanent is an enchantment" check keeps it from
+//! waking twice.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: None,
                     caster: ControllerConstraint::Opponent,
                 },
-                intervening_if: None,
+                intervening_if: Some(is_an_enchantment),
                 effect: become_bird,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -55,13 +53,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn become_bird(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
+    // Its card types are set to creature and its creature types to
+    // Bird: it is no enchantment afterwards (CR 205.1a).
+    let mut kinds = SubtypeSet::default();
+    for name in ["Bird"] {
+        if let Some(sym) = reg.interner().lookup(name) { kinds.0.insert(sym); }
+    }
     vec![
-        Effect::AddType {
-            target: trig.source,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::WhileSourceOnBattlefield,
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                trig.source, trig.source, TypeLine::CREATURE.into(),
+                Duration::WhileSourceOnBattlefield),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                trig.source, trig.source, kinds,
+                Duration::WhileSourceOnBattlefield),
         },
         Effect::SetBasePT {
             target: trig.source,
@@ -75,4 +84,15 @@ fn become_bird(
             duration: Duration::WhileSourceOnBattlefield,
         },
     ]
+}
+
+/// "…if this permanent is an enchantment…"
+fn is_an_enchantment(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    s.compute_characteristics(src)
+        .is_some_and(|c| c.types.0 & TypeLine::ENCHANTMENT != 0)
 }

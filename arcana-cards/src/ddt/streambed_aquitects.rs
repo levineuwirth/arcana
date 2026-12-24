@@ -3,11 +3,11 @@
 //! Streambed Aquitects — `{1}{U}{U}` 2/3 blue Merfolk Scout.
 //! "{T}: Target Merfolk creature gets +1/+1 and gains islandwalk until end of
 //! turn."
-//! "{T}: Target land becomes an Island until end of turn." (the land-subtype
-//! change is not expressible — GAP'd.)
+//! "{T}: Target land becomes an Island until end of turn." (the land's land
+//! types are set, CR 305.7; GAP: it keeps the abilities it was printed with.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -99,10 +99,18 @@ fn pump_merfolk(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry)
 
 fn land_becomes_island(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "target land becomes an Island" — adding/replacing a land's land
-    // subtype is not expressible (AddType is TypeLine-only, not subtype).
-    Vec::new()
+    // "Target land becomes an Island": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Island") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::EndOfTurn),
+    }]
 }

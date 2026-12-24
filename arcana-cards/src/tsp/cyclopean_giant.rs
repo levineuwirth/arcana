@@ -3,15 +3,19 @@
 //! Cyclopean Giant — `{2}{B}{B}` 4/2 black creature. "When this creature dies,
 //! target land becomes a Swamp. Exile this card."
 //!
-//! GAP: effect — "land becomes a Swamp" type-change layer effect not expressible.
-//! ExileFromGraveyard emitted for self; land-becomes-swamp omitted.
+//! The land's land types are set to Swamp, with no end (CR 305.7); GAP: it
+//! keeps the abilities it was printed with. ExileFromGraveyard emitted for
+//! self.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -59,9 +63,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn dies_exile_self(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "becomes a Swamp" type-change not expressible
+    // "Target land becomes a Swamp": each land's land types are set,
+    // with no end (CR 305.7). GAP: it keeps the abilities it was printed
+    // with.
+    let mut swamp = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Swamp") { swamp.0.insert(sym); }
+    let mut effects: Vec<Effect> = trig.targets.targets.iter().filter_map(|t| match t {
+        TargetChoice::Object(land) => Some(Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_land_types(
+                trig.source, *land, swamp.clone(), Duration::Permanent),
+        }),
+        _ => None,
+    }).collect();
     // Exile self from graveyard as per card text
-    vec![Effect::ExileFromGraveyard { target: trig.source }]
+    effects.push(Effect::ExileFromGraveyard { target: trig.source });
+    effects
 }
