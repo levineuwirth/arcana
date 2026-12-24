@@ -98,7 +98,7 @@ fn every_page_has_one_top_bar_built_by_app_js() {
 const SHARED: &[&str] = &[
     ".topbar", ".wordmark", ".topnav", ".btn", ".panel", ".panel-head", ".panel-title", ".panel-body",
     ".modal", ".modal-card", ".modal-head", ".modal-title", ".modal-body", ".modal-foot", ".dialog",
-    ".meter", ".meter-fill", ".badge", ".chip", ".kbd", ".empty", ".pips", ".pip",
+    ".meter", ".meter-fill", ".badge", ".chip", ".kbd", ".empty", ".pips", ".pip", ".scroll", ".ledger",
 ];
 
 #[test]

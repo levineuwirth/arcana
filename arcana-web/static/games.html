@@ -10,26 +10,30 @@
 <link rel="stylesheet" href="/theme.css" />
 <link rel="stylesheet" href="/assets/mana.css" />
 <style>
-  /* Games is a working page (D15): a flat list, and a table to step through,
-     with each of the player's choices scored after the game. */
+  /* Games is a working page (D15, D58): the kept games in a table, and one
+     game to step through with each of the player's choices scored after it.
+     What the scores mean is behind "How this is read". */
   body { min-height: 100dvh; display: flex; flex-direction: column; }
-  main { flex: 1; width: min(1280px, 94vw); margin: 0 auto; padding: 22px 0 48px; }
-  h1 { font-size: 26px; line-height: 1.2; margin: 0; }
-  .lead { color: var(--text-muted); font-size: 14px; line-height: 1.5; margin: 6px 0 0; max-width: 62ch; }
-  .headline { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  main { flex: 1; width: min(1280px, 94vw); margin: 0 auto; padding: 36px 0 64px; }
+  main.list { width: min(1040px, 92vw); }
+  h1 { font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.5; margin: 10px 0 0; max-width: 68ch; }
+  .headline { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
   .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tools .chip .n { margin-left: 4px; font-variant-numeric: tabular-nums; }
 
-  /* ---- the list ---- */
-  .games { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-  .games li { display: flex; align-items: center; border-bottom: 1px solid var(--border-muted); }
-  .games li:hover { background: var(--bg-offset); }
-  .row { flex: 1; min-width: 0; display: grid; gap: 2px 18px; align-items: baseline; padding: 12px 8px;
-         grid-template-columns: 52px minmax(0, 1.3fr) minmax(0, 1fr) 150px 130px; }
-  a.row, a.row:visited { color: var(--text); text-decoration: none; }
-  .res { font-family: var(--font-serif); font-weight: 600; font-size: 16px; }
-  .res.lost { color: var(--danger); }
-  .who { font-size: 15px; overflow-wrap: anywhere; }
-  .row .sub { color: var(--text-muted); font-size: 13px; overflow-wrap: anywhere; }
+  /* ---- the list (.ledger, shared): one line a game, and its Delete ---- */
+  .games { font-size: 15px; }
+  .games th, .games td { white-space: nowrap; }
+  .games td.act { padding-top: 0; padding-bottom: 0; text-align: right; }
+  .more { margin-top: 10px; }
+
+  /* ---- one game's facts: a figure each ---- */
+  .facts { display: flex; flex-wrap: wrap; gap: 0 32px; list-style: none; margin: 14px 0 0; padding: 0; }
+  .facts li { flex: 0 1 auto; min-width: 0; }
+  .facts .k { font-size: 14px; color: var(--text-muted); }
+  .facts .v { font-family: var(--font-serif); font-weight: 500; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+  .facts .n { font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
 
   /* ---- one game ---- */
   .viewer { display: grid; grid-template: "table now" auto "table options" auto "table moves" 1fr / minmax(0, 1fr) 340px;
@@ -136,7 +140,7 @@
   .moves button.theirs .q { color: inherit; }
   .moves button .wc { color: var(--text-muted); }
   .moves button[aria-current="true"] .q, .moves button[aria-current="true"] .wc { color: inherit; }
-  .notes { color: var(--text-muted); font-size: 13px; line-height: 1.55; max-width: 76ch; margin: 28px 0 0; }
+  .notes { margin: 24px 0 0; }
 
   #pile .modal-card { width: min(720px, 94vw); }
   #pile .zone { padding: 0; }
@@ -144,8 +148,7 @@
   @media (max-width: 900px) {
     .viewer { grid-template: "now" auto "table" auto "options" auto "moves" auto / minmax(0, 1fr); }
     .now { min-height: 72px; margin-bottom: 10px; }
-    .row { grid-template-columns: 52px minmax(0, 1fr); }
-    .row .sub { grid-column: 2; }
+    main { padding-top: 22px; }
     .steps { position: sticky; bottom: 0; padding: 10px 0; background: var(--bg); }
     .moves { max-height: 320px; }
     .tile { width: 96px; }
@@ -193,6 +196,7 @@
     throw err;
   }
   function message(title, text, back) {
+    main.className = "list";
     main.replaceChildren(h("h1", "", title), h("p", "lead", text));
     if (back) { const a = h("a", "btn", "All games"); a.href = "/games"; main.append(h("p", "", null, a)); }
   }
@@ -226,29 +230,39 @@
   }
 
   /* ---- The list ---------------------------------------------------------- */
-  let filter = "all";
+  let filter = "all", every = false;
+  const SHOWN = 50;
+  const ENDED = { conceded: "Concession", life: "Life", poison: "Poison", library: "No cards left" };
   async function showList() {
     document.title = "Arcana — Games";
+    main.className = "list";
     let got;
     try { got = await ask("GET", STORE); } catch (e) { return refused(e); }
     if (!got.keeping) return message("Games", "This server was started with game saving turned off.");
     const draw = () => {
       const tools = h("div", "tools");
-      for (const [key, label] of [["all", "All"], ["won", "Won"], ["lost", "Lost"]]) {
-        const b = h("button", "chip" + (filter === key ? " active" : ""), label);
+      const count = (key) => got.games.filter((s) => key === "all" || outcome(s) === key).length;
+      for (const [key, label] of [["all", "All"], ["won", "Won"], ["lost", "Lost"], ["drew", "Drawn"]]) {
+        if (key === "drew" && !count(key)) continue;
+        const b = h("button", "chip" + (filter === key ? " active" : ""), label, h("span", "n", count(key).toLocaleString()));
         b.setAttribute("aria-pressed", filter === key);
         b.onclick = () => { filter = key; draw(); };
         tools.append(b);
       }
-      const list = h("ul", "games");
-      const shown = got.games.filter((s) => filter === "all" || outcome(s) === filter);
-      for (const s of shown) list.append(listRow(s, () => { got.games = got.games.filter((g) => g !== s); draw(); }));
-      const lead = h("p", "lead", "Every game you finish against the bot is kept here until you delete it.");
-      const head = h("div", "headline", null, h("div", "", null, h("h1", "", "Games"), lead));
+      const head = h("div", "headline", null, h("h1", "", "Games"));
       if (got.games.length) head.append(tools);
       main.replaceChildren(head);
-      if (shown.length) main.append(list);
-      else main.append(h("p", "empty block", got.games.length ? "No games like that." : "No games yet. Finish one and it will be here."));
+      const shown = got.games.filter((s) => filter === "all" || outcome(s) === filter);
+      if (shown.length) {
+        const body = h("tbody");
+        for (const s of every ? shown : shown.slice(0, SHOWN)) body.append(listRow(s, () => { got.games = got.games.filter((g) => g !== s); draw(); }));
+        main.append(A.table(["Result", "Against", "You played", "They played", "Turns", "Ended by", "When", ""], [0, 0, 0, 0, 1, 0, 1, 0], body, "games"));
+        if (shown.length > SHOWN) {
+          const more = h("button", "sm", every ? "Show the newest " + SHOWN : "Show all " + shown.length.toLocaleString() + " games");
+          more.onclick = () => { every = !every; draw(); };
+          main.append(h("div", "more", null, more));
+        }
+      } else main.append(h("p", "empty block", got.games.length ? "No games like that." : "No games yet. Finish one against the bot and it is kept here."));
       if (got.unreadable) {
         main.append(h("p", "hint", plural(got.unreadable, "saved game") + " can't be read by this version, and " +
           (got.unreadable === 1 ? "is" : "are") + " left untouched on disk."));
@@ -258,17 +272,18 @@
   }
   function listRow(s, gone) {
     const i = me(s), you = s.seats[i], foe = s.seats[1 - i], o = outcome(s);
-    const a = h("a", "row", null,
-      h("span", "res " + o, RESULT[o]),
-      h("span", "who", foe.name),
-      h("span", "sub", you.deck + " against " + foe.deck),
-      h("span", "sub tnum", plural(s.turns, "turn") + (s.reason === "conceded" ? ", conceded" : "")),
-      h("span", "sub tnum", when(s.ended_at)));
+    const a = h("a", "", foe.name);
     a.href = "/games?game=" + encodeURIComponent(s.id);
+    const against = h("th", "", null, a);
+    against.scope = "row";
+    if (foe.difficulty) against.append(h("span", "quiet", " " + foe.difficulty.toLowerCase() + " bot"));
     const del = h("button", "ghost sm", "Delete");
     del.setAttribute("aria-label", "Delete the game against " + foe.name + ", " + when(s.ended_at));
     del.onclick = () => remove(s, gone);
-    return h("li", "", null, a, del);
+    return h("tr", "", null,
+      h("td", "res " + o, RESULT[o]), against, h("td", "", you.deck), h("td", "", foe.deck),
+      h("td", "num tnum", s.turns), h("td", "quiet", ENDED[s.reason] || ""), h("td", "num tnum quiet", when(s.ended_at)),
+      h("td", "act", null, del));
   }
   async function remove(s, gone) {
     const foe = s.seats[1 - me(s)].name;
@@ -327,10 +342,13 @@
     const back = h("a", "btn", "All games"); back.href = "/games";
     const del = h("button", "danger", "Delete");
     del.onclick = () => remove(s, () => { location.href = "/games"; });
-    const bot = foe.difficulty ? " (" + foe.difficulty.toLowerCase() + " bot)" : "";
-    const lead = h("p", "lead", ending(s) + " You played " + you.deck + " and went " + (s.first === i ? "first" : "second") +
-      ". " + foe.name + bot + " played " + foe.deck + ". " + when(s.ended_at) + ".");
-    const head = h("div", "headline", null, h("div", "", null, h("h1", "", title), lead), h("div", "tools", null, back, del));
+    const fact = (k, v, n) => h("li", "", null, h("div", "k", k), h("div", "v", v), h("div", "n", n));
+    const facts = h("ul", "facts", null,
+      fact("You", you.deck, "Went " + (s.first === i ? "first" : "second")),
+      fact("Against", foe.deck, foe.name + (foe.difficulty ? ", " + foe.difficulty.toLowerCase() + " bot" : "")),
+      fact("Ended", ending(s).replace(/\.$/, ""), when(s.ended_at)));
+    main.className = "";
+    const head = h("div", "headline", null, h("div", "", null, h("h1", "", title), facts), h("div", "tools", null, back, del));
     const left = h("section", "left");
     left.setAttribute("aria-label", "The table");
 
@@ -348,18 +366,34 @@
         const here = V.entries[V.at];
         V.entries = entriesOf(V.g, V.all); V.at = nearest(here); listMoves(); paint();
       }));
-    left.append(V.table, h("div", "steps", null, ticks, h("div", "tools", null, V.prev, V.next)),
-      h("p", "hint", "The left and right arrow keys step through the game, and M goes to the next mistake. Select a card to enlarge it."));
+    left.append(V.table, h("div", "steps", null, ticks, h("div", "tools", null, V.prev, V.next)));
     if (s.incomplete) left.append(h("p", "hint", "The table may stop short or be wrong near the end: " + s.incomplete + "."));
 
     V.now = h("div", "now"); V.now.setAttribute("aria-live", "polite");
     V.options = h("div", "options");
     V.list = h("div", "moves"); V.list.setAttribute("role", "group"); V.list.setAttribute("aria-label", "Moves");
     V.review = h("section", "review"); V.review.setAttribute("aria-label", "Review");
-    V.notes = h("p", "notes");
+    V.notes = h("div", "notes");
     main.replaceChildren(head, V.review, h("div", "viewer", null, V.now, left, V.options, V.list), V.notes);
     listMoves(); paint(); paintReview();
     loadReview(id);
+  }
+
+  /** What the page's figures mean, closed until asked for; it stays open
+      once opened, through the review's arrival. */
+  function paintNotes() {
+    const r = V.r, items = [];
+    if (r) {
+      items.push(["The percentages", "The bot's. It plays each choice out " + r.first[0] + " times against hands it guesses for your opponent, knowing both decklists and never looking at the hidden cards."],
+        ["A chance of winning", "How positions with that score ended in 8,058 games the bot played against itself. Against a person that scale is unchecked."],
+        ["A mark", "One check is often wrong, so a move is marked only when a longer one (" + r.longer[0] + " times, played out twice as far) agrees that another move was better."]);
+      if (V.o) items.push([them() + "'s moves", "Checked the same way from the other side of the table, guessing at your hand, and shown as the chance they left you."]);
+    }
+    items.push(["Keys", "Left and right step through the game, Home and End go to its ends, and M goes to the next mistake."],
+      ["Cards", "Select one to enlarge it."]);
+    const was = V.notes.querySelector("details"), box = A.how(items);
+    box.open = !!(was && was.open);
+    V.notes.replaceChildren(box);
   }
 
   /* ---- The review -------------------------------------------------------- */
@@ -456,13 +490,13 @@
   function paintReview() {
     const box = V.review, look = V.look;
     if (checking(look)) {
-      V.notes.textContent = "";
+      paintNotes();
       if (!V.meter) { V.meter = meter("Checking your choices"); box.replaceChildren(V.meter); }
       return V.meter.set(look);
     }
     V.meter = null;
     if (checking(V.lookO) && V.lookO && V.meterO) return V.meterO.set(V.lookO);
-    V.notes.textContent = "";
+    paintNotes();
     if (look.state === "failed") return box.replaceChildren(h("p", "lead", "The review couldn't be loaded: " + look.why + "."));
     if (look.review.cannot) return box.replaceChildren(h("p", "lead", "This game can't be checked: " + look.review.cannot + "."));
 
@@ -475,11 +509,7 @@
     V.graph = h("div", "graph");
     box.replaceChildren(say, theirs(), V.graph);
     drawGraph();
-    V.notes.textContent = "The percentages are the bot's. It plays each choice out " + r.first[0] + " times against hands it guesses for your opponent, " +
-      "knowing both decklists and never looking at the hidden cards. The score becomes a chance of winning by how positions with that score ended " +
-      "in 8,058 games the bot played against itself; against a person that scale is unchecked. One check is often wrong, so a move is marked only " +
-      "when a longer one (" + r.longer[0] + " times, played out twice as far) agrees that another move was better." +
-      (V.o ? " " + them() + "'s moves are checked the same way from the other side of the table, guessing at your hand, and shown as the chance they left you." : "");
+    paintNotes();
   }
 
   /** The other seat's review: a button to ask for it, its progress, or what

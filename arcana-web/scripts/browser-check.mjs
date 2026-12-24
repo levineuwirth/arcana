@@ -1204,6 +1204,29 @@ const SEED_GAME = `(async () => {
   return st.saved && st.saved.id;
 })()`;
 
+/** Games: the kept games in a table, counted on the chips that filter them,
+    with no prose above it (D58). */
+async function gamesList(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    for (let i = 0; i < 80 && !document.querySelector("table.games tbody tr"); i++) await new Promise((r) => setTimeout(r, 50));
+    const rows = () => document.querySelectorAll("table.games tbody tr").length, row = document.querySelector("table.games tbody tr");
+    const chips = () => [...document.querySelectorAll(".headline .chip")];
+    const out = { heads: [...document.querySelectorAll("table.games thead th")].map((t) => t.textContent).join(","), rows: rows(),
+      res: row && row.querySelector(".res").textContent, href: row && row.querySelector("th a").getAttribute("href"),
+      chips: chips().map((c) => c.textContent).join(","), prose: document.querySelectorAll("main p").length, main: document.getElementById("main").className };
+    const none = chips().find((c) => /0$/.test(c.textContent));
+    if (none) { none.click(); out.none = [rows(), (document.querySelector("main .empty") || {}).textContent]; chips()[0].click(); out.back = rows(); }
+    return out;
+  })()`);
+  if (seen.heads !== "Result,Against,You played,They played,Turns,Ended by,When," || seen.rows !== 1 || seen.prose || seen.main !== "list") {
+    fail(`the games table: ${JSON.stringify([seen.heads, seen.rows, seen.prose, seen.main])}`);
+  }
+  if (!/^(Won|Lost)$/.test(seen.res) || !/^\/games\?game=/.test(seen.href || "")) fail(`a game's row shows ${JSON.stringify([seen.res, seen.href])}`);
+  const want = seen.res === "Won" ? "All1,Won1,Lost0" : "All1,Won0,Lost1";
+  if (seen.chips !== want) fail(`the chips count ${seen.chips}, for one game ${seen.res}`);
+  if (!seen.none || seen.none[0] !== 0 || seen.none[1] !== "No games like that." || seen.back !== 1) fail(`a filter with no games: ${JSON.stringify([seen.none, seen.back])}`);
+}
+
 // The saved game's page. It deletes the game, so it runs after the others.
 async function gameViewer(cdp, fail) {
   const look = () => cdp.eval(`({ at: V.at, n: V.entries.length, now: V.now.textContent,
@@ -1237,7 +1260,7 @@ async function gameViewer(cdp, fail) {
   await press(cdp, "Enter");
   await loaded;
   await sleep(500);
-  const left = await cdp.eval(`({ path: location.pathname + location.search, rows: document.querySelectorAll(".games li").length })`);
+  const left = await cdp.eval(`({ path: location.pathname + location.search, rows: document.querySelectorAll("table.games tbody tr").length })`);
   if (left.path !== "/games" || left.rows !== 0) fail(`after Delete: ${left.path} with ${left.rows} game(s)`);
 }
 
@@ -1303,12 +1326,14 @@ async function review(cdp, fail, base) {
     curve: document.querySelectorAll(".review svg polyline.curve").length,
     here: document.querySelector(".review svg .here").getAttribute("x1"),
     rows: document.querySelectorAll(".scores tbody tr").length, yours: document.querySelectorAll(".scores .yours").length,
-    notes: document.querySelector(".notes").textContent.length,
+    notes: document.querySelector(".notes").textContent.length, closed: !document.querySelector(".notes details").open,
+    facts: [...document.querySelectorAll(".headline .facts .k")].map((k) => k.textContent).join(","), prose: document.querySelectorAll("main p.lead, main p.hint").length,
     turn: positionOf(V.entries[V.at]).turn, life: positionOf(V.entries[V.at]).seats.map((s) => s.life) })`);
   if (!/ in \d+ choices? checked\./.test(seen.say)) fail(`the review says: ${seen.say}`);
   if (seen.curve !== 1 || !(seen.here > 0)) fail(`${seen.curve} curve(s), the place marked at ${seen.here}`);
   if (seen.rows < 2 || seen.yours !== 1) fail(`${seen.rows} scored options, ${seen.yours} marked as the move made`);
   if (seen.notes < 100) fail("the review does not say what its percentages are");
+  if (!seen.closed || seen.prose || seen.facts !== "You,Against,Ended") fail(`the saved game's page: readings closed ${seen.closed}, ${seen.prose} paragraph(s) of prose, facts ${seen.facts}`);
   await theirReview(cdp, fail);
   if (!await cdp.eval(TO_A_CHOICE)) return fail("no choice of yours after theirs were checked");
   // A duel still remembered, and still going, is not what opens (A1.5gs).
@@ -1696,6 +1721,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("Concede check", () => staleConcede(cdp, fail));
     }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("card search", () => cardSearch(cdp, fail));
+    if (pageName === "games" && theme === "dark" && w === 1000 && seededLibrary) await guard("games list", () => gamesList(cdp, fail));
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
     if (pageName === "decks" && theme === "dark" && w === 1000) {
       if (seededLibrary) await guard("decks", () => decksCheck(cdp, fail));
