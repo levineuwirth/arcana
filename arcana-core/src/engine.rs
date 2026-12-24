@@ -1339,18 +1339,7 @@ fn activate_ability_as(
         // graveyard as part of the activation cost — cycling,
         // sacrifice-self abilities).
         let entry_id = state.allocate_object_id();
-        // CR 606.5 "−X" loyalty: the chosen X rode in as a Loyalty
-        // RemoveCounters additional cost — surface it as the entry's
-        // x_value so the effect reads `ctx.x_value`.
-        let x_value = additional_costs.iter().find_map(|c| match c {
-            crate::actions::AdditionalCostPayment::RemoveCounters {
-                kind: crate::types::CounterKind::Loyalty, count, ..
-            } => Some(*count),
-            // Generic-{X} activated cost: the chosen X rides as a marker
-            // (the mana is already in the plan).
-            crate::actions::AdditionalCostPayment::ActivationX(x) => Some(*x),
-            _ => None,
-        });
+        let x_value = activation_x_value(&additional_costs);
         // Snapshot the effect fn so a token whose activation sacrifices
         // itself can still resolve: by the time the stack entry fires,
         // the source object may be gone, so a registry-keyed lookup
@@ -2981,14 +2970,43 @@ fn triggered_ability_requirements(
     Some(requirements)
 }
 
+/// The X an activation's costs carry, which becomes its stack entry's
+/// `x_value`. CR 606.5 "−X" loyalty: the chosen X rides in as a Loyalty
+/// `RemoveCounters` cost. A generic `{X}` cost rides as an `ActivationX`
+/// marker (the mana is already in the plan). The enumerator reads the same
+/// value to size a clause of X targets (A1.5hc).
+pub(crate) fn activation_x_value(
+    additional_costs: &[crate::actions::AdditionalCostPayment],
+) -> Option<u32> {
+    additional_costs.iter().find_map(|c| match c {
+        crate::actions::AdditionalCostPayment::RemoveCounters {
+            kind: crate::types::CounterKind::Loyalty, count, ..
+        } => Some(*count),
+        crate::actions::AdditionalCostPayment::ActivationX(x) => Some(*x),
+        _ => None,
+    })
+}
+
+/// The X a pending trigger's dynamic-X resolver gives it, if its card has
+/// one for this ability.
+fn trigger_dynamic_x(
+    state: &GameState,
+    registry: &CardRegistry,
+    pt: &crate::triggers::PendingTrigger,
+) -> Option<u32> {
+    let def = registry.get(state.object_or_lki(pt.source)?.card_id)?;
+    crate::triggers::TriggeredAbilityDef::dynamic_x_resolver(def, pt.trigger_id)
+        .map(|resolver| resolver(pt))
+}
+
 /// Push a plain triggered-ability stack entry and record its frequency
 /// ledger bump. Returns the new entry's id so targeted-trigger
 /// callers can attach target requirements + choice prompts to it.
 ///
 /// If the source card carries a `dynamic_x` resolver for this
 /// `trigger_id`, run it against the pending-trigger snapshot and stamp
-/// the result into the entry's `x_value` — `TargetCount::X` in
-/// `target_requirements` then validates against this materialized N.
+/// the result into the entry's `x_value`, which sizes a clause of X or
+/// up to X targets in `target_requirements`.
 fn push_trigger_stack_entry(
     state: &mut GameState,
     registry: &CardRegistry,
@@ -3018,14 +3036,11 @@ fn push_trigger_stack_entry(
         }
     }
     let mut recheck = pt.intervening_if;
+    if let Some(x) = trigger_dynamic_x(state, registry, &pt) {
+        entry.x_value = Some(x);
+    }
     if let Some(obj) = state.object_or_lki(pt.source) {
         if let Some(def) = registry.get(obj.card_id) {
-            if let Some(resolver) =
-                crate::triggers::TriggeredAbilityDef::dynamic_x_resolver(
-                    def, pt.trigger_id)
-            {
-                entry.x_value = Some(resolver(&pt));
-            }
             // The mark is on the printed ability, not on a delayed or granted
             // one that happens to share its id.
             if pt.effect_override.is_none()
@@ -3051,14 +3066,17 @@ fn drain_one_queued_trigger(
     registry: &CardRegistry,
 ) -> bool {
     let Some(pt) = state.pending_trigger_queue.pop_front() else { return false; };
+    // The X the entry will carry sizes a clause of X targets, so the checks
+    // below see the selections the prompt will offer (A1.5hc).
+    let x_value = trigger_dynamic_x(state, registry, &pt);
     // Delayed and captured effects carry their own callback, not a printed
     // modal declaration which happens to share the same source and id.
     if pt.effect_override.is_none() {
         if let Some(modes) = triggered_ability_modes(state, registry, pt.source, pt.trigger_id) {
             let available: Vec<_> = crate::layers::with_ability_targeting(true, || {
                 modes.iter().enumerate()
-                    .filter(|(_, mode)| !crate::legal_actions::enumerate_target_selections(
-                        &mode.target_requirements, state, pt.source, pt.controller).is_empty())
+                    .filter(|(_, mode)| !crate::legal_actions::enumerate_target_selections_x(
+                        &mode.target_requirements, state, pt.source, pt.controller, x_value).is_empty())
                     .map(|(i, mode)| (i, mode.description.clone())).collect()
             });
             if available.is_empty() { return false; }
@@ -3084,8 +3102,8 @@ fn drain_one_queued_trigger(
     // CR 603.3d — if no legal target set exists, the ability simply
     // doesn't trigger: no stack entry, no ledger bump, no BecomesTarget.
     if crate::layers::with_ability_targeting(true, || {
-        crate::legal_actions::enumerate_target_selections(
-            &requirements, state, pt.source, pt.controller).is_empty()
+        crate::legal_actions::enumerate_target_selections_x(
+            &requirements, state, pt.source, pt.controller, x_value).is_empty()
     }) {
         return false;
     }

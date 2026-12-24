@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Creature,
-                    count: TargetCount::X,
+                    count: TargetCount::UpToX,
                     controller: None,
                 }],
             })

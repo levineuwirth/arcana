@@ -94,8 +94,9 @@ pub type InterveningIfFn =
 /// Computes a dynamic X-value at trigger-fire time from a fired-but-not-
 /// yet-on-stack [`PendingTrigger`]. The returned u32 is stamped into
 /// the triggered-ability stack entry's `x_value` and consumed by any
-/// `TargetCount::X` in `target_requirements`. Use for "up to that many"
-/// / "X is the damage dealt" / "X = the discarded card's mana value".
+/// `TargetCount::UpToX` ("up to that many") or `TargetCount::X` (exactly
+/// X) in `target_requirements`. Use for "up to that many" / "X is the
+/// damage dealt" / "X = the discarded card's mana value".
 pub type DynamicXFn = fn(&PendingTrigger) -> u32;
 
 /// Narrows a triggered ability's target requirements by the event that fired
@@ -263,7 +264,8 @@ impl TriggeredAbilityDef {
     ///
     /// The resolver runs as the trigger fires (between event-match and
     /// stack-add). Its return value is stamped into the resulting
-    /// stack entry's `x_value`, where `TargetCount::X` reads it. Use
+    /// stack entry's `x_value`, where `TargetCount::UpToX` and
+    /// `TargetCount::X` read it. Use
     /// for "up to that many target X" / "X = the discarded card's
     /// mana value" / "X = damage just dealt" — anything where the
     /// number of targets or scaling depends on the triggering event.

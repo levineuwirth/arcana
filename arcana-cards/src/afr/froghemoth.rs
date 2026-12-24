@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::default(),
                     },
-                    count: TargetCount::X,
+                    count: TargetCount::UpToX,
                     controller: None,
                 }],
             })
