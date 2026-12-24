@@ -581,6 +581,9 @@
     if (A.Full.wanted()) A.Full.enter().catch(() => {});
     try {
       await A.Api.newGame({ config });
+      // The play screen opens with no code: it shows this game, not a duel
+      // it still remembers.
+      A.Match.forget();
       document.getElementById("curtain-text").textContent = id.name + "  ⚔  " + G.foe.profile.name;
       document.getElementById("curtain").classList.add("up");
       setTimeout(() => A.Full.open("/duel"), 600);

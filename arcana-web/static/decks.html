@@ -275,7 +275,7 @@
     const name = await A.Dialog.prompt("Name your new deck:", "New deck", { ok: "Create" });
     if (name == null) return;
     const id = A.Decks.create(name.trim() || "New deck", [], []);
-    location.href = "/deck?deck=" + id; // open the empty deck to build it
+    if (id) location.href = "/deck?deck=" + id; // open the empty deck to build it
   }
 
   async function refresh() {
@@ -426,7 +426,7 @@
   function closeImport() { imp.box.hidden = true; }
   function saveImport(d, report) {
     const name = (d.name || "").trim() || "Imported deck";
-    A.Decks.create(name, d.main, d.sideboard || []);
+    if (!A.Decks.create(name, d.main, d.sideboard || [])) return;   // not kept: the store says so, the list stays here
     closeImport();
     document.getElementById("said").textContent = "Added " + name + ". " + report.lines.join(" ");
     refresh();
