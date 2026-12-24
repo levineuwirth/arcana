@@ -1432,20 +1432,18 @@ impl<'a> Game<'a> {
                     };
                     let Some((includes, excludes, all)) = asked else { unread.push(k.to_string()); continue };
                     // An object that is every creature type (CR 702.73a) has
-                    // a name it does not list if the name is a creature
-                    // type, and nothing here says which names are.
-                    let open = c.every_creature_type
-                        && (all || includes.iter().chain(&excludes).any(|n| !has.contains(n)));
-                    let has_all = includes.iter().all(|n| has.contains(n));
-                    if let Some(out) = excludes.iter().find(|n| has.contains(*n)) {
-                        wrong.push(format!("{label} subtypes is {}, {out} among them", list(&has)));
-                    } else if open {
-                        unread.push(k.to_string());
-                    } else if all && has != includes {
-                        wrong.push(format!("{label} subtypes is {}, not {}", list(&has), list(&includes)));
-                    } else if !has_all {
-                        wrong.push(format!("{label} subtypes is {}, without {}", list(&has),
-                            list(&includes.difference(&has).copied().collect())));
+                    // each of the rules' creature types, whether or not it
+                    // lists it.
+                    let every = c.every_creature_type;
+                    let is = |n: &str| has.contains(n) || (every
+                        && self.registry.interner().lookup(n).is_some_and(arcana_core::types::is_rules_creature_type));
+                    let shown = format!("{}{}", list(&has), if every { " and every creature type" } else { "" });
+                    if let Some(out) = excludes.iter().find(|n| is(n)) {
+                        wrong.push(format!("{label} subtypes is {shown}, {out} among them"));
+                    } else if all && (every || has != includes) {
+                        wrong.push(format!("{label} subtypes is {shown}, not {}", list(&includes)));
+                    } else if let Some(lacks) = includes.iter().find(|n| !is(n)) {
+                        wrong.push(format!("{label} subtypes is {shown}, without {lacks}"));
                     }
                 }
                 ("mana_value", Some(o)) => match now {
@@ -1655,7 +1653,7 @@ mod tests {
             assert_eq!(goblin_is(&registry, "a", &format!("{{subtypes: {what}}}")), (Ok(()), BTreeSet::new()), "{what}");
         }
         for (what, why) in [
-            ("{includes: [Goblin, Warrior]}", "a subtypes is [Goblin], without [Warrior]"),
+            ("{includes: [Goblin, Warrior]}", "a subtypes is [Goblin], without Warrior"),
             ("{excludes: [Goblin]}", "a subtypes is [Goblin], Goblin among them"),
             ("{includes: [Goblin], excludes: [Goblin]}", "Goblin among them"),
         ] {
@@ -1665,9 +1663,9 @@ mod tests {
     }
 
     /// What this crate has no reading of is left unchecked, not passed: a
-    /// word it does not know, a shape it does not know, and a name asked of
-    /// an object that is every creature type (CR 702.73a), since nothing
-    /// here says which names are creature types.
+    /// word it does not know and a shape it does not know. An object that
+    /// is every creature type (CR 702.73a) has the creature types and no
+    /// other subtype it does not list (A1.5ir).
     #[test]
     fn a_type_this_crate_cannot_read_is_left_unchecked() {
         let registry = registry();
@@ -1682,12 +1680,47 @@ mod tests {
                  steps:\n  - expect:\n      w: {{subtypes: {what}}}\n"));
             (stop, game.unchecked)
         };
-        assert_eq!(changeling("{includes: [Shapeshifter]}"), (Ok(()), BTreeSet::new()), "it lists that one");
-        assert_eq!(changeling("{includes: [Shapeshifter, Elf]}"), left("subtypes"));
-        assert_eq!(changeling("{excludes: [Forest]}"), left("subtypes"));
-        assert_eq!(changeling("[Shapeshifter]"), left("subtypes"));
-        let (stop, _) = changeling("{excludes: [Shapeshifter]}");
-        assert!(matches!(&stop, Err(Fail(said)) if said.contains("Shapeshifter among them")), "{stop:?}");
+        for held in ["{includes: [Shapeshifter]}", "{includes: [Shapeshifter, Elf, Time Lord]}",
+            "{excludes: [Forest, Equipment]}", "{includes: [Goblin], excludes: [Aura]}"]
+        {
+            assert_eq!(changeling(held), (Ok(()), BTreeSet::new()), "{held}");
+        }
+        for (broken, why) in [
+            ("{excludes: [Shapeshifter]}", "Shapeshifter among them"),
+            ("{excludes: [Elf]}", "[Shapeshifter] and every creature type, Elf among them"),
+            ("{includes: [Elf, Forest]}", "without Forest"),
+            // A type only a card outside the rules prints is none of them.
+            ("{includes: [Elf, Donkey]}", "without Donkey"),
+            ("[Shapeshifter]", "and every creature type, not [Shapeshifter]"),
+        ] {
+            let (stop, _) = changeling(broken);
+            assert!(matches!(&stop, Err(Fail(said)) if said.contains(why)), "{broken}: {stop:?}");
+        }
+    }
+
+    /// A1.5ir: an Aura whose text has no "in addition" sets what it names.
+    /// One card of each kind the sweep touched: a color and a creature type
+    /// (Frogify), a color alone (Sinister Strength), no color (Noggle the
+    /// Mind), and a land made a creature, which keeps its land type (Wind
+    /// Zendikon, on a land that already had a color and a creature type).
+    #[test]
+    fn an_aura_without_in_addition_sets_what_it_names() {
+        let registry = registry();
+        for (aura, land, host, is) in [
+            ("Frogify", "Island", "Leonin Skyhunter", "{subtypes: [Frog], colors: [blue]}"),
+            ("Sinister Strength", "Swamp", "Leonin Skyhunter", "{subtypes: [Cat, Knight], colors: [black]}"),
+            ("Noggle the Mind", "Island", "Leonin Skyhunter", "{subtypes: [Noggle], colors: []}"),
+            ("Wind Zendikon", "Island", "Dryad Arbor",
+                "{types: [Land, Creature], subtypes: [Forest, Elemental], colors: [blue]}"),
+        ] {
+            let (game, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    hand: [{{aura: {aura}}}]\n    battlefield: [{{card: {land}, count: 3}}]\n\
+                 \x20 bob:\n    battlefield: [{{host: {host}}}]\n\
+                 steps:\n  - cast: {{card: aura, targets: [host]}}\n  - pass_until: stack_empty\n\
+                 \x20 - expect:\n      aura: {{zone: battlefield, attached_to: host}}\n      host: {is}\n"));
+            assert_eq!(stop, Ok(()), "{aura}");
+            assert!(game.unchecked.is_empty(), "{aura}: {:?}", game.unchecked);
+        }
     }
 
     /// A description that binds a label is read with the same keys.

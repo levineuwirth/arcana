@@ -7,8 +7,8 @@
 //!
 //! Land-animation Aura. ETB installs the full animation: base 4/4 via
 //! attached_set_pt, the added Creature type, the Elemental subtype, and
-//! Reach + Haste keywords — the land keeps its land type (these are
-//! additive type/subtype grants). A second ability
+//! Reach + Haste keywords — the land keeps its land type (the card type
+//! is added, and only creature types are replaced). A second ability
 //! (AttachedCreatureDoes(SelfDies)) returns the dying land to its
 //! owner's hand.
 
@@ -89,7 +89,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 elemental,
                 Duration::WhileSourceOnBattlefield,

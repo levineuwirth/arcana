@@ -88,7 +88,10 @@ fn adapt_one(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -
 fn make_spawn(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let spawn = reg.interner().lookup("Eldrazi Spawn").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(spawn);
+    // Two creature types, not one named for both (CR 205.3m).
+    for part in ["Eldrazi", "Spawn"] {
+        if let Some(sym) = reg.interner().lookup(part) { subtypes.0.insert(sym); }
+    }
     // GAP: token's printed "Sacrifice this token: Add {C}." ability.
     vec![Effect::CreateToken {
         controller: trig.controller,

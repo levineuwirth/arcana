@@ -4,8 +4,8 @@
 //! "When this artifact enters, create a Blood token.
 //! Whenever you sacrifice a Blood token, you may have this artifact become a 3/3 Vampire artifact creature with haste until end of turn."
 //!
-//! Note: animation uses `AddType` and `add_subtypes` rather than replacing
-//! externally-granted types/subtypes (CR 205.1a); on an unmodified Statuette
+//! Note: animation uses `AddType`, which adds, and `set_creature_types`,
+//! which replaces the creature types (CR 205.1a); on an unmodified Statuette
 //! the resulting type line is exact `Artifact Creature — Vampire`.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
@@ -88,7 +88,7 @@ fn on_sac_blood(
                 duration: Duration::EndOfTurn,
             },
             Effect::InstallContinuousEffect {
-                effect: ContinuousEffect::add_subtypes(
+                effect: ContinuousEffect::set_creature_types(
                     trig.source,
                     trig.source,
                     subtypes,

@@ -5,7 +5,7 @@
 //!  Fish with base power and toughness 0/1."
 //!
 //! The "becomes a blue Fish 0/1" animation is faithfully installed:
-//! `attached_set_pt(0, 1)` + `attached_colors(blue)` + `attached_subtypes(Fish)`.
+//! `attached_set_pt(0, 1)` + `attached_set_colors(blue)` + `attached_set_creature_types(Fish)`.
 //! "Loses all abilities" has no attached lose-all-abilities builder (only
 //! specific keyword removal is supported).
 //! GAP: "loses all abilities".
@@ -72,14 +72,14 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::blue(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 fish_set,
                 Duration::WhileSourceOnBattlefield,

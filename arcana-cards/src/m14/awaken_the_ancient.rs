@@ -6,8 +6,8 @@
 //!
 //! Land animation. Enchants a Mountain (land with the Mountain subtype).
 //! The grant SETS base P/T 7/7 (`attached_set_pt`), adds the CREATURE type
-//! (`attached_types`, additive — keeping the land type), adds the Giant
-//! subtype (`attached_subtypes`), adds red (`attached_colors`, additive),
+//! (`attached_types`, additive — keeping the land type), sets the creature
+//! types to Giant (`attached_set_creature_types`), sets red (`attached_set_colors`),
 //! and grants haste (`attached_keyword`). All installed on the fixed ETB
 //! trigger and following `source.attached_to`.
 
@@ -85,14 +85,14 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 giant_subtypes,
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::red(),
                 Duration::WhileSourceOnBattlefield,

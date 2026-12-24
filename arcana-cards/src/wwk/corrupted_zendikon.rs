@@ -6,8 +6,8 @@
 //!
 //! Aura on a land. The engine attaches via `with_enchant`. We install the
 //! ADDITIVE characteristic grants we can express: the Creature type
-//! (`attached_types`), the Ooze subtype (`attached_subtypes`), and the black
-//! color (`attached_colors`), all following `source.attached_to`. The host
+//! (`attached_types`), the Ooze subtype (`attached_set_creature_types`), and the black
+//! color (`attached_set_colors`), all following `source.attached_to`. The host
 //! dies-trigger returns the dying land card to its owner's hand.
 //!
 //! GAP: base-P/T-setting aura — "is a 3/3" sets base power/toughness;
@@ -88,14 +88,14 @@ fn etb_install_ooze_grants(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 sub,
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::black(),
                 Duration::WhileSourceOnBattlefield,

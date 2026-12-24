@@ -66,7 +66,10 @@ fn create_dragon_egg(
 ) -> Vec<Effect> {
     let egg = reg.interner().lookup("Dragon Egg").unwrap_or_default();
     let mut egg_subtypes = SubtypeSet::default();
-    egg_subtypes.0.insert(egg);
+    // Two creature types, not one named for both (CR 205.3m).
+    for part in ["Dragon", "Egg"] {
+        if let Some(sym) = reg.interner().lookup(part) { egg_subtypes.0.insert(sym); }
+    }
 
     // The Egg's death trigger: "When this token dies, create a 2/2 red Dragon
     // with flying and '{R}: …'." The inner Dragon's {R}: +1/+0 activated

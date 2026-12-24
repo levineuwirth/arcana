@@ -77,7 +77,7 @@ fn animate_effects(source: ObjectId, reg: &CardRegistry) -> Vec<Effect> {
             duration: Duration::EndOfTurn,
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::add_subtypes(
+            effect: ContinuousEffect::set_creature_types(
                 source,
                 source,
                 subtypes,

@@ -112,7 +112,7 @@ fn animate(
             duration: Duration::EndOfTurn,
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::add_subtypes(
+            effect: ContinuousEffect::set_creature_types(
                 ctx.source,
                 ctx.source,
                 subtypes,

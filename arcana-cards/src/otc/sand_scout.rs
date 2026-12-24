@@ -90,8 +90,9 @@ fn make_sand_warrior(_state: &GameState, trig: &PendingTrigger, reg: &CardRegist
             types: TypeLine::CREATURE.into(),
             subtypes: {
                 let mut s = SubtypeSet::default();
-                if let Some(sym) = reg.interner().lookup("Sand Warrior") {
-                    s.0.insert(sym);
+                // Two creature types, not one named for both (CR 205.3m).
+                for part in ["Sand", "Warrior"] {
+                    if let Some(sym) = reg.interner().lookup(part) { s.0.insert(sym); }
                 }
                 s
             },

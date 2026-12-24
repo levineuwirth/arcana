@@ -124,7 +124,7 @@ fn animate_host(
         let mut spirit_set = SubtypeSet::default();
         spirit_set.0.insert(spirit);
         effects.push(Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::add_subtypes(
+            effect: ContinuousEffect::set_creature_types(
                 host,
                 host,
                 spirit_set,

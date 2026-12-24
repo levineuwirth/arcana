@@ -5,8 +5,8 @@
 //!  black Skeleton creature with base power and toughness 1/1."
 //!
 //! Flash on the Aura itself. The "becomes a black Skeleton 1/1" animation:
-//! `attached_set_pt(1, 1)` + `attached_colors(black)` +
-//! `attached_subtypes(Skeleton)`. "Loses all abilities" has no attached
+//! `attached_set_pt(1, 1)` + `attached_set_colors(black)` +
+//! `attached_set_creature_types(Skeleton)`. "Loses all abilities" has no attached
 //! lose-all-abilities builder. GAP: "loses all abilities".
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -71,14 +71,14 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::black(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 skel_set,
                 Duration::WhileSourceOnBattlefield,

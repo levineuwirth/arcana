@@ -29,10 +29,8 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("A-Wizard Class");
     let class_sub = reg.interner_mut().intern("Class");
-    let wizard_sub = reg.interner_mut().intern("Wizard");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(class_sub);
-    subtypes.0.insert(wizard_sub);
 
     let chars = Characteristics {
         name,

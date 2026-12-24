@@ -124,7 +124,7 @@ fn animate_blinkmoth(
         let mut subtypes = SubtypeSet::default();
         subtypes.0.insert(blinkmoth);
         effects.push(Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::add_subtypes(
+            effect: ContinuousEffect::set_creature_types(
                 ctx.source,
                 ctx.source,
                 subtypes,

@@ -126,7 +126,7 @@ fn animate_vent(
         let mut subtypes = SubtypeSet::default();
         subtypes.0.insert(elemental);
         effects.push(Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::add_subtypes(
+            effect: ContinuousEffect::set_creature_types(
                 ctx.source,
                 ctx.source,
                 subtypes,

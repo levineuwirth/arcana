@@ -3,10 +3,10 @@
 //! Song of the Dryads — `{2}{G}` enchantment — Aura.
 //! "Enchant permanent. Enchanted permanent is a colorless Forest land."
 //!
-//! Modeled with `attached_types(LAND)` + `attached_subtypes(Forest)`. The
-//! "is colorless" type-set (removing existing colors) and the loss of the
-//! host's other types/abilities have no clearing builder — additive grants
-//! approximate. GAP: color/type clearing.
+//! Modeled with `attached_types(LAND)` + `attached_subtypes(Forest)`, and
+//! `attached_set_colors` for colorless. The loss of the host's other types
+//! and abilities has no clearing builder; additive grants approximate.
+//! GAP: type clearing.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -72,6 +72,13 @@ fn etb_install(
             effect: ContinuousEffect::attached_subtypes(
                 trig.source,
                 s,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::attached_set_colors(
+                trig.source,
+                ColorSet::colorless(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },

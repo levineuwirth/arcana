@@ -7,7 +7,7 @@
 //!  owner's hand."
 //!
 //! The animation grant is a bundle of ETB-installed continuous effects:
-//! `attached_set_pt(4,2)` + `attached_colors(black)` + `attached_subtypes
+//! `attached_set_pt(4,2)` + `attached_set_colors(black)` + `attached_set_creature_types
 //! (Dragon)` + `attached_keyword(Flying)` + `attached_keyword(Deathtouch)`.
 //! "Is goaded" has no goad primitive and is GAP'd. A `SelfDies` trigger on the
 //! Aura itself returns this card to its owner's hand.
@@ -84,14 +84,14 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::black(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 dragon_set,
                 Duration::WhileSourceOnBattlefield,

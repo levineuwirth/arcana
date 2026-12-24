@@ -5,7 +5,7 @@
 //!  Coward creature with base power and toughness 0/1."
 //!
 //! Base P/T set to 0/1 via `attached_set_pt`; the Coward creature type
-//! added via `attached_subtypes`. "Loses all abilities" has no builder in
+//! added via `attached_set_creature_types`. "Loses all abilities" has no builder in
 //! the demonstrated surface — partially expressed.
 
 use arcana_core::effects::Effect;
@@ -70,7 +70,7 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 subtypes,
                 Duration::WhileSourceOnBattlefield,

@@ -531,6 +531,55 @@ impl ContinuousEffect {
         }
     }
 
+    /// Build a "TARGET creature becomes a [creature type]" effect with no
+    /// "in addition" (Layer 4, SETS): the creature types it had are
+    /// replaced, its other subtypes stay (CR 205.1a).
+    pub fn set_creature_types(source: ObjectId, target: ObjectId,
+                              subtypes: crate::types::SubtypeSet,
+                              duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L4Type,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::SetCreatureTypesTarget { target, subtypes },
+        }
+    }
+
+    /// Build an "enchanted creature … becomes a [creature type]" effect
+    /// with no "in addition" (Layer 4, SETS) — the attached sibling of
+    /// [`Self::set_creature_types`]. Follows the attachment; pair with
+    /// [`Duration::WhileSourceOnBattlefield`].
+    pub fn attached_set_creature_types(source: ObjectId,
+                                       subtypes: crate::types::SubtypeSet,
+                                       duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L4Type,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::AttachedCreatureSetCreatureTypes { subtypes },
+        }
+    }
+
+    /// Build an "enchanted creature … becomes [color]" effect with no "in
+    /// addition" (Layer 5, SETS — unlike [`Self::attached_colors`]): the
+    /// colors it had are replaced (CR 105.3). Follows the attachment.
+    pub fn attached_set_colors(source: ObjectId,
+                               colors: crate::types::ColorSet,
+                               duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L5Color,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::AttachedCreatureSetColors { colors },
+        }
+    }
+
     /// Build a "target becomes [supertype] in addition" effect
     /// (Layer 4, additive) — "becomes legendary".
     pub fn add_supertypes(source: ObjectId, target: ObjectId,
@@ -1493,6 +1542,16 @@ pub enum ContinuousEffectKind {
     /// its other types" (Vault 87's Mutant, Xu-Ifit's Skeleton): the
     /// targeted sibling of [`Self::AttachedCreatureAddSubtypes`].
     AddSubtypesTarget { target: ObjectId, subtypes: crate::types::SubtypeSet },
+    /// Layer 4 — "TARGET creature becomes a [creature type]" with no "in
+    /// addition" (Omnibian's Frog, Mild-Mannered Librarian's Werewolf).
+    /// SETS: the new creature types replace the ones it had, and its other
+    /// subtypes stay (CR 205.1a). An object that was every creature type
+    /// is the named ones only.
+    SetCreatureTypesTarget { target: ObjectId, subtypes: crate::types::SubtypeSet },
+    /// Layer 4 — "Enchanted creature … becomes a [creature type]" (Eaten
+    /// by Piranhas' Skeleton): the attached sibling of
+    /// [`Self::SetCreatureTypesTarget`]; follows `attached_to`.
+    AttachedCreatureSetCreatureTypes { subtypes: crate::types::SubtypeSet },
     /// Layer 4 — "TARGET permanent becomes legendary in addition to
     /// its other supertypes" (Origin of Spider-Man's chapter; the
     /// supertype sibling of [`Self::AddSubtypesTarget`]). ADDITIVE.
@@ -1515,6 +1574,11 @@ pub enum ContinuousEffectKind {
     /// (Angelic Armaments' white half). ADDITIVE — contrast
     /// [`Self::SetColor`], which replaces per CR 613.3e.
     AttachedCreatureAddColors { colors: crate::types::ColorSet },
+    /// Layer 5 — "Enchanted creature … becomes [color]" with no "in
+    /// addition" (Eaten by Piranhas' black): the attached sibling of
+    /// [`Self::SetColor`]. SETS: the new colors replace all it had
+    /// (CR 105.3).
+    AttachedCreatureSetColors { colors: crate::types::ColorSet },
     /// MARKER — "Enchanted/equipped creature can't attack" (Pacifism's
     /// attack half, Faith's Fetters, Bound in Silence). Follows
     /// `source.attached_to` dynamically (the dynamic sibling of
@@ -2031,7 +2095,7 @@ impl ContinuousEffectKind {
             | Self::LoseAllAbilities { target }
             | Self::AddType { target, .. }
             | Self::RemoveKeywordTarget { target, .. }
-            | Self::AddSubtypesTarget { target, .. }
+            | Self::AddSubtypesTarget { target, .. } | Self::SetCreatureTypesTarget { target, .. }
             | Self::AddSupertypesTarget { target, .. }
             | Self::SetColor { target, .. } => Reach::Only(*target),
             Self::AttachedCreatureGetsPt { .. }
@@ -2039,8 +2103,8 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureGainsProtection { .. }
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
-            | Self::AttachedCreatureAddSubtypes { .. }
-            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
             | Self::AttachedCreatureSetsPt { .. }
@@ -2106,7 +2170,7 @@ impl ContinuousEffectKind {
             | Self::LoseAllAbilities { target }
             | Self::AddType { target, .. }
             | Self::RemoveKeywordTarget { target, .. }
-            | Self::AddSubtypesTarget { target, .. }
+            | Self::AddSubtypesTarget { target, .. } | Self::SetCreatureTypesTarget { target, .. }
             | Self::AddSupertypesTarget { target, .. }
             | Self::SetColor { target, .. } => *target == object_id,
             Self::AnthemForController { controller, .. }
@@ -2121,8 +2185,8 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureGainsProtection { .. }
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
-            | Self::AttachedCreatureAddSubtypes { .. }
-            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
             | Self::AttachedCreatureSetsPt { .. }
@@ -2217,12 +2281,12 @@ impl ContinuousEffectKind {
             | Self::FilteredAddSubtypes { .. }
             | Self::SetColor { .. }
             | Self::AttachedCreatureGetsPt { .. }
-            | Self::AttachedCreatureAddSubtypes { .. }
-            | Self::AddSubtypesTarget { .. }
+            | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AddSubtypesTarget { .. } | Self::SetCreatureTypesTarget { .. }
             | Self::AddSupertypesTarget { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
-            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureCantAttack
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureGrantsActivated { .. }
@@ -2267,15 +2331,15 @@ impl ContinuousEffectKind {
     /// pipeline.
     pub fn may_add_subtypes(&self) -> bool {
         match self {
-            Self::AttachedCreatureAddSubtypes { .. }
-            | Self::AddSubtypesTarget { .. }
+            Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AddSubtypesTarget { .. } | Self::SetCreatureTypesTarget { .. }
             | Self::FilteredAddSubtypes { .. }
             | Self::Custom(_) => true,
             Self::AbilityCostModifier { .. }
             | Self::AddSupertypesTarget { .. }
             | Self::AddType { .. }
             | Self::AnthemForController { .. }
-            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureCantAttack
             | Self::AttachedCreatureCantBeBlocked
@@ -2384,6 +2448,11 @@ impl ContinuousEffectKind {
             | Self::FilteredAddSubtypes { subtypes, .. } => {
                 chars.subtypes.0.extend(subtypes.0.iter().copied());
             }
+            Self::AttachedCreatureSetCreatureTypes { subtypes }
+            | Self::SetCreatureTypesTarget { subtypes, .. } => {
+                chars.subtypes.set_creature_types(subtypes);
+                chars.every_creature_type = false;
+            }
             Self::AttachedCreatureAddTypes { types } => {
                 chars.types = crate::types::TypeLine(chars.types.0 | types.0);
             }
@@ -2478,6 +2547,7 @@ impl ContinuousEffectKind {
             Self::AttachedCreatureAddColors { colors } => {
                 chars.colors = crate::types::ColorSet(chars.colors.0 | colors.0);
             }
+            Self::AttachedCreatureSetColors { colors } => { chars.colors = *colors; }
             Self::SetPt { power, toughness, .. }
             | Self::AttachedCreatureSetsPt { power, toughness } => {
                 chars.power = Some(PtValue::Fixed(*power));
@@ -2690,10 +2760,10 @@ impl CacheReads {
             | K::AttachedCreatureGainsKeyword { .. }
             | K::AttachedCreatureGainsProtection { .. }
             | K::RemoveKeywordTarget { .. }
-            | K::AttachedCreatureLosesKeyword { .. } | K::AttachedCreatureAddSubtypes { .. }
-            | K::AddSubtypesTarget { .. } | K::AddSupertypesTarget { .. }
+            | K::AttachedCreatureLosesKeyword { .. } | K::AttachedCreatureAddSubtypes { .. } | K::AttachedCreatureSetCreatureTypes { .. }
+            | K::AddSubtypesTarget { .. } | K::SetCreatureTypesTarget { .. } | K::AddSupertypesTarget { .. }
             | K::AttachedCreatureAddTypes { .. } | K::AttachedCreatureEveryCreatureType
-            | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureCantAttack
+            | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureSetColors { .. } | K::AttachedCreatureCantAttack
             | K::AttachedCreatureCantBlock | K::AttachedCreatureGrantsActivated { .. }
             | K::AttachedCreatureDontUntap | K::AttachedCreatureCantBeBlocked
             | K::AttachedCreatureSetsPt { .. } | K::AttachedCreatureGrantsTriggered { .. }
@@ -5408,6 +5478,111 @@ mod tests {
         let obj = s.objects.get(c).unwrap();
         let any_tribe = crate::targets::ObjectFilter::new().with_subtype_sym(13);
         assert!(any_tribe.matches(obj, &s, 0));
+    }
+
+    /// The subtypes and colors `id` has now, by name.
+    fn types_and_colors(s: &GameState, i: &crate::types::StringInterner, id: ObjectId)
+        -> (Vec<String>, crate::types::ColorSet, bool)
+    {
+        let now = s.compute_characteristics(id).expect("the object is in the arena");
+        let mut names: Vec<String> = now.subtypes.iter()
+            .map(|t| i.resolve(t).unwrap_or("?").to_string()).collect();
+        names.sort_unstable();
+        (names, now.colors, now.every_creature_type)
+    }
+
+    /// A1.5ir: "becomes a Frog" sets the creature types. The ones it had are
+    /// replaced and its other subtypes stay (CR 205.1a), where "is a Frog in
+    /// addition to its other types" keeps them all (CR 205.1b). Among
+    /// effects of the layer the later one has the last word.
+    #[test]
+    fn setting_creature_types_replaces_them_and_keeps_the_other_subtypes() {
+        use crate::types::{StringInterner, SubtypeSet};
+        let mut i = StringInterner::new();
+        let board = |i: &mut StringInterner| {
+            let mut s = GameState::new(2, 0);
+            let c = put_creature(&mut s, 0, 2, 2);
+            s.objects.get_mut(c).unwrap().characteristics.subtypes =
+                SubtypeSet::from_names(i, ["Human", "Wizard", "Vehicle"]);
+            (s, c)
+        };
+        let frog = SubtypeSet::from_names(&mut i, ["Frog"]);
+        let elf = SubtypeSet::from_names(&mut i, ["Elf"]);
+
+        let (mut s, c) = board(&mut i);
+        s.add_continuous_effect(ContinuousEffect::set_creature_types(0, c, frog.clone(), Duration::EndOfTurn));
+        assert_eq!(types_and_colors(&s, &i, c).0, ["Frog", "Vehicle"]);
+        // Printed characteristics are not written.
+        assert_eq!(s.objects.get(c).unwrap().characteristics.subtypes.len(), 3);
+
+        let (mut s, c) = board(&mut i);
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(0, c, frog.clone(), Duration::EndOfTurn));
+        assert_eq!(types_and_colors(&s, &i, c).0, ["Frog", "Human", "Vehicle", "Wizard"], "the additive sibling");
+
+        // Added, then set: the addition is replaced. Set, then added: kept.
+        let (mut s, c) = board(&mut i);
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(0, c, elf.clone(), Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::set_creature_types(0, c, frog.clone(), Duration::EndOfTurn));
+        assert_eq!(types_and_colors(&s, &i, c).0, ["Frog", "Vehicle"]);
+        let (mut s, c) = board(&mut i);
+        s.add_continuous_effect(ContinuousEffect::set_creature_types(0, c, frog.clone(), Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(0, c, elf.clone(), Duration::EndOfTurn));
+        assert_eq!(types_and_colors(&s, &i, c).0, ["Elf", "Frog", "Vehicle"]);
+
+        // A changeling that becomes a Frog is a Frog and no other type.
+        let (mut s, c) = board(&mut i);
+        s.objects.get_mut(c).unwrap().characteristics.keywords
+            .push(crate::effects::KeywordAbility::Changeling);
+        assert!(types_and_colors(&s, &i, c).2);
+        s.add_continuous_effect(ContinuousEffect::set_creature_types(0, c, frog.clone(), Duration::EndOfTurn));
+        let (names, _, every) = types_and_colors(&s, &i, c);
+        assert_eq!((names, every), (vec!["Frog".to_string(), "Vehicle".to_string()], false));
+
+        // The effect ends with its duration.
+        s.expire_end_of_turn_effects();
+        assert!(types_and_colors(&s, &i, c).2);
+    }
+
+    /// A1.5ir: "enchanted creature becomes a black Skeleton" sets what the
+    /// creature the Aura is on is, and follows the Aura. The additive
+    /// siblings, for "in addition", add.
+    #[test]
+    fn an_aura_sets_the_creature_types_and_colors_of_what_it_is_on() {
+        use crate::types::{ColorSet, StringInterner, SubtypeSet};
+        let mut i = StringInterner::new();
+        let skeleton = SubtypeSet::from_names(&mut i, ["Skeleton"]);
+        let board = |i: &mut StringInterner| {
+            let mut s = GameState::new(2, 0);
+            let aura = put_creature(&mut s, 0, 0, 0);
+            let (bear, other) = (put_creature(&mut s, 0, 2, 2), put_creature(&mut s, 0, 2, 2));
+            for c in [bear, other] {
+                let chars = &mut s.objects.get_mut(c).unwrap().characteristics;
+                chars.subtypes = SubtypeSet::from_names(i, ["Bear"]);
+                chars.colors = ColorSet::green();
+            }
+            s.objects.get_mut(aura).unwrap().attached_to = Some(bear);
+            (s, aura, bear, other)
+        };
+
+        let (mut s, aura, bear, other) = board(&mut i);
+        s.add_continuous_effect(ContinuousEffect::attached_set_creature_types(
+            aura, skeleton.clone(), Duration::WhileSourceOnBattlefield));
+        s.add_continuous_effect(ContinuousEffect::attached_set_colors(
+            aura, ColorSet::black(), Duration::WhileSourceOnBattlefield));
+        assert_eq!(types_and_colors(&s, &i, bear), (vec!["Skeleton".to_string()], ColorSet::black(), false));
+        assert_eq!(types_and_colors(&s, &i, other), (vec!["Bear".to_string()], ColorSet::green(), false));
+        s.objects.get_mut(aura).unwrap().attached_to = Some(other);
+        assert_eq!(types_and_colors(&s, &i, bear).0, ["Bear"], "it follows the Aura");
+        assert_eq!(types_and_colors(&s, &i, other), (vec!["Skeleton".to_string()], ColorSet::black(), false));
+
+        let (mut s, aura, bear, _) = board(&mut i);
+        s.add_continuous_effect(ContinuousEffect::attached_subtypes(
+            aura, skeleton.clone(), Duration::WhileSourceOnBattlefield));
+        s.add_continuous_effect(ContinuousEffect::attached_colors(
+            aura, ColorSet::black(), Duration::WhileSourceOnBattlefield));
+        assert_eq!(types_and_colors(&s, &i, bear),
+            (vec!["Bear".to_string(), "Skeleton".to_string()], ColorSet(ColorSet::BLACK | ColorSet::GREEN), false),
+            "the additive siblings");
     }
 
     #[test]

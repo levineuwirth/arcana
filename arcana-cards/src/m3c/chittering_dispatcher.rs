@@ -75,7 +75,10 @@ fn leaves_make_spawn(
             types: TypeLine::CREATURE.into(),
             subtypes: {
                 let mut s = SubtypeSet::default();
-                s.0.insert(spawn);
+                // Two creature types, not one named for both (CR 205.3m).
+                for part in ["Eldrazi", "Spawn"] {
+                    if let Some(sym) = reg.interner().lookup(part) { s.0.insert(sym); }
+                }
                 s
             },
             power: Some(PtValue::Fixed(0)),

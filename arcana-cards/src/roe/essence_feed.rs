@@ -44,7 +44,10 @@ fn resolve(
     let spawn = reg.interner().lookup("Eldrazi Spawn")
         .expect("Eldrazi Spawn interned during register()");
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(spawn);
+    // Two creature types, not one named for both (CR 205.3m).
+    for part in ["Eldrazi", "Spawn"] {
+        if let Some(sym) = reg.interner().lookup(part) { subtypes.0.insert(sym); }
+    }
     let token = TokenDefinition {
         name: spawn,
         colors: ColorSet::new(),

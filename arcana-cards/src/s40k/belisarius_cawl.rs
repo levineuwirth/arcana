@@ -68,7 +68,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn make_astartes(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let astartes = reg.interner().lookup("Astartes Warrior").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(astartes);
+    // Two creature types, not one named for both (CR 205.3m).
+    for part in ["Astartes", "Warrior"] {
+        if let Some(sym) = reg.interner().lookup(part) { subtypes.0.insert(sym); }
+    }
     let token = TokenDefinition {
         name: astartes,
         colors: ColorSet::white(),
