@@ -1370,14 +1370,18 @@ const RECORD_PATH = `(async () => {
 async function recordsList(cdp, fail) {
   const seen = await cdp.eval(`(async () => {
     const rows = (await (await fetch("/records/store")).json()).rows;
-    const lines = [...document.querySelectorAll(".decks a")];
+    const lines = [...document.querySelectorAll("table.decks tbody tr")];
     return { rows: rows.length, heads: [...document.querySelectorAll("main h2")].map((e) => e.textContent),
-      lines: lines.map((a) => [a.querySelector(".name").textContent, a.querySelector(".score").textContent, a.getAttribute("href")]),
-      want: rows.map((r) => [r.deck_name, r.won ? "1 to 0" : "0 to 1",
+      lines: lines.map((tr) => [tr.querySelector("th a").textContent, tr.querySelector(".score").textContent, tr.querySelector("th a").getAttribute("href")]),
+      prose: document.querySelectorAll("main > p").length, how: [...document.querySelectorAll("details.how")].map((d) => d.open),
+      want: rows.map((r) => [r.deck_name, r.won ? "1 of 1" : "0 of 1",
         "/analysis?deck=" + r.deck + "&pilot=" + encodeURIComponent(r.human ? "you" : "bot:" + r.difficulty.toLowerCase())]) };
   })()`);
   if (seen.rows !== 2 || JSON.stringify(seen.lines) !== JSON.stringify(seen.want)
       || String(seen.heads) !== "Lists you played,Lists the bot played") fail(`the list of records shows ${JSON.stringify(seen)}`);
+  // Tables, and what they mean closed until asked for (D58).
+  if (seen.prose) fail(`the lists come with ${seen.prose} paragraph(s)`);
+  if (String(seen.how) !== "false") fail(`the lists' reading is open: ${JSON.stringify(seen.how)}`);
 }
 
 /** A list's record says what its one game's row says: the result, the lands
@@ -1395,25 +1399,31 @@ async function recordCheck(cdp, fail) {
       const t = me.turns[n - 1];
       if (!t || !t.finished) return null;
       const p = (me.on_play ? odds.land_by_turn[n - 2].on_play : odds.land_by_turn[n - 2].on_draw);
-      return [(t.eot_lands_in_play >= n ? 1 : 0) + " of 1", pct(p), pct(me.land_odds[n - 2])];
+      return [t.eot_lands_in_play >= n ? "100% 1 of 1" : "0% 0 of 1", pct(p), pct(me.land_odds[n - 2])];
     });
     const got = [...lands.querySelectorAll("tbody tr")].map((tr) => {
       const td = [...tr.querySelectorAll("td")].map((c) => c.textContent.trim());
-      return td[0] === "No game reached it." ? null : [td[0], td[2], td[3]];
+      return td[0] === "no game reached it" ? null : [td[0], td[2], td[3]];
     });
-    const game = document.querySelector(".played li");
-    return { h1: document.querySelector("h1").textContent, name: me.deck_name, facts: text(".facts li"), heads: text("main h2"),
-      want, got, played: document.querySelectorAll(".played li").length, res: game.querySelector(".res").textContent,
+    const game = document.querySelector("table.played tbody tr");
+    const facts = [...document.querySelectorAll(".record li")].map((li) => [...li.children].map((e) => e.textContent).join(" | "));
+    return { h1: document.querySelector("h1").textContent, name: me.deck_name, facts, heads: text("main h2"),
+      want, got, played: document.querySelectorAll("table.played tbody tr").length, res: game.querySelector(".res").textContent,
       open: game.querySelector("a").getAttribute("href"), id: me.game, play: me.on_play,
-      hand: game.textContent.includes("Kept seven, " + me.opening_hand_lands + " land"),
+      hand: game.querySelector(".kept").textContent === (7 - me.num_mulligans) + " with " + me.opening_hand_lands + (me.opening_hand_lands === 1 ? " land" : " lands"),
+      // One line under each table, and what the columns mean closed until asked for (D58).
+      verdicts: document.querySelectorAll("main > p.verdict").length, prose: document.querySelectorAll("main > p:not(.verdict)").length,
+      how: [...document.querySelectorAll("details.how")].map((d) => d.open),
       chips: text(".whose .chip"), current: text('.whose [aria-current="true"]'), same: me.deck === bot.deck,
       spells: document.querySelectorAll("main table .cost").length, listed: odds.spells.length,
       mana: document.querySelectorAll("main table .cost i.ms, main table .cost .ms").length,
-      bot: [...document.querySelectorAll(".whose a")].map((a) => a.getAttribute("href"))[1] || null };
+      bot: [...document.querySelectorAll(".whose a.chip")].map((a) => a.getAttribute("href"))[1] || null };
   })()`);
-  const where = seen.play ? "on the play" : "on the draw";
-  if (seen.h1 !== seen.name || seen.facts[0] !== "0 to 1 overall" || !seen.facts.includes("0 to 1 " + where)
-      || String(seen.heads) !== "Record,Lands on time,Colors,Games") fail(`the record's head shows ${JSON.stringify(seen)}`);
+  const where = seen.play ? "On the play" : "On the draw";
+  if (seen.h1 !== seen.name || seen.facts[0] !== "Overall | 0% | 0 of 1" || !seen.facts.includes(where + " | 0% | 0 of 1")
+      || String(seen.heads) !== "Lands on time,Colors,Games") fail(`the record's head shows ${JSON.stringify(seen)}`);
+  if (seen.verdicts !== 2 || seen.prose) fail(`the tables come with ${seen.verdicts} verdict line(s) and ${seen.prose} other paragraph(s)`);
+  if (String(seen.how) !== "false,false") fail(`the tables' reading is open: ${JSON.stringify(seen.how)}`);
   if (JSON.stringify(seen.got) !== JSON.stringify(seen.want) || !seen.want.some(Boolean)) {
     fail(`the land drops show ${JSON.stringify(seen.got)}, and the row says ${JSON.stringify(seen.want)}`);
   }
@@ -1428,12 +1438,12 @@ async function recordCheck(cdp, fail) {
     await cdp.send("Page.navigate", { url: new URL(seen.bot, await cdp.eval("location.href")).href });
     await loaded;
     const theirs = await cdp.eval(`(async () => {
-      for (let n = 0; n < 50 && !document.querySelector(".facts"); n++) await new Promise((r) => setTimeout(r, 100));
-      return { fact: document.querySelector(".facts li").textContent, res: document.querySelector(".played .res").textContent,
-               said: [...document.querySelectorAll(".hint")].some((p) => p.textContent.includes("the bot's games")),
+      for (let n = 0; n < 50 && !document.querySelector(".record"); n++) await new Promise((r) => setTimeout(r, 100));
+      return { fact: [...document.querySelector(".record li").children].map((e) => e.textContent).join(" | "), res: document.querySelector(".played .res").textContent,
+               said: document.querySelector("main .sub").textContent.includes("by the bot"),
                current: document.querySelector('.whose [aria-current="true"]').textContent };
     })()`);
-    if (theirs.fact.replace(/\s+/g, " ") !== "1 to 0 overall" || theirs.res !== "Won" || !theirs.said || !theirs.current.startsWith("The bot")) {
+    if (theirs.fact !== "Overall | 100% | 1 of 1" || theirs.res !== "Won" || !theirs.said || !theirs.current.startsWith("The bot")) {
       fail(`the bot's record with the list shows ${JSON.stringify(theirs)}`);
     }
   } else if (seen.chips.length) fail(`one pilot, and the page offers ${JSON.stringify(seen.chips)}`);
