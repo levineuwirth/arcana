@@ -27,6 +27,7 @@ pub mod savedgame;
 pub mod review;
 pub mod library;
 pub mod deckrecord;
+pub mod cardsearch;
 #[cfg(test)]
 mod theme_contrast;
 #[cfg(test)]

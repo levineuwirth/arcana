@@ -1101,6 +1101,55 @@ async function duelSocket(cdp, base, fail) {
   } finally { await duel.leave(); }
 }
 
+// The deckbuilder's search is one line read as Scryfall reads it, with the
+// color buttons and the land button beside it: filters narrow what is found,
+// the land button finds lands by the mana they make, and a line that cannot
+// be read says why and leaves what was found.
+async function cardSearch(cdp, fail) {
+  const r = await cdp.eval(`(async () => {
+    const until = async (f) => { for (let i = 0; i < 100 && !f(); i++) await new Promise((r) => setTimeout(r, 50)); return !!f(); };
+    const meta = () => document.getElementById("results-meta").textContent, said = () => document.getElementById("q-said").textContent;
+    const ask = async (line) => {
+      const before = window._lastResults;
+      document.getElementById("q-name").value = line;
+      document.getElementById("q-said").textContent = "";
+      document.getElementById("search").requestSubmit();
+      await until(() => window._lastResults !== before || said());
+      return { names: (window._lastResults || []).map((c) => c.name), drawn: document.querySelectorAll("#results > *").length, meta: meta(), said: said() };
+    };
+    const press = async (sel) => { const before = window._lastResults; document.querySelector(sel).click(); await until(() => window._lastResults !== before); };
+    const out = { old: ["q-type", "q-kw", "q-cmin", "q-cmax"].filter((id) => document.getElementById(id)),
+      buttons: [...document.querySelectorAll("#colorpips button")].map((b) => b.getAttribute("aria-label")),
+      open: document.getElementById("q-how").open };
+    out.goblins = await ask("t:goblin r:rare mv<=2 c:r");
+    out.every = out.goblins.names.length && (window._lastResults || []).every((c) => c.type_line.includes("Goblin") && c.mana_value <= 2 && c.colors.includes("R"));
+    out.bad = await ask("o:flying");
+    out.capped = await ask("t:creature");
+    await ask("");
+    await press("#q-land");
+    out.lands = { all: (window._lastResults || []).every((c) => c.is_land), n: window._lastResults.length, pressed: document.getElementById("q-land").getAttribute("aria-pressed") };
+    await press('#colorpips [data-color="R"]');
+    const red = (window._lastResults || []).map((c) => c.name);
+    out.red = { all: (window._lastResults || []).every((c) => c.is_land), mountain: red.includes("Mountain"), island: red.includes("Island"), meta: meta() };
+    await press("#q-land");
+    out.cards = { lands: (window._lastResults || []).some((c) => c.name === "Mountain"), red: (window._lastResults || []).every((c) => c.colors.includes("R")),
+      other: (window._lastResults || []).some((c) => !c.is_land) };
+    await press('#colorpips [data-color="R"]');
+    return out;
+  })()`);
+  if (r.old.length || String(r.buttons) !== "White,Blue,Black,Red,Green,Colorless,Lands" || r.open) {
+    fail(`the search area has ${JSON.stringify([r.old, r.buttons, r.open])}`);
+  }
+  if (!r.every || !r.goblins.names.includes("Goblin Guide") || r.goblins.drawn !== r.goblins.names.length || !/^\d+ cards?$/.test(r.goblins.meta) || r.goblins.said) {
+    fail(`"t:goblin r:rare mv<=2 c:r" found ${JSON.stringify(r.goblins).slice(0, 300)}`);
+  }
+  if (!/no filter .o./.test(r.bad.said) || String(r.bad.names) !== String(r.goblins.names)) fail(`a line that cannot be read: ${JSON.stringify([r.bad.said, r.bad.names.length])}`);
+  if (r.capped.said || r.capped.names.length !== 120 || !/^120 of [\d,]+ shown$/.test(r.capped.meta)) fail(`a capped search says ${JSON.stringify([r.capped.said, r.capped.names.length, r.capped.meta])}`);
+  if (!r.lands.all || !r.lands.n || r.lands.pressed !== "true") fail(`the land button found ${JSON.stringify(r.lands)}`);
+  if (!r.red.all || !r.red.mountain || r.red.island) fail(`the land button with red found ${JSON.stringify(r.red)}`);
+  if (r.cards.lands || !r.cards.red || !r.cards.other) fail(`red without the land button found ${JSON.stringify(r.cards)}`);
+}
+
 // The deckbuilder's stat meters, on a seeded deck (A5.2 review, P2): each
 // fill is drawn, in proportion to the share it was given.
 async function deckMeters(cdp, base, fail) {
@@ -1646,6 +1695,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("requests that wait", () => waitsItsTurn(cdp, fail));
       await guard("Concede check", () => staleConcede(cdp, fail));
     }
+    if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("card search", () => cardSearch(cdp, fail));
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
     if (pageName === "decks" && theme === "dark" && w === 1000) {
       if (seededLibrary) await guard("decks", () => decksCheck(cdp, fail));

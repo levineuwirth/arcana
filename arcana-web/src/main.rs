@@ -29,8 +29,11 @@
 //!   nothing is applied.
 //! * `POST /bottom` → body `{ "ids": [N, …] }`, the London-mulligan bottoming:
 //!   put the chosen cards on the bottom of the library. Malformed → 400.
-//! * `POST /search` → body `CardQuery` (name/colors/types/keywords/cmc/limit), the
-//!   catalog query for deckbuilding; returns `[CardInfo, …]` (capped at 200).
+//! * `POST /search` → body `{ q, colors, lands, limit }`, the deckbuilder's card
+//!   search (`cardsearch`): `q` is a line in Scryfall's syntax, `colors` the
+//!   color buttons that are down, `lands` the land button. Returns
+//!   `{ cards: [CardInfo, …], total }`, the cards capped at 200; a line that
+//!   cannot be read → 400 with the reason.
 //! * `GET  /formats`→ built-in `[FormatSpec]` for the legality selector.
 //! * `POST /import` → body `{ "text": "<deck list>" }`, parse Arena/MTGO format →
 //!   resolved `ImportedDeck` (main/sideboard CardInfos + unresolved names).
@@ -69,7 +72,8 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use arcana_core::catalog::{CardInfo, CardQuery};
+use arcana_core::catalog::CardInfo;
+use arcana_web::cardsearch::{CardSearch, Found};
 use arcana_core::deck::{check_legality, builtin_formats, FormatSpec, LegalityReport};
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
@@ -119,7 +123,7 @@ enum Command {
     PassUntil { target: PassUntil, reply: oneshot::Sender<StateResponse> },
     AllCardNames { reply: oneshot::Sender<Vec<String>> },
     Bottom { ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
-    Search { query: CardQuery, reply: oneshot::Sender<Vec<CardInfo>> },
+    Search { query: CardSearch, reply: oneshot::Sender<Result<Found, String>> },
     Import { text: String, reply: oneshot::Sender<ImportedDeck> },
     Legality {
         main: Vec<(CardId, u32)>,
@@ -773,7 +777,7 @@ fn run_worker(
                 let _ = reply.send(res);
             }
             Command::Search { query, reply } => {
-                let _ = reply.send(arcana_core::catalog::query(core.registry(), &query));
+                let _ = reply.send(arcana_web::cardsearch::find(core.registry(), &query));
             }
             // Both read text or numbers a player sent. A panic in either
             // drops the reply (the route answers 500) and leaves the worker
@@ -1829,18 +1833,17 @@ async fn post_bottom(State(app): State<AppState>, body: String) -> Response {
 }
 
 async fn post_search(State(app): State<AppState>, body: String) -> Response {
-    // Lenient: empty body is an unconstrained query. Cap results for the UI
-    // unless the client asked for a specific limit (the catalog is huge).
-    let mut query: CardQuery = serde_json::from_str(&body).unwrap_or_default();
-    if query.limit.is_none() {
-        query.limit = Some(200);
-    }
+    // Lenient: an empty body asks for every card. What is sent is capped
+    // (the catalog is some twenty thousand cards); the count is not.
+    let mut query: CardSearch = serde_json::from_str(&body).unwrap_or_default();
+    query.limit = Some(query.limit.unwrap_or(200).min(2000));
     let (reply, rx) = oneshot::channel();
     if app.tx.send(Command::Search { query, reply }).is_err() {
         return worker_gone();
     }
     match rx.await {
-        Ok(results) => Json(results).into_response(),
+        Ok(Ok(found)) => Json(found).into_response(),
+        Ok(Err(why)) => (StatusCode::BAD_REQUEST, err(why)).into_response(),
         Err(_) => worker_gone(),
     }
 }

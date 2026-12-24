@@ -82,6 +82,17 @@ Solo-game routes (`/state`, `/action`, `/new`, `/games/store`, …) are restrict
 machine even on a LAN bind; the `/lobby/*` and `/m/*` networked-match routes
 are the ones meant to be reachable by a guest.
 
+The deckbuilder (`/deck`) searches the catalog with one line in Scryfall's
+syntax, as far as the catalog answers it: a name, `t:`, `c:`, `id:`, `mv`,
+`pow`, `tou`, `loy`, `r:` and `kw:`, with `-`, `or` and brackets. Rarity,
+color identity and the mana a land makes come from
+`arcana-web/data/card-facts.tsv`, made from Scryfall's oracle-cards file by
+
+    SCRYFALL_ORACLE=<oracle-cards.jsonl.gz> \
+      cargo test -p arcana-web --lib -- --ignored regenerate_card_facts
+
+A card landed since the table was made is found by everything but rarity.
+
 `/analysis` (`/records` until the hub, and still answered from there) reads
 the kept games as one row per seat per game (`/records/store`, host only; column names follow 17Lands' public game data where the two agree)
 and shows each list's record, how often its land drops for turns two to five
