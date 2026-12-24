@@ -1703,6 +1703,7 @@ mod tests {
     /// (Frogify), a color alone (Sinister Strength), no color (Noggle the
     /// Mind), and a land made a creature, which keeps its land type (Wind
     /// Zendikon, on a land that already had a color and a creature type).
+    /// Then the cards whose text sets card types or land types.
     #[test]
     fn an_aura_without_in_addition_sets_what_it_names() {
         let registry = registry();
@@ -1712,6 +1713,18 @@ mod tests {
             ("Noggle the Mind", "Island", "Leonin Skyhunter", "{subtypes: [Noggle], colors: []}"),
             ("Wind Zendikon", "Island", "Dryad Arbor",
                 "{types: [Land, Creature], subtypes: [Forest, Elemental], colors: [blue]}"),
+            // A1.5iu: "is a Frog creature" sets the card types too, and the
+            // land type goes with the land; "is an Island" sets the land
+            // types and nothing else.
+            ("Frogify", "Island", "Dryad Arbor", "{types: [Creature], subtypes: [Frog], colors: [blue]}"),
+            ("Reprobation", "Plains", "Dryad Arbor", "{types: [Creature], subtypes: [Coward]}"),
+            ("Darksteel Mutation", "Plains", "Dryad Arbor", "{types: [Artifact, Creature], subtypes: [Insect]}"),
+            ("Song of the Dryads", "Forest", "Leonin Skyhunter",
+                "{types: [Land], supertypes: [], subtypes: [Forest], colors: []}"),
+            ("Spreading Seas", "Island", "Dryad Arbor",
+                "{types: [Land, Creature], subtypes: [Island, Dryad], colors: [green]}"),
+            ("Lush Growth", "Forest", "Island", "{types: [Land], subtypes: [Mountain, Forest, Plains]}"),
+            ("Evil Presence", "Swamp", "Dryad Arbor", "{subtypes: [Swamp, Dryad]}"),
         ] {
             let (game, stop) = played(&registry, &format!(
                 "setup:\n  alice:\n    hand: [{{aura: {aura}}}]\n    battlefield: [{{card: {land}, count: 3}}]\n\

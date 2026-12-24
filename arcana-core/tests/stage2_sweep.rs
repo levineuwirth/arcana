@@ -11,7 +11,7 @@ use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetChoice;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CounterKind, ManaColor, PlayerId};
+use arcana_core::types::{CounterKind, ManaColor, PlayerId, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 fn registry() -> CardRegistry {
@@ -228,9 +228,43 @@ fn oko_makes_food_a_three_three_creature_that_outlives_oko() {
         (s.computed_power(food), s.computed_toughness(food)),
         (Some(3), Some(3))
     );
+    // A1.5iu: "becomes a green Elk creature" sets what it is (CR 205.1a):
+    // no artifact, no Food, an Elk.
+    assert_eq!(what_it_is(&s, &r, food), (TypeLine::CREATURE, 0, vec!["Elk".to_string()]));
     s.move_object_to_zone(oko, Zone::Graveyard(0), MoveCause::SpellResolution);
     assert!(s.is_creature_now(food));
     assert_eq!(s.computed_power(food), Some(3));
+    assert_eq!(what_it_is(&s, &r, food).0, TypeLine::CREATURE);
+}
+
+/// The card types, supertypes and subtypes `id` has now.
+fn what_it_is(s: &GameState, r: &CardRegistry, id: ObjectId) -> (u16, u8, Vec<String>) {
+    let c = s.compute_characteristics(id).expect("the object is in the arena");
+    let mut names: Vec<String> = c.subtypes.iter()
+        .map(|t| r.interner().resolve(t).unwrap_or("?").to_string()).collect();
+    names.sort_unstable();
+    (c.types.0, c.supertypes.0, names)
+}
+
+/// A1.5iu: Sarkhan's +1 makes him "a legendary 4/4 red Dragon creature"
+/// until end of turn. He is no planeswalker meanwhile, so the planeswalker
+/// type Sarkhan goes with the card type (CR 205.1a), and he is one again
+/// when the turn ends.
+#[test]
+fn sarkhan_is_a_dragon_creature_and_no_planeswalker_until_end_of_turn() {
+    let r = registry();
+    let mut s = table(0);
+    let sarkhan = add(&mut s, &r, 0, "Sarkhan, the Dragonspeaker", Zone::Battlefield);
+    s.objects.get_mut(sarkhan).unwrap().add_counters(CounterKind::Loyalty, 4);
+    let printed = what_it_is(&s, &r, sarkhan);
+    assert_eq!(printed, (TypeLine::PLANESWALKER, SupertypeSet::LEGENDARY, vec!["Sarkhan".to_string()]));
+    let mut s = activate(s, &r, sarkhan, 0, &[]);
+    assert_eq!(what_it_is(&s, &r, sarkhan),
+        (TypeLine::CREATURE, SupertypeSet::LEGENDARY, vec!["Dragon".to_string()]));
+    assert_eq!((s.computed_power(sarkhan), s.computed_toughness(sarkhan)), (Some(4), Some(4)));
+    assert_eq!(s.objects.get(sarkhan).unwrap().count_counters(CounterKind::Loyalty), 5);
+    s.expire_end_of_turn_effects();
+    assert_eq!(what_it_is(&s, &r, sarkhan), printed);
 }
 
 #[test]

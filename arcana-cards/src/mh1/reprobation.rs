@@ -4,9 +4,10 @@
 //! "Enchant creature. Enchanted creature loses all abilities and is a
 //!  Coward creature with base power and toughness 0/1."
 //!
-//! Base P/T set to 0/1 via `attached_set_pt`; the Coward creature type
-//! added via `attached_set_creature_types`. "Loses all abilities" has no builder in
-//! the demonstrated surface — partially expressed.
+//! Base P/T set to 0/1 via `attached_set_pt`; the card types set to
+//! creature via `attached_set_card_types` and the creature types to Coward
+//! via `attached_set_creature_types`. "Loses all abilities" has no attached
+//! builder — partially expressed.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -66,6 +67,15 @@ fn etb_install(
                 trig.source,
                 0,
                 1,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        },
+        // "Is a [type] creature": its other card types go, and the subtypes
+        // that went with them (CR 205.1a).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::attached_set_card_types(
+                trig.source,
+                TypeLine::CREATURE.into(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },

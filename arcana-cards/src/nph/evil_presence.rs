@@ -4,10 +4,9 @@
 //! "Enchant land. Enchanted land is a Swamp."
 //!
 //! Enchant land via `with_enchant(TargetFilter::Permanent(land))`. The
-//! "is a Swamp" grant is an ETB-installed `attached_subtypes` continuous
-//! effect adding the Swamp subtype to the host. (Oracle "is a Swamp"
-//! replaces the land's existing subtypes; the additive `attached_subtypes`
-//! builder approximates by adding Swamp.)
+//! "is a Swamp" grant is an ETB-installed `attached_set_land_types` continuous
+//! effect that replaces the host's land types with Swamp.
+//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -62,7 +61,7 @@ fn etb_install_swamp(
     let mut s = SubtypeSet::default();
     s.0.insert(swamp);
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_subtypes(
+        effect: ContinuousEffect::attached_set_land_types(
             trig.source,
             s,
             Duration::WhileSourceOnBattlefield,

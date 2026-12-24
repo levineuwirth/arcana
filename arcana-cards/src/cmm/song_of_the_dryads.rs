@@ -3,10 +3,11 @@
 //! Song of the Dryads — `{2}{G}` enchantment — Aura.
 //! "Enchant permanent. Enchanted permanent is a colorless Forest land."
 //!
-//! Modeled with `attached_types(LAND)` + `attached_subtypes(Forest)`, and
-//! `attached_set_colors` for colorless. The loss of the host's other types
-//! and abilities has no clearing builder; additive grants approximate.
-//! GAP: type clearing.
+//! Modeled with `attached_set_card_types(LAND)` +
+//! `attached_set_land_types(Forest)`, and `attached_set_colors` for
+//! colorless, so the host's other card types, subtypes and colors go. It
+//! taps for {G} as a Forest. GAP: the host keeps the abilities it was
+//! printed with (CR 305.7 takes them).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -55,21 +56,21 @@ fn etb_install(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "is a colorless ... land" should remove the host's existing
-    // colors/types/abilities; only additive grants are available.
+    // GAP: "is a colorless ... land" should remove the host's printed
+    // abilities too; its colors, card types and subtypes are set.
     let forest = reg.interner().lookup("Forest").unwrap_or_default();
     let mut s = SubtypeSet::default();
     s.0.insert(forest);
     vec![
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_types(
+            effect: ContinuousEffect::attached_set_card_types(
                 trig.source,
                 TypeLine::LAND.into(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_land_types(
                 trig.source,
                 s,
                 Duration::WhileSourceOnBattlefield,

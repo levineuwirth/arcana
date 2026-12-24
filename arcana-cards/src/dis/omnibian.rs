@@ -4,7 +4,7 @@
 //! Frog with base power and toughness 3/3 until end of turn."
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -49,15 +49,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn become_frog(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::SetBasePT {
-        target: *id,
-        power: 3,
-        toughness: 3,
-        duration: Duration::EndOfTurn,
-    }]
-    // GAP: changing the subtype to Frog (and only Frog) until end of turn is not modeled
+    let mut frog = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Frog") { frog.0.insert(sym); }
+    vec![
+        Effect::SetBasePT {
+            target: *id,
+            power: 3,
+            toughness: 3,
+            duration: Duration::EndOfTurn,
+        },
+        // "Becomes a Frog": its creature types are set (CR 205.1a).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                ctx.source, *id, frog, Duration::EndOfTurn),
+        },
+    ]
 }

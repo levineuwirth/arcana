@@ -564,6 +564,71 @@ impl ContinuousEffect {
         }
     }
 
+    /// Build a "TARGET land becomes a [land type]" effect with no "in
+    /// addition" (Layer 4, SETS): the land types it had are replaced
+    /// (CR 305.7).
+    pub fn set_land_types(source: ObjectId, target: ObjectId,
+                          subtypes: crate::types::SubtypeSet,
+                          duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L4Type,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::SetLandTypesTarget { target, subtypes },
+        }
+    }
+
+    /// Build an "enchanted land is a [land type]" effect with no "in
+    /// addition" (Layer 4, SETS) — the attached sibling of
+    /// [`Self::set_land_types`]. Follows the attachment.
+    pub fn attached_set_land_types(source: ObjectId,
+                                   subtypes: crate::types::SubtypeSet,
+                                   duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L4Type,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::AttachedCreatureSetLandTypes { subtypes },
+        }
+    }
+
+    /// Build a "TARGET … becomes a [type] creature" effect for a text that
+    /// has it lose its other card types (Layer 4, SETS): the card types
+    /// become `types`, and the subtypes of a card type it loses go with
+    /// it (CR 205.1a). Pair with [`Self::set_creature_types`].
+    pub fn set_card_types(source: ObjectId, target: ObjectId,
+                          types: crate::types::TypeLine,
+                          duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L4Type,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::SetCardTypesTarget { target, types },
+        }
+    }
+
+    /// Build an "enchanted creature … is a [type] creature (it loses all
+    /// other card types)" effect (Layer 4, SETS) — the attached sibling
+    /// of [`Self::set_card_types`]. Follows the attachment.
+    pub fn attached_set_card_types(source: ObjectId,
+                                   types: crate::types::TypeLine,
+                                   duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L4Type,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::AttachedCreatureSetCardTypes { types },
+        }
+    }
+
     /// Build an "enchanted creature … becomes [color]" effect with no "in
     /// addition" (Layer 5, SETS — unlike [`Self::attached_colors`]): the
     /// colors it had are replaced (CR 105.3). Follows the attachment.
@@ -1552,6 +1617,28 @@ pub enum ContinuousEffectKind {
     /// by Piranhas' Skeleton): the attached sibling of
     /// [`Self::SetCreatureTypesTarget`]; follows `attached_to`.
     AttachedCreatureSetCreatureTypes { subtypes: crate::types::SubtypeSet },
+    /// Layer 4 — "TARGET land becomes an Island" with no "in addition"
+    /// (Tidal Warrior). SETS: the new land types replace the ones it had,
+    /// and its other subtypes, card types and supertypes stay (CR 305.7).
+    /// The land has the mana ability of a basic land type it has now and
+    /// was not printed with
+    /// ([`crate::legal_actions::basic_land_type_abilities`]); that it
+    /// loses the abilities it was printed with is not modeled.
+    SetLandTypesTarget { target: ObjectId, subtypes: crate::types::SubtypeSet },
+    /// Layer 4 — "Enchanted land is an Island" (Spreading Seas): the
+    /// attached sibling of [`Self::SetLandTypesTarget`].
+    AttachedCreatureSetLandTypes { subtypes: crate::types::SubtypeSet },
+    /// Layer 4 — "TARGET … becomes a [type] creature" where the text has
+    /// it lose its other card types. SETS the card types to `types`: an
+    /// instant or sorcery type it had stays, the supertypes stay, and the
+    /// subtypes that go with no card type it now has are lost (CR 205.1a).
+    /// For "in addition", "still a land" and "becomes an artifact
+    /// creature", which retain (CR 205.1b), use [`Self::AddType`].
+    SetCardTypesTarget { target: ObjectId, types: crate::types::TypeLine },
+    /// Layer 4 — "Enchanted creature … is a Frog creature. (It loses all
+    /// other card types and creature types.)" (Frogify): the attached
+    /// sibling of [`Self::SetCardTypesTarget`].
+    AttachedCreatureSetCardTypes { types: crate::types::TypeLine },
     /// Layer 4 — "TARGET permanent becomes legendary in addition to
     /// its other supertypes" (Origin of Spider-Man's chapter; the
     /// supertype sibling of [`Self::AddSubtypesTarget`]). ADDITIVE.
@@ -2096,6 +2183,7 @@ impl ContinuousEffectKind {
             | Self::AddType { target, .. }
             | Self::RemoveKeywordTarget { target, .. }
             | Self::AddSubtypesTarget { target, .. } | Self::SetCreatureTypesTarget { target, .. }
+            | Self::SetLandTypesTarget { target, .. } | Self::SetCardTypesTarget { target, .. }
             | Self::AddSupertypesTarget { target, .. }
             | Self::SetColor { target, .. } => Reach::Only(*target),
             Self::AttachedCreatureGetsPt { .. }
@@ -2104,6 +2192,7 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
             | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureSetLandTypes { .. } | Self::AttachedCreatureSetCardTypes { .. }
             | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
@@ -2171,6 +2260,7 @@ impl ContinuousEffectKind {
             | Self::AddType { target, .. }
             | Self::RemoveKeywordTarget { target, .. }
             | Self::AddSubtypesTarget { target, .. } | Self::SetCreatureTypesTarget { target, .. }
+            | Self::SetLandTypesTarget { target, .. } | Self::SetCardTypesTarget { target, .. }
             | Self::AddSupertypesTarget { target, .. }
             | Self::SetColor { target, .. } => *target == object_id,
             Self::AnthemForController { controller, .. }
@@ -2186,6 +2276,7 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
             | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureSetLandTypes { .. } | Self::AttachedCreatureSetCardTypes { .. }
             | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
@@ -2282,7 +2373,9 @@ impl ContinuousEffectKind {
             | Self::SetColor { .. }
             | Self::AttachedCreatureGetsPt { .. }
             | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureSetLandTypes { .. } | Self::AttachedCreatureSetCardTypes { .. }
             | Self::AddSubtypesTarget { .. } | Self::SetCreatureTypesTarget { .. }
+            | Self::SetLandTypesTarget { .. } | Self::SetCardTypesTarget { .. }
             | Self::AddSupertypesTarget { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
@@ -2321,9 +2414,12 @@ impl ContinuousEffectKind {
         }
     }
 
-    /// Can [`Self::apply`] give an object a subtype it does not have?
-    /// `true` for the arms that add subtypes and for `Custom`, whose
-    /// function may write any field. Exhaustive, so a new kind must be
+    /// Can [`Self::apply`] change an object's subtypes: give it one it does
+    /// not have, or take one it was printed with? `true` for the arms that
+    /// add or set subtypes, for the ones that set card types (a subtype
+    /// goes with its card type) and for `Custom`, whose function may write
+    /// any field. A filter that reads subtypes takes the printed ones
+    /// while no such effect is in the list. Exhaustive, so a new kind must be
     /// classed here. With no such effect and no copy effect in the list, no
     /// permanent has a basic land type it was not printed with, so none
     /// has the mana ability such a type gives (CR 305.6), and
@@ -2332,7 +2428,9 @@ impl ContinuousEffectKind {
     pub fn may_add_subtypes(&self) -> bool {
         match self {
             Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureSetLandTypes { .. } | Self::AttachedCreatureSetCardTypes { .. }
             | Self::AddSubtypesTarget { .. } | Self::SetCreatureTypesTarget { .. }
+            | Self::SetLandTypesTarget { .. } | Self::SetCardTypesTarget { .. }
             | Self::FilteredAddSubtypes { .. }
             | Self::Custom(_) => true,
             Self::AbilityCostModifier { .. }
@@ -2452,6 +2550,20 @@ impl ContinuousEffectKind {
             | Self::SetCreatureTypesTarget { subtypes, .. } => {
                 chars.subtypes.set_creature_types(subtypes);
                 chars.every_creature_type = false;
+            }
+            Self::AttachedCreatureSetLandTypes { subtypes }
+            | Self::SetLandTypesTarget { subtypes, .. } => {
+                chars.subtypes.set_land_types(subtypes);
+            }
+            Self::AttachedCreatureSetCardTypes { types }
+            | Self::SetCardTypesTarget { types, .. } => {
+                use crate::types::TypeLine;
+                let spell = chars.types.0 & (TypeLine::INSTANT | TypeLine::SORCERY);
+                chars.types = TypeLine(types.0 | spell);
+                chars.subtypes.keep_those_of(chars.types);
+                if chars.types.0 & (TypeLine::CREATURE | TypeLine::KINDRED) == 0 {
+                    chars.every_creature_type = false;
+                }
             }
             Self::AttachedCreatureAddTypes { types } => {
                 chars.types = crate::types::TypeLine(chars.types.0 | types.0);
@@ -2761,7 +2873,9 @@ impl CacheReads {
             | K::AttachedCreatureGainsProtection { .. }
             | K::RemoveKeywordTarget { .. }
             | K::AttachedCreatureLosesKeyword { .. } | K::AttachedCreatureAddSubtypes { .. } | K::AttachedCreatureSetCreatureTypes { .. }
-            | K::AddSubtypesTarget { .. } | K::SetCreatureTypesTarget { .. } | K::AddSupertypesTarget { .. }
+            | K::AttachedCreatureSetLandTypes { .. } | K::AttachedCreatureSetCardTypes { .. }
+            | K::AddSubtypesTarget { .. } | K::SetCreatureTypesTarget { .. }
+            | K::SetLandTypesTarget { .. } | K::SetCardTypesTarget { .. } | K::AddSupertypesTarget { .. }
             | K::AttachedCreatureAddTypes { .. } | K::AttachedCreatureEveryCreatureType
             | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureSetColors { .. } | K::AttachedCreatureCantAttack
             | K::AttachedCreatureCantBlock | K::AttachedCreatureGrantsActivated { .. }
@@ -5586,6 +5700,91 @@ mod tests {
         assert_eq!(types_and_colors(&s, &i, bear),
             (vec!["Bear".to_string(), "Skeleton".to_string()], ColorSet(ColorSet::BLACK | ColorSet::GREEN), false),
             "the additive siblings");
+    }
+
+    /// A1.5iu: "is a Frog creature (it loses all other card types)" sets
+    /// the card types: the supertypes stay and the subtypes of a card type
+    /// that goes go with it (CR 205.1a). "Is an Island" sets the land types
+    /// and nothing else (CR 305.7). The additive sibling keeps everything.
+    #[test]
+    fn setting_card_types_and_land_types_replaces_them() {
+        use crate::types::{StringInterner, SubtypeSet, SupertypeSet, TypeLine};
+        let mut i = StringInterner::new();
+        // A legendary artifact land creature, and an Aura on it.
+        let board = |i: &mut StringInterner| {
+            let mut s = GameState::new(2, 0);
+            let aura = put_creature(&mut s, 0, 0, 0);
+            let (c, other) = (put_creature(&mut s, 0, 2, 2), put_creature(&mut s, 0, 2, 2));
+            for c in [c, other] {
+                let chars = &mut s.objects.get_mut(c).unwrap().characteristics;
+                chars.types = TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE | TypeLine::LAND);
+                chars.supertypes = SupertypeSet(SupertypeSet::LEGENDARY);
+                chars.subtypes = SubtypeSet::from_names(i, ["Golem", "Equipment", "Forest", "Desert"]);
+            }
+            s.objects.get_mut(aura).unwrap().attached_to = Some(c);
+            (s, aura, c, other)
+        };
+        let now = |s: &GameState, i: &StringInterner, c| {
+            let chars = s.compute_characteristics(c).expect("the object is in the arena");
+            (chars.types.0, chars.supertypes.0, types_and_colors(s, i, c).0)
+        };
+        let all = TypeLine::ARTIFACT | TypeLine::CREATURE | TypeLine::LAND;
+        let printed = (all, SupertypeSet::LEGENDARY,
+            ["Desert", "Equipment", "Forest", "Golem"].map(String::from).to_vec());
+        let names = |n: &[&str]| n.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+        let island = SubtypeSet::from_names(&mut i, ["Island"]);
+
+        // Card types, on a target and through an Aura.
+        let (mut s, aura, c, other) = board(&mut i);
+        assert_eq!(now(&s, &i, c), printed);
+        s.add_continuous_effect(ContinuousEffect::set_card_types(
+            0, c, TypeLine(TypeLine::CREATURE), Duration::EndOfTurn));
+        assert_eq!(now(&s, &i, c), (TypeLine::CREATURE, SupertypeSet::LEGENDARY, names(&["Golem"])));
+        assert_eq!(now(&s, &i, other), printed);
+        s.add_continuous_effect(ContinuousEffect::attached_set_card_types(
+            aura, TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE), Duration::WhileSourceOnBattlefield));
+        s.objects.get_mut(aura).unwrap().attached_to = Some(other);
+        assert_eq!(now(&s, &i, other), (TypeLine::ARTIFACT | TypeLine::CREATURE,
+            SupertypeSet::LEGENDARY, names(&["Equipment", "Golem"])), "it follows the Aura");
+        s.expire_end_of_turn_effects();
+        assert_eq!(now(&s, &i, c), printed, "the effect ends with its duration");
+
+        // A changeling that stops being a creature is no creature type; an
+        // instant that is made a creature is still an instant.
+        let (mut s, _, c, _) = board(&mut i);
+        s.objects.get_mut(c).unwrap().characteristics.keywords
+            .push(crate::effects::KeywordAbility::Changeling);
+        assert!(types_and_colors(&s, &i, c).2);
+        s.add_continuous_effect(ContinuousEffect::set_card_types(
+            0, c, TypeLine(TypeLine::LAND), Duration::EndOfTurn));
+        assert_eq!(now(&s, &i, c), (TypeLine::LAND, SupertypeSet::LEGENDARY, names(&["Desert", "Forest"])));
+        assert!(!types_and_colors(&s, &i, c).2);
+        let (mut s, _, c, _) = board(&mut i);
+        s.objects.get_mut(c).unwrap().characteristics.types = TypeLine(TypeLine::INSTANT);
+        s.add_continuous_effect(ContinuousEffect::set_card_types(
+            0, c, TypeLine(TypeLine::CREATURE), Duration::EndOfTurn));
+        assert_eq!(now(&s, &i, c).0, TypeLine::INSTANT | TypeLine::CREATURE);
+
+        // The additive sibling adds and removes nothing.
+        let (mut s, _, c, _) = board(&mut i);
+        s.objects.get_mut(c).unwrap().characteristics.types = TypeLine(TypeLine::LAND);
+        s.add_continuous_effect(ContinuousEffect::add_type(
+            0, c, TypeLine(TypeLine::CREATURE), Duration::EndOfTurn));
+        assert_eq!(now(&s, &i, c), (TypeLine::LAND | TypeLine::CREATURE, SupertypeSet::LEGENDARY, printed.2.clone()));
+
+        // Land types, on a target and through an Aura.
+        let (mut s, aura, c, other) = board(&mut i);
+        s.add_continuous_effect(ContinuousEffect::set_land_types(0, other, island.clone(), Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::attached_set_land_types(
+            aura, island.clone(), Duration::WhileSourceOnBattlefield));
+        for id in [c, other] {
+            assert_eq!(now(&s, &i, id), (all, SupertypeSet::LEGENDARY, names(&["Equipment", "Golem", "Island"])));
+        }
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(
+            0, c, SubtypeSet::from_names(&mut i, ["Swamp"]), Duration::EndOfTurn));
+        assert_eq!(now(&s, &i, c).2, ["Equipment", "Golem", "Island", "Swamp"], "added after it was set");
+        // Printed characteristics are not written.
+        assert_eq!(s.objects.get(c).unwrap().characteristics.subtypes.len(), 4);
     }
 
     #[test]

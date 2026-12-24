@@ -7,8 +7,8 @@
 //!
 //! ETB draws a card. The animation portion is wired via attached_set_pt
 //! (base 3/3), attached_set_colors (green), and attached_set_creature_types (Elk). The
-//! "loses all abilities" / "loses all other card types" clauses have no
-//! expressible builder, so they are GAP'd; the creature types are set.
+//! "loses all abilities" clause has no attached builder, so it is GAP'd;
+//! the card types and the creature types are set.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -57,9 +57,8 @@ fn etb_install(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "loses all abilities" and "loses all other card types" have no
-    // expressible attached_* builder; the draw, base 3/3, green color, and
-    // Elk creature type are wired.
+    // GAP: "loses all abilities" has no attached_* builder; the draw, base
+    // 3/3, green color, creature card type and Elk creature type are wired.
     let mut elk_set = SubtypeSet::default();
     if let Some(e) = reg.interner().lookup("Elk") {
         elk_set.0.insert(e);
@@ -81,6 +80,15 @@ fn etb_install(
             effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::green(),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        },
+        // "Is a [type] creature": its other card types go, and the subtypes
+        // that went with them (CR 205.1a).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::attached_set_card_types(
+                trig.source,
+                TypeLine::CREATURE.into(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },

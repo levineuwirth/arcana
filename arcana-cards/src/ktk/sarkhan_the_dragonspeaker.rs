@@ -3,11 +3,11 @@
 //! Sarkhan, the Dragonspeaker — `{3}{R}{R}` Legendary Planeswalker — Sarkhan, starting loyalty 4.
 //!
 //! +1: Until end of turn, Sarkhan becomes a legendary 4/4 red Dragon
-//!   creature with flying, indestructible, and haste. IMPLEMENTED via PW
-//!   animation — AddType(CREATURE) + SetBasePT(4/4) + SetColor(red) +
-//!   GrantKeyword(Flying/Indestructible/Haste), all EndOfTurn. (Dragon
-//!   subtype grant has no demonstrated Effect — GAP'd; the animation
-//!   body is otherwise complete.)
+//!   creature with flying, indestructible, and haste. (He doesn't lose
+//!   loyalty while he's not a planeswalker.) IMPLEMENTED: his card types
+//!   are set to creature and his creature types to Dragon, with
+//!   SetBasePT(4/4) + SetColor(red) +
+//!   GrantKeyword(Flying/Indestructible/Haste), all EndOfTurn.
 //! −3: Sarkhan deals 4 damage to target creature. IMPLEMENTED.
 //! −6: You get an emblem with "At the beginning of your draw step, draw
 //!   two additional cards" and "At the beginning of your end step,
@@ -17,7 +17,7 @@
 
 use arcana_core::effects::{DiscardChoice, Effect, EmblemDefinition, KeywordAbility};
 use arcana_core::events::DamageTarget;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -106,15 +106,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn plus_one_animate(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the "Dragon" creature-type grant has no demonstrated Effect
-    // (no add-subtype primitive). Everything else is expressible.
+    // "Becomes a legendary 4/4 red Dragon creature": he stops being a
+    // planeswalker until end of turn and keeps his supertype.
+    let mut dragon = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Dragon") { dragon.0.insert(sym); }
     vec![
-        Effect::AddType {
-            target: ctx.source,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::EndOfTurn,
+        // "Becomes a ... Dragon creature": the card types and the creature
+        // types are set (CR 205.1a).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                ctx.source, ctx.source, TypeLine::CREATURE.into(), Duration::EndOfTurn),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                ctx.source, ctx.source, dragon, Duration::EndOfTurn),
         },
         Effect::SetBasePT {
             target: ctx.source,

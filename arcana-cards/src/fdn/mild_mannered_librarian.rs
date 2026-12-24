@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Mild-Mannered Librarian — `{G}` 1/1 green Human. "{3}{G}: This creature becomes a
 //! Werewolf. Put two +1/+1 counters on it and you draw a card. Activate only once."
-//! GAP: "This creature becomes a Werewolf" (subtype change) is not in the Effect
-//! catalog. "Activate only once" is not expressible in ActivationCost.
+//! "Becomes a Werewolf" sets its creature types (`set_creature_types`).
+//! GAP: "Activate only once" is not expressible in ActivationCost.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -53,10 +54,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn become_werewolf(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "becomes a Werewolf" (subtype change) not in Effect catalog.
+    // "Becomes a Werewolf": its creature types are set, for good.
+    let mut werewolf = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Werewolf") { werewolf.0.insert(sym); }
     vec![
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                ctx.source, ctx.source, werewolf, Duration::Permanent),
+        },
         Effect::AddCounters {
             target: ctx.source,
             kind: CounterKind::PlusOnePlusOne,

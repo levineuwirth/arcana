@@ -11,22 +11,7 @@ use std::collections::BTreeSet;
 
 use arcana_core::behavioral::token_definitions;
 use arcana_core::registry::{AlternateFace, CardRegistry};
-use arcana_core::types::{is_creature_type, SubtypeSet, TypeLine};
-
-/// The subtypes of the other card types a creature card or token can also
-/// have (CR 205.3g, 205.3h, 205.3i).
-const OTHERS: [&str; 54] = [
-    // Artifact types.
-    "Attraction", "Blood", "Bobblehead", "Book", "Clue", "Communicator", "Contraption", "Equipment",
-    "Food", "Fortification", "Gold", "Heartwood", "Incubator", "Infinity", "Junk", "Lander", "Map",
-    "Mutagen", "Powerstone", "Spacecraft", "Stone", "Treasure", "Vehicle", "Vibranium",
-    // Enchantment types.
-    "Aura", "Background", "Cartouche", "Case", "Class", "Curse", "Plan", "Role", "Room", "Rune",
-    "Saga", "Shard", "Shrine",
-    // Land types.
-    "Cave", "Desert", "Forest", "Gate", "Island", "Lair", "Locus", "Mine", "Mountain", "Plains",
-    "Planet", "Power-Plant", "Sphere", "Swamp", "Tower", "Town", "Urza's",
-];
+use arcana_core::types::{is_creature_type, subtype_card_types, SubtypeSet, TypeLine};
 
 /// One card is not read: a playtest card whose creature type is a land type
 /// in the rules.
@@ -47,7 +32,10 @@ fn fault(reg: &CardRegistry, types: TypeLine, subtypes: &SubtypeSet) -> Option<S
     let mut wrong: BTreeSet<String> = BTreeSet::new();
     for s in subtypes.iter() {
         let listed = is_creature_type(s);
-        let other = OTHERS.contains(&text(s).as_str());
+        // A subtype of another card type a creature card or token can also
+        // have: an artifact, enchantment or land type (CR 205.3g to 205.3i).
+        let other = subtype_card_types(s)
+            & (TypeLine::ARTIFACT | TypeLine::ENCHANTMENT | TypeLine::LAND) != 0;
         if creature && only && !listed {
             wrong.insert(format!("{} is not in CREATURE_TYPES", text(s)));
         } else if creature && !listed && !other && !types.is_planeswalker() {

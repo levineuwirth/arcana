@@ -4,7 +4,7 @@
 //! "Enchant land. Enchanted land is an Island."
 //!
 //! Type-grant Aura on a land. `with_enchant` targets a land; the ETB installs
-//! an `attached_subtypes` adding the Island subtype (additive) following
+//! an `attached_set_land_types` setting its land types to Island, following
 //! `source.attached_to`. The Island symbol is resolved from the registry's
 //! interner inside the effect fn.
 
@@ -59,7 +59,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
         grant.0.insert(island);
     }
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_subtypes(
+        effect: ContinuousEffect::attached_set_land_types(
             trig.source,
             grant,
             Duration::WhileSourceOnBattlefield,

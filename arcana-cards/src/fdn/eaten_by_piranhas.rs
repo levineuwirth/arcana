@@ -77,6 +77,15 @@ fn etb_install(
                 Duration::WhileSourceOnBattlefield,
             ),
         },
+        // "Is a [type] creature": its other card types go, and the subtypes
+        // that went with them (CR 205.1a).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::attached_set_card_types(
+                trig.source,
+                TypeLine::CREATURE.into(),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        },
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
