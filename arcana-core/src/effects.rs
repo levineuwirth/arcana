@@ -4473,6 +4473,8 @@ fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
     if state.objects.get(attacher).is_none()
         || state.objects.get(target).is_none()
     { return; }
+    // CR 701.3b: attaching a permanent to what it is already on does nothing.
+    if state.objects.get(attacher).unwrap().attached_to == Some(target) { return; }
     // CR 702.16e — Protection prevents being enchanted/equipped by
     // qualifying sources. Once Protection quality matching lands, it
     // will gate this step; the detector is wired in `Protection` task.
@@ -4489,15 +4491,11 @@ fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
         });
     }
     // Wire the new relationship.
-    let already = state.objects.get(attacher).and_then(|o| o.attached_to) == Some(target);
     state.objects.get_mut(attacher).unwrap().attached_to = Some(target);
     state.objects.get_mut(target).unwrap().attachments.push(attacher);
     // CR 613.7e: an Aura or Equipment gets a new timestamp each time it
     // becomes attached, and its printed statics' effects with it (A1.5br).
-    // Attaching it to the object it is already on does nothing (701.3b).
-    if !already {
-        state.stamp_object(attacher, None);
-    }
+    state.stamp_object(attacher, None);
     state.emit(GameEvent::AttachedTo {
         equipment_or_aura: attacher, target,
     });
