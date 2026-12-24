@@ -17,7 +17,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetFilter};
+use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -46,13 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: source_filter cannot pin to this creature alone; uses
-            // your-controlled creatures (established precedent), which
-            // over-fires vs. "Isperia deals combat damage". The effect is
-            // GAP'd anyway, so the over-fire is moot.
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: arcana_core::targets::ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You),
+                source_filter: arcana_core::targets::ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

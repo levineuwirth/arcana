@@ -506,7 +506,10 @@ pub enum TriggerCondition {
         caster: ControllerConstraint,
         from_zone: Zone,
     },
-    /// "Whenever a creature deals combat damage to a player".
+    /// "Whenever a creature deals combat damage to a player". The source
+    /// filter is matched against whatever dealt the damage: "whenever this
+    /// creature deals damage" is `ObjectFilter::this_object()`, and an empty
+    /// filter is "whenever a source deals damage" (A1.5is).
     DamageDealt {
         source_filter: ObjectFilter,
         target_filter: TargetFilter,
@@ -747,7 +750,10 @@ impl TriggerCondition {
                     // its battlefield controller and entered state — A1.5cp).
                     // Non-ETB zone changes (including LTB / dies, CR 603.10a)
                     // inspect the pre-move object (`object_id`).
-                    let check_id = if evt.is_battlefield() { *new_id } else { *object_id };
+                    // "This card", seen from the zone it arrives in, is
+                    // likewise the source under the id it arrived with.
+                    let own_arrival = filter.only_source && *new_id == source;
+                    let check_id = if evt.is_battlefield() || own_arrival { *new_id } else { *object_id };
                     match_filter_from(state, check_id, filter, source, source_controller)
                 }
                 // CR 603.6a — a created token enters the battlefield. It
@@ -2081,6 +2087,84 @@ mod tests {
         };
         assert!(cond.matches(&combat_event, 0, 0, &s));
         assert!(!cond.matches(&non_combat_event, 0, 0, &s));
+    }
+
+    /// "Whenever this creature deals damage" is the damage of the ability's
+    /// own permanent: not another creature's, not another copy's, and still
+    /// its own once it has left (A1.5is).
+    #[test]
+    fn this_object_is_the_source_of_the_ability_and_no_other() {
+        let mut s = GameState::new(2, 0);
+        let me = put_creature(&mut s, 0, Zone::Battlefield);
+        let twin = put_creature(&mut s, 0, Zone::Battlefield); // same card, same controller
+        let dealt_by = |source| GameEvent::DamageDealt {
+            source, target: DamageTarget::Player(1), amount: 2, is_combat: true,
+        };
+        let cond = TriggerCondition::DamageDealt {
+            source_filter: ObjectFilter::this_object(),
+            target_filter: TargetFilter::Player,
+            combat_only: true,
+        };
+        assert!(cond.matches(&dealt_by(me), me, 0, &s));
+        assert!(!cond.matches(&dealt_by(twin), me, 0, &s), "another copy dealt it");
+        assert!(cond.matches(&dealt_by(twin), twin, 0, &s));
+        // An empty filter is "a source", which is what the cards had.
+        let any = TriggerCondition::DamageDealt {
+            source_filter: ObjectFilter::default(),
+            target_filter: TargetFilter::Player,
+            combat_only: true,
+        };
+        assert!(any.matches(&dealt_by(twin), me, 0, &s));
+
+        // It dealt the damage and died with it: the event and the ability
+        // both know it by the id it had.
+        let event = dealt_by(me);
+        s.move_object_to_zone(me, Zone::Graveyard(0), crate::events::MoveCause::StateBasedAction);
+        assert!(s.objects.get(me).is_none() && s.lki(me).is_some());
+        assert!(cond.matches(&event, me, 0, &s), "its own damage, after it left");
+        assert!(!cond.matches(&event, twin, 0, &s));
+    }
+
+    /// Under the attached-creature wrapper the source is the host, so the
+    /// same filter reads "equipped creature" (A1.5is).
+    #[test]
+    fn this_object_under_the_attachment_wrapper_is_the_host() {
+        let mut s = GameState::new(2, 0);
+        let host = put_creature(&mut s, 0, Zone::Battlefield);
+        let other = put_creature(&mut s, 0, Zone::Battlefield);
+        let equipment = put_creature(&mut s, 0, Zone::Battlefield); // stand-in object
+        s.objects.get_mut(equipment).unwrap().attached_to = Some(host);
+        let dealt_by = |source| GameEvent::DamageDealt {
+            source, target: DamageTarget::Player(1), amount: 2, is_combat: true,
+        };
+        let cond = TriggerCondition::AttachedCreatureDoes {
+            condition: Box::new(TriggerCondition::DamageDealt {
+                source_filter: ObjectFilter::this_object(),
+                target_filter: TargetFilter::Player,
+                combat_only: true,
+            }),
+        };
+        assert!(cond.matches(&dealt_by(host), equipment, 0, &s));
+        assert!(!cond.matches(&dealt_by(other), equipment, 0, &s), "not the equipped creature");
+        assert!(!cond.matches(&dealt_by(equipment), equipment, 0, &s));
+    }
+
+    /// A card that watches for its own arrival from the zone it arrives in
+    /// is the source under the id it arrived with.
+    #[test]
+    fn this_object_sees_its_own_arrival_off_the_battlefield() {
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Graveyard(0));
+        let other = put_creature(&mut s, 0, Zone::Graveyard(0));
+        let cond = TriggerCondition::ZoneChange {
+            filter: ObjectFilter::this_object(), from: None, to: Zone::Graveyard(0),
+        };
+        let arrived = |new_id| GameEvent::ZoneChange {
+            object_id: 9_000, from: Zone::Library(0), to: Zone::Graveyard(0), new_id,
+            cause: crate::events::MoveCause::SpellResolution,
+        };
+        assert!(cond.matches(&arrived(card), card, 0, &s));
+        assert!(!cond.matches(&arrived(other), card, 0, &s));
     }
 
     #[test]

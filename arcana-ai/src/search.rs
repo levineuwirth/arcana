@@ -2996,6 +2996,12 @@ mod tests {
     /// of untapping immediately (verified by bypassing only the stun check,
     /// which reproduces 1075/1101 bit-for-bit). Re-recorded at 1003 and 1091
     /// decisions.
+    /// Mana Skimmer's "whenever this creature deals damage to a player" was
+    /// written for any creature's damage and is now its own (A1.5is). The
+    /// game with plays takes the same 1003 actions under other fingerprints;
+    /// the other agrees through its first 1014 actions and is re-recorded at
+    /// 1200 decisions. Putting that one card file back reproduces 1003/1091
+    /// bit for bit.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -3016,15 +3022,15 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1091, GameResult::Win(0)));
-        assert_eq!(every.2, 0x6931_ccad_083c_f23f, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0x4b0e_d332_1360_3fa8, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1200, GameResult::Win(0)));
+        assert_eq!(every.2, 0x9f36_660a_0271_c7a1, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0xc29c_1895_4945_8479, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and
     /// two fingerprints.
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
-        (1003, GameResult::Win(0), 0x7663_d0a9_ddad_12a4, 0xd7a4_b2e8_d1f3_574f);
+        (1003, GameResult::Win(0), 0xdfb5_b1e0_b423_f311, 0x3005_0f6c_706a_f311);
 
     /// The fixture game's two decks, by name, in deck order: what
     /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the

@@ -4,9 +4,6 @@
 //! "Whenever this creature deals combat damage to a player, return a land you
 //! control to its owner's hand." Modeled as a combat-damage-to-a-player trigger
 //! whose chosen land (you control) is returned to hand.
-//! GAP (fidelity): DamageDealt's source_filter has no "this object" form, so the
-//! self-scope is approximated; it is the documented mapping for "~ deals combat
-//! damage to a player".
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -46,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

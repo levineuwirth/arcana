@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: arcana_core::targets::ObjectFilter::default(),
+                    source_filter: arcana_core::targets::ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },
@@ -90,8 +90,6 @@ fn make_snake(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     }]
 }
 
-// GAP (fidelity): the DamageDealt source_filter cannot be pinned to Xyris alone,
-// so this also fires for other creatures dealing combat damage to a player.
 fn each_draw_that_many(
     _state: &GameState,
     trig: &PendingTrigger,

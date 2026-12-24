@@ -41,20 +41,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Restrict the source to this creature by name (no self-id source
-    // filter exists for DamageDealt).
-    let self_name = reg.interner_mut().intern("Kathari Bomber");
-
     // GAP: Unearth {3}{B}{R} — not in the usable keyword surface.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: Some(self_name),
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

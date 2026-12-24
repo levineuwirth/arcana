@@ -6,9 +6,7 @@
 //! * Haste — keyword.
 //! * "Whenever this creature deals combat damage to a player, put a +1/+1
 //!   counter on it." — a combat-damage-to-a-player trigger; add a +1/+1
-//!   counter to the source. DamageDealt has no self-only source filter, so
-//!   the source is restricted by this card's name (the closest single-
-//!   object approximation) and the counter is placed on trig.source.
+//!   counter to the source (trig.source).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -40,15 +38,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let mut self_filter = ObjectFilter::creature();
-    self_filter.name = Some(name);
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

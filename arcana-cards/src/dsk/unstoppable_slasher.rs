@@ -7,12 +7,9 @@
 //! battlefield tapped under its owner's control with two stun counters on
 //! it."
 //!
-//! The combat-damage source can't be restricted to this creature
-//! specifically (no self-source filter), so it watches your creatures'
-//! combat damage to a player — over-firing vs. the printed gate. The dies
-//! trigger's self-recursion (return the now-dead card tapped with two stun
-//! counters, gated on having no counters) is not expressible, so its body
-//! is GAP'd.
+//! The dies trigger's self-recursion (return the now-dead card tapped with
+//! two stun counters, gated on having no counters) is not expressible, so
+//! its body is GAP'd.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -20,7 +17,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -51,10 +48,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: source can't be restricted to this creature only.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

@@ -35,17 +35,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Restrict the damage source to THIS creature by name.
-    let source_filter = ObjectFilter {
-        name: Some(name),
-        ..ObjectFilter::default()
-    };
-
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter,
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

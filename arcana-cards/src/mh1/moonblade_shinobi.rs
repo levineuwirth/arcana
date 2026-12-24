@@ -13,7 +13,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -28,7 +28,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(ninja);
     let _ = reg.interner_mut().intern("Illusion");
-    let self_name = reg.interner().lookup("Moonblade Shinobi");
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{U}").expect("valid cost")),
@@ -44,14 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // "this creature deals combat damage" — no self-only damage
-            // trigger variant exists; narrow the source filter to this
-            // card's name controlled by you (closest faithful match).
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter {
-                    name: self_name,
-                    ..ObjectFilter::new().controlled_by(ControllerConstraint::You)
-                },
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

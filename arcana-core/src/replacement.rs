@@ -1201,6 +1201,8 @@ mod tests {
         assert!(applies(ObjectFilter::default()), "all damage to you");
         assert!(applies(ObjectFilter { exclude_source: true, ..Default::default() }),
             "which source the shield came from is not a fact about this one");
+        assert!(!applies(ObjectFilter::this_object()),
+            "a source nothing is known of is not known to be this one");
         // One the older check read, then several it did not.
         assert!(!applies(ObjectFilter::creature()));
         for (what, filter) in [

@@ -40,19 +40,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Restrict the damage source to Vorosh himself (the DamageDealt condition
-    // checks source_filter against the damaging object; without this it would
-    // over-fire on any creature's combat damage).
-    let self_filter = arcana_core::targets::ObjectFilter {
-        name: Some(name),
-        ..arcana_core::targets::ObjectFilter::default()
-    };
 
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: self_filter,
+                source_filter: arcana_core::targets::ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

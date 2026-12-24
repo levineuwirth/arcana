@@ -36,12 +36,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let legendary_enters = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::You)
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY));
-    // "Gimli deals combat damage" — restrict the source to this card by name.
-    let self_name = reg.interner().lookup("Gimli of the Glittering Caves");
-    let gimli_source = ObjectFilter {
-        name: self_name,
-        ..ObjectFilter::creature()
-    };
 
     let chars = Characteristics {
         name,
@@ -74,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: gimli_source,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

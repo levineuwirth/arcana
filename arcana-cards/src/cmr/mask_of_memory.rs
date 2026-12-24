@@ -9,7 +9,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -34,15 +34,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_equip(ManaCost::parse("{1}").expect("valid cost"))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: "equipped creature" — ObjectFilter cannot express
-                // "the creature this Equipment is attached to";
-                // approximated as any creature you control (over-fires
-                // when other creatures you control connect).
-                trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                    target_filter: TargetFilter::Player,
-                    combat_only: true,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::DamageDealt {
+                        source_filter: ObjectFilter::this_object(),
+                        target_filter: TargetFilter::Player,
+                        combat_only: true,
+                    }),
                 },
                 intervening_if: None,
                 effect: draw_two_discard_one,

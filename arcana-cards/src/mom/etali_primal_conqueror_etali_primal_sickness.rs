@@ -14,8 +14,8 @@
 //! Back face (Etali, Primal Sickness): Legendary Phyrexian Elder Dinosaur, Trample + Indestructible.
 //! - Whenever Etali deals combat damage to a player, they get that many poison counters.
 //!   Wired via Effect::GivePlayerCounters { player, kind: Poison, count } (the player-counter
-//!   front-door over GameState::place_counters / CounterTarget::Player); source restricted by
-//!   the back-face name, face-gated to face 1, amount = PendingTrigger::damage_amount().
+//!   front-door over GameState::place_counters / CounterTarget::Player); its source is this
+//!   creature, face-gated to face 1, amount = PendingTrigger::damage_amount().
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -79,11 +79,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // ETB trigger: each player exiles until nonland, cast any number free.
     // GAP: not expressible.
 
-    // Restrict the back-face combat-damage trigger's source to Etali, Primal
-    // Sickness itself by name (the unique back face that printed it).
-    let back_self_name = reg.interner().lookup("Etali, Primal Sickness");
-    let back_self_filter = ObjectFilter { name: back_self_name, ..ObjectFilter::default() };
-
     // {9}{G/P}: Transform. Activate only as a sorcery.
     reg.register(
         CardDefinition::new(name, chars)
@@ -102,7 +97,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: back_self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

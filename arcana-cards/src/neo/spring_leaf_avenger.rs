@@ -42,13 +42,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // Closest expressible mapping for "this creature deals combat
-            // damage to a player": DamageDealt with a player target. The
-            // source_filter cannot pin to this object's id, so it can
-            // over-fire on other creatures (documented approximation,
-            // matching the satyr_firedancer precedent).
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

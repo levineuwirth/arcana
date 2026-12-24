@@ -7,8 +7,6 @@
 //! GAP (fidelity): "historic" = artifact, legendary, or Saga — a union across
 //! types/supertypes/subtypes that one ObjectFilter can't express; approximated
 //! by the legendary-supertype filter.
-//! GAP (fidelity): the combat-damage trigger can't restrict its source to Basim
-//! alone (no self-source DamageDealt predicate); approximated by your creatures.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -61,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new().controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

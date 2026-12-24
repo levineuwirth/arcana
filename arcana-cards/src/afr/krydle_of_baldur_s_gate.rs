@@ -6,8 +6,8 @@
 //! Oracle:
 //! * "Whenever Krydle deals combat damage to a player, that player loses 1
 //!   life and mills a card, then you gain 1 life and scry 1." — a
-//!   combat-damage-to-a-player trigger restricted to this creature (source
-//!   name filter); the damaged player loses 1 life and mills 1, then you gain
+//!   combat-damage-to-a-player trigger restricted to this creature;
+//!   the damaged player loses 1 life and mills 1, then you gain
 //!   1 life and scry 1.
 //! * "Whenever you attack, you may pay {2}. If you do, target creature can't
 //!   be blocked this turn." — an attack trigger that targets a creature and
@@ -42,11 +42,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(elf);
     subtypes.0.insert(rogue);
 
-    let self_filter = ObjectFilter {
-        name: Some(name),
-        ..ObjectFilter::default()
-    };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{U}{B}").expect("valid cost")),
@@ -65,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

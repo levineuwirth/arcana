@@ -653,6 +653,12 @@ pub struct ObjectFilter {
     /// "Other" / "another": exclude the effect or ability's own source.
     /// Use a source-aware matching entry point when setting this flag.
     pub exclude_source: bool,
+    /// "This creature" / "this permanent": only the effect or ability's own
+    /// source, and no other copy of its card. Inside
+    /// [`crate::triggers::TriggerCondition::AttachedCreatureDoes`] the source
+    /// is the host, so it reads "enchanted creature" / "equipped creature".
+    /// Use a source-aware matching entry point when setting this flag.
+    pub only_source: bool,
     /// Every bit in this `TypeLine` must be set on the object (AND).
     pub types: Option<TypeLine>,
     /// At least one bit in this `TypeLine` must be set on the object (OR).
@@ -755,11 +761,12 @@ impl ObjectFilter {
 
     /// Does this filter say nothing about the object: is every constraint
     /// unset? `exclude_source` is left out, since it compares the object
-    /// with an ability's source and says nothing of what the object is.
+    /// with an ability's source and says nothing of what the object is;
+    /// `only_source` is kept, since it names the one object that matches.
     /// Every field is named, so a new one cannot be forgotten here (A1.5hh).
     pub fn is_unconstrained(&self) -> bool {
         let Self {
-            exclude_source: _,
+            exclude_source: _, only_source,
             types, types_any, not_types, colors, not_colors, tapped,
             subtypes, subtypes_any, not_subtypes, supertypes, not_supertypes,
             keywords, keywords_any, not_keywords, combat_status, controller,
@@ -778,7 +785,14 @@ impl ObjectFilter {
             && is_double_faced.is_none() && name.is_none() && not_name.is_none()
             && not_object.is_none() && is_token.is_none() && has_counter.is_none()
             && !*any_counter && is_commander.is_none() && commodity.is_none()
-            && custom.is_none()
+            && custom.is_none() && !*only_source
+    }
+
+    /// "This creature" / "this permanent": the ability's own source and
+    /// nothing else (A1.5is). `ObjectFilter::new()` as the source of a
+    /// "whenever this creature deals damage" trigger matches every source.
+    pub fn this_object() -> Self {
+        Self { only_source: true, ..Self::default() }
     }
 
     /// Shorthand: "a creature". The spec-preferred builder entry point.
@@ -1085,9 +1099,15 @@ impl ObjectFilter {
         in_flight: Option<&crate::objects::Characteristics>,
         source: ObjectId,
     ) -> bool {
-        debug_assert!(!self.exclude_source || source != crate::objects::NULL_OBJECT_ID,
+        debug_assert!(!(self.exclude_source || self.only_source)
+                || source != crate::objects::NULL_OBJECT_ID,
             "source-relative filter requires a source");
         if self.exclude_source && (source == crate::objects::NULL_OBJECT_ID || obj.id == source) {
+            return false;
+        }
+        // A source that has left is known by the id it left with, as is its
+        // snapshot, so the comparison holds for both.
+        if self.only_source && (source == crate::objects::NULL_OBJECT_ID || obj.id != source) {
             return false;
         }
         let chars = in_flight.unwrap_or(&obj.characteristics);

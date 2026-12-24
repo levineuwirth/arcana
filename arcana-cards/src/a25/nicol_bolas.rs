@@ -39,11 +39,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elder);
     subtypes.0.insert(dragon);
-    // Source filter restricting the damage trigger to Nicol Bolas itself.
-    let self_source = ObjectFilter {
-        name: Some(name),
-        ..ObjectFilter::default()
-    };
 
     let chars = Characteristics {
         name,
@@ -75,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_source,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: false,
                 },

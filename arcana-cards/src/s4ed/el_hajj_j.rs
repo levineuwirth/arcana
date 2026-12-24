@@ -43,12 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — oracle restricts to damage dealt by
-                // this creature; `DamageDealt`'s `source_filter` is an
-                // `ObjectFilter` with no self-identity refinement, so
-                // we approximate with an unconstrained filter.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

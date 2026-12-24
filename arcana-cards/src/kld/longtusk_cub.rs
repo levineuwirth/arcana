@@ -6,9 +6,7 @@
 //!
 //! Decomposition:
 //! * Combat-damage energy trigger — `DamageDealt` to a player (combat only) →
-//!   gain two energy. (source_filter approximated as creatures you control, per
-//!   the catalog idiom for "this creature deals combat damage" — no self-source
-//!   DamageDealt variant exists.)
+//!   gain two energy.
 //! * Pay {E}{E} → +1/+1 counter activation — the +1/+1-counter payoff is wired,
 //!   but paying energy as a cost is not a cost field; GAP'd cost side, so the
 //!   ability is emitted with no cost (a documented fidelity gap).
@@ -21,7 +19,7 @@ use arcana_core::registry::{
     CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,8 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

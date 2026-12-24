@@ -11,7 +11,7 @@
 //!   vigilance." — a conditional static keyword grant (no trigger/cost); the
 //!   "as long as" continuous gate is outside the demonstrated surface.
 //! * Whenever Kiyomaro deals damage, if you have seven or more cards in hand,
-//!   you gain 7 life. — a `DamageDealt` trigger scoped to this object (by name)
+//!   you gain 7 life. — a `DamageDealt` trigger scoped to this object
 //!   with an intervening-if on hand size.
 
 use arcana_core::conditions;
@@ -33,9 +33,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let spirit = reg.interner_mut().intern("Spirit");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit);
-
-    let self_name = reg.interner().lookup("Kiyomaro, First to Stand");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
 
     let chars = Characteristics {
         name,
@@ -64,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

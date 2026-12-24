@@ -8,12 +8,10 @@
 //!   card this turn.
 //! * {T}: Syr Carah deals 1 damage to any target.
 //!
-//! The damage trigger uses `DamageDealt` to a player and resolves to
-//! `Effect::ImpulseExile { count: 1 }` (exile top card, may play it this turn).
-//! Fidelity gap: the source restriction ("Syr Carah or an instant/sorcery you
-//! control") is not fully expressible — `source_filter` matches any source, so
-//! the trigger over-fires versus oracle (also fires on other sources' damage
-//! to a player). The pinger activated ability is faithful.
+//! The damage trigger is two `DamageDealt` abilities with one effect, one for
+//! Syr Carah's own damage and one for an instant or sorcery spell you control;
+//! each resolves to `Effect::ImpulseExile { count: 1 }` (exile top card, may
+//! play it this turn). The pinger activated ability is faithful.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -25,7 +23,8 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -57,10 +56,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: source restriction "Syr Carah or an instant/sorcery you
-                // control" is not expressible — source_filter matches any source.
+                // "Whenever Syr Carah ... deals damage to a player".
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::default(),
+                    source_filter: ObjectFilter::this_object(),
+                    target_filter: TargetFilter::Player,
+                    combat_only: false,
+                },
+                intervening_if: None,
+                effect: exile_and_play,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                // "... or an instant or sorcery spell you control deals
+                // damage to a player".
+                trigger_condition: TriggerCondition::DamageDealt {
+                    source_filter: ObjectFilter::new()
+                        .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
+                        .controlled_by(ControllerConstraint::You),
                     target_filter: TargetFilter::Player,
                     combat_only: false,
                 },

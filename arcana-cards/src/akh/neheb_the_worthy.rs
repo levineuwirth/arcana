@@ -39,8 +39,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // Restrict the combat-damage trigger's source to Neheb itself by
     // name (it is the unique legendary that printed this ability).
-    let self_name = reg.interner().lookup("Neheb, the Worthy");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
 
     let chars = Characteristics {
         name,
@@ -60,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

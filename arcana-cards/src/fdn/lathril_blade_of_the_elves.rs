@@ -33,8 +33,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(elf);
     subtypes.0.insert(noble);
 
-    let self_name = reg.interner().lookup("Lathril, Blade of the Elves");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
     let elf_filter = script::subtype_filter(reg, "Elf");
 
     let chars = Characteristics {
@@ -55,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

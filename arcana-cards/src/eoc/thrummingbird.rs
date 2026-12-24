@@ -7,12 +7,6 @@
 //!
 //! (Scryfall lists "Proliferate" alongside Flying, but Proliferate is the
 //! trigger's action, not a standalone keyword — only Flying is a keyword.)
-//!
-//! FIDELITY GAP: `DamageDealt` matches the damage source against `source_filter`
-//! (it is NOT auto-restricted to this object), and no filter expresses "this
-//! specific creature." The broad source filter therefore over-fires on any
-//! source's combat damage to a player — the documented convention for
-//! self-combat-damage triggers.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -53,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

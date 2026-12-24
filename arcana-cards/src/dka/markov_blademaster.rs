@@ -5,10 +5,7 @@
 //! counter on it."
 //!
 //! Double strike wired. The combat-damage-to-a-player trigger puts a
-//! +1/+1 counter on this creature (trig.source). NOTE: the source_filter
-//! cannot be pinned to this creature alone (no self-only ObjectFilter),
-//! so the closest available form (any creature → player) is used; the
-//! counter is still correctly placed on trig.source.
+//! +1/+1 counter on this creature (trig.source).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -47,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

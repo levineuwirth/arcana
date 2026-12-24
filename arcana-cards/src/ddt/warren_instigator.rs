@@ -5,8 +5,7 @@
 //! Goblin creature card from your hand onto the battlefield."
 //!
 //! Keyword line: Double strike. One damage trigger: DamageDealt to a
-//! player (the established self-damage idiom uses an empty source_filter
-//! + TargetFilter::Player; "an opponent" narrows to opponents, a fidelity
+//! player by this creature ("an opponent" narrows to opponents, a fidelity
 //! gap of the player-target filter). The payoff puts a Goblin creature
 //! card from hand onto the battlefield (the "may" is the put's own pick;
 //! no-op if no Goblin in hand).
@@ -48,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: false,
                 },

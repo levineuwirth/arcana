@@ -80,8 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: arcana_core::targets::TargetFilter::Player,
                     combat_only: true,
                 },

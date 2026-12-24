@@ -9,7 +9,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -34,16 +34,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_equip(ManaCost::parse("{1}").expect("valid cost"))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "equipped creature deals combat damage to a
-                // player" needs an attached-to-this-source filter, which
-                // ObjectFilter cannot express; the closest condition (any
-                // creature you control dealing combat damage to a player) is
-                // used as a placeholder.
-                trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                    target_filter: TargetFilter::Player,
-                    combat_only: true,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::DamageDealt {
+                        source_filter: ObjectFilter::this_object(),
+                        target_filter: TargetFilter::Player,
+                        combat_only: true,
+                    }),
                 },
                 intervening_if: None,
                 effect: sac_and_draw,
@@ -60,8 +56,8 @@ fn sac_and_draw(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the placeholder trigger over-matches (it fires for ANY creature
-    // you control, not just the equipped one), so emitting the sacrifice +
-    // draw-three would be materially wrong; the effect is omitted.
+    // GAP: the effect was left out while the trigger fired for any creature
+    // you control. It now fires for the equipped creature alone (A1.5is);
+    // the sacrifice and draw-three are still to be written.
     Vec::new()
 }

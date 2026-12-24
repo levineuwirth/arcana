@@ -43,13 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // No "self deals combat damage" trigger exists; DamageDealt's
-                // source_filter is the only path. Scope to a Legendary creature
-                // source (this card is legendary) — the established self-
-                // approximation; a true self-only scope is engine debt.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

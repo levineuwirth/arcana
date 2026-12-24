@@ -12,16 +12,13 @@
 //! GAP: casting a nonland permanent card from the damaged player's
 //! graveyard (with any-type mana) is not expressible — there is no
 //! cast-from-opponent's-graveyard Effect — so the resolver GAPs.
-//! NOTE: the trigger uses a broad "creature you control" source_filter
-//! (the source-is-Tinybones restriction is not separately expressed);
-//! immaterial since the effect is GAP'd.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -53,8 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

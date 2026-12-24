@@ -6,10 +6,9 @@
 //! as it remains exiled, you may play it, and mana of any type can be
 //! spent to cast that spell. Equip {1}"
 //!
-//! GAP: the source filter cannot say "equipped creature" (approximated
-//! as any creature, harmless since the resolution is a no-op), and the
-//! steal-the-top-card impulse from an opponent's library with a
-//! persistent play permission is not expressible.
+//! GAP: the steal-the-top-card impulse from an opponent's library with a
+//! persistent play permission is not expressible, so the resolution is a
+//! no-op.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -41,13 +40,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_equip(ManaCost::parse("{1}").expect("valid cost"))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "equipped creature deals combat damage"
-                // has no equipped-creature source filter; approximated
-                // with a broad creature source filter.
-                trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature(),
-                    target_filter: TargetFilter::Player,
-                    combat_only: true,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::DamageDealt {
+                        source_filter: ObjectFilter::this_object(),
+                        target_filter: TargetFilter::Player,
+                        combat_only: true,
+                    }),
                 },
                 intervening_if: None,
                 effect: steal_top_card,

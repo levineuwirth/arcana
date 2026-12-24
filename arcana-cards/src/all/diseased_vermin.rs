@@ -49,10 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: DamageDealt cannot scope its source to THIS creature;
-                // source_filter matches any creature (catalog convention).
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: arcana_core::targets::ObjectFilter::new(),
+                    source_filter: arcana_core::targets::ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

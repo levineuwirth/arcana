@@ -5,11 +5,9 @@
 //! destroy all permanents other than this Equipment."
 //! "Equip {5}"
 //!
-//! The Equip half is real (`with_equip`). The triggered rider is a
-//! GAP — `DamageDealt`'s source filter cannot express "the creature
-//! this Equipment is attached to", so the trigger would over-fire on
-//! EVERY creature's combat damage; the apocalypse effect is therefore
-//! suppressed rather than wrongly fired.
+//! The Equip half is real (`with_equip`), and the trigger is the equipped
+//! creature's combat damage. The effect is a GAP: it was suppressed while
+//! the trigger fired for every creature (A1.5is) and is still to be written.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -41,15 +39,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_equip(ManaCost::parse("{5}").expect("valid cost"))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "whenever EQUIPPED creature deals
-                // combat damage to a player": no ObjectFilter predicate
-                // expresses "attached to this Equipment", so this fires
-                // for any creature; the effect is suppressed to avoid a
-                // wrongly-firing board wipe.
-                trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature(),
-                    target_filter: TargetFilter::Player,
-                    combat_only: true,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::DamageDealt {
+                        source_filter: ObjectFilter::this_object(),
+                        target_filter: TargetFilter::Player,
+                        combat_only: true,
+                    }),
                 },
                 intervening_if: None,
                 effect: destroy_everything_else,
@@ -66,8 +61,8 @@ fn destroy_everything_else(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the wired condition cannot be restricted to the equipped
-    // creature (see register), so emitting the destroy-all here would
-    // wipe the board on any creature's combat damage. Suppressed.
+    // GAP: suppressed while the condition fired for any creature's combat
+    // damage. It is now the equipped creature's alone (A1.5is); the
+    // destroy-all is still to be written.
     Vec::new()
 }
