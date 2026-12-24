@@ -106,7 +106,7 @@ mod tests {
         let sources = [
             ("theme.css", include_str!("../static/theme.css")),
             ("index.html", include_str!("../static/index.html")),
-            ("stage.html", include_str!("../static/stage.html")),
+            ("hub.html", include_str!("../static/hub.html")),
             ("deck.html", include_str!("../static/deck.html")),
             ("decks.html", include_str!("../static/decks.html")),
             ("games.html", include_str!("../static/games.html")),

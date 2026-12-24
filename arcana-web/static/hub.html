@@ -1,0 +1,903 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Levi Neuwirth -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arcana</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("arcana.theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<link rel="stylesheet" href="/theme.css" />
+<link rel="stylesheet" href="/assets/mana.css" />
+<style>
+  /* ===== The hub: the game to play, one action, and the places ===== */
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans);
+    min-height: 100dvh; display: flex; flex-direction: column;
+  }
+  a { color: var(--link); text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
+  a:hover { color: var(--link-hover); }
+
+  .hub { flex: 1; display: flex; flex-direction: column; }
+  .play {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 40px; padding: 28px 22px 44px;
+  }
+
+  /* ---- The two decks, facing --------------------------------------------- */
+  .matchup { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 24px 48px; max-width: 100%; }
+  .side { display: flex; align-items: center; gap: 26px; min-width: 0; }
+  .who { flex: 0 1 320px; min-width: 0; }
+  .side.you .who { text-align: right; }
+  .who .kind { font-size: 14px; color: var(--text-muted); }
+  .who h2 { margin: 2px 0 6px; font-family: var(--font-serif); font-weight: 500; font-size: 38px; line-height: 1.1; overflow-wrap: anywhere; }
+  .who .meta { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-muted); }
+  .side.you .who .meta { justify-content: flex-end; }
+  .against { font-family: var(--font-serif); font-style: italic; font-size: 21px; color: var(--text-muted); }
+  /* A deck: its colors, and over them the card that stands for it. The two
+     outlines behind are the rest of the deck. */
+  .tile {
+    --lean: 1; flex: none; width: 132px; aspect-ratio: 0.717; border-radius: 7px; overflow: hidden;
+    border: 1px solid var(--border-muted); background: var(--bg-offset);
+    box-shadow: calc(var(--lean) * 5px) 5px 0 -1px var(--bg), calc(var(--lean) * 5px) 5px 0 0 var(--border-muted),
+                calc(var(--lean) * 10px) 10px 0 -1px var(--bg), calc(var(--lean) * 10px) 10px 0 0 var(--border-muted);
+  }
+  .side.you .tile { --lean: -1; }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* A quiet action that reads as a link. */
+  button.link {
+    background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; font-size: 15px;
+    color: var(--link); text-decoration: underline; text-decoration-color: var(--link-underline); text-underline-offset: 3px;
+  }
+  button.link:hover { color: var(--link-hover); background: none; }
+
+  /* ---- The one action ----------------------------------------------------- */
+  .go { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .go .begin { min-width: 300px; min-height: 62px; font-size: 21px; font-weight: 600; letter-spacing: .02em; }
+  .begin-hint { min-height: 1.4em; margin-top: 8px; font-size: 15px; color: var(--text-muted); text-align: center; }
+  .go .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 30px; }
+
+  /* ---- The places --------------------------------------------------------- */
+  .places {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 44px;
+    padding: 26px 40px 34px; border-top: 1px solid var(--border-muted);
+  }
+  .places a { display: flex; flex-direction: column; gap: 6px; padding: 4px 0; text-decoration: none; }
+  .places .place {
+    font-family: var(--font-serif); font-weight: 500; font-size: 25px; color: var(--text);
+    text-decoration: underline; text-decoration-color: var(--link-underline); text-underline-offset: 4px;
+  }
+  .places a:hover .place { color: var(--link-hover); }
+  .places .line { font-size: 15px; line-height: 1.45; color: var(--text-muted); }
+
+  /* ---- The choosers ------------------------------------------------------- */
+  dialog.sheet {
+    width: min(520px, 94vw); max-height: 88dvh; box-sizing: border-box; padding: 22px;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border-muted);
+    border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
+  }
+  dialog.sheet.wide { width: min(1000px, 94vw); }
+  dialog.sheet::backdrop { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  dialog.sheet h2 { margin: 0 0 16px; font-family: var(--font-serif); font-weight: 500; font-size: 26px; }
+  .sheet-body { display: flex; flex-direction: column; gap: 14px; }
+  .sheet-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field > label { font-size: 14px; color: var(--text-muted); }
+  .field input[type=text], .field select {
+    background: var(--bg-nav); color: var(--text); border: 1px solid var(--border);
+    border-radius: var(--radius-control); padding: 10px 11px; font-size: 15px; font-family: var(--font-sans); min-height: 44px; box-sizing: border-box;
+  }
+  .note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+
+  /* ---- Opponents ---------------------------------------------------------- */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(186px, 1fr)); gap: 14px; }
+  .foe {
+    text-align: left; cursor: pointer; color: inherit; font: inherit;
+    background: var(--bg-offset); border: 1px solid var(--border); border-radius: var(--radius-panel);
+    padding: 0; overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color var(--transition-fast);
+  }
+  .foe:hover { border-color: var(--border-muted); background: var(--bg-offset); }
+  .foe.sel { border-color: var(--link); box-shadow: 0 0 0 1px var(--link); }
+  /* Pure illustration (Scryfall art_crop): no frame or title to bleed in. */
+  .foe .art { aspect-ratio: 1.4; background: var(--bg-nav); overflow: hidden; }
+  .foe .art img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .foe .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .foe .nm { font-family: var(--font-serif); font-size: 17px; }
+  .foe .ag { font-size: 13px; color: var(--text-muted); font-style: italic; line-height: 1.35; min-height: 2.7em; }
+  .foe .ftr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .foe .ftr .tags { display: flex; gap: 6px; }
+  .foe.custom .art { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 28px; }
+  /* Its two lists each take a line: a library list's name is long. */
+  .foe.custom .ftr { flex-direction: column; align-items: stretch; gap: 6px; }
+  .foe.custom .ftr select {
+    width: 100%; min-width: 0; min-height: 36px; background: var(--bg-nav); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-control); font: inherit; font-size: 14px; padding: 6px 8px;
+  }
+
+  /* ---- A match with a friend ---------------------------------------------- */
+  .friend-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+  .friend-row .field { flex: 0 0 auto; }
+  #join-code { width: 110px; text-transform: uppercase; letter-spacing: 3px; text-align: center; }
+  .code-pill {
+    font-family: var(--font-serif); font-size: 24px; letter-spacing: .35em;
+    color: var(--text); padding: 4px 14px; border: 1px solid var(--border);
+    border-radius: var(--radius-pill); background: var(--bg-offset);
+  }
+
+  /* The cover drawn over the page while the table opens. */
+  .curtain { position: fixed; inset: 0; background: var(--bg); opacity: 0; pointer-events: none;
+             transition: opacity .5s ease; z-index: 50; display: flex; align-items: center; justify-content: center; }
+  .curtain.up { opacity: 1; pointer-events: all; }
+  .curtain span { font-family: var(--font-serif); font-size: 22px; color: var(--text-muted); text-align: center; padding: 0 20px; }
+  @media (prefers-reduced-motion: reduce) { .curtain, .foe { transition: none; } }
+
+  /* ---- A phone: the decks stack, the places sit two to a row --------------- */
+  @media (max-width: 700px) {
+    .play { gap: 26px; padding: 18px 20px 26px; }
+    .matchup { flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
+    .side { gap: 16px; }
+    .side.you { flex-direction: row-reverse; }
+    .side.you .who, .side .who { text-align: left; flex: 1 1 auto; }
+    .side.you .who .meta { justify-content: flex-start; }
+    .side.you .tile { --lean: 1; }
+    .tile { width: 76px; border-radius: 5px; box-shadow: none; }
+    .who h2 { font-size: 28px; }
+    .against { padding-left: 92px; font-size: 17px; }
+    .go { width: 100%; }
+    .go .begin { width: 100%; min-width: 0; }
+    .places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 0; }
+    .places a { padding: 14px 20px; border-top: 1px solid var(--border-muted); }
+    .places a:nth-child(-n+2) { border-top: 0; }
+    .places .place { font-size: 21px; }
+    .places .line { font-size: 14px; }
+    .foe .art { aspect-ratio: 2.6; }
+    .foe .ag { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar" data-links="none">
+    <span class="spacer"></span>
+  </header>
+
+  <main class="hub">
+    <div class="play">
+      <section class="matchup" aria-label="The game to play">
+        <div class="side you">
+          <div class="who">
+            <div class="kind">Your deck</div>
+            <h2 id="your-name">&nbsp;</h2>
+            <div class="meta"><span class="pips" id="your-pips"></span><span id="your-count"></span></div>
+            <button type="button" class="link" id="change-you">Change deck</button>
+          </div>
+          <div class="tile" id="your-portrait"></div>
+        </div>
+        <div class="against">against</div>
+        <div class="side rival">
+          <div class="tile" id="foe-portrait"></div>
+          <div class="who">
+            <div class="kind" id="foe-kind">The bot</div>
+            <h2 id="foe-name">&nbsp;</h2>
+            <div class="meta"><span class="pips" id="foe-pips"></span><span id="foe-count"></span></div>
+            <button type="button" class="link" id="change-foe">Change opponent</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="go" aria-label="Play">
+        <button class="primary lg begin" id="begin" disabled>Play</button>
+        <div class="begin-hint" id="hint" role="status"></div>
+        <div class="more">
+          <button type="button" class="link" id="first-btn">First player at random</button>
+          <button type="button" class="link" id="friend-btn">Host or join a match</button>
+          <button type="button" class="link" id="options-btn">Game options</button>
+          <button type="button" class="link" id="new-instead" hidden>Start a new game instead</button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="places" aria-label="Places">
+      <a href="/games"><span class="place">Games</span><span class="line" id="line-games">Each game you kept, and its review.</span></a>
+      <a href="/analysis" id="place-analysis"><span class="place">Analysis</span><span class="line" id="line-analysis">A list across its games.</span></a>
+      <a href="/decks"><span class="place">Decks</span><span class="line" id="line-decks">Your lists, and the library.</span></a>
+      <a href="/deck"><span class="place">Deckbuilder</span><span class="line">Build a list or change one.</span></a>
+    </nav>
+  </main>
+
+  <dialog class="sheet" id="you-dialog" aria-labelledby="you-title">
+    <h2 id="you-title">Your deck</h2>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="your-deck">Deck</label>
+        <select id="your-deck"></select>
+      </div>
+      <div class="field">
+        <label for="your-name-in">Its name in the game</label>
+        <input type="text" id="your-name-in" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="your-arch">Archetype</label>
+        <select id="your-arch">
+          <option value="aggro">Aggro</option>
+          <option value="midrange">Midrange</option>
+          <option value="control">Control</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="your-portrait-sel">Its card</label>
+        <select id="your-portrait-sel"></select>
+      </div>
+    </div>
+    <div class="sheet-foot"><button type="button" class="primary" data-close>Done</button></div>
+  </dialog>
+
+  <dialog class="sheet wide" id="foe-dialog" aria-labelledby="foe-title">
+    <h2 id="foe-title">Opponent</h2>
+    <div class="gallery" id="foes"></div>
+    <div class="sheet-foot"><button type="button" class="primary" data-close>Done</button></div>
+  </dialog>
+
+  <dialog class="sheet" id="options-dialog" aria-labelledby="options-title">
+    <h2 id="options-title">Game options</h2>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="player-name">Your name</label>
+        <input type="text" id="player-name" placeholder="You" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="seed">Seed</label>
+        <input type="text" id="seed" placeholder="A new shuffle each game" inputmode="numeric" />
+      </div>
+    </div>
+    <div class="sheet-foot"><button type="button" class="primary" data-close>Done</button></div>
+  </dialog>
+
+  <dialog class="sheet" id="friend-dialog" aria-labelledby="friend-title">
+    <h2 id="friend-title">A match with a friend</h2>
+    <div class="sheet-body">
+      <p class="note" id="friend-hint" role="status">You play the deck chosen here. Host to get a code to share, or enter a friend's code.</p>
+      <div class="friend-row" id="friend-band">
+        <button type="button" id="host-btn">Host a match</button>
+        <div class="field">
+          <label for="join-code">Join code</label>
+          <input type="text" id="join-code" maxlength="4" placeholder="ABCD" autocomplete="off" />
+        </div>
+        <button type="button" id="join-btn">Join</button>
+      </div>
+    </div>
+    <div class="sheet-foot"><button type="button" class="ghost" data-close>Close</button></div>
+  </dialog>
+
+  <div class="curtain" id="curtain"><span id="curtain-text"></span></div>
+
+  <script src="/app.js"></script>
+  <script>
+  const A = window.Arcana;
+  const $ = (id) => document.getElementById(id);
+
+  // ---- state ----
+  const G = {
+    your: null,   // { deck:[ids], deckId, identity, candidates, colors }
+    foe: null,    // { profile, agenda, deck:[ids], identity, difficulty, colors, portrait_name }
+    personalities: [],
+    first: "random",  // who plays first: "random", "you" or "rival"
+    chose: {},        // what is shown, as it is kept: { you, foe, foeDifficulty }
+    resume: null,     // { turn, chose } while the solo game begun here is still going
+    loading: true,    // the page is setting itself up: nothing chosen by hand yet
+  };
+
+  // ---- player name (stored by app.js, apart from the deck-sync id) ----
+  function loadProfileName() { return A.Profile.name(); }
+  function saveProfileName(name) { A.Profile.setName(name); }
+
+  function renderPips(into, letters) {
+    into.innerHTML = "";
+    const ls = (letters && letters.length) ? letters : ["C"];
+    for (const c of ls) { const d = document.createElement("span"); d.className = "pip " + c; into.appendChild(d); }
+  }
+
+  // ---- what was chosen, kept from one visit to the next ----
+  const KEEP = "arcana.hub";
+  function kept() { try { return JSON.parse(localStorage.getItem(KEEP) || "{}"); } catch (e) { return {}; } }
+  function keep(part) {
+    Object.assign(G.chose, part);
+    // The page opening on a game to go back to shows that game's decks: what
+    // was chosen since is still what a new game starts from.
+    if (G.loading && G.resume) return;
+    try { localStorage.setItem(KEEP, JSON.stringify(Object.assign(kept(), part))); } catch (e) { /* not kept */ }
+  }
+
+  // ---- the solo game begun here, while it is still going ----
+  const SOLO = "arcana.solo";
+  function soloBegun() { try { return JSON.parse(localStorage.getItem(SOLO) || "null"); } catch (e) { return null; } }
+  function soloIs(names) {
+    try {
+      if (names) localStorage.setItem(SOLO, JSON.stringify({ names, chose: G.chose }));
+      else localStorage.removeItem(SOLO);
+    } catch (e) { /* not kept */ }
+  }
+  /** The game to go back to, if the one begun here is the server's and is not over. */
+  async function findResume() {
+    const begun = soloBegun();
+    if (!begun) return null;
+    try {
+      const r = await fetch("/state");
+      if (!r.ok) return null; // not this machine's game to ask about: say nothing
+      const st = await r.json();
+      const same = JSON.stringify(st.names || []) === JSON.stringify(begun.names || []);
+      if (same && st.view && !st.view.game_over) return { turn: st.view.turn, chose: begun.chose || {} };
+      soloIs(null);
+    } catch (e) { /* no answer: offer a new game */ }
+    return null;
+  }
+
+  // ---- the deck library: lists the player did not write ----
+  // Its groups, or none where there is no library or it is not this machine's.
+  let libraryGroups = [];
+  const libraryDecks = new Map(); // id -> { deck, list }
+  async function loadLibrary() {
+    try { libraryGroups = (await A.Api.library({ limit: 1 })).groups.filter((g) => g.ready > 0); }
+    catch (e) { libraryGroups = []; }
+  }
+  async function libraryDeck(id) {
+    if (!libraryDecks.has(id)) libraryDecks.set(id, await A.Api.libraryDeck(id));
+    return libraryDecks.get(id);
+  }
+  function cardIds(entries) {
+    const out = [];
+    for (const e of entries || []) for (let n = 0; n < e.count; n++) out.push(e.info.id);
+    return out;
+  }
+  /** A select's option for a library list, made if it is not there. */
+  function libraryOption(sel, got, before) {
+    const value = "lib:" + got.deck.id;
+    if (![...sel.options].some((o) => o.value === value)) sel.add(new Option(got.deck.name + " (library)", value), before);
+    return value;
+  }
+  const toLibrary = (side) => { location.href = "/library?pick=" + side; };
+
+  // ---- deck options (saved decks via Arcana.Decks + sample + the library) ----
+  let sampleIds = null;
+  async function deckOptions() {
+    const sel = $("your-deck");
+    sel.innerHTML = "";
+    const decks = A.Decks.list();
+    for (const d of decks) sel.add(new Option(d.name, "saved:" + d.id));
+    sel.add(new Option("— Sample deck —", "sample"));
+    if (libraryGroups.length) sel.add(new Option("Choose from the library…", "__library"));
+    sel.value = decks.length ? "saved:" + decks[0].id : "sample";
+  }
+
+  // → { ids:[cardId…], name, deckId } ; deckId is null for a deck that is not
+  // one of the player's own (the sample, a library list).
+  async function idsForSelection(value) {
+    if (value === "sample") {
+      if (!sampleIds) sampleIds = await A.Api.sampleDeck();
+      return { ids: sampleIds, name: "Sample deck", deckId: null };
+    }
+    if (value.startsWith("lib:")) {
+      const got = await libraryDeck(value.slice(4));
+      if (got.deck.missing) return { ids: null, name: got.deck.name, deckId: null, short: got.deck.missing };
+      return { ids: cardIds(got.list.main), name: got.deck.name, deckId: null };
+    }
+    const id = value.slice(6);
+    const d = A.Decks.get(id);
+    return { ids: A.Decks.ids(id).main, name: d ? d.name : "Deck", deckId: id };
+  }
+
+  // ---- a deck's tile: its colors, and over them the card that stands for it ----
+  const MANA_VAR = { W: "--mana-w", U: "--mana-u", B: "--mana-b", R: "--mana-r", G: "--mana-g", C: "--mana-c" };
+  function paintTile(box, letters, cardName) {
+    const ls = (letters && letters.length) ? letters : ["C"];
+    const vars = ls.map((c) => "var(" + (MANA_VAR[c] || "--mana-c") + ")");
+    const step = 100 / vars.length;
+    box.style.background = vars.length === 1 ? vars[0]
+      : "linear-gradient(135deg, " + vars.map((v, i) => v + " " + (i * step) + "% " + ((i + 1) * step) + "%").join(", ") + ")";
+    box.replaceChildren();
+    if (!cardName) return;
+    const img = document.createElement("img");
+    img.alt = cardName; img.src = A.art(cardName);
+    img.onerror = () => img.remove(); // the colors stand alone
+    box.appendChild(img);
+  }
+
+  // ---- per-deck identity overrides (name / archetype / card), kept on the deck ----
+  function persistIdentity() {
+    if (!G.your || !G.your.deckId) return; // the sample and a library list have no record to keep it on
+    A.Decks.setIdentity(G.your.deckId, {
+      name: G.your.identity.name, archetype: G.your.identity.archetype, portrait: G.your.identity.portrait,
+    });
+  }
+
+  /** A choice made by hand is for a new game: the one to go back to is left. */
+  function chosenByHand() {
+    if (G.loading || !G.resume) return;
+    G.resume = null;
+    refreshBegin();
+  }
+
+  // ---- your deck ----
+  async function loadYourDeck() {
+    const value = $("your-deck").value;
+    if (value === "__library") {
+      // Leave the list on what is played, for when the player comes back.
+      const sel = $("your-deck"), was = kept().you;
+      sel.value = was && [...sel.options].some((o) => o.value === was) ? was : "sample";
+      return toLibrary("you");
+    }
+    keep({ you: value });
+    chosenByHand();
+    const { ids, name, deckId, short } = await idsForSelection(value);
+    if (short) { G.your = null; paintYour(); refreshBegin("That list has " + short + " cards Arcana doesn't have yet."); return; }
+    if (!ids || ids.length < 7) { G.your = null; paintYour(); refreshBegin("That deck has fewer than 7 cards."); return; }
+    const view = await A.Api.deckIdentity(ids, name);     // { identity, portrait_name, colors, portrait_candidates }
+    const identity = Object.assign({}, view.identity);
+    const ov = deckId ? (A.Decks.get(deckId) || {}).identity : null; // saved edits for this deck
+    if (ov) {
+      if (ov.name) identity.name = ov.name;
+      if (ov.archetype) identity.archetype = ov.archetype;
+      if (ov.portrait != null) identity.portrait = ov.portrait;
+    }
+    G.your = { deck: ids, deckId, identity, candidates: view.portrait_candidates || [], colors: view.colors };
+    paintYour();
+    refreshBegin();
+  }
+
+  function portraitNameFor(id) {
+    const c = G.your && (G.your.candidates || []).find((c) => c.id === id);
+    return c ? c.name : null;
+  }
+
+  function paintYour() {
+    const y = G.your;
+    if (!y) {
+      $("your-name").textContent = "No deck";
+      $("your-count").textContent = ""; $("your-pips").replaceChildren();
+      paintTile($("your-portrait"), null, null);
+      return;
+    }
+    $("your-name").textContent = y.identity.name;
+    $("your-name-in").value = y.identity.name;
+    renderPips($("your-pips"), y.colors);
+    $("your-arch").value = y.identity.archetype || "midrange";
+    $("your-count").textContent = y.deck.length + " cards";
+    const sel = $("your-portrait-sel");
+    sel.innerHTML = "";
+    for (const c of y.candidates) sel.add(new Option(c.name, String(c.id)));
+    if (y.identity.portrait != null) sel.value = String(y.identity.portrait);
+    paintTile($("your-portrait"), y.colors, portraitNameFor(y.identity.portrait));
+  }
+
+  // ---- the opponent ----
+  async function loadFoes() {
+    G.personalities = await A.Api.personalities();
+    const wrap = $("foes");
+    wrap.innerHTML = "";
+    for (const p of G.personalities) wrap.appendChild(foeCard(p));
+    wrap.appendChild(customCard());
+  }
+
+  function foeCard(p) {
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "foe"; el.dataset.id = p.id;
+    const art = document.createElement("div"); art.className = "art";
+    if (p.portrait_name) {
+      const img = document.createElement("img");
+      img.src = A.artCrop(p.portrait_name); img.alt = p.portrait_name;
+      img.onerror = () => { img.onerror = null; img.src = A.art(p.portrait_name); }; // fall back to full card
+      art.appendChild(img);
+    }
+    el.appendChild(art);
+    const body = document.createElement("div"); body.className = "body";
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = p.profile.name;
+    const ag = document.createElement("div"); ag.className = "ag"; ag.textContent = "“" + p.agenda + "”";
+    const ftr = document.createElement("div"); ftr.className = "ftr";
+    const pips = document.createElement("span"); pips.className = "pips"; renderPips(pips, p.colors);
+    const tags = document.createElement("span"); tags.className = "tags";
+    const diff = document.createElement("span"); diff.className = "badge"; diff.textContent = p.difficulty;
+    tags.append(diff);
+    if (p.playstyle) {
+      const style = document.createElement("span");
+      style.className = "badge accent"; style.textContent = p.playstyle;
+      tags.append(style);
+    }
+    ftr.append(pips, tags);
+    body.append(nm, ag, ftr); el.appendChild(body);
+    el.onclick = () => {
+      keep({ foe: "rival:" + p.id });
+      selectFoe(el, { profile: p.profile, agenda: p.agenda, deck: p.deck, identity: p.identity, difficulty: p.difficulty,
+                      colors: p.colors, portrait_name: p.portrait_name });
+      if (!G.loading) $("foe-dialog").close();
+    };
+    return el;
+  }
+
+  /** Any deck as the opponent: one of the player's own, the sample, or a list
+      from the library, chosen there or drawn at random. */
+  function customCard() {
+    const el = document.createElement("div");
+    el.className = "foe custom"; el.dataset.id = "__custom"; el.tabIndex = 0; el.setAttribute("role", "button");
+    const art = document.createElement("div"); art.className = "art"; art.textContent = "+";
+    const body = document.createElement("div"); body.className = "body";
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = "Any deck";
+    const ag = document.createElement("div"); ag.className = "ag";
+    ag.textContent = libraryGroups.length ? "One of your decks, or a list from the library." : "One of your decks.";
+    const ftr = document.createElement("div"); ftr.className = "ftr";
+    const pick = document.createElement("select");
+    pick.setAttribute("aria-label", "The opponent's deck");
+    for (const d of A.Decks.list()) pick.add(new Option(d.name, d.id));
+    pick.add(new Option("— Sample —", "__sample"));
+    const firstLibrary = pick.options.length;
+    if (libraryGroups.length) {
+      if (libraryGroups.length > 1) pick.add(new Option("A random list", "rand:*"));
+      for (const g of libraryGroups) pick.add(new Option("A random " + g.name + " list", "rand:" + g.key));
+      pick.add(new Option("Choose from the library…", "__library"));
+    }
+    const diff = document.createElement("select");
+    diff.setAttribute("aria-label", "How well the bot plays");
+    for (const d of ["Easy", "Normal", "Hard"]) diff.add(new Option(d, d));
+    diff.value = "Normal";
+    ftr.append(pick, diff);
+    body.append(nm, ag, ftr); el.append(art, body);
+    let shown = pick.value;
+    const choose = async () => {
+      let v = pick.value;
+      if (v === "__library") { pick.value = shown; keep({ foeDifficulty: diff.value }); return toLibrary("foe"); }
+      try {
+        if (v.startsWith("rand:")) {
+          const got = await A.Api.libraryRandom(v === "rand:*" ? null : v.slice(5));
+          libraryDecks.set(got.deck.id, got);
+          v = pick.value = libraryOption(pick, got, pick.options[firstLibrary] || null);
+        }
+        let ids, name, agenda = "";
+        if (v.startsWith("lib:")) {
+          const got = await libraryDeck(v.slice(4));
+          if (got.deck.missing) { setHint("That list has " + got.deck.missing + " cards Arcana doesn't have yet."); return; }
+          ids = cardIds(got.list.main); name = got.deck.name; agenda = "A " + got.deck.format + " list from the library.";
+        } else if (v === "__sample") {
+          ids = (sampleIds ||= await A.Api.sampleDeck()); name = "Sample deck";
+        } else {
+          ids = A.Decks.ids(v).main; name = (A.Decks.get(v) || {}).name || "Deck";
+        }
+        if (!ids || ids.length < 7) { setHint("That deck has fewer than 7 cards."); return; }
+        const view = await A.Api.deckIdentity(ids, name);
+        shown = v;
+        ag.textContent = "Against " + name + ".";
+        // The deck's own picture, as the named opponents have theirs.
+        art.replaceChildren();
+        if (view.portrait_name) {
+          const img = document.createElement("img");
+          img.src = A.artCrop(view.portrait_name); img.alt = view.portrait_name;
+          img.onerror = () => { img.onerror = null; img.src = A.art(view.portrait_name); };
+          art.appendChild(img);
+        } else art.textContent = "+";
+        keep({ foe: "deck:" + v, foeDifficulty: diff.value });
+        selectFoe(el, { profile: { name: name }, agenda, deck: ids, identity: view.identity, difficulty: diff.value,
+                        colors: view.colors, portrait_name: view.portrait_name });
+      } catch (e) {
+        setHint("That deck couldn't be loaded: " + (e && e.message ? e.message : "try another") + ".");
+      }
+    };
+    pick.onchange = choose; diff.onchange = () => { if (el.classList.contains("sel")) choose(); };
+    el.onclick = (e) => { if (e.target === pick || e.target === diff) return; choose(); };
+    el.onkeydown = (e) => { if (e.target === el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(); } };
+    // Take a deck by its value in the list: a library list is added first.
+    el.take = async (value, difficulty) => {
+      if (value.startsWith("lib:")) {
+        try { libraryOption(pick, await libraryDeck(value.slice(4)), pick.options[firstLibrary] || null); } catch (e) { return; }
+      }
+      if (![...pick.options].some((o) => o.value === value)) return;
+      pick.value = value;
+      if (difficulty) diff.value = difficulty;
+      await choose();
+    };
+    return el;
+  }
+
+  function selectFoe(el, foe) {
+    document.querySelectorAll(".foe.sel").forEach((n) => n.classList.remove("sel"));
+    el.classList.add("sel");
+    G.foe = foe;
+    chosenByHand();
+    paintFoe();
+    refreshBegin();
+  }
+
+  function paintFoe() {
+    const f = G.foe;
+    if (!f) {
+      $("foe-name").textContent = "No opponent"; $("foe-kind").textContent = "The bot";
+      $("foe-count").textContent = ""; $("foe-pips").replaceChildren();
+      paintTile($("foe-portrait"), null, null);
+      return;
+    }
+    $("foe-name").textContent = f.profile.name;
+    $("foe-kind").textContent = "The bot, " + String(f.difficulty || "Normal").toLowerCase();
+    $("foe-count").textContent = f.deck.length + " cards";
+    renderPips($("foe-pips"), f.colors);
+    paintTile($("foe-portrait"), f.colors, f.portrait_name);
+    paintFirst();
+  }
+
+  // ---- who plays first ----
+  const FIRST = ["random", "you", "rival"];
+  function paintFirst() {
+    $("first-btn").textContent = G.first === "you" ? "You play first"
+      : G.first === "rival" ? (G.foe ? G.foe.profile.name : "The opponent") + " plays first" : "First player at random";
+  }
+  function firstPlayer() {
+    if (G.first === "you") return { kind: "Seat", index: 0 };
+    if (G.first === "rival") return { kind: "Seat", index: 1 };
+    return { kind: "Random" };
+  }
+
+  // ---- the one action ----
+  function setHint(t) { $("hint").textContent = t || ""; }
+  /** Set the button to what can be done now; `said` is why a choice was refused. */
+  function refreshBegin(said) {
+    const ok = !!(G.your && G.foe), btn = $("begin");
+    $("new-instead").hidden = !G.resume;
+    for (const id of ["first-btn", "friend-btn", "options-btn"]) $(id).hidden = !!G.resume;
+    if (G.resume) {
+      btn.textContent = "Resume your game"; btn.disabled = false;
+      setHint(said || "Turn " + G.resume.turn);
+      return;
+    }
+    btn.textContent = "Play"; btn.disabled = !ok;
+    setHint(said || (ok ? "" : !G.your ? "Choose a deck to play." : "Choose an opponent."));
+  }
+
+  function openTable(url, says, wait) {
+    $("curtain-text").textContent = says;
+    $("curtain").classList.add("up");
+    setTimeout(() => A.Full.open(url), wait);
+  }
+
+  async function begin() {
+    const btn = $("begin");
+    if (G.resume) {
+      // Asked for at the click, the only moment a browser grants it.
+      if (A.Full.wanted()) A.Full.enter().catch(() => {});
+      A.Match.forget();
+      return openTable("/duel", $("your-name").textContent + " against " + $("foe-name").textContent, 300);
+    }
+    if (!G.your || !G.foe) return;
+    const name = $("player-name").value.trim() || "You";
+    saveProfileName(name);
+    // The deck's name and archetype as its fields have them.
+    const id = Object.assign({}, G.your.identity, {
+      name: $("your-name-in").value.trim() || G.your.identity.name,
+      archetype: $("your-arch").value,
+    });
+    // A seed the page cannot hold exactly is refused here: past 2^53 a
+    // number changes as it is read, and from twenty digits on it is sent
+    // as "1e+23", which the server cannot read as a seed.
+    const seedRaw = $("seed").value.trim();
+    const digits = /^\d+$/.test(seedRaw);
+    if (digits && !Number.isSafeInteger(Number(seedRaw))) {
+      setHint("That seed is too long: use at most 15 digits, or leave it empty.");
+      return;
+    }
+    const seed = digits ? Number(seedRaw) : 0;
+    const config = {
+      seats: [
+        { kind: "Local", profile: { name }, deck: G.your.deck, identity: id },
+        { kind: "Bot", profile: G.foe.profile, agenda: G.foe.agenda || "",
+          deck: G.foe.deck, identity: G.foe.identity, difficulty: G.foe.difficulty || "Normal" },
+      ],
+      first_player: firstPlayer(),
+      seed,
+    };
+    persistIdentity();
+    btn.disabled = true;
+    // Asked for at the click, the only moment a browser grants it.
+    if (A.Full.wanted()) A.Full.enter().catch(() => {});
+    try {
+      await A.Api.newGame({ config });
+      // The play screen opens with no code: it shows this game, not a duel
+      // it still remembers.
+      A.Match.forget();
+      keep(G.chose); // what is shown is what was played, whatever was chosen before it
+      soloIs([name, G.foe.profile.name]);
+      openTable("/duel", id.name + " against " + G.foe.profile.name, 600);
+    } catch (e) {
+      A.Full.exit();
+      btn.disabled = false;
+      setHint("The game couldn't start: " + (e && e.message ? e.message : "try another deck") + ".");
+    }
+  }
+
+  // ---- a match with a friend (networked) ----
+  function playerName() { return $("player-name").value.trim() || "You"; }
+  function errMsg(e) { return (e && e.message) ? e.message : "try again"; }
+  function setFriendHint(t) { $("friend-hint").textContent = t || ""; }
+
+  // Open the table for a networked seat (code + seat + token).
+  function gotoMatch(cred) {
+    const qs = "?code=" + encodeURIComponent(cred.code) +
+               "&seat=" + cred.seat + "&token=" + encodeURIComponent(cred.token);
+    $("friend-dialog").close();
+    openTable("/duel" + qs, "Opening the match", 500);
+  }
+
+  let hosting = false;
+  async function hostMatch() {
+    if (hosting) return;
+    if (!G.your) { setFriendHint("Choose your deck first."); return; }
+    hosting = true;
+    $("host-btn").disabled = true;
+    saveProfileName(playerName());
+    try {
+      const cred = await A.Api.lobbyCreate({
+        profile: { name: playerName() }, identity: G.your.identity, deck: G.your.deck,
+      });
+      setFriendHint("Share this code. The match opens when your friend joins.");
+      const pill = document.createElement("span"); pill.className = "code-pill"; pill.textContent = cred.code;
+      $("friend-band").replaceChildren(pill);
+      // Poll the lobby until the opponent joins, then drop into the duel.
+      const tick = async () => {
+        try {
+          const info = await A.Api.lobbyInfo(cred.code);
+          if (info && info.status === "active") { gotoMatch(cred); return; }
+        } catch (e) { /* transient: keep waiting */ }
+        setTimeout(tick, 1500);
+      };
+      tick();
+    } catch (e) {
+      hosting = false;
+      $("host-btn").disabled = false;
+      setFriendHint("Couldn't host: " + errMsg(e) + ".");
+    }
+  }
+
+  async function joinMatch() {
+    if (!G.your) { setFriendHint("Choose your deck first."); return; }
+    const code = ($("join-code").value || "").trim().toUpperCase();
+    if (code.length !== 4) { setFriendHint("Enter the 4-letter code your friend shared."); return; }
+    saveProfileName(playerName());
+    const btn = $("join-btn"); btn.disabled = true;
+    if (A.Full.wanted()) A.Full.enter().catch(() => {});
+    try {
+      const cred = await A.Api.lobbyJoin({
+        code, profile: { name: playerName() }, identity: G.your.identity, deck: G.your.deck,
+      });
+      gotoMatch(cred);
+    } catch (e) {
+      A.Full.exit();
+      btn.disabled = false;
+      setFriendHint("Couldn't join: " + errMsg(e) + ".");
+    }
+  }
+
+  // ---- the places: one line each of what is there ----
+  const plural = (n, word) => n.toLocaleString() + " " + word + (n === 1 ? "" : "s");
+  function dayOf(ms) {
+    const d = new Date(ms), now = new Date();
+    const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+    if (days === 0) return "today";
+    if (days === 1) return "yesterday";
+    const o = { day: "numeric", month: "short" };
+    if (d.getFullYear() !== now.getFullYear()) o.year = "numeric";
+    return "on " + d.toLocaleDateString(undefined, o);
+  }
+  /** The last kept game, as the Games page would say it. */
+  function gameLine(s) {
+    const i = Math.max(0, s.seats.findIndex((seat) => seat.human)), foe = s.seats[1 - i];
+    const against = foe.deck || foe.name;
+    const how = s.winner == null ? "Drew with " : s.winner === i ? "Beat " : "Lost to ";
+    return how + against + " on turn " + s.turns + ", " + dayOf(s.ended_at) + ".";
+  }
+  async function paintPlaces() {
+    // Kept games and their rows are the host machine's: elsewhere the lines stay as written.
+    try {
+      const got = await (await fetch("/games/store")).json();
+      if (got.games) $("line-games").textContent = got.games.length ? gameLine(got.games[0]) : "No games kept yet.";
+    } catch (e) { /* as written */ }
+    try {
+      const rows = (await A.Api.records()).rows.filter((r) => r.human);
+      if (rows.length) {
+        const of = rows.filter((r) => r.deck === rows[0].deck && !r.incomplete);
+        const won = of.filter((r) => r.won === true).length;
+        if (of.length) {
+          $("line-analysis").textContent = rows[0].deck_name + " has won " + won + " of " + of.length + ".";
+          $("place-analysis").href = "/analysis?deck=" + encodeURIComponent(rows[0].deck) + "&pilot=you";
+        }
+      }
+    } catch (e) { /* as written */ }
+    const own = A.Decks.list().length, lib = libraryGroups.reduce((n, g) => n + g.ready, 0);
+    $("line-decks").textContent = (own ? plural(own, "list") + " of your own" : "No lists of your own yet")
+      + (lib ? ", and " + lib.toLocaleString() + " in the library." : ".");
+  }
+
+  // ---- wire up ----
+  $("your-deck").onchange = loadYourDeck;
+  $("player-name").value = loadProfileName();
+  $("begin").onclick = begin;
+  $("host-btn").onclick = hostMatch;
+  $("join-btn").onclick = joinMatch;
+  $("join-code").addEventListener("keydown", (e) => { if (e.key === "Enter") joinMatch(); });
+  $("change-you").onclick = () => $("you-dialog").showModal();
+  $("change-foe").onclick = () => $("foe-dialog").showModal();
+  $("options-btn").onclick = () => $("options-dialog").showModal();
+  $("friend-btn").onclick = () => $("friend-dialog").showModal();
+  $("new-instead").onclick = () => { G.resume = null; refreshBegin(); $("begin").focus(); };
+  $("first-btn").onclick = () => {
+    G.first = FIRST[(FIRST.indexOf(G.first) + 1) % FIRST.length];
+    keep({ first: G.first });
+    paintFirst();
+  };
+  for (const d of document.querySelectorAll("dialog.sheet")) {
+    d.querySelector("[data-close]").onclick = () => d.close();
+    // A click on the dimmed page around a sheet closes it.
+    d.addEventListener("mousedown", (e) => { if (e.target === d) d.close(); });
+  }
+
+  // ---- the deck's own fields (kept on the deck) ----
+  $("your-name-in").oninput = (e) => {
+    if (!G.your) return;
+    G.your.identity.name = e.target.value;
+    $("your-name").textContent = e.target.value || "Your deck";
+    persistIdentity();
+  };
+  $("your-arch").onchange = (e) => {
+    if (!G.your) return;
+    G.your.identity.archetype = e.target.value;
+    persistIdentity();
+  };
+  $("your-portrait-sel").onchange = (e) => {
+    if (!G.your) return;
+    const id = Number(e.target.value);
+    G.your.identity.portrait = id;
+    paintTile($("your-portrait"), G.your.colors, portraitNameFor(id));
+    persistIdentity();
+  };
+
+  (async function init() {
+    try {
+      await A.Decks.ready; // let a newer server deck store land first
+      await loadLibrary();
+      await deckOptions();
+      // What this visit asks for: a deck linked from Decks (/?deck=<id>), or a
+      // list chosen in the library for one side (/?lib=<id>, /?foe=<id>).
+      // Then what was chosen the last time.
+      // A deck or an opponent asked for by name is for a new game; else the
+      // game still going is shown with its own decks.
+      const asked = new URLSearchParams(location.search);
+      const fresh = asked.has("lib") || asked.has("foe") || asked.has("deck");
+      if (!fresh) G.resume = await findResume();
+      const was = G.resume ? Object.assign({ first: kept().first }, G.resume.chose) : kept();
+      const sel = $("your-deck");
+      let you = asked.get("lib") ? "lib:" + asked.get("lib")
+              : asked.get("deck") && A.Decks.get(asked.get("deck")) ? "saved:" + asked.get("deck") : was.you;
+      if (you && you.startsWith("lib:")) {
+        try { you = libraryOption(sel, await libraryDeck(you.slice(4)), sel.options[sel.options.length - 1]); } catch (e) { you = null; }
+      }
+      if (you && [...sel.options].some((o) => o.value === you)) sel.value = you;
+      const foe = asked.get("foe") ? "deck:lib:" + asked.get("foe") : was.foe;
+      if (FIRST.includes(was.first)) G.first = was.first;
+      if (fresh) history.replaceState(null, "", "/");
+      paintFoe(); paintFirst();
+      await Promise.all([loadYourDeck(), loadFoes()]);
+      if (foe && foe.startsWith("deck:")) {
+        await document.querySelector(".foe.custom").take(foe.slice(5), was.foeDifficulty);
+      } else {
+        // The opponent played last, or the first of them: the page opens ready to play.
+        const card = foe && document.querySelector('.foe[data-id="' + CSS.escape(foe.slice(6)) + '"]');
+        if (card) card.click();
+      }
+      // A deck that is gone, or none chosen yet: the first opponent, so the page opens ready to play.
+      if (!G.foe) { const card = document.querySelector(".foe:not(.custom)"); if (card) card.click(); }
+      G.loading = false;
+      refreshBegin();
+      paintPlaces();
+    } catch (e) {
+      G.loading = false;
+      setHint("The page couldn't load. Is the server running?");
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -67,7 +67,7 @@
   const A = window.Arcana;
   const main = document.getElementById("main");
   const PAGE = 60;
-  /** Reached from the Stage to choose a deck there: "you" or "foe". */
+  /** Reached from the hub to choose a deck there: "you" or "foe". */
   const PICK = { you: "you", foe: "foe" }[new URLSearchParams(location.search).get("pick")] || null;
 
   /** An element with a class, text and children. All text goes in as text: a
@@ -159,7 +159,7 @@
 
     const kids = [];
     if (PICK) {
-      const back = h("a", "btn sm", "Back to the Stage"); back.href = "/";
+      const back = h("a", "btn sm", "Back to the front page"); back.href = "/";
       kids.push(h("div", "picking", null,
         h("span", "", PICK === "foe" ? "Choose the deck your opponent plays." : "Choose the deck you play."), back));
     }

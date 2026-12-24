@@ -15,9 +15,7 @@
 //! behind a title) are listed in [`COMPOSITES`], each with how it is held:
 //! the strongest point of a glow is computed from its declaration and the
 //! gradient sampled down to its base, and a scrim over card art is taken over
-//! white, the brightest art there is. Text on the halls' and the champion
-//! panel's glows is held to [`GLOW_TEXT`]; the browser check holds the text
-//! it renders on a glow to those inks. Every such background or text-shadow in
+//! white, the brightest art there is. Every such background or text-shadow in
 //! `theme.css` and the pages must be listed there, so a new one fails
 //! the suite until it is modelled. Box-shadows are not modelled: they draw
 //! outside an element, around text the stylesheet cannot see; the browser
@@ -29,12 +27,12 @@ const THEME_CSS: &str = include_str!("../static/theme.css");
 pub(crate) const FILES: &[(&str, &str)] = &[
     ("theme.css", THEME_CSS),
     ("index.html", include_str!("../static/index.html")),
-    ("stage.html", include_str!("../static/stage.html")),
+    ("hub.html", include_str!("../static/hub.html")),
     ("deck.html", include_str!("../static/deck.html")),
     ("decks.html", include_str!("../static/decks.html")),
     ("games.html", include_str!("../static/games.html")),
     ("library.html", include_str!("../static/library.html")),
-    ("records.html", include_str!("../static/records.html")),
+    ("analysis.html", include_str!("../static/analysis.html")),
 ];
 
 /// Colors the client sets text in, on any of the page surfaces.
@@ -42,9 +40,6 @@ const TEXT: &[&str] = &[
     "--text", "--text-muted", "--text-faint", "--link", "--link-hover",
     "--danger", "--lethal", "--energy", "--poison", "--added", "--removed", "--text-on-glow",
 ];
-/// The inks text on a glow may take: the Stage's hall and the champion panel,
-/// where --text-faint and --text-muted lose 4.5:1.
-const GLOW_TEXT: &[&str] = &["--text", "--text-on-glow", "--link", "--link-hover"];
 /// The page surfaces text sits on.
 const SURFACES: &[&str] = &["--bg", "--bg-nav", "--bg-offset"];
 /// Text on a filled control: inverted buttons and chips, the selection, and
@@ -61,11 +56,6 @@ const INK_ON_FILL: &[(&str, &str)] = &[
 /// State marks drawn as rings, outlines and arrows: 3:1 against every
 /// surface, WCAG's floor for the parts of a control.
 const MARKS: &[&str] = &["--target", "--attack", "--block"];
-/// The colours the Stage's champion panel takes as `--faction`: `--link` by
-/// default, else the deck's first colour (`MANA_VAR` in `stage.html`).
-const FACTIONS: &[&str] = &[
-    "--link", "--mana-w", "--mana-u", "--mana-b", "--mana-r", "--mana-g", "--mana-c",
-];
 
 const THEMES: &[&str] = &["light", "dark", "cappuccino"];
 
@@ -329,18 +319,6 @@ fn hold(fails: &mut Vec<String>, theme: &Theme, what: &str, fg_name: &str, fg: R
     }
 }
 
-/// Each of `inks` on every sampled point of a surface.
-fn inks_on(t: &Theme, inks: &[&str], what: &str, surfaces: &[Rgb]) -> Vec<String> {
-    let mut fails = Vec::new();
-    for &s in surfaces {
-        for &fg in inks {
-            hold(&mut fails, t, what, fg, t.color(fg), s, 4.5);
-        }
-    }
-    fails.dedup_by(|a, b| a.split(" (background").next() == b.split(" (background").next());
-    fails
-}
-
 // ---- the composited backgrounds ----------------------------------------------
 
 /// One background (or text-shadow) that is not a flat token, as it is
@@ -351,30 +329,6 @@ struct Composite {
     property: &'static str,
     value: &'static str,
     check: fn(&Theme, &Sheets) -> Vec<String>,
-}
-
-/// A hall's radial light: `--link` at `w` over `--bg` at its peak.
-fn hall(t: &Theme, w: f64) -> Vec<Rgb> {
-    glow(t.color("--link"), t.color("--bg"), w)
-}
-
-/// The champion panel: a radial glow of the deck's colour at 16% over a
-/// wash of it at 8% over `--bg-offset`. Every point is a mix of the two
-/// colours, at most 16% + 84% × 8% of the deck's colour at the top left.
-const PANEL_PEAK: f64 = 0.16 + 0.84 * 0.08;
-
-/// A large title's halo: its colour on `--link` at `--glow-title` over the
-/// brightest point of its hall (`hall_w`), at WCAG's 3:1 for large text (the
-/// titles are 24 px and up, semibold).
-fn halo(t: &Theme, s: &Sheets, file: &str, selector: &str, hall_w: f64) -> Vec<String> {
-    let hall_peak = *hall(t, hall_w).last().unwrap();
-    let mut fails = Vec::new();
-    let ink = s.own_color(file, selector);
-    for bg in glow(t.color("--link"), hall_peak, t.fraction("--glow-title")) {
-        hold(&mut fails, t, &format!("{file} {selector}'s halo"), ink, t.color(ink), bg, 3.0);
-    }
-    fails.truncate(1);
-    fails
 }
 
 /// The active player's life and name on their halo: `--link` at
@@ -412,18 +366,6 @@ fn backdrop(s: &Sheets, file: &str, panel: &str) -> Vec<String> {
 const ZOOM_SCRIM: (Rgb, f64) = ([8.0, 7.0, 6.0], 0.82);
 
 const COMPOSITES: &[Composite] = &[
-    // The hall: a radial light of --link atop the Stage. Text on it takes a
-    // glow ink. (My Decks is a working page by D15 and has no hall light.)
-    Composite {
-        file: "stage.html", selector: "body", property: "background",
-        value: "radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--link) 12%, transparent), transparent 70%), var(--bg)",
-        check: |t, _| inks_on(t, GLOW_TEXT, "the Stage's hall glow", &hall(t, 0.12)),
-    },
-    Composite {
-        file: "stage.html", selector: ".hall-title h1", property: "text-shadow",
-        value: "0 0 24px color-mix(in srgb, var(--link) var(--glow-title), transparent)",
-        check: |t, s| halo(t, s, "stage.html", ".hall-title h1", 0.12),
-    },
     // Whose turn it is, on the play screen.
     Composite {
         file: "index.html", selector: ".who.active .life", property: "text-shadow",
@@ -435,25 +377,12 @@ const COMPOSITES: &[Composite] = &[
         value: "0 0 14px color-mix(in srgb, var(--link) var(--glow-turn), transparent)",
         check: |t, s| turn_halo(t, s, ".who.active .name", "--glow-turn", 4.5),
     },
-    // The champion panel: a glow of the deck's colour, whichever it is. Text
-    // on it takes a glow ink.
+    // The hub's choosers: the page dimmed behind a sheet, which draws on a
+    // flat surface.
     Composite {
-        file: "stage.html", selector: ".throne", property: "background",
-        value: "radial-gradient(420px 200px at 12% 0%, color-mix(in srgb, var(--faction) 16%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--faction) 8%, var(--bg-offset)), var(--bg-offset))",
-        check: |t, _| {
-            let stage = FILES.iter().find(|f| f.0 == "stage.html").unwrap().1;
-            let mut fails: Vec<String> = stage
-                .match_indices("\"--mana-")
-                .map(|(i, _)| &stage[i + 1..i + 1 + stage[i + 1..].find('"').unwrap()])
-                .filter(|v| !FACTIONS.contains(v))
-                .map(|v| format!("stage.html names faction colour {v}, which FACTIONS does not list"))
-                .collect();
-            for f in FACTIONS {
-                let surfaces = glow(t.color(f), t.color("--bg-offset"), PANEL_PEAK);
-                fails.extend(inks_on(t, GLOW_TEXT, &format!("the champion panel's {f} glow"), &surfaces));
-            }
-            fails
-        },
+        file: "hub.html", selector: "dialog.sheet::backdrop", property: "background",
+        value: "color-mix(in srgb, var(--bg) 80%, transparent)",
+        check: |_, s| backdrop(s, "hub.html", "dialog.sheet"),
     },
     // Scrims over card art.
     Composite {

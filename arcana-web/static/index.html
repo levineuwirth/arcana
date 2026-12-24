@@ -262,7 +262,7 @@
     /* Six links, Log and Menu do not fit a phone's one row. Records and the
        deckbuilder are the ones not wanted in the middle of a game; every
        other page's bar has both. */
-    .topnav a[href="/deck"], .topnav a[href="/records"] { display: none; }
+    .topnav a[href="/deck"], .topnav a[href="/analysis"] { display: none; }
     .topbar button { padding: 8px 7px; }
     #menu .full { display: block; width: 100%; margin-bottom: 10px; } #menu .keys { display: none; }
     #table { --u: clamp(72px, 11.5vh, 104px); padding: 8px 14px 12px; row-gap: 6px;
@@ -1094,7 +1094,7 @@ function drawDock(q, on) {
   if (q === "wait") {
     const e = h("h2", "say", null, matchOver ? "The match ended" : h("span", "dot"), matchOver ? "" : "Waiting for " + foeName());
     kids.push(e);
-    if (matchOver) kids.push(p("sub", matchOver), h("div", "go", null, button("Back to the Stage", "primary", "go", () => A.Full.go("/"))));
+    if (matchOver) kids.push(p("sub", matchOver), h("div", "go", null, button("Back to the front page", "primary", "go", () => A.Full.go("/"))));
     return $("dock").replaceChildren(...kids);
   }
   const [say, sub] = asking(q, on);
@@ -1507,7 +1507,7 @@ function matchEnded(why) {
   A.Match.closeSocket(); clearTimeout(poll); poll = null; clearTimeout(again); again = null;
   store("arcana.match", null);
   if (G.resp) draw();
-  else $("dock").replaceChildren(h("h2", "say", "The match ended"), h("p", "sub", matchOver), h("div", "go", null, button("Back to the Stage", "primary", "go", () => A.Full.go("/"))));
+  else $("dock").replaceChildren(h("h2", "say", "The match ended"), h("p", "sub", matchOver), h("div", "go", null, button("Back to the front page", "primary", "go", () => A.Full.go("/"))));
 }
 async function leaveMatch() {
   if (!(await A.Dialog.confirm("Leave this match? Your opponent will be told it ended.", { ok: "Leave match", danger: true }))) return;

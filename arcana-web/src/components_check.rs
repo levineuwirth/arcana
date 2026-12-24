@@ -11,7 +11,7 @@
 use crate::theme_contrast::{rules, stylesheet, FILES};
 
 const APP_JS: &str = include_str!("../static/app.js");
-const PAGES: &[&str] = &["index.html", "stage.html", "deck.html", "decks.html", "games.html", "library.html", "records.html"];
+const PAGES: &[&str] = &["index.html", "hub.html", "deck.html", "decks.html", "games.html", "library.html", "analysis.html"];
 
 fn page(name: &str) -> &'static str {
     FILES.iter().find(|f| f.0 == name).map(|f| f.1).expect("a page in FILES")
@@ -84,12 +84,11 @@ fn every_page_has_one_top_bar_built_by_app_js() {
             }
         }
     }
-    for link in ["[\"/\", \"Stage\"]", "[\"/games\", \"Games\"]", "[\"/records\", \"Records\"]",
-                 "[\"/decks\", \"My Decks\"]", "[\"/library\", \"Library\"]",
-                 "[\"/deck\", \"Deckbuilder\"]"] {
-        if !APP_JS.contains(link) {
-            fails.push(format!("app.js's NAV lacks {link}"));
-        }
+    // The four places (D58), in this order and no others: the wordmark is the
+    // way to the hub, and the library is reached from Decks.
+    let nav = "const NAV = [[\"/games\", \"Games\"], [\"/analysis\", \"Analysis\"], [\"/decks\", \"Decks\"], [\"/deck\", \"Deckbuilder\"]];";
+    if !APP_JS.contains(nav) {
+        fails.push(format!("app.js's NAV is not `{nav}`"));
     }
     assert!(fails.is_empty(), "{}", fails.join("\n"));
 }

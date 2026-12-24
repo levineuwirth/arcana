@@ -1,0 +1,484 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Levi Neuwirth -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arcana — Analysis</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("arcana.theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<link rel="stylesheet" href="/theme.css" />
+<link rel="stylesheet" href="/assets/mana.css" />
+<style>
+  /* Analysis is a working page (D15, D58): what a list did in the games that
+     were kept, in tables, each with one line that says what it shows. What a
+     column means is behind "How this is read". */
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; width: min(1040px, 92vw); margin: 0 auto; padding: 36px 0 64px; }
+  h1 { font-weight: 500; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+  h2 { font-weight: 500; font-size: 26px; line-height: 1.2; margin: 44px 0 12px; }
+  .sub { color: var(--text-muted); font-size: 16px; line-height: 1.4; margin: 6px 0 0; }
+  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.5; margin: 10px 0 0; max-width: 68ch; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+  .whose { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .whose .n { margin-left: 2px; font-variant-numeric: tabular-nums; }
+  .whose a.chip, .whose a.chip:visited { text-decoration: none; }
+  .whose .other { margin-left: 10px; font-size: 15px; }
+
+  /* ---- the record: one figure each ---- */
+  .record { display: flex; flex-wrap: wrap; gap: 0 32px; list-style: none; margin: 28px 0 0; padding: 0; }
+  .record li { flex: 1 1 170px; padding: 14px 0 16px; border-top: 1px solid var(--border); }
+  .record .k { font-size: 14px; color: var(--text-muted); }
+  .record .v { font-family: var(--font-serif); font-weight: 500; font-size: 32px; line-height: 1.2; }
+  .record .n { font-size: 15px; color: var(--text-muted); }
+
+  /* ---- the tables ---- */
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th, td { text-align: left; padding: 12px 0 12px 20px; border-bottom: 1px solid var(--border-muted); vertical-align: baseline; }
+  th:first-child, td:first-child { padding-left: 0; }
+  thead th { font-weight: 500; font-size: 14px; color: var(--text-muted); border-bottom-color: var(--border);
+             padding-top: 0; padding-bottom: 10px; vertical-align: bottom; }
+  tbody th { font-weight: 400; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td .of { color: var(--text-muted); font-size: 14px; padding-left: 2px; }
+  td.quiet, td .quiet { color: var(--text-muted); }
+  .low { color: var(--danger); }
+  .cost { white-space: nowrap; font-size: 14px; }
+  .name .pips { margin-left: 8px; vertical-align: middle; }
+  .verdict { font-size: 16px; line-height: 1.5; margin: 14px 0 0; max-width: 72ch; }
+  .more { margin-top: 10px; }
+  .note { color: var(--text-muted); font-size: 14px; line-height: 1.5; margin: 28px 0 0; }
+
+  /* ---- what a column means: closed until asked for ---- */
+  details.how { margin-top: 2px; }
+  details.how summary { display: inline-block; padding: 10px 0; font-size: 15px; color: var(--text-muted); cursor: pointer;
+                        text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+  details.how summary:hover { color: var(--text); }
+  details.how ul { margin: 0 0 8px; padding-left: 20px; font-size: 15px; line-height: 1.5; max-width: 68ch; }
+  details.how li { margin: 6px 0; }
+  details.how b { font-weight: 600; }
+
+  /* ---- a list's games ---- */
+  .played .res { font-family: var(--font-serif); font-weight: 600; }
+  .played .res.lost { color: var(--danger); }
+  .played td { font-size: 15px; }
+  .played th, .played td { white-space: nowrap; }
+  .played td.said { white-space: normal; min-width: 22ch; color: var(--text-muted); }
+  .drops { display: inline-flex; gap: 8px; font-variant-numeric: tabular-nums; }
+  .drops .low { font-weight: 600; }
+
+  @media (max-width: 700px) {
+    main { padding-top: 22px; }
+    h2 { font-size: 22px; margin-top: 36px; }
+    .record { gap: 0 20px; }
+    .record li { flex-basis: 130px; }
+    .record .v { font-size: 26px; }
+    table { font-size: 15px; }
+    th, td { padding-left: 14px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar" data-label="analysis"><span class="spacer"></span></header>
+  <main id="main"><p class="lead">Loading…</p></main>
+
+  <script src="/app.js"></script>
+  <script>
+  const A = window.Arcana;
+  const main = document.getElementById("main");
+
+  /** An element with a class, text and children. All text goes in as text: a
+      deck's name is whatever the player called it. */
+  function h(tag, cls, text, ...kids) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    e.append(...kids);
+    return e;
+  }
+  const plural = (n, one, many) => n.toLocaleString() + " " + (n === 1 ? one : many || one + "s");
+  const COLOR = { W: "white", U: "blue", B: "black", R: "red", G: "green", C: "colorless" };
+  const LAND_TURNS = [2, 3, 4, 5];
+  const ORD = { 2: "second", 3: "third", 4: "fourth", 5: "fifth" };
+  const NUM = { 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight" };
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const pct = (p) => p >= 0.995 && p < 1 ? "over 99%" : p > 0 && p < 0.005 ? "under 1%" : Math.round(p * 100) + "%";
+  const when = (ms) => new Date(ms).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+
+  /** Who piloted: the player, or the bot at one strength. Their games are
+      never counted together. */
+  const pilotOf = (r) => r.human ? "you" : "bot" + (r.difficulty ? ":" + r.difficulty.toLowerCase() : "");
+  const pilotName = (p) => p === "you" ? "You" : "The bot" + (p.includes(":") ? ", " + p.split(":")[1] : "");
+  function tally(rows) {
+    const t = { w: 0, l: 0, d: 0, n: rows.length };
+    for (const r of rows) { if (r.won === true) t.w++; else if (r.won === false) t.l++; else t.d++; }
+    return t;
+  }
+  const score = (t) => t.w + " to " + t.l + (t.d ? ", " + plural(t.d, "draw") : "");
+  function pips(colors) {
+    const box = h("span", "pips");
+    box.setAttribute("aria-label", colors.map((c) => COLOR[c]).join(", "));
+    for (const c of colors) box.append(h("span", "pip " + c));
+    return box;
+  }
+  const link = (text, href, cls) => { const a = h("a", cls || "", text); a.href = href; return a; };
+  const deckUrl = (key, pilot) => "/analysis?deck=" + encodeURIComponent(key) + "&pilot=" + encodeURIComponent(pilot);
+
+  const q = new URLSearchParams(location.search);
+  const S = { rows: [], key: q.get("deck"), pilot: q.get("pilot"), odds: null, every: false, all: false };
+
+  function message(text, extra) {
+    main.replaceChildren(h("h1", "", "Analysis"), h("p", "lead", text));
+    if (extra) main.append(extra);
+  }
+
+  async function load() {
+    let got;
+    try { got = await A.Api.records(); } catch (e) {
+      return message(e.status === 403 ? "Analysis can only be opened on the computer that runs the server."
+                                      : "Something went wrong: " + e.message + ".");
+    }
+    S.rows = got.rows;
+    S.unreadable = got.unreadable;
+    if (!got.keeping) return message("This server keeps no games, so there is nothing to analyze.");
+    if (!S.key) return showList();
+    const mine = S.rows.filter((r) => r.deck === S.key);
+    if (!mine.length) return message("No kept game played that list.", link("All lists", "/analysis", "btn sm"));
+    const pilots = [...new Set(mine.map(pilotOf))];
+    if (!pilots.includes(S.pilot)) S.pilot = pilots.includes("you") ? "you" : pilots[0];
+    try { S.odds = await A.Api.recordOdds(S.key); } catch (e) { S.odds = null; }
+    showDeck();
+  }
+
+  /* ---- the parts every table shares ---------------------------------------- */
+  function table(heads, numeric, body, cls) {
+    const head = h("tr");
+    heads.forEach((text, i) => { const th = h("th", numeric[i] ? "num" : "", text); th.scope = "col"; head.append(th); });
+    return h("div", "scroll", null, h("table", cls || "", null, h("thead", "", null, head), body));
+  }
+  /** A share and the count behind it: "93% 304 of 327". */
+  const share = (k, n, cls) => h("td", "num tnum" + (cls ? " " + cls : ""), pct(k / n) + " ", h("span", "of", k.toLocaleString() + " of " + n.toLocaleString()));
+  /** What each column means, closed until it is asked for: [term, meaning] pairs. */
+  function how(items) {
+    const list = h("ul");
+    for (const [term, text] of items) list.append(h("li", "", null, h("b", "", term + "."), " " + text));
+    return h("details", "how", null, h("summary", "", "How this is read"), list);
+  }
+  const won = (t) => t.w + " of " + t.n + (t.d ? ", " + t.d + " drawn" : "");
+  /** "second", "second and third", "second, third and fourth". */
+  const series = (xs) => xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+
+  /* ---- Every list that has played ---------------------------------------- */
+  function showList() {
+    // One line for a list under one pilot, newest game first.
+    const by = new Map();
+    for (const r of S.rows) {
+      const k = r.deck + " " + pilotOf(r);
+      if (!by.has(k)) by.set(k, []);
+      by.get(k).push(r);
+    }
+    main.replaceChildren(h("h1", "", "Analysis"));
+    if (!by.size) main.append(h("p", "empty block", "No games yet. Finish one and its decks will be here."));
+    const part = (title, groups, bots) => {
+      if (!groups.length) return;
+      const body = h("tbody");
+      for (const rows of groups) {
+        const r = rows[0], t = tally(rows);
+        const name = h("th", "name", null, link(r.deck_name, deckUrl(r.deck, pilotOf(r))));
+        name.scope = "row";
+        if (r.colors.length) name.append(pips(r.colors));
+        const cells = [name, h("td", "num tnum", t.n.toLocaleString()), h("td", "num tnum score", won(t))];
+        if (bots) cells.push(h("td", "", r.difficulty ? cap(r.difficulty.toLowerCase()) : ""));
+        cells.push(h("td", "num tnum quiet", when(r.game_time)));
+        body.append(h("tr", "", null, ...cells));
+      }
+      main.append(h("h2", "", title), bots
+        ? table(["List", "Games", "Won", "Bot", "Last game"], [0, 1, 1, 0, 1], body, "decks")
+        : table(["List", "Games", "Won", "Last game"], [0, 1, 1, 1], body, "decks"));
+    };
+    const groups = [...by.values()];
+    part("Lists you played", groups.filter((g) => g[0].human), false);
+    part("Lists the bot played", groups.filter((g) => !g[0].human), true);
+    if (by.size) {
+      main.append(how([
+        ["A list", "Its cards, whatever it is called. Change one card and it is a new list"],
+        ["Apart", "Your games and the bot's are never counted together, nor the bot's at different strengths"],
+      ]));
+    }
+    unreadable();
+  }
+  function unreadable() {
+    if (!S.unreadable) return;
+    main.append(h("p", "note", plural(S.unreadable, "saved game") + " can't be read by this version and " +
+      (S.unreadable === 1 ? "is" : "are") + " left out."));
+  }
+
+  /* ---- One list ---------------------------------------------------------- */
+  /** The games that finished a seat's own turn `n`, and whether each had `n`
+      lands in play at its end. A game that ended in that turn is left out
+      whether or not the land was there: counting it only when it was would
+      count the drops made and not the ones missed. */
+  function drop(rows, n) {
+    const seen = [];
+    for (const r of rows) {
+      const t = r.turns[n - 1];
+      if (t && t.finished) seen.push({ r, made: t.eot_lands_in_play >= n });
+    }
+    return seen;
+  }
+  /** The chance of `k` or fewer, and of `k` or more, successes when game i
+      succeeds with chance ps[i]. */
+  function tails(ps, k) {
+    let dist = [1];
+    for (const p of ps) {
+      const next = new Array(dist.length + 1).fill(0);
+      dist.forEach((d, i) => { next[i] += d * (1 - p); next[i + 1] += d * p; });
+      dist = next;
+    }
+    const sum = (from, to) => dist.slice(from, to).reduce((a, b) => a + b, 0);
+    return { low: sum(0, k + 1), high: sum(k, dist.length) };
+  }
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  /** The first of a seat's turns up to its own turn `n` on which it held a
+      land at the end and had played none, or 0. */
+  function passedUp(r, n) {
+    return r.turns.slice(0, n).findIndex((t) => t.finished && t.lands_played === 0 && t.eot_lands_in_hand > 0) + 1;
+  }
+  const oneIn = (p) => p < 1e-6 ? "less than once in a million" : "about 1 time in " + Math.max(2, Math.round(1 / p)).toLocaleString();
+
+  function showDeck() {
+    const all = S.rows.filter((r) => r.deck === S.key);
+    const rows = all.filter((r) => pilotOf(r) === S.pilot);
+    const newest = rows[0], t = tally(rows), odds = S.odds, mine = S.pilot === "you";
+    const whose = mine ? "you" : "the bot";
+
+    /* The list, and whose games these are. */
+    const about = [plural(t.n, "game") + (mine ? "" : " by the bot" + (S.pilot.includes(":") ? " (" + S.pilot.split(":")[1] + ")" : ""))];
+    if (odds) about.push(plural(odds.cards, "card"), plural(odds.lands, "land"));
+    about.push(newest.colors.length ? series(newest.colors.map((c) => COLOR[c])) : "colorless");
+    const other = [...new Set(all.map((r) => r.deck_name))].filter((n) => n !== newest.deck_name);
+    if (other.length) about.push("also saved as " + other.join(", "));
+    const builds = new Set(rows.map((r) => r.build)).size;
+    if (builds > 1) about.push(builds + " versions of the rules");
+    const pick = h("div", "whose");
+    const pilots = [...new Set(all.map(pilotOf))];
+    if (pilots.length > 1) {
+      pick.setAttribute("role", "group");
+      pick.setAttribute("aria-label", "Whose games");
+      for (const p of pilots) {
+        const n = all.filter((r) => pilotOf(r) === p).length;
+        const b = h("a", "chip" + (p === S.pilot ? " active" : ""), pilotName(p) + " ", h("span", "n", n));
+        b.href = deckUrl(S.key, p);
+        if (p === S.pilot) b.setAttribute("aria-current", "true");
+        pick.append(b);
+      }
+    }
+    pick.append(link("Another list", "/analysis", "other"));
+    const kids = [h("div", "top", null, h("div", "", null, h("h1", "", newest.deck_name), h("p", "sub", about.join(", "))), pick)];
+
+    /* The record. */
+    const fact = (label, t) => h("li", "", null, h("div", "k", label), h("div", "v tnum", Math.round(100 * t.w / t.n) + "%"), h("div", "n tnum", won(t)));
+    const play = tally(rows.filter((r) => r.on_play)), draw = tally(rows.filter((r) => !r.on_play));
+    const record = h("ul", "record", null, fact("Overall", t));
+    record.setAttribute("aria-label", "Record");
+    if (play.n) record.append(fact("On the play", play));
+    if (draw.n) record.append(fact("On the draw", draw));
+    const mulled = tally(rows.filter((r) => r.num_mulligans > 0));
+    if (mulled.n) record.append(fact("After a mulligan", mulled));
+    kids.push(record);
+    const foes = new Map();
+    for (const r of rows) {
+      const k = r.opp_deck + " " + (r.opp_human ? "you" : "bot:" + (r.opp_difficulty || ""));
+      if (!foes.has(k)) foes.set(k, []);
+      foes.get(k).push(r);
+    }
+    if (foes.size > 1 || rows.length > 1) {
+      const body = h("tbody");
+      for (const rs of [...foes.values()].sort((a, b) => b.length - a.length)) {
+        const r = rs[0], name = h("th", "name", r.opp_deck_name), ft = tally(rs);
+        name.scope = "row";
+        if (r.opp_colors.length) name.append(pips(r.opp_colors));
+        body.append(h("tr", "", null, name, h("td", "", r.opp_human ? "You" : "The bot" + (r.opp_difficulty ? ", " + r.opp_difficulty.toLowerCase() : "")),
+          h("td", "num tnum", rs.length.toLocaleString()), h("td", "num tnum", won(ft))));
+      }
+      kids.push(h("h2", "", "Against"), table(["List", "Played by", "Games", "Won"], [0, 0, 1, 1], body));
+    }
+
+    /* Lands. */
+    kids.push(h("h2", "", "Lands on time"));
+    if (odds) {
+      const body = h("tbody");
+      // What each drop came to against the hands kept: fewer with the lands held, fewer, or more.
+      const read = { held: [], fewer: [], more: [] };
+      let reached = 0;
+      for (const n of LAND_TURNS) {
+        const seen = drop(rows, n);
+        const lo = odds.land_by_turn.find((l) => l.turn === n);
+        const head = h("th", "", cap(ORD[n]) + " land by turn " + NUM[n]);
+        head.scope = "row";
+        if (!seen.length || !lo) { body.append(h("tr", "", null, head, h("td", "num quiet", "no game reached it"), h("td"), h("td"), h("td"))); continue; }
+        reached++;
+        const made = seen.filter((s) => s.made).length;
+        const passed = seen.filter((s) => !s.made && passedUp(s.r, n)).length;
+        const ps = seen.map((s) => s.r.on_play ? lo.on_play : lo.on_draw);
+        // The reading is against each game's own odds: what is left is the draws.
+        const own = seen.map((s) => s.r.land_odds[n - 2]);
+        const tail = tails(own, made), expected = mean(own) * seen.length;
+        const got = share(made, seen.length);
+        if (made < expected && tail.low < 0.05) {
+          (passed * 2 >= seen.length - made ? read.held : read.fewer).push(ORD[n]);
+          got.classList.add("low");
+          got.title = "With these hands, this few comes up " + oneIn(tail.low) + ".";
+        }
+        if (made > expected && tail.high < 0.05) {
+          read.more.push(ORD[n]);
+          got.title = "With these hands, this many comes up " + oneIn(tail.high) + ".";
+        }
+        body.append(h("tr", "", null, head, got, h("td", "num tnum", made === seen.length ? "" : passed + " of " + (seen.length - made)),
+          h("td", "num tnum", pct(mean(ps))), h("td", "num tnum", pct(mean(own)))));
+      }
+      kids.push(table(["Land drop", "Made", "Missed holding a land", "The list alone", "These hands"], [0, 1, 1, 1, 1], body));
+      const said = [];
+      const land = (xs) => "The " + series(xs) + " land" + (xs.length > 1 ? "s" : "");
+      if (read.held.length) said.push(land(read.held) + " came less often than these hands give, mostly with a land held and not played.");
+      if (read.fewer.length) said.push(land(read.fewer) + " came less often than these hands give.");
+      if (read.more.length) said.push(land(read.more) + " came more often than these hands give.");
+      if (!said.length) {
+        said.push(!reached ? "No game reached the end of turn two."
+          : (reached === LAND_TURNS.length ? "All four drops are" : reached === 1 ? "The drop is" : "The drops are") + " in line with the hands " + whose + " kept.");
+      }
+      kids.push(h("p", "verdict", said.join(" ")), how([
+        ["Made", "Games with that many lands in play at the end of the turn. A game that ended during the turn is left out"],
+        ["Missed holding a land", "Misses where a land stayed in hand: not played, as opposed to not drawn"],
+        ["The list alone", "Exact odds for a random seven, one card a turn, a land played whenever one is held. Card draw does better"],
+        ["These hands", "Exact odds from each kept hand and the cards that game drew. What is left between this and Made is the luck of the draws"],
+      ]));
+    } else kids.push(h("p", "verdict", "The list's odds couldn't be worked out."));
+
+    /* Colors. */
+    kids.push(h("h2", "", "Colors"));
+    let ready = 0, short = 0, held = 0;
+    for (const r of rows) {
+      for (const turn of r.turns.slice(0, 5).filter((turn) => turn.finished)) {
+        ready += turn.ready.length;
+        short += turn.stuck.length;
+        held += turn.stuck.filter((k) => k.in_hand).length;
+      }
+    }
+    const times = (n) => n === 1 ? "the one time" : n === 2 ? "both times" : "all " + n.toLocaleString() + " times";
+    const said = [ready + short === 0 ? "No game held a spell with the lands for it in the first five turns."
+      : !short ? "The colors were there " + times(ready) + " a spell was in hand with enough lands."
+      : "The colors were missing " + short.toLocaleString() + " of the " + (ready + short).toLocaleString() + " times a spell was in hand with enough lands" +
+        (held ? "; " + (held === short ? "every time" : held.toLocaleString() + " of those times") + ", lands still in hand would have paid" : "") + "."];
+    if (odds && odds.spells.length) {
+      const body = h("tbody");
+      const shown = S.every ? odds.spells : odds.spells.slice(0, 8);
+      // The list's figure for these games' own plays and draws; midway where none held the spell.
+      const heldWith = (s) => rows.map((r) => [r, r.turns[s.turn - 1]])
+        .filter(([, turn]) => turn && turn.finished && (turn.ready.includes(s.name) || turn.stuck.some((k) => k.card === s.name)));
+      const givenOf = (s, held) => held.length ? mean(held.map(([r]) => s.colors_given[r.on_play ? 0 : 1])) : (s.colors_given[0] + s.colors_given[1]) / 2;
+      for (const s of shown) {
+        const name = h("th", "name", s.name + (s.copies > 1 ? " ×" + s.copies : ""));
+        name.scope = "row";
+        const cost = h("td", "cost");
+        cost.append(A.renderMana(s.cost));
+        cost.setAttribute("aria-label", s.cost);
+        // Games that held the spell on that turn with the lands for it.
+        const held = heldWith(s);
+        // The colors had come when the lands in play paid, or those in hand would have.
+        const there = held.filter(([, turn]) => turn.ready.includes(s.name) || turn.stuck.some((k) => k.card === s.name && k.in_hand)).length;
+        const paid = held.filter(([, turn]) => turn.ready.includes(s.name)).length;
+        const given = givenOf(s, held);
+        body.append(h("tr", "", null, name, cost, h("td", "num tnum", "turn " + (NUM[s.turn] || s.turn)),
+          h("td", "num tnum" + (given < 0.85 ? " low" : ""), pct(given)),
+          held.length ? share(there, held.length) : h("td", "num quiet", "not held"),
+          held.length ? share(paid, held.length) : h("td")));
+      }
+      kids.push(table(["Spell", "Cost", "First on", "The list: colors there", "Colors had come", "Lands in play paid"], [0, 0, 1, 1, 1, 1], body));
+      const worst = odds.spells[0];
+      if (givenOf(worst, heldWith(worst)) < 0.85) said.push(worst.name + " is the spell this list's colors hold back most.");
+      kids.push(h("p", "verdict", said.join(" ")));
+      if (odds.spells.length > 8) {
+        const more = h("button", "sm", S.every ? "Show the eight worst" : "Show all " + odds.spells.length + " spells");
+        more.onclick = () => { S.every = !S.every; showDeck(); };
+        kids.push(h("div", "more", null, more));
+      }
+      const items = [
+        ["First on", "The first turn the spell's cost allows. Spells are listed worst first by what the colors cost them"],
+        ["The list: colors there", "With the spell in hand and enough lands, the chance the right colors are among them, on the play or the draw as these games were"],
+        ["Colors had come", "Games where they were, among the lands in play or in hand"],
+        ["Lands in play paid", "Games where the lands already played could cast it, which also depends on which lands were played"],
+        ["Lands", "Of the list's " + odds.lands + ", " + odds.sources.map(([c, n]) => n + " make " + COLOR[c]).join(", ") +
+          ". A land counts for any color it can make, and one that finds another land for each color it can find in this list"],
+        ["Not counted", "Mana from creatures and artifacts, so a list with them does better than this"],
+      ];
+      if (odds.no_color.length) items.push(["No color read", odds.no_color.join(", ") + ": counted as " + (odds.no_color.length === 1 ? "a land" : "lands") + " that can pay only the generic part of a cost"]);
+      if (odds.unknown.length) items.push(["Left out", odds.unknown.join(", ") + ": not in this version of Arcana"]);
+      kids.push(how(items));
+    } else kids.push(h("p", "verdict", said.join(" ")));
+
+    /* The games. */
+    kids.push(h("h2", "", "Games"));
+    const body = h("tbody");
+    for (const r of S.all ? rows : rows.slice(0, 30)) body.append(gameRow(r));
+    kids.push(table(["Result", "Against", "Seat", "Kept", "Lands by turn five", "Notes", "Game"], [0, 0, 0, 0, 0, 0, 1], body, "played"));
+    if (rows.length > 30) {
+      const more = h("button", "sm", S.all ? "Show the newest 30" : "Show all " + rows.length.toLocaleString() + " games");
+      more.onclick = () => { S.all = !S.all; showDeck(); };
+      kids.push(h("div", "more", null, more));
+    }
+    main.replaceChildren(...kids);
+    unreadable();
+  }
+
+  /** One game: how it ended, the hand kept, and how the lands and colors ran. */
+  function gameRow(r) {
+    const res = r.won === true ? "Won" : r.won === false ? "Lost" : "Draw";
+    const kept = (7 - r.num_mulligans) + " with " + plural(r.opening_hand_lands, "land");
+    const drops = h("span", "drops");
+    let missed = 0;
+    for (const n of LAND_TURNS) {
+      const t = r.turns[n - 1];
+      if (!t) break;
+      const low = t.eot_lands_in_play < n && t.finished;
+      if (low && !missed) missed = n;
+      const cell = h("span", low ? "low" : "", t.eot_lands_in_play);
+      cell.title = t.eot_lands_in_play + (t.eot_lands_in_play === 1 ? " land" : " lands") + " at the end of turn " + NUM[n];
+      drops.append(cell);
+    }
+    const notes = [];
+    if (drops.children.length) {
+      const last = drops.children.length + 1;
+      drops.setAttribute("aria-label", "Lands at the end of " + (last > 2 ? "turns two to " + NUM[last] : "turn two") + ": " +
+        [...drops.children].map((c) => c.textContent).join(", "));
+      const passed = missed && passedUp(r, missed);
+      if (missed) notes.push(cap(ORD[missed]) + " land missed" + (passed ? ", holding one" : " (" + pct(r.land_odds[missed - 2]) + " from this hand)"));
+    }
+    const stuck = new Map();
+    // Over the turns, a card whose colors had not come at all stays so named.
+    for (const turn of r.turns.slice(0, 5)) for (const s of turn.stuck) {
+      const had = stuck.get(s.card);
+      if (!had || (had.in_hand && !s.in_hand)) stuck.set(s.card, s);
+    }
+    // Said once for each thing wanted, with the cards that wanted it.
+    const wanted = new Map();
+    for (const [card, k] of stuck) {
+      const what = k.in_hand ? "Held lands for"
+        : "No " + ([...k.short].some((c) => COLOR[c]) ? [...k.short].map((c) => COLOR[c]).join(" or ") : "colors") + " for";
+      wanted.set(what, [...(wanted.get(what) || []), card]);
+    }
+    for (const [what, cards] of wanted) notes.push(what + " " + series(cards));
+    const open = link(when(r.game_time), "/games?game=" + encodeURIComponent(r.game));
+    open.setAttribute("aria-label", "Open the game of " + when(r.game_time) + " against " + r.opp_deck_name);
+    return h("tr", "", null, h("td", "res " + (r.won === false ? "lost" : ""), res),
+      h("td", "name", r.opp_deck_name + (r.opp_human ? "" : ", the bot")), h("td", "", r.on_play ? "Play" : "Draw"),
+      h("td", "tnum kept", kept), h("td", "", null, drops.children.length ? drops : h("span", "quiet", "over before turn two")),
+      h("td", "said", notes.join(". ") + (notes.length ? "." : "")), h("td", "num tnum", null, open));
+  }
+
+  load();
+  </script>
+</body>
+</html>

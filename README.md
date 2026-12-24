@@ -59,10 +59,12 @@ named below.
 cargo run -p arcana-web
 ```
 
-Opens on `http://127.0.0.1:8080` by default. Solo play works immediately;
-click "Play a friend" for a 4-character lobby code the other player enters
-on their machine (same LAN, or `HOST=0.0.0.0` — see below — plus port
-forwarding for anything further).
+Opens on `http://127.0.0.1:8080` by default, at the hub: the deck and the
+opponent played last, with Play, and beneath it the four places (Games,
+Analysis, Decks, Deckbuilder). Solo play works immediately; "Host or join a
+match" gives a 4-character code the other player enters on their machine
+(same LAN, or `HOST=0.0.0.0` — see below — plus port forwarding for anything
+further).
 
 Environment variables (all optional):
 
@@ -80,8 +82,8 @@ Solo-game routes (`/state`, `/action`, `/new`, `/games/store`, …) are restrict
 machine even on a LAN bind; the `/lobby/*` and `/m/*` networked-match routes
 are the ones meant to be reachable by a guest.
 
-`/records` reads the kept games as one row per seat per game (`/records/store`,
-host only; column names follow 17Lands' public game data where the two agree)
+`/analysis` (`/records` until the hub, and still answered from there) reads
+the kept games as one row per seat per game (`/records/store`, host only; column names follow 17Lands' public game data where the two agree)
 and shows each list's record, how often its land drops for turns two to five
 were made, and the games in which a card was stuck in hand on colors, beside
 the odds the list alone entails. A list is its cards, whatever it is called;
