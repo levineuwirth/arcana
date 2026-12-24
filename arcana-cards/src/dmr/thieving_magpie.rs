@@ -38,12 +38,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // "deals damage to an opponent" — modeled as damage to a player.
+            // "deals damage to an opponent"
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::this_object(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

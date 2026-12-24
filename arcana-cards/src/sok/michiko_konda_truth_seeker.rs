@@ -4,9 +4,7 @@
 //! Human Advisor.
 //! "Whenever a source an opponent controls deals damage to you, that player
 //! sacrifices a permanent of their choice."
-//! GAP: trigger — "a source an opponent controls deals damage to you" maps
-//! closest to DamageDealt with source_filter controlled by Opponent and
-//! target_filter Player. Using that approximation.
+//! The trigger is DamageDealt from a source an opponent controls to you.
 //! "sacrifices a permanent of their choice" — `Effect::ChooseNFromZone`
 //! with chooser = that player, action Sacrifice, over a permanent they
 //! control (the filter's controller constraint is evaluated from the
@@ -49,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::new()
                         .controlled_by(ControllerConstraint::Opponent),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
                     combat_only: false,
                 },
                 intervening_if: None,

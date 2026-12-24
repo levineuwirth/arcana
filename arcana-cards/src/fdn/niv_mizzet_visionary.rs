@@ -10,8 +10,7 @@
 //!   GAP.
 //! * "Whenever a source you control deals noncombat damage to an
 //!   opponent, you draw that many cards." → a `DamageDealt` trigger
-//!   (sources you control → a player), drawing `damage_amount`. The
-//!   damaged player is gated to an opponent in the effect. NOTE: there
+//!   (sources you control → an opponent), drawing `damage_amount`. NOTE: there
 //!   is no noncombat-only flag (`combat_only: false` matches any
 //!   damage), so combat damage also triggers — a documented fidelity
 //!   over-fire.
@@ -60,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::permanent()
                         .controlled_by(ControllerConstraint::You),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

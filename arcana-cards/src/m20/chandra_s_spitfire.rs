@@ -38,14 +38,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: target_filter can't restrict to OPPONENT players only;
-            // TargetFilter::Player matches any player, so this over-fires on
-            // noncombat damage to the controller as well.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::permanent(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

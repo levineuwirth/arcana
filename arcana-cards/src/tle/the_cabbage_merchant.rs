@@ -5,8 +5,8 @@
 //!   wired as a SpellCast (opponent, noncreature) trigger minting a Food
 //!   commodity token.
 //! * "Whenever a creature deals combat damage to you, sacrifice a Food token."
-//!   — wired as a DamageDealt (creature → player, combat) trigger; the resolver
-//!   only acts when the damaged player is you, sacrificing one Food.
+//!   — wired as a DamageDealt (creature → you, combat) trigger that
+//!   sacrifices one Food.
 //! * "Tap two untapped Foods you control: Add one mana of any color." — the
 //!   tap-two-Foods cost is wired, but "add one mana of any color" has no
 //!   any-color AddMana primitive (only fixed-color ManaUnit::plain), so the
@@ -75,7 +75,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::creature(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
                     combat_only: true,
                 },
                 intervening_if: None,

@@ -9,7 +9,7 @@
 //!
 //! Flying is a base keyword. Partner is a commander-format keyword with
 //! no `KeywordAbility` variant — GAP'd. The Pirate-damage trigger fires
-//! on a Pirate you control dealing damage to a player and mints one
+//! on a Pirate you control dealing damage to an opponent and mints one
 //! Treasure. The exact "one or more … for each opponent dealt damage"
 //! batching (one trigger per combat, counting distinct opponents) is a
 //! fidelity gap — this fires per damage event and creates a single
@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: pirate_filter,
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

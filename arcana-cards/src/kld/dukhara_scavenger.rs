@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::default()
-                            .with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)),
+                            .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)),
                     },
                     count: TargetCount::UpTo(1),
                     controller: None,

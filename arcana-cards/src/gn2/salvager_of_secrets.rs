@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new().with_types(
+                        filter: ObjectFilter::new().with_types_any(
                             TypeLine(TypeLine::INSTANT | TypeLine::SORCERY),
                         ),
                     },

@@ -41,10 +41,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 // GAP: "opponents dealt combat damage by a Warrior" —
-                // using DamageDealt to player with any source as closest.
+                // using DamageDealt to an opponent with any source as closest.
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::new(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: true,
                 },
                 intervening_if: None,

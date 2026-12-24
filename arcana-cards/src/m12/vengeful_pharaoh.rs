@@ -54,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::creature(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::You),
                     combat_only: true,
                 },
                 intervening_if: None,
@@ -81,7 +81,7 @@ fn destroy_attacker_recur(
         return vec![Effect::PutOnTopOfLibrary { target: trig.source }];
     };
     // GAP (fidelity): trigger should also fire when a planeswalker you control
-    // takes combat damage; only the player side is modeled via TargetFilter::Player.
+    // takes combat damage; only the player side is modeled.
     vec![
         Effect::DestroyPermanent { target: *id },
         Effect::PutOnTopOfLibrary { target: trig.source },

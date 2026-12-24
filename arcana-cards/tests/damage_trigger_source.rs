@@ -8,18 +8,26 @@
 //! another creature connected; one that named itself triggered for a second
 //! copy. `ObjectFilter::this_object()` is the ability's own source, and under
 //! the attached-creature wrapper the creature the Equipment is on.
+//!
+//! A1.5iv: who is dealt the damage. "Deals damage to an opponent" and
+//! "deals damage to you" were both written `TargetFilter::Player`, any
+//! player, so the trigger went on the stack for the wrong player's damage;
+//! they are `TargetFilter::PlayerIs(..)`. And a source that is "an instant
+//! or sorcery spell" was written as a filter requiring both types, which
+//! matched nothing.
 
 use arcana_core::actions::Action;
+use arcana_core::effects::Effect;
 use arcana_core::engine;
-use arcana_core::events::DamageTarget;
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
-use arcana_core::triggers::TriggerCondition;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetFilter, TargetSelection};
+use arcana_core::triggers::{PendingTrigger, TriggerCondition};
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{ColorSet, PlayerId, PtValue, TypeLine};
+use arcana_core::types::{ColorSet, CounterKind, PlayerId, PtValue, TypeLine};
 use arcana_core::zones::Zone;
 
 fn registry() -> CardRegistry {
@@ -37,10 +45,14 @@ fn table() -> GameState {
 }
 
 fn put(s: &mut GameState, reg: &CardRegistry, owner: PlayerId, name: &str) -> ObjectId {
+    put_in(s, reg, owner, name, Zone::Battlefield)
+}
+
+fn put_in(s: &mut GameState, reg: &CardRegistry, owner: PlayerId, name: &str, zone: Zone) -> ObjectId {
     let card = reg.card_id_by_name(name).unwrap_or_else(|| panic!("{name} is registered"));
     let id = s.allocate_object_id();
     let chars = reg.get(card).unwrap().initial_characteristics().clone();
-    s.objects.insert(GameObject::new(id, owner, Zone::Battlefield, card, chars));
+    s.objects.insert(GameObject::new(id, owner, zone, card, chars));
     s.objects.get_mut(id).unwrap().status.summoning_sick = false;
     id
 }
@@ -268,4 +280,282 @@ fn no_damage_trigger_is_open_to_every_source_by_accident() {
     listed.sort();
     assert_eq!(open, listed, "damage triggers that name no source, against the list of those meant to");
     assert!(by_name.is_empty(), "matched by the card's own name, so another copy answers too: {by_name:?}");
+}
+
+/// The player a card's damage triggers ask to be dealt the damage, when
+/// every one of them asks for the same one.
+fn asks_for(reg: &CardRegistry, name: &str) -> Option<ControllerConstraint> {
+    let def = reg.get(reg.card_id_by_name(name)?)?;
+    let mut asked = def.triggered_abilities.iter().filter_map(|a| match &a.trigger_condition {
+        TriggerCondition::DamageDealt { target_filter, .. } => Some(match target_filter {
+            TargetFilter::PlayerIs(who) => Some(*who),
+            _ => None,
+        }),
+        _ => None,
+    });
+    let first = asked.next()??;
+    asked.all(|other| other == Some(first)).then_some(first)
+}
+
+/// Every kind of source a damage trigger names, for each player: the card
+/// itself, a creature, an artifact creature, a red instant on the stack.
+/// Each player also gets a planeswalker and a battle, for the triggers that
+/// target one.
+fn dealers(s: &mut GameState, me: ObjectId) -> Vec<ObjectId> {
+    let mut all = vec![me];
+    for p in [0u8, 1] {
+        all.push(plain(s, p, Zone::Battlefield, TypeLine::CREATURE));
+        let golem = plain(s, p, Zone::Battlefield, TypeLine::CREATURE);
+        s.objects.get_mut(golem).unwrap().characteristics.types = TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE);
+        all.push(golem);
+        let bolt = plain(s, p, Zone::Stack, TypeLine::INSTANT);
+        s.objects.get_mut(bolt).unwrap().characteristics.colors = ColorSet::red();
+        all.push(bolt);
+        for (types, counters) in [(TypeLine::PLANESWALKER, CounterKind::Loyalty), (TypeLine::BATTLE, CounterKind::Defense)] {
+            let id = plain(s, p, Zone::Battlefield, types);
+            s.objects.get_mut(id).unwrap().add_counters(counters, 3);
+        }
+    }
+    all
+}
+
+/// Where a card's damage trigger works from: the battlefield, or the
+/// graveyard for one that brings the card back.
+fn home(reg: &CardRegistry, name: &str) -> Zone {
+    let def = reg.get(reg.card_id_by_name(name).unwrap()).unwrap();
+    let from_graveyard = def.triggered_abilities.iter().any(|a| {
+        matches!(a.trigger_condition, TriggerCondition::DamageDealt { .. })
+            && !a.trigger_zones.contains(&Zone::Battlefield)
+    });
+    if from_graveyard { Zone::Graveyard(0) } else { Zone::Battlefield }
+}
+
+/// Cards that say "an opponent" or "you" and cannot answer on a bare table,
+/// with why. The check that they stay quiet for the other player still
+/// runs on them.
+const NEEDS_MORE: &[(&str, &str)] = &[
+    ("Vengeful Pharaoh", "targets an attacking creature"),
+];
+
+/// The registry's own list: every card whose damage triggers all name the
+/// damaged player answers that player's damage, from some source, and
+/// answers nobody else's from any.
+#[test]
+fn a_trigger_for_one_player_s_damage_is_quiet_for_the_other_s() {
+    let reg = registry();
+    let mut names: Vec<String> = reg.iter()
+        .map(|(_, def)| reg.interner().resolve(def.name).unwrap_or("?").to_string())
+        .filter(|name| asks_for(&reg, name).is_some())
+        .collect();
+    names.sort();
+    names.dedup();
+    let (mut silent, mut loud) = (Vec::new(), Vec::new());
+    for name in &names {
+        let (right, wrong) = match asks_for(&reg, name).unwrap() {
+            ControllerConstraint::You => (0u8, 1u8),
+            _ => (1, 0),
+        };
+        let mut s = table();
+        furnish(&mut s);
+        let me = put_in(&mut s, &reg, 0, name, home(&reg, name));
+        let all = dealers(&mut s, me);
+        let answers = |to: u8| all.iter().any(|d| woke(&reg, &s, me, *d, DamageTarget::Player(to)));
+        if !answers(right) && !NEEDS_MORE.iter().any(|(n, _)| n == name) { silent.push(name.clone()); }
+        if answers(wrong) { loud.push(name.clone()); }
+    }
+    assert!(names.len() >= 70, "the registry names the damaged player on {} cards", names.len());
+    assert!(loud.is_empty(), "answered damage to the player the text does not name: {loud:?}");
+    assert!(silent.is_empty(), "did not answer damage to the player the text names: {silent:?}");
+}
+
+/// The cards the census read by hand, by name, so the list above cannot
+/// empty without notice: four "an opponent" and three "you".
+#[test]
+fn opponent_and_you_are_read_off_the_card() {
+    let reg = registry();
+    for name in ["Thieving Magpie", "Coastal Piracy", "Questing Beast", "Exquisite Blood"] {
+        assert_eq!(asks_for(&reg, name), Some(ControllerConstraint::Opponent), "{name}");
+    }
+    for name in ["Azor's Elocutors", "Teysa, Envoy of Ghosts", "Farsight Mask"] {
+        assert_eq!(asks_for(&reg, name), Some(ControllerConstraint::You), "{name}");
+    }
+    // "A player" is still any player.
+    assert_eq!(asks_for(&reg, "Ragavan, Nimble Pilferer"), None);
+}
+
+/// A trigger an emblem carries is not among the card's own, so the registry
+/// loop above does not reach it. Lolth's emblem: "whenever an opponent is
+/// dealt combat damage by one or more creatures you control".
+#[test]
+fn lolth_s_emblem_watches_damage_to_an_opponent() {
+    let reg = registry();
+    let mut s = table();
+    let lolth = put(&mut s, &reg, 0, "Lolth, Spider Queen");
+    let card = reg.card_id_by_name("Lolth, Spider Queen").unwrap();
+    let def = reg.get(card).unwrap();
+    let emblem = def.activated_abilities.iter().enumerate().find_map(|(i, a)| {
+        let ctx = arcana_core::registry::ActivationContext {
+            source: lolth, controller: 0, ability_index: i, targets: TargetSelection::default(),
+            x_value: None, card_id: card, sacrificed: Vec::new(),
+        };
+        (a.effect)(&s, &ctx, &reg).into_iter().find_map(|e| match e {
+            Effect::CreateEmblem { emblem, .. } => Some(emblem),
+            _ => None,
+        })
+    }).expect("Lolth makes an emblem");
+    let TriggerCondition::DamageDealt { target_filter, .. } = &emblem.abilities[0].trigger_condition else {
+        panic!("the emblem's trigger is a damage trigger");
+    };
+    assert!(target_filter.matches(&TargetChoice::Player(1), &s, lolth, 0), "an opponent");
+    assert!(!target_filter.matches(&TargetChoice::Player(0), &s, lolth, 0), "its controller");
+}
+
+/// Risona's second trigger is "combat damage is dealt to you"; its first is
+/// its own damage to any player. An opponent's creature hitting the
+/// opponent's own face is neither.
+#[test]
+fn risona_loses_its_counter_only_to_damage_dealt_to_its_controller() {
+    let reg = registry();
+    let mut s = table();
+    furnish(&mut s);
+    let risona = put(&mut s, &reg, 0, "Risona, Asari Commander");
+    let ally = plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE);
+    let foe = plain(&mut s, 1, Zone::Battlefield, TypeLine::CREATURE);
+    assert!(woke(&reg, &s, risona, foe, DamageTarget::Player(0)), "damage to its controller");
+    assert!(!woke(&reg, &s, risona, foe, DamageTarget::Player(1)));
+    assert!(!woke(&reg, &s, risona, ally, DamageTarget::Player(1)));
+}
+
+/// "That player mills a card" is the player Reef Pirates damaged, not the
+/// Pirates' controller.
+#[test]
+fn reef_pirates_mills_the_player_it_damaged() {
+    let reg = registry();
+    let mut s = table();
+    furnish(&mut s);
+    let pirates = put(&mut s, &reg, 0, "Reef Pirates");
+    let def = reg.get(reg.card_id_by_name("Reef Pirates").unwrap()).unwrap();
+    let trig = PendingTrigger {
+        source: pirates,
+        trigger_id: def.triggered_abilities[0].id,
+        controller: 0,
+        trigger_event: GameEvent::DamageDealt {
+            source: pirates, target: DamageTarget::Player(1), amount: 2, is_combat: true,
+        },
+        targets: TargetSelection::default(),
+        effect_override: None,
+        intervening_if: None,
+        affected: None,
+    };
+    let effects = (def.triggered_abilities[0].effect)(&s, &trig, &reg);
+    assert!(matches!(effects[..], [Effect::Mill { player: 1, count: 1 }]), "{effects:?}");
+}
+
+/// "An instant or sorcery spell you control deals damage": an instant does,
+/// and a sorcery, and not the opponent's, and not a creature.
+#[test]
+fn an_instant_or_sorcery_you_control_is_either_one() {
+    let reg = registry();
+    for (name, to_creature) in [("Satyr Firedancer", false), ("Blaze Commando", false), ("Imodane, the Pyrohammer", true)] {
+        let mut s = table();
+        furnish(&mut s);
+        let me = put(&mut s, &reg, 0, name);
+        let ally = plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE);
+        let foe = plain(&mut s, 1, Zone::Battlefield, TypeLine::CREATURE);
+        let to = if to_creature { DamageTarget::Object(foe) } else { DamageTarget::Player(1) };
+        for types in [TypeLine::INSTANT, TypeLine::SORCERY] {
+            let mine = plain(&mut s, 0, Zone::Stack, types);
+            let theirs = plain(&mut s, 1, Zone::Stack, types);
+            assert!(woke(&reg, &s, me, mine, to), "{name}: its controller's spell dealt it");
+            assert!(!woke(&reg, &s, me, theirs, to), "{name}: an opponent's spell dealt it");
+        }
+        assert!(!woke(&reg, &s, me, ally, to), "{name}: a creature dealt it");
+    }
+}
+
+fn enters(source: ObjectId) -> PendingTrigger {
+    PendingTrigger {
+        source,
+        trigger_id: 1,
+        controller: 0,
+        trigger_event: GameEvent::TurnEnds { player: 0 },
+        targets: TargetSelection::default(),
+        effect_override: None,
+        intervening_if: None,
+        affected: None,
+    }
+}
+
+/// The filter a card's first triggered ability searches with.
+fn search_filter(reg: &CardRegistry, s: &GameState, name: &str, me: ObjectId) -> ObjectFilter {
+    let def = reg.get(reg.card_id_by_name(name).unwrap()).unwrap();
+    let effects = (def.triggered_abilities[0].effect)(s, &enters(me), reg);
+    match effects.into_iter().next() {
+        Some(Effect::TutorToHand { filter, .. }) => filter,
+        other => panic!("{name} searches: {other:?}"),
+    }
+}
+
+/// "A or B" written as a filter requiring both types found nothing: no
+/// card is an instant and a sorcery, and few are an artifact and a
+/// creature.
+#[test]
+fn a_filter_for_one_type_or_another_finds_each() {
+    let reg = registry();
+    let mut s = table();
+    let card = |s: &mut GameState, zone: Zone, types: u16| plain(s, 0, zone, types);
+    let (instant, sorcery, land) = (
+        card(&mut s, Zone::Library(0), TypeLine::INSTANT),
+        card(&mut s, Zone::Library(0), TypeLine::SORCERY),
+        card(&mut s, Zone::Library(0), TypeLine::LAND),
+    );
+    let finds = |s: &GameState, f: &ObjectFilter, id: ObjectId| {
+        f.matches_with_source(s.objects.get(id).unwrap(), s, arcana_core::objects::NULL_OBJECT_ID, 0)
+    };
+
+    let seeker = put(&mut s, &reg, 0, "Spellseeker");
+    let f = search_filter(&reg, &s, "Spellseeker", seeker);
+    assert!(finds(&s, &f, instant) && finds(&s, &f, sorcery) && !finds(&s, &f, land));
+
+    let sumala = put(&mut s, &reg, 0, "Sumala Woodshaper");
+    let f = search_filter(&reg, &s, "Sumala Woodshaper", sumala);
+    let creature = card(&mut s, Zone::Library(0), TypeLine::CREATURE);
+    let enchantment = card(&mut s, Zone::Library(0), TypeLine::ENCHANTMENT);
+    assert!(finds(&s, &f, creature) && finds(&s, &f, enchantment) && !finds(&s, &f, land));
+
+    // Targets: a card in the graveyard, a permanent.
+    let targets = |s: &GameState, name: &str, me: ObjectId, id: ObjectId| {
+        let def = reg.get(reg.card_id_by_name(name).unwrap()).unwrap();
+        def.triggered_abilities[0].target_requirements[0].filter
+            .matches(&TargetChoice::Object(id), s, me, 0)
+    };
+    let salvager = put(&mut s, &reg, 0, "Salvager of Secrets");
+    let scavenger = put(&mut s, &reg, 0, "Dukhara Scavenger");
+    let dead = |s: &mut GameState, types: u16| card(s, Zone::Graveyard(0), types);
+    let (i, so, a, c, l) = (
+        dead(&mut s, TypeLine::INSTANT), dead(&mut s, TypeLine::SORCERY), dead(&mut s, TypeLine::ARTIFACT),
+        dead(&mut s, TypeLine::CREATURE), dead(&mut s, TypeLine::LAND),
+    );
+    assert!(targets(&s, "Salvager of Secrets", salvager, i) && targets(&s, "Salvager of Secrets", salvager, so));
+    assert!(!targets(&s, "Salvager of Secrets", salvager, c));
+    assert!(targets(&s, "Dukhara Scavenger", scavenger, a) && targets(&s, "Dukhara Scavenger", scavenger, c));
+    assert!(!targets(&s, "Dukhara Scavenger", scavenger, l));
+
+    // Earth Kingdom Jailer: an opponent's artifact, creature or enchantment
+    // of mana value 3 or more.
+    let jailer = put(&mut s, &reg, 0, "Earth Kingdom Jailer");
+    for (types, wanted) in [(TypeLine::ARTIFACT, true), (TypeLine::CREATURE, true), (TypeLine::ENCHANTMENT, true), (TypeLine::LAND, false)] {
+        let id = plain(&mut s, 1, Zone::Battlefield, types);
+        s.objects.get_mut(id).unwrap().characteristics.mana_cost =
+            Some(arcana_core::mana::ManaCost::parse("{3}").unwrap());
+        assert_eq!(targets(&s, "Earth Kingdom Jailer", jailer, id), wanted, "type bits {types}");
+    }
+
+    // Slobad pays with an artifact or a creature.
+    let def = reg.get(reg.card_id_by_name("Slobad, Actually Just Fine").unwrap()).unwrap();
+    let cost = def.activated_abilities.iter().find_map(|a| a.cost.sacrifice_other.clone()).expect("a sacrifice cost");
+    let (rock, bear) = (plain(&mut s, 0, Zone::Battlefield, TypeLine::ARTIFACT), plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE));
+    let slobad = put(&mut s, &reg, 0, "Slobad, Actually Just Fine");
+    let pays = |id: ObjectId| cost.matches_with_source(s.objects.get(id).unwrap(), &s, slobad, 0);
+    assert!(pays(rock) && pays(bear) && !pays(slobad));
 }

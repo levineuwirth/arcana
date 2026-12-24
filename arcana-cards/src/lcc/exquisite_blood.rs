@@ -30,13 +30,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 // GAP: trigger — oracle is "whenever an opponent LOSES
                 // LIFE"; no life-lost condition exists. Closest is damage
-                // dealt to a player (damage causes life loss per CR 120.3,
+                // dealt to an opponent (damage causes life loss per CR 120.3,
                 // the dominant case); pure non-damage life loss does not
-                // fire this. The opponent restriction is enforced in the
-                // effect fn.
+                // fire this.
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::default(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

@@ -72,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::Opponent),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: true,
                 },
                 intervening_if: None,

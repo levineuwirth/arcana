@@ -6,9 +6,7 @@
 //!
 //! GAP: the intervening-if "if this artifact is untapped" has no
 //! `conditions::` predicate (no source-untapped check) — the trigger
-//! fires unconditionally. GAP: the "to you" restriction — the
-//! `DamageDealt` target filter matches any player, not specifically
-//! this artifact's controller. GAP: "you may" — the draw is modeled
+//! fires unconditionally. GAP: "you may" — the draw is modeled
 //! as mandatory (no optional-trigger prompt).
 
 use arcana_core::effects::Effect;
@@ -39,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::new()
                         .controlled_by(ControllerConstraint::Opponent),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
                     combat_only: false,
                 },
                 // GAP: "if this artifact is untapped" — no untapped-source

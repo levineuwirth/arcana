@@ -8,7 +8,7 @@
 //! static life-gain / counter-removal restriction effect.
 //! "Whenever Quest Compleated Beast deals combat damage to an opponent, it
 //! deals that much damage to target battle that player is protecting." —
-//! DamageDealt (you, to a player, combat) → DealDamage of damage_amount() to
+//! DamageDealt (this creature, to an opponent, combat) → DealDamage of damage_amount() to
 //! a target Battle. GAP (fidelity): the "that player is protecting"
 //! protector linkage is not expressible — any Battle may be chosen.
 
@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
                 source_filter: ObjectFilter::this_object(),
-                target_filter: TargetFilter::Player,
+                target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                 combat_only: true,
             },
             intervening_if: None,

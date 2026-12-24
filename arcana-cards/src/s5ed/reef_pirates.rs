@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::this_object(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,
@@ -59,7 +59,7 @@ fn on_damage_mill(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "that player" is the opponent who was dealt damage — closest is trig.controller's opponent
-    // GAP: trigger — DamageDealt does not expose the damaged player's id; using trig.controller as fallback
-    vec![Effect::Mill { player: trig.controller, count: 1 }]
+    // "that player" is the opponent who was dealt the damage.
+    let Some(player) = trig.damaged_player() else { return Vec::new() };
+    vec![Effect::Mill { player, count: 1 }]
 }
