@@ -594,7 +594,8 @@ impl CardDefinition {
     /// Attach a dynamic-X resolver to a triggered-ability id on this
     /// definition. The resolver fires as the trigger goes on the
     /// stack; its return is stamped into the entry's `x_value` and
-    /// consumed by `TargetCount::X` in `target_requirements`.
+    /// consumed by `TargetCount::UpToX` or `TargetCount::X` in
+    /// `target_requirements`.
     pub fn with_trigger_dynamic_x(
         mut self,
         trigger_id: crate::types::TriggerId,

@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         ObjectFilter::permanent()
                             .controlled_by(ControllerConstraint::Opponent),
                     ),
-                    count: TargetCount::X,
+                    count: TargetCount::UpToX,
                     controller: None,
                 }],
             })

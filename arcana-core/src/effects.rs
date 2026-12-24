@@ -4565,12 +4565,15 @@ fn copy_spell_on_stack(
     copy.source = new_id;
     copy.controller = copy_controller;
     let requirements = copy.target_requirements.clone();
+    // The copy keeps the original's X, which sizes a clause of X targets
+    // in the prompt; the check reads the same selections (A1.5hc).
+    let x_value = copy.x_value;
     state.push_stack_entry(copy);
     state.emit(GameEvent::CopyCreated { object_id: new_id, copying: target });
 
     if !requirements.is_empty()
-        && !crate::legal_actions::enumerate_target_selections(
-            &requirements, state, new_id, copy_controller,
+        && !crate::legal_actions::enumerate_target_selections_x(
+            &requirements, state, new_id, copy_controller, x_value,
         )
         .is_empty()
     {

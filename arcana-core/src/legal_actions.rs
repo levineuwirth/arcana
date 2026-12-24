@@ -1206,8 +1206,10 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
                 // may also have left or changed controller since triggering.
                 let entry = state.find_stack_entry(*source)
                     .expect("ChooseTargets requires its stack entry");
+                // The entry's X sizes a clause of X targets (A1.5hc).
                 let selections = crate::layers::with_ability_targeting(entry.is_ability(), || {
-                    enumerate_target_selections(reqs, state, entry.source, entry.controller)
+                    enumerate_target_selections_x(
+                        reqs, state, entry.source, entry.controller, entry.x_value)
                 });
                 for selection in selections {
                     out.push(Action::SubmitResolutionChoice {
@@ -1668,7 +1670,8 @@ fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<A
         if total > MAX_COMBAT_ENUM as u128 { break; }
     }
 
-    if total <= MAX_COMBAT_ENUM as u128 {
+    let complete = total <= MAX_COMBAT_ENUM as u128;
+    if complete {
         // FULL multi-attacker cross product via an odometer: each attacker
         // independently declines (digit 0) or attacks one legal defender
         // (digit 1..=len). Faithful — every legal declaration is emitted.
@@ -1734,12 +1737,57 @@ fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<A
         .filter(|&atk| state.must_attack(atk))
         .collect();
     if !required.is_empty() {
-        let satisfying: Vec<Action> = out.iter().filter(|a| match a {
-            Action::DeclareAttackers { attackers } =>
-                required.iter().all(|r| attackers.iter().any(|d| d.attacker == *r)),
-            _ => true,
-        }).cloned().collect();
+        let satisfying: Vec<Action> = if complete {
+            out.iter().filter(|a| match a {
+                Action::DeclareAttackers { attackers } =>
+                    required.iter().all(|r| attackers.iter().any(|d| d.attacker == *r)),
+                _ => true,
+            }).cloned().collect()
+        } else {
+            with_every_required_attacker(state, &slots, &required, &out, floated)
+        };
         if !satisfying.is_empty() { return satisfying; }
+    }
+    out
+}
+
+/// A capped list made to hold every creature that must attack (A1.5hf).
+/// The capped list has no attack, each single attacker and everyone at one
+/// defender, so with two creatures that must attack only the last kind held
+/// both, and where that could not be paid for nothing did and the
+/// requirement was dropped. Here each listed declaration gains the required
+/// creatures it lacks, each at its cheapest defender: what is offered is the
+/// required creatures alone, those and any one more, and everyone at once.
+/// Empty only when the required creatures alone cannot be paid for, which
+/// is when [`legal_attack_declaration`] lets the requirement go as well.
+fn with_every_required_attacker(
+    state: &GameState,
+    slots: &[(ObjectId, Vec<DefendingEntity>)],
+    required: &[ObjectId],
+    listed: &[Action],
+    floated: u32,
+) -> Vec<Action> {
+    let cheapest: Vec<AttackerDeclaration> = slots.iter()
+        .filter(|(atk, _)| required.contains(atk))
+        .filter_map(|(atk, defs)| {
+            // The first of the cheapest, so a player before a planeswalker.
+            let defending = defs.iter().copied().min_by_key(|&d| defender_tax(state, d))?;
+            Some(AttackerDeclaration { attacker: *atk, defending })
+        })
+        .collect();
+    let mut seen: crate::collections::HashSet<Vec<(ObjectId, DefendingEntity)>> = Default::default();
+    let mut out = Vec::new();
+    for action in listed {
+        let Action::DeclareAttackers { attackers } = action else { continue };
+        let mut decl = attackers.clone();
+        for must in &cheapest {
+            if !decl.iter().any(|d| d.attacker == must.attacker) { decl.push(must.clone()); }
+        }
+        decl.sort_by_key(|d| d.attacker);
+        if attack_tax(state, &decl) > floated { continue; }
+        if seen.insert(decl.iter().map(|d| (d.attacker, d.defending)).collect()) {
+            out.push(Action::DeclareAttackers { attackers: decl });
+        }
     }
     out
 }
@@ -2895,10 +2943,9 @@ const MAX_TARGET_SELECTIONS: usize = 256;
 /// if there are no requirements. For a single-target requirement
 /// with count=Exactly(1), yields one selection per legal choice.
 ///
-/// Phase 1 limit: only `TargetCount::Exactly(1)` and `Exactly(0)`
-/// are enumerated per clause. Multi-target (`Exactly(2)`, `UpTo`,
-/// `Any`, `X`) fall back to a single empty selection so we never
-/// emit over-combinatorial action sets.
+/// X is unknown here, so a clause of X or up to X targets gets the single
+/// empty selection; a caller that knows X uses
+/// [`enumerate_target_selections_x`].
 pub(crate) fn enumerate_target_selections(
     requirements: &[TargetRequirement],
     state: &GameState,
@@ -2919,8 +2966,9 @@ pub(crate) fn enumerate_target_selections(
 /// sizes are interleaved so each is represented early; across clauses,
 /// selections run by increasing index sum, a deterministic coverage of
 /// every clause, up to [`MAX_TARGET_SELECTIONS`] in all. Each selection
-/// records its clause lengths. A clause of X targets with X unknown keeps
-/// the older single empty selection.
+/// records its clause lengths. A clause of X or up to X targets takes its
+/// sizes from `x_value`; with X unknown it keeps the older single empty
+/// selection, which is what the cast sites still get, since they pass none.
 pub(crate) fn enumerate_target_selections_x(
     requirements: &[TargetRequirement],
     state: &GameState,
@@ -2935,7 +2983,7 @@ pub(crate) fn enumerate_target_selections_x(
     let single = requirements.iter()
         .all(|r| matches!(r.count, TargetCount::Exactly(0) | TargetCount::Exactly(1)));
     if !single {
-        if requirements.iter().any(|r| matches!(r.count, TargetCount::X)) && x_value.is_none() {
+        if requirements.iter().any(|r| r.count.reads_x()) && x_value.is_none() {
             return vec![TargetSelection::new()];
         }
         return enumerate_multi_target_selections(requirements, state, source, source_controller, x_value);
@@ -3011,6 +3059,7 @@ fn enumerate_multi_target_selections(
             TargetCount::Between(min, max) => (min as usize..=max as usize).collect(),
             TargetCount::Any => (0..=n).collect(),
             TargetCount::X => vec![x_value.unwrap_or(0) as usize],
+            TargetCount::UpToX => (0..=x_value.unwrap_or(0) as usize).collect(),
         };
         let sizes: Vec<usize> = sizes.into_iter().filter(|&k| k <= n).collect();
         // A mandatory count the board can't meet: not available at all.
@@ -3679,12 +3728,6 @@ fn enumerate_activation_actions(
             };
             if plans.is_empty() { continue; }
 
-            let target_selections = crate::layers::with_ability_targeting(true, || {
-                enumerate_target_selections(
-                    &ability.target_requirements, state, id, player)
-            });
-            if target_selections.is_empty() { continue; }
-
             let additional = build_additional_costs(&ability.cost, id);
 
             // Choice-bearing additional costs: "sacrifice a [filtered
@@ -3726,55 +3769,93 @@ fn enumerate_activation_actions(
             } else {
                 vec![None]
             };
-            for (plan, mana_x) in &plans {
-                for targets in &target_selections {
-                    for sac in &sac_choices {
-                        for disc in &discard_choices {
-                            for taps in &tap_choices {
-                                for eg in &exile_gy_choices {
+            // Every way to pay the costs beside the mana, for one value of
+            // the mana's X, in the order the activations are listed. An
+            // activation's cost vector is built here and nowhere else, so
+            // the X read from it below is the X the engine will stamp.
+            let cost_sets = |mana_x: Option<u32>| {
+                let mut sets: Vec<Vec<crate::actions::AdditionalCostPayment>> = Vec::new();
+                for sac in &sac_choices {
+                    for disc in &discard_choices {
+                        for taps in &tap_choices {
+                            for eg in &exile_gy_choices {
                                 for x in &x_loyalties {
-                                let mut costs = additional.clone();
-                                if let Some(mx) = mana_x {
-                                    costs.push(
-                                        crate::actions::AdditionalCostPayment::ActivationX(*mx));
+                                    let mut costs = additional.clone();
+                                    if let Some(mx) = mana_x {
+                                        costs.push(
+                                            crate::actions::AdditionalCostPayment::ActivationX(mx));
+                                    }
+                                    if !eg.is_empty() {
+                                        costs.push(
+                                            crate::actions::AdditionalCostPayment::ExileFromGraveyard(
+                                                eg.clone()));
+                                    }
+                                    if let Some(n) = x {
+                                        costs.push(
+                                            crate::actions::AdditionalCostPayment::RemoveCounters {
+                                                source: id,
+                                                kind: crate::types::CounterKind::Loyalty,
+                                                count: *n,
+                                            });
+                                    }
+                                    for s in sac {
+                                        costs.push(
+                                            crate::actions::AdditionalCostPayment::Sacrifice(*s));
+                                    }
+                                    for d in disc {
+                                        costs.push(
+                                            crate::actions::AdditionalCostPayment::Discard(*d));
+                                    }
+                                    if !taps.is_empty() {
+                                        costs.push(
+                                            crate::actions::AdditionalCostPayment::TapCreatures(
+                                                taps.clone()));
+                                    }
+                                    sets.push(costs);
                                 }
-                                if !eg.is_empty() {
-                                    costs.push(
-                                        crate::actions::AdditionalCostPayment::ExileFromGraveyard(
-                                            eg.clone()));
-                                }
-                                if let Some(n) = x {
-                                    costs.push(
-                                        crate::actions::AdditionalCostPayment::RemoveCounters {
-                                            source: id,
-                                            kind: crate::types::CounterKind::Loyalty,
-                                            count: *n,
-                                        });
-                                }
-                                for s in sac {
-                                    costs.push(
-                                        crate::actions::AdditionalCostPayment::Sacrifice(*s));
-                                }
-                                for d in disc {
-                                    costs.push(
-                                        crate::actions::AdditionalCostPayment::Discard(*d));
-                                }
-                                if !taps.is_empty() {
-                                    costs.push(
-                                        crate::actions::AdditionalCostPayment::TapCreatures(
-                                            taps.clone()));
-                                }
-                                out.push(Action::ActivateAbility {
-                                    source: id,
-                                    ability_index: i,
-                                    targets: targets.clone(),
-                                    mana_payment: plan.clone(),
-                                    additional_costs: costs,
-                                });
-                                } // x_loyalties
-                                } // exile_gy_choices
                             }
                         }
+                    }
+                }
+                sets
+            };
+            let paid: Vec<(&crate::actions::ManaPaymentPlan, Vec<Vec<crate::actions::AdditionalCostPayment>>)> =
+                plans.iter().map(|(plan, mana_x)| (plan, cost_sets(*mana_x))).collect();
+            // Target selections, each with the X it is for. A clause of X
+            // targets is enumerated once for each X the costs carry, and an
+            // activation pairs only with the selections of its own X
+            // (A1.5hc); any other ability has the one list for every cost.
+            let reads_x = ability.target_requirements.iter().any(|r| r.count.reads_x());
+            let selections_at = |x: Option<u32>| crate::layers::with_ability_targeting(true, || {
+                enumerate_target_selections_x(
+                    &ability.target_requirements, state, id, player, x)
+            });
+            let target_selections: Vec<(Option<u32>, TargetSelection)> = if reads_x {
+                let mut xs: Vec<Option<u32>> = Vec::new();
+                for costs in paid.iter().flat_map(|(_, sets)| sets) {
+                    let x = crate::engine::activation_x_value(costs);
+                    if !xs.contains(&x) { xs.push(x); }
+                }
+                xs.into_iter()
+                    .flat_map(|x| selections_at(x).into_iter().map(move |s| (x, s)))
+                    .collect()
+            } else {
+                selections_at(None).into_iter().map(|s| (None, s)).collect()
+            };
+            if target_selections.is_empty() { continue; }
+            for (plan, sets) in &paid {
+                for (selection_x, targets) in &target_selections {
+                    for costs in sets {
+                        if reads_x && crate::engine::activation_x_value(costs) != *selection_x {
+                            continue;
+                        }
+                        out.push(Action::ActivateAbility {
+                            source: id,
+                            ability_index: i,
+                            targets: targets.clone(),
+                            mana_payment: (*plan).clone(),
+                            additional_costs: costs.clone(),
+                        });
                     }
                 }
             }
@@ -5752,6 +5833,57 @@ mod tests {
         s.add_continuous_effect(ContinuousEffect::must_attack(able[0], able[0], Duration::EndOfTurn));
         assert!(legal_attack_declaration(&s, 0, &two).is_none());
         assert!(legal_attack_declaration(&s, 0, &[at(able[0]), at(able[7])]).is_some());
+    }
+
+    /// A1.5hf: past the cap with two creatures that must attack, the list
+    /// held only everyone at once, and where that could not be paid for it
+    /// dropped the requirement. It now holds the two alone, the two and any
+    /// one more, and everyone, each of which the checker accepts.
+    #[test]
+    fn a_capped_list_keeps_every_creature_that_must_attack() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let reg = CardRegistry::new();
+        let mut s = declaring_attackers(2);
+        let able: Vec<ObjectId> = (0..11).map(|_| ready_creature(&mut s, 0)).collect();
+        for must in [able[3], able[8]] {
+            s.add_continuous_effect(ContinuousEffect::must_attack(must, must, Duration::EndOfTurn));
+        }
+        let declared = |s: &GameState| -> Vec<Vec<ObjectId>> {
+            legal_actions(s, &reg).into_iter().filter_map(|a| match a {
+                Action::DeclareAttackers { attackers } => {
+                    let action = legal_attack_declaration(s, 0, &attackers)
+                        .unwrap_or_else(|| panic!("listed and not legal: {attackers:?}"));
+                    assert_eq!(action, Action::DeclareAttackers { attackers: attackers.clone() });
+                    Some(attackers.iter().map(|d| d.attacker).collect())
+                }
+                _ => None,
+            }).collect()
+        };
+
+        let listed = declared(&s);
+        let mut expected = vec![vec![able[3], able[8]]];
+        for (i, &other) in able.iter().enumerate() {
+            if i == 3 || i == 8 { continue; }
+            let mut three = vec![able[3], able[8], other];
+            three.sort();
+            expected.push(three);
+        }
+        expected.push(able.clone());
+        assert_eq!(listed, expected);
+
+        // Each attacker is taxed 1 and two mana floats: the two that must
+        // attack can, and nothing else is legal.
+        let prison = put(&mut s, 1, Zone::Battlefield, Characteristics {
+            types: TypeLine::ENCHANTMENT.into(), ..Default::default() });
+        s.add_continuous_effect(ContinuousEffect::attack_tax(prison, 1, Duration::WhileSourceOnBattlefield));
+        add_mana(&mut s, 0, ManaColor::Red, 2);
+        assert_eq!(declared(&s), vec![vec![able[3], able[8]]]);
+
+        // With one mana the two cannot both attack, the requirement cannot be
+        // met, and the capped list is as it is with no requirement.
+        s.player_mut(0).mana_pool.clear();
+        add_mana(&mut s, 0, ManaColor::Red, 1);
+        assert_eq!(declared(&s).len(), 1 + 11, "no attack, and each alone");
     }
 
     /// An attack is declared once, as the step begins.

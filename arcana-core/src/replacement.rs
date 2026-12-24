@@ -229,10 +229,12 @@ impl ReplacementCondition {
                     return false;
                 }
                 // A source that has left is matched as it last existed
-                // (A1.5ep); one nothing is known of, only by no filter.
+                // (A1.5ep); one nothing is known of, only by a filter that
+                // asks nothing of it, so "prevent all damage to you" still
+                // applies and "from a source with flying" does not (A1.5hh).
                 let src_ok = source_filter.matches_or_last_known(
                     *source, state, crate::objects::NULL_OBJECT_ID, source_controller)
-                    .unwrap_or_else(|| source_filter_matches_by_default(source_filter));
+                    .unwrap_or_else(|| source_filter.is_unconstrained());
                 if !src_ok { return false; }
                 let target_choice = match target {
                     DamageTarget::Object(id) => TargetChoice::Object(*id),
@@ -323,20 +325,6 @@ impl ReplacementCondition {
             _ => false,
         }
     }
-}
-
-/// A filter with no constraints passes everything — but if the source
-/// object is gone entirely we conservatively treat a default
-/// ObjectFilter as matching (so effects like "prevent all damage to
-/// you" still fire when the damage source doesn't exist in the arena).
-fn source_filter_matches_by_default(f: &ObjectFilter) -> bool {
-    f.types.is_none() && f.not_types.is_none() && f.colors.is_none()
-        && f.subtypes.is_none() && f.controller.is_none()
-        && f.cmc_condition.is_none() && f.power_condition.is_none()
-        && f.toughness_condition.is_none() && f.name.is_none()
-        && f.not_name.is_none() && f.not_object.is_none()
-        && f.is_token.is_none() && f.has_counter.is_none()
-        && f.custom.is_none()
 }
 
 // =============================================================================
@@ -1195,6 +1183,40 @@ mod tests {
     use crate::objects::{Characteristics, GameObject};
     use crate::targets::ControllerConstraint;
     use crate::zones::Zone;
+
+    /// A1.5hh: a source nothing is known of matches only a filter that
+    /// asks nothing. The older check read 14 of the filter's fields and
+    /// took a filter set through any other for one that asks nothing.
+    #[test]
+    fn an_unknown_source_matches_only_a_filter_that_asks_nothing() {
+        use crate::keywords::KeywordAbility;
+        use crate::types::ColorSet;
+        let s = GameState::new(2, 0);
+        let from_nowhere = ReplacementEvent::Damage {
+            source: 9_999, target: DamageTarget::Player(0), amount: 2, is_combat: false,
+        };
+        let applies = |source_filter: ObjectFilter| ReplacementCondition::WouldDealDamage {
+            source_filter, target_filter: TargetFilter::Player, combat: None,
+        }.matches(&from_nowhere, 0, &s);
+        assert!(applies(ObjectFilter::default()), "all damage to you");
+        assert!(applies(ObjectFilter { exclude_source: true, ..Default::default() }),
+            "which source the shield came from is not a fact about this one");
+        // One the older check read, then several it did not.
+        assert!(!applies(ObjectFilter::creature()));
+        for (what, filter) in [
+            ("with flying", ObjectFilter { keywords: Some(vec![KeywordAbility::Flying]), ..Default::default() }),
+            ("nonred", ObjectFilter { not_colors: Some(ColorSet::red()), ..Default::default() }),
+            ("tapped", ObjectFilter { tapped: Some(true), ..Default::default() }),
+            ("an artifact or a creature", ObjectFilter {
+                types_any: Some(crate::types::TypeLine(
+                    crate::types::TypeLine::ARTIFACT | crate::types::TypeLine::CREATURE)),
+                ..Default::default()
+            }),
+            ("with a counter", ObjectFilter { any_counter: true, ..Default::default() }),
+        ] {
+            assert!(!applies(filter), "a source {what}");
+        }
+    }
 
     #[test]
     fn cap_floor_and_combat_discriminator() {

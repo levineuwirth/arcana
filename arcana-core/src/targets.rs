@@ -258,13 +258,16 @@ pub enum TargetCount {
     Between(u32, u32),
     /// "Any number of" — including zero.
     Any,
-    /// X from the spell's X value; the caller supplies the `x_value`.
+    /// Exactly X: "X target lands". X is the stack entry's `x_value`, from
+    /// an `{X}` or −X cost or from a trigger's dynamic-X resolver.
     X,
+    /// Up to X: "up to that many target permanents". X as for [`Self::X`].
+    UpToX,
 }
 
 impl TargetCount {
     /// Is `n` a permissible number of chosen targets for this count?
-    /// For the `X` variant, `x_value` must be provided.
+    /// For the `X` and `UpToX` variants, `x_value` must be provided.
     pub fn is_valid_count(&self, n: u32, x_value: Option<u32>) -> bool {
         match self {
             Self::Exactly(k)       => n == *k,
@@ -272,7 +275,13 @@ impl TargetCount {
             Self::Between(min, max) => n >= *min && n <= *max,
             Self::Any              => true,
             Self::X                => x_value.map_or(false, |x| n == x),
+            Self::UpToX            => x_value.map_or(false, |x| n <= x),
         }
+    }
+
+    /// Does this count depend on X?
+    pub fn reads_x(&self) -> bool {
+        matches!(self, Self::X | Self::UpToX)
     }
 }
 
@@ -743,6 +752,34 @@ pub struct ObjectFilter {
 
 impl ObjectFilter {
     pub fn new() -> Self { Self::default() }
+
+    /// Does this filter say nothing about the object: is every constraint
+    /// unset? `exclude_source` is left out, since it compares the object
+    /// with an ability's source and says nothing of what the object is.
+    /// Every field is named, so a new one cannot be forgotten here (A1.5hh).
+    pub fn is_unconstrained(&self) -> bool {
+        let Self {
+            exclude_source: _,
+            types, types_any, not_types, colors, not_colors, tapped,
+            subtypes, subtypes_any, not_subtypes, supertypes, not_supertypes,
+            keywords, keywords_any, not_keywords, combat_status, controller,
+            cmc_condition, power_condition, toughness_condition, pt_compare,
+            is_double_faced, name, not_name, not_object, is_token, has_counter,
+            any_counter, is_commander, commodity, custom,
+        } = self;
+        types.is_none() && types_any.is_none() && not_types.is_none()
+            && colors.is_none() && not_colors.is_none() && tapped.is_none()
+            && subtypes.is_none() && subtypes_any.is_none() && not_subtypes.is_none()
+            && supertypes.is_none() && not_supertypes.is_none()
+            && keywords.is_none() && keywords_any.is_none() && not_keywords.is_none()
+            && combat_status.is_none() && controller.is_none()
+            && cmc_condition.is_none() && power_condition.is_none()
+            && toughness_condition.is_none() && pt_compare.is_none()
+            && is_double_faced.is_none() && name.is_none() && not_name.is_none()
+            && not_object.is_none() && is_token.is_none() && has_counter.is_none()
+            && !*any_counter && is_commander.is_none() && commodity.is_none()
+            && custom.is_none()
+    }
 
     /// Shorthand: "a creature". The spec-preferred builder entry point.
     pub fn creature() -> Self {
@@ -1779,6 +1816,10 @@ mod tests {
         assert!(!TargetCount::X.is_valid_count(3, None));
         assert!(TargetCount::X.is_valid_count(3, Some(3)));
         assert!(!TargetCount::X.is_valid_count(3, Some(2)));
+        assert!(!TargetCount::UpToX.is_valid_count(0, None));
+        assert!(TargetCount::UpToX.is_valid_count(0, Some(3)));
+        assert!(TargetCount::UpToX.is_valid_count(3, Some(3)));
+        assert!(!TargetCount::UpToX.is_valid_count(4, Some(3)));
     }
 
     // --- ObjectFilter.matches ------------------------------------------------
