@@ -87,7 +87,7 @@ use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
 use axum::extract::{ConnectInfo, DefaultBodyLimit, Path, Query, Request, State};
 use axum::http::StatusCode;
 use axum::middleware::{self, Next};
-use axum::response::{Html, IntoResponse, Response};
+use axum::response::{Html, IntoResponse, Redirect, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
@@ -95,12 +95,12 @@ use tokio::sync::{broadcast, mpsc, oneshot};
 
 /// The single-page UI, embedded so the binary is self-contained.
 const INDEX_HTML: &str = include_str!("../static/index.html");
-const STAGE_HTML: &str = include_str!("../static/stage.html");
+const HUB_HTML: &str = include_str!("../static/hub.html");
 const DECKS_HTML: &str = include_str!("../static/decks.html");
 /// The finished games, and a viewer that steps through one.
 const GAMES_HTML: &str = include_str!("../static/games.html");
 const LIBRARY_HTML: &str = include_str!("../static/library.html");
-const RECORDS_HTML: &str = include_str!("../static/records.html");
+const ANALYSIS_HTML: &str = include_str!("../static/analysis.html");
 /// The deckbuilder page (browse the catalog, build a deck, play it).
 const DECK_HTML: &str = include_str!("../static/deck.html");
 /// Shared design-token stylesheet (themes, type, mana palette, card component).
@@ -858,10 +858,10 @@ fn worker_gone() -> Response {
     (StatusCode::INTERNAL_SERVER_ERROR, err("game worker is unavailable")).into_response()
 }
 
-/// The World Stage (front door): pick your deck + rival, then "Begin" drops
-/// into the duel at `/duel`.
-async fn stage() -> Html<&'static str> {
-    Html(STAGE_HTML)
+/// The hub, the front page (D58): the game to play, with Play its one lit
+/// action, and the places beneath. Play opens the table at `/duel`.
+async fn hub() -> Html<&'static str> {
+    Html(HUB_HTML)
 }
 
 /// The play screen. Reachable at `/duel` once a match has begun.
@@ -1043,8 +1043,14 @@ async fn get_library_random(State(app): State<AppState>, Query(q): Query<Library
 
 /// How each deck did in the kept games. The page is open like the others; the
 /// rows it asks for hold both players' hands, so they are the host's alone.
-async fn records_page() -> Html<&'static str> {
-    Html(RECORDS_HTML)
+async fn analysis_page() -> Html<&'static str> {
+    Html(ANALYSIS_HTML)
+}
+
+/// `/records` was this page's address before Analysis took its place (D58):
+/// a link kept from then still opens the page, with what it asked for.
+async fn records_moved(uri: axum::http::Uri) -> Redirect {
+    Redirect::permanent(&uri.query().map_or("/analysis".to_string(), |q| format!("/analysis?{q}")))
 }
 
 /// Something read from the kept games' rows, off the async threads: the first
@@ -2089,12 +2095,13 @@ fn router(state: AppState) -> Router {
         .layer(middleware::from_fn(guard_local_only));
 
     Router::new()
-        .route("/", get(stage))
+        .route("/", get(hub))
         .route("/duel", get(index))
         .route("/decks", get(decks))
         .route("/games", get(games_page))
         .route("/library", get(library_page))
-        .route("/records", get(records_page))
+        .route("/analysis", get(analysis_page))
+        .route("/records", get(records_moved))
         .route("/deck", get(deckbuilder))
         .route("/theme.css", get(theme_css))
         .route("/app.js", get(app_js))
@@ -2154,7 +2161,7 @@ async fn guard_local_only(req: Request, next: Next) -> Response {
         next.run(req).await
     } else {
         (StatusCode::FORBIDDEN,
-         err("this control is only available on the host machine — join via the Stage instead"))
+         err("this control is only available on the host machine — join from the front page instead"))
             .into_response()
     }
 }
@@ -2292,6 +2299,30 @@ mod http_tests {
         let status = resp.status();
         let bytes = resp.into_body().collect().await.unwrap().to_bytes();
         (status, String::from_utf8_lossy(&bytes).into_owned())
+    }
+
+    /// The front page is the hub, with the four places and no others, and the
+    /// address Analysis had before it still opens it with what was asked (D58).
+    #[tokio::test]
+    async fn the_hub_is_the_front_page_and_records_still_opens_analysis() {
+        let s = server("hub", false);
+        let (status, body) = send(&s, LAN_PEER, "GET", "/", "").await;
+        assert_eq!(status, StatusCode::OK);
+        let places: Vec<&str> = body.split("<nav class=\"places\"").nth(1).expect("the places")
+            .split("</nav>").next().unwrap()
+            .split("<a href=\"").skip(1).map(|a| a.split('"').next().unwrap()).collect();
+        assert_eq!(places, ["/games", "/analysis", "/decks", "/deck"]);
+        assert!(body.contains("id=\"begin\"") && body.contains(">Play</button>"), "the one action");
+
+        for (asked, sent_to) in [("/records", "/analysis"), ("/records?deck=9342aaed4405ac21&pilot=bot:easy", "/analysis?deck=9342aaed4405ac21&pilot=bot:easy")] {
+            let mut req = axum::http::Request::builder().uri(asked).body(Body::empty()).unwrap();
+            req.extensions_mut().insert(ConnectInfo(SocketAddr::from((LAN_PEER, 40000))));
+            let resp = s.app.clone().oneshot(req).await.unwrap();
+            assert_eq!(resp.status(), StatusCode::PERMANENT_REDIRECT, "{asked}");
+            assert_eq!(resp.headers()["location"], sent_to, "{asked}");
+        }
+        let (status, body) = send(&s, LAN_PEER, "GET", "/analysis", "").await;
+        assert!(status == StatusCode::OK && body.contains("<title>Arcana — Analysis</title>"), "{status}");
     }
 
     fn lobby_body(deck: Vec<CardId>, code: Option<&str>) -> String {
@@ -2977,8 +3008,8 @@ mod http_tests {
             assert_eq!(status, StatusCode::NOT_FOUND, "{uri}: {body}");
         }
         // The page is open; a row holds both hands, so the rows are the host's.
-        let (status, body) = send(&s, LAN_PEER, "GET", "/records", "").await;
-        assert!(status == StatusCode::OK && body.contains("Deck records"), "{status}");
+        let (status, body) = send(&s, LAN_PEER, "GET", "/analysis", "").await;
+        assert!(status == StatusCode::OK && body.contains("<title>Arcana — Analysis</title>"), "{status}");
         for uri in ["/records/store", "/records/store/deck?key=0000000000000000"] {
             let (status, body) = send(&s, LAN_PEER, "GET", uri, "").await;
             assert_eq!(status, StatusCode::FORBIDDEN, "{uri}: {body}");

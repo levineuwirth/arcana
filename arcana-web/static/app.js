@@ -434,7 +434,7 @@
     records: () => call("GET", "/records/store"),
     recordOdds: (key) => call("GET", "/records/store/deck?key=" + encodeURIComponent(key)),
     glossary: () => call("GET", "/glossary"),
-    // World Stage: derive a decklist's faction identity, and the rival roster.
+    // The hub: derive a decklist's identity, and the named opponents.
     deckIdentity: (deck, name) => call("POST", "/deck-identity", { deck, name }),
     personalities: () => call("GET", "/personalities"),
   };
@@ -786,11 +786,13 @@
   };
 
   /* ---- Top bar ----------------------------------------------------------- */
-  // One bar on every page, built here: the wordmark and the page's label
-  // (`data-label` on its <header class="topbar">), the one link set, then the
-  // page's own tools (whatever the header held, in order), then the theme
-  // switcher. A page writes only its tools.
-  const NAV = [["/", "Stage"], ["/games", "Games"], ["/records", "Records"], ["/decks", "My Decks"], ["/library", "Library"], ["/deck", "Deckbuilder"]];
+  // One bar on every page, built here: the wordmark, which is the way to the
+  // hub, and the page's label (`data-label` on its <header class="topbar">),
+  // the one link set, then the page's own tools (whatever the header held, in
+  // order), a small Play, then the theme switcher. A page writes only its
+  // tools. The hub lists the places itself (`data-links="none"`), and neither
+  // it nor the table offers Play.
+  const NAV = [["/games", "Games"], ["/analysis", "Analysis"], ["/decks", "Decks"], ["/deck", "Deckbuilder"]];
   Arcana.NAV = NAV.map((link) => link.slice());
 
   Arcana.mountTopbar = function (header) {
@@ -798,9 +800,12 @@
     if (!header || header.dataset.mounted) return header;
     header.dataset.mounted = "1";
     const tools = Array.from(header.childNodes);
-    const wordmark = document.createElement("span");
+    const here = location.pathname.replace(/\/+$/, "") || "/";
+    const wordmark = document.createElement("a");
     wordmark.className = "wordmark";
+    wordmark.href = "/";
     wordmark.innerHTML = "Arc<b>ana</b>";
+    if (here === "/") wordmark.setAttribute("aria-current", "page");
     const lead = [wordmark];
     if (header.dataset.label) {
       const sub = document.createElement("span");
@@ -811,8 +816,7 @@
     const nav = document.createElement("nav");
     nav.className = "topnav";
     nav.setAttribute("aria-label", "Pages");
-    const here = location.pathname.replace(/\/+$/, "") || "/";
-    for (const [href, text] of NAV) {
+    for (const [href, text] of header.dataset.links === "none" ? [] : NAV) {
       const a = document.createElement("a");
       a.href = href;
       a.textContent = text;
@@ -821,6 +825,13 @@
     }
     const slot = document.createElement("span");
     slot.className = "theme-slot";
+    if (here !== "/" && here !== "/duel") {
+      const play = document.createElement("a");
+      play.className = "btn sm to-play";
+      play.href = "/";
+      play.textContent = "Play";
+      tools.push(play);
+    }
     header.replaceChildren(...lead, nav, ...tools, slot);
     Arcana.mountThemeSwitcher(slot);
     return header;

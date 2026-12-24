@@ -772,6 +772,7 @@ button.ghost, .btn.ghost { background: transparent; }
 .topbar a.ghost:hover { color: var(--link-hover); }
 .wordmark { font-family: var(--font-serif); font-size: 20px; letter-spacing: .14em; text-transform: uppercase; }
 .wordmark b { color: var(--link); font-weight: 700; }
+a.wordmark, a.wordmark:visited, a.wordmark:hover { color: var(--text); text-decoration: none; }
 .topbar .sub { font-size: 13px; font-variant-caps: all-small-caps; letter-spacing: .12em; color: var(--text-faint); }
 
 /* ---- Components (A5.2) ------------------------------------------------------

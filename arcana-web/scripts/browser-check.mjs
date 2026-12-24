@@ -12,14 +12,14 @@
 // deck-store, game-store and art-cache directories and Scryfall unreachable (the proxy
 // variables point at a closed port), so the check is offline and leaves
 // nothing behind, and seeds three decks (a list, its variation and a fork)
-// so My Decks and the Stage have something to lay out, three lists in a deck
+// so My Decks and the hub have something to lay out, three lists in a deck
 // library (two ready to play, one with a missing card), and plays a short game
 // so Games has one to list and to open; with --base it checks
 // a server already running and seeds nothing. Chrome is
 // --chrome, $CHROME, or the Playwright cache's Chrome for Testing; it is
 // driven over the DevTools protocol with Node's own WebSocket, no package.
 //
-// For each of /, /duel, /deck, /decks, /library, /games, /records, the record
+// For each of /, /duel, /deck, /decks, /library, /games, /analysis, the record
 // of the seeded game's deck and the seeded game's own page,
 // in dark, light and cappuccino, at
 // 390x844, 1000x800 and 1440x900, it requires:
@@ -38,13 +38,16 @@
 //     in the zoom, on a disabled control or covered by another element is
 //     skipped; the contrast test in arcana-web/src/theme_contrast.rs holds
 //     scrims over art at their worst;
-//   - text on a glow (a radial-gradient background: the Stage's and My
-//     Decks' halls, the champion panel) in one of the inks the contrast test
-//     holds there: --text, --text-on-glow, --link or --link-hover;
+//   - text on a glow (a radial-gradient background: My Decks' hall) in one
+//     of the inks that hold there: --text, --text-on-glow, --link or
+//     --link-hover;
 //   - on the play screen, lethal poison drawn opaque through its whole pulse,
 //     with the pulse on its ring;
-//   - one top bar built by app.js (A5.2): one wordmark, the one link set (Stage, Games, Records, My Decks, Library, Deckbuilder, in that order) with
-//     aria-current on the page's own link and on no other; and one theme
+//   - one top bar built by app.js (A5.2): one wordmark, which is the link to
+//     the hub; the one link set (Games, Analysis, Decks, Deckbuilder, in that
+//     order, D58) on every page but the hub, which lists the places itself,
+//     with aria-current on the page's own link and on no other; a small Play
+//     on every page but the hub and the table; and one theme
 //     switcher, in the bar or (on the play screen) its menu;
 //   - on each page, once (dark, 1000 px), Arcana.Dialog: a confirm opens as an
 //     alertdialog with focus on its accept button, Tab keeps focus inside,
@@ -65,8 +68,8 @@
 //     the share it was given;
 //   - in the library, once (dark, 1000 px): only the lists that can be played
 //     are shown until the rest are asked for; a list opens to its cards;
-//     "Play against" and the Stage's "Choose from the library" set the two
-//     sides on the Stage, each kept while the other is chosen;
+//     "Play against" and the hub's "Choose from the library" set the two
+//     sides on the hub, each kept while the other is chosen;
 //   - on My Decks, once (dark, 1000 px): importing a list with missing cards
 //     says which, apart for the sideboard, and keeps nothing until told to;
 //   - on the saved game, once (dark, 1000 px): its review counts the choices
@@ -95,11 +98,14 @@
 //   - once: the play screen, opened, tells the server the level its player
 //     has set, whether or not it is the default;
 //   - once, with a duel this script joins as the guest: a solo game begun on
-//     the Stage, and one played on from a saved game, opens as itself, not as
+//     the hub, and one played on from a saved game, opens as itself, not as
 //     the remembered duel; a dropped
 //     socket is opened again; with no socket to be had, the seat says it is
 //     there while its player thinks, and the socket returns once it can;
-//   - on the Stage, once: with "Start games in full screen" on, Begin enters
+//   - on the hub, once: the solo game begun there is offered to go back to
+//     while it is going, under the decks it was begun with, and a choice made
+//     by hand is for a new game;
+//   - on the hub, once: with "Start games in full screen" on, Begin enters
 //     full screen and opens the game without leaving it; Back returns;
 //   - no sideways scroll at 1000 px and wider, nor at 390 on any page but
 //     the deckbuilder, whose overflow at 390 px is reported and fails only
@@ -117,8 +123,8 @@ import { inflateSync } from "node:zlib";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = [["stage", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["library", "/library"], ["games", "/games"],
-               ["records", "/records"]];
+const PAGES = [["hub", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["library", "/library"], ["games", "/games"],
+               ["analysis", "/analysis"]];
 const THEMES = ["dark", "light", "cappuccino"];
 const WIDTHS = [[390, 844], [1000, 800], [1440, 900]];
 // A served face may be reported by its CSS family or by the name in the font
@@ -348,7 +354,7 @@ const HIDE_TEXT = `(() => {
 // a 2 px grid from a screenshot with the text hidden; the box holds if its
 // tenth-percentile contrast does, so a stray border pixel does not fail it.
 // The boxes are measured again once the screenshot is taken: a page whose
-// data lands between the two (the Stage's deck identity and rivals) has
+// data lands between the two (the hub's deck identity and opponents) has
 // moved its text, and the old rectangles would sample whatever moved under
 // them. Such a screenshot is discarded and the pair taken again.
 const SETTLE_TRIES = 5;
@@ -462,8 +468,7 @@ const SEED_DECKS = `(async () => {
   return Arcana.Decks.list().length;
 })()`;
 
-const LINKS = [["Stage", "/"], ["Games", "/games"], ["Records", "/records"], ["My Decks", "/decks"], ["Library", "/library"],
-               ["Deckbuilder", "/deck"]];
+const LINKS = [["Games", "/games"], ["Analysis", "/analysis"], ["Decks", "/decks"], ["Deckbuilder", "/deck"]];
 
 // The shared top bar, as the page renders it.
 async function topBar(cdp, path, fail) {
@@ -471,15 +476,19 @@ async function topBar(cdp, path, fail) {
     const bars = document.querySelectorAll("header.topbar");
     const bar = bars[0];
     return { bars: bars.length,
-      marks: bar ? bar.querySelectorAll(".wordmark").length : 0,
+      marks: bar ? bar.querySelectorAll('a.wordmark[href="/"]').length : 0,
+      plays: bar ? [...bar.querySelectorAll("a.to-play")].map((a) => a.getAttribute("href")) : [],
       switches: document.querySelectorAll(".theme-switch").length,
       links: bar ? [...bar.querySelectorAll("nav.topnav a")].map((a) =>
         [a.textContent, a.getAttribute("href"), a.getAttribute("aria-current")]) : [] };
   })()`);
   if (b.bars !== 1) fail(`${b.bars} top bars`);
-  if (b.marks !== 1) fail(`${b.marks} wordmarks in the top bar`);
+  if (b.marks !== 1) fail(`${b.marks} wordmarks linking to the hub in the top bar`);
   if (b.switches !== 1) fail(`${b.switches} theme switchers`);
-  const want = LINKS.map(([text, href]) => [text, href, href === path.split("?")[0] ? "page" : null]);
+  const at = path.split("?")[0];
+  const want = at === "/" ? [] : LINKS.map(([text, href]) => [text, href, href === at ? "page" : null]);
+  const play = at === "/" || at === "/duel" ? [] : ["/"];
+  if (JSON.stringify(b.plays) !== JSON.stringify(play)) fail(`the top bar's Play is ${JSON.stringify(b.plays)}, want ${JSON.stringify(play)}`);
   if (JSON.stringify(b.links) !== JSON.stringify(want)) {
     fail(`top bar links ${JSON.stringify(b.links)}, want ${JSON.stringify(want)}`);
   }
@@ -498,8 +507,9 @@ async function dialogCheck(cdp, fail) {
     window.__leaks = 0;
     window.__leak = () => { window.__leaks++; };
     document.addEventListener("keydown", window.__leak);
-    const first = document.querySelector("nav.topnav a");
-    first.focus();
+    // The hub's bar has no links: its wordmark is the link there.
+    window.__from = document.querySelector("nav.topnav a") || document.querySelector(".topbar a.wordmark");
+    window.__from.focus();
     window.__r = "pending";
     Arcana.Dialog.confirm("Probe the dialog?").then((v) => { window.__r = v; });
   })()`);
@@ -517,7 +527,7 @@ async function dialogCheck(cdp, fail) {
   }
   await press(cdp, "Escape");
   const closed = await cdp.eval(`({ r: window.__r, n: document.querySelectorAll('[role="alertdialog"]').length,
-    back: document.activeElement === document.querySelector("nav.topnav a") })`);
+    back: document.activeElement === window.__from })`);
   if (closed.r !== false || closed.n !== 0) fail(`Escape on a confirm: resolved ${closed.r}, ${closed.n} dialog(s) left`);
   if (!closed.back) fail("closing the dialog did not return focus");
   // Each opener returns nothing: an evaluated promise would wait on the answer.
@@ -609,7 +619,7 @@ async function fullScreen(cdp, base, fail) {
     const sel = document.getElementById("your-deck");
     sel.selectedIndex = [...sel.options].findIndex((o) => o.value);
     sel.dispatchEvent(new Event("change"));
-    // On a second visit the Stage has its deck back before its rivals.
+    // On a second visit the hub has its deck back before its opponents.
     await until(() => G.your && document.querySelector(".foe"));
     document.querySelector(".foe").click();
     await until(() => !document.getElementById("begin").disabled);
@@ -936,7 +946,7 @@ async function hostDuel(base) {
   return { host, guest, at, leave };
 }
 
-// A solo game begun on the Stage is the game the play screen shows, though a
+// A solo game begun on the hub is the game the play screen shows, though a
 // duel is still remembered and still going (A1.5gs).
 async function stageForgetsDuel(cdp, base, fail) {
   const duel = await hostDuel(base);
@@ -969,8 +979,68 @@ async function stageForgetsDuel(cdp, base, fail) {
       await sleep(100);
     }
     if (!now.up || now.path !== "/duel") return fail(`Begin left ${JSON.stringify(now)}`);
-    if (now.duel || now.kept != null) fail(`a solo game begun on the Stage opened on the remembered duel: ${JSON.stringify(now)}`);
+    if (now.duel || now.kept != null) fail(`a solo game begun on the hub opened on the remembered duel: ${JSON.stringify(now)}`);
   } finally { await duel.leave(); }
+}
+
+// The hub offers the solo game begun there while it is still going, under the
+// decks it was begun with; a deck or an opponent chosen by hand is for a new
+// game (D58).
+async function hubResumes(cdp, base, fail) {
+  const open = async () => {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + "/" });
+    await loaded;
+    // Set up, and past the answer about a game to go back to.
+    for (let i = 0; i < 100; i++) {
+      if (await cdp.eval(`typeof G !== "undefined" && !G.loading`)) return;
+      await sleep(100);
+    }
+    throw new Error("the hub did not finish loading");
+  };
+  const shown = `({ play: document.getElementById("begin").textContent, off: document.getElementById("begin").disabled,
+    hint: document.getElementById("hint").textContent, foe: document.getElementById("foe-name").textContent,
+    instead: !document.getElementById("new-instead").hidden })`;
+  const pick = (n) => cdp.eval(`(() => { document.getElementById("change-foe").click();
+    const open = document.getElementById("foe-dialog").open;
+    document.querySelectorAll(".foe:not(.custom)")[${n}].click();
+    return { open, closed: !document.getElementById("foe-dialog").open }; })()`);
+  try {
+    await cdp.eval(`(() => { localStorage.removeItem("arcana.solo"); localStorage.removeItem("arcana.match"); Arcana.Full.want(false); })()`);
+    await open();
+    const sheet = await pick(1);
+    if (!sheet.open || !sheet.closed) fail(`Change opponent ${JSON.stringify(sheet)}: it should open the chooser, and a choice close it`);
+    const before = await cdp.eval(shown);
+    if (before.play !== "Play" || before.off || before.instead) return fail(`before a game the hub offers ${JSON.stringify(before)}`);
+    const opened = cdp.once("Page.loadEventFired", 60000);
+    await cdp.eval(`document.getElementById("begin").click()`);
+    await opened;
+    await open();
+    const back = await cdp.eval(shown);
+    if (back.play !== "Resume your game" || !/^Turn \d+$/.test(back.hint) || !back.instead || back.foe !== before.foe) {
+      fail(`with its game going the hub offers ${JSON.stringify(back)}, begun against ${before.foe}`);
+    }
+    // Another opponent is a new game; the page opened again still has the
+    // game, under the opponent it was begun against.
+    await pick(2);
+    const other = await cdp.eval(shown);
+    if (other.play !== "Play" || other.instead || other.foe === before.foe) fail(`after choosing another opponent the hub offers ${JSON.stringify(other)}`);
+    await open();
+    const again = await cdp.eval(shown);
+    if (again.play !== "Resume your game" || again.foe !== before.foe) fail(`opened again the hub offers ${JSON.stringify(again)}, begun against ${before.foe}`);
+    const there = cdp.once("Page.loadEventFired", 60000);
+    await cdp.eval(`document.getElementById("begin").click()`);
+    await there;
+    let at = null;
+    for (let i = 0; i < 100; i++) {
+      at = await cdp.eval(`({ path: location.pathname, up: typeof G !== "undefined" && !!G.resp, names: typeof G !== "undefined" && G.resp ? G.resp.names : null })`);
+      if (at.up) break;
+      await sleep(100);
+    }
+    if (!at.up || at.path !== "/duel" || !at.names || at.names[1] !== before.foe) fail(`Resume opened ${JSON.stringify(at)}`);
+  } finally {
+    await cdp.eval(`localStorage.removeItem("arcana.solo")`);
+  }
 }
 
 // The play screen says how its player wants to be stopped each time it
@@ -1231,8 +1301,8 @@ function seedLibrary(dir) {
 
 /** The deck library: only lists that can be played are shown until the rest
     are asked for; a list opens to its cards; "Play against" and, from the
-    Stage, "Choose from the library" set the two sides there, each kept while
-    the other is chosen. Leaves the page on the Stage. */
+    hub, "Choose from the library" set the two sides there, each kept while
+    the other is chosen. Leaves the page on the hub. */
 async function libraryCheck(cdp, fail) {
   const rows = `[...document.querySelectorAll(".lists .name button")].map((b) => b.textContent)`;
   const settle = async (want, what) => {
@@ -1260,12 +1330,12 @@ async function libraryCheck(cdp, fail) {
   const cards = await cdp.eval(`document.querySelector(".lists .cards").textContent`);
   if (!cards.includes("Goblin Guide") || !cards.includes("Lands (20)")) fail(`the opened list shows: ${cards.slice(0, 120)}`);
 
-  // Against a list: the Stage has it as the rival.
+  // Against a list: the hub has it as the opponent.
   let loaded = cdp.once("Page.loadEventFired", 60000);
   await cdp.eval(`[...document.querySelectorAll(".lists > li")].find((l) => l.textContent.includes("Library Elves"))
     .querySelector('.acts a[href^="/?foe="]').click()`);
   await loaded;
-  await settle(`!document.getElementById("begin").disabled && !!document.querySelector(".foe.custom.sel")`, "Play against did not choose the rival on the Stage");
+  await settle(`!document.getElementById("begin").disabled && !!document.querySelector(".foe.custom.sel")`, "Play against did not choose the opponent on the hub");
   const foe = await cdp.eval(`document.querySelector(".foe.custom select").selectedOptions[0].textContent`);
   if (foe !== "Library Elves (library)") fail(`the rival's deck is ${foe}`);
   // And mine from the library, with the rival kept.
@@ -1281,9 +1351,11 @@ async function libraryCheck(cdp, fail) {
   await settle(`!document.getElementById("begin").disabled && !!document.querySelector(".foe.custom.sel")`, "the chosen deck and the kept rival are not both set");
   const both = await cdp.eval(`({ you: document.getElementById("your-deck").selectedOptions[0].textContent,
     foe: document.querySelector(".foe.custom select").selectedOptions[0].textContent,
-    hint: document.getElementById("hint").textContent, path: location.pathname + location.search })`);
-  if (both.you !== "Library Burn (library)" || both.foe !== "Library Elves (library)" || !both.hint.includes("Library Elves") || both.path !== "/") {
-    fail(`after choosing both decks the Stage shows ${JSON.stringify(both)}`);
+    names: [document.getElementById("your-name").textContent, document.getElementById("foe-name").textContent],
+    play: document.getElementById("begin").textContent, path: location.pathname + location.search })`);
+  if (both.you !== "Library Burn (library)" || both.foe !== "Library Elves (library)" || both.names[1] !== "Library Elves"
+      || !both.names[0] || both.play !== "Play" || both.path !== "/") {
+    fail(`after choosing both decks the hub shows ${JSON.stringify(both)}`);
   }
 }
 
@@ -1291,10 +1363,10 @@ async function libraryCheck(cdp, fail) {
 const RECORD_PATH = `(async () => {
   const got = await (await fetch("/records/store")).json();
   const me = got.rows.find((r) => r.human);
-  return "/records?deck=" + me.deck + "&pilot=you";
+  return "/analysis?deck=" + me.deck + "&pilot=you";
 })()`;
 
-/** Records lists each list under each pilot, and a line opens that record. */
+/** Analysis lists each list under each pilot, and a line opens that record. */
 async function recordsList(cdp, fail) {
   const seen = await cdp.eval(`(async () => {
     const rows = (await (await fetch("/records/store")).json()).rows;
@@ -1302,7 +1374,7 @@ async function recordsList(cdp, fail) {
     return { rows: rows.length, heads: [...document.querySelectorAll("main h2")].map((e) => e.textContent),
       lines: lines.map((a) => [a.querySelector(".name").textContent, a.querySelector(".score").textContent, a.getAttribute("href")]),
       want: rows.map((r) => [r.deck_name, r.won ? "1 to 0" : "0 to 1",
-        "/records?deck=" + r.deck + "&pilot=" + encodeURIComponent(r.human ? "you" : "bot:" + r.difficulty.toLowerCase())]) };
+        "/analysis?deck=" + r.deck + "&pilot=" + encodeURIComponent(r.human ? "you" : "bot:" + r.difficulty.toLowerCase())]) };
   })()`);
   if (seen.rows !== 2 || JSON.stringify(seen.lines) !== JSON.stringify(seen.want)
       || String(seen.heads) !== "Lists you played,Lists the bot played") fail(`the list of records shows ${JSON.stringify(seen)}`);
@@ -1498,7 +1570,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("a full store", () => fullStore(cdp, fail));
     }
     // Only against the one game this script played.
-    if (pageName === "records" && theme === "dark" && w === 1000 && seededLibrary) await guard("records", () => recordsList(cdp, fail));
+    if (pageName === "analysis" && theme === "dark" && w === 1000 && seededLibrary) await guard("records", () => recordsList(cdp, fail));
     if (pageName === "record" && theme === "dark" && w === 1000) await guard("record", () => recordCheck(cdp, fail));
     // Only against the library this script seeded.
     if (pageName === "library" && theme === "dark" && w === 1000 && seededLibrary) await guard("library", () => libraryCheck(cdp, fail));
@@ -1558,7 +1630,7 @@ async function main() {
         if (kept.state !== "ready" || !kept.say || kept.button) fail(`on a second visit, the other seat's review: ${JSON.stringify(kept)}`);
         await gameViewer(cdp, fail);
       } catch (e) { fail(e.message.split("\n")[0]); }
-      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["a duel's socket", duelSocket], ["opening the play screen", openingTells]]) {
+      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["opening the play screen", openingTells]]) {
         const said = (text) => failures.push(what + ": " + text);
         try { await run(cdp, base, said); } catch (e) { said(e.message.split("\n")[0]); }
       }
