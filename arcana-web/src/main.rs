@@ -72,7 +72,6 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use arcana_core::catalog::CardInfo;
 use arcana_web::cardsearch::{CardSearch, Found};
 use arcana_core::deck::{check_legality, builtin_formats, FormatSpec, LegalityReport};
 use arcana_core::objects::ObjectId;
