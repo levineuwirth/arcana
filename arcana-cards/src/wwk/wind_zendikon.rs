@@ -90,14 +90,14 @@ fn etb_animate(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::blue(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 elemental_set,
                 Duration::WhileSourceOnBattlefield,

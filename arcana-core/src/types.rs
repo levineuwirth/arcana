@@ -56,6 +56,9 @@ impl Default for StringInterner {
         // already treat an empty name as "no name".
         let mut s = Self { strings: Vec::new(), index: HashMap::default() };
         s.intern("");
+        // The creature types come next, so that their handles are the same
+        // in every interner ([`is_creature_type`]).
+        for name in CREATURE_TYPES.iter().chain(&UNLISTED_CREATURE_TYPES) { s.intern(name); }
         s
     }
 }
@@ -88,6 +91,85 @@ impl StringInterner {
 
     pub fn len(&self) -> usize { self.strings.len() }
     pub fn is_empty(&self) -> bool { self.strings.is_empty() }
+}
+
+/// Every creature type (CR 205.3m, as of the rules effective 2026-11-06),
+/// in the rules' order. A subtype is a creature type, an artifact type, a
+/// land type and so on, and an effect that sets one kind replaces only that
+/// kind (CR 205.1a): a Vehicle that becomes a Frog is a Frog Vehicle.
+///
+/// A new set can bring a new creature type. `arcana-cards` has a test that
+/// names any subtype of a registered creature card that is missing here.
+pub const CREATURE_TYPES: [&str; 367] = [
+    "Advisor", "Aenar", "Aetherborn", "Alien", "Ally", "Andorian", "Android", "Angel",
+    "Antelope", "Ape", "Archer", "Archon", "Armadillo", "Army", "Artificer", "Assassin",
+    "Assembly-Worker", "Astartes", "Atog", "Aurochs", "Avatar", "Azra", "Badger", "Bajoran",
+    "Balloon", "Barbarian", "Bard", "Basilisk", "Bat", "Bear", "Beast", "Beaver", "Beeble",
+    "Beholder", "Berserker", "Betazoid", "Bird", "Bison", "Blinkmoth", "Boar", "Bolian", "Borg",
+    "Brikar", "Bringer", "Brushwagg", "Caitian", "Camarid", "Camel", "Capybara", "Cardassian",
+    "Caribou", "Carrier", "Cat", "Centaur", "Child", "Chimera", "Citizen", "Cleric", "Clown",
+    "Cockatrice", "Construct", "Coward", "Coyote", "Crab", "Crocodile", "C'tan", "Custodes",
+    "Cyberman", "Cyclops", "Dalek", "Dauthi", "Demigod", "Demon", "Denobulan", "Deserter",
+    "Detective", "Devil", "Dinosaur", "Djinn", "Doctor", "Dog", "Dragon", "Drake",
+    "Dreadnought", "Drix", "Drone", "Druid", "Dryad", "Dwarf", "Echidna", "Edosian", "Efreet",
+    "Egg", "El-Aurian", "Elder", "Eldrazi", "Elemental", "Elephant", "Elf", "Elk", "Employee",
+    "Eternal", "Excalbian", "Eye", "Faerie", "Ferengi", "Ferret", "Fish", "Flagbearer", "Fox",
+    "Fractal", "Frog", "Fungus", "Gamer", "Gamma", "Gargoyle", "Germ", "Giant", "Giraffe",
+    "Gith", "Glimmer", "Gnoll", "Gnome", "Goat", "Goblin", "God", "Golem", "Gorgon", "Gorn",
+    "Graveborn", "Gremlin", "Griffin", "Guest", "Hag", "Halfling", "Hamster", "Harpy",
+    "Hedgehog", "Hellion", "Hero", "Hippo", "Hippogriff", "Hirogen", "Homarid", "Homunculus",
+    "Horror", "Horse", "Human", "Hydra", "Hyena", "Illusion", "Illyrian", "Imp", "Incarnation",
+    "Inhuman", "Inkling", "Inquisitor", "Insect", "Jackal", "Jellyfish", "Jem'Hadar",
+    "Juggernaut", "Kangaroo", "Kavu", "Kelpien", "Kirin", "Kithkin", "Klingon", "Knight",
+    "Kobold", "Kor", "Kraken", "Kree", "Kwejian", "Llama", "Lamia", "Lammasu", "Lanthanite",
+    "Leech", "Lemur", "Leviathan", "Lhurgoyf", "Licid", "Lizard", "Lobster", "Manticore",
+    "Masticore", "Medusan", "Melkotian", "Mercenary", "Merfolk", "Metathran", "Minion",
+    "Minotaur", "Mite", "Mole", "Monger", "Mongoose", "Monk", "Monkey", "Moogle", "Moonfolk",
+    "Mount", "Mouse", "Mutant", "Myr", "Mystic", "Na'kuhl", "Nautilus", "Necron", "Nephilim",
+    "Nightmare", "Nightstalker", "Ninja", "Noble", "Noggle", "Nomad", "Nymph", "Ocampa",
+    "Octopus", "Officer", "Ogre", "Ooze", "Orb", "Orc", "Orgg", "Orion", "Otter", "Ouphe", "Ox",
+    "Oyster", "Pangolin", "Peasant", "Pegasus", "Pentavite", "Performer", "Pest", "Phelddagrif",
+    "Phoenix", "Phyrexian", "Pilot", "Pincher", "Pirate", "Plant", "Platypus", "Porcupine",
+    "Possum", "Praetor", "Primarch", "Prism", "Processor", "Q", "Qu", "Rabbit", "Raccoon",
+    "Ranger", "Rat", "Rebel", "Reflection", "Rhino", "Rigger", "Robot", "Rogue", "Romulan",
+    "Sable", "Salamander", "Samurai", "Sand", "Saproling", "Satyr", "Scarecrow", "Scientist",
+    "Scion", "Scorpion", "Scout", "Sculpture", "Seal", "Serf", "Serpent", "Servo", "Shade",
+    "Shaman", "Shapeshifter", "Shark", "Sheep", "Shi'ar", "Siren", "Skeleton", "Skrull",
+    "Skunk", "Slith", "Sliver", "Sloth", "Slug", "Snail", "Snake", "Soldier", "Soltari",
+    "Sorcerer", "Spawn", "Specter", "Spellshaper", "Sphinx", "Spider", "Spike", "Spirit",
+    "Splinter", "Sponge", "Spy", "Squid", "Squirrel", "Starfish", "Surrakar", "Survivor",
+    "Symbiote", "Synth", "Talaxian", "Talosian", "Tamarian", "Tellarite", "Tentacle",
+    "Tetravite", "Thalakos", "Tholian", "Thopter", "Thrull", "Tiefling", "Tosk", "Toy",
+    "Treefolk", "Tribble", "Trill", "Trilobite", "Triskelavite", "Troll", "Turtle", "Tyranid",
+    "Unicorn", "Utrom", "Vampire", "Varmint", "Vau-N'Akat", "Vedalken", "Villain", "Volver",
+    "Vorta", "Vulcan", "Wall", "Walrus", "Warlock", "Warrior", "Weasel", "Weird", "Werewolf",
+    "Whale", "Wizard", "Wolf", "Wolverine", "Wombat", "Worm", "Wraith", "Wurm", "Xindi", "Yeti",
+    "Zombie", "Zubera", "Time Lord",
+];
+
+/// Creature types the rules do not list, printed on cards the rules do not
+/// govern (acorn and playtest cards in the catalog). The engine treats them
+/// as creature types all the same: a Donkey that becomes a Frog is a Frog.
+pub const UNLISTED_CREATURE_TYPES: [&str; 28] = [
+    "Alicorn", "Artist", "Athlete", "Autobot", "Brainiac", "Cephalid", "Chef", "Chicken",
+    "Clamfolk", "Cow", "Cyborg", "Deer", "Donkey", "Elemental?", "Grandchild", "Hatificer",
+    "Hawk", "Head", "Judge", "Killbot", "Koala", "Lady of Proper Etiquette", "Mime", "Pony",
+    "Sketch", "Waiter", "Wrestler", "Zonian",
+];
+
+/// Is `subtype` a creature type ([`CREATURE_TYPES`],
+/// [`UNLISTED_CREATURE_TYPES`])? Every [`StringInterner`] gives those names
+/// the handles after the empty string's, so this needs no interner and
+/// reads the same in all of them.
+pub const fn is_creature_type(subtype: SmallString) -> bool {
+    subtype >= 1 && (subtype as usize) <= CREATURE_TYPES.len() + UNLISTED_CREATURE_TYPES.len()
+}
+
+/// Is `subtype` one of the rules' creature types ([`CREATURE_TYPES`])? These
+/// are the types an object that is every creature type has (CR 702.73a,
+/// 205.3m): a changeling is no Donkey.
+pub const fn is_rules_creature_type(subtype: SmallString) -> bool {
+    subtype >= 1 && (subtype as usize) <= CREATURE_TYPES.len()
 }
 
 // =============================================================================
@@ -407,6 +489,13 @@ impl SubtypeSet {
 
     pub fn contains(&self, s: SmallString) -> bool { self.0.contains(&s) }
 
+    /// Replace the creature types with `types` and leave every other
+    /// subtype as it is (CR 205.1a).
+    pub fn set_creature_types(&mut self, types: &SubtypeSet) {
+        self.0.retain(|s| !is_creature_type(*s));
+        self.0.extend(types.0.iter().copied());
+    }
+
     /// Test membership by name without interning. A name that has never
     /// been interned can never be in the set, so we return `false` for
     /// unknown names rather than mutating the interner.
@@ -560,13 +649,42 @@ mod tests {
 
     // --- String interner -----------------------------------------------------
 
-    // NOTE: handle 0 is RESERVED for the empty string (see `Default`), so a
-    // fresh interner starts at len 1 and the first user string gets handle 1.
+    // NOTE: handle 0 is RESERVED for the empty string (see `Default`), and
+    // the creature types follow it, so a fresh interner starts at `FRESH`
+    // strings and the first string of any other kind gets that handle.
+    const FRESH: usize = 1 + CREATURE_TYPES.len() + UNLISTED_CREATURE_TYPES.len();
+
+    /// A1.5ir: the creature types have the same handles in every interner,
+    /// and nothing else has one of them.
+    #[test]
+    fn the_creature_types_are_known_by_their_handles() {
+        let mut i = StringInterner::new();
+        assert_eq!(i.len(), FRESH, "a creature type is listed twice");
+        for name in CREATURE_TYPES.iter().chain(&UNLISTED_CREATURE_TYPES) {
+            let id = i.lookup(name).unwrap_or_else(|| panic!("{name} is interned"));
+            assert!(is_creature_type(id), "{name}");
+            assert_eq!(i.intern(name), id);
+        }
+        assert!(!is_creature_type(0), "the empty string");
+        assert!(!is_rules_creature_type(0));
+        for name in CREATURE_TYPES { assert!(is_rules_creature_type(i.intern(name)), "{name}"); }
+        for name in UNLISTED_CREATURE_TYPES { assert!(!is_rules_creature_type(i.intern(name)), "{name}"); }
+        for name in ["Forest", "Equipment", "Aura", "Vehicle", "Saga", "Jace", "Lightning Bolt"] {
+            assert!(!is_creature_type(i.intern(name)), "{name}");
+        }
+
+        // Setting the creature types leaves the other subtypes alone.
+        let mut set = SubtypeSet::from_names(&mut i, ["Human", "Wizard", "Vehicle", "Forest"]);
+        set.set_creature_types(&SubtypeSet::from_names(&mut i, ["Frog"]));
+        let mut names: Vec<&str> = set.iter().filter_map(|s| i.resolve(s)).collect();
+        names.sort_unstable();
+        assert_eq!(names, ["Forest", "Frog", "Vehicle"]);
+    }
 
     #[test]
     fn empty_string_is_reserved_at_handle_zero() {
         let i = StringInterner::new();
-        assert_eq!(i.len(), 1, "the reserved empty string");
+        assert_eq!(i.len(), FRESH, "the reserved empty string and the creature types");
         assert_eq!(i.resolve(0), Some(""), "handle 0 is \"\"");
         assert_eq!(i.lookup(""), Some(0));
         // SmallString::default() is 0 — an unset name resolves to "" (not a card).
@@ -579,7 +697,9 @@ mod tests {
         let a = i.intern("Goblin");
         let b = i.intern("Goblin");
         assert_eq!(a, b);
-        assert_eq!(i.len(), 2); // "" + "Goblin"
+        assert_eq!(i.len(), FRESH, "Goblin is a creature type, interned already");
+        assert_eq!(i.intern("Lightning Bolt"), i.intern("Lightning Bolt"));
+        assert_eq!(i.len(), FRESH + 1);
     }
 
     #[test]
@@ -588,7 +708,8 @@ mod tests {
         let a = i.intern("Goblin");
         let b = i.intern("Bear");
         assert_ne!(a, b);
-        assert_eq!(i.len(), 3); // "" + "Goblin" + "Bear"
+        assert_ne!(i.intern("Shock"), i.intern("Opt"));
+        assert_eq!(i.len(), FRESH + 2);
     }
 
     #[test]
@@ -608,11 +729,11 @@ mod tests {
     #[test]
     fn lookup_without_intern_does_not_add() {
         let mut i = StringInterner::new();
-        assert!(i.lookup("Elf").is_none());
-        assert_eq!(i.len(), 1); // just the reserved ""
-        i.intern("Elf");
-        assert_eq!(i.lookup("Elf"), Some(1)); // 0 is reserved for ""
-        assert!(i.lookup("Goblin").is_none());
+        assert!(i.lookup("Opt").is_none());
+        assert_eq!(i.len(), FRESH);
+        i.intern("Opt");
+        assert_eq!(i.lookup("Opt"), Some(FRESH as SmallString));
+        assert!(i.lookup("Shock").is_none());
     }
 
     #[test]
@@ -853,8 +974,8 @@ mod tests {
         let interner = StringInterner::new();
         let st = SubtypeSet::new();
         assert!(!st.contains_name(&interner, "PhantomType"));
-        // Unchanged — only the reserved "" is present (contains_name interns nothing).
-        assert_eq!(interner.len(), 1);
+        // Unchanged: contains_name interns nothing.
+        assert_eq!(interner.len(), StringInterner::new().len());
     }
 
     // --- PermanentStatus -----------------------------------------------------

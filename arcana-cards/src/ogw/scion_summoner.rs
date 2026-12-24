@@ -68,7 +68,10 @@ fn make_scion(
         None => return Vec::new(),
     };
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(scion);
+    // Two creature types, not one named for both (CR 205.3m).
+    for part in ["Eldrazi", "Scion"] {
+        if let Some(sym) = reg.interner().lookup(part) { subtypes.0.insert(sym); }
+    }
     // GAP: the token's "Sacrifice this token: Add {C}" activated mana ability
     // can't be attached (TokenDefinition.abilities holds only triggered
     // abilities). The bare 1/1 colorless Eldrazi Scion is minted.

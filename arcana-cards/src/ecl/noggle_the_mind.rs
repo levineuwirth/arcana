@@ -4,10 +4,9 @@
 //! "Flash. Enchant creature. Enchanted creature loses all abilities and is a
 //!  colorless Noggle with base power and toughness 1/1."
 //!
-//! Flash is a card keyword. The base-1/1 set is `attached_set_pt` and the
-//! Noggle type is `attached_subtypes`. "Loses all abilities" and "becomes
-//! colorless" (color REMOVAL — `attached_colors` is additive only) have no
-//! expressible primitives — GAP those.
+//! Flash is a card keyword. The base-1/1 set is `attached_set_pt`, the
+//! Noggle type is `attached_set_creature_types` and colorless is
+//! `attached_set_colors`. GAP: "loses all abilities" has no attached builder.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -57,8 +56,7 @@ fn etb_install(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "loses all abilities" (no abilities-removal primitive) and "is
-    // colorless" (attached_colors is additive — no color removal).
+    // GAP: "loses all abilities" (no abilities-removal primitive).
     let mut noggle_set = SubtypeSet::default();
     if let Some(sym) = reg.interner().lookup("Noggle") {
         noggle_set.0.insert(sym);
@@ -73,9 +71,16 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 noggle_set,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::attached_set_colors(
+                trig.source,
+                ColorSet::colorless(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },

@@ -5,8 +5,8 @@
 //! still a land."
 //!
 //! A land-animation Aura. ETB installs the bundle: attached_set_pt sets
-//! base 5/6, attached_types adds the creature type, attached_subtypes
-//! adds Treefolk, and attached_colors makes it green. The "still a land"
+//! base 5/6, attached_types adds the creature type, attached_set_creature_types
+//! adds Treefolk, and attached_set_colors makes it green. The "still a land"
 //! clause is preserved because the type-add is additive.
 
 use arcana_core::effects::Effect;
@@ -75,14 +75,14 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 treefolk,
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::green(),
                 Duration::WhileSourceOnBattlefield,

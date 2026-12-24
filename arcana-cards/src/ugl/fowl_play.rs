@@ -5,7 +5,7 @@
 //!  creature with base power and toughness 1/1."
 //!
 //! The "becomes a 1/1 Bird" animation: `attached_set_pt(1, 1)` +
-//! `attached_subtypes(Bird)`. "Loses all abilities" has no attached
+//! `attached_set_creature_types(Bird)`. "Loses all abilities" has no attached
 //! lose-all-abilities builder (only specific keyword removal).
 //! GAP: "loses all abilities".
 
@@ -70,7 +70,7 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 bird_set,
                 Duration::WhileSourceOnBattlefield,

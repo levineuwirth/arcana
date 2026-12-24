@@ -6,9 +6,9 @@
 //!  abilities, card types, and creature types."
 //!
 //! ETB-installs `attached_set_pt(0/1)` + `attached_types(Artifact)` +
-//! `attached_subtypes(Insect)` + `attached_keyword(Indestructible)`. The
-//! "loses all other abilities/card types/creature types" stripping is not
-//! fully expressible with the demonstrated additive builders — noted.
+//! `attached_set_creature_types(Insect)` + `attached_keyword(Indestructible)`. The
+//! creature types are set, so the others are lost; "loses all other
+//! abilities/card types" is not expressible — noted.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -53,8 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // NOTE: "loses all other abilities, card types, and creature types" is not
-    // expressible with additive attached_* builders — only the grants are set.
+    // NOTE: "loses all other abilities and card types" is not expressible;
+    // the creature types are set.
     let mut insect = SubtypeSet::default();
     if let Some(i) = reg.interner().lookup("Insect") {
         insect.0.insert(i);
@@ -76,7 +76,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 insect,
                 Duration::WhileSourceOnBattlefield,

@@ -5,7 +5,7 @@
 //!  and toughness 0/4 and loses all abilities."
 //!
 //! The base-P/T set is `attached_set_pt(0, 4)`; the Treefolk type is
-//! `attached_subtypes`. "loses all abilities" has no attached_* builder,
+//! `attached_set_creature_types`. "loses all abilities" has no attached_* builder,
 //! so that clause is GAP'd (the set-P/T + subtype are faithful).
 
 use arcana_core::effects::Effect;
@@ -73,7 +73,7 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 subs,
                 Duration::WhileSourceOnBattlefield,

@@ -61,7 +61,10 @@ fn make_scion(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
         None => return Vec::new(),
     };
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(scion);
+    // Two creature types, not one named for both (CR 205.3m).
+    for part in ["Eldrazi", "Scion"] {
+        if let Some(sym) = reg.interner().lookup(part) { subtypes.0.insert(sym); }
+    }
     let token = TokenDefinition {
         name: scion,
         colors: ColorSet::colorless(),

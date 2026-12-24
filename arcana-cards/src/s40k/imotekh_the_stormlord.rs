@@ -91,7 +91,10 @@ fn phaeron_make_warriors(
 ) -> Vec<Effect> {
     let warrior = reg.interner().lookup("Necron Warrior").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(warrior);
+    // Two creature types, not one named for both (CR 205.3m).
+    for part in ["Necron", "Warrior"] {
+        if let Some(sym) = reg.interner().lookup(part) { subtypes.0.insert(sym); }
+    }
     let token = TokenDefinition {
         name: warrior,
         colors: ColorSet::black(),

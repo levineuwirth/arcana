@@ -81,14 +81,14 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::white(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 wall,
                 Duration::WhileSourceOnBattlefield,

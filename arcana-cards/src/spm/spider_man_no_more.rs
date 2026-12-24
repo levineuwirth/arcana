@@ -5,10 +5,10 @@
 //!  toughness 1/1. It has defender and loses all other abilities. (It also
 //!  loses all other creature types.)"
 //!
-//! Partial: the Citizen subtype add and the defender grant are ETB-installed.
-//! The base-P/T setting (1/1), "loses all other abilities", and "loses all
-//! other creature types" are not expressible (attached_pt is additive only;
-//! no ability-/type-removal grant) — GAP.
+//! Partial: the creature types are set to Citizen and the defender grant is
+//! ETB-installed. The base-P/T setting (1/1) and "loses all other abilities"
+//! are not expressible (attached_pt is additive only; no ability-removal
+//! grant) — GAP.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -54,8 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     // GAP: base-P/T set to 1/1 (attached_pt is additive only); "loses all
-    // other abilities" and "loses all other creature types" — no removal
-    // grant builder.
+    // other abilities" — no removal grant builder.
     let citizen = reg
         .interner()
         .lookup("Citizen")
@@ -64,7 +63,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
     subtypes.0.insert(citizen);
     vec![
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 subtypes,
                 Duration::WhileSourceOnBattlefield,

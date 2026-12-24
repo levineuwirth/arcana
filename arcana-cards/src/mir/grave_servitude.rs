@@ -6,8 +6,8 @@
 //!  becomes sacrifices it at the beginning of the next cleanup step.
 //!  Enchant creature. Enchanted creature gets +3/-1 and is black."
 //!
-//! The +3/-1 is an ETB-installed attached_pt; "is black" is an additive
-//! attached_colors install. The conditional-flash / sacrifice-at-cleanup
+//! The +3/-1 is an ETB-installed attached_pt; "is black" is an
+//! attached_set_colors install, which replaces the colors. The conditional-flash / sacrifice-at-cleanup
 //! casting clause is not expressible in the demonstrated Aura API — noted as
 //! a gap (the static +3/-1 black grant is faithful).
 
@@ -69,7 +69,7 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::black(),
                 Duration::WhileSourceOnBattlefield,

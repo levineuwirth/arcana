@@ -886,6 +886,7 @@ Single permanent / card target (`id` from the first target):
 - `Effect::LoseAllAbilities { target: id, duration: Duration::EndOfTurn }`  — "target creature loses all abilities" (strips keyword abilities; pair with `Effect::SetBasePT` for "becomes a 1/1 with no abilities"). Use instead of GAP-ing "loses all abilities".
 - `Effect::AddType { target: id, types: TypeLine::ARTIFACT.into(), duration: Duration::EndOfTurn }`  — "target becomes an artifact / is also a creature [in addition to its other types]". Additive (keeps existing types). For permanent animation of a noncreature, combine with `Effect::SetBasePT`. Use instead of GAP-ing type changes.
 - `Effect::SetColor { target: id, colors: ColorSet::black(), duration: Duration::EndOfTurn }`  — "target becomes black" (replaces the color set; for two colors use `ColorSet::black() | ColorSet::green()`). Import `ColorSet` from `arcana_core::types`.
+- `Effect::InstallContinuousEffect { effect: ContinuousEffect::set_creature_types({BINDING}.source, id, subs, Duration::EndOfTurn) }`  — "target creature becomes a Frog" with NO "in addition": SETS its creature types (CR 205.1a: the ones it had are replaced, its other subtypes stay). `subs` is a `SubtypeSet` holding `reg.interner().lookup("Frog")` (a creature type is always interned). With "in addition to its other types" use `ContinuousEffect::add_subtypes` with the same arguments, which adds.
 - `Effect::Regenerate { target: id }`  ·  `Effect::Transform { target: id }`
 
 Two-object / combat:
@@ -1853,9 +1854,10 @@ EXPRESSIBLE vs GAP — pass `arcana_core::objects::NULL_OBJECT_ID` as the source
 - 'Equipped creature gets +P/+T.' → `ContinuousEffect::attached_pt(NULL_OBJECT_ID, P, T, Duration::WhileSourceOnBattlefield)`. Negative values are fine ('gets -1/-0' → `attached_pt(NULL_OBJECT_ID, -1, 0, …)`).
 - 'Equipped creature is a [subtype] in addition to its other types.' → `ContinuousEffect::attached_subtypes(NULL_OBJECT_ID, subs, Duration::WhileSourceOnBattlefield)` where `subs` is built in `register()` via `SubtypeSet::from_names(reg.interner_mut(), [\"Bird\"])`.
 - '… and is [color] in addition to its other colors.' → `ContinuousEffect::attached_colors(NULL_OBJECT_ID, ColorSet::white(), Duration::WhileSourceOnBattlefield)`.
+- With NO 'in addition' ('Equipped creature is a black Zombie') the creature types and the color are SET, not added (CR 205.1a, 105.3) → `ContinuousEffect::attached_set_creature_types(NULL_OBJECT_ID, subs, Duration::WhileSourceOnBattlefield)` and `ContinuousEffect::attached_set_colors(NULL_OBJECT_ID, ColorSet::black(), Duration::WhileSourceOnBattlefield)`.
 - 'Equipped creature is an artifact in addition to its other types.' → `ContinuousEffect::attached_types(NULL_OBJECT_ID, TypeLine::ARTIFACT.into(), Duration::WhileSourceOnBattlefield)`.
 - 'Equipped creature is every creature type.' → `ContinuousEffect::attached_every_creature_type(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield)` (changeling templating — tribal filters see it).
-- One-shot targeted builders (for resolved triggered/activated effects via `Effect::InstallContinuousEffect`, not printed statics): 'Target permanent becomes legendary in addition to its other supertypes.' → `ContinuousEffect::add_supertypes(0, target_id, SupertypeSet::new().with(SupertypeSet::LEGENDARY), <Duration>)`; 'Target creature becomes a [subtype] in addition to its other types.' → `ContinuousEffect::add_subtypes(0, target_id, subs, <Duration>)` (build `subs` via `reg.interner().lookup(...)`).
+- One-shot targeted builders (for resolved triggered/activated effects via `Effect::InstallContinuousEffect`, not printed statics): 'Target permanent becomes legendary in addition to its other supertypes.' → `ContinuousEffect::add_supertypes(0, target_id, SupertypeSet::new().with(SupertypeSet::LEGENDARY), <Duration>)`; 'Target creature becomes a [subtype] in addition to its other types.' → `ContinuousEffect::add_subtypes(0, target_id, subs, <Duration>)` (build `subs` via `reg.interner().lookup(...)`); 'Target creature becomes a [creature type]' with NO 'in addition' (Omnibian's Frog) SETS its creature types (CR 205.1a) → `ContinuousEffect::set_creature_types(0, target_id, subs, <Duration>)`.
 - 'Equipped creature loses [keyword].' → `ContinuousEffect::attached_loses_keyword(NULL_OBJECT_ID, KeywordAbility::Flying, Duration::WhileSourceOnBattlefield)`.
 - 'Equipped creature gets +1/+1 for each [thing].' → `ContinuousEffect::attached_pt_dynamic(NULL_OBJECT_ID, compute_fn, Duration::WhileSourceOnBattlefield)` where `compute_fn` is a module-level `fn(&GameState, ObjectId) -> (i32, i32)` receiving the EQUIPMENT's live id (read its controller via `state.objects.get(source)`, count whatever the card names, return the `(power, toughness)` delta — re-evaluated automatically as the board changes). For filterable board counts prefer `ContinuousEffect::attached_pt_per_match(NULL_OBJECT_ID, <ObjectFilter>, per_p, per_t, Duration::WhileSourceOnBattlefield)`.
 - 'Equipped creature gets +P/+T and has [keyword].' → put ALL matching builders in the same `.with_static(vec![...])` call: `ContinuousEffect::attached_pt(NULL_OBJECT_ID, P, T, Duration::WhileSourceOnBattlefield)` and `ContinuousEffect::attached_keyword(NULL_OBJECT_ID, KeywordAbility::Flying, Duration::WhileSourceOnBattlefield)` (one per keyword for 'has flying and vigilance'). `attached_keyword` follows the attachment dynamically exactly like `attached_pt` — also use it alone when the Equipment grants only a keyword with no P/T. Do NOT use `ContinuousEffect::grant_keyword` (fixed target id). Only `KeywordAbility` variants demonstrated in this prompt are valid.
@@ -1976,9 +1978,9 @@ ATTACHED-GRANT BUILDERS — pass `arcana_core::objects::NULL_OBJECT_ID` as the s
 - 'Enchanted creature can't attack.' → `ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield)`; '… can't block.' → `attached_cant_block`; 'can't attack OR block' → BOTH.
 - 'Enchanted creature can't be blocked.' → `ContinuousEffect::attached_cant_be_blocked(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield)`. (Conditional 'can't be blocked except by [X]' / 'by more than one' stays GAP.)
 - 'Enchanted creature doesn't untap during its controller's untap step.' → `ContinuousEffect::attached_dont_untap(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield)`.
-- 'Enchanted creature has base power and toughness X/Y' / 'is a 0/1' / '~becomes an X/Y creature' (Zendikon animations, Lignify, Ensoul Artifact) → `ContinuousEffect::attached_set_pt(NULL_OBJECT_ID, X, Y, Duration::WhileSourceOnBattlefield)` — SETS base P/T (vs additive `attached_pt`). For an animation that also adds types/subtypes/color/keywords (e.g. Zendikon 'becomes a 4/2 red Elemental with haste'), put `attached_set_pt` + `attached_types` + `attached_subtypes` + `attached_colors` + `attached_keyword` together in `.with_static(vec![...])`.
-- 'Enchanted creature is [color] [in addition].' → `ContinuousEffect::attached_colors(NULL_OBJECT_ID, ColorSet::blue(), Duration::WhileSourceOnBattlefield)` (ADDITIVE).
-- 'Enchanted creature is a(n) [subtype] [in addition to its other types].' → `ContinuousEffect::attached_subtypes(NULL_OBJECT_ID, SubtypeSet::from_names(reg.interner_mut(), [\"Angel\"]), Duration::WhileSourceOnBattlefield)`. Adding a card TYPE ('is also an artifact') → `attached_types(NULL_OBJECT_ID, TypeLine::ARTIFACT.into(), Duration::WhileSourceOnBattlefield)`.
+- 'Enchanted creature has base power and toughness X/Y' / 'is a 0/1' / '~becomes an X/Y creature' (Zendikon animations, Lignify, Ensoul Artifact) → `ContinuousEffect::attached_set_pt(NULL_OBJECT_ID, X, Y, Duration::WhileSourceOnBattlefield)` — SETS base P/T (vs additive `attached_pt`). For an animation that also changes types/subtypes/color/keywords (e.g. Zendikon 'is a 4/2 red Elemental creature with haste. It's still a land.'), put `attached_set_pt` + `attached_types` (ADDS the Creature card type, so it is still a land) + `attached_set_creature_types` + `attached_set_colors` + `attached_keyword` together in `.with_static(vec![...])`: with no 'in addition' the creature types and the color are SET (see the next two lines).
+- 'Enchanted creature is [color] in addition to its other colors.' → `ContinuousEffect::attached_colors(NULL_OBJECT_ID, ColorSet::blue(), Duration::WhileSourceOnBattlefield)` (ADDITIVE). With NO 'in addition' ('is a black Skeleton', 'is a colorless Noggle') the color is SET and replaces the colors it had (CR 105.3) → `ContinuousEffect::attached_set_colors(NULL_OBJECT_ID, ColorSet::black(), Duration::WhileSourceOnBattlefield)` (`ColorSet::colorless()` for colorless).
+- 'Enchanted creature is a(n) [subtype] in addition to its other types.' → `ContinuousEffect::attached_subtypes(NULL_OBJECT_ID, SubtypeSet::from_names(reg.interner_mut(), [\"Angel\"]), Duration::WhileSourceOnBattlefield)` (ADDITIVE). With NO 'in addition' ('is a blue Fish', 'becomes a Frog') the creature types are SET: the ones it had are replaced and its other subtypes stay (CR 205.1a) → `ContinuousEffect::attached_set_creature_types(NULL_OBJECT_ID, SubtypeSet::from_names(reg.interner_mut(), [\"Fish\"]), Duration::WhileSourceOnBattlefield)`. Never use the additive builder for a text that has no 'in addition'. Adding a card TYPE ('is also an artifact') → `attached_types(NULL_OBJECT_ID, TypeLine::ARTIFACT.into(), Duration::WhileSourceOnBattlefield)`.
 - 'Enchanted creature gets +P/+T AND has [keyword]' (and any combination) → put ALL matching builders in one `.with_static(vec![...])`.
 
 CONTROL-CHANGE Auras ('You control enchanted creature' — Control Magic, Mind Control) use a two-trigger mutate/revert (NOT an `attached_*` builder): `with_enchant(TargetFilter::Creature)` plus TWO triggered abilities: (1) `id: 1`, `SelfEntersBattlefield` → `vec![Effect::ChangeControl {{ target: host, new_controller: trig.controller }}]` where `host = state.object_or_lki(trig.source).and_then(|o| o.attached_to)`; (2) `id: 2`, `TriggerCondition::SelfLeavesBattlefield`, `trigger_zones: vec![Zone::Battlefield]` → revert control to `host`'s owner (`state.object_or_lki(host).owner`). Guard both with `let Some(host) = ... else {{ return Vec::new(); }}`.
@@ -3571,6 +3573,11 @@ mod tests {
         );
         assert!(qp.user.contains("ContinuousEffect::add_supertypes"));
         assert!(qp.user.contains("ContinuousEffect::add_subtypes"));
+        // A1.5ir: "becomes a Frog" without "in addition" sets.
+        assert!(qp.user.contains("ContinuousEffect::set_creature_types"));
+        for sym in ["ContinuousEffect::attached_set_creature_types", "ContinuousEffect::attached_set_colors"] {
+            assert!(qp.user.contains(sym), "Equipment pack missing {sym}");
+        }
 
         // 5. Heat Stroke ("At end of combat, ...") routes to TriggeredEnchantment, not StaticEnchantment.
         let hs = mk_card(|c| {
@@ -3700,9 +3707,28 @@ mod tests {
         ] {
             assert!(ap.user.contains(sym), "Aura prompt missing {sym}");
         }
+        // A1.5ir: "is a black Skeleton" with no "in addition" sets the
+        // creature types and the color, and the prompt says which is which.
+        for sym in [
+            "ContinuousEffect::attached_set_creature_types",
+            "ContinuousEffect::attached_set_colors",
+            "Never use the additive builder for a text that has no 'in addition'",
+        ] {
+            assert!(ap.user.contains(sym), "Aura prompt missing {sym}");
+        }
+        assert!(!ap.user.contains("[in addition]"), "the additive builders are not offered for a text that sets");
+        assert!(
+            !ap.user.contains("`attached_subtypes` + `attached_colors`"),
+            "the animation line must not pair the additive builders with a text that sets"
+        );
 
         // Shared ENGINE_EFFECT_CATALOG teaches Effect::May for costless "you may …" clauses.
         let cat = effect_catalog("trig");
+        // A1.5ir: the shared catalog teaches the setting builder for "becomes a Frog".
+        assert!(
+            cat.contains("ContinuousEffect::set_creature_types(trig.source, id, subs"),
+            "shared effect catalog missing set_creature_types"
+        );
         assert!(
             cat.contains("Effect::May { player: trig.controller"),
             "shared effect catalog missing Effect::May guidance"

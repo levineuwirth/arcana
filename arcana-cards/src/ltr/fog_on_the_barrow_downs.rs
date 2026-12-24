@@ -5,8 +5,8 @@
 //!  Enchanted creature is a Spirit and can't attack or block. (It loses all
 //!  other creature types.)"
 //!
-//! Grants the host the Spirit subtype (attached_subtypes is additive, so the
-//! "loses all other creature types" clause is approximated) plus the standard
+//! Sets the host's creature types to Spirit (`attached_set_creature_types`,
+//! so it loses its other creature types) plus the standard
 //! can't-attack and can't-block markers.
 
 use arcana_core::effects::Effect;
@@ -52,14 +52,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // NOTE: "loses all other creature types" approximated by additive subtype.
+    // "Loses all other creature types": the creature types are set, not added.
     let mut spirit = SubtypeSet::default();
     if let Some(s) = reg.interner().lookup("Spirit") {
         spirit.0.insert(s);
     }
     vec![
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 spirit,
                 Duration::WhileSourceOnBattlefield,

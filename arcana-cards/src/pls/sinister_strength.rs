@@ -3,8 +3,8 @@
 //! Sinister Strength — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+1 and is black."
 //!
-//! ETB installs attached_pt(+3, +1) plus attached_colors(black) (the
-//! color grant is additive).
+//! ETB installs attached_pt(+3, +1) plus attached_set_colors(black), which
+//! replaces the colors.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -62,7 +62,7 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::black(),
                 Duration::WhileSourceOnBattlefield,

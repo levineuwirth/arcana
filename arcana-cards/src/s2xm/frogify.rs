@@ -4,10 +4,10 @@
 //! "Enchant creature. Enchanted creature loses all abilities and is a blue
 //!  Frog creature with base power and toughness 1/1."
 //!
-//! Modeled with `attached_set_pt` (base 1/1) + `attached_colors(blue)` +
-//! `attached_subtypes(Frog)`. "loses all abilities" and "loses all other
-//! card types and creature types" have no removal/clear builder — the
-//! additive grants approximate the animation. GAP: ability/type clearing.
+//! Modeled with `attached_set_pt` (base 1/1) + `attached_set_colors(blue)` +
+//! `attached_set_creature_types(Frog)`, which replace the colors and the
+//! creature types. "loses all abilities" and "loses all other card types"
+//! have no removal/clear builder. GAP: ability/card-type clearing.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -56,8 +56,8 @@ fn etb_install(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "loses all abilities" / "loses all other card and creature types"
-    // have no removal/clear builder — additive grants approximate.
+    // GAP: "loses all abilities" / "loses all other card types" have no
+    // removal/clear builder.
     let frog = reg.interner().lookup("Frog").unwrap_or_default();
     let mut s = SubtypeSet::default();
     s.0.insert(frog);
@@ -71,14 +71,14 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_colors(
+            effect: ContinuousEffect::attached_set_colors(
                 trig.source,
                 ColorSet::blue(),
                 Duration::WhileSourceOnBattlefield,
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_creature_types(
                 trig.source,
                 s,
                 Duration::WhileSourceOnBattlefield,

@@ -59,7 +59,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
         flag.0.insert(f);
     }
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_subtypes(
+        effect: ContinuousEffect::attached_set_creature_types(
             trig.source,
             flag,
             Duration::WhileSourceOnBattlefield,
