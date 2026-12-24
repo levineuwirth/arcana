@@ -787,6 +787,247 @@ mod tests {
         }
     }
 
+    /// A1.5gu's head-to-heads as shards, in [`top_of_search_shard`]'s design:
+    /// one sampled policy on both seats, differing only in what its worlds
+    /// hold under the cards the decider's own pending choice is showing them
+    /// ([`crate::search::ShownRule`]: `seen`, the repair, the cards that are
+    /// there; `hidden`, the projection before it, other cards of the deck).
+    /// The five seed decks against each other, both seat orders, each arm on
+    /// each side of the same shuffle: 40 games a seed. It prints, each on a
+    /// line of its own:
+    ///
+    ///   `config,shown,<policy>,<budget>,<arm A>,<arm B>,<first seed>,<seeds>,<flips>,<k>/<K>,<decks>`
+    ///   `deck,<index>,<name>`
+    ///   `game,<seed>,<i>,<j>,<ab>,<flip>,<s0>,<s1>,<arm0>,<arm1>,<ending>,<actions>,<turns>,
+    ///    <casts0>,<casts1>,<order0>,<order1>,<dig0>,<dig1>,<search0>,<search1>,
+    ///    <other0>,<other1>,<asked0>,<asked1>,<differ0>,<differ1>,<reseed0>,<reseed1>,
+    ///    <scored>,<trace>,<seconds>`
+    ///
+    /// `order`, `dig`, `search` and `other` count a seat's decisions at which
+    /// its pending choice shows it a card its view would otherwise hide: an
+    /// ordering (scry, surveil), a pick from the top of a library, a search
+    /// of one, any other choice (a pick from a revealed hand, an explore). `asked` counts those with more than one legal
+    /// answer. At each of them two fresh policies of the game's budget, one
+    /// per arm and seeded alike, are asked beside the seat's own; `differ`
+    /// counts those where their answers differ. A third, the `seen` arm
+    /// under another seed, is asked too, and `reseed` counts those where it
+    /// answers differently from the first `seen`: how often the search's own
+    /// sampling moves the answer, which `differ` is read against.
+    ///
+    /// `SHOWN_POLICY` `vmc` (default: sampled-state `ValueMcPolicy` on the
+    /// material leaf, the web bot's search), `pimc` or `ismcts`;
+    /// `SHOWN_BUDGET` rollouts, samples or iterations, then step cap, then
+    /// candidates (default 6,25,10 for `vmc`, the web's Normal; 16,160,10
+    /// for PIMC; 80,200,16 for ISMCTS, its own default); `SHOWN_ARMS` (default
+    /// `seen,hidden`); `SHOWN_SEEDS` first,count (default 20261223,1);
+    /// `SHOWN_FLIPS` (default `0,1`); `SHOWN_DECKS`, playable indices whose
+    /// every pair is played (default the five seed decks), or `field`, each
+    /// deck of the field against the next: four games a deck a seed.
+    /// `CORPUS_MANIFEST`, as for the other field shards, pins the field to
+    /// the manifest's decks; without it every playable deck is the field.
+    /// `KAGGLE_DECKS=<dir> CORPUS_MANIFEST=$PWD/docs/a2-field/manifest-PI.csv CORPUS_SHARD=0/40 cargo test -p arcana-ai --release shown_by_choice_shard -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn shown_by_choice_shard() {
+        use crate::information_set::project_hiding_what_a_choice_shows;
+        use crate::search::{IsmctsPolicy, MaterialValue, PimcPolicy, ShownRule, StatePolicy, ValueMcPolicy};
+        use arcana_core::actions::{Action, ChoiceFollowUp, ChoiceKind};
+        use arcana_core::engine::{new_game, step, EngineYield};
+        use arcana_core::view::shown_by_pending_choice;
+        use std::hash::{Hash, Hasher};
+        use std::time::Instant;
+        // `top_of_search_shard`'s seed mix, verbatim.
+        fn mix4(a: u64, b: u64, c: u64, d: u64) -> u64 {
+            let mut x = a.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            for v in [b, c, d] {
+                x ^= v.wrapping_add(0x9E37_79B9_7F4A_7C15);
+                x = x.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+                x ^= x >> 27;
+            }
+            x = x.wrapping_mul(0x94D0_49BB_1331_11EB);
+            x ^= x >> 31;
+            x
+        }
+        let arm = |s: &str| match s {
+            "seen" => ShownRule::Seen,
+            "hidden" => ShownRule::Hidden,
+            _ => panic!("an arm is seen or hidden: {s}"),
+        };
+        let name = |t: ShownRule| match t {
+            ShownRule::Seen => "seen",
+            ShownRule::Hidden => "hidden",
+        };
+        let var = |k: &str, d: &str| std::env::var(k).unwrap_or_else(|_| d.to_string());
+        let policy = var("SHOWN_POLICY", "vmc");
+        let default_budget = match policy.as_str() {
+            "vmc" => "6,25,10",
+            "pimc" => "16,160,10",
+            "ismcts" => "80,200,16",
+            p => panic!("SHOWN_POLICY is vmc, pimc or ismcts: {p}"),
+        };
+        let budget: Vec<u64> = var("SHOWN_BUDGET", default_budget)
+            .split(',').map(|x| x.parse().expect("SHOWN_BUDGET is three numbers")).collect();
+        assert_eq!(budget.len(), 3, "SHOWN_BUDGET is rollouts or samples, step cap, candidates");
+        let arms_text = var("SHOWN_ARMS", "seen,hidden");
+        let (a, b) = arms_text.split_once(',').expect("SHOWN_ARMS is two arms");
+        let (arm_a, arm_b) = (arm(a), arm(b));
+        let seeds: Vec<u64> = var("SHOWN_SEEDS", "20261223,1")
+            .split(',').map(|x| x.parse().expect("SHOWN_SEEDS is first,count")).collect();
+        assert_eq!(seeds.len(), 2, "SHOWN_SEEDS is first,count");
+        let flips: Vec<u8> = var("SHOWN_FLIPS", "0,1")
+            .split(',').map(|x| x.parse().expect("SHOWN_FLIPS lists 0 and/or 1")).collect();
+        let wall: f64 = var("SHOWN_GAME_SECONDS", "1800").parse().expect("SHOWN_GAME_SECONDS");
+        let (k, shards) = std::env::var("CORPUS_SHARD")
+            .ok()
+            .map(|s| {
+                let (a, b) = s.split_once('/').expect("CORPUS_SHARD is k/K");
+                (a.parse::<usize>().expect("k"), b.parse::<usize>().expect("K"))
+            })
+            .unwrap_or((0, 1));
+        assert!(k < shards, "CORPUS_SHARD {k}/{shards}: k must be below K");
+
+        let base = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
+        let reg = arcana_cards::build_catalog();
+        let loaded = decks_from_dir(std::path::Path::new(&base).join("PI"), "PI", &reg)
+            .expect("read corpus dir");
+        let decks = require_manifest(playable_decks(&loaded, 60, 60));
+        // The decks and their pairings: a list plays every pair of it; the
+        // field plays each deck against the next, the last against the first.
+        let deck_text = var("SHOWN_DECKS", "6,9,19,41,43");
+        let (picked, pairs): (Vec<usize>, Vec<(usize, usize)>) = if deck_text == "field" {
+            let n = decks.len();
+            ((0..n).collect(), (0..n).map(|i| (i, (i + 1) % n)).collect())
+        } else {
+            let list: Vec<usize> = deck_text.split(',')
+                .map(|x| x.parse().expect("SHOWN_DECKS is field or deck indices")).collect();
+            assert!(list.iter().all(|&d| d < decks.len()), "SHOWN_DECKS names a deck past the field");
+            let mut pairs = Vec::new();
+            for (x, &i) in list.iter().enumerate() {
+                for &j in &list[x + 1..] { pairs.push((i, j)); }
+            }
+            (list, pairs)
+        };
+        println!();
+        println!("config,shown,{},{},{a},{b},{},{},{},{k}/{shards},{deck_text}",
+            policy,
+            budget.iter().map(|x| x.to_string()).collect::<Vec<_>>().join("/"),
+            seeds[0], seeds[1],
+            flips.iter().map(|x| x.to_string()).collect::<Vec<_>>().join("/"));
+        for &d in &picked {
+            println!("deck,{d},{}", decks[d].name);
+        }
+        let mut jobs = Vec::new();
+        for seed in seeds[0]..seeds[0] + seeds[1] {
+            for &(i, j) in &pairs {
+                for ab in ["A", "B"] {
+                    for &flip in &flips {
+                        jobs.push((seed, i, j, ab, flip));
+                    }
+                }
+            }
+        }
+        for (n, &(seed, i, j, ab, flip)) in jobs.iter().enumerate() {
+            if n % shards != k { continue; }
+            let t0 = Instant::now();
+            let engine_seed = mix4(seed, i as u64, j as u64, 0);
+            let (s0, s1, policy_seed) =
+                if ab == "A" { (i, j, engine_seed ^ 0xF00D) } else { (j, i, engine_seed ^ 0xBEEF) };
+            let seats = vec![decks[s0].cards.clone(), decks[s1].cards.clone()];
+            let rules = if flip == 0 { [arm_a, arm_b] } else { [arm_b, arm_a] };
+            let make = |seed: u64, rule: ShownRule| -> Box<dyn StatePolicy> {
+                if policy == "pimc" {
+                    let mut p = PimcPolicy::with_budget(seed, seats.clone(), budget[0] as u32,
+                        budget[1] as u32, budget[2] as usize);
+                    p.shown = rule;
+                    Box::new(p)
+                } else if policy == "ismcts" {
+                    let mut p = IsmctsPolicy::with_budget(seed, seats.clone(), budget[0] as u32,
+                        budget[1] as u32, budget[2] as usize);
+                    p.shown = rule;
+                    Box::new(p)
+                } else {
+                    let mut p = ValueMcPolicy::sampled_with_budget(Box::new(MaterialValue), seed,
+                        budget[0] as u32, budget[1] as u32, budget[2] as usize, seats.clone());
+                    p.shown = rule;
+                    Box::new(p)
+                }
+            };
+            let mut bots = [
+                make(policy_seed ^ 0xA, rules[0]),
+                make(policy_seed ^ 0xB, rules[1]),
+            ];
+            let (mut state, mut yld) = new_game(seats.clone(), &reg, engine_seed);
+            let mut hasher = std::collections::hash_map::DefaultHasher::new();
+            let (mut actions, mut scored) = (0u32, 0u32);
+            let mut casts = [0u32; 2];
+            // order, dig, search, other
+            let mut kinds = [[0u32; 2]; 4];
+            let mut asked = [0u32; 2];
+            let mut differ = [0u32; 2];
+            let mut reseed = [0u32; 2];
+            let ending = loop {
+                let (player, legal) = match &yld {
+                    EngineYield::GameOver(r) => break match r {
+                        arcana_core::state::GameResult::Win(0) => "win0",
+                        arcana_core::state::GameResult::Win(_) => "win1",
+                        _ => "draw",
+                    },
+                    EngineYield::PendingDecision { player, legal_actions, .. } =>
+                        (*player, legal_actions.clone()),
+                };
+                if actions >= 20_000 { break "action_cap"; }
+                if t0.elapsed().as_secs_f64() > wall { break "wall_cap"; }
+                if legal.len() > 1 { scored += 1; }
+                let p = player as usize;
+                // Does the pending choice show this seat a card its view
+                // would otherwise hide?
+                let before = project_hiding_what_a_choice_shows(&state, player);
+                let shows = shown_by_pending_choice(&state, player).iter()
+                    .any(|id| before.is_anonymous(*id));
+                if shows {
+                    let kind = match state.pending_choice.as_ref().map(|pc| &pc.kind) {
+                        Some(ChoiceKind::OrderCards { .. }) => 0,
+                        Some(ChoiceKind::PickCards { candidates, .. }) => {
+                            let library = candidates.first().and_then(|&id| state.objects.get(id))
+                                .is_some_and(|o| matches!(o.zone, arcana_core::zones::Zone::Library(_)));
+                            match state.pending_choice_follow_up {
+                                Some(ChoiceFollowUp::DigTopFinish { .. }) => 1,
+                                _ if library => 2,
+                                _ => 3,
+                            }
+                        }
+                        _ => 3,
+                    };
+                    kinds[kind][p] += 1;
+                    if legal.len() > 1 {
+                        asked[p] += 1;
+                        let probe = mix4(engine_seed, actions as u64, player as u64, 0x5E3);
+                        let seen = make(probe, ShownRule::Seen).choose(&state, &reg, player, &legal);
+                        let hidden = make(probe, ShownRule::Hidden).choose(&state, &reg, player, &legal);
+                        if seen != hidden { differ[p] += 1; }
+                        let again = make(probe ^ 0x9E37_79B9, ShownRule::Seen)
+                            .choose(&state, &reg, player, &legal);
+                        if seen != again { reseed[p] += 1; }
+                    }
+                }
+                let action = bots[p].choose(&state, &reg, player, &legal);
+                format!("{action:?}").hash(&mut hasher);
+                if matches!(action, Action::CastSpell { .. }) { casts[p] += 1; }
+                let (s, y) = step(state, action, &reg);
+                state = s; yld = y; actions += 1;
+                let size = state.objects.objects_in_zone(arcana_core::zones::Zone::Battlefield).count();
+                if size > 200 { break "board_cap"; }
+            };
+            println!(
+                "game,{seed},{i},{j},{ab},{flip},{s0},{s1},{},{},{ending},{actions},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{scored},{:016x},{:.2}",
+                name(rules[0]), name(rules[1]), state.turn.turn_number,
+                casts[0], casts[1], kinds[0][0], kinds[0][1], kinds[1][0], kinds[1][1],
+                kinds[2][0], kinds[2][1], kinds[3][0], kinds[3][1],
+                asked[0], asked[1], differ[0], differ[1], reseed[0], reseed[1],
+                hasher.finish(), t0.elapsed().as_secs_f64());
+        }
+    }
+
     /// The field is the manifest's decks in the manifest's order, whatever
     /// else is playable. A review found that one extra playable deck kept
     /// every digest and shifted indices; picking by name keeps every index,

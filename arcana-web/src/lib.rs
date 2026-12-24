@@ -1477,9 +1477,10 @@ impl GameCore {
                 if player == seat {
                     // This client is the one to act.
                     let mut vs = view_state(&view.state, self.reg, seat, &self.legal);
-                    // `view.state` anonymizes hidden zones; a search lets the
-                    // searching player see the real cards, so recompute the
-                    // picker from the authoritative state (ids are preserved).
+                    // `view.state` keeps the cards a search may find and
+                    // blanks the rest of the library; the picker lists the
+                    // whole searched zone, so recompute it from the
+                    // authoritative state (ids are preserved).
                     vs.choice = build_choice_view(
                         self.session.state(), self.reg, seat, &self.legal);
                     // So does a scry: show its cards, and name them in the

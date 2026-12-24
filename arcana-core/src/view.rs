@@ -263,9 +263,10 @@ pub struct ChoiceView {
 /// indexes, so each option carries the index that selects it.
 ///
 /// Pass the *authoritative* (un-anonymized) state: a library lives in a hidden
-/// zone, so an information-set projection blanks the very cards a search needs
-/// to reveal. The web layer recomputes this from `Session::state()` for that
-/// reason.
+/// zone, and an information-set projection keeps only the cards a search may
+/// find ([`shown_by_pending_choice`]), where the picker also lists the rest of
+/// the searched zone. The web layer recomputes this from `Session::state()`
+/// for that reason.
 ///
 /// Scoped to SEARCHABLE card zones (library / graveyard / exile). Battlefield
 /// and hand picks (sacrifice, discard, enlist, …) stay as on-board / text
@@ -357,6 +358,66 @@ fn pick_prompt(state: &GameState, candidates: &[ObjectId], min: u32, max: u32) -
         (_, Some(Zone::Hand(_))) => format!("Choose {} from your hand", many("card")),
         (_, Some(Zone::Battlefield)) => format!("Choose {}", many("permanent")),
         _ => format!("Choose {}", many("card")),
+    }
+}
+
+/// The cards the pending choice is showing the player who has to answer it,
+/// wherever they are: no player is asked to arrange or pick among cards they
+/// may not look at. That is the cards of a scry or a surveil, the candidates
+/// of a pick, every card looked at when the pick is from the top of a
+/// library, and the card an explore turned up that its player may put into
+/// the graveyard. Empty for any other player and for any other kind of
+/// choice. Sorted, each id once.
+///
+/// A projection for the chooser keeps these cards (`arcana-ai`'s
+/// `information_set::project`, roadmap A1.5gu): a search that samples
+/// worlds scores the answers on them, and an answer names its cards by id.
+///
+/// A player searching a library sees all of it, and this names only the
+/// cards the search may find. The rest are the remainder of a deck whose
+/// list is known, in an order the search ends by shuffling
+/// ([`library_shuffled_by_pending_choice`]); kept under their ids and in
+/// their places they would hand a sampled world the game's own order.
+/// [`looked_at`] and [`build_choice_view`] are what the web page draws for
+/// a person, from the authoritative state.
+pub fn shown_by_pending_choice(state: &GameState, perspective: PlayerId) -> Vec<ObjectId> {
+    use crate::actions::{ChoiceFollowUp, ChoiceKind};
+    let Some(pc) = state.pending_choice.as_ref().filter(|pc| pc.choosing_player == perspective) else {
+        return Vec::new();
+    };
+    let mut shown: Vec<ObjectId> = match &pc.kind {
+        ChoiceKind::OrderCards { cards, .. } => cards.clone(),
+        ChoiceKind::PickCards { candidates, .. } => {
+            let mut shown = candidates.clone();
+            if let Some(ChoiceFollowUp::DigTopFinish { looked_at, .. }) =
+                state.pending_choice_follow_up.as_ref()
+            {
+                shown.extend(looked_at.iter().copied());
+            }
+            shown
+        }
+        ChoiceKind::YesNo { .. } => match state.pending_choice_follow_up.as_ref() {
+            Some(ChoiceFollowUp::ExploreMayMill { card, .. }) => vec![*card],
+            _ => return Vec::new(),
+        },
+        _ => return Vec::new(),
+    };
+    shown.sort_unstable();
+    shown.dedup();
+    shown
+}
+
+/// The player whose library the answer to the pending choice shuffles,
+/// whatever the answer is: the library a search is going through. From here
+/// on its order tells nobody anything, the searcher included, so a
+/// projection does not keep it (roadmap A1.5gu).
+pub fn library_shuffled_by_pending_choice(state: &GameState) -> Option<PlayerId> {
+    use crate::actions::ChoiceFollowUp;
+    state.pending_choice.as_ref()?;
+    match state.pending_choice_follow_up.as_ref()? {
+        ChoiceFollowUp::MoveToZone { shuffle_library_owner, .. }
+        | ChoiceFollowUp::MoveToBattlefield { shuffle_library_owner, .. } => *shuffle_library_owner,
+        _ => None,
     }
 }
 
@@ -751,6 +812,73 @@ mod tests {
         let animated = card_view(&s, &reg, land);
         assert!(animated.is_land, "an animated land is still a land");
         assert_eq!((animated.power, animated.toughness), (Some(4), Some(4)));
+    }
+
+    /// What a pending choice shows the player answering it, and nobody
+    /// else: a scry's cards, a dig's whole look, the cards a search may
+    /// find, an explored card (roadmap A1.5gu).
+    #[test]
+    fn a_pending_choice_shows_its_cards_to_the_player_answering_it() {
+        use crate::actions::{CardDestination, ChoiceFollowUp};
+        use crate::objects::NULL_OBJECT_ID;
+        let ctx = || ChoiceContext::ResolvingStack(NULL_OBJECT_ID);
+        let board = || {
+            let mut s = GameState::new(2, 0);
+            let lib = seed_library(&mut s, 5);
+            let hand = s.allocate_object_id();
+            s.objects.insert(GameObject::new(hand, 0, Zone::Hand(0), 1, Characteristics::default()));
+            (s, lib, hand)
+        };
+
+        let (s, _, _) = board();
+        assert!(shown_by_pending_choice(&s, 0).is_empty(), "nothing is asked");
+
+        // A scry of two.
+        let (mut s, lib, _) = board();
+        s.push_pending_choice(0, ctx(), ChoiceKind::OrderCards {
+            cards: vec![lib[1], lib[0]],
+            allowed: vec![CardDestination::TopOfLibrary, CardDestination::BottomOfLibrary],
+        });
+        assert_eq!(shown_by_pending_choice(&s, 0), vec![lib[0], lib[1]]);
+        assert!(shown_by_pending_choice(&s, 1).is_empty(), "the other player is shown nothing");
+
+        // A look at the top three, of which one may be taken: all three.
+        let (mut s, lib, _) = board();
+        s.push_pending_choice(0, ctx(), ChoiceKind::PickCards { candidates: vec![lib[2]], min: 0, max: 1 });
+        s.pending_choice_follow_up = Some(ChoiceFollowUp::DigTopFinish {
+            player: 0,
+            looked_at: vec![lib[0], lib[1], lib[2]],
+            dest: crate::effects::DigDest::Hand,
+            rest: crate::effects::DigRest::BottomRandom,
+        });
+        assert_eq!(shown_by_pending_choice(&s, 0), vec![lib[0], lib[1], lib[2]]);
+
+        // A search with one card to find: that card, and the library is
+        // one the answer shuffles.
+        let (mut s, lib, _) = board();
+        assert_eq!(library_shuffled_by_pending_choice(&s), None, "nothing is asked");
+        s.push_pending_choice(0, ctx(), ChoiceKind::PickCards { candidates: vec![lib[3]], min: 0, max: 1 });
+        assert_eq!(library_shuffled_by_pending_choice(&s), None, "a pick that shuffles nothing");
+        s.pending_choice_follow_up = Some(ChoiceFollowUp::MoveToZone {
+            destination: Zone::Hand(0), reveal: false, shuffle_library_owner: Some(0),
+        });
+        assert_eq!(shown_by_pending_choice(&s, 0), vec![lib[3]]);
+        assert_eq!(library_shuffled_by_pending_choice(&s), Some(0));
+
+        // An explore that turned up a card its player may put into the
+        // graveyard: that card.
+        let (mut s, lib, _) = board();
+        s.push_pending_choice(0, ctx(), ChoiceKind::YesNo { prompt: 0 });
+        assert!(shown_by_pending_choice(&s, 0).is_empty(), "a yes or no about no card");
+        s.pending_choice_follow_up = Some(ChoiceFollowUp::ExploreMayMill { card: lib[0], player: 0 });
+        assert_eq!(shown_by_pending_choice(&s, 0), vec![lib[0]]);
+        assert!(shown_by_pending_choice(&s, 1).is_empty());
+
+        // A pick from a hand shows its candidates and no library.
+        let (mut s, _, hand) = board();
+        s.push_pending_choice(1, ctx(), ChoiceKind::PickCards { candidates: vec![hand], min: 1, max: 1 });
+        assert_eq!(shown_by_pending_choice(&s, 1), vec![hand], "the player choosing from a revealed hand");
+        assert!(shown_by_pending_choice(&s, 0).is_empty());
     }
 
     /// A pending `PickCards` over a subset of the library projects into

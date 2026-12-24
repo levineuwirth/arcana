@@ -35,7 +35,7 @@ use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 
-use crate::information_set::{determinize, project, sample_world, DeckList};
+use crate::information_set::{determinize, project, sample_world, DeckList, ObservableState};
 use crate::plays::{every_action, only_choice, top_candidates, Candidate, KeptPlan};
 
 /// A policy that chooses an action given the live game state (so it can
@@ -377,6 +377,8 @@ pub struct ValueMcPolicy {
     plan: KeptPlan,
     #[cfg(test)]
     pub(crate) top: TopRule,
+    #[cfg(test)]
+    pub(crate) shown: ShownRule,
 }
 
 /// Sampled-state mode's own state: the seat-ordered decklists worlds are
@@ -397,7 +399,8 @@ impl ValueMcPolicy {
         Self { value, rng: ChaCha8Rng::seed_from_u64(seed),
                rollouts, rollout_step_cap: cap, max_candidates, sampled: None,
                plan: KeptPlan::default(),
-               #[cfg(test)] top: TopRule::Plays }
+               #[cfg(test)] top: TopRule::Plays,
+               #[cfg(test)] shown: ShownRule::Seen }
     }
     /// As [`Self::with_budget`], but rolling out from worlds sampled from the
     /// decider's view (`decks` are the seats' starting decklists, as PIMC
@@ -413,6 +416,13 @@ impl ValueMcPolicy {
     /// Whether this policy rolls out from sampled worlds.
     pub fn is_sampled(&self) -> bool {
         self.sampled.is_some()
+    }
+    /// The decider's view its worlds are sampled from.
+    fn view(&self, state: &GameState, decider: PlayerId) -> ObservableState {
+        #[cfg(test)]
+        return self.shown.view(state, decider);
+        #[cfg(not(test))]
+        project(state, decider)
     }
     /// Drop any multi-action play queued from a prior decision (used at
     /// A2.5b burst boundaries so a pre-burst plan cannot fire post-burst).
@@ -448,8 +458,8 @@ impl ValueMcPolicy {
     fn score_pool(&mut self, state: &GameState, registry: &CardRegistry,
                   decider: PlayerId, legal: &[Action], pool: Vec<Candidate>) -> Vec<(Candidate, f32)> {
         let picks = select_candidates(&pool, self.max_candidates, &mut self.rng);
-        let worlds: Option<Vec<GameState>> = self.sampled.as_mut().map(|w| {
-            let view = project(state, decider);
+        let view = self.sampled.is_some().then(|| self.view(state, decider));
+        let worlds: Option<Vec<GameState>> = self.sampled.as_mut().zip(view).map(|(w, view)| {
             (0..self.rollouts)
                 .map(|_| {
                     let seed: u64 = w.rng.gen();
@@ -492,8 +502,8 @@ impl ValueMcPolicy {
         legal: &[Action],
         cands: &[Candidate],
     ) -> Vec<f32> {
-        let worlds: Option<Vec<GameState>> = self.sampled.as_mut().map(|w| {
-            let view = project(state, decider);
+        let view = self.sampled.is_some().then(|| self.view(state, decider));
+        let worlds: Option<Vec<GameState>> = self.sampled.as_mut().zip(view).map(|(w, view)| {
             (0..self.rollouts)
                 .map(|_| {
                     let seed: u64 = w.rng.gen();
@@ -586,6 +596,29 @@ impl StatePolicy for ValueMcPolicy {
     fn choose(&mut self, state: &GameState, registry: &CardRegistry,
               decider: PlayerId, legal: &[Action]) -> Action {
         self.choose_with_score(state, registry, decider, legal).0
+    }
+}
+
+/// What a sampled search's worlds hold under the cards the decider's own
+/// pending choice is showing them (A1.5gu). Only `Seen` ships: the cards
+/// that are there. `Hidden` is the projection before the repair, which
+/// dealt other cards of the deck onto those ids; it exists in test builds
+/// alone, for the head-to-heads that measure the repair.
+#[cfg(test)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum ShownRule {
+    Seen,
+    Hidden,
+}
+
+#[cfg(test)]
+impl ShownRule {
+    pub(crate) fn view(self, state: &GameState, decider: PlayerId) -> ObservableState {
+        match self {
+            ShownRule::Seen => project(state, decider),
+            ShownRule::Hidden =>
+                crate::information_set::project_hiding_what_a_choice_shows(state, decider),
+        }
     }
 }
 
@@ -986,17 +1019,19 @@ pub struct IsmctsPolicy {
     pub max_children: usize,
     /// UCB1 exploration constant.
     pub exploration: f32,
+    #[cfg(test)]
+    pub(crate) shown: ShownRule,
 }
 
 impl IsmctsPolicy {
     pub fn new(seed: u64, decks: Vec<DeckList>) -> Self {
-        Self { rng: ChaCha8Rng::seed_from_u64(seed), decks,
-               iterations: 80, rollout_step_cap: 200, max_children: 16, exploration: 1.0 }
+        Self::with_budget(seed, decks, 80, 200, 16)
     }
     pub fn with_budget(seed: u64, decks: Vec<DeckList>, iterations: u32,
                        cap: u32, max_children: usize) -> Self {
         Self { rng: ChaCha8Rng::seed_from_u64(seed), decks,
-               iterations, rollout_step_cap: cap, max_children, exploration: 1.0 }
+               iterations, rollout_step_cap: cap, max_children, exploration: 1.0,
+               #[cfg(test)] shown: ShownRule::Seen }
     }
 
     /// Actions to consider at a node: all of `legal` if small, else a STABLE
@@ -1095,6 +1130,9 @@ impl StatePolicy for IsmctsPolicy {
               decider: PlayerId, legal: &[Action]) -> Action {
         if legal.len() <= 1 { return legal[0].clone(); }
         if let Some(only) = only_choice(&every_action(legal)) { return only.plan[0].clone(); }
+        #[cfg(test)]
+        let view = self.shown.view(state, decider);
+        #[cfg(not(test))]
         let view = project(state, decider);
         let mut arena: Vec<IsNode> = vec![IsNode { player: decider, stats: HashMap::new() }];
         for _ in 0..self.iterations {
@@ -1151,6 +1189,8 @@ pub struct PimcPolicy {
     plan: KeptPlan,
     #[cfg(test)]
     pub(crate) top: TopRule,
+    #[cfg(test)]
+    pub(crate) shown: ShownRule,
 }
 
 impl PimcPolicy {
@@ -1162,7 +1202,16 @@ impl PimcPolicy {
         Self { rng: ChaCha8Rng::seed_from_u64(seed), decks,
                samples, rollout_step_cap: cap, max_candidates,
                plan: KeptPlan::default(),
-               #[cfg(test)] top: TopRule::Plays }
+               #[cfg(test)] top: TopRule::Plays,
+               #[cfg(test)] shown: ShownRule::Seen }
+    }
+
+    /// The decider's view its worlds are sampled from.
+    fn view(&self, state: &GameState, decider: PlayerId) -> ObservableState {
+        #[cfg(test)]
+        return self.shown.view(state, decider);
+        #[cfg(not(test))]
+        project(state, decider)
     }
 
     /// The pool its candidates are selected from: [`top_candidates`].
@@ -1346,7 +1395,7 @@ impl PimcPolicy {
 
     fn score_candidates(&mut self, state: &GameState, registry: &CardRegistry, decider: PlayerId,
                         cands: Vec<Candidate>) -> Vec<PimcScoredAction> {
-        let view = project(state, decider);
+        let view = self.view(state, decider);
         let any_play = cands.iter().any(|c| c.plan.len() > 1);
         let mut sums = vec![0.0f32; cands.len()];
         for _ in 0..self.samples {
