@@ -48,16 +48,22 @@ and a reason:
 `adapter` is assigned by the crate only to `unsupported` scenarios and to
 assertions it cannot check. The other classes are a person's judgment.
 
+The reason of an `adapter` line on a `partial` or `unsupported` scenario is
+the crate's own: what it could not do, or the keys it left unchecked. It
+follows the run. To say more of such a scenario, give it another class.
+
 The test fails when something unlisted does not pass, when something listed
-passes, when an outcome is not the one listed, or when fewer scenarios are
-selected than before. The message prints the lines to add, remove or replace.
+passes, when an outcome is not the one listed, when the crate's own reason
+for a line is not the one listed, or when fewer scenarios are selected than
+before. The message prints the lines to add, remove or replace.
 
 - **A repair** makes listed scenarios pass: remove their lines in the same
   commit.
 - **New cards** make more scenarios run, and some will not pass. Read each,
   add its line with a class, and raise `selected`.
 - `PREME_ORACLE_UPDATE=1` does both. It keeps the class and reason of a line
-  whose outcome did not change. Read the diff before committing it.
+  whose outcome did not change, unless they are the crate's own. Read the
+  diff before committing it.
 
 ## What to know when reading a failure
 

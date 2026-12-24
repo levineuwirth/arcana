@@ -18,14 +18,14 @@ use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::legal_actions::{auto_tap_for, is_mana_activation, legal_actions};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::ObjectId;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::replacement::ReplacementDuration;
 use arcana_core::state::{GameResult, GameState};
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetSelection};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition};
 use arcana_core::turn::{Phase, Step as TurnStep};
-use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId};
+use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 use serde_yaml_ng::{Mapping, Value};
 
@@ -164,6 +164,41 @@ const BINDS: [&str; 2] = ["bind", BIND_ANY];
 /// How the suite writes a reference into text it leaves out
 /// (`LOCAL-card-<hash>-<from>-<to>`).
 const LOCAL: &str = "LOCAL-";
+
+/// The suite's words for the card types, the supertypes and the colors.
+const TYPES: [(&str, u16); 9] = [
+    ("Artifact", TypeLine::ARTIFACT), ("Battle", TypeLine::BATTLE), ("Creature", TypeLine::CREATURE),
+    ("Enchantment", TypeLine::ENCHANTMENT), ("Instant", TypeLine::INSTANT), ("Kindred", TypeLine::KINDRED),
+    ("Land", TypeLine::LAND), ("Planeswalker", TypeLine::PLANESWALKER), ("Sorcery", TypeLine::SORCERY),
+];
+const SUPERTYPES: [(&str, u8); 4] = [
+    ("Basic", SupertypeSet::BASIC), ("Legendary", SupertypeSet::LEGENDARY),
+    ("Snow", SupertypeSet::SNOW), ("World", SupertypeSet::WORLD),
+];
+const COLORS: [(&str, Color); 5] = [
+    ("white", Color::White), ("blue", Color::Blue), ("black", Color::Black),
+    ("red", Color::Red), ("green", Color::Green),
+];
+
+/// Every word the suite has for `key` (`types`, `supertypes` or `colors`),
+/// each with whether `c` is that.
+fn words(key: &str, c: &Characteristics) -> Vec<(&'static str, bool)> {
+    match key {
+        "types" => TYPES.iter().map(|(w, t)| (*w, c.types.has(*t))).collect(),
+        "supertypes" => SUPERTYPES.iter().map(|(w, s)| (*w, c.supertypes.has(*s))).collect(),
+        _ => COLORS.iter().map(|(w, color)| (*w, c.colors.contains(*color))).collect(),
+    }
+}
+
+/// A list of names as a set. `None` for anything else.
+fn names(v: &Value) -> Option<BTreeSet<&str>> {
+    v.as_sequence()?.iter().map(Value::as_str).collect()
+}
+
+/// A set of names as the suite would write the list.
+fn list(names: &BTreeSet<&str>) -> String {
+    format!("[{}]", names.iter().copied().collect::<Vec<_>>().join(", "))
+}
 
 impl<'a> Game<'a> {
     // --- Setup ---------------------------------------------------------------
@@ -1306,6 +1341,9 @@ impl<'a> Game<'a> {
     {
         let (mut wrong, mut unread) = (Vec::new(), Vec::new());
         let object = self.state.objects.get(id);
+        // What the object is now, under every effect on it (CR 613).
+        let now = self.state.characteristics_view(id);
+        let now = now.as_deref();
         for (k, w) in want {
             let k = k.as_str().unwrap_or_default();
             let mut no = |got: String| wrong.push(format!("{label} {k} is {got}, not {}", show(w)));
@@ -1317,7 +1355,8 @@ impl<'a> Game<'a> {
                 // does not ship cannot be read here.
                 ("name", Some(_)) if w.as_str().is_some_and(|n| n.starts_with(LOCAL)) => unread.push(k.to_string()),
                 ("name", Some(o)) => {
-                    let name = self.registry.interner().resolve(o.characteristics.name).unwrap_or("?");
+                    let name = now.map_or(o.characteristics.name, |c| c.name);
+                    let name = self.registry.interner().resolve(name).unwrap_or("?");
                     fn bare(n: &str, token: bool) -> &str {
                         if token { n.strip_suffix(" Token").unwrap_or(n) } else { n }
                     }
@@ -1364,6 +1403,61 @@ impl<'a> Game<'a> {
                         no(format!("{{{}}}", has.join(", ")));
                     }
                 }
+                // A list is all of them: `colors: []` is a colorless object.
+                ("types" | "supertypes" | "colors", Some(_)) => match (now, names(w)) {
+                    (Some(c), Some(want)) => {
+                        let words = words(k, c);
+                        let has: BTreeSet<&str> = words.iter().filter(|(_, is)| *is).map(|(w, _)| *w).collect();
+                        if want.iter().any(|n| !words.iter().any(|(w, _)| w == n)) {
+                            // A word this crate has no reading of.
+                            unread.push(k.to_string());
+                        } else if has != want {
+                            wrong.push(format!("{label} {k} is {}, not {}", list(&has), list(&want)));
+                        }
+                    }
+                    _ => unread.push(k.to_string()),
+                },
+                // A list is all of them; `includes` and `excludes` name some.
+                ("subtypes", Some(_)) => {
+                    let Some(c) = now else { unread.push(k.to_string()); continue };
+                    let has: BTreeSet<&str> = c.subtypes.iter()
+                        .filter_map(|s| self.registry.interner().resolve(s)).collect();
+                    fn part<'v>(m: &'v Mapping, key: &str) -> Option<BTreeSet<&'v str>> {
+                        m.get(key).map_or(Some(BTreeSet::new()), names)
+                    }
+                    let asked = match w {
+                        Value::Mapping(m) if m.keys().all(|k| matches!(k.as_str(), Some("includes" | "excludes")))
+                            => part(m, "includes").zip(part(m, "excludes")).map(|(i, e)| (i, e, false)),
+                        _ => names(w).map(|all| (all, BTreeSet::new(), true)),
+                    };
+                    let Some((includes, excludes, all)) = asked else { unread.push(k.to_string()); continue };
+                    // An object that is every creature type (CR 702.73a) has
+                    // a name it does not list if the name is a creature
+                    // type, and nothing here says which names are.
+                    let open = c.every_creature_type
+                        && (all || includes.iter().chain(&excludes).any(|n| !has.contains(n)));
+                    let has_all = includes.iter().all(|n| has.contains(n));
+                    if let Some(out) = excludes.iter().find(|n| has.contains(*n)) {
+                        wrong.push(format!("{label} subtypes is {}, {out} among them", list(&has)));
+                    } else if open {
+                        unread.push(k.to_string());
+                    } else if all && has != includes {
+                        wrong.push(format!("{label} subtypes is {}, not {}", list(&has), list(&includes)));
+                    } else if !has_all {
+                        wrong.push(format!("{label} subtypes is {}, without {}", list(&has),
+                            list(&includes.difference(&has).copied().collect())));
+                    }
+                }
+                ("mana_value", Some(o)) => match now {
+                    Some(c) => {
+                        // The X of a spell on the stack counts (CR 202.3e),
+                        // and the state reads that from the object.
+                        let n = if o.zone == Zone::Stack { self.state.mana_value_of(o) }
+                            else { c.mana_cost.as_ref().map_or(0, ManaCost::mana_value) };
+                        if w.as_u64() != Some(u64::from(n)) { no(n.to_string()); }
+                    }
+                    None => unread.push(k.to_string()),
+                },
                 ("has" | "lacks", Some(_)) => for name in w.as_sequence().into_iter().flatten() {
                     match name.as_str().and_then(keyword) {
                         Some(kw) => if self.state.has_keyword(id, &kw) != (k == "has") {
@@ -1416,10 +1510,16 @@ mod tests {
     /// scenario goes on with `then`. The game as it stood at the end, and
     /// what stopped it.
     fn after_dragon_fodder<'a>(registry: &'a CardRegistry, then: &str) -> (Game<'a>, Result) {
-        let doc: Value = serde_yaml_ng::from_str(&format!(
+        played(registry, &format!(
             "setup:\n  alice:\n    hand: [{{fodder: Dragon Fodder}}]\n    \
              battlefield: [{{m1: Mountain}}, {{card: Mountain, count: 2}}]\n  bob: {{}}\n\
-             steps:\n  - cast: {{card: fodder}}\n  - pass_until: stack_empty\n{then}")).expect("valid YAML");
+             steps:\n  - cast: {{card: fodder}}\n  - pass_until: stack_empty\n{then}"))
+    }
+
+    /// The scenario `text` played through: the game as it stood at the end,
+    /// and what stopped it.
+    fn played<'a>(registry: &'a CardRegistry, text: &str) -> (Game<'a>, Result) {
+        let doc: Value = serde_yaml_ng::from_str(text).expect("valid YAML");
         let script = crate::scenario::script(&doc).expect("a scenario this crate reads");
         let mut game = Game::set_up(&script.setup, registry).unwrap_or_else(|_| panic!("sets up"));
         let mut stop = Ok(());
@@ -1506,5 +1606,102 @@ mod tests {
         assert!(game.unchecked.contains("bind.name"), "{:?}", game.unchecked);
         let (_, stop) = after_dragon_fodder(&registry, &format!("  - expect:\n      bind:\n        a: {local}\n"));
         assert_eq!(stop, Err(Unsupported("bind.name".into())));
+    }
+
+    /// One expectation of `label` after Dragon Fodder, with a Goblin bound
+    /// as `a`: what stopped the scenario, and what was left unchecked.
+    fn goblin_is(registry: &CardRegistry, label: &str, what: &str) -> (Result, BTreeSet<String>) {
+        let (game, stop) = after_dragon_fodder(registry, &format!(
+            "  - expect:\n      bind_any:\n        a: {GOBLIN}\n  - expect:\n      {label}: {what}\n"));
+        (stop, game.unchecked)
+    }
+
+    /// A1.5iq: what an object is, by its types, supertypes, subtypes, colors
+    /// and mana value. A list is all of them, so an empty one says the
+    /// object has none.
+    #[test]
+    fn an_objects_types_colors_and_mana_value_are_read() {
+        let registry = registry();
+        for (label, what) in [
+            ("a", "{types: [Creature], supertypes: [], subtypes: [Goblin], colors: [red], mana_value: 0}"),
+            ("m1", "{types: [Land], supertypes: [Basic], subtypes: [Mountain], colors: [], mana_value: 0}"),
+            ("fodder", "{zone: graveyard, types: [Sorcery], subtypes: [], colors: [red], mana_value: 2}"),
+        ] {
+            assert_eq!(goblin_is(&registry, label, what), (Ok(()), BTreeSet::new()), "{label}: {what}");
+        }
+        for (label, what, why) in [
+            ("a", "{types: [Artifact, Creature]}", "a types is [Creature], not [Artifact, Creature]"),
+            ("a", "{types: []}", "a types is [Creature], not []"),
+            ("m1", "{supertypes: []}", "m1 supertypes is [Basic], not []"),
+            ("m1", "{supertypes: [Basic, Snow]}", "m1 supertypes is [Basic], not [Basic, Snow]"),
+            ("a", "{subtypes: [Goblin, Warrior]}", "a subtypes is [Goblin], not [Goblin, Warrior]"),
+            ("a", "{subtypes: []}", "a subtypes is [Goblin], not []"),
+            ("a", "{colors: []}", "a colors is [red], not []"),
+            ("a", "{colors: [black, red]}", "a colors is [red], not [black, red]"),
+            ("m1", "{colors: [red]}", "m1 colors is [], not [red]"),
+            ("fodder", "{mana_value: 0}", "fodder mana_value is 2, not 0"),
+        ] {
+            let (stop, _) = goblin_is(&registry, label, what);
+            assert!(matches!(&stop, Err(Fail(said)) if said.contains(why)), "{label}: {what}: {stop:?}");
+        }
+    }
+
+    /// `includes` and `excludes` say something of an object's subtypes
+    /// without listing them all.
+    #[test]
+    fn some_subtypes_are_asked_for_without_the_rest() {
+        let registry = registry();
+        for what in ["{includes: [Goblin]}", "{excludes: [Warrior]}", "{includes: [Goblin], excludes: [Warrior, Elf]}"] {
+            assert_eq!(goblin_is(&registry, "a", &format!("{{subtypes: {what}}}")), (Ok(()), BTreeSet::new()), "{what}");
+        }
+        for (what, why) in [
+            ("{includes: [Goblin, Warrior]}", "a subtypes is [Goblin], without [Warrior]"),
+            ("{excludes: [Goblin]}", "a subtypes is [Goblin], Goblin among them"),
+            ("{includes: [Goblin], excludes: [Goblin]}", "Goblin among them"),
+        ] {
+            let (stop, _) = goblin_is(&registry, "a", &format!("{{subtypes: {what}}}"));
+            assert!(matches!(&stop, Err(Fail(said)) if said.contains(why)), "{what}: {stop:?}");
+        }
+    }
+
+    /// What this crate has no reading of is left unchecked, not passed: a
+    /// word it does not know, a shape it does not know, and a name asked of
+    /// an object that is every creature type (CR 702.73a), since nothing
+    /// here says which names are creature types.
+    #[test]
+    fn a_type_this_crate_cannot_read_is_left_unchecked() {
+        let registry = registry();
+        let left = |key: &str| (Ok(()), BTreeSet::from([format!("object.{key}")]));
+        assert_eq!(goblin_is(&registry, "a", "{types: [Dungeon]}"), left("types"));
+        assert_eq!(goblin_is(&registry, "a", "{colors: red}"), left("colors"));
+        assert_eq!(goblin_is(&registry, "a", "{subtypes: {only: [Goblin]}}"), left("subtypes"));
+
+        let changeling = |what: &str| {
+            let (game, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    battlefield: [{{w: Woodland Changeling}}]\n  bob: {{}}\n\
+                 steps:\n  - expect:\n      w: {{subtypes: {what}}}\n"));
+            (stop, game.unchecked)
+        };
+        assert_eq!(changeling("{includes: [Shapeshifter]}"), (Ok(()), BTreeSet::new()), "it lists that one");
+        assert_eq!(changeling("{includes: [Shapeshifter, Elf]}"), left("subtypes"));
+        assert_eq!(changeling("{excludes: [Forest]}"), left("subtypes"));
+        assert_eq!(changeling("[Shapeshifter]"), left("subtypes"));
+        let (stop, _) = changeling("{excludes: [Shapeshifter]}");
+        assert!(matches!(&stop, Err(Fail(said)) if said.contains("Shapeshifter among them")), "{stop:?}");
+    }
+
+    /// A description that binds a label is read with the same keys.
+    #[test]
+    fn a_bind_fits_by_type_and_color() {
+        let registry = registry();
+        let (game, stop) = after_dragon_fodder(&registry,
+            "  - expect:\n      bind:\n        m: {types: [Land], subtypes: [Mountain], zone: battlefield, tapped: false}\n\
+             \x20 - expect:\n      bind_any:\n        g: {types: [Creature], colors: [red], mana_value: 0}\n");
+        assert_eq!(stop, Ok(()));
+        assert!(game.unchecked.is_empty(), "{:?}", game.unchecked);
+        assert_ne!(game.id("m"), game.id("m1"));
+        assert!(game.state.objects.get(game.id("g").expect("g is bound")).unwrap().is_token);
+        let (_, stop) = after_dragon_fodder(&registry, "  - expect:\n      bind_any:\n        g: {types: [Creature], colors: [green]}\n");
+        assert!(matches!(&stop, Err(Fail(said)) if said.contains("nothing fits g")), "{stop:?}");
     }
 }
