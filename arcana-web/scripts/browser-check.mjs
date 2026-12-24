@@ -19,7 +19,7 @@
 // --chrome, $CHROME, or the Playwright cache's Chrome for Testing; it is
 // driven over the DevTools protocol with Node's own WebSocket, no package.
 //
-// For each of /, /duel, /deck, /decks, /library, /games, /analysis, the record
+// For each of /, /duel, /deck, /decks, its library, /games, /analysis, the record
 // of the seeded game's deck and the seeded game's own page,
 // in dark, light and cappuccino, at
 // 390x844, 1000x800 and 1440x900, it requires:
@@ -123,7 +123,7 @@ import { inflateSync } from "node:zlib";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = [["hub", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["library", "/library"], ["games", "/games"],
+const PAGES = [["hub", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["library", "/decks?view=library"], ["games", "/games"],
                ["analysis", "/analysis"]];
 const THEMES = ["dark", "light", "cappuccino"];
 const WIDTHS = [[390, 844], [1000, 800], [1440, 900]];
@@ -1317,7 +1317,7 @@ async function libraryCheck(cdp, fail) {
   const first = await cdp.eval(`({ names: ${rows}, lead: document.querySelector(".lead").textContent,
     acts: [...document.querySelectorAll(".lists > li")[0].querySelectorAll(".acts a, .acts button")].map((e) => e.textContent) })`);
   if (String(first.names) !== "Library Burn,Library Elves" || !/^2 lists ready to play, of 3 /.test(first.lead)
-      || String(first.acts) !== "Play,Play against,Add to My Decks") fail(`the library shows ${JSON.stringify(first)}`);
+      || String(first.acts) !== "Play,Play against,Add to yours") fail(`the library shows ${JSON.stringify(first)}`);
   await cdp.eval(`document.querySelector(".filters input[type=checkbox]").click()`);
   await settle(`document.querySelectorAll(".lists > li").length === 3`, "the list with a missing card is not shown when asked for");
   const short = await cdp.eval(`(() => {
@@ -1342,7 +1342,7 @@ async function libraryCheck(cdp, fail) {
   loaded = cdp.once("Page.loadEventFired", 60000);
   await cdp.eval(`(() => { const s = document.getElementById("your-deck"); s.value = "__library"; s.dispatchEvent(new Event("change")); })()`);
   await loaded;
-  if (!await settle(`!!document.querySelector(".picking") && document.querySelectorAll(".lists > li").length === 2`, "the library did not open to choose a deck")) return;
+  if (!await settle(`!!document.querySelector(".picking:not([hidden])") && getComputedStyle(document.getElementById("which")).display === "none" && document.querySelectorAll(".lists.library > li").length === 2`, "the library did not open to choose a deck")) return;
   const pick = await cdp.eval(`[...document.querySelectorAll(".lists > li")[0].querySelectorAll(".acts a, .acts button")].map((e) => e.textContent)`);
   if (String(pick) !== "Choose") fail(`choosing a deck offers ${pick}`);
   loaded = cdp.once("Page.loadEventFired", 60000);
@@ -1447,6 +1447,78 @@ async function recordCheck(cdp, fail) {
       fail(`the bot's record with the list shows ${JSON.stringify(theirs)}`);
     }
   } else if (seen.chips.length) fail(`one pilot, and the page offers ${JSON.stringify(seen.chips)}`);
+}
+
+/** Decks: the player's lists and the library's behind one switch, one search
+    over both, a row that opens to its cards and the deck's own fields, and a
+    deck's record read from the kept games by the key the server gives it (D58). */
+async function decksCheck(cdp, fail) {
+  const wait = `const until = async (f) => { for (let i = 0; i < 80 && !f(); i++) await new Promise((r) => setTimeout(r, 50)); return !!f(); };`;
+  const type = `const type = (text) => { const b = document.getElementById("search"); b.value = text; b.dispatchEvent(new Event("input")); };`;
+  const yours = `[...document.querySelectorAll(".lists.yours > li")].map((li) => [li.className, li.querySelector(".name button").textContent])`;
+  const seen = await cdp.eval(`(async () => {
+    ${wait} ${type}
+    await until(() => document.querySelectorAll(".lists.yours > li").length === 3);
+    const out = { rows: ${yours}, n: document.getElementById("n-yours").textContent, pressed: document.getElementById("see-yours").getAttribute("aria-pressed"),
+      banner: getComputedStyle(document.getElementById("picking")).display };
+    type("gruul"); out.byName = ${yours}.map((r) => r[1]);
+    type("lava spike"); out.byCard = ${yours}.length;
+    type("no such thing"); out.none = [document.querySelectorAll(".lists.yours > li").length, (document.querySelector("#view .empty") || {}).textContent];
+    type("");
+    // A row opens to its cards and the deck's own fields; its name in a game is kept on the deck.
+    const id = Arcana.Decks.list().find((d) => d.name === "Mono-Red Burn").id;
+    const row = () => document.querySelector('.lists.yours > li[data-id="' + id + '"]');
+    row().querySelector(".name button").click();
+    out.cards = (row().querySelector(".cards") || {}).textContent || "";
+    out.does = [...row().querySelectorAll(".does a, .does button")].map((e) => e.textContent);
+    const name = row().querySelector(".about input");
+    name.value = "Red Deck Wins"; name.dispatchEvent(new Event("change"));
+    await until(() => row() && row().querySelector(".name button").textContent === "Red Deck Wins");
+    out.named = [row().querySelector(".name button").textContent, (Arcana.Decks.get(id).identity || {}).name, !!row().querySelector(".detail")];
+    Arcana.Decks.setIdentity(id, null);
+    row().querySelector(".name button").click();
+    // The list the seeded game was played with, kept as a deck: its row has that game.
+    const rows = (await (await fetch("/records/store")).json()).rows, me = rows.find((r) => r.human);
+    const count = new Map();
+    for (const c of await Arcana.Api.sampleDeck()) count.set(c, (count.get(c) || 0) + 1);
+    const copy = Arcana.Decks.create("The seeded list", [...count].map(([c, n]) => ({ count: n, info: { id: c, name: "Card " + c } })), []);
+    await refresh(); await loadRecords(); paintYours();
+    const mine = document.querySelector('.lists.yours > li[data-id="' + copy + '"]');
+    out.record = mine && [mine.querySelector(".record").textContent, (mine.querySelector('.acts a[href^="/analysis"]') || { getAttribute: () => null }).getAttribute("href"),
+      "/analysis?deck=" + me.deck + "&pilot=you", me.won];
+    out.without = [...document.querySelectorAll(".lists.yours > li .record")].map((e) => e.textContent).filter((t) => t === "No games yet").length;
+    Arcana.Decks.remove(copy); await refresh();
+    // The library is the other side of the switch, and what is typed searches the side shown.
+    document.getElementById("see-library").click();
+    await until(() => document.querySelectorAll(".lists.library > li").length === 2);
+    out.library = [document.querySelectorAll(".lists.library > li").length, document.getElementById("n-library").textContent, location.pathname + location.search,
+      document.getElementById("see-library").getAttribute("aria-pressed")];
+    type("elves");
+    await until(() => document.querySelectorAll(".lists.library > li").length === 1);
+    out.found = [...document.querySelectorAll(".lists.library .name button")].map((b) => b.textContent);
+    document.getElementById("see-yours").click();
+    out.back = [document.querySelectorAll(".lists.yours > li").length, document.getElementById("search").value, location.pathname + location.search];
+    type("");
+    out.all = document.querySelectorAll(".lists.yours > li").length;
+    return out;
+  })()`);
+  const kinds = seen.rows.map((r) => r[0]).join(",");
+  if (seen.rows.length !== 3 || kinds !== ",child,child" || seen.rows[0][1] !== "Mono-Red Burn" || seen.n !== "3" || seen.pressed !== "true") {
+    fail(`the player's decks show ${JSON.stringify(seen.rows)}, counted ${seen.n}`);
+  }
+  if (seen.banner !== "none") fail(`with nothing to choose for the hub, its banner is drawn (${seen.banner})`);
+  if (String(seen.byName) !== "Mono-Red Burn,Gruul Burn" || seen.byCard !== 3 || seen.none[0] !== 0 || !seen.none[1]) {
+    fail(`the search finds ${JSON.stringify([seen.byName, seen.byCard, seen.none])}`);
+  }
+  if (!seen.cards.includes("Lava Spike") || !seen.cards.includes("Lands (20)") || seen.does[0] !== "Open in the deckbuilder" || !seen.does.includes("Delete")) {
+    fail(`an opened deck shows ${JSON.stringify([seen.cards.slice(0, 80), seen.does])}`);
+  }
+  if (String(seen.named) !== "Red Deck Wins,Red Deck Wins,true") fail(`a deck named for its games shows ${JSON.stringify(seen.named)}`);
+  if (!seen.record || seen.record[0] !== (seen.record[3] ? "1 won, 0 lost" : "0 won, 1 lost") || seen.record[1] !== seen.record[2] || seen.without !== 3) {
+    fail(`the deck the seeded game was played with shows ${JSON.stringify(seen.record)}, and ${seen.without} others have no games`);
+  }
+  if (String(seen.library) !== "2,2,/decks?view=library,true" || String(seen.found) !== "Library Elves") fail(`the library behind the switch shows ${JSON.stringify([seen.library, seen.found])}`);
+  if (String(seen.back) !== "0,elves,/decks" || seen.all !== 3) fail(`back on the player's decks: ${JSON.stringify([seen.back, seen.all])}`);
 }
 
 /** My Decks' import says what it found before it keeps a list that is short. */
@@ -1576,6 +1648,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
     if (pageName === "decks" && theme === "dark" && w === 1000) {
+      if (seededLibrary) await guard("decks", () => decksCheck(cdp, fail));
       await guard("import", () => importCheck(cdp, fail));
       await guard("a full store", () => fullStore(cdp, fail));
     }

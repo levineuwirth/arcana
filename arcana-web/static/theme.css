@@ -875,6 +875,14 @@ button.chip.active, .chip.active { color: var(--bg); background: var(--text); bo
 .chip.active .kbd { color: inherit; }
 
 /* Empty state: where nothing is yet, say so (and how to fill it). */
+/* What a table's columns mean, closed until asked for (Arcana.how). */
+details.how { margin-top: 2px; }
+details.how summary { display: inline-block; padding: 10px 0; font-size: 15px; color: var(--text-muted); cursor: pointer;
+                      text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+details.how summary:hover { color: var(--text); }
+details.how ul { margin: 0 0 8px; padding-left: 20px; font-size: 15px; line-height: 1.5; max-width: 68ch; }
+details.how li { margin: 6px 0; }
+details.how b { font-weight: 600; }
 .empty { color: var(--text-faint); font-family: var(--font-serif); font-style: italic; font-size: 13px; }
 .empty.block { text-align: center; padding: 48px 16px; }
 

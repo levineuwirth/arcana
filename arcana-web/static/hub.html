@@ -79,6 +79,7 @@
     border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
   }
   dialog.sheet.wide { width: min(1000px, 94vw); }
+  .sheet-note { margin: 0; font-size: 15px; }
   dialog.sheet::backdrop { background: color-mix(in srgb, var(--bg) 80%, transparent); }
   dialog.sheet h2 { margin: 0 0 16px; font-family: var(--font-serif); font-weight: 500; font-size: 26px; }
   .sheet-body { display: flex; flex-direction: column; gap: 14px; }
@@ -214,22 +215,7 @@
         <label for="your-deck">Deck</label>
         <select id="your-deck"></select>
       </div>
-      <div class="field">
-        <label for="your-name-in">Its name in the game</label>
-        <input type="text" id="your-name-in" autocomplete="off" />
-      </div>
-      <div class="field">
-        <label for="your-arch">Archetype</label>
-        <select id="your-arch">
-          <option value="aggro">Aggro</option>
-          <option value="midrange">Midrange</option>
-          <option value="control">Control</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="your-portrait-sel">Its card</label>
-        <select id="your-portrait-sel"></select>
-      </div>
+      <p class="sheet-note"><a id="your-details" href="/decks" hidden>Its name, archetype and card</a></p>
     </div>
     <div class="sheet-foot"><button type="button" class="primary" data-close>Done</button></div>
   </dialog>
@@ -357,7 +343,7 @@
     if (![...sel.options].some((o) => o.value === value)) sel.add(new Option(got.deck.name + " (library)", value), before);
     return value;
   }
-  const toLibrary = (side) => { location.href = "/library?pick=" + side; };
+  const toLibrary = (side) => { location.href = "/decks?pick=" + side; };
 
   // ---- deck options (saved decks via Arcana.Decks + sample + the library) ----
   let sampleIds = null;
@@ -388,29 +374,7 @@
     return { ids: A.Decks.ids(id).main, name: d ? d.name : "Deck", deckId: id };
   }
 
-  // ---- a deck's tile: its colors, and over them the card that stands for it ----
-  const MANA_VAR = { W: "--mana-w", U: "--mana-u", B: "--mana-b", R: "--mana-r", G: "--mana-g", C: "--mana-c" };
-  function paintTile(box, letters, cardName) {
-    const ls = (letters && letters.length) ? letters : ["C"];
-    const vars = ls.map((c) => "var(" + (MANA_VAR[c] || "--mana-c") + ")");
-    const step = 100 / vars.length;
-    box.style.background = vars.length === 1 ? vars[0]
-      : "linear-gradient(135deg, " + vars.map((v, i) => v + " " + (i * step) + "% " + ((i + 1) * step) + "%").join(", ") + ")";
-    box.replaceChildren();
-    if (!cardName) return;
-    const img = document.createElement("img");
-    img.alt = cardName; img.src = A.art(cardName);
-    img.onerror = () => img.remove(); // the colors stand alone
-    box.appendChild(img);
-  }
-
-  // ---- per-deck identity overrides (name / archetype / card), kept on the deck ----
-  function persistIdentity() {
-    if (!G.your || !G.your.deckId) return; // the sample and a library list have no record to keep it on
-    A.Decks.setIdentity(G.your.deckId, {
-      name: G.your.identity.name, archetype: G.your.identity.archetype, portrait: G.your.identity.portrait,
-    });
-  }
+  const paintTile = A.paintTile;
 
   /** A choice made by hand is for a new game: the one to go back to is left. */
   function chosenByHand() {
@@ -460,14 +424,12 @@
       return;
     }
     $("your-name").textContent = y.identity.name;
-    $("your-name-in").value = y.identity.name;
     renderPips($("your-pips"), y.colors);
-    $("your-arch").value = y.identity.archetype || "midrange";
     $("your-count").textContent = y.deck.length + " cards";
-    const sel = $("your-portrait-sel");
-    sel.innerHTML = "";
-    for (const c of y.candidates) sel.add(new Option(c.name, String(c.id)));
-    if (y.identity.portrait != null) sel.value = String(y.identity.portrait);
+    // What a deck is called in a game, and its card, are set on the deck's own page.
+    const details = $("your-details");
+    details.hidden = !y.deckId;
+    if (y.deckId) details.href = "/decks?open=" + encodeURIComponent(y.deckId);
     paintTile($("your-portrait"), y.colors, portraitNameFor(y.identity.portrait));
   }
 
@@ -667,11 +629,7 @@
     if (!G.your || !G.foe) return;
     const name = $("player-name").value.trim() || "You";
     saveProfileName(name);
-    // The deck's name and archetype as its fields have them.
-    const id = Object.assign({}, G.your.identity, {
-      name: $("your-name-in").value.trim() || G.your.identity.name,
-      archetype: $("your-arch").value,
-    });
+    const id = G.your.identity;
     // A seed the page cannot hold exactly is refused here: past 2^53 a
     // number changes as it is read, and from twenty digits on it is sent
     // as "1e+23", which the server cannot read as a seed.
@@ -691,7 +649,6 @@
       first_player: firstPlayer(),
       seed,
     };
-    persistIdentity();
     btn.disabled = true;
     // Asked for at the click, the only moment a browser grants it.
     if (A.Full.wanted()) A.Full.enter().catch(() => {});
@@ -834,26 +791,6 @@
     // A click on the dimmed page around a sheet closes it.
     d.addEventListener("mousedown", (e) => { if (e.target === d) d.close(); });
   }
-
-  // ---- the deck's own fields (kept on the deck) ----
-  $("your-name-in").oninput = (e) => {
-    if (!G.your) return;
-    G.your.identity.name = e.target.value;
-    $("your-name").textContent = e.target.value || "Your deck";
-    persistIdentity();
-  };
-  $("your-arch").onchange = (e) => {
-    if (!G.your) return;
-    G.your.identity.archetype = e.target.value;
-    persistIdentity();
-  };
-  $("your-portrait-sel").onchange = (e) => {
-    if (!G.your) return;
-    const id = Number(e.target.value);
-    G.your.identity.portrait = id;
-    paintTile($("your-portrait"), G.your.colors, portraitNameFor(id));
-    persistIdentity();
-  };
 
   (async function init() {
     try {

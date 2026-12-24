@@ -805,6 +805,10 @@ pub struct DeckIdentityView {
     pub portrait_name: Option<String>,
     pub colors: Vec<char>,
     pub portrait_candidates: Vec<CardRef>,
+    /// The list's key in the kept games' rows ([`deckrecord::deck_key`]): how
+    /// a page finds this deck's games.
+    #[serde(default)]
+    pub key: String,
 }
 
 /// Derive a deck's identity and wrap it with the Stage's display extras.
@@ -831,7 +835,12 @@ pub fn deck_identity_view(
         .map(|ci| CardRef { id: ci.id, name: ci.name })
         .collect();
 
+    // Named as a saved game names its decks' cards, so the two keys agree.
+    let names: Vec<String> = deck.iter()
+        .map(|c| reg.get(*c).and_then(|d| reg.interner().resolve(d.name)).unwrap_or("").to_string())
+        .collect();
     DeckIdentityView {
+        key: deckrecord::deck_key(&names),
         portrait_name: portrait_name(reg, identity.portrait),
         colors: color_letters(identity.colors),
         portrait_candidates,
