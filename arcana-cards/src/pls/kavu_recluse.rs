@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: MIT
 //! Kavu Recluse — `{2}{R}` 2/2 Kavu.
 //! `{T}: Target land becomes a Forest until end of turn.`
-//! GAP: "land becomes a Forest until end of turn" — no type-line mutation Effect with
-//! until-end-of-turn duration.
+//! The land's land types are set (CR 305.7). GAP: it keeps the abilities
+//! it was printed with.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -12,7 +13,9 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::effects::Effect;
 
@@ -55,9 +58,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn become_forest_eot(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "target land becomes a Forest until end of turn" — no type-line mutation Effect
-    Vec::new()
+    // "Target land becomes a Forest": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Forest") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::EndOfTurn),
+    }]
 }

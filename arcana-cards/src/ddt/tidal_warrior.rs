@@ -3,9 +3,11 @@
 //! Tidal Warrior — `{U}` 1/1 blue Merfolk Warrior. "{T}: Target land becomes
 //! an Island until end of turn."
 //!
-//! GAP: no "change land subtype until end of turn" Effect variant.
+//! The land's land types are set (CR 305.7). GAP: it keeps the abilities
+//! it was printed with.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -14,7 +16,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -57,9 +59,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn become_island(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no "change land subtype to Island until end of turn" Effect variant.
-    Vec::new()
+    // "Target land becomes an Island": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Island") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::EndOfTurn),
+    }]
 }

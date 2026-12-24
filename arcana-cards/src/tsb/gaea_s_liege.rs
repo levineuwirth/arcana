@@ -21,7 +21,8 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -84,11 +85,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn become_forest(
     _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "target land becomes a Forest" — no subtype-add effect primitive
-    // (AddType adds a TypeLine type, not a land subtype), and the
-    // until-this-leaves duration likewise has no matching primitive.
-    Vec::new()
+    // "Target land becomes a Forest": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    // "Until this creature leaves the battlefield": the creature is the
+    // effect's source.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Forest") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::WhileSourceOnBattlefield),
+    }]
 }

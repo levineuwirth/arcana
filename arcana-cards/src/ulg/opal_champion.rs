@@ -4,24 +4,22 @@
 //! "When an opponent casts a creature spell, if this permanent is an
 //! enchantment, it becomes a 3/3 Knight creature with first strike."
 //!
-//! Animation is modeled as AddType(CREATURE) + SetBasePT(3/3) +
-//! GrantKeyword(FirstStrike) with `Duration::WhileSourceOnBattlefield`
-//! (no "permanently" duration exists). GAP: the intervening-if "if
-//! this permanent is an enchantment" has no source-type predicate, so
-//! the trigger re-fires after animation; GAP: the Knight subtype
-//! cannot be added (no add-subtype effect).
+//! The trigger sets this permanent's card types to creature and its
+//! creature types to Knight (CR 205.1a). It is no enchantment
+//! afterwards, so the "if this permanent is an enchantment" check keeps
+//! it from waking twice.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,10 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ),
                     caster: ControllerConstraint::Opponent,
                 },
-                // GAP: intervening-if — "if this permanent is an
-                // enchantment" (i.e. not yet animated) has no available
-                // predicate; the trigger fires unconditionally.
-                intervening_if: None,
+                intervening_if: Some(is_an_enchantment),
                 effect: awaken_champion,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -57,17 +52,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 /// "…it becomes a 3/3 Knight creature with first strike."
-/// GAP: the Knight subtype is not addable (no add-subtype effect).
 fn awaken_champion(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
+    // Its card types are set to creature and its creature types to
+    // Knight: it is no enchantment afterwards (CR 205.1a).
+    let mut kinds = SubtypeSet::default();
+    for name in ["Knight"] {
+        if let Some(sym) = reg.interner().lookup(name) { kinds.0.insert(sym); }
+    }
     vec![
-        Effect::AddType {
-            target: trig.source,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::WhileSourceOnBattlefield,
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                trig.source, trig.source, TypeLine::CREATURE.into(),
+                Duration::WhileSourceOnBattlefield),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                trig.source, trig.source, kinds,
+                Duration::WhileSourceOnBattlefield),
         },
         Effect::SetBasePT {
             target: trig.source,
@@ -81,4 +86,15 @@ fn awaken_champion(
             duration: Duration::WhileSourceOnBattlefield,
         },
     ]
+}
+
+/// "…if this permanent is an enchantment…"
+fn is_an_enchantment(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    s.compute_characteristics(src)
+        .is_some_and(|c| c.types.0 & TypeLine::ENCHANTMENT != 0)
 }

@@ -4,16 +4,14 @@
 //! "When a player has no cards in hand, if this permanent is an
 //! enchantment, it becomes a 4/4 Crocodile creature."
 //!
-//! GAP: "when a player has no cards in hand" is a state trigger with
-//! no condition variant; the closest stand-in is `CardDiscarded(Any)`
-//! (the usual way a hand empties) gated by an intervening-if that
-//! checks for an empty hand. GAP: "if this permanent is an
-//! enchantment" (not yet animated) has no source-type predicate.
-//! GAP: the Crocodile subtype cannot be added (no add-subtype
-//! effect).
+//! The trigger sets this permanent's card types to creature and its
+//! creature types to Crocodile (CR 205.1a). It is no enchantment
+//! afterwards, so the "if this permanent is an enchantment" check keeps
+//! it from waking twice. GAP: "when a player has no cards in hand" is a
+//! state trigger; a discard that leaves a hand empty stands in for it.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -23,7 +21,7 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -59,27 +57,44 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "…a player has no cards in hand…"
 fn if_a_player_has_empty_hand(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     _you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    script::all_players(s)
+    is_an_enchantment(s, src)
+        && script::all_players(s)
         .into_iter()
         .any(|p| script::hand_size(s, p) == 0)
 }
 
 /// "…it becomes a 4/4 Crocodile creature."
-/// GAP: the Crocodile subtype is not addable.
 fn awaken_crocodile(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
+    // The trigger-time condition above is not checked again on resolution,
+    // so "if this permanent is an enchantment" is checked here as well
+    // (CR 603.4): a second trigger already on the stack does nothing.
+    if !is_an_enchantment(state, trig.source) {
+        return Vec::new();
+    }
+    // Its card types are set to creature and its creature types to
+    // Crocodile: it is no enchantment afterwards (CR 205.1a).
+    let mut kinds = SubtypeSet::default();
+    for name in ["Crocodile"] {
+        if let Some(sym) = reg.interner().lookup(name) { kinds.0.insert(sym); }
+    }
     vec![
-        Effect::AddType {
-            target: trig.source,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::WhileSourceOnBattlefield,
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                trig.source, trig.source, TypeLine::CREATURE.into(),
+                Duration::WhileSourceOnBattlefield),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                trig.source, trig.source, kinds,
+                Duration::WhileSourceOnBattlefield),
         },
         Effect::SetBasePT {
             target: trig.source,
@@ -88,4 +103,10 @@ fn awaken_crocodile(
             duration: Duration::WhileSourceOnBattlefield,
         },
     ]
+}
+
+/// "…if this permanent is an enchantment…"
+fn is_an_enchantment(s: &GameState, src: ObjectId) -> bool {
+    s.compute_characteristics(src)
+        .is_some_and(|c| c.types.0 & TypeLine::ENCHANTMENT != 0)
 }

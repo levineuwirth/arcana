@@ -888,7 +888,7 @@ Single permanent / card target (`id` from the first target):
 - `Effect::SetColor { target: id, colors: ColorSet::black(), duration: Duration::EndOfTurn }`  — "target becomes black" (replaces the color set; for two colors use `ColorSet::black() | ColorSet::green()`). Import `ColorSet` from `arcana_core::types`.
 - `Effect::InstallContinuousEffect { effect: ContinuousEffect::set_creature_types({BINDING}.source, id, subs, Duration::EndOfTurn) }`  — "target creature becomes a Frog" with NO "in addition": SETS its creature types (CR 205.1a: the ones it had are replaced, its other subtypes stay). `subs` is a `SubtypeSet` holding `reg.interner().lookup("Frog")` (a creature type is always interned). With "in addition to its other types" use `ContinuousEffect::add_subtypes` with the same arguments, which adds.
 - `Effect::InstallContinuousEffect { effect: ContinuousEffect::set_card_types(id, id, TypeLine::CREATURE.into(), Duration::EndOfTurn) }`  — "target … becomes a green Elk creature" when the object LOSES its other card types: the reminder says so ("It loses all other card types …"), or the text names the card type with no "in addition", no "It's still a …" and not the phrase "artifact creature". SETS the card types (CR 205.1a): the supertypes stay, and the subtypes of a card type it loses go with it. The effect's source is the permanent it changes (`id`), as `Effect::AddType` has it. Pair with `set_creature_types(id, id, subs, …)` for the creature type. "In addition", "It's still a land" and "becomes an artifact creature" RETAIN the other types (CR 205.1b): use `Effect::AddType` for those.
-- `Effect::InstallContinuousEffect { effect: ContinuousEffect::set_land_types({BINDING}.source, id, subs, Duration::EndOfTurn) }`  — "target land becomes an Island" with NO "in addition": SETS its land types (CR 305.7: the ones it had are replaced; it taps for the new type's mana). `subs` holds `reg.interner().lookup("Island")` (a land type is always interned). With "in addition to its other land types" use `ContinuousEffect::add_subtypes`.
+- `Effect::InstallContinuousEffect { effect: ContinuousEffect::set_land_types({BINDING}.source, id, subs, Duration::EndOfTurn) }`  — "target land becomes an Island" with NO "in addition": SETS its land types (CR 305.7: the ones it had are replaced; it taps for the new type's mana). `subs` holds `reg.interner().lookup("Island")` (a land type is always interned). With "in addition to its other land types" use `ContinuousEffect::add_subtypes`. DURATION: a text that names no end ("target land becomes a Forest.") takes `Duration::Permanent`; "until this creature leaves the battlefield" takes `Duration::WhileSourceOnBattlefield` with that permanent as the source ({BINDING}.source).
 - `Effect::Regenerate { target: id }`  ·  `Effect::Transform { target: id }`
 
 Two-object / combat:
@@ -3739,6 +3739,12 @@ mod tests {
         );
         for sym in ["ContinuousEffect::set_card_types(id, id, TypeLine::CREATURE.into()",
             "ContinuousEffect::set_land_types(trig.source, id, subs"]
+        {
+            assert!(cat.contains(sym), "shared effect catalog missing {sym}");
+        }
+        // A1.5iw: how long a land stays the type it was made.
+        for sym in ["takes `Duration::Permanent`",
+            "takes `Duration::WhileSourceOnBattlefield` with that permanent as the source (trig.source)"]
         {
             assert!(cat.contains(sym), "shared effect catalog missing {sym}");
         }

@@ -4,23 +4,22 @@
 //! "When an opponent casts an artifact spell, if this permanent is an
 //! enchantment, it becomes a 5/3 Soldier creature with trample."
 //!
-//! Wired on an opponent-cast artifact `SpellCast` trigger; the
-//! animation is AddType(Creature) + SetBasePT(5/3) + GrantKeyword
-//! (Trample) anchored `WhileSourceOnBattlefield`. The "if this
-//! permanent is an enchantment" intervening-if and the Soldier subtype
-//! are documented GAPs.
+//! The trigger sets this permanent's card types to creature and its
+//! creature types to Soldier (CR 205.1a). It is no enchantment
+//! afterwards, so the "if this permanent is an enchantment" check keeps
+//! it from waking twice.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,11 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ),
                     caster: ControllerConstraint::Opponent,
                 },
-                // GAP: intervening-if — "if this permanent is an
-                // enchantment" (a self-type check) has no conditions::
-                // helper; the trigger fires unconditionally. Re-applying
-                // the animation after the first fire is idempotent.
-                intervening_if: None,
+                intervening_if: Some(is_an_enchantment),
                 effect: become_soldier,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -61,15 +56,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn become_soldier(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the Soldier creature subtype cannot be added by an effect
-    // (no AddSubtype variant); type, P/T, and trample are applied.
+    // Its card types are set to creature and its creature types to
+    // Soldier: it is no enchantment afterwards (CR 205.1a).
+    let mut kinds = SubtypeSet::default();
+    for name in ["Soldier"] {
+        if let Some(sym) = reg.interner().lookup(name) { kinds.0.insert(sym); }
+    }
     vec![
-        Effect::AddType {
-            target: trig.source,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::WhileSourceOnBattlefield,
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                trig.source, trig.source, TypeLine::CREATURE.into(),
+                Duration::WhileSourceOnBattlefield),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                trig.source, trig.source, kinds,
+                Duration::WhileSourceOnBattlefield),
         },
         Effect::SetBasePT {
             target: trig.source,
@@ -83,4 +87,15 @@ fn become_soldier(
             duration: Duration::WhileSourceOnBattlefield,
         },
     ]
+}
+
+/// "…if this permanent is an enchantment…"
+fn is_an_enchantment(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    s.compute_characteristics(src)
+        .is_some_and(|c| c.types.0 & TypeLine::ENCHANTMENT != 0)
 }

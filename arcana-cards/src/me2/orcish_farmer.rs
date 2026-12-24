@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Orcish Farmer — `{1}{R}{R}` 2/2 Orc.
 //! `{T}: Target land becomes a Swamp until its controller's next untap step.`
-//! GAP: "becomes a Swamp until controller's next untap step" — SetBasePT / GrantKeyword
-//! only affect P/T and keywords; type-line / subtype mutation until-next-untap is not
-//! in the catalog.
+//! The land's land types are set (CR 305.7) until its controller's next turn
+//! begins, which is that player's next untap step here (no turn skips its
+//! untap step). GAP: the land keeps the abilities it was printed with.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,7 +14,9 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::effects::Effect;
 
@@ -55,11 +58,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn become_swamp(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    state: &GameState,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "target land becomes a Swamp until controller's next untap step" —
-    // type-line/subtype mutation with until-next-untap duration not in catalog
-    Vec::new()
+    // "Target land becomes a Swamp": its land types are set (CR 305.7).
+    // GAP: it keeps the abilities it was printed with.
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    // "Until its controller's next untap step": that player's next turn
+    // begins with it.
+    let Some(controller) = state.objects.get(*land).map(|o| o.controller) else {
+        return Vec::new();
+    };
+    let mut kinds = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Swamp") { kinds.0.insert(sym); }
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::set_land_types(
+            ctx.source, *land, kinds, Duration::UntilYourNextTurn(controller)),
+    }]
 }

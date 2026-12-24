@@ -10,13 +10,12 @@
 //! GAP: Scryfall tagged "Scry" but the card has no standalone scry —
 //! the scry lives inside the granted triggered ability, so no
 //! card-level keyword is emitted.
-//! GAP: the animation can't fully strip the planeswalker type (AddType
-//! is additive) nor add the Bird subtype; the P/T set, color, evasion,
-//! and the granted combat-damage scry trigger ARE applied per chosen
-//! target.
+//! Each chosen planeswalker's card types are set to creature and its
+//! creature types to Bird until end of turn (CR 205.1a), with the P/T,
+//! color, evasion and the granted combat-damage scry trigger.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -77,8 +76,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn animate_planeswalkers(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let mut bird = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Bird") { bird.0.insert(sym); }
     let mut effects = Vec::new();
     for target in &trig.targets.targets {
         let TargetChoice::Object(id) = target else {
@@ -96,10 +97,16 @@ fn animate_planeswalkers(
             colors: ColorSet::blue(),
             duration: Duration::EndOfTurn,
         });
-        effects.push(Effect::AddType {
-            target: id,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::EndOfTurn,
+        // "They become … Bird creatures … (They're no longer
+        // planeswalkers.)": card types and creature types are set
+        // (CR 205.1a).
+        effects.push(Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                id, id, TypeLine::CREATURE.into(), Duration::EndOfTurn),
+        });
+        effects.push(Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                id, id, bird.clone(), Duration::EndOfTurn),
         });
         effects.push(Effect::GrantKeyword {
             target: id,
