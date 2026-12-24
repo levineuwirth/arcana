@@ -16,13 +16,14 @@
 //! or sorcery spell" was written as a filter requiring both types, which
 //! matched nothing.
 
-use arcana_core::actions::Action;
+use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
 use arcana_core::effects::Effect;
 use arcana_core::engine;
-use arcana_core::events::{DamageTarget, GameEvent};
+use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::registry::CardRegistry;
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetFilter, TargetSelection};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition};
@@ -647,3 +648,148 @@ fn one_snake_s_bite_is_one_trigger() {
     let (stack, _) = after(s, &reg, snakes[0], DamageTarget::Player(1));
     assert_eq!(stack, vec![snakes[0]]);
 }
+
+// What three of these triggers do once they are on the stack (A1.5iv).
+
+/// `dealer` deals 2 combat damage to player 1 and the triggers go on the
+/// stack, or stop at a question on their way there.
+fn connect(mut s: GameState, reg: &CardRegistry, dealer: ObjectId) -> GameState {
+    s.deal_damage(dealer, DamageTarget::Player(1), 2, true);
+    let pass = legal_actions(&s, reg).into_iter().find(Action::is_pass).expect("a pass");
+    engine::step(s, pass, reg).0
+}
+
+/// Plays the stack out: every question gets its first answer, and both
+/// players pass otherwise.
+fn settle(mut s: GameState, reg: &CardRegistry) -> GameState {
+    for _ in 0..200 {
+        if s.stack.iter().next().is_none() && s.pending_choice.is_none() {
+            return s;
+        }
+        let mut options = legal_actions(&s, reg).into_iter();
+        let next = if s.pending_choice.is_some() { options.next() } else { options.find(Action::is_pass) };
+        s = engine::step(s, next.expect("something to do"), reg).0;
+    }
+    panic!("the stack did not empty");
+}
+
+fn equip(s: &mut GameState, gear: ObjectId, host: ObjectId) {
+    s.objects.get_mut(gear).unwrap().attached_to = Some(host);
+    s.objects.get_mut(host).unwrap().attachments.push(gear);
+}
+
+/// Each player's hand, library, life and creatures.
+fn tally(s: &GameState) -> [[i32; 4]; 2] {
+    [0u8, 1].map(|p| [
+        script::hand_size(s, p) as i32,
+        script::library_size(s, p) as i32,
+        script::life(s, p),
+        script::count_matching(s, &ObjectFilter::creature().controlled_by(ControllerConstraint::You), p) as i32,
+    ])
+}
+
+/// "Choose any number —": the eight sets of Rankle's three modes are each
+/// on offer as the trigger goes on the stack, and the one chosen does what
+/// its text says to both players and nothing else.
+#[test]
+fn rankle_does_the_modes_chosen_and_no_others() {
+    let reg = registry();
+    let card = reg.card_id_by_name("Rankle, Master of Pranks").unwrap();
+    let said: Vec<String> = reg.get(card).unwrap().trigger_modes.first()
+        .map(|(_, modes)| modes.iter().map(|m| m.description.clone()).collect())
+        .unwrap_or_default();
+    let reads = |text: &str| [
+        text.contains("discards a card"),
+        text.contains("loses 1 life and draws a card"),
+        text.contains("sacrifices a creature"),
+    ];
+    let sets: std::collections::BTreeSet<[bool; 3]> = said.iter().map(|text| reads(text)).collect();
+    assert_eq!((said.len(), sets.len()), (8, 8), "any number of three modes is eight sets: {said:?}");
+    for (mode, text) in said.iter().enumerate() {
+        let [discard, drain, edict] = reads(text).map(i32::from);
+        let mut s = table();
+        furnish(&mut s);
+        let rankle = put(&mut s, &reg, 0, "Rankle, Master of Pranks");
+        for p in [0u8, 1] { plain(&mut s, p, Zone::Battlefield, TypeLine::CREATURE); }
+        let s = connect(s, &reg, rankle);
+        let before = tally(&s);
+        let asked = s.pending_choice.clone().expect("Rankle's controller is asked for modes");
+        assert_eq!(asked.choosing_player, 0);
+        assert!(matches!(&asked.kind, ChoiceKind::ChooseTriggerMode { modes, .. } if modes.len() == 8), "{:?}", asked.kind);
+        let reply = Action::SubmitResolutionChoice { id: asked.id, response: ChoiceResponse::ChooseTriggerMode { mode } };
+        let s = settle(engine::step(s, reply, &reg).0, &reg);
+        for (p, [hand, library, life, creatures]) in before.into_iter().enumerate() {
+            assert_eq!(tally(&s)[p], [hand + drain - discard, library - drain, life - drain, creatures - edict],
+                "player {p} after \"{text}\"");
+        }
+    }
+}
+
+/// "…sacrifice this Equipment. If you do, draw three cards": a Key that has
+/// left, or that another player controls by then, draws nothing.
+#[test]
+fn mystery_key_draws_three_only_if_it_is_sacrificed() {
+    let reg = registry();
+    for (case, drawn) in [("stays", 3), ("leaves in response", 0), ("changes hands in response", 0)] {
+        let mut s = table();
+        furnish(&mut s);
+        let key = put(&mut s, &reg, 0, "Mystery Key");
+        let host = plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE);
+        equip(&mut s, key, host);
+        let mut s = connect(s, &reg, host);
+        assert_eq!(s.stack.iter().map(|e| e.source).collect::<Vec<_>>(), vec![key], "{case}");
+        let hand = script::hand_size(&s, 0);
+        match case {
+            "leaves in response" => { s.move_object_to_zone(key, Zone::Graveyard(0), MoveCause::SpellResolution); }
+            "changes hands in response" => s.objects.get_mut(key).unwrap().controller = 1,
+            _ => {}
+        }
+        let s = settle(s, &reg);
+        assert_eq!(script::hand_size(&s, 0), hand + drawn, "{case}");
+        let still_there = s.objects.get(key).is_some_and(|o| o.zone.is_battlefield());
+        assert_eq!(still_there, case == "changes hands in response", "{case}");
+    }
+}
+
+/// "…destroy all permanents other than this Equipment": lands, the equipped
+/// creature and both players' permanents go; Worldslayer stays.
+#[test]
+fn worldslayer_leaves_only_itself() {
+    let reg = registry();
+    let mut s = table();
+    furnish(&mut s);
+    let sword = put(&mut s, &reg, 0, "Worldslayer");
+    let host = plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE);
+    plain(&mut s, 1, Zone::Battlefield, TypeLine::CREATURE);
+    equip(&mut s, sword, host);
+    assert_eq!(s.objects.objects_in_zone(Zone::Battlefield).count(), 9);
+    let s = settle(connect(s, &reg, host), &reg);
+    let left: Vec<ObjectId> = s.objects.objects_in_zone(Zone::Battlefield).map(|o| o.id).collect();
+    assert_eq!(left, vec![sword]);
+}
+
+/// Chaos: Vincent's combat damage to one opponent is dealt again to each
+/// other opponent when its power is 7 or greater as the ability resolves,
+/// and to nobody at 6. Three players, Vincent's controller first.
+#[test]
+fn vincent_at_seven_power_hits_each_other_opponent() {
+    let reg = registry();
+    // Its other trigger adds a +1/+1 counter for the same damage, so power
+    // is 4 or 8 before and at most 5 or 9 by the time Chaos resolves.
+    for (counters, to_the_third) in [(1, 0), (5, 2)] {
+        let mut s = GameState::new(3, 7);
+        s.turn.phase = Phase::PreCombatMain;
+        s.turn.step = Step::Main;
+        s.priority.give_to(0);
+        let vincent = put(&mut s, &reg, 0, "Vincent, Vengeful Atoner");
+        s.objects.get_mut(vincent).unwrap().add_counters(CounterKind::PlusOnePlusOne, counters);
+        let s = connect(s, &reg, vincent);
+        let stacked = s.stack.iter().filter(|e| e.source == vincent).count();
+        assert_eq!(stacked, 2, "the counter trigger and Chaos");
+        let life = [0u8, 1, 2].map(|p| script::life(&s, p));
+        let s = settle(s, &reg);
+        assert_eq!([0u8, 1, 2].map(|p| script::life(&s, p)), [life[0], life[1], life[2] - to_the_third],
+            "{counters} counters");
+    }
+}
+
