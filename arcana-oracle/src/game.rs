@@ -156,6 +156,15 @@ fn same_set(a: &[ObjectId], b: &[ObjectId]) -> bool {
     a.len() == b.len() && a.iter().all(|x| b.contains(x))
 }
 
+/// The two keys of an expectation that give a label to an object found by
+/// its description.
+const BIND_ANY: &str = "bind_any";
+const BINDS: [&str; 2] = ["bind", BIND_ANY];
+
+/// How the suite writes a reference into text it leaves out
+/// (`LOCAL-card-<hash>-<from>-<to>`).
+const LOCAL: &str = "LOCAL-";
+
 impl<'a> Game<'a> {
     // --- Setup ---------------------------------------------------------------
 
@@ -1109,9 +1118,19 @@ impl<'a> Game<'a> {
 
     fn expect(&mut self, want: &Mapping) -> Result {
         let mut wrong: Vec<String> = Vec::new();
+        // First, so that the rest of this expectation can use the labels;
+        // `bind` before `bind_any`, as the suite's checker reads them.
+        for kind in BINDS {
+            for (label, fit) in want.get(kind).and_then(Value::as_mapping).into_iter().flatten() {
+                if let (Some(label), Some(fit)) = (label.as_str(), fit.as_mapping()) {
+                    self.bind(label, fit, kind == BIND_ANY, &mut wrong)?;
+                }
+            }
+        }
         for (k, w) in want {
             let k = k.as_str().unwrap_or("?");
             match k {
+                _ if BINDS.contains(&k) => {}
                 // Only how many objects are on the stack.
                 "stack" => if let Some(a) = w.as_sequence() {
                     if a.len() != self.state.stack.len() {
@@ -1237,11 +1256,78 @@ impl<'a> Game<'a> {
 
     fn expect_object(&mut self, label: &str, want: &Mapping, wrong: &mut Vec<String>) {
         let id = *self.labels[label].last().expect("a label has an id");
+        let (faults, unread) = self.object_faults(label, id, want);
+        wrong.extend(faults);
+        self.unchecked.extend(unread.into_iter().map(|k| format!("object.{k}")));
+    }
+
+    /// `expect.bind`: `label` is from here on the one object that fits and has
+    /// no label yet. `bind_any` takes the oldest of several, so two of them
+    /// with the same words name two of a kind. A part of `fit` this adapter
+    /// does not read is left unchecked; if more than one object fits what it
+    /// does read, it cannot tell which is meant.
+    fn bind(&mut self, label: &str, fit: &Mapping, any: bool, wrong: &mut Vec<String>) -> Result {
+        let labeled: Vec<ObjectId> = self.labels.values().filter_map(|ids| ids.last().copied()).collect();
+        let mut fits: Vec<ObjectId> = Vec::new();
+        let mut unread: BTreeSet<String> = BTreeSet::new();
+        for id in self.state.objects.ids() {
+            if labeled.contains(&id) { continue; }
+            let (faults, skipped) = self.object_faults(label, id, fit);
+            unread.extend(skipped);
+            if faults.is_empty() { fits.push(id); }
+        }
+        fits.sort_unstable();
+        match (fits.first(), fits.len()) {
+            (None, _) => {
+                // What it might have been: the tokens that have no label.
+                let mut tokens: Vec<&str> = self.state.objects.iter()
+                    .filter(|o| o.is_token && !labeled.contains(&o.id))
+                    .map(|o| self.registry.interner().resolve(o.characteristics.name).unwrap_or("?"))
+                    .collect();
+                tokens.sort_unstable();
+                tokens.truncate(6);
+                wrong.push(format!("nothing fits {label}: {}; tokens without a label: {tokens:?}",
+                    show(&Value::Mapping(fit.clone()))));
+            }
+            (Some(id), n) if n == 1 || any => { self.labels.insert(label.to_string(), vec![*id]); }
+            (_, n) => match unread.first() {
+                Some(k) => return Err(Unsupported(format!("bind.{k}"))),
+                None => wrong.push(format!("{n} objects fit {label}")),
+            },
+        }
+        self.unchecked.extend(unread.into_iter().map(|k| format!("bind.{k}")));
+        Ok(())
+    }
+
+    /// What the object does not meet of `want`, and the keys of `want` that
+    /// are not read.
+    fn object_faults(&self, label: &str, id: ObjectId, want: &Mapping)
+        -> (Vec<String>, Vec<String>)
+    {
+        let (mut wrong, mut unread) = (Vec::new(), Vec::new());
         let object = self.state.objects.get(id);
         for (k, w) in want {
             let k = k.as_str().unwrap_or_default();
             let mut no = |got: String| wrong.push(format!("{label} {k} is {got}, not {}", show(w)));
             match (k, object) {
+                ("token", Some(o)) => if w.as_bool() != Some(o.is_token) { no(o.is_token.to_string()); },
+                // Arcana calls a Treasure token "Treasure", the suite
+                // "Treasure Token" (CR 111.4).
+                // A name the suite gives as a reference into card text it
+                // does not ship cannot be read here.
+                ("name", Some(_)) if w.as_str().is_some_and(|n| n.starts_with(LOCAL)) => unread.push(k.to_string()),
+                ("name", Some(o)) => {
+                    let name = self.registry.interner().resolve(o.characteristics.name).unwrap_or("?");
+                    fn bare(n: &str, token: bool) -> &str {
+                        if token { n.strip_suffix(" Token").unwrap_or(n) } else { n }
+                    }
+                    // `name: null` is an object with no name (a face-down one).
+                    let holds = match w {
+                        Value::Null => name.is_empty(),
+                        _ => w.as_str().map(|n| bare(n, o.is_token)) == Some(bare(name, o.is_token)),
+                    };
+                    if !holds { no(format!("{name:?}")); }
+                }
                 ("zone", o) => {
                     let zone = o.map(|o| match o.zone {
                         Zone::Library(_) => "library",
@@ -1283,12 +1369,13 @@ impl<'a> Game<'a> {
                         Some(kw) => if self.state.has_keyword(id, &kw) != (k == "has") {
                             wrong.push(format!("{label} {} {}", if k == "has" { "lacks" } else { "has" }, show(name)));
                         },
-                        None => { self.unchecked.insert(format!("object.{k}")); }
+                        None => unread.push(k.to_string()),
                     }
                 },
-                _ => { self.unchecked.insert(format!("object.{k}")); }
+                _ => unread.push(k.to_string()),
             }
         }
+        (wrong, unread)
     }
 }
 
@@ -1317,5 +1404,107 @@ mod tests {
             assert_eq!(loyalty, 3, "{order}: Basri Ket is placed with his printed loyalty");
             assert!(!g.state.replacement_effects.is_empty(), "{order}: Doubling Season is in force");
         }
+    }
+
+    fn registry() -> CardRegistry {
+        let mut registry = CardRegistry::new();
+        arcana_cards::register_all::register_all(&mut registry);
+        registry
+    }
+
+    /// Alice casts Dragon Fodder, which makes two 1/1 Goblin tokens, and the
+    /// scenario goes on with `then`. The game as it stood at the end, and
+    /// what stopped it.
+    fn after_dragon_fodder<'a>(registry: &'a CardRegistry, then: &str) -> (Game<'a>, Result) {
+        let doc: Value = serde_yaml_ng::from_str(&format!(
+            "setup:\n  alice:\n    hand: [{{fodder: Dragon Fodder}}]\n    \
+             battlefield: [{{m1: Mountain}}, {{card: Mountain, count: 2}}]\n  bob: {{}}\n\
+             steps:\n  - cast: {{card: fodder}}\n  - pass_until: stack_empty\n{then}")).expect("valid YAML");
+        let script = crate::scenario::script(&doc).expect("a scenario this crate reads");
+        let mut game = Game::set_up(&script.setup, registry).unwrap_or_else(|_| panic!("sets up"));
+        let mut stop = Ok(());
+        for step in &script.steps {
+            match game.step(step) {
+                Ok(true) => {}
+                Ok(false) => { stop = Err(Fail("refused".into())); break }
+                Err(e) => { stop = Err(e); break }
+            }
+        }
+        (game, stop)
+    }
+
+    const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";
+
+    /// `bind_any` names one of several objects that fit, and the next one
+    /// names another: the scenarios write `dog_1` and `dog_2` this way.
+    #[test]
+    fn bind_any_gives_each_label_a_token_of_its_own() {
+        let registry = registry();
+        let (game, stop) = after_dragon_fodder(&registry, &format!(
+            "  - expect:\n      bind_any:\n        a: {GOBLIN}\n\
+             \x20 - expect:\n      bind_any:\n        b: {GOBLIN}\n\
+             \x20 - expect:\n      a: {{zone: battlefield, power: 1, token: true, name: Goblin Token}}\n\
+             \x20     b: {{zone: battlefield, controller: alice, name: Goblin}}\n"));
+        assert_eq!(stop, Ok(()));
+        let (a, b) = (game.id("a").expect("a is bound"), game.id("b").expect("b is bound"));
+        assert_ne!(a, b, "two labels, two tokens");
+        assert!(game.state.objects.get(a).unwrap().is_token && game.state.objects.get(b).unwrap().is_token);
+        assert!(game.unchecked.is_empty(), "{:?}", game.unchecked);
+    }
+
+    /// The label can be used in the expectation that binds it, whichever
+    /// comes first in the file, and what it says of the object is checked.
+    #[test]
+    fn a_bound_label_is_read_in_the_same_expectation() {
+        let registry = registry();
+        let held = format!("  - expect:\n      a: {{power: 1, toughness: 1}}\n      bind_any:\n        a: {GOBLIN}\n");
+        assert_eq!(after_dragon_fodder(&registry, &held).1, Ok(()));
+        let broken = format!("  - expect:\n      a: {{power: 5}}\n      bind_any:\n        a: {GOBLIN}\n");
+        let (_, stop) = after_dragon_fodder(&registry, &broken);
+        assert!(matches!(&stop, Err(Fail(why)) if why.contains("a power")), "{stop:?}");
+        let misnamed = format!("  - expect:\n      a: {{name: Elf Token}}\n      bind_any:\n        a: {GOBLIN}\n");
+        let (_, stop) = after_dragon_fodder(&registry, &misnamed);
+        assert!(matches!(&stop, Err(Fail(why)) if why.contains("a name")), "{stop:?}");
+    }
+
+    /// `bind` is for the one object that fits: two is a failure, none is a
+    /// failure, and an object that has a label already is not taken.
+    #[test]
+    fn bind_wants_exactly_one_object_without_a_label() {
+        let registry = registry();
+        let two = format!("  - expect:\n      bind:\n        a: {GOBLIN}\n");
+        let (_, stop) = after_dragon_fodder(&registry, &two);
+        assert!(matches!(&stop, Err(Fail(why)) if why.contains("2 objects fit a")), "{stop:?}");
+        let second = format!("  - expect:\n      bind_any:\n        a: {GOBLIN}\n\
+            \x20 - expect:\n      bind:\n        b: {GOBLIN}\n");
+        let (game, stop) = after_dragon_fodder(&registry, &second);
+        assert_eq!(stop, Ok(()), "with one Goblin labeled, one is left to fit");
+        assert_ne!(game.id("a"), game.id("b"));
+        let none = "  - expect:\n      bind:\n        a: {token: true, name: Elf Warrior Token}\n";
+        let (_, stop) = after_dragon_fodder(&registry, none);
+        assert!(matches!(&stop, Err(Fail(why)) if why.contains("nothing fits a") && why.contains("Goblin")), "{stop:?}");
+        // Three Mountains, one labeled in the setup, two tapped for the
+        // spell: one untapped Mountain without a label is left.
+        let land = "  - expect:\n      bind:\n        m: {name: Mountain, zone: battlefield, tapped: false}\n";
+        let (game, stop) = after_dragon_fodder(&registry, land);
+        assert_eq!(stop, Ok(()));
+        assert_ne!(game.id("m"), game.id("m1"));
+        let all = "  - expect:\n      bind:\n        m: {name: Mountain, zone: battlefield}\n";
+        let (_, stop) = after_dragon_fodder(&registry, all);
+        assert!(matches!(&stop, Err(Fail(why)) if why.contains("2 objects fit m")), "{stop:?}");
+    }
+
+    /// A name the suite gives only as a reference into card text is not
+    /// read: the bind is made on the rest and reported as unchecked, and
+    /// where the rest fits two objects the scenario cannot be run.
+    #[test]
+    fn a_name_the_suite_leaves_out_is_not_guessed() {
+        let registry = registry();
+        let local = "{token: true, name: LOCAL-card-0123456789abcdef01234567-0-5}";
+        let (game, stop) = after_dragon_fodder(&registry, &format!("  - expect:\n      bind_any:\n        a: {local}\n"));
+        assert_eq!(stop, Ok(()));
+        assert!(game.unchecked.contains("bind.name"), "{:?}", game.unchecked);
+        let (_, stop) = after_dragon_fodder(&registry, &format!("  - expect:\n      bind:\n        a: {local}\n"));
+        assert_eq!(stop, Err(Unsupported("bind.name".into())));
     }
 }
