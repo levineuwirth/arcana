@@ -75,7 +75,7 @@ impl Expected {
     }
 
     /// The list this run would need. A line whose outcome is unchanged keeps
-    /// its class and reason.
+    /// its class and reason, unless the crate wrote them ([`generated`]).
     pub fn from_run(&self, scenarios: usize, ran: &[Ran]) -> Self {
         Self {
             scenarios,
@@ -103,8 +103,8 @@ impl Expected {
         }
         let by_key: BTreeMap<_, _> = ran.iter()
             .map(|r| ((r.file.clone(), r.id.clone()), r)).collect();
-        let (mut add, mut remove, mut change, mut gone) =
-            (String::new(), String::new(), String::new(), String::new());
+        let (mut add, mut remove, mut change, mut stale, mut gone) =
+            (String::new(), String::new(), String::new(), String::new(), String::new());
         for (key, r) in &by_key {
             match self.lines.get(key) {
                 None if r.outcome == Outcome::Pass => {}
@@ -115,6 +115,12 @@ impl Expected {
                 Some(l) if l.outcome != r.outcome => {
                     let _ = writeln!(change, "{}\n    was {} ({}: {})",
                         show(&key.0, &key.1, &line_for(r)), l.outcome.name(), l.class, l.reason);
+                }
+                // What this crate says it cannot do is read from the list,
+                // so the list has to say what the run says.
+                Some(l) if ours(l) && *l != line_for(r) => {
+                    let _ = writeln!(stale, "{}\n    was {}: {}",
+                        show(&key.0, &key.1, &line_for(r)), l.class, l.reason);
                 }
                 Some(_) => {}
             }
@@ -127,6 +133,7 @@ impl Expected {
               with a class:", add),
             ("These now pass. Remove them:", remove),
             ("These changed outcome. Replace them, with a class:", change),
+            ("The run gives these another reason. Replace them:", stale),
             ("These are listed but were not run:", gone),
         ] {
             if !lines.is_empty() { let _ = writeln!(out, "{what}\n\n{lines}"); }
@@ -169,8 +176,17 @@ fn line_for(r: &Ran) -> Line {
     }
 }
 
-/// `true` for a line nobody has classed, whose reason follows the run.
-fn generated(l: &Line) -> bool { l.class == "untriaged" }
+/// `true` for a line [`line_for`] classed as this crate's: an unsupported
+/// scenario, or a list of what was left unchecked. Its reason is the run's,
+/// and the test holds it to that.
+fn ours(l: &Line) -> bool {
+    l.class == "adapter" && matches!(l.outcome, Outcome::Unsupported | Outcome::Partial)
+}
+
+/// `true` for a line whose class and reason follow the run: one nobody has
+/// classed, and one of [`ours`]. A person who has more to say of a partial
+/// or unsupported scenario gives it another class.
+fn generated(l: &Line) -> bool { l.class == "untriaged" || ours(l) }
 
 #[cfg(test)]
 mod tests {
@@ -213,6 +229,30 @@ mod tests {
         assert_eq!(Expected::parse(&same.write()), Ok(same));
         let other = listed().from_run(3, &[ran("bad", Outcome::Panic)]);
         assert_eq!(other.lines[&("a.yaml".into(), "bad".into())].class, "untriaged");
+    }
+
+    /// A1.5ip: the crate writes a partial line as `adapter` by itself, and
+    /// the list of unchecked keys it wrote was kept for as long as the
+    /// scenario stayed partial, whatever the adapter had learned to read.
+    #[test]
+    fn a_line_the_crate_wrote_follows_the_run() {
+        let key = ("a.yaml".to_string(), "half".to_string());
+        let list = Expected::parse("scenarios\t3\nselected\t1\n\
+            a.yaml\thalf\tpartial\tadapter\tbind, object.colors\n").expect("a well-formed list");
+        let run = [Ran { detail: "object.colors".into(), ..ran("half", Outcome::Partial) }];
+        assert!(list.disagreements(3, &run)
+            .contains("a.yaml\thalf\tpartial\tadapter\tobject.colors\n    was adapter: bind, object.colors"));
+        let fresh = list.from_run(3, &run);
+        assert_eq!(fresh.lines[&key].reason, "object.colors");
+        assert_eq!(fresh.disagreements(3, &run), "");
+
+        // A person's line is not the run's to rewrite, in whatever class.
+        for class in ["engine", "card", "oracle"] {
+            let theirs = Expected::parse(&format!("scenarios\t3\nselected\t1\n\
+                a.yaml\thalf\tpartial\t{class}\tA1.5dy\n")).expect("a well-formed list");
+            assert_eq!(theirs.disagreements(3, &run), "", "{class}");
+            assert_eq!(theirs.from_run(3, &run), theirs, "{class}");
+        }
     }
 
     #[test]
