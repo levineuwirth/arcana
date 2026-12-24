@@ -312,10 +312,11 @@ pub fn dynamic_literal_reason(
     {
         return None;
     }
-    // A count of what is on the stack is read from the stack itself: no
-    // `script::` helper covers it (Glen Elendra's Answer).
+    // No `script::` helper counts what is on the stack (Glen Elendra's
+    // Answer) or what happened this turn (Obsessive Pursuit's sacrifices):
+    // the resolver reads the stack or the event log itself.
     let unspaced: String = clean.split_whitespace().collect();
-    if unspaced.contains("state.stack.iter()") {
+    if unspaced.contains("state.stack.iter()") || unspaced.contains("state.event_log[") {
         return None;
     }
     // Builders whose "for each" scaling is INTRINSIC and engine-side, so a
@@ -1323,6 +1324,24 @@ mod tests {
             "vec![Effect::CreateToken { controller: entry.controller, token }]";
         assert!(
             dynamic_literal_reason(Some("ComplexSpell"), glen_oracle, one_faerie).is_some()
+        );
+
+        // Nor a count of this turn's events (Obsessive Pursuit); a fixed
+        // number of counters is still refused.
+        let pursuit_oracle = "Whenever you attack, put X +1/+1 counters on target attacking \
+            creature, where X is the number of permanents you've sacrificed this turn.";
+        let pursuit_src = r#"
+            let x = state.event_log[start..].iter().filter(|ev| sacrificed(ev, you)).count();
+            vec![Effect::AddCounters { target: *id, kind, count: x as u32 }]
+        "#;
+        assert!(
+            dynamic_literal_reason(Some("MultiAbilityEnchantment"), pursuit_oracle, pursuit_src)
+                .is_none()
+        );
+        let one_counter = "vec![Effect::AddCounters { target: *id, kind, count: 1 }]";
+        assert!(
+            dynamic_literal_reason(Some("MultiAbilityEnchantment"), pursuit_oracle, one_counter)
+                .is_some()
         );
     }
 
