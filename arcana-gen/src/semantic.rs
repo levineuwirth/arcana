@@ -425,14 +425,16 @@ pub fn token_name_reason(oracle: &str, source: &str) -> Option<String> {
 }
 
 /// The subject of each "whenever … deals … damage" clause of `oracle`,
-/// lowercased, with quoted text (an ability the card grants or puts on a
-/// token) left out.
-fn damage_dealers(oracle: &str) -> Vec<String> {
+/// lowercased: of the card's own text, or with `quoted` of the text inside
+/// quotation marks (an ability the card grants or puts on a token).
+fn damage_dealers(oracle: &str, quoted: bool) -> Vec<String> {
     let mut found = Vec::new();
     for line in oracle.to_lowercase().lines() {
         // Odd pieces of a split on `"` are inside quotation marks.
-        let unquoted: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ");
-        for sentence in unquoted.split('.') {
+        // Each quoted piece is an ability of its own.
+        let text: String = line.split('"').skip(usize::from(quoted)).step_by(2)
+            .collect::<Vec<_>>().join(if quoted { " . " } else { " " });
+        for sentence in text.split('.') {
             let start = match (sentence.find("whenever "), sentence.find("when ")) {
                 (Some(i), _) => i + "whenever ".len(),
                 (None, Some(i)) => i + "when ".len(),
@@ -475,7 +477,24 @@ pub fn damage_source_reason(name: &str, oracle: &str, source: &str) -> Option<St
         return None;
     }
     let says_this = clean.contains("ObjectFilter::this_object()");
-    for dealer in damage_dealers(oracle) {
+    // An ability the card grants or puts on a token ("gains 'whenever this
+    // creature deals combat damage to a player, …'") is kept on the object
+    // that has it, which is what `this_object()` means there. So is "that
+    // creature", of a creature the card has just picked out. Eleven landed
+    // files left such a trigger open to any creature (A1.5iv (8)).
+    let granted = damage_dealers(oracle, true).into_iter()
+        .filter(|subject| is_the_card_itself(subject, name))
+        .chain(damage_dealers(oracle, false).into_iter().filter(|subject| subject == "that creature"))
+        .next();
+    if let (Some(dealer), false) = (granted, says_this) {
+        return Some(format!(
+            "layer-3 damage-source: oracle grants \"{dealer} deals … damage\" but the \
+             DamageDealt trigger's source_filter is not ObjectFilter::this_object() — on a \
+             granted or token ability that is the object that has it; anything else fires \
+             for other creatures' damage"
+        ));
+    }
+    for dealer in damage_dealers(oracle, false) {
         // "this creature enters or deals combat damage" is still its own.
         let subject = ["enters or", "attacks or", "dies or"].iter()
             .find_map(|also| dealer.strip_suffix(also))
@@ -824,8 +843,6 @@ mod tests {
             ("Coastal Piracy", "Whenever a creature you control deals combat damage to an opponent, you may draw a card."),
             ("Azor's Elocutors", "Whenever a source deals damage to you, remove a filibuster counter from this creature."),
             ("Tyranid Harridan", "Whenever this creature or another Tyranid you control deals combat damage to a player, draw a card."),
-            // a granted ability, and one a token carries, are not the card's own
-            ("Catlike Curiosity", "Enchanted creature has \"Whenever this creature deals combat damage to a player, draw a card.\""),
             ("War Elemental", "Whenever an opponent is dealt damage, put that many +1/+1 counters on this creature."),
             ("Fear of Burning Alive", "When this creature enters, it deals 4 damage to each opponent."),
         ] {
@@ -1343,6 +1360,50 @@ mod tests {
             dynamic_literal_reason(Some("MultiAbilityEnchantment"), pursuit_oracle, one_counter)
                 .is_some()
         );
+    }
+
+    /// A granted or token "whenever this creature deals damage" is the
+    /// damage of the creature that has it (roadmap A1.5iv (8)).
+    #[test]
+    fn a_granted_damage_trigger_names_its_holder() {
+        let grant = |filter: &str| format!(
+            "Effect::GrantTriggeredAbility {{ target: *id, ability: Box::new(TriggeredAbilityDef {{\n    \
+             trigger_condition: TriggerCondition::DamageDealt {{\n        source_filter: {filter},\n        \
+             target_filter: TargetFilter::Player,\n        combat_only: true,\n    }},\n}}) }}\n");
+        let pride = "{2}{U}{U}: Until end of turn, target creature you control gets +1/+0, gains \
+                     \"Whenever this creature deals combat damage to a player, draw cards equal to \
+                     its toughness,\" and can attack as though it didn't have defender.";
+        for open in ["ObjectFilter::new()", "ObjectFilter::creature()", "ObjectFilter::default()"] {
+            assert!(damage_source_reason("The Pride of Hull Clade", pride, &grant(open)).is_some(), "{open}");
+        }
+        assert!(damage_source_reason("The Pride of Hull Clade", pride,
+            &grant("ObjectFilter::this_object()")).is_none());
+        // A token's ability, and one that names the card.
+        let vraska = "\u{2212}2: Create a 1/1 black Assassin creature token with deathtouch and \
+                      \"Whenever this token deals damage to a planeswalker, destroy that planeswalker.\"";
+        assert!(damage_source_reason("Vraska, Swarm's Eminence", vraska, &grant("ObjectFilter::default()")).is_some());
+        let kellan = "{1}{R}: If Kellan is a Scout, it becomes a Human Faerie Detective and gains \
+                      \"Whenever Kellan deals combat damage to a player, exile the top card of your library.\"";
+        assert!(damage_source_reason("Kellan, Planar Trailblazer", kellan,
+            &grant("arcana_core::targets::ObjectFilter::permanent()")).is_some());
+        // "That creature", of one the card picked out.
+        let howler = "Whenever you discard one or more cards, target creature gets +2/+0 until end of turn \
+                      for each card discarded this way. Whenever that creature deals combat damage to a \
+                      player this turn, you draw a card.";
+        assert!(damage_source_reason("Captain Howler, Sea Scourge", howler, &grant("ObjectFilter::new()")).is_some());
+        assert!(damage_source_reason("Captain Howler, Sea Scourge", howler,
+            &grant("ObjectFilter::this_object()")).is_none());
+        // "Enchanted creature has '…this creature deals…'": the holder again,
+        // however the grant is built.
+        let curiosity = "Enchanted creature has \"Whenever this creature deals combat damage to a player, draw a card.\"";
+        assert!(damage_source_reason("Catlike Curiosity", curiosity, OPEN_TRIGGER).is_some());
+        assert_eq!(damage_source_reason("Catlike Curiosity", curiosity, OWN_TRIGGER), None);
+        // A granted ability that names a group is not its holder's alone.
+        let visitor = "Commander creatures you own have \"Whenever one or more nontoken creatures you \
+                       control deal combat damage to a player, you create a 1/1 blue Faerie Dragon \
+                       creature token with flying.\"";
+        assert!(damage_source_reason("Feywild Visitor", visitor,
+            &grant("ObjectFilter::creature().nontoken().controlled_by(ControllerConstraint::You)")).is_none());
     }
 
     /// "Deals damage to an opponent" and "to you" are not "to a player":

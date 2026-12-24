@@ -559,3 +559,91 @@ fn a_filter_for_one_type_or_another_finds_each() {
     let pays = |id: ObjectId| cost.matches_with_source(s.objects.get(id).unwrap(), &s, slobad, 0);
     assert!(pays(rock) && pays(bear) && !pays(slobad));
 }
+
+/// A1.5iv (8). A trigger a card grants, or puts on a token, is kept on the
+/// object that has it and is not in the registry's lists, so the census
+/// above never read these. Each card's abilities are run with `target` as
+/// their target and only the grants and tokens among their effects are
+/// applied; returns the objects that then hold a damage trigger.
+fn holders(s: &mut GameState, reg: &CardRegistry, name: &str, me: ObjectId, target: ObjectId) -> Vec<ObjectId> {
+    let card = reg.card_id_by_name(name).unwrap();
+    let def = reg.get(card).unwrap();
+    let targets = TargetSelection { targets: vec![TargetChoice::Object(target)], ..Default::default() };
+    let mut effects = Vec::new();
+    for (i, a) in def.activated_abilities.iter().enumerate() {
+        let ctx = arcana_core::registry::ActivationContext {
+            source: me, controller: 0, ability_index: i, targets: targets.clone(),
+            x_value: None, card_id: card, sacrificed: Vec::new(),
+        };
+        effects.extend((a.effect)(s, &ctx, reg));
+    }
+    for a in &def.triggered_abilities {
+        let trig = PendingTrigger { trigger_id: a.id, targets: targets.clone(), ..enters(me) };
+        effects.extend((a.effect)(s, &trig, reg));
+    }
+    for e in effects {
+        if matches!(e, Effect::GrantTriggeredAbility { .. } | Effect::CreateToken { .. }) {
+            e.execute(s);
+        }
+    }
+    let mut held: Vec<ObjectId> = s.objects.iter()
+        .filter(|o| o.granted_triggered_abilities.iter()
+            .any(|g| matches!(g.def.trigger_condition, TriggerCondition::DamageDealt { .. })))
+        .map(|o| o.id)
+        .collect();
+    held.sort();
+    held
+}
+
+/// "Gains 'whenever this creature deals combat damage to a player, …'" is
+/// the damage of the creature that gained it: it answers its own, and not
+/// another creature's of the same player.
+#[test]
+fn a_granted_damage_trigger_is_for_its_holder_s_damage() {
+    let reg = registry();
+    let (mut silent, mut loud) = (Vec::new(), Vec::new());
+    for name in [
+        "Kellan, Planar Trailblazer", "Dropkick Bomber", "Captain Howler, Sea Scourge",
+        "Dictation Quillograph", "Sparkshaper Visionary", "Sygg, Wanderwine Wisdom",
+        "The Pride of Hull Clade", "Carnage, Crimson Chaos", "Family's Favor",
+        // on a token
+        "Vraska, Swarm's Eminence", "Serpent Generator",
+    ] {
+        let mut s = table();
+        furnish(&mut s);
+        let me = put(&mut s, &reg, 0, name);
+        let other = plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE);
+        let walker = plain(&mut s, 1, Zone::Battlefield, TypeLine::PLANESWALKER);
+        s.objects.get_mut(walker).unwrap().add_counters(CounterKind::Loyalty, 9);
+        // Sparkshaper Visionary animates its controller's planeswalkers.
+        let own_walker = plain(&mut s, 0, Zone::Battlefield, TypeLine::PLANESWALKER);
+        s.objects.get_mut(own_walker).unwrap().add_counters(CounterKind::Loyalty, 9);
+        let target = plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE);
+        let held = holders(&mut s, &reg, name, me, target);
+        assert!(!held.is_empty(), "{name} grants a damage trigger");
+        let holder = held[0];
+        let to_walker = s.objects.get(holder).unwrap().granted_triggered_abilities.iter().any(|g| matches!(
+            &g.def.trigger_condition,
+            TriggerCondition::DamageDealt { target_filter: TargetFilter::Permanent(_), .. }));
+        let to = if to_walker { DamageTarget::Object(walker) } else { DamageTarget::Player(1) };
+        if !woke(&reg, &s, holder, holder, to) { silent.push(name); }
+        if woke(&reg, &s, holder, other, to) { loud.push(name); }
+    }
+    assert!(silent.is_empty(), "the holder dealt the damage and its trigger did not answer: {silent:?}");
+    assert!(loud.is_empty(), "answered another creature's damage: {loud:?}");
+}
+
+/// Serpent Generator's Snakes were matched by name, so one Snake's bite
+/// poisoned once for every Snake on the battlefield.
+#[test]
+fn one_snake_s_bite_is_one_trigger() {
+    let reg = registry();
+    let mut s = table();
+    let me = put(&mut s, &reg, 0, "Serpent Generator");
+    let spare = plain(&mut s, 0, Zone::Battlefield, TypeLine::CREATURE);
+    holders(&mut s, &reg, "Serpent Generator", me, spare);
+    let snakes = holders(&mut s, &reg, "Serpent Generator", me, spare);
+    assert_eq!(snakes.len(), 2, "two activations, two Snakes");
+    let (stack, _) = after(s, &reg, snakes[0], DamageTarget::Player(1));
+    assert_eq!(stack, vec![snakes[0]]);
+}

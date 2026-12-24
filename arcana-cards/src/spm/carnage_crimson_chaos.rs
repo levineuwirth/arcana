@@ -87,7 +87,7 @@ fn etb_reanimate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry)
     let granted = TriggeredAbilityDef {
         id: GRANTED_TRIGGER_ID_BASE + 1,
         trigger_condition: TriggerCondition::DamageDealt {
-            source_filter: ObjectFilter::default(),
+            source_filter: ObjectFilter::this_object(),
             target_filter: TargetFilter::Player,
             combat_only: true,
         },
