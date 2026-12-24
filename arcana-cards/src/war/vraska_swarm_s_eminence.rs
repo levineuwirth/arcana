@@ -129,7 +129,7 @@ fn minus_two_token(
         abilities: vec![TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::default(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Permanent(
                     ObjectFilter::permanent()
                         .with_types(TypeLine::PLANESWALKER.into()),

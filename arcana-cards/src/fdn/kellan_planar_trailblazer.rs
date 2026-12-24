@@ -97,7 +97,7 @@ fn become_detective(
         ability: Box::new(TriggeredAbilityDef {
             id: GRANTED_TRIGGER_ID_BASE + 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: arcana_core::targets::ObjectFilter::permanent(),
+                source_filter: arcana_core::targets::ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

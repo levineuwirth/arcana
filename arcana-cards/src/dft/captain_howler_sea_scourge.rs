@@ -96,7 +96,7 @@ fn discard_pump_and_grant(
             ability: Box::new(TriggeredAbilityDef {
                 id: GRANTED_TRIGGER_ID_BASE + 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

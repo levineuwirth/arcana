@@ -82,13 +82,12 @@ fn make_snake(
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             // "Whenever this creature deals damage to a player, that player
-            // gets a poison counter." The damage source is restricted to a
-            // Snake by name (the token's own name); damage is any kind, not
-            // just combat.
+            // gets a poison counter." The damage source is this Snake;
+            // damage is any kind, not just combat.
             abilities: vec![TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter { name: Some(snake), ..ObjectFilter::default() },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: false,
                 },
