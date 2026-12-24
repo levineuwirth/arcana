@@ -98,6 +98,26 @@
     return box;
   };
 
+  /* ---- A table of figures -------------------------------------------------- */
+  // Column heads, which of them hold numbers, and a <tbody>; styled by
+  // `.ledger` in theme.css, in a block that scrolls where the page is narrow.
+  Arcana.table = function (heads, numeric, body, cls) {
+    const row = document.createElement("tr");
+    heads.forEach((text, i) => {
+      const th = document.createElement("th");
+      th.scope = "col"; th.textContent = text;
+      if (numeric[i]) th.className = "num";
+      row.append(th);
+    });
+    const head = document.createElement("thead"), table = document.createElement("table"), box = document.createElement("div");
+    head.append(row);
+    table.className = "ledger" + (cls ? " " + cls : "");
+    table.append(head, body);
+    box.className = "scroll";
+    box.append(table);
+    return box;
+  };
+
   /* ---- Card art ---------------------------------------------------------- */
   // Go through our own /art proxy, which caches images to disk and throttles the
   // Scryfall fetch — so browsing many cards doesn't hit Scryfall's rate limit.
