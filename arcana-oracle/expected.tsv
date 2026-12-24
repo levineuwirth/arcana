@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10423
+selected	10434
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrade.yaml	instant-speed-on-opponents-turn-and-target-removed-in-response	unsupported	adapter	cast.mode
 scenarios/cards/abrade.yaml	mode-1-and-mode-2-target-restrictions	unsupported	adapter	cast.mode
@@ -1967,6 +1967,8 @@ scenarios/cards/kykar-zephyr-awakener.yaml	opponents-spell-and-spell-copy-do-not
 scenarios/cards/kykar-zephyr-awakener.yaml	stolen-creature-returns-under-owners-control	fail	untriaged	step 5 expect: cub zone is battlefield, not exile; confiscate zone is battlefield, not graveyard
 scenarios/cards/kykar-zephyr-awakener.yaml	trigger-resolves-before-spell-saving-creature-from-wrath	fail	untriaged	step 3 expect: cub zone is graveyard, not exile
 scenarios/cards/kyoki-sanitys-eclipse.yaml	exiled-card-is-face-up-and-stays-exiled-after-kyoki-leaves	fail	untriaged	step 4 expect: cub zone is graveyard, not exile
+scenarios/cards/kyoshi-battle-fan.yaml	token-enters-as-1-1-does-not-trigger-power-4-or-greater	fail	engine	A1.5jf: the enters trigger reads the token after the Equipment is attached to it, not as it entered (step 6 expect: 1 on the stack, not 0)
+scenarios/cards/kyoshi-battle-fan.yaml	token-enters-as-1-1-triggers-power-2-or-less	fail	engine	A1.5jf: the enters trigger reads the token after the Equipment is attached to it, not as it entered (step 6 expect: 0 on the stack, not 1)
 scenarios/cards/labyrinth-adversary.yaml	opponent-responds-to-reflexive-trigger-and-decline-creates-no-trigger	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/labyrinth-adversary.yaml	reflexive-trigger-targets-creature-entered-after-attack-trigger	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/cards/labyrinth-minotaur.yaml	untapped-at-next-untap-step-expires-effect	fail	card	GAP in me3/labyrinth_minotaur.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
@@ -4251,6 +4253,8 @@ scenarios/core/layers.yaml	multi-layer-effects-interleave-layer-by-layer	fail	un
 scenarios/core/layers.yaml	resolved-spell-rules-part-does-not-lock-in	fail	untriaged	step 7 illegal: accepted an illegal move: Block([])
 scenarios/core/layers.yaml	resolved-triggered-ability-locks-in-creatures-controlled-at-resolution	fail	untriaged	step 13 expect: bob_cub controller is player 1, not alice
 scenarios/core/layers.yaml	separate-color-anthem-abilities-are-cumulative-on-multicolored-creature	fail	untriaged	step 0 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3; lions power is Some(2), not 3; lions toughness is Some(1), not 2; militant power is
+scenarios/core/lessons.yaml	lesson-cards-in-main-deck-drawn-at-game-start-and-cast	unsupported	adapter	setup.turn.chooser
+scenarios/core/lessons.yaml	lesson-instant-and-sorcery-follow-normal-timing-rules	unsupported	adapter	start in upkeep
 scenarios/core/lessons.yaml	lesson-spells-interact-normally-with-noncreature-spell-effects	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/core/lifegain-triggers.yaml	double-strike-lifelink-triggers-once-per-combat-damage-step	unsupported	adapter	step 0 activate: which ability
 scenarios/core/lifegain-triggers.yaml	for-each-lifegain-is-a-single-event	partial	untriaged	never asked for trigger_order
@@ -4411,6 +4415,7 @@ scenarios/core/replacement-and-prevention.yaml	prevention-effect-prevents-damage
 scenarios/core/replacement-and-prevention.yaml	replaced-event-never-happens-no-death-trigger	prompt	untriaged	step 3 pass: ChooseTargets asked of alice
 scenarios/core/replacement-and-prevention.yaml	replacement-effect-must-exist-before-the-event-occurs	fail	untriaged	step 8 expect: bolt_b zone is graveyard, not exile
 scenarios/core/sacrifice-triggers.yaml	activation-cost-sacrifice-trigger-above-ability-and-token-gone-via-sba	unsupported	adapter	setup.object.token_of
+scenarios/core/sacrifice-triggers.yaml	actor-filtering-you-vs-opponent-vs-any-player-and-turn-condition	unsupported	adapter	setup.object.token_of
 scenarios/core/sacrifice-triggers.yaml	batched-blood-tokens-simultaneous-vs-separate-and-once-per-turn	unsupported	adapter	setup.object.token_of
 scenarios/core/sacrifice-triggers.yaml	non-sacrifice-deaths-exile-and-legend-rule-do-not-trigger	unsupported	adapter	cast.mode
 scenarios/core/sacrifice-triggers.yaml	sacrificed-permanent-exiled-by-replacement-still-triggers-sacrifice-not-dies	unsupported	adapter	activate.sacrifice
@@ -5469,6 +5474,8 @@ scenarios/templates/subject-combinations-1.yaml	bloodline-necromancer-ignores-va
 scenarios/templates/subject-combinations-1.yaml	bloodline-necromancer-may-decline-return	fail	untriaged	step 2 pass: accepted targets [] for necro
 scenarios/templates/subject-combinations-1.yaml	bloodline-necromancer-returns-vampire-creature-card	partial	untriaged	never asked for may
 scenarios/templates/subject-combinations-1.yaml	bloodline-necromancer-returns-wizard-creature-card	partial	untriaged	never asked for may
+scenarios/templates/subject-combinations-1.yaml	bumi-bash-destroys-noncreature-nonbasic-land	unsupported	adapter	cast.mode
+scenarios/templates/subject-combinations-1.yaml	bumi-bash-refuses-basic-noncreature-land-and-nonland-creature	unsupported	adapter	cast.mode
 scenarios/templates/subject-combinations-1.yaml	drooling-groodion-source-can-be-second-target	unsupported	adapter	activate.sacrifice
 scenarios/templates/subject-combinations-1.yaml	steal-strength-cannot-cast-with-one-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "steal", targets: Some(["cub", "cub"]), pay: None, x: None })
 scenarios/templates/subject-combinations-1.yaml	steal-strength-refuses-same-creature-twice	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "steal", targets: Some(["cub", "cub"]), pay: None, x: None })

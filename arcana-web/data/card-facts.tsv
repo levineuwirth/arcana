@@ -183,6 +183,7 @@ Aardvark Sloth	c	W	-
 Aatchik, Emerald Radian	r	BG	-
 Abaddon the Despoiler	m	UBR	-
 Abandon Attachments	c	UR	-
+Abandoned Air Temple	r	W	W
 Abandoned Campground	c	WU	WU
 Abattoir Ghoul	u	B	-
 Abbey Griffin	c	W	-
@@ -437,6 +438,7 @@ Aggressive Instinct	c	G	-
 Aggressive Mammoth	r	G	-
 Aggressive Negotiations	c	B	-
 Agility	c	R	-
+Agna Qel'a	r	U	U
 Agonizing Remorse	u	B	-
 Agonizing Syphon	c	B	-
 Agoraphobia	u	U	-
@@ -454,6 +456,7 @@ Ainok Wayfarer	c	G	-
 Air Bladder	c	U	-
 Air Elemental	u	U	-
 Air Marshal	c	U	-
+Air Nomad Legacy	u	WU	-
 Air Nomad Student	u	W	-
 Air Response Unit	u	W	-
 Air Servant	u	U	-
@@ -463,6 +466,7 @@ Airdrop Aeronauts	u	W	-
 Airdrop Condor	u	R	-
 Airlift Chaplain	c	W	-
 Airship Crash	c	G	-
+Airship Engine Room	c	UR	UR
 Airtight Alibi	c	G	-
 Aisling Leprechaun	c	G	-
 Ajani Fells the Godsire	u	W	-
@@ -582,6 +586,7 @@ All-Star Kicker	r	R	-
 Alley Grifters	c	B	-
 Alley Strangler	c	B	-
 Allied Reinforcements	u	W	-
+Allies at Last	u	G	-
 Allosaurus Rider	r	G	-
 Allosaurus Shepherd	m	G	-
 Alloy Animist	u	G	-
@@ -1440,6 +1445,7 @@ Azra Bladeseeker	c	R	-
 Azra Matchthrower	c	R	-
 Azra Oddsmaker	u	BR	-
 Azra Smokeshaper	c	B	-
+Azula Always Lies	c	B	-
 Azula, On the Hunt	u	B	-
 Azula, Ruthless Firebender	m	B	-
 Azure Beastbinder	r	U	-
@@ -1584,6 +1590,7 @@ Barony Vampire	c	B	-
 Barrage Ogre	u	R	-
 Barrage Tyrant	r	R	-
 Barreling Attack	r	R	-
+Barrels of Blasting Jelly	c	-	-
 Barrenton Medic	c	W	-
 Barret Wallace	u	R	-
 Barret, Avalanche Leader	r	RG	-
@@ -2210,6 +2217,7 @@ Bogwater Lumaret	c	BG	-
 Bohn, Beguiling Balladeer	r	UR	-
 Boil	u	R	-
 Boilerbilges Ripper	c	R	-
+Boiling Rock Prison	c	BR	BR
 Boiling Rock Rioter	r	B	-
 Boiling Seas	u	R	-
 Boing!	c	U	-
@@ -2588,6 +2596,7 @@ Bullwhip	u	-	-
 Bulwark	r	R	-
 Bulwark Giant	c	W	-
 Bulwark Ox	r	W	-
+Bumi Bash	c	R	-
 Bumi's Feast Lecture	u	G	-
 Bumi, Eclectic Earthbender	r	G	-
 Buoyancy	c	U	-
@@ -3834,6 +3843,7 @@ Creepy Crawler	r	B	-
 Creepy Doll	r	-	-
 Creepy Puppeteer	r	R	-
 Crenellated Wall	u	-	-
+Crescent Island Temple	u	R	-
 Crested Craghorn	c	R	-
 Crested Herdcaller	u	G	-
 Crested Sunmare	m	W	-
@@ -3986,6 +3996,7 @@ Cunning Coyote	u	R	-
 Cunning Evasion	u	U	-
 Cunning Geysermage	c	U	-
 Cunning Lethemancer	r	B	-
+Cunning Maneuver	c	R	-
 Cunning Nightbonder	u	UB	-
 Cunning Sparkmage	u	R	-
 Cunning Survivor	c	U	-
@@ -4274,6 +4285,7 @@ Deadly Derision	c	B	-
 Deadly Embrace	r	B	-
 Deadly Grub	c	B	-
 Deadly Insect	c	G	-
+Deadly Precision	c	B	-
 Deadly Recluse	c	G	-
 Deadly Riposte	c	W	-
 Deadly Tempest	r	B	-
@@ -4624,6 +4636,7 @@ Digsite Engineer	r	W	-
 Dihada, Binder of Wills	m	WBR	-
 Diligent Excavator	u	U	-
 Diligent Farmhand	c	G	-
+Diligent Zookeeper	r	G	-
 Dimension X Pizzasaur	r	B	-
 Dimensional Breach	r	W	-
 Dimensional Infiltrator	r	U	-
@@ -5632,6 +5645,7 @@ Enduring Victory	c	W	-
 Enemy of Enlightenment	u	B	-
 Energizer	r	-	-
 Energy Tap	c	U	-
+Energybending	u	-	-
 Enfeeblement	c	B	-
 Enforcer Griffin	c	W	-
 Engine Rat	c	B	-
@@ -5664,6 +5678,7 @@ Ensoul Artifact	u	U	-
 Ent's Fury	c	G	-
 Ent-Draught Basin	u	-	-
 Entangling Vines	c	G	-
+Enter the Avatar State	u	W	-
 Enter the God-Eternals	r	UB	-
 Enter the Infinite	m	U	-
 Enterprising Scallywag	u	R	-
@@ -6077,6 +6092,7 @@ Fanatic of the Harrowing	c	B	-
 Fanatical Fever	u	G	-
 Fanatical Firebrand	c	R	-
 Fanatical Strength	c	G	-
+Fancy Footwork	u	W	-
 Fang Dragon	c	R	-
 Fang Guardian	u	G	-
 Fang Skulkin	c	-	-
@@ -6358,9 +6374,11 @@ Fire Lord Ozai	m	BR	-
 Fire Nation Ambushers	c	B	-
 Fire Nation Archers	r	R	-
 Fire Nation Cadets	c	R	-
+Fire Nation Engineer	u	B	-
 Fire Nation Raider	c	R	-
 Fire Nation Sentinels	r	B	-
 Fire Nation Soldier	c	R	-
+Fire Nation Warship	u	-	-
 Fire Nation's Conquest	u	R	-
 Fire Navy Trebuchet	u	B	-
 Fire Prophecy	c	R	-
@@ -6379,6 +6397,7 @@ Fire-Field Ogre	u	UBR	-
 Fire-Lit Thicket	r	RG	RGC
 Fire-Omen Crane	u	R	-
 Fire-Rim Form	c	R	-
+Firebending Lesson	c	R	-
 Firebending Student	r	R	-
 Fireblade Artist	c	BR	-
 Fireblade Charger	u	R	-
@@ -6420,6 +6439,7 @@ First Response	u	W	-
 First Stage of Magic Design	r	WUBRG	-
 First Volley	c	R	-
 First-Sphere Gargantua	c	B	-
+First-Time Flyer	c	U	-
 Fisher's Talent	r	UG	-
 Fishing Gear	r	-	-
 Fishliver Oil	c	U	-
@@ -6618,6 +6638,8 @@ Fog Bank	u	U	-
 Fog Elemental	u	U	-
 Fog of Gnats	c	B	-
 Fog on the Barrow-Downs	c	W	-
+Foggy Bottom Swamp	c	BG	BG
+Foggy Swamp Hunters	c	B	-
 Foggy Swamp Spirit Keeper	u	UB	-
 Foggy Swamp Vinebender	c	G	-
 Fogwalker	c	U	-
@@ -8684,6 +8706,7 @@ Hoverguard Sweepers	r	U	-
 Hovermyr	c	-	-
 Hoverstone Pilgrim	u	-	-
 How to Keep an Izzet Mage Busy	r	UR	-
+How to Start a Riot	c	R	-
 Howl of the Hunt	c	G	-
 Howl of the Night Pack	u	G	-
 Howling Banshee	u	B	-
@@ -9253,6 +9276,7 @@ Irma, Part-Time Mutant	r	U	-
 Iroas's Blessing	c	R	-
 Iroas's Champion	u	WR	-
 Iroas, God of Victory	m	WR	-
+Iroh's Demonstration	u	R	-
 Iroh, Firebending Instructor	u	R	-
 Iron Apprentice	c	-	-
 Iron Bully	c	-	-
@@ -9478,6 +9502,7 @@ Jeskai Student	c	W	-
 Jeskai Windscout	c	U	-
 Jessie Zane, Fangbringer	m	G	-
 Jet Collector	u	BG	-
+Jet's Brainwashing	u	R	-
 Jet, Freedom Fighter	u	WR	-
 Jet, Rebel Leader	r	W	-
 Jetfire, Ingenious Scientist	m	U	-
@@ -10228,6 +10253,8 @@ Kyler, Sigardian Emissary	m	WG	-
 Kynaios and Tiro of Meletis	m	WURG	-
 Kyodai, Soul of Kamigawa	r	WUBRG	-
 Kyoki, Sanity's Eclipse	r	B	-
+Kyoshi Battle Fan	c	-	-
+Kyoshi Village	c	WG	WG
 Kyoshi Warrior Exemplars	u	G	-
 Kyoshi Warrior Guard	c	W	-
 Kyoshi Warriors	c	W	-
@@ -11350,6 +11377,7 @@ Medic's Kitesail	c	-	-
 Medicine Bag	u	-	-
 Medicine Runner	c	WG	-
 Meditate	r	U	-
+Meditation Pools	c	UG	UG
 Medomai the Ageless	m	WU	-
 Medomai's Prophecy	u	U	-
 Meet and Greet "Sisay"	r	RG	-
@@ -11480,6 +11508,7 @@ Metathran Transport	u	U	-
 Metathran Zombie	c	UB	-
 Meteor Crater	r	-	WUBRG
 Meteor Golem	u	-	-
+Meteor Sword	u	-	-
 Meticulous Archive	r	WU	WU
 Meticulous Artisan	c	R	-
 Meticulous Commons	c	WB	WB
@@ -11734,6 +11763,7 @@ Mistveil Plains	u	W	W
 Mistwalker	c	U	-
 Misty Knight, Hero for Hire	u	R	-
 Misty Mountains Raider	u	R	-
+Misty Palms Oasis	c	WB	WB
 Misty Rainforest	r	-	-
 Mite Overseer	r	W	-
 Mitotic Slime	r	G	-
@@ -11831,6 +11861,7 @@ Mondo Gecko	m	U	-
 Mondrak, Glory Dominus	m	W	-
 Mondronen Shaman	r	R	-
 Monet, Sensei of the Sewers	r	BG	-
+Mongoose Lizard	c	R	-
 Mongrel Pack	r	G	-
 Moniker Mage	c	U	-
 Monitor Monitor	u	U	-
@@ -12539,8 +12570,10 @@ Norman Osborn	m	UBR	-
 Norn's Choirmaster	r	W	-
 Norn's Fetchling	u	W	-
 Norritt	c	B	-
+North Pole Gates	c	WU	WU
 North Pole Patrol	u	U	-
 North Wind Avatar	m	UR	-
+Northern Air Temple	u	B	-
 Northern Paladin	r	W	-
 Norwood Archers	c	G	-
 Norwood Priestess	r	G	-
@@ -12678,6 +12711,7 @@ Obscura Polymorphist	r	WU	-
 Obscura Storefront	c	-	-
 Observant Alseid	c	W	-
 Obsessive Collector	r	U	-
+Obsessive Pursuit	r	B	-
 Obsessive Skinner	u	G	-
 Obsessive Stitcher	u	UB	-
 Obsianus Golem	c	-	-
@@ -12789,6 +12823,7 @@ Ollenbock Escort	u	W	-
 Oltec Cloud Guard	c	W	-
 Oltec Matterweaver	m	W	-
 Omarthis, Ghostfire Initiate	m	-	-
+Omashu City	c	RG	RG
 Omega Myr	c	-	-
 Omen Hawker	u	U	-
 Omen of Fire	r	R	-
@@ -12939,6 +12974,7 @@ Organ Grinder	c	B	-
 Organ Hoarder	c	U	-
 Organic Avulsion Unit	u	B	-
 Orgg	s	R	-
+Origin of Metalbending	c	G	-
 Origin of Spider-Man	r	W	-
 Origin of the Hidden Ones	u	R	-
 Orion	c	RG	RG
@@ -13357,6 +13393,7 @@ Phlox, Unorthodox Doctor	u	WG	-
 Phobian Phantasm	u	B	-
 Phoebe, Head of S.N.E.A.K.	m	UB	-
 Phoenix Down	u	W	-
+Phoenix Fleet Airship	m	B	-
 Phoenix of Ash	r	R	-
 Photosynthetic Physician	c	G	-
 Phylactery Lich	r	B	-
@@ -13707,6 +13744,7 @@ Presumed Dead	u	B	-
 Pretending Poxbearers	c	WB	-
 Prey Upon	c	G	-
 Preyseizer Dragon	r	R	-
+Price of Freedom	u	R	-
 Price of Loyalty	c	R	-
 Price of Progress	u	R	-
 Prickly Boggart	c	B	-
@@ -15131,6 +15169,7 @@ Rukh Egg	r	R	-
 Rule of Law	u	W	-
 Rules of Acquisition	u	U	-
 Rulik Mons, Warren Chief	u	RG	-
+Rumble Arena	c	-	WUBRGC
 Rumbleweed	r	G	-
 Rumbling Baloth	c	G	-
 Rumbling Rockslide	c	R	-
@@ -15826,6 +15865,7 @@ Seismic Elemental	u	R	-
 Seismic Mage	r	R	-
 Seismic Monstrosaur	c	R	-
 Seismic Rupture	u	R	-
+Seismic Sense	u	G	-
 Seismic Shift	c	R	-
 Seismic Shudder	c	R	-
 Seismic Spike	c	R	-
@@ -15932,6 +15972,7 @@ Serpent Warrior	c	B	-
 Serpent of the Endless Sea	c	U	-
 Serpent of the Pass	u	U	-
 Serpent's Gift	c	G	-
+Serpent's Pass	c	UB	UB
 Serpent-Blade Assailant	c	G	-
 Serpentine Curve	c	U	-
 Serpentine Kavu	c	RG	-
@@ -16863,6 +16904,8 @@ Sokenzan Bruiser	c	R	-
 Sokenzan Smelter	u	R	-
 Sokenzan Spellblade	c	R	-
 Sokka and Suki	r	WUR	-
+Sokka's Haiku	u	U	-
+Sokka, Bold Boomeranger	r	UR	-
 Sokka, Lateral Strategist	u	WU	-
 Sokka, Swordmaster	m	W	-
 Sokka, Tenacious Tactician	r	WUR	-
@@ -17047,6 +17090,7 @@ Sound the Call	c	G	-
 Soundwave, Sonic Spy	m	WUB	-
 South Pole Voyager	r	W	-
 South Wind Avatar	r	B	-
+Southern Air Temple	u	W	-
 Southern Elephant	c	G	-
 Southern Paladin	r	W	-
 Sower of Chaos	c	R	-
@@ -17864,6 +17908,7 @@ Sun Warriors	u	WR	-
 Sun-Blessed Guardian	u	WR	-
 Sun-Blessed Healer	u	W	-
 Sun-Blessed Mount	r	WR	-
+Sun-Blessed Peak	c	WR	WR
 Sun-Collared Raptor	c	R	-
 Sun-Crested Pterodon	c	W	-
 Sun-Dappled Celebrant	c	W	-
@@ -18327,6 +18372,7 @@ Teacher's Pest	u	BG	-
 Teacher's Pet	u	W	-
 Teachings of the Archaics	r	U	-
 Teachings of the Kirin	r	G	-
+Team Avatar	u	W	-
 Team Mage	u	U	-
 Teardrop Kami	c	U	-
 Technodrome	m	-	-
@@ -18804,6 +18850,7 @@ The Shattered States Era	c	R	-
 The Sixth Seraph	r	W	-
 The Speed Demon	m	B	-
 The Spike Cactus	r	G	-
+The Spirit Oasis	u	U	-
 The Spot, Living Portal	r	WB	-
 The Stasis Coffin	r	-	-
 The Strixhaven-Lorwyn Rover	m	-	-
@@ -19116,6 +19163,7 @@ Tiefling Outcasts	r	R	-
 Tifa Lockhart	r	G	-
 Tifa, Martial Artist	m	WRG	-
 Tiger Claws	c	G	-
+Tiger-Dillo	u	R	-
 Tiger-Seal	r	U	-
 Tigereye Cameo	u	WG	-
 Tightening Coils	c	U	-
@@ -19224,6 +19272,7 @@ Tolarian Sentinel	c	U	-
 Tolarian Serpent	r	U	-
 Tolarian Terror	c	U	-
 Tolarian Winds	c	U	-
+Tolls of War	u	WB	-
 Tolsimir Wolfblood	r	WG	-
 Tolsimir, Friend to Wolves	r	WG	-
 Tolsimir, Midnight's Light	r	WG	-
@@ -19519,6 +19568,7 @@ Troyan, Gutsy Explorer	u	UG	-
 Truce	r	W	-
 Truck Toss	u	R	-
 Trudge Garden	r	G	-
+True Ancestry	u	G	-
 True Conviction	r	W	-
 True-Name Nemesis	m	U	-
 Truefire Captain	u	WR	-
@@ -19592,6 +19642,7 @@ Twilight Diviner	r	B	-
 Twilight Drover	r	W	-
 Twilight Mire	r	BG	BGC
 Twilight Panther	c	WB	-
+Twin Blades	u	R	-
 Twin Bolt	c	R	-
 Twin-Silk Spider	c	G	-
 Twinblade Assassins	u	BG	-
@@ -20615,6 +20666,7 @@ Wall of Wood	c	G	-
 Wallop	u	G	-
 Walltop Sentries	c	G	-
 Waltz of Rage	r	R	-
+Wan Shi Tong, Librarian	m	U	-
 Wand of Denial	r	-	-
 Wander Off	c	B	-
 Wanderbrine Preacher	c	W	-
@@ -20640,6 +20692,7 @@ Wanderwine Hub	r	WU	WU
 Waning Wurm	u	B	-
 Wanted Griffin	c	W	-
 Wanted Scoundrels	u	B	-
+War Balloon	u	R	-
 War Barge	s	-	-
 War Chariot	u	-	-
 War Elemental	r	R	-
@@ -20741,6 +20794,7 @@ Water Tribe Captain	c	W	-
 Water Tribe Rallier	u	W	-
 Water Weird	c	U	-
 Waterbending Lesson	c	U	-
+Waterbending Scroll	u	U	-
 Watercourser	c	U	-
 Waterfall Aerialist	c	U	-
 Waterfront Bouncer	u	U	-
@@ -20897,6 +20951,7 @@ White Dragon	u	W	-
 White Glove Gourmand	u	WB	-
 White Knight	u	W	-
 White Lotus Reinforcements	u	WG	-
+White Lotus Tile	m	-	-
 White Mage's Staff	c	W	-
 White Orchid Phantom	r	W	-
 White Plume Adventurer	r	W	-
@@ -21499,6 +21554,7 @@ Zoologist	r	G	-
 Zopandrel, Hunger Dominus	m	G	-
 Zoraline, Cosmos Caller	r	WB	-
 Zuberi, Golden Feather	r	W	-
+Zuko's Conviction	u	B	-
 Zuko's Exile	c	-	-
 Zuko's Offense	c	R	-
 Zuko, Avatar Hunter	r	R	-
