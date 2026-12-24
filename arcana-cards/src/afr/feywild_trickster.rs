@@ -22,6 +22,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Feywild Trickster");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Faerie Dragon");
     let gnome = reg.interner_mut().intern("Gnome");
     let warlock = reg.interner_mut().intern("Warlock");
     // Pre-intern token subtypes for use at resolve time.
@@ -69,7 +71,8 @@ fn create_faerie_dragon(
     token_subtypes.0.insert(faerie);
     token_subtypes.0.insert(dragon);
     let token = TokenDefinition {
-        name: faerie,
+        name: reg.interner().lookup("Faerie Dragon")
+            .expect("Faerie Dragon interned during register()"),
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

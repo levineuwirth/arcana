@@ -26,6 +26,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Palani's Hatcher");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dinosaur Egg");
     let dinosaur = reg.interner_mut().intern("Dinosaur");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dinosaur);
@@ -76,7 +78,7 @@ fn egg_token(reg: &CardRegistry) -> TokenDefinition {
     if let Some(e) = reg.interner().lookup("Egg") {
         st.0.insert(e);
     }
-    let name = reg.interner().lookup("Egg").unwrap_or_default();
+    let name = reg.interner().lookup("Dinosaur Egg").unwrap_or_default();
     TokenDefinition {
         name,
         colors: ColorSet::green(),

@@ -19,6 +19,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Dread Drone");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Spawn");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let drone = reg.interner_mut().intern("Drone");
     let _spawn = reg.interner_mut().intern("Spawn");
@@ -62,7 +64,8 @@ fn create_spawn_tokens(
     subtypes.0.insert(spawn);
     // GAP: token activated ability "Sacrifice this creature: Add {C}" not in catalog
     let token = TokenDefinition {
-        name: spawn,
+        name: reg.interner().lookup("Eldrazi Spawn")
+            .expect("Eldrazi Spawn interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine::CREATURE.into(),
         subtypes,

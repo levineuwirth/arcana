@@ -25,6 +25,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Drowner of Hope");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Scion");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let scion = reg.interner_mut().intern("Scion");
     let mut subtypes = SubtypeSet::default();
@@ -80,7 +82,8 @@ fn make_scions(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
     // GAP: token's "Sacrifice this token: Add {C}" activated ability is
     // not authored on the TokenDefinition (abilities left empty).
     let token = TokenDefinition {
-        name: scion,
+        name: reg.interner().lookup("Eldrazi Scion")
+            .expect("Eldrazi Scion interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine::CREATURE.into(),
         subtypes,

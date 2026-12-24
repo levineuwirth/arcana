@@ -14,6 +14,9 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Carrier Thrall");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi");
+    let _ = reg.interner_mut().intern("Eldrazi Scion");
     let vampire_sub = reg.interner_mut().intern("Vampire");
     let _scion = reg.interner_mut().intern("Scion");
     let mut subtypes = SubtypeSet::default();
@@ -52,7 +55,10 @@ fn carrier_thrall_trigger(
     let scion_tok = reg.interner().lookup("Scion").expect("Scion interned during register()");
     let mut subtypes_0 = SubtypeSet::default();
     subtypes_0.0.insert(scion_tok);
+    subtypes_0.0.insert(
+        reg.interner().lookup("Eldrazi").expect("Eldrazi interned during register()"),
+    );
     vec![
-        Effect::CreateToken { controller: trig.controller, token: TokenDefinition { name: scion_tok, colors: ColorSet::colorless(), types: TypeLine::CREATURE.into(), subtypes: subtypes_0, power: Some(PtValue::Fixed(0)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] } },
+        Effect::CreateToken { controller: trig.controller, token: TokenDefinition { name: reg.interner().lookup("Eldrazi Scion").expect("Eldrazi Scion interned during register()"), colors: ColorSet::colorless(), types: TypeLine::CREATURE.into(), subtypes: subtypes_0, power: Some(PtValue::Fixed(0)), toughness: Some(PtValue::Fixed(1)), keywords: vec![], abilities: vec![] } },
     ]
 }

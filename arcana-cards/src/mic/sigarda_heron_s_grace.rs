@@ -24,6 +24,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, Ty
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Sigarda, Heron's Grace");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Soldier");
     let angel = reg.interner_mut().intern("Angel");
     let _human = reg.interner_mut().intern("Human");
     let _soldier = reg.interner_mut().intern("Soldier");
@@ -70,7 +72,8 @@ fn make_soldier(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry)
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: human,
+            name: reg.interner().lookup("Human Soldier")
+                .expect("Human Soldier interned during register()"),
             colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

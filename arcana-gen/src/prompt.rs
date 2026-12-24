@@ -901,7 +901,7 @@ Tokens:
 - `Effect::CreateTokenTappedAttackingExileEoc { source: {BINDING}.source, controller: p, token: TokenDefinition { /* same eight fields */ .. }, supertypes: SupertypeSet::default() }`  — create a token tapped and attacking and exile it at end of combat (Kari Zev's Ragavan; pass `SupertypeSet(SupertypeSet::LEGENDARY)` for a legendary token).
 - `Effect::CreateCommodityToken { controller: p, kind: CommodityToken::Treasure, count: N }`  — mints N artifact tokens of a canonical commodity (Treasure / Clue / Food / Powerstone / Incubator). The engine wires their printed activated ability automatically: Clue and Food resolve faithfully; Treasure and Powerstone work with a FIDELITY GAP (current placeholder adds colorless mana — the color choice and Powerstone's "can't be spent on nonartifact spells" rider are future work); Incubator mints the bare token only (its {2}: Transform is still engine debt). Blood (`{1}, {T}, Sacrifice, Discard a card: Draw a card`) and Map (`{1}, {T}, Sacrifice: target creature you control explores`, sorcery-speed) are also wired. PREFER this over hand-rolling a `TokenDefinition` for these commodities — that's how the activations get wired. Import `CommodityToken` from `arcana_core::effects`. Variants: `Treasure`, `Clue`, `Food`, `Powerstone`, `Incubator`, `Blood`, `Map`.
 
-Common token recipes — build via plain `Effect::CreateToken`. Pre-intern the subtype string at REGISTRATION time via `reg.interner_mut().intern("Treasure")`; at resolve time read it via `reg.interner().lookup("Treasure")`. The token's `name` field is its primary subtype's interner id.
+Common token recipes — build via plain `Effect::CreateToken`. Pre-intern the subtype string at REGISTRATION time via `reg.interner_mut().intern("Treasure")`; at resolve time read it via `reg.interner().lookup("Treasure")`. The token's `name` field is the interner id of its NAME: ALL its subtypes joined by single spaces in the order printed (CR 111.4). A 'Human Soldier creature token' has the two subtypes `Human` and `Soldier` (intern each, insert BOTH into the `SubtypeSet`) and the name `Human Soldier`: also intern the full string at registration (`let _ = reg.interner_mut().intern("Human Soldier");`) and set `name: reg.interner().lookup("Human Soldier").expect(..)`. NEVER name a token after only one of its subtypes, and never leave a printed subtype out. A token with one subtype is named by that subtype's id. A token the card names ('… creature token named Festering Goblin') takes that name instead: intern and look up `"Festering Goblin"`.
 - Treasure / Clue / Food / Powerstone / Incubator → use `Effect::CreateCommodityToken` (see above). Do NOT hand-roll TokenDefinitions for these; the bespoke variant is the only path that gets the activations wired.
 - 1/1 creature tokens (Servo, Thopter, Soldier, Spirit, Saproling, Zombie, Cat, Bird, Snake, Squirrel, Goblin, Elemental, …): `colors` per oracle, `TypeLine::CREATURE.into()` for non-artifact, `TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)` for Servo / Thopter / Construct artifact creatures, subtype string interned + inserted into a `SubtypeSet`, `power/toughness: Some(PtValue::Fixed(N))`. Include `keywords` only for keywords printed on the token (Flying for Thopter/Spirit/Drake/Bird, Deathtouch for Snake, Lifelink for some Vampire/Cat tokens — read the oracle, do not invent).
 
@@ -3404,6 +3404,16 @@ mod tests {
         assert!(!p.user.contains("Effect::SetPt"));
         assert!(!p.user.contains("with SetPt"));
         assert!(p.user.contains("Effect::SetBasePT"));
+    }
+
+    #[test]
+    fn the_catalog_names_a_token_for_all_its_subtypes() {
+        // A1.5ei: "its primary subtype" had some two hundred cards make a
+        // "Soldier" where the card prints a Human Soldier.
+        assert!(!ENGINE_EFFECT_CATALOG.contains("primary subtype"));
+        assert!(ENGINE_EFFECT_CATALOG.contains("intern(\"Human Soldier\")"));
+        assert!(ENGINE_EFFECT_CATALOG.contains("lookup(\"Festering Goblin\")")
+            || ENGINE_EFFECT_CATALOG.contains("`\"Festering Goblin\"`"));
     }
 
     #[test]

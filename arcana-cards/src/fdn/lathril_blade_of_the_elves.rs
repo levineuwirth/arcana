@@ -25,6 +25,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lathril, Blade of the Elves");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elf Warrior");
     let elf = reg.interner_mut().intern("Elf");
     let noble = reg.interner_mut().intern("Noble");
     let mut subtypes = SubtypeSet::default();
@@ -94,7 +96,8 @@ fn make_elf_warriors(_state: &GameState, trig: &PendingTrigger, reg: &CardRegist
         effs.push(Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {
-                name: elf,
+                name: reg.interner().lookup("Elf Warrior")
+                    .expect("Elf Warrior interned during register()"),
                 colors: ColorSet::green(),
                 types: TypeLine::CREATURE.into(),
                 subtypes: subtypes.clone(),

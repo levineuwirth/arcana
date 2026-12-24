@@ -23,6 +23,8 @@ use arcana_core::types::{
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Goro-Goro, Disciple of Ryusei");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dragon Spirit");
     let goblin = reg.interner_mut().intern("Goblin");
     let samurai = reg.interner_mut().intern("Samurai");
     let _dragon = reg.interner_mut().intern("Dragon");
@@ -111,7 +113,8 @@ fn make_dragon(
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: dragon,
+            name: reg.interner().lookup("Dragon Spirit")
+                .expect("Dragon Spirit interned during register()"),
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes,

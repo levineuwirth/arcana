@@ -35,6 +35,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Fugitive of the Judoon");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Alien Rhino");
     let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(saga_sub);
@@ -154,7 +156,7 @@ fn chapter_i(
     rhino_subtypes.0.insert(alien_id);
     rhino_subtypes.0.insert(rhino_id);
     let rhino_token = TokenDefinition {
-        name: rhino_id,
+        name: reg.interner().lookup("Alien Rhino").expect("Alien Rhino interned during register()"),
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes: rhino_subtypes,

@@ -25,6 +25,8 @@ use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, Super
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Westvale Abbey");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Cleric");
 
     // Pre-intern token subtypes for resolution.
     let _ = reg.interner_mut().intern("Human");
@@ -120,7 +122,8 @@ fn make_cleric(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) 
     token_subtypes.0.insert(human_sym);
     token_subtypes.0.insert(cleric_sym);
     let token = arcana_core::effects::TokenDefinition {
-        name: human_sym,
+        name: reg.interner().lookup("Human Cleric")
+            .expect("Human Cleric interned during register()"),
         colors: ColorSet::white() | ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

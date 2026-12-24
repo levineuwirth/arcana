@@ -19,6 +19,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Reckless Crew");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dwarf Berserker");
     let _dwarf = reg.interner_mut().intern("Dwarf");
     let _berserker = reg.interner_mut().intern("Berserker");
     let chars = Characteristics {
@@ -74,7 +76,8 @@ fn resolve(
     // back to all artifacts you control, which is approximate.
     let x = vehicles + equipment;
     let token = TokenDefinition {
-        name: dwarf,
+        name: reg.interner().lookup("Dwarf Berserker")
+            .expect("Dwarf Berserker interned during register()"),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,

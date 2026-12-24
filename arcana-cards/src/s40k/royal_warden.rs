@@ -39,6 +39,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Royal Warden");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Necron Warrior");
     let necron = reg.interner_mut().intern("Necron");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -88,8 +90,10 @@ fn phalanx_commander(_state: &GameState, trig: &PendingTrigger, reg: &CardRegist
     let warrior = reg.interner().lookup("Warrior").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(warrior);
+    subtypes.0.insert(reg.interner().lookup("Necron").expect("Necron interned during register()"));
     let token = TokenDefinition {
-        name: warrior,
+        name: reg.interner().lookup("Necron Warrior")
+            .expect("Necron Warrior interned during register()"),
         colors: ColorSet::black(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,

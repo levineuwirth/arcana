@@ -27,6 +27,8 @@ use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, Sup
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Gideon, Ally of Zendikar");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Knight Ally");
     let sub = reg.interner_mut().intern("Gideon");
     let knight = reg.interner_mut().intern("Knight");
     let ally = reg.interner_mut().intern("Ally");
@@ -141,7 +143,8 @@ fn zero_make_knight(
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: knight,
+            name: reg.interner().lookup("Knight Ally")
+                .expect("Knight Ally interned during register()"),
             colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes: token_subtypes,

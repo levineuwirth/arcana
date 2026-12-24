@@ -14,6 +14,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Beskir Shieldmate");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Warrior");
     let human_sub = reg.interner_mut().intern("Human");
     let warrior_sub = reg.interner_mut().intern("Warrior");
     let _human = reg.interner_mut().intern("Human");
@@ -60,7 +62,8 @@ fn beskir_shieldmate_trigger(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: warrior_tok,
+            name: reg.interner().lookup("Human Warrior")
+                .expect("Human Warrior interned during register()"),
             colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes,

@@ -19,6 +19,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nested Ghoul");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Zombie");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let zombie = reg.interner_mut().intern("Zombie");
     let warrior = reg.interner_mut().intern("Warrior");
@@ -64,7 +66,8 @@ fn damage_received_effect(
     token_subtypes.0.insert(phyrexian_id);
     token_subtypes.0.insert(zombie_id);
     let token = TokenDefinition {
-        name: zombie_id,
+        name: reg.interner().lookup("Phyrexian Zombie")
+            .expect("Phyrexian Zombie interned during register()"),
         colors: ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

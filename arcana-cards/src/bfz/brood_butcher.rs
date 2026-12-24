@@ -27,6 +27,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Brood Butcher");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Scion");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let drone = reg.interner_mut().intern("Drone");
     let _scion = reg.interner_mut().intern("Scion");
@@ -81,11 +83,15 @@ fn etb_make_scion(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry)
     let scion = reg.interner().lookup("Scion").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(scion);
+    subtypes.0.insert(
+        reg.interner().lookup("Eldrazi").expect("Eldrazi interned during register()"),
+    );
     // GAP: token's intrinsic "Sacrifice this token: Add {C}" ability isn't wired.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: scion,
+            name: reg.interner().lookup("Eldrazi Scion")
+                .expect("Eldrazi Scion interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes,

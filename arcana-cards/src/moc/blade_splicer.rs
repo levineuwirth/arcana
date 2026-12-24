@@ -24,10 +24,12 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Blade Splicer");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Golem");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let human = reg.interner_mut().intern("Human");
     let artificer = reg.interner_mut().intern("Artificer");
-    // Pre-intern the token's primary subtype.
+    // Pre-intern the token's subtypes.
     let _golem = reg.interner_mut().intern("Golem");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(phyrexian);
@@ -72,7 +74,8 @@ fn make_golem(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: golem,
+            name: reg.interner().lookup("Phyrexian Golem")
+                .expect("Phyrexian Golem interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes,

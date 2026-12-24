@@ -22,6 +22,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Blight Herder");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Scion");
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let processor = reg.interner_mut().intern("Processor");
     let mut subtypes = SubtypeSet::default();
@@ -61,8 +63,12 @@ fn cast_create_scions(
     let scion = reg.interner().lookup("Scion").expect("Scion interned during register()");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(scion);
+    subtypes.0.insert(
+        reg.interner().lookup("Eldrazi").expect("Eldrazi interned during register()"),
+    );
     let token = TokenDefinition {
-        name: scion,
+        name: reg.interner().lookup("Eldrazi Scion")
+            .expect("Eldrazi Scion interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,

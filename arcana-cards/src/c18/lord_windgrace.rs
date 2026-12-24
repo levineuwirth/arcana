@@ -38,6 +38,8 @@ use arcana_core::effects::DiscardChoice;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lord Windgrace");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Cat Warrior");
     let windgrace = reg.interner_mut().intern("Windgrace");
     let _cat = reg.interner_mut().intern("Cat");
     let _warrior = reg.interner_mut().intern("Warrior");
@@ -181,7 +183,7 @@ fn minus_eleven(
     subtypes.0.insert(cat);
     subtypes.0.insert(warrior);
     let token = TokenDefinition {
-        name: cat,
+        name: reg.interner().lookup("Cat Warrior").expect("Cat Warrior interned during register()"),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,

@@ -31,6 +31,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Docent of Perfection");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Human Wizard");
     let insect_sub = reg.interner_mut().intern("Insect");
     let horror_sub = reg.interner_mut().intern("Horror");
     let mut subtypes = SubtypeSet::default();
@@ -127,7 +129,8 @@ fn wizard_token(reg: &CardRegistry) -> TokenDefinition {
         wizard_subtypes.0.insert(w);
     }
     TokenDefinition {
-        name: wizard_id.unwrap_or(0),
+        name: reg.interner().lookup("Human Wizard")
+            .expect("Human Wizard interned during register()"),
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes: wizard_subtypes,

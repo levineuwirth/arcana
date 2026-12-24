@@ -24,6 +24,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Jedit Ojanen of Efrava");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Cat Warrior");
     let cat = reg.interner_mut().intern("Cat");
     let warrior = reg.interner_mut().intern("Warrior");
     // Pre-intern token subtypes / land subtype so the resolver can look them up.
@@ -87,7 +89,8 @@ fn make_cat_token(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: cat,
+            name: reg.interner().lookup("Cat Warrior")
+                .expect("Cat Warrior interned during register()"),
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes,

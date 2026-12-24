@@ -21,6 +21,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lys Alana Huntmaster");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elf Warrior");
     let elf = reg.interner_mut().intern("Elf");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -75,7 +77,7 @@ fn on_elf_spell(
     subtypes.0.insert(elf);
     subtypes.0.insert(warrior);
     let token = TokenDefinition {
-        name: elf,
+        name: reg.interner().lookup("Elf Warrior").expect("Elf Warrior interned during register()"),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,

@@ -45,6 +45,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Extricator of Sin");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Horror");
     let human_sub = reg.interner_mut().intern("Human");
     let cleric_sub = reg.interner_mut().intern("Cleric");
     let mut subtypes = SubtypeSet::default();
@@ -147,12 +149,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// Builds the 3/2 colorless Eldrazi Horror token minted by both the front-face
 /// ETB and the back-face activated ability.
-fn make_eldrazi_horror_token(eldrazi: SmallString, horror: SmallString) -> TokenDefinition {
+fn make_eldrazi_horror_token(
+    name: SmallString,
+    eldrazi: SmallString,
+    horror: SmallString,
+) -> TokenDefinition {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(eldrazi);
     subtypes.0.insert(horror);
     TokenDefinition {
-        name: horror,
+        name,
         colors: ColorSet::new(),
         types: TypeLine::CREATURE.into(),
         subtypes,
@@ -174,7 +180,12 @@ fn activated_create_token(
         .expect("Horror interned during register()");
     vec![Effect::CreateToken {
         controller: ctx.controller,
-        token: make_eldrazi_horror_token(eldrazi_id, horror_id),
+        token: make_eldrazi_horror_token(
+            reg.interner().lookup("Eldrazi Horror")
+                .expect("Eldrazi Horror interned during register()"),
+            eldrazi_id,
+            horror_id,
+        ),
     }]
 }
 
@@ -194,7 +205,12 @@ fn etb_create_token(
         cost: OptionalPaymentKind::Sacrifice(SacrificeFilter::Permanent),
         then: Box::new(Effect::CreateToken {
             controller: trig.controller,
-            token: make_eldrazi_horror_token(eldrazi_id, horror_id),
+            token: make_eldrazi_horror_token(
+                reg.interner().lookup("Eldrazi Horror")
+                    .expect("Eldrazi Horror interned during register()"),
+                eldrazi_id,
+                horror_id,
+            ),
         }),
         else_effect: None,
     }]

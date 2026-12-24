@@ -32,6 +32,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shrill Howler");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Eldrazi Horror");
     let werewolf_sub = reg.interner_mut().intern("Werewolf");
     let horror_sub = reg.interner_mut().intern("Horror");
     let mut subtypes = SubtypeSet::default();
@@ -127,7 +129,8 @@ fn create_eldrazi_horror(
     let token = TokenDefinition {
         // Nameless creature token; use its "Eldrazi" subtype symbol as the
         // display name (matches the surrounding token-creation idiom).
-        name: eldrazi,
+        name: reg.interner().lookup("Eldrazi Horror")
+            .expect("Eldrazi Horror interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine::CREATURE.into(),
         subtypes,

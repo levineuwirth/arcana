@@ -18,6 +18,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Kinsbaile Borderguard");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Kithkin Soldier");
     let kithkin = reg.interner_mut().intern("Kithkin");
     let soldier = reg.interner_mut().intern("Soldier");
     let mut subtypes = SubtypeSet::default();
@@ -99,7 +101,8 @@ fn dies_make_tokens(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry
         subtypes.0.insert(sol);
     }
     let token = TokenDefinition {
-        name: kithkin,
+        name: reg.interner().lookup("Kithkin Soldier")
+            .expect("Kithkin Soldier interned during register()"),
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,

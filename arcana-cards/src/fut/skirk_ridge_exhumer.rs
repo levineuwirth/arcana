@@ -19,6 +19,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Skirk Ridge Exhumer");
+    // The token has the name its card gives it (CR 111.4).
+    let _ = reg.interner_mut().intern("Festering Goblin");
     let zombie = reg.interner_mut().intern("Zombie");
     let spellshaper = reg.interner_mut().intern("Spellshaper");
     let _festering = reg.interner_mut().intern("Goblin");
@@ -70,7 +72,8 @@ fn create_festering_goblin(
     token_subtypes.0.insert(goblin);
     // GAP: token's dies-trigger ("-1/-1 to target creature") not wired.
     let token = TokenDefinition {
-        name: goblin,
+        name: reg.interner().lookup("Festering Goblin")
+            .expect("Festering Goblin interned during register()"),
         colors: ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

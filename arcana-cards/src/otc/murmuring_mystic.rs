@@ -18,6 +18,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Murmuring Mystic");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Bird Illusion");
     let human = reg.interner_mut().intern("Human");
     let wizard = reg.interner_mut().intern("Wizard");
     let _bird = reg.interner_mut().intern("Bird");
@@ -67,7 +69,8 @@ fn create_bird_illusion_token(
     subtypes.0.insert(bird);
     subtypes.0.insert(illusion);
     let token = TokenDefinition {
-        name: bird,
+        name: reg.interner().lookup("Bird Illusion")
+            .expect("Bird Illusion interned during register()"),
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes,

@@ -13,6 +13,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Goblin Scouts");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Goblin Scout");
     let _goblin = reg.interner_mut().intern("Goblin");
     let _scout = reg.interner_mut().intern("Scout");
     let _mountain = reg.interner_mut().intern("Mountain");
@@ -55,7 +57,8 @@ fn resolve(
     subtypes.0.insert(goblin);
     subtypes.0.insert(scout);
     let token = TokenDefinition {
-        name: goblin,
+        name: reg.interner().lookup("Goblin Scout")
+            .expect("Goblin Scout interned during register()"),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,

@@ -23,6 +23,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tyranid Harridan");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Tyranid Gargoyle");
     let tyranid = reg.interner_mut().intern("Tyranid");
     // Intern the token's subtype so the resolver's lookup succeeds.
     let _gargoyle = reg.interner_mut().intern("Gargoyle");
@@ -75,7 +77,8 @@ fn make_gargoyle(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) 
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: gargoyle,
+            name: reg.interner().lookup("Tyranid Gargoyle")
+                .expect("Tyranid Gargoyle interned during register()"),
             colors: ColorSet::blue(),
             types: TypeLine::CREATURE.into(),
             subtypes,

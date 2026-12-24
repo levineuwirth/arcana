@@ -28,6 +28,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nadier, Agent of the Duskenel");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elf Warrior");
     let elf = reg.interner_mut().intern("Elf");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -102,7 +104,7 @@ fn tokens_equal_to_power(
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elf);
     subtypes.0.insert(warrior);
-    let token_name = reg.interner().lookup("Elf").unwrap_or_default();
+    let token_name = reg.interner().lookup("Elf Warrior").unwrap_or_default();
     (0..n)
         .map(|_| Effect::CreateToken {
             controller: trig.controller,

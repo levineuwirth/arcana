@@ -23,6 +23,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shadow Puppeteers");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Faerie Rogue");
     let faerie = reg.interner_mut().intern("Faerie");
     let wizard = reg.interner_mut().intern("Wizard");
     // Pre-intern the Rogue subtype for the token resolver lookup.
@@ -84,7 +86,8 @@ fn etb_make_faeries(
     subtypes.0.insert(faerie);
     subtypes.0.insert(rogue);
     let token = TokenDefinition {
-        name: faerie,
+        name: reg.interner().lookup("Faerie Rogue")
+            .expect("Faerie Rogue interned during register()"),
         colors: ColorSet::black(),
         types: TypeLine::CREATURE.into(),
         subtypes,

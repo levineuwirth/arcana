@@ -26,6 +26,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Sea Devils");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Alien Salamander");
     let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(saga_sub);
@@ -140,8 +142,9 @@ fn make_salamander_token(
         None => vec![],
     };
 
-    // Token name is the primary subtype "Salamander".
-    let token_name = salamander_id.or(alien_id).unwrap_or(0);
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let token_name = reg.interner().lookup("Alien Salamander")
+        .expect("Alien Salamander interned during register()");
 
     vec![Effect::CreateToken {
         controller: trig.controller,

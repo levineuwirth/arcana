@@ -28,6 +28,8 @@ use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, Sup
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("A-Tyvar Kell");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Elf Warrior");
     let tyvar = reg.interner_mut().intern("Tyvar");
     let _elf = reg.interner_mut().intern("Elf");
     let _warrior = reg.interner_mut().intern("Warrior");
@@ -130,7 +132,8 @@ fn zero_make_elf(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: elf,
+            name: reg.interner().lookup("Elf Warrior")
+                .expect("Elf Warrior interned during register()"),
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes,

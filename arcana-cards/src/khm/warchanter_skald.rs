@@ -20,6 +20,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Warchanter Skald");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dwarf Berserker");
     let dwarf = reg.interner_mut().intern("Dwarf");
     let cleric = reg.interner_mut().intern("Cleric");
     let _berserker = reg.interner_mut().intern("Berserker");
@@ -64,7 +66,8 @@ fn tapped_create_berserker(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: dwarf,
+            name: reg.interner().lookup("Dwarf Berserker")
+                .expect("Dwarf Berserker interned during register()"),
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: st,

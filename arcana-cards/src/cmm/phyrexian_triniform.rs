@@ -28,6 +28,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Phyrexian Triniform");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Golem");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let golem = reg.interner_mut().intern("Golem");
     let mut subtypes = SubtypeSet::default();
@@ -69,7 +71,8 @@ fn dies_make_three_golems(
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(golem);
     let token = TokenDefinition {
-        name: golem,
+        name: reg.interner().lookup("Phyrexian Golem")
+            .expect("Phyrexian Golem interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,

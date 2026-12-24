@@ -22,6 +22,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Skywise Teachings");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Djinn Monk");
     // Pre-intern the token subtypes so the resolver's read-only lookup
     // finds them.
     let _djinn = reg.interner_mut().intern("Djinn");
@@ -76,7 +78,8 @@ fn may_pay_for_djinn(
         then: Box::new(Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {
-                name: reg.interner().lookup("Djinn").unwrap_or_default(),
+                name: reg.interner().lookup("Djinn Monk")
+                    .expect("Djinn Monk interned during register()"),
                 colors: ColorSet::blue(),
                 types: TypeLine::CREATURE.into(),
                 subtypes,

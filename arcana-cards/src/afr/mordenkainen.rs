@@ -31,6 +31,8 @@ use arcana_core::types::{
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mordenkainen");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Dog Illusion");
     let mordenkainen = reg.interner_mut().intern("Mordenkainen");
     let _dog = reg.interner_mut().intern("Dog");
     let _illusion = reg.interner_mut().intern("Illusion");
@@ -129,7 +131,8 @@ fn minus_two_token(
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
-            name: dog,
+            name: reg.interner().lookup("Dog Illusion")
+                .expect("Dog Illusion interned during register()"),
             colors: ColorSet::blue(),
             types: TypeLine::CREATURE.into(),
             subtypes: token_subtypes,

@@ -27,6 +27,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Benthicore");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Merfolk Wizard");
     let elemental = reg.interner_mut().intern("Elemental");
     let _merfolk = reg.interner_mut().intern("Merfolk");
     let _wizard = reg.interner_mut().intern("Wizard");
@@ -88,7 +90,8 @@ fn make_merfolk(
     subtypes.0.insert(merfolk);
     subtypes.0.insert(wizard);
     let token = TokenDefinition {
-        name: merfolk,
+        name: reg.interner().lookup("Merfolk Wizard")
+            .expect("Merfolk Wizard interned during register()"),
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes,

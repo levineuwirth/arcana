@@ -28,6 +28,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Chicken Egg");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Giant Bird");
     let egg = reg.interner_mut().intern("Egg");
     let _giant = reg.interner_mut().intern("Giant");
     let _bird = reg.interner_mut().intern("Bird");
@@ -74,7 +76,7 @@ fn upkeep_hatch(
     token_subtypes.0.insert(giant);
     token_subtypes.0.insert(bird);
     let token = TokenDefinition {
-        name: bird,
+        name: reg.interner().lookup("Giant Bird").expect("Giant Bird interned during register()"),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes: token_subtypes,

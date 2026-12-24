@@ -20,6 +20,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Stinging Hivemaster");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Mite");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let warlock = reg.interner_mut().intern("Warlock");
     let _mite = reg.interner_mut().intern("Mite");
@@ -75,7 +77,8 @@ fn make_mite(
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: mite,
+            name: reg.interner().lookup("Phyrexian Mite")
+                .expect("Phyrexian Mite interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes,

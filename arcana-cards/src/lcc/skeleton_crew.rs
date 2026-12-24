@@ -35,6 +35,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Skeleton Crew");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Skeleton Pirate");
     let skeleton = reg.interner_mut().intern("Skeleton");
     let pirate = reg.interner_mut().intern("Pirate");
     let mut subtypes = SubtypeSet::default();
@@ -98,7 +100,7 @@ fn create_skeleton_pirate_token(
 ) -> Vec<Effect> {
     let name = reg
         .interner()
-        .lookup("Skeleton")
+        .lookup("Skeleton Pirate")
         .unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     if let Some(skeleton) = reg.interner().lookup("Skeleton") {

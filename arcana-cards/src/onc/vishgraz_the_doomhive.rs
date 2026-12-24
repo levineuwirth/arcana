@@ -24,6 +24,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Vishgraz, the Doomhive");
+    // A token is named for all its subtypes, as printed (CR 111.4).
+    let _ = reg.interner_mut().intern("Phyrexian Mite");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let insect = reg.interner_mut().intern("Insect");
     let mut subtypes = SubtypeSet::default();
@@ -67,8 +69,12 @@ fn etb_make_mites(
     let mite = reg.interner().lookup("Mite").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(mite);
+    subtypes.0.insert(
+        reg.interner().lookup("Phyrexian").expect("Phyrexian interned during register()"),
+    );
     let token = TokenDefinition {
-        name: mite,
+        name: reg.interner().lookup("Phyrexian Mite")
+            .expect("Phyrexian Mite interned during register()"),
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,
