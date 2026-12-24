@@ -9,8 +9,8 @@
 //!
 //! Haste is a base keyword. The first trigger is gated by an intervening-if
 //! ("if it doesn't have an indestructible counter") and adds a Named
-//! "indestructible" counter. The second fires on combat damage to a player and,
-//! when that player is this creature's controller, removes one such counter.
+//! "indestructible" counter. The second fires on combat damage to this creature's controller and
+//! removes one such counter.
 
 use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::new(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::You),
                     combat_only: true,
                 },
                 intervening_if: None,

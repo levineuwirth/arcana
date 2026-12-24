@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::this_object(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

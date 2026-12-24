@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // loss of life). Non-damage life loss is not covered.
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::default(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

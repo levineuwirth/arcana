@@ -29,12 +29,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — DamageDealt has no damage-amount threshold and
-                // no damaged-player constraint; "an opponent is dealt 3 or more
-                // damage" is gated in the effect fn instead.
+                // GAP: trigger — DamageDealt has no damage-amount threshold;
+                // "3 or more damage" is gated in the effect fn instead.
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::default(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

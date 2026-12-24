@@ -2370,7 +2370,6 @@ scenarios/cards/niv-mizzet-parun.yaml	draw-three-triggers-three-times-with-disti
 scenarios/cards/niv-mizzet-parun.yaml	multi-draw-stacks-triggers-only-after-all-cards-are-drawn	fail	untriaged	step 8 expect: pridemate zone is graveyard, not battlefield; pridemate power is Some(2), not 3; pridemate toughness is Some(2), not 3; pridemate damage is 0, no
 scenarios/cards/niv-mizzet-the-firemind.yaml	drawing-multiple-cards-triggers-once-per-card	fail	untriaged	step 6 expect: cub damage is 0, not 1; bob has 19 life, not 20
 scenarios/cards/niv-mizzet-visionary.yaml	combat-damage-does-not-trigger	fail	untriaged	step 2 expect: 1 on the stack, not 0
-scenarios/cards/niv-mizzet-visionary.yaml	damage-to-self-or-from-opponents-source-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/niv-mizzet-visionary.yaml	no-maximum-hand-size-skips-cleanup-discard	prompt	untriaged	step 0 pass_until: special action
 scenarios/cards/niv-mizzet-visionary.yaml	permanent-ability-noncombat-damage-triggers	fail	untriaged	step 3 expect: 0 on the stack, not 1
 scenarios/cards/niv-mizzet-visionary.yaml	spell-noncombat-damage-draws-equal-cards	unsupported	adapter	cast.kicked

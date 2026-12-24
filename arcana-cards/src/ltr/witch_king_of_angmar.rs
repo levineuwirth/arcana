@@ -11,7 +11,7 @@
 //!   turn. Tap it.
 //!
 //! The combat-damage trigger fires correctly (`DamageDealt` from a creature
-//! to a player, combat-only), but its payload is inexpressible: "sacrifices a
+//! to you, combat-only), but its payload is inexpressible: "sacrifices a
 //! creature ... that dealt combat damage to you this turn" has no
 //! sacrifice-filter for the attacker set, and "The Ring tempts you" has no
 //! primitive. A plain "each opponent sacrifices a creature" would be a
@@ -61,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::creature(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::You),
                     combat_only: true,
                 },
                 intervening_if: None,

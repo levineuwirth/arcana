@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // trigger fires whenever a creature deals combat damage to you.
             trigger_condition: TriggerCondition::DamageDealt {
                 source_filter: ObjectFilter::creature(),
-                target_filter: TargetFilter::Player,
+                target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::You),
                 combat_only: true,
             },
             intervening_if: None,

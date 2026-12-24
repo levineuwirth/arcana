@@ -494,6 +494,159 @@ pub fn damage_source_reason(name: &str, oracle: &str, source: &str) -> Option<St
     None
 }
 
+/// A trigger sentence up to the comma that ends its condition. A comma
+/// inside a list ("Scouts, Pirates, and/or Rogues you control") does not
+/// end it: what follows such a comma is one word and another comma, or a
+/// conjunction.
+fn trigger_condition(sentence: &str) -> &str {
+    for (i, _) in sentence.match_indices(',') {
+        let after = sentence[i + 1..].trim_start();
+        let in_list = ["or ", "and ", "and/or "].iter().any(|c| after.starts_with(c))
+            || after.split(' ').next().is_some_and(|word| word.ends_with(','));
+        if !in_list {
+            return &sentence[..i];
+        }
+    }
+    sentence
+}
+
+/// Who each "whenever … damage …" clause of `oracle` says is dealt the
+/// damage, where it says more than "a player": `Opponent` or `You`. Only
+/// the condition is read, so "…, it deals 2 damage to each opponent" in
+/// the effect says nothing here. Quoted text is read too: an emblem's or a
+/// token's trigger is built in the same file (Lolth, Spider Queen's emblem
+/// was the one landed trigger of that kind that named a player).
+fn damage_recipients(oracle: &str) -> Vec<&'static str> {
+    let mut found = Vec::new();
+    for line in oracle.to_lowercase().lines() {
+        for sentence in line.replace('"', " ").split('.') {
+            let Some(start) = sentence.find("whenever ").or_else(|| sentence.find("when ")) else { continue };
+            let condition = trigger_condition(&sentence[start..]);
+            if !condition.contains("damage") {
+                continue;
+            }
+            let to = |who: &str| ["damage to ", "damage is dealt to "].iter()
+                .any(|lead| condition.contains(&format!("{lead}{who}")));
+            if to("an opponent") || to("one of your opponents") || to("your opponents")
+                || to("one or more of your opponents")
+                || condition.contains("an opponent is dealt")
+                || condition.contains("your opponents are dealt")
+            {
+                found.push("Opponent");
+            }
+            // "to you", and not "to your opponents".
+            let you = ["damage to you", "damage is dealt to you"].iter().any(|lead| {
+                condition.match_indices(lead).any(|(i, m)| {
+                    !condition[i + m.len()..].starts_with(|c: char| c.is_ascii_alphabetic())
+                })
+            });
+            if you || condition.contains("you're dealt") || condition.contains("you are dealt") {
+                found.push("You");
+            }
+        }
+    }
+    found
+}
+
+/// Layer-3 damage-recipient check: the oracle says the damage is dealt
+/// "to an opponent" or "to you", and the source's `DamageDealt` trigger
+/// watches `TargetFilter::Player`, any player. The trigger then goes on
+/// the stack when the wrong player is damaged; 73 landed triggers read
+/// that way (A1.5iv). Heuristic, like [`damage_source_reason`]:
+/// `TargetFilter::PlayerIs(ControllerConstraint::Opponent)` (or `You`)
+/// anywhere in the code clears the clause that asks for it.
+pub fn damage_recipient_reason(oracle: &str, source: &str) -> Option<String> {
+    let clean: String = strip_comments(source).split_whitespace().collect();
+    if !clean.contains("TriggerCondition::DamageDealt") {
+        return None;
+    }
+    // Spelled with the full path, or broken over lines with a trailing comma.
+    let clean = clean.replace("arcana_core::targets::", "").replace(",)", ")");
+    for who in damage_recipients(oracle) {
+        if !clean.contains(&format!("TargetFilter::PlayerIs(ControllerConstraint::{who})")) {
+            let words = if who == "You" { "to you" } else { "to an opponent" };
+            return Some(format!(
+                "layer-3 damage-recipient: oracle says the damage is dealt {words} but no \
+                 DamageDealt trigger has target_filter \
+                 TargetFilter::PlayerIs(ControllerConstraint::{who}) — TargetFilter::Player \
+                 fires when any player is dealt the damage"
+            ));
+        }
+    }
+    None
+}
+
+/// The card types an `ObjectFilter` is told to require all of, for each
+/// `with_types(…)` call and `types: Some(…)` field of `clean` that names
+/// more than one.
+fn all_of_type_masks(clean: &str) -> Vec<Vec<String>> {
+    // However the call is broken over lines.
+    let clean: String = clean.split_whitespace().collect();
+    let clean = clean.as_str();
+    let mut masks = Vec::new();
+    for opener in ["with_types(", "types:Some("] {
+        for (at, _) in clean.match_indices(opener) {
+            // `types_any: Some(`, `not_types: Some(` and the like are other fields.
+            let before = clean[..at].chars().next_back();
+            if opener.starts_with("types") && before.is_some_and(|c| c == '_' || c.is_ascii_alphanumeric()) {
+                continue;
+            }
+            let args = &clean[at + opener.len()..];
+            let mut depth = 1usize;
+            let end = args.char_indices().find_map(|(i, c)| {
+                match c { '(' => depth += 1, ')' => depth -= 1, _ => {} }
+                (depth == 0).then_some(i)
+            }).unwrap_or(args.len());
+            let mut names: Vec<String> = args[..end].split("TypeLine::").skip(1)
+                .map(|rest| rest.chars().take_while(|c| c.is_ascii_uppercase() || *c == '_').collect::<String>())
+                .filter(|n| !n.is_empty())
+                .collect();
+            names.sort();
+            names.dedup();
+            if names.len() > 1 {
+                masks.push(names);
+            }
+        }
+    }
+    masks
+}
+
+/// Layer-3 type-mask check: `ObjectFilter::with_types(A | B)` (and the
+/// `types` field) requires every type in the mask, which is right for
+/// "artifact creature" and wrong for "artifact or creature". An instant
+/// and sorcery mask matches no card at all. Flagged when the oracle lists
+/// the mask's types with "or" and never writes two of them side by side;
+/// eight landed files read that way (A1.5iv).
+pub fn type_mask_reason(oracle: &str, source: &str) -> Option<String> {
+    let clean = strip_comments(source);
+    let text = oracle.to_lowercase().replace('\n', " ");
+    for mask in all_of_type_masks(&clean) {
+        let shown = mask.join(" | ");
+        if mask.iter().any(|t| t == "INSTANT") && mask.iter().any(|t| t == "SORCERY") {
+            return Some(format!(
+                "layer-3 type-mask: with_types({shown}) requires every type and no card is \
+                 both an instant and a sorcery, so the filter matches nothing — \
+                 \"instant or sorcery\" is with_types_any"
+            ));
+        }
+        let words: Vec<String> = mask.iter().map(|t| t.to_lowercase()).collect();
+        let pairs = || words.iter().flat_map(|a| words.iter().filter(move |b| *b != a).map(move |b| (a, b)));
+        let together = pairs().any(|(a, b)| text.contains(&format!("{a} {b}")));
+        let listed = pairs().any(|(a, b)| {
+            [" or ", " or a ", " or an ", " and/or ", ", "].iter()
+                .flat_map(|join| [format!("{a}{join}{b}"), format!("{a}s{join}{b}")])
+                .any(|listed| text.contains(&listed))
+        });
+        if listed && !together {
+            return Some(format!(
+                "layer-3 type-mask: with_types({shown}) requires every type, but the oracle \
+                 lists them as alternatives — \"one or the other\" is with_types_any"
+            ));
+        }
+    }
+    None
+}
+
 /// Strip `//`/`///`/`//!` line comments and `/* … */` block
 /// comments so a `// GAP: needs Effect::Foo` note (which the spell
 /// prompt explicitly asks for) doesn't read as a real effect.
@@ -1146,5 +1299,115 @@ mod tests {
             dynamic_literal_reason(Some("TriggeredAbilityCreature"), shantotto_oracle, shantotto_src)
                 .is_none()
         );
+    }
+
+    /// "Deals damage to an opponent" and "to you" are not "to a player":
+    /// the trigger says which, or it is on the stack for the wrong player's
+    /// damage (roadmap A1.5iv).
+    #[test]
+    fn a_damage_trigger_says_who_is_dealt_the_damage() {
+        let trigger = |filter: &str| format!(
+            "trigger_condition: TriggerCondition::DamageDealt {{\n    \
+             source_filter: ObjectFilter::this_object(),\n    \
+             target_filter: {filter},\n    combat_only: false,\n}},\n");
+        let magpie = "Flying\nWhenever this creature deals damage to an opponent, draw a card.";
+        assert!(damage_recipient_reason(magpie, &trigger("TargetFilter::Player")).is_some());
+        assert!(damage_recipient_reason(magpie,
+            &trigger("TargetFilter::PlayerIs(ControllerConstraint::Opponent)")).is_none());
+        assert!(damage_recipient_reason(magpie,
+            &trigger("TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent)")).is_none());
+        assert!(damage_recipient_reason(magpie,
+            &trigger("TargetFilter::PlayerIs(\n        ControllerConstraint::Opponent,\n    )")).is_none());
+        // The wrong player's filter does not clear it, and a comment does not.
+        assert!(damage_recipient_reason(magpie,
+            &trigger("TargetFilter::PlayerIs(ControllerConstraint::You)")).is_some());
+        assert!(damage_recipient_reason(magpie, &format!(
+            "// TargetFilter::PlayerIs(ControllerConstraint::Opponent)\n{}",
+            trigger("TargetFilter::Player"))).is_some());
+
+        for said in [
+            "Whenever an opponent is dealt noncombat damage, creatures you control get +1/+0 until end of turn.",
+            "Whenever a creature deals combat damage to one of your opponents, its controller may draw a card.",
+            "Whenever one or more Pirates you control deal damage to your opponents, you create a Treasure token.",
+            "Whenever an opponent is dealt 3 or more damage by a single source, that player discards a card.",
+        ] {
+            assert!(damage_recipient_reason(said, &trigger("TargetFilter::Player")).is_some(), "{said}");
+        }
+        let elocutors = "Whenever a source deals damage to you, remove a filibuster counter from this creature.";
+        assert!(damage_recipient_reason(elocutors, &trigger("TargetFilter::Player")).is_some());
+        assert!(damage_recipient_reason(elocutors,
+            &trigger("TargetFilter::PlayerIs(ControllerConstraint::You)")).is_none());
+        let pharaoh = "Whenever combat damage is dealt to you or a planeswalker you control, \
+                       if this card is in your graveyard, destroy target attacking creature.";
+        assert!(damage_recipient_reason(pharaoh, &trigger("TargetFilter::Player")).is_some());
+        let droplet = "Whenever you're dealt damage, put that many charge counters on this artifact.";
+        assert!(damage_recipient_reason(droplet, &trigger("TargetFilter::Player")).is_some());
+        assert!(damage_recipient_reason(droplet,
+            &trigger("TargetFilter::PlayerIs(ControllerConstraint::You)")).is_none());
+        // An emblem's trigger is quoted in the text and built in the file.
+        let lolth = "\u{2212}8: You get an emblem with \"Whenever an opponent is dealt combat damage by one or \
+                     more creatures you control, if that player lost less than 8 life this turn, they \
+                     lose life equal to the difference.\"";
+        assert!(damage_recipient_reason(lolth, &trigger("TargetFilter::Player")).is_some());
+        assert!(damage_recipient_reason(lolth,
+            &trigger("TargetFilter::PlayerIs(ControllerConstraint::Opponent)")).is_none());
+
+        // "A player" asks for nothing more, and neither does an effect that
+        // deals damage to each opponent, or a quoted ability.
+        for any in [
+            "Whenever this creature deals combat damage to a player, draw a card.",
+            "When this creature enters, it deals 4 damage to each opponent.",
+            "Whenever this creature deals combat damage to a player, it deals that much damage to each opponent.",
+            "Whenever this creature attacks, it deals 1 damage to you.",
+            "Whenever one or more Scouts, Pirates, and/or Rogues you control deal combat damage to a player, \
+             exile the top card of that player's library.",
+        ] {
+            assert!(damage_recipient_reason(any, &trigger("TargetFilter::Player")).is_none(), "{any}");
+        }
+        // No damage trigger in the code: another gate's business.
+        assert!(damage_recipient_reason(magpie, "Effect::DrawCards { player, count: 1 }").is_none());
+    }
+
+    /// `with_types` requires every type it is given: "artifact creature",
+    /// and never "artifact or creature" or "instant or sorcery" (A1.5iv).
+    #[test]
+    fn an_all_of_type_mask_is_not_a_list_of_alternatives() {
+        let seeker = "When this creature enters, you may search your library for an instant \
+                      or sorcery card with mana value 2 or less.";
+        let all = "ObjectFilter::new().with_types(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))";
+        let any = "ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))";
+        assert!(type_mask_reason(seeker, all).is_some());
+        assert!(type_mask_reason(seeker, any).is_none());
+        // The field spelling, and the other fields that end in `types`.
+        assert!(type_mask_reason(seeker,
+            "ObjectFilter { types: Some(TypeLine(TypeLine::SORCERY | TypeLine::INSTANT)), ..Default::default() }").is_some());
+        assert!(type_mask_reason(seeker,
+            "ObjectFilter { types_any: Some(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY)), ..Default::default() }").is_none());
+        assert!(type_mask_reason(seeker,
+            "ObjectFilter { not_types: Some(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY)), ..Default::default() }").is_none());
+        // Never both, whatever the text says.
+        assert!(type_mask_reason("", all).is_some());
+
+        let both = "ObjectFilter::new().with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))";
+        let scavenger = "When this creature enters, you may put target artifact or creature card \
+                         from your graveyard on top of your library.";
+        assert!(type_mask_reason(scavenger, both).is_some());
+        let jailer = "When this creature enters, exile up to one target artifact, creature, or \
+                      enchantment an opponent controls.";
+        assert!(type_mask_reason(jailer,
+            "ObjectFilter::new().with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE | TypeLine::ENCHANTMENT))").is_some());
+        // "A or an B", and a field broken over lines.
+        let priest = "Sacrifice a creature or an enchantment: Draw a card.";
+        assert!(type_mask_reason(priest,
+            "ObjectFilter::new().with_types(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT))").is_some());
+        assert!(type_mask_reason(priest,
+            "ObjectFilter {\n    types:\n        Some(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)),\n    ..Default::default()\n}").is_some());
+        // "Artifact creature" is both, and so is a text that says both ways.
+        assert!(type_mask_reason("Artifact creatures you control get +2/+2.", both).is_none());
+        assert!(type_mask_reason(
+            "Whenever this creature or another artifact creature dies, you may untap target artifact.", both).is_none());
+        // One type is no mask, and a text that never lists the types is left alone.
+        assert!(type_mask_reason(scavenger, "ObjectFilter::new().with_types(TypeLine::LAND.into())").is_none());
+        assert!(type_mask_reason("When this creature leaves the battlefield, sacrifice a land.", both).is_none());
     }
 }

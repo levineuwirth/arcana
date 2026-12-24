@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             TypeLine::INSTANT | TypeLine::SORCERY | TypeLine::PLANESWALKER,
                         ))
                         .controlled_by(ControllerConstraint::You),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

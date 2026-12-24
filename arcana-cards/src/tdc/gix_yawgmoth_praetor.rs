@@ -11,9 +11,7 @@
 //!     is you (trig.controller).
 //!   - GAP: in multiplayer "its controller" may be any creature's
 //!     controller; there is no accessor for the damaging object / its
-//!     controller, so the chooser is approximated as trig.controller, and
-//!     the "to one of your opponents" target restriction is not expressible
-//!     on the trigger (fires on combat damage to any player).
+//!     controller, so the chooser is approximated as trig.controller.
 //! * {4}{B}{B}{B}, Discard X cards: Exile the top X cards of target
 //!   opponent's library; play them for free. GAP: variable "Discard X"
 //!   cost is not expressible (discard_other_count is fixed), and impulse
@@ -57,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
                 source_filter: ObjectFilter::creature(),
-                target_filter: TargetFilter::Player,
+                target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                 combat_only: true,
             },
             intervening_if: None,

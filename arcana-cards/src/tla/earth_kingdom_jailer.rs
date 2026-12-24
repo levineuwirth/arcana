@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     TargetRequirement {
                         filter: TargetFilter::Permanent(
                             ObjectFilter::new()
-                                .with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE | TypeLine::ENCHANTMENT))
+                                .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE | TypeLine::ENCHANTMENT))
                                 .controlled_by(ControllerConstraint::Opponent)
                                 .with_min_cmc(3),
                         ),

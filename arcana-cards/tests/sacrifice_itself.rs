@@ -283,7 +283,9 @@ fn a_card_pays_with_itself_unless_it_says_another() {
             }
         }
     }
-    assert_eq!((paid, kept), (228, 244), "both seats, every cost the card's own type could pay");
+    // 246 since A1.5iv: Slobad's "another artifact or creature" asked for an
+    // artifact creature, which Slobad is not, so its cost was never counted.
+    assert_eq!((paid, kept), (228, 246), "both seats, every cost the card's own type could pay");
     not_offered.sort(); not_offered.dedup();
     assert_eq!(not_offered, NOT_OFFERED);
 }

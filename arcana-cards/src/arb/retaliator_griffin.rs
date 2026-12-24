@@ -5,8 +5,8 @@
 //! put that many +1/+1 counters on this creature."
 //!
 //! Flying wired. The damage trigger fires on any (non-combat-restricted)
-//! damage dealt by a permanent an opponent controls to a player; the
-//! effect verifies the damaged player is this card's controller and adds
+//! damage dealt by a permanent an opponent controls to this card's
+//! controller, and the effect adds
 //! `damage_amount()` +1/+1 counters to this creature. The "you may" is a
 //! resolution-time choice; the engine treats the beneficial add as taken.
 
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::permanent()
                         .controlled_by(ControllerConstraint::Opponent),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
                     combat_only: false,
                 },
                 intervening_if: None,

@@ -4,9 +4,8 @@
 //! "Whenever an instant or sorcery spell you control deals damage to
 //! an opponent, this creature deals that much damage to target creature
 //! that player controls."
-//! GAP: trigger condition — "when an instant/sorcery you control deals
-//! damage to an opponent" has no exact TriggerCondition match;
-//! using DamageDealt with opponent target as closest approximation.
+//! The trigger is `DamageDealt` from an instant or sorcery you control to
+//! an opponent.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -41,13 +40,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "instant/sorcery you control deals damage to opponent"
-                // — no exact variant; using DamageDealt as closest
+                // "An instant or sorcery spell you control deals damage to an
+                // opponent."
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new().with_types(
-                        TypeLine(TypeLine::INSTANT | TypeLine::SORCERY),
-                    ),
-                    target_filter: TargetFilter::Player,
+                    source_filter: ObjectFilter::new()
+                        .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
+                        .controlled_by(ControllerConstraint::You),
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

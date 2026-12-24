@@ -49,13 +49,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             // GAP: effect "cloak the top card of that player's library" — no
             // Cloak effect primitive. Trigger condition wired faithfully
-            // (Assassin you control deals combat damage to a player).
+            // (Assassin you control deals combat damage to an opponent).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: script::subtype_filter(reg, "Assassin")
                         .controlled_by(ControllerConstraint::You),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: true,
                 },
                 intervening_if: None,

@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::new(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 // GAP: trigger — "noncombat damage" requires combat_only: false but also
@@ -60,8 +60,7 @@ fn pump_all_your_creatures(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Only fire if the damaged player is an opponent (the trigger condition
-    // fires for all players; we check via the damaged_player accessor).
+    // The trigger watches opponents; this check is kept as a second guard.
     let Some(damaged) = trig.damaged_player() else { return Vec::new(); };
     let opponents = script::opponents(state, trig.controller);
     if !opponents.contains(&damaged) {

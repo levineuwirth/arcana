@@ -20,7 +20,7 @@
 //!
 //! The combat-damage trigger investigates (creates a Clue). The "goaded
 //! creature" source restriction can't be expressed as an ObjectFilter
-//! predicate, so it watches any creature dealing combat damage to a player
+//! predicate, so it watches any creature dealing combat damage to an opponent
 //! — a documented over-fire GAP.
 
 use arcana_core::effects::{CommodityToken, Effect};
@@ -95,7 +95,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::DamageDealt {
                     // GAP: cannot filter "goaded" creatures; watches any.
                     source_filter: ObjectFilter::creature(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: true,
                 },
                 intervening_if: None,

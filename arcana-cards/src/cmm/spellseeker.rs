@@ -56,7 +56,7 @@ fn etb_tutor(
     vec![Effect::TutorToHand {
         player: trig.controller,
         filter: ObjectFilter::new()
-            .with_types(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
+            .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
             .with_max_cmc(2),
         reveal: true,
     }]

@@ -43,14 +43,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 // GAP: trigger — DamageDealt cannot express
                 // "noncombat damage only" (combat_only: false matches
-                // both combat and noncombat damage). Also, target_filter
-                // cannot constrain to an opponent specifically;
-                // TargetFilter::Player matches any player including
-                // the controller.
+                // both combat and noncombat damage).
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::new()
                         .controlled_by(ControllerConstraint::You),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

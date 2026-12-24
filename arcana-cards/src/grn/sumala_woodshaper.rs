@@ -55,11 +55,11 @@ fn etb_look_top_four(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // GAP: look at top N cards, select by type, put rest on bottom in random
-    // order — no matching Effect variant. Best-effort: tutor for creature or
-    // enchantment card (type OR not expressible as single filter).
+    // order — no matching Effect variant. Best-effort: tutor for a creature
+    // or enchantment card.
     vec![Effect::TutorToHand {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)),
+        filter: ObjectFilter::new().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)),
         reveal: true,
     }]
 }

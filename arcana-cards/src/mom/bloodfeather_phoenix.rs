@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 source_filter: ObjectFilter::new()
                     .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
                     .controlled_by(ControllerConstraint::You),
-                target_filter: TargetFilter::Player,
+                target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                 combat_only: false,
             },
             intervening_if: None,

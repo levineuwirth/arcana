@@ -7,9 +7,8 @@
 //!   "damage dealt this turn" check that is not in the usable
 //!   condition/intervening-if surface, so its effect is GAP'd.
 //! * "Whenever an opponent is dealt damage, put that many +1/+1 counters on
-//!   this creature." — a `DamageDealt`-to-a-player trigger that reads the
-//!   damage amount and adds that many counters when the damaged player is an
-//!   opponent.
+//!   this creature." — a `DamageDealt`-to-an-opponent trigger that reads the
+//!   damage amount and adds that many counters.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -55,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::new(),
-                    target_filter: TargetFilter::Player,
+                    target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: false,
                 },
                 intervening_if: None,

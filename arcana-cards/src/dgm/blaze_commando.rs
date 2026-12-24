@@ -41,6 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter {
                         types_any: Some(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY)),
+                        controller: Some(arcana_core::targets::ControllerConstraint::You),
                         ..Default::default()
                     },
                     target_filter: TargetFilter::AnyTarget,
