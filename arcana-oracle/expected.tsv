@@ -677,7 +677,6 @@ scenarios/cards/conduct-electricity.yaml	same-creature-token-chosen-for-both-tar
 scenarios/cards/conduct-electricity.yaml	same-creature-token-takes-lethal-eight-damage	unsupported	adapter	setup.object.token_of
 scenarios/cards/confiscate.yaml	enchants-noncreature-permanent-and-rejects-player	unsupported	adapter	step 4 activate: which ability
 scenarios/cards/confiscate.yaml	later-confiscate-wins-by-timestamp	fail	untriaged	step 18 expect: cub controller is player 0, not bob
-scenarios/cards/confiscate.yaml	steals-creature-with-summoning-sickness-and-reverts-on-removal	fail	untriaged	step 3 illegal: accepted an illegal move: Attack([("cub", None)])
 scenarios/cards/consuming-aberration.yaml	cast-trigger-resolves-before-triggering-spell	fail	untriaged	step 4 expect: aberration power is Some(1), not 3; aberration toughness is Some(1), not 3
 scenarios/cards/consuming-aberration.yaml	cast-trigger-resolves-even-if-spell-is-countered	fail	untriaged	step 5 expect: b1 zone is library, not graveyard; b2 zone is library, not graveyard; bob's library: b3 breaks top; bob's graveyard has 2 cards, not 4; bob's gra
 scenarios/cards/consuming-aberration.yaml	cast-trigger-reveals-until-land-and-mills-them	fail	untriaged	step 5 expect: b1 zone is library, not graveyard; b2 zone is library, not graveyard; b3 zone is library, not graveyard; bob's library: b4 breaks top; bob's grav
@@ -951,7 +950,6 @@ scenarios/cards/disciple-of-griselbrand.yaml	uses-last-known-toughness-on-battle
 scenarios/cards/domris-ambush.yaml	own-creature-illegal-while-on-battlefield-no-counter-no-damage	fail	untriaged	step 3 expect: sorcerer counters is {PlusOnePlusOne: 1}, not {}; sorcerer power is Some(2), not 1; sorcerer toughness is Some(2), not 1; vampire damage is 2, no
 scenarios/cards/donatello-turtle-techie.yaml	rechecks-on-resolution-and-does-nothing-if-no-artifact-left	unsupported	adapter	cast.mode
 scenarios/cards/doomskar-titan.yaml	affects-only-creatures-controlled-at-resolution-including-self-and-flashed-in	fail	untriaged	step 17 expect: bob has 8 life, not 9
-scenarios/cards/doomskar-titan.yaml	creature-gained-control-of-later-does-not-get-bonus	fail	untriaged	step 6 illegal: accepted an illegal move: Attack([("bob_cub", None)])
 scenarios/cards/doubling-season.yaml	does-not-double-counters-on-opponents-permanent-or-players	partial	adapter	player.counters
 scenarios/cards/doubling-season.yaml	doubles-opponents-effect-creating-your-token-not-opponents-tokens	unsupported	adapter	cast.mode
 scenarios/cards/doubling-season.yaml	doubles-tokens-created-under-your-control	unsupported	adapter	cast.mode
@@ -1571,7 +1569,6 @@ scenarios/cards/hard-cover.yaml	draw-and-discard-happen-in-one-resolution-with-n
 scenarios/cards/hard-cover.yaml	granted-ability-resolves-after-hard-cover-leaves	unsupported	adapter	activate.from
 scenarios/cards/hare-apparent.yaml	ignores-opponents-hares-graveyard-and-rabbit-tokens	unsupported	adapter	setup.object.token_of
 scenarios/cards/harmless-offering.yaml	cannot-target-hexproof-opponent	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "offering", targets: Some(["bob", "cub"]), pay: None, x: None })
-scenarios/cards/harmless-offering.yaml	donated-creature-has-summoning-sickness-until-new-controllers-turn	fail	engine	A1.5cx
 scenarios/cards/harmonious-archon.yaml	animated-land-setting-pt-overwrites-archon-while-crewed-vehicle-becomes-3-3	unsupported	adapter	activate.tap
 scenarios/cards/harmonious-archon.yaml	nonlethal-damage-becomes-lethal-when-archon-enters-or-leaves	unsupported	adapter	cast.mode
 scenarios/cards/harmonious-grovestrider.yaml	cda-refused-at-power-three-in-library-and-works-on-stack	unsupported	adapter	cast.pay by description
@@ -1861,7 +1858,6 @@ scenarios/cards/kefnet-the-mindful.yaml	activated-ability-chooses-land-on-resolu
 scenarios/cards/kefnet-the-mindful.yaml	activated-ability-may-decline-returning-a-land	partial	adapter	object.visible_to
 scenarios/cards/kefnet-the-mindful.yaml	stays-attacking-after-hand-drops-below-seven	fail	untriaged	step 0 illegal: accepted an illegal move: Attack([("kefnet", None)])
 scenarios/cards/kefnet-the-mindful.yaml	stays-blocking-after-hand-drops-below-seven	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("kefnet", "cub")])
-scenarios/cards/keiga-the-tide-star.yaml	control-change-lasts-indefinitely-past-cleanup-and-exile	fail	untriaged	step 7 illegal: accepted an illegal move: Attack([("vampire", None)])
 scenarios/cards/keldon-overseer.yaml	kicked-gains-control-of-untapped-opponent-creature	unsupported	adapter	cast.kicked
 scenarios/cards/keldon-overseer.yaml	kicked-untaps-own-tapped-sick-creature-and-gives-haste	unsupported	adapter	cast.kicked
 scenarios/cards/keldon-overseer.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
@@ -2832,7 +2828,6 @@ scenarios/cards/scalding-tongs.yaml	targets-fresh-opponent-or-planeswalker-each-
 scenarios/cards/scaled-nurturer.yaml	delayed-trigger-fires-after-nurturer-leaves-battlefield	fail	untriaged	step 8 expect: 1 on the stack, not 2
 scenarios/cards/scaled-nurturer.yaml	multiple-mana-from-same-nurturer-trigger-separately-for-dragon-spell	fail	untriaged	step 9 expect: 1 on the stack, not 3
 scenarios/cards/scampering-scorcher.yaml	grants-haste-to-self-and-tokens-but-not-later-cast-elemental	fail	untriaged	step 4 expect: token_a lacks haste; token_b lacks haste
-scenarios/cards/scampering-scorcher.yaml	stolen-elemental-later-in-turn-does-not-gain-haste	fail	untriaged	step 6 illegal: accepted an illegal move: Attack([("bob_elem", None)])
 scenarios/cards/scaretiller.yaml	both-modes-work-on-opponents-turn	prompt	untriaged	step 0 cast: targets left out
 scenarios/cards/scaretiller.yaml	neither-mode-counts-as-playing-a-land	unsupported	adapter	activate.tap
 scenarios/cards/scaretiller.yaml	tapped-for-crew-resolves-before-activated-ability	unsupported	adapter	activate.tap
@@ -3887,7 +3882,6 @@ scenarios/core/combat.yaml	blocker-predicate-restriction-overrides-must-be-block
 scenarios/core/combat.yaml	can-block-only-flyers-self-refuses-ground-and-allows-granted-flying	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("percher_a", "cub_a")])
 scenarios/core/combat.yaml	cant-block-power-less-checks-effective-power-and-post-block-shrink-keeps-block	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("sunweb_a", "lions")])
 scenarios/core/combat.yaml	declaring-blockers-restrictions-and-requirements	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("interloper", "cub")])
-scenarios/core/combat.yaml	gaining-control-of-existing-creature-causes-summoning-sickness	fail	engine	A1.5cx
 scenarios/core/combat.yaml	lethally-damaged-combat-creature-dies-before-priority-to-sacrifice	unsupported	adapter	activate.sacrifice
 scenarios/core/combat.yaml	multi-block-luminous-guardian-stacks-and-expires-at-cleanup	unsupported	adapter	block: one creature blocks several
 scenarios/core/combat.yaml	multi-block-watcher-in-the-web-exact-capacity-eight-and-reach	unsupported	adapter	block: one creature blocks several

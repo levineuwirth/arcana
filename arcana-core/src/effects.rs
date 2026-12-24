@@ -2325,25 +2325,12 @@ impl Effect {
 
             // --- state flips --------------------------------------------
             Effect::ChangeControl { target, new_controller } => {
-                if !can_receive_control(state, *new_controller) { return; }
-                let Some(obj) = state.objects.get_mut(*target) else { return; };
-                let old = obj.controller;
-                if old == *new_controller { return; }
-                obj.controller = *new_controller;
-                state.emit(GameEvent::ControlChanged {
-                    object_id: *target, old, new_ctrl: *new_controller,
-                });
+                change_control(state, *target, *new_controller);
             }
             Effect::ChangeControlEot { target, new_controller } => {
-                if !can_receive_control(state, *new_controller) { return; }
                 use crate::triggers::{DelayedTrigger, TriggerCondition};
-                let Some(obj) = state.objects.get_mut(*target) else { return; };
-                let original = obj.controller;
-                if original == *new_controller { return; }
-                obj.controller = *new_controller;
-                state.emit(GameEvent::ControlChanged {
-                    object_id: *target, old: original, new_ctrl: *new_controller,
-                });
+                let Some(original) = change_control(state, *target, *new_controller)
+                    else { return; };
                 // Schedule the revert at the next end step. The
                 // DelayedTrigger's `source` carries the target's id;
                 // its `controller` field carries the player who gets
@@ -3876,6 +3863,25 @@ fn valid_player(state: &GameState, p: PlayerId) -> bool {
 /// before any zone move, controller assignment, event, or delayed revert.
 fn can_receive_control(state: &GameState, p: PlayerId) -> bool {
     valid_player(state, p) && state.player(p).is_alive()
+}
+
+/// Give control of `target` to `to`, and say who had it. `None`, and nothing
+/// happens, if they have it already, can't have it, or `target` is gone.
+///
+/// The one place control changes on the battlefield. The permanent is newly
+/// controlled, as one that has just entered is: until its controller begins
+/// a turn with it, it can't attack or pay a {T} cost as a creature without
+/// haste (CR 302.6, A1.5cx). An effect that ends and gives it back comes
+/// through here too, since its owner has not had it continuously either.
+fn change_control(state: &mut GameState, target: ObjectId, to: PlayerId) -> Option<PlayerId> {
+    if !can_receive_control(state, to) { return None; }
+    let obj = state.objects.get_mut(target)?;
+    let old = obj.controller;
+    if old == to { return None; }
+    obj.controller = to;
+    obj.status.summoning_sick = true;
+    state.emit(GameEvent::ControlChanged { object_id: target, old, new_ctrl: to });
+    Some(old)
 }
 
 /// CR 701.25 — greedy proliferate. Choose every permanent and player
