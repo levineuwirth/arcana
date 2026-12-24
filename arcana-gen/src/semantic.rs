@@ -312,6 +312,12 @@ pub fn dynamic_literal_reason(
     {
         return None;
     }
+    // A count of what is on the stack is read from the stack itself: no
+    // `script::` helper covers it (Glen Elendra's Answer).
+    let unspaced: String = clean.split_whitespace().collect();
+    if unspaced.contains("state.stack.iter()") {
+        return None;
+    }
     // Builders whose "for each" scaling is INTRINSIC and engine-side, so a
     // literal amount is the SANCTIONED representation (not a hardcoded
     // placeholder), exactly like `script::`/`x_value`:
@@ -1298,6 +1304,25 @@ mod tests {
         assert!(
             dynamic_literal_reason(Some("TriggeredAbilityCreature"), shantotto_oracle, shantotto_src)
                 .is_none()
+        );
+
+        // Neither does a count read off the stack (Glen Elendra's Answer);
+        // the same text with a fixed number of tokens is still refused.
+        let glen_oracle = "Counter all spells your opponents control. Create a 1/1 blue and \
+            black Faerie creature token with flying for each spell countered this way.";
+        let glen_src = r#"
+            let n = state
+                .stack
+                .iter().filter(|e| e.controller != entry.controller).count();
+            (0..n).map(|_| Effect::CreateToken { controller: entry.controller, token: token.clone() })
+        "#;
+        assert!(
+            dynamic_literal_reason(Some("ComplexSpell"), glen_oracle, glen_src).is_none()
+        );
+        let one_faerie =
+            "vec![Effect::CreateToken { controller: entry.controller, token }]";
+        assert!(
+            dynamic_literal_reason(Some("ComplexSpell"), glen_oracle, one_faerie).is_some()
         );
     }
 
