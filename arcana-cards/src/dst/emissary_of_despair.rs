@@ -43,14 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // Scope the source filter to THIS card by name so it only
-            // fires when Emissary of Despair itself deals the combat
-            // damage (DamageDealt has no "this object" self-form).
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter {
-                    name: Some(name),
-                    ..ObjectFilter::default()
-                },
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

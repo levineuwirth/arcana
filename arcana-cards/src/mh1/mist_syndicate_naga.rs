@@ -27,10 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(snake);
     subtypes.0.insert(ninja);
 
-    // Restrict the combat-damage trigger to this creature by name.
-    let self_name = reg.interner().lookup("Mist-Syndicate Naga");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{U}").expect("valid cost")),
@@ -47,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: self_filter,
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

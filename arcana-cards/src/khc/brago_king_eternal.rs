@@ -8,9 +8,7 @@
 //!   under their owner's control.
 //!   (GAP: the immediate "then return those cards" half of the blink is not in
 //!   the authorized effect catalog — re-id on the zone move makes a same-id
-//!   ReturnFromExileToBattlefield a no-op — so only the exile is emitted.
-//!   Matches the catalog convention for "whenever ~ deals combat damage to a
-//!   player" using a broad DamageDealt source_filter.)
+//!   ReturnFromExileToBattlefield a no-op — so only the exile is emitted.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -52,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

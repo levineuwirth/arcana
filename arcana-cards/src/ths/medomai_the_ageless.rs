@@ -20,7 +20,6 @@ use arcana_core::effects::KeywordAbility;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Medomai the Ageless");
-    let self_name = reg.interner().lookup("Medomai the Ageless");
     let sphinx = reg.interner_mut().intern("Sphinx");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(sphinx);
@@ -43,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter { name: self_name, ..ObjectFilter::default() },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

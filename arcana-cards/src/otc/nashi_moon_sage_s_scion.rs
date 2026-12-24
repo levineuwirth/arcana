@@ -10,7 +10,7 @@
 //!  cards. If you cast a spell this way, pay life equal to its mana value
 //!  rather than paying its mana cost."
 //!
-//! The combat-damage trigger is wired (self source via name filter,
+//! The combat-damage trigger is wired (self source,
 //! player target, combat only). Its effect is GAP'd: there is no Effect
 //! that exiles the top card of EACH player's library with a
 //! play-one-until-end-of-turn permission and a life-equal-to-mana-value
@@ -37,12 +37,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(rat);
     subtypes.0.insert(ninja);
 
-    // Self-source filter for the combat-damage trigger, by Nashi's name.
-    let self_filter = ObjectFilter {
-        name: Some(name),
-        ..ObjectFilter::default()
-    };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{B}{B}").expect("valid cost")),
@@ -61,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

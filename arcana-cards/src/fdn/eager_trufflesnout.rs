@@ -4,18 +4,15 @@
 //! "Whenever this creature deals combat damage to a player, create a Food
 //! token."
 //!
-//! `DamageDealt` cannot restrict its source to THIS creature specifically
-//! (no self-source ObjectFilter), so the source_filter is the broadest
-//! controlled-by-you creature filter — over-firing relative to the printed
-//! "this creature" gate is a known limitation. Food is minted via
-//! `CreateCommodityToken` so its printed sacrifice ability is wired.
+//! Food is minted via `CreateCommodityToken` so its printed sacrifice
+//! ability is wired.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -43,10 +40,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: source restricted to controlled-by-you creatures, not this
-            // creature specifically (no self-source filter available).
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

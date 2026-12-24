@@ -36,9 +36,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(eldrazi);
     subtypes.0.insert(drone);
 
-    let self_name = reg.interner().lookup("Vile Aggregate");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{R}").expect("valid cost")),
@@ -67,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

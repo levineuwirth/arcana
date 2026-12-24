@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::DamageDealt {
                 // GAP: source restricted to Shadow itself isn't expressible as a
                 // filter; effect body is GAP'd so the broad match is inert.
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

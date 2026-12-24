@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: arcana_core::targets::ObjectFilter::new(),
+                    source_filter: arcana_core::targets::ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },
@@ -64,7 +64,6 @@ fn roll_and_reanimate(
     // GAP: "roll a d20 ... put any number of target creature cards with total
     // mana value X or less from graveyards onto the battlefield, where X is the
     // result" — no d20-roll primitive and no total-mana-value-budgeted
-    // multi-card reanimation effect; the source_filter restriction to this
-    // creature is also not modeled.
+    // multi-card reanimation effect.
     Vec::new()
 }

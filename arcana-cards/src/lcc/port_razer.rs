@@ -46,12 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP (over-fire): DamageDealt has no self-only source filter;
-                // approximated as "a creature you control" per catalog
-                // precedent. The untap-each payload is correct regardless.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

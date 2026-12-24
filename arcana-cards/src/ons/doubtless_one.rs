@@ -6,11 +6,7 @@
 //!   of Clerics on the battlefield." — a characteristic-defining static
 //!   (CR 604.3), a printed static here.
 //! * "Whenever this creature deals damage, you gain that much life." —
-//!   a `DamageDealt` trigger reading `trig.damage_amount()`. NOTE: the
-//!   demonstrated `ObjectFilter` has no self-id predicate, so the
-//!   `source_filter` cannot be pinned to this creature alone — closest
-//!   available variant; restricting the source to "this creature" is a
-//!   GAP.
+//!   a `DamageDealt` trigger reading `trig.damage_amount()`.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -54,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_static(star).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: arcana_core::targets::ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::AnyTarget,
                 combat_only: false,
             },

@@ -7,7 +7,7 @@
 //! * Haste.
 //! * "Whenever this creature deals combat damage to a player, put two
 //!   +1/+1 counters on it." → a combat-damage-to-a-player trigger
-//!   scoped to this creature via a name source-filter; the effect adds
+//!   scoped to this creature; the effect adds
 //!   two +1/+1 counters to the source.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -26,7 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Falkenrath Marauders");
     let vampire = reg.interner_mut().intern("Vampire");
     let warrior = reg.interner_mut().intern("Warrior");
-    let self_name = reg.interner_mut().intern("Falkenrath Marauders");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(vampire);
     subtypes.0.insert(warrior);
@@ -48,10 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: Some(self_name),
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

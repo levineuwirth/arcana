@@ -11,9 +11,7 @@
 //! `SpellCast` filtered to instant-or-sorcery; the "that targets a creature"
 //! sub-restriction is not filterable (fidelity GAP — it over-fires for
 //! instants/sorceries that don't target a creature). The second trigger uses
-//! `DamageDealt` to a player with `combat_only: true`; following codebase
-//! precedent (Fungal Shambler), the self-only source restriction is an
-//! `ObjectFilter::new()` approximation (over-fires for other sources).
+//! `DamageDealt` to a player with `combat_only: true`, its source this creature.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -70,9 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    // GAP: self-only source restriction not expressible via
-                    //       ObjectFilter; ObjectFilter::new() over-fires.
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

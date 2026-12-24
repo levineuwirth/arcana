@@ -3,9 +3,8 @@
 //! Lush Growth — `{G}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a Mountain, Forest, and Plains."
 //!
-//! Full (with caveat): the three land subtypes are added via attached_subtypes.
-//! NOTE: the printed card REPLACES the land's types; attached_subtypes is
-//! additive, the nearest available builder (cf. Spreading Seas).
+//! The land's land types are set to the three via attached_set_land_types.
+//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -66,7 +65,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
         grant.0.insert(p);
     }
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_subtypes(
+        effect: ContinuousEffect::attached_set_land_types(
             trig.source,
             grant,
             Duration::WhileSourceOnBattlefield,

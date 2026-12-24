@@ -67,13 +67,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_transform_back(back)
             // Back-face trigger: combat damage to a player -> return to hand.
-            // GAP (fidelity): DamageDealt has no self-source scoping; this fires
-            // on any creature's combat damage to a player rather than only this
-            // creature's. (No self-combat-damage trigger condition in the engine.)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

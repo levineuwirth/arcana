@@ -43,17 +43,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let self_source = ObjectFilter {
-        name: reg.interner().lookup("Angel of Deliverance"),
-        ..ObjectFilter::default()
-    };
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_source,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

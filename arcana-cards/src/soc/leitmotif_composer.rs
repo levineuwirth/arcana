@@ -33,11 +33,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(bard);
 
-    let self_name = reg.interner().lookup("Leitmotif Composer");
-    let self_filter = ObjectFilter {
-        name: self_name,
-        ..ObjectFilter::default()
-    };
 
     let big_spell_filter = ObjectFilter::new()
         .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
@@ -59,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

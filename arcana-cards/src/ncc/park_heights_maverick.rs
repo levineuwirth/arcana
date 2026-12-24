@@ -7,8 +7,6 @@
 //! * "This creature can't be blocked by creatures with power 2 or less." —
 //!   a conditional, power-filtered evasion static; not expressible. GAP.
 //! * Whenever this creature deals combat damage to a player, proliferate.
-//!   (DamageDealt can't key its source_filter to this object's id, so the
-//!   trigger fires on any creature you'd source — a documented fidelity gap.)
 //! * When this creature dies, proliferate.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -49,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: arcana_core::targets::ObjectFilter::new(),
+                    source_filter: arcana_core::targets::ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

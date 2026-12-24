@@ -7,8 +7,7 @@
 //! counter on it.
 //!
 //! Decomposed as: a keyword line (Flying) plus one combat-damage-to-player
-//! trigger that puts a +1/+1 counter on this creature. The source is
-//! restricted to this creature via a name filter (Neheb idiom).
+//! trigger that puts a +1/+1 counter on this creature.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -28,9 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(slith);
 
-    let self_name = reg.interner().lookup("Slith Ascendant");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{W}{W}").expect("valid cost")),
@@ -47,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: self_filter,
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

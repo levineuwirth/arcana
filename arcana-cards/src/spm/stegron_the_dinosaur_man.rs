@@ -6,11 +6,10 @@
 //!  other types."
 //!
 //! The activated ability is wired from the hand (discard-this-card cost) with a
-//! +3/+1 pump. The "becomes a Dinosaur" subtype addition is not expressible
-//! (AddType adds a TypeLine, not a creature subtype — GAP).
+//! +3/+1 pump, and the Dinosaur type is added with `add_subtypes`.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -73,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn pump_target(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else {
         return Vec::new();
@@ -81,13 +80,20 @@ fn pump_target(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "becomes a Dinosaur in addition to its other types" — subtype
-    // addition is not expressible (AddType adds a TypeLine, not a subtype).
-    vec![Effect::Pump {
-        target: *id,
-        power: 3,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    let mut dinosaur = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Dinosaur") { dinosaur.0.insert(sym); }
+    vec![
+        Effect::Pump {
+            target: *id,
+            power: 3,
+            toughness: 1,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        // "Becomes a Dinosaur in addition to its other types": added.
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::add_subtypes(
+                ctx.source, *id, dinosaur, Duration::EndOfTurn),
+        },
+    ]
 }

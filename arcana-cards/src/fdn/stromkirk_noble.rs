@@ -44,9 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                // No self-source DamageDealt predicate exists; scope to this
-                // card by name so only Stromkirk Noble's combat damage fires.
-                source_filter: ObjectFilter { name: Some(name), ..ObjectFilter::default() },
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

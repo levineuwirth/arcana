@@ -47,11 +47,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: source_filter can't be pinned to this card / equipped
-                // creature; fires for any creature dealing combat damage to a
-                // player.
+                // "this creature or equipped creature": Reconfigure is a
+                // GAP, so it is never attached and only its own damage counts.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

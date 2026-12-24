@@ -58,12 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    // No self-source DamageDealt predicate exists; scope to this
-                    // card by name so only Varchild's combat damage fires.
-                    source_filter: arcana_core::targets::ObjectFilter {
-                        name: Some(name),
-                        ..arcana_core::targets::ObjectFilter::default()
-                    },
+                    source_filter: arcana_core::targets::ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

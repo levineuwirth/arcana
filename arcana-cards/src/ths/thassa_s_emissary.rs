@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // — modeled as the creature-face self combat-damage draw (the
             // enchanted-creature branch needs Bestow, which is GAP'd above).
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

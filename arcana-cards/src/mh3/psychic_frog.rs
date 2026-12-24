@@ -8,9 +8,8 @@
 //! * `Exile three cards from your graveyard: This creature gains flying until
 //!   end of turn.`  (GAP'd.)
 //!
-//! The combat-damage trigger draws a card (matched via `DamageDealt` to a
-//! player; "or planeswalker" is a minor fidelity nuance, and the source filter
-//! is board-wide per the established catalog pattern, there being no
+//! player; "or planeswalker" is a minor fidelity nuance). The discard-cost
+//! counter activation is
 //! self-scoping source filter). The discard-cost counter activation is
 //! expressed faithfully. The graveyard-exile activation is GAP'd: there is no
 //! "exile N cards from your graveyard" activation-cost field.
@@ -55,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

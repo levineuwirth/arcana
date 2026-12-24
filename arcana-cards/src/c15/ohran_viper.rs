@@ -21,7 +21,6 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ohran Viper");
-    let self_name = name;
     let snake = reg.interner_mut().intern("Snake");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(snake);
@@ -43,10 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: Some(self_name),
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Creature,
                     combat_only: true,
                 },
@@ -59,10 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: Some(self_name),
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

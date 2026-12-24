@@ -9,9 +9,7 @@
 //!   a counter from target permanent." — the trigger is registered targeting
 //!   a permanent, but the payoff is GAP'd: `Effect::RemoveCounters` requires a
 //!   fixed `CounterKind`, while the oracle lets the player remove a counter of
-//!   ANY kind they choose; there is no remove-a-chosen-counter effect. Also a
-//!   documented limitation: `DamageDealt`'s `source_filter` can't be pinned to
-//!   this creature, so it fires on any source's combat damage to a player.
+//!   ANY kind they choose; there is no remove-a-chosen-counter effect.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -59,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::default(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

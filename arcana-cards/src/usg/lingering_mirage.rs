@@ -3,11 +3,10 @@
 //! Lingering Mirage — `{1}{U}` enchantment — Aura.
 //! "Enchant land. Enchanted land is an Island. Cycling {2}."
 //!
-//! Land-type Aura. ETB installs attached_subtypes(Island) on the
+//! Land-type Aura. ETB installs attached_set_land_types(Island) on the
 //! enchanted land. Cycling {2} is the engine-synthesized cycling ability.
-//! NOTE: real Oracle wording sets the land's subtype to Island (replacing
-//! its other land types); the attached_subtypes builder is additive, so
-//! this is a best-effort approximation.
+//! The builder replaces its other land types.
+//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -66,7 +65,7 @@ fn etb_install(
         island.0.insert(i);
     }
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_subtypes(
+        effect: ContinuousEffect::attached_set_land_types(
             trig.source,
             island,
             Duration::WhileSourceOnBattlefield,

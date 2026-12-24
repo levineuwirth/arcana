@@ -33,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, main_chars)
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 1, trigger_condition: TriggerCondition::DamageDealt { source_filter: arcana_core::targets::ObjectFilter::new().with_supertypes(arcana_core::types::SupertypeSet::new().with(arcana_core::types::SupertypeSet::LEGENDARY)), target_filter: arcana_core::targets::TargetFilter::Creature, combat_only: true },
+                id: 1, trigger_condition: TriggerCondition::DamageDealt { source_filter: arcana_core::targets::ObjectFilter::this_object(), target_filter: arcana_core::targets::TargetFilter::Creature, combat_only: true },
                 intervening_if: None, effect: on_combat_damage_creature, trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime, target_requirements: Vec::new(),
             })
             .with_adventure(adventure),

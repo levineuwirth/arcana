@@ -38,17 +38,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // DamageDealt has no self-only source filter, so the source is
-    // restricted by this card's name (closest single-object approximation).
-    let mut self_filter = ObjectFilter::creature();
-    self_filter.name = Some(name);
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

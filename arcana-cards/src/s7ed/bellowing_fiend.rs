@@ -36,11 +36,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // The source restriction to "this creature" can't be expressed (no self
-            // ObjectFilter); using a creature source-filter may over-fire on other
-            // creatures dealing damage to creatures.
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::creature(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Creature,
                 combat_only: false,
             },

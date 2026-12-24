@@ -16,10 +16,6 @@
 //! GAP: the target restriction "that doesn't have a +1/+1 counter on it" is
 //! not an ObjectFilter predicate in the demonstrated API; the target is a
 //! creature you control (best-effort, restriction relaxed).
-//!
-//! Note: "this creature deals combat damage" uses the established catalog
-//! idiom — DamageDealt with an empty source_filter (the engine matches the
-//! damage source; a self-only source filter is not separately modeled).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -59,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

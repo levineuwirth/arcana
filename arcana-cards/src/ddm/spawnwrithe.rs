@@ -3,10 +3,6 @@
 //! Spawnwrithe — `{2}{G}` 2/2 Elemental with Trample.
 //! "Whenever this creature deals combat damage to a player, create a token
 //!  that's a copy of this creature."
-//!
-//! GAP (fidelity): DamageDealt's source_filter has no "this object" form, so
-//! the trigger fires on combat damage from ANY creature (catalog convention,
-//! cf. wayward_guide_beast).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -43,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

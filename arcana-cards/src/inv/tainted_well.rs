@@ -6,7 +6,7 @@
 //!  Enchanted land is a Swamp."
 //!
 //! On ETB the controller draws a card; the host land becomes a Swamp via an
-//! attached_subtypes grant that follows source.attached_to.
+//! attached_set_land_types grant that follows source.attached_to.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -63,7 +63,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
             count: 1,
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_land_types(
                 trig.source,
                 swamp,
                 Duration::WhileSourceOnBattlefield,

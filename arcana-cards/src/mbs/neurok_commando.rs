@@ -4,11 +4,8 @@
 //! "Whenever this creature deals combat damage to a player, you may draw
 //!  a card."
 //!
-//! GAP (fidelity): the DamageDealt source_filter cannot pin the trigger
-//! to THIS creature specifically (ObjectFilter has no self/by-id
-//! predicate), so it is left broad — matching the catalog's woebearer
-//! precedent. The "you may" is a resolution-time choice with no
-//! may-gate primitive, so the draw resolves unconditionally.
+//! The "you may" is a resolution-time choice with no may-gate primitive,
+//! so the draw resolves unconditionally.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -44,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

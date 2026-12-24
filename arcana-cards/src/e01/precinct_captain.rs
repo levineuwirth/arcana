@@ -3,10 +3,6 @@
 //! Precinct Captain — `{W}{W}` 2/2 Human Soldier with First strike.
 //! "Whenever this creature deals combat damage to a player, create a 1/1
 //! white Soldier creature token."
-//!
-//! GAP (fidelity): DamageDealt's source_filter has no "this object" form,
-//! so the trigger fires on any creature you control dealing combat damage
-//! to a player (engine-wide convention — see Grotag Night Runner).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -44,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

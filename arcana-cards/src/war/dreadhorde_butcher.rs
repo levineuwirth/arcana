@@ -12,7 +12,7 @@
 //! Decomposition:
 //! 1. Keyword line: Haste.
 //! 2. DamageDealt trigger (this creature deals combat damage to a player),
-//!    source-scoped by name → +1/+1 counter on self. NOTE: the "or
+//!    scoped to this creature → +1/+1 counter on self. NOTE: the "or
 //!    planeswalker" half is a separate damage path not covered by
 //!    TargetFilter::Player — a partial; player damage is wired.
 //! 3. SelfDies trigger → deals damage equal to its (last-known) power to any
@@ -42,12 +42,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(zombie);
     subtypes.0.insert(warrior);
 
-    let self_name = reg.interner().lookup("Dreadhorde Butcher");
-    let self_filter = ObjectFilter {
-        name: self_name,
-        ..ObjectFilter::default()
-    };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{B}{R}").expect("valid cost")),
@@ -65,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

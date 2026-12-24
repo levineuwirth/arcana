@@ -57,8 +57,11 @@ impl Default for StringInterner {
         let mut s = Self { strings: Vec::new(), index: HashMap::default() };
         s.intern("");
         // The creature types come next, so that their handles are the same
-        // in every interner ([`is_creature_type`]).
+        // in every interner ([`is_creature_type`]), and then the subtypes
+        // of the other card types ([`subtype_card_types`]).
         for name in CREATURE_TYPES.iter().chain(&UNLISTED_CREATURE_TYPES) { s.intern(name); }
+        for name in LAND_TYPES.iter().chain(&ARTIFACT_TYPES).chain(&ENCHANTMENT_TYPES)
+            .chain(&SPELL_TYPES).chain(&BATTLE_TYPES) { s.intern(name); }
         s
     }
 }
@@ -156,6 +159,64 @@ pub const UNLISTED_CREATURE_TYPES: [&str; 28] = [
     "Hawk", "Head", "Judge", "Killbot", "Koala", "Lady of Proper Etiquette", "Mime", "Pony",
     "Sketch", "Waiter", "Wrestler", "Zonian",
 ];
+
+/// The land types (CR 205.3i), in the rules' order. With the three lists
+/// after it, these are the subtypes that go with a card type other than
+/// creature; every [`StringInterner`] gives them the handles after the
+/// creature types', so [`subtype_card_types`] needs no interner.
+pub const LAND_TYPES: [&str; 17] = [
+    "Cave", "Desert", "Forest", "Gate", "Island", "Lair", "Locus", "Mine", "Mountain", "Plains",
+    "Planet", "Power-Plant", "Sphere", "Swamp", "Tower", "Town", "Urza's",
+];
+
+/// The artifact types (CR 205.3g).
+pub const ARTIFACT_TYPES: [&str; 24] = [
+    "Attraction", "Blood", "Bobblehead", "Book", "Clue", "Communicator", "Contraption",
+    "Equipment", "Food", "Fortification", "Gold", "Heartwood", "Incubator", "Infinity", "Junk",
+    "Lander", "Map", "Mutagen", "Powerstone", "Spacecraft", "Stone", "Treasure", "Vehicle",
+    "Vibranium",
+];
+
+/// The enchantment types (CR 205.3h).
+pub const ENCHANTMENT_TYPES: [&str; 13] = [
+    "Aura", "Background", "Cartouche", "Case", "Class", "Curse", "Plan", "Role", "Room", "Rune",
+    "Saga", "Shard", "Shrine",
+];
+
+/// The spell types, which instants and sorceries share (CR 205.3k), and
+/// the one battle type (CR 205.3q).
+pub const SPELL_TYPES: [&str; 5] = ["Adventure", "Arcane", "Lesson", "Omen", "Trap"];
+pub const BATTLE_TYPES: [&str; 1] = ["Siege"];
+
+const LAST_CREATURE_TYPE: usize = CREATURE_TYPES.len() + UNLISTED_CREATURE_TYPES.len();
+const LAST_LAND_TYPE: usize = LAST_CREATURE_TYPE + LAND_TYPES.len();
+const LAST_ARTIFACT_TYPE: usize = LAST_LAND_TYPE + ARTIFACT_TYPES.len();
+const LAST_ENCHANTMENT_TYPE: usize = LAST_ARTIFACT_TYPE + ENCHANTMENT_TYPES.len();
+const LAST_SPELL_TYPE: usize = LAST_ENCHANTMENT_TYPE + SPELL_TYPES.len();
+const LAST_BATTLE_TYPE: usize = LAST_SPELL_TYPE + BATTLE_TYPES.len();
+
+/// The card types `subtype` goes with (CR 205.3), as [`TypeLine`] bits: a
+/// creature type with creature and kindred, a spell type with instant and
+/// sorcery. A subtype in none of the lists is read as a planeswalker
+/// type, the one kind left (CR 205.3j), whose list the engine does not
+/// carry. An object that loses a card type loses the subtypes that go
+/// with it and with no card type it still has (CR 205.1a).
+pub const fn subtype_card_types(subtype: SmallString) -> u16 {
+    let s = subtype as usize;
+    if s == 0 { 0 }
+    else if s <= LAST_CREATURE_TYPE { TypeLine::CREATURE | TypeLine::KINDRED }
+    else if s <= LAST_LAND_TYPE { TypeLine::LAND }
+    else if s <= LAST_ARTIFACT_TYPE { TypeLine::ARTIFACT }
+    else if s <= LAST_ENCHANTMENT_TYPE { TypeLine::ENCHANTMENT }
+    else if s <= LAST_SPELL_TYPE { TypeLine::INSTANT | TypeLine::SORCERY }
+    else if s <= LAST_BATTLE_TYPE { TypeLine::BATTLE }
+    else { TypeLine::PLANESWALKER }
+}
+
+/// Is `subtype` a land type ([`LAND_TYPES`])?
+pub const fn is_land_type(subtype: SmallString) -> bool {
+    subtype_card_types(subtype) == TypeLine::LAND
+}
 
 /// Is `subtype` a creature type ([`CREATURE_TYPES`],
 /// [`UNLISTED_CREATURE_TYPES`])? Every [`StringInterner`] gives those names
@@ -496,6 +557,20 @@ impl SubtypeSet {
         self.0.extend(types.0.iter().copied());
     }
 
+    /// Replace the land types with `types` and leave every other subtype
+    /// as it is (CR 205.1a, 305.7).
+    pub fn set_land_types(&mut self, types: &SubtypeSet) {
+        self.0.retain(|s| !is_land_type(*s));
+        self.0.extend(types.0.iter().copied());
+    }
+
+    /// Keep the subtypes that go with a card type in `types` and drop the
+    /// rest: what is left of the subtypes of an object whose card types
+    /// have been set to `types` (CR 205.1a).
+    pub fn keep_those_of(&mut self, types: TypeLine) {
+        self.0.retain(|s| subtype_card_types(*s) & types.0 != 0);
+    }
+
     /// Test membership by name without interning. A name that has never
     /// been interned can never be in the set, so we return `false` for
     /// unknown names rather than mutating the interner.
@@ -652,7 +727,48 @@ mod tests {
     // NOTE: handle 0 is RESERVED for the empty string (see `Default`), and
     // the creature types follow it, so a fresh interner starts at `FRESH`
     // strings and the first string of any other kind gets that handle.
-    const FRESH: usize = 1 + CREATURE_TYPES.len() + UNLISTED_CREATURE_TYPES.len();
+    const FRESH: usize = 1 + LAST_BATTLE_TYPE;
+
+    /// A1.5iu: the subtypes of the other card types follow the creature
+    /// types in every interner, each list read as its card type's, and a
+    /// subtype in no list is read as a planeswalker type.
+    #[test]
+    fn a_subtype_is_known_by_its_handle_to_go_with_a_card_type() {
+        let mut i = StringInterner::new();
+        assert_eq!(i.len(), FRESH, "a subtype is in two lists");
+        let lists: [(&[&str], u16); 6] = [
+            (&CREATURE_TYPES, TypeLine::CREATURE | TypeLine::KINDRED),
+            (&LAND_TYPES, TypeLine::LAND),
+            (&ARTIFACT_TYPES, TypeLine::ARTIFACT),
+            (&ENCHANTMENT_TYPES, TypeLine::ENCHANTMENT),
+            (&SPELL_TYPES, TypeLine::INSTANT | TypeLine::SORCERY),
+            (&BATTLE_TYPES, TypeLine::BATTLE),
+        ];
+        for (names, types) in lists {
+            for name in names {
+                let id = i.lookup(name).unwrap_or_else(|| panic!("{name} is interned"));
+                assert_eq!(subtype_card_types(id), types, "{name}");
+                assert_eq!(is_land_type(id), types == TypeLine::LAND, "{name}");
+            }
+        }
+        assert_eq!(subtype_card_types(0), 0, "the empty string");
+        assert_eq!(subtype_card_types(i.intern("Jace")), TypeLine::PLANESWALKER);
+
+        // A Dryad Arbor that is made a creature and nothing else keeps
+        // Dryad and loses Forest; made an Island, it keeps Dryad.
+        let arbor = SubtypeSet::from_names(&mut i, ["Forest", "Dryad"]);
+        let names = |s: &SubtypeSet| {
+            let mut n: Vec<&str> = s.iter().map(|t| i.resolve(t).unwrap()).collect();
+            n.sort_unstable();
+            n
+        };
+        let mut kept = arbor.clone();
+        kept.keep_those_of(TypeLine(TypeLine::CREATURE));
+        assert_eq!(names(&kept), ["Dryad"]);
+        let mut island = arbor.clone();
+        island.set_land_types(&SubtypeSet(std::iter::once(i.lookup("Island").unwrap()).collect()));
+        assert_eq!(names(&island), ["Dryad", "Island"]);
+    }
 
     /// A1.5ir: the creature types have the same handles in every interner,
     /// and nothing else has one of them.

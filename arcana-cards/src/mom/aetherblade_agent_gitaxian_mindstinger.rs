@@ -69,11 +69,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
-    // Restrict the back-face combat-damage trigger's source to Gitaxian
-    // Mindstinger itself by name (the unique back face that printed it).
-    let back_self_name = reg.interner().lookup("Gitaxian Mindstinger");
-    let back_self_filter = ObjectFilter { name: back_self_name, ..ObjectFilter::default() };
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
@@ -98,7 +93,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: back_self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

@@ -32,7 +32,9 @@ use std::process::{Command, ExitCode};
 
 use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
-use arcana_gen::semantic::{dynamic_literal_reason, stub_reason_with_oracle, token_name_reason};
+use arcana_gen::semantic::{
+    damage_source_reason, dynamic_literal_reason, stub_reason_with_oracle, token_name_reason,
+};
 use arcana_gen::structural::{render_harness, Expected};
 use arcana_gen::verify::{
     check, check_batch, known_good_source, n_scratch_slots, restore_known_good,
@@ -367,6 +369,8 @@ fn outcomes_batched<'a>(
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else if let Some(reason) = token_name_reason(&oracle, &src) {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
+        } else if let Some(reason) = damage_source_reason(&row.name, &oracle, &src) {
+            staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
             staged.push((*row, Some(src), None));
         }
@@ -622,6 +626,11 @@ fn verify_one(
     // Layer 3c: a token with two creature types named for one of them
     // (A1.5ei).
     if let Some(reason) = token_name_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3d: "whenever this creature deals damage" written so that any
+    // source's damage fires it (A1.5is).
+    if let Some(reason) = damage_source_reason(&row.name, oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

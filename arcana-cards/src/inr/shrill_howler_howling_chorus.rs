@@ -12,7 +12,7 @@
 //! Not modeled.
 //! The back-face combat-damage trigger ("whenever this creature deals combat damage
 //! to a player, create a 3/2 colorless Eldrazi Horror token") is wired as a
-//! DamageDealt trigger restricted to this creature (by name) and gated to face 1.
+//! DamageDealt trigger restricted to this creature and gated to face 1.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -94,14 +94,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             // Back face (Howling Chorus): whenever this creature deals combat damage
             // to a player, create a 3/2 colorless Eldrazi Horror creature token.
-            // Restricted to this creature by its back-face name; face-gated to face 1.
+            // Face-gated to face 1.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: Some(back_name),
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

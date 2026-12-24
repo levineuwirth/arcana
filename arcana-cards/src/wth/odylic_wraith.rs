@@ -7,7 +7,6 @@ use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
@@ -33,16 +32,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Landwalk(swamp)],
         ..Default::default()
     };
-    // No "self deals damage" trigger exists; scope DamageDealt's source_filter
-    // to the Wraith subtype as the self-approximation (true self-only scope is
-    // engine debt).
-    let wraith_filter = script::subtype_filter(reg, "Wraith");
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: wraith_filter,
+                    source_filter: arcana_core::targets::ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: false,
                 },

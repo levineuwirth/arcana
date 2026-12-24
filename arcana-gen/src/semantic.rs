@@ -417,6 +417,83 @@ pub fn token_name_reason(oracle: &str, source: &str) -> Option<String> {
     ))
 }
 
+/// The subject of each "whenever … deals … damage" clause of `oracle`,
+/// lowercased, with quoted text (an ability the card grants or puts on a
+/// token) left out.
+fn damage_dealers(oracle: &str) -> Vec<String> {
+    let mut found = Vec::new();
+    for line in oracle.to_lowercase().lines() {
+        // Odd pieces of a split on `"` are inside quotation marks.
+        let unquoted: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ");
+        for sentence in unquoted.split('.') {
+            let start = match (sentence.find("whenever "), sentence.find("when ")) {
+                (Some(i), _) => i + "whenever ".len(),
+                (None, Some(i)) => i + "when ".len(),
+                (None, None) => continue,
+            };
+            let rest = &sentence[start..];
+            let Some(verb) = rest.find(" deals ").or_else(|| rest.find(" deal ")) else { continue };
+            if rest[verb..].contains("damage") {
+                found.push(rest[..verb].trim().to_string());
+            }
+        }
+    }
+    found
+}
+
+/// What the card's text calls the card: "this creature", and its name in
+/// the forms a card uses of itself ("Ragavan" for "Ragavan, Nimble
+/// Pilferer", "Krydle" for "Krydle of Baldur's Gate").
+fn is_the_card_itself(subject: &str, name: &str) -> bool {
+    let name = name.to_lowercase();
+    let short = |cut: &str| name.split(cut).next().unwrap_or("").to_string();
+    let named = [name.clone(), short(","), short(" the "), short(" of "), short(" ")];
+    let this = subject.strip_prefix("this ")
+        .is_some_and(|kind| !kind.is_empty() && kind.chars().all(|c| c.is_ascii_lowercase()));
+    this || named.iter().any(|n| !n.is_empty() && subject == n)
+}
+
+/// Layer-3 damage-source check: the oracle says the card itself, or the
+/// creature it is attached to, deals the damage, and the source builds a
+/// `DamageDealt` trigger that does not say so. The trigger's source
+/// filter is matched against whatever dealt the damage, so an empty
+/// filter, or "a creature you control", fires for other creatures too;
+/// 440 landed triggers read that way (A1.5is). Heuristic, like
+/// [`stub_reason`]: `ObjectFilter::this_object()` anywhere in the code
+/// clears a card that names itself, and `AttachedCreatureDoes` as well
+/// clears one that names its host.
+pub fn damage_source_reason(name: &str, oracle: &str, source: &str) -> Option<String> {
+    let clean = strip_comments(source);
+    if !clean.contains("TriggerCondition::DamageDealt") {
+        return None;
+    }
+    let says_this = clean.contains("ObjectFilter::this_object()");
+    for dealer in damage_dealers(oracle) {
+        // "this creature enters or deals combat damage" is still its own.
+        let subject = ["enters or", "attacks or", "dies or"].iter()
+            .find_map(|also| dealer.strip_suffix(also))
+            .map_or(dealer.as_str(), str::trim);
+        let host = ["enchanted ", "equipped ", "fortified "].iter().any(|p| subject.starts_with(p))
+            && !subject.contains(" or ");
+        if host && !(says_this && clean.contains("AttachedCreatureDoes")) {
+            return Some(format!(
+                "layer-3 damage-source: oracle says \"{dealer} deals … damage\" but the \
+                 DamageDealt trigger is not wrapped in AttachedCreatureDoes with \
+                 source_filter ObjectFilter::this_object() — it would fire for \
+                 creatures the card is not attached to"
+            ));
+        }
+        if is_the_card_itself(subject, name) && !says_this {
+            return Some(format!(
+                "layer-3 damage-source: oracle says \"{dealer} deals … damage\" but the \
+                 DamageDealt trigger's source_filter is not ObjectFilter::this_object() — \
+                 it would fire for other sources' damage"
+            ));
+        }
+    }
+    None
+}
+
 /// Strip `//`/`///`/`//!` line comments and `/* … */` block
 /// comments so a `// GAP: needs Effect::Foo` note (which the spell
 /// prompt explicitly asks for) doesn't read as a real effect.
@@ -530,6 +607,75 @@ mod tests {
             TokenDefinition { name: reg.interner().lookup("Human Soldier").unwrap(), .. }
         "#;
         assert_eq!(token_name_reason(oracle, whole), None);
+    }
+
+    const OPEN_TRIGGER: &str = r#"
+        trigger_condition: TriggerCondition::DamageDealt {
+            // ObjectFilter::this_object() in a comment does not count
+            source_filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            target_filter: TargetFilter::Player,
+            combat_only: true,
+        },
+    "#;
+    const OWN_TRIGGER: &str = r#"
+        trigger_condition: TriggerCondition::DamageDealt {
+            source_filter: ObjectFilter::this_object(),
+            target_filter: TargetFilter::Player,
+            combat_only: true,
+        },
+    "#;
+    const HOST_TRIGGER: &str = r#"
+        trigger_condition: TriggerCondition::AttachedCreatureDoes {
+            condition: Box::new(TriggerCondition::DamageDealt {
+                source_filter: ObjectFilter::this_object(),
+                target_filter: TargetFilter::Player,
+                combat_only: true,
+            }),
+        },
+    "#;
+
+    #[test]
+    fn a_card_s_own_damage_trigger_left_open_is_flagged() {
+        for (name, oracle) in [
+            ("Thieving Magpie", "Flying\nWhenever this creature deals damage to an opponent, draw a card."),
+            ("Ragavan, Nimble Pilferer", "Whenever Ragavan deals combat damage to a player, create a Treasure token."),
+            ("Krydle of Baldur's Gate", "Whenever Krydle deals combat damage to a player, that player loses 1 life."),
+            ("Tomebound Lich", "Whenever this creature enters or deals combat damage to a player, draw a card."),
+        ] {
+            let reason = damage_source_reason(name, oracle, OPEN_TRIGGER)
+                .unwrap_or_else(|| panic!("{name} flagged"));
+            assert!(reason.starts_with("layer-3 damage-source"), "{reason}");
+            assert_eq!(damage_source_reason(name, oracle, OWN_TRIGGER), None, "{name}");
+        }
+    }
+
+    #[test]
+    fn a_host_s_damage_trigger_needs_the_attachment_wrapper() {
+        let oracle = "Whenever equipped creature deals combat damage to a player, you may draw two cards.\nEquip {1}";
+        assert!(damage_source_reason("Mask of Memory", oracle, OPEN_TRIGGER).is_some());
+        // Its own source is the Equipment, which deals no damage.
+        assert!(damage_source_reason("Mask of Memory", oracle, OWN_TRIGGER).is_some());
+        assert_eq!(damage_source_reason("Mask of Memory", oracle, HOST_TRIGGER), None);
+    }
+
+    #[test]
+    fn the_damage_source_gate_asks_only_cards_that_name_themselves() {
+        for (name, oracle) in [
+            ("Coastal Piracy", "Whenever a creature you control deals combat damage to an opponent, you may draw a card."),
+            ("Azor's Elocutors", "Whenever a source deals damage to you, remove a filibuster counter from this creature."),
+            ("Tyranid Harridan", "Whenever this creature or another Tyranid you control deals combat damage to a player, draw a card."),
+            // a granted ability, and one a token carries, are not the card's own
+            ("Catlike Curiosity", "Enchanted creature has \"Whenever this creature deals combat damage to a player, draw a card.\""),
+            ("War Elemental", "Whenever an opponent is dealt damage, put that many +1/+1 counters on this creature."),
+            ("Fear of Burning Alive", "When this creature enters, it deals 4 damage to each opponent."),
+        ] {
+            assert_eq!(damage_source_reason(name, oracle, OPEN_TRIGGER), None, "{name}");
+        }
+        // A card that builds no damage trigger is not asked.
+        assert_eq!(
+            damage_source_reason("Thieving Magpie", "Whenever this creature deals damage to an opponent, draw a card.", "fn f() {}"),
+            None,
+        );
     }
 
     #[test]

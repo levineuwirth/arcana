@@ -5,7 +5,7 @@
 //! * "{B}: Regenerate this creature." → an activated ability.
 //! * "Whenever this creature deals combat damage to a player, that player
 //!   discards a card." → a combat-damage trigger (source restricted to this
-//!   creature by name) that makes the damaged player discard a card.
+//!   creature) that makes the damaged player discard a card.
 
 use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::mana::ManaCost;
@@ -27,12 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let spirit = reg.interner_mut().intern("Spirit");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit);
-
-    let self_name = reg.interner().lookup("Chilling Apparition");
-    let self_filter = ObjectFilter {
-        name: self_name,
-        ..ObjectFilter::default()
-    };
 
     let chars = Characteristics {
         name,
@@ -64,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

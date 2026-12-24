@@ -46,12 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP (over-fire): no self-only damage-source filter exists, so
-                // a broad creature source-filter is used; this may fire when
-                // another creature deals damage to a creature. The "+1/+1
-                // counter on this creature" payload is faithful.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Creature,
                     combat_only: false,
                 },
