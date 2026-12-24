@@ -48,8 +48,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
+                // "this creature or equipped creature": Reconfigure is a
+                // GAP, so it is never attached and only its own damage counts.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

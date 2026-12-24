@@ -23,7 +23,6 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shriekgeist");
-    let self_name = reg.interner().lookup("Shriekgeist");
     let spirit = reg.interner_mut().intern("Spirit");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit);
@@ -45,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter { name: self_name, ..ObjectFilter::default() },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

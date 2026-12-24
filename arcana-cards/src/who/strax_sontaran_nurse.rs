@@ -16,7 +16,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetFilter,
+    ObjectFilter, TargetFilter,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -68,13 +68,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP-NOTE: source can't be restricted to Strax itself; the
-                // DamageDealt source_filter has no self-id predicate, so this
-                // over-fires for any creature you control dealing damage to a
-                // creature. The counter is still placed on Strax (trig.source).
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Creature,
                     combat_only: false,
                 },

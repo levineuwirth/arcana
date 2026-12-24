@@ -4,8 +4,6 @@
 //! damage to an opponent, you may search your library for a Forest card, reveal
 //! it, put it in hand, then shuffle."
 //!
-//! GAP: trigger — DamageDealt source_filter cannot restrict to "this creature";
-//! using creature source filter as best-effort.
 //! GAP: effect — Forest subtype filter not expressible; using land type filter.
 
 use arcana_core::effects::Effect;
@@ -40,9 +38,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: source_filter cannot restrict to "this creature" only
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: false,
                 },

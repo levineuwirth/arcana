@@ -5,8 +5,8 @@
 //! Flying
 //! Whenever this creature deals damage, you gain that much life.
 //!
-//! The damage trigger follows the established self-source idiom (an empty
-//! `source_filter` on `DamageDealt`); `combat_only: false` so it fires on
+//! The damage trigger's source is this creature (`ObjectFilter::this_object()`
+//! on `DamageDealt`); `combat_only: false` so it fires on
 //! any damage this creature deals, and the controller gains life equal to
 //! the damage amount.
 
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

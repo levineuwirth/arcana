@@ -6,8 +6,8 @@
 //!  more card types among cards in your graveyard."
 //!
 //! Wired: Trample keyword; the combat-damage-to-a-player trigger
-//! (surveil 3), restricted to this creature via a name-keyed source
-//! filter. The Delirium static (+2/+2 gated on graveyard card-type
+//! (surveil 3), restricted to this creature.
+//! The Delirium static (+2/+2 gated on graveyard card-type
 //! variety) is a continuous conditional self-buff with no hook (GAP'd).
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -30,9 +30,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(warrior);
 
-    let self_name = reg.interner().lookup("Grim Flayer");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{B}{G}").expect("valid cost")),
@@ -53,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // the closest match. The engine binds the trigger's
                 // self-as-source via the ability's home object.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

@@ -40,11 +40,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human_sub);
     subtypes.0.insert(knight_sub);
 
-    // Cecil deals the "Darkness" damage as its single named legendary; the
-    // combat/non-combat damage trigger is restricted to this source by name.
-    let self_name = reg.interner().lookup("Cecil, Dark Knight");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{B}").expect("valid cost")),
@@ -91,7 +86,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

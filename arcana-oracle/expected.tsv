@@ -973,7 +973,6 @@ scenarios/cards/drakuseth-maw-of-flames.yaml	cannot-choose-first-target-again-as
 scenarios/cards/drakuseth-maw-of-flames.yaml	cannot-choose-same-creature-for-four-and-three	fail	untriaged	step 0 attack: accepted targets ["ceratops", "ceratops"] for drakuseth
 scenarios/cards/drakuseth-maw-of-flames.yaml	cannot-choose-same-target-for-four-and-three	fail	untriaged	step 0 attack: accepted targets ["bob", "bob"] for drakuseth
 scenarios/cards/drakuseth-maw-of-flames.yaml	deals-four-and-three-to-two-other-targets	fail	untriaged	step 0 attack: refused targets ["bob", "vampire", "elemental"] for drakuseth
-scenarios/cards/drana-liberator-of-malakir.yaml	counters-do-not-boost-first-strike-damage-but-boost-regular-damage	fail	untriaged	step 2 expect: 3 on the stack, not 1
 scenarios/cards/dread-presence.yaml	mode-two-illegal-target-does-not-resolve-or-switch-mode	fail	untriaged	step 9 expect: alice has 19 life, not 20; alice's hand has 1 cards, not 0; alice's library has 0 cards, not 1; alice's library: top_card breaks top
 scenarios/cards/dreadful-apathy.yaml	aura-destroyed-in-response-still-exiles-last-enchanted-creature	fail	untriaged	step 7 expect: cub zone is battlefield, not exile
 scenarios/cards/dreadwing-scavenger.yaml	attack-discard-turns-on-threshold-before-combat-damage	fail	untriaged	step 3 expect: scavenger power is Some(2), not 3; scavenger toughness is Some(2), not 3; scavenger lacks deathtouch
@@ -2241,15 +2240,12 @@ scenarios/cards/mirage-mesa.yaml	enters-tapped-chooses-color-and-produces-only-c
 scenarios/cards/mirage-mesa.yaml	reentering-resets-linked-color-choice	fail	untriaged	step 9 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["pup"]), pay: None, x: None })
 scenarios/cards/mirage-mesa.yaml	two-mirage-mesas-track-chosen-colors-independently	unsupported	adapter	step 6 activate: which ability
 scenarios/cards/mirkwood-channeler.yaml	counts-forests-on-resolution-not-trigger-and-stays-fixed	fail	untriaged	step 8 expect: elves power is Some(5), not 4; elves toughness is Some(5), not 4
-scenarios/cards/mirri-the-cursed.yaml	attacking-mirri-gets-counter-before-regular-combat-damage-and-survives	fail	untriaged	step 7 expect: 1 on the stack, not 0
-scenarios/cards/mirri-the-cursed.yaml	blocking-mirri-gets-counter-before-regular-combat-damage-and-survives	fail	untriaged	step 7 expect: 1 on the stack, not 0
 scenarios/cards/mischievous-mystic.yaml	entering-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/cards/mischievous-pup.yaml	cannot-target-self	fail	untriaged	step 1 pass_until: accepted targets ["pup"] for pup
 scenarios/cards/mischievous-pup.yaml	stolen-permanent-returns-to-owners-hand	fail	untriaged	step 2 expect: cub controller is player 1, not alice
 scenarios/cards/mishras-groundbreaker.yaml	animation-lasts-across-turns-until-leaving-battlefield	fail	untriaged	step 5 expect: forest types is [Land], not [Artifact, Creature, Land]; forest power is None, not 3; forest toughness is None, not 3
 scenarios/cards/mist-syndicate-naga.yaml	copy-takes-copy-effects-into-account	fail	untriaged	step 4 expect: nothing fits copy_a: token: true, name: Mist-Syndicate Naga, controller: alice; tokens without a label: []
 scenarios/cards/mist-syndicate-naga.yaml	leaves-battlefield-before-trigger-resolves-uses-last-known-copiable-values	fail	untriaged	step 4 expect: nothing fits copy_a: token: true, name: Mist-Syndicate Naga, controller: alice; tokens without a label: []
-scenarios/cards/mist-syndicate-naga.yaml	token-copy-has-ability-and-creates-more-copies	fail	untriaged	step 9 expect: 2 on the stack, not 1
 scenarios/cards/mistcutter-hydra.yaml	can-be-targeted-by-counterspell-whose-other-effects-still-happen	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/mistveil-plains.yaml	lands-including-plains-are-colorless-and-do-not-count-as-white	unsupported	adapter	step 1 illegal: which ability
 scenarios/cards/mistveil-plains.yaml	losing-white-permanents-after-activation-still-resolves	unsupported	adapter	step 0 activate: which ability

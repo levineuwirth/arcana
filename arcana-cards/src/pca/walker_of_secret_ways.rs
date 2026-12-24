@@ -43,7 +43,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(ninja);
 
-    let self_name = reg.interner().lookup("Walker of Secret Ways");
     let ninja_filter = script::subtype_filter(reg, "Ninja").controlled_by(ControllerConstraint::You);
 
     let chars = Characteristics {
@@ -63,10 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: self_name,
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

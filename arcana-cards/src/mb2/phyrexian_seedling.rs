@@ -7,9 +7,7 @@
 //!   it."
 //! * "Proliferatelink (Damage dealt by this creature also causes you
 //!   to proliferate that many times…)" — a damage-dealt trigger that
-//!   proliferates once per point of damage. The source-scope is a
-//!   fidelity partial: ObjectFilter has no "this object only" form, so
-//!   the source filter is "a creature you control".
+//!   proliferates once per point of damage.
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
@@ -19,7 +17,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -54,8 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

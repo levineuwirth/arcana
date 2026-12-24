@@ -38,8 +38,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(ninja);
     subtypes.0.insert(wizard);
 
-    let self_name = reg.interner().lookup("Nashi, Searcher in the Dark");
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{U}{B}").expect("valid cost")),
@@ -58,10 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: self_name,
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

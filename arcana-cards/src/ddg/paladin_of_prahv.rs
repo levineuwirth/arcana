@@ -25,8 +25,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(knight);
 
-    let self_name = reg.interner().lookup("Paladin of Prahv");
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{W}{W}").expect("valid cost")),
@@ -46,12 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                // Restrict the damage source to this card by name (closest
-                // expressible approximation of "this creature deals damage").
-                source_filter: ObjectFilter {
-                    name: self_name,
-                    ..ObjectFilter::default()
-                },
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::AnyTarget,
                 combat_only: false,
             },

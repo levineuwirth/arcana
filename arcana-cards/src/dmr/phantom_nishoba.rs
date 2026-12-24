@@ -5,10 +5,7 @@
 //! * Trample.
 //! * This creature enters with seven +1/+1 counters on it.
 //! * Whenever this creature deals damage, you gain that much life.
-//!   (DamageDealt → GainLife by `damage_amount`. The engine's
-//!   `DamageDealt` source filter cannot be restricted to exactly this
-//!   object, so it is approximated by "a creature you control" — see
-//!   GAP.)
+//!   (DamageDealt → GainLife by `damage_amount`.)
 //! * "If damage would be dealt to this creature, prevent that damage.
 //!   Remove a +1/+1 counter from this creature." — a damage-replacement
 //!   shield that consumes a counter per prevention; not expressible with
@@ -23,7 +20,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -64,11 +61,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                // GAP: DamageDealt has no self-only source filter; this is
-                // approximated by "a creature you control".
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::AnyTarget,
                     combat_only: false,
                 },

@@ -50,11 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                // "Prowler deals combat damage" — self-only source isn't
-                // expressible on DamageDealt; the catalog convention
-                // approximates with creatures you control.
-                source_filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

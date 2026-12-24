@@ -47,11 +47,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let self_filter = arcana_core::targets::ObjectFilter {
-        name: Some(name),
-        ..arcana_core::targets::ObjectFilter::default()
-    };
-
     // GAP (static): "Assassin spells you cast have freerunning {B}{B}" —
     //      freerunning alternative cost is not modeled.
     reg.register(
@@ -59,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: arcana_core::targets::ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

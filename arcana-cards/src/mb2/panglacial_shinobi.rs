@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Panglacial Shinobi — `{2}{U}` 1/3 Wurm Ninja (U).
 //! Library ninjutsu {1}{U} (cast-from-library combat trick) is not in the keyword
-//! surface — GAP'd. Combat-damage-to-a-player draw is wired via DamageDealt, with the
-//! source restricted by name as the closest expressible "this creature" filter.
+//! surface — GAP'd. Combat-damage-to-a-player draw is wired via DamageDealt.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -28,8 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // GAP: Library ninjutsu {1}{U} — cast-from-library combat keyword not in the
     // KeywordAbility / ActivationCost surface; omitted.
 
-    let self_name = reg.interner().lookup("Panglacial Shinobi");
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{U}").expect("valid cost")),
@@ -45,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter { name: self_name, ..ObjectFilter::default() },
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

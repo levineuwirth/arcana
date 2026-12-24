@@ -40,8 +40,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // Restrict the combat-damage trigger's source to Squall itself by
     // name (unique legendary that printed the ability).
-    let self_name = reg.interner().lookup("Squall, SeeD Mercenary");
-    let self_filter = ObjectFilter { name: self_name, ..ObjectFilter::default() };
 
     let chars = Characteristics {
         name,
@@ -73,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

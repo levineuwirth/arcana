@@ -10,9 +10,6 @@
 //! evasion is omitted. Venture into the dungeon is not an available
 //! KeywordAbility variant, so it is not listed in the keyword line, but the
 //! combat-damage venture trigger below uses Effect::Venture and is implemented.
-//! Fidelity note: the DamageDealt condition's source filter cannot be pinned to
-//! "this creature" specifically (no self-source filter primitive), matching the
-//! engine's documented combat-damage trigger idiom.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -49,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

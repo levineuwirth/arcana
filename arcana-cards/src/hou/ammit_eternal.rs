@@ -67,14 +67,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // GAP: DamageDealt has no self-only source filter; restricted to a
-            // creature you control. The effect only touches this creature's
-            // counters, but the trigger over-fires on other creatures' combat
-            // damage.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: source_self_filter(),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },
@@ -85,10 +81,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn source_self_filter() -> ObjectFilter {
-    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
 }
 
 fn afflict_3(

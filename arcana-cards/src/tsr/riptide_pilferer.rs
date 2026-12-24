@@ -4,8 +4,8 @@
 //!
 //! Oracle:
 //! * "Whenever this creature deals combat damage to a player, that
-//!   player discards a card." — a DamageDealt (combat) trigger filtered
-//!   to this creature by name, targeting a player; the damaged player
+//!   player discards a card." — a DamageDealt (combat) trigger on this
+//!   creature's damage, targeting a player; the damaged player
 //!   discards one card.
 //! * "Morph {U}" — Morph is NOT in the usable KeywordAbility surface
 //!   (cast-time face-down mechanic). GAP: keyword omitted.
@@ -29,7 +29,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(merfolk);
     subtypes.0.insert(rogue);
-    let self_name = reg.interner().lookup("Riptide Pilferer");
 
     let chars = Characteristics {
         name,
@@ -48,10 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: self_name,
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

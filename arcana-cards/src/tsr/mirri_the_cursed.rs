@@ -6,10 +6,7 @@
 //!  Mirri."
 //!
 //! Three base keywords. The combat-damage trigger puts a +1/+1 counter on
-//! Mirri (trig.source). Fidelity gap: DamageDealt has no self-source predicate
-//! (only an ObjectFilter source_filter, which can't be pinned to this object),
-//! so the trigger follows the Voracious Cobra catalog idiom and may over-fire
-//! when another creature deals combat damage to a creature.
+//! Mirri (trig.source).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -54,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::new(),
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Creature,
                 combat_only: true,
             },

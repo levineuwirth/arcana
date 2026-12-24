@@ -6,9 +6,8 @@
 //! Oracle:
 //! * Flying.
 //! * "Whenever this creature deals combat damage to a player, you gain
-//!   1 life and surveil 1." — combat-damage-to-player trigger; the
-//!   source filter is restricted to this card by name so only Basilica
-//!   Stalker's own combat damage fires it.
+//!   1 life and surveil 1." — combat-damage-to-player trigger on this
+//!   creature's own combat damage.
 //! * "Disguise {4}{B}" — GAP: Disguise is not in the usable keyword
 //!   surface (no KeywordAbility::Disguise variant).
 
@@ -32,12 +31,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(vampire);
     subtypes.0.insert(detective);
 
-    let self_name = reg.interner().lookup("Basilica Stalker");
-    let source_filter = ObjectFilter {
-        name: self_name,
-        ..ObjectFilter::default()
-    };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{5}{B}").expect("valid cost")),
@@ -54,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter,
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

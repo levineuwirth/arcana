@@ -11,8 +11,7 @@
 //!
 //! Defeat→back-face is auto-wired by the engine SBA. Front ETB (tap + stun) is
 //! face-gated to the battle face (0); the back-face combat-damage draw is
-//! face-gated to the creature face (1), restricted to this permanent via a
-//! source-name filter.
+//! face-gated to the creature face (1), restricted to this permanent.
 //!
 //! GAP: Ninja keyword (Ninjutsu) not in KeywordAbility enum.
 //! GAP: the "or battle" half of the combat-damage trigger — combat damage to a
@@ -97,15 +96,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             })
             // Back (Rooftop Saboteurs): whenever this creature deals combat
-            // damage to a player, draw a card. Source restricted to this
-            // permanent by name; face-gated to the creature face (1).
+            // damage to a player, draw a card. Face-gated to the creature
+            // face (1).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter {
-                        name: Some(back_name),
-                        ..ObjectFilter::default()
-                    },
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

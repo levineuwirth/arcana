@@ -7,8 +7,8 @@
 //! The "to an opponent" restriction narrows to a player target; the
 //! engine's TargetFilter::Player does not sub-scope to opponents in the
 //! provided catalog, so any-player is used (minor over-fire if Lu Xun
-//! somehow damages its own controller). The source is scoped by name so
-//! only Lu Xun's damage triggers it. "You may draw" — the may is a
+//! somehow damages its own controller). The source is Lu Xun itself.
+//! "You may draw" — the may is a
 //! resolution choice; we draw one card.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -27,7 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lu Xun, Scholar General");
     let human = reg.interner_mut().intern("Human");
     let soldier = reg.interner_mut().intern("Soldier");
-    let self_name = reg.interner().lookup("Lu Xun, Scholar General");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(soldier);
@@ -49,10 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter {
-                    name: self_name,
-                    ..ObjectFilter::default()
-                },
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: false,
             },

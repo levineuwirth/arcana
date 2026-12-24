@@ -42,10 +42,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP (fidelity): DamageDealt's source_filter has no "this object" form,
-            // so this fires for any creature you control dealing combat damage.
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: arcana_core::targets::ObjectFilter::new(),
+                source_filter: arcana_core::targets::ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

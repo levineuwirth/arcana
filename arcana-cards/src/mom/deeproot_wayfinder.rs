@@ -17,7 +17,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -48,8 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 // GAP: "or battle" — TargetFilter::Player does not cover battles.
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new()
-                        .controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

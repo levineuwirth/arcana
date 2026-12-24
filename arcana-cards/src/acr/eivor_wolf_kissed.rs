@@ -34,11 +34,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(assassin);
     subtypes.0.insert(warrior);
-    let self_name = reg.interner().lookup("Eivor, Wolf-Kissed");
-    let self_filter = ObjectFilter {
-        name: self_name,
-        ..ObjectFilter::default()
-    };
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{R}{G}{W}").expect("valid cost")),
@@ -58,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: self_filter,
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

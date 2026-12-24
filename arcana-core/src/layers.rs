@@ -3551,6 +3551,9 @@ impl GameState {
                 if filter.exclude_source && (source == crate::objects::NULL_OBJECT_ID || o.id == source) {
                     return false;
                 }
+                if filter.only_source && (source == crate::objects::NULL_OBJECT_ID || o.id != source) {
+                    return false;
+                }
                 let unflagged_changeling = checks_subtypes
                     && !o.characteristics.every_creature_type
                     && o.characteristics.keywords.contains(&KeywordAbility::Changeling);

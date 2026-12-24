@@ -25,7 +25,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::script;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -42,15 +42,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // Pre-intern the Gate subtype so the resolver's filter can look it up.
     let _gate = reg.interner_mut().intern("Gate");
-
-    // Source-restrict the combat-damage trigger to THIS creature. There is no
-    // self-id source filter, so for this uniquely-named legendary we filter by
-    // name (a faithful proxy for "Nine-Fingers Keene deals combat damage").
-    let self_name = reg.interner().lookup("Nine-Fingers Keene");
-    let source_filter = ObjectFilter {
-        name: self_name,
-        ..ObjectFilter::new().controlled_by(ControllerConstraint::You)
-    };
 
     let chars = Characteristics {
         name,
@@ -71,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter,
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },

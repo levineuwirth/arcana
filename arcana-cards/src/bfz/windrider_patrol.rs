@@ -3,11 +3,6 @@
 //! Windrider Patrol — `{3}{U}{U}` 4/3 Merfolk Wizard.
 //! Flying.
 //! Whenever this creature deals combat damage to a player, scry 2.
-//!
-//! Per the catalog convention, "this creature deals combat damage to a player"
-//! is modeled with a DamageDealt trigger whose source filter is a permanent you
-//! control (the engine has no self-only damage-source filter; this is the
-//! established approximation).
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
@@ -15,7 +10,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::new().controlled_by(ControllerConstraint::You),
+                    source_filter: ObjectFilter::this_object(),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },

@@ -11,10 +11,10 @@
 //! a player by a creature you control and adds a +1/+1 counter to Vincent
 //! (the "one or more ... a counter" once-per-combat batching is a
 //! fidelity GAP — DamageDealt fires per damage event, so multiple
-//! attackers may add multiple counters). The Chaos trigger is GAP'd:
-//! DamageDealt's source_filter cannot pin the source to Vincent by
-//! identity, and the "Vincent's power is 7 or greater" gate has no
-//! documented intervening-if condition helper.
+//! attackers may add multiple counters). The Chaos trigger is GAP'd: the
+//! "Vincent's power is 7 or greater" gate has no documented
+//! intervening-if condition helper. (Its source is expressible:
+//! `ObjectFilter::this_object()`.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -47,9 +47,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: Chaos trigger — DamageDealt source_filter can't pin the source
-    // to Vincent by identity, and "Vincent's power is 7 or greater" has no
-    // documented intervening-if condition helper.
+    // GAP: Chaos trigger — "Vincent's power is 7 or greater" has no
+    // documented intervening-if condition helper. The source is
+    // `ObjectFilter::this_object()`.
 
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {

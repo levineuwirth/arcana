@@ -36,10 +36,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(beast);
 
-    // Source filter restricting the combat-damage trigger to this
-    // creature alone ("Questing Beast deals combat damage").
-    let self_name = reg.interner().lookup("Questing Beast");
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{G}{G}").expect("valid cost")),
@@ -65,10 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter {
-                    name: self_name,
-                    ..ObjectFilter::default()
-                },
+                source_filter: ObjectFilter::this_object(),
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },
