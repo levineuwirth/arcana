@@ -8,6 +8,7 @@ use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
@@ -52,12 +53,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// "…sacrifice this Equipment. If you do, draw three cards."
 fn sac_and_draw(
-    _state: &GameState,
-    _trig: &PendingTrigger,
+    state: &GameState,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the effect was left out while the trigger fired for any creature
-    // you control. It now fires for the equipped creature alone (A1.5is);
-    // the sacrifice and draw-three are still to be written.
-    Vec::new()
+    // "If you do": you sacrifice only a permanent you still control. A Key
+    // that has left, or that another player now controls, draws nothing.
+    let yours = script::on_battlefield(state, trig.source, 1) == 1
+        && script::target_controller(state, trig.source, trig.controller) == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    vec![
+        Effect::SacrificePermanent { target: trig.source },
+        Effect::DrawCards { player: trig.controller, count: 3 },
+    ]
 }

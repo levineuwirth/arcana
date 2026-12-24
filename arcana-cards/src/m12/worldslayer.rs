@@ -5,14 +5,15 @@
 //! destroy all permanents other than this Equipment."
 //! "Equip {5}"
 //!
-//! The Equip half is real (`with_equip`), and the trigger is the equipped
-//! creature's combat damage. The effect is a GAP: it was suppressed while
-//! the trigger fired for every creature (A1.5is) and is still to be written.
+//! The trigger is the equipped creature's combat damage. Everything else
+//! on the battlefield is destroyed at once, lands and the equipped creature
+//! included; a Worldslayer that has left by then still destroys the rest.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
@@ -57,12 +58,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// "…destroy all permanents other than this Equipment."
 fn destroy_everything_else(
-    _state: &GameState,
-    _trig: &PendingTrigger,
+    state: &GameState,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: suppressed while the condition fired for any creature's combat
-    // damage. It is now the equipped creature's alone (A1.5is); the
-    // destroy-all is still to be written.
-    Vec::new()
+    let others: Vec<_> = script::ids_matching(state, &ObjectFilter::permanent(), trig.controller)
+        .into_iter()
+        .filter(|&id| id != trig.source)
+        .collect();
+    vec![Effect::ForEach {
+        targets: others,
+        effect: Box::new(Effect::DestroyPermanent {
+            target: arcana_core::objects::NULL_OBJECT_ID,
+        }),
+    }]
 }

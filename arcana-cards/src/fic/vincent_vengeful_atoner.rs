@@ -5,21 +5,23 @@
 //! player, put a +1/+1 counter on Vincent."
 //! Chaos — "Whenever Vincent deals combat damage to an opponent, it deals
 //! that much damage to each other opponent if Vincent's power is 7 or
-//! greater." (GAP.)
+//! greater."
 //!
 //! Menace is a base keyword. The first trigger fires on combat damage to
 //! a player by a creature you control and adds a +1/+1 counter to Vincent
 //! (the "one or more ... a counter" once-per-combat batching is a
 //! fidelity GAP — DamageDealt fires per damage event, so multiple
-//! attackers may add multiple counters). The Chaos trigger is GAP'd: the
-//! "Vincent's power is 7 or greater" gate has no documented
-//! intervening-if condition helper. (Its source is expressible:
-//! `ObjectFilter::this_object()`.)
+//! attackers may add multiple counters). The Chaos trigger is Vincent's
+//! own combat damage to an opponent; its "if" ends the sentence, so the
+//! ability always triggers and reads Vincent's power as it resolves. With
+//! one opponent there is no other to damage and it resolves to nothing.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
@@ -47,10 +49,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: Chaos trigger — "Vincent's power is 7 or greater" has no
-    // documented intervening-if condition helper. The source is
-    // `ObjectFilter::this_object()`.
-
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -65,8 +63,46 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
+        })
+        .with_triggered_ability(TriggeredAbilityDef {
+            id: 2,
+            trigger_condition: TriggerCondition::DamageDealt {
+                source_filter: ObjectFilter::this_object(),
+                target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
+                combat_only: true,
+            },
+            intervening_if: None,
+            effect: chaos,
+            trigger_zones: vec![Zone::Battlefield],
+            frequency: TriggerFrequency::EachTime,
+            target_requirements: Vec::new(),
         }),
     )
+}
+
+/// Chaos — "…it deals that much damage to each other opponent if Vincent's
+/// power is 7 or greater."
+fn chaos(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    // Vincent as it last existed, if it has left by now (CR 608.2h).
+    if script::last_known_power(state, trig.source).unwrap_or(0) < 7 {
+        return Vec::new();
+    }
+    let (Some(hit), Some(amount)) = (trig.damaged_player(), trig.damage_amount()) else {
+        return Vec::new();
+    };
+    script::opponents(state, trig.controller)
+        .into_iter()
+        .filter(|&p| p != hit)
+        .map(|p| Effect::DealDamage {
+            source: trig.source,
+            target: DamageTarget::Player(p),
+            amount,
+        })
+        .collect()
 }
 
 fn counter_on_vincent(
