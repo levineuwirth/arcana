@@ -439,9 +439,10 @@ async function saveDeck() {
   const name = document.getElementById("deckname").value.trim();
   if (!name) { await Arcana.Dialog.alert("Name the deck first."); document.getElementById("deckname").focus(); return; }
   const c = deckContent();
+  // A change the browser did not keep is said by the store; the deck stays
+  // as it was, and a new one stays unsaved.
   if (editingId) {
-    Arcana.Decks.rename(editingId, name);     // a save commits a new version
-    Arcana.Decks.save(editingId, c.main, c.side, "edit");
+    if (Arcana.Decks.rename(editingId, name)) Arcana.Decks.save(editingId, c.main, c.side, "edit");   // a save commits a new version
   } else {
     editingId = Arcana.Decks.create(name, c.main, c.side);
   }

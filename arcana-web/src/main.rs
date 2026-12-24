@@ -1378,6 +1378,21 @@ async fn match_leave(State(app): State<AppState>, Query(at): Query<MatchRef>) ->
     }
 }
 
+/// `GET /m/alive`: a seat says it is still taken. The reaper ends a match
+/// whose seat has been silent past its timeout, and an open socket speaks for
+/// its seat from a timer; a client whose socket is down, or that never got
+/// one, has nothing to send while its player thinks, and asks here. It reads
+/// nothing of the game and changes nothing in it: [`Matches::route`] checks
+/// the seat's token as for every `/m/*` route and marks the seat seen.
+///
+/// [`Matches::route`]: arcana_web::matchmaking::Matches::route
+async fn match_alive(State(app): State<AppState>, Query(at): Query<MatchRef>) -> Response {
+    match route_match(&app, &at) {
+        Ok(_) => Json(serde_json::json!({"ok": true})).into_response(),
+        Err(refused) => refused,
+    }
+}
+
 /// Server-push channel for a networked seat. On connect (and on every change to
 /// this match) it pushes the seat's freshly-projected `StateResponse` as JSON;
 /// when the match is gone it pushes `{"ended":true,"reason":…}` and closes. The
@@ -2113,6 +2128,7 @@ fn router(state: AppState) -> Router {
         .route("/m/pass-until", post(match_pass_until))
         .route("/m/suggest", get(match_suggest))
         .route("/m/leave", post(match_leave))
+        .route("/m/alive", get(match_alive))
         .route("/m/ws", get(match_ws))
         .route("/art", get(get_art))
         .route("/art/warm", post(post_art_warm))
@@ -2416,6 +2432,50 @@ mod http_tests {
         // The refused joins left the seat open.
         let (status, body) = send(&s, LAN_PEER, "POST", "/lobby/join", lobby_body(good_deck(), Some(&code))).await;
         assert_eq!(status, StatusCode::OK, "{body}");
+    }
+
+    /// A seat that has no socket keeps its match by saying it is there
+    /// (roadmap A1.5gn). The play screen never reopened a socket it lost, and
+    /// with none it sent nothing while its player thought, so the reaper
+    /// ended the match a minute into their turn.
+    #[tokio::test]
+    async fn a_seat_that_says_it_is_there_keeps_its_match() {
+        use std::time::Duration;
+        let dir = std::env::temp_dir().join(format!("arcana-web-http-alive-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let state = build_state(catalog(), dir.join("art"), None, None, None, Some(dir.join("library")));
+        let s = Server { app: router(state.clone()), dir };
+        let (_, body) = send(&s, LOOPBACK, "POST", "/lobby/create", lobby_body(good_deck(), None)).await;
+        let host: serde_json::Value = serde_json::from_str(&body).unwrap();
+        let code = host["code"].as_str().unwrap().to_string();
+        let (status, body) = send(&s, LAN_PEER, "POST", "/lobby/join", lobby_body(good_deck(), Some(&code))).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let guest: serde_json::Value = serde_json::from_str(&body).unwrap();
+        let alive = |seat: u8, who: &serde_json::Value|
+            format!("/m/alive?code={code}&seat={seat}&token={}", who["token"].as_str().unwrap());
+        // Longer than the silence allowed below, with room for a loaded machine.
+        let (quiet, allowed) = (Duration::from_millis(900), Duration::from_millis(600));
+
+        tokio::time::sleep(quiet).await;
+        for (seat, who, peer) in [(0, &host, LOOPBACK), (1, &guest, LAN_PEER)] {
+            let (status, body) = send(&s, peer, "GET", &alive(seat, who), "").await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+        }
+        assert!(lock_matches(&state.matches).reap_stale(allowed).is_empty(),
+            "both seats said they were there");
+
+        // The guest goes silent; another seat's token does not speak for it.
+        tokio::time::sleep(quiet).await;
+        let (status, body) = send(&s, LOOPBACK, "GET", &alive(0, &host), "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let (status, body) = send(&s, LAN_PEER, "GET", &alive(1, &host), "").await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+        assert!(body.contains("not authorized for this seat"), "{body}");
+        assert_eq!(lock_matches(&state.matches).reap_stale(allowed), vec![code.clone()],
+            "the guest said nothing");
+        let (status, body) = send(&s, LOOPBACK, "GET", &alive(0, &host), "").await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+        assert!(body.contains("no match with that code"), "{body}");
     }
 
     #[tokio::test]

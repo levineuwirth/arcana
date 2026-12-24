@@ -205,6 +205,7 @@
         try {
           const got = await A.Api.libraryDeck(d.id);
           const id = A.Decks.create(got.deck.name, got.list.main, got.list.sideboard);
+          if (!id) { add.disabled = false; return; }   // not kept: the store says so
           add.replaceWith(link("Added: open it", "/deck?deck=" + encodeURIComponent(id)));
         } catch (e) { add.disabled = false; await A.Dialog.alert("The list couldn't be added: " + e.message + "."); }
       };

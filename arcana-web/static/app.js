@@ -304,7 +304,14 @@
   }
   function hideZoom() { if (zoomEl) zoomEl.classList.remove("show"); }
   Arcana.Zoom = { show: showZoom, hide: hideZoom };
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideZoom(); });
+  // One Escape closes one thing. The enlarged card lies over whatever opened
+  // it, so it hears the key first, on the way down, and keeps it from the
+  // listeners under it: a page's own would close its pile as well.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !zoomEl || !zoomEl.classList.contains("show")) return;
+    hideZoom();
+    e.stopImmediatePropagation();
+  }, true);
 
   /* ---- Glossary ---------------------------------------------------------- */
   Arcana.glossary = {};
@@ -338,6 +345,11 @@
      authenticated `/m/*` endpoints instead of the solo ones. A solo game leaves
      this null and everything uses the original routes unchanged. */
   Arcana.Match = {
+    /// Where the play screen keeps the seat of a duel, so a reload finds it.
+    KEY: "arcana.match",
+    /// A page that starts a solo game says so here: the play screen, opened
+    /// with no code, would otherwise enter the duel it still remembers.
+    forget() { try { localStorage.removeItem(this.KEY); } catch (e) { /* nothing was kept */ } },
     ctx: null, // { code, seat, token } | null
     set(ctx) { this.ctx = ctx || null; },
     active() { return !!this.ctx; },
@@ -399,6 +411,9 @@
     lobbyJoin: (body) => call("POST", "/lobby/join", body),
     lobbyInfo: (code) => call("GET", "/lobby/info?code=" + encodeURIComponent(code)),
     matchLeave: () => call("POST", "/m/leave" + M.qs()),
+    // "This seat is still here": all a seat with no socket has to say while
+    // its player thinks. It reads and changes nothing in the game.
+    matchAlive: () => call("GET", "/m/alive" + M.qs()),
     // catalog / deckbuilder
     search: (query) => call("POST", "/search", query),
     formats: () => call("GET", "/formats"),
@@ -460,17 +475,31 @@
     writeStore(store);
     return store;
   }
+  /** Whether the store was written. A browser refuses when its storage is
+      full, and every version of every deck is kept with its cards in full,
+      so a long history gets there. */
   function writeStore(store) {
-    try { localStorage.setItem(DECKS_KEY, JSON.stringify(store)); } catch {}
+    try { localStorage.setItem(DECKS_KEY, JSON.stringify(store)); return true; }
+    catch { return false; }
+  }
+  let saidFull = null;
+  /** Say that a change was not kept, once for the changes of one moment. */
+  function sayNotKept() {
+    if (saidFull) return;
+    saidFull = Arcana.Dialog.alert("This browser has no room left for decks, so that change was not kept. Delete a deck you don't need, then try again.",
+      { title: "Not saved" }).finally(() => { saidFull = null; });
   }
   /** Persist a MUTATION: bump the sync revision, stamp the time, and schedule
       a server push. (Adopting a server copy uses plain writeStore — adopting
-      must never claim a newer revision than what it adopted.) */
+      must never claim a newer revision than what it adopted.) False, and
+      said to the player, if the browser did not keep it: nothing is pushed
+      then, since the store that would be read back is the one before. */
   function commit(store) {
     store.rev = (store.rev || 0) + 1;
     store.updated = nowTs();
-    writeStore(store);
+    if (!writeStore(store)) { sayNotKept(); return false; }
     scheduleSync();
+    return true;
   }
   function headVersion(deck) {
     return (deck && deck.versions.find((v) => v.vid === deck.head)) ||
@@ -506,8 +535,7 @@
         relation: relation || "native", created: nowTs(), identity: null, head: vid,
         versions: [{ vid, ts: nowTs(), label: "created", main: main || [], side: side || [] }],
       };
-      commit(store);
-      return id;
+      return commit(store) ? id : null;
     },
     /** Append a new version (a commit) and make it head. */
     save(id, main, side, label) {
@@ -517,16 +545,19 @@
       const vid = genId();
       d.versions.push({ vid, ts: nowTs(), label: label || "edit", main: main || [], side: side || [] });
       d.head = vid;
-      commit(store);
-      return vid;
+      return commit(store) ? vid : null;
     },
     rename(id, name) {
       const store = readStore(); const d = store.decks[id];
-      if (d) { d.name = name; commit(store); }
+      if (!d) return false;
+      d.name = name;
+      return commit(store);
     },
     setIdentity(id, identity) {
       const store = readStore(); const d = store.decks[id];
-      if (d) { d.identity = identity; commit(store); }
+      if (!d) return false;
+      d.identity = identity;
+      return commit(store);
     },
     /** Fork (new line) / vary (clustered tweak): a child copying the head. */
     fork(id, name, relation) {
@@ -548,7 +579,7 @@
       if (!gone) return;
       for (const d of Object.values(store.decks)) if (d.parent === id) d.parent = gone.parent;
       delete store.decks[id];
-      commit(store);
+      return commit(store);
     },
     history(id) { const d = this.get(id); return d ? d.versions.slice() : []; },
     /** Restore an old version by appending a copy of it as the new head. */
@@ -657,7 +688,7 @@
       const server = JSON.parse(text);
       const local = readStore();
       if ((server.rev || 0) > (local.rev || 0)) {
-        writeStore(server);
+        if (!writeStore(server)) { sayNotKept(); return false; }
         window.dispatchEvent(new Event("arcana-decks-synced"));
         return true;
       }

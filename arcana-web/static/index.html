@@ -678,8 +678,7 @@ async function setStop(at) {
   const s = code.slice(0, at) + next + code.slice(at + 1);
   G.stops = s; store("arcana.stops", s);
   G.resp.stops = s; draw(); drawStopsGrid();
-  for (let i = 0; G.busy && i < 50; i++) await new Promise((r) => setTimeout(r, 100));
-  if (!view().game_over) await ask(() => A.Api.autoPass(G.every ? "full_control" : "default", s));
+  await tellStops();
 }
 
 /** Where passing now goes if nobody does anything: the next step with a stop
@@ -1271,7 +1270,7 @@ function showLog(open) {
 }
 
 // ----- piles and searches ------------------------------------------------------
-let cardsOpen = null, cardsFrom = null;
+let cardsOpen = null, cardsFrom = null, searching = null;
 function openCards(kind, title, note, close, ...body) {
   if (!cardsOpen) cardsFrom = document.activeElement;
   cardsOpen = kind;
@@ -1281,7 +1280,7 @@ function openCards(kind, title, note, close, ...body) {
   $("cards").hidden = false;
   if (close) $("cards-close").focus();
 }
-function closeCards() { $("cards").hidden = true; cardsOpen = null; if (cardsFrom && document.contains(cardsFrom)) cardsFrom.focus(); }
+function closeCards() { $("cards").hidden = true; cardsOpen = searching = null; if (cardsFrom && document.contains(cardsFrom)) cardsFrom.focus(); }
 const closing = ["Close", closeCards];
 function face(c, opts) {
   if (c.face_down) { const b = h("div", "blank"); b.title = "Exiled face down"; return b; }
@@ -1297,6 +1296,12 @@ function openLibrary() {
   openCards("pile", "What's left in your library", plural(lib.total, "card") + ", order unknown", closing, t);
 }
 function openSearch(ch) {
+  // The table is drawn again for many reasons while a search is open. The
+  // same search is left as it is: built again, it would move the keyboard
+  // from the card the player had reached to the button that gives it up.
+  const same = JSON.stringify(ch);
+  if (cardsOpen === "search" && searching === same) return;
+  searching = same;
   const pickable = new Map(ch.options.map((o) => [o.card.id, o.action]));
   const decline = ch.decline == null ? null : ["Pick nothing", () => ask(() => A.Api.action(ch.decline), "Pick nothing")];
   const note = ch.options.length === ch.pool.length ? "Choose one" : ch.options.length + " of these " + ch.pool.length + " can be chosen";
@@ -1330,7 +1335,23 @@ async function ask(request, text) {
   if (error && error.isApi) { const m = error.message; G.hint = m[0].toUpperCase() + m.slice(1) + (/[.!?]$/.test(m) ? "" : "."); await look(); }
   else if (error) { G.hint = "The server didn't answer. Check that it's still running, then try again."; console.error(error); }
   draw();
+  for (const go of idlers.splice(0)) go();
   return !error;
+}
+/** Do `go` once no request is under way: after the one running now, and
+    after whatever is already waiting its turn here. A click on the table
+    made during a request is dropped, since it was aimed at a table about to
+    change; a setting, or a concede the player has confirmed, is not about
+    the table and is sent once the answer is in. */
+const idlers = [];
+let turn = Promise.resolve();
+function whenIdle(go) {
+  const mine = turn.then(async () => {
+    while (G.busy) await new Promise((woken) => idlers.push(woken));
+    return go();
+  });
+  turn = mine.then(() => {}, () => {});
+  return mine;
 }
 async function look() {
   try { adopt(await A.Api.state(), false); }
@@ -1343,16 +1364,21 @@ async function look() {
 
 const MANA_TAP = /: Add (\{|one mana|\w+ mana)/;
 let beatTimer = 0;
-function adopt(r, fresh) {
-  const was = G.resp;
-  G.resp = r;
-  // Shown only: it goes on by itself unless the player holds it. A hold
-  // lasts while the same thing is shown.
+/** A window that is only shown goes on by itself after the wait the player
+    chose, unless they hold it. */
+function armBeat() {
   clearTimeout(beatTimer);
-  if (!was || !r.shown || JSON.stringify(was.table.stack) !== JSON.stringify(r.table.stack)) G.hold = false;
+  const r = G.resp;
   if (r.shown && !G.hold && G.beat) beatTimer = setTimeout(() => {
     if (G.resp === r && !G.hold && !G.busy && question() === "priority") send(legal().find(isPass));
   }, G.beat);
+}
+function adopt(r, fresh) {
+  const was = G.resp;
+  G.resp = r;
+  // A hold lasts while the same thing is shown.
+  if (!was || !r.shown || JSON.stringify(was.table.stack) !== JSON.stringify(r.table.stack)) G.hold = false;
+  armBeat();
   if (r.names && r.names.length) G.names = [r.names[mySeat()], r.names[1 - mySeat()]];
   // The choice being built belongs to one question.
   const asked = JSON.stringify([r.view.turn, r.view.phase, r.combat, r.bottom, r.view.prompt, r.view.legal.map((a) => a.label)]);
@@ -1367,7 +1393,7 @@ function adopt(r, fresh) {
   const tell = (text) => { note("out", text); if (!/ draws? |^a card |to a card$/.test(text)) G.since.push({ text }); };
   // Delivered once each, so they are logged whenever they come.
   if (r.seen && r.seen.length) takeSeen(r.seen);
-  for (const e of r.events || []) tell(e.replace(/^Opponent\b/, foeName()).replace(/\bto Opponent\b/, "to " + foeName()).replace(/\bto You\b/, "to you"));
+  for (const e of r.events || []) tell(e.replace(/^Opponent\b/, () => foeName()).replace(/\bto Opponent\b/, () => "to " + foeName()).replace(/\bto You\b/, "to you"));
   G.card = new Map();
   for (const p of r.view.players) for (const c of [...p.battlefield, ...p.hand]) G.card.set(c.id, c);
   for (const s of r.table.stack) G.card.set(s.id, s.card);
@@ -1413,52 +1439,93 @@ const skipTo = (to) => { if (question() !== "over" && question() !== "wait") ask
 
 async function setEvery(on) {
   G.every = on; store("arcana.fullcontrol", on ? "1" : "0"); $("every").checked = on;
-  if (view() && !view().game_over) await ask(() => A.Api.autoPass(on ? "full_control" : "default"));
+  await tellStops();
+}
+/** Tell the server where this player wants to be stopped, as it is set when
+    the request goes: once for all the changes made while another was under
+    way. */
+let untold = false;
+function tellStops() {
+  untold = true;
+  return whenIdle(() => {
+    if (!untold) return;
+    untold = false;
+    if (view() && !view().game_over) return ask(() => A.Api.autoPass(G.every ? "full_control" : "default", G.stops || undefined));
+  });
 }
 
 // ----- a duel with a friend --------------------------------------------------------
 // The Stage hands over (code, seat, token) in the URL; they are kept so that a
 // reload finds the same seat. The other side's moves arrive over a socket, and
 // by polling while it is down.
-let matchOver = null, socketUp = false, poll = null;
+//
+// The server ends a match whose seat has been silent for a minute. An open
+// socket speaks for its seat; with none, a request does. While the page
+// waits for the other side it asks for the state often. While its own player
+// thinks there is nothing to ask, so it says only that the seat is still
+// taken, well inside the minute.
+let matchOver = null, leaving = false, socketUp = false, poll = null, pollsOften = false, again = null, drops = 0;
+let aliveEvery = 20000;
 function waitForThem() {
-  if (!A.Match.active() || matchOver || socketUp || poll || question() !== "wait") return;
+  if (!A.Match.active() || matchOver || socketUp || !G.resp) return;
+  const often = question() === "wait";
+  if (poll && pollsOften === often) return;
+  clearTimeout(poll); pollsOften = often;
   poll = setTimeout(async () => {
     poll = null;
-    try { adopt(await A.Api.state(), true); }
-    catch (e) { if (e.isApi) matchEnded(e.message); else waitForThem(); }
-  }, 1500);
+    if (socketUp || matchOver) return;
+    try {
+      if (question() === "wait") return adopt(await A.Api.state(), true);
+      await A.Api.matchAlive();
+      waitForThem();
+    } catch (e) { if (e.isApi) matchEnded(e.message); else waitForThem(); }
+  }, often ? 1500 : aliveEvery);
 }
+/** Open the socket, and open it again whenever it is lost, for as long as
+    the match lasts: after a second, then less often while it keeps failing. */
 function openSocket() {
-  if (!A.Match.active() || matchOver) return;
-  A.Match.openSocket((msg) => {
+  clearTimeout(again); again = null;
+  if (!A.Match.active() || matchOver || leaving) return;
+  const lost = () => {
+    socketUp = false;
+    if (matchOver || leaving) return;
+    waitForThem();
+    again = setTimeout(openSocket, Math.min(15000, 1000 * 2 ** drops++));
+  };
+  const ws = A.Match.openSocket((msg) => {
     if (msg && msg.ended) return matchEnded(msg.reason);
-    socketUp = true; adopt(msg, true);
-  }, () => { socketUp = false; if (!matchOver) waitForThem(); });
+    socketUp = true; drops = 0; clearTimeout(poll); poll = null;
+    adopt(msg, true);
+  }, lost);
+  if (!ws) lost();
 }
 function matchEnded(why) {
   if (matchOver) return;
   // A match that can't be found was ended by the other side, or by a restart.
   const m = !why || /^no match/i.test(why) ? "Your opponent left, or the server restarted" : why;
   matchOver = m[0].toUpperCase() + m.slice(1) + (/[.!?]$/.test(m) ? "" : ".");
-  A.Match.closeSocket(); clearTimeout(poll); poll = null;
+  A.Match.closeSocket(); clearTimeout(poll); poll = null; clearTimeout(again); again = null;
   store("arcana.match", null);
   if (G.resp) draw();
   else $("dock").replaceChildren(h("h2", "say", "The match ended"), h("p", "sub", matchOver), h("div", "go", null, button("Back to the Stage", "primary", "go", () => A.Full.go("/"))));
 }
 async function leaveMatch() {
   if (!(await A.Dialog.confirm("Leave this match? Your opponent will be told it ended.", { ok: "Leave match", danger: true }))) return;
-  A.Match.closeSocket();
+  leaving = true;
+  A.Match.closeSocket(); clearTimeout(poll); poll = null; clearTimeout(again); again = null;
   try { await A.Api.matchLeave(); } catch (e) { /* it ends without us */ }
   store("arcana.match", null);
   A.Full.go("/");
 }
 async function concede() {
   if (!(await A.Dialog.confirm("Concede this game?", { ok: "Concede", danger: true }))) return;
-  // By the list of the moment: it may have changed while the dialog was open.
-  const now = legal().find((a) => a.label === "Concede");
-  if (now) return send(now);
-  G.hint = "You can't concede at this point. Answer the question first."; draw();
+  return whenIdle(() => {
+    // By the list of the moment: it may have changed while the dialog was
+    // open, or with the answer to a request that was under way.
+    const now = legal().find((a) => a.label === "Concede");
+    if (now) return send(now);
+    G.hint = "You can't concede at this point. Answer the question first."; draw();
+  });
 }
 
 // ----- reading a card -----------------------------------------------------------------
@@ -1507,7 +1574,7 @@ $("every").checked = G.every;
 $("every").onchange = (e) => setEvery(e.target.checked);
 drawStopsGrid();
 $("beat").value = String(G.beat);
-$("beat").onchange = (e) => { G.beat = +e.target.value; store("arcana.beat", e.target.value); armSeen(true); if (G.resp) { adopt(G.resp); draw(); } };
+$("beat").onchange = (e) => { G.beat = +e.target.value; store("arcana.beat", e.target.value); armSeen(true); if (G.resp) { armBeat(); draw(); } };
 $("leave").onclick = () => { showMenu(false); A.Match.active() ? leaveMatch() : concede(); };
 $("cards").onclick = (e) => { if (e.target === $("cards") && cardsOpen === "pile") closeCards(); };
 
@@ -1525,7 +1592,6 @@ document.addEventListener("keydown", (e) => {
   const zoomed = document.querySelector(".ac-zoom.show");
   if (e.key === "Escape") {
     hidePeek();
-    if (zoomed) return;
     if (cardsOpen === "pile") return closeCards();
     if (!$("menu").hidden) { showMenu(false); return $("mn").focus(); }
     const s = $("skip"); if (s && !s.hidden) { s.hidden = true; return; }
@@ -1574,10 +1640,11 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && G.
     } catch (e) { /* "Your opponent" will do */ }
   }
   A.loadGlossary();
-  // The server keeps the level of the last game, so say it only where it
-  // could differ: always in a duel, whose seat has its own.
-  if (A.Match.active() || G.every || G.stops) { try { await A.Api.autoPass(G.every ? "full_control" : "default", G.stops || undefined); } catch (e) { /* the menu can try again */ } }
-  await look();
+  // The server keeps the level of the last game, and a change made here
+  // after a game ended never reached it: the page says its own each time it
+  // opens. The answer is the state, with what happened since it was last asked.
+  try { adopt(await A.Api.autoPass(G.every ? "full_control" : "default", G.stops || undefined), false); } catch (e) { /* the menu can try again */ }
+  if (!G.resp) await look();
   openSocket();
 })();
 </script>

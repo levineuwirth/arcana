@@ -661,6 +661,7 @@
     if (!ok) return;
     try {
       await ask("POST", STORE + "/" + encodeURIComponent(V.s.id) + "/play-on", { move: from });
+      A.Match.forget();   // the play screen shows this game, not a duel it still remembers
       location.href = "/duel";
     } catch (e) {
       await A.Dialog.alert(e.status === 409 ? e.message : "The game couldn't be started: " + e.message + ".");

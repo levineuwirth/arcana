@@ -83,6 +83,22 @@
 //   - on the play screen, once: ways that differ only in their X are one
 //     stepper, which starts at the most that can be paid for and plays the
 //     X it shows;
+//   - on the play screen, once: a setting changed, or a concede confirmed,
+//     while a request is under way is sent once its answer is in, the setting
+//     once; changing the wait for a shown spell logs nothing again; a name
+//     with "$" in it is logged as typed; a search drawn again keeps the
+//     keyboard on the card it was on; one Escape closes an enlarged card and
+//     leaves the pile under it;
+//   - on My Decks, once: with the browser's storage full, a save and a new
+//     deck answer null, the decks read back as they were, nothing is pushed
+//     to the server, and one dialog says so;
+//   - once: the play screen, opened, tells the server the level its player
+//     has set, whether or not it is the default;
+//   - once, with a duel this script joins as the guest: a solo game begun on
+//     the Stage, and one played on from a saved game, opens as itself, not as
+//     the remembered duel; a dropped
+//     socket is opened again; with no socket to be had, the seat says it is
+//     there while its player thinks, and the socket returns once it can;
 //   - on the Stage, once: with "Start games in full screen" on, Begin enters
 //     full screen and opens the game without leaving it; Back returns;
 //   - no sideways scroll at 1000 px and wider, nor at 390 on any page but
@@ -593,7 +609,8 @@ async function fullScreen(cdp, base, fail) {
     const sel = document.getElementById("your-deck");
     sel.selectedIndex = [...sel.options].findIndex((o) => o.value);
     sel.dispatchEvent(new Event("change"));
-    await until(() => G.your);
+    // On a second visit the Stage has its deck back before its rivals.
+    await until(() => G.your && document.querySelector(".foe"));
     document.querySelector(".foe").click();
     await until(() => !document.getElementById("begin").disabled);
     return !document.getElementById("begin").disabled;
@@ -760,6 +777,260 @@ async function staleConcede(cdp, fail) {
   if (after !== 1) fail(`Concede accepted after it stopped being legal sent ${after - 1} action(s)`);
 }
 
+// A setting changed, or a concede confirmed, while a request is under way is
+// sent once its answer is in (A1.5gr). Both were dropped: the box showed the
+// setting and the server never heard of it.
+async function waitsItsTurn(cdp, fail) {
+  await cdp.eval(`(() => {
+    window.__told = []; window.__sent = [];
+    window.__api = { autoPass: Arcana.Api.autoPass, action: Arcana.Api.action };
+    const quiet = () => ({ ...G.resp, events: [], seen: [], recent: [] });
+    Arcana.Api.autoPass = (level) => { window.__told.push(level); return Promise.resolve(quiet()); };
+    Arcana.Api.action = (i) => { window.__sent.push(i); return Promise.reject("stub"); };
+    const legal = G.resp.view.legal;
+    if (!legal.some((a) => a.label === "Concede")) legal.push({ index: Math.max(...legal.map((a) => a.index)) + 1, label: "Concede" });
+    window.__concede = legal.find((a) => a.label === "Concede").index;
+    window.__was = G.every;
+    ask(() => new Promise((answer) => { window.__answer = () => answer(quiet()); }));
+  })()`);
+  // Three changes while the request runs: told once, as it stands at the end.
+  for (let i = 0; i < 3; i++) { await cdp.eval(`document.getElementById("every").click()`); await sleep(30); }
+  await cdp.eval(`document.getElementById("leave").click()`);
+  await sleep(50);
+  await press(cdp, "Enter");
+  await sleep(50);
+  const during = await cdp.eval(`({ busy: G.busy, told: window.__told, sent: window.__sent })`);
+  if (!during.busy) fail("the held request did not hold the page busy");
+  if (during.told.length || during.sent.length) fail(`sent while another request was under way: ${JSON.stringify(during)}`);
+  await cdp.eval(`window.__answer()`);
+  for (let i = 0; i < 40 && (await cdp.eval(`G.busy || !window.__sent.length`)); i++) await sleep(50);
+  const after = await cdp.eval(`({ told: window.__told, sent: window.__sent, want: G.every ? "full_control" : "default",
+    flipped: G.every !== window.__was, concede: window.__concede })`);
+  if (!after.flipped) fail("three clicks left the setting where it was");
+  if (JSON.stringify(after.told) !== JSON.stringify([after.want])) {
+    fail(`a setting changed during a request: the server was told ${JSON.stringify(after.told)}, not ${after.want} once`);
+  }
+  if (JSON.stringify(after.sent) !== JSON.stringify([after.concede])) {
+    fail(`a concede confirmed during a request sent ${JSON.stringify(after.sent)}, not Concede (${after.concede})`);
+  }
+  // As it was, for the cases that follow.
+  await cdp.eval(`document.getElementById("every").click()`);
+  for (let i = 0; i < 40 && (await cdp.eval(`G.busy || window.__told.length < 2`)); i++) await sleep(50);
+  await cdp.eval(`(() => { Object.assign(Arcana.Api, window.__api); G.hint = ""; draw(); })()`);
+}
+
+// Small things the play screen got wrong, each made up on the page and put
+// back (A1.5go, A1.5gt, A1.5gp, A1.5gq).
+async function playSmalls(cdp, fail) {
+  // Changing how long a shown spell waits logs nothing again (A1.5go).
+  const again = await cdp.eval(`(() => {
+    const box = document.getElementById("beat"), was = box.value, kept = G.resp.events;
+    G.resp.events = ["Something happened."];
+    const n = G.log.length;
+    box.value = [...box.options].find((o) => o.value !== was).value; box.dispatchEvent(new Event("change"));
+    const logged = G.log.length - n, set = String(G.beat) === box.value;
+    box.value = was; box.dispatchEvent(new Event("change"));
+    G.resp.events = kept;
+    return { logged: G.log.length - n, set };
+  })()`);
+  if (!again.set) fail("the wait setting did not change");
+  if (again.logged) fail(`changing the wait setting logged ${again.logged} line(s) again`);
+
+  // A name is text, whatever is in it (A1.5gt).
+  const name = "Ca$$h & $& $1";
+  const lines = await cdp.eval(`(() => {
+    const was = G.resp, quiet = { events: [], seen: [], recent: [] };
+    adopt({ ...was, ...quiet, names: ["You", ${JSON.stringify(name)}], events: ["Opponent gains 1 life.", "It deals 2 damage to Opponent."] }, false);
+    const said = G.log.slice(-2).map((l) => l.text);
+    adopt({ ...was, ...quiet }, false);
+    return said;
+  })()`);
+  const want = [name + " gains 1 life.", "It deals 2 damage to " + name + "."];
+  if (JSON.stringify(lines) !== JSON.stringify(want)) fail(`a name with $ in it was logged as ${JSON.stringify(lines)}`);
+
+  // A search drawn again keeps the player's place in it (A1.5gp).
+  const place = await cdp.eval(`(() => {
+    const was = G.resp, quiet = { events: [], seen: [], recent: [] };
+    const cards = was.view.players.flatMap((p) => [...p.hand, ...p.battlefield]).filter((c) => c.name).slice(0, 3);
+    if (cards.length < 2) return { short: cards.length };
+    const choice = { prompt: "Search your library for a card", pool: cards, decline: 9001,
+      options: cards.slice(0, 2).map((c, i) => ({ card: c, action: 9002 + i })) };
+    adopt({ ...was, ...quiet, combat: null, bottom: null, view: { ...was.view, game_over: null, choice } }, false);
+    const open = cardsOpen, first = document.activeElement.id;
+    const face = document.querySelectorAll("#cards-body .faces > *")[1];
+    face.focus(); face.__mine = true;
+    draw();
+    const kept = document.activeElement.__mine === true, at = document.activeElement.id || document.activeElement.className;
+    adopt({ ...was, ...quiet }, false);
+    return { open, first, kept, at, closed: cardsOpen == null };
+  })()`);
+  if (place.short != null) fail(`only ${place.short} named card(s) in sight to make a search of`);
+  else {
+    if (place.open !== "search") fail(`a pending search opened ${JSON.stringify(place.open)}`);
+    if (!place.kept) fail(`drawing the table again moved the keyboard from a card in the search to ${JSON.stringify(place.at)}`);
+    if (!place.closed) fail("the search stayed open after its question went");
+  }
+
+  // One Escape closes the enlarged card, the next one the pile under it (A1.5gq).
+  const piled = await cdp.eval(`(() => {
+    const cards = G.resp.view.players.flatMap((p) => [...p.hand, ...p.battlefield]).filter((c) => c.name).slice(0, 2);
+    if (!cards.length) return false;
+    openPile("A pile", cards); Arcana.Zoom.show(cards[0]);
+    return true;
+  })()`);
+  if (!piled) fail("no named card in sight to make a pile of");
+  else {
+    const layers = `({ zoom: !!document.querySelector(".ac-zoom.show"), pile: cardsOpen })`;
+    await press(cdp, "Escape");
+    const one = await cdp.eval(layers);
+    if (one.zoom || one.pile !== "pile") fail(`one Escape over an enlarged card left ${JSON.stringify(one)}`);
+    await press(cdp, "Escape");
+    const two = await cdp.eval(layers);
+    if (two.zoom || two.pile != null) fail(`a second Escape left ${JSON.stringify(two)}`);
+  }
+}
+
+// A deck change the browser would not keep is said and is not a save
+// (A1.5gm): nothing comes back as saved and nothing is pushed to the server.
+async function fullStore(cdp, fail) {
+  await sleep(1000);   // a push already on its way goes first
+  const r = await cdp.eval(`(async () => {
+    const id = Arcana.Decks.list()[0].id, before = JSON.stringify(Arcana.Decks.all());
+    const set = Storage.prototype.setItem, get = window.fetch;
+    let puts = 0;
+    window.fetch = (u, o) => { if (o && o.method === "PUT" && String(u).includes("/decks/store")) puts++; return get(u, o); };
+    Storage.prototype.setItem = function (k, v) {
+      if (k === Arcana.Decks.KEY) throw new DOMException("no room", "QuotaExceededError");
+      return set.call(this, k, v);
+    };
+    const saved = Arcana.Decks.save(id, [], [], "edit"), made = Arcana.Decks.create("No room", [], []);
+    await new Promise((r) => setTimeout(r, 1200));   // a push waits 800 ms
+    Storage.prototype.setItem = set; window.fetch = get;
+    const said = [...document.querySelectorAll('[role="alertdialog"]')].map((d) => d.textContent);
+    return { saved, made, puts, same: JSON.stringify(Arcana.Decks.all()) === before, said };
+  })()`);
+  if (r.saved != null || r.made != null) fail(`with no room left, save answered ${JSON.stringify(r.saved)} and create ${JSON.stringify(r.made)}`);
+  if (!r.same) fail("with no room left, the decks read back changed");
+  if (r.puts) fail(`with no room left, the store was pushed to the server ${r.puts} time(s)`);
+  if (r.said.length !== 1 || !/not kept/.test(r.said[0])) fail(`with no room left, the player was told ${JSON.stringify(r.said)}`);
+  await press(cdp, "Enter");
+  await sleep(100);
+  const left = await cdp.eval(`document.querySelectorAll('[role="alertdialog"]').length`);
+  if (left) fail(`two changes at once left ${left} more dialog(s) after the first`);
+}
+
+// A duel between this script (the guest) and the page (the host).
+async function hostDuel(base) {
+  const post = async (path, body) => {
+    const r = await fetch(base + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`${path}: HTTP ${r.status} ${await r.text()}`);
+    return r.json();
+  };
+  const deck = await (await fetch(base + "/sample-deck")).json();
+  const host = await post("/lobby/create", { deck });
+  const guest = await post("/lobby/join", { deck, code: host.code });
+  const at = (c) => `?code=${encodeURIComponent(c.code)}&seat=${c.seat}&token=${encodeURIComponent(c.token)}`;
+  // The guest has no socket: it says it is there, as a page without one does.
+  const here = setInterval(() => fetch(base + "/m/alive" + at(guest)).catch(() => {}), 5000);
+  const leave = async () => { clearInterval(here); await fetch(base + "/m/leave" + at(host), { method: "POST" }).catch(() => {}); };
+  return { host, guest, at, leave };
+}
+
+// A solo game begun on the Stage is the game the play screen shows, though a
+// duel is still remembered and still going (A1.5gs).
+async function stageForgetsDuel(cdp, base, fail) {
+  const duel = await hostDuel(base);
+  try {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + "/" });
+    await loaded;
+    await sleep(800);
+    const ready = await cdp.eval(`(async () => {
+      localStorage.setItem("arcana.match", ${JSON.stringify(JSON.stringify(duel.host))});
+      Arcana.Full.want(false);
+      const until = async (f) => { for (let i = 0; i < 100 && !f(); i++) await new Promise((r) => setTimeout(r, 50)); };
+      const sel = document.getElementById("your-deck");
+      sel.selectedIndex = [...sel.options].findIndex((o) => o.value);
+      sel.dispatchEvent(new Event("change"));
+      await until(() => G.your && document.querySelector(".foe"));
+      document.querySelector(".foe").click();
+      await until(() => !document.getElementById("begin").disabled);
+      return !document.getElementById("begin").disabled;
+    })()`);
+    if (!ready) return fail("could not pick a deck and a rival");
+    const opened = cdp.once("Page.loadEventFired", 60000);
+    await cdp.eval(`document.getElementById("begin").click()`);
+    await opened;
+    let now = null;
+    for (let i = 0; i < 100; i++) {
+      now = await cdp.eval(`({ path: location.pathname, up: typeof G !== "undefined" && !!G.resp,
+        duel: typeof Arcana !== "undefined" && Arcana.Match.active(), kept: localStorage.getItem("arcana.match") })`);
+      if (now.up) break;
+      await sleep(100);
+    }
+    if (!now.up || now.path !== "/duel") return fail(`Begin left ${JSON.stringify(now)}`);
+    if (now.duel || now.kept != null) fail(`a solo game begun on the Stage opened on the remembered duel: ${JSON.stringify(now)}`);
+  } finally { await duel.leave(); }
+}
+
+// The play screen says how its player wants to be stopped each time it
+// opens (A1.5gr). A change made once a game is over is kept by the page and
+// sent to nobody, and the server keeps the level of the last game: the next
+// game was played at the old one, with the box showing the new.
+async function openingTells(cdp, base, fail) {
+  const { identifier } = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    try { localStorage.setItem("arcana.fullcontrol", "0"); localStorage.removeItem("arcana.stops"); localStorage.removeItem("arcana.match"); } catch (e) {}
+    window.__posts = [];
+    { const get = window.fetch; window.fetch = (u, o) => { if (o && o.method === "POST") window.__posts.push([String(u), o.body]); return get(u, o); }; }` });
+  try {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + "/duel" });
+    await loaded;
+    for (let i = 0; i < 100 && !(await cdp.eval(`typeof G !== "undefined" && !!G.resp`)); i++) await sleep(100);
+    const told = (await cdp.eval(`window.__posts`)).filter(([u]) => u.endsWith("/autopass")).map(([, body]) => JSON.parse(body));
+    if (told.length !== 1 || told[0].level !== "default" || told[0].stops != null) {
+      fail(`opening a solo game with no stops of its own told the server ${JSON.stringify(told)}, not the default level once`);
+    }
+  } finally { await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier }); }
+}
+
+// A duel's socket is opened again when it is lost, and a seat with no socket
+// says it is still there while its player thinks (A1.5gn).
+async function duelSocket(cdp, base, fail) {
+  const duel = await hostDuel(base);
+  try {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + "/duel" + duel.at(duel.host) });
+    await loaded;
+    const until = async (what, ms) => { for (let t = 0; t < ms; t += 100) { if (await cdp.eval(what)) return true; await sleep(100); } return false; };
+    if (!(await until(`typeof socketUp !== "undefined" && socketUp && !!G.resp`, 10000))) return fail("the duel's socket never came up");
+    if (!(await cdp.eval(`question() !== "wait"`))) return fail("the host has nothing to decide as the duel opens");
+
+    await cdp.eval(`(() => { window.__first = Arcana.Match.ws; window.__first.close(); })()`);
+    if (!(await until(`socketUp && !!Arcana.Match.ws && Arcana.Match.ws !== window.__first && Arcana.Match.ws.readyState === 1`, 6000))) {
+      return fail("a socket that dropped was not opened again");
+    }
+
+    // No socket to be had: the seat speaks by request, and the match goes on.
+    await cdp.eval(`(() => {
+      window.__alive = 0; window.__socket = window.WebSocket;
+      const real = Arcana.Api.matchAlive;
+      Arcana.Api.matchAlive = () => { window.__alive++; return real(); };
+      aliveEvery = 300;
+      window.WebSocket = function () { throw new Error("no sockets here"); };
+      Arcana.Match.ws.close();
+    })()`);
+    await sleep(2000);
+    const quiet = await cdp.eval(`({ alive: window.__alive, up: socketUp, over: matchOver, mine: question() !== "wait" })`);
+    if (quiet.up) fail("the socket is up with no socket to be had");
+    if (quiet.over) fail(`with no socket the match ended: ${quiet.over}`);
+    if (quiet.mine && quiet.alive < 3) fail(`with no socket and its player thinking, the seat said it was there ${quiet.alive} time(s) in 2 s at 300 ms`);
+
+    await cdp.eval(`window.WebSocket = window.__socket`);
+    if (!(await until(`socketUp && !!Arcana.Match.ws && Arcana.Match.ws.readyState === 1`, 17000))) fail("the socket did not come back once one could be had");
+  } finally { await duel.leave(); }
+}
+
 // The deckbuilder's stat meters, on a seeded deck (A5.2 review, P2): each
 // fill is drawn, in proportion to the share it was given.
 async function deckMeters(cdp, base, fail) {
@@ -905,7 +1176,7 @@ async function theirReview(cdp, fail) {
 
 /** The review of the saved game: its sentence, its graph, a choice's scores,
     and the game taken up again from that choice. Leaves the page on /duel. */
-async function review(cdp, fail) {
+async function review(cdp, fail, base) {
   const why = await cdp.eval(REVIEWED);
   if (why) return fail("no review: " + why);
   if (!await cdp.eval(TO_A_CHOICE)) return fail("no choice with two scored options");
@@ -921,19 +1192,24 @@ async function review(cdp, fail) {
   if (seen.notes < 100) fail("the review does not say what its percentages are");
   await theirReview(cdp, fail);
   if (!await cdp.eval(TO_A_CHOICE)) return fail("no choice of yours after theirs were checked");
-  await cdp.eval(`[...document.querySelectorAll(".options button")].find((b) => b.textContent === "Play on from here").click()`);
-  await sleep(50);
-  const loaded = cdp.once("Page.loadEventFired", 60000);
-  await press(cdp, "Enter");
-  await loaded;
-  const on = await cdp.eval(`(async () => {
-    for (let n = 0; n < 100 && !(typeof G !== "undefined" && G.resp && !G.busy); n++) await new Promise((r) => setTimeout(r, 100));
-    return { path: location.pathname, turn: G.resp && G.resp.view.turn, over: G.resp && G.resp.view.game_over,
-             life: G.resp && G.resp.view.players.map((p) => p.life) };
-  })()`);
-  if (on.path !== "/duel" || on.turn !== seen.turn || on.over || String(on.life) !== String(seen.life)) {
-    fail(`played on from turn ${seen.turn} at ${seen.life}: ${JSON.stringify(on)}`);
-  }
+  // A duel still remembered, and still going, is not what opens (A1.5gs).
+  const duel = await hostDuel(base);
+  try {
+    await cdp.eval(`localStorage.setItem("arcana.match", ${JSON.stringify(JSON.stringify(duel.host))})`);
+    await cdp.eval(`[...document.querySelectorAll(".options button")].find((b) => b.textContent === "Play on from here").click()`);
+    await sleep(50);
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await press(cdp, "Enter");
+    await loaded;
+    const on = await cdp.eval(`(async () => {
+      for (let n = 0; n < 100 && !(typeof G !== "undefined" && G.resp && !G.busy); n++) await new Promise((r) => setTimeout(r, 100));
+      return { path: location.pathname, turn: G.resp && G.resp.view.turn, over: G.resp && G.resp.view.game_over,
+               life: G.resp && G.resp.view.players.map((p) => p.life), duel: Arcana.Match.active() };
+    })()`);
+    if (on.path !== "/duel" || on.duel || on.turn !== seen.turn || on.over || String(on.life) !== String(seen.life)) {
+      fail(`played on from turn ${seen.turn} at ${seen.life}: ${JSON.stringify(on)}`);
+    }
+  } finally { await duel.leave(); }
 }
 
 /** Three lists for the deck library: two that can be played, in two
@@ -1212,10 +1488,15 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("lands that pay", () => payingLands(cdp, fail));
       await guard("damage steppers", () => dealSteppers(cdp, fail));
       await guard("table check", () => tableCheck(cdp, fail));
+      await guard("small repairs", () => playSmalls(cdp, fail));
+      await guard("requests that wait", () => waitsItsTurn(cdp, fail));
       await guard("Concede check", () => staleConcede(cdp, fail));
     }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
-    if (pageName === "decks" && theme === "dark" && w === 1000) await guard("import", () => importCheck(cdp, fail));
+    if (pageName === "decks" && theme === "dark" && w === 1000) {
+      await guard("import", () => importCheck(cdp, fail));
+      await guard("a full store", () => fullStore(cdp, fail));
+    }
     // Only against the one game this script played.
     if (pageName === "records" && theme === "dark" && w === 1000 && seededLibrary) await guard("records", () => recordsList(cdp, fail));
     if (pageName === "record" && theme === "dark" && w === 1000) await guard("record", () => recordCheck(cdp, fail));
@@ -1262,7 +1543,7 @@ async function main() {
       await loaded;
       await sleep(800);
       try {
-        await review(cdp, fail);
+        await review(cdp, fail, base);
         const again = cdp.once("Page.loadEventFired", 60000);
         await cdp.send("Page.navigate", { url: base + pages[pages.length - 1][1] });
         await again;
@@ -1277,6 +1558,10 @@ async function main() {
         if (kept.state !== "ready" || !kept.say || kept.button) fail(`on a second visit, the other seat's review: ${JSON.stringify(kept)}`);
         await gameViewer(cdp, fail);
       } catch (e) { fail(e.message.split("\n")[0]); }
+      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["a duel's socket", duelSocket], ["opening the play screen", openingTells]]) {
+        const said = (text) => failures.push(what + ": " + text);
+        try { await run(cdp, base, said); } catch (e) { said(e.message.split("\n")[0]); }
+      }
       const full = (what) => failures.push("full screen: " + what);
       try { await fullScreen(cdp, base, full); } catch (e) { full(e.message.split("\n")[0]); }
     }
