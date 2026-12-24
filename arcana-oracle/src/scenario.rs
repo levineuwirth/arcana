@@ -204,7 +204,7 @@ fn only(m: &Mapping, allowed: &[&str]) -> Result<(), String> {
     }
 }
 
-fn script(s: &Value) -> Result<Script, String> {
+pub(crate) fn script(s: &Value) -> Result<Script, String> {
     let setup = s.get("setup").cloned().unwrap_or(Value::Null);
     check_setup(&setup)?;
     let steps = s.get("steps").and_then(Value::as_sequence).ok_or("no steps")?
