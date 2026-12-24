@@ -56,7 +56,7 @@ fn tutor_mercenary(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let filter = arcana_core::script::subtype_filter(reg, "Mercenary")
+    let filter = arcana_core::script::subtype_filter(reg, "Mercenary").permanent_card()
         .with_max_cmc(1);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,

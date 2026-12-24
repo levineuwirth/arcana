@@ -88,7 +88,7 @@ fn tutor_rebel(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let x = ctx.x_value.unwrap_or(0);
-    let filter = script::subtype_filter(reg, "Rebel").with_max_cmc(x);
+    let filter = script::subtype_filter(reg, "Rebel").permanent_card().with_max_cmc(x);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter,

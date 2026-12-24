@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: arcana_core::targets::ObjectFilter::new().with_max_cmc(5),
+                        filter: arcana_core::targets::ObjectFilter::permanent().with_max_cmc(5),
                     },
                     count: TargetCount::Exactly(1),
                     controller: None,

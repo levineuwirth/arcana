@@ -38,7 +38,7 @@ pub fn is_own_cast(event: &crate::events::GameEvent, _: &GameState, source: Obje
     matches!(event, crate::events::GameEvent::SpellCast { object_id, .. } if *object_id == source)
 }
 
-/// An [`ObjectFilter`] for PERMANENTS of a given subtype name
+/// An [`ObjectFilter`] for objects of a given subtype name
 /// (`"Goblin"`, `"Zombie"`, `"Mountain"`, `"Equipment"`, …), resolving
 /// the interned symbol via `reg` so a generated resolver never touches
 /// the interner. If the subtype was never interned (no card of that
@@ -47,8 +47,10 @@ pub fn is_own_cast(event: &crate::events::GameEvent, _: &GameState, source: Obje
 /// further refinement, e.g.
 /// `script::subtype_filter(reg, "Goblin").controlled_by(You)`.
 ///
-/// Permanent-scoped, NOT creature-scoped: a subtype belongs to whatever
-/// permanent bears it. Creature subtypes (Goblin/Elf) are overwhelmingly
+/// Outside the battlefield it is any card of that subtype, a kindred
+/// instant too; for "a Goblin permanent card" chain `.permanent_card()`.
+///
+/// NOT creature-scoped: a subtype belongs to whatever object bears it. Creature subtypes (Goblin/Elf) are overwhelmingly
 /// on creatures so this is equivalent there, but LAND subtypes
 /// (Mountain/Forest/…) live on lands — a creature-scoped filter counted
 /// zero of them, silently breaking every "Mountains you control" /
@@ -65,7 +67,7 @@ pub fn subtype_filter(reg: &CardRegistry, subtype: &str) -> ObjectFilter {
         return ObjectFilter::permanent().commodity_kind(kind);
     }
     match reg.interner().lookup(subtype) {
-        Some(sym) => ObjectFilter::permanent().with_subtype_sym(sym),
+        Some(sym) => ObjectFilter::new().with_subtype_sym(sym),
         // Never interned ⇒ a filter that matches no object.
         None => ObjectFilter {
             custom: Some(|_, _| false),

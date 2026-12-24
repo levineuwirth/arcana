@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(cleric);
 
     // Bird and/or Cleric permanent cards in your graveyard.
-    let gy_filter = ObjectFilter::new()
+    let gy_filter = ObjectFilter::permanent()
         .with_subtypes_any(vec![bird, cleric])
         .controlled_by(ControllerConstraint::You);
 

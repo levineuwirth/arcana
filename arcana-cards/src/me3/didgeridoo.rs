@@ -54,7 +54,7 @@ fn put_minotaur(
 ) -> Vec<Effect> {
     vec![Effect::PutFromHandOntoBattlefield {
         player: ctx.controller,
-        filter: script::subtype_filter(reg, "Minotaur"),
+        filter: script::subtype_filter(reg, "Minotaur").permanent_card(),
         tapped: false,
     }]
 }

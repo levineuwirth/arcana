@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn tutor_mercenary(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Mercenary").with_max_cmc(2);
+    let filter = script::subtype_filter(reg, "Mercenary").permanent_card().with_max_cmc(2);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter,

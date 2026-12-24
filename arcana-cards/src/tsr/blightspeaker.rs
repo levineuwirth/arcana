@@ -84,7 +84,7 @@ fn drain_target_player(
 }
 
 fn tutor_rebel(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Rebel").with_max_cmc(3);
+    let filter = script::subtype_filter(reg, "Rebel").permanent_card().with_max_cmc(3);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter,

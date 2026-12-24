@@ -26,7 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit);
 
-    let spirit_in_gy = script::subtype_filter(reg, "Spirit");
+    let spirit_in_gy = script::subtype_filter(reg, "Spirit").permanent_card();
 
     let chars = Characteristics {
         name,
@@ -80,7 +80,7 @@ fn etb_tutor_spirit(
 ) -> Vec<Effect> {
     vec![Effect::TutorToBattlefield {
         player: trig.controller,
-        filter: script::subtype_filter(reg, "Spirit"),
+        filter: script::subtype_filter(reg, "Spirit").permanent_card(),
         tapped: false,
     }]
 }

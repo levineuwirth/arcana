@@ -121,7 +121,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new()
+                        filter: ObjectFilter::permanent()
                             .without_types(TypeLine::CREATURE.into())
                             .without_types(TypeLine::LAND.into()),
                     },

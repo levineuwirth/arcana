@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let dragon_card_filter = script::subtype_filter(reg, "Dragon");
+    let dragon_card_filter = script::subtype_filter(reg, "Dragon").permanent_card();
 
     reg.register(
         CardDefinition::new(name, chars)

@@ -679,6 +679,31 @@ pub fn type_mask_reason(oracle: &str, source: &str) -> Option<String> {
 /// String/char literals are not stripped: card files don't put
 /// `Effect::` inside text strings, and keeping the scanner trivial
 /// is worth more than that theoretical edge.
+/// "Permanent card" or "permanent spell" in the text, where the card picks a
+/// card outside the battlefield or a spell with a filter that would take an
+/// instant or a sorcery (CR 110.4a, 110.4b; A1.5jh).
+pub fn permanent_card_reason(oracle: &str, source: &str) -> Option<String> {
+    // Not the reminder "(A copy of a permanent spell becomes a token.)", and
+    // not "if it was a permanent card", asked afterwards of any card picked.
+    let text: String = oracle.to_lowercase().split('(').enumerate()
+        .map(|(i, s)| if i == 0 { s } else { s.split_once(')').map_or("", |(_, rest)| rest) })
+        .collect();
+    let text = text.replace("it was a permanent card", "").replace("it's a permanent card", "");
+    if !text.contains("permanent card") && !text.contains("permanent spell") { return None; }
+    let clean = strip_comments(source);
+    let picks = ["TargetFilter::Card", "TargetFilter::Spell", "Effect::Tutor",
+        "Effect::PutFromHandOntoBattlefield", "Effect::RevealUntil", "Effect::DigTop"];
+    let says = ["ObjectFilter::permanent()", "ObjectFilter::creature()", ".permanent_card()", ".is_permanent()",
+        "TypeLine::INSTANT", "TypeLine::ENCHANTMENT", "TypeLine::PLANESWALKER"];
+    let pick = picks.iter().find(|p| clean.contains(**p))?;
+    if says.iter().any(|s| clean.contains(s)) { return None; }
+    Some(format!(
+        "layer-3 permanent-card: the oracle says \"permanent card\" or \"permanent spell\" but \
+         no filter beside {pick} does — use ObjectFilter::permanent(), or chain \
+         .permanent_card() onto script::subtype_filter(..)"
+    ))
+}
+
 fn strip_comments(s: &str) -> String {
     let b = s.as_bytes();
     let mut out = String::with_capacity(s.len());
@@ -712,6 +737,26 @@ mod tests {
     /// planeswalker does: a creature whose text is an activated ability,
     /// an Adventure, either kind of double-faced creature, a Saga, a
     /// Class, a battle (roadmap A1.5hq).
+    #[test]
+    fn a_permanent_card_has_to_be_asked_for() {
+        let spiral = "Return target permanent card from your graveyard to your hand.";
+        let card = |filter: &str| format!(
+            "TargetFilter::Card {{ zone: Zone::Graveyard(0), filter: {filter} }}");
+        assert!(permanent_card_reason(spiral, &card("ObjectFilter::new()")).is_some());
+        assert!(permanent_card_reason(spiral, &card("ObjectFilter::permanent()")).is_none());
+        let rebel = "Search your library for a Rebel permanent card, put it onto the battlefield.";
+        let tutor = |more: &str| format!(
+            "Effect::TutorToBattlefield {{ filter: script::subtype_filter(reg, \"Rebel\"){more} }}");
+        assert!(permanent_card_reason(rebel, &tutor("")).is_some());
+        assert!(permanent_card_reason(rebel, &tutor(".permanent_card()")).is_none());
+        // Any card, and a permanent on the battlefield.
+        assert!(permanent_card_reason("Return target card from your graveyard to your hand.",
+            &card("ObjectFilter::new()")).is_none());
+        assert!(permanent_card_reason("Destroy target permanent.", "TargetFilter::Permanent").is_none());
+        assert!(permanent_card_reason("Copy target spell. (A copy of a permanent spell becomes a token.)",
+            "TargetFilter::Spell(ObjectFilter::new())").is_none());
+    }
+
     #[test]
     fn every_shape_with_rules_text_is_held_to_building_an_effect() {
         use PromptShape as S;

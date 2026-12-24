@@ -58,7 +58,7 @@ fn tutor_elf(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let elf_filter = script::subtype_filter(reg, "Elf");
+    let elf_filter = script::subtype_filter(reg, "Elf").permanent_card();
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter: elf_filter,

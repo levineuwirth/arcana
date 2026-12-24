@@ -57,7 +57,7 @@ fn tutor_dragon(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let dragon_filter = arcana_core::script::subtype_filter(reg, "Dragon");
+    let dragon_filter = arcana_core::script::subtype_filter(reg, "Dragon").permanent_card();
     // Tutor Dragon to battlefield, grant haste EOT.
     // The DelayedAction for exile-at-EOT requires a known ObjectId which isn't
     // available until the card actually ETBs; emitting the tutor + haste grant

@@ -1070,7 +1070,6 @@ scenarios/cards/elvish-hunter.yaml	targets-untapped-creature-and-locks-if-tapped
 scenarios/cards/elvish-hydromancer.yaml	kicked-copies-another-creature-you-control	unsupported	adapter	cast.kicked
 scenarios/cards/elvish-hydromancer.yaml	kicked-targets-itself-and-copy-does-not-trigger	unsupported	adapter	cast.kicked
 scenarios/cards/elvish-hydromancer.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
-scenarios/cards/elvish-regrower.yaml	cannot-target-instant-when-permanent-card-is-present	fail	untriaged	step 1 pass_until: accepted targets ["stab"] for regrower
 scenarios/cards/elvish-regrower.yaml	opponents-graveyard-is-not-legal	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/emancipation-angel.yaml	destroyed-before-resolution-cannot-return-itself	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/emancipation-angel.yaml	destroying-a-permanent-in-response-still-resolves-and-chooses-another	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
@@ -2390,7 +2389,6 @@ scenarios/cards/obsessive-stitcher.yaml	draw-and-discard-happen-during-one-resol
 scenarios/cards/obsessive-stitcher.yaml	empty-library-still-discards-before-state-based-action-loss	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/obzedats-aid.yaml	aura-chooses-what-to-enchant-on-resolution-ignoring-hexproof	unsupported	adapter	choices.illegal.attach
 scenarios/cards/obzedats-aid.yaml	aura-stays-in-graveyard-when-nothing-legal-to-enchant	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/cards/obzedats-aid.yaml	cannot-target-instant-or-sorcery-and-returns-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "aid", targets: Some(["bolt"]), pay: None, x: None })
 scenarios/cards/offering-to-asha.yaml	gains-life-against-uncounterable-spell	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/ogre-slumlord.yaml	all-rats-you-control-have-deathtouch-while-slumlord-is-on-battlefield	fail	untriaged	step 0 expect: burglar lacks deathtouch
 scenarios/cards/ohran-frostfang.yaml	snow-is-a-supertype-recognized-by-snow-effects	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "tender", targets: Some(["cub"]), pay: None, x: None })
@@ -3248,7 +3246,6 @@ scenarios/cards/sun-blessed-healer.yaml	mana-value-three-cannot-return	unsupport
 scenarios/cards/sun-blessed-healer.yaml	not-from-an-opponents-graveyard	unsupported	adapter	cast.kicked
 scenarios/cards/sun-blessed-healer.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/sun-blessed-healer.yaml	x-is-zero-in-the-graveyard	unsupported	adapter	cast.kicked
-scenarios/cards/sun-titan.yaml	mana-value-in-graveyard-ignores-cost-reduction-and-refuses-mv-four	prompt	untriaged	step 1 attack: ChooseTargets asked of alice
 scenarios/cards/sunblast-angel.yaml	destroys-itself-if-tapped-before-resolution	unsupported	adapter	activate.tap
 scenarios/cards/sunhome-fortress-of-the-legion.yaml	double-strike-after-normal-combat-damage-adds-no-extra-step	unsupported	adapter	step 3 activate: which ability
 scenarios/cards/sunhome-fortress-of-the-legion.yaml	double-strike-to-first-striker-after-first-damage-hits-again	unsupported	adapter	step 3 activate: which ability
@@ -4173,7 +4170,6 @@ scenarios/core/kicker.yaml	copy-of-a-kicked-spell-is-kicked	unsupported	adapter	
 scenarios/core/kicker.yaml	copying-kicked-spell-on-stack-produces-kicked-copy-while-unkicked-copy-is-unkicked	unsupported	adapter	cast.kicked
 scenarios/core/kicker.yaml	kicked-spell-uses-its-kicked-text	unsupported	adapter	cast.kicked
 scenarios/core/kicker.yaml	kicker-paid-only-once	unsupported	adapter	cast.kicked
-scenarios/core/kindred.yaml	kindred-permanent-card-depends-on-other-card-type	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "spiral", targets: Some(["tarfire"]), pay: None, x: None })
 scenarios/core/kindred.yaml	kindred-spell-has-creature-subtype-and-follows-other-card-type-rules	unsupported	adapter	start in upkeep
 scenarios/core/land-subtypes.yaml	common-land-with-basic-land-type-is-not-basic	unsupported	adapter	step 5 illegal: which ability
 scenarios/core/land-subtypes.yaml	desert-can-sacrifice-itself-for-sacrifice-a-desert-cost	unsupported	adapter	activate.sacrifice

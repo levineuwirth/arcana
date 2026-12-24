@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn tutor_rebel(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     // A Rebel permanent card with mana value 3 or less.
-    let filter = script::subtype_filter(reg, "Rebel").with_max_cmc(3);
+    let filter = script::subtype_filter(reg, "Rebel").permanent_card().with_max_cmc(3);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter,

@@ -73,7 +73,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     // ability" — any graveyard card is targetable.
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::default(),
+                        filter: ObjectFilter::permanent(),
                     },
                     count: TargetCount::Any,
                     controller: None,

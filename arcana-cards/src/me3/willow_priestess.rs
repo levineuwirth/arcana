@@ -78,7 +78,7 @@ fn put_faerie_from_hand(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Faerie");
+    let filter = script::subtype_filter(reg, "Faerie").permanent_card();
     vec![Effect::PutFromHandOntoBattlefield {
         player: ctx.controller,
         filter,
