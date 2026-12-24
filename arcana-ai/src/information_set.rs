@@ -19,6 +19,12 @@
 //! | Perspective's own hand                   | yes                                         |
 //! | Opponent's hand                          | no — unless id ∈ `perspective.known_cards`  |
 //! | Any library (incl. own)                  | no — unless id ∈ `perspective.known_cards`  |
+//! | Any card the perspective's pending choice shows it | yes ([`arcana_core::view::shown_by_pending_choice`]) |
+//!
+//! A library that the answer to the pending choice shuffles, the one a
+//! search is going through, is given in the order of its ids and not in its
+//! own: the order is about to be lost, and a world built on it would carry
+//! the game's order through the game's own shuffle.
 //! | Battlefield                              | yes                                         |
 //! | Graveyard / Stack / Exile / Command      | yes                                         |
 //! | Face-down on battlefield (Morph/Manifest) | **deferred to v1**                         |
@@ -129,6 +135,21 @@ impl ObservableState {
 /// # Panics
 /// Panics if `perspective` is out of range for `state.players`.
 pub fn project(state: &GameState, perspective: PlayerId) -> ObservableState {
+    project_showing(state, perspective, true)
+}
+
+/// The projection before roadmap A1.5gu, which hid from a player the cards
+/// their own pending scry, dig or search was showing them. Test builds only:
+/// the arm a head-to-head measures the repair against
+/// ([`crate::search::ShownRule::Hidden`]).
+#[cfg(test)]
+pub(crate) fn project_hiding_what_a_choice_shows(
+    state: &GameState, perspective: PlayerId,
+) -> ObservableState {
+    project_showing(state, perspective, false)
+}
+
+fn project_showing(state: &GameState, perspective: PlayerId, shown: bool) -> ObservableState {
     assert!(
         (perspective as usize) < state.players.len(),
         "perspective {perspective} out of range for {} players",
@@ -140,12 +161,21 @@ pub fn project(state: &GameState, perspective: PlayerId) -> ObservableState {
 
     // Snapshot perspective's known_cards. We hold it by-value so the
     // borrow-checker doesn't flag the iter_mut on objects below.
-    let known: HashSet<ObjectId> = projected
+    let mut known: HashSet<ObjectId> = projected
         .player(perspective)
         .known_cards
         .iter()
         .copied()
         .collect();
+    // What the perspective's own pending choice is showing it: the cards of
+    // a scry, the candidates of a pick, an explored card. A library the
+    // answer shuffles keeps no order of its own.
+    if shown {
+        known.extend(arcana_core::view::shown_by_pending_choice(state, perspective));
+        if let Some(owner) = arcana_core::view::library_shuffled_by_pending_choice(state) {
+            projected.player_mut(owner).library_top_to_bottom.sort_unstable();
+        }
+    }
 
     projected.objects.for_each_mut(|obj| {
         if !is_visible(perspective, obj, &known) {
@@ -993,14 +1023,15 @@ mod tests {
         let _ = project(&state, 5);
     }
 
-    /// The reason the web layer builds the search picker from the AUTHORITATIVE
-    /// state, not the information-set projection: a library is a hidden zone, so
-    /// `project` anonymizes it — building the picker from the projection would
-    /// show blank cards (the "every card is blank/Aura" bug). `project`
-    /// anonymizes IN PLACE (object ids preserved), so the same `legal` slice
-    /// indexes both states.
+    /// A player searching their library is looking at it, and the projection
+    /// for that player shows the cards the search may find while it is
+    /// pending: a library is hidden from its owner at every other time, and
+    /// from the other player at all times (roadmap A1.5gu). Before the repair the projection
+    /// blanked the cards a search names, so the web layer builds a person's
+    /// picker from the authoritative state, and every sampled bot answered a
+    /// search on worlds that held other cards under those ids.
     #[test]
-    fn search_picker_needs_the_authoritative_state_not_the_projection() {
+    fn a_search_shows_the_searcher_what_it_may_find_and_nobody_else() {
         use arcana_core::actions::{ChoiceContext, ChoiceKind};
         use arcana_core::objects::{Characteristics, GameObject, NULL_OBJECT_ID};
         use arcana_core::registry::CardRegistry;
@@ -1015,22 +1046,23 @@ mod tests {
         chars.name = name;
         state.objects.insert(GameObject::new(id, 0, Zone::Library(0), 1, chars));
         state.player_mut(0).library_top_to_bottom = vec![id];
+        assert!(project(&state, 0).is_anonymous(id), "not searching: their own library is hidden");
+
         state.push_pending_choice(
             0, ChoiceContext::ResolvingStack(NULL_OBJECT_ID),
             ChoiceKind::PickCards { candidates: vec![id], min: 1, max: 1 });
-
         let legal = arcana_core::legal_actions::legal_actions(&state, &reg);
 
-        // Authoritative state → the real card name surfaces.
-        let ch = build_choice_view(&state, &reg, 0, &legal).expect("picker");
-        assert_eq!(ch.options.len(), 1);
+        let searching = project(&state, 0);
+        assert!(!searching.is_anonymous(id), "the searcher is looking at it");
+        let ch = build_choice_view(&searching.state, &reg, 0, &legal).expect("picker");
         assert_eq!(ch.options[0].card.name, "Scalding Tarn");
+        assert!(project(&state, 1).is_anonymous(id), "the other player is not");
 
-        // The projection anonymizes the searcher's own (hidden) library, so the
-        // same picker built from it loses the name — what the bug looked like.
-        let projected = project(&state, 0);
-        assert!(projected.is_anonymous(id), "own library is hidden → anonymized");
-        let ch2 = build_choice_view(&projected.state, &reg, 0, &legal).expect("picker");
-        assert_ne!(ch2.options[0].card.name, "Scalding Tarn");
+        // The arm kept for measuring the repair is the projection as it was.
+        let before = project_hiding_what_a_choice_shows(&state, 0);
+        assert!(before.is_anonymous(id));
+        let ch = build_choice_view(&before.state, &reg, 0, &legal).expect("picker");
+        assert_ne!(ch.options[0].card.name, "Scalding Tarn");
     }
 }
