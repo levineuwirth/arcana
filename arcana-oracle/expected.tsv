@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10378
+selected	10401
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrade.yaml	instant-speed-on-opponents-turn-and-target-removed-in-response	unsupported	adapter	cast.mode
 scenarios/cards/abrade.yaml	mode-1-and-mode-2-target-restrictions	unsupported	adapter	cast.mode
@@ -432,6 +432,7 @@ scenarios/cards/boldwyr-intimidator.yaml	warrior-ability-replaces-all-creature-t
 scenarios/cards/bonded-fetch.yaml	draw-and-discard-happen-together-before-triggers-or-actions	fail	untriaged	step 7 expect: alice has 20 life, not 19
 scenarios/cards/boneknitter.yaml	cannot-target-non-zombie-or-self-when-not-a-zombie	unsupported	adapter	cast.using
 scenarios/cards/book-of-rass.yaml	cannot-pay-more-life-than-current-life-total	fail	untriaged	step 4 illegal: accepted an illegal move: Activate(Play { card: "book", targets: None, pay: Some(["p3", "p4"]), x: None })
+scenarios/cards/boosted-sloop.yaml	triggers-when-crewed-sloop-does-not-attack	unsupported	adapter	activate.tap
 scenarios/cards/boreal-elemental.yaml	increase-applied-before-reduction-and-mana-value-unchanged	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["boreal"]), pay: None, x: None })
 scenarios/cards/boros-charm.yaml	mode-1-deals-4-damage-to-player	unsupported	adapter	cast.mode
 scenarios/cards/boros-charm.yaml	mode-1-deals-4-to-planeswalker-and-cannot-target-creature	unsupported	adapter	cast.mode
@@ -489,6 +490,7 @@ scenarios/cards/burden-of-guilt.yaml	control-change-transfers-who-can-activate-a
 scenarios/cards/burden-of-guilt.yaml	only-auras-controller-can-activate-tap-ability	fail	untriaged	step 8 activate: refused a legal move: Activate(Play { card: "burden", targets: None, pay: Some(["p2"]), x: None })
 scenarios/cards/burdened-aerialist.yaml	gaining-flying-after-blocked-does-not-unblock	unsupported	adapter	setup.object.token_of
 scenarios/cards/burlfist-oak.yaml	put-into-hand-without-draw-does-not-trigger-while-draw-does	unsupported	adapter	cast.mode
+scenarios/cards/burner-rocket.yaml	cannot-target-uncrewed-rocket-must-target-existing-creature-even-if-crewed-in-response	unsupported	adapter	activate.tap
 scenarios/cards/burning-anger.yaml	uses-last-known-power-when-creature-leaves-before-resolution	unsupported	adapter	activate.from
 scenarios/cards/burning-anger.yaml	uses-power-at-resolution-when-power-changes-on-stack	unsupported	adapter	activate.from
 scenarios/cards/burning-prophet.yaml	trigger-resolves-before-draw-spell-scry-changes-drawn-card	partial	adapter	object.shown_to
@@ -913,9 +915,12 @@ scenarios/cards/despotic-scepter.yaml	destroys-owned-permanent-controlled-by-opp
 scenarios/cards/despotic-scepter.yaml	token-owned-by-player-who-created-it	fail	untriaged	step 8 illegal: accepted an illegal move: Activate(Play { card: "scepter", targets: Some(["bob_human"]), pay: None, x: None })
 scenarios/cards/destroy-the-evidence.yaml	no-land-in-library-reveals-and-mills-all	fail	untriaged	step 2 expect: cub zone is library, not graveyard; lions zone is library, not graveyard; bolt zone is library, not graveyard; bob's library has 3 cards, not 0;
 scenarios/cards/destroy-the-evidence.yaml	stops-at-first-land-card-in-library	fail	untriaged	step 2 expect: cub zone is library, not graveyard; lib_forest zone is library, not graveyard; bob's library has 3 cards, not 1; bob's library: lions breaks top;
+scenarios/cards/detention-chariot.yaml	leaving-after-trigger-resolves-exiles-then-returns-target	unsupported	adapter	cast.mode
+scenarios/cards/detention-chariot.yaml	leaving-before-trigger-resolves-never-exiles-target	unsupported	adapter	cast.mode
 scenarios/cards/deviant-glee.yaml	control-change-of-enchanted-creature-transfers-who-can-activate	unsupported	adapter	activate.from
 scenarios/cards/deviant-glee.yaml	only-enchanted-creatures-controller-can-activate-trample-ability	unsupported	adapter	activate.from
 scenarios/cards/devilish-valet.yaml	sequential-triggers-compound-using-power-at-each-resolution	partial	untriaged	never asked for trigger_order
+scenarios/cards/devoted-caretaker.yaml	creature-protected-from-instant-and-sorcery-targeting-and-damage	unsupported	adapter	cast.mode
 scenarios/cards/devoted-caretaker.yaml	noncreature-permanent-protected-from-instant-and-sorcery-targeting	fail	untriaged	step 4 expect: anthem_a zone is graveyard, not battlefield
 scenarios/cards/devout-chaplain.yaml	summoning-sick-chaplain-cannot-activate-even-with-non-sick-humans	unsupported	adapter	activate.tap
 scenarios/cards/devout-chaplain.yaml	summoning-sick-humans-can-be-tapped-to-pay-cost-when-chaplain-is-not-sick	unsupported	adapter	activate.tap
@@ -1086,6 +1091,7 @@ scenarios/cards/emmara-soul-of-the-accord.yaml	triggered-not-activated-attacking
 scenarios/cards/empyrean-eagle.yaml	marked-damage-becomes-lethal-when-eagle-leaves	unsupported	adapter	cast.mode
 scenarios/cards/empyrial-armor.yaml	losing-cards-in-hand-can-make-marked-damage-lethal	unsupported	adapter	cast.kicked
 scenarios/cards/encase-in-ice.yaml	falls-off-when-enchanted-creature-stops-being-red-or-green	fail	untriaged	step 3 expect: encase zone is battlefield, not graveyard; alice's graveyard: encase breaks includes
+scenarios/cards/encase-in-ice.yaml	falls-off-when-enchanted-permanent-stops-being-a-creature	unsupported	adapter	activate.tap
 scenarios/cards/encase-in-ice.yaml	stays-tapped-in-untap-step-but-can-be-untapped-by-spells-and-abilities	fail	untriaged	step 1 expect: goblin tapped is false, not true
 scenarios/cards/end-raze-forerunners.yaml	creature-gained-control-of-later-gets-no-bonus	fail	untriaged	step 5 expect: bob_cub controller is player 1, not alice
 scenarios/cards/enduring-scalelord.yaml	creature-entering-with-counters-triggers-scalelord-once	partial	untriaged	never asked for may
@@ -4652,6 +4658,8 @@ scenarios/templates/becomes-1.yaml	living-brain-animates-and-untaps-artifact-unt
 scenarios/templates/becomes-1.yaml	living-brain-cannot-target-equipment	fail	untriaged	step 0 pass_until: accepted targets ["gear"] for brain
 scenarios/templates/becomes-1.yaml	quirion-druid-animates-land-indefinitely	fail	untriaged	step 2 expect: mountain types is [Land], not [Creature, Land]; mountain colors is [], not [green]; mountain power is None, not 2; mountain toughness is None, no
 scenarios/templates/becomes-1.yaml	quirion-druid-can-target-opponents-land	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "druid_a", targets: Some(["bob_plains"]), pay: None, x: None })
+scenarios/templates/becomes-2.yaml	voyager-glidecar-activation-cost-restrictions	unsupported	adapter	activate.tap
+scenarios/templates/becomes-2.yaml	voyager-glidecar-animates-gains-flying-and-counter-until-eot	unsupported	adapter	activate.tap
 scenarios/templates/blocking-restrictions-1.yaml	battlefield-percher-blocks-only-flyers-and-only-affects-itself	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("percher", "cub")])
 scenarios/templates/blocking-restrictions-1.yaml	battlefield-percher-restriction-overrides-must-be-blocked	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("percher", "cub")])
 scenarios/templates/blocking-restrictions-1.yaml	boldwyr-intimidator-cowards-cant-block-warriors-but-non-matching-blocks-allowed	unsupported	adapter	step 0 activate: which ability
@@ -5255,6 +5263,8 @@ scenarios/templates/random-card-selection-1.yaml	exalted-flamer-returns-sole-sor
 scenarios/templates/random-card-selection-1.yaml	minotaur-explorer-decline-discard-sacrifices-only-self	prompt	untriaged	step 5 pass: PickCards asked of alice
 scenarios/templates/random-card-selection-1.yaml	minotaur-explorer-pay-random-discard-keeps-creature	fail	untriaged	step 6 expect: explorer zone is graveyard, not battlefield; alice's graveyard has 2 cards, not 1
 scenarios/templates/regenerate-1.yaml	cant-be-regenerated-duration-allows-activation-later-but-blocks-shield	fail	untriaged	step 8 expect: apparition zone is battlefield, not graveyard
+scenarios/templates/removal-and-control-1.yaml	explosive-getaway-exiled-token-ceases-to-exist-and-does-not-return	unsupported	adapter	setup.object.token_of
+scenarios/templates/removal-and-control-1.yaml	explosive-getaway-zero-targets-resolves-and-returns-nothing	partial	adapter	player.exile
 scenarios/templates/removal-and-control-1.yaml	final-judgment-exiling-creatures-does-not-trigger-dies	unsupported	adapter	setup.object.token_of
 scenarios/templates/removal-and-control-1.yaml	reckless-spite-indestructible-target-survives-while-other-is-destroyed	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "spite", targets: Some(["zetalpa", "cub"]), pay: None, x: None })
 scenarios/templates/removal-and-control-1.yaml	reckless-spite-one-target-illegal-still-destroys-the-other	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "spite", targets: Some(["cub", "lions"]), pay: None, x: None })
@@ -5404,6 +5414,11 @@ scenarios/templates/stack-library-zones-3.yaml	skalla-wolf-may-decline-when-gree
 scenarios/templates/stack-library-zones-3.yaml	skalla-wolf-no-green-card-in-top-five-ignores-forest-and-sixth	prompt	untriaged	step 4 pass: PickCards asked of alice
 scenarios/templates/stack-library-zones-3.yaml	skalla-wolf-refuses-choosing-two-green-cards	fail	untriaged	step 5 expect: alice's library: sixth breaks top
 scenarios/templates/stack-library-zones-3.yaml	skalla-wolf-refuses-forest-and-non-green-card	fail	untriaged	step 5 expect: alice's library: sixth breaks top
+scenarios/templates/stack-library-zones-3.yaml	trip-up-noncreature-permanent-owner-chooses-top	unsupported	adapter	choices.option
+scenarios/templates/stack-library-zones-3.yaml	trip-up-owner-chooses-bottom	unsupported	adapter	choices.option
+scenarios/templates/stack-library-zones-3.yaml	trip-up-refuses-land-animated-land-player-and-graveyard-card	unsupported	adapter	choices.option
+scenarios/templates/stack-library-zones-3.yaml	trip-up-stolen-permanent-owner-chooses-and-gets-it	unsupported	adapter	choices.option
+scenarios/templates/stack-library-zones-3.yaml	trip-up-token-ceases-to-exist-after-moving	unsupported	adapter	setup.object.token_of
 scenarios/templates/statics-1.yaml	aether-figment-cant-be-blocked-overrides-must-block	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("cub", "figment")])
 scenarios/templates/statics-1.yaml	aether-figment-cant-be-blocked-while-other-creatures-can	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("cub", "figment")])
 scenarios/templates/statics-1.yaml	arcane-teachings-buffs-and-grants-ping-to-enchanted-creature	unsupported	adapter	activate.from
