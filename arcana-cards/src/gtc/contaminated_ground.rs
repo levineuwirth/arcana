@@ -4,7 +4,7 @@
 //! "Enchant land. Enchanted land is a Swamp. Whenever enchanted land
 //!  becomes tapped, its controller loses 2 life."
 //!
-//! ETB installs an `attached_subtypes` making the host a Swamp. A host
+//! ETB installs an `attached_set_land_types` making the host a Swamp. A host
 //! `AttachedCreatureDoes(SelfBecomesTapped)` trigger makes the host's
 //! controller lose 2 life (host reached via `source.attached_to`).
 
@@ -73,7 +73,7 @@ fn etb_make_swamp(
     let mut s = SubtypeSet::default();
     s.0.insert(swamp);
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_subtypes(
+        effect: ContinuousEffect::attached_set_land_types(
             trig.source,
             s,
             Duration::WhileSourceOnBattlefield,

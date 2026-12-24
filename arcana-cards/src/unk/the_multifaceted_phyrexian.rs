@@ -9,14 +9,13 @@
 //! * "Pay 1 life, Sacrifice another creature: Target creature an opponent
 //!   controls becomes a 3/3 green Elk creature." — modeled as an activated
 //!   ability whose cost is `life: 1` + `sacrifice_other` (a creature). The
-//!   resolver sets the target's base P/T to 3/3, sets its color to green,
-//!   and makes it a creature (the "Elk" creature SUBTYPE is not expressible
-//!   — no add-subtype effect — so only the expressible parts are emitted).
+//!   resolver sets the target's base P/T to 3/3, its color to green, its
+//!   card types to creature and its creature types to Elk.
 //! * "Fixed commander ninjutsu — {B}{B}, Discard a card" — the commander
 //!   ninjutsu cast mechanic is not modeled by the engine; GAP'd.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -95,7 +94,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn become_elk(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else {
         return Vec::new();
@@ -103,9 +102,10 @@ fn become_elk(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // "becomes a 3/3 green Elk creature" (indefinitely). The "Elk" creature
-    // SUBTYPE is not expressible (no add-subtype effect); set the
-    // expressible parts: base 3/3, green, and a creature.
+    // "becomes a 3/3 green Elk creature" (indefinitely): base 3/3, green,
+    // and a creature that is an Elk and nothing else.
+    let mut elk = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Elk") { elk.0.insert(sym); }
     vec![
         Effect::SetBasePT {
             target: *id,
@@ -118,10 +118,15 @@ fn become_elk(
             colors: ColorSet::green(),
             duration: Duration::Permanent,
         },
-        Effect::AddType {
-            target: *id,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::Permanent,
+        // "Becomes a ... Elk creature": the card types and the creature
+        // types are set (CR 205.1a).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                *id, *id, TypeLine::CREATURE.into(), Duration::Permanent),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                *id, *id, elk, Duration::Permanent),
         },
     ]
 }

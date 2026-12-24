@@ -141,6 +141,32 @@ fn a_swamp_keeps_one_black_ability() {
         "no second {{T}}: Add {{B}} from a type it already prints");
 }
 
+/// A1.5iu: a Forest whose land types are set to Island (Spreading Seas,
+/// "Enchanted land is an Island") is an Island and no Forest (CR 305.7),
+/// and taps for {U} by its new type. The same rule takes the ability the
+/// card prints, and the engine does not: index 0 still adds {G}.
+#[test]
+fn a_forest_made_an_island_is_no_forest_and_taps_for_blue() {
+    use arcana_core::layers::ContinuousEffect;
+    use arcana_core::types::SubtypeSet;
+    let r = registry();
+    let mut s = table(0);
+    let forest = enter(&mut s, &r, 0, "Forest");
+    let mut island = SubtypeSet::default();
+    island.0.insert(r.interner().lookup("Island").expect("a land type is interned"));
+    s.add_continuous_effect(ContinuousEffect::set_land_types(forest, forest, island, Duration::EndOfTurn));
+    let now = s.compute_characteristics(forest).expect("on the battlefield");
+    let names: Vec<&str> = now.subtypes.iter().map(|t| r.interner().resolve(t).unwrap()).collect();
+    assert_eq!(names, ["Island"]);
+    assert!(now.types.is_land() && now.supertypes.has(arcana_core::types::SupertypeSet::BASIC),
+        "its card type and supertype stay");
+    assert_eq!(produced(&s, &r, forest),
+        vec![(0, vec![ManaColor::Green]), (1, vec![ManaColor::Blue])],
+        "{{U}} by the type it has; the printed {{G}} is not yet taken");
+    s.expire_end_of_turn_effects();
+    assert_eq!(produced(&s, &r, forest), vec![(0, vec![ManaColor::Green])]);
+}
+
 #[test]
 fn a_plains_card_in_the_library_is_not_a_swamp() {
     let r = registry();

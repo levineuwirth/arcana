@@ -7,15 +7,15 @@
 //! * `+2`: Create a Food token. (Functional via
 //!   `Effect::CreateCommodityToken`.)
 //! * `+1`: Target artifact or creature loses all abilities and becomes a
-//!   green Elk creature with base power and toughness 3/3. (Functional for
-//!   creature type + lose-all-abilities + base 3/3 + green; the Elk subtype overlay /
-//!   strip-other-types is omitted — no subtype-set effect in the surface.)
+//!   green Elk creature with base power and toughness 3/3. (Its card
+//!   types are set to creature and its creature types to Elk, with
+//!   lose-all-abilities, base 3/3 and green.)
 //! * `−5`: Exchange control of an artifact/creature you control and a
 //!   small creature an opponent controls. GAP — a two-way control exchange
 //!   isn't expressible (`ChangeControl` is one-directional).
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -112,18 +112,24 @@ fn plus_two_food(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistr
     }]
 }
 
-fn plus_one_elk(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+fn plus_one_elk(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    // Functional: lose all abilities, base 3/3, becomes green. The Elk
-    // subtype overlay and strip-other-types are omitted (no subtype-set
-    // effect in the demonstrated surface).
+    // Lose all abilities, base 3/3, green, and a creature that is an Elk
+    // and nothing else.
+    let mut elk = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Elk") { elk.0.insert(sym); }
     vec![
-        Effect::AddType {
-            target: *id,
-            types: TypeLine::CREATURE.into(),
-            duration: Duration::WhileSourceOnBattlefield,
+        // "Becomes a ... Elk creature": the card types and the creature
+        // types are set (CR 205.1a).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_card_types(
+                *id, *id, TypeLine::CREATURE.into(), Duration::WhileSourceOnBattlefield),
+        },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::set_creature_types(
+                *id, *id, elk, Duration::WhileSourceOnBattlefield),
         },
         Effect::LoseAllAbilities {
             target: *id,

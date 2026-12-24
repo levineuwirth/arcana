@@ -6,9 +6,9 @@
 //!  Enchanted land is an Island."
 //!
 //! On ETB the controller draws a card. The land-type change is an
-//! attached_subtypes(Island) install resolved from the interner at
-//! effect time. NOTE: the printed card REPLACES the land's types with
-//! Island; attached_subtypes is additive, the nearest available builder.
+//! attached_set_land_types(Island) install resolved from the interner at
+//! effect time, which replaces the land's land types with Island.
+//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -70,7 +70,7 @@ fn etb_install(
             count: 1,
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_subtypes(
+            effect: ContinuousEffect::attached_set_land_types(
                 trig.source,
                 grant,
                 Duration::WhileSourceOnBattlefield,
