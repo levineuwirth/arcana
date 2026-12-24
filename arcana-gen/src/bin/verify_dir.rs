@@ -34,7 +34,8 @@ use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
     damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
-    permanent_card_reason, stub_reason_with_oracle, token_name_reason, type_mask_reason,
+    graveyard_whose_reason, permanent_card_reason, stub_reason_with_oracle, token_name_reason,
+    type_mask_reason,
 };
 use arcana_gen::structural::{render_harness, Expected};
 use arcana_gen::verify::{
@@ -375,6 +376,7 @@ fn outcomes_batched<'a>(
         } else if let Some(reason) = damage_recipient_reason(&oracle, &src)
             .or_else(|| type_mask_reason(&oracle, &src))
             .or_else(|| permanent_card_reason(&oracle, &src))
+            .or_else(|| graveyard_whose_reason(&src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -651,6 +653,10 @@ fn verify_one(
     }
     // Layer 3g: "permanent card" written as any card (A1.5jh).
     if let Some(reason) = permanent_card_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3h: a graveyard target that does not say whose (A1.5cz).
+    if let Some(reason) = graveyard_whose_reason(source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

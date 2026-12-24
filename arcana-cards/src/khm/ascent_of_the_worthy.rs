@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::creature(),
                     },
-                    count: TargetCount::Exactly(1), controller: None,
+                    count: TargetCount::Exactly(1), controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

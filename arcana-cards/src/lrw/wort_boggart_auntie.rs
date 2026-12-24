@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: goblin_filter,
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

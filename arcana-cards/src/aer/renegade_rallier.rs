@@ -65,7 +65,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }
                 .owned_by(ControllerConstraint::You),
                 count: TargetCount::Exactly(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
         }),
     )

@@ -61,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::new().with_colors(ColorSet::black()),
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

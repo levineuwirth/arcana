@@ -13,7 +13,9 @@ use arcana_core::registry::{
     CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -61,7 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::default(),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::Any),
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

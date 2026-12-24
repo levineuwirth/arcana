@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: ObjectFilter::permanent().without_types(TypeLine::LAND.into()),
                 },
                 count: TargetCount::UpTo(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
         }),
     )

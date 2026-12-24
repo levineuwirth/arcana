@@ -60,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             .with_max_cmc(2),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             })
             .with_triggered_ability(TriggeredAbilityDef {

@@ -22,7 +22,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -56,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
         },
         count: TargetCount::UpTo(1),
-        controller: None,
+        controller: Some(ControllerConstraint::Any),
     };
 
     reg.register(

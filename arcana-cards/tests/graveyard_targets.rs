@@ -4,9 +4,14 @@
 //!
 //! A "permanent card" is one that could be put onto the battlefield, so not
 //! an instant or a sorcery (CR 110.4a, A1.5jh).
+//!
+//! A target is legal only if it is what the ability names (CR 115.1), and
+//! "your graveyard" is one player's: each player has their own (CR 404.1). A
+//! card in a graveyard has no controller, so its owner stands in, and every
+//! requirement states whose graveyard it means (A1.5cz).
 
 use arcana_core::objects::{GameObject, ObjectId, NULL_OBJECT_ID};
-use arcana_core::registry::CardRegistry;
+use arcana_core::registry::{AlternateFace, CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetFilter, TargetRequirement};
@@ -70,4 +75,70 @@ fn a_subtype_alone_does_not_ask_for_a_permanent_card() {
         let permanents = goblins.clone().permanent_card();
         assert!(!matches(&permanents, tarfire) && matches(&permanents, guide));
     }
+}
+
+/// Every target requirement the registry holds for a card.
+fn requirements(def: &CardDefinition) -> Vec<&TargetRequirement> {
+    fn spell(a: &SpellAbilityDef) -> impl Iterator<Item = &TargetRequirement> {
+        a.target_requirements.iter().chain(a.modal.iter().flat_map(|m| &m.clauses)
+            .flat_map(|c| &c.target_requirements))
+    }
+    let back = def.alternate_face.as_ref().and_then(|f| match f {
+        AlternateFace::Adventure(f) | AlternateFace::Mdfc(f) | AlternateFace::Split(f)
+            | AlternateFace::Transform(f) => f.spell_ability.as_ref(),
+    });
+    def.spell_ability.iter().chain(back).flat_map(spell)
+        .chain(def.activated_abilities.iter().flat_map(|a| &a.target_requirements))
+        .chain(def.triggered_abilities.iter().flat_map(|a| &a.target_requirements))
+        .chain(def.trigger_modes.iter().flat_map(|(_, modes)| modes)
+            .flat_map(|m| &m.target_requirements))
+        .collect()
+}
+
+/// `Zone::Graveyard(0)` names a kind of zone and not player 0's, so a
+/// requirement that says nothing more reaches every graveyard. It has to say
+/// `You`, `Opponent` or `Any`, itself or in its filter.
+#[test]
+fn every_graveyard_target_says_whose() {
+    let reg = arcana_cards::build_catalog();
+    let (mut said, mut silent) = (0, Vec::new());
+    for (_, def) in reg.iter() {
+        for r in requirements(def) {
+            // `owned_by` wraps a filter, and says whose itself.
+            let (mut inner, mut owned) = (&r.filter, false);
+            while let TargetFilter::OwnedBy { filter, .. } = inner { (inner, owned) = (&**filter, true) }
+            let TargetFilter::Card { zone: Zone::Graveyard(_), filter } = inner else { continue };
+            if owned || r.controller.is_some() || filter.controller.is_some() { said += 1 }
+            else { silent.push(reg.interner().resolve(def.name).unwrap_or("?").to_string()) }
+        }
+    }
+    silent.dedup();
+    assert!(silent.is_empty(), "{} cards target a graveyard and do not say whose: {silent:?}", silent.len());
+    assert!(said > 700, "the walk still finds them: {said}");
+}
+
+#[test]
+fn your_graveyard_is_yours_and_an_opponents_is_theirs() {
+    let reg = arcana_cards::build_catalog();
+    let mut s = GameState::new(2, 0);
+    let mine = put(&mut s, &reg, 0, Zone::Graveyard(0), "Grizzly Bears");
+    let theirs = put(&mut s, &reg, 1, Zone::Graveyard(1), "Grizzly Bears");
+    for (name, whose) in [
+        ("Zombify", [true, false]), ("Regrowth", [true, false]), ("Fungal Rebirth", [true, false]),
+        ("Obzedat's Aid", [true, false]), ("Bringer of the White Dawn", [true, false]),
+        ("Jailbreak", [false, true]), ("Ink-Eyes, Servant of Oni", [false, true]),
+        ("Scavenging Ooze", [true, true]), ("Soul of Windgrace", [true, true]),
+    ] {
+        // The type is not at issue here: any requirement that is about one.
+        let r = &graveyard_requirements(&reg, name)[0];
+        let ask = |id: ObjectId| {
+            let TargetFilter::Card { filter, .. } = &r.filter else { unreachable!() };
+            let owner = s.objects.get(id).unwrap().owner;
+            [&r.controller, &filter.controller].into_iter().flatten().all(|c| c.matches(owner, 0))
+        };
+        assert_eq!([ask(mine), ask(theirs)], whose, "{name}");
+    }
+    // And through the rule itself.
+    assert!(may_target(&reg, "Zombify", &s, mine) && !may_target(&reg, "Zombify", &s, theirs));
+    assert!(may_target(&reg, "Scavenging Ooze", &s, mine) && may_target(&reg, "Scavenging Ooze", &s, theirs));
 }

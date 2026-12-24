@@ -12,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetFilter, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: arcana_core::targets::ObjectFilter::creature(),
                     },
                     count: arcana_core::targets::TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

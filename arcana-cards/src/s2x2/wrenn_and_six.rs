@@ -20,7 +20,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter,
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
@@ -59,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: true,

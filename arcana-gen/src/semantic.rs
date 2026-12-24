@@ -704,6 +704,24 @@ pub fn permanent_card_reason(oracle: &str, source: &str) -> Option<String> {
     ))
 }
 
+/// A requirement that targets a card in a graveyard and does not say whose
+/// (A1.5cz). `Zone::Graveyard(0)` is the kind of zone, not player 0's, so it
+/// reaches every graveyard whatever the text says.
+pub fn graveyard_whose_reason(source: &str) -> Option<String> {
+    let clean = strip_comments(source);
+    clean.match_indices("TargetFilter::Card").find_map(|(at, pick)| {
+        let rest = &clean[at + pick.len()..];
+        // To the end of the requirement: its `controller` field is the last.
+        let rest = &rest[..rest.find("TargetFilter::").unwrap_or(rest.len())];
+        let end = rest.find("controller: None")?;
+        (rest[..end].contains("Zone::Graveyard") && !rest[..end].contains("ControllerConstraint"))
+            .then(|| "layer-3 graveyard-whose: a requirement targets a card in a graveyard and \
+                does not say whose — set `controller: Some(ControllerConstraint::You)` for \
+                \"your graveyard\", `Opponent` for \"an opponent's\", `Any` for \"a graveyard\""
+                .to_string())
+    })
+}
+
 fn strip_comments(s: &str) -> String {
     let b = s.as_bytes();
     let mut out = String::with_capacity(s.len());
@@ -737,6 +755,24 @@ mod tests {
     /// planeswalker does: a creature whose text is an activated ability,
     /// an Adventure, either kind of double-faced creature, a Saga, a
     /// Class, a battle (roadmap A1.5hq).
+    #[test]
+    fn a_graveyard_target_has_to_say_whose() {
+        let req = |filter: &str, whose: &str| format!(
+            "TargetRequirement {{ filter: TargetFilter::Card {{ zone: Zone::Graveyard(0), \
+             filter: {filter} }}, count: TargetCount::Exactly(1), controller: {whose} }}");
+        let creature = "ObjectFilter::creature()";
+        assert!(graveyard_whose_reason(&req(creature, "None")).is_some());
+        assert!(graveyard_whose_reason(&req(creature, "Some(ControllerConstraint::Any)")).is_none());
+        let yours = "ObjectFilter::creature().controlled_by(ControllerConstraint::You)";
+        assert!(graveyard_whose_reason(&req(yours, "None")).is_none());
+        // The second of two, and one of a permanent, which needs nothing.
+        let two = req(yours, "None") + &req(creature, "None");
+        assert!(graveyard_whose_reason(&two).is_some());
+        let permanent = req(yours, "None")
+            + "TargetRequirement { filter: TargetFilter::Permanent(ObjectFilter::new()), controller: None }";
+        assert!(graveyard_whose_reason(&permanent).is_none());
+    }
+
     #[test]
     fn a_permanent_card_has_to_be_asked_for() {
         let spiral = "Return target permanent card from your graveyard to your hand.";

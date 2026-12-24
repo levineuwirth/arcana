@@ -9,7 +9,9 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -31,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: ObjectFilter::creature(),
                 },
                 count: arcana_core::targets::TargetCount::Exactly(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
             modal: None,
             effect: resolve,

@@ -153,7 +153,7 @@ fn minus_six_emblem(
                         filter: ObjectFilter::creature().with_colors(ColorSet::white()),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }],
         },

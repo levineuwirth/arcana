@@ -21,7 +21,7 @@ use arcana_core::registry::{
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter,
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             filter: ObjectFilter::creature(),
                         },
                         count: TargetCount::Exactly(1),
-                        controller: None,
+                        controller: Some(ControllerConstraint::You),
                     }],
                 },
                 ModeClause {

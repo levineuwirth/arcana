@@ -72,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
                 }.owned_by(ControllerConstraint::You),
                 count: TargetCount::Exactly(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
         })
         .with_trigger_targets(1, lesser_mana_value_than_the_dying),

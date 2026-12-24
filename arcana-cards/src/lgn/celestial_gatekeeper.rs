@@ -67,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: gy_filter,
                     },
                     count: TargetCount::UpTo(2),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

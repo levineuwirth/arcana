@@ -324,6 +324,11 @@ pub enum TargetFilter {
         source_filter: Option<ObjectFilter>,
     },
     /// "Target card in [zone]" — e.g. target card in a graveyard.
+    ///
+    /// Only the kind of zone counts, not the player in it: whose graveyard
+    /// is said by the requirement's `controller` (a card there has its owner
+    /// for one) or by the filter's, and a graveyard target always says it
+    /// (A1.5cz).
     Card { zone: Zone, filter: ObjectFilter },
     /// "Target creature blocking [this creature]" — source-relative
     /// combat pairing (Knight of Dusk, Godo's Irregulars, Flowstone

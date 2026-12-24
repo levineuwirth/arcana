@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             filter: ObjectFilter::creature().with_exact_cmc(1),
                         },
                         count: TargetCount::Exactly(1),
-                        controller: None,
+                        controller: Some(ControllerConstraint::You),
                     },
                     TargetRequirement {
                         filter: TargetFilter::Card {
@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             filter: ObjectFilter::creature().with_exact_cmc(2),
                         },
                         count: TargetCount::Exactly(1),
-                        controller: None,
+                        controller: Some(ControllerConstraint::You),
                     },
                     TargetRequirement {
                         filter: TargetFilter::Card {
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             filter: ObjectFilter::creature().with_exact_cmc(3),
                         },
                         count: TargetCount::Exactly(1),
-                        controller: None,
+                        controller: Some(ControllerConstraint::You),
                     },
                 ],
                 modal: None,

@@ -109,7 +109,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         ),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

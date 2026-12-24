@@ -27,7 +27,7 @@ use arcana_core::effects::KeywordAbility;
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -133,7 +133,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             .with_max_cmc(2),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::Any),
                 }],
             })
             .with_trigger_face_gate(1, 0),

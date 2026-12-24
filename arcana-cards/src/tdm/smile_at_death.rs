@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: ObjectFilter::creature().with_max_power(2),
                 },
                 count: TargetCount::UpTo(2),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
         }),
     )
