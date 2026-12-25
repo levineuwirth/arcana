@@ -3,11 +3,9 @@
 //! Blighted Woodland — nonbasic land.
 //! "{T}: Add {C}." and "{3}{G}, {T}, Sacrifice this land: Search your
 //! library for up to two basic land cards, put them onto the battlefield
-//! tapped, then shuffle." The 'up to two' search is modeled as two
-//! sequential single-card `TutorToBattlefield` searches (shuffle is
-//! automatic).
+//! tapped, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -82,17 +80,9 @@ fn fetch_two_basics(
     let basic_land = ObjectFilter::new()
         .with_types(TypeLine::LAND.into())
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    // 'up to two' — modeled as two sequential single-card searches.
-    vec![
-        Effect::TutorToBattlefield {
-            player: ctx.controller,
-            filter: basic_land.clone(),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: ctx.controller,
-            filter: basic_land,
-            tapped: true,
-        },
-    ]
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(2, basic_land, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

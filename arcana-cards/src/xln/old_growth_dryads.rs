@@ -14,7 +14,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -54,10 +54,16 @@ fn etb_opponents_search_land(
     let opponents = script::opponents(state, trig.controller);
     let effects: Vec<Effect> = opponents
         .into_iter()
-        .map(|p| Effect::TutorToBattlefield {
+        .map(|p| Effect::May {
             player: p,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
+            then: Box::new(Effect::TutorToBattlefield {
+                player: p,
+                filter: ObjectFilter::new()
+                    .with_types(TypeLine::LAND.into())
+                    .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+                tapped: true,
+            }),
+            otherwise: None,
         })
         .collect();
     vec![Effect::Sequence(effects)]

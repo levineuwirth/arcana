@@ -9,9 +9,6 @@
 //!
 //! Firebending is not a usable `KeywordAbility` variant, so its reminder
 //! ability is wired directly as a SelfAttacks trigger that adds {R}{R}.
-//! GAP (fidelity): "this mana lasts until end of combat" is not modeled —
-//! the mana is added to the pool normally (it empties at the next
-//! step/phase boundary as usual rather than persisting through combat).
 //!
 //! The sacrifice trigger fires whenever you sacrifice another permanent you
 //! control and pumps every creature you control +1/+0 until end of turn.
@@ -54,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: firebending_two,
+                effect: firebending,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -73,12 +70,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Firebending 2 — on attack, add {R}{R}.
-fn firebending_two(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP (fidelity): "lasts until end of combat" not modeled.
+/// Firebending 2: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); 2],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 2],
     }]
 }
 

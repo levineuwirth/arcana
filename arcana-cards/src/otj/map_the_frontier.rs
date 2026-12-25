@@ -2,19 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Map the Frontier — `{3}{G}` sorcery. "Search your library for up
 //! to two basic land cards and/or Desert cards, put them onto the
-//! battlefield tapped, then shuffle." TutorToBattlefield fetches a
-//! single card per Effect, and the 'basic OR Desert' disjunction isn't
-//! expressible in one filter. Emit two land tutors as a best-effort
-//! shape; flag the disjunction.
+//! battlefield tapped, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{listed_subtype, CardId, ColorSet, SmallString, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Map the Frontier");
@@ -36,25 +33,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const DESERT: SmallString = listed_subtype("Desert");
+
+fn is_basic_land_or_desert(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(DESERT)
+}
+
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'basic land OR Desert' disjunction; 'up to two' (each
-    // TutorToBattlefield fetches one). We over-fetch a strict subset
-    // (basic land only) and double it — verify will flag the basic/
-    // Desert disjunction and the up-to clause.
-    vec![
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-    ]
+    let filter = ObjectFilter {
+        custom: Some(is_basic_land_or_desert),
+        ..ObjectFilter::default()
+    };
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, filter, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

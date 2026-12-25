@@ -3,18 +3,15 @@
 //! Fork in the Road — `{1}{G}` sorcery. "Search your library for up
 //! to two basic land cards and reveal them. Put one into your hand
 //! and the other into your graveyard. Then shuffle."
-//!
-//! GAP: split-destination tutor (hand vs graveyard) isn't a primitive;
-//! best-effort one basic land to hand.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Fork in the Road");
@@ -40,11 +37,15 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'basic' restriction and split hand/graveyard destinations
-    // aren't primitives; tutor a land to hand instead.
-    vec![Effect::TutorToHand {
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        reveal: true,
+        find: vec![SearchFor {
+            filter: basic_land,
+            to: vec![SearchTo::Hand { reveal: true }, SearchTo::Graveyard],
+        }],
+        different_names: false,
     }]
 }

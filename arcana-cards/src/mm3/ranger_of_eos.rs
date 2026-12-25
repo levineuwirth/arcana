@@ -4,7 +4,7 @@
 //! "When this creature enters, you may search your library for up to two creature
 //! cards with mana value 1 or less, reveal them, put them into your hand, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -55,11 +55,14 @@ fn on_etb(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // TutorToHand supports a single tutor; "up to two" is not directly expressed.
-    // Best-effort: tutor one creature with mana value ≤ 1.
-    vec![Effect::TutorToHand {
+    let small = ObjectFilter::creature().with_max_cmc(1);
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::creature().with_max_cmc(1),
-        reveal: true,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(2, small, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
     }]
 }

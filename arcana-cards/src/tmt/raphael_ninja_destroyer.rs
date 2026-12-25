@@ -6,8 +6,7 @@
 //!   on attackers; not expressible with the demonstrated primitives.
 //!   GAP'd below.
 //! * Enrage — Whenever Raphael is dealt damage, add that much {R}.
-//!   (The "you don't lose this mana as steps and phases end" rider is
-//!   a fidelity gap — the engine drains mana normally.)
+//!   Until end of turn, you don't lose this mana as steps and phases end.
 //!
 //! `Enrage` is not a `KeywordAbility` variant in the usable surface; it
 //! is decomposed into the triggered ability below, so `keywords` is
@@ -66,10 +65,8 @@ fn enrage_add_red(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry
     if n == 0 {
         return Vec::new();
     }
-    // GAP (fidelity): "you don't lose this mana as steps and phases end"
-    // — the engine drains mana on phase/step end as normal.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); n],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_turn(); n],
     }]
 }

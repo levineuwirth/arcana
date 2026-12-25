@@ -11,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shared Roots");
@@ -41,7 +41,9 @@ fn resolve(
 ) -> Vec<Effect> {
     vec![Effect::TutorToBattlefield {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter::new()
+            .with_types(TypeLine::LAND.into())
+            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
         tapped: true,
     }]
 }

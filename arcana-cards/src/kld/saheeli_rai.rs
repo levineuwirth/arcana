@@ -11,11 +11,9 @@
 //!   chosen permanent with the artifact-type overlay + haste + exile rider is
 //!   not expressible. Shell declared.
 //! * `−7`: Search your library for up to three artifact cards with different
-//!   names, put them onto the battlefield, then shuffle. GAP — a multi-card
-//!   "up to three with different names" tutor-to-battlefield is not expressible
-//!   (`Search` / `TutorToBattlefield` are single-card). Shell declared.
+//!   names, put them onto the battlefield, then shuffle.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -25,6 +23,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -119,9 +118,13 @@ fn minus_two(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) 
     Vec::new()
 }
 
-/// `−7`: tutor up to three differently-named artifacts to the battlefield.
-fn ultimate(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: multi-card "up to three artifact cards with different names" tutor to
-    // battlefield is not expressible (Search/TutorToBattlefield are single).
-    Vec::new()
+/// `−7`: search for up to three artifact cards with different names, put them
+/// onto the battlefield.
+fn ultimate(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let artifact = ObjectFilter::new().with_types(TypeLine::ARTIFACT.into());
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(3, artifact, SearchTo::Battlefield { tapped: false })],
+        different_names: true,
+    }]
 }

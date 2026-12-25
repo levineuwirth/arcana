@@ -52,9 +52,15 @@ fn etb_tutor_land(
 ) -> Vec<Effect> {
     // GAP: "tutor basic land to top of library" — TutorToHand is the closest
     // available; "put on top" variant does not exist.
-    vec![Effect::TutorToHand {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        reveal: true,
+        then: Box::new(Effect::TutorToHand {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+            reveal: true,
+        }),
+        otherwise: None,
     }]
 }

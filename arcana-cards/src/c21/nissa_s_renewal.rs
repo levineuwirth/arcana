@@ -4,14 +4,14 @@
 //! basic land cards, put them onto the battlefield tapped, then shuffle. You
 //! gain 7 life."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nissa's Renewal");
@@ -38,12 +38,15 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Each TutorToBattlefield fetches one land card; repeated for "up to three".
-    let land_filter = ObjectFilter::new().with_types(TypeLine::LAND.into());
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
     vec![
-        Effect::TutorToBattlefield { player: entry.controller, filter: land_filter.clone(), tapped: true },
-        Effect::TutorToBattlefield { player: entry.controller, filter: land_filter.clone(), tapped: true },
-        Effect::TutorToBattlefield { player: entry.controller, filter: land_filter, tapped: true },
+        Effect::SearchLibrary {
+            player: entry.controller,
+            find: vec![SearchFor::up_to(3, basic_land, SearchTo::Battlefield { tapped: true })],
+            different_names: false,
+        },
         Effect::GainLife { player: entry.controller, amount: 7 },
     ]
 }

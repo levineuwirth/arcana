@@ -842,11 +842,9 @@ pub struct Characteristics {
     /// CR 702.73a — "this is every creature type" (Changeling CDA;
     /// also set by Layer-4 grants like Runed Stalactite's "equipped
     /// creature is every creature type"). Folded into computed
-    /// characteristics by the layer system; layer-aware subtype
-    /// predicates treat a flagged object as having EVERY subtype
-    /// (filters' type constraints keep land/Equipment subtype reads
-    /// honest — a changeling creature isn't a land, so "untap target
-    /// Forest" still type-fails before the subtype check).
+    /// characteristics by the layer system; a subtype filter reads a
+    /// flagged object as having each creature type and no other subtype
+    /// it does not itself have.
     #[serde(default)]
     pub every_creature_type: bool,
     /// A static restriction on when other players may cast spells while

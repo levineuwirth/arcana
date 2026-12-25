@@ -3,14 +3,12 @@
 //! Gathering Throng — `{2}{W}` 3/1 white Human Citizen.
 //! "When this creature enters, you may search your library for any number of cards
 //! named Gathering Throng, reveal them, put them into your hand, then shuffle."
-//! Uses TutorToHand with name-based filter. Note: TutorToHand finds ONE card; searching
-//! for "any number" is not expressible (single-take only). Using a single TutorToHand
-//! as best-effort approximation.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -51,16 +49,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_tutor_copies(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "any number of cards named ~" — TutorToHand is single-take only; searching
-    // for multiple copies is not expressible. Using a single tutor as best-effort.
-    let nm = reg.interner().lookup("Gathering Throng");
-    vec![Effect::TutorToHand {
+    let copies = ObjectFilter {
+        name: reg.interner().lookup("Gathering Throng"),
+        ..ObjectFilter::default()
+    };
+    let any_number = script::library_size(state, trig.controller);
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter { name: nm, ..ObjectFilter::default() },
-        reveal: true,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(any_number, copies, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
     }]
 }

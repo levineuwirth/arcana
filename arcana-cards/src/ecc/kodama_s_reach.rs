@@ -4,14 +4,14 @@
 //! to two basic land cards, reveal those cards, put one onto the
 //! battlefield tapped and the other into your hand, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Kodama's Reach");
@@ -37,18 +37,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // Note: "basic" land qualifier is not separately filterable; uses a land
-    // filter. One land enters tapped, the other goes to hand.
-    vec![
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            reveal: true,
-        },
-    ]
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor {
+            filter: basic_land,
+            to: vec![SearchTo::Battlefield { tapped: true }, SearchTo::Hand { reveal: true }],
+        }],
+        different_names: false,
+    }]
 }

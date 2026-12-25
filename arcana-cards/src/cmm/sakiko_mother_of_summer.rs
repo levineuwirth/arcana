@@ -4,9 +4,7 @@
 //! "Whenever a creature you control deals combat damage to a player,
 //! add that much {G}. Until end of turn, you don't lose this mana as
 //! steps and phases end."
-//! GAP: "until end of turn, you don't lose this mana" (persistent mana)
-//! — no Effect variant for mana that doesn't empty; amount equals combat
-//! damage dealt (trig.damage_amount()).
+//! The amount equals the combat damage dealt (trig.damage_amount()).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -66,8 +64,6 @@ fn combat_damage_add_green(
     if amount == 0 {
         return Vec::new();
     }
-    // GAP: mana produced doesn't persist past phase end; "until end of turn
-    // you don't lose this mana" is not modeled.
-    let mana = vec![ManaUnit::plain(ManaColor::Green, trig.source); amount];
+    let mana = vec![ManaUnit::plain(ManaColor::Green, trig.source).keep_until_end_of_turn(); amount];
     vec![Effect::AddMana { player: trig.controller, mana }]
 }

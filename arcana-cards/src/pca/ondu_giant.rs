@@ -53,10 +53,15 @@ fn etb_tutor_land(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "basic" supertype filter not expressible; using land type only
-    vec![Effect::TutorToBattlefield {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        tapped: true,
+        then: Box::new(Effect::TutorToBattlefield {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+            tapped: true,
+        }),
+        otherwise: None,
     }]
 }

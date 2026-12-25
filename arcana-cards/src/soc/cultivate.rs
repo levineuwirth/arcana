@@ -4,14 +4,14 @@
 //! basic land cards, reveal those cards, put one onto the battlefield
 //! tapped and the other into your hand, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cultivate");
@@ -38,17 +38,15 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let land = || ObjectFilter::new().with_types(TypeLine::LAND.into());
-    vec![
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: land(),
-            tapped: true,
-        },
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: land(),
-            reveal: true,
-        },
-    ]
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor {
+            filter: basic_land,
+            to: vec![SearchTo::Battlefield { tapped: true }, SearchTo::Hand { reveal: true }],
+        }],
+        different_names: false,
+    }]
 }

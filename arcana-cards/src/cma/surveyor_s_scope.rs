@@ -4,10 +4,9 @@
 //! "{T}, Exile this artifact: Search your library for up to X basic
 //! land cards, where X is the number of players who control at least
 //! two more lands than you. Put those cards onto the battlefield, then
-//! shuffle." X is computed at resolution; the "up to" decline choice
-//! is a GAP (modeled as exactly X searches).
+//! shuffle." X is computed at resolution.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -72,15 +71,12 @@ fn fetch_basics(
             x += 1;
         }
     }
-    // GAP: "up to X" — the search is modeled as exactly X (no per-card
-    // decline choice).
-    (0..x)
-        .map(|_| Effect::TutorToBattlefield {
-            player: ctx.controller,
-            filter: ObjectFilter::new()
-                .with_types(TypeLine::LAND.into())
-                .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC)),
-            tapped: false,
-        })
-        .collect()
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(x, basic_land, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
+    }]
 }

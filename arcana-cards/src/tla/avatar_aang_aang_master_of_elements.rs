@@ -6,26 +6,35 @@
 //! Front face: Flying, firebending 2.
 //! Whenever you waterbend, earthbend, firebend, or airbend, draw a card.
 //! Then if you've done all four this turn, transform Avatar Aang.
-//! GAP: "firebending 2" keyword not modeled (custom mechanic, not in engine).
+//! Firebending 2 is a front-face attack trigger.
 //! GAP: "waterbend/earthbend/firebend/airbend" events not modeled in engine
 //!   (custom mechanic); draw-a-card trigger and "done all four" transform
 //!   condition not expressible.
 //!
 //! Back face: Aang, Master of Elements — Flying.
 //! Spells you cast cost {W}{U}{B}{R}{G} less to cast.
-//! GAP: "spells cost less" static continuous effect not expressible via
-//!   current anthem-only continuous effect builder.
+//! GAP: the spell cost modifier changes generic mana only; a reduction of
+//!   colored mana is not expressible.
 //! At the beginning of each upkeep, you may transform Aang, Master of Elements.
 //! If you do, you gain 4 life, draw four cards, put four +1/+1 counters on him,
 //! and he deals 4 damage to each opponent.
-//! GAP: back-face-only triggered ability (upkeep transform + effects) not
-//!   auto-installed on transform.
 
-use arcana_core::effects::KeywordAbility;
-use arcana_core::mana::ManaCost;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::DamageTarget;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::script;
+use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+};
+use arcana_core::turn::Step;
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Avatar Aang");
@@ -76,12 +85,76 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_face_gate(1, 0)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::StepBegins {
+                    step: Step::Upkeep,
+                    whose: ControllerConstraint::Any,
+                },
+                intervening_if: None,
+                effect: upkeep_transform,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_face_gate(2, 1)
         // GAP: front-face "waterbend/earthbend/firebend/airbend" triggered
         //   abilities not modeled (custom mechanic events not in engine).
-        // GAP: back-face upkeep triggered ability (optional transform + gain 4
-        //   life, draw 4, add 4 counters, deal 4 to each opponent) not
-        //   auto-installed on transform.
-        // GAP: back-face "spells cost {W}{U}{B}{R}{G} less" continuous effect
-        //   not expressible via current engine.
+        // GAP: back-face "spells cost {W}{U}{B}{R}{G} less" is a
+        //   colored reduction; the spell cost modifier changes generic mana only.
     )
+}
+
+/// Firebending 2: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::AddMana {
+        player: trig.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 2],
+    }]
+}
+
+/// "You may transform Aang. If you do, you gain 4 life, draw four cards, put
+/// four +1/+1 counters on him, and he deals 4 damage to each opponent." With
+/// Aang gone, or already turned to his front face, there is nothing to
+/// transform and so nothing follows.
+fn upkeep_transform(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let can_transform = state
+        .objects
+        .get(trig.source)
+        .is_some_and(|o| o.zone == Zone::Battlefield && o.visible_face == 1);
+    if !can_transform {
+        return Vec::new();
+    }
+    let mut then = vec![
+        Effect::Transform { target: trig.source },
+        Effect::GainLife { player: trig.controller, amount: 4 },
+        Effect::DrawCards { player: trig.controller, count: 4 },
+        Effect::AddCounters {
+            target: trig.source,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 4,
+        },
+    ];
+    then.extend(script::opponents(state, trig.controller).into_iter().map(|p| {
+        Effect::DealDamage {
+            source: trig.source,
+            target: DamageTarget::Player(p),
+            amount: 4,
+        }
+    }));
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(then)),
+        otherwise: None,
+    }]
 }

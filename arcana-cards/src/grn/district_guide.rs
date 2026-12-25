@@ -3,26 +3,19 @@
 //! District Guide — `{2}{G}` 2/2 Elf Scout. "When this creature
 //! enters, you may search your library for a basic land card or
 //! Gate card, reveal it, put it into your hand, then shuffle."
-//!
-//! GAPs:
-//!   * The "may" optionality isn't expressible — the engine resolves
-//!     `TutorToHand` unconditionally; faithful enough for most plays.
-//!   * `ObjectFilter` has no "basic supertype" predicate and no
-//!     "subtype Gate OR basic" disjunction. We fall back to a plain
-//!     land filter; the chosen card will be any land card rather than
-//!     restricted to basics-or-Gates. The `reveal: true` flag matches
-//!     the printed reveal step.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    listed_subtype, CardId, ColorSet, PtValue, SmallString, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -59,19 +52,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// ETB trigger: tutor for a land card (best-effort — see GAP note on
-/// the basic-or-Gate refinement).
+const GATE: SmallString = listed_subtype("Gate");
+
+fn is_basic_land_or_gate(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(GATE)
+}
+
+/// ETB trigger: may tutor for a basic land card or Gate card.
 fn etb_tutor_land(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: should be restricted to "basic land card or Gate card";
-    // ObjectFilter exposes no basic-supertype predicate and no
-    // subtype-OR-supertype disjunction, so we tutor any land.
-    vec![Effect::TutorToHand {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        reveal: true,
+        then: Box::new(Effect::TutorToHand {
+            player: trig.controller,
+            filter: ObjectFilter {
+                custom: Some(is_basic_land_or_gate),
+                ..ObjectFilter::default()
+            },
+            reveal: true,
+        }),
+        otherwise: None,
     }]
 }

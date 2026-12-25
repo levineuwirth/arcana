@@ -4,7 +4,6 @@
 //!
 //! Front face: Creature — Vampire {2}{R}, 2/3, red.
 //! "When you attack with exactly two creatures, transform this creature."
-//! GAP: 'exactly two creatures attacking' trigger condition not expressible.
 //!
 //! Back face: Creature — Vampire, red.
 //! Trample.
@@ -12,23 +11,24 @@
 //! of turn, you don't lose this mana as steps and phases end."
 //! The on-transform "add {R}{R}" is wired via a SelfTransforms{to_face: 1}
 //! trigger (gated to face 1) → Effect::AddMana.
-//! GAP: 'until end of turn, don't lose this mana as steps and phases end' rider
-//! not modeled (no mana-pool persistence Effect).
 //!
 //! "{R}{R}: This creature and another target creature each get +1/+0 until
 //! end of turn." — wired as a back-face activated ability (face_gate Some(1)):
 //! pumps the source and a chosen target creature.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
-use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::mana::{ManaCost, ManaUnit};
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardFace, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -76,7 +76,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_transform_back(back)
             // Back: "When this creature transforms into Deadly Dancer, add {R}{R}."
-            // (face 1). GAP: the "don't lose this mana as phases end" rider is not modeled.
+            // (face 1), kept until end of turn.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfTransforms { to_face: Some(1) },
@@ -86,6 +86,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            // Front: "When you attack with exactly two creatures, transform this
+            // creature."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(you_attack_with_exactly_two),
+                intervening_if: None,
+                effect: transform_self,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_face_gate(2, 0)
             // Back activated: {R}{R}: This creature and another target creature
             // each get +1/+0 until end of turn (face 1).
             .with_activated_ability(ActivatedAbilityDef {
@@ -95,7 +107,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
@@ -106,9 +118,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: Some(1),
                 effect: pump_self_and_target,
             }),
-        // GAP: front "when you attack with exactly two creatures, transform" not modeled —
-        // there is no exactly-N-attackers trigger condition (only the alone/==1 forms).
     )
+}
+
+fn you_attack_with_exactly_two(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    let GameEvent::AttacksDeclared { attackers } = event else { return false; };
+    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else { return false; };
+    attackers.len() == 2
+        && attackers.iter().all(|decl| state.object_or_lki(decl.attacker)
+            .is_some_and(|o| o.controller == you))
+}
+
+fn transform_self(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Transform { target: trig.source }]
 }
 
 fn on_transform_add_rr(
@@ -116,12 +138,11 @@ fn on_transform_add_rr(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "don't lose this mana as steps and phases end" not modeled.
     vec![Effect::AddMana {
         player: trig.controller,
         mana: vec![
-            arcana_core::mana::ManaUnit::plain(ManaColor::Red, trig.source),
-            arcana_core::mana::ManaUnit::plain(ManaColor::Red, trig.source),
+            ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_turn(),
+            ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_turn(),
         ],
     }]
 }
@@ -138,8 +159,6 @@ fn pump_self_and_target(
         duration: Duration::EndOfTurn,
         keywords: vec![],
     }];
-    // "another target creature" — the filter can't exclude this source, so the
-    // engine's targeting may permit Deadly Dancer itself; functionally faithful.
     if let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() {
         effects.push(Effect::Pump {
             target: *id,

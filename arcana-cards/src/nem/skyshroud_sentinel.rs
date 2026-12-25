@@ -3,12 +3,8 @@
 //! Skyshroud Sentinel — `{2}{G}` 1/1 green Elf creature.
 //! "When this creature enters, you may search your library for up to three cards named
 //! Skyshroud Sentinel, reveal them, put them into your hand, then shuffle."
-//!
-//! # Notes
-//! GAP: "up to three cards named Skyshroud Sentinel" — TutorToHand supports one card and
-//! has no named-card filter. Using TutorToHand with Elf creature filter as approximation.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -53,12 +49,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn etb_search_copies(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: search for up to three named copies — using single TutorToHand with creature filter.
-    vec![Effect::TutorToHand {
+    let copies = ObjectFilter {
+        name: reg.interner().lookup("Skyshroud Sentinel"),
+        ..ObjectFilter::default()
+    };
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::creature(),
-        reveal: true,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(3, copies, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
     }]
 }

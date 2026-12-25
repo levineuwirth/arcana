@@ -6,7 +6,7 @@
 //! creature, and/or enchantment cards with mana value 1 or less, reveal them, put
 //! them into your hand, then shuffle.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -51,23 +51,18 @@ fn etb_tutor_two(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Fidelity note: "up to two ... you may" is modeled as two non-optional tutors
-    // for an artifact/creature/enchantment card with mana value 1 or less.
     let filter = arcana_core::targets::ObjectFilter::new()
         .with_types_any(TypeLine(
             TypeLine::ARTIFACT | TypeLine::CREATURE | TypeLine::ENCHANTMENT,
         ))
         .with_max_cmc(1);
-    vec![
-        Effect::TutorToHand {
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SearchLibrary {
             player: trig.controller,
-            filter: filter.clone(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter,
-            reveal: true,
-        },
-    ]
+            find: vec![SearchFor::up_to(2, filter, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
+    }]
 }

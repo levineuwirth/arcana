@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Map the Wastes");
@@ -41,7 +41,9 @@ fn resolve(
     // GAP: Bolster 1 (player-choice least-toughness creature) not in catalog.
     vec![Effect::TutorToBattlefield {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter::new()
+            .with_types(TypeLine::LAND.into())
+            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
         tapped: true,
     }]
 }

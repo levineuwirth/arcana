@@ -4,15 +4,14 @@
 //!
 //! Creature: `{1}{B}` Creature — Human Soldier (2/2)
 //!   Enters with a +1/+1 counter for each creature that died under your
-//!   control this turn. (GAP: no "died this turn for you" overall counter —
-//!   using creatures_of_subtype_died_this_turn with empty-subtype workaround
-//!   is not possible; emitting 0 counters as approximation.)
+//!   control this turn. (GAP: it enters with none: no entry replacement
+//!   places a number of counters worked out from the game.)
 //!
 //! Adventure: `{R}` Sorcery — Burn Together
 //!   Target creature you control deals damage equal to its power to any other
 //!   target. Then sacrifice it.
-//!   (GAP: "creature you control deals damage to another target" — Fight
-//!   requires two creatures; using DealDamage from source with power lookup.)
+//!   (GAP: "other" is not enforced: no target clause can exclude the choice
+//!   made for an earlier one, so the creature itself can be chosen.)
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -22,7 +21,7 @@ use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbility
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount,
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount,
     TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -71,16 +70,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn adv_resolve(state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
     if entry.targets.targets.len() < 2 { return Vec::new(); }
-    let TargetChoice::Object(source_id) = &entry.targets.targets[0] else { return Vec::new(); };
-    let power = script::power_of(state, *source_id).max(0) as u32;
+    let TargetChoice::Object(creature) = &entry.targets.targets[0] else { return Vec::new(); };
+    let power = script::power_of(state, *creature).max(0) as u32;
     let dt = match &entry.targets.targets[1] {
-        TargetChoice::Object(id) => DamageTarget::Object(*id),
-        TargetChoice::Player(p) => DamageTarget::Player(*p),
-        _ => return Vec::new(),
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => DamageTarget::Object(*id),
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => DamageTarget::Player(*p),
     };
-    let filter = ObjectFilter::creature().controlled_by(arcana_core::targets::ControllerConstraint::You);
     vec![
-        Effect::DealDamage { target: dt, amount: power, source: entry.source },
-        Effect::Sacrifice { player: entry.controller, filter, count: 1 },
+        Effect::DealDamage { target: dt, amount: power, source: *creature },
+        Effect::SacrificePermanent { target: *creature },
     ]
 }

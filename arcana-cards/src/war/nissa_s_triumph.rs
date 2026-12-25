@@ -2,17 +2,18 @@
 // SPDX-License-Identifier: MIT
 //! Nissa's Triumph — `{G}{G}` sorcery. "Search your library for up to
 //! two basic Forest cards. If you control a Nissa planeswalker,
-//! instead search for up to three land cards. Reveal those cards, put
+//! instead search your library for up to three land cards. Reveal those cards, put
 //! them into your hand, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nissa's Triumph");
@@ -33,20 +34,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // The Nissa-conditional upgrade and "basic Forest" specificity are
-    // not expressible; emit the base branch as up-to-two land tutors.
-    let filter = ObjectFilter::new().with_types(TypeLine::LAND.into());
-    vec![
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: filter.clone(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter,
-            reveal: true,
-        },
-    ]
+fn resolve(state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Effect> {
+    let nissa = script::subtype_filter(reg, "Nissa")
+        .with_types(TypeLine::PLANESWALKER.into())
+        .controlled_by(ControllerConstraint::You);
+    let (count, filter) = if script::count_matching(state, &nissa, entry.controller) > 0 {
+        (3, ObjectFilter::new().with_types(TypeLine::LAND.into()))
+    } else {
+        let basic = SupertypeSet(SupertypeSet::BASIC);
+        (2, script::subtype_filter(reg, "Forest").with_supertypes(basic))
+    };
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(count, filter, SearchTo::Hand { reveal: true })],
+        different_names: false,
+    }]
 }

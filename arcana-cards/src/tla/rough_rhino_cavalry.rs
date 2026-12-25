@@ -7,9 +7,8 @@
 //!   until end of turn. (Activate each exhaust ability only once.)"
 //!
 //! "Firebending" / "Exhaust" are not in the usable KeywordAbility surface, but
-//! both decompose: Firebending → a SelfAttacks trigger adding {R}{R} (the
-//! until-end-of-combat duration on the mana is a fidelity gap); Exhaust → an
-//! {8} activated ability (the once-per-game restriction is a GAP).
+//! both decompose: Firebending → a SelfAttacks trigger adding {R}{R};
+//! Exhaust → an {8} activated ability (the once-per-game restriction is a GAP).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -44,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: Firebending / Exhaust are not usable KeywordAbility variants.
+        // GAP: Exhaust is not a usable KeywordAbility variant.
         keywords: vec![],
         ..Default::default()
     };
@@ -79,12 +78,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// Firebending 2: the mana lasts until end of combat.
 fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // Fidelity gap: the "lasts until end of combat" rider on this mana is not
-    // modeled — the mana is added to the pool normally.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); 2],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 2],
     }]
 }
 

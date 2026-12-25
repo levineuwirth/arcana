@@ -12,11 +12,13 @@ use arcana_core::effects::KeywordAbility as K;
 use arcana_core::engine::{step, EngineYield};
 use arcana_core::events::MoveCause;
 use arcana_core::legal_actions::legal_actions;
-use arcana_core::objects::{GameObject, ObjectId};
-use arcana_core::registry::CardRegistry;
+use arcana_core::objects::{Characteristics, GameObject, ObjectId};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
+use arcana_core::triggers::{TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{PlayerId, PtValue};
+use arcana_core::types::{PlayerId, PtValue, TypeLine};
 use arcana_core::zones::Zone;
 
 const BEARS: &str = "Grizzly Bears";
@@ -291,19 +293,51 @@ fn no_spell_is_on_the_stack_while_blocks_are_declared() {
 }
 
 /// CR 508.2: what triggers as the declare attackers step begins goes on the
-/// stack after the attack is declared. (Avatar Roku's file triggers then.)
+/// stack after the attack is declared.
 #[test]
 fn a_step_beginning_trigger_waits_for_the_declaration() {
-    let r = registry();
+    let mut r = registry();
+    let name = r.interner_mut().intern("Herald of the Charge");
+    r.register(CardDefinition::new(name, Characteristics {
+        name,
+        types: TypeLine::ENCHANTMENT.into(),
+        ..Default::default()
+    }).with_triggered_ability(TriggeredAbilityDef {
+        id: 1,
+        trigger_condition: TriggerCondition::StepBegins {
+            step: Step::DeclareAttackers, whose: ControllerConstraint::Any,
+        },
+        intervening_if: None,
+        effect: |_, _, _| Vec::new(),
+        trigger_zones: vec![Zone::Battlefield],
+        frequency: TriggerFrequency::EachTime,
+        target_requirements: Vec::new(),
+    }));
     for you in [0, 1] {
         let mut s = table(&r, you, 2, Phase::PreCombatMain, Step::Main);
-        enter(&mut s, &r, you, "Avatar Roku, Firebender");
+        enter(&mut s, &r, you, "Herald of the Charge");
         let s = pass(pass(s, &r), &r);
         let s = pass(pass(s, &r), &r);
         assert!(legal_actions(&s, &r).iter().any(|a| matches!(a, Action::DeclareAttackers { .. })));
         assert!(s.stack_is_empty(), "seat {you}");
         let s = act(s, &r, |a| matches!(a, Action::DeclareAttackers { attackers } if attackers.is_empty()));
         assert_eq!((s.turn.step, s.stack.len()), (Step::DeclareAttackers, 1));
+    }
+}
+
+/// "Whenever a player attacks" (CR 508.6): either player, and not when
+/// nothing is declared.
+#[test]
+fn avatar_roku_triggers_when_a_player_attacks_with_something() {
+    let r = registry();
+    for you in [0, 1] {
+        for keeper in [0, 1] {
+            let mut s = table(&r, you, 2, Phase::PreCombatMain, Step::Main);
+            enter(&mut s, &r, keeper, "Avatar Roku, Firebender");
+            let mine = enter(&mut s, &r, you, BEARS);
+            assert!(attack(s.clone(), &r, &[]).stack_is_empty());
+            assert_eq!(attack(s, &r, &[mine]).stack.len(), 1);
+        }
     }
 }
 

@@ -4,16 +4,13 @@
 //! I — Create a 3/3 green Beast creature token.
 //! II — You may sacrifice a creature. If you do, search your library for a creature or basic land card, reveal it, put to hand.
 //! III — Up to two target creatures each get +2/+2 and gain trample until end of turn.
-//! NOTE: Chapter II's search filter "creature or basic land" is approximated as
-//! creature-or-land (over-includes nonbasic lands) — a single ObjectFilter can't
-//! OR a type-only with a type+supertype clause.
 //! Final-chapter sacrifice is automatic (engine SBA).
 
 use arcana_core::actions::{OptionalPaymentKind, SacrificeFilter};
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -52,12 +49,18 @@ fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     vec![Effect::CreateToken { controller: trig.controller, token }]
 }
 
+fn is_creature_or_basic_land(obj: &GameObject, _state: &GameState) -> bool {
+    obj.is_creature() || (obj.is_land() && obj.characteristics.supertypes.is_basic())
+}
+
 fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
     // "you may sacrifice a creature. If you do, search your library for a
     // creature or basic land card, reveal it, put to hand." Optional Sacrifice
     // payment; the tutor `then` runs only after the sacrifice resolves.
-    let search_filter = ObjectFilter::new()
-        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::LAND));
+    let search_filter = ObjectFilter {
+        custom: Some(is_creature_or_basic_land),
+        ..ObjectFilter::default()
+    };
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Sacrifice(SacrificeFilter::Creature),

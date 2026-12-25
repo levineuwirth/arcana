@@ -10,7 +10,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -58,16 +58,17 @@ fn dies_damage(
     };
     let source = trig.dying_object().unwrap_or(trig.source);
     match target {
-        TargetChoice::Object(id) => vec![Effect::DealDamage {
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => vec![Effect::DealDamage {
             target: DamageTarget::Object(*id),
             amount: 3,
             source,
         }],
-        TargetChoice::Player(p) => vec![Effect::DealDamage {
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => vec![Effect::DealDamage {
             target: DamageTarget::Player(*p),
             amount: 3,
             source,
         }],
-        _ => Vec::new(),
     }
 }

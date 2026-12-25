@@ -6,14 +6,16 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    listed_subtype, CardId, ColorSet, PtValue, SmallString, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,6 +48,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const CAVE: SmallString = listed_subtype("Cave");
+
+fn is_basic_land_or_cave(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(CAVE)
+}
+
 fn search_land(
     _state: &GameState,
     trig: &PendingTrigger,
@@ -53,7 +62,10 @@ fn search_land(
 ) -> Vec<Effect> {
     vec![Effect::TutorToBattlefield {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter {
+            custom: Some(is_basic_land_or_cave),
+            ..ObjectFilter::default()
+        },
         tapped: true,
     }]
 }

@@ -13,7 +13,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Growth Spasm");
@@ -40,8 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Effect> {
     // GAP: the token's "Sacrifice this token: Add {C}" mana ability cannot be
-    // attached to a TokenDefinition. "basic" land qualifier is not separately
-    // filterable.
+    // attached to a TokenDefinition.
     let eldrazi = reg.interner().lookup("Eldrazi").expect("Eldrazi interned");
     let spawn = reg.interner().lookup("Spawn").expect("Spawn interned");
     let mut subtypes = SubtypeSet::default();
@@ -61,7 +60,9 @@ fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Ef
     vec![
         Effect::TutorToBattlefield {
             player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
             tapped: true,
         },
         Effect::CreateToken { controller: entry.controller, token },

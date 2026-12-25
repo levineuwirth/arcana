@@ -3,18 +3,13 @@
 //! Seedguide Ash — `{4}{G}` 4/4 green Treefolk Druid creature.
 //! "When this creature dies, you may search your library for up to three Forest cards,
 //! put them onto the battlefield tapped, then shuffle."
-//!
-//! # Notes
-//! GAP: search for up to three specific land cards (Forest subtype) and put onto battlefield
-//! tapped. TutorToBattlefield supports one card; no "up to three" / tapped variant.
-//! Using TutorToBattlefield with Forest filter as best approximation.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -57,13 +52,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn dies_tutor_forests(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: search for up to three Forest cards and put onto battlefield tapped —
-    // TutorToBattlefield supports one card only, tapped not supported.
-    vec![Effect::TutorToBattlefield {
+    let forest = script::subtype_filter(reg, "Forest");
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        tapped: false,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(3, forest, SearchTo::Battlefield { tapped: true })],
+            different_names: false,
+        }),
+        otherwise: None,
     }]
 }

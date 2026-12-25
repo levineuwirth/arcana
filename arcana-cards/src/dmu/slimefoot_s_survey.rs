@@ -8,18 +8,12 @@
 //! library and the rest on the bottom of your library in a random
 //! order."
 //!
-//! The search-and-put portion is expressed with two
-//! `Effect::TutorToBattlefield` (tapped) over a land filter — the
-//! engine shuffles automatically. The "each have a basic land type"
-//! refinement is approximated by a land filter (no per-subtype filter
-//! variant is available). The second sentence's Domain dig is GAP'd:
-//! X = "number of basic land types among lands you control" is not
-//! computable with any permitted `script::*` helper (distinct basic
-//! land subtype counting is unavailable), and `DigTopN`'s count must be
-//! a literal — emitting a fixed count for a dynamic X would be a
-//! materially wrong card, so that clause is omitted.
+//! The second sentence's Domain dig is GAP'd: X counts the lands the
+//! search puts onto the battlefield, but a dig's count is fixed before
+//! the search happens, and no dig puts its pick back on top of the
+//! library. That clause is omitted.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -51,22 +45,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     // GAP: the Domain dig clause ("look at the top X cards … X is the
     // number of basic land types among lands you control") cannot be
-    // expressed — no script:: helper counts distinct basic land types,
-    // and DigTopN's count is a literal.
-    vec![
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-    ]
+    // expressed — X counts the lands this search puts down, but a dig's
+    // count is fixed before the search, and no dig keeps a card on top.
+    let basic_types = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
+        .iter()
+        .filter_map(|t| reg.interner().lookup(t))
+        .collect();
+    let typed_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_subtypes_any(basic_types);
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, typed_land, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

@@ -10,9 +10,8 @@
 //!
 //! Both ability bodies are GAP'd. The attack trigger's payload mints mana
 //! equal to the power of the *creature the player chooses to sacrifice* — a
-//! sacrifice-cost-bound dynamic amount with combat-mana-retention rider that
-//! cannot be expressed (the chosen creature's power is not a resolution-time
-//! `script::` amount, and "don't lose this mana as steps end" has no primitive).
+//! sacrifice-cost-bound dynamic amount that cannot be expressed (the chosen
+//! creature's power is not a resolution-time `script::` amount).
 //! The activated ability exiles from *opponents'* libraries with free-cast
 //! permission, which `ImpulseExile` (own-library only) cannot model.
 
@@ -88,8 +87,7 @@ fn on_attack_sac_for_mana(
     // GAP: "you may sacrifice another creature; if you do, add {R} equal to
     // its power; don't lose this mana as steps end." The mana amount depends
     // on the power of the player-chosen sacrificed creature (not a
-    // resolution-time script amount), and the combat-step mana-retention
-    // rider has no primitive.
+    // resolution-time script amount).
     Vec::new()
 }
 

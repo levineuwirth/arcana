@@ -979,6 +979,19 @@ pub enum Effect {
         reveal: bool,
     },
 
+    /// CR 701.23 — one search of `player`'s library for several cards: up to
+    /// two basic land cards, up to three cards with different names, a basic
+    /// land card and a Shrine card. The player picks one card at a time and
+    /// may stop; then every card found moves at once and the library is
+    /// shuffled once. It is a single search for "whenever a player searches"
+    /// however many cards it finds, which a row of `TutorTo*` is not.
+    SearchLibrary {
+        player: PlayerId,
+        find: Vec<SearchFor>,
+        /// "with different names": no two of the finds share one.
+        different_names: bool,
+    },
+
     // --- combat-like -------------------------------------------------------
     Fight { a: ObjectId, b: ObjectId },
     /// CR 701.38 — Goad `target`. Until `duration` expires, the
@@ -1504,6 +1517,7 @@ impl Effect {
             | Effect::TutorToHand { .. }
             | Effect::TutorToBattlefield { .. }
             | Effect::TutorToGraveyard { .. }
+            | Effect::SearchLibrary { .. }
             | Effect::Fight { .. }
             | Effect::ForEach { .. }
             | Effect::FlipCoin { .. }
@@ -1552,6 +1566,7 @@ impl Effect {
             | Effect::TutorToHand { player, .. }
             | Effect::TutorToBattlefield { player, .. }
             | Effect::TutorToGraveyard { player, .. }
+            | Effect::SearchLibrary { player, .. }
             | Effect::Manifest { player, .. }
             | Effect::Shuffle { player, .. }
             | Effect::DigTopN { player, .. }
@@ -2766,6 +2781,10 @@ impl Effect {
                     Zone::Graveyard(*player), *reveal);
             }
 
+            Effect::SearchLibrary { player, find, different_names } => {
+                search_library(state, *player, find, *different_names);
+            }
+
             // --- fight ---------------------------------------------------
             Effect::Fight { a, b } => {
                 fight(state, *a, *b);
@@ -3178,6 +3197,9 @@ pub enum Condition {
     CardsInHand(PlayerId, CmcCondition),
     GraveyardCount(PlayerId, CmcCondition),
     IsYourTurn(PlayerId),
+    /// `object` has `at_least` counters of `kind`, or had as it left (CR
+    /// 608.2h): "then if it has three or more +1/+1 counters on it".
+    HasCounters { object: ObjectId, kind: CounterKind, at_least: u32 },
     Custom(fn(&GameState) -> bool),
 }
 
@@ -3228,6 +3250,9 @@ impl Condition {
                 cond.matches(n)
             }
             Condition::IsYourTurn(p) => state.active_player() == *p,
+            Condition::HasCounters { object, kind, at_least } =>
+                state.object_or_lki(*object)
+                    .is_some_and(|o| o.count_counters(*kind) >= *at_least),
             Condition::Custom(f) => f(state),
         }
     }
@@ -3248,6 +3273,33 @@ pub struct TokenDefinition {
     pub toughness: Option<PtValue>,
     pub keywords: Vec<KeywordAbility>,
     pub abilities: Vec<crate::triggers::TriggeredAbilityDef>,
+}
+
+/// One kind of card an [`Effect::SearchLibrary`] looks for, and where each
+/// one found goes: the first find to `to[0]`, the next to `to[1]`. The
+/// length of `to` is the most it may find.
+#[derive(Clone, Debug)]
+pub struct SearchFor {
+    pub filter: ObjectFilter,
+    pub to: Vec<SearchTo>,
+}
+
+impl SearchFor {
+    /// "up to `count` [filter] cards", all put in the same place.
+    pub fn up_to(count: u32, filter: ObjectFilter, to: SearchTo) -> Self {
+        Self { filter, to: vec![to; count as usize] }
+    }
+}
+
+/// Where a card found by an [`Effect::SearchLibrary`] is put.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SearchTo {
+    /// Into the searching player's hand, revealed or not.
+    Hand { reveal: bool },
+    /// Onto the battlefield under the searching player's control.
+    Battlefield { tapped: bool },
+    Graveyard,
+    Exile,
 }
 
 /// What [`Effect::ChooseAnyNumberFromZone`] does with the cards the
@@ -5419,6 +5471,105 @@ fn push_search_choice(
             candidates, min: 0, max: 1,
         },
     );
+}
+
+/// Begin an [`Effect::SearchLibrary`]: announce the one search and ask for
+/// its first pick.
+fn search_library(
+    state: &mut GameState,
+    player: PlayerId,
+    find: &[SearchFor],
+    different_names: bool,
+) {
+    if !valid_player(state, player) { return; }
+    let groups = find.iter()
+        .map(|f| (
+            collect_matching_candidates(state, player, Zone::Library(player), &f.filter),
+            f.to.clone(),
+        ))
+        .collect();
+    state.emit(GameEvent::SearchedLibrary {
+        searching_player: player, library_owner: player,
+    });
+    ask_search_pick(
+        state, player, state.currently_resolving, groups, Vec::new(), different_names);
+}
+
+/// Take the answer to one pick of a search and ask for the next, or finish.
+/// Declining a pick ends its group and goes on to the next one.
+pub(crate) fn continue_search(
+    state: &mut GameState,
+    player: PlayerId,
+    stack_entry: ObjectId,
+    mut groups: Vec<(Vec<ObjectId>, Vec<SearchTo>)>,
+    mut picked: Vec<(ObjectId, SearchTo)>,
+    different_names: bool,
+    chosen: Option<ObjectId>,
+) {
+    match chosen {
+        None => { groups.remove(0); }
+        Some(card) => {
+            picked.push((card, groups[0].1.remove(0)));
+            let name = state.objects.get(card).map(|o| o.characteristics.name);
+            for (cards, _) in &mut groups {
+                cards.retain(|&c| c != card
+                    && !(different_names
+                        && state.objects.get(c).map(|o| o.characteristics.name) == name));
+            }
+        }
+    }
+    ask_search_pick(state, player, Some(stack_entry), groups, picked, different_names);
+}
+
+/// Ask for the first pick that can still find a card. With none left, move
+/// what was found, all at once, and shuffle (CR 701.23, 701.24). Only a
+/// question needs the resolving `stack_entry`.
+fn ask_search_pick(
+    state: &mut GameState,
+    player: PlayerId,
+    stack_entry: Option<ObjectId>,
+    mut groups: Vec<(Vec<ObjectId>, Vec<SearchTo>)>,
+    picked: Vec<(ObjectId, SearchTo)>,
+    different_names: bool,
+) {
+    groups.retain(|(cards, to)| !cards.is_empty() && !to.is_empty());
+    if let Some((candidates, _)) = groups.first() {
+        let candidates = candidates.clone();
+        let stack_entry = stack_entry
+            .expect("ask_search_pick: no currently_resolving stack entry");
+        state.pending_choice_follow_up = Some(crate::actions::ChoiceFollowUp::SearchPicks {
+            player, stack_entry, groups, picked, different_names,
+        });
+        state.push_pending_choice(
+            player,
+            crate::actions::ChoiceContext::ResolvingStack(stack_entry),
+            crate::actions::ChoiceKind::PickCards { candidates, min: 0, max: 1 },
+        );
+        return;
+    }
+    let mut entries = Vec::new();
+    for (card, to) in picked {
+        let (zone, reveal) = match to {
+            SearchTo::Battlefield { tapped } => {
+                let mut entry = crate::entry::BattlefieldEntry::new(
+                    card, player, MoveCause::SpellResolution);
+                entry.tapped = tapped;
+                entries.push(entry);
+                continue;
+            }
+            SearchTo::Hand { reveal } => (Zone::Hand(player), reveal),
+            SearchTo::Graveyard => (Zone::Graveyard(player), false),
+            SearchTo::Exile => (Zone::Exile, false),
+        };
+        let moved = state.move_object_to_zone(card, zone, MoveCause::SpellResolution);
+        if let (true, Some(id)) = (reveal, moved) {
+            for p in 0..state.num_players() {
+                state.player_mut(p).known_cards.insert(id);
+            }
+        }
+    }
+    state.enter_battlefield_batch(entries);
+    state.shuffle_library(player);
 }
 
 /// Push a PickCards choice for TutorToBattlefield. Follow-up transfers

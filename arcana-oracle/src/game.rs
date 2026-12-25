@@ -8,8 +8,8 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use arcana_core::actions::{
-    Action, AdditionalCostPayment, CardDestination, CastModifier, ChoiceAction, ChoiceKind,
-    ChoiceResponse, OptionalPaymentKind,
+    Action, AdditionalCostPayment, CardDestination, CastModifier, ChoiceAction, ChoiceFollowUp,
+    ChoiceKind, ChoiceResponse, OptionalPaymentKind,
 };
 use arcana_core::combat::DefendingEntity;
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -150,6 +150,17 @@ fn cost_cards(a: &Action) -> (Vec<ObjectId>, Vec<ObjectId>) {
         costs.iter().filter_map(f).filter(|id| id != own).collect();
     (pick(|c| match c { AdditionalCostPayment::Sacrifice(i) => Some(*i), _ => None }),
      pick(|c| match c { AdditionalCostPayment::Discard(i) => Some(*i), _ => None }))
+}
+
+/// Does `effect` search a library?
+fn searches(effect: &Effect) -> bool {
+    match effect {
+        Effect::Search { .. } | Effect::SearchLibrary { .. } | Effect::TutorToHand { .. }
+        | Effect::TutorToBattlefield { .. } | Effect::TutorToGraveyard { .. } => true,
+        Effect::Sequence(all) => all.iter().any(searches),
+        Effect::Conditional { then, .. } => searches(then),
+        _ => false,
+    }
 }
 
 fn same_set(a: &[ObjectId], b: &[ObjectId]) -> bool {
@@ -495,8 +506,13 @@ impl<'a> Game<'a> {
                 _ => self.pay_or_not(p, None, None),
             },
             ChoiceKind::YesNo { .. } => {
+                let to_search = matches!(&self.state.pending_choice_follow_up,
+                    Some(ChoiceFollowUp::MayBranch { then, .. }) if searches(then));
                 let a = &mut self.answers[p];
-                let Some(answer) = a.may().or_else(|| a.pay_cost()) else { return Ok(false) };
+                // What to find says yes to "you may search".
+                let Some(answer) = a.may().or_else(|| a.pay_cost())
+                    .or_else(|| (to_search && a.has("search")).then_some(true))
+                    else { return Ok(false) };
                 self.submit(ChoiceResponse::YesNo { answer });
                 Ok(true)
             }
@@ -589,6 +605,13 @@ impl<'a> Game<'a> {
             // "You may" and what to pick are one question here.
             if min == 0 && !picked.is_empty() { self.answers[p].use_plain_yes(); }
             self.submit(ChoiceResponse::PickCards { picked });
+            return Ok(true);
+        }
+        // A search asks again after each find, up to its number.
+        let searching = matches!(self.state.pending_choice_follow_up,
+            Some(ChoiceFollowUp::SearchPicks { .. }));
+        if searching && unfit.is_empty() && self.answers[p].search_is_over {
+            self.submit(ChoiceResponse::PickCards { picked: Vec::new() });
             return Ok(true);
         }
         if min == 0 && unfit.is_empty() {

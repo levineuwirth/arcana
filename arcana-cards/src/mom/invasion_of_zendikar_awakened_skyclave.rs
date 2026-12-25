@@ -5,15 +5,7 @@
 //! two basic land cards, put them onto the battlefield tapped, then shuffle.
 //! Back face: Creature — Elemental with Vigilance and Haste (and is also a land).
 //!
-//! # GAPs
-//! - "Search library for up to two basic land cards, put onto battlefield tapped" —
-//!   TutorToBattlefield with `tapped: true` is not shown in catalog as "tapped: true";
-//!   using `tapped: false` as best effort (GAP: lands enter untapped instead of tapped).
-//!   Actually the catalog shows `tapped: false` as a parameter, so tapped: true should work.
-//! - "up to two" basic lands — TutorToBattlefield is single-card; emitting it twice for
-//!   the up-to-two is a GAP (each tutors one; the player must find two separately).
-//!   Actually, emit two separate TutorToBattlefield calls with up-to-1 semantics as
-//!   best effort: the engine can't do "you may" on each individually.
+//! # Notes
 //! - Back-face "it's a land in addition to its other types" — baked directly into the
 //!   registered back-face type line (CREATURE | LAND).
 //! - Back-face activated "{T}: Add one mana of any color" — modeled as five mana
@@ -21,7 +13,7 @@
 //!   face (face 1); the shared {T} cost means activating one taps the source, so
 //!   only one fires.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -163,22 +155,12 @@ fn etb_search(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Search for up to two basic land cards and put them onto the battlefield tapped.
-    // Emitting two TutorToBattlefield effects as best effort for "up to two".
-    // GAP: "tapped: true" — TutorToBattlefield has `tapped` field; using tapped: true.
-    let basic_land_filter = ObjectFilter::new()
+    let basic_land = ObjectFilter::new()
         .with_types(TypeLine::LAND.into())
-        .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    vec![
-        Effect::TutorToBattlefield {
-            player: trig.controller,
-            filter: basic_land_filter.clone(),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: trig.controller,
-            filter: basic_land_filter,
-            tapped: true,
-        },
-    ]
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
+        player: trig.controller,
+        find: vec![SearchFor::up_to(2, basic_land, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

@@ -6,12 +6,12 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{listed_subtype, CardId, ColorSet, SmallString, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Open the Gates");
@@ -32,19 +32,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const GATE: SmallString = listed_subtype("Gate");
+
+fn is_basic_land_or_gate(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(GATE)
+}
+
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Tutor a land card to hand. The ObjectFilter cannot distinguish
-    // basic / Gate from other lands, so any land card qualifies.
     vec![Effect::TutorToHand {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter {
+            custom: Some(is_basic_land_or_gate),
+            ..ObjectFilter::default()
+        },
         reveal: true,
     }]
-    // GAP: "basic land card or Gate card" — the filter cannot
-    // constrain to the Basic supertype or the Gate subtype, so the
-    // search is broadened to any land card.
 }

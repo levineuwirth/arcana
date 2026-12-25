@@ -11,7 +11,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -63,10 +63,11 @@ fn deal_five_divided(
         .targets
         .targets
         .iter()
-        .filter_map(|t| match t {
-            TargetChoice::Object(id) => Some(DamageTarget::Object(*id)),
-            TargetChoice::Player(p) => Some(DamageTarget::Player(*p)),
-            _ => None,
+        .map(|t| match t {
+            TargetChoice::Object(id)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => DamageTarget::Object(*id),
+            TargetChoice::Player(p)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => DamageTarget::Player(*p),
         })
         .collect();
     if targets.is_empty() {

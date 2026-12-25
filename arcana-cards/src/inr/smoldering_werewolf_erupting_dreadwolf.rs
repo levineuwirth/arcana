@@ -21,7 +21,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -154,12 +154,14 @@ fn attack_damage(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     match trig.targets.targets.first() {
-        Some(TargetChoice::Object(id)) => vec![Effect::DealDamage {
+        Some(TargetChoice::Object(id)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => vec![Effect::DealDamage {
             target: DamageTarget::Object(*id),
             amount: 2,
             source: trig.source,
         }],
-        Some(TargetChoice::Player(p)) => vec![Effect::DealDamage {
+        Some(TargetChoice::Player(p)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => vec![Effect::DealDamage {
             target: DamageTarget::Player(*p),
             amount: 2,
             source: trig.source,

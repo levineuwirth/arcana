@@ -9,7 +9,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -51,8 +51,9 @@ fn attack_ping(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     match target {
-        TargetChoice::Object(id) => vec![Effect::DealDamage { target: DamageTarget::Object(*id), amount: 1, source: trig.source }],
-        TargetChoice::Player(p) => vec![Effect::DealDamage { target: DamageTarget::Player(*p), amount: 1, source: trig.source }],
-        _ => Vec::new(),
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => vec![Effect::DealDamage { target: DamageTarget::Object(*id), amount: 1, source: trig.source }],
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => vec![Effect::DealDamage { target: DamageTarget::Player(*p), amount: 1, source: trig.source }],
     }
 }

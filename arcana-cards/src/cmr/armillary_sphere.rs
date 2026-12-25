@@ -4,12 +4,8 @@
 //! "{2}, {T}, Sacrifice this artifact: Search your library for up to
 //! two basic land cards, reveal them, put them into your hand, then
 //! shuffle."
-//!
-//! Modeled as two successive single-card basic-land tutors to hand
-//! (the engine shuffles automatically; "up to two" is approximated as
-//! two searches, each of which may simply find nothing).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -56,18 +52,11 @@ fn fetch_two_basics(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![
-        Effect::TutorToHand {
-            player: ctx.controller,
-            filter: basic_land_filter(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: ctx.controller,
-            filter: basic_land_filter(),
-            reveal: true,
-        },
-    ]
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(2, basic_land_filter(), SearchTo::Hand { reveal: true })],
+        different_names: false,
+    }]
 }
 
 fn basic_land_filter() -> ObjectFilter {

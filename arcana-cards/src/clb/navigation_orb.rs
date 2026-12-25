@@ -4,19 +4,18 @@
 //! 2023). "{2}, {T}, Sacrifice this artifact: Search your library for
 //! up to two basic land cards and/or Gate cards, reveal those cards,
 //! put one onto the battlefield tapped and the other into your hand,
-//! then shuffle." Approximated as one basic-land tutor to the
-//! battlefield tapped plus one basic-land tutor to hand.
+//! then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
+use arcana_core::types::{listed_subtype, CardId, ColorSet, SmallString, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Navigation Orb");
@@ -54,35 +53,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const GATE: SmallString = listed_subtype("Gate");
+
+fn is_basic_land_or_gate(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(GATE)
+}
+
 fn fetch_lands(
     _state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "basic land cards and/or Gate cards" — an OR of basic-land
-    // and Gate-subtype filters is not expressible in one ObjectFilter;
-    // only the basic-land half is searched. The "up to two ... put one
-    // onto the battlefield and the other into your hand" choice is
-    // flattened into one tutor to the battlefield (tapped) plus one
-    // tutor to hand.
-    vec![
-        Effect::TutorToBattlefield {
-            player: ctx.controller,
-            filter: ObjectFilter::new()
-                .with_types(TypeLine::LAND.into())
-                .with_supertypes(
-                    SupertypeSet::new().with(SupertypeSet::BASIC),
-                ),
-            tapped: true,
-        },
-        Effect::TutorToHand {
-            player: ctx.controller,
-            filter: ObjectFilter::new()
-                .with_types(TypeLine::LAND.into())
-                .with_supertypes(
-                    SupertypeSet::new().with(SupertypeSet::BASIC),
-                ),
-            reveal: true,
-        },
-    ]
+    let filter = ObjectFilter {
+        custom: Some(is_basic_land_or_gate),
+        ..ObjectFilter::default()
+    };
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor {
+            filter,
+            to: vec![SearchTo::Battlefield { tapped: true }, SearchTo::Hand { reveal: true }],
+        }],
+        different_names: false,
+    }]
 }

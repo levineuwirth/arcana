@@ -188,6 +188,46 @@ pub const ENCHANTMENT_TYPES: [&str; 13] = [
 pub const SPELL_TYPES: [&str; 5] = ["Adventure", "Arcane", "Lesson", "Omen", "Trap"];
 pub const BATTLE_TYPES: [&str; 1] = ["Siege"];
 
+/// The handle of a subtype the lists above name, the same in every interner.
+/// For a filter's `custom` function, which has no registry to ask:
+///
+/// ```
+/// use arcana_core::types::{listed_subtype, SmallString};
+/// const GATE: SmallString = listed_subtype("Gate");
+/// ```
+///
+/// Panics on a name that is not listed; as a constant, that is a build error.
+pub const fn listed_subtype(name: &str) -> SmallString {
+    let lists: [&[&str]; 7] = [
+        &CREATURE_TYPES, &UNLISTED_CREATURE_TYPES, &LAND_TYPES, &ARTIFACT_TYPES,
+        &ENCHANTMENT_TYPES, &SPELL_TYPES, &BATTLE_TYPES,
+    ];
+    // Handle 0 is the empty string.
+    let mut handle = 1;
+    let mut l = 0;
+    while l < lists.len() {
+        let mut i = 0;
+        while i < lists[l].len() {
+            if same_text(lists[l][i], name) { return handle; }
+            handle += 1;
+            i += 1;
+        }
+        l += 1;
+    }
+    panic!("not a listed subtype")
+}
+
+const fn same_text(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len() != b.len() { return false; }
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] != b[i] { return false; }
+        i += 1;
+    }
+    true
+}
+
 const LAST_CREATURE_TYPE: usize = CREATURE_TYPES.len() + UNLISTED_CREATURE_TYPES.len();
 const LAST_LAND_TYPE: usize = LAST_CREATURE_TYPE + LAND_TYPES.len();
 const LAST_ARTIFACT_TYPE: usize = LAST_LAND_TYPE + ARTIFACT_TYPES.len();
@@ -707,6 +747,19 @@ mod tests {
 
     /// Nine card types, Kindred among them (A1.5ga). The other bits of the
     /// word are no card type.
+    #[test]
+    fn listed_subtype_is_every_interners_handle() {
+        const GATE: SmallString = listed_subtype("Gate");
+        let interner = StringInterner::new();
+        assert_eq!(interner.lookup("Gate"), Some(GATE));
+        for name in CREATURE_TYPES.iter().chain(&UNLISTED_CREATURE_TYPES).chain(&LAND_TYPES)
+            .chain(&ARTIFACT_TYPES).chain(&ENCHANTMENT_TYPES).chain(&SPELL_TYPES)
+            .chain(&BATTLE_TYPES)
+        {
+            assert_eq!(interner.lookup(name), Some(listed_subtype(name)), "{name}");
+        }
+    }
+
     #[test]
     fn card_type_count_counts_the_nine_card_types() {
         assert_eq!(TypeLine(0).card_type_count(), 0);

@@ -50,14 +50,18 @@ fn etb_tutor_land_to_top(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Search for a basic land and put it on top (TutorToBattlefield is for
-    // battlefield; use the land-filter tutor shape).
     // GAP: TutorToHand puts it in hand; no "tutor to top of library" variant
     // exists. Using PutOnTopOfLibrary is for a known object. Closest
     // available is TutorToHand — emitting that as best-effort.
-    vec![Effect::TutorToHand {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        reveal: true,
+        then: Box::new(Effect::TutorToHand {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+            reveal: true,
+        }),
+        otherwise: None,
     }]
 }

@@ -13,11 +13,11 @@
 //! GAPs noted inline: the Saga's final chapter (III) is a transform-into-back rather than the usual
 //! self-sacrifice — the engine's automatic final-chapter sacrifice SBA does not model the
 //! exile-and-return-transformed flow, so chapter III emits Effect::Transform as a best effort and the
-//! reflexive "when you do" discard trigger on chapter II is approximated.
+//! reflexive "when you do" of chapter II has its target chosen before the discard.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
-use arcana_core::effects::DiscardChoice;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
@@ -27,7 +27,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::turn::Phase;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::zones::Zone;
 
@@ -90,6 +90,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_face_gate(1, 0)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
@@ -118,8 +119,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::permanent().with_max_cmc(2),
-                    },
+                        filter: ObjectFilter::new()
+                            .with_types_any(TypeLine(
+                                TypeLine::ARTIFACT
+                                    | TypeLine::BATTLE
+                                    | TypeLine::CREATURE
+                                    | TypeLine::ENCHANTMENT
+                                    | TypeLine::LAND
+                                    | TypeLine::PLANESWALKER,
+                            ))
+                            .with_max_cmc(2),
+                    }
+                    .owned_by(ControllerConstraint::You),
                     count: TargetCount::Exactly(1),
                     controller: Some(ControllerConstraint::You),
                 }],
@@ -172,14 +183,13 @@ fn add_lore_counter(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> V
 }
 
 fn chapter_i(_: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let plains = reg.interner().lookup("Plains");
+    let plains = reg.interner().lookup("Plains").expect("Plains interned");
     vec![Effect::TutorToHand {
         player: trig.controller,
-        filter: ObjectFilter {
-            name: plains,
-            types: Some(TypeLine::LAND.into()),
-            ..ObjectFilter::default()
-        },
+        filter: ObjectFilter::new()
+            .with_types(TypeLine::LAND.into())
+            .with_supertypes(SupertypeSet(SupertypeSet::BASIC))
+            .with_subtype_sym(plains),
         reveal: true,
     }]
 }
@@ -187,26 +197,24 @@ fn chapter_i(_: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Ef
 fn chapter_ii(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
     // "You may discard a card. When you do, return target permanent card with mv 2 or less from
     // your graveyard to the battlefield tapped."
-    // GAP: the reflexive "when you do" gating on the discard is not modeled; approximated as a
-    // discard followed by the reanimation of the chosen graveyard target.
-    let Some(target) = trig.targets.targets.first() else {
-        return vec![Effect::Discard {
-            player: trig.controller,
-            count: 1,
-            choice: DiscardChoice::ControllerChooses,
-        }];
-    };
-    let TargetChoice::Object(id) = target else {
+    // GAP: the target is chosen as the chapter triggers, not when the card is discarded: the
+    // discarded card cannot be it, and with no target there is no discard.
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    vec![
-        Effect::Discard {
-            player: trig.controller,
-            count: 1,
-            choice: DiscardChoice::ControllerChooses,
-        },
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-    ]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Discard(1),
+        then: Box::new(Effect::ReturnFromGraveyardAs {
+            target: *id,
+            controller: None,
+            tapped: true,
+            transformed: false,
+            counters: Vec::new(),
+            becomes: Vec::new(),
+        }),
+        else_effect: None,
+    }]
 }
 
 fn chapter_iii(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {

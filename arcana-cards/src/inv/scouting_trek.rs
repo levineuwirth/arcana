@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Scouting Trek — `{1}{G}` sorcery. "Search your library for any
 //! number of basic land cards, reveal those cards, then shuffle and
-//! put them on top." "Any number" and "put on top of library" have
-//! no primitive; a single land tutor to hand is the closest.
+//! put them on top." Putting the finds on top after the
+//! shuffle has no primitive; a single basic land tutor to hand is the
+//! closest.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +13,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Scouting Trek");
@@ -34,11 +35,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "any number" of basic lands + "put them on top of library"
-    // have no primitive; one land tutored to hand instead.
+    // GAP: "any number" of basic lands, "then shuffle and put them on top"
+    // has no primitive; one basic land tutored to hand instead.
     vec![Effect::TutorToHand {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter::new()
+            .with_types(TypeLine::LAND.into())
+            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
         reveal: true,
     }]
 }

@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Many Partings — `{G}` sorcery. "Search your library for a basic
 //! land card, reveal it, put it into your hand, then shuffle. Create
-//! a Food token." TutorToHand with a basic-land filter approximates
-//! the search; we GAP Food's activated ability on the token.
+//! a Food token." We GAP Food's activated ability on the token.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Many Partings");
@@ -46,8 +45,7 @@ fn resolve(
         .expect("Food interned during register()");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(food);
-    // GAP: cannot constrain TutorToHand to 'basic' supertype; uses LAND
-    // filter. GAP: Food activated ability not modeled.
+    // GAP: Food activated ability not modeled.
     let token = TokenDefinition {
         name: food,
         colors: ColorSet::new(),
@@ -61,7 +59,9 @@ fn resolve(
     vec![
         Effect::TutorToHand {
             player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
             reveal: true,
         },
         Effect::CreateToken { controller: entry.controller, token },

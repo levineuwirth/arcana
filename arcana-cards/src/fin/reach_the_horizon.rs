@@ -2,18 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Reach the Horizon — `{3}{G}` sorcery. "Search your library for up
 //! to two basic land cards and/or Town cards with different names,
-//! put them onto the battlefield tapped, then shuffle." The
-//! "different names" disjunctive tutor isn't expressible — best
-//! effort: tutor a single land.
+//! put them onto the battlefield tapped, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{listed_subtype, CardId, ColorSet, SmallString, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Reach the Horizon");
@@ -35,16 +33,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const TOWN: SmallString = listed_subtype("Town");
+
+fn is_basic_land_or_town(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(TOWN)
+}
+
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'up to two ... with different names' is not expressible — emit
-    // one Land tutor as best effort.
-    vec![Effect::TutorToBattlefield {
+    let filter = ObjectFilter {
+        custom: Some(is_basic_land_or_town),
+        ..ObjectFilter::default()
+    };
+    vec![Effect::SearchLibrary {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        tapped: true,
+        find: vec![SearchFor::up_to(2, filter, SearchTo::Battlefield { tapped: true })],
+        different_names: true,
     }]
 }

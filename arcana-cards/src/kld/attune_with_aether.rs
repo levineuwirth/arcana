@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Attune with Aether — `{G}` sorcery. "Search your library for a basic
 //! land card, reveal it, put it into your hand, then shuffle. You get
-//! {E}{E} (two energy counters)." Energy counters on a player aren't
-//! in the catalog — emit the tutor-to-hand and GAP the energy.
+//! {E}{E} (two energy counters)."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Attune with Aether");
@@ -39,10 +38,14 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: energy counters on a player.
-    vec![Effect::TutorToHand {
-        player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        reveal: true,
-    }]
+    vec![
+        Effect::TutorToHand {
+            player: entry.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+            reveal: true,
+        },
+        Effect::GainEnergy { player: entry.controller, amount: 2 },
+    ]
 }

@@ -6,10 +6,9 @@
 //! end.
 //! Reconfigure {3}.
 //!
-//! The attack trigger adds {G} equal to this creature's power (the "or equipped
-//! creature" half requires equipment-relative attacker tracking and the
-//! mana-persistence rider are fidelity GAPs). Reconfigure is not an available
-//! keyword/cost shape — GAP'd.
+//! The attack trigger adds {G} equal to the attacker's power, for this creature
+//! and for the equipped one. Reconfigure is not an available keyword/cost
+//! shape — GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -52,6 +51,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // "... or equipped creature attacks".
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::SelfAttacks),
+                },
+                intervening_if: None,
+                effect: add_green_for_power,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
         // GAP keyword/cost: "Reconfigure {3}" — not an available cost shape.
     )
@@ -62,14 +73,15 @@ fn add_green_for_power(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP fidelity: "or equipped creature attacks" half, and the "you don't lose
-    // this mana as steps and phases end" persistence rider.
-    let n = script::power_of(state, trig.source).max(0) as usize;
+    let Some(attacker) = trig.attacking_creature() else {
+        return Vec::new();
+    };
+    let n = script::power_of(state, attacker).max(0) as usize;
     if n == 0 {
         return Vec::new();
     }
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Green, trig.source); n],
+        mana: vec![ManaUnit::plain(ManaColor::Green, trig.source).keep_until_end_of_turn(); n],
     }]
 }

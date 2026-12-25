@@ -835,7 +835,9 @@ pub fn render_harness(exp: &Expected) -> String {
             // Heroic / targeting-self cast triggers ("Whenever you cast a spell
             // that targets this creature") must use `TriggerCondition::Custom`
             // because `SpellCast` has no target filter.
-            "SpellCast" => "TriggerCondition::SpellCast { .. } | TriggerCondition::Custom(_)",
+            // "Whenever you cast a spell from exile" is `SpellCastFromZone`.
+            "SpellCast" => "TriggerCondition::SpellCast { .. } \
+                 | TriggerCondition::SpellCastFromZone { .. } | TriggerCondition::Custom(_)",
             "StepBegins" => "TriggerCondition::StepBegins { .. }",
             _ => continue,
         };
@@ -1462,7 +1464,8 @@ mod tests {
             }),
             "Trample\nWhenever you cast a spell that targets this creature, draw a card.",
         ));
-        assert!(h.contains("TriggerCondition::SpellCast { .. } | TriggerCondition::Custom(_)"));
+        assert!(h.contains("TriggerCondition::SpellCast { .. } \
+            | TriggerCondition::SpellCastFromZone { .. } | TriggerCondition::Custom(_)"));
     }
 
     #[test]

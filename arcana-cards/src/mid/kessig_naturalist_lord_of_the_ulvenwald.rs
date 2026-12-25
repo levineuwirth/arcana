@@ -4,19 +4,20 @@
 //!
 //! Front (Kessig Naturalist, {R}{G}, 2/2 Human Werewolf):
 //!   Whenever this creature attacks, add {R} or {G}.
-//!   (GAP: "{R} or {G}" is a choice; modeled as adding {R} only.)
-//!   (GAP: "until end of turn, you don't lose this mana as steps and phases end" not modeled.)
-//!   Daybound (GAP: day/night cycle not modeled.)
+//!   Until end of turn, you don't lose this mana as steps and phases end.
+//!   Daybound (GAP: no such keyword; day and night do not transform this card.)
 //!
 //! Back (Lord of the Ulvenwald, 3/3 Werewolf):
-//!   Other Wolves and Werewolves you control get +1/+1. (GAP: back-face-only static anthem not modeled.)
+//!   Other Wolves and Werewolves you control get +1/+1.
 //!   Whenever this creature attacks, add {R} or {G}. (shared trigger — see above)
-//!   Nightbound (GAP: day/night cycle not modeled.)
+//!   Nightbound (GAP: as daybound.)
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,6 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     let back_name = reg.interner_mut().intern("Lord of the Ulvenwald");
     let werewolf2 = reg.interner_mut().intern("Werewolf");
+    let wolf = reg.interner_mut().intern("Wolf");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(werewolf2);
 
@@ -65,7 +67,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
-            // Whenever this creature attacks, add {R} (approximation of {R} or {G})
+            // Back: "Other Wolves and Werewolves you control get +1/+1."
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature()
+                    .with_subtypes_any(vec![wolf, werewolf])
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
+                1, 1,
+                Duration::WhileSourceShowsFace(1),
+            )])
+            // Both faces: whenever this creature attacks, add {R} or {G}.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
@@ -75,8 +87,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // GAP: Daybound/Nightbound day-night cycle not modeled.
-            // GAP: back-face-only static anthem (other Wolves/Werewolves +1/+1) not modeled.
+            // GAP: Daybound/Nightbound — no such keyword; day and night do not
+            // transform this card.
     )
 }
 
@@ -85,9 +97,14 @@ fn add_mana_on_attack(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: {R} or {G} choice — modeling as {R} only.
-    vec![Effect::AddMana {
+    // {R} or {G}, chosen as this resolves: yes is {R}, no is {G}.
+    let add = |color| Box::new(Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source)],
+        mana: vec![ManaUnit::plain(color, trig.source).keep_until_end_of_turn()],
+    });
+    vec![Effect::May {
+        player: trig.controller,
+        then: add(ManaColor::Red),
+        otherwise: Some(add(ManaColor::Green)),
     }]
 }

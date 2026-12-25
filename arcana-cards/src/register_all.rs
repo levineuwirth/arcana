@@ -11831,6 +11831,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::tdm::rally_the_monastery::register(reg); n += 1;
     crate::tdm::reverberating_summons::register(reg); n += 1;
     crate::tdm::aegis_sculptor::register(reg); n += 1;
+    crate::tdm::encroaching_dragonstorm::register(reg); n += 1;
     // --- blb ---
     crate::blb::brightblade_stoat::register(reg); n += 1;
     crate::blb::shrike_force::register(reg); n += 1;
@@ -19111,6 +19112,14 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::tla::waterbending_scroll::register(reg); n += 1;
     crate::tla::white_lotus_tile::register(reg); n += 1;
     crate::tla::zuko_s_conviction::register(reg); n += 1;
+    crate::tla::aang_s_journey::register(reg); n += 1;
+    crate::tla::kyoshi_island_plaza::register(reg); n += 1;
+    crate::tla::bender_s_waterskin::register(reg); n += 1;
+    crate::tla::fire_lord_zuko::register(reg); n += 1;
+    crate::tla::fire_nation_attacks::register(reg); n += 1;
+    crate::tla::fire_nation_palace::register(reg); n += 1;
+    crate::tla::tundra_tank::register(reg); n += 1;
+    crate::tla::vindictive_warden::register(reg); n += 1;
     // --- moc ---
     crate::moc::vampires_vengeance::register(reg); n += 1;
     crate::moc::ambition_s_cost::register(reg); n += 1;

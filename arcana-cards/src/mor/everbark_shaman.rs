@@ -3,25 +3,23 @@
 //! Everbark Shaman — `{4}{G}` 3/5 green Treefolk Shaman.
 //! "{T}, Exile a Treefolk card from your graveyard: Search your library for
 //! up to two Forest cards, put them onto the battlefield tapped, then shuffle."
-//!
-//! GAP: "Exile a Treefolk card from your graveyard" as an activation cost —
-//! ActivationCost cannot exile a specific-type card from the graveyard.
-//! Approximated as tap-only with the tutor effect.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Everbark Shaman");
     let treefolk = reg.interner_mut().intern("Treefolk");
+    let _forest = reg.interner_mut().intern("Forest");
     let shaman = reg.interner_mut().intern("Shaman");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(treefolk);
@@ -40,8 +38,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Exile a Treefolk card from your graveyard: Search your library for up to two Forest cards, put them onto the battlefield tapped, then shuffle.".into(),
-                // GAP: exile-treefolk-from-graveyard cost not expressible
-                cost: ActivationCost::tap_only(),
+                cost: ActivationCost {
+                    tap: true,
+                    exile_graveyard_other: Some(ObjectFilter::new().with_subtype_sym(treefolk)),
+                    ..ActivationCost::default()
+                },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -56,15 +57,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn search_two_forests(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Tutor two Forests to battlefield tapped
-    // Effect::TutorToBattlefield only tutors one; repeat for two
-    let forest_filter = ObjectFilter::new()
-        .with_types(TypeLine::LAND.into())
-        .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    vec![
-        Effect::TutorToBattlefield { player: ctx.controller, filter: forest_filter.clone(), tapped: true },
-        Effect::TutorToBattlefield { player: ctx.controller, filter: forest_filter, tapped: true },
-    ]
+    let forest = script::subtype_filter(reg, "Forest");
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(2, forest, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

@@ -4,7 +4,7 @@
 //! each player may search their library for up to two basic land cards, put
 //! them onto the battlefield, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -58,10 +58,20 @@ fn each_player_search_lands(
 ) -> Vec<Effect> {
     let all = script::all_players(state);
     all.into_iter()
-        .map(|p| Effect::TutorToBattlefield {
+        .map(|p| Effect::May {
             player: p,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: false,
+            then: Box::new(Effect::SearchLibrary {
+                player: p,
+                find: vec![SearchFor::up_to(
+                    2,
+                    ObjectFilter::new()
+                        .with_types(TypeLine::LAND.into())
+                        .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+                    SearchTo::Battlefield { tapped: false },
+                )],
+                different_names: false,
+            }),
+            otherwise: None,
         })
         .collect()
 }

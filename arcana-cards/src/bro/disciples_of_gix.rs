@@ -3,14 +3,13 @@
 //! Disciples of Gix — `{4}{B}{B}` 4/4 black Phyrexian Human. "When this creature
 //! enters, search your library for up to three artifact cards, put them into your
 //! graveyard, then shuffle."
-//! GAP: "up to 3 artifact cards to graveyard via library search" not in engine;
-//! using TutorToHand with artifact filter as approximation (single card).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -40,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: etb_mill_artifacts,
+                effect: etb_search_artifacts,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -48,16 +47,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_mill_artifacts(
+fn etb_search_artifacts(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "search library for up to 3 artifacts and put in graveyard" not in engine;
-    // using Mill as closest approximation for library-to-graveyard movement
-    vec![
-        Effect::Mill { player: trig.controller, count: 1 },
-        Effect::Mill { player: trig.controller, count: 1 },
-        Effect::Mill { player: trig.controller, count: 1 },
-    ]
+    let artifact = ObjectFilter::new().with_types(TypeLine::ARTIFACT.into());
+    vec![Effect::SearchLibrary {
+        player: trig.controller,
+        find: vec![SearchFor::up_to(3, artifact, SearchTo::Graveyard)],
+        different_names: false,
+    }]
 }

@@ -16,7 +16,7 @@
 //!      registered as a 0/0 Plant with Reach.
 //! Final-chapter sacrifice (chapter III transform) is handled in the chapter effect.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
@@ -150,21 +150,13 @@ fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
 }
 
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // Up to two basic Forest cards: two tutor-to-hand searches for a basic Forest.
     let forest = script::subtype_filter(reg, "Forest")
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    vec![
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: forest.clone(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: forest,
-            reveal: true,
-        },
-    ]
+    vec![Effect::SearchLibrary {
+        player: trig.controller,
+        find: vec![SearchFor::up_to(2, forest, SearchTo::Hand { reveal: true })],
+        different_names: false,
+    }]
 }
 
 fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

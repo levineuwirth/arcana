@@ -4,11 +4,10 @@
 //! {2}, Sacrifice this creature: Search your library for up to two basic land
 //! cards, reveal them, put them into your hand, then shuffle.
 //!
-//! Defender is wired. The activated ability searches for basic land cards; the
-//! "up to two" is modeled as two successive TutorToHand picks (each a single
-//! basic-land search to hand). Shuffle is automatic after a library search.
+//! Defender is wired. The activated ability is one `SearchLibrary` for up to two
+//! basic land cards.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -64,16 +63,9 @@ fn search_two_basics(
     let basic_land = ObjectFilter::permanent()
         .with_types(TypeLine::LAND.into())
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    vec![
-        Effect::TutorToHand {
-            player: ctx.controller,
-            filter: basic_land.clone(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: ctx.controller,
-            filter: basic_land,
-            reveal: true,
-        },
-    ]
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(2, basic_land, SearchTo::Hand { reveal: true })],
+        different_names: false,
+    }]
 }

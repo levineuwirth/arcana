@@ -2,21 +2,19 @@
 // SPDX-License-Identifier: MIT
 //! Zuko, Seeking Honor — `{2}{B/R}` 2/2 black/red Legendary Creature — Human Noble.
 //!
-//! Firebending 1 (Whenever this creature attacks, add {R}. ...)
+//! Firebending 1 (Whenever this creature attacks, add {R}. This mana
+//!   lasts until end of combat.)
 //! Whenever you cast a noncreature spell, Zuko gains first strike until
 //!   end of turn.
 //! Whenever Zuko deals combat damage to a player, put a +1/+1 counter on him.
 //!
-//! Decomposition: Firebending 1 is not in the keyword surface (no
-//! KeywordAbility variant) and its "add {R} that lasts until end of
-//! combat" is not expressible (no combat-scoped mana duration), so it is
-//! GAP'd. The two remaining triggers → two `TriggeredAbilityDef`s: a
-//! noncreature-spell cast grants first strike EOT; combat damage to a
-//! player adds a +1/+1 counter to the source.
+//! Decomposition: three `TriggeredAbilityDef`s. Firebending 1 is its
+//! reminder-text attack trigger; a noncreature-spell cast grants first
+//! strike EOT; combat damage to a player adds a +1/+1 counter to the source.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
-use arcana_core::mana::ManaCost;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
@@ -25,7 +23,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -45,14 +43,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: keyword "Firebending 1" — no KeywordAbility variant; its
-        // "add {R} until end of combat" is not expressible (no combat-scoped
-        // mana duration).
         keywords: vec![],
         ..Default::default()
     };
     reg.register(
         CardDefinition::new(name, chars)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 3,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -79,6 +83,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// Firebending 1: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::AddMana {
+        player: trig.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 1],
+    }]
 }
 
 fn gain_first_strike(

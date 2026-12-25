@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Irencrag Pyromancer — `{2}{R}` 0/4 red Human Wizard. "Whenever you
 //! draw your second card each turn, this creature deals 3 damage to any
-//! target." Modeled as a once-per-turn card-draw trigger that deals 3
-//! damage to any target.
+//! target."
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -11,9 +10,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    your_nth_draw, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -38,18 +37,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: trigger — "your SECOND card each turn" has no dedicated
-            // variant; CardDrawn{You} + OncePerTurn approximates (fires on
-            // the first draw of the turn, not the second).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<2>),
                 intervening_if: None,
                 effect: deal_three_any_target,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::AnyTarget,
                     count: TargetCount::Exactly(1),
@@ -66,16 +60,17 @@ fn deal_three_any_target(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     match target {
-        TargetChoice::Object(id) => vec![Effect::DealDamage {
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => vec![Effect::DealDamage {
             target: DamageTarget::Object(*id),
             amount: 3,
             source: trig.source,
         }],
-        TargetChoice::Player(p) => vec![Effect::DealDamage {
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => vec![Effect::DealDamage {
             target: DamageTarget::Player(*p),
             amount: 3,
             source: trig.source,
         }],
-        _ => Vec::new(),
     }
 }

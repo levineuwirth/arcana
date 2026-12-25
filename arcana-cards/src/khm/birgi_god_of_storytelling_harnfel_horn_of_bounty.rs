@@ -10,8 +10,6 @@
 //! Back face (Harnfel, Horn of Bounty): Legendary Artifact. Discard a card:
 //! Exile the top two cards of your library. You may play those cards this turn.
 //!
-//! GAP: "Until end of turn, you don't lose this mana as steps and phases end"
-//! (floating mana persistence) is not expressible.
 //! GAP: "Creatures you control can boast twice" (boast frequency modifier) is
 //! not expressible.
 
@@ -67,7 +65,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_mdfc_back(back)
             // Front face trigger: whenever you cast a spell, add {R}
-            // GAP: floating mana persistence ("don't lose this mana") not modeled
+            // that lasts until end of turn
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -122,6 +120,6 @@ fn spell_cast_trigger(
 ) -> Vec<Effect> {
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_turn()],
     }]
 }

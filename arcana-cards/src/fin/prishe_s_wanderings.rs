@@ -6,7 +6,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -14,7 +14,9 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
+use arcana_core::types::{
+    listed_subtype, CardId, ColorSet, CounterKind, SmallString, TypeLine,
+};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Prishe's Wanderings");
@@ -41,12 +43,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const TOWN: SmallString = listed_subtype("Town");
+
+fn is_basic_land_or_town(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(TOWN)
+}
+
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // The land-search restricts to basic land cards (the Town subtype
-    // branch is not separately modeled).
+    // GAP: "When you search your library this way" is a triggered ability that
+    // targets as it triggers; here the spell itself targets the creature.
     let mut effects = vec![Effect::TutorToBattlefield {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter {
+            custom: Some(is_basic_land_or_town),
+            ..ObjectFilter::default()
+        },
         tapped: true,
     }];
     if let Some(TargetChoice::Object(id)) = entry.targets.targets.first() {

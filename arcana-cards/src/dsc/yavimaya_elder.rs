@@ -5,7 +5,7 @@
 //! land cards, reveal them, put them into your hand, then shuffle.
 //! {2}, Sacrifice this creature: Draw a card.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -68,23 +68,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn dies_fetch(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // "Search for up to two basic land cards." TutorToHand is single-take, so
-    // model it as two basic-land tutors.
     let basics = ObjectFilter::permanent()
         .with_types(TypeLine::LAND.into())
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    vec![
-        Effect::TutorToHand {
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SearchLibrary {
             player: trig.controller,
-            filter: basics.clone(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: basics,
-            reveal: true,
-        },
-    ]
+            find: vec![SearchFor::up_to(2, basics, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
+    }]
 }
 
 fn draw_one(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

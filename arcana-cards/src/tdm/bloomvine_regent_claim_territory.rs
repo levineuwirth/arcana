@@ -8,10 +8,8 @@
 //! put one onto the battlefield tapped and the other into your hand,
 //! then shuffle."
 //! GAP: Omen type face — using Adventure shape (both are alternate-cast faces).
-//! GAP: "put one to battlefield tapped" — TutorToBattlefield with tapped:true
-//! handles one Forest. Two-Forest split not expressible.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -71,7 +69,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature()
+                    filter: ObjectFilter::permanent()
+                        .with_subtype_sym(dragon)
                         .controlled_by(ControllerConstraint::You),
                     from: None,
                     to: Zone::Battlefield,
@@ -87,35 +86,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn dragon_etb_gain_life(
-    state: &GameState,
+    _state: &GameState,
     trig: &PendingTrigger,
-    reg: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let entering = trig.entering_object().unwrap_or(trig.source);
-    // Only trigger for Dragons (self or other Dragon)
-    let dragon_filter = script::subtype_filter(reg, "Dragon");
-    let is_dragon = script::ids_matching(state, &dragon_filter, trig.controller)
-        .contains(&entering)
-        || entering == trig.source;
-    if is_dragon {
-        vec![Effect::GainLife { player: trig.controller, amount: 3 }]
-    } else {
-        Vec::new()
-    }
+    vec![Effect::GainLife { player: trig.controller, amount: 3 }]
 }
 
 fn claim_territory(
     _state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Best-effort: put one basic Forest to battlefield tapped.
-    // GAP: second Forest to hand not modeled; "up to two" split not expressible
-    vec![Effect::TutorToBattlefield {
+    let forest = script::subtype_filter(reg, "Forest")
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
         player: entry.controller,
-        filter: ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC)),
-        tapped: true,
+        find: vec![SearchFor {
+            filter: forest,
+            to: vec![SearchTo::Battlefield { tapped: true }, SearchTo::Hand { reveal: true }],
+        }],
+        different_names: false,
     }]
 }

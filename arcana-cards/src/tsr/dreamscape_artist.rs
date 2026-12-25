@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Dreamscape Artist — `{1}{U}` 1/1 blue Human Spellshaper.
 //! `{2}{U}, {T}, Discard a card, Sacrifice a land: Search your library for up to two basic land cards, put them onto the battlefield, then shuffle.`
-//! GAP: ActivationCost has no "discard a card" or "sacrifice a land (matching type)" cost fields.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -36,10 +35,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{U}, {T}, Discard a card, Sacrifice a land: Search your library for up to two basic land cards, put them onto the battlefield, then shuffle.".into(),
-                // GAP: no "discard a card" or "sacrifice a land" cost fields; using mana + tap only
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{U}").unwrap(),
                     tap: true,
+                    discard_other: Some(ObjectFilter::default()),
+                    sacrifice_other: Some(ObjectFilter::new().with_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -58,12 +58,12 @@ fn fetch_basic_lands(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Searching for up to 2 basic lands; TutorToBattlefield only finds 1; approximating
-    vec![Effect::TutorToBattlefield {
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
         player: ctx.controller,
-        filter: ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC)),
-        tapped: false,
+        find: vec![SearchFor::up_to(2, basic_land, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
     }]
 }

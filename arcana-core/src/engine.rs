@@ -2320,6 +2320,11 @@ fn apply_choice_follow_up_to(
                 crate::effects::Effect::Shuffle { player }.execute(state);
             }
         }
+        ChoiceFollowUp::SearchPicks {
+            player, stack_entry, groups, picked, different_names,
+        } => crate::effects::continue_search(
+            state, player, stack_entry, groups, picked, different_names,
+            chosen.first().copied()),
         ChoiceFollowUp::MoveToBattlefield {
             controller, tapped, shuffle_library_owner,
         } => {
@@ -4038,6 +4043,17 @@ fn untap_step(state: &mut GameState) {
         .map(|o| o.id)
         .collect();
     ids.sort_unstable();
+    // "Untap [these] during each other player's untap step": what that
+    // covers now untaps with the active player's permanents (CR 502.3). The
+    // limits below are on a permanent in its controller's untap step, so
+    // none of them applies.
+    let mut others: Vec<ObjectId> = state.objects
+        .objects_in_zone(Zone::Battlefield)
+        .filter(|o| o.controller != ap && o.is_tapped()
+            && state.untaps_in_others_untap_step(o.id))
+        .map(|o| o.id)
+        .collect();
+    others.sort_unstable();
     let caps = state.untap_caps();
     let mut cap_used: Vec<u32> = vec![0; caps.len()];
     for id in ids {
@@ -4065,6 +4081,9 @@ fn untap_step(state: &mut GameState) {
         }
         if blocked { continue; }
         for i in matched { cap_used[i] += 1; }
+        state.untap_object(id);
+    }
+    for id in others {
         state.untap_object(id);
     }
 }
@@ -5843,8 +5862,14 @@ fn emit_phase_and_step_begins(state: &mut GameState) {
 /// transition announces nothing, so `cleanup_step` empties the pools for the
 /// cleanup step's own end.
 fn begin_step(state: &mut GameState, new_phase: bool) {
+    // A step of the combat phase after its first: the step that ends here
+    // belongs to the same combat. The beginning of combat step opens a
+    // phase, an extra one included, and so ends the combat before it.
+    let combat_goes_on = !new_phase
+        && matches!(state.turn.step, Step::DeclareAttackers | Step::DeclareBlockers
+            | Step::CombatDamage | Step::CombatDamageRegular | Step::EndCombat);
     for p in 0..state.num_players() {
-        state.player_mut(p).mana_pool.empty_as_step_ends();
+        state.player_mut(p).mana_pool.empty_as_step_ends(combat_goes_on);
     }
     if new_phase {
         state.emit(GameEvent::PhaseBegins { phase: state.turn.phase });

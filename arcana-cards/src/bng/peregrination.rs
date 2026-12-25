@@ -2,18 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Peregrination — `{3}{G}` sorcery. Search your library for up to two
 //! basic land cards, reveal them, and put one onto the battlefield
-//! tapped and the other into your hand. Shuffle, then scry 1. (Up-to-2
-//! search + split routing approximated: one onto-battlefield, one into
-//! hand.)
+//! tapped and the other into your hand. Shuffle, then scry 1.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Peregrination");
@@ -39,18 +37,17 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "basic" predicate approximated to LAND; two-card-split routing approximated as
-    // one tutor-to-battlefield-tapped + one tutor-to-hand.
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
     vec![
-        Effect::TutorToBattlefield {
+        Effect::SearchLibrary {
             player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            reveal: true,
+            find: vec![SearchFor {
+                filter: basic_land,
+                to: vec![SearchTo::Battlefield { tapped: true }, SearchTo::Hand { reveal: true }],
+            }],
+            different_names: false,
         },
         Effect::Scry {
             player: entry.controller,

@@ -870,6 +870,17 @@ pub enum ChoiceFollowUp {
         tapped: bool,
         shuffle_library_owner: Option<PlayerId>,
     },
+    /// One pick of [`crate::effects::Effect::SearchLibrary`]. Each group is
+    /// the cards it may still find and where its next finds go; the open
+    /// pick is the first group's. `picked` holds the finds so far, still in
+    /// the library: they move together when the last pick is answered.
+    SearchPicks {
+        player: PlayerId,
+        stack_entry: ObjectId,
+        groups: Vec<(Vec<ObjectId>, Vec<crate::effects::SearchTo>)>,
+        picked: Vec<(ObjectId, crate::effects::SearchTo)>,
+        different_names: bool,
+    },
     /// Pair with [`ChoiceKind::PickPlayer`] pushed by
     /// [`crate::effects::Effect::ChoosePlayerThen`]: substitute the
     /// picked player into `effect` (via `Effect::for_player`) and

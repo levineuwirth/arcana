@@ -4,10 +4,11 @@
 //! enters, you may search your library for any number of cards named Legion
 //! Conquistador, reveal them, put them into your hand, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -49,15 +50,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn search_named_cards(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "search for any number of cards with specific name" — no named-card search in catalog
-    // Approximate: tutor a creature to hand (single card)
-    vec![Effect::TutorToHand {
+    let copies = ObjectFilter {
+        name: reg.interner().lookup("Legion Conquistador"),
+        ..ObjectFilter::default()
+    };
+    let any_number = script::library_size(state, trig.controller);
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::creature(),
-        reveal: true,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(any_number, copies, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
     }]
 }

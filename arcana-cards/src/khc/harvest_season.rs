@@ -5,7 +5,7 @@
 //! control, put those cards onto the battlefield tapped, then
 //! shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -13,7 +13,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Harvest Season");
@@ -27,8 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {
-                // GAP: "basic land cards" — ObjectFilter cannot restrict
-                // to the Basic supertype; filtered to land cards.
                 text: "Search your library for up to X basic land cards, where X is the number of tapped creatures you control, put those cards onto the battlefield tapped, then shuffle.".into(),
                 target_requirements: vec![],
                 modal: None,
@@ -49,12 +47,12 @@ fn resolve(
             .tapped_only(),
         entry.controller,
     );
-    let land = ObjectFilter::new().with_types(TypeLine::LAND.into());
-    (0..x)
-        .map(|_| Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: land.clone(),
-            tapped: true,
-        })
-        .collect()
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(x, basic_land, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

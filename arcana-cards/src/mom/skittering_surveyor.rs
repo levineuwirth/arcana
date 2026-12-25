@@ -48,16 +48,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-// GAP: cannot filter for "basic" supertype (tutors for any land);
-// "you may" optionality not modeled (effect is mandatory)
 fn search_for_land(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::TutorToHand {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        reveal: true,
+        then: Box::new(Effect::TutorToHand {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+            reveal: true,
+        }),
+        otherwise: None,
     }]
 }

@@ -51,13 +51,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn etb_search_land(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Search for a basic land (Forest or Island). TutorToBattlefield with a
-    // land filter is the closest fit; the Forest/Island restriction is a GAP.
-    vec![Effect::TutorToBattlefield {
+    let forest = reg.interner().lookup("Forest").expect("Forest is a land type");
+    let island = reg.interner().lookup("Island").expect("Island is a land type");
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-        tapped: true,
+        then: Box::new(Effect::TutorToBattlefield {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC))
+                .with_subtypes_any(vec![forest, island]),
+            tapped: false,
+        }),
+        otherwise: None,
     }]
 }

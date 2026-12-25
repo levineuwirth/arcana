@@ -6,7 +6,7 @@
 //! cards named Squadron Hawk, reveal them, put them into your hand, then
 //! shuffle.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -53,14 +53,15 @@ fn etb_fetch_hawks(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "up to three cards named Squadron Hawk" — repeat the by-name tutor three
-    // times; each fetches one matching card if present (the may / exact-three
-    // bundling is a documented fidelity simplification).
     let nm = reg.interner().lookup("Squadron Hawk");
     let filter = ObjectFilter { name: nm, ..ObjectFilter::default() };
-    vec![
-        Effect::TutorToHand { player: trig.controller, filter: filter.clone(), reveal: true },
-        Effect::TutorToHand { player: trig.controller, filter: filter.clone(), reveal: true },
-        Effect::TutorToHand { player: trig.controller, filter, reveal: true },
-    ]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(3, filter, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
+    }]
 }

@@ -3,12 +3,6 @@
 //! Sakura-Tribe Springcaller — `{3}{G}` 2/4 green Snake Shaman. "At the
 //! beginning of your upkeep, add {G}. Until end of turn, you don't lose this
 //! mana as steps and phases end."
-//!
-//! GAP: Effect::AddMana with ManaUnit::plain produces normal floating mana
-//! that empties at the end of each step/phase. The "doesn't empty at step/
-//! phase end" (persistent/floating mana) modifier cannot be expressed with
-//! the current ManaUnit API. The mana addition itself is implemented; the
-//! persistent-mana behavior is gapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -63,11 +57,8 @@ fn upkeep_add_green(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: ManaUnit::plain produces mana that empties at step/phase end.
-    // The "doesn't lose mana as steps and phases end" modifier is not
-    // expressible with the current ManaUnit API.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Green, trig.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Green, trig.source).keep_until_end_of_turn()],
     }]
 }

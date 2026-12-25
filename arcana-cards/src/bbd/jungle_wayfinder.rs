@@ -3,14 +3,6 @@
 //! Jungle Wayfinder — `{2}{G}` 3/3 green Elf Warrior. "When this
 //! creature enters, each player may search their library for a basic
 //! land card, reveal it, put it into their hand, then shuffle."
-//!
-//! # Gaps
-//!
-//! * The oracle's "may" is not expressible — the engine's
-//!   `TutorToHand` has no optional flag, so the search is emitted
-//!   as compulsory.
-//! * `ObjectFilter` exposes no `basic`/supertype refinement, so the
-//!   filter is widened to any LAND card (not just basics).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -59,25 +51,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// ETB trigger: each player searches their library for a (basic)
-/// land card, puts it into their hand, and shuffles. Implemented as
-/// a `Sequence` of per-player `TutorToHand` effects.
+/// ETB trigger: each player may search their library for a basic
+/// land card, reveal it, put it into their hand, and shuffle.
+/// Implemented as a `Sequence` of per-player optional `TutorToHand`
+/// effects.
 fn etb_each_player_tutors_a_land(
     state: &GameState,
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: oracle says "may" (optional search) — engine's TutorToHand
-    // has no optional flag, so the search is emitted as compulsory.
-    // GAP: oracle says "basic" land — ObjectFilter has no basic /
-    // supertype refinement, so the filter is widened to any land.
-    let land_filter = ObjectFilter::new().with_types(TypeLine::LAND.into());
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
     let effects: Vec<Effect> = script::all_players(state)
         .into_iter()
-        .map(|p| Effect::TutorToHand {
+        .map(|p| Effect::May {
             player: p,
-            filter: land_filter.clone(),
-            reveal: true,
+            then: Box::new(Effect::TutorToHand {
+                player: p,
+                filter: basic_land.clone(),
+                reveal: true,
+            }),
+            otherwise: None,
         })
         .collect();
     vec![Effect::Sequence(effects)]

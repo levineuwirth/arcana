@@ -386,7 +386,9 @@ fn dead_of_subtype<'a>(
     died_this_turn(state).flatten().filter(move |o| sym.is_some_and(|sym| {
         // CR 702.73a: a Changeling is every creature type.
         o.is_creature()
-            && (o.characteristics.every_creature_type || o.characteristics.subtypes.contains(sym))
+            && (o.characteristics.subtypes.contains(sym)
+                || (o.characteristics.every_creature_type
+                    && crate::types::is_rules_creature_type(sym)))
     }))
 }
 
@@ -1092,6 +1094,17 @@ mod tests {
             "the Goblin object had no subtype set in this helper test");
         // Unknown subtype (never interned) -> 0.
         assert_eq!(creatures_of_subtype_died_this_turn(&s, &reg, "Sliver"), 0);
+
+        // CR 702.73a: a Changeling was every creature type, and no other.
+        let _ = reg.interner_mut().intern("Forest");
+        let mut every = creature_chars(1, 1);
+        every.every_creature_type = true;
+        let c = put(&mut s, Zone::Battlefield, 0, every);
+        let obj = s.objects.get(c).unwrap().clone();
+        s.lki.insert(c, obj);
+        s.emit(crate::events::GameEvent::Dies { object_id: c });
+        assert_eq!(creatures_of_subtype_died_this_turn(&s, &reg, "Zubera"), 3);
+        assert_eq!(creatures_of_subtype_died_this_turn(&s, &reg, "Forest"), 0);
     }
 
     // --- Tier 1 accessors -------------------------------------------------

@@ -3,29 +3,24 @@
 //! Ian the Reckless — `{1}{R}` 2/1 red Legendary Human Warrior.
 //! "Whenever Ian the Reckless attacks, if it's modified, you may have it deal
 //! damage equal to its power to you and any target."
-//! GAP: "if it's modified" — intervening_if checking for Equipment, Auras, or
-//! counters (modified status) not modeled; using None.
-//! GAP: "you may have it deal damage" — optional player choice to activate the
-//! damage not expressible with OptionalPaymentKind (no cost to pay); using
-//! unconditional damage as approximation.
-//! GAP: "deal damage equal to its power to you AND any target" — dealing
-//! dynamic power damage to both controller and a chosen target requires two
-//! DealDamage effects; dynamic power via script::power_of.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    listed_subtype, CardId, ColorSet, PlayerId, PtValue, SmallString, SubtypeSet, SupertypeSet,
+    TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -51,8 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
-                // GAP: intervening_if "if it's modified" not modeled
-                intervening_if: None,
+                intervening_if: Some(if_modified),
                 effect: attacks_deal_power_damage,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -65,6 +59,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const EQUIPMENT: SmallString = listed_subtype("Equipment");
+const AURA: SmallString = listed_subtype("Aura");
+
+/// "If it's modified": it has a counter on it, is equipped, or is enchanted
+/// by an Aura its controller controls (CR 700.9).
+fn if_modified(s: &GameState, src: ObjectId, _you: PlayerId, _reg: &CardRegistry) -> bool {
+    let Some(ian) = s.object_or_lki(src) else { return false; };
+    ian.has_any_counter()
+        || ian.attachments.iter().any(|&a| {
+            s.has_subtype_now(a, EQUIPMENT)
+                || (s.has_subtype_now(a, AURA)
+                    && s.objects.get(a).is_some_and(|o| o.controller == ian.controller))
+        })
+}
+
 fn attacks_deal_power_damage(
     state: &GameState,
     trig: &PendingTrigger,
@@ -73,26 +82,29 @@ fn attacks_deal_power_damage(
     let amount = script::power_of(state, trig.source).max(0) as u32;
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let target_effect = match target {
-        TargetChoice::Object(id) => Effect::DealDamage {
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => Effect::DealDamage {
             target: DamageTarget::Object(*id),
             amount,
             source: trig.source,
         },
-        TargetChoice::Player(p) => Effect::DealDamage {
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => Effect::DealDamage {
             target: DamageTarget::Player(*p),
             amount,
             source: trig.source,
         },
-        _ => return Vec::new(),
     };
-    // GAP: "you may have it" — optional (player choice without cost) not
-    // expressible; emitting unconditionally.
-    vec![
-        Effect::DealDamage {
-            target: DamageTarget::Player(trig.controller),
-            amount,
-            source: trig.source,
-        },
-        target_effect,
-    ]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::DealDamage {
+                target: DamageTarget::Player(trig.controller),
+                amount,
+                source: trig.source,
+            },
+            target_effect,
+        ])),
+        otherwise: None,
+    }]
 }

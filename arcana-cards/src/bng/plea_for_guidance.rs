@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Plea for Guidance — `{5}{W}` sorcery. Search your library for up to
-//! two enchantment cards, put them into your hand.
+//! two enchantment cards, reveal them, put them into your hand, then
+//! shuffle.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -37,19 +38,10 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // 'Up to two' — there is no count parameter on TutorToHand, so we
-    // repeat the tutor twice. GAP: only the first will actually find a
-    // distinct card when libraries are small.
-    vec![
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::ENCHANTMENT.into()),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::ENCHANTMENT.into()),
-            reveal: true,
-        },
-    ]
+    let enchantment = ObjectFilter::new().with_types(TypeLine::ENCHANTMENT.into());
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, enchantment, SearchTo::Hand { reveal: true })],
+        different_names: false,
+    }]
 }
