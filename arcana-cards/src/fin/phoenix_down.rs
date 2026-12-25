@@ -97,6 +97,7 @@ fn mode_reanimate(
         tapped: true,
         transformed: false,
         counters: vec![],
+        becomes: Vec::new(),
     }]
 }
 

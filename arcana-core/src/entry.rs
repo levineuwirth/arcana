@@ -37,6 +37,13 @@ pub(crate) struct BattlefieldEntry {
     /// The entering permanent's timestamp, drawn ahead for permanents that
     /// enter together (CR 613.7m). `None` draws one as the entry finishes.
     pub timestamp: Option<u64>,
+    /// What the instruction says the permanent is or has once it is on the
+    /// battlefield ("It's a Demon in addition to its other types", "It has
+    /// flying"): effects written against the
+    /// [`crate::objects::NULL_OBJECT_ID`] placeholder, run on the permanent
+    /// before anything can see that it entered. The entry has to carry
+    /// them, because the move gives the card a new id (CR 400.7).
+    pub becomes: Vec<Effect>,
 }
 
 impl BattlefieldEntry {
@@ -59,6 +66,7 @@ impl BattlefieldEntry {
             resolved_spell: None,
             reveal: false,
             timestamp: None,
+            becomes: Vec::new(),
         }
     }
 }
@@ -482,6 +490,9 @@ impl GameState {
             );
         }
         self.after_enter_battlefield_with_options(new_id, request.timestamp, install_replacements);
+        for effect in &request.becomes {
+            effect.for_entered(new_id).execute(self);
+        }
         if request.tapped {
             self.objects.get_mut(new_id).unwrap().tap();
         }

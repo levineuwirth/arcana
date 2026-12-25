@@ -163,6 +163,7 @@ fn on_dies_return_transformed(
         tapped: false,
         transformed: true,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }]
 }
 

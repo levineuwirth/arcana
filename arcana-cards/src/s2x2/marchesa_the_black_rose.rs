@@ -92,5 +92,6 @@ fn return_that_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
         tapped: false,
         transformed: false,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }]
 }

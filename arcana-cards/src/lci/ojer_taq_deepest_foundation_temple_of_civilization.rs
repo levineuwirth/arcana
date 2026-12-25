@@ -92,5 +92,6 @@ fn on_dies(
         tapped: true,
         transformed: true,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }]
 }

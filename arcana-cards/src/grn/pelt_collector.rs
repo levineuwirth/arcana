@@ -3,12 +3,13 @@
 //! Pelt Collector — `{G}` 1/1 Elf Warrior.
 //! Whenever another creature you control enters or dies, if that creature's
 //! power is greater than this creature's, put a +1/+1 counter on this creature.
-//! (As long as it has three or more +1/+1 counters, it has trample — GAP,
-//! conditional static keyword grant.)
+//! As long as this creature has three or more +1/+1 counters on it, it has
+//! trample.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -18,9 +19,6 @@ use arcana_core::triggers::{
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
-
-// GAP: "As long as this creature has three or more +1/+1 counters on it, it
-// has trample." — a conditional continuous keyword-grant static.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Pelt Collector");
@@ -70,7 +68,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::CountersAtLeast { kind: CounterKind::PlusOnePlusOne, min: 3 },
+                    SelfModification::GrantKeyword(KeywordAbility::Trample),
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ]),
     )
 }
 

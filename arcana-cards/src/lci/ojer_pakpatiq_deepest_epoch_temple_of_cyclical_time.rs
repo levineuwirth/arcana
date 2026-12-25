@@ -89,5 +89,6 @@ fn on_dies(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Ve
         tapped: true,
         transformed: true,
         counters: vec![(CounterKind::Time, 3)],
+        becomes: Vec::new(),
     }]
 }

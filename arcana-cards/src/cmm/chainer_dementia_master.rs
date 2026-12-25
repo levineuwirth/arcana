@@ -9,12 +9,11 @@
 //!
 //! GAP (static): "All Nightmares get +1/+1" is a continuous anthem — not a
 //! triggered/activated ability.
-//! GAP (riders on the reanimation): the reanimated creature returns under its
-//! owner's control (no documented targeted reanimate-under-your-control
-//! variant), and the permanent "becomes black / is a Nightmare" riders have
-//! no documented permanent SetColor / add-subtype effect.
+//! The card comes back under the activating player's control, black and a
+//! Nightmare for as long as it is that permanent (`becomes`).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
@@ -95,11 +94,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn reanimate_creature(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    let mut kinds = SubtypeSet::default();
+    for kind in ["Nightmare"] {
+        if let Some(sym) = reg.interner().lookup(kind) { kinds.0.insert(sym); }
+    }
+    vec![Effect::ReturnFromGraveyardAs {
+        target: *id,
+        controller: Some(ctx.controller),
+        tapped: false,
+        transformed: false,
+        counters: Vec::new(),
+        // "That creature is black and is a Nightmare in addition…"
+        becomes: vec![
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::set_color(NULL_OBJECT_ID, NULL_OBJECT_ID, ColorSet::black(), Duration::WhileSourceOnBattlefield) },
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::add_subtypes(NULL_OBJECT_ID, NULL_OBJECT_ID, kinds, Duration::WhileSourceOnBattlefield) },
+        ],
+    }]
 }
 
 fn exile_all_nightmares(

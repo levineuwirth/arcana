@@ -5,9 +5,10 @@
 //!  time each turn, put a +1/+1 counter on it."
 //! "As long as this creature has three or more +1/+1 counters on it, it has flying."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -25,9 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(cat);
     subtypes.0.insert(angel);
 
-    // GAP: static "as long as it has three or more +1/+1 counters, it has flying" —
-    //      a counter-conditional continuous keyword grant with no trigger/cost to
-    //      hang an Effect on; not expressible as a triggered/activated ability.
 
     let chars = Characteristics {
         name,
@@ -52,7 +50,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // "for the first time each turn"
             frequency: TriggerFrequency::OncePerTurn,
             target_requirements: Vec::new(),
-        }),
+        })
+        .with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::CountersAtLeast { kind: CounterKind::PlusOnePlusOne, min: 3 },
+                SelfModification::GrantKeyword(KeywordAbility::Flying),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]),
     )
 }
 

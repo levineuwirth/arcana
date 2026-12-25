@@ -607,7 +607,7 @@ fn a_sleeping_enchantment_wakes_as_a_creature_and_only_once() {
         ("Opal Guardian", "Walking Corpse", "Gargoyle", (3, 4)),
         ("Opal Titan", "Walking Corpse", "Giant", (4, 4)),
         ("Hidden Spider", "Wind Drake", "Spider", (3, 5)),
-        ("Hidden Ancients", "Glorious Anthem", "Treefolk", (5, 5)),
+        ("Hidden Ancients", "Intangible Virtue", "Treefolk", (5, 5)),
         ("Hidden Gibbons", "Opt", "Ape", (4, 4)),
         ("Hidden Guerrillas", "Ornithopter", "Soldier", (5, 3)),
         ("Veil of Birds", "Opt", "Bird", (1, 1)),
@@ -871,4 +871,187 @@ fn the_other_sleeping_enchantments_wake_once_too() {
         woken(&s, it, &[kinds], pt);
         assert_eq!(effects_from(&s, it), 3, "{name} wakes once");
     }
+}
+
+/// A1.5ji: "as long as this creature has three or more +1/+1 counters on
+/// it, it has flying and is a Knight in addition to its other types" is a
+/// static that reads the counters on its own permanent: off one counter
+/// short, on at the count, off again when a counter goes, and blind to
+/// counters of another kind.
+#[test]
+fn a_counter_gated_static_is_on_at_its_count_and_off_below() {
+    use arcana_core::effects::KeywordAbility as K;
+    let r = registry();
+    for (name, at, gained, becomes) in [
+        ("Skyknight Squire", 3, vec![K::Flying], Some("Knight")),
+        ("Pelt Collector", 3, vec![K::Trample], None),
+        ("Angelic Cub", 3, vec![K::Flying], None),
+        ("Voice of the Blessed", 4, vec![K::Flying, K::Vigilance], None),
+        ("Voice of the Blessed", 10, vec![K::Indestructible], None),
+        ("Primordial Hydra", 10, vec![K::Trample], None),
+    ] {
+        let mut s = table(0);
+        let card = add(&mut s, &r, 0, name, Zone::Hand(0));
+        let it = s
+            .move_object_to_zone(card, Zone::Battlefield, MoveCause::SpellResolution)
+            .expect("it enters");
+        let printed = what_it_is(&s, &r, it).2;
+        let on = |s: &GameState| {
+            let kinds = what_it_is(s, &r, it).2;
+            let typed = becomes.map(|kind| kinds.contains(&kind.to_string()));
+            let keyed: Vec<bool> = gained.iter().map(|k| s.has_keyword(it, k)).collect();
+            if let Some(typed) = typed {
+                assert_eq!(kinds.len(), printed.len() + usize::from(typed), "{name}: in addition");
+                assert!(keyed.iter().all(|k| *k == typed), "{name}: type and keyword together");
+            } else {
+                assert_eq!(kinds, printed, "{name}");
+            }
+            assert!(keyed.iter().all(|k| *k == keyed[0]), "{name}: all or none");
+            keyed[0]
+        };
+        s.objects.get_mut(it).unwrap().add_counters(CounterKind::PlusOnePlusOne, at - 1);
+        s.objects.get_mut(it).unwrap().add_counters(CounterKind::Charge, 20);
+        assert!(!on(&s), "{name} with {} counters", at - 1);
+        s.objects.get_mut(it).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1);
+        assert!(on(&s), "{name} with {at} counters");
+        s.objects.get_mut(it).unwrap().remove_counters(CounterKind::PlusOnePlusOne, 1);
+        assert!(!on(&s), "{name} with a counter gone");
+    }
+}
+
+/// A1.5ji: the two Threaten spells whose files said there was no
+/// temporary-control effect take the creature until end of turn, untapped
+/// and hasty, and still make their token.
+#[test]
+fn a_threaten_takes_the_creature_until_end_of_turn() {
+    use arcana_core::effects::KeywordAbility;
+    let r = registry();
+    for name in ["Involuntary Employment", "Bloody Betrayal"] {
+        let mut s = table(0);
+        let cub = add(&mut s, &r, 1, "Bear Cub", Zone::Battlefield);
+        s.objects.tap(cub);
+        let spell = add(&mut s, &r, 0, name, Zone::Hand(0));
+        fund(&mut s, 0);
+        let s = cast(s, &r, spell, &[cub]);
+        let o = s.objects.get(cub).expect("the Cub stays");
+        assert_eq!((o.controller, o.owner, o.is_tapped()), (0, 1, false), "{name}");
+        assert!(s.has_keyword(cub, &KeywordAbility::Haste), "{name}");
+        let tokens = s.objects.objects_in_zone(Zone::Battlefield)
+            .filter(|o| o.is_token && o.controller == 0).count();
+        assert_eq!(tokens, 1, "{name}");
+        let turn = s.turn.turn_number;
+        let s = end_step(s, &r, 0, turn);
+        assert_eq!(s.objects.get(cub).expect("the Cub stays").controller, 1, "{name}: back at end of turn");
+    }
+}
+
+/// Resolve `source`'s last triggered ability with `targets`, without the
+/// play that leads to it (a third chapter, an attack).
+fn resolve_last_trigger(s: &mut GameState, r: &CardRegistry, source: ObjectId, targets: &[ObjectId]) {
+    use arcana_core::events::GameEvent;
+    use arcana_core::targets::TargetSelection;
+    use arcana_core::triggers::PendingTrigger;
+    let card = s.objects.get(source).unwrap().card_id;
+    let def = r.get(card).unwrap().triggered_abilities.last().expect("a triggered ability");
+    let trig = PendingTrigger {
+        source,
+        trigger_id: def.id,
+        controller: 0,
+        trigger_event: GameEvent::EntersBattlefield { object_id: source, from_zone: Zone::Stack, was_cast: true },
+        targets: TargetSelection {
+            targets: targets.iter().map(|t| TargetChoice::Object(*t)).collect(),
+            ..Default::default()
+        },
+        intervening_if: None,
+        affected: None,
+        effect_override: None,
+    };
+    for effect in (def.effect)(s, &trig, r) {
+        effect.execute(s);
+    }
+}
+
+/// A1.5ji: six cards that return a named card and say what it then is.
+/// The returned card is a new object, and it is what the text says from
+/// the moment it is on the battlefield, with the counters the text gives.
+#[test]
+fn a_returned_card_is_what_the_text_says() {
+    use arcana_core::effects::KeywordAbility;
+    use arcana_core::types::ColorSet;
+    let r = registry();
+    let named = |n: &str| CounterKind::Named(r.interner().lookup(n).expect("an interned counter name"));
+    let kinds = |s: &GameState, name: &str| what_it_is(s, &r, permanent(s, &r, name)).2;
+    let types = |s: &GameState, name: &str| what_it_is(s, &r, permanent(s, &r, name)).0;
+
+    // Chainer: black and a Nightmare, under the activating player's control.
+    let mut s = table(0);
+    let chainer = add(&mut s, &r, 0, "Chainer, Dementia Master", Zone::Battlefield);
+    let cub = add(&mut s, &r, 0, "Bear Cub", Zone::Graveyard(0));
+    fund(&mut s, 0);
+    let s = activate(s, &r, chainer, 0, &[cub]);
+    assert!(s.objects.get(cub).is_none(), "a new object (CR 400.7)");
+    let cub = permanent(&s, &r, "Bear Cub");
+    assert_eq!(kinds(&s, "Bear Cub"), ["Bear", "Nightmare"]);
+    assert_eq!(s.compute_characteristics(cub).unwrap().colors, ColorSet::black());
+    assert_eq!(s.objects.get(cub).unwrap().controller, 0);
+
+    // Xu-Ifit: a Skeleton with no abilities.
+    let mut s = table(0);
+    let xu = add(&mut s, &r, 0, "Xu-Ifit, Osteoharmonist", Zone::Battlefield);
+    let drake = add(&mut s, &r, 0, "Wind Drake", Zone::Graveyard(0));
+    let s = activate(s, &r, xu, 0, &[drake]);
+    assert_eq!(kinds(&s, "Wind Drake"), ["Drake", "Skeleton"]);
+    assert!(!s.has_keyword(permanent(&s, &r, "Wind Drake"), &KeywordAbility::Flying));
+
+    // Ascent of the Worthy III: an Angel Warrior with a flying counter.
+    let mut s = table(0);
+    let ascent = add(&mut s, &r, 0, "Ascent of the Worthy", Zone::Battlefield);
+    let cub = add(&mut s, &r, 0, "Bear Cub", Zone::Graveyard(0));
+    resolve_last_trigger(&mut s, &r, ascent, &[cub]);
+    assert_eq!(kinds(&s, "Bear Cub"), ["Angel", "Bear", "Warrior"]);
+    let cub = permanent(&s, &r, "Bear Cub");
+    assert_eq!(s.objects.get(cub).unwrap().count_counters(named("flying")), 1);
+
+    // The War in Heaven III: each an artifact with a necrodermis counter.
+    let mut s = table(0);
+    let war = add(&mut s, &r, 0, "The War in Heaven", Zone::Battlefield);
+    let cub = add(&mut s, &r, 0, "Bear Cub", Zone::Graveyard(0));
+    let drake = add(&mut s, &r, 0, "Wind Drake", Zone::Graveyard(0));
+    resolve_last_trigger(&mut s, &r, war, &[cub, drake]);
+    for name in ["Bear Cub", "Wind Drake"] {
+        assert_eq!(types(&s, name), TypeLine::ARTIFACT | TypeLine::CREATURE, "{name}");
+        let it = permanent(&s, &r, name);
+        assert_eq!(s.objects.get(it).unwrap().count_counters(named("necrodermis")), 1, "{name}");
+    }
+
+    // Relive the Past: each a 5/5 Elemental creature and what it was.
+    let mut s = table(0);
+    let ring = add(&mut s, &r, 0, "Sol Ring", Zone::Graveyard(0));
+    let forest = add(&mut s, &r, 0, "Forest", Zone::Graveyard(0));
+    let o_ring = add(&mut s, &r, 0, "Intangible Virtue", Zone::Graveyard(0));
+    let relive = add(&mut s, &r, 0, "Relive the Past", Zone::Hand(0));
+    fund(&mut s, 0);
+    let s = cast(s, &r, relive, &[ring, forest, o_ring]);
+    for (name, was, kind) in [
+        ("Sol Ring", TypeLine::ARTIFACT, vec!["Elemental"]),
+        ("Forest", TypeLine::LAND, vec!["Elemental", "Forest"]),
+        ("Intangible Virtue", TypeLine::ENCHANTMENT, vec!["Elemental"]),
+    ] {
+        let it = permanent(&s, &r, name);
+        assert_eq!(types(&s, name), was | TypeLine::CREATURE, "{name}");
+        assert_eq!(kinds(&s, name), kind, "{name}");
+        assert_eq!((s.computed_power(it), s.computed_toughness(it)), (Some(5), Some(5)), "{name}");
+    }
+
+    // Excava: a 1/1 Spirit creature with flying and a finality counter.
+    let mut s = table(0);
+    let excava = add(&mut s, &r, 0, "Excava, the Risen Past", Zone::Battlefield);
+    let ring = add(&mut s, &r, 0, "Sol Ring", Zone::Graveyard(0));
+    resolve_last_trigger(&mut s, &r, excava, &[ring]);
+    let ring = permanent(&s, &r, "Sol Ring");
+    assert_eq!(types(&s, "Sol Ring"), TypeLine::ARTIFACT | TypeLine::CREATURE);
+    assert_eq!(kinds(&s, "Sol Ring"), ["Spirit"]);
+    assert_eq!((s.computed_power(ring), s.computed_toughness(ring)), (Some(1), Some(1)));
+    assert!(s.has_keyword(ring, &KeywordAbility::Flying));
+    assert_eq!(s.objects.get(ring).unwrap().count_counters(named("finality")), 1);
 }

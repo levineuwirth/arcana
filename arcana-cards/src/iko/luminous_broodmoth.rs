@@ -83,5 +83,6 @@ fn return_dying_creature(
         tapped: false,
         transformed: false,
         counters: vec![(flying, 1)],
+        becomes: Vec::new(),
     }]
 }

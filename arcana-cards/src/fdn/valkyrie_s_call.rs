@@ -6,24 +6,27 @@
 //! +1/+1 counter on it. It has flying and is an Angel in addition to
 //! its other types."
 //!
-//! GAP: the card that returns cannot be made an Angel with flying, so it
-//! would never be the non-Angel exception and would return each time it
-//! died. The ability does nothing.
+//! "Non-Angel" reads the creature as it last existed on the battlefield.
+//! Flying and the Angel type are carried by the return (`becomes`), since
+//! the card is a new object there (CR 400.7); so a creature this has
+//! returned is an Angel and does not return again.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Valkyrie's Call");
+    let angel = reg.interner_mut().intern("Angel");
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}{W}").expect("valid cost")),
@@ -35,12 +38,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // Any nontoken creature of yours; the ability does nothing
-                // (see `valkyrie_raise`).
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .nontoken(),
+                        .nontoken()
+                        .without_subtype_sym(angel),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
@@ -55,16 +57,34 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 /// "…return that card to the battlefield under its owner's control
-/// with a +1/+1 counter on it." GAP: the permanent flying/Angel grant
-/// is omitted (no permanent-duration keyword grant, no add-subtype
-/// effect).
+/// with a +1/+1 counter on it. It has flying and is an Angel in addition to
+/// its other types."
 fn valkyrie_raise(
     _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    trig: &PendingTrigger,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the card that returns "has flying and is an Angel", which nothing
-    // here can give it, so it would not be the non-Angel exception the next
-    // time it died and would return without end. Nothing is returned.
-    Vec::new()
+    let Some(id) = trig.dying_object() else { return Vec::new(); };
+    let mut angel = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Angel") { angel.0.insert(sym); }
+    vec![Effect::ReturnFromGraveyardAs {
+        target: id,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+        // What it has and is for as long as it is that permanent.
+        becomes: vec![
+            Effect::InstallContinuousEffect {
+                effect: ContinuousEffect::grant_keyword(
+                    NULL_OBJECT_ID, NULL_OBJECT_ID, KeywordAbility::Flying,
+                    Duration::WhileSourceOnBattlefield),
+            },
+            Effect::InstallContinuousEffect {
+                effect: ContinuousEffect::add_subtypes(
+                    NULL_OBJECT_ID, NULL_OBJECT_ID, angel,
+                    Duration::WhileSourceOnBattlefield),
+            },
+        ],
+    }]
 }

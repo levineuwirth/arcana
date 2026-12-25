@@ -126,5 +126,6 @@ fn harvest_hand_dies(
         tapped: false,
         transformed: true,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }]
 }

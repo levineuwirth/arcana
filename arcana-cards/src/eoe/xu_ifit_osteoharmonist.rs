@@ -3,12 +3,12 @@
 //! Xu-Ifit, Osteoharmonist — `{1}{B}{B}` 2/3 Legendary Creature — Human Wizard.
 //! `{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton
 //!  in addition to its other types and has no abilities. Activate only as a sorcery.`
-//! NOTE: "It's a Skeleton in addition to its other types and has no abilities" — no Effect
-//! for type-adding or ability-stripping via ReturnFromGraveyardToBattlefield.
+//! The Skeleton type and the loss of abilities come with the return (`becomes`).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn reanimate_as_skeleton(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else {
         return Vec::new();
@@ -74,11 +74,20 @@ fn reanimate_as_skeleton(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "it's a Skeleton in addition to its other types and has no
-    // abilities" — Skeleton is a subtype (only the ATTACHED
-    // attached_subtypes grant exists, no targeted subtype-add), and
-    // riders on the returned permanent can't follow the zone-change
-    // re-id (Effect::LoseAllAbilities aimed at the graveyard id would
-    // miss the new battlefield object).
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    let mut kinds = SubtypeSet::default();
+    for kind in ["Skeleton"] {
+        if let Some(sym) = reg.interner().lookup(kind) { kinds.0.insert(sym); }
+    }
+    vec![Effect::ReturnFromGraveyardAs {
+        target: *id,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: Vec::new(),
+        // "It's a Skeleton in addition to its other types and has no abilities."
+        becomes: vec![
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::add_subtypes(NULL_OBJECT_ID, NULL_OBJECT_ID, kinds, Duration::WhileSourceOnBattlefield) },
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::lose_all_abilities(NULL_OBJECT_ID, NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield) },
+        ],
+    }]
 }

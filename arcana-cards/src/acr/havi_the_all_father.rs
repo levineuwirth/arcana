@@ -89,5 +89,6 @@ fn reanimate_legend(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
         tapped: true,
         transformed: false,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }]
 }

@@ -116,6 +116,7 @@ fn steal_dying(
             tapped: false,
             transformed: false,
             counters: Vec::new(),
+            becomes: Vec::new(),
         }),
         otherwise: None,
     }]

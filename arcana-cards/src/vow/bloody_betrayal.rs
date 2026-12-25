@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Bloody Betrayal — `{2}{R}` sorcery. "Gain control of target creature
 //! until end of turn. Untap that creature. It gains haste until end of
-//! turn. Create a Blood token." The temporary control change has no
-//! until-end-of-turn variant, so the expressible parts (untap, haste) are
-//! emitted and the temporary control is gapped. The Blood token is created.
+//! turn. Create a Blood token."
+//! GAP: the Blood token is built by hand and has no ability (the engine's
+//! own Blood token has no name yet, A1.5es).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
@@ -37,7 +37,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "gain control until end of turn" has no temporary-control Effect.
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
@@ -55,6 +54,7 @@ fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Ef
         abilities: vec![],
     };
     vec![
+        Effect::ChangeControlEot { target: *id, new_controller: entry.controller },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,
