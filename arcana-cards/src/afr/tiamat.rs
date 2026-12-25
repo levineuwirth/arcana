@@ -4,21 +4,16 @@
 //! When Tiamat enters, if you cast it, search your library for up to five Dragon
 //! cards not named Tiamat that each have different names, reveal them, put them
 //! into your hand, then shuffle.
-//!
-//! GAP (partial): the "up to five … each have different names" multi-search and
-//! the "not named Tiamat" exclusion are not expressible — `TutorToHand` searches
-//! for ONE matching card with a single `ObjectFilter`. Rendered as a single
-//! "search for a Dragon card, reveal, to hand". The "if you cast it" cast-cause
-//! intervening-if has no `conditions::` helper, so it fires unconditionally.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -54,9 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: intervening-if "if you cast it" has no conditions:: helper;
-            // fires unconditionally.
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
+            trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
             intervening_if: None,
             effect: search_dragons,
             trigger_zones: vec![Zone::Battlefield],
@@ -67,12 +60,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn search_dragons(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "up to five … different names" multi-search and "not named Tiamat"
-    // exclusion not expressible; single-card Dragon tutor as best effort.
-    let filter = script::subtype_filter(reg, "Dragon");
-    vec![Effect::TutorToHand {
+    let filter = ObjectFilter {
+        not_name: reg.interner().lookup("Tiamat"),
+        ..script::subtype_filter(reg, "Dragon")
+    };
+    vec![Effect::SearchLibrary {
         player: trig.controller,
-        filter,
-        reveal: true,
+        find: vec![SearchFor::up_to(5, filter, SearchTo::Hand { reveal: true })],
+        different_names: true,
     }]
 }

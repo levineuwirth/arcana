@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Land Aid '04");
@@ -39,11 +39,12 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'basic land' supertype filter and 'sing a song' un-cardlike
-    // rider; we use plain 'land' tutor as approximation.
+    // GAP: 'sing a song' un-cardlike rider.
     vec![Effect::TutorToBattlefield {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter::new()
+            .with_types(TypeLine::LAND.into())
+            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
         tapped: true,
     }]
 }

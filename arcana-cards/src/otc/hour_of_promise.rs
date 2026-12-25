@@ -5,7 +5,7 @@
 //! you control three or more Deserts, create two 2/2 black Zombie creature
 //! tokens."
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Condition, Effect, SearchFor, SearchTo, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -13,12 +13,13 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{
+    listed_subtype, CardId, ColorSet, PtValue, SmallString, SubtypeSet, TypeLine,
+};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Hour of Promise");
     let _zombie = reg.interner_mut().intern("Zombie");
-    let _desert = reg.interner_mut().intern("Desert");
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{G}").expect("valid cost")),
@@ -36,44 +37,48 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn resolve(state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Effect> {
+fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Effect> {
     let land = ObjectFilter::new().with_types(TypeLine::LAND.into());
-    let mut effects = vec![
-        Effect::TutorToBattlefield {
+    let zombie = reg.interner().lookup("Zombie").expect("Zombie interned");
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(zombie);
+    let token = TokenDefinition {
+        name: zombie,
+        colors: ColorSet::black(),
+        types: TypeLine::CREATURE.into(),
+        subtypes,
+        power: Some(PtValue::Fixed(2)),
+        toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![],
+        abilities: vec![],
+    };
+    vec![
+        Effect::SearchLibrary {
             player: entry.controller,
-            filter: land.clone(),
-            tapped: true,
+            find: vec![SearchFor::up_to(2, land, SearchTo::Battlefield { tapped: true })],
+            different_names: false,
         },
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: land,
-            tapped: true,
+        // Checked after the search: a Desert it finds counts.
+        Effect::Conditional {
+            condition: Condition::Custom(controls_three_deserts),
+            then: Box::new(Effect::Sequence(vec![
+                Effect::CreateToken { controller: entry.controller, token: token.clone() },
+                Effect::CreateToken { controller: entry.controller, token },
+            ])),
+            otherwise: None,
         },
-    ];
-    let deserts = script::count_matching(
-        state,
-        &script::subtype_filter(reg, "Desert").controlled_by(ControllerConstraint::You),
-        entry.controller,
-    );
-    if deserts >= 3 {
-        let zombie = reg.interner().lookup("Zombie").expect("Zombie interned");
-        let mut subtypes = SubtypeSet::default();
-        subtypes.0.insert(zombie);
-        let token = TokenDefinition {
-            name: zombie,
-            colors: ColorSet::black(),
-            types: TypeLine::CREATURE.into(),
-            subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
-            keywords: vec![],
-            abilities: vec![],
-        };
-        effects.push(Effect::CreateToken {
-            controller: entry.controller,
-            token: token.clone(),
-        });
-        effects.push(Effect::CreateToken { controller: entry.controller, token });
-    }
-    effects
+    ]
+}
+
+const DESERT: SmallString = listed_subtype("Desert");
+
+/// "If you control three or more Deserts".
+fn controls_three_deserts(state: &GameState) -> bool {
+    let desert = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_subtype_sym(DESERT)
+        .controlled_by(ControllerConstraint::You);
+    state
+        .currently_resolving_controller
+        .is_some_and(|you| script::count_matching(state, &desert, you) >= 3)
 }

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Environmental Sciences — `{2}` sorcery — Lesson. Search your library
 //! for a basic land card, reveal it, put it into your hand, then
-//! shuffle. You gain 2 life. (Basic predicate approximated.)
+//! shuffle. You gain 2 life.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -11,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Environmental Sciences");
@@ -38,11 +38,12 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "basic" predicate not modeled — approximate with any LAND card.
     vec![
         Effect::TutorToHand {
             player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
             reveal: true,
         },
         Effect::GainLife {

@@ -19,7 +19,7 @@ use arcana_core::registry::{
     CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -134,11 +134,8 @@ fn minus_seven_drain(
     let dt = match target {
         TargetChoice::Player(p) => DamageTarget::Player(*p),
         TargetChoice::Object(id) => DamageTarget::Object(*id),
-        TargetChoice::ObjectOrPlayer(_) => match target.object_id() {
-            Some(id) => DamageTarget::Object(id),
-            None => return Vec::new(),
-        },
-        _ => return Vec::new(),
+        TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => DamageTarget::Player(*p),
+        TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => DamageTarget::Object(*id),
     };
     vec![
         Effect::DealDamage { source: ctx.source, target: dt, amount: 13 },

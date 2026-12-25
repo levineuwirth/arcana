@@ -3,10 +3,9 @@
 //! Springbloom Druid — `{2}{G}` 1/1 green Elf Druid.
 //! "When this creature enters, you may sacrifice a land. If you do, search your library
 //! for up to two basic land cards, put them onto the battlefield tapped, then shuffle."
-//! Best-effort: Sacrifice(land) + TutorToBattlefield(basic land, tapped) twice.
-//! GAP: "up to two" is approximated as exactly two TutorToBattlefield effects.
 
-use arcana_core::effects::Effect;
+use arcana_core::actions::{OptionalPaymentKind, SacrificeFilter};
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -15,7 +14,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -54,25 +53,17 @@ fn etb_sacrifice_land_fetch(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Sacrifice a land, then search for up to two basic lands (tapped).
-    // GAP: "you may sacrifice a land" optional cost not expressible;
-    // GAP: "up to two" approximated as two TutorToBattlefield effects.
-    let land_filter = ObjectFilter::new().with_types(TypeLine::LAND.into());
-    vec![
-        Effect::Sacrifice {
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Sacrifice(SacrificeFilter::Land),
+        then: Box::new(Effect::SearchLibrary {
             player: trig.controller,
-            filter: land_filter.clone(),
-            count: 1,
-        },
-        Effect::TutorToBattlefield {
-            player: trig.controller,
-            filter: land_filter.clone(),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: trig.controller,
-            filter: land_filter,
-            tapped: true,
-        },
-    ]
+            find: vec![SearchFor::up_to(2, basic_land, SearchTo::Battlefield { tapped: true })],
+            different_names: false,
+        }),
+        else_effect: None,
+    }]
 }

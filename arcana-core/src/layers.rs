@@ -1119,6 +1119,22 @@ impl ContinuousEffect {
         }
     }
 
+    /// Build "untap [filter] during each other player's untap step"
+    /// (Seedborn Muse, Drumbellower). The filter names its controller:
+    /// `.controlled_by(You)` for "you control", `this_object()` for "this".
+    pub fn untap_in_others_untap_step(source: ObjectId,
+                                      filter: crate::targets::ObjectFilter,
+                                      duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L6Ability,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::FilteredUntapInOthersUntapStep { filter },
+        }
+    }
+
     /// Build a "players can't untap more than `max` [filter] during
     /// their untap steps" cap (Damping Field / Smoke class).
     pub fn untap_cap(source: ObjectId,
@@ -1876,6 +1892,11 @@ pub enum ContinuousEffectKind {
     /// templating with broad filters). Filter is matched on BASE
     /// characteristics from the source controller's perspective.
     FilteredDontUntap { filter: crate::targets::ObjectFilter },
+    /// Marker — "Untap [filter] during each other player's untap step"
+    /// (Seedborn Muse; `this_object()` for Bender's Waterskin). It is part
+    /// of that step's turn-based action, not a trigger (CR 502.3).
+    /// Consumed by [`GameState::untaps_in_others_untap_step`].
+    FilteredUntapInOthersUntapStep { filter: crate::targets::ObjectFilter },
     /// Marker — "players can't untap more than `max` [filter] during
     /// their untap steps" (Damping Field, Smoke, Mungha Wurm).
     /// Enforced in the untap step in deterministic ascending-id order
@@ -2149,6 +2170,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::DontUntapTarget { .. }
             | Self::FilteredDontUntap { .. }
+            | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::UntapCap { .. }
             | Self::FilteredMaxBlockers { .. }
             | Self::SpellCostModifier { .. }
@@ -2259,6 +2281,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::DontUntapTarget { .. }
             | Self::FilteredDontUntap { .. }
+            | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::UntapCap { .. }
             | Self::FilteredMaxBlockers { .. }
             | Self::SpellCostModifier { .. }
@@ -2355,6 +2378,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::DontUntapTarget { .. }
             | Self::FilteredDontUntap { .. }
+            | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::UntapCap { .. }
             | Self::FilteredMaxBlockers { .. }
             | Self::SpellCostModifier { .. }
@@ -2433,6 +2457,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::DontUntapTarget { .. }
             | Self::FilteredDontUntap { .. }
+            | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::UntapCap { .. }
             | Self::SpellCostModifier { .. }
             | Self::AbilityCostModifier { .. }
@@ -2512,6 +2537,7 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureGrantsTriggered { .. }
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::FilteredDontUntap { .. }
+            | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::UntapCap { .. }
             | Self::SpellCostModifier { .. }
             | Self::AbilityCostModifier { .. }
@@ -2577,6 +2603,7 @@ impl ContinuousEffectKind {
             | Self::FilteredCantAttack { .. }
             | Self::FilteredCantBlock { .. }
             | Self::FilteredDontUntap { .. }
+            | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::FilteredGrantKeyword { .. }
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::FilteredGrantsActivated { .. }
@@ -2763,6 +2790,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::DontUntapTarget { .. }
             | Self::FilteredDontUntap { .. }
+            | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::UntapCap { .. }
             | Self::FilteredMaxBlockers { .. }
             | Self::SpellCostModifier { .. }
@@ -2959,6 +2987,7 @@ impl CacheReads {
             | K::FilteredPump { filter, .. } | K::FilteredGrantKeyword { filter, .. }
             | K::FilteredCantAttack { filter } | K::FilteredCantBlock { filter }
             | K::FilteredGrantTriggeredAbility { filter, .. } | K::FilteredDontUntap { filter }
+            | K::FilteredUntapInOthersUntapStep { filter }
             | K::UntapCap { filter, .. } | K::FilteredMaxBlockers { filter, .. }
             | K::FilteredRemoveKeyword { filter, .. }
             | K::SpellCostModifier { spell_filter: filter, .. }
@@ -4069,6 +4098,23 @@ impl GameState {
                             filter.matches_with_source(o, self, e.source, ctrl))
             }
             _ => None::<()>.is_some(),
+        })
+    }
+
+    /// Does a static ability untap `object_id` in the untap step of a
+    /// player who is not that ability's controller?
+    pub fn untaps_in_others_untap_step(&self, object_id: ObjectId) -> bool {
+        self.continuous_effects.iter().any(|e| match &e.kind {
+            ContinuousEffectKind::FilteredUntapInOthersUntapStep { filter } => {
+                e.is_live(self)
+                    && self.objects.get(e.source)
+                        .map(|s| s.controller)
+                        .filter(|&ctrl| ctrl != self.active_player())
+                        .zip(self.objects.get(object_id))
+                        .is_some_and(|(ctrl, o)|
+                            filter.matches_with_source(o, self, e.source, ctrl))
+            }
+            _ => false,
         })
     }
 

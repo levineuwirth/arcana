@@ -7,13 +7,14 @@
 //! if you have 111 or more life.`
 
 use arcana_core::conditions;
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{
@@ -71,16 +72,14 @@ fn if_life_111(s: &GameState, _src: ObjectId, you: PlayerId, _reg: &CardRegistry
 }
 
 fn search_creatures_to_battlefield(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Partial: oracle searches for ANY NUMBER of creature cards; TutorToBattlefield
-    // tutors a single creature card (no variable-count search-to-battlefield), so
-    // this resolves a single creature onto the battlefield. The shuffle is automatic.
-    vec![Effect::TutorToBattlefield {
+    let any_number = script::library_size(state, ctx.controller);
+    vec![Effect::SearchLibrary {
         player: ctx.controller,
-        filter: ObjectFilter::creature(),
-        tapped: false,
+        find: vec![SearchFor::up_to(any_number, ObjectFilter::creature(), SearchTo::Battlefield { tapped: false })],
+        different_names: false,
     }]
 }

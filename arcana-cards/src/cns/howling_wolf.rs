@@ -3,11 +3,8 @@
 //! Howling Wolf — `{2}{G}{G}` 2/2 green Creature — Wolf.
 //! "When this creature enters, you may search your library for up to three
 //! cards named Howling Wolf, reveal them, put them into your hand, then shuffle."
-//! GAP: effect — TutorToHand searches for one card; "up to three named" is not
-//! directly modeled. Emitting three TutorToHand calls (each optional) as
-//! best approximation.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -52,25 +49,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn etb_search_wolves(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "up to three named Howling Wolf" — TutorToHand approximation;
-    // name-specific filter and "up to three" not modeled.
-    vec![
-        Effect::TutorToHand {
+    let filter = ObjectFilter {
+        name: reg.interner().lookup("Howling Wolf"),
+        ..ObjectFilter::default()
+    };
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SearchLibrary {
             player: trig.controller,
-            filter: ObjectFilter::creature(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: ObjectFilter::creature(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: ObjectFilter::creature(),
-            reveal: true,
-        },
-    ]
+            find: vec![SearchFor::up_to(3, filter, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
+    }]
 }

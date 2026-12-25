@@ -9,8 +9,8 @@
 //!   Activate only as a sorcery.`
 //!
 //! The ETB "search → reveal → shuffle → put on TOP of library" cannot be
-//! expressed (there is no tutor-to-top primitive — `TutorToHand`/
-//! `TutorToBattlefield` are the only library searches), so it is GAP'd.
+//! expressed (no library search puts the card on top after the shuffle), so
+//! it is GAP'd.
 //! The `{T}` pump is fully modeled.
 
 use arcana_core::effects::Effect;
@@ -86,7 +86,7 @@ fn etb_search_to_top(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // GAP: search library for a basic land / Desert and put it on TOP — no
-    // tutor-to-top-of-library primitive (only TutorToHand / TutorToBattlefield).
+    // library search puts the card on top after the shuffle.
     Vec::new()
 }
 

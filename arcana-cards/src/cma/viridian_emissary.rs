@@ -55,12 +55,15 @@ fn dies_fetch_land(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::TutorToBattlefield {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter {
-            types_any: Some(TypeLine::LAND.into()),
-            ..Default::default()
-        },
-        tapped: true,
+        then: Box::new(Effect::TutorToBattlefield {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+            tapped: true,
+        }),
+        otherwise: None,
     }]
 }

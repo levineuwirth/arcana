@@ -16,11 +16,9 @@
 //! * −3 — partial: 4 damage to the chosen target. Modeled with an any-target
 //!   requirement (the engine has no "player or planeswalker"-only filter), so
 //!   it slightly over-includes creatures.
-//! * −9 — partial: search your library for a Dragon creature card and put it
-//!   onto the battlefield, then shuffle. GAP: "any number" collapses to one
-//!   (Search fetches a single match).
+//! * −9 — modeled: one search for any number of Dragon creature cards.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -37,7 +35,6 @@ use arcana_core::targets::{
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine,
 };
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Sarkhan, Dragonsoul");
@@ -160,20 +157,19 @@ fn minus_three_damage(
     }]
 }
 
-/// `−9:` search your library for a Dragon creature card, put it onto the
-/// battlefield, then shuffle ("any number" collapses to one).
+/// `−9:` search your library for any number of Dragon creature cards, put them
+/// onto the battlefield, then shuffle.
 fn minus_nine_search(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let dragon = reg.interner().lookup("Dragon").unwrap_or_default();
     let filter = ObjectFilter::creature().with_subtype_sym(dragon);
-    vec![Effect::Search {
+    let any_number = script::library_size(state, ctx.controller);
+    vec![Effect::SearchLibrary {
         player: ctx.controller,
-        zone: Zone::Library(ctx.controller),
-        filter,
-        destination: Zone::Battlefield,
-        reveal: false,
+        find: vec![SearchFor::up_to(any_number, filter, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
     }]
 }

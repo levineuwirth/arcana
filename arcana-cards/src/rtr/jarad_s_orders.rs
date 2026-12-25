@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Jarad's Orders — `{2}{B}{G}` sorcery. "Search your library for up to
 //! two creature cards and reveal them. Put one into your hand and the
-//! other into your graveyard. Then shuffle." Only the tutor-to-hand of one
-//! creature is expressible; the graveyard placement is gapped.
+//! other into your graveyard. Then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -34,11 +33,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: no catalog Effect to search a creature card directly into the
-    // graveyard; only the to-hand search is emitted.
-    vec![Effect::TutorToHand {
+    vec![Effect::SearchLibrary {
         player: entry.controller,
-        filter: ObjectFilter::creature(),
-        reveal: true,
+        find: vec![SearchFor {
+            filter: ObjectFilter::creature(),
+            to: vec![SearchTo::Hand { reveal: true }, SearchTo::Graveyard],
+        }],
+        different_names: false,
     }]
 }

@@ -4,15 +4,12 @@
 //! "When this creature enters, you may search your library for any number of
 //! cards named Battalion Foot Soldier, reveal them, put them into your hand,
 //! then shuffle."
-//!
-//! GAP: searching for any number of cards by exact name (tutor by name,
-//! multiple copies) is not expressible with TutorToHand's ObjectFilter.
-//! Emitting a single TutorToHand as best-effort (finds one copy).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -53,15 +50,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_tutor_battalion(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: search for "any number of cards named Battalion Foot Soldier" —
-    // name-based filtering and multi-copy tutor not expressible.
-    vec![Effect::TutorToHand {
+    let named = ObjectFilter {
+        name: reg.interner().lookup("Battalion Foot Soldier"),
+        ..ObjectFilter::default()
+    };
+    let any_number = script::library_size(state, trig.controller);
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::creature(),
-        reveal: true,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(any_number, named, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
     }]
 }

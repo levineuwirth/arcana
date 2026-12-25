@@ -6,24 +6,18 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
-use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Endbringer");
@@ -44,18 +38,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::StepBegins {
-                    step: Step::Untap,
-                    whose: ControllerConstraint::Opponent,
-                },
-                intervening_if: None,
-                effect: untap_self,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(vec![ContinuousEffect::untap_in_others_untap_step(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}: Endbringer deals 1 damage to any target.".into(),
                 cost: ActivationCost::tap_only(),
@@ -102,14 +89,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: draw_one,
             }),
     )
-}
-
-fn untap_self(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::Untap { target: trig.source }]
 }
 
 fn ping_any_target(

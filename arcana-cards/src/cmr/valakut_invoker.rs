@@ -9,7 +9,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -26,8 +26,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn deal_damage(_state: &GameState, ctx: &ActivationContext, _: &CardRegistry) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     match target {
-        TargetChoice::Object(id) => vec![Effect::DealDamage { target: DamageTarget::Object(*id), amount: 3, source: ctx.source }],
-        TargetChoice::Player(p) => vec![Effect::DealDamage { target: DamageTarget::Player(*p), amount: 3, source: ctx.source }],
-        _ => Vec::new(),
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => vec![Effect::DealDamage { target: DamageTarget::Object(*id), amount: 3, source: ctx.source }],
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => vec![Effect::DealDamage { target: DamageTarget::Player(*p), amount: 3, source: ctx.source }],
     }
 }

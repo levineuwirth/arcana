@@ -8,14 +8,15 @@
 //! * Whenever an Archer you control deals damage to a creature, you may pay
 //!   {2}. If you do, draw a card.
 //!
-//! Decomposition: Reach → `keywords`; the opponents'-untap-step untap → one
-//! `TriggeredAbilityDef` (ForEach over Archers you control); the damage-rider
-//! → one `TriggeredAbilityDef` with an OptionalPayment body.
+//! Decomposition: Reach → `keywords`; the untap in other players' untap steps →
+//! a static `untap_in_others_untap_step`; the damage-rider → one
+//! `TriggeredAbilityDef` with an OptionalPayment body.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -23,7 +24,6 @@ use arcana_core::targets::{ControllerConstraint, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -50,18 +50,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::StepBegins {
-                    step: Step::Untap,
-                    whose: ControllerConstraint::Opponent,
-                },
-                intervening_if: None,
-                effect: untap_archers,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(vec![ContinuousEffect::untap_in_others_untap_step(
+                NULL_OBJECT_ID,
+                script::subtype_filter(reg, "Archer").controlled_by(ControllerConstraint::You),
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -77,14 +70,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn untap_archers(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Archer").controlled_by(ControllerConstraint::You);
-    let ids = script::ids_matching(state, &filter, trig.controller);
-    ids.into_iter()
-        .map(|id| Effect::Untap { target: id })
-        .collect()
 }
 
 fn may_pay_draw(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

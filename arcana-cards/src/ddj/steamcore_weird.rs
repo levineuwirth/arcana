@@ -7,14 +7,14 @@
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,16 +40,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: intervening-if "if {R} was spent to cast it" — no
-                // conditions:: predicate tracks which mana was spent on the
-                // casting cost, so the {R}-spent gate cannot be expressed.
-                intervening_if: None,
+                intervening_if: Some(red_was_spent),
                 effect: deal_two_any_target,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement::any_target()],
             }),
     )
+}
+
+/// "If {R} was spent to cast it", also of a Weird that has left since.
+fn red_was_spent(state: &GameState, source: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    state.object_or_lki(source).is_some_and(|o| o.colors_paid.contains(Color::Red))
 }
 
 fn deal_two_any_target(
@@ -61,11 +63,8 @@ fn deal_two_any_target(
     let dmg_target = match target {
         TargetChoice::Object(id) => DamageTarget::Object(*id),
         TargetChoice::Player(p) => DamageTarget::Player(*p),
-        TargetChoice::ObjectOrPlayer(_) => match target {
-            TargetChoice::ObjectOrPlayer(_) => return Vec::new(),
-            _ => return Vec::new(),
-        },
-        _ => return Vec::new(),
+        TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => DamageTarget::Object(*id),
+        TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => DamageTarget::Player(*p),
     };
     vec![Effect::DealDamage {
         target: dmg_target,

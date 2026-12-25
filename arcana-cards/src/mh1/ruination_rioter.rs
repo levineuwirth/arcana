@@ -3,8 +3,6 @@
 //! Ruination Rioter — `{R}{G}` 2/2 green/red Human Berserker.
 //! "When this creature dies, you may have it deal damage to any target equal to the number of
 //! land cards in your graveyard."
-//! GAP: "number of land cards in your graveyard" — no script helper for counting land cards in
-//! graveyard. Using graveyard_size as approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -13,7 +11,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -56,23 +54,21 @@ fn deal_damage_on_death(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "number of land cards in your graveyard" — using total graveyard size as approximation
-    let n = script::graveyard_size(state, trig.controller);
+    let land = ObjectFilter::new().with_types(TypeLine::LAND.into());
+    let n = script::graveyard_matching(state, &land, trig.controller, trig.controller);
     if n == 0 {
         return Vec::new();
     }
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    match target {
-        TargetChoice::Object(id) => vec![Effect::DealDamage {
-            target: DamageTarget::Object(*id),
-            amount: n,
-            source: trig.source,
-        }],
-        TargetChoice::Player(p) => vec![Effect::DealDamage {
-            target: DamageTarget::Player(*p),
-            amount: n,
-            source: trig.source,
-        }],
-        _ => Vec::new(),
-    }
+    let target = match target {
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => DamageTarget::Object(*id),
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => DamageTarget::Player(*p),
+    };
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DealDamage { target, amount: n, source: trig.source }),
+        otherwise: None,
+    }]
 }

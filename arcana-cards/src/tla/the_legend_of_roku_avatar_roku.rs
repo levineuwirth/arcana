@@ -14,14 +14,20 @@
 //! Chapter I uses Effect::ImpulseExile (exile the top three, flagged playable
 //! from exile). Residual GAP: the play window is until end of THIS turn, not
 //! your NEXT turn (the standard one-turn impulse window).
-//! GAP: Firebending 4 is not a supported keyword (no KeywordAbility variant).
-//! GAP: the back face's {8} create-Dragon activated ability is creature-face engine debt
-//! for transformed Sagas; the back face is declared so the catalog records both faces.
+//! GAP: Chapter III "exile this Saga, then return it transformed" — modeled as
+//! in-place `Effect::Transform`; the engine cannot return a card from exile
+//! transformed, so Avatar Roku is the same object, with its lore counters, and
+//! neither leaves nor enters the battlefield.
+//! Firebending 4 is an attack trigger, on the back face and on its Dragon token;
+//! both back-face abilities are gated to that face.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardFace, CardRegistry,
+};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
@@ -50,6 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // Back face: Avatar Roku, Legendary Creature — Avatar.
     let back_name = reg.interner_mut().intern("Avatar Roku");
     let avatar_sub = reg.interner_mut().intern("Avatar");
+    reg.interner_mut().intern("Dragon");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(avatar_sub);
     let back = CardFace {
@@ -62,7 +69,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(4)),
-            // GAP: Firebending 4 keyword + {8} Dragon activated ability are engine debt.
             ..Default::default()
         },
         spell_ability: None,
@@ -87,6 +93,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_face_gate(1, 0)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
@@ -125,6 +132,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // Back face — firebending 4.
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 5,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_face_gate(5, 1)
+            // Back face — {8}: Create a 4/4 red Dragon creature token.
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{8}: Create a 4/4 red Dragon creature token with flying and firebending 4.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{8}").expect("valid cost"),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: Some(1),
+                effect: make_dragon,
             }),
     )
 }
@@ -160,5 +193,42 @@ fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) ->
 
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     // III — Exile this Saga, then return it transformed under your control.
+    // GAP: modeled as an in-place Transform.
     vec![Effect::Transform { target: trig.source }]
+}
+
+/// Firebending 4: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::AddMana {
+        player: trig.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 4],
+    }]
+}
+
+/// {8}: Create a 4/4 red Dragon creature token with flying and firebending 4.
+fn make_dragon(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let dragon = reg.interner().lookup("Dragon").unwrap_or_default();
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(dragon);
+    vec![Effect::CreateToken {
+        controller: ctx.controller,
+        token: TokenDefinition {
+            name: dragon,
+            colors: ColorSet::red(),
+            types: TypeLine::CREATURE.into(),
+            subtypes,
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
+            keywords: vec![KeywordAbility::Flying],
+            abilities: vec![TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }],
+        },
+    }]
 }

@@ -6,22 +6,20 @@
 //! * When this creature dies, search your library for up to X basic land
 //!   cards, where X is this creature's power, put them onto the battlefield,
 //!   then shuffle.
-//!
-//! Both abilities are GAP'd: the "enters with N +1/+1 counters" replacement
-//! effect has no expressible primitive in the demonstrated API, and the dies
-//! trigger fetches a VARIABLE number (up to X basic lands, X = power) of cards
-//! onto the battlefield — `Effect::TutorToBattlefield` performs a single fetch
-//! with no count parameter, so the "up to X" scaling cannot be expressed.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,10 +41,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "enters with two +1/+1 counters" is a replacement effect; no
-    // demonstrated primitive expresses ETB-with-counters here.
     reg.register(
         CardDefinition::new(name, chars)
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::PlusOnePlusOne,
+                count: 2,
+            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,
@@ -60,13 +60,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn dies_fetch_basics(
-    _state: &GameState,
-    _trig: &PendingTrigger,
+    state: &GameState,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "search your library for up to X basic land cards, where X is this
-    // creature's power, put them onto the battlefield" — a VARIABLE-count fetch
-    // to the battlefield. `Effect::TutorToBattlefield` performs a single fetch
-    // with no count field, so the dynamic "up to X" cannot be expressed.
-    Vec::new()
+    // X is its power as it last existed on the battlefield.
+    let x = script::power_of(state, trig.dying_object().unwrap_or(trig.source)).max(0) as u32;
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::SearchLibrary {
+        player: trig.controller,
+        find: vec![SearchFor::up_to(x, basic_land, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
+    }]
 }

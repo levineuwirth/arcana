@@ -4,7 +4,7 @@
 //! Forest cards, reveal those cards, put them into your hand, then
 //! shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -38,19 +38,10 @@ fn resolve(
     entry: &StackEntry,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let forest_filter = script::subtype_filter(reg, "Forest");
-    // "Up to two" — repeat TutorToHand twice; engine handles the "up to"
-    // by allowing zero finds on subsequent invocations.
-    vec![
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: forest_filter.clone(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: forest_filter,
-            reveal: true,
-        },
-    ]
+    let forest = script::subtype_filter(reg, "Forest");
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, forest, SearchTo::Hand { reveal: true })],
+        different_names: false,
+    }]
 }

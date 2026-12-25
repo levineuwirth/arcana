@@ -29,6 +29,8 @@ pub struct Answers {
     given: Vec<(String, Value)>,
     /// Answers that must be refused, by key.
     refused: Vec<(String, Value)>,
+    /// The search named its cards, and all of them have been found.
+    pub search_is_over: bool,
 }
 
 /// One entry of `trigger_targets`.
@@ -162,6 +164,7 @@ impl Answers {
             if used.front() == Some(&l) { used.pop_front(); false } else { true }
         }).map(Value::String).collect();
         self.drop_given(k);
+        if k == "search" { self.search_is_over = rest.is_empty(); }
         if !rest.is_empty() { self.given.push((k.into(), Value::Sequence(rest))); }
     }
 

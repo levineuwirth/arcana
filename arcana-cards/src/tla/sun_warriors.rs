@@ -9,8 +9,7 @@
 //! Firebending is not an available KeywordAbility, but its reminder text
 //! is a plain attack-triggered mana ability, so it is wired as a
 //! TriggeredAbilityDef on SelfAttacks adding X red mana (X = creatures
-//! you control). The "lasts until end of combat" emptying nuance is a
-//! minor fidelity gap. The {5} Ally-token activation is wired.
+//! you control). The {5} Ally-token activation is wired.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -55,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: firebending_mana,
+                effect: firebending,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -77,18 +76,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn firebending_mana(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+/// Firebending X, where X is the number of creatures you control: the mana
+/// lasts until end of combat.
+fn firebending(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let x = script::count_matching(
         state,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
         trig.controller,
-    );
+    ) as usize;
     if x == 0 {
         return Vec::new();
     }
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); x as usize],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); x],
     }]
 }
 

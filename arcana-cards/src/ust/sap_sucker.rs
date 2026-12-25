@@ -3,8 +3,8 @@
 //! Sap Sucker — Artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, add {G}. Until end of turn,
 //! you don't lose this mana as steps and phases end." The crank
-//! mechanic and the mana-persistence rider are GAPs; the green mana is
-//! added by the (GAP-approximated) trigger.
+//! mechanic is a GAP; the green mana is added by the
+//! (GAP-approximated) trigger.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaUnit;
@@ -53,11 +53,8 @@ fn add_persistent_green(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Until end of turn, you don't lose this mana as steps and
-    // phases end" — mana-pool persistence riders are not modeled; the
-    // mana empties normally.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Green, trig.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Green, trig.source).keep_until_end_of_turn()],
     }]
 }

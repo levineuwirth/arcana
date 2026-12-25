@@ -4,7 +4,7 @@
 //! for up to four Minotaur creature cards with different names, put
 //! them onto the battlefield, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -39,14 +39,11 @@ fn resolve(
     entry: &StackEntry,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "up to four ... with different names" — emit four tutor effects;
-    // count/distinct-name limits are not expressible, the engine will
-    // be limited by what is available.
-    let filter = script::subtype_filter(reg, "Minotaur");
-    vec![
-        Effect::TutorToBattlefield { player: entry.controller, filter: filter.clone(), tapped: false },
-        Effect::TutorToBattlefield { player: entry.controller, filter: filter.clone(), tapped: false },
-        Effect::TutorToBattlefield { player: entry.controller, filter: filter.clone(), tapped: false },
-        Effect::TutorToBattlefield { player: entry.controller, filter, tapped: false },
-    ]
+    let minotaur = script::subtype_filter(reg, "Minotaur")
+        .with_types(TypeLine::CREATURE.into());
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(4, minotaur, SearchTo::Battlefield { tapped: false })],
+        different_names: true,
+    }]
 }

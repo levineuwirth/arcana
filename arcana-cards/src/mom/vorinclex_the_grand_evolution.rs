@@ -10,18 +10,17 @@
 //!        Exile this Saga, return it front face up.
 //!
 //! GAP: Saga back face chapter abilities (I, II, III) not auto-installed on transform — back-face-only triggered abilities not modeled.
-//! GAP: "up to two Forest cards" — TutorToHand is single-pick; modeled as one Forest.
 //! GAP: "Distribute seven +1/+1 counters among any number of targets" — multi-target distribution not expressible.
 //! GAP: Chapter III "{1}: fight" activated ability grant is not expressible.
 //! GAP: {6}{G}{G} sorcery-speed activated exile+transform — not expressible with ActivationCost.
 //! GAP: "put up to two creature cards from among the milled cards onto the battlefield" — not expressible.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -75,8 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
-            // ETB: search library for Forest card, put into hand
-            // GAP: "up to two Forest cards" — TutorToHand is single; modeled as one.
+            // ETB: search library for up to two Forest cards, put into hand
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -96,14 +94,10 @@ fn etb_search_forest(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "up to two Forest cards" — modeled as single TutorToHand for a Forest land.
-    let forest_name = reg.interner().lookup("Forest");
-    vec![Effect::TutorToHand {
+    let forest = script::subtype_filter(reg, "Forest");
+    vec![Effect::SearchLibrary {
         player: trig.controller,
-        filter: ObjectFilter {
-            name: forest_name,
-            ..ObjectFilter::default()
-        },
-        reveal: true,
+        find: vec![SearchFor::up_to(2, forest, SearchTo::Hand { reveal: true })],
+        different_names: false,
     }]
 }

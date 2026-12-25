@@ -7,10 +7,9 @@
 //!     the battlefield, then shuffle.
 //! +1: You gain 2 life for each Elf you control.
 //! −7: Search your library for any number of Elf creature cards, put them
-//!     onto the battlefield, then shuffle. (Partial — see resolver: only a
-//!     single Elf creature is tutored; "any number" isn't expressible.)
+//!     onto the battlefield, then shuffle.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{
@@ -119,22 +118,20 @@ fn plus_one_gain_life(
 }
 
 fn minus_seven_tutor_elves(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // PARTIAL: "any number of Elf creature cards" — TutorToBattlefield fetches
-    //          a SINGLE matching card, so only one Elf creature is put onto
-    //          the battlefield. The multi-card "any number" search isn't
-    //          expressible from the demonstrated surface.
     let elf = reg.interner().lookup("Elf").expect("Elf interned");
-    vec![Effect::TutorToBattlefield {
+    let elves = ObjectFilter {
+        types: Some(TypeLine::CREATURE.into()),
+        subtypes: Some(vec![elf]),
+        ..Default::default()
+    };
+    let any_number = script::library_size(state, ctx.controller);
+    vec![Effect::SearchLibrary {
         player: ctx.controller,
-        filter: ObjectFilter {
-            types: Some(TypeLine::CREATURE.into()),
-            subtypes: Some(vec![elf]),
-            ..Default::default()
-        },
-        tapped: false,
+        find: vec![SearchFor::up_to(any_number, elves, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
     }]
 }

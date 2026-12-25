@@ -5,7 +5,7 @@
 //! "{R}: This creature gets +1/+0 until end of turn." — activated pump.
 //! "Whenever this creature enters or attacks, it deals 3 damage divided as
 //! you choose among one, two, or three targets." — two triggers (enters /
-//! attacks), each dealing 3 divided damage among up to three any-targets.
+//! attacks), each dealing 3 divided damage among one to three any-targets.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -17,7 +17,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::AnyTarget,
-                    count: TargetCount::UpTo(3),
+                    count: TargetCount::Between(1, 3),
                     controller: None,
                 }],
             })
@@ -79,7 +79,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::AnyTarget,
-                    count: TargetCount::UpTo(3),
+                    count: TargetCount::Between(1, 3),
                     controller: None,
                 }],
             }),
@@ -109,10 +109,11 @@ fn divided_3(
         .targets
         .targets
         .iter()
-        .filter_map(|t| match t {
-            TargetChoice::Object(id) => Some(DamageTarget::Object(*id)),
-            TargetChoice::Player(p) => Some(DamageTarget::Player(*p)),
-            _ => None,
+        .map(|t| match t {
+            TargetChoice::Object(id)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => DamageTarget::Object(*id),
+            TargetChoice::Player(p)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => DamageTarget::Player(*p),
         })
         .collect();
     if targets.is_empty() {

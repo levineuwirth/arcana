@@ -10,20 +10,21 @@
 //! ETB trigger gated by an intervening-if (you attacked this turn) that adds the
 //! +1/+1 counter to itself, the faithful expressible form of "enters with a
 //! counter if …".
-//! GAP (token ability): the created Soldier's "firebending 1" (an attack-trigger
-//! adding {R} until end of combat) is not a usable keyword and a token-borne
-//! combat-mana trigger is not expressible — the bare 2/2 red Soldier is emitted.
+//!
+//! The created Soldier's "firebending 1" is an attack trigger of the token's own.
 
 use arcana_core::conditions;
 use arcana_core::effects::{Effect, TokenDefinition};
-use arcana_core::mana::ManaCost;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, ManaColor, PlayerId, PtValue, SubtypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -106,7 +107,23 @@ fn attack_make_soldier(_state: &GameState, trig: &PendingTrigger, reg: &CardRegi
             power: Some(PtValue::Fixed(2)),
             toughness: Some(PtValue::Fixed(2)),
             keywords: vec![],
-            abilities: vec![],
+            abilities: vec![TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }],
         },
+    }]
+}
+
+/// Firebending 1: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::AddMana {
+        player: trig.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 1],
     }]
 }

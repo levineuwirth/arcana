@@ -7,11 +7,7 @@
 //!  you don't lose this mana as steps and phases end."
 //!
 //! Flying is a base keyword. The attack trigger adds {R}{R}{R}{G}{G}{G} via
-//! `Effect::AddMana`.
-//!
-//! FIDELITY GAP: the "until end of turn, you don't lose this mana as steps and
-//! phases end" rider (mana that survives the empty-pool step) is not
-//! expressible — the added mana empties normally at the end of the step/phase.
+//! `Effect::AddMana`, each unit kept until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -56,8 +52,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn add_rrr_ggg(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let mut mana = vec![ManaUnit::plain(ManaColor::Red, trig.source); 3];
-    mana.extend(vec![ManaUnit::plain(ManaColor::Green, trig.source); 3]);
+    let mut mana = vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_turn(); 3];
+    mana.extend(vec![ManaUnit::plain(ManaColor::Green, trig.source).keep_until_end_of_turn(); 3]);
     vec![Effect::AddMana {
         player: trig.controller,
         mana,

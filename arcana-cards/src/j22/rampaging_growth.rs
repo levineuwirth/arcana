@@ -14,7 +14,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rampaging Growth");
@@ -43,7 +43,9 @@ fn resolve(
     // GAP: "becomes a 4/3 Insect with reach and haste" on the freshly-tutored land — id not available to subsequent effects.
     vec![Effect::TutorToBattlefield {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter::new()
+            .with_types(TypeLine::LAND.into())
+            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
         tapped: false,
     }]
 }

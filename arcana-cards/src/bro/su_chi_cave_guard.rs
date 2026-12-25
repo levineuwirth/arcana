@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Su-Chi Cave Guard — `{8}` 8/8 Artifact Construct with Vigilance and Ward {4}.
-//! When this creature dies, add eight {C}. (The "you don't lose this mana as
-//! steps and phases end" rider is GAP'd — not expressible.)
+//! When this creature dies, add eight {C}. Until end of turn, you don't lose
+//! this mana as steps and phases end.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -50,9 +50,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn dies_add_mana(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Until end of turn, you don't lose this mana as steps and phases end."
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Colorless, trig.source); 8],
+        mana: vec![ManaUnit::plain(ManaColor::Colorless, trig.source).keep_until_end_of_turn(); 8],
     }]
 }

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Brazen Collector — `{1}{R}` 2/1 Raccoon Rogue with First strike.
-//! Whenever it attacks, add {R}. (The "you don't lose this mana as steps
-//! and phases end" persistence rider is GAP'd.)
+//! Whenever it attacks, add {R}. Until end of turn, you don't lose this mana
+//! as steps and phases end.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -49,10 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn add_red(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Until end of turn, you don't lose this mana as steps and phases
-    // end" — mana-persistence rider not expressible.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_turn()],
     }]
 }

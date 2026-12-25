@@ -3,13 +3,8 @@
 //! Buried Alive — `{2}{B}` sorcery.
 //! "Search your library for up to three creature cards, put them into your
 //! graveyard, then shuffle."
-//!
-//! Approximated as three sequential `TutorToGraveyard` effects (each is a
-//! separate library search). The "up to" nature means the player may decline
-//! to find a card on any search, but the three searches are mandatory rather
-//! than optional — best-effort given the single-card tutor primitive.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -43,23 +38,9 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Approximation: three separate library searches; "up to" constraint is
-    // not enforced (player may search for 0 cards each time by choosing none).
-    vec![
-        Effect::TutorToGraveyard {
-            player: entry.controller,
-            filter: ObjectFilter::creature(),
-            reveal: false,
-        },
-        Effect::TutorToGraveyard {
-            player: entry.controller,
-            filter: ObjectFilter::creature(),
-            reveal: false,
-        },
-        Effect::TutorToGraveyard {
-            player: entry.controller,
-            filter: ObjectFilter::creature(),
-            reveal: false,
-        },
-    ]
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(3, ObjectFilter::creature(), SearchTo::Graveyard)],
+        different_names: false,
+    }]
 }

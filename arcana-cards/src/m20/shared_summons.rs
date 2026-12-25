@@ -4,7 +4,7 @@
 //! creature cards with different names, reveal them, put them into your
 //! hand, then shuffle.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -38,10 +38,9 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: TutorToHand has no "different names" / "up to two" semantics —
-    // emit two single-creature tutors as a best-effort.
-    vec![
-        Effect::TutorToHand { player: entry.controller, filter: ObjectFilter::creature(), reveal: true },
-        Effect::TutorToHand { player: entry.controller, filter: ObjectFilter::creature(), reveal: true },
-    ]
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, ObjectFilter::creature(), SearchTo::Hand { reveal: true })],
+        different_names: true,
+    }]
 }

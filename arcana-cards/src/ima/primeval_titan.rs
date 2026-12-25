@@ -7,13 +7,9 @@
 //! * Whenever this creature enters or attacks, you may search your library for
 //!   up to two land cards, put them onto the battlefield tapped, then shuffle. —
 //!   "enters or attacks" decomposes into two triggers (SelfEntersBattlefield +
-//!   SelfAttacks). Each resolves "up to two land cards onto the battlefield
-//!   tapped" as two `TutorToBattlefield` searches (the engine does one search
-//!   per effect; repeating it twice models the up-to-two). Shuffle is automatic.
-//!   The "up to" optionality is a minor fidelity gap (each search is best-effort
-//!   and a no-op when no land is found).
+//!   SelfAttacks). Each resolves as one optional `SearchLibrary`.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -66,23 +62,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Search your library for up to two land cards, put them onto the battlefield
-/// tapped (two single-card searches), then shuffle (shuffle is automatic).
+/// You may search your library for up to two land cards, put them onto the
+/// battlefield tapped, then shuffle.
 fn fetch_two_lands(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![
-        Effect::TutorToBattlefield {
+    let land = ObjectFilter::new().with_types(TypeLine::LAND.into());
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SearchLibrary {
             player: trig.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: trig.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-    ]
+            find: vec![SearchFor::up_to(2, land, SearchTo::Battlefield { tapped: true })],
+            different_names: false,
+        }),
+        otherwise: None,
+    }]
 }

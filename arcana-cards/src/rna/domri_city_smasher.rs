@@ -5,19 +5,16 @@
 //!
 //! Oracle text:
 //! * `+2`: Creatures you control get +1/+1 and gain haste until end of turn. —
-//!   the +1/+1 is a board-wide `Effect::Anthem`. GAP: the board-wide haste
-//!   grant is not expressible (`Anthem` grants no keyword and there is no
-//!   board-wide grant-keyword effect); only the +1/+1 is emitted.
+//!   `Effect::Pump` for each of them.
 //! * `−3`: Domri deals 3 damage to any target. — `Effect::DealDamage`.
 //! * `−8`: Put three +1/+1 counters on each creature you control. Those
 //!   creatures gain trample until end of turn. — `Effect::ForEach` +
-//!   `AddCounters`. GAP: the board-wide trample grant is not expressible; only
-//!   the counters are emitted.
+//!   `AddCounters`, then `Effect::Pump` with trample for the same creatures.
 //!
 //! # Rules references
 //! * CR 606 — loyalty abilities.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -28,7 +25,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -100,18 +97,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// `+2`: board-wide +1/+1 (haste grant is GAP'd).
+/// `+2`: +1/+1 and haste for each creature you control.
 fn plus_two_anthem(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: board-wide haste grant not expressible; only the +1/+1 is emitted.
-    vec![Effect::Anthem {
-        controller: ctx.controller,
-        power: 1,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
+    let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    vec![Effect::ForEach {
+        targets: script::ids_matching(state, &filter, ctx.controller),
+        effect: Box::new(Effect::Pump {
+            target: NULL_OBJECT_ID,
+            power: 1,
+            toughness: 1,
+            duration: Duration::EndOfTurn,
+            keywords: vec![KeywordAbility::Haste],
+        }),
     }]
 }
 
@@ -122,8 +123,10 @@ fn minus_three_damage(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let target = match ctx.targets.targets.first() {
-        Some(TargetChoice::Object(id)) => DamageTarget::Object(*id),
-        Some(TargetChoice::Player(p)) => DamageTarget::Player(*p),
+        Some(TargetChoice::Object(id)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => DamageTarget::Object(*id),
+        Some(TargetChoice::Player(p)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => DamageTarget::Player(*p),
         _ => return Vec::new(),
     };
     vec![Effect::DealDamage {
@@ -133,24 +136,35 @@ fn minus_three_damage(
     }]
 }
 
-/// `−8`: three +1/+1 counters on each creature you control (trample is GAP'd).
+/// `−8`: three +1/+1 counters on each creature you control, which gain trample.
 fn minus_eight_counters(
     state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: board-wide trample grant not expressible; only counters are emitted.
     let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
     let ids = script::ids_matching(state, &filter, ctx.controller);
     if ids.is_empty() {
         return Vec::new();
     }
-    vec![Effect::ForEach {
-        targets: ids,
-        effect: Box::new(Effect::AddCounters {
-            target: NULL_OBJECT_ID,
-            kind: CounterKind::PlusOnePlusOne,
-            count: 3,
-        }),
-    }]
+    vec![
+        Effect::ForEach {
+            targets: ids.clone(),
+            effect: Box::new(Effect::AddCounters {
+                target: NULL_OBJECT_ID,
+                kind: CounterKind::PlusOnePlusOne,
+                count: 3,
+            }),
+        },
+        Effect::ForEach {
+            targets: ids,
+            effect: Box::new(Effect::Pump {
+                target: NULL_OBJECT_ID,
+                power: 0,
+                toughness: 0,
+                duration: Duration::EndOfTurn,
+                keywords: vec![KeywordAbility::Trample],
+            }),
+        },
+    ]
 }

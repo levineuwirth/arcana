@@ -12,7 +12,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Path to Exile");
@@ -45,10 +45,16 @@ fn resolve(
     let owner = script::target_controller(state, id, entry.controller);
     vec![
         Effect::ExilePermanent { target: id },
-        Effect::TutorToBattlefield {
+        Effect::May {
             player: owner,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
+            then: Box::new(Effect::TutorToBattlefield {
+                player: owner,
+                filter: ObjectFilter::new()
+                    .with_types(TypeLine::LAND.into())
+                    .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+                tapped: true,
+            }),
+            otherwise: None,
         },
     ]
 }

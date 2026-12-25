@@ -3,28 +3,14 @@
 //! Prophet of Kruphix — `{3}{G}{U}` 2/3 Human Wizard.
 //! "Untap all creatures and lands you control during each other player's untap
 //! step."
-//! "You may cast creature spells as though they had flash." (static — GAP)
-//!
-//! GAP: the "cast creature spells as though they had flash" static is a continuous
-//! casting-permission with no expressible hook.
-//!
-//! The untap line is modeled as a triggered ability at the beginning of each
-//! opponent's untap step (a faithful approximation of the "during the untap step"
-//! continuous untap).
+//! "You may cast creature spells as though they had flash."
 
-use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
-use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
-use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Prophet of Kruphix");
@@ -46,34 +32,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::StepBegins {
-                step: Step::Untap,
-                whose: ControllerConstraint::Opponent,
-            },
-            intervening_if: None,
-            effect: untap_your_permanents,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::untap_in_others_untap_step(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::permanent()
+                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::LAND))
+                        .controlled_by(ControllerConstraint::You),
+                    Duration::WhileSourceOnBattlefield,
+                ),
+                ContinuousEffect::cast_as_though_flash(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::creature(),
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ]),
     )
-}
-
-fn untap_your_permanents(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let filter = ObjectFilter::permanent()
-        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::LAND))
-        .controlled_by(ControllerConstraint::You);
-    let ids = script::ids_matching(state, &filter, trig.controller);
-    vec![Effect::ForEach {
-        targets: ids,
-        effect: Box::new(Effect::Untap {
-            target: arcana_core::objects::NULL_OBJECT_ID,
-        }),
-    }]
 }

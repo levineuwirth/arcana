@@ -4,7 +4,7 @@
 //! "{3}, Sacrifice this creature: Search your library for up to two basic land cards,
 //! put them onto the battlefield tapped, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -58,8 +58,9 @@ fn search_lands(
     let filter = ObjectFilter::new()
         .with_types(TypeLine::LAND.into())
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    vec![
-        Effect::TutorToBattlefield { player: ctx.controller, filter: filter.clone(), tapped: true },
-        Effect::TutorToBattlefield { player: ctx.controller, filter, tapped: true },
-    ]
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(2, filter, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

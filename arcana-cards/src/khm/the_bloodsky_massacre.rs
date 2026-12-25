@@ -6,14 +6,8 @@
 //! II — Whenever a Berserker attacks this turn, you draw a card and you lose 1 life.
 //! III — Add {R} for each Berserker you control. Until end of turn, you don't lose
 //!       this mana as steps and phases end.
-//!
-//! GAP (chapter II): "Whenever a Berserker attacks THIS TURN, ..." creates a
-//!   delayed/this-turn-scoped triggered ability — not expressible with the
-//!   demonstrated API (no delayed-triggered-ability effect). Emitted as a no-op.
-//! GAP (chapter III rider): "Until end of turn, you don't lose this mana as steps
-//!   and phases end." — mana that doesn't empty between steps is not modeled.
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{Effect, FloatingUntil, KeywordAbility, TokenDefinition};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
@@ -143,11 +137,23 @@ fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     }]
 }
 
-fn chapter_ii(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Whenever a Berserker attacks this turn, you draw a card and you lose 1 life."
-    // This is a delayed/this-turn-scoped triggered ability — not expressible with the
-    // demonstrated API.
-    Vec::new()
+fn chapter_ii(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ScheduleFloatingTrigger {
+        source: trig.source,
+        controller: trig.controller,
+        condition: TriggerCondition::CreatureAttacks {
+            filter: script::subtype_filter(reg, "Berserker"),
+        },
+        effect: berserker_attacks,
+        until: FloatingUntil::EndOfTurn,
+    }]
+}
+
+fn berserker_attacks(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::DrawCards { player: trig.controller, count: 1 },
+        Effect::LoseLife { player: trig.controller, amount: 1 },
+    ]
 }
 
 fn chapter_iii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
@@ -158,10 +164,8 @@ fn chapter_iii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     if count == 0 {
         return Vec::new();
     }
-    // GAP: "Until end of turn, you don't lose this mana as steps and phases end."
-    // — mana that doesn't empty is not modeled.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); count],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_turn(); count],
     }]
 }

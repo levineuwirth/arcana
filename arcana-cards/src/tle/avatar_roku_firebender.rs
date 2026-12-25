@@ -5,26 +5,24 @@
 //! lose this mana as steps end. {R}{R}{R}: Target creature gets +3/+0 until
 //! end of turn."
 //!
-//! The attack trigger adds six red mana; the "you don't lose this mana as
-//! steps end" mana-retention rider is not expressible with the demonstrated
-//! primitives (recorded as a GAP — only the mana addition is modeled). The
+//! The attack trigger adds six red mana that lasts until end of combat. The
 //! pump activated ability is fully expressed.
 
 use arcana_core::effects::Effect;
+use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::mana::ManaUnit;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::turn::Step;
 use arcana_core::types::{
     CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -54,12 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // "Whenever a player attacks" — closest expressible match is
-                // the beginning of the declare-attackers step for any player.
-                trigger_condition: TriggerCondition::StepBegins {
-                    step: Step::DeclareAttackers,
-                    whose: ControllerConstraint::Any,
-                },
+                trigger_condition: TriggerCondition::Custom(a_player_attacks),
                 intervening_if: None,
                 effect: add_six_red,
                 trigger_zones: vec![Zone::Battlefield],
@@ -84,16 +77,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Whenever a player attacks": one or more attackers were declared.
+fn a_player_attacks(event: &GameEvent, _state: &GameState, _source: ObjectId) -> bool {
+    matches!(event, GameEvent::AttacksDeclared { attackers } if !attackers.is_empty())
+}
+
 fn add_six_red(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Until end of combat, you don't lose this mana as steps end" —
-    // mana-retention rider is not expressible; only the addition is modeled.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); 6],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 6],
     }]
 }
 

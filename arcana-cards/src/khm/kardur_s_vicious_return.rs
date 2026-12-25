@@ -8,19 +8,18 @@
 //! damage to any target" is wired as a positive `OptionalPayment`: paying
 //! (sacrifice a creature) runs the 3-damage to the pre-chosen target; declining
 //! does nothing.
-//! GAP: Chapter III — the return re-ids the object, so the follow-up counter and haste grant on the graveyard id may miss (no return-with-riders variant).
+//! GAP: Chapter III — the creature enters with its +1/+1 counter and does not gain haste (no way to grant a keyword to the permanent a returned card becomes).
 //! Final-chapter sacrifice is automatic (engine SBA).
 
 use arcana_core::actions::{OptionalPaymentKind, SacrificeFilter};
-use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::events::DamageTarget;
-use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
@@ -101,7 +100,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::creature(),
-                    },
+                    }
+                    .owned_by(ControllerConstraint::You),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
@@ -127,13 +127,14 @@ fn chapter_i(
     // runs the 3-damage to the pre-chosen target; declining does nothing.
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let damage = match target {
-        arcana_core::targets::TargetChoice::Object(id) => {
+        TargetChoice::Object(id)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => {
             Effect::DealDamage { target: DamageTarget::Object(*id), amount: 3, source: trig.source }
         }
-        arcana_core::targets::TargetChoice::Player(p) => {
+        TargetChoice::Player(p)
+        | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => {
             Effect::DealDamage { target: DamageTarget::Player(*p), amount: 3, source: trig.source }
         }
-        _ => return Vec::new(),
     };
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
@@ -161,11 +162,10 @@ fn chapter_iii(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: the return re-ids the object, so the counter and haste grant
-    // on the graveyard id may miss (no return-with-riders variant).
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        Effect::AddCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 },
-        Effect::GrantKeyword { target: *id, keyword: KeywordAbility::Haste, duration: Duration::UntilYourNextTurn(trig.controller) },
-    ]
+    // GAP: haste until your next turn.
+    vec![Effect::ReturnFromGraveyardWithCounters {
+        target: *id,
+        kind: CounterKind::PlusOnePlusOne,
+        count: 1,
+    }]
 }

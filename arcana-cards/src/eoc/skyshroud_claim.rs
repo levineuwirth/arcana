@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Skyshroud Claim — `{3}{G}` sorcery. "Search your library for up to
 //! two Forest cards, put them onto the battlefield, then shuffle."
-//! TutorToBattlefield only supports one search; emit it twice so up to
-//! two Forests are fetched.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -41,16 +39,9 @@ fn resolve(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let forest = script::subtype_filter(reg, "Forest");
-    vec![
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: forest.clone(),
-            tapped: false,
-        },
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: forest,
-            tapped: false,
-        },
-    ]
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, forest, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
+    }]
 }

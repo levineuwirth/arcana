@@ -10,8 +10,7 @@
 //! Food is an ability word, not an expressible keyword variant (keyword line
 //! empty). The ETB Food token is wired via CreateCommodityToken. The end-step
 //! tutor is wired (StepBegins End/You) but the "if you sacrificed a Food this
-//! turn" intervening-if has no helper and is GAP'd (over-fires); "basic land"
-//! is approximated as any land card.
+//! turn" intervening-if has no helper and is GAP'd (over-fires).
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
@@ -92,10 +91,15 @@ fn end_step_tutor_land(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "basic land card" approximated as any land card.
-    vec![Effect::TutorToBattlefield {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
-        tapped: true,
+        then: Box::new(Effect::TutorToBattlefield {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
+            tapped: true,
+        }),
+        otherwise: None,
     }]
 }

@@ -1,23 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sazh Katzroy — `{3}{G}` legendary 3/3 Human Pilot.
-//! ETB: search your library for a Bird or basic land card to hand
-//! (best-effort: searches for a Bird; the "or basic land" disjunction and
-//! the optional "may" are gapped). Whenever it attacks, put a +1/+1 counter
-//! on target creature, then double its +1/+1 counters.
+//! ETB: you may search your library for a Bird or basic land card to hand.
+//! Whenever it attacks, put a +1/+1 counter on target creature, then double
+//! its +1/+1 counters.
 
-use arcana_core::effects::Effect;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    listed_subtype, CardId, ColorSet, CounterKind, PtValue, SmallString, SubtypeSet,
+    SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -25,7 +24,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Sazh Katzroy");
     let human = reg.interner_mut().intern("Human");
     let pilot = reg.interner_mut().intern("Pilot");
-    let _bird = reg.interner_mut().intern("Bird");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(pilot);
@@ -44,8 +42,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // ETB tutor. GAP: filter cannot express "Bird OR basic land"
-            // disjunction (searches for a Bird); the "may" is also unmodeled.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -67,15 +63,33 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const BIRD: SmallString = listed_subtype("Bird");
+
+/// A Changeling card is a Bird in every zone (CR 702.73a).
+fn is_bird_or_basic_land(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic())
+        || chars.subtypes.contains(BIRD)
+        || chars.every_creature_type
+        || chars.keywords.contains(&KeywordAbility::Changeling)
+}
+
 fn etb_tutor(
     _state: &GameState,
     trig: &PendingTrigger,
-    reg: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::TutorToHand {
+    vec![Effect::May {
         player: trig.controller,
-        filter: script::subtype_filter(reg, "Bird"),
-        reveal: true,
+        then: Box::new(Effect::TutorToHand {
+            player: trig.controller,
+            filter: ObjectFilter {
+                custom: Some(is_bird_or_basic_land),
+                ..ObjectFilter::default()
+            },
+            reveal: true,
+        }),
+        otherwise: None,
     }]
 }
 

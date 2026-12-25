@@ -4,12 +4,8 @@
 //! "At the beginning of your upkeep, if an opponent controls more lands
 //! than you, you may search your library for up to three basic land
 //! cards, reveal them, put them into your hand, then shuffle."
-//!
-//! // GAP: fidelity — "you may … up to three" is modeled as three
-//! // mandatory single-card tutors (each finds nothing once the library
-//! // has no more basic lands); the optionality is not expressible.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -57,50 +53,34 @@ fn if_opponent_more_lands(
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    let yours = script::count_matching(
+    let lands = |player| script::count_matching(
         s,
         &ObjectFilter::new()
             .with_types(TypeLine::LAND.into())
             .controlled_by(ControllerConstraint::You),
-        you,
+        player,
     );
-    let theirs = script::count_matching(
-        s,
-        &ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .controlled_by(ControllerConstraint::Opponent),
-        you,
-    );
-    theirs > yours
+    let yours = lands(you);
+    script::opponents(s, you).into_iter().any(|opponent| lands(opponent) > yours)
 }
 
-/// "…search your library for up to three basic land cards, reveal them,
-/// put them into your hand, then shuffle."
+/// "…you may search your library for up to three basic land cards, reveal
+/// them, put them into your hand, then shuffle."
 fn fetch_basics(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let basic_land = || {
-        ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC))
-    };
-    vec![
-        Effect::TutorToHand {
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SearchLibrary {
             player: trig.controller,
-            filter: basic_land(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: basic_land(),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: basic_land(),
-            reveal: true,
-        },
-    ]
+            find: vec![SearchFor::up_to(3, basic_land, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
+    }]
 }

@@ -13,7 +13,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Proctor's Gaze");
@@ -52,11 +52,11 @@ fn resolve(
             out.push(Effect::ReturnToHand { target: *id });
         }
     }
-    // GAP: 'basic land card' tutor filter — no supertype (Basic) filter on
-    // ObjectFilter; approximated as any land card put onto the battlefield tapped.
     out.push(Effect::TutorToBattlefield {
         player: entry.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
+        filter: ObjectFilter::new()
+            .with_types(TypeLine::LAND.into())
+            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
         tapped: true,
     });
     out

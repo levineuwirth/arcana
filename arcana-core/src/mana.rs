@@ -343,6 +343,12 @@ pub struct ManaUnit {
     /// different mechanism, and no unit carries it.
     #[serde(default)]
     pub kept_until_end_of_turn: bool,
+    /// "Until end of combat, you don't lose this mana as steps end"
+    /// (firebending): the unit stays in its pool while the combat phase
+    /// lasts and empties as its last step ends (CR 511.3). A second combat
+    /// phase in the turn is another combat.
+    #[serde(default)]
+    pub kept_until_end_of_combat: bool,
 }
 
 impl ManaUnit {
@@ -352,7 +358,14 @@ impl ManaUnit {
             color, source,
             restrictions: ManaRestrictions::default(),
             kept_until_end_of_turn: false,
+            kept_until_end_of_combat: false,
         }
+    }
+
+    /// This unit, kept until end of combat.
+    pub fn keep_until_end_of_combat(mut self) -> Self {
+        self.kept_until_end_of_combat = true;
+        self
     }
 
     /// This unit, kept until end of turn.
@@ -373,8 +386,8 @@ pub struct ManaRestrictions {
 /// A player's mana pool. It empties as each step and phase ends (CR 106.4,
 /// 500.5): the step machine calls [`ManaPool::empty_as_step_ends`] at every
 /// transition, which leaves only mana kept until end of turn
-/// ([`ManaUnit::kept_until_end_of_turn`]), and the cleanup step, which ends
-/// the turn, clears it.
+/// ([`ManaUnit::kept_until_end_of_turn`]) or, inside a combat phase, until
+/// end of combat, and the cleanup step, which ends the turn, clears it.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ManaPool {
     pub pool: Vec<ManaUnit>,
@@ -397,9 +410,13 @@ impl ManaPool {
     /// CR 500.5 — "As a step or phase ends ... any unspent mana left in a
     /// player's mana pool empties." A turn-based action: it uses no stack and
     /// emits no event, and on an empty pool it does nothing at all. Mana
-    /// kept until end of turn stays, in its order.
-    pub fn empty_as_step_ends(&mut self) {
-        self.pool.retain(|u| u.kept_until_end_of_turn);
+    /// kept until end of turn stays, in its order, and so does mana kept
+    /// until end of combat while `combat_goes_on`: the step that ends is
+    /// not the last of its combat phase.
+    pub fn empty_as_step_ends(&mut self, combat_goes_on: bool) {
+        self.pool.retain(|u| {
+            u.kept_until_end_of_turn || (combat_goes_on && u.kept_until_end_of_combat)
+        });
     }
 
     pub fn len(&self) -> usize { self.pool.len() }
@@ -1212,10 +1229,11 @@ mod tests {
                 is_snow: true,
             },
             kept_until_end_of_turn: false,
+            kept_until_end_of_combat: false,
         });
-        p.empty_as_step_ends();
+        p.empty_as_step_ends(false);
         assert!(p.is_empty(), "restricted and snow mana empty with the rest");
-        p.empty_as_step_ends();
+        p.empty_as_step_ends(false);
         assert_eq!(p, ManaPool::new(), "an empty pool stays as it was");
     }
 
@@ -1226,13 +1244,25 @@ mod tests {
         p.add(ManaUnit::plain(ManaColor::Green, 2).keep_until_end_of_turn());
         p.add(ManaUnit::plain(ManaColor::Blue, 3));
         p.add(ManaUnit::plain(ManaColor::White, 4).keep_until_end_of_turn());
-        p.empty_as_step_ends();
+        p.empty_as_step_ends(false);
         let left: Vec<(ManaColor, ObjectId)> = p.iter().map(|u| (u.color, u.source)).collect();
         assert_eq!(left, [(ManaColor::Green, 2), (ManaColor::White, 4)], "the kept units, in order");
-        p.empty_as_step_ends();
+        p.empty_as_step_ends(false);
         assert_eq!(p.len(), 2, "and through the next step's end");
         p.clear();
         assert!(p.is_empty(), "the turn's end takes them");
+    }
+
+    #[test]
+    fn manapool_keeps_combat_mana_only_while_combat_goes_on() {
+        let mut p = ManaPool::new();
+        p.add(ManaUnit::plain(ManaColor::Red, 1).keep_until_end_of_combat());
+        p.add(ManaUnit::plain(ManaColor::Red, 2));
+        p.add(ManaUnit::plain(ManaColor::Green, 3).keep_until_end_of_turn());
+        p.empty_as_step_ends(true);
+        assert_eq!(p.iter().map(|u| u.source).collect::<Vec<_>>(), [1, 3]);
+        p.empty_as_step_ends(false);
+        assert_eq!(p.iter().map(|u| u.source).collect::<Vec<_>>(), [3]);
     }
 
     #[test]
@@ -1256,6 +1286,7 @@ mod tests {
                 is_snow: false,
             },
             kept_until_end_of_turn: false,
+            kept_until_end_of_combat: false,
         });
         assert_eq!(p.count_color(ManaColor::Red), 2);
         assert_eq!(p.count_unrestricted_color(ManaColor::Red), 1);
@@ -1387,6 +1418,7 @@ mod tests {
             source: 0,
             restrictions: ManaRestrictions { spend_only_on: None, is_snow: true },
             kept_until_end_of_turn: false,
+            kept_until_end_of_combat: false,
         });
         assert_eq!(solve("{S}", &snow, &nonspell_ctx()).len(), 1);
     }
@@ -1511,6 +1543,7 @@ mod tests {
                 is_snow: false,
             },
             kept_until_end_of_turn: false,
+            kept_until_end_of_combat: false,
         });
         // Cast an instant — forbidden.
         assert!(solve("{R}", &pool, &instant_spell_ctx()).is_empty());
@@ -1530,6 +1563,7 @@ mod tests {
                 is_snow: false,
             },
             kept_until_end_of_turn: false,
+            kept_until_end_of_combat: false,
         });
         assert!(solve("{R}", &pool, &creature_spell_ctx()).is_empty());
         assert_eq!(solve("{R}", &pool, &SpendContext::for_activated_ability()).len(), 1);

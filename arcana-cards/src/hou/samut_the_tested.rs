@@ -4,12 +4,12 @@
 //!
 //! +1: Up to one target creature gains double strike until end of turn.
 //! −2: Samut deals 2 damage divided as you choose among one or two targets.
-//!   Modeled with `Effect::DealDamageDivided` over up-to-two any-targets.
+//!   Modeled with `Effect::DealDamageDivided` over one or two any-targets.
 //! −7: Search your library for up to two creature and/or planeswalker cards, put
-//!   them onto the battlefield, then shuffle. Modeled as two `TutorToBattlefield`
-//!   over a creature-or-planeswalker filter (each tutor includes the shuffle).
+//!   them onto the battlefield, then shuffle. One `SearchLibrary` over a
+//!   creature-or-planeswalker filter.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::events::DamageTarget;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -20,7 +20,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
 
@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::AnyTarget,
-                    count: TargetCount::UpTo(2),
+                    count: TargetCount::Between(1, 2),
                     controller: None,
                 }],
                 is_mana_ability: false,
@@ -121,9 +121,10 @@ fn minus_two_divided(
     let mut targets = Vec::new();
     for t in &ctx.targets.targets {
         match t {
-            TargetChoice::Player(p) => targets.push(DamageTarget::Player(*p)),
-            TargetChoice::Object(id) => targets.push(DamageTarget::Object(*id)),
-            _ => {}
+            TargetChoice::Player(p)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => targets.push(DamageTarget::Player(*p)),
+            TargetChoice::Object(id)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => targets.push(DamageTarget::Object(*id)),
         }
     }
     if targets.is_empty() {
@@ -144,8 +145,9 @@ fn minus_seven_tutor(
     // Creature OR planeswalker filter (types_any disjunction).
     let filter = ObjectFilter::new()
         .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::PLANESWALKER));
-    vec![
-        Effect::TutorToBattlefield { player: ctx.controller, filter: filter.clone(), tapped: false },
-        Effect::TutorToBattlefield { player: ctx.controller, filter, tapped: false },
-    ]
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(2, filter, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
+    }]
 }

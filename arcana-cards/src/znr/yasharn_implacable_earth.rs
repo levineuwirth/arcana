@@ -4,12 +4,12 @@
 //!
 //! * "When Yasharn enters, search your library for a basic Forest card
 //!   and a basic Plains card, reveal those cards, put them into your
-//!   hand, then shuffle." (ETB; two TutorToHand effects in a Sequence)
+//!   hand, then shuffle." (ETB; one search)
 //! * "Players can't pay life or sacrifice nonland permanents to cast
 //!   spells or activate abilities." — a pure static rule-altering
 //!   ability with no trigger or cost; not expressible. GAP.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -65,16 +65,12 @@ fn etb_fetch_lands(
     let basic = SupertypeSet::new().with(SupertypeSet::BASIC);
     let forest = script::subtype_filter(reg, "Forest").with_supertypes(basic);
     let plains = script::subtype_filter(reg, "Plains").with_supertypes(basic);
-    vec![Effect::Sequence(vec![
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: forest,
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: trig.controller,
-            filter: plains,
-            reveal: true,
-        },
-    ])]
+    vec![Effect::SearchLibrary {
+        player: trig.controller,
+        find: vec![
+            SearchFor::up_to(1, forest, SearchTo::Hand { reveal: true }),
+            SearchFor::up_to(1, plains, SearchTo::Hand { reveal: true }),
+        ],
+        different_names: false,
+    }]
 }

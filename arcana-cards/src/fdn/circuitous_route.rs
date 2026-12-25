@@ -2,17 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Circuitous Route — `{3}{G}` sorcery. "Search your library for up
 //! to two basic land cards and/or Gate cards, put them onto the
-//! battlefield tapped, then shuffle." Catalog has a single-tutor
-//! variant; we emit two land tutors and GAP the Gate component.
+//! battlefield tapped, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{listed_subtype, CardId, ColorSet, SmallString, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Circuitous Route");
@@ -33,15 +32,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const GATE: SmallString = listed_subtype("Gate");
+
+fn is_basic_land_or_gate(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(GATE)
+}
+
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "and/or Gate cards" branch + "up to two" optional second tutor not modeled.
-    let land = ObjectFilter::new().with_types(TypeLine::LAND.into());
-    vec![
-        Effect::TutorToBattlefield { player: entry.controller, filter: land.clone(), tapped: true },
-        Effect::TutorToBattlefield { player: entry.controller, filter: land, tapped: true },
-    ]
+    let filter = ObjectFilter {
+        custom: Some(is_basic_land_or_gate),
+        ..ObjectFilter::default()
+    };
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, filter, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

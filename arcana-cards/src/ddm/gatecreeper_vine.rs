@@ -7,14 +7,16 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    listed_subtype, CardId, ColorSet, PtValue, SmallString, SubtypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,16 +50,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// ETB: search for a basic land card and put it into your hand.
-/// GAP: oracle is "a basic land card OR a Gate card" — a single
-/// `ObjectFilter` can't express that disjunction; emitting the
-/// basic-land half (TutorToHand's "may" pick handles the optional).
+const GATE: SmallString = listed_subtype("Gate");
+
+fn is_basic_land_or_gate(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(GATE)
+}
+
+/// ETB: you may search for a basic land card or a Gate card and put it into
+/// your hand.
 fn etb_tutor(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::TutorToHand {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::permanent()
-            .with_types(TypeLine::LAND.into())
-            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
-        reveal: true,
+        then: Box::new(Effect::TutorToHand {
+            player: trig.controller,
+            filter: ObjectFilter {
+                custom: Some(is_basic_land_or_gate),
+                ..ObjectFilter::default()
+            },
+            reveal: true,
+        }),
+        otherwise: None,
     }]
 }

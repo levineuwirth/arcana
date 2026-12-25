@@ -6,16 +6,15 @@
 //! "Lesson spells you cast cost {1} less to cast."
 //!
 //! Firebending is not a usable `KeywordAbility`; its reminder text is a
-//! "whenever this attacks, add {R}" trigger, modeled below via AddMana
-//! (the "lasts until end of combat" rider is not expressible and is a
-//! fidelity GAP). The Lesson cost-reduction static has no cost-reduction
-//! primitive and is GAP'd.
+//! "whenever this attacks, add {R}" trigger, modeled below via AddMana.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -27,6 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let human = reg.interner_mut().intern("Human");
     let noble = reg.interner_mut().intern("Noble");
     let ally = reg.interner_mut().intern("Ally");
+    let lesson = reg.interner_mut().intern("Lesson");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(noble);
@@ -44,30 +44,31 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "Lesson spells you cast cost {1} less to cast." No
-    // cost-reduction primitive available for this card class.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfAttacks,
-            intervening_if: None,
-            effect: firebending_add_red,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::spell_cost_modifier(
+                NULL_OBJECT_ID,
+                ObjectFilter::default().with_subtype_sym(lesson),
+                ControllerConstraint::You,
+                -1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
-fn firebending_add_red(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP (fidelity): the "lasts until end of combat" rider is not
-    // expressible; the mana is added normally.
+/// Firebending 1: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 1],
     }]
 }

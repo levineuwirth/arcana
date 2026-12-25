@@ -6,7 +6,7 @@
 //! Dynamic X: count distinct power values among your creatures via
 //! ids_matching + power_of per creature + HashSet dedup.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -54,11 +54,9 @@ fn resolve(
     let land_filter = ObjectFilter::new()
         .with_types(TypeLine::LAND.into())
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
-    (0..x)
-        .map(|_| Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: land_filter.clone(),
-            tapped: true,
-        })
-        .collect()
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(x, land_filter, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

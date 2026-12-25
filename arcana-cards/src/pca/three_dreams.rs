@@ -3,12 +3,8 @@
 //! Three Dreams — `{4}{W}` sorcery. "Search your library for up to
 //! three Aura cards with different names, reveal them, put them into
 //! your hand, then shuffle."
-//!
-//! TutorToHand searches for a single card; there is no primitive for
-//! searching out up to three cards with distinct names. Modeled as a
-//! single Aura tutor, with the multi-fetch a GAP.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -36,12 +32,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: searching for up to three Aura cards with distinct names is
-    // not expressible; only a single Aura tutor is emitted.
     let aura = arcana_core::script::subtype_filter(reg, "Aura");
-    vec![Effect::TutorToHand {
+    vec![Effect::SearchLibrary {
         player: entry.controller,
-        filter: aura,
-        reveal: true,
+        find: vec![SearchFor::up_to(3, aura, SearchTo::Hand { reveal: true })],
+        different_names: true,
     }]
 }

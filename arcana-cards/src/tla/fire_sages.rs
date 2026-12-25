@@ -4,7 +4,7 @@
 //! "Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts
 //!  until end of combat.)" — Firebending is an Avatar-set keyword with no engine
 //!  variant, but its body is a plain attack-triggered mana add, wired as a
-//!  triggered ability (the "lasts until end of combat" rider is not modeled).
+//!  triggered ability.
 //! "{1}{R}{R}: Put a +1/+1 counter on this creature."
 
 use arcana_core::effects::Effect;
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: firebending_add_r,
+                effect: firebending,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -68,11 +68,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn firebending_add_r(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // PARTIAL: "this mana lasts until end of combat" rider is not modeled.
+/// Firebending 1: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 1],
     }]
 }
 

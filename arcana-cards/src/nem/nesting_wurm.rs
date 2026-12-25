@@ -6,12 +6,9 @@
 //! * Trample — base keyword.
 //! * "When this creature enters, you may search your library for up to three
 //!   cards named Nesting Wurm, reveal them, put them into your hand, then
-//!   shuffle." — three `TutorToHand` calls by exact name (each tutor is a
-//!   single search; repeating it three times models "up to three"; the
-//!   automatic shuffle is engine-handled). The "may" / exact-count cap is a
-//!   minor fidelity note.
+//!   shuffle." — one optional `SearchLibrary` by exact name.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -60,11 +57,17 @@ fn etb_tutor_copies(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let nm = reg.interner().lookup("Nesting Wurm");
-    let mk = || Effect::TutorToHand {
-        player: trig.controller,
-        filter: ObjectFilter { name: nm.clone(), ..ObjectFilter::default() },
-        reveal: true,
+    let named = ObjectFilter {
+        name: reg.interner().lookup("Nesting Wurm"),
+        ..ObjectFilter::default()
     };
-    vec![mk(), mk(), mk()]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SearchLibrary {
+            player: trig.controller,
+            find: vec![SearchFor::up_to(3, named, SearchTo::Hand { reveal: true })],
+            different_names: false,
+        }),
+        otherwise: None,
+    }]
 }

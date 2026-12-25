@@ -323,12 +323,15 @@ pub fn build_choice_view(
             if !cand.contains(&o.id) { pool.push(card_view(state, registry, o.id)); }
         }
     }
-    let prompt = match zone {
-        Zone::Library(_) => "Search your library",
-        Zone::Graveyard(_) => "Choose a card from the graveyard",
-        Zone::Exile => "Choose an exiled card",
-        _ => "Choose a card",
-    }.to_string();
+    let prompt = match (state.pending_choice_follow_up.as_ref(), zone) {
+        (Some(ChoiceFollowUp::SearchPicks { groups, .. }), _) => {
+            search_prompt(groups.first().map_or(&[], |(_, to)| to))
+        }
+        (_, Zone::Library(_)) => "Search your library".to_string(),
+        (_, Zone::Graveyard(_)) => "Choose a card from the graveyard".to_string(),
+        (_, Zone::Exile) => "Choose an exiled card".to_string(),
+        _ => "Choose a card".to_string(),
+    };
     Some(ChoiceView { prompt, min: *min, max: *max, options, pool, decline })
 }
 
@@ -355,9 +358,30 @@ fn pick_prompt(state: &GameState, candidates: &[ObjectId], min: u32, max: u32) -
         (Some(ChoiceFollowUp::Sacrifice { .. }), _) => format!("Sacrifice {}", many("permanent")),
         (Some(ChoiceFollowUp::Discard { .. }), _) => format!("Discard {}", many("card")),
         (Some(ChoiceFollowUp::Destroy), _) => format!("Destroy {}", many("permanent")),
+        (Some(ChoiceFollowUp::SearchPicks { groups, .. }), _) => {
+            search_prompt(groups.first().map_or(&[], |(_, to)| to))
+        }
         (_, Some(Zone::Hand(_))) => format!("Choose {} from your hand", many("card")),
         (_, Some(Zone::Battlefield)) => format!("Choose {}", many("permanent")),
         _ => format!("Choose {}", many("card")),
+    }
+}
+
+/// What the next pick of a search is for: where the card goes, and how many
+/// the search may still find with it.
+fn search_prompt(to: &[crate::effects::SearchTo]) -> String {
+    use crate::effects::SearchTo;
+    let place = match to.first() {
+        Some(SearchTo::Hand { .. }) => " for your hand",
+        Some(SearchTo::Battlefield { tapped: true }) => " to enter tapped",
+        Some(SearchTo::Battlefield { tapped: false }) => " to enter the battlefield",
+        Some(SearchTo::Graveyard) => " for your graveyard",
+        Some(SearchTo::Exile) => " to exile",
+        None => "",
+    };
+    match to.len() {
+        0 | 1 => format!("Search your library: a card{place}, or none"),
+        n => format!("Search your library: a card{place}, or stop (up to {n} left)"),
     }
 }
 
@@ -394,6 +418,14 @@ pub fn shown_by_pending_choice(state: &GameState, perspective: PlayerId) -> Vec<
             {
                 shown.extend(looked_at.iter().copied());
             }
+            // The rest of the search: what it found already, and what its
+            // later picks may find.
+            if let Some(ChoiceFollowUp::SearchPicks { groups, picked, .. }) =
+                state.pending_choice_follow_up.as_ref()
+            {
+                shown.extend(groups.iter().flat_map(|(cards, _)| cards.iter().copied()));
+                shown.extend(picked.iter().map(|(card, _)| *card));
+            }
             shown
         }
         ChoiceKind::YesNo { .. } => match state.pending_choice_follow_up.as_ref() {
@@ -417,6 +449,7 @@ pub fn library_shuffled_by_pending_choice(state: &GameState) -> Option<PlayerId>
     match state.pending_choice_follow_up.as_ref()? {
         ChoiceFollowUp::MoveToZone { shuffle_library_owner, .. }
         | ChoiceFollowUp::MoveToBattlefield { shuffle_library_owner, .. } => *shuffle_library_owner,
+        ChoiceFollowUp::SearchPicks { player, .. } => Some(*player),
         _ => None,
     }
 }

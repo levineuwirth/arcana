@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Boiling Rock Rioter — `{2}{B}` 3/3 Human Rogue Ally.
 //! Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts
-//! until end of combat — the "lasts until end of combat" rider is a
-//! fidelity gap; the {R} is added.)
+//! until end of combat.)
 //! Tap an untapped Ally you control: Exile target card from a graveyard.
 //! Whenever this creature attacks, you may cast an Ally spell from among
 //! cards you own exiled with this creature. (GAP — no cast-from-exile-with-
@@ -57,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: firebending_add_red,
+                effect: firebending,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -97,14 +96,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn firebending_add_red(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+/// Firebending 1: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 1],
     }]
 }
 

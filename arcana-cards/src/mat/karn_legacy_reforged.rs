@@ -5,8 +5,8 @@
 //! * "Karn's power and toughness are each equal to the greatest mana value among
 //!   artifacts you control." — characteristic-defining, a printed static.
 //! * "At the beginning of your upkeep, add {C} for each artifact you control."
-//!   The "can't be spent on nonartifact spells" and "don't lose this mana" riders
-//!   are not expressible (see GAP); the mana production itself is modeled.
+//!   The mana lasts until end of turn. The "can't be spent to cast nonartifact
+//!   spells" rider is not expressible (see GAP).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -68,8 +68,9 @@ fn add_mana_per_artifact(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be spent on nonartifact spells" + "don't lose this mana as steps and
-    // phases end" riders are not expressible; the {C}-per-artifact production is modeled.
+    // GAP: "This mana can't be spent to cast nonartifact spells" — a `SpendRestriction`
+    // names the one thing its mana may pay for, and this mana may pay for artifact
+    // spells, abilities and anything else that is not a spell.
     let n = script::count_matching(
         state,
         &ObjectFilter::permanent()
@@ -82,7 +83,7 @@ fn add_mana_per_artifact(
     }
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Colorless, trig.source); n as usize],
+        mana: vec![ManaUnit::plain(ManaColor::Colorless, trig.source).keep_until_end_of_turn(); n as usize],
     }]
 }
 

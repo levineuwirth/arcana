@@ -2,17 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Roiling Regrowth — `{2}{G}` instant. "Sacrifice a land. Search your
 //! library for up to two basic land cards, put them onto the
-//! battlefield tapped, then shuffle." The catalog's TutorToBattlefield
-//! is single-card; emit two tutors (best-effort 'up to two').
+//! battlefield tapped, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Roiling Regrowth");
@@ -39,21 +38,19 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let basic_land = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
     vec![
         Effect::Sacrifice {
             player: entry.controller,
             filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
             count: 1,
         },
-        Effect::TutorToBattlefield {
+        Effect::SearchLibrary {
             player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
-            tapped: true,
+            find: vec![SearchFor::up_to(2, basic_land, SearchTo::Battlefield { tapped: true })],
+            different_names: false,
         },
     ]
 }

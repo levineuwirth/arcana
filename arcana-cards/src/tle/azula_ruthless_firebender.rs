@@ -3,14 +3,14 @@
 //! Azula, Ruthless Firebender — `{2}{B}` 3/3 Legendary Creature — Human Noble.
 //!
 //! Oracle:
-//! * Firebending 1 (Whenever this creature attacks, add {R} until end of combat.) — GAP'd
+//! * Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts
+//!   until end of combat.)
 //! * Whenever Azula attacks, you may discard a card. Then you get an experience
 //!   counter for each player who discarded a card this turn.  (effect GAP'd)
 //! * {2}{B}: Until end of turn, Azula gets +1/+1 for each experience counter you
 //!   have and gains menace.  (pump GAP'd; menace grant expressed)
 //!
-//! Firebending is not in the keyword surface (no KeywordAbility variant) and
-//! its mana-until-end-of-combat is not expressible — GAP'd. The attack
+//! Firebending 1 is wired as its reminder-text attack trigger. The other attack
 //! trigger's payload (optional discard + experience counters, a PLAYER
 //! counter with no AddCounters-to-player path) is GAP'd; the trigger
 //! condition is wired structurally. The activated ability grants menace
@@ -19,7 +19,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
-use arcana_core::mana::ManaCost;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
@@ -29,7 +29,9 @@ use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,7 +42,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(noble);
 
-    // GAP: Firebending 1 — no KeywordAbility variant; mana-until-end-of-combat not expressible.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{B}").expect("valid cost")),
@@ -56,6 +57,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
@@ -80,6 +90,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: pump_and_menace,
             }),
     )
+}
+
+/// Firebending 1: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::AddMana {
+        player: trig.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 1],
+    }]
 }
 
 fn attack_discard_experience(

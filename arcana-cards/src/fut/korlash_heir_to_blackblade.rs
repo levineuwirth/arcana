@@ -8,7 +8,7 @@
 //!  Search your library for up to two Swamp cards, put them onto the
 //!  battlefield tapped, then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
@@ -105,19 +105,9 @@ fn grandeur_fetch_swamps(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let swamp = script::subtype_filter(reg, "Swamp");
-    // "up to two Swamp cards … onto the battlefield tapped" — two single
-    // tutor-to-battlefield puts (each shuffles); "up to" is a deck-dependent
-    // best-effort (no count parameter on TutorToBattlefield).
-    vec![
-        Effect::TutorToBattlefield {
-            player: ctx.controller,
-            filter: swamp.clone(),
-            tapped: true,
-        },
-        Effect::TutorToBattlefield {
-            player: ctx.controller,
-            filter: swamp,
-            tapped: true,
-        },
-    ]
+    vec![Effect::SearchLibrary {
+        player: ctx.controller,
+        find: vec![SearchFor::up_to(2, swamp, SearchTo::Battlefield { tapped: true })],
+        different_names: false,
+    }]
 }

@@ -6,9 +6,7 @@
 //!  Whenever Azula attacks, you lose 1 life and create a Clue token."
 //!
 //! Firebending 2 is not a KeywordAbility variant; it is modeled here as
-//! its reminder-text attack trigger (add {R}{R} on attack).
-//! GAP (fidelity): "this mana lasts until end of combat" — AddMana has no
-//! mana-duration rider, so the mana persists per the normal emptying rules.
+//! its reminder-text attack trigger.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -45,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: firebending_add_rr,
+                effect: firebending,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -62,14 +60,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn firebending_add_rr(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+/// Firebending 2: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); 2],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 2],
     }]
 }
 

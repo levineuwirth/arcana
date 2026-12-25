@@ -4,7 +4,7 @@
 //! to two planeswalker cards, reveal them, put them into your hand,
 //! then shuffle."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -37,17 +37,10 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "Up to two" planeswalker cards — two independent tutor pulls.
-    vec![
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::PLANESWALKER.into()),
-            reveal: true,
-        },
-        Effect::TutorToHand {
-            player: entry.controller,
-            filter: ObjectFilter::new().with_types(TypeLine::PLANESWALKER.into()),
-            reveal: true,
-        },
-    ]
+    let planeswalker = ObjectFilter::new().with_types(TypeLine::PLANESWALKER.into());
+    vec![Effect::SearchLibrary {
+        player: entry.controller,
+        find: vec![SearchFor::up_to(2, planeswalker, SearchTo::Hand { reveal: true })],
+        different_names: false,
+    }]
 }

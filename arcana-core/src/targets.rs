@@ -1181,49 +1181,28 @@ impl ObjectFilter {
             let computed = if base_only { None } else {
                 state.characteristics_view_through_l6(obj.id)
             };
-            // CR 702.73a — "is every creature type": the flagged
-            // object satisfies any positive subtype requirement and
-            // fails any subtype exclusion. (Filters' type constraints
-            // keep land/Equipment subtype reads honest — see the
-            // flag's doc on Characteristics.)
-            //
-            // The flag grants creature types and nothing else (CR
-            // 205.3): a filter that asks for a land and not for a
-            // creature is asking for a land type, so a land creature
-            // that is every creature type answers it by the subtypes it
-            // has, as any other land does.
-            let asks_land_type = self.types
-                .is_some_and(|t| t.is_land() && !t.is_creature());
-            let every = !asks_land_type && computed.as_ref()
+            // CR 702.73a, 205.3: an object that is every creature type has
+            // each creature type and no other subtype. It is no Forest,
+            // Aura or Lesson unless it says so.
+            let every = computed.as_ref()
                 .map(|c| c.every_creature_type)
                 .unwrap_or(chars.every_creature_type);
             let subtypes = computed.as_ref().map(|c| &c.subtypes)
                 .unwrap_or(&chars.subtypes);
+            let has = |s: SmallString| subtypes.contains(s)
+                || (every && crate::types::is_rules_creature_type(s));
             // All required subtypes must be present.
-            if let Some(subs) = &self.subtypes {
-                if !every {
-                    for s in subs {
-                        if !subtypes.contains(*s) {
-                            return false;
-                        }
-                    }
-                }
+            if self.subtypes.as_ref().is_some_and(|subs| !subs.iter().all(|s| has(*s))) {
+                return false;
             }
             // subtypes_any: at least one must be present (OR). Empty
             // Vec matches no object (consistent with types_any=0).
-            if let Some(any) = &self.subtypes_any {
-                if !every && !any.iter().any(|s| subtypes.contains(*s)) {
-                    return false;
-                }
+            if self.subtypes_any.as_ref().is_some_and(|any| !any.iter().any(|s| has(*s))) {
+                return false;
             }
-            // Subtype exclusion: none of these may be present — an
-            // every-creature-type object IS each of them, so it fails.
-            if let Some(excluded) = &self.not_subtypes {
-                if every
-                    || excluded.iter().any(|s| subtypes.contains(*s))
-                {
-                    return false;
-                }
+            // Subtype exclusion: none of these may be present.
+            if self.not_subtypes.as_ref().is_some_and(|no| no.iter().any(|s| has(*s))) {
+                return false;
             }
         }
         // --- supertypes: layer-aware when `!base_only` and a Layer 1/4 effect

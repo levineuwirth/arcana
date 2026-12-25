@@ -5,21 +5,20 @@
 //! land card, reveal it, then shuffle and put that card on top. If you
 //! control a Dragon, put that card onto the battlefield tapped instead."
 //!
-//! GAP: "if you control a Dragon, put onto battlefield tapped instead" —
-//! conditional tutor destination (top-of-library vs battlefield tapped)
-//! based on board state not expressible. Emitting TutorToHand with basic
-//! land filter as best effort; Dragon condition dropped.
+//! GAP: "shuffle and put that card on top" — no tutor puts its find on top
+//! of the library. Without a Dragon, the card goes to hand as best effort.
 //! NOTE: NOT an intervening-if — the ETB trigger fires regardless of Dragon
 //! control; "if you control a Dragon" only switches the search destination
 //! WITHIN the effect. Gating the whole trigger would wrongly suppress the
-//! unconditional search. Deferred until conditional tutor destination exists.
+//! unconditional search.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -57,16 +56,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn on_enters(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if you control a Dragon, put onto battlefield tapped" —
-    // conditional tutor destination not expressible; using TutorToHand
-    // with basic land filter as best effort.
-    vec![Effect::TutorToHand {
-        player: trig.controller,
-        filter: ObjectFilter::default().with_types(TypeLine::LAND.into()),
-        reveal: true,
-    }]
+    let player = trig.controller;
+    let filter = ObjectFilter::new()
+        .with_types(TypeLine::LAND.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::BASIC));
+    let dragon = reg.interner().lookup("Dragon").expect("Dragon is a creature type");
+    let dragons = ObjectFilter::permanent()
+        .with_subtype_sym(dragon)
+        .controlled_by(ControllerConstraint::You);
+    let search = if script::count_matching(state, &dragons, player) > 0 {
+        Effect::TutorToBattlefield { player, filter, tapped: true }
+    } else {
+        // GAP: "shuffle and put that card on top" — the card goes to hand.
+        Effect::TutorToHand { player, filter, reveal: true }
+    };
+    vec![Effect::May { player, then: Box::new(search), otherwise: None }]
 }

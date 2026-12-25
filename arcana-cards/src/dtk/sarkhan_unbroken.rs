@@ -12,17 +12,17 @@
 //! * `−2`: Create a 4/4 red Dragon creature token with flying.
 //!   `Effect::CreateToken`.
 //! * `−8`: Search your library for any number of Dragon creature cards,
-//!   put them onto the battlefield, then shuffle. Best-effort via
-//!   `Effect::TutorToBattlefield` (Phase 1 fetches one matching card;
-//!   the "any number" multiplicity is not faithfully expressible).
+//!   put them onto the battlefield, then shuffle.
+//!   `Effect::SearchLibrary`.
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{
@@ -130,17 +130,17 @@ fn minus_two_dragon(
 }
 
 fn minus_eight_tutor(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let dragon = reg.interner().lookup("Dragon")
         .expect("Dragon interned during register()");
-    // Best-effort: tutors one Dragon creature card to the battlefield. The
-    // "any number" multiplicity is not faithfully expressible.
-    vec![Effect::TutorToBattlefield {
+    let any_number = script::library_size(state, ctx.controller);
+    let dragons = ObjectFilter::creature().with_subtype_sym(dragon);
+    vec![Effect::SearchLibrary {
         player: ctx.controller,
-        filter: ObjectFilter::creature().with_subtype_sym(dragon),
-        tapped: false,
+        find: vec![SearchFor::up_to(any_number, dragons, SearchTo::Battlefield { tapped: false })],
+        different_names: false,
     }]
 }

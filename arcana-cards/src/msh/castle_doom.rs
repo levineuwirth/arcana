@@ -95,6 +95,7 @@ fn artifact_mana_unit(color: ManaColor, ctx: &ActivationContext) -> ManaUnit {
             is_snow: false,
         },
         kept_until_end_of_turn: false,
+        kept_until_end_of_combat: false,
     }
 }
 

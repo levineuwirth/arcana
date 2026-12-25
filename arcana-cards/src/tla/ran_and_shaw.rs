@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ran and Shaw — `{3}{R}{R}` 4/4 Legendary Dragon with Flying.
-//! "Flying, firebending 2" (Firebending is not a supported keyword — GAP)
+//! "Flying, firebending 2" (Whenever this creature attacks, add {R}{R}. This
+//! mana lasts until end of combat.)
 //! "When Ran and Shaw enter, if you cast them and there are three or more
 //! Dragon and/or Lesson cards in your graveyard, create a token that's a copy
 //! of Ran and Shaw, except it's not legendary." (the "not legendary"
@@ -11,7 +12,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::Duration;
-use arcana_core::mana::ManaCost;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
@@ -24,7 +25,7 @@ use arcana_core::triggers::{
     self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, ManaColor, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -47,10 +48,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
-    // GAP: "firebending 2" — Firebending is not a supported KeywordAbility variant.
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: firebending,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
@@ -75,6 +84,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: pump_dragons,
             }),
     )
+}
+
+/// Firebending 2: the mana lasts until end of combat.
+fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::AddMana {
+        player: trig.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 2],
+    }]
 }
 
 /// "There are three or more Dragon and/or Lesson cards in your graveyard".

@@ -9,7 +9,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -17,7 +17,7 @@ use arcana_core::registry::{
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{
-    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    listed_subtype, CardId, ColorSet, PtValue, SmallString, SubtypeSet, TypeLine,
 };
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -58,21 +58,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+const DESERT: SmallString = listed_subtype("Desert");
+
+fn is_basic_land_or_desert(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(DESERT)
+}
+
 fn search_and_gain(
     _state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the exact "basic land OR Desert card" union can't be expressed
-    //      in one ObjectFilter (supertype-or-subtype). We tutor a basic
-    //      land card; the Desert-only branch is not represented.
-    let basic_land = ObjectFilter::new()
-        .with_types(TypeLine::LAND.into())
-        .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
+    let filter = ObjectFilter {
+        custom: Some(is_basic_land_or_desert),
+        ..ObjectFilter::default()
+    };
     vec![
         Effect::TutorToHand {
             player: ctx.controller,
-            filter: basic_land,
+            filter,
             reveal: true,
         },
         Effect::GainLife {

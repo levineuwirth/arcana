@@ -5,12 +5,8 @@
 //! more creatures, sacrifice this enchantment, search your library for
 //! up to two creature cards, put those cards onto the battlefield, then
 //! shuffle."
-//!
-//! GAP (fidelity): the self-sacrifice is modeled as DestroyPermanent on
-//! the source (no sacrifice-self one-shot), and "up to two" tutors are
-//! emitted as two mandatory TutorToBattlefield effects.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -49,18 +45,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// "…if an opponent controls three or more creatures…"
+/// "…if an opponent controls three or more creatures…": one opponent alone,
+/// not the opponents together.
 fn if_opponent_has_three_creatures(
     s: &GameState,
     _src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    script::count_matching(
-        s,
-        &ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
-        you,
-    ) >= 3
+    script::opponents(s, you).into_iter().any(|opponent| {
+        script::count_matching(
+            s,
+            &ObjectFilter::creature().controlled_by(ControllerConstraint::Player(opponent)),
+            you,
+        ) >= 3
+    })
 }
 
 /// "…sacrifice this enchantment, search your library for up to two
@@ -71,20 +70,17 @@ fn sacrifice_and_tutor(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     vec![
-        // GAP: sacrifice-self one-shot modeled as DestroyPermanent.
-        Effect::DestroyPermanent {
+        Effect::SacrificePermanent {
             target: trig.source,
         },
-        // GAP: "up to two" — two mandatory tutors (shuffle automatic).
-        Effect::TutorToBattlefield {
+        Effect::SearchLibrary {
             player: trig.controller,
-            filter: ObjectFilter::creature(),
-            tapped: false,
-        },
-        Effect::TutorToBattlefield {
-            player: trig.controller,
-            filter: ObjectFilter::creature(),
-            tapped: false,
+            find: vec![SearchFor::up_to(
+                2,
+                ObjectFilter::creature(),
+                SearchTo::Battlefield { tapped: false },
+            )],
+            different_names: false,
         },
     ]
 }

@@ -86,6 +86,7 @@ fn ramp_six_green(
                 is_snow: false,
             },
             kept_until_end_of_turn: false,
+            kept_until_end_of_combat: false,
         })
         .collect();
     vec![Effect::AddMana { player: ctx.controller, mana }]

@@ -5,7 +5,6 @@
 //! II — Choose two target players. Until your next turn, each creature they control attacks the other chosen player each combat if able.
 //! III — Deal X damage to any target and X damage to any other target, where X = number of artifacts you control.
 //! GAP: Chapter II "attacks the other chosen player each combat if able" — targeted-attack-direction not in catalog.
-//! GAP: Chapter III "X = number of artifacts you control" — second target for damage not in single-target damage.
 //! Final-chapter sacrifice is automatic (engine SBA).
 
 use arcana_core::effects::{CommodityToken, Effect};
@@ -15,7 +14,10 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
@@ -95,10 +97,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: chapter_iii,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![
-                    TargetRequirement::any_target(),
-                    TargetRequirement::any_target(),
-                ],
+                // "Any target and any other target": two different targets.
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::AnyTarget,
+                    count: TargetCount::Exactly(2),
+                    controller: None,
+                }],
             }),
     )
 }
@@ -145,21 +149,22 @@ fn chapter_iii(
     for (i, target) in trig.targets.targets.iter().enumerate() {
         if i >= 2 { break; }
         match target {
-            TargetChoice::Object(id) => {
+            TargetChoice::Object(id)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) => {
                 effects.push(Effect::DealDamage {
                     target: DamageTarget::Object(*id),
                     amount: x,
                     source: trig.source,
                 });
             }
-            TargetChoice::Player(p) => {
+            TargetChoice::Player(p)
+            | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)) => {
                 effects.push(Effect::DealDamage {
                     target: DamageTarget::Player(*p),
                     amount: x,
                     source: trig.source,
                 });
             }
-            _ => {}
         }
     }
     effects

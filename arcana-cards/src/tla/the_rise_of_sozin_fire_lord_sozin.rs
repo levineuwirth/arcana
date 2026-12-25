@@ -10,7 +10,8 @@
 //! III — Exile this Saga, then return it to the battlefield transformed under your control.
 //!
 //! Back face (Fire Lord Sozin — Legendary Creature — Human Noble, 5/5):
-//! Menace, firebending 3 (Whenever this creature attacks, add {R}{R}{R}.)
+//! Menace, firebending 3 (Whenever this creature attacks, add {R}{R}{R}. This mana lasts
+//!   until end of combat.)
 //! Whenever Fire Lord Sozin deals combat damage to a player, you may pay {X}. When you do,
 //!   put any number of target creature cards with total mana value X or less from that
 //!   player's graveyard onto the battlefield under your control.
@@ -24,8 +25,8 @@
 //!   cards with total mana value X or less from that player's graveyard") — variable {X}
 //!   payment driving a total-mana-value-bounded multi-target reanimation is not expressible;
 //!   trigger is declared but its body is a no-op.
-//! GAP: "firebending 3" is not in the modeled keyword list; modeled as a back-face SelfAttacks
-//!   trigger that adds {R}{R}{R} (the "until end of combat" duration on the mana is not modeled).
+//!
+//! Firebending 3 is a back-face SelfAttacks trigger.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -102,6 +103,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_face_gate(1, 0)
             // Chapter I — Destroy all creatures.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -203,11 +205,11 @@ fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -
     vec![Effect::Transform { target: trig.source }]
 }
 
+/// Firebending 3: the mana lasts until end of combat.
 fn firebending(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "this mana lasts until end of combat" duration not modeled.
     vec![Effect::AddMana {
         player: trig.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source); 3],
+        mana: vec![ManaUnit::plain(ManaColor::Red, trig.source).keep_until_end_of_combat(); 3],
     }]
 }
 

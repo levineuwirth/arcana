@@ -6,24 +6,19 @@
 //! * When this creature enters, search your library for a basic land card or
 //!   a Desert card, reveal it, put it into your hand, then shuffle.
 //! * This creature gets +1/+1 for each Desert you control.
-//!
-//! The ETB tutor is modeled as a search for a basic land card (supertype
-//! Basic + type Land); the "or a Desert card" disjunction can't be expressed
-//! in one filter (basic-supertype OR Desert-subtype), so that alternative is
-//! GAP-noted. The static +1/+1-per-Desert P/T modifier has no primitive and
-//! is GAP'd.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    listed_subtype, CardId, ColorSet, PtValue, SmallString, SubtypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -34,8 +29,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(merc);
-
-    // GAP: static — "gets +1/+1 for each Desert you control" (dynamic P/T modifier).
 
     let chars = Characteristics {
         name,
@@ -58,8 +51,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            .with_static(vec![ContinuousEffect::filtered_pump_per_match(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                ObjectFilter::new()
+                    .with_types(TypeLine::LAND.into())
+                    .with_subtype_sym(DESERT)
+                    .controlled_by(ControllerConstraint::You),
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )]),
     )
+}
+
+const DESERT: SmallString = listed_subtype("Desert");
+
+fn is_basic_land_or_desert(obj: &GameObject, _state: &GameState) -> bool {
+    let chars = &obj.characteristics;
+    (chars.types.is_land() && chars.supertypes.is_basic()) || chars.subtypes.contains(DESERT)
 }
 
 fn etb_tutor_land(
@@ -67,10 +78,9 @@ fn etb_tutor_land(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP partial: "or a Desert card" — the basic-land OR Desert disjunction
-    // can't be a single filter; modeled here as the basic-land branch.
-    let filter = ObjectFilter::permanent()
-        .with_types(TypeLine::LAND.into())
-        .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
+    let filter = ObjectFilter {
+        custom: Some(is_basic_land_or_desert),
+        ..ObjectFilter::default()
+    };
     vec![Effect::TutorToHand { player: trig.controller, filter, reveal: true }]
 }
