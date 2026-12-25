@@ -56,7 +56,7 @@ fn rebel_tutor(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let rebel_filter = arcana_core::script::subtype_filter(reg, "Rebel").with_max_cmc(2);
+    let rebel_filter = arcana_core::script::subtype_filter(reg, "Rebel").permanent_card().with_max_cmc(2);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter: rebel_filter,

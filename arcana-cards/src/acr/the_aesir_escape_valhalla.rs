@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::permanent(),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             })
             .with_triggered_ability(TriggeredAbilityDef {

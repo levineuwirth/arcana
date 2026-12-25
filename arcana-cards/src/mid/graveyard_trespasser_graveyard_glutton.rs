@@ -29,7 +29,7 @@ use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -99,7 +99,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             filter: ObjectFilter::new(),
                         },
                         count: TargetCount::UpTo(1),
-                        controller: None,
+                        controller: Some(ControllerConstraint::Any),
                     },
                 ],
             })
@@ -118,7 +118,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             filter: ObjectFilter::new(),
                         },
                         count: TargetCount::UpTo(1),
-                        controller: None,
+                        controller: Some(ControllerConstraint::Any),
                     },
                 ],
             }),

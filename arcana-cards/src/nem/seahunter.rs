@@ -59,7 +59,7 @@ fn tutor_merfolk(
 ) -> Vec<Effect> {
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
-        filter: script::subtype_filter(reg, "Merfolk"),
+        filter: script::subtype_filter(reg, "Merfolk").permanent_card(),
         tapped: false,
     }]
 }

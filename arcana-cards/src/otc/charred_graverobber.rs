@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: outlaw_filter,
                 },
                 count: TargetCount::Exactly(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
         }),
     )

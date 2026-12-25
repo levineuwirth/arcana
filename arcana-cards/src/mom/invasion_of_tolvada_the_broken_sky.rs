@@ -82,7 +82,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new().without_types(TypeLine::BATTLE.into()),
+                        filter: ObjectFilter::permanent().without_types(TypeLine::BATTLE.into()),
                     },
                     count: TargetCount::Exactly(1),
                     controller: Some(ControllerConstraint::You),

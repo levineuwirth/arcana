@@ -61,7 +61,7 @@ fn put_goblin_from_hand(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Goblin").controlled_by(ControllerConstraint::You);
+    let filter = script::subtype_filter(reg, "Goblin").permanent_card().controlled_by(ControllerConstraint::You);
     vec![Effect::PutFromHandOntoBattlefield {
         player: ctx.controller,
         filter,

@@ -2325,25 +2325,12 @@ impl Effect {
 
             // --- state flips --------------------------------------------
             Effect::ChangeControl { target, new_controller } => {
-                if !can_receive_control(state, *new_controller) { return; }
-                let Some(obj) = state.objects.get_mut(*target) else { return; };
-                let old = obj.controller;
-                if old == *new_controller { return; }
-                obj.controller = *new_controller;
-                state.emit(GameEvent::ControlChanged {
-                    object_id: *target, old, new_ctrl: *new_controller,
-                });
+                change_control(state, *target, *new_controller);
             }
             Effect::ChangeControlEot { target, new_controller } => {
-                if !can_receive_control(state, *new_controller) { return; }
                 use crate::triggers::{DelayedTrigger, TriggerCondition};
-                let Some(obj) = state.objects.get_mut(*target) else { return; };
-                let original = obj.controller;
-                if original == *new_controller { return; }
-                obj.controller = *new_controller;
-                state.emit(GameEvent::ControlChanged {
-                    object_id: *target, old: original, new_ctrl: *new_controller,
-                });
+                let Some(original) = change_control(state, *target, *new_controller)
+                    else { return; };
                 // Schedule the revert at the next end step. The
                 // DelayedTrigger's `source` carries the target's id;
                 // its `controller` field carries the player who gets
@@ -3878,6 +3865,25 @@ fn can_receive_control(state: &GameState, p: PlayerId) -> bool {
     valid_player(state, p) && state.player(p).is_alive()
 }
 
+/// Give control of `target` to `to`, and say who had it. `None`, and nothing
+/// happens, if they have it already, can't have it, or `target` is gone.
+///
+/// The one place control changes on the battlefield. The permanent is newly
+/// controlled, as one that has just entered is: until its controller begins
+/// a turn with it, it can't attack or pay a {T} cost as a creature without
+/// haste (CR 302.6, A1.5cx). An effect that ends and gives it back comes
+/// through here too, since its owner has not had it continuously either.
+fn change_control(state: &mut GameState, target: ObjectId, to: PlayerId) -> Option<PlayerId> {
+    if !can_receive_control(state, to) { return None; }
+    let obj = state.objects.get_mut(target)?;
+    let old = obj.controller;
+    if old == to { return None; }
+    obj.controller = to;
+    obj.status.summoning_sick = true;
+    state.emit(GameEvent::ControlChanged { object_id: target, old, new_ctrl: to });
+    Some(old)
+}
+
 /// CR 701.25 — greedy proliferate. Choose every permanent and player
 /// that has a counter and add one of each kind already present.
 /// Object counters emit `CounterAdded`; player counters currently
@@ -4467,6 +4473,8 @@ fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
     if state.objects.get(attacher).is_none()
         || state.objects.get(target).is_none()
     { return; }
+    // CR 701.3b: attaching a permanent to what it is already on does nothing.
+    if state.objects.get(attacher).unwrap().attached_to == Some(target) { return; }
     // CR 702.16e — Protection prevents being enchanted/equipped by
     // qualifying sources. Once Protection quality matching lands, it
     // will gate this step; the detector is wired in `Protection` task.
@@ -4483,15 +4491,11 @@ fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
         });
     }
     // Wire the new relationship.
-    let already = state.objects.get(attacher).and_then(|o| o.attached_to) == Some(target);
     state.objects.get_mut(attacher).unwrap().attached_to = Some(target);
     state.objects.get_mut(target).unwrap().attachments.push(attacher);
     // CR 613.7e: an Aura or Equipment gets a new timestamp each time it
     // becomes attached, and its printed statics' effects with it (A1.5br).
-    // Attaching it to the object it is already on does nothing (701.3b).
-    if !already {
-        state.stamp_object(attacher, None);
-    }
+    state.stamp_object(attacher, None);
     state.emit(GameEvent::AttachedTo {
         equipment_or_aura: attacher, target,
     });

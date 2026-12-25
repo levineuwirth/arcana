@@ -30,9 +30,9 @@
 //! | 704.5j  | Legend rule (name duplicate)        | ✅ (deterministic keep-oldest) |
 //! | 704.5p  | ±1/±1 counter annihilation          | ✅ |
 //! | 704.5d,e| Tokens/copies in wrong zone         | ✅ |
-//! | 704.5q  | Equipment attached to illegal perm  | ✅ |
-//! | 704.5r  | Fortification attached to illegal perm | ✅ |
-//! | 704.5n  | Aura illegally attached or unattached | ✅ (zone-only; type-filter deferred) |
+//! | 704.5n  | Equipment or Fortification attached to illegal perm | ✅ |
+//! | 704.5p  | Other permanent attached to one that left | ✅ |
+//! | 704.5m  | Aura illegally attached or unattached | ✅ (zone-only; type-filter deferred) |
 //! | 704.5s  | Saga sacrificed after final chapter | ✅ |
 //! | 704.5t,u | battle/dungeon/ownership          | ⬜ (deferred) |
 //!
@@ -96,6 +96,7 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
     let mut iterations = 0;
     loop {
         let mut fired = false;
+        let off = coming_off(state);
         // Order within a pass is canonical and deterministic; the
         // loop ensures simultaneity-of-outcome.
         fired |= remove_noncreatures_from_combat(state); // CR 506.4
@@ -117,9 +118,8 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
         // was stored by the preceding zone move, so Dies / LeavesBF
         // triggers still see the pre-cease state.
         fired |= check_token_ceases_to_exist(state);  // CR 704.5d
-        fired |= check_attachment_illegal(state);     // CR 704.5q
-        fired |= check_fortification_illegal(state);  // CR 704.5r
-        fired |= check_aura_illegal(state);           // CR 704.5n
+        fired |= unattach(state, off);                // CR 704.5n, 704.5p
+        fired |= check_aura_illegal(state);           // CR 704.5m
         fired |= check_saga_sacrifice(state);         // CR 704.5s
         fired |= check_battle_defeat(state);          // CR 704.5t
         fired |= check_player_losses(state);          // CR 704.5a, 704.5b, 704.5c
@@ -167,19 +167,9 @@ fn board_is_quiet(state: &GameState) -> bool {
         if obj.characteristics.supertypes.is_legendary() {
             legends.push((obj.controller, obj.characteristics.name));
         }
-        // CR 704.5q.
-        if is_equipment_style(obj) {
-            if let Some(t) = obj.attached_to {
-                if !is_legal_equipment_target(state, obj.id, t) { return false; }
-            }
-        }
-        // CR 704.5r.
-        if obj.characteristics.is_fortification {
-            if let Some(t) = obj.attached_to {
-                if !is_legal_fortification_target(state, t) { return false; }
-            }
-        }
-        // CR 704.5n.
+        // CR 704.5n, 704.5p.
+        if must_come_off(state, obj).is_some() { return false; }
+        // CR 704.5m.
         if obj.characteristics.is_aura && !is_legal_aura_state(state, obj) { return false; }
         // CR 716.5d (704.5s).
         if let Some(final_chapter) = obj.characteristics.saga_final_chapter {
@@ -246,14 +236,11 @@ pub fn pending_state_based_action_kind(state: &GameState) -> Option<&'static str
     if pending_legend_conflict(state) { return Some("704.5j legend rule"); }
     if pending_pt_annihilation(state) { return Some("704.5p +1/+1 & -1/-1 annihilation"); }
     if pending_token_cease(state) { return Some("704.5d token in non-battlefield zone"); }
-    if pending_attachment_illegal(state) {
-        return Some("704.5q equipment illegally attached");
-    }
-    if pending_fortification_illegal(state) {
-        return Some("704.5r fortification illegally attached");
+    if !coming_off(state).is_empty() {
+        return Some("704.5n/p attached to what it can't be");
     }
     if pending_aura_illegal(state) {
-        return Some("704.5n aura illegally attached / unattached");
+        return Some("704.5m aura illegally attached / unattached");
     }
     if pending_saga_sacrifice(state) { return Some("704.5s saga past final chapter"); }
     if pending_battle_defeat(state) { return Some("704.5t battle defeated"); }
@@ -580,45 +567,51 @@ fn pending_token_cease(state: &GameState) -> bool {
 }
 
 // =============================================================================
-// 704.5q — Equipment attached to illegal permanent
+// 704.5n, 704.5p — attached to what it can't be attached to
 // =============================================================================
 
-/// CR 704.5q — an Equipment attached to an illegal permanent (non-
-/// creature or not on the battlefield) or to a nonpermanent becomes
-/// unattached. It stays on the battlefield; this is a pure detach.
+/// What `obj` has to come off, if anything: it is on the battlefield and
+/// attached to something that has left, or that it can't be attached to. It
+/// stays on the battlefield, unattached (CR 704.5n, 704.5p). An Aura goes to
+/// the graveyard instead ([`check_aura_illegal`]).
 ///
-/// Equipment detection is heuristic in Phase 2: any artifact (not also
-/// an enchantment) with `attached_to.is_some()` that isn't flagged as
-/// a Fortification is treated as an Equipment-style attacher.
-/// Fortifications have their own SBA ([`check_fortification_illegal`])
-/// because their legal target is a land, not a creature.
-fn check_attachment_illegal(state: &mut GameState) -> bool {
-    let to_detach: Vec<(ObjectId, ObjectId)> = state.objects.iter()
-        .filter(|o| is_equipment_style(o) && o.zone.is_battlefield())
-        .filter_map(|o| o.attached_to.map(|t| (o.id, t)))
-        .filter(|&(equip_id, target)| !is_legal_equipment_target(state, equip_id, target))
-        .collect();
-    if to_detach.is_empty() { return false; }
-    for (equip_id, prior_target) in to_detach {
-        if let Some(obj) = state.objects.get_mut(equip_id) {
-            obj.detach();
-        }
-        if let Some(holder) = state.objects.get_mut(prior_target) {
-            holder.attachments.retain(|&id| id != equip_id);
-        }
-        state.emit(GameEvent::Detached {
-            equipment_or_aura: equip_id,
-            from: prior_target,
-        });
-    }
-    true
+/// Whether the host is a legal one is asked of a Fortification, which goes on
+/// a land, and of an Equipment, which goes on a creature. Equipment is told
+/// heuristically: an artifact that is attached and is neither an enchantment
+/// nor a Fortification.
+fn must_come_off(state: &GameState, obj: &crate::objects::GameObject) -> Option<ObjectId> {
+    if !obj.zone.is_battlefield() || obj.characteristics.is_aura { return None; }
+    let host = obj.attached_to?;
+    let stays = state.objects.get(host).is_some_and(|h| h.zone.is_battlefield())
+        && if obj.characteristics.is_fortification {
+            is_legal_fortification_target(state, host)
+        } else {
+            !is_equipment_style(obj) || is_legal_equipment_target(state, obj.id, host)
+        };
+    (!stays).then_some(host)
 }
 
-fn pending_attachment_illegal(state: &GameState) -> bool {
-    state.objects.iter()
-        .filter(|o| is_equipment_style(o) && o.zone.is_battlefield())
-        .filter_map(|o| o.attached_to.map(|t| (o.id, t)))
-        .any(|(equip_id, target)| !is_legal_equipment_target(state, equip_id, target))
+/// Every attachment that has to come off, with what it is on.
+fn coming_off(state: &GameState) -> Vec<(ObjectId, ObjectId)> {
+    state.objects.iter().filter_map(|o| Some((o.id, must_come_off(state, o)?))).collect()
+}
+
+/// Take off what [`coming_off`] found when this check began. All the actions
+/// of a check happen at once (CR 704.3), so an Equipment whose creature dies
+/// in this one is still attached, and comes off in the next.
+fn unattach(state: &mut GameState, coming_off: Vec<(ObjectId, ObjectId)>) -> bool {
+    let mut any = false;
+    for (id, host) in coming_off {
+        // It may have left the battlefield itself since.
+        let Some(obj) = state.objects.get_mut(id) else { continue; };
+        obj.detach();
+        if let Some(holder) = state.objects.get_mut(host) {
+            holder.attachments.retain(|&a| a != id);
+        }
+        state.emit(GameEvent::Detached { equipment_or_aura: id, from: host });
+        any = true;
+    }
+    any
 }
 
 fn is_equipment_style(obj: &crate::objects::GameObject) -> bool {
@@ -634,57 +627,16 @@ fn is_legal_equipment_target(state: &GameState, equip_id: ObjectId, target: Obje
         && !state.is_protected_from_attachment(target, equip_id)
 }
 
-// =============================================================================
-// 704.5r — Fortification attached to an illegal permanent
-// =============================================================================
-
-/// CR 704.5r — a Fortification attached to an illegal permanent
-/// (non-land or off the battlefield) or to a nonpermanent becomes
-/// unattached. Like the Equipment SBA this is a pure detach — the
-/// Fortification stays on the battlefield.
-///
-/// Detection rides on the [`Characteristics::is_fortification`] flag
-/// (synthesized by [`crate::registry::CardRegistry::register`] from
-/// the printed subtypes), which keeps this SBA registry-free.
-fn check_fortification_illegal(state: &mut GameState) -> bool {
-    let to_detach: Vec<(ObjectId, ObjectId)> = state.objects.iter()
-        .filter(|o| o.characteristics.is_fortification && o.zone.is_battlefield())
-        .filter_map(|o| o.attached_to.map(|t| (o.id, t)))
-        .filter(|(_, target)| !is_legal_fortification_target(state, *target))
-        .collect();
-    if to_detach.is_empty() { return false; }
-    for (fort_id, prior_target) in to_detach {
-        if let Some(obj) = state.objects.get_mut(fort_id) {
-            obj.detach();
-        }
-        if let Some(holder) = state.objects.get_mut(prior_target) {
-            holder.attachments.retain(|&id| id != fort_id);
-        }
-        state.emit(GameEvent::Detached {
-            equipment_or_aura: fort_id,
-            from: prior_target,
-        });
-    }
-    true
-}
-
-fn pending_fortification_illegal(state: &GameState) -> bool {
-    state.objects.iter()
-        .filter(|o| o.characteristics.is_fortification && o.zone.is_battlefield())
-        .filter_map(|o| o.attached_to)
-        .any(|target| !is_legal_fortification_target(state, target))
-}
-
 fn is_legal_fortification_target(state: &GameState, target: ObjectId) -> bool {
     state.objects.get(target).is_some_and(|t|
         t.zone.is_battlefield() && t.is_land())
 }
 
 // =============================================================================
-// 704.5n — Aura attached to an illegal object or unattached
+// 704.5m — Aura attached to an illegal object or unattached
 // =============================================================================
 
-/// CR 704.5n — an Aura is put into its owner's graveyard if it's
+/// CR 704.5m — an Aura is put into its owner's graveyard if it's
 /// attached to an illegal object or player, or isn't attached to any
 /// object or player. Detection rides on the [`Characteristics::is_aura`]
 /// flag (synthesized by [`crate::registry::CardRegistry::register`]
@@ -1358,7 +1310,7 @@ mod tests {
         assert_eq!(s.result, Some(GameResult::Win(0)));
     }
 
-    // --- 704.5n: Aura attachment -------------------------------------------
+    // --- 704.5m: Aura attachment -------------------------------------------
 
     fn put_aura(s: &mut GameState, owner: PlayerId, zone: Zone) -> ObjectId {
         let id = s.allocate_object_id();
@@ -1375,7 +1327,7 @@ mod tests {
 
     #[test]
     fn unattached_aura_on_battlefield_goes_to_graveyard() {
-        // CR 704.5n — an Aura with no attached_to belongs in the owner's
+        // CR 704.5m — an Aura with no attached_to belongs in the owner's
         // graveyard on the next SBA pass.
         let mut s = GameState::new(2, 0);
         let aura = put_aura(&mut s, 0, Zone::Battlefield);
@@ -1533,7 +1485,7 @@ mod tests {
             o.attached_to == Some(creature)));
     }
 
-    // --- 704.5r: Fortification attachment ----------------------------------
+    // --- 704.5n: Fortification attachment ----------------------------------
 
     fn put_land(s: &mut GameState, owner: PlayerId) -> ObjectId {
         let id = s.allocate_object_id();
@@ -1580,7 +1532,7 @@ mod tests {
         s.objects.get_mut(fort).unwrap().attached_to = Some(land);
         s.objects.get_mut(land).unwrap().attachments.push(fort);
 
-        assert!(!pending_fortification_illegal(&s));
+        assert!(coming_off(&s).is_empty());
         apply_state_based_actions(&mut s);
         assert_eq!(s.zone_count(Zone::Battlefield), 2);
         assert_eq!(s.objects.get(fort).unwrap().attached_to, Some(land));
@@ -1597,7 +1549,7 @@ mod tests {
         s.objects.get_mut(fort).unwrap().attached_to = Some(creature);
         s.objects.get_mut(creature).unwrap().attachments.push(fort);
 
-        assert!(pending_fortification_illegal(&s));
+        assert!(!coming_off(&s).is_empty());
         apply_state_based_actions(&mut s);
 
         assert_eq!(s.zone_count(Zone::Battlefield), 2,
@@ -1610,9 +1562,8 @@ mod tests {
 
     #[test]
     fn fortification_whose_land_left_becomes_unattached() {
-        // When the host land leaves the battlefield, the engine clears
-        // attached_to on the Fortification; the SBA loop still runs the
-        // check, but no-ops because the Fort is already unattached.
+        // The Fortification stays attached to the land that left until
+        // state-based actions are checked (CR 704.5n).
         let mut s = GameState::new(2, 0);
         let land = put_land(&mut s, 0);
         let fort = put_fortification(&mut s, 0);
@@ -1643,7 +1594,7 @@ mod tests {
         s.objects.get_mut(fort).unwrap().attached_to = Some(land);
         s.objects.get_mut(land).unwrap().attachments.push(fort);
 
-        assert!(!pending_attachment_illegal(&s),
+        assert!(coming_off(&s).is_empty(),
             "Equipment SBA must ignore Fortifications");
         apply_state_based_actions(&mut s);
         assert_eq!(s.objects.get(fort).unwrap().attached_to, Some(land));
@@ -1652,14 +1603,14 @@ mod tests {
     #[test]
     fn equipment_on_land_still_detaches() {
         // Symmetry check: a plain Equipment (not a Fortification)
-        // attached to a land is still illegal under CR 704.5q.
+        // attached to a land is still illegal under CR 704.5n.
         let mut s = GameState::new(2, 0);
         let land = put_land(&mut s, 0);
         let equip = put_equipment(&mut s, 0);
         s.objects.get_mut(equip).unwrap().attached_to = Some(land);
         s.objects.get_mut(land).unwrap().attachments.push(equip);
 
-        assert!(pending_attachment_illegal(&s));
+        assert!(!coming_off(&s).is_empty());
         apply_state_based_actions(&mut s);
         assert_eq!(s.objects.get(equip).unwrap().attached_to, None);
     }

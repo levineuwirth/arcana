@@ -88,7 +88,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: script::subtype_filter(reg, "Knight"),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

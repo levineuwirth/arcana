@@ -104,7 +104,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             },
         },
         count: TargetCount::UpTo(1),
-        controller: None,
+        controller: Some(ControllerConstraint::You),
     };
 
     reg.register(

@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: permanent_card_of_yours,
                 },
                 count: TargetCount::UpTo(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
             modal: None,
             effect: resolve,

@@ -99,7 +99,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::Any),
                 }],
             })
             .with_triggered_ability(TriggeredAbilityDef {

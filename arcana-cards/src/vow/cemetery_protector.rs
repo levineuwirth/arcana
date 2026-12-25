@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::default(),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::Any),
                 }],
             })
             .with_triggered_ability(TriggeredAbilityDef {

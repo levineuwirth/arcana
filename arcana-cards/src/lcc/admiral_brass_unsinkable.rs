@@ -77,7 +77,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: pirate_filter,
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

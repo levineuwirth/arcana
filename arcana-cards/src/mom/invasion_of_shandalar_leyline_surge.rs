@@ -75,7 +75,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::permanent(),
                     },
                     count: TargetCount::UpTo(3),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             })
             // Back face (Leyline Surge): "At the beginning of your upkeep, you

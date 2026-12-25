@@ -241,7 +241,8 @@ pub(crate) fn marks(state: &GameState, reg: &CardRegistry, o: &GameObject) -> Ma
         tapped: o.is_tapped(),
         damage: o.damage_marked,
         counters,
-        attached_to: o.attached_to,
+        // Gear whose creature has just left is not on anything to show.
+        attached_to: o.attached_to.filter(|h| state.objects.get(*h).is_some()),
         attacking: combat.is_some_and(|c| c.attackers.iter().any(|a| a.object_id == o.id)),
         blocking: combat.and_then(|c| c.blockers.iter()
             .find(|b| b.object_id == o.id).map(|b| b.blocking)),
