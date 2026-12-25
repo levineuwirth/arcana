@@ -4,10 +4,8 @@
 //! "{T}: Add {C}." and "Whenever you cast a colorless spell with mana
 //! value 7 or greater, you may sacrifice this land. If you do, search
 //! your library for a colorless creature card, reveal it, put it into
-//! your hand, then shuffle." The cast trigger is wired; its effect is
-//! a GAP: "you may sacrifice this land. If you do, ..." is an optional
-//! SACRIFICE gate, and OptionalPaymentKind supports only Mana / Life
-//! (sacrifice gates are documented GAP material).
+//! your hand, then shuffle." The sacrifice is asked as the trigger
+//! resolves, and the search follows only if the land is sacrificed.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaUnit;
@@ -84,14 +82,33 @@ fn add_colorless_mana(
     }]
 }
 
+/// "…you may sacrifice this land. If you do, search your library for a
+/// colorless creature card, reveal it, put it into your hand, then shuffle."
 fn sac_to_tutor(
-    _state: &GameState,
-    _trig: &PendingTrigger,
+    state: &GameState,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may sacrifice this land. If you do, search your
-    // library for a colorless creature card ..." — the optional
-    // sacrifice gate is not expressible (OptionalPaymentKind is only
-    // Mana / Life; sacrifice gates are documented GAP material).
-    Vec::new()
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    let colorless_creature = ObjectFilter::creature().without_colors(
+        ColorSet::white() | ColorSet::blue() | ColorSet::black() | ColorSet::red() | ColorSet::green(),
+    );
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::SacrificePermanent { target: trig.source },
+            Effect::TutorToHand {
+                player: trig.controller,
+                filter: colorless_creature,
+                reveal: true,
+            },
+        ])),
+        otherwise: None,
+    }]
 }

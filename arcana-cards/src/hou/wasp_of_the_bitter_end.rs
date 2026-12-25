@@ -5,11 +5,9 @@
 //!  creature. If you do, destroy target creature."
 //!
 //! Flying is a base keyword. The cast trigger fires on a Bolas
-//! planeswalker spell you cast and destroys the target creature. The
-//! "you may sacrifice this creature. If you do" optional self-sacrifice
-//! cost-gate has no demonstrated primitive (sacrifice is not an
-//! `OptionalPaymentKind`), so that gate is GAP'd while the destroy
-//! payload — the meaningful effect — is wired.
+//! planeswalker spell you cast and targets a creature. The sacrifice is
+//! asked as it resolves, and the creature is destroyed only if the Wasp
+//! is sacrificed.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -63,10 +61,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: destroy_target,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: "you may sacrifice this creature. If you do, …" — the
-            // optional self-sacrifice gate is not expressible (sacrifice is
-            // not an OptionalPaymentKind); the destroy payload below is wired
-            // unconditionally on the trigger.
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Creature,
                 count: TargetCount::Exactly(1),
@@ -76,13 +70,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "…you may sacrifice this creature. If you do, destroy target creature."
 fn destroy_target(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    vec![Effect::DestroyPermanent { target: *id }]
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::SacrificePermanent { target: trig.source },
+            Effect::DestroyPermanent { target: *id },
+        ])),
+        otherwise: None,
+    }]
 }

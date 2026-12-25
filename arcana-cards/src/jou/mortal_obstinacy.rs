@@ -5,12 +5,10 @@
 //!  Whenever enchanted creature deals combat damage to a player, you may
 //!  sacrifice this Aura. If you do, destroy target enchantment."
 //!
-//! The +1/+1 is an ETB-installed `attached_pt`. The host combat-damage
-//! payoff is keyed on "deals combat damage to a player" — not one of the
-//! wrappable `Self*` conditions — and also bundles a may-sacrifice plus a
-//! targeted destroy, so it cannot be expressed.
-//! GAP: host "deals combat damage to a player → sacrifice, destroy target
-//! enchantment" — not a Self* trigger condition.
+//! The +1/+1 is an ETB-installed `attached_pt`. The second ability is the
+//! enchanted creature's combat damage to a player: it targets an
+//! enchantment, asks for the sacrifice as it resolves, and destroys the
+//! target only if the Aura is sacrificed.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -51,8 +49,57 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::DamageDealt {
+                        source_filter: arcana_core::targets::ObjectFilter::this_object(),
+                        target_filter: TargetFilter::Player,
+                        combat_only: true,
+                    }),
+                },
+                intervening_if: None,
+                effect: sac_to_destroy,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![arcana_core::targets::TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        arcana_core::targets::ObjectFilter::permanent()
+                            .with_types(TypeLine::ENCHANTMENT.into()),
+                    ),
+                    count: arcana_core::targets::TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
+}
+
+/// "Whenever enchanted creature deals combat damage to a player, you may
+/// sacrifice this Aura. If you do, destroy target enchantment."
+fn sac_to_destroy(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(arcana_core::targets::TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::SacrificePermanent { target: trig.source },
+            Effect::DestroyPermanent { target: *id },
+        ])),
+        otherwise: None,
+    }]
 }
 
 fn etb_install(
@@ -60,10 +107,6 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: host "Whenever enchanted creature deals combat damage to a player,
-    // you may sacrifice this Aura; if you do, destroy target enchantment" —
-    // combat-damage-to-a-player is not a wrappable Self* condition. Only the
-    // +1/+1 buff is installed.
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_pt(
             trig.source,

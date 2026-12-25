@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "…sacrifice this enchantment. If you do, create a 5/5 red Dragon
 /// creature token with flying."
 fn awaken(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -64,22 +64,18 @@ fn awaken(
         // "deals damage to YOU" — ignore damage to other players.
         return Vec::new();
     }
-    let self_name = reg.interner().lookup("Awaken the Sky Tyrant");
     let dragon = reg.interner().lookup("Dragon").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dragon);
-    // GAP: fidelity — "If you do" (token contingent on the sacrifice
-    // actually happening) is approximated as an unconditional sequence; the
-    // sacrifice selects this enchantment by name filter.
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
     vec![
-        Effect::Sacrifice {
-            player: trig.controller,
-            filter: ObjectFilter {
-                name: self_name,
-                ..ObjectFilter::default()
-            },
-            count: 1,
-        },
+        Effect::SacrificePermanent { target: trig.source },
         Effect::CreateToken {
             controller: trig.controller,
             token: TokenDefinition {

@@ -4,9 +4,8 @@
 //! "When a creature you control dies, sacrifice this enchantment. If you
 //! do, create four 1/1 colorless Spirit creature tokens."
 //!
-//! The self-sacrifice uses the name-filtered `Effect::Sacrifice` idiom.
-//! // GAP: fidelity — the "if you do" linkage between the sacrifice and
-//! // the token creation is not enforced (both effects are sequenced).
+//! The tokens are made only if this is still its controller's to
+//! sacrifice, so a second creature dying at the same time makes none.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -53,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "…sacrifice this enchantment. If you do, create four 1/1 colorless
 /// Spirit creature tokens."
 fn sac_and_spawn(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -72,14 +71,14 @@ fn sac_and_spawn(
             abilities: vec![],
         }
     };
-    let mut effects = vec![Effect::Sacrifice {
-        player: trig.controller,
-        filter: ObjectFilter {
-            name: reg.interner().lookup("Promise of Bunrei"),
-            ..ObjectFilter::default()
-        },
-        count: 1,
-    }];
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    let mut effects = vec![Effect::SacrificePermanent { target: trig.source }];
     for _ in 0..4 {
         effects.push(Effect::CreateToken {
             controller: trig.controller,
