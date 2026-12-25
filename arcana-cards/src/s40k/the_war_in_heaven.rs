@@ -5,13 +5,12 @@
 //! II — Mill three cards.
 //! III — Choose up to three target creature cards with total mana value 8 or less from your graveyard. Return each to battlefield with a necrodermis counter. They're artifacts in addition to their other types.
 //! GAP: Chapter III "total mana value 8 or less across multiple targets" — multi-card CMC constraint not in TargetCount.
-//! GAP: Chapter III "necrodermis counter" — CounterKind::Necrodermis not in catalog.
-//! GAP: Chapter III "they're artifacts in addition to their other types" — type addition not in catalog.
 //! Final-chapter sacrifice is automatic (engine SBA).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -22,6 +21,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The War in Heaven");
+    let _necrodermis = reg.interner_mut().intern("necrodermis");
     let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(saga_sub);
@@ -52,9 +52,21 @@ fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Ve
     vec![Effect::Mill { player: trig.controller, count: 3 }]
 }
 
-fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "necrodermis counter", "they're artifacts in addition" — not in catalog
+fn chapter_iii(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let counters: Vec<(CounterKind, u32)> = reg.interner().lookup("necrodermis")
+        .map(|necrodermis| (CounterKind::Named(necrodermis), 1)).into_iter().collect();
     trig.targets.targets.iter().filter_map(|t| {
-        if let TargetChoice::Object(id) = t { Some(Effect::ReturnFromGraveyardToBattlefield { target: *id }) } else { None }
+        let TargetChoice::Object(id) = t else { return None; };
+        Some(Effect::ReturnFromGraveyardAs {
+            target: *id,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: counters.clone(),
+            // "They're artifacts in addition to their other types."
+            becomes: vec![
+                Effect::InstallContinuousEffect { effect: ContinuousEffect::add_type(NULL_OBJECT_ID, NULL_OBJECT_ID, TypeLine::ARTIFACT.into(), Duration::WhileSourceOnBattlefield) },
+            ],
+        })
     }).collect()
 }

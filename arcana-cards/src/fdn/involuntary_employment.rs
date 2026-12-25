@@ -3,6 +3,8 @@
 //! Involuntary Employment — `{3}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. It gains haste until
 //! end of turn. Create a Treasure token."
+//! GAP: the Treasure token is built by hand and has no mana ability (the
+//! engine's own Treasure token has no name yet, A1.5es).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
@@ -51,9 +53,8 @@ fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Ef
         keywords: vec![],
         abilities: vec![],
     };
-    // GAP: "gain control until end of turn" — no temporary-control Effect;
-    // the expressible parts (untap, haste, Treasure) are emitted.
     vec![
+        Effect::ChangeControlEot { target: *id, new_controller: entry.controller },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

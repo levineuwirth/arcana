@@ -91,5 +91,6 @@ fn return_that_card(
         tapped: false,
         transformed: false,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }]
 }

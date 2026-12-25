@@ -280,7 +280,8 @@ fn a_card_that_dies_returns_with_its_back_face_up() {
         let mut s = table(&reg);
         let id = put_named(&mut s, &reg, 0, Zone::Graveyard(0), name);
         let back = |transformed| Effect::ReturnFromGraveyardAs {
-            target: id, controller: None, tapped: false, transformed, counters: Vec::new() };
+            target: id, controller: None, tapped: false, transformed, counters: Vec::new(),
+            becomes: Vec::new(), };
         back(true).execute(&mut s);
         assert_eq!(s.objects.get(id).map(|o| o.zone), Some(Zone::Graveyard(0)), "{name}");
         back(false).execute(&mut s);

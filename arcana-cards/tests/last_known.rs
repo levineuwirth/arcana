@@ -851,7 +851,7 @@ fn a_returned_card_meets_what_its_card_asks() {
 #[test]
 fn a_card_that_cannot_keep_its_condition_returns_nothing() {
     let reg = registry();
-    for (watcher, owner, victim) in [("Dread Slaver", 1, BEAR), ("Valkyrie's Call", 0, BEAR),
+    for (watcher, owner, victim) in [("Dread Slaver", 1, BEAR),
         ("Vraska, the Silencer", 1, BEAR), ("Ratadrabik of Urborg", 0, LEGEND),
         ("Sacred Ground", 0, "Forest"), ("Thijarian Witness", 1, BEAR)]
     {
@@ -860,6 +860,52 @@ fn a_card_that_cannot_keep_its_condition_returns_nothing() {
         assert!(on_battlefield(&s, &reg, victim).is_none(), "{watcher}");
         assert!(names_in(&s, &reg, Zone::Exile).is_empty(), "{watcher}");
     }
+}
+
+/// A1.5ji: what a returned card then "is" and "has" comes with the return,
+/// since the card is a new object on the battlefield (CR 400.7). Valkyrie's
+/// Call returns a non-Angel as an Angel with flying and a +1/+1 counter, and
+/// Infernal Vessel returns itself as a Demon with two. Each reads the dead
+/// creature as it last was, so neither returns it a second time.
+#[test]
+fn a_returned_card_is_what_its_return_says_and_returns_once() {
+    let reg = registry();
+    let dies_again = |mut s: GameState, id: ObjectId| {
+        dies(&mut s, id);
+        resolve_answering(announce(s, &reg, 0, INSTANT), &reg, true)
+    };
+    let has = |s: &GameState, id: ObjectId, kind: &str| {
+        s.compute_characteristics(id).unwrap().subtypes.contains_name(reg.interner(), kind)
+    };
+
+    let s = after_a_death(&reg, "Valkyrie's Call", 0, BEAR, true, |_, _| {});
+    let bear = on_battlefield(&s, &reg, BEAR).expect("the Bear returns").id;
+    assert!(has(&s, bear, "Angel"));
+    assert!(s.has_keyword(bear, &KeywordAbility::Flying));
+    assert_eq!(s.objects.get(bear).unwrap().count_counters(CounterKind::PlusOnePlusOne), 1);
+    assert_eq!(s.computed_power(bear), Some(3));
+    let s = dies_again(s, bear);
+    assert!(on_battlefield(&s, &reg, BEAR).is_none(), "an Angel does not return");
+    assert!(names_in(&s, &reg, Zone::Graveyard(0)).contains(&BEAR.to_string()));
+
+    // A creature that is an Angel by an effect when it dies was no non-Angel.
+    let s = after_a_death(&reg, "Valkyrie's Call", 0, BEAR, true, |s, x| {
+        let mut angel = arcana_core::types::SubtypeSet::default();
+        angel.0.insert(reg.interner().lookup("Angel").unwrap());
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(x, x, angel, Duration::EndOfTurn));
+    });
+    assert!(on_battlefield(&s, &reg, BEAR).is_none(), "it died an Angel");
+
+    let mut s = table(&reg);
+    let vessel = put(&mut s, &reg, 0, Zone::Battlefield, "Infernal Vessel");
+    let s = dies_again(s, vessel);
+    let vessel = on_battlefield(&s, &reg, "Infernal Vessel").expect("the Vessel returns").id;
+    assert!(has(&s, vessel, "Demon") && has(&s, vessel, "Cleric"));
+    assert_eq!(s.objects.get(vessel).unwrap().count_counters(CounterKind::PlusOnePlusOne), 2);
+    assert_eq!((s.computed_power(vessel), s.computed_toughness(vessel)), (Some(4), Some(3)));
+    let s = dies_again(s, vessel);
+    assert!(on_battlefield(&s, &reg, "Infernal Vessel").is_none(), "a Demon does not return");
+    assert!(s.continuous_effects.iter().all(|e| e.source != vessel), "its Demon type left with it");
 }
 
 /// "This deals damage equal to its power to target creature. That creature

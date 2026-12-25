@@ -7,15 +7,16 @@
 //! types."
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -66,21 +67,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let mut kinds = SubtypeSet::default();
+    for kind in ["Elemental"] {
+        if let Some(sym) = reg.interner().lookup(kind) { kinds.0.insert(sym); }
+    }
     entry
         .targets
         .targets
         .iter()
-        .filter_map(|t| match t {
-            TargetChoice::Object(id) => {
-                Some(Effect::ReturnFromGraveyardToBattlefield { target: *id })
-            }
-            _ => None,
+        .filter_map(|t| {
+            let TargetChoice::Object(id) = t else { return None; };
+            let kinds = kinds.clone();
+            Some(Effect::ReturnFromGraveyardAs {
+                target: *id,
+                controller: None,
+                tapped: false,
+                transformed: false,
+                counters: Vec::new(),
+                // "They are 5/5 Elemental creatures in addition to their other types."
+                becomes: vec![
+                    Effect::InstallContinuousEffect { effect: ContinuousEffect::add_type(NULL_OBJECT_ID, NULL_OBJECT_ID, TypeLine::CREATURE.into(), Duration::WhileSourceOnBattlefield) },
+                    Effect::InstallContinuousEffect { effect: ContinuousEffect::add_subtypes(NULL_OBJECT_ID, NULL_OBJECT_ID, kinds, Duration::WhileSourceOnBattlefield) },
+                    Effect::InstallContinuousEffect { effect: ContinuousEffect::set_pt(NULL_OBJECT_ID, NULL_OBJECT_ID, 5, 5, Duration::WhileSourceOnBattlefield) },
+                ],
+            })
         })
         .collect()
-    // GAP: "they are 5/5 Elemental creatures in addition to their
-    // other types" — a continuous type/P-T-adding effect on the
-    // returned permanents cannot be applied (SetBasePT targets an
-    // existing id, and adding the Creature type is unexpressible).
 }

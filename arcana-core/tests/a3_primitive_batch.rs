@@ -996,6 +996,7 @@ fn a15ec_printed_replacement_respects_dfc_transform_and_face_gate() {
         tapped: false,
         transformed: true,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }
     .execute(&mut state);
     let bf_back = state
@@ -1382,4 +1383,82 @@ fn builder_target_count_between_validates_and_enumerates_bounds() {
         }
     }
     assert_eq!((ones, twos), (3, 3));
+}
+
+
+/// A1.5ji: `becomes` on a return is run on the permanent the card becomes.
+/// The placeholder takes the new id, as an effect's target and as a
+/// continuous effect's source and target; a real id is left alone; and an
+/// effect bound to the permanent leaves with it.
+#[test]
+fn a_return_carries_what_the_permanent_becomes() {
+    use arcana_core::effects::KeywordAbility;
+    use arcana_core::state::GameState;
+    use arcana_core::types::{PtValue, SubtypeSet, TypeLine};
+    let mut reg = CardRegistry::new();
+    let name = reg.interner_mut().intern("Returned Bear");
+    let angel = reg.interner_mut().intern("Angel");
+    let cid = reg.register(CardDefinition::new(name, Characteristics {
+        name,
+        types: TypeLine::CREATURE.into(),
+        power: Some(PtValue::Fixed(2)),
+        toughness: Some(PtValue::Fixed(2)),
+        ..Default::default()
+    }));
+    let mut state = GameState::new(2, 0);
+    let mut add = |state: &mut GameState, zone: Zone| {
+        let id = state.allocate_object_id();
+        let chars = reg.get(cid).unwrap().initial_characteristics().clone();
+        state.objects.insert(GameObject::new(id, 0, zone, cid, chars));
+        id
+    };
+    let other = add(&mut state, Zone::Battlefield);
+    let card = add(&mut state, Zone::Graveyard(0));
+    let mut subs = SubtypeSet::default();
+    subs.0.insert(angel);
+    Effect::ReturnFromGraveyardAs {
+        target: card,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: Vec::new(),
+        becomes: vec![
+            Effect::InstallContinuousEffect {
+                effect: ContinuousEffect::add_subtypes(
+                    NULL_OBJECT_ID, NULL_OBJECT_ID, subs, Duration::WhileSourceOnBattlefield),
+            },
+            Effect::GrantKeyword {
+                target: NULL_OBJECT_ID,
+                keyword: KeywordAbility::Flying,
+                duration: Duration::EndOfTurn,
+            },
+            Effect::InstallContinuousEffect {
+                effect: ContinuousEffect::grant_keyword(
+                    other, other, KeywordAbility::Haste, Duration::EndOfTurn),
+            },
+        ],
+    }
+    .execute(&mut state);
+    let new = state
+        .objects
+        .objects_in_zone(Zone::Battlefield)
+        .find(|o| o.id != other)
+        .expect("the card is on the battlefield")
+        .id;
+    assert_ne!(new, card, "a new object (CR 400.7)");
+    let subtypes = |state: &GameState, id| state.compute_characteristics(id).unwrap().subtypes;
+    assert!(subtypes(&state, new).contains(angel));
+    assert!(!subtypes(&state, other).contains(angel));
+    assert!(state.has_keyword(new, &KeywordAbility::Flying));
+    assert!(!state.has_keyword(other, &KeywordAbility::Flying));
+    assert!(state.has_keyword(other, &KeywordAbility::Haste), "a real id is left alone");
+    assert!(!state.has_keyword(new, &KeywordAbility::Haste));
+    state.move_object_to_zone(new, Zone::Graveyard(0), MoveCause::SpellResolution);
+    assert!(
+        !state
+            .continuous_effects
+            .iter()
+            .any(|e| e.source == new && e.duration == Duration::WhileSourceOnBattlefield),
+        "the effect bound to the permanent leaves with it"
+    );
 }

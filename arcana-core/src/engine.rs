@@ -4379,8 +4379,8 @@ fn relink_moved_card(
             E::ReturnFromGraveyardToBattlefield { target: to(target) },
         E::ReturnFromGraveyardWithCounters { target, kind, count } =>
             E::ReturnFromGraveyardWithCounters { target: to(target), kind, count },
-        E::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters } =>
-            E::ReturnFromGraveyardAs { target: to(target), controller, tapped, transformed, counters },
+        E::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters, becomes } =>
+            E::ReturnFromGraveyardAs { target: to(target), controller, tapped, transformed, counters, becomes },
         E::ReturnFromExileToBattlefield { target } =>
             E::ReturnFromExileToBattlefield { target: to(target) },
         E::ExileFromGraveyard { target } => E::ExileFromGraveyard { target: to(target) },

@@ -181,12 +181,19 @@ pub enum Effect {
     /// enters. `controller` is `None` for its owner. A card with no back face
     /// cannot enter transformed and stays where it is (CR 712.14a). No-op if
     /// `target` isn't in a graveyard.
+    ///
+    /// `becomes` is what the text says the permanent then is or has ("It's
+    /// a Demon in addition to its other types", "It has flying"): effects
+    /// whose target is the [`crate::objects::NULL_OBJECT_ID`] placeholder,
+    /// run on the permanent as it enters. They cannot follow as effects of
+    /// their own, since the card has a new id on the battlefield (CR 400.7).
     ReturnFromGraveyardAs {
         target: ObjectId,
         controller: Option<PlayerId>,
         tapped: bool,
         transformed: bool,
         counters: Vec<(CounterKind, u32)>,
+        becomes: Vec<Effect>,
     },
     /// Regrowth-style: return a specific graveyard card to its
     /// owner's hand. No-op if `target` isn't in a graveyard.
@@ -1317,6 +1324,22 @@ impl Effect {
     /// through (add it to the passthrough arm). The old whitelist-plus-wildcard
     /// shape silently skipped every unlisted variant, which is exactly how the
     /// ForEach ~294-card silent no-op class happened.
+    /// This effect pointed at `id`, the permanent a card has just become:
+    /// [`Self::retargeted`], and a continuous effect to install takes `id`
+    /// for its placeholder source and target as well. [`Effect::ForEach`]
+    /// does not do the second.
+    pub(crate) fn for_entered(&self, id: ObjectId) -> Effect {
+        match self.retargeted(id) {
+            Effect::InstallContinuousEffect { effect } => {
+                Effect::InstallContinuousEffect { effect: effect.for_object(id) }
+            }
+            Effect::Sequence(effects) => {
+                Effect::Sequence(effects.iter().map(|e| e.for_entered(id)).collect())
+            }
+            other => other,
+        }
+    }
+
     pub(crate) fn retargeted(&self, id: ObjectId) -> Effect {
         use crate::objects::NULL_OBJECT_ID;
         let mut e = self.clone();
@@ -1931,7 +1954,7 @@ impl Effect {
                 entry.counters.push((*kind, *count));
                 state.enter_battlefield(entry);
             }
-            Effect::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters } => {
+            Effect::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters, becomes } => {
                 let Some(obj) = state.objects.get(*target) else { return; };
                 if !matches!(obj.zone, Zone::Graveyard(_)) { return; }
                 if *transformed && obj.back_face_characteristics.is_none() { return; }
@@ -1941,6 +1964,7 @@ impl Effect {
                 entry.tapped = *tapped;
                 entry.transformed = *transformed;
                 entry.counters.clone_from(counters);
+                entry.becomes.clone_from(becomes);
                 state.enter_battlefield(entry);
             }
             Effect::ReturnFromGraveyardToHand { target } => {

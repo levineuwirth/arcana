@@ -79,6 +79,7 @@ fn on_opponent_permanent_dies(
             tapped: false,
             transformed: false,
             counters: Vec::new(),
+            becomes: Vec::new(),
         })),
     }]
 }

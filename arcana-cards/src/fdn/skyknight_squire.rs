@@ -6,13 +6,12 @@
 //! * Whenever another creature you control enters, put a +1/+1 counter
 //!   on this creature.
 //! * As long as this creature has three or more +1/+1 counters on it,
-//!   it has flying and is a Knight in addition to its other types. —
-//!   GAP: a static, counter-gated continuous ability (keyword + type
-//!   grant), not a triggered/activated ability.
+//!   it has flying and is a Knight in addition to its other types.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -26,6 +25,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Skyknight Squire");
     let cat = reg.interner_mut().intern("Cat");
     let scout = reg.interner_mut().intern("Scout");
+    let knight = reg.interner_mut().intern("Knight");
+    let mut knighted = SubtypeSet::default();
+    knighted.0.insert(knight);
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(cat);
     subtypes.0.insert(scout);
@@ -54,7 +56,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
-        }),
+        })
+        .with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::CountersAtLeast { kind: CounterKind::PlusOnePlusOne, min: 3 },
+                SelfModification::GrantKeyword(KeywordAbility::Flying),
+                Duration::WhileSourceOnBattlefield,
+            ),
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::CountersAtLeast { kind: CounterKind::PlusOnePlusOne, min: 3 },
+                SelfModification::AddSubtypes(knighted),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]),
     )
 }
 

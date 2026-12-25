@@ -172,6 +172,7 @@ fn on_death_return_transformed(
         tapped: true,
         transformed: true,
         counters: Vec::new(),
+        becomes: Vec::new(),
     }]
 }
 

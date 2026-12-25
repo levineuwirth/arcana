@@ -9,15 +9,15 @@
 //!   or non-Aura enchantment card with mana value 3 or less from your
 //!   graveyard to the battlefield with a finality counter on it. It's a
 //!   1/1 Spirit creature with flying in addition to its other types.
-//!   - Wired: the targeted graveyard return + the finality counter.
-//!   - GAP: the "becomes a 1/1 Spirit with flying" continuous overlay is
-//!     not expressible as a side-effect of the return; the non-Aura
-//!     refinement is also approximated (we filter to artifact/creature/
-//!     enchantment by mv only).
+//!   - The finality counter and what the card then is come with the
+//!     return (`becomes`).
+//!   - GAP: the non-Aura refinement is approximated (we filter to
+//!     artifact/creature/enchantment by mv only).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -83,19 +83,24 @@ fn reanimate_from_graveyard(
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    let finality = reg
-        .interner()
-        .lookup("finality")
-        .map(CounterKind::Named);
-    let mut effects = vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }];
-    if let Some(kind) = finality {
-        effects.push(Effect::AddCounters {
-            target: *id,
-            kind,
-            count: 1,
-        });
+    let counters = reg.interner().lookup("finality")
+        .map(|finality| (CounterKind::Named(finality), 1)).into_iter().collect();
+    let mut kinds = SubtypeSet::default();
+    for kind in ["Spirit"] {
+        if let Some(sym) = reg.interner().lookup(kind) { kinds.0.insert(sym); }
     }
-    // GAP: "becomes a 1/1 Spirit creature with flying in addition to its
-    // other types" continuous overlay on the returned card is unmodeled.
-    effects
+    vec![Effect::ReturnFromGraveyardAs {
+        target: *id,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: counters,
+        // "It's a 1/1 Spirit creature with flying in addition to its other types."
+        becomes: vec![
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::add_type(NULL_OBJECT_ID, NULL_OBJECT_ID, TypeLine::CREATURE.into(), Duration::WhileSourceOnBattlefield) },
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::add_subtypes(NULL_OBJECT_ID, NULL_OBJECT_ID, kinds, Duration::WhileSourceOnBattlefield) },
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::set_pt(NULL_OBJECT_ID, NULL_OBJECT_ID, 1, 1, Duration::WhileSourceOnBattlefield) },
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::grant_keyword(NULL_OBJECT_ID, NULL_OBJECT_ID, KeywordAbility::Flying, Duration::WhileSourceOnBattlefield) },
+        ],
+    }]
 }

@@ -7,9 +7,10 @@
 //! As long as this creature has ten or more +1/+1 counters on it, it has
 //! indestructible.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -38,9 +39,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "as long as it has 4+ counters, it has flying and vigilance" and
-    // "as long as it has 10+ counters, it has indestructible" are counter-gated
-    // static keyword grants with no expressible variant in this card shape.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -52,7 +50,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
-        }),
+        })
+        .with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::CountersAtLeast { kind: CounterKind::PlusOnePlusOne, min: 4 },
+                SelfModification::GrantKeyword(KeywordAbility::Flying),
+                Duration::WhileSourceOnBattlefield,
+            ),
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::CountersAtLeast { kind: CounterKind::PlusOnePlusOne, min: 4 },
+                SelfModification::GrantKeyword(KeywordAbility::Vigilance),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ])
+        .with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::CountersAtLeast { kind: CounterKind::PlusOnePlusOne, min: 10 },
+                SelfModification::GrantKeyword(KeywordAbility::Indestructible),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]),
     )
 }
 

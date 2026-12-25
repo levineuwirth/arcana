@@ -174,5 +174,6 @@ fn return_at_end_step(
         tapped: false,
         transformed: false,
         counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+        becomes: Vec::new(),
     }]
 }

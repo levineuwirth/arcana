@@ -96,6 +96,7 @@ fn reanimate_opponent_creature(
             tapped: false,
             transformed: false,
             counters: Vec::new(),
+            becomes: Vec::new(),
         }),
         else_effect: None,
     }]

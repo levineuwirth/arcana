@@ -57,6 +57,7 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
             tapped: true,
             transformed: false,
             counters: vec![],
+            becomes: Vec::new(),
         }]
     } else {
         vec![Effect::ReturnFromGraveyardToHand { target: *id }]

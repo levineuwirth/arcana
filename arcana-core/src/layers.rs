@@ -263,12 +263,33 @@ impl StaticAbilityDef {
 }
 
 impl ContinuousEffect {
+    /// This effect with the [`crate::objects::NULL_OBJECT_ID`] placeholder
+    /// replaced by `id`, as its source and as its target: how an effect
+    /// written for "the card this returns" is pointed at the permanent the
+    /// card becomes ([`crate::effects::Effect::ReturnFromGraveyardAs`]).
+    /// A real id is left alone.
+    pub(crate) fn for_object(mut self, id: ObjectId) -> Self {
+        use crate::objects::NULL_OBJECT_ID;
+        if self.source == NULL_OBJECT_ID {
+            self.source = id;
+        }
+        if let Some(target) = self.kind.target_mut() {
+            if *target == NULL_OBJECT_ID {
+                *target = id;
+            }
+        }
+        self
+    }
+}
+
+impl ContinuousEffect {
     /// A source-only effect whose applicability follows live game state.
     pub fn conditional_self(source: ObjectId, condition: SourceCondition,
                             modification: SelfModification, duration: Duration) -> Self {
         let layer = match &modification {
             SelfModification::ModifyPt { .. } => Layer::L7cPTModifying,
-            SelfModification::RemoveTypes { .. } => Layer::L4Type,
+            SelfModification::RemoveTypes { .. }
+            | SelfModification::AddSubtypes(_) => Layer::L4Type,
             SelfModification::CantAttackOrBlock
             | SelfModification::CantBeBlocked
             | SelfModification::MustAttack
@@ -1970,6 +1991,9 @@ pub enum SourceCondition {
         filter: crate::targets::ObjectFilter,
         min: u32,
     },
+    /// True while `source` has at least `min` counters of `kind` on it:
+    /// "as long as this creature has three or more +1/+1 counters on it".
+    CountersAtLeast { kind: crate::types::CounterKind, min: u32 },
 }
 
 impl SourceCondition {
@@ -2008,6 +2032,7 @@ impl SourceCondition {
                 state.count_matching_pre_pt_through(&scoped, source, obj.controller, max_allowed)
                     >= *min as usize
             }
+            Self::CountersAtLeast { kind, min } => obj.count_counters(*kind) >= *min,
         }
     }
 }
@@ -2017,6 +2042,9 @@ pub enum SelfModification {
     ModifyPt { power: i32, toughness: i32 },
     /// Remove the named card types and their associated subtype symbols.
     RemoveTypes { types: TypeLine, subtypes: SubtypeSet },
+    /// "…and is a Knight in addition to its other types": add the subtypes
+    /// in Layer 4 while the condition holds.
+    AddSubtypes(SubtypeSet),
     CantAttackOrBlock,
     /// "~ can't be blocked" (unconditional via `SourceCondition::Always` or
     /// gated by a `SourceCondition`).
@@ -2145,7 +2173,10 @@ impl ContinuousEffectKind {
     ) -> bool {
         let Some(obj) = state.objects.get(object_id) else { return false; };
         let layer = match self {
-            Self::ConditionalSelf { modification: SelfModification::RemoveTypes { .. }, .. } => Layer::L4Type,
+            Self::ConditionalSelf {
+                modification: SelfModification::RemoveTypes { .. } | SelfModification::AddSubtypes(_),
+                ..
+            } => Layer::L4Type,
             Self::ConditionalSelf {
                 modification: SelfModification::CantAttackOrBlock
                     | SelfModification::CantBeBlocked
@@ -2414,6 +2445,87 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// The one object this kind names as its target, for the kinds that
+    /// name one. Exhaustive, so a new kind must be classed here: an effect
+    /// written against the [`crate::objects::NULL_OBJECT_ID`] placeholder is
+    /// pointed at a real object through this
+    /// ([`ContinuousEffect::for_object`]).
+    pub(crate) fn target_mut(&mut self) -> Option<&mut ObjectId> {
+        match self {
+            Self::PumpTarget { target, .. }
+            | Self::SetPt { target, .. }
+            | Self::GrantKeywordTarget { target, .. }
+            | Self::Goaded { target, .. }
+            | Self::CantAttack { target, .. }
+            | Self::MustAttack { target, .. }
+            | Self::CantBeBlocked { target, .. }
+            | Self::CantBlock { target, .. }
+            | Self::LoseAllAbilities { target, .. }
+            | Self::AddType { target, .. }
+            | Self::SetColor { target, .. }
+            | Self::RemoveKeywordTarget { target, .. }
+            | Self::AddSubtypesTarget { target, .. }
+            | Self::SetCreatureTypesTarget { target, .. }
+            | Self::SetLandTypesTarget { target, .. }
+            | Self::SetCardTypesTarget { target, .. }
+            | Self::AddSupertypesTarget { target, .. }
+            | Self::DontUntapTarget { target, .. } => Some(target),
+            Self::ConditionalSelf { .. }
+            | Self::AnthemForController { .. }
+            | Self::GrantKeywordToController { .. }
+            | Self::FilteredMustAttack { .. }
+            | Self::FilteredLoseAllAbilities { .. }
+            | Self::FilteredSetBasePt { .. }
+            | Self::FilteredAddType { .. }
+            | Self::FilteredAddSubtypes { .. }
+            | Self::AttachedCreatureGetsPt { .. }
+            | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::AttachedCreatureGainsProtection { .. }
+            | Self::AttachedCreatureLosesKeyword { .. }
+            | Self::AttachedCreatureAddSubtypes { .. }
+            | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureSetLandTypes { .. }
+            | Self::AttachedCreatureSetCardTypes { .. }
+            | Self::AttachedCreatureAddTypes { .. }
+            | Self::AttachedCreatureEveryCreatureType
+            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureSetColors { .. }
+            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantBlock
+            | Self::AttachedCreatureGrantsActivated { .. }
+            | Self::FilteredGrantsActivated { .. }
+            | Self::AttachedCreatureDontUntap
+            | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedCreatureSetsPt { .. }
+            | Self::AttachedCreatureGetsPtDynamic { .. }
+            | Self::AttachedCreatureGetsPtPerMatch { .. }
+            | Self::FilteredPump { .. }
+            | Self::FilteredPumpDynamic { .. }
+            | Self::FilteredPumpPerMatch { .. }
+            | Self::SetBasePtFromCda { .. }
+            | Self::SetBasePtFromMatch { .. }
+            | Self::SetBasePtFromMatchAsym { .. }
+            | Self::SetBasePtFromSum { .. }
+            | Self::FilteredGrantKeyword { .. }
+            | Self::FilteredCantAttack { .. }
+            | Self::FilteredCantBlock { .. }
+            | Self::AttachedCreatureGrantsTriggered { .. }
+            | Self::FilteredGrantTriggeredAbility { .. }
+            | Self::FilteredDontUntap { .. }
+            | Self::UntapCap { .. }
+            | Self::SpellCostModifier { .. }
+            | Self::AbilityCostModifier { .. }
+            | Self::FilteredMaxBlockers { .. }
+            | Self::FilteredRemoveKeyword { .. }
+            | Self::AttackTax { .. }
+            | Self::MaxHandSize { .. }
+            | Self::CastAsThoughFlash { .. }
+            | Self::SpellCastLimit { .. }
+            | Self::PlayFromTopOfLibrary
+            | Self::Custom(..) => None,
+        }
+    }
+
     /// Can [`Self::apply`] change an object's subtypes: give it one it does
     /// not have, or take one it was printed with? `true` for the arms that
     /// add or set subtypes, for the ones that set card types (a subtype
@@ -2432,6 +2544,7 @@ impl ContinuousEffectKind {
             | Self::AddSubtypesTarget { .. } | Self::SetCreatureTypesTarget { .. }
             | Self::SetLandTypesTarget { .. } | Self::SetCardTypesTarget { .. }
             | Self::FilteredAddSubtypes { .. }
+            | Self::ConditionalSelf { modification: SelfModification::AddSubtypes(_), .. }
             | Self::Custom(_) => true,
             Self::AbilityCostModifier { .. }
             | Self::AddSupertypesTarget { .. }
@@ -2514,6 +2627,9 @@ impl ContinuousEffectKind {
                 SelfModification::RemoveTypes { types, subtypes } => {
                     chars.types.0 &= !types.0;
                     chars.subtypes.0.retain(|subtype| !subtypes.contains(*subtype));
+                }
+                SelfModification::AddSubtypes(subtypes) => {
+                    for subtype in subtypes.0.iter() { chars.subtypes.0.insert(*subtype); }
                 }
                 SelfModification::CantAttackOrBlock
                 | SelfModification::CantBeBlocked
@@ -2825,7 +2941,8 @@ impl CacheReads {
                     SourceCondition::ControllerControlsAtLeast { filter, .. } => r.add_filter(filter),
                     SourceCondition::Always
                     | SourceCondition::ControllerHandSizeAtLeast(_)
-                    | SourceCondition::ControllerDevotionBelow { .. } => {}
+                    | SourceCondition::ControllerDevotionBelow { .. }
+                    | SourceCondition::CountersAtLeast { .. } => {}
                 }
             }
             K::AttachedCreatureGetsPtDynamic { .. } | K::SetBasePtFromCda { .. } | K::Custom(_) => {

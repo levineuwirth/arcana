@@ -73,6 +73,7 @@ fn return_lesser_creature(
         player: trig.controller,
         then: Box::new(Effect::ReturnFromGraveyardAs {
             target: *id, controller: None, tapped: true, transformed: false, counters: vec![],
+            becomes: Vec::new(),
         }),
         otherwise: None,
     }]
