@@ -308,10 +308,6 @@ scenarios/cards/barls-cage.yaml	untapped-at-next-untap-step-expires-without-effe
 scenarios/cards/barrenton-medic.yaml	minus-counter-placed-immediately-as-activation-cost	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/barrenton-medic.yaml	zero-toughness-from-cost-kills-medic-before-untap-or-reactivation	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/barret-avalanche-leader.yaml	cannot-attach-equipment-to-rebel-with-protection	fail	untriaged	step 5 expect: armor attached_to is Some(41), not cub; cub power is Some(2), not 4; cub lacks flying; barret power is Some(6), not 4; barret has flying
-scenarios/cards/basilisk-collar.yaml	deathtouch-and-lifelink-in-combat	fail	untriaged	step 0 expect: lions lacks deathtouch; lions lacks lifelink
-scenarios/cards/basilisk-collar.yaml	deathtouch-and-lifelink-on-noncombat-damage	fail	untriaged	step 2 expect: elemental zone is battlefield, not graveyard; alice has 20 life, not 22
-scenarios/cards/basilisk-collar.yaml	equip-attaches-and-moves-for-two	fail	untriaged	step 4 expect: lions lacks deathtouch; lions lacks lifelink
-scenarios/cards/basilisk-collar.yaml	equipped-creatures-controller-gains-lifelink-life	fail	untriaged	step 2 expect: cub lacks deathtouch; cub lacks lifelink
 scenarios/cards/basris-acolyte.yaml	cannot-target-same-creature-twice-with-two-other-creatures	fail	untriaged	step 2 pass: refused targets ["cub", "lions"] for acolyte
 scenarios/cards/bastion-inventor.yaml	cost-reduction-applies-before-improvise	unsupported	adapter	cast.improvise
 scenarios/cards/bastion-inventor.yaml	equipment-tapping-is-independent-and-tapped-artifacts-keep-static-abilities	unsupported	adapter	cast.improvise
@@ -1315,11 +1311,11 @@ scenarios/cards/furyblade-vampire.yaml	cannot-discard-multiple-cards-to-multiply
 scenarios/cards/furyblade-vampire.yaml	declining-discard-gives-no-bonus	partial	untriaged	never asked for discard
 scenarios/cards/fynn-the-fangbearer.yaml	combat-damage-gives-two-poison-counters	partial	adapter	player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	combat-damage-to-planeswalker-does-not-trigger	partial	adapter	player.counters
-scenarios/cards/fynn-the-fangbearer.yaml	creature-granted-deathtouch-triggers-fynn	fail	untriaged	step 2 expect: 0 on the stack, not 1
+scenarios/cards/fynn-the-fangbearer.yaml	creature-granted-deathtouch-triggers-fynn	partial	adapter	player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	creature-without-deathtouch-does-not-trigger	partial	adapter	player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	fynn-dies-in-combat-still-triggers-for-other-deathtouch-attacker	partial	adapter	player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	has-deathtouch-and-blocked-damage-gives-no-poison	partial	adapter	player.counters
-scenarios/cards/fynn-the-fangbearer.yaml	noncombat-damage-with-deathtouch-does-not-trigger	fail	untriaged	step 4 expect: alice has 20 life, not 21
+scenarios/cards/fynn-the-fangbearer.yaml	noncombat-damage-with-deathtouch-does-not-trigger	partial	adapter	player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	opponents-deathtouch-creature-does-not-trigger	partial	adapter	player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	tenth-poison-counter-loses-game-after-fynn-leaves	unsupported	adapter	setup.player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	triggers-once-per-deathtouch-creature-not-by-damage-amount	partial	adapter	player.counters
@@ -1337,7 +1333,6 @@ scenarios/cards/game-trail.yaml	only-another-game-trail-in-hand-enters-tapped	pa
 scenarios/cards/game-trail.yaml	put-onto-battlefield-tapped-still-enters-tapped-when-revealing	unsupported	adapter	activate.mana
 scenarios/cards/garna-bloodfist-of-keld.yaml	attacking-creature-dies-in-combat-draws	fail	untriaged	step 5 expect: alice's hand has 0 cards, not 1; bob has 19 life, not 20
 scenarios/cards/garna-bloodfist-of-keld.yaml	attacking-creature-dies-to-spell-in-end-of-combat-draws	fail	untriaged	step 7 expect: alice's hand has 0 cards, not 1; bob has 17 life, not 18
-scenarios/cards/garna-bloodfist-of-keld.yaml	deals-damage-with-lifelink	fail	untriaged	step 3 expect: alice has 20 life, not 21
 scenarios/cards/garna-bloodfist-of-keld.yaml	token-dying-triggers	unsupported	adapter	setup.object.token_of
 scenarios/cards/garruk-cursed-huntsman.yaml	minus-three-illegal-target-does-not-draw	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/garruk-cursed-huntsman.yaml	minus-three-indestructible-target-still-draws	unsupported	adapter	step 0 activate: which ability
@@ -1541,7 +1536,6 @@ scenarios/cards/gutless-plunderer.yaml	no-attack-no-trigger	fail	untriaged	step 
 scenarios/cards/gutless-plunderer.yaml	raid-keeps-one-on-top-and-bins-the-rest	prompt	untriaged	step 3 pass_until: OrderCards asked of alice
 scenarios/cards/gutless-plunderer.yaml	raid-may-put-none-back	prompt	untriaged	step 3 pass_until: OrderCards asked of alice
 scenarios/cards/guttersnipe.yaml	copied-spell-is-not-cast-and-does-not-trigger	unsupported	adapter	step 4 pass_until: label keep
-scenarios/cards/guttersnipe.yaml	does-not-target-and-deals-damage-not-life-loss	fail	untriaged	step 2 expect: alice has 20 life, not 22
 scenarios/cards/haazda-marshal.yaml	does-not-trigger-with-two-attackers-but-resolves-if-dropped-to-two-after-triggering	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/cards/haazda-marshal.yaml	resolves-even-after-all-attackers-including-marshal-leave	fail	untriaged	step 15 expect: nothing fits soldier: token: true, name: Soldier Token, controller: alice; tokens without a label: []; alice's tokens are {}, not {"Soldier": 1}
 scenarios/cards/haazda-snare-squad.yaml	attack-trigger-targets-on-stack-pays-once-on-resolution-and-prevents-block	fail	untriaged	step 13 illegal: accepted an illegal move: Cast(Play { card: "lions_b", targets: None, pay: None, x: None })
@@ -1572,7 +1566,6 @@ scenarios/cards/harrier-strix.yaml	targeting-already-tapped-ward-creature-trigge
 scenarios/cards/harvester-of-misery.yaml	enters-trigger-locks-affected-creatures-at-resolution	unsupported	adapter	step 10 activate: which ability
 scenarios/cards/harvester-of-souls.yaml	simultaneous-board-wipe-triggers-for-other-nontoken-creatures-only	unsupported	adapter	setup.object.token_of
 scenarios/cards/haunted-cloak.yaml	cloak-destroyed-before-combat-prevents-attacking	unsupported	adapter	cast.mode
-scenarios/cards/haunted-cloak.yaml	moving-cloak-removes-haste-from-first-creature	fail	untriaged	step 6 expect: lions_a lacks vigilance; lions_a lacks trample; lions_a lacks haste
 scenarios/cards/haunted-dead.yaml	activated-ability-only-functions-in-graveyard	fail	untriaged	step 8 expect: dead_gy tapped is false, not true
 scenarios/cards/haunted-dead.yaml	opponent-cannot-activate-from-your-graveyard	fail	untriaged	step 4 expect: dead tapped is false, not true
 scenarios/cards/haunted-fengraf.yaml	creature-put-in-graveyard-in-response-can-be-returned	unsupported	adapter	step 0 activate: which ability
@@ -2173,7 +2166,6 @@ scenarios/cards/midnight-entourage.yaml	leaving-battlefield-kills-aetherborn-red
 scenarios/cards/midnight-entourage.yaml	leaving-battlefield-kills-damaged-aetherborn-with-marked-damage	fail	untriaged	step 0 expect: security power is Some(3), not 4; security toughness is Some(4), not 5
 scenarios/cards/midnight-entourage.yaml	simultaneous-death-with-another-aetherborn-triggers-twice	fail	untriaged	step 0 expect: security power is Some(3), not 4; security toughness is Some(4), not 5
 scenarios/cards/midnight-mayhem.yaml	affects-existing-and-created-gremlins-not-later-entering	fail	untriaged	step 3 expect: gremlin_token lacks menace; gremlin_token lacks lifelink; gremlin_token lacks haste
-scenarios/cards/midnight-reaper.yaml	deals-damage-not-loss-of-life	fail	untriaged	step 3 expect: alice has 19 life, not 20
 scenarios/cards/midnight-reaper.yaml	dies-at-same-time-as-other-nontoken-creatures	unsupported	adapter	setup.object.token_of
 scenarios/cards/midnight-reaper.yaml	other-token-you-control-dying-does-not-trigger	unsupported	adapter	setup.object.token_of
 scenarios/cards/midnight-snack.yaml	counts-all-life-gained-not-net	unsupported	adapter	setup.object.token_of
@@ -4408,7 +4400,7 @@ scenarios/core/toxic.yaml	toxic-does-not-apply-to-creatures-planeswalkers-or-non
 scenarios/core/toxic.yaml	toxic-over-ten-poison-counters-loses-immediately	unsupported	adapter	setup.player.counters
 scenarios/core/toxic.yaml	toxic-ten-poison-counters-loses-immediately-as-sba	unsupported	adapter	setup.player.counters
 scenarios/core/toxic.yaml	toxic-with-double-strike-gives-poison-in-both-damage-steps	partial	adapter	player.counters
-scenarios/core/toxic.yaml	toxic-with-lifelink-gains-life-and-gives-poison	fail	untriaged	step 2 expect: alice has 20 life, not 24
+scenarios/core/toxic.yaml	toxic-with-lifelink-gains-life-and-gives-poison	partial	adapter	player.counters
 scenarios/core/treasure-and-food.yaml	food-ability-uses-stack-costs-two-and-gains-three-life	unsupported	adapter	setup.object.token_of
 scenarios/core/treasure-and-food.yaml	food-is-an-artifact-not-a-creature	unsupported	adapter	setup.object.token_of
 scenarios/core/treasure-and-food.yaml	food-no-summoning-sickness-and-instant-speed	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "food", targets: None, pay: None, x: None })
@@ -4478,7 +4470,7 @@ scenarios/core/wither.yaml	wither-combat-damage-to-player-and-planeswalker-is-no
 scenarios/core/wither.yaml	wither-kills-indestructible-creature-at-zero-toughness	fail	untriaged	step 3 expect: ram damage is 0, not 1
 scenarios/core/wither.yaml	wither-noncombat-damage-and-lki-after-leaving-battlefield	fail	untriaged	step 2 expect: immolator power is Some(3), not 4; immolator toughness is Some(2), not 3
 scenarios/core/wither.yaml	wither-prevented-damage-places-no-or-reduced-minus-counters	fail	untriaged	step 2 expect: vampire zone is graveyard, not battlefield
-scenarios/core/wither.yaml	wither-with-lifelink-and-deathtouch	fail	untriaged	step 3 expect: giga_a zone is battlefield, not graveyard; alice has 25 life, not 28
+scenarios/core/wither.yaml	wither-with-lifelink-and-deathtouch	fail	untriaged	step 3 expect: giga_a zone is battlefield, not graveyard
 scenarios/core/zone-queries.yaml	activation-restriction-no-cards-in-hand-checked-only-on-activation	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "tome", targets: None, pay: Some(["p1", "p2"]), x: None })
 scenarios/core/zone-queries.yaml	crackling-drake-counts-owned-instants-and-sorceries-in-exile-and-graveyard	unsupported	adapter	cast.using
 scenarios/core/zone-queries.yaml	huskburster-swarm-cost-reduction-updates-as-exiled-creatures-enter-and-leave	fail	untriaged	step 6 cast: refused a legal move: Cast(Play { card: "swarm_a", targets: None, pay: Some(["s1", "s2", "s3", "s4", "s5"]), x: None })
@@ -4489,12 +4481,11 @@ scenarios/core/zone-queries.yaml	upkeep-intervening-if-emptying-hand-in-response
 scenarios/core/zone-queries.yaml	upkeep-intervening-if-hand-thresholds-and-no-retroactive-trigger	unsupported	adapter	start in end
 scenarios/interactions/auras-equipment-and-type-changes.yaml	starlight-snare-falls-off-deanimated-vehicle-allowing-untap-unlike-animated-land	unsupported	adapter	activate.tap
 scenarios/interactions/cant-rules-and-golden-rule.yaml	giant-cindermaw-allows-life-loss-and-trigger-while-blocking-gain-triggers-and-cost-reduction	fail	untriaged	step 3 expect: alice has 24 life, not 20; 2 on the stack, not 1
-scenarios/interactions/combat-damage-assignment-and-keywords.yaml	double-strike-deathtouch-trample-multi-block-clears-blockers	fail	untriaged	step 2 pass_until: refused the damage [("vindicator", [("sentry_a", 1), ("sentry_b", 1), ("bob", 3)])]
-scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-lifelink-turns-on-twinblade-paladin-double-strike-mid-combat	fail	untriaged	step 0 expect: paladin lacks first strike; paladin lacks lifelink
+scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-lifelink-turns-on-twinblade-paladin-double-strike-mid-combat	fail	untriaged	step 0 expect: paladin lacks first strike
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-poison-sba-ends-game-before-regular-damage	unsupported	adapter	setup.player.counters
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	fynn-double-strike-triggers-in-both-combat-damage-steps	partial	adapter	player.counters
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	prevented-combat-damage-suppresses-and-reduces-greatwurm-triggers	fail	untriaged	step 6 expect: bank zone is graveyard, not battlefield; 2 on the stack, not 1
-scenarios/interactions/combat-damage-assignment-and-keywords.yaml	trample-deathtouch-lifelink-vs-indestructible-and-fog-bank	fail	untriaged	step 2 pass_until: refused the damage [("colossus", [("ooze", 1), ("bank", 1), ("bob", 9)])]
+scenarios/interactions/combat-damage-assignment-and-keywords.yaml	trample-deathtouch-lifelink-vs-indestructible-and-fog-bank	fail	untriaged	step 3 expect: bank zone is graveyard, not battlefield; alice has 31 life, not 30
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	attacking-status-persists-through-end-of-combat-and-clears-before-extra-combat	fail	untriaged	step 8 expect: cub zone is graveyard, not exile
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	aurelia-extra-combat-retriggers-beginning-of-combat-and-enables-ferocious	fail	untriaged	step 3 expect: aurelia power is Some(6), not 7; aurelia toughness is Some(7), not 8; aurelia counters is {PlusOnePlusOne: 3}, not +1/+1: 4
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	aurelia-savage-ventmaw-mana-persists-and-accumulates-across-extra-combat	fail	untriaged	step 5 expect: alice's mana is {}, not R: 3, G: 3
@@ -4800,7 +4791,6 @@ scenarios/templates/damage-3.yaml	dingus-staff-multiple-creatures-dying-simultan
 scenarios/templates/damage-3.yaml	dingus-staff-removed-before-trigger-resolves-still-deals-damage	fail	untriaged	step 7 expect: bob has 20 life, not 18; alice has 18 life, not 20
 scenarios/templates/damage-3.yaml	dingus-staff-triggers-when-creature-token-dies	unsupported	adapter	setup.object.token_of
 scenarios/templates/damage-3.yaml	dingus-staff-uses-last-known-controller-not-owner	fail	untriaged	step 8 expect: bob has 20 life, not 18; alice has 18 life, not 20
-scenarios/templates/damage-3.yaml	electric-eel-self-is-damage-source-with-lifelink	fail	untriaged	step 3 expect: alice has 19 life, not 20; 0 on the stack, not 1
 scenarios/templates/damage-3.yaml	karplusan-yeti-leaves-battlefield-before-resolution-still-deals-damage	unsupported	adapter	cast.mode
 scenarios/templates/damage-3.yaml	psionic-sliver-deals-2-to-planeswalker-and-3-to-itself	unsupported	adapter	activate.from
 scenarios/templates/damage-3.yaml	psionic-sliver-deals-2-to-player-and-lethal-3-to-itself	unsupported	adapter	activate.from
