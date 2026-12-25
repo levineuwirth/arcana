@@ -83,50 +83,68 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: 4,
             })
             .with_transform_back(back)
-            // ETB: choose one or both — destroy all legendary / destroy all nonlegendary.
+            // ETB: choose one or both. A trigger's modes are chosen one at a
+            // time, so "both" is a third mode.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: etb_modal,
+                effect: modal_dispatch_placeholder,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_modes(1, vec![
+                arcana_core::triggers::TriggerMode {
+                    description: "Destroy all legendary creatures.".into(),
+                    target_requirements: Vec::new(),
+                    effect: destroy_legendary,
+                },
+                arcana_core::triggers::TriggerMode {
+                    description: "Destroy all nonlegendary creatures.".into(),
+                    target_requirements: Vec::new(),
+                    effect: destroy_nonlegendary,
+                },
+                arcana_core::triggers::TriggerMode {
+                    description: "Destroy all legendary creatures. Destroy all nonlegendary creatures.".into(),
+                    target_requirements: Vec::new(),
+                    effect: destroy_both,
+                },
+            ])
             // GAP: back-face attack trigger (remove ALL counters) inexpressible — no
             //      Effect::RemoveAllCounters. Back-face upkeep trigger inexpressible —
             //      no "dealt combat damage since your last turn" tracker. See module doc.
     )
 }
 
-fn etb_modal(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // Mode A: destroy all legendary creatures.
-    let legendary_filter = ObjectFilter::creature()
-        .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY));
-    let legendary_ids = arcana_core::script::ids_matching(state, &legendary_filter, trig.controller);
+fn modal_dispatch_placeholder(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    Vec::new()
+}
 
-    // Mode B: destroy all nonlegendary creatures.
-    let nonlegendary_filter = ObjectFilter::creature()
-        .without_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY));
-    let nonlegendary_ids = arcana_core::script::ids_matching(state, &nonlegendary_filter, trig.controller);
-
-    // Both modes: destroy all legendary then all nonlegendary.
-    let mut effects = Vec::new();
-    effects.push(Effect::ForEach {
-        targets: legendary_ids,
+fn destroy_all(state: &GameState, trig: &PendingTrigger, filter: ObjectFilter) -> Effect {
+    Effect::ForEach {
+        targets: arcana_core::script::ids_matching(state, &filter, trig.controller),
         effect: Box::new(Effect::DestroyPermanent {
             target: arcana_core::objects::NULL_OBJECT_ID,
         }),
-    });
-    effects.push(Effect::ForEach {
-        targets: nonlegendary_ids,
-        effect: Box::new(Effect::DestroyPermanent {
-            target: arcana_core::objects::NULL_OBJECT_ID,
-        }),
-    });
+    }
+}
+
+fn legendary() -> SupertypeSet {
+    SupertypeSet::new().with(SupertypeSet::LEGENDARY)
+}
+
+fn destroy_legendary(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![destroy_all(state, trig, ObjectFilter::creature().with_supertypes(legendary()))]
+}
+
+fn destroy_nonlegendary(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![destroy_all(state, trig, ObjectFilter::creature().without_supertypes(legendary()))]
+}
+
+/// Both modes, in printed order (CR 700.2).
+fn destroy_both(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let mut effects = destroy_legendary(state, trig, reg);
+    effects.extend(destroy_nonlegendary(state, trig, reg));
     effects
 }

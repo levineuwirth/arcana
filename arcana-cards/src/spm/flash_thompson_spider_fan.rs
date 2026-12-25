@@ -6,12 +6,8 @@
 //!  • Heckle — Tap target creature.
 //!  • Hero Worship — Untap target creature."
 //!
-//! GAP (fidelity): triggered abilities have no modal dispatch (modal
-//! is a SpellAbilityDef-only feature), so the "choose one or both"
-//! selection is not expressible. Wired as both modes firing: tap one
-//! target creature and untap a second target creature. Both individual
-//! effects (Tap / Untap) are faithful; the player simply can't decline
-//! a mode or repeat-target a single mode.
+//! A trigger's modes are chosen one at a time as it goes on the stack, so
+//! "both" is a third mode with a target for each half.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -50,15 +46,50 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: tap_then_untap,
+                effect: modal_dispatch_placeholder,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![
-                    TargetRequirement::target_creature(),
-                    TargetRequirement::target_creature(),
-                ],
-            }),
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_modes(1, vec![
+                arcana_core::triggers::TriggerMode {
+                    description: "Heckle — Tap target creature.".into(),
+                    target_requirements: vec![TargetRequirement::target_creature()],
+                    effect: heckle,
+                },
+                arcana_core::triggers::TriggerMode {
+                    description: "Hero Worship — Untap target creature.".into(),
+                    target_requirements: vec![TargetRequirement::target_creature()],
+                    effect: hero_worship,
+                },
+                arcana_core::triggers::TriggerMode {
+                    description: "Heckle — Tap target creature. Hero Worship — Untap target creature.".into(),
+                    target_requirements: vec![
+                        TargetRequirement::target_creature(),
+                        TargetRequirement::target_creature(),
+                    ],
+                    effect: tap_then_untap,
+                },
+            ]),
     )
+}
+
+fn modal_dispatch_placeholder(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    Vec::new()
+}
+
+fn heckle(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    match trig.targets.targets.first() {
+        Some(TargetChoice::Object(id)) => vec![Effect::Tap { target: *id }],
+        _ => Vec::new(),
+    }
+}
+
+fn hero_worship(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    match trig.targets.targets.first() {
+        Some(TargetChoice::Object(id)) => vec![Effect::Untap { target: *id }],
+        _ => Vec::new(),
+    }
 }
 
 fn tap_then_untap(

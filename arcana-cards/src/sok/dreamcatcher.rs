@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Dreamcatcher — `{U}` 1/1 Creature — Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, you may sacrifice this creature. If you do, draw a card."
-//! GAP: Spirit/Arcane type filter not expressible; using Any-caster SpellCast as closest.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -17,6 +16,7 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Dreamcatcher");
     let spirit_sub = reg.interner_mut().intern("Spirit");
+    let arcane = reg.interner_mut().intern("Arcane");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit_sub);
 
@@ -36,9 +36,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {
-                filter: None,
-                caster: ControllerConstraint::Any,
-            },
+                    filter: Some(
+                        arcana_core::targets::ObjectFilter::new()
+                            .with_subtypes_any(vec![spirit_sub, arcane]),
+                    ),
+                    caster: ControllerConstraint::You,
+                },
                 intervening_if: None,
                 effect: dreamcatcher_trigger,
                 trigger_zones: vec![Zone::Battlefield],
@@ -48,10 +51,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "…you may sacrifice this creature. If you do, draw a card."
 fn dreamcatcher_trigger(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::SacrificePermanent { target: trig.source },
+            Effect::DrawCards { player: trig.controller, count: 1 },
+        ])),
+        otherwise: None,
+    }]
 }
