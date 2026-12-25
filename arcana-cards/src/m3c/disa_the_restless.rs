@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let lhurgoyf_filter = script::subtype_filter(reg, "Lhurgoyf")
+    let lhurgoyf_filter = script::subtype_filter(reg, "Lhurgoyf").permanent_card()
         .controlled_by(ControllerConstraint::You);
 
     reg.register(

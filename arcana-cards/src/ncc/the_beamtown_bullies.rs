@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             .without_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 },
             ],
             is_mana_ability: false,

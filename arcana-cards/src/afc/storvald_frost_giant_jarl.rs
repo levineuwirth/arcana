@@ -9,10 +9,8 @@
 //! * Whenever Storvald enters or attacks, choose one or both —
 //!     • Target creature has base P/T 7/7 until end of turn.
 //!     • Target creature has base P/T 1/1 until end of turn.
-//!   (The choose-one-or-both modal isn't expressible on a triggered ability,
-//!   so each of the two triggers — enters and attacks — wires only the 7/7
-//!   mode against a single target creature; the modal and the 1/1 mode are
-//!   GAP'd.)
+//!   (Each of the two triggers, enters and attacks, has three modes: either
+//!   half, or both with a target for each.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -56,36 +54,79 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: set_seven_seven,
+                effect: modal_dispatch_placeholder,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![TargetRequirement::target_creature()],
+                target_requirements: Vec::new(),
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: set_seven_seven,
+                effect: modal_dispatch_placeholder,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![TargetRequirement::target_creature()],
-            }),
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_modes(1, one_or_both())
+            .with_trigger_modes(2, one_or_both()),
     )
 }
 
-fn set_seven_seven(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: choose-one-or-both modal on a triggered ability isn't expressible;
-    // only the base 7/7 mode is wired (the 1/1 mode is omitted).
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::SetBasePT {
-        target: *id,
-        power: 7,
-        toughness: 7,
-        duration: Duration::EndOfTurn,
-    }]
+/// "Choose one or both —": either half, or both with a target for each.
+fn one_or_both() -> Vec<arcana_core::triggers::TriggerMode> {
+    let seven = "Target creature has base power and toughness 7/7 until end of turn.";
+    let one = "Target creature has base power and toughness 1/1 until end of turn.";
+    vec![
+        arcana_core::triggers::TriggerMode {
+            description: seven.into(),
+            target_requirements: vec![TargetRequirement::target_creature()],
+            effect: set_seven_seven,
+        },
+        arcana_core::triggers::TriggerMode {
+            description: one.into(),
+            target_requirements: vec![TargetRequirement::target_creature()],
+            effect: set_one_one,
+        },
+        arcana_core::triggers::TriggerMode {
+            description: format!("{seven} {one}"),
+            target_requirements: vec![
+                TargetRequirement::target_creature(),
+                TargetRequirement::target_creature(),
+            ],
+            effect: set_both,
+        },
+    ]
+}
+
+fn modal_dispatch_placeholder(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    Vec::new()
+}
+
+/// The `nth` target gets base power and toughness `size`/`size`.
+fn set_base(trig: &PendingTrigger, nth: usize, size: i32) -> Vec<Effect> {
+    match trig.targets.targets.get(nth) {
+        Some(TargetChoice::Object(id)) => vec![Effect::SetBasePT {
+            target: *id,
+            power: size,
+            toughness: size,
+            duration: Duration::EndOfTurn,
+        }],
+        _ => Vec::new(),
+    }
+}
+
+fn set_seven_seven(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    set_base(trig, 0, 7)
+}
+
+fn set_one_one(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    set_base(trig, 0, 1)
+}
+
+/// Both modes, in printed order (CR 700.2).
+fn set_both(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let mut effects = set_base(trig, 0, 7);
+    effects.extend(set_base(trig, 1, 1));
+    effects
 }

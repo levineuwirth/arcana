@@ -59,7 +59,7 @@ fn dies_each_player_seek(
     let effects: Vec<Effect> = all_players.into_iter().map(|p| {
         Effect::TutorToHand {
             player: p,
-            filter: ObjectFilter::permanent().without_types(TypeLine::LAND.into()).with_max_cmc(2),
+            filter: ObjectFilter::new().without_types(TypeLine::LAND.into()).with_max_cmc(2),
             reveal: false,
         }
     }).collect();

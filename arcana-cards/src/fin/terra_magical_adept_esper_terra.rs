@@ -124,7 +124,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::new().with_types(TypeLine::ENCHANTMENT.into()),
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             })
             // Trance activated ability: {4}{R}{G}, {T}: transform.

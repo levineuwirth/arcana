@@ -5,10 +5,8 @@
 //! each of that player's opponents draws three cards."
 //!
 //! "That player" is read via `trig.triggering_caster()`; their opponents
-//! via `script::opponents`. The self-sacrifice uses the name-filtered
-//! `Effect::Sacrifice` idiom.
-//! // GAP: fidelity — the "if you do" linkage between the sacrifice and
-//! // the draws is not enforced (both effects are sequenced).
+//! via `script::opponents`. The draws happen only if this is still its
+//! controller's to sacrifice.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -16,7 +14,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -55,19 +53,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn break_standstill(
     state: &GameState,
     trig: &PendingTrigger,
-    reg: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(caster) = trig.triggering_caster() else {
         return Vec::new();
     };
-    let mut effects = vec![Effect::Sacrifice {
-        player: trig.controller,
-        filter: ObjectFilter {
-            name: reg.interner().lookup("Standstill"),
-            ..ObjectFilter::default()
-        },
-        count: 1,
-    }];
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    let mut effects = vec![Effect::SacrificePermanent { target: trig.source }];
     for p in script::opponents(state, caster) {
         effects.push(Effect::DrawCards {
             player: p,

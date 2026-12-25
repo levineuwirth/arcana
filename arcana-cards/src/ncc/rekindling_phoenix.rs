@@ -90,7 +90,7 @@ fn dies_make_token(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry
                     },
                 },
                 count: TargetCount::Exactly(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
         }],
     };

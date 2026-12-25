@@ -57,7 +57,7 @@ fn maybe_cheat_goblin(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let goblin_filter = arcana_core::script::subtype_filter(reg, "Goblin");
+    let goblin_filter = arcana_core::script::subtype_filter(reg, "Goblin").permanent_card();
     // GAP: reveal-top-then-conditional-battlefield-or-graveyard not modeled;
     // using TutorToBattlefield as best effort (always puts a Goblin into play if found).
     vec![Effect::OptionalPayment {

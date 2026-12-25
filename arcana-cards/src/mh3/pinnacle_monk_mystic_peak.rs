@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY)),
         },
         count: TargetCount::Exactly(1),
-        controller: None,
+        controller: Some(ControllerConstraint::You),
     };
 
     reg.register(

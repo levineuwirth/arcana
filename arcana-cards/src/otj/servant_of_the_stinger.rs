@@ -41,10 +41,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             // GAP intervening-if: "if you've committed a crime this turn" —
             // no crime-tracking condition predicate is available; the gate is
-            // omitted (the trigger fires unconditionally as a best-effort
-            // partial). The "you may sacrifice this creature. If you do,
-            // search..." optional-sacrifice-then-tutor is also not expressible
-            // as one effect; we tutor a card to hand directly.
+            // omitted, so the trigger fires on every hit. The sacrifice is
+            // asked as it resolves, and the search follows only if it is made.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -61,17 +59,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "…you may sacrifice this creature. If you do, search your library for a
+/// card, put it into your hand, then shuffle."
 fn tutor_a_card(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the "you may sacrifice this creature. If you do, ..." optional
-    // self-sacrifice cost on the resolution is not expressible inside a
-    // triggered-ability effect; the tutor is emitted unconditionally.
-    vec![Effect::TutorToHand {
+    // GAP: "if you've committed a crime this turn" — nothing records a
+    // crime, so the ability triggers on every hit.
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::default(),
-        reveal: false,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::SacrificePermanent { target: trig.source },
+            Effect::TutorToHand {
+                player: trig.controller,
+                filter: ObjectFilter::default(),
+                reveal: false,
+            },
+        ])),
+        otherwise: None,
     }]
 }

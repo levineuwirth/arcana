@@ -57,7 +57,7 @@ fn search_mercenary(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Mercenary")
+    let filter = script::subtype_filter(reg, "Mercenary").permanent_card()
         .with_max_cmc(3);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,

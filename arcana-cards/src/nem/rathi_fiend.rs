@@ -78,7 +78,7 @@ fn etb_each_loses_3(state: &GameState, _trig: &PendingTrigger, _reg: &CardRegist
 }
 
 fn tutor_mercenary(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Mercenary").with_max_cmc(3);
+    let filter = script::subtype_filter(reg, "Mercenary").permanent_card().with_max_cmc(3);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter,

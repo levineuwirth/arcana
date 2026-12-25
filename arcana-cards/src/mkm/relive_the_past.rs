@@ -14,7 +14,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 },
                 TargetRequirement {
                     filter: TargetFilter::Card {
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::new().with_types(TypeLine::LAND.into()),
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 },
                 TargetRequirement {
                     filter: TargetFilter::Card {
@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             .with_types(TypeLine::ENCHANTMENT.into()),
                     },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 },
             ],
             modal: None,

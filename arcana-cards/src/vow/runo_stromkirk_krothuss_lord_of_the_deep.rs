@@ -25,7 +25,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -95,7 +97,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             filter: ObjectFilter::creature(),
                         },
                         count: TargetCount::UpTo(1),
-                        controller: None,
+                        controller: Some(ControllerConstraint::You),
                     },
                 ],
             }),

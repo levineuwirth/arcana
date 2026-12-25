@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             .with_types(TypeLine::LAND.into()),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             },
         ),

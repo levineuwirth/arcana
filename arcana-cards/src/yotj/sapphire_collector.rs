@@ -84,7 +84,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         )),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

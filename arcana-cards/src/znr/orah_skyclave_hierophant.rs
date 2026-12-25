@@ -69,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: target_filter,
                 }.owned_by(ControllerConstraint::You),
                 count: TargetCount::Exactly(1),
-                controller: None,
+                controller: Some(ControllerConstraint::You),
             }],
         })
         .with_trigger_targets(1, lesser_mana_value_than_the_dying),

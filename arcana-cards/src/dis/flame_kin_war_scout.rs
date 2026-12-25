@@ -6,12 +6,9 @@
 //!
 //! Modelled as a battlefield-bound `ZoneChange` trigger filtered to
 //! creatures, with a self-id guard in the resolver to enforce the
-//! "another creature" clause. The "sacrifice this creature, if you
-//! do, …" rider has no first-class `SacrificeSelf` effect in the
-//! catalog; the resolver substitutes `DestroyPermanent` on the
-//! source as the closest available stand-in and notes the gap. The
-//! 4 damage is sourced from this creature (LKI carries the source
-//! through its own destruction).
+//! "another creature" clause. The damage happens only if this is
+//! still its controller's to sacrifice, and is sourced from this
+//! creature as it last existed.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -67,11 +64,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "When another creature enters, sacrifice this creature. If you
 /// do, this creature deals 4 damage to that creature." The
 /// `another` rider is enforced by comparing the entering object's
-/// id against `trig.source`. The sacrifice is approximated with
-/// `DestroyPermanent` on the source; the 4 damage to the entering
-/// creature carries `trig.source` as its source via LKI.
+/// id against `trig.source`. The 4 damage to the entering creature
+/// carries `trig.source` as its source via LKI.
 fn on_another_creature_enters(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -81,11 +77,15 @@ fn on_another_creature_enters(
     if entered == trig.source {
         return Vec::new();
     }
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
     vec![
-        // GAP: no SacrificeSelf effect in the catalog; DestroyPermanent
-        // on the source is used as the closest stand-in for the
-        // self-sacrifice clause.
-        Effect::DestroyPermanent { target: trig.source },
+        Effect::SacrificePermanent { target: trig.source },
         Effect::DealDamage {
             target: DamageTarget::Object(entered),
             amount: 4,

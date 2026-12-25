@@ -36,10 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::new().without_types(TypeLine::LAND.into()),
-                    }
-                    .owned_by(ControllerConstraint::You),
+                    },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
                 modal: None,
                 effect: resolve,

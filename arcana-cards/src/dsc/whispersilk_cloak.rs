@@ -2,20 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Whispersilk Cloak — `{3}` artifact — Equipment.
 //! "Equipped creature can't be blocked and has shroud. Equip {2}"
-//! Keyword/restriction-only static: there is no P/T component, so the ETB
-//! install is empty — both grants are documented gaps. The Equip activation
-//! is fully wired via `with_equip`.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Whispersilk Cloak");
@@ -33,25 +26,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_equip(ManaCost::parse("{2}").expect("valid cost"))
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_statics,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(vec![
+                ContinuousEffect::attached_cant_be_blocked(
+                    NULL_OBJECT_ID,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+                ContinuousEffect::attached_keyword(
+                    NULL_OBJECT_ID,
+                    KeywordAbility::Shroud,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ]),
     )
-}
-
-fn etb_install_statics(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "equipped creature can't be blocked and has shroud" — there is no
-    // P/T component; attached_pt covers P/T only (no attached keyword grant
-    // or attached blocking-restriction grant yet).
-    Vec::new()
 }

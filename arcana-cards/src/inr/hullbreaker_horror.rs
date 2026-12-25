@@ -50,25 +50,50 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 caster: ControllerConstraint::You,
             },
             intervening_if: None,
-            effect: bounce_nonland_permanent,
+            effect: modal_dispatch_placeholder,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // Only the second mode (return target nonland permanent) is
-            // modeled — a triggered ability has one effect fn, so the
-            // "choose up to one" modal pick and the "return target spell
-            // you don't control" mode are GAPped.
-            target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(
-                    ObjectFilter::permanent().without_types(TypeLine::LAND.into()),
-                ),
-                count: TargetCount::UpTo(1),
-                controller: None,
-            }],
-        }),
+            target_requirements: Vec::new(),
+        })
+        // "Choose up to one": each mode, and choosing none.
+        .with_trigger_modes(1, vec![
+            arcana_core::triggers::TriggerMode {
+                description: "Return target spell you don't control to its owner's hand.".into(),
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Spell(
+                        ObjectFilter::default().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+                effect: bounce_target,
+            },
+            arcana_core::triggers::TriggerMode {
+                description: "Return target nonland permanent to its owner's hand.".into(),
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::permanent().without_types(TypeLine::LAND.into()),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+                effect: bounce_target,
+            },
+            arcana_core::triggers::TriggerMode {
+                description: "Choose no mode.".into(),
+                target_requirements: Vec::new(),
+                effect: modal_dispatch_placeholder,
+            },
+        ]),
     )
 }
 
-fn bounce_nonland_permanent(
+fn modal_dispatch_placeholder(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    Vec::new()
+}
+
+/// Either mode: the spell or permanent goes to its owner's hand.
+fn bounce_target(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,

@@ -324,6 +324,11 @@ pub enum TargetFilter {
         source_filter: Option<ObjectFilter>,
     },
     /// "Target card in [zone]" — e.g. target card in a graveyard.
+    ///
+    /// Only the kind of zone counts, not the player in it: whose graveyard
+    /// is said by the requirement's `controller` (a card there has its owner
+    /// for one) or by the filter's, and a graveyard target always says it
+    /// (A1.5cz).
     Card { zone: Zone, filter: ObjectFilter },
     /// "Target creature blocking [this creature]" — source-relative
     /// combat pairing (Knight of Dusk, Godo's Irregulars, Flowstone
@@ -751,6 +756,11 @@ pub struct ObjectFilter {
     /// (`GameObject::commodity`) rather than a subtype symbol. "sacrifice
     /// a Treasure" / "for each Clue you control" filters match on this.
     pub commodity: Option<crate::effects::CommodityToken>,
+    /// A "permanent card" or "permanent spell" has at least one permanent
+    /// type, so it is no instant or sorcery (CR 110.4a, 110.4b; A1.5jh).
+    /// Nothing is asked of an object on the battlefield: whatever is there
+    /// is a permanent (CR 110.1).
+    pub permanent_card: bool,
     /// A card-supplied predicate. In a continuous effect's filter it reads
     /// only what [`crate::char_cache`]'s card-function read rule allows.
     pub custom: Option<fn(&GameObject, &GameState) -> bool>,
@@ -763,10 +773,11 @@ impl ObjectFilter {
     /// unset? `exclude_source` is left out, since it compares the object
     /// with an ability's source and says nothing of what the object is;
     /// `only_source` is kept, since it names the one object that matches.
+    /// `permanent_card` is left out: it says nothing of a permanent.
     /// Every field is named, so a new one cannot be forgotten here (A1.5hh).
     pub fn is_unconstrained(&self) -> bool {
         let Self {
-            exclude_source: _, only_source,
+            exclude_source: _, permanent_card: _, only_source,
             types, types_any, not_types, colors, not_colors, tapped,
             subtypes, subtypes_any, not_subtypes, supertypes, not_supertypes,
             keywords, keywords_any, not_keywords, combat_status, controller,
@@ -800,8 +811,17 @@ impl ObjectFilter {
         Self { types: Some(TypeLine::CREATURE.into()), ..Self::default() }
     }
 
-    /// Shorthand: "a permanent of any type".
-    pub fn permanent() -> Self { Self::default() }
+    /// Shorthand: "a permanent of any type". Of a card or a spell, "a
+    /// permanent card" or "a permanent spell"; for any card, use
+    /// [`Self::new`].
+    pub fn permanent() -> Self { Self::default().permanent_card() }
+
+    /// Builder: outside the battlefield, only a card or spell that is a
+    /// permanent one: "a Rebel permanent card".
+    pub fn permanent_card(mut self) -> Self {
+        self.permanent_card = true;
+        self
+    }
 
     /// Builder: exclude only the source object, not other copies of its card.
     pub fn excluding_source(mut self) -> Self {
@@ -1111,6 +1131,9 @@ impl ObjectFilter {
             return false;
         }
         let chars = in_flight.unwrap_or(&obj.characteristics);
+        if self.permanent_card && !obj.zone.is_battlefield() && !chars.types.is_permanent() {
+            return false;
+        }
         // --- type bits: layer-aware when `!base_only` and a copy/type-changing
         // effect is in play (crewed Vehicles, animated lands — A1.5cm); base
         // characteristics (or LKI departure snapshot) otherwise. ---
@@ -2415,6 +2438,28 @@ mod tests {
         let f = TargetFilter::Spell(ObjectFilter::new());
         assert!(!f.matches(&TargetChoice::Object(in_hand),  &s, crate::objects::NULL_OBJECT_ID, 0));
         assert!( f.matches(&TargetChoice::Object(on_stack), &s, crate::objects::NULL_OBJECT_ID, 0));
+    }
+
+    #[test]
+    fn a_permanent_off_the_battlefield_is_a_card_or_spell_of_a_permanent_type() {
+        let mut s = GameState::new(2, 0);
+        let mut check = |zone, types: u16| {
+            let id = s.allocate_object_id();
+            let chars = Characteristics { types: TypeLine(types), ..Default::default() };
+            s.objects.insert(GameObject::new(id, 0, zone, 1, chars));
+            ObjectFilter::permanent().matches(s.objects.get(id).unwrap(), &s, 0)
+        };
+        for zone in [Zone::Graveyard(0), Zone::Hand(0), Zone::Library(0), Zone::Exile, Zone::Stack] {
+            for t in [TypeLine::CREATURE, TypeLine::LAND, TypeLine::ARTIFACT, TypeLine::ENCHANTMENT,
+                TypeLine::PLANESWALKER, TypeLine::BATTLE]
+            {
+                assert!(check(zone, t), "{zone:?} {t}");
+            }
+            assert!(!check(zone, TypeLine::INSTANT) && !check(zone, TypeLine::SORCERY), "{zone:?}");
+        }
+        // On the battlefield it asks nothing, as before.
+        assert!(check(Zone::Battlefield, 0));
+        assert!(ObjectFilter::permanent().is_unconstrained());
     }
 
     #[test]

@@ -84,7 +84,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::new(),
                     },
                     count: TargetCount::UpTo(2),
-                    controller: None,
+                    controller: Some(ControllerConstraint::Any),
                 }],
             })
             .with_triggered_ability(TriggeredAbilityDef {
@@ -104,7 +104,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: ObjectFilter::creature(),
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             }),
     )

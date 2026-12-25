@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     }
                     .owned_by(ControllerConstraint::You),
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
             })
             .with_activated_ability(ActivatedAbilityDef {

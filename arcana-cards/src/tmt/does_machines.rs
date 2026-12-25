@@ -83,7 +83,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             .with_types(TypeLine::ARTIFACT.into()),
                     },
                     count: TargetCount::UpTo(2),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

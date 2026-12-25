@@ -15,7 +15,9 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -70,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: gy_rebel,
                     },
                     count: TargetCount::Exactly(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::You),
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -88,7 +90,7 @@ fn tutor_rebel(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let x = ctx.x_value.unwrap_or(0);
-    let filter = script::subtype_filter(reg, "Rebel").with_max_cmc(x);
+    let filter = script::subtype_filter(reg, "Rebel").permanent_card().with_max_cmc(x);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter,

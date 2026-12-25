@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card { zone: Zone::Graveyard(0), filter: arcana_core::targets::ObjectFilter::creature() },
                     count: TargetCount::UpTo(1),
-                    controller: None,
+                    controller: Some(ControllerConstraint::Any),
                 }],
             }),
     )

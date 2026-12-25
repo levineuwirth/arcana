@@ -653,10 +653,10 @@ impl GameState {
     }
 
     /// What `attachment` is attached to, or was when either of the two left
-    /// the battlefield in this sweep (A1.5dp). A move clears the link on
-    /// whichever permanent stays behind, so it is read from the one that
-    /// left: its snapshot keeps the side it held. An Equipment that has moved
-    /// on from a departed host yields both.
+    /// the battlefield in this sweep (A1.5dp). An Equipment has come off a
+    /// departed host by the time triggers are looked for, so that host is
+    /// read from its own snapshot, which keeps what was attached to it. An
+    /// Equipment that has moved on from a departed host yields both.
     pub(crate) fn hosts_of(&self, attachment: ObjectId) -> impl Iterator<Item = ObjectId> + '_ {
         let host = self.object_or_lki(attachment).and_then(|o| o.attached_to);
         host.into_iter().chain(self.lki.values()
@@ -1205,11 +1205,10 @@ impl GameState {
                 host_obj.attachments.retain(|&a| a != id);
             }
         }
-        for &child in obj.attachments.clone().iter() {
-            if let Some(child_obj) = self.objects.get_mut(child) {
-                child_obj.attached_to = None;
-            }
-        }
+        // What is attached to this object stays attached, to an id that is
+        // gone, until state-based actions are checked: an Aura is put into
+        // the graveyard then, and anything else comes off (CR 704.5m,
+        // 704.5n).
         self.store_lki(obj.clone());
 
         let new_id = self.allocate_object_id();

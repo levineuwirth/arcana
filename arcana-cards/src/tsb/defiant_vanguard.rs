@@ -82,7 +82,7 @@ fn block_destroy(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry
 
 /// {5}, {T}: tutor a Rebel permanent (mv <= 4) to the battlefield.
 fn tutor_rebel(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Rebel").with_max_cmc(4);
+    let filter = script::subtype_filter(reg, "Rebel").permanent_card().with_max_cmc(4);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter,

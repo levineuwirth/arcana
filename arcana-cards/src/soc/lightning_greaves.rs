@@ -1,20 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Lightning Greaves — `{2}` artifact — Equipment.
-//! "Equipped creature has haste and shroud." and "Equip {0}". The Equip half
-//! is wired via `with_equip`; the keyword-only static is not expressible
-//! (attached_pt covers P/T only) — GAP.
+//! "Equipped creature has haste and shroud. Equip {0}"
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lightning Greaves");
@@ -32,24 +26,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_equip(ManaCost::parse("{0}").expect("valid cost"))
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_static,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(vec![
+                ContinuousEffect::attached_keyword(
+                    NULL_OBJECT_ID,
+                    KeywordAbility::Haste,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+                ContinuousEffect::attached_keyword(
+                    NULL_OBJECT_ID,
+                    KeywordAbility::Shroud,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ]),
     )
-}
-
-fn etb_install_static(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "equipped creature has haste and shroud" — attached keyword
-    // grants are not expressible (attached_pt covers P/T only).
-    Vec::new()
 }

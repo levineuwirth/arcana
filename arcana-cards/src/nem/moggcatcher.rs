@@ -57,7 +57,7 @@ fn tutor_goblin(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let goblin_filter = script::subtype_filter(reg, "Goblin");
+    let goblin_filter = script::subtype_filter(reg, "Goblin").permanent_card();
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
         filter: goblin_filter,

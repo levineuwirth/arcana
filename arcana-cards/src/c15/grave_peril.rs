@@ -5,8 +5,8 @@
 //! do, destroy that creature."
 //!
 //! A battlefield-bound ZoneChange trigger on nonblack creatures. The
-//! sacrifice-self half is approximated (no sacrifice-self effect
-//! variant); the destroy reads the entering creature off the trigger.
+//! destroy reads the entering creature off the trigger, and happens only
+//! if this is still its controller's to sacrifice.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -48,20 +48,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// "…sacrifice this enchantment. If you do, destroy that creature."
 fn sac_and_destroy(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(entered) = trig.entering_object() else {
         return Vec::new();
     };
-    // GAP: "sacrifice this enchantment. If you do, ..." — there is no
-    // sacrifice-SELF effect variant (Effect::Sacrifice is a filtered
-    // player choice), so the sacrifice is approximated as destroying the
-    // source, and the destroy of the entering creature is not conditioned
-    // on the sacrifice actually happening.
+    // "If you do": you sacrifice only a permanent you still control.
+    let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
+        && arcana_core::script::target_controller(state, trig.source, trig.controller)
+            == trig.controller;
+    if !yours {
+        return Vec::new();
+    }
     vec![
-        Effect::DestroyPermanent { target: trig.source },
+        Effect::SacrificePermanent { target: trig.source },
         Effect::DestroyPermanent { target: entered },
     ]
 }

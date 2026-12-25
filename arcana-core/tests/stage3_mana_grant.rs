@@ -392,6 +392,9 @@ fn losing_the_counters_the_source_or_control_removes_the_ability() {
         assert!(grants(&s, mine).is_empty(), "it is no longer a creature you control");
         Effect::ChangeControl { target: mine, new_controller: p }.execute(&mut s);
         assert_eq!(grants(&s, mine), vec![GREEN]);
+        // Given back, it is newly controlled and can't tap yet (CR 302.6).
+        assert!(offered(&s, &r, mine).is_empty());
+        s.objects.get_mut(mine).unwrap().status.summoning_sick = false;
 
         // Control of Rishkar: "you" is whoever controls him now.
         Effect::ChangeControl { target: rishkar, new_controller: 1 - p }.execute(&mut s);
