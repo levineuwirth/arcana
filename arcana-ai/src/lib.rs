@@ -21,6 +21,7 @@ pub mod deck_corpus;
 pub mod deckbuild;
 pub mod calibrate;
 pub mod review;
+pub mod drawluck;
 pub mod portable;
 pub mod benchmark;
 pub mod settings;

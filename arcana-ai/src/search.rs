@@ -855,7 +855,7 @@ fn rollout_pays_now(state: &GameState, registry: &CardRegistry) -> bool {
 /// rollout policy until the game is decided or `step_cap` steps elapse,
 /// returning the final state. The shared rollout engine for flat-MC, PIMC, and
 /// IS-MCTS simulations.
-fn play_out(mut state: GameState, mut yld: EngineYield, registry: &CardRegistry,
+pub(crate) fn play_out(mut state: GameState, mut yld: EngineYield, registry: &CardRegistry,
             step_cap: u32, rng: &mut ChaCha8Rng) -> GameState {
     let _diag = arcana_core::diag::rollout();
     let mut steps = 0u32;
