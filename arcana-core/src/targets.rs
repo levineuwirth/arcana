@@ -569,10 +569,8 @@ impl TargetFilter {
     /// Enumerate every legal `TargetChoice` for this filter in the current
     /// state. Drives the legal-action enumerator.
     ///
-    /// For `Player` and player-inclusive filters, players are yielded in
-    /// id order. For object filters, iteration order follows the arena's
-    /// `HashMap`, which is nondeterministic — callers that need a
-    /// reproducible order should sort by id.
+    /// Objects come in id order ([`crate::objects::ObjectArena`]), then
+    /// players in seat order.
     pub fn enumerate_legal<'a>(
         &'a self,
         state: &'a GameState,
