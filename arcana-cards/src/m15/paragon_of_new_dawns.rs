@@ -7,11 +7,8 @@
 //!
 //! No keywords. The "Other white creatures you control get +1/+1" anthem
 //! is a pure static continuous ability (no trigger word, no cost) and is
-//! GAP'd. The {W}, {T} activated ability is wired: it targets a white
-//! creature you control and grants vigilance until end of turn. NOTE:
-//! the "Another" (exclude-source) restriction cannot be expressed in the
-//! target filter; the white-creature-you-control filter is the closest
-//! available form.
+//! GAP'd. The {W}, {T} activated ability is wired: it targets another white
+//! creature you control and grants vigilance until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -61,7 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature()
                             .with_colors(ColorSet::white())
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

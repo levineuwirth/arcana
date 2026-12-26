@@ -922,16 +922,12 @@ pub struct Characteristics {
     /// (must be on a creature) without walking the interner.
     #[serde(default)]
     pub is_fortification: bool,
-    /// CR 716.5d (Saga sacrifice) — for Saga enchantments, the
-    /// printed number of the final chapter (the maximum chapter
-    /// number across the card's chapter triggers). `None` for
-    /// non-Sagas. Synthesized at
-    /// [`crate::registry::CardRegistry::register`] by scanning the
-    /// card's [`TriggerCondition::CounterAdded`] arms whose
-    /// `chapter` field is set, taking the maximum. The
-    /// state-based-action loop reads this directly so it can
-    /// sacrifice the Saga once it has at least this many Lore
-    /// counters AND the chapter ability has fully resolved.
+    /// CR 715.2d — a Saga's final chapter number: the greatest among the
+    /// chapter abilities this face has. `None` for a face that is no Saga or
+    /// has none. Set by [`crate::registry::CardRegistry::register`] on each
+    /// face, so that the engine can ask "is this a Saga with a chapter
+    /// ability" without the registry: for the lore counter each turn
+    /// (CR 715.3c) and the sacrifice (CR 715.4, 704.5s).
     #[serde(default)]
     pub saga_final_chapter: Option<u32>,
     /// CR 702.73a — "this is every creature type" (Changeling CDA;

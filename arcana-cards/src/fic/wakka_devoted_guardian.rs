@@ -59,13 +59,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: combat_damage_destroy_and_grow,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // "destroy up to one target artifact that player controls".
-                // The "that player controls" restriction is a partial:
-                // targets any artifact (the per-controller restriction at
-                // trigger time isn't expressible in a static filter).
+                // GAP: with three or more players, any opponent's: the filter can't name the damaged player.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
+                        ObjectFilter::new().controlled_by(ControllerConstraint::Opponent).with_types(TypeLine::ARTIFACT.into()),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

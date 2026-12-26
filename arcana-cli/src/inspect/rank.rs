@@ -254,12 +254,14 @@ pub(super) mod tests {
     use super::*;
 
     /// 200 decisions of `vmc-material` labeled by PIMC at two small budgets,
-    /// as `search::teacher_corpus` labels them.
+    /// as `search::teacher_corpus` labels them. At this engine seed both budgets
+    /// prefer another move at seven of them; at some seeds they never do.
     pub fn pimc_game(reg: &CardRegistry) -> Game {
+        const ENGINE_SEED: u64 = 23;
         let decks = vec![arcana_ai::deckeval::sample_deck(reg, 5), arcana_ai::deckeval::sample_deck(reg, 7)];
         let mut pilots = [1, 2].map(|s| ValueMcPolicy::with_budget(Box::new(MaterialValue), s, 2, 10, 10));
         let mut teachers = [(2, 20), (4, 40)].map(|(s, c)| PimcPolicy::with_budget(3, decks.clone(), s, c, 10));
-        let (mut state, mut yld) = new_game(decks.clone(), reg, 11);
+        let (mut state, mut yld) = new_game(decks.clone(), reg, ENGINE_SEED);
         let (mut acts, mut labels) = (Vec::new(), Map::new());
         while acts.len() < 200 {
             let EngineYield::PendingDecision { player, legal_actions: legal, .. } = yld else { break };
@@ -277,7 +279,7 @@ pub(super) mod tests {
             acts.push(chosen);
             (state, yld) = step(state, a, reg);
         }
-        Game { key: "capsule:0:0".into(), settings: "pimc 2/20/10".into(), decks: DeckSource::Inline(decks), engine_seed: 11,
+        Game { key: "capsule:0:0".into(), settings: "pimc 2/20/10".into(), decks: DeckSource::Inline(decks), engine_seed: ENGINE_SEED,
             moves: Moves::Indices(acts), labels, stride: Some(1), ending: Ending::Stopped("cap".into()), second: Some("4/40/10".into()) }
     }
 

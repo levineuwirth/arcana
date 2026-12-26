@@ -5,6 +5,7 @@
 //! the bottom of its owner's library."
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -52,8 +53,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: TargetCount::UpTo(1),
                 controller: Some(ControllerConstraint::Any),
             }],
-        }),
+        })
+        .with_trigger_targets(1, another),
     )
+}
+
+/// "Another": not the card this creature became as it died, which has a new
+/// id in the graveyard (CR 400.7).
+fn another(state: &GameState, trig: &PendingTrigger, requirements: &mut Vec<TargetRequirement>) {
+    let card = state.event_log.iter().rev().find_map(|e| match e {
+        GameEvent::ZoneChange { object_id, new_id, .. } if *object_id == trig.source => Some(*new_id),
+        _ => None,
+    });
+    for r in requirements {
+        if let TargetFilter::Card { filter, .. } = &mut r.filter { filter.not_object = card; }
+    }
 }
 
 fn bottom_graveyard_card(

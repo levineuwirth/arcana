@@ -4,9 +4,6 @@
 //!
 //! "When this creature enters, another target creature you control gets
 //! +1/+1 and gains flying until end of turn."
-//!
-//! GAP (minor): the "another" self-exclusion on the target isn't
-//! expressible on the filter; modeled as a creature you control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -52,7 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

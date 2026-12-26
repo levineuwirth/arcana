@@ -4,8 +4,7 @@
 //!
 //! * Flying.
 //! * Whenever this creature attacks, another target attacking creature gains
-//!   flying until end of turn. ("Another" — can't be excluded in the target
-//!   filter, so it's modeled as any attacking creature; minor fidelity gap.)
+//!   flying until end of turn.
 //! * Equip abilities you activate that target this creature cost {2} less to
 //!   activate. (Static cost-reduction — no trigger or cost; not expressible.
 //!   GAP.)
@@ -59,7 +58,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().attacking_only().excluding_source(),
+                    ),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

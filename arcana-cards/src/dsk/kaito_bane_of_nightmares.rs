@@ -28,7 +28,7 @@ use arcana_core::registry::{
     CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -114,7 +114,7 @@ fn plus_one_emblem(_state: &GameState, ctx: &ActivationContext, reg: &CardRegist
                 ObjectFilter {
                     subtypes: Some(vec![ninja]),
                     ..Default::default()
-                },
+                }.controlled_by(ControllerConstraint::You),
                 1,
                 1,
                 Duration::Permanent,

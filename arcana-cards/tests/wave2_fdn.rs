@@ -36,6 +36,7 @@ fn mazemind_tome_exiles_at_four_counters_and_guards_removed_source() {
     let event = GameEvent::CounterAdded {
         object_id: tome_id,
         kind: page,
+        before: 2,
         count: 1,
     };
 

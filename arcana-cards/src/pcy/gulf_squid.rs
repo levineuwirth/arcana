@@ -8,7 +8,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -55,7 +55,7 @@ fn tap_target_player_lands(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Player(p) = target else { return Vec::new(); };
-    let land_filter = ObjectFilter::new().with_types(TypeLine::LAND.into());
+    let land_filter = ObjectFilter::new().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into());
     let ids = script::ids_matching(state, &land_filter, *p);
     vec![Effect::ForEach {
         targets: ids,

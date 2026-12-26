@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 ..ActivationCost::default()
             },
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(ally_filter),
+                filter: TargetFilter::Permanent(ally_filter.excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

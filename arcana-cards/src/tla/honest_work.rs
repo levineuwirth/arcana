@@ -11,8 +11,7 @@
 //! abilities", the subtype/name replacement to a Citizen named Humble
 //! Merchant, and the granted "{T}: Add {C}" mana ability are not expressible
 //! (subtype symbols cannot be interned inside the effect fn; no mana-ability
-//! attached-grant primitive shown). Enchant target widened to any creature
-//! (caster targets the opponent's creature).
+//! attached-grant primitive shown).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -20,7 +19,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -42,8 +41,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // NOTE: controller wording approximated by caster's choice
-            .with_enchant(TargetFilter::Creature)
+            .with_enchant(TargetFilter::Permanent(
+                ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+            ))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

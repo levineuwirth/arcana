@@ -4,9 +4,8 @@
 //!
 //! Oracle:
 //! * "When this creature enters, put a +1/+1 counter on another target
-//!   Elemental you control." → ETB trigger targeting an Elemental you
-//!   control. (The "another" exclusion of the source is not expressible
-//!   in the target filter; the targeting is otherwise faithful.)
+//!   Elemental you control." → ETB trigger targeting another Elemental you
+//!   control.
 //! * "Whenever another creature you control dies, you gain 1 life. If
 //!   that creature was an Elemental, put a +1/+1 counter on this
 //!   creature." → creature-dies trigger; the gain-life half is emitted.
@@ -61,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(etb_filter),
+                    filter: TargetFilter::Permanent(etb_filter.excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

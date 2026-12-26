@@ -49,7 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature()
                             .attacking_only()
-                            .without_subtype_sym(human),
+                            .without_subtype_sym(human)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

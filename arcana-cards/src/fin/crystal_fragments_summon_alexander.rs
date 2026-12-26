@@ -22,14 +22,8 @@
 //! - "{5}{W}{W}: Exile this Equipment, then return it transformed" is modeled
 //!   as a sorcery-speed Transform activation (same posture as Elesh Norn:
 //!   exile-and-return-transformed ≈ Transform).
-//! - The back-face Saga chapters are authored as triggered abilities on the
-//!   CardDefinition. The engine does not support face-gated triggered abilities,
-//!   so they are active regardless of face; this is the established transform-
-//!   Saga modeling (see Elesh Norn // The Argent Etchings).
 //! - Back face's Flying / Saga Construct subtypes are emitted on the back face
-//!   characteristics. The Saga's lore-counter progression after a transform is
-//!   itself engine debt (enters-with applies to the front face); best-effort
-//!   chapter authoring is provided.
+//!   characteristics. The turn in place puts the Saga's first lore counter on it.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -46,7 +40,6 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine, PtValue};
 use arcana_core::effects::KeywordAbility;
@@ -94,6 +87,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            // The chapters are the back face's.
+            .with_trigger_face_gate(3, 1)
+            .with_trigger_face_gate(4, 1)
+            .with_trigger_face_gate(5, 1)
             .with_equip(ManaCost::parse("{1}").expect("valid cost"))
             // Front face: install the "equipped creature gets +1/+1" static on ETB.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -117,21 +114,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: false,
-                face_gate: None,
+                face_gate: Some(0), // front face only
                 effect: transform_activation,
-            })
-            // Back face Saga: add a lore counter on your first main phase.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
@@ -195,15 +179,11 @@ fn transform_activation(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::Transform { target: ctx.source }]
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
+    vec![
+        Effect::Transform { target: ctx.source },
+        // A Saga enters with a lore counter (CR 715.3a).
+        Effect::AddCounters { target: ctx.source, kind: CounterKind::Lore, count: 1 },
+    ]
 }
 
 /// Chapters I and II both prevent all damage that would be dealt to

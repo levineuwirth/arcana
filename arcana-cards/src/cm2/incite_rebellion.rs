@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,7 @@ fn resolve(
 ) -> Vec<Effect> {
     let mut effects = Vec::new();
     for p in script::all_players(state) {
-        let creatures = script::ids_matching(state, &ObjectFilter::creature(), p);
+        let creatures = script::ids_matching(state, &ObjectFilter::creature().controlled_by(ControllerConstraint::You), p);
         let n = creatures.len() as u32;
         effects.push(Effect::DealDamage {
             source: entry.source,

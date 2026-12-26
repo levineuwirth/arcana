@@ -13,7 +13,8 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -77,7 +78,7 @@ fn if_two_islands(
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    let filter = script::subtype_filter(reg, "Island");
+    let filter = script::subtype_filter(reg, "Island").controlled_by(ControllerConstraint::You);
     script::count_matching(s, &filter, you) >= 2
 }
 
@@ -87,7 +88,7 @@ fn if_two_mountains(
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    let filter = script::subtype_filter(reg, "Mountain");
+    let filter = script::subtype_filter(reg, "Mountain").controlled_by(ControllerConstraint::You);
     script::count_matching(s, &filter, you) >= 2
 }
 

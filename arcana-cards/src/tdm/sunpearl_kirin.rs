@@ -12,8 +12,7 @@
 //! Flash + Flying wired. The ETB bounce of an up-to-one nonland permanent
 //! you control is wired; the "if it was a token, draw a card" rider is
 //! GAP'd (no resolution-time was-a-token test once the permanent has left
-//! the battlefield). The "other" self-exclusion is a minor documented
-//! over-permissiveness.
+//! the battlefield).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -60,7 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: TargetFilter::Permanent(
                     ObjectFilter::permanent()
                         .controlled_by(ControllerConstraint::You)
-                        .without_types(TypeLine::LAND.into()),
+                        .without_types(TypeLine::LAND.into())
+                        .excluding_source(),
                 ),
                 count: TargetCount::UpTo(1),
                 controller: None,

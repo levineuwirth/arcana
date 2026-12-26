@@ -35,7 +35,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetRequirement};
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -112,7 +112,7 @@ fn plus_two_gain_life(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let you = ctx.controller;
-    let filter = ObjectFilter::creature();
+    let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
     let n = script::count_matching(state, &filter, you);
     if n == 0 {
         return Vec::new();

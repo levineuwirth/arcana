@@ -17,7 +17,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -64,6 +64,7 @@ fn etb_damage_per_nonbasic(
 ) -> Vec<Effect> {
     // Nonbasic land = LAND type, without the BASIC supertype.
     let nonbasic_land = ObjectFilter::permanent()
+        .controlled_by(ControllerConstraint::You)
         .with_types(TypeLine::LAND.into())
         .without_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
     let effects: Vec<Effect> = script::all_players(state)

@@ -16,6 +16,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -59,7 +60,7 @@ fn each_player_swamp_loss(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let swamp = reg.interner().lookup("Swamp").expect("Swamp interned");
-    let swamp_filter = arcana_core::targets::ObjectFilter::new().with_subtypes_any(vec![swamp]);
+    let swamp_filter = arcana_core::targets::ObjectFilter::new().controlled_by(ControllerConstraint::You).with_subtypes_any(vec![swamp]);
     let effects: Vec<Effect> = script::all_players(state)
         .into_iter()
         .filter_map(|p| {

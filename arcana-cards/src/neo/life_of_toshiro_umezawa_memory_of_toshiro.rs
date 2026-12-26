@@ -31,11 +31,9 @@ use arcana_core::registry::{
     CardFace, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -82,19 +80,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::Lore,
                 count: 1,
             })
-            // "After your draw step, add a lore counter." (CR 716.3)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             // Chapter I — modal (GAP: triggers can't carry modal choice).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -138,7 +123,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             // Chapters I/II live on the front face (the Saga).
-            .with_trigger_face_gate(1, 0)
             .with_trigger_face_gate(2, 0)
             .with_trigger_face_gate(3, 0)
             .with_trigger_face_gate(4, 0)
@@ -161,14 +145,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: add_black,
             }),
     )
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_modal(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

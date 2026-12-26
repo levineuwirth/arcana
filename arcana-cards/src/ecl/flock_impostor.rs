@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Flock Impostor — `{2}{W}` 2/2 white Shapeshifter with Changeling, Flash, Flying.
 //! ETB: "return up to one other target creature you control to its owner's hand"
-//! — modeled as an up-to-1 target over creatures you control. The "other"
-//! (exclude-self) restriction is not separately expressible; documented fidelity gap.
+//! — modeled as an up-to-1 target over other creatures you control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -51,10 +50,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: etb_bounce_own_creature,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // GAP (fidelity): "other" exclude-self not expressible in the filter.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

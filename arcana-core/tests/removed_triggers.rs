@@ -3,12 +3,16 @@
 //! A triggered ability with nothing legal to choose triggers and is removed
 //! as it would go on the stack (CR 603.3d).
 use arcana_core::actions::{Action, ChoiceKind};
+use arcana_core::effects::Effect;
 use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::events::{GameEvent, MoveCause};
+use arcana_core::layers::Duration;
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::describe_event;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
+use arcana_core::triggers::{GrantedTrigger, TriggerFrequency, GRANTED_TRIGGER_ID_BASE};
 use arcana_core::turn::{Phase, Step};
 use arcana_core::types::PlayerId;
 use arcana_core::zones::Zone;
@@ -95,4 +99,35 @@ fn an_ability_with_up_to_one_target_is_not_removed() {
     let s = step(s, Action::PassPriority, &r).0;
     assert_eq!(s.stack.len(), 1);
     assert!(said(&s, &r).is_empty());
+}
+
+/// "Whenever this creature becomes tapped, untap another target permanent.
+/// This ability triggers only once each turn." With nothing else to untap it
+/// has still triggered.
+#[test]
+fn a_removed_ability_has_triggered_once() {
+    let r = arcana_cards::build_catalog();
+    // Nanoform Sentinel's ability, which there can untap the Sentinel itself.
+    let card = r.get(r.card_id_by_name("Nanoform Sentinel").unwrap()).unwrap();
+    let mut def = card.triggered_abilities[0].clone();
+    assert_eq!(def.frequency, TriggerFrequency::OncePerTurn);
+    def.id = GRANTED_TRIGGER_ID_BASE + 1;
+    def.target_requirements[0].filter = TargetFilter::Permanent(ObjectFilter::new().excluding_source());
+    for alone in [true, false] {
+        let mut s = table(&r, 0, &[]);
+        let id = add(&mut s, &r, 0, "Grizzly Bears", Zone::Battlefield);
+        s.objects.get_mut(id).unwrap().granted_triggered_abilities
+            .push(GrantedTrigger { def: def.clone(), duration: Duration::WhileSourceOnBattlefield });
+        if alone {
+            Effect::Tap { target: id }.execute(&mut s);
+            s = step(s, Action::PassPriority, &r).0;
+            assert_eq!(said(&s, &r).len(), 1);
+            Effect::Untap { target: id }.execute(&mut s);
+            s.priority.give_to(0);
+        }
+        add(&mut s, &r, 0, "Forest", Zone::Battlefield);
+        Effect::Tap { target: id }.execute(&mut s);
+        let s = step(s, Action::PassPriority, &r).0;
+        assert_eq!(s.pending_choice.is_none() && s.stack.is_empty(), alone);
+    }
 }

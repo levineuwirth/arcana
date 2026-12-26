@@ -12,6 +12,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -53,7 +54,7 @@ fn create_goblin_tokens(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let goblin_filter = script::subtype_filter(reg, "Goblin");
+    let goblin_filter = script::subtype_filter(reg, "Goblin").controlled_by(ControllerConstraint::You);
     let x = script::count_matching(state, &goblin_filter, ctx.controller) as usize;
     let goblin_id = reg.interner().lookup("Goblin")
         .expect("Goblin interned during register()");

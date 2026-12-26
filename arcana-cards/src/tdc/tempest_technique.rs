@@ -8,8 +8,6 @@
 //! compute fn counts the enchantments the Aura's controller controls (a
 //! type-only filter, no named subtype) — fully expressible.
 //!
-//! NOTE: controller wording ("enchant creature you control") approximated by
-//! caster's choice.
 //! GAP: Storm (not in the usable keyword surface) — `keywords: vec![]`.
 
 use arcana_core::effects::Effect;
@@ -42,7 +40,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            .with_enchant(TargetFilter::Creature)
+            .with_enchant(TargetFilter::Permanent(
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            ))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

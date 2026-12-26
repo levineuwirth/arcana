@@ -68,6 +68,16 @@ pub fn subtype_filter(reg: &CardRegistry, subtype: &str) -> ObjectFilter {
     }
 }
 
+/// The predicate of a filter whose printed quality the card file cannot
+/// yet write: "a card that shares a color with a legendary creature you
+/// control". It matches every object, so the file's reach is what it was
+/// with an open filter, and it makes the filter one that states a quality:
+/// a search with it may fail to find (CR 701.23b), where a search with no
+/// constraint is for "a card" and must find one (CR 701.23d; A1.5jz).
+/// Use it beside the file's GAP note, as
+/// `ObjectFilter { custom: Some(script::unwritten_quality), ..ObjectFilter::new() }`.
+pub fn unwritten_quality(_: &crate::objects::GameObject, _: &GameState) -> bool { true }
+
 /// `true` iff `p` indexes a real player (guards the panicking
 /// [`GameState::player`]).
 fn valid(state: &GameState, p: PlayerId) -> bool {

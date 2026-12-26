@@ -11,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,10 +42,7 @@ fn resolve(
     let TargetChoice::Player(p) = target else { return Vec::new(); };
     // Build filter for creatures controlled by the target player by enumerating ids
     // via script::ids_matching with the target player as the controller-perspective.
-    // We use a creature filter and let the engine restrict by controller via ForEach.
-    // GAP: filter creatures by a specific opponent — script helpers compute "you" perspective only,
-    // so we approximate by destroying all creatures controlled by that player via ids enumeration.
-    let ids = script::ids_matching(state, &ObjectFilter::creature(), *p);
+    let ids = script::ids_matching(state, &ObjectFilter::creature().controlled_by(ControllerConstraint::You), *p);
     let count = ids.len() as u32;
     vec![
         Effect::ForEach {
