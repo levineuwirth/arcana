@@ -176,7 +176,8 @@ fn object_filter_mut(requirement: &mut crate::targets::TargetRequirement) -> Opt
     let mut target = &mut requirement.filter;
     while let TargetFilter::OwnedBy { filter, .. } = target { target = filter; }
     match target {
-        TargetFilter::Card { filter, .. } | TargetFilter::Permanent(filter) => Some(filter),
+        TargetFilter::Card { filter, .. } | TargetFilter::SingleGraveyard(filter)
+            | TargetFilter::Permanent(filter) => Some(filter),
         _ => None,
     }
 }

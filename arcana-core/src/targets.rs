@@ -165,11 +165,33 @@ impl TargetRequirement {
         source_controller: PlayerId,
         x_value: Option<u32>,
     ) -> bool {
-        if !self.count.is_valid_count(selection.len() as u32, x_value) {
-            return false;
-        }
-        selection.targets.iter().all(|c|
-            self.matches_choice(c, state, source, source_controller))
+        self.count.is_valid_count(selection.len() as u32, x_value)
+            && self.legality_of(&selection.targets, state, source, source_controller)
+                .iter().all(|l| *l == TargetLegality::Legal)
+    }
+
+    /// Is each of `chosen`, the targets of this one clause, legal now?
+    ///
+    /// Each is asked for itself, and cards that must come from a single
+    /// graveyard ([`TargetFilter::SingleGraveyard`]) are asked together too:
+    /// the first legal one says which graveyard, and a card in another is
+    /// not legal beside it.
+    pub fn legality_of(
+        &self,
+        chosen: &[TargetChoice],
+        state: &GameState,
+        source: ObjectId,
+        source_controller: PlayerId,
+    ) -> Vec<TargetLegality> {
+        let mut shared = None;
+        chosen.iter().map(|c| {
+            let legal = self.matches_choice(c, state, source, source_controller)
+                && (!self.filter.is_single_graveyard() || {
+                    let zone = c.object_id().and_then(|id| state.objects.get(id)).map(|o| o.zone);
+                    *shared.get_or_insert(zone) == zone
+                });
+            if legal { TargetLegality::Legal } else { TargetLegality::Illegal }
+        }).collect()
     }
 
     /// Legality of a single choice under this requirement (filter AND
@@ -330,6 +352,12 @@ pub enum TargetFilter {
     /// for one) or by the filter's, and a graveyard target always says it
     /// (A1.5cz).
     Card { zone: Zone, filter: ObjectFilter },
+    /// "Target cards from a single graveyard": cards in any one graveyard,
+    /// and all of a clause's targets in the same one (Rag Dealer, Decompose).
+    /// The enumerator offers no set that mixes graveyards, and
+    /// [`TargetRequirement::legality_of`] asks again on resolution. It says
+    /// whose by itself, so the requirement's `controller` is `None`.
+    SingleGraveyard(ObjectFilter),
     /// "Target creature blocking [this creature]" — source-relative
     /// combat pairing (Knight of Dusk, Godo's Irregulars, Flowstone
     /// Salamander). Read from [`GameState::combat`]'s blocker list
@@ -363,6 +391,15 @@ impl TargetFilter {
     /// "A target ... you own"; relative players use the ability's controller.
     pub fn owned_by(self, owner: ControllerConstraint) -> Self {
         Self::OwnedBy { filter: Box::new(self), owner }
+    }
+
+    /// Must the targets of one clause share a graveyard?
+    pub(crate) fn is_single_graveyard(&self) -> bool {
+        match self {
+            Self::SingleGraveyard(_) => true,
+            Self::OwnedBy { filter, .. } => filter.is_single_graveyard(),
+            _ => false,
+        }
     }
 
     /// Was `id` one of these when it was dealt damage? What is still where it
@@ -498,6 +535,13 @@ impl TargetFilter {
                     o.zone.same_kind(*zone)
                         && filter.matches_with_source(o, state, source, source_controller))
             }
+            // Which graveyard is a question for the whole set of targets:
+            // see [`TargetRequirement::legality_of`].
+            (TargetFilter::SingleGraveyard(filter), TargetChoice::Object(id)) => {
+                state.objects.get(*id).is_some_and(|o|
+                    matches!(o.zone, Zone::Graveyard(_))
+                        && filter.matches_with_source(o, state, source, source_controller))
+            }
 
             // --- Source-relative combat pairings ---
             (TargetFilter::CreatureBlockingSource, TargetChoice::Object(id)) => {
@@ -614,6 +658,13 @@ impl TargetFilter {
             }
             TargetFilter::Card { zone, filter } => {
                 for o in state.objects.objects_in_zone_kind(zone.kind()) {
+                    if filter.matches_with_source(o, state, source, source_controller) {
+                        out.push(TargetChoice::Object(o.id));
+                    }
+                }
+            }
+            TargetFilter::SingleGraveyard(filter) => {
+                for o in state.objects.objects_in_zone_kind(Zone::Graveyard(0).kind()) {
                     if filter.matches_with_source(o, state, source, source_controller) {
                         out.push(TargetChoice::Object(o.id));
                     }
@@ -1542,13 +1593,7 @@ pub fn validate_targets_on_resolution(
     source: ObjectId,
     source_controller: PlayerId,
 ) -> Vec<TargetLegality> {
-    selection.targets.iter().map(|c| {
-        if requirement.matches_choice(c, state, source, source_controller) {
-            TargetLegality::Legal
-        } else {
-            TargetLegality::Illegal
-        }
-    }).collect()
+    requirement.legality_of(&selection.targets, state, source, source_controller)
 }
 
 /// Convenience: `true` if *all* chosen targets are still legal.

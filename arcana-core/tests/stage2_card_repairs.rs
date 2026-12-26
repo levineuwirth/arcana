@@ -244,3 +244,29 @@ fn ooze_still_exiles_and_gains_life_after_its_source_leaves() {
     assert_eq!(s.objects.objects_in_zone(Zone::Exile).count(), 1);
     assert_eq!(s.player(0).life, 21);
 }
+
+/// "Defending player exiles two permanents they control": the filter was
+/// "an opponent's" read from the defending player's side, which exiled two
+/// of the attacker's.
+#[test]
+fn bane_of_bala_ged_exiles_two_of_the_defending_players_permanents() {
+    let reg = registry();
+    for (you, foe) in [(0, 1), (1, 0)] {
+        let mut s = table(you);
+        let bane = add(&mut s, &reg, you, "Bane of Bala Ged", Zone::Battlefield);
+        s.objects.get_mut(bane).unwrap().status.summoning_sick = false;
+        add(&mut s, &reg, you, "Grizzly Bears", Zone::Battlefield);
+        for _ in 0..3 { add(&mut s, &reg, foe, "Forest", Zone::Battlefield); }
+        s.turn.phase = Phase::Combat;
+        s.turn.step = Step::DeclareAttackers;
+        s.enter_declare_attackers();
+        let attack = legal_actions(&s, &reg).into_iter()
+            .find(|a| matches!(a, Action::DeclareAttackers { attackers }
+                if attackers.len() == 1 && attackers[0].attacker == bane))
+            .expect("Bane may attack");
+        let s = resolve(step(s, attack, &reg).0, &reg);
+        let owned = |zone, p| s.objects.objects_in_zone(zone).filter(|o| o.owner == p).count();
+        assert_eq!([owned(Zone::Exile, you), owned(Zone::Exile, foe)], [0, 2], "attacking player {you}");
+        assert_eq!([owned(Zone::Battlefield, you), owned(Zone::Battlefield, foe)], [2, 1]);
+    }
+}
