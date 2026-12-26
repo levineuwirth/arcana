@@ -79,6 +79,20 @@ pub enum GameEvent {
         trigger_id: TriggerId,
         controller: PlayerId,
     },
+    /// A triggered ability was removed as it would have gone on the stack,
+    /// because no legal target could be chosen for it, or for any mode of it
+    /// (CR 603.3c-d). It never had a stack entry.
+    TriggerRemoved {
+        source: ObjectId,
+        /// The source's name, if every player could see which card it was.
+        /// Written down here because the source may be gone, or hidden, by
+        /// the time anyone reads this.
+        source_name: Option<SmallString>,
+        trigger_id: TriggerId,
+        controller: PlayerId,
+        /// What it triggered on.
+        trigger_event: Box<GameEvent>,
+    },
     SpellResolved { object_id: ObjectId },
     AbilityResolved { object_id: ObjectId },
     SpellCountered { object_id: ObjectId },
@@ -288,6 +302,7 @@ impl GameEvent {
             SpellCast { .. }
             | AbilityActivated { .. }
             | AbilityTriggered { .. }
+            | TriggerRemoved { .. }
             | SpellResolved { .. }
             | AbilityResolved { .. }
             | SpellCountered { .. }
@@ -377,6 +392,7 @@ impl GameEvent {
 
             AbilityActivated { source, .. }
             | AbilityTriggered { source, .. }
+            | TriggerRemoved { source, .. }
             | DamageDealt { source, .. } => *source,
 
             CreatureAttacks { attacker, .. }
@@ -433,6 +449,7 @@ impl GameEvent {
             SpellCast { controller, .. }
             | AbilityActivated { controller, .. }
             | AbilityTriggered { controller, .. }
+            | TriggerRemoved { controller, .. }
             | BecomesTarget { controller, .. } => *controller,
 
             // SearchedLibrary deliberately does NOT map to a single
