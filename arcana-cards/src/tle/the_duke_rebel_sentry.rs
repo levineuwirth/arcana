@@ -7,9 +7,7 @@
 //! * {T}, Remove a counter from The Duke: Put a +1/+1 counter on another
 //!   target creature you control. It gains hexproof until end of turn. —
 //!   activated ability; the counter-removal cost is modeled as removing a
-//!   +1/+1 counter (the only counter it can have). The target filter is
-//!   "creature you control"; the "another" exclusion is not expressible at
-//!   the filter level (no exclude-source field).
+//!   +1/+1 counter (the only counter it can have).
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
@@ -71,7 +69,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

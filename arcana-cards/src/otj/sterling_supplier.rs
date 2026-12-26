@@ -4,7 +4,7 @@
 //!
 //! * Flying (keyword).
 //! * When this creature enters, put a +1/+1 counter on another target creature
-//!   you control. (The "another" self-exclusion is a fidelity gap.)
+//!   you control.
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
@@ -51,7 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

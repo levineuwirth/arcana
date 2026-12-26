@@ -3,12 +3,6 @@
 //! Weed-Pruner Poplar — `{4}{B}` 3/3 black Treefolk Assassin.
 //! "At the beginning of your upkeep, target creature other than this
 //! creature gets -1/-1 until end of turn."
-//!
-//! GAP: the "other than this creature" target restriction is not
-//! expressible with the demonstrated `ObjectFilter` refinements
-//! (no "exclude source" predicate). The ability still targets any
-//! creature via `TargetRequirement::target_creature()`, but legal
-//! self-targeting is allowed where the oracle forbids it.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -16,7 +10,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -56,7 +52,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: upkeep_shrink_target,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![TargetRequirement::target_creature()],
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }

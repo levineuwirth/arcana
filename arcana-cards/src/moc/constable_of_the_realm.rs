@@ -54,7 +54,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
-                            .without_types(TypeLine::LAND.into()),
+                            .without_types(TypeLine::LAND.into())
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,
@@ -79,7 +80,3 @@ fn exile_until_leaves(
         target: *id,
     }]
 }
-
-// Note: "other ... permanent" (excluding this creature) is approximated; the
-// ObjectFilter lacks a self-exclusion predicate, so Constable itself could be
-// chosen — a minor fidelity gap.

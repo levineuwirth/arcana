@@ -7,8 +7,7 @@
 //! Collect evidence (exile cards with total mana value >= 3 from your
 //! graveyard) is not an expressible ActivationCost field in the provided
 //! catalog, so the second ability is wired with only its {T} cost and
-//! the collect-evidence cost is GAP-noted. The "another" exclusion of
-//! self on the untap target is not separately filterable.
+//! the collect-evidence cost is GAP-noted.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -49,7 +48,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

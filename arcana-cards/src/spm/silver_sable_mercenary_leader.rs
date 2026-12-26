@@ -5,9 +5,7 @@
 //!
 //! Oracle:
 //! * "When Silver Sable enters, put a +1/+1 counter on another target
-//!   creature." — targeted ETB (any creature; the "another"/non-self
-//!   exclusion is a documented fidelity gap, no self-exclusion on the
-//!   target filter).
+//!   creature." — targeted ETB.
 //! * "Whenever Silver Sable attacks, target modified creature you
 //!   control gains lifelink until end of turn." — SelfAttacks trigger
 //!   targeting a creature you control (the "modified" restriction is a
@@ -60,7 +58,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: etb_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![TargetRequirement::target_creature()],
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,

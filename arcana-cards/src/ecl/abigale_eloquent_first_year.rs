@@ -7,10 +7,8 @@
 //! lifelink counter on that creature.
 //!
 //! Keyword line → keywords vec. The ETB is a single targeted trigger
-//! (up to one target creature): strip its abilities, then place the
-//! three keyword counters (modeled as Named counters). "other" is not
-//! expressible in ObjectFilter (no source-exclusion predicate) — the
-//! filter matches any creature, a minor fidelity note.
+//! (up to one other target creature): strip its abilities, then place the
+//! three keyword counters (modeled as Named counters).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -18,7 +16,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -65,7 +65,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 }],

@@ -48,7 +48,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![
                     TargetRequirement {
-                        filter: TargetFilter::Permanent(ObjectFilter::permanent()),
+                        filter: TargetFilter::Permanent(
+                            ObjectFilter::permanent().excluding_source(),
+                        ),
                         count: arcana_core::targets::TargetCount::Exactly(1),
                         controller: None,
                     }

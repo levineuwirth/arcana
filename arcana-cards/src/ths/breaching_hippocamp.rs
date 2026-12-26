@@ -5,10 +5,8 @@
 //! Oracle:
 //! * Flash.
 //! * "When this creature enters, untap another target creature you
-//!   control." — an ETB trigger untapping a targeted creature you
-//!   control. (The "another" self-exclusion is not separately
-//!   expressible in the filter; targeting a creature you control is the
-//!   faithful approximation.)
+//!   control." — an ETB trigger untapping another targeted creature you
+//!   control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -55,7 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

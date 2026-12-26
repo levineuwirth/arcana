@@ -4,8 +4,7 @@
 //! "{T}: Return another target permanent you control and all Auras you
 //! control attached to it to their owner's hand. Activate only during
 //! your turn." The bounce of the chosen permanent is wired; the
-//! attached-Auras rider, the "another" self-exclusion, and the
-//! your-turn-only timing window are GAPs.
+//! attached-Auras rider and the your-turn-only timing window are GAPs.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -39,11 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     .into(),
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement {
-                    // GAP: "another" — no exclude-source predicate on
-                    // ObjectFilter; this card may target itself.
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

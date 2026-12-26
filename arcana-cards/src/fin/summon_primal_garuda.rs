@@ -63,7 +63,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None, effect: chapter_ii_iii,
                 trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::You)),
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
+                    ),
                     count: TargetCount::Exactly(1), controller: None,
                 }],
             })
@@ -72,7 +75,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None, effect: chapter_ii_iii,
                 trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::You)),
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
+                    ),
                     count: TargetCount::Exactly(1), controller: None,
                 }],
             }),

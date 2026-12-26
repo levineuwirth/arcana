@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Garruk, Apex Predator — `{5}{B}{G}` Legendary Planeswalker — Garruk, starting loyalty 5.
 //!
-//! +1: Destroy another target planeswalker. ("another" self-exclusion not
-//!     expressible, but destroy target planeswalker is.)
+//! +1: Destroy another target planeswalker.
 //! +1: Create a 3/3 black Beast creature token with deathtouch.
 //! −3: Destroy target creature. You gain life equal to its toughness. (The
 //!     destroy is implemented; the "gain life equal to its toughness" rider
@@ -57,7 +56,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::permanent().with_types(TypeLine::PLANESWALKER.into()),
+                        ObjectFilter::permanent().with_types(TypeLine::PLANESWALKER.into())
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

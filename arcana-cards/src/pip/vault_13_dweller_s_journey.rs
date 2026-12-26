@@ -7,8 +7,7 @@
 //!     Exile wired via Effect::ExileUntilSourceLeaves (engine returns the
 //!     card when this Saga leaves).
 //!     (GAP: "for each player … that player controls" per-player multi-target
-//!     shape and the "other" self-exclusion not expressible; one up-to-one
-//!     target total.)
+//!     shape not expressible; one up-to-one target total.)
 //! II — You gain 2 life and scry 2.
 //! III — Return two cards exiled with this Saga to the battlefield under their
 //!        owners' control and put the rest on the bottom.
@@ -64,13 +63,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 // GAP: "for each player, … up to one … that player controls"
-                // per-player multi-target shape and the "other" self-exclusion
-                // not expressible; one up-to-one target total.
+                // per-player multi-target shape not expressible; one up-to-one
+                // target total.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::new().with_types_any(TypeLine(
                             TypeLine::ENCHANTMENT | TypeLine::CREATURE,
-                        )),
+                        )).excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

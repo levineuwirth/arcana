@@ -46,7 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: TargetFilter::Permanent(
                             ObjectFilter::creature()
                                 .controlled_by(ControllerConstraint::You)
-                                .with_max_power(2),
+                                .with_max_power(2)
+                                .excluding_source(),
                         ),
                         count: TargetCount::Exactly(1),
                         controller: None,
