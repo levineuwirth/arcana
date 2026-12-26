@@ -33,7 +33,7 @@ use std::process::{Command, ExitCode};
 use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
-    damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
+    control_aura_reason, damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
     graveyard_whose_reason, permanent_card_reason, stub_reason_with_oracle, token_name_reason,
     type_mask_reason,
 };
@@ -377,6 +377,7 @@ fn outcomes_batched<'a>(
             .or_else(|| type_mask_reason(&oracle, &src))
             .or_else(|| permanent_card_reason(&oracle, &src))
             .or_else(|| graveyard_whose_reason(&src))
+            .or_else(|| control_aura_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -657,6 +658,10 @@ fn verify_one(
     }
     // Layer 3h: a graveyard target that does not say whose (A1.5cz).
     if let Some(reason) = graveyard_whose_reason(source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3i: "You control enchanted …" that is not a static ability (A1.5jm).
+    if let Some(reason) = control_aura_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

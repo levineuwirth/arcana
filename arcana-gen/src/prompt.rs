@@ -874,7 +874,7 @@ Single permanent / card target (`id` from the first target):
 - `Effect::ReturnFromGraveyardToHand { target: id }`  ·  `Effect::ReturnFromGraveyardToBattlefield { target: id }`  ·  `Effect::ReturnFromGraveyardWithCounters { target: id, kind: CounterKind::PlusOnePlusOne, count: u32 }` (reanimate with counters applied atomically on entry)
 - `Effect::ReturnFromGraveyardAs { target: id, controller: Some(p), tapped: bool, transformed: bool, counters: vec![], becomes: vec![] }`  — "return it to the battlefield tapped / transformed / under your control / with counters on it". `controller: None` means its owner's control. Never follow a return with a separate `Effect::Transform`, `Effect::Tap` or type or keyword effect: the card has a new id by then and nothing happens. What the text says the returned card then is or has ("It's a Demon in addition to its other types", "It has flying and is an Angel in addition to its other types") goes in `becomes`, written against `NULL_OBJECT_ID` as both source and target, which the engine replaces with the new permanent: `becomes: vec![Effect::InstallContinuousEffect { effect: ContinuousEffect::add_subtypes(NULL_OBJECT_ID, NULL_OBJECT_ID, subtypes, Duration::WhileSourceOnBattlefield) }, Effect::InstallContinuousEffect { effect: ContinuousEffect::grant_keyword(NULL_OBJECT_ID, NULL_OBJECT_ID, KeywordAbility::Flying, Duration::WhileSourceOnBattlefield) }]`. For a condition on the card that died ("if it wasn't a Demon", "nontoken, non-Angel creature"), read `state.last_known_characteristics(id)` or filter the trigger with `.without_subtype_sym(sym)`.
 - `Effect::ReturnFromExileToBattlefield { target: id }`  (blink/flicker return under owner's control)  ·  `Effect::ReturnFromExileUnderControl { target: id, controller: p }` (return from exile under a specific player's control)
-- `Effect::ChangeControl { target: id, new_controller: {BINDING}.controller }`  (PERMANENT gain-control — Mind Control / Take Control class).
+- `Effect::ChangeControl { target: id, new_controller: {BINDING}.controller }`  (a resolving spell or ability that says 'gain control of target …' with no duration — Agent of Treachery). NOT for 'You control enchanted creature' (Mind Control): that is a static ability, `ContinuousEffect::attached_control`.
 - `Effect::ChangeControlEot { target: id, new_controller: {BINDING}.controller }`  (Threaten / Act of Treason — gain control until end of turn; the engine schedules an automatic revert at the next end step). Pair with `Effect::Untap { target: id }` and `Effect::GrantKeyword { target: id, keyword: KeywordAbility::Haste, duration: Duration::EndOfTurn }` for the full Threaten suite.
 - `Effect::ExileFromGraveyard { target: id }`
 - `Effect::AddCounters { target: id, kind: CounterKind::PlusOnePlusOne, count: u32 }`  ·  `Effect::RemoveCounters { .. }`  ·  `Effect::MoveCounter { from: id1, to: id2, kind: CounterKind::PlusOnePlusOne, count: u32 }`. Valid `CounterKind` variants: `PlusOnePlusOne`, `MinusOneMinusOne`, `Loyalty`, `Charge`, `Time`, `Fade`, `Quest`, `Study`, `Poison`, `Energy`, `Shield`, `Stun` (CR 122.1d enforced by the engine — replaces untapping a tapped permanent with removing one stun counter), `Lore`, `Defense`, `Level`, and `Named(SmallString)` for any other named counter (intern the name). Use the matching variant — e.g. "stun counter" → `CounterKind::Stun`, "charge counter" → `CounterKind::Charge` — and only fall back to `Named` for a counter with no dedicated variant.
@@ -1990,7 +1990,7 @@ ATTACHED-GRANT BUILDERS — pass `arcana_core::objects::NULL_OBJECT_ID` as the s
 - 'Enchanted land is an Island.' (NO 'in addition') → the land types are SET (CR 305.7) → `ContinuousEffect::attached_set_land_types(NULL_OBJECT_ID, subs, Duration::WhileSourceOnBattlefield)`; `attached_subtypes` is for 'is a Swamp in addition to its other land types'.
 - 'Enchanted creature gets +P/+T AND has [keyword]' (and any combination) → put ALL matching builders in one `.with_static(vec![...])`.
 
-CONTROL-CHANGE Auras ('You control enchanted creature' — Control Magic, Mind Control) use a two-trigger mutate/revert (NOT an `attached_*` builder): `with_enchant(TargetFilter::Creature)` plus TWO triggered abilities: (1) `id: 1`, `SelfEntersBattlefield` → `vec![Effect::ChangeControl {{ target: host, new_controller: trig.controller }}]` where `host = state.object_or_lki(trig.source).and_then(|o| o.attached_to)`; (2) `id: 2`, `TriggerCondition::SelfLeavesBattlefield`, `trigger_zones: vec![Zone::Battlefield]` → revert control to `host`'s owner (`state.object_or_lki(host).owner`). Guard both with `let Some(host) = ... else {{ return Vec::new(); }}`.
+CONTROL-CHANGE Auras ('You control enchanted creature' — Control Magic, Mind Control): a static ability like the others → `.with_static(vec![ContinuousEffect::attached_control(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield)])`. The engine changes control as the Aura is attached and gives it back as the Aura leaves, so write NO enters or leaves trigger for it and never `Effect::ChangeControl`. Another static line on the card gets its own `.with_static` call; a printed 'When this Aura enters, untap enchanted creature' stays a trigger that does only that.
 
 NOT EXPRESSIBLE — emit faithful bones (name/cost/colors/types + Aura subtype + `with_enchant`) and `// GAP: <reason>` for conditional 'as long as' clauses or unmodeled grants.
 
@@ -3642,6 +3642,19 @@ mod tests {
                 "SYSTEM_PROMPT missing landed primitive {sym}"
             );
         }
+        // "You control enchanted creature" is a static ability (A1.5jm).
+        let mind_control = mk_card(|c| {
+            c.name = "Mind Control".into();
+            c.mana_cost = Some("{3}{U}{U}".into());
+            c.type_line = "Enchantment — Aura".into();
+            c.oracle_text = Some("Enchant creature\nYou control enchanted creature.".into());
+            c.colors = vec!["U".into()];
+        });
+        let aura = user_aura(&mind_control);
+        assert!(aura.contains(
+            "ContinuousEffect::attached_control(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield)"
+        ));
+        assert!(!aura.contains("SelfLeavesBattlefield"), "no trigger gives control back");
         let spell_cat = effect_catalog("entry");
         for sym in [
             "Effect::DigTopNTo",

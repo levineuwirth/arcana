@@ -704,6 +704,21 @@ pub fn permanent_card_reason(oracle: &str, source: &str) -> Option<String> {
     ))
 }
 
+/// "You control enchanted creature" that is not a static ability (CR 604.1;
+/// A1.5jm): left out, or done by triggers that use the stack.
+pub fn control_aura_reason(oracle: &str, source: &str) -> Option<String> {
+    if !oracle.contains("You control enchanted ") { return None; }
+    let clean = strip_comments(source);
+    let by_trigger = clean.contains("Effect::ChangeControl {");
+    if clean.contains("::attached_control(") && !by_trigger { return None; }
+    Some(format!(
+        "layer-3 control-aura: \"You control enchanted …\" is a static ability but the card {} — \
+         use .with_static(vec![ContinuousEffect::attached_control(NULL_OBJECT_ID, \
+         Duration::WhileSourceOnBattlefield)]) and no Effect::ChangeControl",
+        if by_trigger { "changes control by a trigger" } else { "gives no control" }
+    ))
+}
+
 /// A requirement that targets a card in a graveyard and does not say whose
 /// (A1.5cz). `Zone::Graveyard(0)` is the kind of zone, not player 0's, so it
 /// reaches every graveyard whatever the text says.
@@ -771,6 +786,23 @@ mod tests {
         let permanent = req(yours, "None")
             + "TargetRequirement { filter: TargetFilter::Permanent(ObjectFilter::new()), controller: None }";
         assert!(graveyard_whose_reason(&permanent).is_none());
+    }
+
+    #[test]
+    fn an_aura_controls_by_a_static_ability() {
+        let oracle = "Enchant creature\nYou control enchanted creature.";
+        let static_one = "CardDefinition::new(name, chars).with_enchant(TargetFilter::Creature)\
+            .with_static(vec![ContinuousEffect::attached_control(NULL_OBJECT_ID, WHILE)])";
+        let trigger = "vec![Effect::ChangeControl { target: host, new_controller: trig.controller }]";
+        assert!(control_aura_reason(oracle, static_one).is_none());
+        assert!(control_aura_reason(oracle, trigger).is_some());
+        assert!(control_aura_reason(oracle, &format!("{static_one} {trigger}")).is_some());
+        assert!(control_aura_reason(oracle, "// GAP: attached_control(").is_some());
+        // A card in the catalog, and texts that are not this ability.
+        assert!(control_aura_reason(oracle,
+            include_str!("../../arcana-cards/src/m12/mind_control.rs")).is_none());
+        assert!(control_aura_reason("Gain control of target creature.", trigger).is_none());
+        assert!(control_aura_reason("When you control enchanted creature, draw.", trigger).is_none());
     }
 
     #[test]
