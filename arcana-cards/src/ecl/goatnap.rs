@@ -37,11 +37,12 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    // Threaten-class: only an until-end-of-turn control change exists as a
-    // permanent ChangeControl, so per the catalog guidance emit the
-    // expressible parts (Untap + haste) and GAP the temporary control.
-    // GAP: gain control until end of turn; the conditional Goat +3/+0.
+    // GAP: the +3/+0 if it is a Goat.
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

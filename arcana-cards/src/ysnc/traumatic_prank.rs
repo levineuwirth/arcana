@@ -37,11 +37,13 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: temporary "gain control until end of turn" has no duration
-    // variant (only a permanent ChangeControl), and the perpetual
-    // can't-block / upkeep-damage abilities are not expressible.
-    // Emit the expressible parts: untap and grant haste.
+    // GAP: haste lasts for the turn, not perpetually, and the perpetual
+    // can't-block and upkeep-damage abilities are left out.
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

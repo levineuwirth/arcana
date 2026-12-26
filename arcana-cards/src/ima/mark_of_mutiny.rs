@@ -37,10 +37,11 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: "gain control until end of turn" — only a permanent ChangeControl
-    // exists, so the temporary control is omitted; the expressible parts
-    // (counter, untap, haste) are emitted.
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::AddCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {

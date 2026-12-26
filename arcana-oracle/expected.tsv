@@ -2062,7 +2062,6 @@ scenarios/cards/marauding-blight-priest.yaml	one-lifelinker-several-recipients-t
 scenarios/cards/marauding-blight-priest.yaml	prevented-life-gain-does-not-trigger	fail	untriaged	step 6 expect: 1 on the stack, not 0; alice has 21 life, not 20
 scenarios/cards/mark-of-fury.yaml	does-not-return-if-destroyed-in-response-to-end-step-trigger	fail	untriaged	step 1 expect: 0 on the stack, not 1
 scenarios/cards/mark-of-fury.yaml	returns-to-owners-hand-when-still-on-battlefield-at-end-step	fail	untriaged	step 1 expect: 0 on the stack, not 1
-scenarios/cards/mark-of-mutiny.yaml	targets-untapped-opponent-creature-and-counter-remains	fail	untriaged	step 3 expect: cub controller is player 1, not alice
 scenarios/cards/marketwatch-phantom.yaml	enters-with-counters-included-in-power-check	fail	untriaged	step 7 expect: 2 on the stack, not 1
 scenarios/cards/markov-baron.yaml	convoke-pays-madness-cost-on-opponents-turn	unsupported	adapter	choices.casts of this shape
 scenarios/cards/markov-baron.yaml	madness-casts-creature-on-opponents-turn-ignoring-timing-rules	unsupported	adapter	choices.casts of this shape
@@ -3355,7 +3354,6 @@ scenarios/cards/toski-bearer-of-secrets.yaml	counterspell-can-target-toski-and-a
 scenarios/cards/towering-thunderfist.yaml	activate-in-beginning-of-combat-stays-untapped-after-attacking-stays-tapped	unsupported	adapter	start in beginning_of_combat
 scenarios/cards/tragic-banshee.yaml	noncreature-permanent-dying-does-not-enable-morbid	unsupported	adapter	cast.mode
 scenarios/cards/tragic-banshee.yaml	own-token-dying-enables-morbid-and-kills-indestructible	unsupported	adapter	setup.object.token_of
-scenarios/cards/traitorous-instinct.yaml	target-own-and-already-untapped-creatures	fail	untriaged	step 5 expect: bob_lions controller is player 1, not alice
 scenarios/cards/tranquil-cove.yaml	taps-for-blue	unsupported	adapter	activate.mana
 scenarios/cards/tranquil-cove.yaml	taps-for-white	unsupported	adapter	activate.mana
 scenarios/cards/trespasser-il-vec.yaml	activate-multiple-times-even-with-shadow-and-instances-redundant	fail	untriaged	step 2 expect: c1 zone is hand, not graveyard

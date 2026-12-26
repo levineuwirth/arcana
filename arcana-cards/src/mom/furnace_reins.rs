@@ -3,11 +3,7 @@
 //! Furnace Reins — `{2}{R}` sorcery. "Gain control of target creature
 //! until end of turn. Untap that creature. Until end of turn, it gains
 //! haste and 'Whenever this creature deals combat damage to a player or
-//! battle, create a Treasure token.'" 'Gain control until end of turn'
-//! isn't expressible — the catalog only has permanent ChangeControl
-//! and the prompt says to GAP temporary control. We emit Untap +
-//! GrantKeyword Haste and gap both the control duration and the
-//! granted Treasure trigger.
+//! battle, create a Treasure token.'"
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -46,10 +42,12 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: temporary 'gain control until end of turn'.
     // GAP: granted 'deals combat damage → Treasure' trigger.
-    let _ = entry.controller;
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

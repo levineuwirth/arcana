@@ -2,12 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Coercive Recruiter — `{4}{R}` 4/3 red Creature — Orc Pirate.
 //! "Whenever this creature or another Pirate you control enters, gain control
-//! of target creature until end of turn. Untap that creature. It gains haste
-//! until end of turn."
+//! of target creature until end of turn. Untap that creature. Until end of
+//! turn, it gains haste and becomes a Pirate in addition to its other types."
 //!
-//! GAP: temporary ChangeControl (until end of turn) not supported by
-//! Effect::ChangeControl; no Pirate subtype filter in ZoneChange; using
-//! SelfEntersBattlefield as best effort.
+//! GAP: it triggers only as it enters itself, not for another Pirate, and the
+//! creature does not become a Pirate.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -63,8 +62,10 @@ fn etb_threaten(
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![
-        // GAP: ChangeControl has no "until end of turn" duration
-        Effect::ChangeControl { target: *id, new_controller: trig.controller },
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: trig.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

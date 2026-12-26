@@ -46,8 +46,10 @@ fn resolve(
     let TargetChoice::Object(a_id) = a else { return Vec::new(); };
     let a_id = *a_id;
     let mut effects: Vec<Effect> = vec![
-        // GAP: "until end of turn" gain-control not in catalog. Emit Untap +
-        // Haste only.
+        Effect::ChangeControlEot {
+            target: a_id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: a_id },
         Effect::GrantKeyword {
             target: a_id,

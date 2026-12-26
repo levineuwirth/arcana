@@ -4,11 +4,7 @@
 //! gain control of it until end of turn. That creature gains haste
 //! until end of turn. If {W} was spent to cast this spell, the
 //! creature gains 'Whenever this creature deals combat damage, you
-//! gain that much life' until end of turn." The catalog has no
-//! 'gain-control-until-EOT' (ChangeControl is permanent), no hybrid
-//! 'mana spent' inspection, and no way to grant a bespoke triggered
-//! ability. We emit only the expressible parts (Untap, GrantKeyword
-//! Haste) and GAP the rest.
+//! gain that much life' until end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -47,11 +43,13 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: 'gain control until end of turn' — ChangeControl is
-    // permanent in the catalog. GAP: '{W} spent' hybrid conditional and
-    // custom 'gain life equal to combat damage' triggered grant.
+    // GAP: the granted life-gain ability if {W} was spent.
     vec![
         Effect::Untap { target: *id },
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::GrantKeyword {
             target: *id,
             keyword: KeywordAbility::Haste,
