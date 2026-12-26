@@ -87,10 +87,12 @@ impl Default for FormatConfig {
 // MulliganRule
 // =============================================================================
 
-/// Which historical mulligan procedure the game uses (CR 103.4).
+/// Which mulligan procedure the game uses (CR 103.5). Under each, players
+/// declare in rounds, those who declared a mulligan take it together, and
+/// the first is free with three or more players (CR 103.5c).
 ///
-/// - `London` — current default. Shuffle hand back, redraw 7, owe
-///   one card to the bottom per mulligan taken.
+/// - `London` — current default. Shuffle hand back, redraw 7, put
+///   one card on the bottom per mulligan taken.
 /// - `Paris` — legacy. Shuffle hand back, redraw one card fewer
 ///   than the previous hand size; no bottoming.
 /// - `Vancouver` — legacy. Same redraw as Paris; after keeping, if

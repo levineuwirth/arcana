@@ -837,6 +837,37 @@ mod tests {
         assert!(decks[1].contains(&w.card_id));
     }
 
+    /// A mulligan is declared in the open and its cards are not (CR 103.5):
+    /// the other player's view says who declared one and how many were taken,
+    /// and hides every card in the hand and the library, the one put on the
+    /// bottom with them.
+    #[test]
+    fn a_mulligan_is_seen_and_its_bottom_cards_are_not() {
+        use arcana_core::actions::Action;
+        use arcana_core::engine::{new_game, step};
+        let reg = arcana_cards::build_catalog();
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
+        let (state, _) = new_game(decks.clone(), &reg, 21);
+        let (state, _) = step(state, Action::MulliganAgain, &reg);
+        assert!(project(&state, 1).state.player(0).mulligan_declared);
+        let (state, _) = step(state, Action::MulliganKeep, &reg);
+        let hand = state.objects.ids_in_zone_sorted(Zone::Hand(0));
+        let blank = format!("{:?}", Characteristics::default());
+        for put_back in [hand[0], hand[6]] {
+            let card = state.objects.get(put_back).unwrap().card_id;
+            let (state, _) = step(state.clone(), Action::BottomCards(vec![put_back]), &reg);
+            let bottom = *state.player(0).library_top_to_bottom.last().unwrap();
+            assert_eq!(state.objects.get(bottom).unwrap().card_id, card);
+            let view = project(&state, 1);
+            assert_eq!(view.state.player(0).mulligans_taken, 1);
+            assert_eq!(view.state.objects.count_in_zone(Zone::Hand(0)), 6);
+            for o in view.state.objects.iter().filter(|o| matches!(o.zone, Zone::Hand(0) | Zone::Library(0))) {
+                assert!(view.anonymous_ids.contains(&o.id), "object {} is hidden", o.id);
+                assert_eq!(format!("{:?}", o.characteristics), blank, "and shows no card");
+            }
+        }
+    }
+
     /// A real 2-player game projected to a perspective and then determinized
     /// should: (a) leave NO object with default/blank identity in the hidden
     /// zones, (b) preserve every player's per-zone object COUNT, and (c) keep

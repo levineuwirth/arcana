@@ -1322,8 +1322,13 @@ fn legal_special_actions(
     special: &SpecialAction,
 ) -> Vec<Action> {
     match special {
+        // No further mulligan once the opening hand is zero cards (CR 103.5).
         SpecialAction::MulliganDecision => {
-            vec![Action::MulliganKeep, Action::MulliganAgain]
+            let mut out = vec![Action::MulliganKeep];
+            if state.objects.count_in_zone(Zone::Hand(player)) > 0 {
+                out.push(Action::MulliganAgain);
+            }
+            out
         }
         SpecialAction::DiscardToHandSize => {
             // Enumerate each card in hand as a candidate to discard.
@@ -5557,6 +5562,9 @@ mod tests {
     fn mulligan_decision_yields_keep_and_again() {
         let mut s = GameState::new(2, 0);
         s.priority.special_action = Some(SpecialAction::MulliganDecision);
+        // No mulligan from a hand of no cards (CR 103.5).
+        assert_eq!(legal_actions(&s, &CardRegistry::new()), [Action::MulliganKeep]);
+        put(&mut s, 0, Zone::Hand(0), instant_chars());
         let actions = legal_actions(&s, &CardRegistry::new());
         assert_eq!(actions.len(), 2);
         assert!(actions.contains(&Action::MulliganKeep));

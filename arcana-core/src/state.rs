@@ -473,6 +473,14 @@ impl GameState {
             .unwrap_or_else(|| panic!("GameState::player({id}): out of range (num_players={})", self.num_players()))
     }
 
+    /// The mulligans of `player` that count toward the cards they put on the
+    /// bottom and toward the limit: all of them with two players, and all but
+    /// the first with more (CR 103.5c).
+    pub fn counted_mulligans(&self, player: PlayerId) -> u32 {
+        let taken = self.player(player).mulligans_taken;
+        if self.num_players() > 2 { taken.saturating_sub(1) } else { taken }
+    }
+
     pub fn player_mut(&mut self, id: PlayerId) -> &mut PlayerState {
         let n = self.num_players();
         self.players.get_mut(id as usize)
@@ -1561,13 +1569,15 @@ pub struct PlayerState {
     /// Maintained by [`GameState::move_object_to_zone`] and the dedicated
     /// draw / put-on-top / put-on-bottom helpers.
     pub library_top_to_bottom: Vec<ObjectId>,
-    /// London-mulligan tally (CR 103.4a): number of mulligans this
-    /// player has taken this game. Equals the number of cards they
-    /// owe to the bottom of their library when they finally keep.
+    /// How many mulligans this player has taken this game (CR 103.5). See
+    /// [`GameState::counted_mulligans`] for the ones that cost a card.
     pub mulligans_taken: u32,
-    /// Has this player locked in their opening-hand decision?
-    /// Flipped by `MulliganKeep` / `BottomCards`; used by the engine
-    /// to round-robin the mulligan phase.
+    /// This player has said they will take a mulligan, and has not finished
+    /// it: everyone declares first, and the cards for the bottom of the
+    /// library are part of the mulligan (CR 103.5).
+    #[serde(default)]
+    pub mulligan_declared: bool,
+    /// This player has kept, and takes no further mulligans.
     pub mulligan_decided: bool,
 }
 
@@ -1592,6 +1602,7 @@ impl PlayerState {
             dungeon: None,
             library_top_to_bottom: Vec::new(),
             mulligans_taken: 0,
+            mulligan_declared: false,
             mulligan_decided: false,
         }
     }
