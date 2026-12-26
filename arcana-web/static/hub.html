@@ -57,6 +57,8 @@
   .go { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .go .begin { min-width: 300px; min-height: 62px; font-size: 21px; font-weight: 600; letter-spacing: .02em; }
   .begin-hint { min-height: 1.4em; margin-top: 8px; font-size: 15px; color: var(--text-muted); text-align: center; }
+  .begin-hint.lost { max-width: 60ch; margin-inline: auto; overflow-wrap: anywhere; }
+  .begin-hint.lost p { margin: 0 0 6px; }
   .go .more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 30px; }
 
   /* ---- The places --------------------------------------------------------- */
@@ -191,6 +193,7 @@
       <section class="go" aria-label="Play">
         <button class="primary lg begin" id="begin" disabled>Play</button>
         <div class="begin-hint" id="hint" role="status"></div>
+        <div class="begin-hint lost" id="unrestored" hidden></div>
         <div class="more">
           <button type="button" class="link" id="first-btn">First player at random</button>
           <button type="button" class="link" id="friend-btn">Host or join a match</button>
@@ -740,6 +743,20 @@
     if (d.getFullYear() !== now.getFullYear()) o.year = "numeric";
     return "on " + d.toLocaleDateString(undefined, o);
   }
+  /** The matches this server had on disk and could not take up again: the host machine's to see. */
+  async function paintUnrestored() {
+    try {
+      const lost = await (await fetch("/lobby/unrestored")).json();
+      if (!Array.isArray(lost) || !lost.length) return;
+      $("unrestored").replaceChildren(...lost.map((m) => {
+        const p = document.createElement("p");
+        p.textContent = "Match " + m.code + (m.players.length ? " (" + m.players.join(" and ") + ")" : "")
+          + " was not restored: " + m.why + ". Its file is kept: " + m.file;
+        return p;
+      }));
+      $("unrestored").hidden = false;
+    } catch (e) { /* the server's log has it */ }
+  }
   /** The last kept game, as the Games page would say it. */
   function gameLine(s) {
     const i = Math.max(0, s.seats.findIndex((seat) => seat.human)), foe = s.seats[1 - i];
@@ -792,6 +809,7 @@
     d.addEventListener("mousedown", (e) => { if (e.target === d) d.close(); });
   }
 
+  paintUnrestored();
   (async function init() {
     try {
       await A.Decks.ready; // let a newer server deck store land first

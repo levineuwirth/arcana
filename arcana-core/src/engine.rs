@@ -122,6 +122,7 @@ pub fn step(
         return (state, EngineYield::GameOver(result));
     }
 
+    crate::diag::engine_step(state.objects.len(), state.continuous_effects.len());
     state.cache_entry_specs(registry);
     apply_action(&mut state, action, registry);
     settle(&mut state, registry);
@@ -2150,6 +2151,7 @@ fn auto_pay_ward_cost(
     let plans = crate::mana::enumerate_payment_plans(
         cost,
         &state.player(player).mana_pool,
+        /*life=*/ state.player(player).life.max(0) as u32,
         /*x_value=*/ None,
         &crate::mana::SpendContext::unrestricted(),
     );
@@ -2419,7 +2421,9 @@ fn apply_choice_follow_up_to(
             // CR 702.151a — at most one creature; empty = declined.
             if let Some(&tapped) = chosen.first() {
                 let power = state.computed_power(tapped).unwrap_or(0);
-                state.objects.tap(tapped);
+                if state.objects.tap(tapped) {
+                    state.emit(GameEvent::Tapped { object_id: tapped });
+                }
                 if power != 0 {
                     state.add_continuous_effect(
                         crate::layers::ContinuousEffect::pump(
@@ -5335,8 +5339,7 @@ fn spend_mana_plan(
     // 4. Phyrexian life — 2 life per payment, one event per payment
     //    so triggers that count life-lost events fire correctly.
     for _ in &plan.phyrexian_life_payments {
-        state.player_mut(player).life -= 2;
-        state.emit(GameEvent::LifeLost { player, amount: 2 });
+        crate::effects::lose_life(state, player, 2);
     }
 }
 
@@ -5401,12 +5404,8 @@ fn apply_costs_sacrificing_together(
                         *id, Zone::Exile, MoveCause::Cost);
                 }
             }
-            A::PayLife(amount) => {
-                state.player_mut(player).life -= *amount as i32;
-                state.emit(GameEvent::LifeLost {
-                    player, amount: *amount,
-                });
-            }
+            // Paying life is losing that much life (CR 119.4).
+            A::PayLife(amount) => crate::effects::lose_life(state, player, *amount),
             A::TapCreatures(ids) => {
                 // Convoke's TapCreatures is redundant with the plan's
                 // `convoke_creatures` field; this branch handles
@@ -10015,6 +10014,15 @@ mod tests {
         assert_eq!(s.player(0).life, life_before - 3);
         assert!(s.event_log.iter().any(|e|
             matches!(e, GameEvent::LifeLost { player: 0, amount: 3 })));
+    }
+
+    #[test]
+    fn paying_no_life_is_not_losing_life() {
+        let mut s = GameState::new(2, 0);
+        let life_before = s.player(0).life;
+        apply_additional_costs(&mut s, 0, &[crate::actions::AdditionalCostPayment::PayLife(0)]);
+        assert_eq!(s.player(0).life, life_before);
+        assert!(!s.event_log.iter().any(|e| matches!(e, GameEvent::LifeLost { .. })));
     }
 
     #[test]

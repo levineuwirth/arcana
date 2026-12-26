@@ -840,45 +840,12 @@ impl GameState {
             self.emit(GameEvent::SpellResolved { object_id: id });
             return;
         }
-        let (new_id, from) = self.swap_to_zone_reid(id, destination)
-            .expect("finalize_resolved_spell: swap_to_zone_reid returned None");
-
-        // Adventure exile: restore the creature-face characteristics
-        // (captured at cast time on the entry) and flag the exile so
-        // legal-action enumeration offers the creature cast. Done
-        // after the re-id so we're writing the fresh exile object.
+        let new_id = self.relocate_spell(&entry, destination);
+        // The exiled card may be cast as its creature face from there.
         if is_adventure {
             if let Some(obj) = self.objects.get_mut(new_id) {
                 obj.adventure_exile_pending = true;
-                if let Some(pre) = entry.pre_adventure_characteristics.as_ref() {
-                    obj.characteristics = pre.clone();
-                }
             }
-        }
-
-        // CR 711.4 — restore the split card's combined characteristics
-        // on the post-re-id graveyard / exile object so any future
-        // off-stack query sees the combined view.
-        if let Some(pre_split) = entry.pre_split_characteristics.as_ref() {
-            if let Some(obj) = self.objects.get_mut(new_id) {
-                obj.characteristics = pre_split.clone();
-                obj.visible_face = 0;
-            }
-        }
-
-        self.emit(GameEvent::ZoneChange {
-            object_id: id,
-            from,
-            to: destination,
-            new_id,
-            cause: MoveCause::SpellResolution,
-        });
-
-        if matches!(destination, Zone::Graveyard(_)) {
-            self.emit(GameEvent::PutIntoGraveyard {
-                object_id: new_id,
-                from,
-            });
         }
 
         // `SpellResolved` references the stack-entry id so consumers
@@ -1084,9 +1051,9 @@ impl GameState {
         self.relocate_spell(&entry, destination)
     }
 
-    /// The move shared by countering and moving a spell off the stack:
-    /// the CR 400.7 re-id (LKI is snapshotted under the old stack id, a
-    /// fresh id is allocated, and the events carry ids accordingly; see
+    /// The move shared by resolving, countering and moving a spell off the
+    /// stack: the CR 400.7 re-id (LKI is snapshotted under the old stack id,
+    /// a fresh id is allocated, and the events carry ids accordingly; see
     /// [`Self::finalize_resolved_spell`] for the pattern), the card's full
     /// characteristics restored, and the zone events.
     fn relocate_spell(&mut self, entry: &StackEntry, destination: Zone) -> ObjectId {
@@ -1095,8 +1062,7 @@ impl GameState {
             .expect("relocate_spell: swap_to_zone_reid returned None");
 
         // CR 715 / 711.4 — an Adventure or split spell leaves the stack as
-        // the whole card (mirroring finalize_resolved_spell), not the
-        // face it was cast as.
+        // the whole card, not the face it was cast as.
         if let Some(obj) = self.objects.get_mut(new_id) {
             if let Some(pre) = entry.pre_adventure_characteristics.as_ref() {
                 obj.characteristics = pre.clone();
