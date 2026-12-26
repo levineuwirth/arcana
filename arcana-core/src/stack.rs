@@ -363,6 +363,7 @@ impl StackEntry {
                 text,
                 resolved_effect: None,
                 intervening_if: None,
+                do_once: false,
             },
             targets,
             modes,
@@ -472,6 +473,10 @@ pub enum StackEntryKind {
         /// Serde-skipped like the effect.
         #[serde(skip)]
         intervening_if: Option<crate::triggers::InterveningIfFn>,
+        /// It says "Do this only once each turn"
+        /// ([`crate::triggers::TriggerFrequency::DoOncePerTurn`]).
+        #[serde(default)]
+        do_once: bool,
     },
 }
 

@@ -48,8 +48,11 @@
 //! ledger. [`GameState`] grows two `HashMap<(ObjectId, TriggerId),
 //! u32>`s to track counts; [`TriggeredAbilityDef::should_fire`]
 //! respects them by default.
+//!
+//! [`TriggerFrequency::DoOncePerTurn`] counts what the player did and not
+//! the trigger (CR 603.2h), in `GameState::done_this_turn`.
 
-use crate::collections::HashMap;
+use crate::collections::{HashMap, HashSet};
 
 use crate::events::GameEvent;
 use crate::objects::ObjectId;
@@ -357,7 +360,7 @@ impl TriggeredAbilityDef {
         }
 
         // Frequency budget.
-        if !state.trigger_budget_allows(source, self.id, self.frequency) {
+        if !state.trigger_budget_allows(source, self.id, source_controller, self.frequency) {
             return None;
         }
 
@@ -941,8 +944,24 @@ impl TriggerSelf {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TriggerFrequency {
     EachTime,
+    /// "This ability triggers only once each turn." It is used up as it
+    /// triggers, whatever becomes of it.
     OncePerTurn,
     OncePerGame,
+    /// "You may … Do this only once each turn." It triggers every time until
+    /// its controller has said yes to the [`crate::effects::Effect::May`] or
+    /// [`crate::effects::Effect::OptionalPayment`] in it; one still waiting
+    /// then does nothing (CR 603.2h). For an ability the object has itself:
+    /// one that another permanent gives it is not counted, and no card
+    /// prints one.
+    DoOncePerTurn,
+}
+
+impl TriggerFrequency {
+    /// Can it trigger only so many times, however it turns out?
+    pub fn limits_triggering(self) -> bool {
+        matches!(self, Self::OncePerTurn | Self::OncePerGame)
+    }
 }
 
 /// Does the object with `id` pass `filter` for an ability of `source`? One
@@ -1396,12 +1415,13 @@ impl GameState {
 
     /// Has (`source`, `trigger_id`) still got fires left under
     /// `frequency`? Does not record a fire — use
-    /// [`Self::record_trigger_fired`] once the engine actually puts
-    /// the trigger on the stack.
+    /// [`Self::record_trigger_fired`] once the engine takes the trigger
+    /// off its queue.
     pub fn trigger_budget_allows(
         &self,
         source: ObjectId,
         trigger_id: TriggerId,
+        controller: PlayerId,
         frequency: TriggerFrequency,
     ) -> bool {
         match frequency {
@@ -1414,21 +1434,25 @@ impl GameState {
                 self.triggers_fired_this_game.get(&(source, trigger_id))
                     .copied().unwrap_or(0) == 0
             }
+            TriggerFrequency::DoOncePerTurn =>
+                !self.done_this_turn.contains(&(source, trigger_id, controller)),
         }
     }
 
     /// Record that (`source`, `trigger_id`) fired, for frequency
     /// bookkeeping. Called by the engine after pushing the trigger
-    /// onto the stack.
+    /// onto the stack, or removing it for want of a target: either way
+    /// it has triggered (CR 603.3d).
     pub fn record_trigger_fired(&mut self, source: ObjectId, trigger_id: TriggerId) {
         *self.triggers_fired_this_turn.entry((source, trigger_id)).or_insert(0) += 1;
         *self.triggers_fired_this_game.entry((source, trigger_id)).or_insert(0) += 1;
     }
 
-    /// Clear the per-turn trigger ledger. Called by the engine at the
+    /// Clear the per-turn trigger ledgers. Called by the engine at the
     /// start of each new turn.
     pub fn clear_per_turn_trigger_ledger(&mut self) {
         self.triggers_fired_this_turn.clear();
+        self.done_this_turn.clear();
     }
 }
 
@@ -1438,6 +1462,9 @@ impl GameState {
 // HashMaps are added there. We expose their aliases here so the
 // struct field types read naturally in state.rs.
 pub type TriggerLedger = HashMap<(ObjectId, TriggerId), u32>;
+/// Who has done what a [`TriggerFrequency::DoOncePerTurn`] ability offers.
+/// By player: under a new controller the source has not been used (CR 603.2h).
+pub type DoneLedger = HashSet<(ObjectId, TriggerId, PlayerId)>;
 
 // =============================================================================
 // Tests
@@ -2359,6 +2386,34 @@ mod tests {
         // New turn resets.
         s.clear_per_turn_trigger_ledger();
         assert!(def.should_fire(&event, src, 0, &s, &crate::registry::CardRegistry::new()).is_some());
+    }
+
+    /// "Do this only once each turn" (CR 603.2h): triggering uses nothing up,
+    /// doing it does, for the player who did it and until the turn ends.
+    #[test]
+    fn should_fire_until_the_action_is_taken() {
+        let mut s = GameState::new(2, 0);
+        let src = put_creature(&mut s, 0, Zone::Battlefield);
+        let def = TriggeredAbilityDef {
+            id: 1,
+            trigger_condition: TriggerCondition::SelfEntersBattlefield,
+            intervening_if: None,
+            effect: no_effect,
+            trigger_zones: vec![Zone::Battlefield],
+            frequency: TriggerFrequency::DoOncePerTurn,
+            target_requirements: Vec::new(),
+        };
+        let event = GameEvent::EntersBattlefield {
+            object_id: src, from_zone: Zone::Hand(0), was_cast: true,
+        };
+        let fires = |s: &GameState, p| def.should_fire(&event, src, p, s, &crate::registry::CardRegistry::new()).is_some();
+        s.record_trigger_fired(src, 1);
+        assert!(fires(&s, 0));
+        s.done_this_turn.insert((src, 1, 0));
+        assert!(!fires(&s, 0));
+        assert!(fires(&s, 1), "a new controller has not done it");
+        s.clear_per_turn_trigger_ledger();
+        assert!(fires(&s, 0));
     }
 
     #[test]
