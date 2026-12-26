@@ -711,6 +711,16 @@ fn total_life_paid(list: &[crate::actions::AdditionalCostPayment]) -> u32 {
     }).fold(0u32, u32::saturating_add)
 }
 
+/// The life `player` can still pay once `additional` is paid (CR 119.4):
+/// what the mana part of the same cost may spend on Phyrexian symbols.
+fn life_left_to_pay(
+    state: &GameState,
+    player: PlayerId,
+    additional: &[crate::actions::AdditionalCostPayment],
+) -> u32 {
+    (state.player(player).life.max(0) as u32).saturating_sub(total_life_paid(additional))
+}
+
 /// Enumerate every legal way to satisfy the mandatory additional costs
 /// printed on `object`'s main face ([`crate::registry::CardDefinition::spell_additional_costs`]).
 ///
@@ -863,7 +873,8 @@ pub fn casts_during_resolution(
                 let base = if has_x { printed.with_x_expanded(x) } else { printed.clone() };
                 let variants = combine_cost_variants(&base, kicker.as_ref(), &mandatory, delta);
                 for (cost, additional_costs) in &variants {
-                    for plan in enumerate_payment_plans(cost, pool, None, &ctx) {
+                    let life = life_left_to_pay(state, player, additional_costs);
+                    for plan in enumerate_payment_plans(cost, pool, life, None, &ctx) {
                         for targets in &selections {
                             out.push(Action::CastSpell {
                                 object_id: object,
@@ -965,7 +976,8 @@ fn free_casts_for_face(
         if selections.is_empty() { continue; }
         for (cost, additional_costs) in &variants {
             let plans = enumerate_payment_plans(
-                cost, &state.player(player).mana_pool, None, &ctx);
+                cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, additional_costs), None, &ctx);
             for plan in &plans {
                 for targets in &selections {
                     out.push(Action::CastSpell {
@@ -1120,6 +1132,7 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
             let can_pay = !crate::mana::enumerate_payment_plans(
                 cost,
                 &state.player(pending.choosing_player).mana_pool,
+                life_left_to_pay(state, pending.choosing_player, &[]),
                 /*x_value=*/ None,
                 &crate::mana::SpendContext::unrestricted(),
             ).is_empty();
@@ -1143,6 +1156,7 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
                     !crate::mana::enumerate_payment_plans(
                         mc,
                         &state.player(pending.choosing_player).mana_pool,
+                        life_left_to_pay(state, pending.choosing_player, &[]),
                         /*x_value=*/ None,
                         &crate::mana::SpendContext::unrestricted(),
                     ).is_empty()
@@ -2293,7 +2307,8 @@ fn legal_priority_actions(
                     reduce_generic_cost(cost, subset.len() as u32)
                 };
                 let plans = enumerate_payment_plans(
-                    &reduced_cost, &state.player(player).mana_pool, None, &ctx);
+                    &reduced_cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, kicker_additional), None, &ctx);
                 for plan in plans {
                     for targets in &target_selections {
                         actions.push(Action::CastSpell {
@@ -2338,6 +2353,7 @@ fn legal_priority_actions(
                         else { continue; };
                         let plans = enumerate_payment_plans(
                             &reduced_cost, &state.player(player).mana_pool,
+                            life_left_to_pay(state, player, kicker_additional),
                             None, &ctx);
                         if plans.is_empty() { continue; }
                         let convoke_taps: Vec<crate::actions::ConvokeAssignment> =
@@ -2386,7 +2402,8 @@ fn legal_priority_actions(
                         reduce_generic_cost(cost, subset.len() as u32)
                     };
                     let plans = enumerate_payment_plans(
-                        &reduced_cost, &state.player(player).mana_pool, None, &ctx);
+                        &reduced_cost, &state.player(player).mana_pool,
+                        life_left_to_pay(state, player, kicker_additional), None, &ctx);
                     for plan in plans {
                         for targets in &target_selections {
                             actions.push(Action::CastSpell {
@@ -2490,7 +2507,8 @@ fn legal_priority_actions(
                 let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
                 for (cost, additional_costs) in &variants {
                     let plans = enumerate_payment_plans(
-                        cost, &state.player(player).mana_pool, None, &ctx);
+                        cost, &state.player(player).mana_pool,
+                        life_left_to_pay(state, player, additional_costs), None, &ctx);
                     for plan in plans {
                         for (modes, targets) in &mode_targets {
                             actions.push(Action::CastSpell {
@@ -2562,7 +2580,8 @@ fn legal_priority_actions(
             let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
             for (cost, additional_costs) in &variants {
                 let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool, None, &ctx);
+                    cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, additional_costs), None, &ctx);
                 for plan in plans {
                     for (modes, selections) in &mode_targets {
                         for targets in selections {
@@ -2633,7 +2652,8 @@ fn legal_priority_actions(
             };
             let x_value = if has_x { Some(x) } else { None };
             let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
+                &cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, &[]), None, &ctx);
             for plan in plans {
                 for targets in &target_selections {
                     actions.push(Action::CastSpell {
@@ -2696,7 +2716,8 @@ fn legal_priority_actions(
             };
             let x_value = if has_x { Some(x) } else { None };
             let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
+                &cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, &[]), None, &ctx);
             for plan in plans {
                 for targets in &target_selections {
                     actions.push(Action::CastSpell {
@@ -2765,7 +2786,8 @@ fn legal_priority_actions(
             };
             let x_value = if has_x { Some(x) } else { None };
             let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
+                &cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, &[]), None, &ctx);
             for plan in plans {
                 for targets in &target_selections {
                     actions.push(Action::CastSpell {
@@ -2834,7 +2856,8 @@ fn legal_priority_actions(
             let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
             for (cost, additional_costs) in &variants {
                 let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool, None, &ctx);
+                    cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, additional_costs), None, &ctx);
                 for plan in plans {
                     for targets in &target_selections {
                         actions.push(Action::CastSpell {
@@ -2906,7 +2929,8 @@ fn legal_priority_actions(
             let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
             for (cost, additional_costs) in &variants {
                 let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool, None, &ctx);
+                    cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, additional_costs), None, &ctx);
                 for plan in plans {
                     for (modes, selections) in &mode_targets {
                         for targets in selections {
@@ -3671,6 +3695,7 @@ fn enumerate_activation_actions(
             // Enumerate payment plans for the mana portion of the cost.
             let ctx = SpendContext::for_activated_ability();
             let pool = &state.player(player).mana_pool;
+            let life = life_left_to_pay(state, player, &[]).saturating_sub(ability.cost.life);
             // Training Grounds class: activated-ability cost
             // modifiers adjust the generic component (floor 0).
             // MANA ABILITIES are exempt (Suppression Field's printed
@@ -3719,7 +3744,7 @@ fn enumerate_activation_actions(
                     if cost.is_empty() {
                         out.push((crate::actions::ManaPaymentPlan::empty(), tag));
                     } else {
-                        for plan in enumerate_payment_plans(&cost, pool, None, &ctx) {
+                        for plan in enumerate_payment_plans(&cost, pool, life, None, &ctx) {
                             out.push((plan, tag));
                         }
                     }
@@ -4743,6 +4768,10 @@ fn ability_is_activatable(
         {
             return false;
         }
+    }
+    // Life cost: a player can't pay more life than they have (CR 119.4).
+    if life_left_to_pay(state, activator, &[]) < ability.cost.life {
+        return false;
     }
     // Counter-removal cost: source must have at least `count`
     // counters of the requested kind.

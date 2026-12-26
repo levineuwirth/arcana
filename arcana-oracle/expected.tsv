@@ -424,7 +424,6 @@ scenarios/cards/boldwyr-intimidator.yaml	replaces-creature-types-only-and-later-
 scenarios/cards/boldwyr-intimidator.yaml	warrior-ability-replaces-all-creature-types	unsupported	adapter	step 1 activate: which ability
 scenarios/cards/bonded-fetch.yaml	draw-and-discard-happen-together-before-triggers-or-actions	fail	untriaged	step 7 expect: alice has 20 life, not 19
 scenarios/cards/boneknitter.yaml	cannot-target-non-zombie-or-self-when-not-a-zombie	unsupported	adapter	cast.using
-scenarios/cards/book-of-rass.yaml	cannot-pay-more-life-than-current-life-total	fail	untriaged	step 4 illegal: accepted an illegal move: Activate(Play { card: "book", targets: None, pay: Some(["p3", "p4"]), x: None })
 scenarios/cards/boosted-sloop.yaml	triggers-when-crewed-sloop-does-not-attack	unsupported	adapter	activate.tap
 scenarios/cards/boreal-elemental.yaml	increase-applied-before-reduction-and-mana-value-unchanged	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["boreal"]), pay: None, x: None })
 scenarios/cards/boros-charm.yaml	mode-1-deals-4-damage-to-player	unsupported	adapter	cast.mode
@@ -1498,7 +1497,6 @@ scenarios/cards/griffin-guide.yaml	simultaneous-destruction-triggers-griffin-tok
 scenarios/cards/grim-poppet.yaml	cannot-target-self-can-target-different-grim-poppet-multiple-times	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "poppet_a", targets: Some(["poppet_a"]), pay: None, x: None })
 scenarios/cards/grinning-ignus.yaml	enters-trigger-prevents-immediate-activation-allowing-removal	fail	untriaged	step 4 illegal: accepted an illegal move: Activate(Play { card: "ignus", targets: None, pay: Some(["m4"]), x: None })
 scenarios/cards/grinning-ignus.yaml	mana-ability-resolves-immediately-and-respects-sorcery-timing	unsupported	adapter	start in upkeep
-scenarios/cards/griselbrand.yaml	cannot-activate-at-six-life-can-activate-at-seven	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "griselbrand", targets: None, pay: None, x: None })
 scenarios/cards/grotag-night-runner.yaml	exiled-land-follows-timing-and-land-play-limit	fail	untriaged	step 18 play_land: refused a legal move: PlayLand("mountain_1")
 scenarios/cards/grotag-siege-runner.yaml	legal-target-destroyed-and-controller-dealt-damage	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "runner", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/grotag-siege-runner.yaml	target-loses-defender-before-resolution-and-deals-no-damage	fail	untriaged	step 5 expect: wall zone is graveyard, not battlefield; wall has defender; wall power is Some(0), not 1; wall toughness is Some(6), not 1; piranhas zone is grav
@@ -3896,7 +3894,6 @@ scenarios/core/cycling.yaml	discard-trigger-gives-no-permission-and-triggers-on-
 scenarios/core/cycling.yaml	effect-looking-for-card-with-cycling-finds-typecycling	fail	card	A1.5dz: akh/sacred_excavation.rs accepts any graveyard card
 scenarios/core/cycling.yaml	granted-cycling-from-rhet-tomb-mystic-applies-only-to-your-creature-cards	unsupported	adapter	activate.from
 scenarios/core/cycling.yaml	landcycling-finds-nonbasic-land-with-matching-subtype-and-may-fail-to-find	fail	untriaged	step 5 expect: alice's hand has 2 cards, not 1; alice's library has 2 cards, not 3; alice's library: lib_island breaks includes
-scenarios/core/cycling.yaml	non-mana-cycling-cost-pays-life-upfront-and-requires-enough-life	fail	untriaged	step 2 illegal: accepted an illegal move: Activate(Play { card: "wraith_b", targets: None, pay: None, x: None })
 scenarios/core/cycling.yaml	sojourner-dual-trigger-control-on-cycle-and-dies	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/core/delayed-triggers.yaml	becomes-blocked-triggers-once-for-multiple-blockers	partial	untriaged	never asked for may
 scenarios/core/delayed-triggers.yaml	end-of-combat-clockwork-loses-counter-even-when-damage-prevented	fail	untriaged	step 0 expect: avian power is Some(0), not 4
@@ -4710,7 +4707,6 @@ scenarios/templates/cycling-1.yaml	rhet-tomb-mystic-grants-cycling-to-creature-c
 scenarios/templates/cycling-1.yaml	rhet-tomb-mystic-inactive-off-battlefield-and-ends-when-removed	unsupported	adapter	activate.from
 scenarios/templates/cycling-1.yaml	rhet-tomb-mystic-only-affects-controllers-creature-cards-in-hand	unsupported	adapter	activate.from
 scenarios/templates/cycling-1.yaml	street-wraith-cycling-pays-life-discards-and-draws	partial	adapter	object.visible_to
-scenarios/templates/cycling-1.yaml	street-wraith-cycling-refused-with-less-than-two-life	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "wraith", targets: None, pay: None, x: None })
 scenarios/templates/cycling-triggers-1.yaml	curator-of-mysteries-cycling-another-card-scries-once-before-draw	partial	adapter	object.shown_to
 scenarios/templates/cycling-triggers-1.yaml	curator-of-mysteries-discarding-another-card-triggers-scry	partial	adapter	object.shown_to
 scenarios/templates/cycling-triggers-1.yaml	drannith-healer-normal-discard-does-not-trigger	fail	card	GAP in iko/drannith_healer.rs: any discard counts as cycling
