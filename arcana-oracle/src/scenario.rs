@@ -212,19 +212,30 @@ pub(crate) fn script(s: &Value) -> Result<Script, String> {
     Ok(Script { setup, steps })
 }
 
+/// Does the scenario begin before the game does (CR 103)?
+pub fn starts(setup: &Value) -> bool { setup["turn"]["step"].as_str() == Some("start") }
+
 fn check_setup(setup: &Value) -> Result<(), String> {
     let Some(m) = setup.as_mapping() else { return Err("setup".into()) };
     only(m, &["turn", "alice", "bob"]).map_err(|k| format!("setup.{k}"))?;
     if let Some(turn) = setup.get("turn").and_then(Value::as_mapping) {
-        only(turn, &["active", "step"]).map_err(|k| format!("setup.turn.{k}"))?;
+        let start = turn.get("step").and_then(Value::as_str) == Some("start");
+        only(turn, if start { &["step", "chooser"] } else { &["active", "step"] })
+            .map_err(|k| format!("setup.turn.{k}"))?;
         match turn.get("step").and_then(Value::as_str) {
             None | Some("precombat_main" | "postcombat_main") => {}
+            Some("start") if turn.get("chooser").and_then(Value::as_str)
+                .is_some_and(|p| PLAYERS.contains(&p)) => {}
+            Some("start") => return Err("start without a chooser".into()),
             Some(step) => return Err(format!("start in {step}")),
         }
     }
+    // A game that has not begun has decks and nothing else.
+    let zones: &[&str] = if starts(setup) { &["library", "filler"] }
+        else { &["battlefield", "hand", "library", "graveyard", "exile", "life", "filler"] };
     for p in PLAYERS {
         let Some(player) = setup.get(p).and_then(Value::as_mapping) else { continue };
-        only(player, &["battlefield", "hand", "library", "graveyard", "exile", "life", "filler"])
+        only(player, zones)
             .map_err(|k| format!("setup.player.{k}"))?;
         for z in ZONES {
             for item in player.get(z).and_then(Value::as_sequence).into_iter().flatten() {

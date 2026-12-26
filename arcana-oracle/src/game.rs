@@ -6,6 +6,7 @@
 //! legal if the engine lists it.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use arcana_core::actions::{
     Action, AdditionalCostPayment, CardDestination, CastModifier, ChoiceAction, ChoiceFollowUp,
@@ -18,6 +19,7 @@ use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::legal_actions::{auto_tap_for, is_mana_activation, legal_actions};
 use arcana_core::mana::ManaCost;
+use arcana_core::priority::SpecialAction;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::replacement::ReplacementDuration;
@@ -29,9 +31,9 @@ use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SupertypeSet, 
 use arcana_core::zones::Zone;
 use serde_yaml_ng::{Mapping, Value};
 
-use crate::answers::{Answers, PICKS};
+use crate::answers::{Answers, Pick, PICKS};
 use crate::expected::{NEVER_ASKED, NO_ABILITY};
-use crate::scenario::{item_spec, Act, Play, Script, Step, PLAYERS};
+use crate::scenario::{item_spec, starts, Act, Play, Script, Step, PLAYERS};
 
 /// Why a scenario stopped.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -261,11 +263,35 @@ impl<'a> Game<'a> {
             g.state.objects.get_mut(id).expect("just placed").attached_to = Some(host);
             g.state.objects.get_mut(host).expect("a label's object").attachments.push(id);
         }
+        if starts(setup) {
+            g.deal(turn["chooser"].as_str().and_then(player).unwrap_or(0));
+            return Ok(g);
+        }
         let placed: Vec<_> = g.state.objects.objects_in_zone(Zone::Battlefield).map(|o| o.id).collect();
         for id in &placed { g.state.install_printed_replacements(*id); }
         for id in placed { g.install_statics(id); }
         g.events_seen = g.state.event_log.len();
         Ok(g)
+    }
+
+    /// The game as it stands before anyone decides anything: the decks are
+    /// shuffled and the opening hands drawn, as `engine::new_game` does it,
+    /// and `chooser` says who goes first (CR 103.1).
+    fn deal(&mut self, chooser: PlayerId) {
+        self.state.turn = GameState::new(2, 0).turn;
+        for p in 0..2 { self.state.shuffle_library(p); }
+        self.events_seen = self.state.event_log.len();
+        for p in 0..2 {
+            for _ in 0..self.state.format.starting_hand_size { self.state.draw_one_card(p); }
+        }
+        self.follow_labels();
+        self.state.priority.begin_special_action(SpecialAction::ChooseFirstPlayer, chooser);
+    }
+
+    /// Are the players still deciding who goes first and what to keep?
+    fn before_the_game(&self) -> bool {
+        matches!(self.state.priority.special_action, Some(SpecialAction::ChooseFirstPlayer
+            | SpecialAction::MulliganDecision | SpecialAction::LondonMulliganBottomCards(_)))
     }
 
     /// Many cards install their static abilities through an enters trigger,
@@ -492,7 +518,14 @@ impl<'a> Game<'a> {
     /// Answers the open question from the step's `choices`. `false` if they
     /// do not speak to it.
     fn answer(&mut self) -> Result<bool> {
-        let Some(open) = self.state.pending_choice.clone() else { return self.discard_to_size() };
+        let Some(open) = self.state.pending_choice.clone() else {
+            return match self.state.priority.special_action {
+                Some(SpecialAction::ChooseFirstPlayer) => self.choose_who_starts(),
+                Some(SpecialAction::MulliganDecision) => self.keep_or_mulligan(),
+                Some(SpecialAction::LondonMulliganBottomCards(_)) => self.bottom_cards(),
+                _ => self.discard_to_size(),
+            };
+        };
         let p = open.choosing_player as usize;
         match open.kind {
             ChoiceKind::PickCards { candidates, min, max } =>
@@ -563,6 +596,71 @@ impl<'a> Game<'a> {
             ChoiceKind::DistributeCounters { .. } | ChoiceKind::DistributeDamage { .. } =>
                 Ok(false),
         }
+    }
+
+    fn choose_who_starts(&mut self) -> Result<bool> {
+        let p = self.state.priority_player() as usize;
+        let Some(first) = self.answers[p].starting_player() else { return Ok(false) };
+        let first = player(&first).expect("checked when parsed");
+        let a = self.find(|a| matches!(a, Action::MakeChoice(ChoiceAction::ChoosePlayer(q)) if *q == first))
+            .ok_or_else(|| Fail(format!("refused {} as the starting player", PLAYERS[first as usize])))?;
+        self.act(a);
+        Ok(true)
+    }
+
+    fn keep_or_mulligan(&mut self) -> Result<bool> {
+        let p = self.state.priority_player() as usize;
+        let Some(again) = self.answers[p].mulligan() else {
+            // Even a hand of no cards is asked about, and a player who has
+            // kept must not be.
+            return Err(Prompt(format!("a mulligan offered to {}", PLAYERS[p])));
+        };
+        let a = if again { Action::MulliganAgain } else { Action::MulliganKeep };
+        let a = self.find(|b| *b == a)
+            .ok_or_else(|| Fail(format!("refused {a:?} of {}", PLAYERS[p])))?;
+        self.act(a);
+        Ok(true)
+    }
+
+    /// The engine lists one set of cards for the bottom and takes any legal
+    /// one, so what it refuses is what it panics on, as for any action it did
+    /// not list.
+    fn bottom_cards(&mut self) -> Result<bool> {
+        let p = self.state.priority_player();
+        let Some((refused, chosen)) = self.answers[p as usize].bottom() else { return Ok(false) };
+        let takes = |g: &Self, ids: &[ObjectId]| {
+            let (state, a) = (g.state.clone(), Action::BottomCards(ids.to_vec()));
+            catch_unwind(AssertUnwindSafe(|| engine::step(state, a, g.registry))).is_ok()
+        };
+        if let Some(no) = refused {
+            if takes(self, &self.picked(p, &no)?) {
+                return Err(Fail(format!("accepted {no:?} for the bottom")));
+            }
+        }
+        let ids = self.picked(p, &chosen)?;
+        if !takes(self, &ids) { return Err(Fail(format!("refused {chosen:?} for the bottom"))); }
+        self.act(Action::BottomCards(ids));
+        Ok(true)
+    }
+
+    /// The cards `picks` names. A name is a card in `p`'s hand that no
+    /// earlier pick took.
+    fn picked(&self, p: PlayerId, picks: &[Pick]) -> Result<Vec<ObjectId>> {
+        let mut out: Vec<ObjectId> = Vec::new();
+        for pick in picks {
+            let id = match pick {
+                Pick::Label(l) => self.id(l)?,
+                Pick::Named(name) => {
+                    let card = self.registry.card_id_by_name(name);
+                    self.state.objects.ids_in_zone_sorted(Zone::Hand(p)).into_iter()
+                        .find(|id| !out.contains(id)
+                            && self.state.objects.get(*id).map(|o| o.card_id) == card)
+                        .ok_or_else(|| Fail(format!("{} holds no {name}", PLAYERS[p as usize])))?
+                }
+            };
+            out.push(id);
+        }
+        Ok(out)
     }
 
     /// Cleanup's discard, asked one card at a time (CR 514.1).
@@ -879,6 +977,9 @@ impl<'a> Game<'a> {
     }
 
     fn pass_until(&mut self, goal: &str) -> Result {
+        // The decisions before the game lead into its first upkeep, which is
+        // one to stop at.
+        let before = self.before_the_game().then(|| self.at());
         self.settle()?;
         if goal == "stack_empty" {
             for _ in 0..200 {
@@ -891,7 +992,7 @@ impl<'a> Game<'a> {
             while !self.state.stack.is_empty() && !self.state.is_game_over() { self.advance()?; }
             return Ok(());
         }
-        let start = self.at();
+        let start = before.unwrap_or_else(|| self.at());
         for _ in 0..400 {
             if self.state.is_game_over() { return Ok(()); }
             let (_, phase, step, _) = self.at();
@@ -1552,6 +1653,58 @@ mod tests {
             }
         }
         (game, stop)
+    }
+
+    /// A game from its start: Alice's deck is seven different cards, so her
+    /// hand is all of it, and Bob's is 20 Plains.
+    fn from_the_start<'a>(registry: &'a CardRegistry, alice: &str, bob: &str) -> (Game<'a>, Result) {
+        played(registry, &format!(
+            "setup:\n  turn: {{step: start, chooser: bob}}\n  alice:\n    filler: 0\n    library: \
+             [{{a1: Plains}}, {{a2: Island}}, {{a3: Swamp}}, {{a4: Mountain}}, {{a5: Forest}}, \
+             {{a6: Bear Cub}}, {{a7: Savannah Lions}}]\n  bob: {{}}\nsteps:\n  \
+             - pass_until: upkeep\n    choices:\n      alice: {alice}\n      bob: {bob}\n"))
+    }
+
+    /// The chooser picks who goes first; each mulligan's cards go to the
+    /// bottom in the order given; and what may not go there is refused.
+    #[test]
+    fn a_scenario_can_begin_before_the_game() {
+        let registry = registry();
+        let (g, stop) = from_the_start(&registry,
+            "{mulligans: 2, illegal: {bottom: [[a1, a2], [a2, a2]]}, bottom: [[a1], [a3, a2]]}",
+            "{starting_player: alice, mulligans: 1, bottom: [[{match: {name: Plains}}]]}");
+        stop.expect("plays to the first upkeep");
+        assert_eq!((g.state.active_player(), g.state.turn.step), (0, TurnStep::Upkeep));
+        let hands = [0, 1].map(|p| g.state.objects.count_in_zone(Zone::Hand(p)));
+        assert_eq!(hands, [5, 6]);
+        let library: Vec<_> = g.state.player(0).library_top_to_bottom.iter().copied().collect();
+        assert_eq!(library, [g.id("a3").ok().unwrap(), g.id("a2").ok().unwrap()]);
+        assert!(g.answers.iter().all(|a| a.left().next().is_none()), "every answer was asked for");
+        // A set that may not go there fails the scenario that calls it legal,
+        // and so does a legal one called illegal.
+        let bob = "{starting_player: bob, mulligans: 0}";
+        for bad in ["bottom: [[a1, a2]]", "bottom: [[]]", "illegal: {bottom: [[a2]]}, bottom: [[a1]]"] {
+            let (_, stop) = from_the_start(&registry, &format!("{{mulligans: 1, {bad}}}"), bob);
+            assert!(matches!(stop, Err(Fail(_))), "{bad}: {stop:?}");
+        }
+        // Nobody who has kept is asked again: Bob's one answer is enough.
+        let (_, stop) = from_the_start(&registry, "{mulligans: 1, bottom: [[a1]]}", bob);
+        assert_eq!(stop, Ok(()));
+    }
+
+    /// Seven mulligans leave no hand, and an eighth is not offered.
+    #[test]
+    fn an_eighth_mulligan_is_refused() {
+        let registry = registry();
+        let bottom = "[a1], [a1, a2], [a1, a2, a3], [a1, a2, a3, a4], [a1, a2, a3, a4, a5], \
+            [a1, a2, a3, a4, a5, a6], [a7, a6, a5, a4, a3, a2, a1]";
+        let bob = "{starting_player: bob, mulligans: 7}";
+        let (g, stop) = from_the_start(&registry, &format!("{{mulligans: 7, bottom: [{bottom}]}}"), bob);
+        stop.expect("plays to the first upkeep");
+        let hands = [0, 1].map(|p| g.state.objects.count_in_zone(Zone::Hand(p)));
+        assert_eq!(hands, [0, 0]);
+        let (_, stop) = from_the_start(&registry, &format!("{{mulligans: 8, bottom: [{bottom}]}}"), bob);
+        assert_eq!(stop, Err(Fail("refused MulliganAgain of alice".into())));
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";

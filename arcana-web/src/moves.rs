@@ -8,7 +8,8 @@
 //! gives the line to the other player with their next events.
 //!
 //! Only moves made in the open are told: a land, a spell, an ability, an
-//! attack, a block, a mulligan, a concession. The answer to a question is not,
+//! attack, a block, a concession. (What a player does about their opening hand
+//! is worded where the move is made.) The answer to a question is not,
 //! since it can name a card only its player saw (one put on the bottom in a
 //! scry, or found in a search); what comes of it that is public is in the
 //! event log already. A told move is worded from what the other player can see
@@ -41,7 +42,7 @@ pub(crate) fn line(
         Action::ActivateAbility { source, additional_costs, .. } => (Some(*source), additional_costs),
         Action::DeclareAttackers { attackers } if !attackers.is_empty() => (None, &[]),
         Action::DeclareBlockers { blockers } if !blockers.is_empty() => (None, &[]),
-        Action::MulliganKeep | Action::MulliganAgain | Action::BottomCards(_) | Action::Concede => (None, &[]),
+        Action::Concede => (None, &[]),
         _ => return None,
     };
     let mut seen = project(state, 1 - by).state;
@@ -101,7 +102,7 @@ mod tests {
                 .unwrap_or(0);
             let made = &s.view.legal[i];
             if !s.looking.is_empty() { scried += 1; }
-            if ["Cast ", "Play ", "Attack with M", "Keep"].iter().any(|w| made.label.starts_with(w)) {
+            if ["Cast ", "Play ", "Attack with M"].iter().any(|w| made.label.starts_with(w)) {
                 did[seat as usize].push(made.label.clone());
             }
             let r = core.apply_index_for(seat, i).expect("a listed move");

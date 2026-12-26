@@ -1145,10 +1145,10 @@ async function duelLog(cdp, base, fail) {
     const said = await cdp.eval(`G.log.filter((l) => l.cls === "theirs").map((l) => l.text)`);
     const first = await cdp.eval(`G.log.filter((l) => /go(es)? first$/.test(l.text)).map((l) => l.text)`);
     if (String(first) !== "You go first") fail(`who goes first is told as ${JSON.stringify(first)}`);
-    for (const what of ["Keep this hand", land]) {
-      const n = said.filter((t) => t.endsWith(": " + what)).length;
-      if (n !== 1) fail(`the guest's "${what}" is in the log ${n} time(s): ${JSON.stringify(said)}`);
-    }
+    const kept = await cdp.eval(`G.log.filter((l) => l.text.endsWith(" keeps their hand")).length`);
+    if (kept !== 1) fail(`the guest keeping their hand is in the log ${kept} time(s)`);
+    const played = said.filter((t) => t.endsWith(": " + land)).length;
+    if (played !== 1) fail(`the guest's "${land}" is in the log ${played} time(s): ${JSON.stringify(said)}`);
   } finally { await duel.leave(); }
 }
 
