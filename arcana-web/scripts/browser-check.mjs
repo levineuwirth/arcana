@@ -101,7 +101,8 @@
 //     the hub, and one played on from a saved game, opens as itself, not as
 //     the remembered duel; a dropped
 //     socket is opened again; with no socket to be had, the seat says it is
-//     there while its player thinks, and the socket returns once it can;
+//     there while its player thinks, and the socket returns once it can; and
+//     the guest's moves are in the host's log, each once;
 //   - on the hub, once: the solo game begun there is offered to go back to
 //     while it is going, under the decks it was begun with, and a choice made
 //     by hand is for a new game;
@@ -1101,6 +1102,41 @@ async function duelSocket(cdp, base, fail) {
   } finally { await duel.leave(); }
 }
 
+// What the other player does in a duel is in the log, each move once: here
+// the script, as the guest, keeps its hand and plays a land.
+async function duelLog(cdp, base, fail) {
+  const duel = await hostDuel(base);
+  const guest = async (path, body) => (await fetch(base + path + duel.at(duel.guest), body === undefined ? {}
+    : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
+  try {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + "/duel" + duel.at(duel.host) });
+    await loaded;
+    const pick = `((legal, first) => legal.find((a) => a.label.startsWith(first)) || legal.find((a) => a.label.startsWith("Keep"))
+      || legal.find((a) => a.label === "Pass") || legal.find((a) => a.label !== "Concede"))`;
+    const choose = eval(pick);
+    let land = null;
+    for (let n = 0; n < 200 && !land; n++) {
+      const s = await guest("/m/state");
+      if (s.view.legal.length) {
+        const a = choose(s.view.legal, "Play ");
+        await guest("/m/action", { index: a.index });
+        if (a.label.startsWith("Play ")) land = a.label;
+      } else {
+        await cdp.eval(`(() => { if (typeof G !== "undefined" && G.resp && !G.busy && legal().length) send(${pick}(legal(), "Keep")); })()`);
+        await sleep(100);
+      }
+    }
+    if (!land) return fail("the guest never played a land");
+    await sleep(500);
+    const said = await cdp.eval(`G.log.filter((l) => l.cls === "theirs").map((l) => l.text)`);
+    for (const what of ["Keep this hand", land]) {
+      const n = said.filter((t) => t.endsWith(": " + what)).length;
+      if (n !== 1) fail(`the guest's "${what}" is in the log ${n} time(s): ${JSON.stringify(said)}`);
+    }
+  } finally { await duel.leave(); }
+}
+
 // The deckbuilder's search is one line read as Scryfall reads it, with the
 // color buttons and the land button beside it: filters narrow what is found,
 // the land button finds lands by the mana they make, and a line that cannot
@@ -1789,7 +1825,7 @@ async function main() {
         if (kept.state !== "ready" || !kept.say || kept.button) fail(`on a second visit, the other seat's review: ${JSON.stringify(kept)}`);
         await gameViewer(cdp, fail);
       } catch (e) { fail(e.message.split("\n")[0]); }
-      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["opening the play screen", openingTells]]) {
+      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["a duel's log", duelLog], ["opening the play screen", openingTells]]) {
         const said = (text) => failures.push(what + ": " + text);
         try { await run(cdp, base, said); } catch (e) { said(e.message.split("\n")[0]); }
       }
