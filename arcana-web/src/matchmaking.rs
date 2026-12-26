@@ -19,7 +19,7 @@
 //! sidesteps `GameCore: !Send`: the core is built from `Send` decklists INSIDE
 //! its thread and never crosses a thread boundary.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -206,6 +206,19 @@ impl From<PersistedAutoPass> for AutoPass {
             PersistedAutoPass::FullControl => Self::FullControl,
         }
     }
+}
+
+/// A match or lobby on disk that was not restored at startup. Its file is
+/// kept as it was, for the build that wrote it, and its code is not given out
+/// while the file is there. For whoever runs the server: a player who asks
+/// after the code is told only that it was not restored.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Unrestored {
+    pub code: String,
+    /// In seat order; empty when the file could not be read.
+    pub players: Vec<String>,
+    pub why: String,
+    pub file: PathBuf,
 }
 
 /// Where + what a match thread writes after each action (the `actions` are
@@ -445,6 +458,8 @@ pub struct Matches {
     /// `<code>.json` transcript each) and reloaded on startup, so a restart
     /// drops neither a live game nor the code a waiting host has shared.
     state_dir: Option<PathBuf>,
+    /// What was in `state_dir` at startup and was not restored, by code.
+    unrestored: BTreeMap<String, Unrestored>,
 }
 
 impl Matches {
@@ -453,6 +468,7 @@ impl Matches {
     pub fn new(reg: &'static CardRegistry, seed: u64, state_dir: Option<PathBuf>) -> Self {
         let mut m = Self {
             reg, by_code: HashMap::new(), rng: seed | 1, secret_seeds: false, next_seq: 0, state_dir,
+            unrestored: BTreeMap::new(),
         };
         m.load_persisted();
         m
@@ -467,6 +483,18 @@ impl Matches {
     pub fn with_secret_seeds(mut self) -> Self {
         self.secret_seeds = true;
         self
+    }
+
+    /// The matches and lobbies startup found on disk and did not restore.
+    pub fn unrestored(&self) -> Vec<Unrestored> { self.unrestored.values().cloned().collect() }
+
+    /// Why there is no match under `code`, for whoever holds the code.
+    pub fn absent(&self, code: &str) -> String {
+        if self.unrestored.contains_key(code) {
+            "the server restarted and could not restore this match; whoever runs it can see why on its front page"
+        } else {
+            "no match with that code"
+        }.to_string()
     }
 
     /// Was [`Self::with_secret_seeds`] asked for?
@@ -519,15 +547,15 @@ impl Matches {
         std::thread::Builder::new()
             .name(format!("match-{code}"))
             .spawn(move || {
-                // The build can panic (e.g. a persisted transcript replayed
-                // against changed engine code). Contain it so the failure is
-                // logged and the thread exits cleanly rather than unwinding
-                // through a poisoned-lock cascade upstream (W-3).
+                // The build can fail (a persisted transcript whose moves this
+                // engine does not allow) or panic. Contain a panic so the
+                // failure is logged and the thread exits cleanly rather than
+                // unwinding through a poisoned-lock cascade upstream (W-3).
                 let built = crate::contain(&format!("match {code} (build)"), || {
                     let mut core = if actions.is_empty() {
                         GameCore::new_two_human(reg, seed, deck0, deck1)
                     } else {
-                        GameCore::resume_two_human(reg, seed, deck0, deck1, &actions)
+                        GameCore::resume_two_human(reg, seed, deck0, deck1, &actions)?
                     };
                     for (seat, level) in (0..).zip(auto_pass) {
                         core.set_auto_pass_for(seat, level);
@@ -563,49 +591,39 @@ impl Matches {
             if path.extension().and_then(|x| x.to_str()) != Some("json") {
                 continue;
             }
-            // A skipped file is a lost match — say so instead of vanishing it
-            // silently (W-5).
-            let text = match std::fs::read_to_string(&path) {
-                Ok(t) => t,
-                Err(e) => {
-                    eprintln!("[arcana-web] skipping unreadable match file {}: {e}",
-                        path.display());
-                    continue;
+            // A file that is not restored is a match its players lose — say
+            // so instead of vanishing it silently (W-5).
+            let read = std::fs::read_to_string(&path).map_err(|e| format!("its file cannot be read: {e}"))
+                .and_then(|text| serde_json::from_str::<PersistedMatch>(&text)
+                    .map_err(|e| format!("its file is not a match: {e}")));
+            let (code, players, why) = match read {
+                Ok(pm) => {
+                    let code = pm.code.clone();
+                    let players = pm.seats.iter().map(|s| s.name.clone()).collect();
+                    let by = match pm.commit.as_str() {
+                        "" => "an earlier build".to_string(),
+                        commit if commit == env!("ARCANA_COMMIT") => "this build".to_string(),
+                        commit => format!("build {commit}; this is {}", env!("ARCANA_COMMIT")),
+                    };
+                    let Err(why) = self.restore(pm) else { continue };
+                    (code, players, format!("{why} (written by {by})"))
                 }
+                Err(why) => (path.file_stem().unwrap_or_default().to_string_lossy().into_owned(), Vec::new(), why),
             };
-            let pm = match serde_json::from_str::<PersistedMatch>(&text) {
-                Ok(pm) => pm,
-                Err(e) => {
-                    eprintln!("[arcana-web] skipping match file {}, which cannot be read as a transcript: {e}",
-                        path.display());
-                    continue;
-                }
-            };
-            self.restore(pm);
+            eprintln!("[arcana-web] match {code} was not restored: {why}. Its file is kept: {}", path.display());
+            self.unrestored.insert(code.clone(), Unrestored { code, players, why, file: path });
         }
     }
 
     /// Reconstruct one lobby or match from its persisted transcript. A lobby
     /// (the host's seat alone) reopens under its code; a match gets a resuming
-    /// game thread and is re-registered Active.
-    fn restore(&mut self, pm: PersistedMatch) {
-        // Who wrote it, for the message when it cannot be restored.
-        let written_by = match pm.commit.as_str() {
-            "" => "an earlier build".to_string(),
-            commit if commit == env!("ARCANA_COMMIT") => "this build".to_string(),
-            commit => format!("build {commit}; this is {}", env!("ARCANA_COMMIT")),
-        };
+    /// game thread and is re-registered Active. An error is why neither can
+    /// be done, and leaves nothing registered.
+    fn restore(&mut self, pm: PersistedMatch) -> Result<(), String> {
         // The decks as this build's cards. A card this catalog does not have
         // ends the restore: the game cannot be the one that was being played.
-        let decks: Result<Vec<Vec<CardId>>, String> =
-            pm.seats.iter().map(|ps| deck_ids(self.reg, &ps.deck)).collect();
-        let decks = match decks {
-            Ok(decks) => decks,
-            Err(e) => {
-                eprintln!("[arcana-web] couldn't restore match {} (written by {written_by}): {e}", pm.code);
-                return;
-            }
-        };
+        let decks: Vec<Vec<CardId>> =
+            pm.seats.iter().map(|ps| deck_ids(self.reg, &ps.deck)).collect::<Result<_, _>>()?;
         let seat_of = |(ps, deck): (&PersistedSeat, &Vec<CardId>)| SeatSlot {
             filled: true,
             token: ps.token.clone(),
@@ -619,22 +637,12 @@ impl Matches {
                 let seats = [seat_of((s0, d0)), seat_of((s1, d1))];
                 let (deck0, deck1) = (seats[0].deck.clone(), seats[1].deck.clone());
                 let persist = self.persist_writer(&pm.code, pm.seed, &seats);
-                match Self::spawn_match(
+                let tx = Self::spawn_match(
                     self.reg, pm.seed, deck0, deck1, pm.actions, pm.auto_pass.map(AutoPass::from),
-                    pm.stops.each_ref().map(|c| stops_of(c)), &pm.code, persist) {
-                    Ok(tx) => (MatchStatus::Active, seats, Some(tx)),
-                    // The transcript no longer replays (the engine panicked
-                    // on a recorded action), or the thread could not start.
-                    Err(e) => {
-                        eprintln!("[arcana-web] couldn't restore match {} (written by {written_by}): {e}", pm.code);
-                        return;
-                    }
-                }
+                    pm.stops.each_ref().map(|c| stops_of(c)), &pm.code, persist)?;
+                (MatchStatus::Active, seats, Some(tx))
             }
-            (other, _) => {
-                eprintln!("[arcana-web] skipping match file {} with {} seats", pm.code, other.len());
-                return;
-            }
+            (other, _) => return Err(format!("it has {} seats", other.len())),
         };
         let seq = self.next_seq;
         self.next_seq += 1;
@@ -649,6 +657,7 @@ impl Matches {
             // now, so a lobby's host has a whole timeout to poll again.
             last_seen: [Instant::now(); 2],
         });
+        Ok(())
     }
 
     /// Reclaim space: drop finished (`Over`) matches outright, and if still over
@@ -686,8 +695,7 @@ impl Matches {
     /// bows out of a live game (the opponent's next poll then reports the match
     /// is gone).
     pub fn leave(&mut self, code: &str, seat: PlayerId, token: &str) -> Result<(), String> {
-        let m = self.by_code.get(code)
-            .ok_or_else(|| "no match with that code".to_string())?;
+        let m = self.by_code.get(code).ok_or_else(|| self.absent(code))?;
         let ok = m.seats.get(seat as usize)
             .is_some_and(|s| s.filled && ct_eq(&s.token, token));
         if !ok {
@@ -726,6 +734,8 @@ impl Matches {
         u64::from_le_bytes(b)
     }
 
+    /// A code no match has, and no file either: a match that was not restored
+    /// keeps its file, and a new match of that code would write over it.
     fn fresh_code(&mut self) -> String {
         loop {
             let mut n = self.next_rand();
@@ -734,7 +744,8 @@ impl Matches {
                 code.push(CODE_ALPHABET[(n % CODE_ALPHABET.len() as u64) as usize] as char);
                 n /= CODE_ALPHABET.len() as u64;
             }
-            if !self.by_code.contains_key(&code) {
+            let on_disk = self.persist_path(&code).is_some_and(|p| p.exists());
+            if !on_disk && !self.by_code.contains_key(&code) {
                 return code;
             }
         }
@@ -779,8 +790,8 @@ impl Matches {
     ) -> Result<SeatCredentials, String> {
         crate::validate_deck(self.reg, &deck)?;
         let token = self.token();
-        let m = self.by_code.get_mut(code)
-            .ok_or_else(|| "no match with that code".to_string())?;
+        if !self.by_code.contains_key(code) { return Err(self.absent(code)); }
+        let m = self.by_code.get_mut(code).unwrap();
         if m.status != MatchStatus::Lobby {
             return Err("that match has already started".to_string());
         }
@@ -846,8 +857,8 @@ impl Matches {
     pub fn route(&mut self, code: &str, seat: PlayerId, token: &str)
         -> Result<MatchSender, String>
     {
-        let m = self.by_code.get_mut(code)
-            .ok_or_else(|| "no match with that code".to_string())?;
+        if !self.by_code.contains_key(code) { return Err(self.absent(code)); }
+        let m = self.by_code.get_mut(code).unwrap();
         let ok = m.seats.get(seat as usize)
             .is_some_and(|s| s.filled && ct_eq(&s.token, token));
         if !ok {
@@ -1267,6 +1278,99 @@ mod tests {
         assert!(m.info("BYID").is_none(), "decks of card ids are not trusted");
         assert!(m.info("GONE").is_none(), "nor is a deck with a card this catalog lacks");
         assert!(m.info("DIVG").is_none(), "nor a transcript the engine no longer replays");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A match whose recorded moves this engine does not allow is not taken
+    /// up again: the engine would apply them all the same, and the players
+    /// would go on in another game. The server says which match, at which
+    /// move, and by which build it was written. The file stays as it was
+    /// and its code is not given to a new match, which would write over it.
+    #[test]
+    fn a_match_that_no_longer_goes_as_played_is_kept_and_named() {
+        let reg = leaked_catalog();
+        let dir = state_dir("kept");
+        let mut m = Matches::new(reg, 11, Some(dir.clone()));
+        let host = m.create(profile("Ada"), DeckIdentity::default(), deck(reg)).unwrap();
+        let guest = m.join(&host.code, profile("Ben"), DeckIdentity::default(), deck(reg)).unwrap();
+        let code = host.code.clone();
+        // Play up to a land, with another land still in that hand.
+        let creds = [&host.token, &guest.token];
+        let mut spare = None;
+        for _ in 0..200 {
+            let (seat, s) = [0u8, 1].into_iter().map(|p| (p, m.snapshot(&code, p, creds[p as usize]).unwrap()))
+                .find(|(_, s)| !s.view.legal.is_empty()).expect("someone is choosing");
+            let at = |l: &str| s.view.legal.iter().position(|a| a.label.starts_with(l));
+            let i = at("Keep").or_else(|| at("Play ")).or_else(|| at("Pass")).unwrap_or(0);
+            let played = s.view.legal[i].source;
+            m.action(&code, seat, creds[seat as usize], i).unwrap();
+            if s.view.legal[i].label.starts_with("Play ") {
+                spare = s.view.players[seat as usize].hand.iter().find(|c| c.is_land && Some(c.id) != played).map(|c| c.id);
+                if spare.is_some() { break; }
+            }
+        }
+        let spare = spare.expect("a second land in hand");
+        let path = dir.join(format!("{code}.json"));
+        // A match thread replies before it writes: wait for the land.
+        let lands = |v: &serde_json::Value| v["actions"].as_array().unwrap().iter().rposition(|a| a.get("PlayLand").is_some());
+        let whole = (0..500).find_map(|_| {
+            let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+            if lands(&v).is_none() { std::thread::sleep(Duration::from_millis(10)); }
+            lands(&v).is_some().then_some(v)
+        }).expect("the land was written");
+        drop(m);
+        let (all, land) = (whole["actions"].as_array().unwrap().len(), lands(&whole).unwrap());
+
+        let store = |v: &serde_json::Value| { let text = v.to_string(); std::fs::write(&path, &text).unwrap(); text };
+        // The same match with a second land that turn, with the turn's first
+        // land played before anyone kept a hand, and with moves after a
+        // concession; and as it was.
+        let play = |object_id: ObjectId| serde_json::to_value(Action::PlayLand { object_id, mdfc_back: false }).unwrap();
+        let with = |at: usize, moves: Vec<serde_json::Value>| {
+            let mut v = whole.clone();
+            v["actions"].as_array_mut().unwrap().splice(at..at, moves);
+            v
+        };
+        let [concede, pass] = [Action::Concede, Action::PassPriority].map(|a| serde_json::to_value(a).unwrap());
+        for (v, why) in [
+            (with(land + 1, vec![play(spare)]), format!("move {} of {} is not legal in this version", land + 2, all + 1)),
+            (with(0, vec![play(spare)]), format!("move 1 of {} is not legal in this version", all + 1)),
+            (with(all, vec![concede, pass]), format!("the game is over after move {} of {}", all + 1, all + 2)),
+        ] {
+            let text = store(&v);
+            // The seed's first code is this match's own, so an unguarded
+            // registry would hand it out next.
+            let mut m = Matches::new(reg, 11, Some(dir.clone()));
+            assert!(m.info(&code).is_none(), "{why}: not a match");
+            let kept = m.unrestored();
+            assert_eq!(kept.len(), 1, "{why}");
+            assert_eq!((&kept[0].code, &kept[0].players[..], &kept[0].file), (&code, &["Ada".to_string(), "Ben".to_string()][..], &path));
+            assert_eq!(kept[0].why, format!("{why} (written by this build)"));
+            // A player who comes back, or joins, or leaves, is told so.
+            let told = m.absent(&code);
+            assert!(told.contains("could not restore this match"), "{told}");
+            assert_eq!(m.route(&code, 0, &host.token).err(), Some(told.clone()));
+            assert_eq!(m.join(&code, profile("Cy"), DeckIdentity::default(), deck(reg)).err(), Some(told.clone()));
+            assert_eq!(m.leave(&code, 0, &host.token).err(), Some(told));
+            let next = m.create(profile("Dee"), DeckIdentity::default(), deck(reg)).unwrap();
+            assert_ne!(next.code, code, "the code is taken while the file is there");
+            assert_eq!(std::fs::read_to_string(&path).unwrap(), text, "the file is as it was");
+            m.leave(&next.code, 0, &next.token).unwrap();
+        }
+        store(&whole);
+        let mut m = Matches::new(reg, 11, Some(dir.clone()));
+        assert_eq!(m.info(&code).map(|i| i.status), Some(MatchStatus::Active), "the control: as it was played");
+        assert!(m.unrestored().is_empty());
+        assert_eq!(m.absent("ZZZZ"), "no match with that code");
+
+        // A file nobody can read keeps its name's code too.
+        drop(m);
+        std::fs::write(&path, "{ torn").unwrap();
+        let mut m = Matches::new(reg, 11, Some(dir.clone()));
+        let kept = m.unrestored();
+        assert!(kept[0].code == code && kept[0].players.is_empty() && kept[0].why.starts_with("its file is not a match"), "{kept:?}");
+        assert_ne!(m.create(profile("Dee"), DeckIdentity::default(), deck(reg)).unwrap().code, code);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "{ torn");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

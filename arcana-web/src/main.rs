@@ -1268,10 +1268,18 @@ async fn lobby_join(State(app): State<AppState>, body: String) -> Response {
 }
 
 async fn lobby_info(State(app): State<AppState>, Query(q): Query<LobbyQuery>) -> Response {
-    match lock_matches(&app.matches).info(&q.code) {
+    let mut matches = lock_matches(&app.matches);
+    match matches.info(&q.code) {
         Some(info) => Json(info).into_response(),
-        None => (StatusCode::NOT_FOUND, err("no match with that code")).into_response(),
+        None => (StatusCode::NOT_FOUND, err(matches.absent(&q.code))).into_response(),
     }
+}
+
+/// `GET /lobby/unrestored`: the matches and lobbies found on disk at startup
+/// that this build could not take up again, each with the reason and its
+/// file. Host only: a file holds both players' cards.
+async fn lobby_unrestored(State(app): State<AppState>) -> Response {
+    Json(lock_matches(&app.matches).unrestored()).into_response()
 }
 
 async fn match_state(State(app): State<AppState>, Query(at): Query<MatchRef>) -> Response {
@@ -1446,10 +1454,11 @@ async fn match_ws_loop(mut socket: WebSocket, app: AppState, at: MatchRef) {
 /// (close the socket) on a send failure or when the match is gone (after sending
 /// an `ended` notice).
 async fn push_match_state(socket: &mut WebSocket, app: &AppState, at: &MatchRef) -> bool {
-    let sender = match route_match(app, at) {
+    let route = lock_matches(&app.matches).route(&at.code, at.seat, &at.token);
+    let sender = match route {
         Ok(s) => s,
-        Err(_) => {
-            let end = serde_json::json!({ "ended": true, "reason": "match not found" }).to_string();
+        Err(reason) => {
+            let end = serde_json::json!({ "ended": true, "reason": reason }).to_string();
             let _ = socket.send(Message::Text(end.into())).await;
             return false;
         }
@@ -2089,6 +2098,7 @@ fn router(state: AppState) -> Router {
         .route("/library/store/random", get(get_library_random))
         .route("/records/store", get(list_records))
         .route("/records/store/deck", get(get_record_odds))
+        .route("/lobby/unrestored", get(lobby_unrestored))
         .layer(middleware::from_fn(guard_local_only));
 
     Router::new()
@@ -3103,7 +3113,7 @@ mod http_tests {
         let (status, body) = send(&s, LAN_PEER, "POST", "/art/warm-all", "").await;
         assert_eq!(status, StatusCode::FORBIDDEN, "{body}");
         // A saved game holds both hands.
-        for (method, uri) in [("GET", "/games/store"), ("GET", "/games/store/1-1"), ("DELETE", "/games/store/1-1"),
+        for (method, uri) in [("GET", "/lobby/unrestored"), ("GET", "/games/store"), ("GET", "/games/store/1-1"), ("DELETE", "/games/store/1-1"),
                               ("GET", "/games/store/1-1/review"), ("POST", "/games/store/1-1/play-on"),
                               ("GET", "/games/store/1-1/review/opponent"), ("POST", "/games/store/1-1/review/opponent")] {
             let (status, body) = send(&s, LAN_PEER, method, uri, "").await;
@@ -3112,5 +3122,32 @@ mod http_tests {
         // The networked routes stay open to the LAN peer.
         let (status, body) = send(&s, LAN_PEER, "GET", "/lobby/info?code=ZZZZ", "").await;
         assert_eq!(status, StatusCode::NOT_FOUND, "{body}");
+    }
+
+    /// A match file startup could not take up: the host machine is told which
+    /// and why, and a player who asks after the code that it was not restored.
+    #[tokio::test]
+    async fn a_match_that_was_not_restored_is_reported_to_the_host() {
+        use serde_json::Value;
+        let dir = std::env::temp_dir().join(format!("arcana-web-http-unrestored-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let matches = dir.join("matches");
+        std::fs::create_dir_all(&matches).unwrap();
+        std::fs::write(matches.join("TRNW.json"), "{ torn").unwrap();
+        let app = router(build_state(catalog(), dir.join("art"), Some(matches.clone()), None, None, None));
+        let s = Server { app, dir };
+        let (status, body) = send(&s, LOOPBACK, "GET", "/lobby/unrestored", "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let lost: Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(lost.as_array().unwrap().len(), 1);
+        assert_eq!(lost[0]["code"], "TRNW");
+        assert_eq!(lost[0]["file"], matches.join("TRNW.json").to_str().unwrap());
+        assert!(lost[0]["why"].as_str().unwrap().starts_with("its file is not a match"), "{body}");
+        for uri in ["/lobby/info?code=TRNW", "/m/state?code=TRNW&seat=0&token=x"] {
+            let (status, body) = send(&s, LAN_PEER, "GET", uri, "").await;
+            assert!(!status.is_success() && body.contains("could not restore this match"), "{uri}: {body}");
+            assert!(!body.contains("not a match") && !body.contains("TRNW.json"), "a player is not told more: {body}");
+        }
+        assert!(matches.join("TRNW.json").exists());
     }
 }
