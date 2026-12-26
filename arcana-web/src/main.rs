@@ -2340,6 +2340,21 @@ mod http_tests {
         assert_eq!(status, StatusCode::OK);
     }
 
+    /// A search that nests without end is refused, and the server is still
+    /// there. Reading it used to overflow the game thread's stack, which ends
+    /// the process: `contain` holds a panic, not that.
+    #[tokio::test]
+    async fn a_search_that_nests_without_end_is_refused() {
+        let s = server("nesting", false);
+        for open in ["(", "-"] {
+            let body = serde_json::json!({ "q": format!("{}elf", open.repeat(50_000)) }).to_string();
+            let (status, said) = send(&s, LAN_PEER, "POST", "/search", body).await;
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{said}");
+            let (status, after) = send(&s, LOOPBACK, "GET", "/state", "").await;
+            assert_eq!(status, StatusCode::OK, "{after}");
+        }
+    }
+
     /// One request from `peer`: the status and the body as text.
     async fn send(
         s: &Server, peer: [u8; 4], method: &str, uri: &str, body: impl Into<Body>,
