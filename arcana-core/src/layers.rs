@@ -4227,6 +4227,15 @@ impl GameState {
         (base + delta).max(0) as usize
     }
 
+    /// Is there an effect that picks out the spells it lets a player cast or
+    /// stops them from casting, live or not? Without one, both
+    /// [`Self::can_cast_as_though_flash`] and
+    /// [`Self::spell_cast_limit_reached`] are false of every spell.
+    pub(crate) fn some_rule_reads_the_spell(&self) -> bool {
+        self.continuous_effects.iter().any(|e| matches!(e.kind,
+            ContinuousEffectKind::CastAsThoughFlash { .. } | ContinuousEffectKind::SpellCastLimit { .. }))
+    }
+
     /// May `player` cast `spell` as though it had flash (CR 702.8)? True
     /// when a live [`ContinuousEffectKind::CastAsThoughFlash`] effect
     /// whose source `player` controls matches the spell (Vedalken Orrery
@@ -4309,9 +4318,11 @@ impl GameState {
         chars: &crate::objects::Characteristics,
         caster: PlayerId,
     ) -> i32 {
-        let probe = crate::objects::GameObject::new(
+        // Built once a modifier asks: every cast on offer is priced here, and
+        // most games have none.
+        let probe = std::cell::LazyCell::new(|| crate::objects::GameObject::new(
             crate::objects::NULL_OBJECT_ID, caster,
-            crate::zones::Zone::Stack, 0, chars.clone());
+            crate::zones::Zone::Stack, 0, chars.clone()));
         self.continuous_effects.iter().filter_map(|e| match &e.kind {
             ContinuousEffectKind::SpellCostModifier {
                 spell_filter, caster: who, generic_delta,

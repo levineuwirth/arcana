@@ -37,8 +37,8 @@
 //!   interface will return the right action *shape* but not the full
 //!   action *space*. Registry wiring (Tasks #15–#16) fills it in.
 //! - **Activated abilities** need the same registry lookup. Stubbed.
-//! - **Alt-cost casts** (flashback, foretell, adventure) need card
-//!   keyword inspection. Stubbed.
+//! - **Ways to cast** (flashback, an Adventure, exile and the rest) are in
+//!   [`casts`]. Foretell is not modeled.
 //! - **Full combat enumeration** (power-set of attackers × defender
 //!   choices, power-set of blocker-to-attacker mappings) is
 //!   exponential; for Phase 1 we emit the empty declaration plus
@@ -52,8 +52,8 @@
 //!   instant speed even by its controller outside their main phase.
 
 mod casts;
-use casts::{CastWindow, cast_variants, free_casts_for_face};
-pub(crate) use casts::SpellFace;
+use casts::{CastWindow, cast_variants, mode_choices};
+pub(crate) use casts::{SpellFace, castable_from_there, kicker};
 
 use crate::actions::{Action, CastModifier, ChoiceAction};
 use crate::combat::{AttackerDeclaration, BlockerDeclaration, CombatPhase, DefendingEntity};
@@ -70,35 +70,24 @@ use crate::zones::Zone;
 // Entry point
 // =============================================================================
 
+/// CR 601.3e — what the permanents `player` controls statically forbid them to
+/// cast (e.g. Codie, Vociferous Codex's "You can't cast permanent spells").
+/// See [`crate::registry::CastRestriction`].
+fn cast_restrictions(
+    state: &GameState, player: PlayerId, registry: &CardRegistry,
+) -> Vec<crate::registry::CastRestriction> {
+    state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|obj| obj.controller == player)
+        .filter_map(|obj| registry.get(obj.card_id)?.cant_cast)
+        .collect()
+}
+
 /// Enumerate every legal [`Action`] for the current priority-holder.
 ///
 /// The returned vector is deterministic: object ids are iterated in
 /// ascending order and action families appear in a fixed sequence
 /// (pass → concede → play-land → casts). This matters for replay and
 /// test reproducibility.
-/// CR 601.3e — does any permanent `player` controls statically forbid casting a
-/// spell with type line `types`? (e.g. Codie, Vociferous Codex's "You can't cast
-/// permanent spells".) See [`crate::registry::CastRestriction`].
-fn cast_restricted(
-    state: &GameState, player: PlayerId, registry: &CardRegistry,
-    types: crate::types::TypeLine,
-) -> bool {
-    state.objects.any_in_zone(Zone::Battlefield, |obj| {
-        obj.controller == player
-            && registry.get(obj.card_id)
-                .and_then(|d| d.cant_cast)
-                .is_some_and(|r| r.forbids(types))
-    })
-}
-
-/// The timing check every cast path shares: a spell may be cast at sorcery
-/// timing, or at instant speed when it has instant speed (an instant,
-/// flash, or a flash permission) and its caster isn't restricted to
-/// sorcery timing.
-fn cast_timing_ok(instant_speed: bool, sorcery_speed_ok: bool, sorcery_only: bool) -> bool {
-    sorcery_speed_ok || (instant_speed && !sorcery_only)
-}
-
 pub fn legal_actions(state: &GameState, registry: &CardRegistry) -> Vec<Action> {
     let _diag = crate::diag::scope(crate::diag::Scope::Legal);
     // D42 Depth 1: enumeration takes `&GameState`, so characteristics
@@ -289,8 +278,8 @@ fn enumerate_pick_subsets(
 /// cost reductions, so a reduction applies to kicker and additional mana
 /// costs. Mandatory additional costs (CR 118.8 / 118.9d) on the main face
 /// still apply. Card-type timing doesn't apply (CR 608.2g); the casting
-/// restrictions the engine models do. No cost-reduction track: delve and
-/// convoke reduce a mana cost, and none is paid. Empty when `object` isn't
+/// restrictions the engine models do. Delve, convoke and improvise are not
+/// offered, though they could pay for the additional mana. Empty when `object` isn't
 /// an exiled card `player` owns, or has no legal cast with the current
 /// floating mana pool.
 pub fn casts_without_paying(
@@ -300,8 +289,9 @@ pub fn casts_without_paying(
     object: ObjectId,
 ) -> Vec<Action> {
     let mut out = Vec::new();
-    for (obj, face) in resolution_cast_faces(state, registry, player, object) {
-        free_casts_for_face(state, registry, player, obj, face, &mut out);
+    for face in resolution_cast_faces(state, registry, player, object) {
+        cast_variants(state, registry, player, face,
+            CastModifier::WithoutPayingManaCost { face: face.face }, &mut out);
     }
     out
 }
@@ -337,15 +327,11 @@ pub fn can_cast_without_paying(
     if !player_has_flexible_mana_source(state, player, registry) {
         return false;
     }
-    let kicker = crate::engine::kicker_cost_for(state, object);
     let min_pips = resolution_cast_faces(state, registry, player, object)
         .into_iter()
-        .filter(|(_, f)| !castable_modes(state, object, player, f.ability).is_empty())
-        .flat_map(|(_, SpellFace { chars, .. })| {
-            let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-            let delta = cast_cost_delta(state, registry, object, chars, player);
-            combine_cost_variants(&crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta)
-        })
+        .filter(|f| has_castable_mode(state, player, f))
+        .flat_map(|f| f.extra_costs(state, registry, player, &f.keywords(state))
+            .totals(&crate::mana::ManaCost::default()))
         .map(|(cost, _)| total_pips(&cost))
         .min();
     min_pips.is_some_and(|need| avail.total() >= need as usize)
@@ -356,19 +342,19 @@ pub fn can_cast_without_paying(
 /// exiled card `player` owns, or no cast is permitted.
 fn resolution_cast_faces<'a>(
     state: &'a GameState, registry: &'a CardRegistry, player: PlayerId, object: ObjectId,
-) -> Vec<(&'a crate::objects::GameObject, SpellFace<'a>)> {
+) -> Vec<SpellFace<'a>> {
     let Some(obj) = state.objects.get(object) else { return Vec::new() };
     if !obj.zone.is_exile() || obj.owner != player { return Vec::new(); }
-    if state.spell_cast_limit_reached(obj, player) { return Vec::new(); }
     // A player restricted to sorcery timing (Teferi, Time Raveler) can't
     // cast during a resolution: the resolving object is still on the
     // stack, so it is never a time they could cast a sorcery (CR 307.5,
     // 608.2g).
     // The card stays where it is (A1.5aa).
     if state.casts_restricted_to_sorcery_timing(player) { return Vec::new(); }
+    let bans = cast_restrictions(state, player, registry);
     SpellFace::all(obj, registry)
-        .filter(|f| !cast_restricted(state, player, registry, f.chars.types))
-        .map(|f| (obj, f))
+        .filter(|f| !f.past_the_limit(state, player)
+            && !bans.iter().any(|b| b.forbids(f.chars.types)))
         .collect()
 }
 
@@ -743,52 +729,6 @@ fn mandatory_additional_cost_variants(
     acc
 }
 
-/// Combine a cast's base mana cost, optional kicker cost, mandatory
-/// additional cost variants, and CR 601.2f `delta` (taxes less reductions).
-///
-/// Per CR 601.2f, additional mana costs (kicker and [`SpellAdditionalCost::PayMana`])
-/// are summed with the base/alternative cost BEFORE `delta` is applied, so
-/// cost reductions reach their generic component too.
-fn combine_cost_variants(
-    base: &crate::mana::ManaCost,
-    kicker: Option<&crate::mana::ManaCost>,
-    mandatory: &[(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)],
-    delta: i32,
-) -> Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> {
-    let mut out = Vec::with_capacity(mandatory.len() * if kicker.is_some() { 2 } else { 1 });
-    for (mand_mana, mand_pay) in mandatory {
-        let mut cost = base.clone();
-        cost.components.extend(mand_mana.components.iter().copied());
-        out.push((cost.with_generic_delta(delta), mand_pay.clone()));
-    }
-    if let Some(kc) = kicker {
-        for (mand_mana, mand_pay) in mandatory {
-            let mut cost = base.clone();
-            cost.components.extend(kc.components.iter().copied());
-            cost.components.extend(mand_mana.components.iter().copied());
-            let mut pay = Vec::with_capacity(mand_pay.len() + 1);
-            pay.push(crate::actions::AdditionalCostPayment::Kicker);
-            pay.extend(mand_pay.iter().cloned());
-            out.push((cost.with_generic_delta(delta), pay));
-        }
-    }
-    out
-}
-
-/// True if at least one legal cost variant of a cast owes non-zero mana
-/// after applying `delta`. Used to decide whether a resolution-time cast
-/// choice opens a mana-tapping window (A1.5cd).
-fn any_variant_owes_mana(
-    base: &crate::mana::ManaCost,
-    kicker: Option<&crate::mana::ManaCost>,
-    mandatory: &[(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)],
-    delta: i32,
-) -> bool {
-    combine_cost_variants(base, kicker, mandatory, delta)
-        .iter()
-        .any(|(cost, _)| !cost.is_empty())
-}
-
 /// Can a free cast of `object` by `player` ask for mana at all: a kicker,
 /// a mandatory additional mana cost, or a cost increase on a face it may be
 /// cast as (CR 601.2f)? A cast that owes nothing asks for no payment, so it
@@ -796,13 +736,10 @@ fn any_variant_owes_mana(
 fn free_cast_can_owe_mana(
     state: &GameState, registry: &CardRegistry, player: PlayerId, object: ObjectId,
 ) -> bool {
-    let kicker = crate::engine::kicker_cost_for(state, object);
-    resolution_cast_faces(state, registry, player, object).into_iter().any(|(_, SpellFace { chars, ability, .. })| {
-        if castable_modes(state, object, player, ability).is_empty() { return false; }
-        let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-        let delta = cast_cost_delta(state, registry, object, chars, player);
-        any_variant_owes_mana(&crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta)
-    })
+    resolution_cast_faces(state, registry, player, object).iter().any(|f|
+        has_castable_mode(state, player, f)
+            && f.extra_costs(state, registry, player, &f.keywords(state))
+                .can_owe_mana(&crate::mana::ManaCost::default()))
 }
 
 /// The casts of the exiled card `object` its owner `player` may make at
@@ -824,38 +761,22 @@ pub fn casts_during_resolution(
     object: ObjectId,
 ) -> Vec<Action> {
     let mut out = Vec::new();
-    for (obj, face) in resolution_cast_faces(state, registry, player, object) {
-        // CR 118.6 — a face with no mana cost can't be paid for.
-        let Some(printed) = &face.chars.mana_cost else { continue };
-        cast_variants(state, registry, player, obj, face,
-            CastModifier::DuringResolution { face: face.face }, printed, &mut out);
+    for face in resolution_cast_faces(state, registry, player, object) {
+        cast_variants(state, registry, player, face,
+            CastModifier::DuringResolution { face: face.face }, &mut out);
     }
     out
 }
 
-/// The mode combinations of a spell face that have a legal target
-/// selection, each with its selections; a non-modal face has the one
-/// empty combination.
-fn castable_modes(
-    state: &GameState,
-    object: ObjectId,
-    player: PlayerId,
-    spell_ability: Option<&crate::registry::SpellAbilityDef>,
-) -> Vec<(Vec<crate::stack::ModeChoice>, Vec<TargetSelection>)> {
-    let combos: Vec<Vec<crate::stack::ModeChoice>> =
-        match spell_ability.and_then(|sa| sa.modal.as_ref()) {
-            None => vec![Vec::new()],
-            Some(modal) => enumerate_mode_combinations(modal)
-                .into_iter().map(|c| vec![c]).collect(),
-        };
-    combos.into_iter().filter_map(|modes| {
-        let reqs: Vec<TargetRequirement> = match spell_ability {
-            Some(sa) => crate::registry::effective_target_requirements(sa, &modes),
-            None => Vec::new(),
-        };
-        let selections = enumerate_target_selections(&reqs, state, object, player);
-        (!selections.is_empty()).then_some((modes, selections))
-    }).collect()
+/// Does `face` have a choice of modes with a legal target selection? One
+/// that isn't modal has the one choice of none.
+fn has_castable_mode(state: &GameState, player: PlayerId, face: &SpellFace<'_>) -> bool {
+    mode_choices(face.ability).iter().any(|modes| {
+        let requirements = face.ability
+            .map(|a| crate::registry::effective_target_requirements(a, modes))
+            .unwrap_or_default();
+        !enumerate_target_selections(&requirements, state, face.obj.id, player).is_empty()
+    })
 }
 
 /// Can a cast of `object` during a resolution ask `player` for mana: is
@@ -867,15 +788,10 @@ fn castable_modes(
 fn resolution_cast_can_owe_mana(
     state: &GameState, registry: &CardRegistry, player: PlayerId, object: ObjectId,
 ) -> bool {
-    let kicker = crate::engine::kicker_cost_for(state, object);
-    resolution_cast_faces(state, registry, player, object).into_iter()
-        .any(|(_, SpellFace { chars, ability, .. })| {
-            let Some(printed) = chars.mana_cost.as_ref() else { return false };
-            if castable_modes(state, object, player, ability).is_empty() { return false; }
-            let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-            let delta = cast_cost_delta(state, registry, object, chars, player);
-            any_variant_owes_mana(printed, kicker.as_ref(), &mandatory, delta)
-        })
+    resolution_cast_faces(state, registry, player, object).iter().any(|f|
+        f.chars.mana_cost.as_ref().is_some_and(|printed|
+            has_castable_mode(state, player, f)
+                && f.extra_costs(state, registry, player, &f.keywords(state)).can_owe_mana(printed)))
 }
 
 /// Enumerate legal responses to `state.pending_choice`. Most kinds are fully

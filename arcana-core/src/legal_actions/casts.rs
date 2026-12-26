@@ -5,15 +5,20 @@
 //!
 //! A way of casting is a [`CastModifier`]. It says which face of the card is
 //! cast ([`CastModifier::face`]), from where ([`castable_from_there`]) and
-//! for what cost ([`base_costs`]). Everything else is the same for all of
-//! them and is asked in one place: whether the cast is permitted and timely
-//! ([`CastWindow::offer`]), and its modes, X, additional costs, cost changes,
-//! what is tapped or exiled to pay, payment and targets ([`cast_variants`]).
+//! for what cost ([`SpellFace::base_costs`]). Everything else is the same for
+//! all of them and is asked in one place, of the face being cast (CR 709.3a,
+//! 712.8c, 716.3a): whether the cast is permitted and timely ([`CastWindow::offer`]),
+//! and its modes, X, additional costs, cost changes, what is tapped or exiled
+//! to pay, payment and targets ([`cast_variants`]).
+//! [`crate::engine::apply_cast_spell`] checks a cast with the same functions.
+
+use std::borrow::Cow;
+use std::cell::{LazyCell, OnceCell};
 
 use super::*;
-use crate::actions::{CastFace, CastModifier, CostReductions};
+use crate::actions::{AdditionalCostPayment, CastFace, CastModifier, CostReductions};
 use crate::effects::KeywordAbility;
-use crate::mana::ManaCost;
+use crate::mana::{ManaCost, ManaCostComponent};
 use crate::objects::{Characteristics, GameObject};
 use crate::registry::{AlternateFace, SpellAbilityDef};
 
@@ -21,6 +26,7 @@ use crate::registry::{AlternateFace, SpellAbilityDef};
 /// spell ability.
 #[derive(Clone, Copy)]
 pub(crate) struct SpellFace<'a> {
+    pub obj: &'a GameObject,
     pub face: CastFace,
     pub chars: &'a Characteristics,
     pub ability: Option<&'a SpellAbilityDef>,
@@ -51,13 +57,142 @@ impl<'a> SpellFace<'a> {
                 (&f.characteristics, f.spell_ability.as_ref())
             }
         };
-        (!chars.types.is_land()).then_some(SpellFace { face, chars, ability })
+        (!chars.types.is_land()).then_some(SpellFace { obj, face, chars, ability })
     }
 
     /// The faces `obj` has as a spell (CR 709.3).
     pub(super) fn all(obj: &'a GameObject, registry: &'a CardRegistry) -> impl Iterator<Item = Self> {
         [CastFace::Main, CastFace::SplitRight, CastFace::Adventure, CastFace::MdfcBack].into_iter()
-            .filter_map(|face| Self::of(obj, registry, face))
+            .filter_map(move |face| Self::of(obj, registry, face))
+    }
+
+    /// Is this face what the card is where it is? Otherwise the card takes
+    /// on the face's characteristics as it is cast.
+    pub(crate) fn is_the_card(&self) -> bool { std::ptr::eq(self.chars, &self.obj.characteristics) }
+
+    /// Its keywords: with every effect on them when it is what the card is,
+    /// and otherwise those printed on the face.
+    pub(crate) fn keywords(&self, state: &GameState) -> Vec<KeywordAbility> {
+        if self.is_the_card() { state.effective_keywords(self.obj.id) } else { self.chars.keywords.clone() }
+    }
+
+    fn has_flash(&self, state: &GameState) -> bool {
+        if self.is_the_card() {
+            state.has_keyword(self.obj.id, &KeywordAbility::Flash)
+        } else {
+            self.chars.keywords.contains(&KeywordAbility::Flash)
+        }
+    }
+
+    /// The card as this spell, for a rule about which spells may be cast.
+    fn as_spell(&self, state: &GameState) -> Cow<'a, GameObject> {
+        if self.is_the_card() || !state.some_rule_reads_the_spell() { return Cow::Borrowed(self.obj); }
+        let mut spell = self.obj.clone();
+        spell.characteristics = self.chars.clone();
+        Cow::Owned(spell)
+    }
+
+    /// Is `player` past a limit on the spells they cast (Rule of Law)?
+    pub(super) fn past_the_limit(&self, state: &GameState, player: PlayerId) -> bool {
+        state.spell_cast_limit_reached(&self.as_spell(state), player)
+    }
+
+    /// What casting it this way costs, before additional costs and changes:
+    /// nothing, an alternative cost, or its mana cost. Empty when there is
+    /// no such cost, which can't be paid (CR 118.6). A card with several
+    /// flashback costs may be cast for any (Snapcaster Mage on a card that
+    /// has its own).
+    pub(crate) fn base_costs(&self, state: &GameState, how: CastModifier) -> Cow<'a, [ManaCost]> {
+        let card = || state.effective_keywords(self.obj.id).into_iter();
+        match how {
+            CastModifier::Flashback => card().filter_map(|k| match k {
+                KeywordAbility::Flashback(cost) => Some(cost),
+                _ => None,
+            }).collect(),
+            CastModifier::Madness => card().find_map(|k| match k {
+                KeywordAbility::Madness(cost) => Some(cost),
+                _ => None,
+            }).into_iter().collect(),
+            CastModifier::WithoutPayingManaCost { .. } => vec![ManaCost::default()].into(),
+            _ => self.chars.mana_cost.as_slice().into(),
+        }
+    }
+
+    /// What is added to a base cost, and what changes the total.
+    pub(super) fn extra_costs(
+        &self, state: &GameState, registry: &CardRegistry, player: PlayerId, keywords: &[KeywordAbility],
+    ) -> ExtraCosts {
+        ExtraCosts {
+            kicker: kicker(keywords).cloned(),
+            mandatory: mandatory_additional_cost_variants(state, registry, self.obj.id, self.chars, player),
+            changes: cast_cost_delta(state, registry, self.obj.id, self.chars, player),
+        }
+    }
+
+    /// The most generic mana in the total cost of casting it this way: what
+    /// delve and improvise can pay for together (CR 702.66a, 702.126a).
+    pub(crate) fn most_generic(
+        &self, state: &GameState, registry: &CardRegistry, player: PlayerId, how: CastModifier,
+        x_value: Option<u32>, kicked: bool,
+    ) -> u32 {
+        let mut added: Vec<ManaCostComponent> = registry.get(self.obj.card_id)
+            .filter(|_| self.face == CastFace::Main)
+            .into_iter().flat_map(|def| &def.spell_additional_costs)
+            .map(|c| ManaCostComponent::Generic(c.max_additional_generic()))
+            .collect();
+        if kicked {
+            added.extend(kicker(&self.keywords(state)).into_iter().flat_map(|k| &k.components));
+        }
+        let changes = cast_cost_delta(state, registry, self.obj.id, self.chars, player);
+        self.base_costs(state, how).iter().map(|base| {
+            let mut cost = base.with_x_expanded(x_value.unwrap_or(0));
+            cost.components.extend(&added);
+            generic_total(&cost.with_generic_delta(changes))
+        }).max().unwrap_or(0)
+    }
+}
+
+/// The kicker cost among `keywords`. Multikicker is not modeled.
+pub(crate) fn kicker(keywords: &[KeywordAbility]) -> Option<&ManaCost> {
+    keywords.iter().find_map(|k| match k {
+        KeywordAbility::Kicker(cost) => Some(cost),
+        _ => None,
+    })
+}
+
+/// What is added to a spell's mana cost or alternative cost, and what
+/// changes the total (CR 601.2f, 118.9d).
+pub(super) struct ExtraCosts {
+    kicker: Option<ManaCost>,
+    /// Each way to pay the mandatory additional costs; none when they can't
+    /// be paid.
+    mandatory: Vec<(ManaCost, Vec<AdditionalCostPayment>)>,
+    /// Increases less reductions, on the generic part.
+    changes: i32,
+}
+
+impl ExtraCosts {
+    /// The total costs with `base`, each with the additional costs it
+    /// includes, first unkicked and then kicked. The changes come last, so a
+    /// reduction reaches the additional mana costs and the X in `base`.
+    pub(super) fn totals(&self, base: &ManaCost) -> Vec<(ManaCost, Vec<AdditionalCostPayment>)> {
+        let mut out = Vec::with_capacity(self.mandatory.len() * if self.kicker.is_some() { 2 } else { 1 });
+        for kicker in std::iter::once(None).chain(self.kicker.iter().map(Some)) {
+            for (mana, payments) in &self.mandatory {
+                let mut cost = base.clone();
+                cost.components.extend(kicker.iter().flat_map(|k| &k.components).chain(&mana.components));
+                let mut paid = Vec::with_capacity(payments.len() + usize::from(kicker.is_some()));
+                paid.extend(kicker.map(|_| AdditionalCostPayment::Kicker));
+                paid.extend_from_slice(payments);
+                out.push((cost.with_generic_delta(self.changes), paid));
+            }
+        }
+        out
+    }
+
+    /// Can the total with `base` ask for mana at all?
+    pub(super) fn can_owe_mana(&self, base: &ManaCost) -> bool {
+        self.totals(base).iter().any(|(cost, _)| !cost.is_empty())
     }
 }
 
@@ -91,38 +226,8 @@ pub(super) struct CastWindow<'a> {
     sorcery_speed: bool,
     /// Teferi, Time Raveler: the player casts only at that time (A1.5aa).
     sorcery_only: bool,
-}
-
-/// What a way of casting does not ask yet, though a cast from hand does. The
-/// eight loops this module replaces had drifted apart, and they are kept as
-/// they were here, so that putting them together changes nothing (audit
-/// L3-3; A1.5z, A1.5aj, A1.5av).
-fn asks(how: CastModifier) -> Asks {
-    use CastModifier::*;
-    let hand = matches!(how, None | TopOfLibrary);
-    let other_face = how.face() != CastFace::Main;
-    let resolving = matches!(how, WithoutPayingManaCost { .. } | DuringResolution { .. });
-    Asks {
-        limit: hand || how == Flashback,
-        ban: hand,
-        flash_permission: hand || how == Flashback,
-        cost_changes: !matches!(how, Flashback | Madness),
-        changes_before_x: other_face && !resolving,
-        kicker: hand || resolving,
-        modes: resolving || !(other_face || how == AdventureCreature),
-        reductions: hand,
-    }
-}
-
-struct Asks {
-    limit: bool,
-    ban: bool,
-    flash_permission: bool,
-    cost_changes: bool,
-    changes_before_x: bool,
-    kicker: bool,
-    modes: bool,
-    reductions: bool,
+    /// What the player may not cast, found when the first cast asks.
+    bans: OnceCell<Vec<crate::registry::CastRestriction>>,
 }
 
 impl<'a> CastWindow<'a> {
@@ -133,176 +238,139 @@ impl<'a> CastWindow<'a> {
                 && state.turn.is_main_phase()
                 && state.stack_is_empty(),
             sorcery_only: state.casts_restricted_to_sorcery_timing(player),
+            bans: OnceCell::new(),
         }
     }
 
     /// Add every cast of `id` this way that `player` may make now.
     pub(super) fn offer(&self, id: ObjectId, how: CastModifier, out: &mut Vec<Action>) {
-        let CastWindow { state, registry, player, .. } = *self;
+        let &CastWindow { state, registry, player, .. } = self;
         let Some(obj) = state.objects.get(id) else { return };
         if !castable_from_there(state, player, obj, how) { return; }
-        let Some(mut face) = SpellFace::of(obj, registry, how.face()) else { return };
-        if face.face == CastFace::Main && !matches!(how, CastModifier::None | CastModifier::TopOfLibrary) {
-            face.chars = &obj.characteristics;
-        }
-        let asks = asks(how);
-        // Rule of Law and its kind.
-        if asks.limit && state.spell_cast_limit_reached(obj, player) { return; }
-        let instant_speed = if face.face == CastFace::Main {
-            obj.is_instant()
-                || state.has_keyword(id, &KeywordAbility::Flash)
-                || asks.flash_permission && state.can_cast_as_though_flash(obj, player)
-        } else {
-            face.chars.types.is_instant()
-        };
-        if !cast_timing_ok(instant_speed, self.sorcery_speed, self.sorcery_only) { return; }
+        let Some(face) = SpellFace::of(obj, registry, how.face()) else { return };
+        if face.past_the_limit(state, player) { return; }
+        // An instant, a spell with flash, or one that may be cast as though
+        // it had flash (CR 601.3b).
+        let instant_speed = || face.chars.types.is_instant()
+            || face.has_flash(state)
+            || state.can_cast_as_though_flash(&face.as_spell(state), player);
+        if !self.sorcery_speed && (self.sorcery_only || !instant_speed()) { return; }
+        let bans = self.bans.get_or_init(|| cast_restrictions(state, player, registry));
+        if bans.iter().any(|b| b.forbids(face.chars.types)) { return; }
         // The card's own alternative cost keeps this window's timing and cast
         // limit. It never grants another zone or face, and does not need a
         // payable mana cost.
         if how == CastModifier::None
-            && crate::engine::hand_free_cast_permitted(state, registry, player, id, CastFace::Main)
+            && crate::engine::hand_free_cast_permitted(state, registry, player, id, face.face)
         {
-            free_casts_for_face(state, registry, player, obj, face, out);
+            cast_variants(state, registry, player, face,
+                CastModifier::WithoutPayingManaCost { face: face.face }, out);
         }
-        if asks.ban && cast_restricted(state, player, registry, face.chars.types) { return; }
-        let alternative: Vec<ManaCost>;
-        let costs: &[ManaCost] = match how {
-            // Each flashback a card has may be used (Snapcaster Mage on a
-            // card that has its own).
-            CastModifier::Flashback => {
-                alternative = crate::engine::all_flashback_costs_for(state, id);
-                &alternative
-            }
-            CastModifier::Madness => {
-                alternative = crate::engine::madness_cost_for(state, id).into_iter().collect();
-                &alternative
-            }
-            _ => face.chars.mana_cost.as_slice(),
-        };
-        for cost in costs {
-            cast_variants(state, registry, player, obj, face, how, cost, out);
-        }
+        cast_variants(state, registry, player, face, how, out);
     }
 }
 
-/// Every cast of `face` this way for `base`, its mana cost or alternative
-/// cost: each choice of modes that has targets, each X the pool could cover,
-/// with and without kicker, each way to pay the mandatory additional costs,
-/// each set of cards exiled or permanents tapped to pay, each payment from
-/// the pool and each selection of targets, in that order. The total is the
-/// cost with X, plus the additional costs, plus increases and less
-/// reductions (CR 601.2f); delve, convoke and improvise then pay part of it
-/// (702.51b, 702.66b, 702.126b).
-#[allow(clippy::too_many_arguments)]
+/// Every cast of `face` this way: for each cost the way has, each choice of
+/// modes that has targets, each X the pool could cover, with and without
+/// kicker, each way to pay the mandatory additional costs, each set of cards
+/// exiled or permanents tapped to pay, each payment from the pool and each
+/// selection of targets, in that order. The total is the cost with X, plus
+/// the additional costs, plus increases and less reductions (CR 601.2f,
+/// 118.9d); delve, convoke and improvise then pay part of it (702.51b,
+/// 702.66b, 702.126b). They are not offered for a cast a resolving effect
+/// allows or one without paying the mana cost.
 pub(super) fn cast_variants(
     state: &GameState,
     registry: &CardRegistry,
     player: PlayerId,
-    obj: &GameObject,
     face: SpellFace<'_>,
     how: CastModifier,
-    base: &ManaCost,
     out: &mut Vec<Action>,
 ) {
-    let id = obj.id;
-    let asks = asks(how);
-    let mandatory = mandatory_additional_cost_variants(state, registry, id, face.chars, player);
-    if mandatory.is_empty() { return; }
-    let changes = if asks.cost_changes { cast_cost_delta(state, registry, id, face.chars, player) } else { 0 };
-    let early;
-    let (base, after_x) = if asks.changes_before_x {
-        early = base.with_generic_delta(changes);
-        (&early, 0)
-    } else {
-        (base, changes)
-    };
-    let kicker = if asks.kicker { crate::engine::kicker_cost_for(state, id) } else { None };
-    let delve = asks.reductions && crate::engine::has_delve(state, id);
-    let convoke = asks.reductions && crate::engine::has_convoke(state, id) && !delve;
-    let improvise = asks.reductions && crate::engine::has_improvise(state, id) && !delve;
+    let id = face.obj.id;
+    let costs = face.base_costs(state, how);
+    if costs.is_empty() { return; }
+    let keywords = face.keywords(state);
+    let extra = face.extra_costs(state, registry, player, &keywords);
+    if extra.mandatory.is_empty() { return; }
+    let free = matches!(how, CastModifier::WithoutPayingManaCost { .. });
+    let pays_with_others = !free && !matches!(how, CastModifier::DuringResolution { .. });
+    let has = |k: KeywordAbility| pays_with_others && keywords.contains(&k);
+    let delve = has(KeywordAbility::Delve);
+    let convoke = has(KeywordAbility::Convoke) && !delve;
+    let improvise = has(KeywordAbility::Improvise) && !delve;
     let ctx = SpendContext::for_spell(face.chars.types, face.chars.colors);
     let pool = &state.player(player).mana_pool;
+    let mode_choices = mode_choices(face.ability);
 
-    let mode_choices: Vec<Vec<crate::stack::ModeChoice>> =
-        match face.ability.and_then(|a| a.modal.as_ref()) {
-            Some(modal) if asks.modes => enumerate_mode_combinations(modal)
-                .into_iter().map(|c| vec![c]).collect(),
-            _ => vec![Vec::new()],
+    for base in costs.iter() {
+        // Without paying the mana cost, or a cost with X in it, X is 0
+        // (107.3b).
+        let x_values: Vec<Option<u32>> = if base.x_count() > 0 {
+            (0..=pool.total() as u32).map(Some).collect()
+        } else if free && face.chars.mana_cost.as_ref().is_some_and(|c| c.x_count() > 0) {
+            vec![Some(0)]
+        } else {
+            vec![None]
         };
-    // Without paying the mana cost, or a cost with X in it, X is 0 (107.3b).
-    let free = matches!(how, CastModifier::WithoutPayingManaCost { .. });
-    let x_values: Vec<Option<u32>> = if base.x_count() > 0 {
-        (0..=pool.total() as u32).map(Some).collect()
-    } else if free && face.chars.mana_cost.as_ref().is_some_and(|c| c.x_count() > 0) {
-        vec![Some(0)]
-    } else {
-        vec![None]
-    };
-
-    for modes in &mode_choices {
-        let requirements = face.ability
-            .map(|a| crate::registry::effective_target_requirements(a, modes))
-            .unwrap_or_default();
-        // Targets are looked for once something can be paid.
-        let targets = std::cell::LazyCell::new(||
-            enumerate_target_selections(&requirements, state, id, player));
-        for &x_value in &x_values {
-            let with_x = match x_value {
-                Some(x) => &base.with_x_expanded(x),
-                None => base,
-            };
-            for (cost, additional_costs) in
-                &combine_cost_variants(with_x, kicker.as_ref(), &mandatory, after_x)
-            {
-                let life = life_left_to_pay(state, player, additional_costs);
-                let mut pay = |cost: &ManaCost, cast_modifier: CastModifier, cost_reductions: &CostReductions| {
-                    for plan in enumerate_payment_plans(cost, pool, life, None, &ctx) {
-                        for targets in targets.iter() {
-                            out.push(Action::CastSpell {
-                                object_id: id,
-                                targets: targets.clone(),
-                                modes: modes.clone(),
-                                mana_payment: plan.clone(),
-                                additional_costs: additional_costs.clone(),
-                                x_value,
-                                cast_modifier,
-                                cost_reductions: cost_reductions.clone(),
-                            });
+        for modes in &mode_choices {
+            let requirements = face.ability
+                .map(|a| crate::registry::effective_target_requirements(a, modes))
+                .unwrap_or_default();
+            // Targets are looked for once something can be paid.
+            let targets = LazyCell::new(||
+                enumerate_target_selections(&requirements, state, id, player));
+            for &x_value in &x_values {
+                let with_x = x_value.map_or(Cow::Borrowed(base), |x| Cow::Owned(base.with_x_expanded(x)));
+                for (cost, additional_costs) in &extra.totals(&with_x) {
+                    let life = life_left_to_pay(state, player, additional_costs);
+                    let mut pay = |cost: &ManaCost, cost_reductions: &CostReductions| {
+                        for plan in enumerate_payment_plans(cost, pool, life, None, &ctx) {
+                            for targets in targets.iter() {
+                                out.push(Action::CastSpell {
+                                    object_id: id,
+                                    targets: targets.clone(),
+                                    modes: modes.clone(),
+                                    mana_payment: plan.clone(),
+                                    additional_costs: additional_costs.clone(),
+                                    x_value,
+                                    cast_modifier: how,
+                                    cost_reductions: cost_reductions.clone(),
+                                });
+                            }
+                        }
+                    };
+                    let generic = generic_total(cost) as usize;
+                    if delve {
+                        // Neither the spell nor what another cost exiles.
+                        let mut taken = vec![id];
+                        for payment in additional_costs {
+                            if let AdditionalCostPayment::ExileFromGraveyard(ids) = payment { taken.extend(ids); }
+                        }
+                        for cards in some_or_none(generic, |most| enumerate_delve_subsets(state, player, most, &taken)) {
+                            pay(&reduce_generic_cost(cost, cards.len() as u32),
+                                &CostReductions { delve_exiles: Some(cards), ..Default::default() });
+                        }
+                        continue;
+                    }
+                    pay(cost, &CostReductions::default());
+                    if convoke && !improvise {
+                        let most = total_pips(cost) as usize;
+                        for creatures in some_or_none(most, |most| enumerate_convoke_subsets(state, player, most)) {
+                            for assignment in enumerate_convoke_assignments(state, &creatures) {
+                                let Some(cost) = reduce_cost_by_convoke(cost, &assignment) else { continue };
+                                let taps = creatures.iter().zip(&assignment)
+                                    .map(|(&creature, &payment)| crate::actions::ConvokeAssignment { creature, payment })
+                                    .collect();
+                                pay(&cost, &CostReductions { convoke_taps: Some(taps), ..Default::default() });
+                            }
                         }
                     }
-                };
-                let generic = generic_total(cost) as usize;
-                if delve {
-                    let exiled: Vec<ObjectId> = additional_costs.iter()
-                        .filter_map(|p| match p {
-                            crate::actions::AdditionalCostPayment::ExileFromGraveyard(ids) => Some(ids),
-                            _ => None,
-                        })
-                        .flatten().copied().collect();
-                    for cards in some_or_none(generic, |most| enumerate_delve_subsets(state, player, most, &exiled)) {
-                        pay(&reduce_generic_cost(cost, cards.len() as u32), how,
-                            &CostReductions { delve_exiles: Some(cards), ..Default::default() });
-                    }
-                    continue;
-                }
-                pay(cost, how, &CostReductions::default());
-                if convoke && !improvise {
-                    let most = total_pips(cost) as usize;
-                    for creatures in some_or_none(most, |most| enumerate_convoke_subsets(state, player, most)) {
-                        for assignment in enumerate_convoke_assignments(state, &creatures) {
-                            let Some(cost) = reduce_cost_by_convoke(cost, &assignment) else { continue };
-                            let taps = creatures.iter().zip(&assignment)
-                                .map(|(&creature, &payment)| crate::actions::ConvokeAssignment { creature, payment })
-                                .collect();
-                            pay(&cost, CastModifier::None,
-                                &CostReductions { convoke_taps: Some(taps), ..Default::default() });
+                    if improvise && !convoke {
+                        for artifacts in some_or_none(generic, |most| enumerate_improvise_subsets(state, player, most)) {
+                            pay(&reduce_generic_cost(cost, artifacts.len() as u32),
+                                &CostReductions { improvise_taps: Some(artifacts), ..Default::default() });
                         }
-                    }
-                }
-                if improvise && !convoke {
-                    for artifacts in some_or_none(generic, |most| enumerate_improvise_subsets(state, player, most)) {
-                        pay(&reduce_generic_cost(cost, artifacts.len() as u32), CastModifier::None,
-                            &CostReductions { improvise_taps: Some(artifacts), ..Default::default() });
                     }
                 }
             }
@@ -316,19 +384,11 @@ fn some_or_none(most: usize, subsets: impl FnOnce(usize) -> Vec<Vec<ObjectId>>) 
     if most > 0 { subsets(most) } else { vec![Vec::new()] }
 }
 
-/// Every cast of `face` without paying its mana cost, once the caller has
-/// checked its zone, permission, timing and cast limit. Nothing is owed for
-/// the mana cost, but the additional costs and the cost changes still are
-/// (CR 118.9d).
-pub(super) fn free_casts_for_face(
-    state: &GameState,
-    registry: &CardRegistry,
-    player: PlayerId,
-    obj: &GameObject,
-    face: SpellFace<'_>,
-    out: &mut Vec<Action>,
-) {
-    if cast_restricted(state, player, registry, face.chars.types) { return; }
-    cast_variants(state, registry, player, obj, face,
-        CastModifier::WithoutPayingManaCost { face: face.face }, &ManaCost::default(), out);
+/// The choices of modes for a spell ability; one, of none, when it is not
+/// modal.
+pub(super) fn mode_choices(ability: Option<&SpellAbilityDef>) -> Vec<Vec<crate::stack::ModeChoice>> {
+    match ability.and_then(|a| a.modal.as_ref()) {
+        Some(modal) => enumerate_mode_combinations(modal).into_iter().map(|c| vec![c]).collect(),
+        None => vec![Vec::new()],
+    }
 }
