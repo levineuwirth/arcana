@@ -27,8 +27,8 @@
 //!
 //! `run_episode` returns one [`Trajectory`] per player. Each
 //! trajectory contains only the steps where THAT player was the
-//! decision-maker (priority holder), with observations encoded
-//! from THAT player's perspective. This matches the AlphaZero-style
+//! decision-maker (the player the engine's `PendingDecision` names),
+//! with observations encoded from THAT player's perspective. This matches the AlphaZero-style
 //! self-play setup where a single policy network plays both sides
 //! by virtue of perspective-flipped inputs. Projecting the state
 //! per perspective at every step is cheap relative to engine
@@ -331,15 +331,18 @@ pub fn run_episode(
 
         match yld {
             EngineYield::GameOver(_) => break yld,
-            EngineYield::PendingDecision { legal_actions, .. } => {
+            // The player the decision names, who is not always the priority
+            // holder: a choice made as something resolves is its chooser's
+            // (the opponent's, for "target player discards a card"), and
+            // banding can hand damage assignment to the defender.
+            EngineYield::PendingDecision { player: decider, legal_actions, .. } => {
                 assert!(
                     !legal_actions.is_empty(),
                     "engine emitted PendingDecision with empty legal_actions"
                 );
-                let decider = state.priority_player();
                 debug_assert!(
                     (decider as usize) < num_players,
-                    "priority_player out of range"
+                    "deciding player out of range"
                 );
 
                 // Project once for the decider; encode their
@@ -658,6 +661,59 @@ mod tests {
         assert_eq!(outcome.trajectories[0].final_reward, 0.0);
         assert_eq!(outcome.trajectories[1].final_reward, 0.0);
         assert_eq!(outcome.steps_taken, 2);
+    }
+
+    /// A decision goes to the player it names. Here player 1 owes a discard
+    /// while player 0 has priority: player 1's policy is asked, from player
+    /// 1's view, and the step is on player 1's trajectory. Asking the
+    /// priority holder had player 0 pick the discard out of a hand it cannot
+    /// see (A1.5r).
+    #[test]
+    fn a_choice_goes_to_the_player_it_names_not_the_priority_holder() {
+        use arcana_core::actions::{ChoiceContext, ChoiceFollowUp, ChoiceKind, DecisionContext};
+        use arcana_core::legal_actions::legal_actions;
+        use arcana_core::objects::NULL_OBJECT_ID;
+        use arcana_core::zones::Zone;
+
+        struct NotAsked;
+        impl Policy for NotAsked {
+            fn select_action(&mut self, _: &[f32], _: &[Action]) -> PolicyChoice {
+                panic!("the priority holder was asked for the other player's choice");
+            }
+        }
+
+        let (registry, decks) = bolt_milestone_setup();
+        let (mut state, _) = new_game(decks, &registry, 0);
+        for _ in 0..2 {
+            state = engine_step(state, Action::MulliganKeep, &registry).0;
+        }
+        assert_eq!(state.priority_player(), 0, "player 0 has priority");
+        let candidates = state.objects.ids_in_zone_sorted(Zone::Hand(1));
+        assert!(candidates.len() > 1, "player 1 has a discard to choose");
+        state.pending_choice_follow_up = Some(ChoiceFollowUp::Discard { player: 1 });
+        state.push_pending_choice(1, ChoiceContext::ResolvingStack(NULL_OBJECT_ID),
+            ChoiceKind::PickCards { candidates, min: 1, max: 1 });
+        let encoder = BasicE2Encoder::for_two_players();
+        let mut seen_by_chooser = vec![0.0f32; encoder.dim()];
+        encoder.encode_into(&project(&state, 1).state, Some(1), &mut seen_by_chooser);
+        let yld = EngineYield::PendingDecision {
+            player: 1,
+            legal_actions: legal_actions(&state, &registry),
+            context: DecisionContext::ResolutionChoice {
+                stack_entry: NULL_OBJECT_ID,
+                prompt: String::new(),
+            },
+        };
+
+        let mut policies: Vec<Box<dyn Policy>> =
+            vec![Box::new(NotAsked), Box::new(FirstActionPolicy)];
+        let outcome = run_episode(
+            state, yld, &registry, &mut policies, &encoder, &TerminalReward,
+            &EpisodeConfig { max_turns: 200, max_steps: 1 },
+        );
+        assert!(outcome.trajectories[0].steps.is_empty());
+        assert_eq!(outcome.trajectories[1].steps.len(), 1);
+        assert_eq!(outcome.trajectories[1].steps[0].observation, seen_by_chooser);
     }
 
     /// Headline harness regression. 1000 episodes of progress-biased
