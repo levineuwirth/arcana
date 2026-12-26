@@ -2150,6 +2150,7 @@ fn auto_pay_ward_cost(
     let plans = crate::mana::enumerate_payment_plans(
         cost,
         &state.player(player).mana_pool,
+        /*life=*/ state.player(player).life.max(0) as u32,
         /*x_value=*/ None,
         &crate::mana::SpendContext::unrestricted(),
     );
