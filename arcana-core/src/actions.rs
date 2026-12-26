@@ -430,6 +430,12 @@ pub struct ManaPaymentPlan {
 }
 
 impl ManaPaymentPlan {
+    /// The life this plan pays: 2 for each Phyrexian symbol paid with life
+    /// (CR 107.4f).
+    pub fn life_paid(&self) -> u32 {
+        2 * self.phyrexian_life_payments.len() as u32
+    }
+
     /// The empty plan — paying zero mana.
     pub fn empty() -> Self {
         Self::default()
