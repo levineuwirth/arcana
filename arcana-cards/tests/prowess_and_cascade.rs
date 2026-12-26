@@ -293,13 +293,17 @@ fn every_swept_card_cascades_once_for_each_instance() {
             .map(|e| e.source).expect("the spell is on the stack");
         let triggers = cascade_triggers(&s, on_stack);
         let s = settle(s);
-        let bears = s.objects.objects_in_zone(Zone::Battlefield)
-            .filter(|o| catalog().interner().resolve(o.characteristics.name) == Some("Grizzly Bears")).count();
-        // Noise Marine's own enters trigger is answered with itself and kills it.
-        let resolved = [Zone::Battlefield, Zone::Graveyard(0)].into_iter()
+        // Noise Marine's enters trigger is answered with the first target
+        // offered, which in id order is the Grizzly Bears, and they die. So
+        // the Bears, like the card itself, count on the battlefield or in
+        // the graveyard: either way they were cast and resolved.
+        let landed = |card: &str| [Zone::Battlefield, Zone::Graveyard(0)].into_iter()
             .flat_map(|z| s.objects.objects_in_zone(z))
-            .any(|o| catalog().interner().resolve(o.characteristics.name) == Some(name)
-                && o.characteristics.types.has(TypeLine::CREATURE));
+            .filter(|o| catalog().interner().resolve(o.characteristics.name) == Some(card)
+                && o.characteristics.types.has(TypeLine::CREATURE))
+            .count();
+        let bears = landed("Grizzly Bears");
+        let resolved = landed(name) == 1;
         if (listed, triggers, bears, resolved) != (n, n, n, true) {
             wrong.push(format!("{name}: listed {listed}, {triggers} trigger(s), {bears} Grizzly Bears cast, \
                 resolved {resolved}; printed {n}"));
