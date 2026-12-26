@@ -691,7 +691,7 @@ pub fn permanent_card_reason(oracle: &str, source: &str) -> Option<String> {
     let text = text.replace("it was a permanent card", "").replace("it's a permanent card", "");
     if !text.contains("permanent card") && !text.contains("permanent spell") { return None; }
     let clean = strip_comments(source);
-    let picks = ["TargetFilter::Card", "TargetFilter::Spell", "Effect::Tutor",
+    let picks = ["TargetFilter::Card", "TargetFilter::SingleGraveyard", "TargetFilter::Spell", "Effect::Tutor",
         "Effect::PutFromHandOntoBattlefield", "Effect::RevealUntil", "Effect::DigTop"];
     let says = ["ObjectFilter::permanent()", "ObjectFilter::creature()", ".permanent_card()", ".is_permanent()",
         "TypeLine::INSTANT", "TypeLine::ENCHANTMENT", "TypeLine::PLANESWALKER"];
@@ -720,6 +720,19 @@ pub fn graveyard_whose_reason(source: &str) -> Option<String> {
                 \"your graveyard\", `Opponent` for \"an opponent's\", `Any` for \"a graveyard\""
                 .to_string())
     })
+}
+
+/// "Target cards from a single graveyard" written as cards of any graveyard:
+/// the targets could then come from two (CR 115.1, 601.2c).
+pub fn single_graveyard_reason(oracle: &str, source: &str) -> Option<String> {
+    let text = oracle.to_lowercase();
+    let targeted = text.split(['.', '\n']).any(|sentence|
+        sentence.split_once("from a single graveyard").is_some_and(|(before, _)| before.contains("target")));
+    let clean = strip_comments(source);
+    (targeted && clean.contains("TargetFilter::Card") && !clean.contains("TargetFilter::SingleGraveyard"))
+        .then(|| "layer-3 single-graveyard: the oracle targets cards \"from a single graveyard\" but the \
+            requirement takes them from any — use `TargetFilter::SingleGraveyard(<filter>)` with the \
+            text's `count` and `controller: None`".to_string())
 }
 
 fn strip_comments(s: &str) -> String {
@@ -771,6 +784,23 @@ mod tests {
         let permanent = req(yours, "None")
             + "TargetRequirement { filter: TargetFilter::Permanent(ObjectFilter::new()), controller: None }";
         assert!(graveyard_whose_reason(&permanent).is_none());
+    }
+
+    #[test]
+    fn a_single_graveyard_has_to_be_asked_for() {
+        let dealer = "{2}{B}, {T}: Exile up to three target cards from a single graveyard.";
+        let any = "TargetFilter::Card { zone: Zone::Graveyard(0), filter: ObjectFilter::new() }";
+        let single = "TargetFilter::SingleGraveyard(ObjectFilter::new())";
+        assert!(single_graveyard_reason(dealer, any).is_some());
+        assert!(single_graveyard_reason(dealer, single).is_none());
+        assert!(single_graveyard_reason(dealer, &format!("// not {single}\n{any}")).is_some());
+        // Not targeted there, and one graveyard card without the words.
+        assert!(single_graveyard_reason("Destroy target land. Exile two cards from a single graveyard.", any).is_none());
+        assert!(single_graveyard_reason("Exile target card from a graveyard.", any).is_none());
+        // Whose graveyard it is needs no saying: it is any one.
+        assert!(graveyard_whose_reason(&format!("TargetRequirement {{ filter: {single}, controller: None }}")).is_none());
+        // A permanent card is still asked for inside it.
+        assert!(permanent_card_reason("Exile two target permanent cards from a single graveyard.", single).is_some());
     }
 
     #[test]

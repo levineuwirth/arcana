@@ -15,7 +15,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -51,13 +51,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
-                    // NOTE: "from a single graveyard" cross-target constraint is a fidelity gap.
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::default(),
-                    },
+                    filter: TargetFilter::SingleGraveyard(ObjectFilter::new()),
                     count: TargetCount::UpTo(4),
-                    controller: Some(ControllerConstraint::Any),
+                    controller: None,
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

@@ -727,16 +727,12 @@ impl GameState {
         };
         let mut legality = Vec::with_capacity(chosen.len());
         let mut i = 0;
-        for (k, &n) in lengths.iter().enumerate() {
-            for _ in 0..n {
-                let Some(choice) = chosen.get(i) else { break };
-                let legal = crate::layers::with_ability_targeting(entry.is_ability(), || {
-                    requirements.get(k).is_some_and(|req|
-                        req.matches_choice(choice, self, entry.source, entry.controller))
-                });
-                legality.push(if legal { TargetLegality::Legal } else { TargetLegality::Illegal });
-                i += 1;
-            }
+        for (req, &n) in requirements.iter().zip(&lengths) {
+            let clause = &chosen[i..chosen.len().min(i + n)];
+            legality.extend(crate::layers::with_ability_targeting(entry.is_ability(), || {
+                req.legality_of(clause, self, entry.source, entry.controller)
+            }));
+            i += clause.len();
         }
         while legality.len() < chosen.len() { legality.push(TargetLegality::Illegal); }
 
@@ -1509,6 +1505,42 @@ mod tests {
             }
             _ => panic!("expected Resolve"),
         }
+    }
+
+    /// Cards that must come from a single graveyard are rechecked as a set:
+    /// the first that is still legal says which graveyard.
+    #[test]
+    fn recheck_holds_a_clause_to_a_single_graveyard() {
+        use crate::targets::TargetCount;
+        use TargetLegality::{Illegal, Legal};
+        let mut s = GameState::new(2, 0);
+        let [a, c] = [0; 2].map(|_| put_object(&mut s, 0, Zone::Graveyard(0), instant_chars()));
+        let b = put_object(&mut s, 1, Zone::Graveyard(1), instant_chars());
+        let req = TargetRequirement {
+            filter: TargetFilter::SingleGraveyard(ObjectFilter::new()), count: TargetCount::UpTo(3), controller: None };
+        let recheck = |s: &GameState, chosen: &[ObjectId], lengths: &[u32]| {
+            let targets = TargetSelection {
+                targets: chosen.iter().map(|&i| TargetChoice::Object(i)).collect(), clause_lengths: lengths.to_vec() };
+            let entry = StackEntry::new_spell(99, 0, 1, instant_chars(), targets, vec![], None);
+            match s.recheck_and_classify_resolution(&entry, &vec![req.clone(); lengths.len()]) {
+                ResolutionOutcome::Resolve { target_legality } => target_legality,
+                ResolutionOutcome::CounteredIllegalTargets => vec![Illegal; chosen.len()],
+            }
+        };
+        assert_eq!(recheck(&s, &[a, c], &[2]), [Legal, Legal]);
+        assert_eq!(recheck(&s, &[a, b, c], &[3]), [Legal, Illegal, Legal]);
+        assert_eq!(recheck(&s, &[a, c, b], &[2, 1]), [Legal; 3], "each clause has its own graveyard");
+        // The first left: the next one still there says which.
+        s.objects.set_zone(a, Zone::Exile);
+        assert_eq!(recheck(&s, &[a, c], &[2]), [Illegal, Legal]);
+        assert_eq!(recheck(&s, &[a, b, c], &[3]), [Illegal, Legal, Illegal]);
+
+        // The full check of a proposed selection asks the same.
+        let set = |ids: &[ObjectId]| TargetSelection {
+            targets: ids.iter().map(|&i| TargetChoice::Object(i)).collect(), clause_lengths: vec![ids.len() as u32] };
+        let d = put_object(&mut s, 0, Zone::Graveyard(0), instant_chars());
+        assert!(req.is_satisfied(&set(&[c, d]), &s, 99, 0, None));
+        assert!(!req.is_satisfied(&set(&[c, b]), &s, 99, 0, None));
     }
 
     #[test]

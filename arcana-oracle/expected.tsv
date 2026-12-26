@@ -2971,7 +2971,6 @@ scenarios/cards/sorcerers-broom.yaml	token-copy-triggers-and-creates-copy-of-its
 scenarios/cards/sorcerers-broom.yaml	two-brooms-each-trigger-and-each-can-pay	unsupported	adapter	setup.object.token_of
 scenarios/cards/sorins-vengeance.yaml	illegal-player-target-fizzles-spell-no-life-gained	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: Some(["p1", "p2"]), x: None })
 scenarios/cards/soul-net.yaml	noncreature-soul-net-does-not-trigger-when-destroyed	unsupported	adapter	cast.mode
-scenarios/cards/soul-shackled-zombie.yaml	cannot-split-targets-across-graveyards	fail	untriaged	step 1 pass_until: accepted targets ["cub", "lions"] for zombie
 scenarios/cards/soul-shackled-zombie.yaml	cannot-target-card-outside-graveyard	fail	untriaged	step 2 expect: alice has 22 life, not 20; bob has 18 life, not 20
 scenarios/cards/soul-shackled-zombie.yaml	creature-target-exiled-in-response-prevents-life-drain	fail	untriaged	step 7 expect: alice has 22 life, not 20; bob has 19 life, not 21
 scenarios/cards/soul-shackled-zombie.yaml	only-noncreature-cards-no-life-change	fail	untriaged	step 2 expect: alice has 22 life, not 20; bob has 18 life, not 20
