@@ -480,7 +480,7 @@ impl ValueMcPolicy {
                 let v = match &worlds {
                     None => score_candidate(state, registry, decider, plan, legal,
                         self.value.as_ref(), self.rollouts, self.rollout_step_cap, &mut self.rng),
-                    Some(ws) => score_candidate_from(|r| &ws[r as usize],
+                    Some(ws) => score_candidate_in_worlds(ws,
                         |r| world_legal.as_ref().map_or(&[][..], |l| &l[r as usize][..]),
                         registry, decider, plan, self.value.as_ref(), self.rollouts,
                         self.rollout_step_cap, &mut self.rng),
@@ -524,8 +524,8 @@ impl ValueMcPolicy {
                     state, registry, decider, &c.plan, legal,
                     self.value.as_ref(), self.rollouts, self.rollout_step_cap, &mut self.rng,
                 ),
-                Some(ws) => score_candidate_from(
-                    |r| &ws[r as usize],
+                Some(ws) => score_candidate_in_worlds(
+                    ws,
                     |r| world_legal.as_ref().map_or(&[][..], |l| &l[r as usize][..]),
                     registry, decider, &c.plan, self.value.as_ref(), self.rollouts,
                     self.rollout_step_cap, &mut self.rng,
@@ -689,26 +689,40 @@ fn select_candidates(pool: &[Candidate], max_candidates: usize, rng: &mut ChaCha
 /// each. The single per-candidate scoring kernel behind
 /// [`ValueMcPolicy::choose`] and [`ValueMcPolicy::rank_actions`], so a
 /// policy's pick is its ranking's top line. `legal` is the decision's.
+///
+/// Every rollout starts from the same state, and applying a plan draws
+/// nothing from `rng`, so the plan is applied once and each rollout takes a
+/// copy of where it leads.
 #[allow(clippy::too_many_arguments)]
 fn score_candidate(
     state: &GameState, registry: &CardRegistry, decider: PlayerId, plan: &[Action],
     legal: &[Action], value_fn: &dyn ValueFn, rollouts: u32, cap: u32, rng: &mut ChaCha8Rng,
 ) -> f32 {
-    score_candidate_from(|_| state, |_| legal, registry, decider, plan, value_fn, rollouts, cap, rng)
+    let (s, y) = apply_plan(state.clone(), plan, legal, registry, decider);
+    mean_leaf_value(|_| (s.clone(), y.clone()), registry, decider, value_fn, rollouts, cap, rng)
 }
 
-/// [`score_candidate`] with rollout `r` starting from `start(r)`, whose
-/// legal list is `legal(r)`: the true state for every rollout in true-state
-/// mode, world `r` in sampled-state mode.
+/// [`score_candidate`] in sampled-state mode: rollout `r` starts from world
+/// `r`, whose legal list is `legal(r)`, so each world has the plan applied.
 #[allow(clippy::too_many_arguments)]
-fn score_candidate_from<'s, 'l>(
-    start: impl Fn(u32) -> &'s GameState, legal: impl Fn(u32) -> &'l [Action],
+fn score_candidate_in_worlds<'l>(
+    worlds: &[GameState], legal: impl Fn(u32) -> &'l [Action],
     registry: &CardRegistry, decider: PlayerId, plan: &[Action], value_fn: &dyn ValueFn,
     rollouts: u32, cap: u32, rng: &mut ChaCha8Rng,
 ) -> f32 {
+    mean_leaf_value(|r| apply_plan(worlds[r as usize].clone(), plan, legal(r), registry, decider),
+        registry, decider, value_fn, rollouts, cap, rng)
+}
+
+/// The mean of `value_fn` where `rollouts` [`play_out`]s end, rollout `r`
+/// going on from `start(r)`.
+fn mean_leaf_value(
+    start: impl Fn(u32) -> (GameState, EngineYield), registry: &CardRegistry, decider: PlayerId,
+    value_fn: &dyn ValueFn, rollouts: u32, cap: u32, rng: &mut ChaCha8Rng,
+) -> f32 {
     let mut sum = 0.0f32;
     for r in 0..rollouts {
-        let (s, y) = apply_plan(start(r).clone(), plan, legal(r), registry, decider);
+        let (s, y) = start(r);
         let leaf = play_out(s, y, registry, cap, rng);
         sum += value_fn.value(&leaf, decider);
     }
@@ -724,6 +738,7 @@ fn score_candidate_from<'s, 'l>(
 /// ends there.
 fn apply_plan(state: GameState, plan: &[Action], legal: &[Action], registry: &CardRegistry,
               decider: PlayerId) -> (GameState, EngineYield) {
+    arcana_core::diag::plan_applied(plan.len());
     if plan.len() > 1 {
         assert!(legal.contains(&plan[0]), "a play's first action is not legal here: {:?}", plan[0]);
     }
@@ -952,9 +967,10 @@ impl StatePolicy for FlatMonteCarloPolicy {
         let mut best_avg = f32::NEG_INFINITY;
         for k in candidates {
             let mut sum = 0.0f32;
+            // Applied once: it draws nothing, and every rollout starts there.
+            let (s, y) = apply_plan(state.clone(), &pool[k].plan, legal, registry, decider);
             for _ in 0..self.rollouts {
-                let (s, y) = apply_plan(state.clone(), &pool[k].plan, legal, registry, decider);
-                sum += self.rollout_value(s, y, registry, decider);
+                sum += self.rollout_value(s.clone(), y.clone(), registry, decider);
             }
             let avg = sum / self.rollouts.max(1) as f32;
             if avg > best_avg { best_avg = avg; best = k; }

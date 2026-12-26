@@ -1630,7 +1630,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && G.
     try { kept = JSON.parse(stored("arcana.match")); } catch (e) { /* none */ }
     if (kept && kept.code) {
       try { const info = await A.Api.lobbyInfo(kept.code); info && info.status !== "over" ? enter(kept) : store("arcana.match", null); }
-      catch (e) { store("arcana.match", null); }
+      // One the server could not restore says so on the table; one it does not know is forgotten.
+      catch (e) { e.isApi && !/^no match/i.test(e.message) ? enter(kept) : store("arcana.match", null); }
     }
   }
   if (A.Match.active()) {

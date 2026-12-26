@@ -120,7 +120,9 @@ mod tests {
     /// No harness in this crate reads a number from the environment and
     /// lets a value it cannot parse become something else: after
     /// `env::var(`, nothing before the end of the statement discards a
-    /// parse error. This file is the one place that reads and parses.
+    /// parse error, and no `if let Ok(..) = value.parse()` opens what
+    /// follows (`CAP_DECK=1x` played every deck that way). This file is the
+    /// one place that reads and parses.
     #[test]
     fn no_harness_turns_an_unreadable_setting_into_a_default() {
         fn walk(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
@@ -146,7 +148,10 @@ mod tests {
                 .chars().filter(|c| !c.is_whitespace()).collect();
             for (at, _) in text.match_indices("env::var(") {
                 let statement = text[at..].split(';').next().unwrap_or("");
-                if statement.contains(".parse().ok()") {
+                // `env::var("K"){ifletOk(i)=value.parse::<T>(){`: read, then skipped.
+                let skipped = statement.split_once("{ifletOk(")
+                    .is_some_and(|(_, rest)| rest.split('{').next().unwrap_or("").contains(".parse"));
+                if skipped || statement.contains(".parse().ok()") {
                     lenient.push(format!("{}: {}", path.display(),
                         statement.chars().take(60).collect::<String>()));
                 }
