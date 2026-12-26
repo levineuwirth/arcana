@@ -201,9 +201,25 @@ fn term(key: &str, cmp: Cmp, value: &str) -> Result<Term, String> {
     }
 }
 
-struct Parser { toks: Vec<Tok>, at: usize }
+/// How deep brackets and `-` may nest, counted together. Reading a line,
+/// matching a card against it and dropping it each recurse once a level, and
+/// a stack that overflows ends the whole server, whoever sent the line.
+const MAX_NESTING: usize = 64;
+
+struct Parser { toks: Vec<Tok>, at: usize, depth: usize }
 
 impl Parser {
+    /// What stands inside a `(` or after a `-`, one level down.
+    fn nested(&mut self, read: fn(&mut Self) -> Result<Expr, String>) -> Result<Expr, String> {
+        if self.depth == MAX_NESTING {
+            return Err(format!("Brackets and `-` nest at most {MAX_NESTING} deep."));
+        }
+        self.depth += 1;
+        let inner = read(self);
+        self.depth -= 1;
+        inner
+    }
+
     fn either(&mut self) -> Result<Expr, String> {
         let mut sides = vec![self.all()?];
         while self.toks.get(self.at) == Some(&Tok::Or) {
@@ -230,10 +246,10 @@ impl Parser {
         match tok {
             Some(Tok::Not) => match self.toks.get(self.at) {
                 None | Some(Tok::Or | Tok::Close) => Err("`-` takes a filter after it, as in -t:land.".into()),
-                _ => Ok(Expr::Not(Box::new(self.one()?))),
+                _ => Ok(Expr::Not(Box::new(self.nested(Self::one)?))),
             },
             Some(Tok::Open) => {
-                let inner = self.either()?;
+                let inner = self.nested(Self::either)?;
                 if self.toks.get(self.at) != Some(&Tok::Close) { return Err("A `(` is never closed.".into()); }
                 self.at += 1;
                 Ok(inner)
@@ -248,7 +264,7 @@ impl Parser {
 /// Read a search line. An empty line finds every card; a line that cannot be
 /// read says why, in words for the page.
 pub fn parse(text: &str) -> Result<Expr, String> {
-    let mut p = Parser { toks: lex(text), at: 0 };
+    let mut p = Parser { toks: lex(text), at: 0, depth: 0 };
     let expr = p.either()?;
     match p.toks.get(p.at) {
         None => Ok(expr),
@@ -384,6 +400,22 @@ mod tests {
     fn all(q: &str) -> Vec<CardInfo> {
         find(catalog(), &CardSearch { q: q.into(), limit: Some(100_000), ..Default::default() })
             .unwrap_or_else(|e| panic!("{q}: {e}")).cards
+    }
+
+    /// Brackets and `-` count together, and what stands side by side does not
+    /// add up.
+    #[test]
+    fn a_line_nests_only_so_deep() {
+        for (open, close, levels) in [("(", ")", 1), ("-", "", 1), ("-(", ")", 2)] {
+            let line = |n: usize| format!("{}elf{}", open.repeat(n), close.repeat(n));
+            let most = MAX_NESTING / levels;
+            assert!(parse(&line(most)).is_ok(), "{open} {most} times");
+            for n in [most + 1, 50_000] {
+                let why = parse(&line(n)).expect_err("too deep");
+                assert!(why.contains("nest at most 64 deep"), "{open} {n} times: {why}");
+            }
+        }
+        assert!(parse(&"(elf) -goblin ".repeat(1_000)).is_ok());
     }
 
     #[test]

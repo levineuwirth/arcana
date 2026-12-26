@@ -435,6 +435,14 @@ impl<'a> Session<'a> {
 
     /// The current (full, un-projected) game state — for spectator rendering.
     pub fn state(&self) -> &GameState { &self.state }
+    /// Whose decision is pending and the actions the engine lists for it, or
+    /// `None` once the game is over.
+    pub fn pending(&self) -> Option<(PlayerId, &[Action])> {
+        match &self.yld {
+            EngineYield::PendingDecision { player, legal_actions, .. } => Some((*player, legal_actions)),
+            EngineYield::GameOver(_) => None,
+        }
+    }
     /// The action transcript so far (replayable via `arcana_core::record`).
     pub fn record(&self) -> &GameRecord { &self.record }
     /// What the opponent(s) did during the most recent [`Self::advance`]:
@@ -674,7 +682,9 @@ impl<'a> Session<'a> {
     /// advance-then-apply. Construct a fresh session with the SAME decks + seed,
     /// then `replay(record.actions)` to resume a persisted game. Stops early if
     /// the transcript ends or the game ends (a well-formed transcript keeps one
-    /// decision pending between actions).
+    /// decision pending between actions). It does not ask whether a move is
+    /// legal: for a transcript another build may have written, check each move
+    /// against [`pending`](Self::pending) and [`apply`](Self::apply) it.
     pub fn replay(&mut self, actions: &[Action]) {
         for a in actions {
             if !matches!(self.yld, EngineYield::PendingDecision { .. }) {

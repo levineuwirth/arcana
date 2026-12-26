@@ -13,7 +13,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -51,12 +51,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new(),
-                    },
+                    filter: TargetFilter::SingleGraveyard(ObjectFilter::new()),
                     count: TargetCount::UpTo(2),
-                    controller: Some(ControllerConstraint::Any),
+                    controller: None,
                 }],
             })
             .with_activated_ability(ActivatedAbilityDef {
@@ -77,9 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// "exile up to two target cards from a single graveyard" — GAP: the
-/// single-graveyard constraint is not expressible; targets may come from any
-/// graveyard.
+/// "exile up to two target cards from a single graveyard"
 fn etb_exile_graveyard(
     _state: &GameState,
     trig: &PendingTrigger,

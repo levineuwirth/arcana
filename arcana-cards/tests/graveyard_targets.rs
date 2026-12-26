@@ -14,7 +14,7 @@ use arcana_core::objects::{GameObject, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{AlternateFace, CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetFilter, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::PlayerId;
 use arcana_core::zones::Zone;
 
@@ -115,6 +115,31 @@ fn every_graveyard_target_says_whose() {
     silent.dedup();
     assert!(silent.is_empty(), "{} cards target a graveyard and do not say whose: {silent:?}", silent.len());
     assert!(said > 700, "the walk still finds them: {said}");
+}
+
+/// "Up to N target cards from a single graveyard": the requirement says so,
+/// and any one graveyard will do. With their old one, cards of any graveyard,
+/// these nine took cards out of two at once.
+#[test]
+fn a_single_graveyard_is_asked_for() {
+    let reg = arcana_cards::build_catalog();
+    let mut s = GameState::new(2, 0);
+    let cards = [0, 1].map(|p| put(&mut s, &reg, p, Zone::Graveyard(p), "Giant Growth"));
+    let held = put(&mut s, &reg, 1, Zone::Hand(1), "Giant Growth");
+    for (name, most) in [
+        ("Arashin Sunshield", 2), ("Carrion Beetles", 3), ("Decompose", 3), ("Digsite Conservator", 4),
+        ("Famished Ghoul", 2), ("Feral Deathgorger", 2), ("Griffnaut Tracker", 2), ("Rag Dealer", 3),
+        ("Soul-Shackled Zombie", 2),
+    ] {
+        let def = reg.get_by_str(name).unwrap_or_else(|| panic!("no card named {name}"));
+        let asked: Vec<_> = requirements(def).into_iter()
+            .filter(|r| matches!(r.filter, TargetFilter::SingleGraveyard(_))).collect();
+        let [r] = asked[..] else { panic!("{name} asks for a single graveyard once, not {} times", asked.len()) };
+        assert!(matches!(r.count, TargetCount::UpTo(n) if n == most), "{name}: {:?}", r.count);
+        let may = |id| r.matches_choice(&TargetChoice::Object(id), &s, NULL_OBJECT_ID, 0);
+        assert!(cards.iter().all(|&id| may(id)) && !may(held), "{name}");
+        assert!(graveyard_requirements(&reg, name).is_empty(), "{name} has no other graveyard target");
+    }
 }
 
 #[test]

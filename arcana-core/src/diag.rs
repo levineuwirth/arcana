@@ -15,7 +15,11 @@
 //! - each `legal_actions` call and the length of its list, split by rollout
 //!   and by whether play planning (`arcana-ai`'s `plays`) is under way;
 //! - each rollout step, with the battlefield size and effect-list length
-//!   after it.
+//!   after it;
+//! - each engine step with the size of the arena and of the effect list
+//!   before it, each `characteristics_view` query, the effects its "is the
+//!   printed card final" scans looked at, each plan a search applied, and
+//!   each read of the arena's zone index ([`Work`]).
 //!
 //! Nothing here reads or writes game state beyond counting, and no counter
 //! feeds back into any decision. The counters never record a result.
@@ -70,17 +74,45 @@ impl Counts {
 
 }
 
+/// Counts of engine work, outside the scopes of [`Counts`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Work {
+    pub steps: u64,
+    /// Objects in the arena before each step, summed.
+    pub step_objects: u64,
+    /// Continuous effects in force before each step, summed.
+    pub step_effects: u64,
+    /// `characteristics_view` queries, and the effect-list length at each.
+    pub queries: u64,
+    pub query_effects: u64,
+    /// "Printed is final" scans of the effect list (the queries' own and
+    /// those of counts below a layer), and the effects they looked at.
+    pub scans: u64,
+    pub scanned: u64,
+    /// Plans a search applied before its rollouts, and their actions.
+    pub plans: u64,
+    pub plan_steps: u64,
+    /// Reads of the zone index, and the ids in the lists read.
+    pub index_reads: u64,
+    pub index_ids: u64,
+}
+
 pub use imp::{char_call, clear_maxima, enabled, legal_call, plays, rollout, rollout_step, scope, snapshot};
+pub use imp::{char_query, effects_scanned, engine_step, index_read, plan_applied, work};
 pub use imp::{PlaysGuard, RolloutGuard, ScopeGuard};
 
 #[cfg(feature = "diag")]
 mod imp {
-    use super::{Counts, Scope};
+    use super::{Counts, Scope, Work};
     use crate::state::GameState;
     use crate::zones::Zone;
     use std::cell::{Cell, RefCell};
 
     thread_local! {
+        static WORK: Cell<Work> = const { Cell::new(Work {
+            steps: 0, step_objects: 0, step_effects: 0, queries: 0, query_effects: 0,
+            scans: 0, scanned: 0, plans: 0, plan_steps: 0, index_reads: 0, index_ids: 0,
+        }) };
         static COUNTS: RefCell<Counts> = RefCell::new(Counts::default());
         static SCOPE: Cell<Scope> = const { Cell::new(Scope::Other) };
         static ROLLOUT: Cell<u32> = const { Cell::new(0) };
@@ -88,6 +120,21 @@ mod imp {
     }
 
     pub fn enabled() -> bool { true }
+
+    /// This thread's [`Work`] so far.
+    pub fn work() -> Work { WORK.with(|w| w.get()) }
+    fn add(f: impl FnOnce(&mut Work)) {
+        WORK.with(|w| { let mut v = w.get(); f(&mut v); w.set(v); });
+    }
+    pub fn engine_step(objects: usize, effects: usize) {
+        add(|w| { w.steps += 1; w.step_objects += objects as u64; w.step_effects += effects as u64; });
+    }
+    pub fn char_query(effects: usize) {
+        add(|w| { w.queries += 1; w.query_effects += effects as u64; });
+    }
+    pub fn effects_scanned(n: u64) { add(|w| { w.scans += 1; w.scanned += n; }); }
+    pub fn plan_applied(actions: usize) { add(|w| { w.plans += 1; w.plan_steps += actions as u64; }); }
+    pub fn index_read(ids: usize) { add(|w| { w.index_reads += 1; w.index_ids += ids as u64; }); }
 
     fn r() -> usize { usize::from(ROLLOUT.with(|c| c.get()) > 0) }
     fn p() -> usize { usize::from(PLAYS.with(|c| c.get()) > 0) }
@@ -161,10 +208,16 @@ mod imp {
 
 #[cfg(not(feature = "diag"))]
 mod imp {
-    use super::{Counts, Scope};
+    use super::{Counts, Scope, Work};
     use crate::state::GameState;
 
     #[inline(always)] pub fn enabled() -> bool { false }
+    #[inline(always)] pub fn work() -> Work { Work::default() }
+    #[inline(always)] pub fn engine_step(_objects: usize, _effects: usize) {}
+    #[inline(always)] pub fn char_query(_effects: usize) {}
+    #[inline(always)] pub fn effects_scanned(_n: u64) {}
+    #[inline(always)] pub fn plan_applied(_actions: usize) {}
+    #[inline(always)] pub fn index_read(_ids: usize) {}
     #[inline(always)] pub fn char_call(_effects: usize) {}
     #[inline(always)] pub fn legal_call(_len: usize) {}
     #[inline(always)] pub fn rollout_step(_state: &GameState) {}

@@ -28,6 +28,7 @@ pub mod review;
 pub mod library;
 pub mod deckrecord;
 pub mod cardsearch;
+mod moves;
 #[cfg(test)]
 mod theme_contrast;
 #[cfg(test)]
@@ -349,6 +350,8 @@ pub struct CardPower {
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct StateResponse {
     pub view: ViewState,
+    /// What the bot did during the latest advance. Empty in a networked match,
+    /// where the other player's moves are lines of [`Self::events`].
     pub recent: Vec<RecentAction>,
     /// Heuristic position eval from the human's seat.
     pub eval: Eval,
@@ -1000,6 +1003,10 @@ pub struct MatchConfig {
     pub seed: u64,
 }
 
+/// Who goes first in a game of this seed when nobody was chosen to: a coin
+/// flip, fair across seeds and the same each time for one.
+pub(crate) fn coin_flip(seed: u64) -> PlayerId { (splitmix64(seed) & 1) as PlayerId }
+
 /// Upper bound on a submitted deck — generous (Battle-of-Wits territory), but
 /// it keeps a hostile client from posting an arbitrarily large list.
 pub const MAX_DECK_SIZE: usize = 600;
@@ -1100,6 +1107,29 @@ fn combat_action(
     }
 }
 
+/// Can `seat`, whose decision holds `legal`, put exactly `ids` on the bottom
+/// for its mulligans: as many cards as it owes, each once, all from its hand?
+/// The list names one such choice and not the others.
+fn may_bottom(state: &GameState, legal: &[Action], seat: PlayerId, ids: &[ObjectId]) -> bool {
+    let mut seen = std::collections::HashSet::new();
+    bottom_prompt(legal) == Some(ids.len()) && ids.iter().all(|id| seen.insert(*id)
+        && state.objects.get(*id).is_some_and(|o| o.zone == arcana_core::zones::Zone::Hand(seat)))
+}
+
+/// Can `seat`, whose decision holds `legal`, make the move `a`? The list is
+/// complete but for the moves a player puts together, which are held to the
+/// checks they were held to when they were made: an attack and a block
+/// ([`combat_action`]), and the cards put on the bottom ([`may_bottom`]).
+fn may_make(state: &GameState, legal: &[Action], seat: PlayerId, a: &Action) -> bool {
+    legal.contains(a) || match a {
+        Action::DeclareAttackers { attackers } =>
+            arcana_core::legal_actions::legal_attack_declaration(state, seat, attackers).is_some(),
+        Action::DeclareBlockers { blockers } => legal_block_declaration(state, seat, blockers).is_some(),
+        Action::BottomCards(ids) => may_bottom(state, legal, seat, ids),
+        _ => false,
+    }
+}
+
 fn illegal_attack_reason(
     state: &GameState, registry: &CardRegistry, seat: PlayerId, attackers: &[AttackerDeclaration],
 ) -> Option<String> {
@@ -1166,8 +1196,8 @@ pub struct GameCore {
     /// Per-seat: the other players' hidden cards this seat has been shown as
     /// revealed.
     known_seen: Vec<Option<std::collections::HashSet<ObjectId>>>,
-    /// Per-seat: what the other player did about their opening hand and this
-    /// seat has yet to be told. The engine's event log has no line for it.
+    /// Per-seat: what the other player did and this seat has yet to be told.
+    /// The engine's event log has no line for it.
     told: [Vec<String>; 2],
     /// Who sits where and who went first, for the saved game. `None` in a
     /// networked match, which is not saved.
@@ -1263,7 +1293,7 @@ impl GameCore {
         let (seed, first) = match cfg.first_player {
             FirstPlayer::Random => {
                 let seed = cfg.seed ^ 0xF1257;
-                (seed, (splitmix64(seed) & 1) as u8)
+                (seed, coin_flip(seed))
             }
             FirstPlayer::Seat { index } => (cfg.seed, (index as u8).min(1)),
         };
@@ -1314,29 +1344,49 @@ impl GameCore {
     }
 
     /// Start a networked duel: BOTH seats are human (no bot). Seat 0 plays
-    /// `deck0`, seat 1 plays `deck1`. Each client drives its own seat via the
+    /// `deck0`, seat 1 plays `deck1`, and `first` takes the first turn, which
+    /// is the first thing each is told. Each client drives its own seat via the
     /// `*_for(seat, …)` API; see [`snapshot_for`](Self::snapshot_for).
     pub fn new_two_human(
-        reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
+        reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>, first: PlayerId,
     ) -> Self {
         let seats = vec![Seat::Human, Seat::Human];
-        let session = Session::new(vec![deck0, deck1], reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
+        let session = Session::new_first_player(vec![deck0, deck1], reg, seats, seed, first);
+        let told = [0, 1].map(|seat| vec![if seat == first { "You go first" } else { "Opponent goes first" }.to_string()]);
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told, session, legal: Vec::new(), awaiting: None,
                origin: None, keep: None, reviewer: None, saved: None }
     }
 
     /// Resume a two-human game from a persisted action transcript: build a fresh
-    /// game with the same seed/decks, then replay the recorded actions to the
-    /// current state (see [`arcana_ai::session::Session::replay`]). Used to
-    /// reconstruct in-progress networked matches after a server restart.
+    /// game with the same seed, decks and first player, then make the recorded moves again to the
+    /// current state. Used to reconstruct in-progress networked matches after a
+    /// server restart.
+    ///
+    /// Another build may have written the transcript, and the engine applies
+    /// what it is given without asking whether it is legal. So each move is
+    /// asked of the position it is made in, and the first that cannot be made
+    /// there ends the attempt with the reason, which names no card. A game
+    /// that goes otherwise and stays legal to the last move is not noticed.
     pub fn resume_two_human(
         reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
-        actions: &[Action],
-    ) -> Self {
-        let mut core = Self::new_two_human(reg, seed, deck0, deck1);
-        core.session.replay(actions);
+        first: PlayerId, actions: &[Action],
+    ) -> Result<Self, String> {
+        let mut core = Self::new_two_human(reg, seed, deck0, deck1, first);
+        let all = actions.len();
+        for (made, a) in actions.iter().enumerate() {
+            let n = made + 1;
+            let Some((seat, legal)) = core.session.pending() else {
+                return Err(format!("the game is over after move {made} of {all}"));
+            };
+            if !may_make(core.session.state(), legal, seat, a) {
+                return Err(format!("move {n} of {all} is not legal in this version"));
+            }
+            contain(&format!("move {n} of {all}, made again"), || { core.session.apply(a.clone()); Ok(()) })
+                .map_err(|_| format!("the rules engine failed at move {n} of {all}"))?;
+        }
         core.events_seen = Self::fresh_event_cursor(&core.session); // don't replay logs
-        core
+        core.told = Default::default();
+        Ok(core)
     }
 
     /// The replayable transcript of the game so far (decks + seed + action log) —
@@ -1775,7 +1825,7 @@ impl GameCore {
             Action::MulliganAgain => Some("Opponent takes a mulligan".to_string()),
             Action::BottomCards(cards) => Some(format!("Opponent puts {} card{} on the bottom of their library",
                 cards.len(), if cards.len() == 1 { "" } else { "s" })),
-            _ => None,
+            _ => self.line_for_the_other(&action),
         };
         self.session.apply(action);
         if let (Some(line), Some(by)) = (line, self.awaiting) {
@@ -1785,6 +1835,14 @@ impl GameCore {
         }
         self.legal = Vec::new();
         self.awaiting = None;
+    }
+
+    /// What the other player's log says of `action`, about to be made by the
+    /// seat to act, once the opening hands are settled. Nothing in a solo
+    /// game, where the session reports the bot's moves and the bot reads no log.
+    fn line_for_the_other(&self, action: &Action) -> Option<String> {
+        if self.origin.is_some() { return None; }
+        moves::line(self.session.state(), self.reg, self.awaiting?, action)
     }
 
     /// Guard a seat-scoped mutation: the game must have a pending decision and it
@@ -1944,18 +2002,7 @@ impl GameCore {
     pub fn bottom_cards_for(&mut self, seat: PlayerId, ids: Vec<ObjectId>) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
         let owed = bottom_prompt(&self.legal).ok_or(ApplyError::NoPendingDecision)?;
-        let hand: std::collections::HashSet<ObjectId> = self
-            .session
-            .state()
-            .objects
-            .iter()
-            .filter(|o| o.zone == arcana_core::zones::Zone::Hand(seat))
-            .map(|o| o.id)
-            .collect();
-        let mut seen = std::collections::HashSet::new();
-        let valid = ids.len() == owed
-            && ids.iter().all(|id| hand.contains(id) && seen.insert(*id));
-        if !valid {
+        if !may_bottom(self.session.state(), &self.legal, seat, &ids) {
             return Err(ApplyError::IllegalBottom { owed });
         }
         self.apply_to_session(Action::BottomCards(ids));
@@ -3126,7 +3173,7 @@ mod tests {
         }).unwrap();
         let deck0: DeckList = [vec![named("Thought Scour"); 10], vec![named("Island"); 30]].concat();
         let deck1: DeckList = [vec![named("Basking Rootwalla"); 8], vec![named("Borderland Ranger"); 6], vec![named("Forest"); 26]].concat();
-        let mut core = GameCore::new_two_human(reg, 7, deck0, deck1);
+        let mut core = GameCore::new_two_human(reg, 7, deck0, deck1, 0);
         let (mut seen, mut theirs): (Vec<Seen>, Vec<Seen>) = (Vec::new(), Vec::new());
         let (mut scoured, mut pumped) = (false, false);
         // One Ranger is enough.
@@ -3359,7 +3406,7 @@ mod tests {
             false
         }
 
-        let mut a = GameCore::new_two_human(reg, 123, deck0.clone(), deck1.clone());
+        let mut a = GameCore::new_two_human(reg, 123, deck0.clone(), deck1.clone(), 0);
         for _ in 0..12 {
             if !play_one(&mut a) {
                 break;
@@ -3369,7 +3416,7 @@ mod tests {
         assert!(!transcript.is_empty(), "the game recorded some actions");
 
         // Rebuild from the transcript and compare the resulting decision state.
-        let mut b = GameCore::resume_two_human(reg, 123, deck0, deck1, &transcript);
+        let mut b = GameCore::resume_two_human(reg, 123, deck0, deck1, 0, &transcript).expect("it replays");
         assert_eq!(b.record().actions.len(), transcript.len(),
             "the resumed record replays the whole transcript");
         for seat in [0u8, 1] {
@@ -3385,6 +3432,115 @@ mod tests {
                     "same hand size for player {p}");
             }
         }
+    }
+
+    /// A two-human game some way in: up to `most` moves, each the listed one
+    /// that `pick` names out of so many.
+    fn two_human_game(
+        reg: &'static CardRegistry, seed: u64, most: usize, mut pick: impl FnMut(usize) -> usize,
+    ) -> (GameCore, [Vec<CardId>; 2]) {
+        let decks = [seed, seed + 1].map(|s| arcana_ai::deckeval::sample_deck(reg, s));
+        let mut core = GameCore::new_two_human(reg, seed, decks[0].clone(), decks[1].clone(), 0);
+        for _ in 0..most {
+            let Some((seat, s)) = [0u8, 1].map(|p| (p, core.snapshot_for(p))).into_iter()
+                .find(|(_, s)| !s.view.legal.is_empty()) else { break };
+            let live: Vec<usize> = (0..s.view.legal.len()).filter(|&i| s.view.legal[i].label != "Concede").collect();
+            core.apply_index_for(seat, live[pick(live.len())]).expect("a listed move");
+        }
+        (core, decks)
+    }
+
+    /// A match written to disk and read back is taken up again whatever was
+    /// played in it: whole games of moves picked at random, resumed from the
+    /// end and from the middle, with the same choices waiting.
+    #[test]
+    fn a_match_played_at_random_is_resumed() {
+        let reg = leaked_catalog();
+        for seed in [3u64, 4, 5] {
+            let mut x = seed;
+            let (mut core, [d0, d1]) = two_human_game(reg, seed, 400, |n| {
+                x = x.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+                (x >> 33) as usize % n
+            });
+            let stored = serde_json::to_string(&core.record().actions).unwrap();
+            let moves: Vec<Action> = serde_json::from_str(&stored).unwrap();
+            assert!(moves.len() > 100, "seed {seed}: {} moves", moves.len());
+            GameCore::resume_two_human(reg, seed, d0.clone(), d1.clone(), 0, &moves[..moves.len() / 2])
+                .unwrap_or_else(|why| panic!("seed {seed}, halfway: {why}"));
+            let mut back = GameCore::resume_two_human(reg, seed, d0, d1, 0, &moves)
+                .unwrap_or_else(|why| panic!("seed {seed}: {why}"));
+            for p in [0, 1] {
+                let labels = |c: &mut GameCore| c.snapshot_for(p).view.legal.into_iter().map(|l| l.label).collect::<Vec<_>>();
+                assert_eq!(labels(&mut core), labels(&mut back), "seed {seed}, seat {p}");
+            }
+        }
+    }
+
+    /// The moves a player puts together are not all in the list: an attack
+    /// and a block are held to the rules, and the cards put on the bottom
+    /// for a mulligan to the number owed and the hand they come from. A
+    /// match with such a move in it is resumed.
+    #[test]
+    fn a_move_put_together_by_a_player_is_held_to_its_own_check() {
+        use arcana_core::objects::{Characteristics, GameObject};
+        use arcana_core::types::{PtValue, TypeLine};
+        use arcana_core::zones::Zone;
+        let mut s = GameState::new(2, 0);
+        let mut bear = |owner| {
+            let id = s.allocate_object_id();
+            let mut obj = GameObject::new(id, owner, Zone::Battlefield, 0, Characteristics {
+                types: TypeLine::CREATURE.into(),
+                power: Some(PtValue::Fixed(2)),
+                toughness: Some(PtValue::Fixed(2)),
+                ..Default::default()
+            });
+            obj.status.summoning_sick = false;
+            s.objects.insert(obj);
+            id
+        };
+        let (atk, def) = (bear(0), bear(1));
+        s.enter_declare_attackers();
+        let attack = |attacker| Action::DeclareAttackers {
+            attackers: vec![AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) }] };
+        // No list at all: only the rules can say yes.
+        assert!(may_make(&s, &[], 0, &attack(atk)));
+        assert!(!may_make(&s, &[], 0, &attack(def)), "not the attacker's own creature");
+        assert!(!may_make(&s, &[], 0, &Action::PassPriority), "any other move has to be listed");
+        s.apply_declared_attackers(vec![AttackerDeclaration { attacker: atk, defending: DefendingEntity::Player(1) }]);
+        s.enter_declare_blockers();
+        let block = |blocker| Action::DeclareBlockers { blockers: vec![BlockerDeclaration { blocker, blocking: atk }] };
+        assert!(may_make(&s, &[], 1, &block(def)));
+        assert!(!may_make(&s, &[], 1, &block(atk)));
+
+        // Seat 0 takes a mulligan, keeps, and puts its last card on the
+        // bottom; the list names its first.
+        let reg = leaked_catalog();
+        let decks = [7, 9].map(|s| arcana_ai::deckeval::sample_deck(reg, s));
+        let mut core = GameCore::new_two_human(reg, 123, decks[0].clone(), decks[1].clone(), 0);
+        let press = |core: &mut GameCore, seat, label: &str| {
+            let s = core.snapshot_for(seat);
+            let i = s.view.legal.iter().position(|l| l.label.starts_with(label)).unwrap_or_else(|| panic!("{label}"));
+            core.apply_index_for(seat, i).unwrap();
+        };
+        press(&mut core, 0, "Mulligan");
+        for _ in 0..4 {
+            if core.snapshot_for(0).bottom.is_some() { break; }
+            let seat = core.awaiting_seat().expect("someone is choosing");
+            press(&mut core, seat, "Keep");
+        }
+        let hand: Vec<ObjectId> = core.snapshot_for(0).view.players[0].hand.iter().map(|c| c.id).collect();
+        let last = Action::BottomCards(vec![*hand.last().unwrap()]);
+        assert!(!core.legal.contains(&last), "the list names another card");
+        core.bottom_cards_for(0, vec![*hand.last().unwrap()]).unwrap();
+        let moves = core.record().actions.clone();
+        assert!(moves.contains(&last));
+        let resume = |moves: &[Action]| GameCore::resume_two_human(reg, 123, decks[0].clone(), decks[1].clone(), 0, moves).map(|_| ());
+        assert_eq!(resume(&moves), Ok(()));
+        // One card too many is not what was owed.
+        let mut greedy = moves.clone();
+        let at = greedy.iter().position(|a| *a == last).unwrap();
+        greedy[at] = Action::BottomCards(hand[..2].to_vec());
+        assert_eq!(resume(&greedy), Err(format!("move {} of {} is not legal in this version", at + 1, moves.len())));
     }
 
     /// The bot never rolls out from the true state: at every difficulty and

@@ -732,16 +732,12 @@ impl GameState {
         };
         let mut legality = Vec::with_capacity(chosen.len());
         let mut i = 0;
-        for (k, &n) in lengths.iter().enumerate() {
-            for _ in 0..n {
-                let Some(choice) = chosen.get(i) else { break };
-                let legal = crate::layers::with_ability_targeting(entry.is_ability(), || {
-                    requirements.get(k).is_some_and(|req|
-                        req.matches_choice(choice, self, entry.source, entry.controller))
-                });
-                legality.push(if legal { TargetLegality::Legal } else { TargetLegality::Illegal });
-                i += 1;
-            }
+        for (req, &n) in requirements.iter().zip(&lengths) {
+            let clause = &chosen[i..chosen.len().min(i + n)];
+            legality.extend(crate::layers::with_ability_targeting(entry.is_ability(), || {
+                req.legality_of(clause, self, entry.source, entry.controller)
+            }));
+            i += clause.len();
         }
         while legality.len() < chosen.len() { legality.push(TargetLegality::Illegal); }
 
@@ -845,45 +841,12 @@ impl GameState {
             self.emit(GameEvent::SpellResolved { object_id: id });
             return;
         }
-        let (new_id, from) = self.swap_to_zone_reid(id, destination)
-            .expect("finalize_resolved_spell: swap_to_zone_reid returned None");
-
-        // Adventure exile: restore the creature-face characteristics
-        // (captured at cast time on the entry) and flag the exile so
-        // legal-action enumeration offers the creature cast. Done
-        // after the re-id so we're writing the fresh exile object.
+        let new_id = self.relocate_spell(&entry, destination);
+        // The exiled card may be cast as its creature face from there.
         if is_adventure {
             if let Some(obj) = self.objects.get_mut(new_id) {
                 obj.adventure_exile_pending = true;
-                if let Some(pre) = entry.pre_adventure_characteristics.as_ref() {
-                    obj.characteristics = pre.clone();
-                }
             }
-        }
-
-        // CR 711.4 — restore the split card's combined characteristics
-        // on the post-re-id graveyard / exile object so any future
-        // off-stack query sees the combined view.
-        if let Some(pre_split) = entry.pre_split_characteristics.as_ref() {
-            if let Some(obj) = self.objects.get_mut(new_id) {
-                obj.characteristics = pre_split.clone();
-                obj.visible_face = 0;
-            }
-        }
-
-        self.emit(GameEvent::ZoneChange {
-            object_id: id,
-            from,
-            to: destination,
-            new_id,
-            cause: MoveCause::SpellResolution,
-        });
-
-        if matches!(destination, Zone::Graveyard(_)) {
-            self.emit(GameEvent::PutIntoGraveyard {
-                object_id: new_id,
-                from,
-            });
         }
 
         // `SpellResolved` references the stack-entry id so consumers
@@ -1089,9 +1052,9 @@ impl GameState {
         self.relocate_spell(&entry, destination)
     }
 
-    /// The move shared by countering and moving a spell off the stack:
-    /// the CR 400.7 re-id (LKI is snapshotted under the old stack id, a
-    /// fresh id is allocated, and the events carry ids accordingly; see
+    /// The move shared by resolving, countering and moving a spell off the
+    /// stack: the CR 400.7 re-id (LKI is snapshotted under the old stack id,
+    /// a fresh id is allocated, and the events carry ids accordingly; see
     /// [`Self::finalize_resolved_spell`] for the pattern), the card's full
     /// characteristics restored, and the zone events.
     fn relocate_spell(&mut self, entry: &StackEntry, destination: Zone) -> ObjectId {
@@ -1100,8 +1063,7 @@ impl GameState {
             .expect("relocate_spell: swap_to_zone_reid returned None");
 
         // CR 715 / 711.4 — an Adventure or split spell leaves the stack as
-        // the whole card (mirroring finalize_resolved_spell), not the
-        // face it was cast as.
+        // the whole card, not the face it was cast as.
         if let Some(obj) = self.objects.get_mut(new_id) {
             if let Some(pre) = entry.pre_adventure_characteristics.as_ref() {
                 obj.characteristics = pre.clone();
@@ -1548,6 +1510,42 @@ mod tests {
             }
             _ => panic!("expected Resolve"),
         }
+    }
+
+    /// Cards that must come from a single graveyard are rechecked as a set:
+    /// the first that is still legal says which graveyard.
+    #[test]
+    fn recheck_holds_a_clause_to_a_single_graveyard() {
+        use crate::targets::TargetCount;
+        use TargetLegality::{Illegal, Legal};
+        let mut s = GameState::new(2, 0);
+        let [a, c] = [0; 2].map(|_| put_object(&mut s, 0, Zone::Graveyard(0), instant_chars()));
+        let b = put_object(&mut s, 1, Zone::Graveyard(1), instant_chars());
+        let req = TargetRequirement {
+            filter: TargetFilter::SingleGraveyard(ObjectFilter::new()), count: TargetCount::UpTo(3), controller: None };
+        let recheck = |s: &GameState, chosen: &[ObjectId], lengths: &[u32]| {
+            let targets = TargetSelection {
+                targets: chosen.iter().map(|&i| TargetChoice::Object(i)).collect(), clause_lengths: lengths.to_vec() };
+            let entry = StackEntry::new_spell(99, 0, 1, instant_chars(), targets, vec![], None);
+            match s.recheck_and_classify_resolution(&entry, &vec![req.clone(); lengths.len()]) {
+                ResolutionOutcome::Resolve { target_legality } => target_legality,
+                ResolutionOutcome::CounteredIllegalTargets => vec![Illegal; chosen.len()],
+            }
+        };
+        assert_eq!(recheck(&s, &[a, c], &[2]), [Legal, Legal]);
+        assert_eq!(recheck(&s, &[a, b, c], &[3]), [Legal, Illegal, Legal]);
+        assert_eq!(recheck(&s, &[a, c, b], &[2, 1]), [Legal; 3], "each clause has its own graveyard");
+        // The first left: the next one still there says which.
+        s.objects.set_zone(a, Zone::Exile);
+        assert_eq!(recheck(&s, &[a, c], &[2]), [Illegal, Legal]);
+        assert_eq!(recheck(&s, &[a, b, c], &[3]), [Illegal, Legal, Illegal]);
+
+        // The full check of a proposed selection asks the same.
+        let set = |ids: &[ObjectId]| TargetSelection {
+            targets: ids.iter().map(|&i| TargetChoice::Object(i)).collect(), clause_lengths: vec![ids.len() as u32] };
+        let d = put_object(&mut s, 0, Zone::Graveyard(0), instant_chars());
+        assert!(req.is_satisfied(&set(&[c, d]), &s, 99, 0, None));
+        assert!(!req.is_satisfied(&set(&[c, b]), &s, 99, 0, None));
     }
 
     #[test]

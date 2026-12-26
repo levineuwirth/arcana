@@ -12,10 +12,9 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Carrion Beetles");
@@ -42,12 +41,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new(),
-                    },
+                    filter: TargetFilter::SingleGraveyard(ObjectFilter::new()),
                     count: TargetCount::UpTo(3),
-                    controller: Some(ControllerConstraint::Any),
+                    controller: None,
                 }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

@@ -137,9 +137,17 @@ impl GameState {
     /// A1.5il). Played lands and permanent spells supply their lists
     /// directly, with the X and the delve count of the cast; without a cast
     /// both are 0.
+    ///
+    /// Only the objects that arrived since the last step are read: a card
+    /// comes with an object, and an object keeps its card
+    /// ([`crate::objects::GameObject::card_id`]). Debug builds check that a
+    /// walk of every object would have cached the same cards.
     pub(crate) fn cache_entry_specs(&mut self, registry: &CardRegistry) {
-        let cards: Vec<CardId> = self.objects.iter().map(|o| o.card_id).collect();
-        for card in cards {
+        #[cfg(debug_assertions)]
+        let by_full_walk: std::collections::BTreeSet<CardId> = self.entry_specs.keys().copied()
+            .chain(self.objects.iter().map(|o| o.card_id)).collect();
+        for id in self.objects.take_arrivals() {
+            let Some(card) = self.objects.get(id).map(|o| o.card_id) else { continue };
             self.entry_specs.entry(card).or_insert_with(|| {
                 registry
                     .get(card)
@@ -147,6 +155,12 @@ impl GameState {
                     .unwrap_or_default()
             });
         }
+        // An entry is its card's and is never overwritten, so the same cards
+        // are the same map.
+        #[cfg(debug_assertions)]
+        assert_eq!(
+            self.entry_specs.keys().copied().collect::<std::collections::BTreeSet<_>>(), by_full_walk,
+            "cache_entry_specs: the arrivals miss a card that an object has");
     }
 
     /// A selected face-up card is known to its incoming controller even
@@ -559,5 +573,128 @@ impl GameState {
         }
         self.currently_resolving = previous_resolving;
         self.currently_resolving_controller = previous_resolving_controller;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::objects::GameObject;
+    use crate::registry::{CardDefinition, EntersWithSpec};
+    use crate::types::TypeLine;
+
+    /// A registry of `n` creatures, card ids 1 to `n`; the even ones enter
+    /// tapped.
+    fn registry(n: u32) -> CardRegistry {
+        let mut reg = CardRegistry::new();
+        for k in 1..=n {
+            let name = reg.interner_mut().intern(&format!("Test Card {k}"));
+            let def = CardDefinition::new(name, bear(name));
+            let def = if k % 2 == 0 { def.with_enters_with(EntersWithSpec::Tapped) } else { def };
+            assert_eq!(reg.register(def), k as CardId);
+        }
+        reg
+    }
+
+    fn bear(name: crate::types::SmallString) -> Characteristics {
+        Characteristics {
+            name,
+            types: TypeLine::CREATURE.into(),
+            power: Some(crate::types::PtValue::Fixed(2)),
+            toughness: Some(crate::types::PtValue::Fixed(2)),
+            ..Default::default()
+        }
+    }
+
+    fn put(s: &mut GameState, reg: &CardRegistry, card: CardId, zone: Zone) -> ObjectId {
+        let id = s.allocate_object_id();
+        s.objects.insert(GameObject::new(id, 0, zone, card, reg.get(card).unwrap().base_characteristics.clone()));
+        id
+    }
+
+    /// The cards cached so far, with how many clauses each has.
+    fn cached(s: &GameState) -> Vec<(CardId, usize)> {
+        let mut v: Vec<_> = s.entry_specs.iter().map(|(c, e)| (*c, e.len())).collect();
+        v.sort_unstable();
+        v
+    }
+
+    #[test]
+    fn a_card_is_cached_when_its_object_arrives() {
+        let reg = registry(6);
+        let mut s = GameState::new(2, 0);
+        put(&mut s, &reg, 1, Zone::Hand(0));
+        let held = put(&mut s, &reg, 2, Zone::Hand(0));
+        s.cache_entry_specs(&reg);
+        assert_eq!(cached(&s), [(1, 0), (2, 1)]);
+        // A move gives the object a new id and leaves its card alone.
+        s.move_object_to_zone(held, Zone::Graveyard(0), MoveCause::SpellResolution);
+        s.cache_entry_specs(&reg);
+        assert_eq!(cached(&s), [(1, 0), (2, 1)]);
+        // One that is gone again before the next step was never walked.
+        let gone = put(&mut s, &reg, 3, Zone::Battlefield);
+        s.objects.remove(gone);
+        // A sampled world deals another card under the id it replaces.
+        let slot = put(&mut s, &reg, 5, Zone::Library(1));
+        s.cache_entry_specs(&reg);
+        let mut other = s.objects.remove(slot).unwrap();
+        other.card_id = 6;
+        s.objects.insert(other);
+        // A clone taken in between still owes the card.
+        let mut copy = s.clone();
+        for s in [&mut s, &mut copy] {
+            s.cache_entry_specs(&reg);
+            assert_eq!(cached(s), [(1, 0), (2, 1), (5, 0), (6, 1)]);
+        }
+        // An arena read back from a file owes all of its cards.
+        let mut back = GameState::new(2, 0);
+        back.objects = serde_json::from_str(&serde_json::to_string(&s.objects).unwrap()).unwrap();
+        back.cache_entry_specs(&reg);
+        assert_eq!(cached(&back), [(1, 0), (2, 1), (6, 1)]);
+    }
+
+    /// The ways a permanent looks like another card while it stays in play:
+    /// none gives it another card id, and the copy is a new object.
+    #[test]
+    fn a_new_face_keeps_the_card_and_a_copy_arrives() {
+        let reg = registry(4);
+        let mut s = GameState::new(2, 0);
+        let permanent = put(&mut s, &reg, 2, Zone::Battlefield);
+        let back = bear(reg.get(3).unwrap().name);
+        s.objects.get_mut(permanent).unwrap().back_face_characteristics = Some(back.clone());
+        let top = put(&mut s, &reg, 4, Zone::Library(0));
+        s.player_mut(0).library_top_to_bottom.push(top);
+        s.cache_entry_specs(&reg);
+
+        Effect::Transform { target: permanent }.execute(&mut s);
+        let o = s.objects.get(permanent).unwrap();
+        assert_eq!((o.card_id, o.visible_face, o.characteristics.name), (2, 1, back.name), "transformed");
+        s.cache_entry_specs(&reg);
+
+        Effect::Manifest { player: 0 }.execute(&mut s);
+        let down = s.objects.objects_in_zone(Zone::Battlefield).find(|o| o.status.face_down).expect("a manifest");
+        assert_eq!(down.card_id, 4, "face down");
+        s.cache_entry_specs(&reg);
+
+        Effect::CopyPermanent { target: permanent }.execute(&mut s);
+        let copies: Vec<_> = s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).collect();
+        assert_eq!(copies.iter().map(|o| o.card_id).collect::<Vec<_>>(), [2], "copied");
+        assert_ne!(copies[0].id, permanent);
+        s.cache_entry_specs(&reg);
+        assert_eq!(cached(&s), [(2, 1), (4, 1)]);
+    }
+
+    /// The check is what holds the rule on [`GameObject::card_id`]: a card
+    /// written into an object in play is not an arrival.
+    #[test]
+    #[cfg(debug_assertions)]
+    #[should_panic(expected = "the arrivals miss a card")]
+    fn a_card_written_in_place_is_caught() {
+        let reg = registry(2);
+        let mut s = GameState::new(2, 0);
+        let id = put(&mut s, &reg, 1, Zone::Battlefield);
+        s.cache_entry_specs(&reg);
+        s.objects.get_mut(id).unwrap().card_id = 2;
+        s.cache_entry_specs(&reg);
     }
 }

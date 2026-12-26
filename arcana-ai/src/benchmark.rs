@@ -220,6 +220,39 @@ mod tests {
             .collect()
     }
 
+    /// The decks a run plays: the one `index` (`CAP_DECK`) names, to run the
+    /// capsule as one job a deck, or all of them when it is not set. An
+    /// `index` that names no deck stops the run: playing every deck instead
+    /// is a different experiment, five times over in an array of five jobs.
+    fn decks_to_play(mut decks: Vec<Deck>, index: Option<&str>) -> Vec<Deck> {
+        let Some(i) = crate::settings::parse::<usize>("CAP_DECK", index) else { return decks };
+        assert!(i < decks.len(), "CAP_DECK={i} names no deck: there are {}", decks.len());
+        vec![decks.swap_remove(i)]
+    }
+
+    fn three_decks() -> Vec<Deck> {
+        ["a", "b", "c"].map(|n| Deck { name: n.into(), cards: Vec::new() }).into()
+    }
+
+    #[test]
+    fn cap_deck_names_one_deck_and_all_play_without_it() {
+        let names = |index| decks_to_play(three_decks(), index).into_iter().map(|d| d.name).collect::<Vec<_>>();
+        assert_eq!(names(Some("1")), ["b"]);
+        assert_eq!(names(None), ["a", "b", "c"]);
+    }
+
+    #[test]
+    #[should_panic(expected = "CAP_DECK=\"1x\" is not a valid usize")]
+    fn a_cap_deck_that_cannot_be_read_stops_the_run() {
+        decks_to_play(three_decks(), Some("1x"));
+    }
+
+    #[test]
+    #[should_panic(expected = "CAP_DECK=3 names no deck: there are 3")]
+    fn a_cap_deck_past_the_last_stops_the_run() {
+        decks_to_play(three_decks(), Some("3"));
+    }
+
     /// FAST non-ignored smoke: the capsule yardstick aggregation is well-formed
     /// on two sample-deck mirrors under cheap policies (no external files, no
     /// PIMC). Guards the harness against bit-rot.
@@ -280,18 +313,10 @@ mod tests {
         let ndecks: usize = envu("CAP_NDECKS", 999) as usize;
         let max_steps = 4000u32;
 
-        let mut decks = load_capsule(&dir, &reg);
-        // CAP_DECK selects ONE deck by index (for running the capsule as
-        // independent parallel per-deck jobs — faster + kill-robust); else keep
-        // the first CAP_NDECKS.
-        if let Ok(idx) = std::env::var("CAP_DECK") {
-            if let Ok(i) = idx.parse::<usize>() {
-                assert!(i < decks.len(), "CAP_DECK {i} out of range ({} decks)", decks.len());
-                decks = vec![decks[i].clone()];
-            }
-        } else {
-            decks.truncate(ndecks.max(1));
-        }
+        // The deck CAP_DECK names, else the first CAP_NDECKS.
+        let one = crate::settings::var("CAP_DECK");
+        let mut decks = decks_to_play(load_capsule(&dir, &reg), one.as_deref());
+        if one.is_none() { decks.truncate(ndecks.max(1)); }
         println!(
             "capsule: {} decks — {}",
             decks.len(),
@@ -420,12 +445,7 @@ mod tests {
             id_enc.vocab_len(), id_enc.dim(), id_enc.vocab_len()
         );
 
-        let mut decks = all.clone();
-        if let Ok(idx) = std::env::var("CAP_DECK") {
-            let i: usize = idx.parse().expect("CAP_DECK int");
-            assert!(i < decks.len(), "CAP_DECK {i} out of range");
-            decks = vec![decks[i].clone()];
-        }
+        let decks = decks_to_play(all, crate::settings::var("CAP_DECK").as_deref());
         println!(
             "capsule: {} decks — {}",
             decks.len(),
@@ -550,12 +570,7 @@ mod tests {
         let pc: u32 = envu("CAP_PIMC_CAP", 120);
         let max_steps = 4000u32;
 
-        let mut decks = load_capsule(&dir, &reg);
-        if let Ok(idx) = std::env::var("CAP_DECK") {
-            let i: usize = idx.parse().expect("CAP_DECK int");
-            assert!(i < decks.len(), "CAP_DECK {i} out of range");
-            decks = vec![decks[i].clone()];
-        }
+        let decks = decks_to_play(load_capsule(&dir, &reg), crate::settings::var("CAP_DECK").as_deref());
         println!(
             "capsule: {} decks — {}",
             decks.len(),
@@ -703,13 +718,9 @@ mod tests {
             })
             .collect();
         let max_steps = 4000u32;
-        let mut decks = load_capsule(&dir, &reg);
+        let decks = load_capsule(&dir, &reg);
         assert_eq!(decks.len(), 5, "the capsule has five playable decks");
-        if let Ok(idx) = std::env::var("CAP_DECK") {
-            let i: usize = idx.parse().expect("CAP_DECK is an index");
-            assert!(i < decks.len(), "CAP_DECK {i} out of range ({} decks)", decks.len());
-            decks = vec![decks[i].clone()];
-        }
+        let decks = decks_to_play(decks, crate::settings::var("CAP_DECK").as_deref());
         let vmc = |s: u64| {
             Box::new(ValueMcPolicy::with_budget(Box::new(MaterialValue), s, 6, 25, 10)) as Box<dyn StatePolicy>
         };
