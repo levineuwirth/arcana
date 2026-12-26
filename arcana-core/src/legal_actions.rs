@@ -79,7 +79,7 @@ fn cast_restricted(
     state: &GameState, player: PlayerId, registry: &CardRegistry,
     types: crate::types::TypeLine,
 ) -> bool {
-    state.objects.objects_in_zone(Zone::Battlefield).any(|obj| {
+    state.objects.any_in_zone(Zone::Battlefield, |obj| {
         obj.controller == player
             && registry.get(obj.card_id)
                 .and_then(|d| d.cant_cast)

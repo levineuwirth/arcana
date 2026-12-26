@@ -3608,14 +3608,18 @@ impl GameState {
         if obj.count_counters(CounterKind::PlusOnePlusOne)
             != obj.count_counters(CounterKind::MinusOneMinusOne) { return false; }
         if pt_cda_off_battlefield(obj).next().is_some() { return false; }
-        self.continuous_effects.iter().all(|e| {
+        let mut visited = 0;
+        let untouched = self.continuous_effects.iter().all(|e| {
+            visited += 1;
             e.layer == Layer::L7dPTCounters
                 || match e.kind.reach(e.source, self) {
                     Reach::None => true,
                     Reach::Only(id) if id != object_id => true,
                     _ => !e.duration_is_live(self),
                 }
-        })
+        });
+        crate::diag::effects_scanned(visited);
+        untouched
     }
 
     /// Like [`Self::printed_is_final`], restricted to `Layers 1..=max_layer`
@@ -3634,14 +3638,18 @@ impl GameState {
         {
             return false;
         }
-        self.continuous_effects.iter().all(|e| {
+        let mut visited = 0;
+        let untouched = self.continuous_effects.iter().all(|e| {
+            visited += 1;
             e.layer > max_layer
                 || match e.kind.reach(e.source, self) {
                     Reach::None => true,
                     Reach::Only(id) if id != object_id => true,
                     _ => !e.duration_is_live(self),
                 }
-        })
+        });
+        crate::diag::effects_scanned(visited);
+        untouched
     }
 
     /// `object_id`'s computed characteristics for Layer 1–6 properties (types,
@@ -3675,6 +3683,7 @@ impl GameState {
     /// whole for each question. `None` if the object isn't in the arena.
     pub fn characteristics_view(&self, object_id: ObjectId) -> Option<CharsView<'_>> {
         let obj = self.objects.get(object_id)?;
+        crate::diag::char_query(self.continuous_effects.len());
         if self.printed_is_final(object_id, obj) {
             crate::exact::count(|n| n.printed_views += 1);
             return Some(CharsView::Printed(&obj.characteristics));
@@ -4252,7 +4261,7 @@ impl GameState {
     /// [`crate::objects::CastTimingRestriction`].
     pub fn casts_restricted_to_sorcery_timing(&self, player: crate::types::PlayerId) -> bool {
         use crate::objects::CastTimingRestriction;
-        self.objects.objects_in_zone(crate::zones::Zone::Battlefield).any(|obj|
+        self.objects.any_in_zone(crate::zones::Zone::Battlefield, |obj|
             obj.controller != player
                 && obj.characteristics.cast_timing
                     == Some(CastTimingRestriction::OpponentsSorceryTiming))

@@ -122,6 +122,7 @@ pub fn step(
         return (state, EngineYield::GameOver(result));
     }
 
+    crate::diag::engine_step(state.objects.len(), state.continuous_effects.len());
     state.cache_entry_specs(registry);
     apply_action(&mut state, action, registry);
     settle(&mut state, registry);
