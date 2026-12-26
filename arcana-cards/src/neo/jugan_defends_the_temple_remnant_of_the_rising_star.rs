@@ -33,11 +33,10 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -91,19 +90,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::Lore,
                 count: 1,
             })
-            // First main phase: add a lore counter.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             // Chapter I — Create a 1/1 green Human Monk token (with "{T}: Add {G}"; GAP).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -151,14 +137,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {

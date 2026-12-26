@@ -20,7 +20,6 @@ use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef, TriggerSelf};
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::registry::EntersWithSpec;
 use arcana_core::zones::Zone;
@@ -71,18 +70,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: 1,
             })
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
                     on: TriggerSelf::Source,
@@ -122,14 +109,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 // I — Creatures you don't control get -2/-0 until your next turn.

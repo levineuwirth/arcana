@@ -35,7 +35,6 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -104,21 +103,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![],
             })
-            // Back face: lore-counter progression ("after your draw step,
-            // add a lore counter" — approximated at precombat main, as in
-            // The Long Reach of Night).
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             // I — Jecht Beam.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
@@ -161,19 +145,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_trigger_face_gate(2, 1)
             .with_trigger_face_gate(3, 1)
             .with_trigger_face_gate(4, 1)
             .with_trigger_face_gate(5, 1),
     )
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 /// I, II — "Jecht Beam — Each opponent discards a card and you draw a card."

@@ -30,7 +30,6 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -77,19 +76,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(arcana_core::registry::EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            // First main phase: add a lore counter.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             // Chapter I — Scry 2, then draw a card.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -149,14 +135,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Trigger 5 (cast-a-spell Spirit maker) is back-face only.
             .with_trigger_face_gate(5, 1),
     )
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_scry_draw(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

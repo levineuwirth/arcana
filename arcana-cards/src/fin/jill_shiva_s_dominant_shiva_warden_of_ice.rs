@@ -38,7 +38,6 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -126,19 +125,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: Some(0), // front face only
                 effect: trance_transform,
             })
-            // Back Saga: add lore counter at draw step (PreCombatMain).
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![],
-            })
             // GAP: Saga lore counters from transform not auto-seeded;
             // the PhaseBegins trigger adds lore counters going forward.
             // Chapter I: Mesmerize — target creature can't be blocked.
@@ -204,18 +190,6 @@ fn trance_transform(
 ) -> Vec<Effect> {
     // GAP: "exile, then return transformed" — modeled as in-place transform.
     vec![Effect::Transform { target: ctx.source }]
-}
-
-fn add_lore_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_mesmerize(

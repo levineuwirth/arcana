@@ -53,7 +53,6 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -143,19 +142,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: false,
                 face_gate: Some(0), // front face only
                 effect: trance_transform,
-            })
-            // Back Saga: add lore counter at draw step
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![],
             })
             // Chapter I, II, III (shared): copy target nonlegendary enchantment,
             // gain haste, sacrifice at next end step.
@@ -262,18 +248,6 @@ fn trance_transform(
 ) -> Vec<Effect> {
     // GAP: "exile, then return transformed" not expressible — modeled as in-place transform.
     vec![Effect::Transform { target: ctx.source }]
-}
-
-fn add_lore_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_i_ii_iii(
