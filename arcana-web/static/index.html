@@ -1384,15 +1384,13 @@ function adopt(r, fresh) {
     G.attack.clear(); G.block.clear(); G.damage.clear(); G.bottom.clear();
   }
   const me = r.view.perspective;
-  // A duel gives each of the other player's moves once, whatever was asked; a
-  // solo game says them again to every look.
-  if (fresh || A.Match.active()) for (const a of r.recent || []) if (a.player !== me && !MANA_TAP.test(a.description)) {
-    note("theirs", foeName() + ": " + a.description); G.since.push({ text: brief(a.description), move: true });
-  }
+  const move = (text) => { note("theirs", foeName() + ": " + text); G.since.push({ text: brief(text), move: true }); };
+  if (fresh) for (const a of r.recent || []) if (a.player !== me && !MANA_TAP.test(a.description)) move(a.description);
   const tell = (text) => { note("out", text); if (!/ draws? |^a card |to a card$/.test(text)) G.since.push({ text }); };
   // Delivered once each, so they are logged whenever they come.
   if (r.seen && r.seen.length) takeSeen(r.seen);
-  for (const e of r.events || []) tell(e.replace(/^Opponent\b/, () => foeName()).replace(/\bto Opponent\b/, () => "to " + foeName()).replace(/\bto You\b/, "to you"));
+  // In a duel the other player's moves are among them.
+  for (const e of r.events || []) if (e.startsWith("Opponent: ")) move(e.slice(10)); else tell(e.replace(/^Opponent\b/, () => foeName()).replace(/\bto Opponent\b/, () => "to " + foeName()).replace(/\bto You\b/, "to you"));
   G.card = new Map();
   for (const p of r.view.players) for (const c of [...p.battlefield, ...p.hand]) G.card.set(c.id, c);
   for (const s of r.table.stack) G.card.set(s.id, s.card);

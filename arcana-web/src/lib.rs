@@ -350,8 +350,8 @@ pub struct CardPower {
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct StateResponse {
     pub view: ViewState,
-    /// What the opponent did: in a solo game, during the latest advance; in a
-    /// networked match, since this seat last looked, each move given once.
+    /// What the bot did during the latest advance. Empty in a networked match,
+    /// where the other player's moves are lines of [`Self::events`].
     pub recent: Vec<RecentAction>,
     /// Heuristic position eval from the human's seat.
     pub eval: Eval,
@@ -1192,8 +1192,9 @@ pub struct GameCore {
     /// Per-seat: the other players' hidden cards this seat has been shown as
     /// revealed.
     known_seen: Vec<Option<std::collections::HashSet<ObjectId>>>,
-    /// In a networked match, what each player's moves say in the other's log.
-    moves: moves::Moves,
+    /// Per-seat: what the other player did and this seat has yet to be told.
+    /// The engine's event log has no line for it.
+    told: [Vec<String>; 2],
     /// Who sits where and who went first, for the saved game. `None` in a
     /// networked match, which is not saved.
     origin: Option<Origin>,
@@ -1305,7 +1306,7 @@ impl GameCore {
         let decks = vec![human_deck, opp_deck];
         let seats = vec![Seat::Human, Self::make_bot_styled(seed, difficulty, style, decks.clone())];
         let session = Session::new_first_player(decks, reg, seats, seed, first);
-        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), moves: Default::default(), session, legal: Vec::new(), awaiting: None,
+        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                   origin: Some(origin), keep: None, reviewer: None, saved: None })
     }
 
@@ -1334,7 +1335,7 @@ impl GameCore {
         let decks = vec![human, opponent];
         let seats = vec![Seat::Human, Self::make_bot(seed, decks.clone())];
         let session = Session::new(decks, reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), moves: Default::default(), session, legal: Vec::new(), awaiting: None,
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                origin: Some(origin), keep: None, reviewer: None, saved: None }
     }
 
@@ -1346,7 +1347,7 @@ impl GameCore {
     ) -> Self {
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck0, deck1], reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), moves: Default::default(), session, legal: Vec::new(), awaiting: None,
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                origin: None, keep: None, reviewer: None, saved: None }
     }
 
@@ -1423,7 +1424,7 @@ impl GameCore {
         let seats = vec![Seat::Human, Self::make_bot_styled(bot_seed, difficulty, style, decks.clone())];
         let mut session = Session::new_first_player(decks, reg, seats, game.seed, summary.first);
         session.replay(&game.actions[..upto]);
-        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), moves: Default::default(), session, legal: Vec::new(), awaiting: None,
+        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                   origin: Some(origin), keep: None, reviewer: None, saved: None })
     }
 
@@ -1575,7 +1576,6 @@ impl GameCore {
             .recent_actions()
             .iter()
             .map(|(p, d)| RecentAction { player: *p, description: d.clone() })
-            .chain(self.moves.drain(seat))
             .collect();
         // Combat / mulligan prompts only belong to the seat whose decision is
         // pending; a waiting client must not be shown the actor's prompt.
@@ -1618,8 +1618,9 @@ impl GameCore {
         let start = self.events_seen[idx].min(log_len);
         self.events_seen[idx] = log_len;
         let state = self.session.state();
-        let lines = state.event_log[start..].iter()
-            .filter_map(|e| arcana_core::render::describe_event(e, state, self.reg, seat))
+        let lines = self.told.get_mut(idx).map(std::mem::take).unwrap_or_default().into_iter()
+            .chain(state.event_log[start..].iter()
+                .filter_map(|e| arcana_core::render::describe_event(e, state, self.reg, seat)))
             .collect();
 
         let mut seen = Vec::new();
@@ -1810,9 +1811,13 @@ impl GameCore {
     /// old list into the new position. An action the engine panics on
     /// leaves session and cache as they were, so it can be answered again.
     fn apply_to_session(&mut self, action: Action) {
-        let told = self.told_to_the_other(&action);
+        let line = self.line_for_the_other(&action);
         self.session.apply(action);
-        self.moves.push(told);
+        if let (Some(line), Some(by)) = (line, self.awaiting) {
+            for (seat, told) in self.told.iter_mut().enumerate() {
+                if seat != by as usize { told.push(line.clone()); }
+            }
+        }
         self.legal = Vec::new();
         self.awaiting = None;
     }
@@ -1820,9 +1825,9 @@ impl GameCore {
     /// What the other player's log says of `action`, about to be made by the
     /// seat to act. Nothing in a solo game, where the session reports the
     /// bot's moves and the bot reads no log.
-    fn told_to_the_other(&self, action: &Action) -> Option<RecentAction> {
+    fn line_for_the_other(&self, action: &Action) -> Option<String> {
         if self.origin.is_some() { return None; }
-        moves::told(self.session.state(), self.reg, self.awaiting?, action)
+        moves::line(self.session.state(), self.reg, self.awaiting?, action)
     }
 
     /// Guard a seat-scoped mutation: the game must have a pending decision and it
@@ -3201,7 +3206,7 @@ mod tests {
     /// store, no reviewer. The one place the tests name every field, so a
     /// new field is added here and nowhere else.
     fn bare_core(reg: &'static CardRegistry, session: Session<'static>) -> GameCore {
-        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), moves: Default::default(), session, legal: Vec::new(), awaiting: None,
+        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                    origin: None, keep: None, reviewer: None, saved: None }
     }
 
