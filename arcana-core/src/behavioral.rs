@@ -1125,7 +1125,7 @@ fn selection_for(
         // FILTER-AWARE: prefer a candidate the requirement actually
         // accepts (type/controller). Without this, "untap target Forest"
         // / "destroy target artifact" got a creature and no-op'd.
-        if let Some(choice) = legal_target(state, req, stack_spell) {
+        if let Some(choice) = legal_target(state, req, stack_spell, &sel.targets) {
             sel.targets.push(choice);
             continue;
         }
@@ -1151,7 +1151,11 @@ fn legal_target(
     state: &GameState,
     req: &crate::targets::TargetRequirement,
     stack_spell: ObjectId,
+    earlier: &[TargetChoice],
 ) -> Option<TargetChoice> {
+    // "Another target": not one the earlier clauses have.
+    let accepts = |choice: &TargetChoice| req.matches_choice(choice, state, stack_spell, 0)
+        && !(req.filter.bars_earlier_targets() && earlier.iter().any(|t| t.is_same_target(choice)));
     // Exclude the object currently resolving: a spell/ability can't pick
     // the very object resolving it as its target. Without this, "counter
     // target spell" / "copy target spell" chose the probe's own source
@@ -1180,7 +1184,7 @@ fn legal_target(
             TargetChoice::Object(id),
             TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)),
         ] {
-            if req.matches_choice(&choice, state, stack_spell, 0) { return Some(choice); }
+            if accepts(&choice) { return Some(choice); }
         }
     }
     // Opponent (player 1) FIRST: "target player loses N life" punishers
@@ -1191,7 +1195,7 @@ fn legal_target(
             TargetChoice::Player(p),
             TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p)),
         ] {
-            if req.matches_choice(&choice, state, stack_spell, 0) { return Some(choice); }
+            if accepts(&choice) { return Some(choice); }
         }
     }
     None
