@@ -3,9 +3,7 @@
 //! Shackles of Treachery — `{2}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. Until end of turn,
 //! it gains haste and 'Whenever this creature deals damage, destroy
-//! target Equipment attached to it.'" Temporary control isn't in the
-//! catalog (permanent ChangeControl only); per spec we emit Untap +
-//! GrantKeyword Haste and GAP the gain-control duration.
+//! target Equipment attached to it.'"
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -43,8 +41,12 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "until end of turn" gain-control (no EOT duration on ChangeControl); GAP triggered destroy-Equipment ability grant.
+    // GAP: the granted ability that destroys an Equipment.
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

@@ -3,9 +3,7 @@
 //! Awaken the Sleeper — `{3}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. It gains haste
 //! until end of turn. If it's equipped, you may destroy all Equipment
-//! attached to that creature." GAP: temporary gain-control until end
-//! of turn is NOT in the catalog (Effect::ChangeControl is permanent
-//! only). Express the expressible parts: Untap + GrantKeyword Haste.
+//! attached to that creature."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -42,11 +40,14 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: temporary (EOT) gain-control; the equipped-destroy-equipment
-    // rider has no Effect surface (no equipment-attached query).
+    // GAP: "If it's equipped, you may destroy all Equipment attached to it."
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

@@ -3,8 +3,7 @@
 //! Price of Loyalty — `{2}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. It gains haste
 //! until end of turn. If mana from a Treasure was spent to cast this
-//! spell, that creature gets +2/+0 until end of turn." GAP: temp
-//! gain-control + mana-source provenance. Express Untap + Haste.
+//! spell, that creature gets +2/+0 until end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -41,11 +40,14 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: temporary (EOT) gain-control and mana-source-Treasure
-    // detection both absent.
+    // GAP: the +2/+0 if mana from a Treasure was spent.
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

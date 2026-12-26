@@ -41,11 +41,12 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "gain control until end of turn" — only permanent
-    // ChangeControl exists, no end-of-turn control duration. Emitting
-    // the expressible parts (untap + haste) only.
     vec![
         Effect::Untap { target: *id },
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::GrantKeyword {
             target: *id,
             keyword: KeywordAbility::Haste,

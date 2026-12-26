@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Vengeful Possession — `{2}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap it. It gains haste until end of
-//! turn. You may discard a card. If you do, draw a card." The
-//! 'until end of turn' control duration isn't expressible (only
-//! permanent gain-control) — best effort: untap, grant haste,
-//! loot-rummage. The temporary control change is the GAP.
+//! turn. You may discard a card. If you do, draw a card."
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -44,10 +41,13 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: temporary 'until end of turn' gain-control isn't in the catalog
-    // (only permanent ChangeControl exists). Loot-rummage isn't a chained
-    // discard-then-draw conditional either — emit the discard + draw plainly.
+    // GAP: "You may discard a card. If you do, draw a card" is a plain
+    // discard and a plain draw.
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

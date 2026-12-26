@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Sibling Rivalry — `{3}{R}` sorcery. "Gain control of target
 //! artifact or creature until end of turn. Untap it. It gains haste
-//! until end of turn. Create a tapped Powerstone token." Threaten-
-//! style temporary control isn't expressible; emit Untap+Haste and the
-//! Powerstone token; GAP the gain-control duration.
+//! until end of turn. Create a tapped Powerstone token."
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
@@ -52,7 +50,6 @@ fn resolve(
     entry: &StackEntry,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "gain control until end of turn" — no temporary control variant in catalog; emitting Untap + Haste only.
     // GAP: token cannot be created "tapped" via plain CreateToken (no tapped field).
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
@@ -71,6 +68,10 @@ fn resolve(
         abilities: vec![],
     };
     vec![
+        Effect::ChangeControlEot {
+            target: id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: id },
         Effect::GrantKeyword {
             target: id,
