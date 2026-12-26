@@ -938,11 +938,6 @@ pub enum Effect {
     /// choice for `enlister`; the follow-up taps it and adds its
     /// power to `enlister` until end of turn. No-op if no candidate.
     EnlistTap { enlister: ObjectId },
-    /// Pass 4.1b — Soulshift (CR 702.49a). Posts the optional "return
-    /// a Spirit from your graveyard to hand" choice. `candidates`
-    /// are precomputed (Spirit subtype + mana value ≤ N) by the
-    /// resolver, which has the interner; no-op if empty.
-    SoulshiftReturn { player: PlayerId, candidates: Vec<ObjectId> },
     /// Pass 4.1c — Devour (CR 702.82a). Posts the optional "sacrifice
     /// any number of creatures you control" choice for `devourer`;
     /// the follow-up sacrifices the picks and puts `per` × count
@@ -1520,7 +1515,6 @@ impl Effect {
             | Effect::ChoosePlayerThen { .. }
             | Effect::Sacrifice { .. }
             | Effect::EnlistTap { .. }
-            | Effect::SoulshiftReturn { .. }
             | Effect::DevourSacrifice { .. }
             | Effect::AmplifyReveal { .. }
             | Effect::UnleashCounter { .. }
@@ -1596,7 +1590,6 @@ impl Effect {
             | Effect::PlayExtraLand { player, .. }
             | Effect::EmptyManaPool { player, .. }
             | Effect::Search { player, .. }
-            | Effect::SoulshiftReturn { player, .. }
             | Effect::FlipCoin { player, .. }
             | Effect::RollDie { player, .. } => *player = p,
             // NameCardAndExile's `target` IS a player (whose hand is exiled from).
@@ -2781,9 +2774,6 @@ impl Effect {
             Effect::EnlistTap { enlister } => {
                 push_enlist_choice(state, *enlister);
             }
-            Effect::SoulshiftReturn { player, candidates } => {
-                push_soulshift_choice(state, *player, candidates);
-            }
             Effect::DevourSacrifice { devourer, per } => {
                 push_devour_choice(state, *devourer, *per);
             }
@@ -3690,13 +3680,13 @@ pub enum KeywordAbility {
     Fading(u8),
     /// CR 702.61a — Vanishing N. As Fading but with time counters.
     Vanishing(u8),
-    /// CR 702.49a — Soulshift N. "When this dies, you may return
-    /// target Spirit card with mana value N or less from your
-    /// graveyard to your hand." Fully wired (Pass 4.1b): synthesized
-    /// death trigger (N encoded in the sentinel band) →
-    /// [`Effect::SoulshiftReturn`] posts a real `PickCards{0,1}` over
-    /// the owner's graveyard Spirits with mana value ≤ N; the pick
-    /// returns to hand.
+    /// CR 702.46a — Soulshift N. "When this permanent is put into a
+    /// graveyard from the battlefield, you may return target Spirit card
+    /// with mana value N or less from your graveyard to your hand." A
+    /// synthesized death trigger, one for each instance (CR 702.46b),
+    /// with N in its sentinel id. Its controller chooses the target as it
+    /// goes on the stack and is asked whether to return the card as it
+    /// resolves (A1.5jy).
     Soulshift(u8),
     /// CR 702.41a — Scavenge [cost]. "[cost], Exile this card from
     /// your graveyard: Put a number of +1/+1 counters equal to this
@@ -5808,35 +5798,6 @@ fn push_enlist_choice(state: &mut GameState, enlister: ObjectId) {
         ctx,
         crate::actions::ChoiceKind::PickCards {
             candidates, min: 0, max: 1,
-        },
-    );
-}
-
-/// Push the optional Soulshift choice (CR 702.49a). `candidates`
-/// were already filtered (Spirit, mana value ≤ N, owner's graveyard)
-/// by the resolver. `PickCards{min:0,max:1}`; the pick returns to
-/// the player's hand. No prompt if there are no candidates.
-fn push_soulshift_choice(
-    state: &mut GameState,
-    player: PlayerId,
-    candidates: &[ObjectId],
-) {
-    if candidates.is_empty() { return; }
-    let ctx = match state.currently_resolving {
-        Some(e) => crate::actions::ChoiceContext::ResolvingStack(e),
-        None => crate::actions::ChoiceContext::Other,
-    };
-    state.pending_choice_follow_up = Some(
-        crate::actions::ChoiceFollowUp::MoveToZone {
-            destination: Zone::Hand(player),
-            reveal: false,
-            shuffle_library_owner: None,
-        });
-    state.push_pending_choice(
-        player,
-        ctx,
-        crate::actions::ChoiceKind::PickCards {
-            candidates: candidates.to_vec(), min: 0, max: 1,
         },
     );
 }

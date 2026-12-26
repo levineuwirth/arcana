@@ -1244,9 +1244,7 @@ scenarios/cards/forced-adaptation.yaml	destroyed-before-resolution-puts-counter-
 scenarios/cards/forced-worship.yaml	activated-ability-only-works-on-battlefield	fail	untriaged	step 9 activate: refused a legal move: Activate(Play { card: "worship_bf", targets: None, pay: None, x: None })
 scenarios/cards/forced-worship.yaml	leaving-battlefield-before-resolution-does-nothing	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "worship", targets: None, pay: None, x: None })
 scenarios/cards/foreboding-ruins.yaml	put-onto-battlefield-tapped-still-enters-tapped-when-revealing	unsupported	adapter	activate.mana
-scenarios/cards/forked-branch-garami.yaml	both-soulshift-abilities-trigger-and-return-two-spirits	fail	untriaged	step 3 expect: 1 on the stack, not 2
-scenarios/cards/forked-branch-garami.yaml	both-soulshift-triggers-target-same-spirit-second-fails-to-resolve	fail	untriaged	step 3 expect: 1 on the stack, not 2
-scenarios/cards/forked-branch-garami.yaml	declining-first-trigger-lets-second-trigger-return-same-spirit	fail	untriaged	step 3 expect: 1 on the stack, not 2
+scenarios/cards/forked-branch-garami.yaml	both-soulshift-abilities-trigger-and-return-two-spirits	fail	adapter	the runner gives two trigger_targets entries for one trigger name to the prompts in listed order, and the scenario lists them in the order they resolve; it passes with the two swapped (A1.5kr)
 scenarios/cards/forked-lightning.yaml	division-locked-at-cast-time-not-redivided-on-resolution	unsupported	adapter	cast.divide
 scenarios/cards/forked-lightning.yaml	each-chosen-target-must-receive-at-least-one-damage	unsupported	adapter	cast.divide
 scenarios/cards/fortified-village.yaml	put-onto-battlefield-tapped-still-enters-tapped-when-revealing	unsupported	adapter	activate.mana
@@ -2477,8 +2475,7 @@ scenarios/cards/progenitus.yaml	destroyed-by-day-of-judgment-and-shuffled-instea
 scenarios/cards/progenitus.yaml	discarded-from-hand-shuffles-into-library	fail	untriaged	step 2 expect: progenitus zone is graveyard, not library; alice's graveyard has 1 cards, not 0; alice's library has 0 cards, not 1; alice's library: progenitus
 scenarios/cards/progenitus.yaml	milled-from-library-shuffles-back-into-library	fail	untriaged	step 2 expect: progenitus zone is graveyard, not library; alice's graveyard has 2 cards, not 1; alice's library has 0 cards, not 1; alice's library: progenitus
 scenarios/cards/progenitus.yaml	prevents-noncombat-and-combat-damage	unsupported	adapter	cast.mode
-scenarios/cards/promised-kannushi.yaml	not-a-spirit-cannot-target-itself-or-another-kannushi	fail	untriaged	step 4 expect: 1 on the stack, not 0
-scenarios/cards/promised-kannushi.yaml	soulshift-7-returns-mv-7-spirit-and-refuses-mv-8-spirit	partial	untriaged	never asked for trigger_targets, object.has
+scenarios/cards/promised-kannushi.yaml	soulshift-7-returns-mv-7-spirit-and-refuses-mv-8-spirit	partial	adapter	object.has
 scenarios/cards/protocol-knight.yaml	another-knight-gained-before-resolution-adds-stun-counter	fail	untriaged	step 4 cast: refused a legal move: Cast(Play { card: "skyhunter", targets: None, pay: Some(["p1", "p2"]), x: None })
 scenarios/cards/protocol-knight.yaml	can-target-already-tapped-creature-and-add-stun-counter	fail	untriaged	step 5 expect: cub counters is {}, not stun: 1
 scenarios/cards/protocol-knight.yaml	source-bounced-before-resolution-still-checks-other-knight	fail	untriaged	step 10 expect: cub counters is {}, not stun: 1
@@ -4271,15 +4268,10 @@ scenarios/core/shadow.yaml	shadow-combines-independently-with-fear	partial	adapt
 scenarios/core/shroud.yaml	uncast-aura-attaches-to-shroud-and-removing-shroud-restores-targeting	unsupported	adapter	cast.kicked
 scenarios/core/snow.yaml	snow-spent-spell-can-be-cast-with-zero-snow-mana-and-counts-each-snow-mana	fail	card	GAP in khm/tundra_fumarole.rs: the mana for snow spent is left out
 scenarios/core/soulshift.yaml	losing-soulshift-before-dying-prevents-trigger	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
-scenarios/core/soulshift.yaml	multiple-soulshift-instances-targeting-same-spirit-second-fizzles	fail	untriaged	step 3 expect: 1 on the stack, not 2
-scenarios/core/soulshift.yaml	multiple-soulshift-instances-trigger-separately-and-return-two-spirits	fail	untriaged	step 3 expect: 1 on the stack, not 2
-scenarios/core/soulshift.yaml	soulshift-accepts-changeling-and-refuses-nonspirit	fail	untriaged	step 5 expect: mascot zone is graveyard, not hand
-scenarios/core/soulshift.yaml	soulshift-fizzles-if-target-leaves-graveyard-before-resolution	partial	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
-scenarios/core/soulshift.yaml	soulshift-removed-from-stack-when-no-legal-spirit-in-graveyard	fail	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
-scenarios/core/soulshift.yaml	soulshift-return-is-optional-but-target-is-required	partial	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
-scenarios/core/soulshift.yaml	soulshift-returns-spirit-at-mv-boundary-and-refuses-higher-mv	partial	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
-scenarios/core/soulshift.yaml	soulshift-triggers-on-board-wipe-and-targets-simultaneously-dying-spirit	partial	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
-scenarios/core/soulshift.yaml	stolen-soulshift-creature-triggers-for-controller-and-targets-controllers-graveyard	prompt	engine	A1.5jy: soulshift picks as it resolves, from its owner's graveyard (CR 702.46a)
+scenarios/core/soulshift.yaml	multiple-soulshift-instances-trigger-separately-and-return-two-spirits	fail	adapter	the runner gives two trigger_targets entries for one trigger name to the prompts in listed order, and the scenario lists them in the order they resolve; it passes with the two swapped (A1.5kr)
+scenarios/core/soulshift.yaml	soulshift-accepts-changeling-and-refuses-nonspirit	partial	adapter	object.has
+scenarios/core/soulshift.yaml	soulshift-returns-spirit-at-mv-boundary-and-refuses-higher-mv	partial	adapter	object.has
+scenarios/core/soulshift.yaml	stolen-soulshift-creature-triggers-for-controller-and-targets-controllers-graveyard	partial	adapter	object.has
 scenarios/core/split-second.yaml	split-second-functions-only-on-stack-not-on-battlefield-sulfur-elemental	fail	card	GAP in tsr/sulfur_elemental.rs: no split second; the engine has none (CR 702.61a)
 scenarios/core/state-based-actions.yaml	copy-of-spell-ceases-to-exist-after-leaving-stack	unsupported	adapter	step 4 pass: label keep
 scenarios/core/state-based-actions.yaml	exiled-token-ceases-to-exist-and-cannot-return	unsupported	adapter	setup.object.token_of
@@ -4561,10 +4553,7 @@ scenarios/templates/choose-and-move-1.yaml	snail-target-restrictions-refuses-sel
 scenarios/templates/combat-and-death-keywords-1.yaml	bushido-n-scales-bonus-with-slot-value	partial	adapter	object.has
 scenarios/templates/combat-and-death-keywords-1.yaml	bushido-triggers-when-blocked-and-lasts-until-end-of-turn	partial	adapter	object.has
 scenarios/templates/combat-and-death-keywords-1.yaml	exalted-pumps-sole-attacker-until-end-of-turn	partial	adapter	object.has
-scenarios/templates/combat-and-death-keywords-1.yaml	soulshift-may-decline-return-but-target-is-required	partial	untriaged	never asked for trigger_targets
-scenarios/templates/combat-and-death-keywords-1.yaml	soulshift-removed-from-stack-when-no-legal-target-in-your-graveyard	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/templates/combat-and-death-keywords-1.yaml	soulshift-returns-spirit-at-mv-limit-and-refuses-higher-mv	partial	untriaged	never asked for trigger_targets, object.has
-scenarios/templates/combat-and-death-keywords-1.yaml	soulshift-sacrifice-returns-low-mv-spirit-and-refuses-nonspirit	partial	untriaged	never asked for trigger_targets
+scenarios/templates/combat-and-death-keywords-1.yaml	soulshift-returns-spirit-at-mv-limit-and-refuses-higher-mv	partial	adapter	object.has
 scenarios/templates/combat-and-spell-keywords-1.yaml	bloodlord-does-not-trigger-from-hand	partial	adapter	object.lacks
 scenarios/templates/combat-and-spell-keywords-1.yaml	bloodlord-grants-bloodthirst-3-to-cast-vampire-creature-spell	fail	untriaged	step 11 expect: vampire counters is {}, not +1/+1: 3; vampire power is Some(4), not 7; vampire toughness is Some(3), not 6
 scenarios/templates/combat-and-spell-keywords-1.yaml	bloodlord-ignores-noncreature-kindred-vampire-spell	partial	adapter	object.lacks
