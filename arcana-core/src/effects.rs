@@ -2142,7 +2142,7 @@ impl Effect {
                     for new_id in create_token(state, *controller, &token) {
                         if let Some(obj) = state.objects.get_mut(new_id) {
                             obj.intrinsic_activated_abilities = activations.clone();
-                            obj.commodity = Some(*kind); // for naming (built name-less)
+                            obj.commodity = Some(*kind);
                         }
                     }
                 }
@@ -3439,8 +3439,22 @@ pub enum CommodityToken {
 }
 
 impl CommodityToken {
+    /// The artifact type the token has and is named after, as the handle
+    /// every interner gives it.
+    pub fn subtype(self) -> SmallString {
+        crate::types::seeded_subtype(self.display_name())
+            .expect("every commodity kind is a listed artifact type")
+    }
+
+    /// The token's subtypes: its one artifact type.
+    pub fn subtypes(self) -> SubtypeSet {
+        let mut set = SubtypeSet::default();
+        set.0.insert(self.subtype());
+        set
+    }
+
     /// The token's printed name (also its artifact subtype, e.g. "Artifact —
-    /// Treasure"). Used for rendering nameless-by-construction commodity tokens.
+    /// Treasure").
     pub fn display_name(self) -> &'static str {
         match self {
             CommodityToken::Treasure => "Treasure",
@@ -4223,25 +4237,24 @@ fn mint_one_token(
 /// mint the bare token through the existing `create_token` path AND
 /// stash the activations on the resulting `GameObject`.
 ///
-/// The TokenDefinition's `name` and `subtypes` are intentionally left
-/// at `SmallString::default()` because [`Effect::execute`] has no
-/// interner access — display layers that want a label can read
-/// [`CommodityToken`] off the (future) provenance metadata. Engine
-/// behavior doesn't depend on the SmallString interning; it depends
-/// on `types`, P/T, color, and the activated abilities.
+/// The token has its artifact type and is named after it (CR 111.4,
+/// 111.10): a Treasure token is a Treasure named "Treasure".
+/// [`Effect::execute`] has no interner, and needs none, since a listed
+/// subtype has the same handle in every one
+/// ([`crate::types::seeded_subtype`]).
 fn commodity_token_spec(
     kind: CommodityToken,
 ) -> (TokenDefinition, Vec<crate::registry::ActivatedAbilityDef>) {
     use crate::registry::{ActivatedAbilityDef, ActivationCost, ActivationZone};
     use crate::mana::ManaCost;
-    let blank: SmallString = SmallString::default();
+    let named = kind.subtype();
     match kind {
         CommodityToken::Treasure => {
             let token = TokenDefinition {
-                name: blank,
+                name: named,
                 colors: ColorSet::new(),
                 types: TypeLine::ARTIFACT.into(),
-                subtypes: SubtypeSet::default(),
+                subtypes: kind.subtypes(),
                 power: None,
                 toughness: None,
                 keywords: Vec::new(),
@@ -4266,10 +4279,10 @@ fn commodity_token_spec(
         }
         CommodityToken::Clue => {
             let token = TokenDefinition {
-                name: blank,
+                name: named,
                 colors: ColorSet::new(),
                 types: TypeLine::ARTIFACT.into(),
-                subtypes: SubtypeSet::default(),
+                subtypes: kind.subtypes(),
                 power: None,
                 toughness: None,
                 keywords: Vec::new(),
@@ -4294,10 +4307,10 @@ fn commodity_token_spec(
         }
         CommodityToken::Food => {
             let token = TokenDefinition {
-                name: blank,
+                name: named,
                 colors: ColorSet::new(),
                 types: TypeLine::ARTIFACT.into(),
-                subtypes: SubtypeSet::default(),
+                subtypes: kind.subtypes(),
                 power: None,
                 toughness: None,
                 keywords: Vec::new(),
@@ -4323,10 +4336,10 @@ fn commodity_token_spec(
         }
         CommodityToken::Powerstone => {
             let token = TokenDefinition {
-                name: blank,
+                name: named,
                 colors: ColorSet::new(),
                 types: TypeLine::ARTIFACT.into(),
-                subtypes: SubtypeSet::default(),
+                subtypes: kind.subtypes(),
                 power: None,
                 toughness: None,
                 keywords: Vec::new(),
@@ -4351,10 +4364,10 @@ fn commodity_token_spec(
             // engine debt (multi-face transform). Mint with empty
             // activations.
             let token = TokenDefinition {
-                name: blank,
+                name: named,
                 colors: ColorSet::new(),
                 types: TypeLine::ARTIFACT.into(),
-                subtypes: SubtypeSet::default(),
+                subtypes: kind.subtypes(),
                 power: None,
                 toughness: None,
                 keywords: Vec::new(),
@@ -4364,10 +4377,10 @@ fn commodity_token_spec(
         }
         CommodityToken::Blood => {
             let token = TokenDefinition {
-                name: blank,
+                name: named,
                 colors: ColorSet::new(),
                 types: TypeLine::ARTIFACT.into(),
-                subtypes: SubtypeSet::default(),
+                subtypes: kind.subtypes(),
                 power: None,
                 toughness: None,
                 keywords: Vec::new(),
@@ -4394,10 +4407,10 @@ fn commodity_token_spec(
         }
         CommodityToken::Map => {
             let token = TokenDefinition {
-                name: blank,
+                name: named,
                 colors: ColorSet::new(),
                 types: TypeLine::ARTIFACT.into(),
-                subtypes: SubtypeSet::default(),
+                subtypes: kind.subtypes(),
                 power: None,
                 toughness: None,
                 keywords: Vec::new(),

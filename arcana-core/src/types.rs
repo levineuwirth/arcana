@@ -253,6 +253,18 @@ pub const fn subtype_card_types(subtype: SmallString) -> u16 {
     else { TypeLine::PLANESWALKER }
 }
 
+/// The handle every [`StringInterner`] gives the listed subtype `name`
+/// (a creature, land, artifact, enchantment, spell or battle type), so code
+/// with no interner at hand can still name one: the engine's own Treasure
+/// token is a Treasure. `None` for a name in none of the lists.
+pub fn seeded_subtype(name: &str) -> Option<SmallString> {
+    CREATURE_TYPES.iter().chain(&UNLISTED_CREATURE_TYPES)
+        .chain(&LAND_TYPES).chain(&ARTIFACT_TYPES).chain(&ENCHANTMENT_TYPES)
+        .chain(&SPELL_TYPES).chain(&BATTLE_TYPES)
+        .position(|listed| *listed == name)
+        .map(|at| at as SmallString + 1)
+}
+
 /// Is `subtype` a land type ([`LAND_TYPES`])?
 pub const fn is_land_type(subtype: SmallString) -> bool {
     subtype_card_types(subtype) == TypeLine::LAND
@@ -744,6 +756,26 @@ impl ManaColor {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A1.5es: a listed subtype has the handle `seeded_subtype` gives it in
+    /// every interner, also one that has interned other names first.
+    #[test]
+    fn a_listed_subtype_has_one_handle_in_every_interner() {
+        let mut used = StringInterner::new();
+        used.intern("Grizzly Bears");
+        for name in CREATURE_TYPES.iter().chain(&UNLISTED_CREATURE_TYPES)
+            .chain(&LAND_TYPES).chain(&ARTIFACT_TYPES).chain(&ENCHANTMENT_TYPES)
+            .chain(&SPELL_TYPES).chain(&BATTLE_TYPES)
+        {
+            let handle = seeded_subtype(name);
+            assert!(handle.is_some(), "{name}");
+            assert_eq!(handle, StringInterner::new().lookup(name), "{name}");
+            assert_eq!(handle, used.lookup(name), "{name}");
+        }
+        assert_eq!(seeded_subtype("Grizzly Bears"), None);
+        assert_eq!(seeded_subtype(""), None);
+        assert_eq!(subtype_card_types(seeded_subtype("Treasure").unwrap()), TypeLine::ARTIFACT);
+    }
 
     /// Nine card types, Kindred among them (A1.5ga). The other bits of the
     /// word are no card type.

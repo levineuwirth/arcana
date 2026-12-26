@@ -652,8 +652,8 @@ fn card_view(state: &GameState, registry: &CardRegistry, id: ObjectId) -> CardVi
     let mana_cost = c.mana_cost.as_ref().map(|mc| mc.to_string());
     let mana_value = c.mana_value();
     let mut type_line = crate::catalog::card_type_line(c, registry);
-    // Commodity tokens (Treasure / Clue / Food / …) are minted without an
-    // interned name; render their kind so they don't show up blank.
+    // A commodity token is minted with its name and type (A1.5es); this
+    // covers an object that carries only the mark.
     if let Some(kind) = o.commodity {
         if name.is_empty() { name = kind.display_name().to_string(); }
         if !type_line.contains('—') {
@@ -1153,9 +1153,13 @@ mod tests {
 
     #[test]
     fn commodity_token_renders_its_kind_name() {
-        // A Treasure token is minted name-less (no interner at resolution); the
-        // view must still show "Treasure" / "Artifact — Treasure", not blank.
+        // An object with only the mark still shows "Treasure" /
+        // "Artifact — Treasure", not blank; so does a minted token, which
+        // has the name and the type itself (A1.5es).
         let mut s = GameState::new(2, 0);
+        crate::effects::Effect::CreateCommodityToken {
+            controller: 0, kind: crate::effects::CommodityToken::Clue, count: 1,
+        }.execute(&mut s);
         let id = s.allocate_object_id();
         let mut chars = Characteristics::default();
         chars.types = crate::types::TypeLine::ARTIFACT.into();
@@ -1170,6 +1174,10 @@ mod tests {
             .expect("token on the battlefield");
         assert_eq!(cv.name, "Treasure");
         assert!(cv.type_line.contains("Treasure"), "type line: {}", cv.type_line);
+        let clue = view.players[0].battlefield.iter().find(|c| c.id != id)
+            .expect("the minted token");
+        assert_eq!(clue.name, "Clue");
+        assert_eq!(clue.type_line.matches("Clue").count(), 1, "type line: {}", clue.type_line);
     }
 
     #[test]
