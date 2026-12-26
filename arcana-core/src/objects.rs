@@ -66,6 +66,7 @@ pub const ILLEGAL_TARGET_PLAYER: crate::types::PlayerId = crate::types::PlayerId
 pub struct ObjectArena {
     objects: HashMap<ObjectId, GameObject>,
     zones: HashMap<Zone, Vec<ObjectId>>,
+    arrivals: Vec<ObjectId>,
     lineage: u64,
     version: u64,
     tap_version: u64,
@@ -74,7 +75,7 @@ pub struct ObjectArena {
 impl Default for ObjectArena {
     fn default() -> Self {
         ObjectArena {
-            objects: HashMap::default(), zones: HashMap::default(),
+            objects: HashMap::default(), zones: HashMap::default(), arrivals: Vec::new(),
             lineage: crate::char_cache::tick(), version: 0, tap_version: 0,
         }
     }
@@ -85,7 +86,7 @@ impl Default for ObjectArena {
 impl Clone for ObjectArena {
     fn clone(&self) -> Self {
         ObjectArena {
-            objects: self.objects.clone(), zones: self.zones.clone(),
+            objects: self.objects.clone(), zones: self.zones.clone(), arrivals: self.arrivals.clone(),
             lineage: crate::char_cache::tick(), version: self.version, tap_version: self.tap_version,
         }
     }
@@ -117,6 +118,7 @@ impl<'de> Deserialize<'de> for ObjectArena {
         let Repr { objects } = Repr::deserialize(de)?;
         let mut arena = ObjectArena { objects, ..ObjectArena::default() };
         arena.rebuild_zone_index();
+        arena.arrivals = arena.objects.keys().copied().collect();
         Ok(arena)
     }
 }
@@ -198,8 +200,14 @@ impl ObjectArena {
             panic!("ObjectArena: duplicate ObjectId {id} inserted");
         }
         file_id(&mut self.zones, zone, id);
+        self.arrivals.push(id);
         id
     }
+
+    /// The ids inserted since the last call, in the order they came; one may
+    /// be gone again. Every object is here once before anything is taken:
+    /// an arena read from a file lists all of its own.
+    pub(crate) fn take_arrivals(&mut self) -> Vec<ObjectId> { std::mem::take(&mut self.arrivals) }
 
     pub fn remove(&mut self, id: ObjectId) -> Option<GameObject> {
         self.version += 1;
@@ -295,6 +303,14 @@ pub struct GameObject {
     /// the printed card data (spell abilities, triggers, etc.). Real
     /// card definitions live in the `arcana-cards` catalog crate,
     /// which registers them against this same `CardRegistry` type.
+    ///
+    /// Set once, when the object is made. Turning a face up or down
+    /// ([`Self::visible_face`], [`PermanentStatus::face_down`]) changes
+    /// `characteristics`, a copy is an object of its own, and a sampled
+    /// world replaces the object. Whatever gives an object another card must
+    /// [`ObjectArena::remove`] and [`ObjectArena::insert`] it, or
+    /// [`GameState::cache_entry_specs`](crate::state::GameState) does not see
+    /// the card; debug builds check that on every step.
     pub card_id: CardId,
     /// Current computed characteristics (after the layer system applies, in
     /// the fully-implemented engine). For now, this is the base
