@@ -215,7 +215,7 @@ fn equip_holds_to_sorcery_timing() {
     assert_sorcery_timed(&s, &reg, id, bolt, "Bonesplitter's equip");
 }
 
-/// A Class's level-up is sorcery-speed by rule (CR 716.2a).
+/// A Class's level-up is sorcery-speed by rule (CR 717.2a).
 #[test]
 fn class_level_holds_to_sorcery_timing() {
     let mut reg = CardRegistry::new();

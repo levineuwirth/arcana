@@ -2938,7 +2938,13 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
         // reading it from `lki_held` until they resolve.
         state.retire_lki();
 
-        if pending.is_empty() { return; }
+        if pending.is_empty() {
+            // State-based actions held a Saga for the chapter its counter
+            // was about to trigger (CR 715.4). None did: look again.
+            if new_events.iter().any(|e| matches!(e, GameEvent::CounterAdded {
+                kind: crate::types::CounterKind::Lore, .. })) { continue; }
+            return;
+        }
 
         // 3. Collection already sorted APNAP. Preserve that order while
         //    pausing for modes and targets, including plain abilities.
@@ -3861,9 +3867,7 @@ pub fn advance_phase(state: &mut GameState, _registry: &CardRegistry) {
             // skips the draw step of their first turn. With more players
             // nobody does (CR 103.8c).
             if state.turn.turn_number == 1 && state.num_players() == 2 {
-                state.turn.phase = Phase::PreCombatMain;
-                state.turn.step = Step::Main;
-                emit_phase_and_step_begins(state);
+                begin_precombat_main(state);
             } else {
                 state.turn.step = Step::Draw;
                 emit_step_begins(state);
@@ -3873,9 +3877,7 @@ pub fn advance_phase(state: &mut GameState, _registry: &CardRegistry) {
             }
         }
         (Phase::Beginning, Step::Draw) => {
-            state.turn.phase = Phase::PreCombatMain;
-            state.turn.step = Step::Main;
-            emit_phase_and_step_begins(state);
+            begin_precombat_main(state);
         }
         (Phase::PreCombatMain, Step::Main) => {
             state.turn.phase = Phase::Combat;
@@ -5892,6 +5894,27 @@ fn emit_step_begins(state: &mut GameState) {
 
 fn emit_phase_and_step_begins(state: &mut GameState) {
     begin_step(state, true);
+}
+
+/// The precombat main phase begins, and its turn-based action happens before
+/// anyone has priority (CR 505.4, 703.4f, 715.3c): the active player puts a
+/// lore counter on each Saga they control with one or more chapter abilities.
+/// What the counters trigger goes on the stack with what the phase's
+/// beginning triggered.
+fn begin_precombat_main(state: &mut GameState) {
+    state.turn.phase = Phase::PreCombatMain;
+    state.turn.step = Step::Main;
+    emit_phase_and_step_begins(state);
+    let active = state.active_player();
+    let sagas: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|o| o.controller == active && o.characteristics.saga_final_chapter.is_some())
+        .map(|o| o.id)
+        .filter(|&id| !state.has_lost_all_abilities(id))
+        .collect();
+    for id in sagas {
+        state.place_counters(
+            crate::replacement::CounterTarget::Object(id), crate::types::CounterKind::Lore, 1);
+    }
 }
 
 /// The one place a step begins, and so the one place the step before it
