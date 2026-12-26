@@ -31,7 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: vec![
                 TargetRequirement::target_creature(),
                 TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature()),
+                    filter: TargetFilter::Permanent(ObjectFilter::creature()).other_than_earlier_targets(),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 },

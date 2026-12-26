@@ -27,7 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "Until end of turn, target creature gets +0/+2 and another target creature gets -2/-0.".into(),
             target_requirements: vec![
                 TargetRequirement::target_creature(),
-                TargetRequirement::target_creature(),
+                TargetRequirement::target_creature().other_than_earlier_targets(),
             ],
             modal: None,
             effect: resolve,

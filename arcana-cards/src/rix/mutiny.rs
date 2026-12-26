@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         filter: TargetFilter::Permanent(
                             ObjectFilter::creature()
                                 .controlled_by(ControllerConstraint::Opponent),
-                        ),
+                        ).other_than_earlier_targets(),
                         count: TargetCount::Exactly(1),
                         controller: None,
                     },
@@ -64,8 +64,8 @@ fn resolve(
     let Some(TargetChoice::Object(a)) = targets.first() else { return Vec::new(); };
     let Some(TargetChoice::Object(b)) = targets.get(1) else { return Vec::new(); };
     let amount = script::power_of(state, *a).max(0) as u32;
-    // GAP: 'another target creature that player controls' — co-controlled
-    // refinement across two target slots isn't expressible in the filter.
+    // GAP: "that player controls": the two targets may have different
+    // controllers among the opponents, which no filter says yet.
     vec![Effect::DealDamage {
         source: *a,
         target: DamageTarget::Object(*b),

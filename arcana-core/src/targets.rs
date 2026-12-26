@@ -149,6 +149,13 @@ impl TargetRequirement {
         }
     }
 
+    /// "Another target …", "any other target", "a second target …" after an
+    /// earlier target: see [`Other::EarlierTargets`].
+    pub fn other_than_earlier_targets(mut self) -> Self {
+        self.filter = self.filter.other_than_earlier_targets();
+        self
+    }
+
     /// Is every choice in `selection` legal under this requirement, and
     /// is the number of choices consistent with `count`?
     ///
@@ -339,6 +346,11 @@ pub enum TargetFilter {
     /// Constrain an object target's owner independently of its controller.
     /// A wrapper keeps ownership-only targeting out of general layer filters.
     OwnedBy { filter: Box<TargetFilter>, owner: ControllerConstraint },
+    /// `filter` with something left out: "any other target", "another target
+    /// creature". Built by [`Self::other_than_source`] and
+    /// [`Self::other_than_earlier_targets`]. When the source is left out of a
+    /// permanent or card filter, [`ObjectFilter::excluding_source`] says it.
+    OtherThan { filter: Box<TargetFilter>, than: Other },
     Spell(ObjectFilter),
     /// "Counter target activated ability" / "target activated or
     /// triggered ability [from a noncreature source]" (Cursecatcher's
@@ -381,6 +393,23 @@ pub enum TargetFilter {
     Custom(fn(&GameObject, &GameState) -> bool),
 }
 
+/// What "another" or "other" leaves out of a target clause, in
+/// [`TargetFilter::OtherThan`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Other {
+    /// The source of the ability: "it deals that much damage to any other
+    /// target" (Screaming Nemesis).
+    Source,
+    /// Whatever the clauses before this one have chosen, objects and players
+    /// alike: "target creature you control fights another target creature".
+    /// Two clauses without this may choose the same target (CR 601.2c).
+    ///
+    /// It is a matter of the whole choice, so the enumerator of target
+    /// selections asks it, and [`TargetFilter::matches`], which sees one
+    /// target, does not. Nor does resolution: ids don't change once chosen.
+    EarlierTargets,
+}
+
 /// Does the combat pairing for [`TargetFilter::CreatureBlockingSource`]
 /// / [`TargetFilter::CreatureBlockingOrBlockedBySource`] hold between
 /// `candidate` and `source`?
@@ -403,11 +432,30 @@ impl TargetFilter {
         Self::OwnedBy { filter: Box::new(self), owner }
     }
 
+    /// "Any other target", other than the source: [`Other::Source`].
+    pub fn other_than_source(self) -> Self {
+        Self::OtherThan { filter: Box::new(self), than: Other::Source }
+    }
+
+    /// "Another target …" after an earlier target: [`Other::EarlierTargets`].
+    pub fn other_than_earlier_targets(self) -> Self {
+        Self::OtherThan { filter: Box::new(self), than: Other::EarlierTargets }
+    }
+
+    /// Must this clause's targets differ from those of earlier clauses?
+    pub(crate) fn bars_earlier_targets(&self) -> bool {
+        match self {
+            Self::OtherThan { than: Other::EarlierTargets, .. } => true,
+            Self::OtherThan { filter, .. } | Self::OwnedBy { filter, .. } => filter.bars_earlier_targets(),
+            _ => false,
+        }
+    }
+
     /// Must the targets of one clause share a graveyard?
     pub(crate) fn is_single_graveyard(&self) -> bool {
         match self {
             Self::SingleGraveyard(_) => true,
-            Self::OwnedBy { filter, .. } => filter.is_single_graveyard(),
+            Self::OwnedBy { filter, .. } | Self::OtherThan { filter, .. } => filter.is_single_graveyard(),
             _ => false,
         }
     }
@@ -428,6 +476,8 @@ impl TargetFilter {
         let is = |t: u16| chars.types.0 & t != 0;
         match self {
             TargetFilter::OwnedBy { filter, owner } => owner.matches(o.owner, source_controller)
+                && filter.matched_when_damaged(id, state, source, source_controller),
+            TargetFilter::OtherThan { filter, than } => (*than != Other::Source || id != source)
                 && filter.matched_when_damaged(id, state, source, source_controller),
             TargetFilter::Creature | TargetFilter::CreatureOrPlayer => is(TypeLine::CREATURE),
             TargetFilter::AnyTarget => is(TypeLine::CREATURE | TypeLine::PLANESWALKER),
@@ -456,6 +506,10 @@ impl TargetFilter {
             (TargetFilter::OwnedBy { filter, owner }, _) => {
                 choice.object_id().and_then(|id| state.objects.get(id))
                     .is_some_and(|o| owner.matches(o.owner, source_controller))
+                    && filter.matches(choice, state, source, source_controller)
+            }
+            (TargetFilter::OtherThan { filter, than }, _) => {
+                (*than != Other::Source || choice.object_id() != Some(source))
                     && filter.matches(choice, state, source, source_controller)
             }
             // --- Creature: battlefield, computed creature type (A1.5cm) ---
@@ -589,7 +643,7 @@ impl TargetFilter {
     ) -> Vec<TargetChoice> {
         let mut out = Vec::new();
         match self {
-            TargetFilter::OwnedBy { filter, .. } => {
+            TargetFilter::OwnedBy { filter, .. } | TargetFilter::OtherThan { filter, .. } => {
                 out.extend(filter.enumerate_legal(state, source, source_controller)
                     .into_iter().filter(|choice| self.matches(choice, state, source, source_controller)));
             }
@@ -1652,6 +1706,13 @@ impl TargetChoice {
         }
     }
 
+    /// Do both name the same object or the same player? A creature chosen
+    /// for "target creature" and for "any target" is one target, written
+    /// two ways.
+    pub fn is_same_target(&self, other: &Self) -> bool {
+        self.object_id() == other.object_id() && self.player_id() == other.player_id()
+    }
+
     /// The `PlayerId` this choice refers to, if any.
     pub fn player_id(&self) -> Option<PlayerId> {
         match self {
@@ -2464,6 +2525,29 @@ mod tests {
         assert!(!TargetFilter::CreatureOrPlayer.matches(
             &TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(pw)), &s,
             crate::objects::NULL_OBJECT_ID, 0));
+    }
+
+    /// "Any other target": everything any target is, but not the source,
+    /// however the choice is written.
+    #[test]
+    fn any_other_target_leaves_out_the_source() {
+        let mut s = GameState::new(2, 0);
+        let mut bear = || put_creature(&mut s, 0, 0, Zone::Battlefield, 2, 2);
+        let (me, other) = (bear(), bear());
+        let f = TargetFilter::AnyTarget.other_than_source();
+        let object = |id| TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id));
+        let listed = f.enumerate_legal(&s, me, 0);
+        assert_eq!(listed.len(), 3);
+        assert!(listed.contains(&object(other)) && !listed.contains(&object(me)));
+        for id in [me, other] {
+            for choice in [object(id), TargetChoice::Object(id)] {
+                assert_eq!(f.matches(&choice, &s, me, 0), id == other);
+            }
+        }
+        // It says nothing of earlier targets, and the other form nothing of the source.
+        let earlier = TargetFilter::AnyTarget.other_than_earlier_targets();
+        assert!(!f.bars_earlier_targets() && earlier.clone().other_than_source().bars_earlier_targets());
+        assert_eq!(earlier.enumerate_legal(&s, me, 0).len(), 4);
     }
 
     #[test]
