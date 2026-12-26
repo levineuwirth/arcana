@@ -9,8 +9,7 @@
 //! Loyalty abilities:
 //! * `+1`: Each opponent loses 2 life and you gain 2 life. Put a
 //!   corruption counter on up to one other target creature or
-//!   planeswalker. (The "up to one OTHER" self-exclusion is not
-//!   expressible; modeled as up-to-one target creature-or-planeswalker.)
+//!   planeswalker.
 //! * `−3`: Gain control of target creature or planeswalker until end of
 //!   turn. Untap it and put a corruption counter on it. It gains haste
 //!   until end of turn.
@@ -56,7 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let creature_or_pw = TargetRequirement {
         filter: TargetFilter::Permanent(
             ObjectFilter::permanent()
-                .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::PLANESWALKER)),
+                .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::PLANESWALKER))
+                .excluding_source(),
         ),
         count: TargetCount::UpTo(1),
         controller: None,

@@ -29,11 +29,9 @@ use arcana_core::registry::{
     CardFace, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef, TriggerSelf,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 use arcana_core::registry::EntersWithSpec;
@@ -81,19 +79,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::Lore,
                 count: 1,
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_trigger_face_gate(1, 0)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
@@ -160,14 +145,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: make_dragon,
             }),
     )
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

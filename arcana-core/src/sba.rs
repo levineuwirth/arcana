@@ -130,8 +130,12 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Rule {
     LeavesCombat,
-    CountersCancel,
+    /// Before the counters cancel. Both are performed at the same time (CR
+    /// 704.3), so a creature that dies in this pass dies with the counters it
+    /// has now, and what looks back at it sees both kinds (A1.5jc). Pairing
+    /// them off changes no toughness, so the deaths are the same either way.
     CreatureDies,
+    CountersCancel,
     PlaneswalkerDies,
     Legends,
     /// After every rule before it that moves an object, so that a token
@@ -148,7 +152,7 @@ enum Rule {
 
 impl Rule {
     const ORDER: [Rule; 11] = [
-        Rule::LeavesCombat, Rule::CountersCancel, Rule::CreatureDies, Rule::PlaneswalkerDies,
+        Rule::LeavesCombat, Rule::CreatureDies, Rule::CountersCancel, Rule::PlaneswalkerDies,
         Rule::Legends, Rule::CeasesToExist, Rule::ComesOff, Rule::AuraFallsOff, Rule::SagaEnds,
         Rule::BattleDefeated, Rule::PlayerLoses,
     ];
@@ -157,8 +161,8 @@ impl Rule {
     fn name(self) -> &'static str {
         match self {
             Rule::LeavesCombat => "506.4 in combat but not a creature",
-            Rule::CountersCancel => "704.5q +1/+1 & -1/-1 annihilation",
             Rule::CreatureDies => "704.5f/g/h creature to graveyard",
+            Rule::CountersCancel => "704.5q +1/+1 & -1/-1 annihilation",
             Rule::PlaneswalkerDies => "704.5i planeswalker loyalty 0",
             Rule::Legends => "704.5j legend rule",
             Rule::CeasesToExist => "704.5d/e token or spell copy in the wrong zone",
@@ -175,8 +179,8 @@ impl Rule {
     fn apply(self, state: &mut GameState, off: &[(ObjectId, ObjectId)]) -> bool {
         match self {
             Rule::LeavesCombat => remove_noncreatures_from_combat(state),
-            Rule::CountersCancel => annihilate_pt_counters(state),
             Rule::CreatureDies => check_creature_graveyard(state),
+            Rule::CountersCancel => annihilate_pt_counters(state),
             Rule::PlaneswalkerDies => check_planeswalker_graveyard(state),
             Rule::Legends => apply_legend_rule(state),
             Rule::CeasesToExist => check_token_ceases_to_exist(state),
@@ -213,8 +217,8 @@ fn permanents<'a>(
 /// `now` is what it is ([`as_it_is`]).
 #[inline]
 fn rule_for(state: &GameState, obj: &GameObject, now: &Characteristics) -> Option<Rule> {
-    if counters_cancel(obj) { return Some(Rule::CountersCancel); }
     if creature_dies(obj, now).is_some() { return Some(Rule::CreatureDies); }
+    if counters_cancel(obj) { return Some(Rule::CountersCancel); }
     if planeswalker_dies(obj, now) { return Some(Rule::PlaneswalkerDies); }
     if must_come_off(state, obj).is_some() { return Some(Rule::ComesOff); }
     if aura_falls_off(state, obj) { return Some(Rule::AuraFallsOff); }
@@ -314,13 +318,19 @@ fn check_player_losses(state: &mut GameState) -> bool {
 /// no regeneration shield applies and indestructible doesn't help. Lethal
 /// damage (704.5g) and any damage from a source with deathtouch (704.5h,
 /// 702.2b) destroy it, unless it is indestructible (702.12b).
+///
+/// Deathtouch asks for no marked damage: a source that also has wither or
+/// infect deals its damage as -1/-1 counters (120.3d), and the creature is
+/// destroyed all the same (A1.5jx). The flag is set only by damage that was
+/// dealt (`deal_damage`) and cleared with the damage, at cleanup or on
+/// regeneration.
 #[inline]
 fn creature_dies(obj: &GameObject, now: &Characteristics) -> Option<DeathKind> {
     if !now.types.is_creature() { return None; }
     let Some(PtValue::Fixed(toughness)) = now.toughness else { return None };
     if toughness <= 0 { return Some(DeathKind::Other); }
     let destroyed = (obj.damage_marked as i32) >= toughness
-        || (obj.damage_marked > 0 && obj.has_deathtouch_damage);
+        || obj.has_deathtouch_damage;
     (destroyed && !now.keywords.contains(&crate::effects::KeywordAbility::Indestructible))
         .then_some(DeathKind::Destruction)
 }
@@ -660,32 +670,38 @@ fn is_legal_aura_state(
 // 704.5s — Saga sacrificed after the final chapter ability leaves the stack
 // =============================================================================
 
-/// CR 716.5d — "After the last chapter ability of a Saga has left the
-/// stack, that Saga's controller sacrifices it."
-///
-/// Detection rides on the [`Characteristics::saga_final_chapter`]
-/// number synthesized at [`crate::registry::CardRegistry::register`]
-/// from the card's chapter-keyed CounterAdded triggers. Sacrifice
-/// fires only when:
-/// 1. The Saga has at least `saga_final_chapter` Lore counters
-///    (so the final chapter has triggered at least once).
-/// 2. No stack entry is sourced from the Saga (the chapter ability
-///    has left the stack).
-/// 3. No pending trigger is queued from the Saga (no chapter ability
-///    is waiting to go on the stack — without this guard the SBA
-///    would race the trigger queue and sacrifice the Saga before its
-///    own final chapter goes on the stack).
+/// CR 715.4, 704.5s — a Saga with chapter abilities whose lore counters have
+/// reached its final chapter number is sacrificed, unless it is the source of
+/// a chapter ability that has triggered but not yet left the stack. One that
+/// has turned into something else has no final chapter number, and one that
+/// has lost its abilities has no chapter ability.
 fn saga_is_over(state: &GameState, obj: &GameObject) -> bool {
-    obj.characteristics.saga_final_chapter
-        .is_some_and(|last| obj.count_counters(CounterKind::Lore) >= last)
-        && !has_ability_waiting(state, obj.id)
+    let Some(last) = obj.characteristics.saga_final_chapter else { return false };
+    obj.count_counters(CounterKind::Lore) >= last
+        && !state.has_lost_all_abilities(obj.id)
+        && !chapter_ability_waits(state, obj.id, last)
 }
 
-/// Is `id` the source of an ability on the stack, or of one that has
-/// triggered and is still to be put there?
-fn has_ability_waiting(state: &GameState, id: ObjectId) -> bool {
-    state.stack.iter().any(|e| e.source == id)
-        || state.pending_trigger_queue.iter().any(|t| t.source == id)
+/// Has a chapter ability of `saga` triggered and not yet left the stack? It
+/// may be on the stack, queued to be put there, or not collected yet:
+/// state-based actions are checked before triggers are looked for, so the
+/// counter that reaches the last chapter is still only an event the first
+/// time round. One that is resolving with a question open is not looked for:
+/// the pass stops at a pending choice before it comes to the Sagas.
+fn chapter_ability_waits(state: &GameState, saga: ObjectId, last: u32) -> bool {
+    use crate::stack::StackEntryKind;
+    use crate::types::CounterKind::Lore;
+    let lore_on_it = |e: &GameEvent|
+        matches!(e, GameEvent::CounterAdded { object_id, kind: Lore, .. } if *object_id == saga);
+    let chapter = |e: &crate::stack::StackEntry| e.source == saga
+        && matches!(&e.kind, StackEntryKind::TriggeredAbility { trigger_event, .. }
+            if lore_on_it(trigger_event));
+    state.stack.iter().any(chapter)
+        || state.pending_trigger_queue.iter()
+            .any(|t| t.source == saga && lore_on_it(&t.trigger_event))
+        || state.event_log.get(state.trigger_event_cursor..).unwrap_or_default().iter()
+            .any(|e| lore_on_it(e)
+                && matches!(e, GameEvent::CounterAdded { before, .. } if *before < last))
 }
 
 fn check_saga_sacrifice(state: &mut GameState) -> bool {
@@ -723,14 +739,20 @@ fn check_saga_sacrifice(state: &mut GameState) -> bool {
 /// face-gated abilities + SelfTransforms{to_face:1} triggers fire. (The
 /// "may cast / from exile / fresh ETB" timing nuance is simplified to a
 /// mandatory transform; battles without a back face still go to the
-/// graveyard.) The pending-trigger / stack guard mirrors
-/// [`check_saga_sacrifice`] so a battle's own ETB or attack-trigger isn't
-/// skipped by an early defeat.
+/// graveyard.) One with an ability waiting stays, so that its own ETB or
+/// attack trigger isn't skipped by an early defeat.
 #[inline]
 fn battle_is_defeated(state: &GameState, obj: &GameObject, now: &Characteristics) -> bool {
     now.types.is_battle()
         && obj.count_counters(CounterKind::Defense) == 0
         && !has_ability_waiting(state, obj.id)
+}
+
+/// Is `id` the source of an ability on the stack, or of one that has
+/// triggered and is still to be put there?
+fn has_ability_waiting(state: &GameState, id: ObjectId) -> bool {
+    state.stack.iter().any(|e| e.source == id)
+        || state.pending_trigger_queue.iter().any(|t| t.source == id)
 }
 
 fn check_battle_defeat(state: &mut GameState) -> bool {
@@ -1652,7 +1674,8 @@ mod tests {
             crate::events::GameEvent::CounterAdded {
                 object_id: saga,
                 kind: CounterKind::Lore,
-                count: 3,
+                before: 2,
+                count: 1,
             },
             "Chapter III".into(),
             crate::targets::TargetSelection::default(),
@@ -1682,7 +1705,8 @@ mod tests {
             trigger_event: crate::events::GameEvent::CounterAdded {
                 object_id: saga,
                 kind: CounterKind::Lore,
-                count: 3,
+                before: 2,
+                count: 1,
             },
             targets: crate::targets::TargetSelection::default(),
             effect_override: None,

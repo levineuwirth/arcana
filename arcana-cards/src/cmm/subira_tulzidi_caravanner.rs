@@ -44,9 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             // "{1}: Another target creature with power 2 or less can't be
-            // blocked this turn." (The "another" self-exclusion isn't
-            // expressible on the target filter — a documented fidelity
-            // gap; the filter restricts to power 2 or less.)
+            // blocked this turn."
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}: Another target creature with power 2 or less can't be blocked this turn.".into(),
                 cost: ActivationCost {
@@ -55,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().with_max_power(2),
+                        ObjectFilter::creature().with_max_power(2).excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

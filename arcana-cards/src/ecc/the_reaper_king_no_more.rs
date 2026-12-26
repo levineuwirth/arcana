@@ -10,8 +10,8 @@
 //!
 //! Both abilities are expressible. The ETB targets up to two creatures and puts
 //! a -1/-1 counter on each chosen target. The dies-trigger asks, and puts the
-//! card onto the battlefield under your control (OncePerTurn frequency for
-//! "only once each turn").
+//! card onto the battlefield under your control (`DoOncePerTurn` for
+//! "Do this only once each turn").
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -75,7 +75,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: steal_dying,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: Vec::new(),
             }),
     )

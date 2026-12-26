@@ -9,16 +9,15 @@
 //!   II  — Put up to one target land card from your graveyard on top of your library.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
 //! Back (Branch of Boseiju): Enchantment Creature — Plant with Reach.
-//!   "This creature gets +1/+1 for each land you control." (GAP — see below.)
+//!   "This creature gets +1/+1 for each land you control."
 //!
-//! GAP: back-face static "gets +1/+1 for each land you control" is a continuous self-buff on the
-//!      back face; a dynamic per-land P/T boost is not expressible on a CardFace. The back face is
-//!      registered as a 0/0 Plant with Reach.
-//! Final-chapter sacrifice (chapter III transform) is handled in the chapter effect.
+//! GAP: chapter III turns the Saga over in place, as the other transforming
+//!      Sagas do; it is not exiled and returned as a new object (A1.5lf).
 
 use arcana_core::effects::{Effect, KeywordAbility, SearchFor, SearchTo};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -28,7 +27,6 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -70,22 +68,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(vec![ContinuousEffect::filtered_pump_per_match(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                ObjectFilter::new()
+                    .with_types(TypeLine::LAND.into())
+                    .controlled_by(ControllerConstraint::You),
+                1,
+                1,
+                Duration::WhileSourceShowsFace(1),
+            )])
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            // First main phase: add a lore counter.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             // I — Search library for up to two basic Forest cards, to hand.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -141,14 +136,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
-}
-
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let forest = script::subtype_filter(reg, "Forest")
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
@@ -166,9 +153,5 @@ fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) ->
 }
 
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![
-        Effect::ExilePermanent { target: trig.source },
-        Effect::ReturnFromExileToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::Transform { target: trig.source }]
 }

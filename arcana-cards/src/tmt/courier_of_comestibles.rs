@@ -60,7 +60,13 @@ fn etb_tutor_food(
     // GAP: conditional Food token if no card found not expressible
     vec![Effect::TutorToHand {
         player: trig.controller,
-        filter: ObjectFilter::new(),
+        filter: ObjectFilter {
+            // The printed quality is not written (see the GAP above): the
+            // search is still one for a stated quality and may fail to
+            // find (CR 701.23b).
+            custom: Some(arcana_core::script::unwritten_quality),
+            ..ObjectFilter::new()
+        },
         reveal: true,
     }]
 }

@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Unbender Tine — `{2}{W}{U}` artifact.
-//! "{T}: Untap another target permanent." The "another"
-//! self-exclusion is a GAP.
+//! "{T}: Untap another target permanent."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -32,9 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}: Untap another target permanent.".into(),
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement {
-                    // GAP: "another" — no exclude-source predicate on
-                    // ObjectFilter; this card may target itself.
-                    filter: TargetFilter::Permanent(ObjectFilter::permanent()),
+                    filter: TargetFilter::Permanent(ObjectFilter::permanent().excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

@@ -5,10 +5,8 @@
 //! {2}{U} Enchantment — Saga
 //! Bedtime story variant: GAP: The "Bedtime story" reminder says lore counters
 //! go at the beginning of your END STEP rather than main phase, and the Saga
-//! does NOT enter with a counter. This is non-standard Saga behavior; the engine
-//! Saga primitives use PreCombatMain + ETB counter. We approximate with the
-//! standard engine Saga wiring (ETB counter + PreCombatMain trigger). The
-//! precise Bedtime story timing difference is a GAP.
+//! does NOT enter with a counter. The engine tells it as any other Saga: it
+//! enters with a counter, and gets one as each precombat main phase begins.
 //!
 //! I — Create two 1/1 blue Merfolk creature tokens.
 //! II — Put a flying counter on each tapped creature you control.
@@ -29,7 +27,6 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine,
 };
@@ -58,20 +55,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            // CR 716.3 — add lore counter at beginning of controller's first main phase
-            // GAP: Bedtime story says this should trigger at end step instead
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             // Chapter I — Create two 1/1 blue Merfolk creature tokens
             .with_triggered_ability(TriggeredAbilityDef {
@@ -117,18 +100,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
     )
-}
-
-fn add_lore_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_i(

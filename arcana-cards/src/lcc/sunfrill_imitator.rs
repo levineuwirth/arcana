@@ -4,9 +4,8 @@
 //! creature attacks, you may have it become a copy of another target
 //! Dinosaur you control, except its name is Sunfrill Imitator and it
 //! has this ability." Best-effort: triggers on attack and copies the
-//! target Dinosaur via `Effect::CopyPermanent`. The "you may"
-//! optionality, the "another" (exclude self) refinement, and the
-//! "except its name is ~ and it has this ability" copy rider are not
+//! target Dinosaur via `Effect::CopyPermanent`. The "you may" optionality and
+//! the "except its name is ~ and it has this ability" copy rider are not
 //! expressible in the current engine — see GAPs.
 
 use arcana_core::effects::Effect;
@@ -56,7 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
                     script::subtype_filter(reg, "Dinosaur")
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,
@@ -79,7 +79,5 @@ fn on_attack_copy_dinosaur(
     // GAP: "except its name is Sunfrill Imitator and it has this ability" —
     // `Effect::CopyPermanent` has no "except"-clause rider, so the copy
     // will lose its identity-preserving name and the attack trigger.
-    // GAP: "another" — no way to exclude `trig.source` from the target set;
-    // the engine's ObjectFilter has no "other than source" refinement.
     vec![Effect::CopyPermanent { target: *id }]
 }

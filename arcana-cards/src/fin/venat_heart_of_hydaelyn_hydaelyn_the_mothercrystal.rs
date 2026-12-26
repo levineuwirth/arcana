@@ -19,9 +19,6 @@
 //! (Effect::GrantKeyword, Duration::UntilYourNextTurn); and if that creature is
 //! legendary, draw a card — the resolver reads the chosen target's supertypes
 //! from `state` and conditionally appends the draw.
-//! GAP: "another target creature you control" — self-exclusion is not expressible
-//! on the target filter (documented fidelity gap shared by every "another target"
-//! card); the filter restricts to creatures you control.
 //! GAP: "Activate only as a sorcery" — speed restriction not separately enforced.
 //! "This ability triggers only once each turn" — TriggerFrequency::OncePerTurn used
 //! for the front legendary-cast draw.
@@ -144,7 +141,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

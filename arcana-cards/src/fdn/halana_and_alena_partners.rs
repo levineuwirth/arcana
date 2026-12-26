@@ -56,11 +56,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: pump_and_haste,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: "another" (exclude this creature) is not an ObjectFilter
-            // refinement; the target is a creature you control.
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

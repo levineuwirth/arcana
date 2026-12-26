@@ -7,10 +7,8 @@
 //!  target attacking creature gains flying until end of turn."
 //!
 //! GAP: the attack ability's "you may pay {E}" gate is inexpressible —
-//! energy is not a payable OptionalPaymentKind cost. The "another"
-//! self-exclusion on the target also has no ObjectFilter form. The
-//! trigger and its attacking-creature target are wired but the resolver
-//! is empty.
+//! energy is not a payable OptionalPaymentKind cost. The trigger and its
+//! attacking-creature target are wired but the resolver is empty.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -61,7 +59,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().attacking_only().excluding_source(),
+                    ),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

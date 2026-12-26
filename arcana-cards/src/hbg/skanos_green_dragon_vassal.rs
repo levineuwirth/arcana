@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Skanos, Green Dragon Vassal — `{4}{G}{G}` 6/6 Legendary Dragon Ranger with
 //! Vigilance. "Whenever Skanos attacks, untap another target attacking creature. It
-//! gets +X/+0 until end of turn, where X is Skanos's power." Target restriction to
-//! "another attacking creature" is approximated by target creature (the attacking /
-//! another-than-self restriction is not expressible in the listed TargetFilter set).
+//! gets +X/+0 until end of turn, where X is Skanos's power." GAP: "attacking" is not
+//! enforced: any other creature is a target.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -13,7 +12,9 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -49,8 +50,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: untap_and_pump,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: "another" / "attacking" restriction — approximated as target creature.
-            target_requirements: vec![TargetRequirement::target_creature()],
+            // GAP: "attacking" is not enforced: any other creature is a target.
+            target_requirements: vec![TargetRequirement {
+                filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
+                count: TargetCount::Exactly(1),
+                controller: None,
+            }],
         }),
     )
 }

@@ -28,11 +28,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 use arcana_core::script;
@@ -78,18 +76,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: 1,
             })
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
                     on: TriggerSelf::Source,
@@ -131,14 +117,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_lore_counter(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
-}
-
 fn chapter_i(_: &GameState, _trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
     // GAP: "For each opponent, up to one target noncreature artifact they control becomes a 0/4
     // Wall artifact creature with defender for as long as you control this Saga." Per-opponent
@@ -177,8 +155,8 @@ fn chapter_iii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
             targets: walls,
             effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
         },
-        // GAP: "exile this Saga, then return it transformed" is approximated by Transform; the
-        // engine's final-chapter sacrifice SBA does not model exile-and-return-transformed.
+        // GAP: "exile this Saga, then return it transformed" is approximated by Transform,
+        // which turns it over in place.
         Effect::Transform { target: trig.source },
     ]
 }

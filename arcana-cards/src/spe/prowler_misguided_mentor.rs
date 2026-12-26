@@ -58,12 +58,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: counter_on_creature,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // "another target creature you control" — self-exclusion of
-            // the source is not expressible on the filter, so this
-            // targets any creature you control.
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

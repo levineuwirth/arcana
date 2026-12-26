@@ -3,10 +3,6 @@
 //! Ioreth of the Healing House — `{2}{U}` 1/4 Legendary Creature —
 //! Human Cleric. "{T}: Untap another target permanent." and "{T}: Untap
 //! two other target legendary creatures."
-//!
-//! GAP (minor): "another" / "other" self-exclusion is not expressible
-//! via the demonstrated ObjectFilter builders; the targets are otherwise
-//! faithful.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -49,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}: Untap another target permanent.".into(),
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::permanent()),
+                    filter: TargetFilter::Permanent(ObjectFilter::permanent().excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
@@ -67,7 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature().with_supertypes(
                             SupertypeSet::new().with(SupertypeSet::LEGENDARY),
-                        ),
+                        ).excluding_source(),
                     ),
                     count: TargetCount::Exactly(2),
                     controller: None,

@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: life_gain_counters,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: Vec::new(),
             }),
     )
@@ -65,7 +65,12 @@ fn life_gain_counters(
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
         trig.controller,
     );
-    ids.into_iter()
+    let counters = ids.into_iter()
         .map(|id| Effect::AddCounters { target: id, kind: CounterKind::PlusOnePlusOne, count: 1 })
-        .collect()
+        .collect();
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(counters)),
+        otherwise: None,
+    }]
 }

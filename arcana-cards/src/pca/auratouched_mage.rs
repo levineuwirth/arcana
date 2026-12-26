@@ -51,5 +51,15 @@ fn auratouched_mage_trigger(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::TutorToHand { player: trig.controller, filter: ObjectFilter::new(), reveal: true }]
+    vec![Effect::TutorToHand {
+        player: trig.controller,
+        // GAP: "an Aura card that could enchant it" is not written. The
+        // search is still one for a stated quality and may fail to find
+        // (CR 701.23b).
+        filter: ObjectFilter {
+            custom: Some(arcana_core::script::unwritten_quality),
+            ..ObjectFilter::new()
+        },
+        reveal: true,
+    }]
 }

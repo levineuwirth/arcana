@@ -50,16 +50,20 @@ const RULES: [Row; 14] = [
         });
         s.combat = Some(combat);
     }),
+    ("704.5f", |s| { on_board(s, CREATURE, |o| o.characteristics.toughness = Some(PtValue::Fixed(0))); }),
+    ("704.5f/g", |s| { on_board(s, CREATURE, |o| o.damage_marked = 2); }),
+    ("704.5f/g/h", |s| {
+        // No marked damage: it was dealt as -1/-1 counters (CR 120.3d).
+        on_board(s, CREATURE, |o| {
+            o.add_counters(CounterKind::MinusOneMinusOne, 1);
+            o.has_deathtouch_damage = true;
+        });
+    }),
     ("704.5q", |s| {
         on_board(s, CREATURE, |o| {
             o.add_counters(CounterKind::PlusOnePlusOne, 1);
             o.add_counters(CounterKind::MinusOneMinusOne, 1);
         });
-    }),
-    ("704.5f", |s| { on_board(s, CREATURE, |o| o.characteristics.toughness = Some(PtValue::Fixed(0))); }),
-    ("704.5f/g", |s| { on_board(s, CREATURE, |o| o.damage_marked = 2); }),
-    ("704.5f/g/h", |s| {
-        on_board(s, CREATURE, |o| { o.damage_marked = 1; o.has_deathtouch_damage = true; });
     }),
     ("704.5i", |s| { on_board(s, TypeLine::PLANESWALKER, |_| {}); }),
     ("704.5j", |s| {

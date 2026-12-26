@@ -102,7 +102,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::new().with_types(TypeLine::CREATURE.into()),
+                        ObjectFilter::new().with_types(TypeLine::CREATURE.into())
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

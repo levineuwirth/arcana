@@ -7,6 +7,9 @@
 //!   III   — Exile this Saga, then return it to the battlefield transformed under your control.
 //! Back (Nezumi Road Captain): Enchantment Creature — Rat Rogue 2/2 with Menace.
 //!   "Vehicles you control have menace." (GAP — see below.)
+//!
+//! GAP: chapter III turns the Saga over in place, as the other transforming
+//!      Sagas do; it is not exiled and returned as a new object (A1.5lf).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -14,11 +17,9 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -65,19 +66,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            // First main phase: add a lore counter.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             // I — Each opponent loses 1 life and you gain 1 life.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -127,14 +115,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
-}
-
 fn drain_one(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let opponents = script::opponents(state, trig.controller);
     let mut effects: Vec<Effect> = opponents
@@ -152,10 +132,5 @@ fn drain_one(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> V
 }
 
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // Exile this Saga, then return it transformed under your control.
-    vec![
-        Effect::ExilePermanent { target: trig.source },
-        Effect::ReturnFromExileToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::Transform { target: trig.source }]
 }

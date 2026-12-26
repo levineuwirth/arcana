@@ -46,10 +46,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "{T}: Another target creature with power 2 or less can't be blocked this turn."
                 .into(),
             cost: ActivationCost::tap_only(),
-            // "Another" self-exclusion isn't expressible in the filter;
-            // approximated as "target creature with power 2 or less".
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(ObjectFilter::creature().with_max_power(2)),
+                filter: TargetFilter::Permanent(
+                    ObjectFilter::creature().with_max_power(2).excluding_source(),
+                ),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

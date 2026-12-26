@@ -67,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![
                     TargetRequirement {
-                        filter: TargetFilter::Permanent(wolf_or_werewolf),
+                        filter: TargetFilter::Permanent(wolf_or_werewolf.excluding_source()),
                         count: TargetCount::Exactly(1),
                         controller: None,
                     },

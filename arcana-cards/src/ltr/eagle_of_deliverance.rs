@@ -8,9 +8,7 @@
 //!
 //! Flying and the ETB ability are expressed faithfully. The indestructible
 //! counter is modeled via `CounterKind::Named("indestructible")`; the
-//! conditional draw reads the target's power at resolution. "Another" (the
-//! target may not be this creature) is a minor fidelity nuance not separately
-//! restricted by the filter.
+//! conditional draw reads the target's power at resolution.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -62,7 +60,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature()
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

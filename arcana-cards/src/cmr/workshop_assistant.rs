@@ -6,6 +6,7 @@
 //! with a graveyard-card target.
 
 use arcana_core::effects::Effect;
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -48,9 +49,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: return_artifact_from_graveyard,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // GAP: "another" — the engine doesn't expose an
-                // exclude-self refinement on TargetFilter::Card; the
-                // filter targets any artifact card in a graveyard.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
@@ -60,8 +58,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     count: TargetCount::Exactly(1),
                     controller: Some(ControllerConstraint::You),
                 }],
-            }),
+            })
+            .with_trigger_targets(1, another),
     )
+}
+
+/// "Another": not the card this creature became as it died, which has a new
+/// id in the graveyard (CR 400.7).
+fn another(state: &GameState, trig: &PendingTrigger, requirements: &mut Vec<TargetRequirement>) {
+    let card = state.event_log.iter().rev().find_map(|e| match e {
+        GameEvent::ZoneChange { object_id, new_id, .. } if *object_id == trig.source => Some(*new_id),
+        _ => None,
+    });
+    for r in requirements {
+        if let TargetFilter::Card { filter, .. } = &mut r.filter { filter.not_object = card; }
+    }
 }
 
 /// Dies-trigger resolution: return the chosen artifact card from a

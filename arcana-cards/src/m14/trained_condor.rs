@@ -3,9 +3,6 @@
 //! Trained Condor — `{2}{U}` 2/1 Bird with Flying.
 //! "Whenever this creature attacks, another target creature you control
 //! gains flying until end of turn."
-//!
-//! (The "another" self-exclusion is a fidelity nuance the target filter
-//! does not encode.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -48,7 +45,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

@@ -8,10 +8,7 @@
 //!   control to its owner's hand.
 //!
 //! Flying is a base keyword. The ETB bounce is emitted as an up-to-one target
-//! over permanents you control, returned to hand. ("Other" — excluding this
-//! creature — is a fidelity nuance not expressible via the filter alone, but
-//! returning this creature would be a non-issue since a player would not
-//! choose it.)
+//! over other permanents you control, returned to hand.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -60,7 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,
