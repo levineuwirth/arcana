@@ -685,6 +685,14 @@ fn time_seed() -> u64 {
         .unwrap_or(0)
 }
 
+/// Answer a question about the catalog on the game thread. A panic drops the
+/// reply (the route answers 500) and leaves the worker and its game running.
+fn answer<T>(what: &str, reply: oneshot::Sender<T>, f: impl FnOnce() -> T) {
+    if let Ok(found) = arcana_web::contain(what, || Ok(f())) {
+        let _ = reply.send(found);
+    }
+}
+
 /// The SOLO game worker thread: owns the single local [`GameCore`] (vs the bot)
 /// and serves its commands sequentially. Networked matches do NOT go through
 /// here — each runs on its own thread (see [`arcana_web::matchmaking`]) — so the
@@ -702,11 +710,12 @@ fn run_worker(
     // Likewise the player's stops.
     let mut stops = Stops::default();
 
-    // Panic containment (W-3/C-3): every arm that touches the game goes through
-    // `contain`, so an engine invariant panic answers one request with an error
-    // instead of killing this thread (which previously left EVERY solo endpoint
-    // on `worker_gone` 500s until a server restart). Sound because
-    // `Session::apply` steps a CLONE — the pre-action state survives a panic.
+    // Panic containment (W-3/C-3): every arm goes through `contain`, a catalog
+    // question by way of [`answer`], so an engine invariant panic answers one
+    // request with an error instead of killing this thread (which previously
+    // left EVERY solo endpoint on `worker_gone` 500s until a server restart).
+    // Sound because `Session::apply` steps a CLONE — the pre-action state
+    // survives a panic.
     const WHAT: &str = "solo worker";
     while let Some(cmd) = rx.blocking_recv() {
         match cmd {
@@ -760,7 +769,7 @@ fn run_worker(
                     let _ = reply.send(s);
                 }
             }
-            Command::AllCardNames { reply } => {
+            Command::AllCardNames { reply } => answer(WHAT, reply, || {
                 let r = core.registry();
                 let mut names: Vec<String> = r.iter()
                     .filter_map(|(_, def)| r.interner().resolve(def.name).map(|s| s.to_string()))
@@ -768,40 +777,25 @@ fn run_worker(
                     .collect();
                 names.sort();
                 names.dedup();
-                let _ = reply.send(names);
-            }
+                names
+            }),
             Command::Bottom { ids, reply } => {
                 let res = arcana_web::contain(WHAT,
                     || core.bottom_cards(ids).map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
-            Command::Search { query, reply } => {
-                let _ = reply.send(arcana_web::cardsearch::find(core.registry(), &query));
-            }
-            // Both read text or numbers a player sent. A panic in either
-            // drops the reply (the route answers 500) and leaves the worker
-            // and its game running.
-            Command::Import { text, reply } => {
-                if let Ok(deck) = arcana_web::contain(WHAT, || Ok(resolve_import(core.registry(), &text))) {
-                    let _ = reply.send(deck);
-                }
-            }
-            Command::Legality { main, sideboard, spec, reply } => {
-                if let Ok(report) = arcana_web::contain(WHAT,
-                    || Ok(check_legality(&main, &sideboard, &spec, core.registry())))
-                {
-                    let _ = reply.send(report);
-                }
-            }
-            Command::SampleDeck { reply } => {
-                let _ = reply.send(arcana_ai::deckeval::sample_deck(reg, arcana_web::DECK_SEED));
-            }
-            Command::DeckIdentity { deck, name, reply } => {
-                let _ = reply.send(deck_identity_view(core.registry(), &deck, name));
-            }
-            Command::Personalities { reply } => {
-                let _ = reply.send(personalities(core.registry()));
-            }
+            Command::Search { query, reply } =>
+                answer(WHAT, reply, || arcana_web::cardsearch::find(core.registry(), &query)),
+            Command::Import { text, reply } =>
+                answer(WHAT, reply, || resolve_import(core.registry(), &text)),
+            Command::Legality { main, sideboard, spec, reply } =>
+                answer(WHAT, reply, || check_legality(&main, &sideboard, &spec, core.registry())),
+            Command::SampleDeck { reply } =>
+                answer(WHAT, reply, || arcana_ai::deckeval::sample_deck(reg, arcana_web::DECK_SEED)),
+            Command::DeckIdentity { deck, name, reply } =>
+                answer(WHAT, reply, || deck_identity_view(core.registry(), &deck, name)),
+            Command::Personalities { reply } =>
+                answer(WHAT, reply, || personalities(core.registry())),
             Command::Suggest { deep, reply } => {
                 let _ = reply.send(
                     arcana_web::contain(WHAT, || Ok(core.suggest(deep))).unwrap_or_default());
@@ -2287,6 +2281,63 @@ mod http_tests {
         let s = server("secret-seeds", false);
         let state = build_state(catalog(), s.dir.join("art"), None, None, None, Some(s.dir.join("library")));
         assert!(lock_matches(&state.matches).secret_seeds());
+    }
+
+    /// Every command the solo worker takes is run inside `contain`.
+    #[test]
+    fn the_solo_worker_contains_every_command() {
+        let source = include_str!("main.rs");
+        let body = |head: &str| source.split(head).nth(1).unwrap().split("\n}\n").next().unwrap();
+        let worker = body("\nfn run_worker(");
+        let arms: Vec<&str> = worker.split("\n            Command::").skip(1).collect();
+        let named = body("\nenum Command {").lines()
+            .filter(|l| l.strip_prefix("    ").is_some_and(|l| l.starts_with(|c: char| c.is_ascii_uppercase()))).count();
+        assert_eq!(arms.len(), named, "one arm a command");
+        let bare: Vec<&str> = arms.iter().filter(|a| !a.contains("contain(") && !a.contains("answer("))
+            .map(|a| a.split([' ', '(']).next().unwrap()).collect();
+        assert!(bare.is_empty(), "run outside contain: {bare:?}");
+    }
+
+    /// A card no catalog question can be asked about: its mana value
+    /// overflows. Each question that reads it answers 500, and the solo game
+    /// is still there. Uncontained, the first one ended the game thread and
+    /// every solo route answered 500 until the server was restarted.
+    #[tokio::test]
+    #[cfg_attr(not(debug_assertions), ignore = "the card panics only where overflow is checked")]
+    async fn a_catalog_question_that_panics_leaves_the_solo_game_running() {
+        use arcana_core::mana::{ManaCost, ManaCostComponent};
+        use arcana_core::registry::CardDefinition;
+        use arcana_core::types::{Color, ColorSet, PtValue, TypeLine};
+        let mut reg = arcana_cards::build_catalog();
+        let name = reg.interner_mut().intern("Unreadable Ogre");
+        let bad = reg.register(CardDefinition::new(name, arcana_core::objects::Characteristics {
+            name,
+            mana_cost: Some(ManaCost {
+                components: vec![ManaCostComponent::Generic(u32::MAX), ManaCostComponent::Colored(Color::Red)],
+            }),
+            colors: ColorSet::red(),
+            types: TypeLine::CREATURE.into(),
+            power: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(1)),
+            ..Default::default()
+        }));
+        let mut s = server("panics", false);
+        s.app = router(build_state(
+            Box::leak(Box::new(reg)), s.dir.join("art"), None, None, None, Some(s.dir.join("library"))));
+        let (status, before) = send(&s, LOOPBACK, "GET", "/state", "").await;
+        assert_eq!(status, StatusCode::OK, "{before}");
+        for (method, uri, body) in [
+            ("POST", "/search", "{}".to_string()),
+            ("POST", "/deck-identity", format!(r#"{{"deck":[{bad}]}}"#)),
+            ("GET", "/personalities", String::new()),
+        ] {
+            let (status, said) = send(&s, LAN_PEER, method, uri, body).await;
+            assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR, "{uri}: {said}");
+            let (status, after) = send(&s, LOOPBACK, "GET", "/state", "").await;
+            assert_eq!(status, StatusCode::OK, "after {uri}: {after}");
+        }
+        let (status, _) = send(&s, LAN_PEER, "GET", "/sample-deck", "").await;
+        assert_eq!(status, StatusCode::OK);
     }
 
     /// One request from `peer`: the status and the body as text.
