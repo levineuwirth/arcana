@@ -4022,18 +4022,10 @@ scenarios/core/flashback.yaml	resolved-flashback-card-can-be-recast-immediately-
 scenarios/core/flashback.yaml	sorcery-flashback-not-on-opponents-turn	unsupported	adapter	cast.using
 scenarios/core/foretell.yaml	foretell-creature-obeys-sorcery-timing-and-foretell-zero-cost	unsupported	adapter	special
 scenarios/core/formidable.yaml	activated-formidable-refused-below-eight-including-negative-power	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "breaker", targets: None, pay: None, x: None })
-scenarios/core/game-start.yaml	alice-chooses-bob-to-take-first-turn	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	alice-chooses-self-and-skips-first-draw-step	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	bob-as-chooser-picks-self-and-draws-on-second-turn	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	decks-become-hidden-libraries-and-opening-hands-are-private	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	illegal-bottom-card-not-in-hand	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	illegal-bottom-duplicate-card	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	illegal-bottom-too-few-cards	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	illegal-bottom-too-many-cards	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	keeping-after-a-mulligan-ends-mulligans-for-that-player	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	multiple-mulligans-reshuffle-bottomed-cards-and-keep-bottom-order	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	single-mulligan-bottoms-one-card-hidden-from-opponent	unsupported	adapter	setup.turn.chooser
-scenarios/core/game-start.yaml	starting-player-mulligans-after-non-starting-player-keeps	unsupported	adapter	setup.turn.chooser
+scenarios/core/game-start.yaml	alice-chooses-self-and-skips-first-draw-step	partial	adapter	player.counters, player.emblems, player.exile
+scenarios/core/game-start.yaml	decks-become-hidden-libraries-and-opening-hands-are-private	partial	adapter	bind.shown_to, bind.visible_to
+scenarios/core/game-start.yaml	multiple-mulligans-reshuffle-bottomed-cards-and-keep-bottom-order	partial	adapter	object.shown_to, object.visible_to
+scenarios/core/game-start.yaml	single-mulligan-bottoms-one-card-hidden-from-opponent	partial	adapter	object.shown_to, object.visible_to, player.exile
 scenarios/core/haste.yaml	tap-symbol-plus-tap-another-creature-summoning-sickness	unsupported	adapter	activate.tap
 scenarios/core/heroic.yaml	copying-spell-that-already-targeted-creature-triggers-only-once	unsupported	adapter	step 5 pass: label keep
 scenarios/core/hexproof.yaml	gaining-player-hexproof-in-response-makes-spell-fail	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: None, x: None })
@@ -4104,7 +4096,6 @@ scenarios/core/layers.yaml	layer-7b-timestamp-order-between-base-pt-setters	unsu
 scenarios/core/layers.yaml	multi-layer-effects-interleave-layer-by-layer	fail	untriaged	step 3 expect: cub has deathtouch
 scenarios/core/layers.yaml	resolved-spell-rules-part-does-not-lock-in	fail	untriaged	step 7 illegal: accepted an illegal move: Block([])
 scenarios/core/layers.yaml	separate-color-anthem-abilities-are-cumulative-on-multicolored-creature	fail	untriaged	step 0 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3; lions power is Some(2), not 3; lions toughness is Some(1), not 2; militant power is
-scenarios/core/lessons.yaml	lesson-cards-in-main-deck-drawn-at-game-start-and-cast	unsupported	adapter	setup.turn.chooser
 scenarios/core/lessons.yaml	lesson-instant-and-sorcery-follow-normal-timing-rules	unsupported	adapter	start in upkeep
 scenarios/core/lessons.yaml	lesson-spells-interact-normally-with-noncreature-spell-effects	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/core/lifegain-triggers.yaml	double-strike-lifelink-triggers-once-per-combat-damage-step	unsupported	adapter	step 0 activate: which ability

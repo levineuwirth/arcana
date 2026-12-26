@@ -2606,35 +2606,18 @@ fn apply_make_choice(state: &mut GameState, choice: ChoiceAction) {
     }
 }
 
+/// The player asked keeps their hand (CR 103.5). London's cards went to the
+/// bottom as part of each mulligan, and Paris owes nothing; under Vancouver
+/// a player who kept fewer cards than the starting hand scrys 1.
 fn apply_mulligan_keep(state: &mut GameState) {
-    // CR 103.4 — London owes bottom cards, Vancouver owes a scry 1
-    // if any mulligans were taken, Paris owes nothing. The two
-    // "owes something" branches both pause here without marking
-    // decided; the respective resume paths advance the phase.
     use crate::format::MulliganRule;
     let player = state.priority_player();
-    let owed = state.player(player).mulligans_taken;
-    let rule = state.format.mulligan_rule;
-
-    if owed > 0 && rule == MulliganRule::London {
-        // Transition into the bottoming window; stay on this player
-        // until they submit an `Action::BottomCards(ids)` of the
-        // right length.
-        state.priority.begin_special_action(
-            SpecialAction::LondonMulliganBottomCards(owed), player);
+    if state.format.mulligan_rule == MulliganRule::Vancouver
+        && state.counted_mulligans(player) > 0
+        && push_mulligan_scry_choice(state, player)
+    {
         return;
     }
-
-    if owed > 0 && rule == MulliganRule::Vancouver {
-        // CR 103.4 Vancouver — scry 1 after keeping if any
-        // mulligans were taken. If the library is empty the scry
-        // is a no-op (emit Scry(0) for observability and fall
-        // through to the "decided" path).
-        if push_mulligan_scry_choice(state, player) {
-            return;
-        }
-    }
-
     finish_mulligan_decision(state, player);
 }
 
@@ -2665,45 +2648,83 @@ fn push_mulligan_scry_choice(state: &mut GameState, player: PlayerId) -> bool {
     true
 }
 
-/// Mark `player` as having finished the mulligan decision and hand
-/// off to the next undecided player, or end the mulligan phase if
-/// everyone has decided. Shared by the "keep with no mulligans",
-/// "keep after London bottom cards", and "keep after Vancouver
-/// scry" resume paths.
+/// `player` keeps for good, and the next player declares. Shared by the
+/// plain keep and the one that waits for a Vancouver scry.
 fn finish_mulligan_decision(state: &mut GameState, player: PlayerId) {
     state.player_mut(player).mulligan_decided = true;
-    if let Some(next) = next_undecided_mulligan_player(state) {
-        state.priority.begin_special_action(
-            SpecialAction::MulliganDecision, next);
+    next_mulligan_declaration(state);
+}
+
+/// The player asked will take a mulligan. Nothing moves yet: every player
+/// still choosing declares first (CR 103.5).
+fn apply_mulligan_again(state: &mut GameState) {
+    let player = state.priority_player();
+    state.player_mut(player).mulligan_declared = true;
+    next_mulligan_declaration(state);
+}
+
+fn in_turn_order(state: &GameState) -> impl Iterator<Item = PlayerId> {
+    crate::priority::apnap_order(state.active_player(), state.num_players())
+}
+
+/// Ask the next player, in turn order, who has neither kept nor declared in
+/// this round. When there is none, the mulligans declared are taken; when
+/// there are none of those either, the game begins.
+fn next_mulligan_declaration(state: &mut GameState) {
+    let next = in_turn_order(state)
+        .find(|&p| !state.player(p).mulligan_decided && !state.player(p).mulligan_declared);
+    if let Some(next) = next {
+        state.priority.begin_special_action(SpecialAction::MulliganDecision, next);
+    } else if state.players.iter().any(|p| p.mulligan_declared) {
+        take_declared_mulligans(state);
     } else {
         end_mulligan_phase(state);
     }
 }
 
-fn apply_mulligan_again(state: &mut GameState) {
+/// Everyone who declared a mulligan shuffles their hand away and draws a new
+/// one, together: no choice comes between them (CR 103.5).
+fn take_declared_mulligans(state: &mut GameState) {
     use crate::format::MulliganRule;
-    let player = state.priority_player();
-    // Shuffle current hand back first; every rule agrees on that.
-    shuffle_hand_into_library(state, player);
-    state.player_mut(player).mulligans_taken =
-        state.player(player).mulligans_taken.saturating_add(1);
-    let new_mulligans = state.player(player).mulligans_taken;
+    let takers: Vec<PlayerId> = in_turn_order(state)
+        .filter(|&p| state.player(p).mulligan_declared).collect();
     let starting = state.format.starting_hand_size;
-    // London redraws the full starting hand and charges one owed-
-    // bottom per mulligan at keep time. Paris/Vancouver redraw one
-    // card fewer per mulligan taken — so the first mulligan yields
-    // starting-1 cards, the second yields starting-2, and so on.
-    let redraw = match state.format.mulligan_rule {
-        MulliganRule::London => starting,
-        MulliganRule::Paris
-        | MulliganRule::Vancouver => starting.saturating_sub(new_mulligans),
-    };
-    for _ in 0..redraw {
-        state.draw_one_card(player);
+    for player in takers {
+        shuffle_hand_into_library(state, player);
+        let taken = &mut state.player_mut(player).mulligans_taken;
+        *taken = taken.saturating_add(1);
+        // London draws a full hand and then puts cards back; Paris and
+        // Vancouver draw that many fewer.
+        let draws = match state.format.mulligan_rule {
+            MulliganRule::London => starting,
+            MulliganRule::Paris | MulliganRule::Vancouver =>
+                starting.saturating_sub(state.counted_mulligans(player)),
+        };
+        for _ in 0..draws {
+            state.draw_one_card(player);
+        }
     }
-    // Stay in mulligan decision for this player.
-    state.priority.begin_special_action(
-        SpecialAction::MulliganDecision, player);
+    next_mulligan_bottoming(state);
+}
+
+/// Ask the next player, in turn order, whose mulligan still owes cards to the
+/// bottom of the library. When there is none, the next round begins.
+fn next_mulligan_bottoming(state: &mut GameState) {
+    loop {
+        let next = in_turn_order(state).find(|&p| state.player(p).mulligan_declared);
+        let Some(player) = next else { break };
+        let owed = match state.format.mulligan_rule {
+            crate::format::MulliganRule::London => state.counted_mulligans(player),
+            _ => 0,
+        };
+        if owed > 0 && state.objects.count_in_zone(Zone::Hand(player)) > 0 {
+            state.priority.begin_special_action(
+                SpecialAction::LondonMulliganBottomCards(owed), player);
+            return;
+        }
+        state.player_mut(player).mulligan_declared = false;
+    }
+    next_mulligan_declaration(state);
 }
 
 fn apply_bottom_cards(state: &mut GameState, ids: Vec<ObjectId>) {
@@ -2716,10 +2737,9 @@ fn apply_bottom_cards(state: &mut GameState, ids: Vec<ObjectId>) {
         Some(SpecialAction::LondonMulliganBottomCards(n)) => n,
         _ => return,
     };
-    // CR 103.4 — a player never bottoms more cards than are in hand.
-    // After K mulligans the player owes K, but if K exceeds hand size
-    // (deep mulligans down to a small hand) the player simply bottoms
-    // their whole hand. `legal_actions` already clamps the canonical
+    // A player never bottoms more cards than are in hand: a library too
+    // short for a full hand can leave fewer than are owed, and then the
+    // whole hand goes. `legal_actions` already clamps the canonical
     // pick to `hand.len()`; clamp the required count the same way here
     // so a legal submission can never trip the length check.
     let hand_size = state.objects.iter()
@@ -2727,8 +2747,7 @@ fn apply_bottom_cards(state: &mut GameState, ids: Vec<ObjectId>) {
         .count() as u32;
     let owed = owed.min(hand_size);
     if ids.len() as u32 != owed {
-        // Malformed submission — per CR 103.4a the engine should
-        // prompt again. For Phase 1 we panic because a correctly
+        // Malformed submission. We panic because a correctly
         // behaving agent consulting `legal_actions` would never
         // submit the wrong length.
         panic!(
@@ -2737,10 +2756,12 @@ fn apply_bottom_cards(state: &mut GameState, ids: Vec<ObjectId>) {
         );
     }
 
-    // Ensure every id really is in this player's hand — otherwise
-    // we'd move some opponent's card. Malformed actions panic rather
-    // than silently skip; agents should validate before submission.
-    for &id in &ids {
+    // Ensure every id really is in this player's hand, and named once —
+    // otherwise we'd move some opponent's card, or too few. Malformed
+    // actions panic rather than silently skip; agents should validate
+    // before submission.
+    for (n, &id) in ids.iter().enumerate() {
+        assert!(!ids[..n].contains(&id), "BottomCards: id {id} is named twice");
         let zone = state.objects.get(id).map(|o| o.zone);
         assert_eq!(zone, Some(Zone::Hand(player)),
             "BottomCards: id {id} is not in player {player}'s hand");
@@ -2753,10 +2774,10 @@ fn apply_bottom_cards(state: &mut GameState, ids: Vec<ObjectId>) {
         // which is the bottom — exactly what we want.
     }
 
-    // Bottoming complete; lock in this player's opening hand and
-    // move on.
+    // This player's mulligan is complete.
+    state.player_mut(player).mulligan_declared = false;
     state.priority.end_special_action();
-    finish_mulligan_decision(state, player);
+    next_mulligan_bottoming(state);
 }
 
 fn apply_concede(state: &mut GameState) {
@@ -2843,8 +2864,10 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
     // go once nothing is left to resolve them.
     state.release_held_lki();
     for _ in 0..MAX_SETTLE_ITERATIONS {
-        // 1. SBAs — CR 704.3.
-        apply_state_based_actions(state);
+        // 1. SBAs — CR 704.3. None before the game begins: a library too
+        // short for a full hand loses the game when a player would first get
+        // priority (CR 104.3c), not between two mulligans.
+        if !before_the_first_turn(state) { apply_state_based_actions(state); }
         if state.is_game_over() { state.clear_lki(); return; }
 
         // 1b. Drain the APNAP batch, pausing for modes or targets.
@@ -5523,10 +5546,10 @@ pub(crate) const AMPLIFY_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 123;
 // choice at ETB (the can't-block static lives in blocker_eligible).
 pub(crate) const UNLEASH_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 124;
 
-fn next_undecided_mulligan_player(state: &GameState) -> Option<PlayerId> {
-    let active = state.active_player();
-    crate::priority::apnap_order(active, state.num_players())
-        .find(|&p| !state.player(p).mulligan_decided)
+/// Are players still choosing who goes first or their opening hands?
+fn before_the_first_turn(state: &GameState) -> bool {
+    matches!(state.priority.special_action, Some(SpecialAction::ChooseFirstPlayer
+        | SpecialAction::MulliganDecision | SpecialAction::LondonMulliganBottomCards(_)))
 }
 
 fn end_mulligan_phase(state: &mut GameState) {
@@ -10041,23 +10064,24 @@ mod tests {
         }
     }
 
-    #[test]
-    fn mulligan_keep_after_mulligans_requires_bottoming() {
-        // Take a mulligan, then keep → should enter the bottom-cards
-        // window rather than immediately advancing the game.
-        let (state, _y) = start(11);
+    /// Player 0 declares a mulligan and player 1 keeps, so player 0 takes it.
+    fn mulligan_alone(state: GameState) -> (GameState, EngineYield) {
         let (state, _y) = step(state, Action::MulliganAgain, &reg());
-        assert_eq!(state.player(0).mulligans_taken, 1);
+        step(state, Action::MulliganKeep, &reg())
+    }
 
-        let (state, yld) = step(state, Action::MulliganKeep, &reg());
-        // Engine should now be asking for bottom cards from player 0.
+    #[test]
+    fn a_mulligan_asks_for_its_bottom_cards_before_the_next_decision() {
+        let (state, _y) = start(11);
+        let (state, yld) = mulligan_alone(state);
+        assert_eq!(state.player(0).mulligans_taken, 1);
         match yld {
             EngineYield::PendingDecision { player, context, .. } => {
                 assert_eq!(player, 0);
                 assert!(matches!(context,
                     DecisionContext::BottomCards { count: 1 }));
             }
-            _ => panic!("expected BottomCards/1 after mulligan+keep"),
+            _ => panic!("expected BottomCards/1 after the mulligan"),
         }
         assert_eq!(
             state.priority.special_action,
@@ -10066,12 +10090,9 @@ mod tests {
     }
 
     #[test]
-    fn bottom_cards_moves_owed_cards_and_advances_mulligan() {
-        // Take a mulligan → keep → bottom 1 card → player 1's turn
-        // to decide.
+    fn bottom_cards_moves_owed_cards_and_asks_again() {
         let (state, _y) = start(13);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
-        let (state, _y) = step(state, Action::MulliganKeep, &reg());
+        let (state, _y) = mulligan_alone(state);
 
         // Pick any card from player 0's hand to bottom.
         let hand_ids: Vec<_> = state.objects
@@ -10098,13 +10119,13 @@ mod tests {
         let bottom_id = *state.player(0).library_top_to_bottom.last().unwrap();
         assert_eq!(state.objects.get(bottom_id).unwrap().zone, Zone::Library(0));
 
-        // Player 1 should now be the one deciding mulligans.
+        // Player 1 kept, so the next round asks player 0 alone.
         match yld {
             EngineYield::PendingDecision { player, context, .. } => {
-                assert_eq!(player, 1);
+                assert_eq!(player, 0);
                 assert!(matches!(context, DecisionContext::Mulligan));
             }
-            _ => panic!("expected Mulligan for P1"),
+            _ => panic!("expected the next round to ask player 0"),
         }
     }
 
@@ -10112,8 +10133,7 @@ mod tests {
     #[should_panic(expected = "submitted")]
     fn bottom_cards_panics_on_wrong_length() {
         let (state, _y) = start(17);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
-        let (state, _y) = step(state, Action::MulliganKeep, &reg());
+        let (state, _y) = mulligan_alone(state);
         // 1 card is owed; submit 2 — should panic.
         let hand_ids: Vec<_> = state.objects.ids_in_zone_sorted(Zone::Hand(0));
         let picks = vec![hand_ids[0], hand_ids[1]];
@@ -10121,62 +10141,15 @@ mod tests {
     }
 
     #[test]
-    fn deep_mulligan_bottoms_whole_hand_without_panic() {
-        // Regression (found by the random-game integration harness):
-        // after K mulligans a player owes K bottom cards, but K can
-        // exceed hand size when mulliganing deep. CR 103.4 caps
-        // bottoming at hand size — the player simply bottoms their
-        // whole hand. `legal_actions` clamps the canonical pick to
-        // `hand.len()`; `apply_bottom_cards` must accept that legal
-        // submission rather than panic on `owed != ids.len()`.
-        let (mut state, _y) = start(23);
-        // Mulligan 8 times: owed becomes 8 while the hand stays at 7.
-        for _ in 0..8 {
-            let (s, _y) = step(state, Action::MulliganAgain, &reg());
-            state = s;
-        }
-        assert_eq!(state.player(0).mulligans_taken, 8);
-        let (state, _y) = step(state, Action::MulliganKeep, &reg());
-        assert_eq!(
-            state.priority.special_action,
-            Some(SpecialAction::LondonMulliganBottomCards(8)),
-        );
-
-        // Consult `legal_actions` exactly as an agent would — it offers
-        // the canonical bottom-the-lowest-ids pick clamped to hand size.
-        let actions = crate::legal_actions::legal_actions(&state, &reg());
-        let bottom = actions.into_iter()
-            .find(|a| matches!(a, Action::BottomCards(_)))
-            .expect("a BottomCards action should be legal");
-        let owed_len = match &bottom {
-            Action::BottomCards(ids) => ids.len(),
-            _ => unreachable!(),
-        };
-        // The hand only has 7 cards, so the canonical pick is 7, not 8.
-        assert_eq!(owed_len, 7);
-
-        // Applying the clamped pick must succeed (no panic) and empty
-        // the hand into the library.
-        let (state, _yld) = step(state, bottom, &reg());
-        assert_eq!(state.objects.count_in_zone(Zone::Hand(0)), 0);
-    }
-
-    #[test]
-    fn mulligan_again_shuffles_hand_and_draws_seven() {
-        let (state, _y) = start(99);
-        let hand_before: Vec<_> = state.objects
-            .objects_in_zone(Zone::Hand(0)).map(|o| o.id).collect();
+    #[should_panic(expected = "is named twice")]
+    fn bottom_cards_panics_on_a_card_named_twice() {
+        // The second mulligan owes 2 cards, and one card can't be both.
+        let (state, _y) = mulligan_alone(start(17).0);
+        let one = state.objects.ids_in_zone_sorted(Zone::Hand(0))[0];
+        let (state, _y) = step(state, Action::BottomCards(vec![one]), &reg());
         let (state, _y) = step(state, Action::MulliganAgain, &reg());
-        assert_eq!(state.player(0).mulligans_taken, 1);
-        // Same count in hand, but the set of ids may (and in a shuffle
-        // almost always will) differ.
-        let hand_after: Vec<_> = state.objects
-            .objects_in_zone(Zone::Hand(0)).map(|o| o.id).collect();
-        assert_eq!(hand_after.len(), 7);
-        // We can't assert hand_after != hand_before for every seed
-        // (the RNG could cycle), but we *do* know the library is the
-        // same total size.
-        let _ = hand_before;
+        let one = state.objects.ids_in_zone_sorted(Zone::Hand(0))[0];
+        let _ = step(state, Action::BottomCards(vec![one, one]), &reg());
     }
 
     // --- Paris / Vancouver mulligan (CR 103.4 historical variants) ---------
@@ -10202,7 +10175,7 @@ mod tests {
         let (state, _y) = start_with_rule(11, MulliganRule::Paris);
         assert_eq!(state.objects.count_in_zone(Zone::Hand(0)), 7);
 
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
+        let (state, _y) = mulligan_alone(state);
         assert_eq!(state.player(0).mulligans_taken, 1);
         assert_eq!(state.objects.count_in_zone(Zone::Hand(0)), 6,
             "Paris mull 1 redraws 6");
@@ -10219,24 +10192,22 @@ mod tests {
     }
 
     #[test]
-    fn paris_keep_after_mulligan_skips_bottoming() {
-        // Paris doesn't owe bottoms — the smaller redraw is the cost.
-        // Keeping should advance straight to the next player's
-        // mulligan decision.
+    fn paris_mulligan_skips_bottoming() {
+        // Paris doesn't owe bottoms — the smaller redraw is the cost. The
+        // next round asks at once.
         use crate::format::MulliganRule;
         let (state, _y) = start_with_rule(13, MulliganRule::Paris);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
-        let (state, yld) = step(state, Action::MulliganKeep, &reg());
+        let (state, yld) = mulligan_alone(state);
 
         assert_eq!(state.priority.special_action,
             Some(SpecialAction::MulliganDecision),
-            "Paris keep skips LondonMulliganBottomCards");
+            "a Paris mulligan skips LondonMulliganBottomCards");
         match yld {
             EngineYield::PendingDecision { player, context, .. } => {
-                assert_eq!(player, 1);
+                assert_eq!(player, 0);
                 assert!(matches!(context, DecisionContext::Mulligan));
             }
-            _ => panic!("expected Mulligan for P1 after Paris keep"),
+            _ => panic!("expected the next round to ask player 0"),
         }
         // Hand size stays at 6 (mull 1 redraw, no bottoming cost).
         assert_eq!(state.objects.count_in_zone(Zone::Hand(0)), 6);
@@ -10249,7 +10220,7 @@ mod tests {
         // exercised here.
         use crate::format::MulliganRule;
         let (state, _y) = start_with_rule(17, MulliganRule::Vancouver);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
+        let (state, _y) = mulligan_alone(state);
         assert_eq!(state.objects.count_in_zone(Zone::Hand(0)), 6,
             "Vancouver mull 1 redraws 6");
         let (state, _y) = step(state, Action::MulliganAgain, &reg());
@@ -10266,7 +10237,7 @@ mod tests {
         use crate::actions::{ChoiceContext, ChoiceKind, CardDestination};
         use crate::format::MulliganRule;
         let (state, _y) = start_with_rule(19, MulliganRule::Vancouver);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
+        let (state, _y) = mulligan_alone(state);
         let (state, yld) = step(state, Action::MulliganKeep, &reg());
 
         let pending = state.pending_choice.as_ref()
@@ -10296,14 +10267,14 @@ mod tests {
     #[test]
     fn vancouver_scry_top_leaves_card_on_top_and_advances() {
         // Sending the top card back to the top of the library is the
-        // no-op branch of scry 1. After the response, player 1 is up
-        // to decide their own mulligan.
+        // no-op branch of scry 1. After the response the opening hands
+        // are settled.
         use crate::actions::{
             CardDestination, ChoiceResponse, DecisionContext,
         };
         use crate::format::MulliganRule;
         let (state, _y) = start_with_rule(29, MulliganRule::Vancouver);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
+        let (state, _y) = mulligan_alone(state);
         let (state, _y) = step(state, Action::MulliganKeep, &reg());
         let pending_id = state.pending_choice.as_ref().unwrap().id;
         let top_before = state.player(0).library_top_to_bottom[0];
@@ -10321,13 +10292,9 @@ mod tests {
             "player 0 marked decided after scry completes");
         assert_eq!(state.player(0).library_top_to_bottom[0], top_before,
             "top card unchanged on TopOfLibrary placement");
-        match yld {
-            EngineYield::PendingDecision { player, context, .. } => {
-                assert_eq!(player, 1);
-                assert!(matches!(context, DecisionContext::Mulligan));
-            }
-            _ => panic!("expected mulligan yield for P1"),
-        }
+        // Player 1 has kept, so the game begins.
+        assert!(matches!(yld, EngineYield::PendingDecision {
+            player: 0, context: DecisionContext::Priority, .. }));
     }
 
     #[test]
@@ -10335,7 +10302,7 @@ mod tests {
         use crate::actions::{CardDestination, ChoiceResponse};
         use crate::format::MulliganRule;
         let (state, _y) = start_with_rule(31, MulliganRule::Vancouver);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
+        let (state, _y) = mulligan_alone(state);
         let (state, _y) = step(state, Action::MulliganKeep, &reg());
         let pending_id = state.pending_choice.as_ref().unwrap().id;
         let top_before = state.player(0).library_top_to_bottom[0];
@@ -10364,7 +10331,7 @@ mod tests {
         use crate::events::GameEvent;
         use crate::format::MulliganRule;
         let (state, _y) = start_with_rule(37, MulliganRule::Vancouver);
-        let (mut state, _y) = step(state, Action::MulliganAgain, &reg());
+        let (mut state, _y) = mulligan_alone(state);
         // Draw the library dry on player 0 before they submit keep.
         // Moving every library card to hand is the simplest way to
         // zero out the library without touching new infrastructure.
@@ -10409,17 +10376,16 @@ mod tests {
     #[test]
     fn london_mulligan_regression_still_redraws_seven_and_owes_bottoms() {
         // Guard against an accidental route of London through the
-        // Paris/Vancouver branches: mulligan must still redraw 7 and
-        // the subsequent keep must enter the bottoming window.
+        // Paris/Vancouver branches: a mulligan must still redraw 7 and
+        // then enter the bottoming window.
         let (state, _y) = start(23);
-        let (state, _y) = step(state, Action::MulliganAgain, &reg());
+        let (state, _y) = mulligan_alone(state);
         assert_eq!(state.objects.count_in_zone(Zone::Hand(0)), 7,
             "London mulligan must redraw 7 regardless of mulligans_taken");
-        let (state, _y) = step(state, Action::MulliganKeep, &reg());
         assert_eq!(
             state.priority.special_action,
             Some(SpecialAction::LondonMulliganBottomCards(1)),
-            "London keep after 1 mulligan must still owe 1 bottom");
+            "a London mulligan must still owe 1 bottom");
     }
 
     // --- concede ------------------------------------------------------------

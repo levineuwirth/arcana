@@ -344,17 +344,18 @@ pub enum Action {
     },
 
     // === Special-action windows ===========================================
-    /// Keep the current opening hand (ends the mulligan decision).
+    /// Keep the current opening hand, for good.
     MulliganKeep,
 
-    /// Take another mulligan. Under the London mulligan, this shuffles the
-    /// hand back and draws 7; the owed bottoms are paid via
-    /// [`Action::BottomCards`] once the player finally keeps.
+    /// Declare a mulligan. Nothing moves until every player still choosing
+    /// has declared; then those who declared one take it together (CR 103.5).
+    /// Under the London mulligan each shuffles their hand back, draws 7, and
+    /// puts the cards owed on the bottom via [`Action::BottomCards`].
     MulliganAgain,
 
     /// London mulligan: put this ordered list of cards on the bottom of
-    /// the player's library. Length must equal the number of owed bottoms
-    /// (number of mulligans taken).
+    /// the player's library, no card twice. Length must equal the number of
+    /// owed bottoms ([`crate::state::GameState::counted_mulligans`]).
     BottomCards(Vec<ObjectId>),
 
     /// Concede. Legal at any time a player has priority.
