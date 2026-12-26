@@ -5,10 +5,10 @@
 //! draw a card."
 //!
 //! Abilities:
-//! 1. Prowess — NOT in the supported KeywordAbility surface; GAP'd.
+//! 1. Prowess (keyword).
 //! 2. DamageDealt to a player (combat) → draw a card.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess is not in the supported KeywordAbility surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Lead by Example — `{1}{G}` instant. "Support 2. (Put a +1/+1 counter
-//! on each of up to two target creatures.)" Modeled with two
-//! up-to-1-creature TargetRequirements and a per-target AddCounters.
+//! on each of up to two target creatures.)" One clause of up to two
+//! targets, and an AddCounters for each.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -31,12 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![
                     TargetRequirement {
                         filter: TargetFilter::Permanent(ObjectFilter::creature()),
-                        count: TargetCount::UpTo(1),
-                        controller: None,
-                    },
-                    TargetRequirement {
-                        filter: TargetFilter::Permanent(ObjectFilter::creature()),
-                        count: TargetCount::UpTo(1),
+                        count: TargetCount::UpTo(2),
                         controller: None,
                     },
                 ],

@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Sakashima's Protege — `{4}{U}{U}` 3/1 Creature — Shapeshifter.
 //! Flash.
-//! Cascade (GAP — not in the usable keyword surface).
+//! Cascade (the keyword and its cast trigger, `keywords::cascade_trigger_def`).
 //! You may have this creature enter as a copy of any permanent that
 //! entered this turn (GAP — enter-as-copy replacement is a static, not a
 //! triggered/activated ability).
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -27,9 +28,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Flash],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

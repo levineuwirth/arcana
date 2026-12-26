@@ -33,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature().tokens_only(),
-                    ),
+                    ).other_than_earlier_targets(),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 },

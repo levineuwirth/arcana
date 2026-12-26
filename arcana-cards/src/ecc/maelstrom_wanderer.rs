@@ -2,8 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Maelstrom Wanderer — `{5}{G}{U}{R}` Legendary 7/5 Elemental.
 //! "Creatures you control have haste." (static)
-//! "Cascade, cascade" — two cascade triggers when this spell is cast.
+//! "Cascade, cascade" — two cascade triggers when this spell is cast, each
+//! the keyword and its own `keywords::cascade_trigger_def`.
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -24,13 +27,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(7)),
         toughness: Some(PtValue::Fixed(5)),
+        keywords: vec![KeywordAbility::Cascade, KeywordAbility::Cascade],
         ..Default::default()
     };
 
     // GAP: static — "Creatures you control have haste" is a continuous
     // ability, not a triggered/activated ability.
-    // GAP: "Cascade, cascade" fires on THIS spell's own cast; no self-cast
-    // TriggerCondition is available to host the Effect::Cascade body for this
-    // card (matches the ethersworn_sphinx precedent).
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1))
+            .with_triggered_ability(cascade_trigger_def(2)),
+    )
 }

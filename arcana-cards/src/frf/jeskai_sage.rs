@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Jeskai Sage — `{1}{U}` 1/1 Human Monk.
-//! Prowess (GAP: unsupported keyword variant).
+//! Prowess.
 //! When this creature dies, draw a card.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -23,7 +23,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(monk);
 
-    // GAP: Prowess — unsupported keyword variant.
 
     let chars = Characteristics {
         name,
@@ -33,6 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -1,11 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Khenra Spellspear // Gitaxian Spellstalker — {1}{R} Creature — Jackal Warrior // Phyrexian Jackal (2/2)
-//! Front: Trample, Prowess (GAP: Prowess not in keyword surface).
+//! Front: Trample, Prowess.
 //!   {3}{U/P}: Transform this creature. Activate only as a sorcery.
 //!   (GAP: hybrid/phyrexian mana {U/P} cost not expressible in ManaCost::parse.)
 //! Back: Trample, Ward {2}, Prowess, Prowess (each instance triggers separately).
-//!   (GAP: Prowess not in keyword surface; duplicate prowess not modeled.)
+//!   (GAP: both instances are listed, but the engine pumps a creature with
+//!   prowess once for each noncreature spell, however many instances it has.)
 //! GAP: Activated transform ability cost {3}{U/P} — phyrexian hybrid mana not supported.
 
 use arcana_core::effects::KeywordAbility;
@@ -34,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         keywords: vec![
             KeywordAbility::Trample,
-            // GAP: Prowess not in engine keyword surface.
+            KeywordAbility::Prowess,
         ],
         ..Default::default()
     };
@@ -58,7 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             keywords: vec![
                 KeywordAbility::Trample,
                 KeywordAbility::Ward(ManaCost::parse("{2}").expect("valid cost")),
-                // GAP: Prowess (x2) not in engine keyword surface.
+                KeywordAbility::Prowess,
+                KeywordAbility::Prowess,
             ],
             ..Default::default()
         },

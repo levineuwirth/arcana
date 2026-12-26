@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
                             .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT)),
-                    ),
+                    ).other_than_earlier_targets(),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 },

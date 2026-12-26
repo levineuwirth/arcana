@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     TargetRequirement {
                         filter: TargetFilter::Permanent(
                             ObjectFilter::permanent(),
-                        ),
+                        ).other_than_earlier_targets(),
                         count: TargetCount::Exactly(1),
                         controller: None,
                     },

@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Ecstatic Electromancer — `{1}{U/R}{U/R}` 2/3 Goblin Wizard.
 //! "Prowess (Whenever you cast a noncreature spell, this creature gets
-//!  +1/+1 until end of turn.)" — Prowess has no KeywordAbility variant; GAP'd.
+//!  +1/+1 until end of turn.)"
 //! "Whenever this creature enters or attacks, you may discard a card.
 //!  If you do, draw a card." — modeled as two triggers (enters, attacks),
 //!  each a discard-then-draw. The optional "may" / "if you do" linkage is
 //!  a fidelity gap (no optional-discard-then-draw primitive; OptionalPayment
 //!  is mana/life only).
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess has no KeywordAbility variant.
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

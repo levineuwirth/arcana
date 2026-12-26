@@ -3,7 +3,7 @@
 //! Elusive Otter // Grove's Bounty — `{U}` / `{X}{G}` Adventure
 //!
 //! Creature: `{U}` Creature — Otter (1/1)
-//!   Prowess. (GAP: Prowess not in engine keyword list; emitting keywords:vec![].)
+//!   Prowess.
 //!   Creatures with power less than this creature's power can't block it.
 //!   (GAP: static "can't be blocked by lower-power" not modeled.)
 //!
@@ -12,7 +12,7 @@
 //!   control. (GAP: X is an integer chosen at cast; can't model X; emitting
 //!   Vec::new().)
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
@@ -33,8 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: Prowess keyword not in engine
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
         ..Default::default()

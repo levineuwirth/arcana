@@ -1,12 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Lotus-Eye Mystics — `{3}{W}` 3/2 Human Monk.
-//! - Prowess is not in the usable KeywordAbility surface — GAP'd (keywords
-//!   left empty).
+//! - Prowess.
 //! - "When this creature enters, return target enchantment card from your
 //!   graveyard to your hand."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -37,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Prowess not in usable keyword surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -8,12 +8,11 @@
 //! may cast it for free; the rest go to the bottom in a random order).
 //!
 //! Flying is a base keyword. Affinity is a static casting-cost reduction (not a
-//! triggered/activated ability) — GAP'd. Cascade is a cast-trigger that fires
-//! as the spell is cast (before it resolves / enters); there is no "when you
-//! cast this spell" `TriggerCondition` in the demonstrated API to hang the
-//! `Effect::Cascade` body on for THIS card's own cast, so it is GAP'd here.
+//! triggered/activated ability) — GAP'd. Cascade is the keyword and its cast
+//! trigger (`keywords::cascade_trigger_def`).
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -33,13 +32,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Cascade],
         ..Default::default()
     };
 
     // GAP: Affinity for artifacts is a static casting-cost reduction.
-    // GAP: Cascade fires on this spell's own cast; no self-cast TriggerCondition
-    //      is available to host the Effect::Cascade body for this card.
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

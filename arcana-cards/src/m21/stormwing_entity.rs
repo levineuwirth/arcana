@@ -6,7 +6,7 @@
 //!   sorcery spell this turn. (Cost-reduction static — not expressible;
 //!   GAP'd.)
 //! Flying
-//! * Prowess — not in the supported keyword surface; GAP'd.
+//! * Prowess
 //! * When this creature enters, scry 2.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -34,13 +34,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
         ..Default::default()
     };
 
     // GAP: cost-reduction static "costs {2}{U} less if you've cast an instant
     // or sorcery this turn".
-    // GAP: Prowess is not an available KeywordAbility.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,

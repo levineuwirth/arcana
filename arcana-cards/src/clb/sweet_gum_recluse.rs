@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Sweet-Gum Recluse — `{4}{G}{G}` 0/3 Spider with Flash, Cascade, Reach.
 //!
-//! * Flash, Cascade, Reach.
+//! * Flash, Cascade, Reach. Cascade is the keyword and its cast trigger
+//!   (`keywords::cascade_trigger_def`).
 //! * When this creature enters, put three +1/+1 counters on each of any
 //!   number of target creatures that entered this turn. (Targets any
 //!   number of creatures and puts three +1/+1 counters on EACH chosen.
@@ -10,6 +11,7 @@
 //!   ObjectFilter refinement, so the target filter is over-permissive.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::state::GameState;
@@ -42,7 +44,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(2))
+            .with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,
