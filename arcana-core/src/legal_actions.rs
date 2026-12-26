@@ -37,8 +37,8 @@
 //!   interface will return the right action *shape* but not the full
 //!   action *space*. Registry wiring (Tasks #15–#16) fills it in.
 //! - **Activated abilities** need the same registry lookup. Stubbed.
-//! - **Alt-cost casts** (flashback, foretell, adventure) need card
-//!   keyword inspection. Stubbed.
+//! - **Ways to cast** (flashback, an Adventure, exile and the rest) are in
+//!   [`casts`]. Foretell is not modeled.
 //! - **Full combat enumeration** (power-set of attackers × defender
 //!   choices, power-set of blocker-to-attacker mappings) is
 //!   exponential; for Phase 1 we emit the empty declaration plus
@@ -51,7 +51,11 @@
 //! - **Flash** — honored: a spell with Flash can be cast at
 //!   instant speed even by its controller outside their main phase.
 
-use crate::actions::{Action, ChoiceAction};
+mod casts;
+use casts::{CastWindow, cast_variants, mode_choices};
+pub(crate) use casts::{SpellFace, castable_from_there, kicker};
+
+use crate::actions::{Action, CastModifier, ChoiceAction};
 use crate::combat::{AttackerDeclaration, BlockerDeclaration, CombatPhase, DefendingEntity};
 use crate::mana::{SpendContext, enumerate_payment_plans};
 use crate::objects::ObjectId;
@@ -66,35 +70,24 @@ use crate::zones::Zone;
 // Entry point
 // =============================================================================
 
+/// CR 601.3e — what the permanents `player` controls statically forbid them to
+/// cast (e.g. Codie, Vociferous Codex's "You can't cast permanent spells").
+/// See [`crate::registry::CastRestriction`].
+fn cast_restrictions(
+    state: &GameState, player: PlayerId, registry: &CardRegistry,
+) -> Vec<crate::registry::CastRestriction> {
+    state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|obj| obj.controller == player)
+        .filter_map(|obj| registry.get(obj.card_id)?.cant_cast)
+        .collect()
+}
+
 /// Enumerate every legal [`Action`] for the current priority-holder.
 ///
 /// The returned vector is deterministic: object ids are iterated in
 /// ascending order and action families appear in a fixed sequence
 /// (pass → concede → play-land → casts). This matters for replay and
 /// test reproducibility.
-/// CR 601.3e — does any permanent `player` controls statically forbid casting a
-/// spell with type line `types`? (e.g. Codie, Vociferous Codex's "You can't cast
-/// permanent spells".) See [`crate::registry::CastRestriction`].
-fn cast_restricted(
-    state: &GameState, player: PlayerId, registry: &CardRegistry,
-    types: crate::types::TypeLine,
-) -> bool {
-    state.objects.any_in_zone(Zone::Battlefield, |obj| {
-        obj.controller == player
-            && registry.get(obj.card_id)
-                .and_then(|d| d.cant_cast)
-                .is_some_and(|r| r.forbids(types))
-    })
-}
-
-/// The timing check every cast path shares: a spell may be cast at sorcery
-/// timing, or at instant speed when it has instant speed (an instant,
-/// flash, or a flash permission) and its caster isn't restricted to
-/// sorcery timing.
-fn cast_timing_ok(instant_speed: bool, sorcery_speed_ok: bool, sorcery_only: bool) -> bool {
-    sorcery_speed_ok || (instant_speed && !sorcery_only)
-}
-
 pub fn legal_actions(state: &GameState, registry: &CardRegistry) -> Vec<Action> {
     let _diag = crate::diag::scope(crate::diag::Scope::Legal);
     // D42 Depth 1: enumeration takes `&GameState`, so characteristics
@@ -285,8 +278,8 @@ fn enumerate_pick_subsets(
 /// cost reductions, so a reduction applies to kicker and additional mana
 /// costs. Mandatory additional costs (CR 118.8 / 118.9d) on the main face
 /// still apply. Card-type timing doesn't apply (CR 608.2g); the casting
-/// restrictions the engine models do. No cost-reduction track: delve and
-/// convoke reduce a mana cost, and none is paid. Empty when `object` isn't
+/// restrictions the engine models do. Delve, convoke and improvise are not
+/// offered, though they could pay for the additional mana. Empty when `object` isn't
 /// an exiled card `player` owns, or has no legal cast with the current
 /// floating mana pool.
 pub fn casts_without_paying(
@@ -296,9 +289,9 @@ pub fn casts_without_paying(
     object: ObjectId,
 ) -> Vec<Action> {
     let mut out = Vec::new();
-    for (face, chars, spell_ability) in resolution_cast_faces(state, registry, player, object) {
-        out.extend(free_casts_for_face(state, registry, player, object,
-            face, chars, spell_ability));
+    for face in resolution_cast_faces(state, registry, player, object) {
+        cast_variants(state, registry, player, face,
+            CastModifier::WithoutPayingManaCost { face: face.face }, &mut out);
     }
     out
 }
@@ -334,15 +327,11 @@ pub fn can_cast_without_paying(
     if !player_has_flexible_mana_source(state, player, registry) {
         return false;
     }
-    let kicker = crate::engine::kicker_cost_for(state, object);
     let min_pips = resolution_cast_faces(state, registry, player, object)
         .into_iter()
-        .filter(|(_, _, sa)| !castable_modes(state, object, player, *sa).is_empty())
-        .flat_map(|(_, chars, _)| {
-            let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-            let delta = cast_cost_delta(state, registry, object, chars, player);
-            combine_cost_variants(&crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta)
-        })
+        .filter(|f| has_castable_mode(state, player, f))
+        .flat_map(|f| f.extra_costs(state, registry, player, &f.keywords(state))
+            .totals(&crate::mana::ManaCost::default()))
         .map(|(cost, _)| total_pips(&cost))
         .min();
     min_pips.is_some_and(|need| avail.total() >= need as usize)
@@ -356,53 +345,17 @@ fn resolution_cast_faces<'a>(
 ) -> Vec<SpellFace<'a>> {
     let Some(obj) = state.objects.get(object) else { return Vec::new() };
     if !obj.zone.is_exile() || obj.owner != player { return Vec::new(); }
-    if state.spell_cast_limit_reached(obj, player) { return Vec::new(); }
     // A player restricted to sorcery timing (Teferi, Time Raveler) can't
     // cast during a resolution: the resolving object is still on the
     // stack, so it is never a time they could cast a sorcery (CR 307.5,
     // 608.2g).
     // The card stays where it is (A1.5aa).
     if state.casts_restricted_to_sorcery_timing(player) { return Vec::new(); }
-    spell_faces(obj, registry).into_iter()
-        .filter(|(_, chars, _)| !cast_restricted(state, player, registry, chars.types))
+    let bans = cast_restrictions(state, player, registry);
+    SpellFace::all(obj, registry)
+        .filter(|f| !f.past_the_limit(state, player)
+            && !bans.iter().any(|b| b.forbids(f.chars.types)))
         .collect()
-}
-
-/// A spell face of a card: which face, its characteristics and its spell
-/// ability.
-type SpellFace<'a> = (crate::actions::CastFace, &'a crate::objects::Characteristics,
-                      Option<&'a crate::registry::SpellAbilityDef>);
-
-/// The faces `obj` has as a spell (CR 709.3): its main face, a split
-/// card's right half, an Adventure, a modal double-faced card's back. A
-/// land face is not a spell. CR 711.4 — a split card's main face is its
-/// left half.
-fn spell_faces<'a>(
-    obj: &'a crate::objects::GameObject, registry: &'a CardRegistry,
-) -> Vec<SpellFace<'a>> {
-    use crate::actions::CastFace;
-    let def = registry.get(obj.card_id);
-    let alt = def.and_then(|d| d.alternate_face.as_ref());
-    let mut faces: Vec<SpellFace<'a>> = Vec::new();
-    let main_chars = match (def, alt.and_then(|af| af.as_split())) {
-        (Some(d), Some(_)) => &d.base_characteristics,
-        _ => &obj.characteristics,
-    };
-    if !main_chars.types.is_land() {
-        faces.push((CastFace::Main, main_chars, def.and_then(|d| d.spell_ability.as_ref())));
-    }
-    if let Some(f) = alt.and_then(|af| af.as_split()) {
-        faces.push((CastFace::SplitRight, &f.characteristics, f.spell_ability.as_ref()));
-    }
-    if let Some(f) = alt.and_then(|af| af.as_adventure()) {
-        faces.push((CastFace::Adventure, &f.characteristics, f.spell_ability.as_ref()));
-    }
-    if let Some(f) = alt.and_then(|af| af.as_mdfc()) {
-        if !f.characteristics.types.is_land() {
-            faces.push((CastFace::MdfcBack, &f.characteristics, f.spell_ability.as_ref()));
-        }
-    }
-    faces
 }
 
 /// The generic-cost delta for `caster` casting `object` as the face
@@ -776,52 +729,6 @@ fn mandatory_additional_cost_variants(
     acc
 }
 
-/// Combine a cast's base mana cost, optional kicker cost, mandatory
-/// additional cost variants, and CR 601.2f `delta` (taxes less reductions).
-///
-/// Per CR 601.2f, additional mana costs (kicker and [`SpellAdditionalCost::PayMana`])
-/// are summed with the base/alternative cost BEFORE `delta` is applied, so
-/// cost reductions reach their generic component too.
-fn combine_cost_variants(
-    base: &crate::mana::ManaCost,
-    kicker: Option<&crate::mana::ManaCost>,
-    mandatory: &[(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)],
-    delta: i32,
-) -> Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> {
-    let mut out = Vec::with_capacity(mandatory.len() * if kicker.is_some() { 2 } else { 1 });
-    for (mand_mana, mand_pay) in mandatory {
-        let mut cost = base.clone();
-        cost.components.extend(mand_mana.components.iter().copied());
-        out.push((cost.with_generic_delta(delta), mand_pay.clone()));
-    }
-    if let Some(kc) = kicker {
-        for (mand_mana, mand_pay) in mandatory {
-            let mut cost = base.clone();
-            cost.components.extend(kc.components.iter().copied());
-            cost.components.extend(mand_mana.components.iter().copied());
-            let mut pay = Vec::with_capacity(mand_pay.len() + 1);
-            pay.push(crate::actions::AdditionalCostPayment::Kicker);
-            pay.extend(mand_pay.iter().cloned());
-            out.push((cost.with_generic_delta(delta), pay));
-        }
-    }
-    out
-}
-
-/// True if at least one legal cost variant of a cast owes non-zero mana
-/// after applying `delta`. Used to decide whether a resolution-time cast
-/// choice opens a mana-tapping window (A1.5cd).
-fn any_variant_owes_mana(
-    base: &crate::mana::ManaCost,
-    kicker: Option<&crate::mana::ManaCost>,
-    mandatory: &[(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)],
-    delta: i32,
-) -> bool {
-    combine_cost_variants(base, kicker, mandatory, delta)
-        .iter()
-        .any(|(cost, _)| !cost.is_empty())
-}
-
 /// Can a free cast of `object` by `player` ask for mana at all: a kicker,
 /// a mandatory additional mana cost, or a cost increase on a face it may be
 /// cast as (CR 601.2f)? A cast that owes nothing asks for no payment, so it
@@ -829,13 +736,10 @@ fn any_variant_owes_mana(
 fn free_cast_can_owe_mana(
     state: &GameState, registry: &CardRegistry, player: PlayerId, object: ObjectId,
 ) -> bool {
-    let kicker = crate::engine::kicker_cost_for(state, object);
-    resolution_cast_faces(state, registry, player, object).into_iter().any(|(_, chars, spell_ability)| {
-        if castable_modes(state, object, player, spell_ability).is_empty() { return false; }
-        let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-        let delta = cast_cost_delta(state, registry, object, chars, player);
-        any_variant_owes_mana(&crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta)
-    })
+    resolution_cast_faces(state, registry, player, object).iter().any(|f|
+        has_castable_mode(state, player, f)
+            && f.extra_costs(state, registry, player, &f.keywords(state))
+                .can_owe_mana(&crate::mana::ManaCost::default()))
 }
 
 /// The casts of the exiled card `object` its owner `player` may make at
@@ -856,68 +760,23 @@ pub fn casts_during_resolution(
     player: PlayerId,
     object: ObjectId,
 ) -> Vec<Action> {
-    let kicker = crate::engine::kicker_cost_for(state, object);
-    let pool = &state.player(player).mana_pool;
     let mut out = Vec::new();
-    for (face, chars, spell_ability) in resolution_cast_faces(state, registry, player, object) {
-        // CR 118.6 — a face with no mana cost can't be paid for.
-        let Some(printed) = chars.mana_cost.clone() else { continue };
-        let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-        if mandatory.is_empty() { continue; }
-        let delta = cast_cost_delta(state, registry, object, chars, player);
-        let ctx = SpendContext::for_spell(chars.types, chars.colors);
-        let has_x = printed.x_count() > 0;
-        let x_values: Vec<u32> = if has_x { (0..=pool.total() as u32).collect() } else { vec![0] };
-        for (modes, selections) in castable_modes(state, object, player, spell_ability) {
-            for &x in &x_values {
-                let base = if has_x { printed.with_x_expanded(x) } else { printed.clone() };
-                let variants = combine_cost_variants(&base, kicker.as_ref(), &mandatory, delta);
-                for (cost, additional_costs) in &variants {
-                    let life = life_left_to_pay(state, player, additional_costs);
-                    for plan in enumerate_payment_plans(cost, pool, life, None, &ctx) {
-                        for targets in &selections {
-                            out.push(Action::CastSpell {
-                                object_id: object,
-                                targets: targets.clone(),
-                                modes: modes.clone(),
-                                mana_payment: plan.clone(),
-                                additional_costs: additional_costs.clone(),
-                                x_value: has_x.then_some(x),
-                                cast_modifier: crate::actions::CastModifier::DuringResolution { face },
-                                cost_reductions: crate::actions::CostReductions::default(),
-                            });
-                        }
-                    }
-                }
-            }
-        }
+    for face in resolution_cast_faces(state, registry, player, object) {
+        cast_variants(state, registry, player, face,
+            CastModifier::DuringResolution { face: face.face }, &mut out);
     }
     out
 }
 
-/// The mode combinations of a spell face that have a legal target
-/// selection, each with its selections; a non-modal face has the one
-/// empty combination.
-fn castable_modes(
-    state: &GameState,
-    object: ObjectId,
-    player: PlayerId,
-    spell_ability: Option<&crate::registry::SpellAbilityDef>,
-) -> Vec<(Vec<crate::stack::ModeChoice>, Vec<TargetSelection>)> {
-    let combos: Vec<Vec<crate::stack::ModeChoice>> =
-        match spell_ability.and_then(|sa| sa.modal.as_ref()) {
-            None => vec![Vec::new()],
-            Some(modal) => enumerate_mode_combinations(modal)
-                .into_iter().map(|c| vec![c]).collect(),
-        };
-    combos.into_iter().filter_map(|modes| {
-        let reqs: Vec<TargetRequirement> = match spell_ability {
-            Some(sa) => crate::registry::effective_target_requirements(sa, &modes),
-            None => Vec::new(),
-        };
-        let selections = enumerate_target_selections(&reqs, state, object, player);
-        (!selections.is_empty()).then_some((modes, selections))
-    }).collect()
+/// Does `face` have a choice of modes with a legal target selection? One
+/// that isn't modal has the one choice of none.
+fn has_castable_mode(state: &GameState, player: PlayerId, face: &SpellFace<'_>) -> bool {
+    mode_choices(face.ability).iter().any(|modes| {
+        let requirements = face.ability
+            .map(|a| crate::registry::effective_target_requirements(a, modes))
+            .unwrap_or_default();
+        !enumerate_target_selections(&requirements, state, face.obj.id, player).is_empty()
+    })
 }
 
 /// Can a cast of `object` during a resolution ask `player` for mana: is
@@ -929,72 +788,10 @@ fn castable_modes(
 fn resolution_cast_can_owe_mana(
     state: &GameState, registry: &CardRegistry, player: PlayerId, object: ObjectId,
 ) -> bool {
-    let kicker = crate::engine::kicker_cost_for(state, object);
-    resolution_cast_faces(state, registry, player, object).into_iter()
-        .any(|(_, chars, spell_ability)| {
-            let Some(printed) = chars.mana_cost.as_ref() else { return false };
-            if castable_modes(state, object, player, spell_ability).is_empty() { return false; }
-            let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-            let delta = cast_cost_delta(state, registry, object, chars, player);
-            any_variant_owes_mana(printed, kicker.as_ref(), &mandatory, delta)
-        })
-}
-
-/// Expand a free cast after the caller has checked its zone, permission,
-/// timing and per-turn limit. Both windows pay the same supported costs.
-fn free_casts_for_face(
-    state: &GameState,
-    registry: &CardRegistry,
-    player: PlayerId,
-    object: ObjectId,
-    face: crate::actions::CastFace,
-    chars: &crate::objects::Characteristics,
-    spell_ability: Option<&crate::registry::SpellAbilityDef>,
-) -> Vec<Action> {
-    let kicker = crate::engine::kicker_cost_for(state, object);
-    let mut out = Vec::new();
-    if cast_restricted(state, player, registry, chars.types) { return Vec::new(); }
-    let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
-    if mandatory.is_empty() { return Vec::new(); }
-    let delta = cast_cost_delta(state, registry, object, chars, player);
-    let ctx = SpendContext::for_spell(chars.types, chars.colors);
-    let x_value = chars.mana_cost.as_ref().filter(|c| c.x_count() > 0).map(|_| 0);
-    let variants = combine_cost_variants(
-        &crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta);
-    let mode_combos: Vec<Vec<crate::stack::ModeChoice>> =
-        match spell_ability.and_then(|sa| sa.modal.as_ref()) {
-            None => vec![Vec::new()],
-            Some(modal) => enumerate_mode_combinations(modal)
-                .into_iter().map(|c| vec![c]).collect(),
-        };
-    for modes in &mode_combos {
-        let reqs: Vec<TargetRequirement> = match spell_ability {
-            Some(sa) => crate::registry::effective_target_requirements(sa, modes),
-            None => Vec::new(),
-        };
-        let selections = enumerate_target_selections(&reqs, state, object, player);
-        if selections.is_empty() { continue; }
-        for (cost, additional_costs) in &variants {
-            let plans = enumerate_payment_plans(
-                cost, &state.player(player).mana_pool,
-                life_left_to_pay(state, player, additional_costs), None, &ctx);
-            for plan in &plans {
-                for targets in &selections {
-                    out.push(Action::CastSpell {
-                        object_id: object,
-                        targets: targets.clone(),
-                        modes: modes.clone(),
-                        mana_payment: plan.clone(),
-                        additional_costs: additional_costs.clone(),
-                        x_value,
-                        cast_modifier: crate::actions::CastModifier::WithoutPayingManaCost { face },
-                        cost_reductions: crate::actions::CostReductions::default(),
-                    });
-                }
-            }
-        }
-    }
-    out
+    resolution_cast_faces(state, registry, player, object).iter().any(|f|
+        f.chars.mana_cost.as_ref().is_some_and(|printed|
+            has_castable_mode(state, player, f)
+                && f.extra_costs(state, registry, player, &f.keywords(state)).can_owe_mana(printed)))
 }
 
 /// Enumerate legal responses to `state.pending_choice`. Most kinds are fully
@@ -1578,7 +1375,7 @@ fn attack_slots(state: &GameState, active: PlayerId) -> AttackSlots {
         pws.sort();
         found.extra_defenders.extend(pws.into_iter().map(DefendingEntity::Planeswalker));
         let mut battles: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-            .filter(|o| o.controller == opp && o.characteristics.types.is_battle())
+            .filter(|o| o.controller == opp && state.types_now(o).is_battle())
             .map(|o| o.id).collect();
         battles.sort();
         found.extra_defenders.extend(battles.into_iter().map(DefendingEntity::Battle));
@@ -2097,18 +1894,13 @@ fn legal_priority_actions(
     };
     let top_lib_land = top_lib.filter(|&t|
         state.objects.get(t).is_some_and(|o| o.is_land()));
-    let top_lib_cast = top_lib.filter(|&t|
-        state.objects.get(t).is_some_and(|o| !o.is_land()));
-
     // Play a land. CR 712.4 — an MDFC whose back face is a land is
     // playable as the back face via `PlayLand { mdfc_back: true }`,
     // counting the same single land drop as any other land play.
     // Only one of the two faces can be chosen per play — the agent
     // picks which face the drop goes to.
     if can_play_land_now(state, player) {
-        let mut land_ids = sorted_ids_in_zone(state, Zone::Hand(player));
-        land_ids.extend(top_lib_land);
-        for id in land_ids {
+        for id in sorted_ids_in_zone(state, Zone::Hand(player)).into_iter().chain(top_lib_land) {
             let obj = state.objects.get(id).unwrap();
             if obj.is_land() {
                 actions.push(Action::PlayLand {
@@ -2131,829 +1923,30 @@ fn legal_priority_actions(
         }
     }
 
-    // Cast spells from hand.
-    let sorcery_speed_ok = player == state.active_player()
-        && state.turn.is_main_phase()
-        && state.stack_is_empty();
-    // Teferi, Time Raveler: an opponent's instant speed is gone, for this
-    // loop and every alternative-zone loop below (A1.5aa).
-    let sorcery_only = state.casts_restricted_to_sorcery_timing(player);
-
-    let mut cast_ids = sorted_ids_in_zone(state, Zone::Hand(player));
-    cast_ids.extend(top_lib_cast);
-    for id in cast_ids {
-        let obj = state.objects.get(id).unwrap();
-        if obj.is_land() { continue; } // not a cast
-        // Rule of Law-class restriction: can't cast if a per-turn
-        // spell-cast limit on this player is already met.
-        if state.spell_cast_limit_reached(obj, player) { continue; }
-        // CR 702.8 — Flash lets a non-instant be cast any time its
-        // controller could cast an instant. A "cast as though it had
-        // flash" timing permission (Vedalken Orrery) grants the same.
-        let is_instant_speed = obj.is_instant()
-            || state.has_keyword(id, &crate::effects::KeywordAbility::Flash)
-            || state.can_cast_as_though_flash(obj, player);
-        if !cast_timing_ok(is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        // CR 711.4 — for a Split card the object's off-stack chars are
-        // the combined view; a Normal cast dispatches the left half,
-        // so cost, types, and colors come from `base_characteristics`.
-        // For every other card, `base_characteristics` and
-        // `obj.characteristics` agree in hand (no swap has occurred).
-        let cast_chars: &crate::objects::Characteristics = registry.get(obj.card_id)
-            .filter(|def| def.alternate_face.as_ref()
-                .and_then(|af| af.as_split()).is_some())
-            .map(|def| &def.base_characteristics)
-            .unwrap_or(&obj.characteristics);
-
-        // The card's own alternative cost keeps this loop's normal timing
-        // and cast-limit checks. It never grants another zone or face, and
-        // does not require a payable printed mana cost.
-        if crate::engine::hand_free_cast_permitted(state, registry, player, id,
-            crate::actions::CastFace::Main)
-        {
-            actions.extend(free_casts_for_face(state, registry, player, id,
-                crate::actions::CastFace::Main, cast_chars,
-                registry.get(obj.card_id).and_then(|def| def.spell_ability.as_ref())));
-        }
-
-        let Some(printed_cost) = cast_chars.mana_cost.clone() else { continue; };
-        // CR 601.3e — static casting restrictions a permanent imposes on its
-        // controller (e.g. Codie, Vociferous Codex: "You can't cast permanent
-        // spells"). The spell simply isn't enumerated as castable.
-        if cast_restricted(state, player, registry, cast_chars.types) { continue; }
-        // CR 601.2f — cost modifiers (Chill / Sphere of Resistance /
-        // Arcane Melee class) adjust the generic component of the total
-        // cost: the mana cost with X's value, plus additional costs
-        // (kicker). Applied below, after X and kicker, so a reduction
-        // reaches their generic too.
-        let cost_delta = cast_cost_delta(state, registry, id, cast_chars, player);
-
-        let ctx = SpendContext::for_spell(
-            cast_chars.types, cast_chars.colors);
-
-        // Target requirements and mode combinations. Modal spells
-        // (CR 700.2) generate `C(N,k)` distinct mode subsets for each
-        // `k` in `[min_modes, max_modes]`; each subset has its own
-        // effective target list. Non-modal spells produce a single
-        // subset (the empty mode choice).
-        //
-        // DEBT: many-target modal cards (Aminatou's Augury, etc.) will
-        // hit the Cartesian blow-up of (mode_combo) × (target_selection);
-        // reuse the dedup-by-characteristic-equivalence helper from
-        // delve/improvise enumeration when that regime is reached.
-        let spell_ability = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref());
-        let mode_combos: Vec<Vec<crate::stack::ModeChoice>> =
-            match spell_ability.and_then(|sa| sa.modal.as_ref()) {
-                None => vec![Vec::new()],
-                Some(modal) => enumerate_mode_combinations(modal)
-                    .into_iter().map(|c| vec![c]).collect(),
-            };
-
-        // X-value enumeration (CR 107.3 / 601.2b). If the cost has
-        // `{X}`, the caster picks a non-negative integer at cast
-        // time. Upper bound: total mana in pool (a safe over-
-        // approximation — the mana solver filters infeasible
-        // expansions when the colored fixed-portion leaves
-        // insufficient generic room). Each X value becomes a
-        // distinct emitted action — X=5 and X=6 produce different
-        // game outcomes since effects reference the X variable.
-        let has_x = printed_cost.x_count() > 0;
-        let x_values: Vec<u32> = if has_x {
-            let max_x = state.player(player).mana_pool.total() as u32;
-            (0..=max_x).collect()
-        } else {
-            vec![0]  // sentinel; x_value field set to None below
-        };
-
-        // Cost reductions: delve (CR 702.66), convoke (CR 702.51),
-        // improvise (CR 702.127). These compose at the rules level
-        // but are enumerated as independent tracks for v1 — no
-        // printed card has more than one, and joint-enumeration
-        // would combinatorially cross-product.
-        //
-        //   each track emitted when its keyword is present
-        //   no joint (delve+convoke / delve+improvise / convoke+
-        //   improvise / all-three) enumeration in v1
-        //
-        // When a real card combines keywords, extend here to either
-        // emit joint products with careful dedup, or switch to the
-        // Shape B-full substep pipeline.
-        let delve_available = crate::engine::has_delve(state, id);
-        let convoke_available = crate::engine::has_convoke(state, id);
-        let improvise_available = crate::engine::has_improvise(state, id);
-        // Kicker availability (CR 702.32). If present, we enumerate an
-        // unkicked and a kicked variant for each (mode, x, reduction)
-        // tuple. The kicker mana cost is concatenated onto the base
-        // cost so the mana solver sizes the plan against the combined
-        // total; the `AdditionalCostPayment::Kicker` flag on the
-        // emitted action is a snapshot marker only (the actual mana
-        // is in `mana_payment`).
-        let kicker_cost_opt = crate::engine::kicker_cost_for(state, id);
-        let mandatory_variants =
-            mandatory_additional_cost_variants(state, registry, id, cast_chars, player);
-        if mandatory_variants.is_empty() { continue; }
-
-        for modes in &mode_combos {
-            // Effective target requirements for this mode combo.
-            // Non-modal spells' `modes` is empty — the helper returns
-            // the flat `target_requirements`. Modal spells concatenate
-            // the chosen clauses' requirements in card order.
-            let effective_reqs: Vec<TargetRequirement> = match spell_ability {
-                Some(sa) => crate::registry::effective_target_requirements(sa, modes),
-                None => Vec::new(),
-            };
-            let target_selections =
-                enumerate_target_selections(&effective_reqs, state, id, player);
-            // Mode combo has a clause with no legal targets → skip.
-            if target_selections.is_empty() { continue; }
-
-        for &x in &x_values {
-            // Expand X into Generic(x) before cost-reduction tracks
-            // see the cost. Delve / improvise reduce generic; X
-            // expansion creates generic to reduce, so the ordering
-            // is X-first-then-reductions.
-            let base_cost = if has_x {
-                printed_cost.with_x_expanded(x)
-            } else {
-                printed_cost.clone()
-            };
-            let x_value = if has_x { Some(x) } else { None };
-
-            // Additional-cost fork: combine base cost with any mandatory
-            // additional cost branches (CR 118.8) and optional kicker
-            // (CR 702.32), then apply CR 601.2f cost modifiers/reductions.
-            let cost_variants = combine_cost_variants(
-                &base_cost, kicker_cost_opt.as_ref(), &mandatory_variants, cost_delta);
-
-            for (cost, kicker_additional) in &cost_variants {
-            let gen_cap = generic_total(cost);
-
-            // --- Delve track (only generic pips reducible) ----------
-            let delve_subsets: Vec<Vec<ObjectId>> =
-                if delve_available && gen_cap > 0 {
-                    let already_exiled: Vec<ObjectId> = kicker_additional.iter()
-                        .filter_map(|p| match p {
-                            crate::actions::AdditionalCostPayment::ExileFromGraveyard(ids) => Some(ids.as_slice()),
-                            _ => None,
-                        })
-                        .flatten()
-                        .copied()
-                        .collect();
-                    enumerate_delve_subsets(state, player, gen_cap as usize, &already_exiled)
-                } else {
-                    vec![Vec::new()]
-                };
-            for subset in &delve_subsets {
-                let reduced_cost = if subset.is_empty() {
-                    cost.clone()
-                } else {
-                    reduce_generic_cost(cost, subset.len() as u32)
-                };
-                let plans = enumerate_payment_plans(
-                    &reduced_cost, &state.player(player).mana_pool,
-                    life_left_to_pay(state, player, kicker_additional), None, &ctx);
-                for plan in plans {
-                    for targets in &target_selections {
-                        actions.push(Action::CastSpell {
-                            object_id: id,
-                            targets: targets.clone(),
-                            modes: modes.clone(),
-                            mana_payment: plan.clone(),
-                            additional_costs: kicker_additional.clone(),
-                            x_value,
-                            cast_modifier: if Some(id) == top_lib_cast {
-                                crate::actions::CastModifier::TopOfLibrary
-                            } else {
-                                crate::actions::CastModifier::None
-                            },
-                            cost_reductions: crate::actions::CostReductions {
-                                delve_exiles: if delve_available {
-                                    Some(subset.clone())
-                                } else {
-                                    None
-                                },
-                                convoke_taps: None,
-                                improvise_taps: None,
-                            },
-                        });
-                    }
-                }
-            }
-
-            // --- Convoke track --------------------------------------
-            if convoke_available && !delve_available && !improvise_available {
-                let pip_cap = total_pips(cost) as usize;
-                let convoke_subsets = if pip_cap > 0 {
-                    enumerate_convoke_subsets(state, player, pip_cap)
-                } else {
-                    vec![Vec::new()]
-                };
-                for c_subset in &convoke_subsets {
-                    let assignments = enumerate_convoke_assignments(state, c_subset);
-                    for assignment in assignments {
-                        let Some(reduced_cost) =
-                            reduce_cost_by_convoke(cost, &assignment)
-                        else { continue; };
-                        let plans = enumerate_payment_plans(
-                            &reduced_cost, &state.player(player).mana_pool,
-                            life_left_to_pay(state, player, kicker_additional),
-                            None, &ctx);
-                        if plans.is_empty() { continue; }
-                        let convoke_taps: Vec<crate::actions::ConvokeAssignment> =
-                            c_subset.iter().zip(assignment.iter())
-                                .map(|(&creature, &payment)|
-                                    crate::actions::ConvokeAssignment {
-                                        creature, payment,
-                                    })
-                                .collect();
-                        for plan in &plans {
-                            for targets in &target_selections {
-                                actions.push(Action::CastSpell {
-                                    object_id: id,
-                                    targets: targets.clone(),
-                                    modes: modes.clone(),
-                                    mana_payment: plan.clone(),
-                                    additional_costs: kicker_additional.clone(),
-                                    x_value,
-                                    cast_modifier:
-                                        crate::actions::CastModifier::None,
-                                    cost_reductions:
-                                        crate::actions::CostReductions {
-                                            delve_exiles: None,
-                                            convoke_taps: Some(
-                                                convoke_taps.clone()),
-                                            improvise_taps: None,
-                                        },
-                                });
-                            }
-                        }
-                    }
-                }
-            }
-
-            // --- Improvise track ------------------------------------
-            if improvise_available && !delve_available && !convoke_available {
-                let improvise_subsets = if gen_cap > 0 {
-                    enumerate_improvise_subsets(state, player, gen_cap as usize)
-                } else {
-                    vec![Vec::new()]
-                };
-                for subset in &improvise_subsets {
-                    let reduced_cost = if subset.is_empty() {
-                        cost.clone()
-                    } else {
-                        reduce_generic_cost(cost, subset.len() as u32)
-                    };
-                    let plans = enumerate_payment_plans(
-                        &reduced_cost, &state.player(player).mana_pool,
-                        life_left_to_pay(state, player, kicker_additional), None, &ctx);
-                    for plan in plans {
-                        for targets in &target_selections {
-                            actions.push(Action::CastSpell {
-                                object_id: id,
-                                targets: targets.clone(),
-                                modes: modes.clone(),
-                                mana_payment: plan.clone(),
-                                additional_costs: kicker_additional.clone(),
-                                x_value,
-                                cast_modifier: crate::actions::CastModifier::None,
-                                cost_reductions: crate::actions::CostReductions {
-                                    delve_exiles: None,
-                                    convoke_taps: None,
-                                    improvise_taps: Some(subset.clone()),
-                                },
-                            });
-                        }
-                    }
-                }
-            }
-            }
-        }
-        }
-    }
+    // Cast spells: from hand, then the top of the library.
+    let casts = CastWindow::new(state, registry, player);
+    let hand = sorted_ids_in_zone(state, Zone::Hand(player));
+    for &id in &hand { casts.offer(id, CastModifier::None, &mut actions); }
+    if let Some(top) = top_lib { casts.offer(top, CastModifier::TopOfLibrary, &mut actions); }
 
     // Activated abilities of controlled permanents.
     actions.extend(enumerate_activation_actions(state, player, registry));
 
-    // Flashback casts from the player's own graveyard (CR 702.33).
-    // Timing reuses the same sorcery/instant check as the hand path —
-    // flashback does not grant flash.
+    // Cast spells every other way. The order is part of the contract: an
+    // action is named by its place in the list.
     for id in sorted_ids_in_zone(state, Zone::Graveyard(player)) {
-        let obj = state.objects.get(id).unwrap();
-        if obj.is_land() { continue; }
-        if state.spell_cast_limit_reached(obj, player) { continue; }
-        let is_instant_speed = obj.is_instant()
-            || state.has_keyword(id, &crate::effects::KeywordAbility::Flash)
-            || state.can_cast_as_though_flash(obj, player);
-        if !cast_timing_ok(is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        // Layer-aware lookup: honors Snapcaster-style granted flashback.
-        // If a card ever has multiple flashback keywords (grants stack,
-        // CR 702.33c), enumerate each separately.
-        let flashback_costs = crate::engine::all_flashback_costs_for(state, id);
-        if flashback_costs.is_empty() { continue; }
-        let mandatory_variants =
-            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
-        if mandatory_variants.is_empty() { continue; }
-
-        // Modes are chosen as for any cast (CR 601.2b, 700.2a), and each
-        // mode subset owns its targets. A modal spell offered without a
-        // mode would be rejected by `apply_cast_spell` and offered again.
-        let spell_ability = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref());
-        let mode_combos: Vec<Vec<crate::stack::ModeChoice>> =
-            match spell_ability.and_then(|sa| sa.modal.as_ref()) {
-                None => vec![Vec::new()],
-                Some(modal) => enumerate_mode_combinations(modal)
-                    .into_iter().map(|c| vec![c]).collect(),
-            };
-        let mode_targets: Vec<(Vec<crate::stack::ModeChoice>, TargetSelection)> =
-            mode_combos.into_iter().flat_map(|modes| {
-                let reqs = spell_ability
-                    .map(|sa| crate::registry::effective_target_requirements(sa, &modes))
-                    .unwrap_or_default();
-                enumerate_target_selections(&reqs, state, id, player)
-                    .into_iter().map(move |targets| (modes.clone(), targets))
-            }).collect();
-
-        for printed_fb_cost in flashback_costs {
-            // TODO(delve-on-flashback): no card in current Standard has
-            // both flashback and delve, but composition is legal per
-            // the CR. When a card arrives, enumerate delve subsets
-            // here — the subtle part is excluding the cast-source
-            // itself from delve candidates (its zone at cost-payment
-            // time in our atomic pipeline is still Graveyard, not
-            // Stack).
-            let ctx = SpendContext::for_spell(
-                obj.characteristics.types, obj.characteristics.colors);
-
-            // Flashback-cost X enumeration mirrors the hand-cast
-            // block. The granted flashback cost may carry its own
-            // `{X}` (uncommon but legal — e.g. hypothetical granted
-            // flashback on an X-cost spell via Snapcaster-style
-            // effects).
-            let has_x = printed_fb_cost.x_count() > 0;
-            let x_values: Vec<u32> = if has_x {
-                let max_x = state.player(player).mana_pool.total() as u32;
-                (0..=max_x).collect()
-            } else {
-                vec![0]
-            };
-
-            for &x in &x_values {
-                let base_cost = if has_x {
-                    printed_fb_cost.with_x_expanded(x)
-                } else {
-                    printed_fb_cost.clone()
-                };
-                let x_value = if has_x { Some(x) } else { None };
-                let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
-                for (cost, additional_costs) in &variants {
-                    let plans = enumerate_payment_plans(
-                        cost, &state.player(player).mana_pool,
-                        life_left_to_pay(state, player, additional_costs), None, &ctx);
-                    for plan in plans {
-                        for (modes, targets) in &mode_targets {
-                            actions.push(Action::CastSpell {
-                                object_id: id,
-                                targets: targets.clone(),
-                                modes: modes.clone(),
-                                mana_payment: plan.clone(),
-                                additional_costs: additional_costs.clone(),
-                                x_value,
-                                cast_modifier: crate::actions::CastModifier::Flashback,
-                                cost_reductions: crate::actions::CostReductions::default(),
-                            });
-                        }
-                    }
-                }
-            }
-        }
+        casts.offer(id, CastModifier::Flashback, &mut actions);
     }
-
-    // Madness casts from exile (CR 702.34). Walks the exile zone for
-    // cards this player owns that were routed there via the madness
-    // discard-replacement (indicated by `madness_pending=true`).
-    // Each emits a CastSpell with `CastModifier::Madness` using the
-    // card's madness cost.
-    for id in sorted_ids_in_zone(state, Zone::Exile) {
-        let Some(obj) = state.objects.get(id) else { continue; };
-        if obj.owner != player { continue; }
-        if !obj.madness_pending { continue; }
-        if obj.is_land() { continue; }
-        // Madness-cast obeys the same sorcery/instant speed rule as
-        // the printed card — an instant's madness can be paid any
-        // time, a sorcery's madness is still sorcery-speed.
-        let is_instant_speed = obj.is_instant()
-            || state.has_keyword(id, &crate::effects::KeywordAbility::Flash);
-        if !cast_timing_ok(is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        let Some(madness_cost) = crate::engine::madness_cost_for(state, id)
-            else { continue; };
-        let mandatory_variants =
-            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
-        if mandatory_variants.is_empty() { continue; }
-
-        // Modes are chosen as for any cast (CR 601.2b, 700.2a), and each
-        // mode subset owns its targets. A modal spell offered without a
-        // mode is rejected by `apply_cast_spell` and offered again.
-        let spell_ability = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref());
-        let mode_targets = castable_modes(state, id, player, spell_ability);
-        if mode_targets.is_empty() { continue; }
-
-        let ctx = SpendContext::for_spell(
-            obj.characteristics.types, obj.characteristics.colors);
-
-        let has_x = madness_cost.x_count() > 0;
-        let x_values: Vec<u32> = if has_x {
-            let max_x = state.player(player).mana_pool.total() as u32;
-            (0..=max_x).collect()
-        } else {
-            vec![0]
-        };
-
-        for &x in &x_values {
-            let base_cost = if has_x {
-                madness_cost.with_x_expanded(x)
-            } else {
-                madness_cost.clone()
-            };
-            let x_value = if has_x { Some(x) } else { None };
-            let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
-            for (cost, additional_costs) in &variants {
-                let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool,
-                    life_left_to_pay(state, player, additional_costs), None, &ctx);
-                for plan in plans {
-                    for (modes, selections) in &mode_targets {
-                        for targets in selections {
-                            actions.push(Action::CastSpell {
-                                object_id: id,
-                                targets: targets.clone(),
-                                modes: modes.clone(),
-                                mana_payment: plan.clone(),
-                                additional_costs: additional_costs.clone(),
-                                x_value,
-                                cast_modifier: crate::actions::CastModifier::Madness,
-                                cost_reductions: crate::actions::CostReductions::default(),
-                            });
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // MDFC back-face casts from hand (CR 712.4). Walks the hand for
-    // cards whose registry definition declares an MDFC back face that
-    // is a SPELL (non-land — land backs are played via the land-play
-    // block above). Uses the back face's own mana cost, target
-    // requirements, and type for speed-gating.
-    //
-    // No exile routing or post-cast flag: an MDFC back-face creature
-    // resolves to the battlefield normally; an MDFC back-face
-    // instant/sorcery resolves its effect and goes to graveyard via
-    // the standard paths. The front face is NOT enumerated here —
-    // the main hand-cast loop already offers it when applicable.
-    for id in sorted_ids_in_zone(state, Zone::Hand(player)) {
-        let Some(obj) = state.objects.get(id) else { continue; };
-        let Some(def) = registry.get(obj.card_id) else { continue; };
-        let Some(back) = def.alternate_face.as_ref()
-            .and_then(|af| af.as_mdfc()) else { continue; };
-        if back.characteristics.types.is_land() { continue; }
-        let Some(back_cost) = back.characteristics.mana_cost.clone()
-            else { continue; };
-        let back_cost = back_cost.with_generic_delta(
-            cast_cost_delta(state, registry, id, &back.characteristics, player));
-
-        let back_is_instant_speed = back.characteristics.types.is_instant();
-        if !cast_timing_ok(back_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        let reqs: Vec<TargetRequirement> = back.spell_ability.as_ref()
-            .map(|sa| sa.target_requirements.clone())
-            .unwrap_or_default();
-        let target_selections = enumerate_target_selections(&reqs, state, id, player);
-        if target_selections.is_empty() { continue; }
-
-        let ctx = SpendContext::for_spell(
-            back.characteristics.types, back.characteristics.colors);
-
-        let has_x = back_cost.x_count() > 0;
-        let x_values: Vec<u32> = if has_x {
-            let max_x = state.player(player).mana_pool.total() as u32;
-            (0..=max_x).collect()
-        } else {
-            vec![0]
-        };
-
-        for &x in &x_values {
-            let cost = if has_x {
-                back_cost.with_x_expanded(x)
-            } else {
-                back_cost.clone()
-            };
-            let x_value = if has_x { Some(x) } else { None };
-            let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool,
-                life_left_to_pay(state, player, &[]), None, &ctx);
-            for plan in plans {
-                for targets in &target_selections {
-                    actions.push(Action::CastSpell {
-                        object_id: id,
-                        targets: targets.clone(),
-                        modes: Vec::new(),
-                        mana_payment: plan.clone(),
-                        additional_costs: Vec::new(),
-                        x_value,
-                        cast_modifier: crate::actions::CastModifier::MdfcBack,
-                        cost_reductions: crate::actions::CostReductions::default(),
-                    });
-                }
-            }
-        }
-    }
-
-    // Split right-half casts from hand (CR 711). Walks the hand for
-    // cards whose registry definition declares a Split relationship.
-    // The right half's cost, targets, and type govern the cast; the
-    // left half is already enumerated by the main hand-cast loop
-    // above (via `base_characteristics`). Mirrors the MDFC back-face
-    // branch structurally — the only differences are the variant
-    // name and the lack of a land-back case.
-    for id in sorted_ids_in_zone(state, Zone::Hand(player)) {
-        let Some(obj) = state.objects.get(id) else { continue; };
-        let Some(def) = registry.get(obj.card_id) else { continue; };
-        let Some(right) = def.alternate_face.as_ref()
-            .and_then(|af| af.as_split()) else { continue; };
-        let Some(right_cost) = right.characteristics.mana_cost.clone()
-            else { continue; };
-        let right_cost = right_cost.with_generic_delta(
-            cast_cost_delta(state, registry, id, &right.characteristics, player));
-
-        let right_is_instant_speed = right.characteristics.types.is_instant();
-        if !cast_timing_ok(right_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        let reqs: Vec<TargetRequirement> = right.spell_ability.as_ref()
-            .map(|sa| sa.target_requirements.clone())
-            .unwrap_or_default();
-        let target_selections = enumerate_target_selections(&reqs, state, id, player);
-        if target_selections.is_empty() { continue; }
-
-        let ctx = SpendContext::for_spell(
-            right.characteristics.types, right.characteristics.colors);
-
-        let has_x = right_cost.x_count() > 0;
-        let x_values: Vec<u32> = if has_x {
-            let max_x = state.player(player).mana_pool.total() as u32;
-            (0..=max_x).collect()
-        } else {
-            vec![0]
-        };
-
-        for &x in &x_values {
-            let cost = if has_x {
-                right_cost.with_x_expanded(x)
-            } else {
-                right_cost.clone()
-            };
-            let x_value = if has_x { Some(x) } else { None };
-            let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool,
-                life_left_to_pay(state, player, &[]), None, &ctx);
-            for plan in plans {
-                for targets in &target_selections {
-                    actions.push(Action::CastSpell {
-                        object_id: id,
-                        targets: targets.clone(),
-                        modes: Vec::new(),
-                        mana_payment: plan.clone(),
-                        additional_costs: Vec::new(),
-                        x_value,
-                        cast_modifier: crate::actions::CastModifier::SplitRight,
-                        cost_reductions: crate::actions::CostReductions::default(),
-                    });
-                }
-            }
-        }
-    }
-
-    // Adventure casts from hand (CR 715). Walks the hand for cards
-    // whose registry definition carries an Adventure face. The
-    // Adventure face's own mana cost, target requirements, and
-    // type/color drive the cast (not the creature half); on
-    // resolution the card routes to exile with
-    // `adventure_exile_pending=true`, which opens the second
-    // enumeration track below (creature cast from adventure-exile).
-    //
-    // Timing: the Adventure face's printed type line governs speed.
-    // An Adventure instant is castable at instant speed; a sorcery
-    // Adventure (uncommon but legal — e.g. "Giant's Reply") is
-    // sorcery-speed. Flash on the creature face does NOT carry to
-    // the Adventure half.
-    for id in sorted_ids_in_zone(state, Zone::Hand(player)) {
-        let Some(obj) = state.objects.get(id) else { continue; };
-        let Some(def) = registry.get(obj.card_id) else { continue; };
-        let Some(face) = def.alternate_face.as_ref()
-            .and_then(|af| af.as_adventure()) else { continue; };
-        let Some(face_cost) = face.characteristics.mana_cost.clone() else {
-            continue;
-        };
-        let face_cost = face_cost.with_generic_delta(
-            cast_cost_delta(state, registry, id, &face.characteristics, player));
-        let face_is_instant_speed = face.characteristics.types.is_instant();
-        if !cast_timing_ok(face_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        let reqs: Vec<TargetRequirement> = face.spell_ability.as_ref()
-            .map(|sa| sa.target_requirements.clone())
-            .unwrap_or_default();
-        let target_selections = enumerate_target_selections(&reqs, state, id, player);
-        if target_selections.is_empty() { continue; }
-
-        let ctx = SpendContext::for_spell(
-            face.characteristics.types, face.characteristics.colors);
-
-        let has_x = face_cost.x_count() > 0;
-        let x_values: Vec<u32> = if has_x {
-            let max_x = state.player(player).mana_pool.total() as u32;
-            (0..=max_x).collect()
-        } else {
-            vec![0]
-        };
-
-        for &x in &x_values {
-            let cost = if has_x {
-                face_cost.with_x_expanded(x)
-            } else {
-                face_cost.clone()
-            };
-            let x_value = if has_x { Some(x) } else { None };
-            let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool,
-                life_left_to_pay(state, player, &[]), None, &ctx);
-            for plan in plans {
-                for targets in &target_selections {
-                    actions.push(Action::CastSpell {
-                        object_id: id,
-                        targets: targets.clone(),
-                        modes: Vec::new(),
-                        mana_payment: plan.clone(),
-                        additional_costs: Vec::new(),
-                        x_value,
-                        cast_modifier: crate::actions::CastModifier::Adventure,
-                        cost_reductions: crate::actions::CostReductions::default(),
-                    });
-                }
-            }
-        }
-    }
-
-    // Adventure-creature casts from exile (CR 715). Walks exile for
-    // flagged cards this player owns and emits a normal-cost cast of
-    // the creature half. The exile object already carries the
-    // creature-face characteristics (the resolution/counter path
-    // restored them when routing to exile), so the printed mana cost
-    // here is the main-face cost directly.
-    for id in sorted_ids_in_zone(state, Zone::Exile) {
-        let Some(obj) = state.objects.get(id) else { continue; };
-        if obj.owner != player { continue; }
-        if !obj.adventure_exile_pending { continue; }
-        if obj.is_land() { continue; }
-
-        let is_instant_speed = obj.is_instant()
-            || state.has_keyword(id, &crate::effects::KeywordAbility::Flash);
-        if !cast_timing_ok(is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        let Some(printed_cost) = obj.characteristics.mana_cost.clone()
-            else { continue; };
-        let mandatory_variants =
-            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
-        if mandatory_variants.is_empty() { continue; }
-        let cost_delta = cast_cost_delta(state, registry, id, &obj.characteristics, player);
-
-        let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref())
-            .map(|sa| sa.target_requirements.clone())
-            .unwrap_or_default();
-        let target_selections = enumerate_target_selections(&reqs, state, id, player);
-        if target_selections.is_empty() { continue; }
-
-        let ctx = SpendContext::for_spell(
-            obj.characteristics.types, obj.characteristics.colors);
-
-        let has_x = printed_cost.x_count() > 0;
-        let x_values: Vec<u32> = if has_x {
-            let max_x = state.player(player).mana_pool.total() as u32;
-            (0..=max_x).collect()
-        } else {
-            vec![0]
-        };
-
-        for &x in &x_values {
-            let base_cost = if has_x {
-                printed_cost.with_x_expanded(x)
-            } else {
-                printed_cost.clone()
-            };
-            let x_value = if has_x { Some(x) } else { None };
-            let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
-            for (cost, additional_costs) in &variants {
-                let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool,
-                    life_left_to_pay(state, player, additional_costs), None, &ctx);
-                for plan in plans {
-                    for targets in &target_selections {
-                        actions.push(Action::CastSpell {
-                            object_id: id,
-                            targets: targets.clone(),
-                            modes: Vec::new(),
-                            mana_payment: plan.clone(),
-                            additional_costs: additional_costs.clone(),
-                            x_value,
-                            cast_modifier:
-                                crate::actions::CastModifier::AdventureCreature,
-                            cost_reductions: crate::actions::CostReductions::default(),
-                        });
-                    }
-                }
-            }
-        }
-    }
-
-    // Impulse plays from exile (CR 601.3e). Walks exile for cards this
-    // player owns that carry `impulse_play_pending` (set by
-    // Effect::ImpulseExile, "you may play them until end of turn") and
-    // emits a normal-cost cast of each nonland spell — a pure zone
-    // override, structurally identical to the adventure-creature track
-    // above. Playing impulse-exiled *lands* is a documented partial.
-    for id in sorted_ids_in_zone(state, Zone::Exile) {
-        let Some(obj) = state.objects.get(id) else { continue; };
-        if obj.owner != player { continue; }
-        if !obj.impulse_play_pending { continue; }
-        if obj.is_land() { continue; }
-
-        let is_instant_speed = obj.is_instant()
-            || state.has_keyword(id, &crate::effects::KeywordAbility::Flash);
-        if !cast_timing_ok(is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
-
-        let Some(printed_cost) = obj.characteristics.mana_cost.clone()
-            else { continue; };
-        let mandatory_variants =
-            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
-        if mandatory_variants.is_empty() { continue; }
-        let cost_delta = cast_cost_delta(state, registry, id, &obj.characteristics, player);
-
-        // Modes are chosen as for any cast (CR 601.2b, 700.2a), and each
-        // mode subset owns its targets. A modal spell offered without a
-        // mode is rejected by `apply_cast_spell` and offered again.
-        let spell_ability = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref());
-        let mode_targets = castable_modes(state, id, player, spell_ability);
-        if mode_targets.is_empty() { continue; }
-
-        let ctx = SpendContext::for_spell(
-            obj.characteristics.types, obj.characteristics.colors);
-
-        let has_x = printed_cost.x_count() > 0;
-        let x_values: Vec<u32> = if has_x {
-            let max_x = state.player(player).mana_pool.total() as u32;
-            (0..=max_x).collect()
-        } else {
-            vec![0]
-        };
-
-        for &x in &x_values {
-            let base_cost = if has_x {
-                printed_cost.with_x_expanded(x)
-            } else {
-                printed_cost.clone()
-            };
-            let x_value = if has_x { Some(x) } else { None };
-            let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
-            for (cost, additional_costs) in &variants {
-                let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool,
-                    life_left_to_pay(state, player, additional_costs), None, &ctx);
-                for plan in plans {
-                    for (modes, selections) in &mode_targets {
-                        for targets in selections {
-                            actions.push(Action::CastSpell {
-                                object_id: id,
-                                targets: targets.clone(),
-                                modes: modes.clone(),
-                                mana_payment: plan.clone(),
-                                additional_costs: additional_costs.clone(),
-                                x_value,
-                                cast_modifier: crate::actions::CastModifier::ImpulsePlay,
-                                cost_reductions: crate::actions::CostReductions::default(),
-                            });
-                        }
-                    }
-                }
-            }
-        }
+    let exile = sorted_ids_in_zone(state, Zone::Exile);
+    for (cards, how) in [
+        (&exile, CastModifier::Madness),
+        (&hand, CastModifier::MdfcBack),
+        (&hand, CastModifier::SplitRight),
+        (&hand, CastModifier::Adventure),
+        (&exile, CastModifier::AdventureCreature),
+        (&exile, CastModifier::ImpulsePlay),
+    ] {
+        for &id in cards { casts.offer(id, how, &mut actions); }
     }
 
     actions
@@ -3475,10 +2468,9 @@ fn convoke_creature_key(
     state: &GameState,
     id: ObjectId,
 ) -> (crate::types::CardId, Vec<crate::types::Color>, Vec<crate::effects::KeywordAbility>) {
-    let obj = state.objects.get(id);
-    let card_id = obj.map(|o| o.card_id).unwrap_or(0);
-    let mut colors: Vec<crate::types::Color> = obj
-        .map(|o| o.characteristics.colors.iter().collect())
+    let card_id = state.objects.get(id).map(|o| o.card_id).unwrap_or(0);
+    let mut colors: Vec<crate::types::Color> = state.characteristics_view(id)
+        .map(|c| c.colors.iter().collect())
         .unwrap_or_default();
     colors.sort_by_key(|c| format!("{c:?}"));
     let mut kws = state.effective_keywords(id);
@@ -3517,8 +2509,8 @@ fn enumerate_convoke_assignments(
     use crate::actions::ConvokePayment;
     let per_creature: Vec<Vec<ConvokePayment>> = subset.iter()
         .map(|&id| {
-            state.objects.get(id)
-                .map(|o| crate::engine::convoke_eligible_payments(&o.characteristics))
+            state.characteristics_view(id)
+                .map(|c| crate::engine::convoke_eligible_payments(&c))
                 .unwrap_or_else(|| vec![ConvokePayment::Generic])
         })
         .collect();
@@ -3617,7 +2609,7 @@ fn total_pips(cost: &crate::mana::ManaCost) -> u32 {
     }).sum()
 }
 
-// ----- Improvise (CR 702.127) enumeration helpers ---------------------
+// ----- Improvise (CR 702.126) enumeration helpers ---------------------
 
 /// Candidate artifacts for improvise: the caster's untapped artifact
 /// permanents (artifact creatures qualify — artifact-ness is what
@@ -3631,8 +2623,8 @@ fn improvise_candidate_artifacts(
         .filter(|&id| {
             state.objects.get(id).is_some_and(|obj|
                 obj.controller == player
-                && obj.characteristics.types.is_artifact()
-                && !obj.is_tapped())
+                && !obj.is_tapped()
+                && state.types_now(obj).is_artifact())
         })
         .collect()
 }

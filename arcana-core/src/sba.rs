@@ -25,7 +25,7 @@
 //! | 704.5b  | Drew from empty library → loses     | ✅ |
 //! | 704.5c  | Poison ≥ 10 → player loses          | ✅ |
 //! | 704.5f  | Toughness ≤ 0 → graveyard           | ✅ |
-//! | 704.5g  | Lethal damage → destroyed           | ✅ |
+//! | 704.5g,h| Lethal or deathtouch damage → destroyed | ✅ |
 //! | 704.5i  | Planeswalker loyalty = 0 → graveyard| ✅ |
 //! | 704.5j  | Legend rule (name duplicate)        | ✅ (deterministic keep-oldest) |
 //! | 704.5q  | ±1/±1 counter annihilation          | ✅ |
@@ -34,7 +34,12 @@
 //! | 704.5p  | Other permanent attached to one that left | ✅ |
 //! | 704.5m  | Aura illegally attached or unattached | ✅ (zone-only; type-filter deferred) |
 //! | 704.5s  | Saga sacrificed after final chapter | ✅ |
-//! | 704.5t,u | battle/dungeon/ownership          | ⬜ (deferred) |
+//! | 704.5v,w| Battle with defense 0               | ✅ |
+//! | 506.4   | Combatant that is no creature leaves combat | ✅ (checked with them) |
+//!
+//! [`Rule`] lists them in the order a pass applies them, and [`Rule::apply`]
+//! applies each. Its condition is written once, and the pass, the
+//! quiet-board check and the diagnostic all read it (audit L4-4).
 //!
 //! The legend rule per CR 704.5j says "that player chooses one" —
 //! for Phase 1 we **deterministically keep the legendary permanent
@@ -48,8 +53,12 @@
 //! game result is set to `Win(that_player)`; if zero remain, it's
 //! `Draw`. The engine stops stepping once `GameState::is_game_over`.
 
+use std::ops::ControlFlow;
+
 use crate::events::{GameEvent, LoseReason, MoveCause};
-use crate::objects::ObjectId;
+use crate::layers::CharsView;
+use crate::objects::{Characteristics, GameObject, ObjectId};
+use crate::replacement::DeathKind;
 use crate::state::{GameResult, GameState};
 use crate::types::*;
 use crate::zones::Zone;
@@ -99,36 +108,17 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
         let off = coming_off(state);
         // Order within a pass is canonical and deterministic; the
         // loop ensures simultaneity-of-outcome.
-        fired |= remove_noncreatures_from_combat(state); // CR 506.4
-        // A creature that dies in this pass dies with the counters it has
-        // now: the removal of +1/+1 and -1/-1 counters in pairs is performed
-        // at the same time as its death (CR 704.3), not before it, and what
-        // looks back at the creature sees both kinds (A1.5jc). Pairing the
-        // counters off changes no toughness, so the deaths are the same in
-        // either order; only the survivors are left to be paired off.
-        fired |= check_creature_graveyard(state);     // CR 704.5f, 704.5g
-        fired |= annihilate_pt_counters(state);       // CR 704.5q
-        fired |= check_planeswalker_graveyard(state); // CR 704.5i
-        fired |= apply_legend_rule(state);            // CR 704.5j
-        // An SBA that yields an agent choice (Legend rule) pushes
-        // `pending_choice` and returns. Bail out so the engine can
-        // yield — the choice handler will re-enter SBAs on resume.
-        if state.pending_choice.is_some() {
-            iterations += 1;
-            update_game_result(state);
-            return iterations;
+        for rule in Rule::ORDER {
+            fired |= rule.apply(state, &off);
+            // An SBA that yields an agent choice (Legend rule) pushes
+            // `pending_choice` and returns. Bail out so the engine can
+            // yield — the choice handler will re-enter SBAs on resume.
+            if rule == Rule::Legends && state.pending_choice.is_some() {
+                iterations += 1;
+                update_game_result(state);
+                return iterations;
+            }
         }
-        // CR 704.5d runs after every zone-movement SBA in this pass,
-        // so any token sent to graveyard / exile / hand / library in
-        // the steps above ceases to exist on the same iteration. LKI
-        // was stored by the preceding zone move, so Dies / LeavesBF
-        // triggers still see the pre-cease state.
-        fired |= check_token_ceases_to_exist(state);  // CR 704.5d
-        fired |= unattach(state, off);                // CR 704.5n, 704.5p
-        fired |= check_aura_illegal(state);           // CR 704.5m
-        fired |= check_saga_sacrifice(state);         // CR 704.5s
-        fired |= check_battle_defeat(state);          // CR 704.5t
-        fired |= check_player_losses(state);          // CR 704.5a, 704.5b, 704.5c
         if !fired { break; }
         iterations += 1;
     }
@@ -136,135 +126,181 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
     iterations
 }
 
-/// Could no check in [`apply_state_based_actions`]'s pass fire? `true` only
-/// when every check would find nothing; each condition below is its check's
-/// own firing condition, gathered in one walk of the arena. A check that
-/// would find nothing changes nothing, so a quiet board's pass is a no-op.
-/// A legend conflict counts as not quiet even when a pending choice would
-/// defer it (the full pass then decides).
-fn board_is_quiet(state: &GameState) -> bool {
-    use crate::effects::KeywordAbility;
-    use crate::types::CounterKind;
-    // CR 704.5a-c.
-    if pending_player_loss(state) { return false; }
-    // CR 506.4.
-    if let Some(combat) = state.combat.as_ref() {
-        if combat.attackers.iter().map(|a| a.object_id)
-            .chain(combat.blockers.iter().map(|b| b.object_id))
-            .any(|id| !state.is_creature_now(id))
-        {
-            return false;
+/// A rule the pass applies, in the order it applies them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Rule {
+    LeavesCombat,
+    /// Before the counters cancel. Both are performed at the same time (CR
+    /// 704.3), so a creature that dies in this pass dies with the counters it
+    /// has now, and what looks back at it sees both kinds (A1.5jc). Pairing
+    /// them off changes no toughness, so the deaths are the same either way.
+    CreatureDies,
+    CountersCancel,
+    PlaneswalkerDies,
+    Legends,
+    /// After every rule before it that moves an object, so that a token
+    /// they sent somewhere ceases to exist in the same pass. Its last-known
+    /// information was stored by the move, so Dies / LeavesBattlefield
+    /// triggers still see it.
+    CeasesToExist,
+    ComesOff,
+    AuraFallsOff,
+    SagaEnds,
+    BattleDefeated,
+    PlayerLoses,
+}
+
+impl Rule {
+    const ORDER: [Rule; 11] = [
+        Rule::LeavesCombat, Rule::CreatureDies, Rule::CountersCancel, Rule::PlaneswalkerDies,
+        Rule::Legends, Rule::CeasesToExist, Rule::ComesOff, Rule::AuraFallsOff, Rule::SagaEnds,
+        Rule::BattleDefeated, Rule::PlayerLoses,
+    ];
+
+    /// Its numbers in the Comprehensive Rules, and what it is about.
+    fn name(self) -> &'static str {
+        match self {
+            Rule::LeavesCombat => "506.4 in combat but not a creature",
+            Rule::CreatureDies => "704.5f/g/h creature to graveyard",
+            Rule::CountersCancel => "704.5q +1/+1 & -1/-1 annihilation",
+            Rule::PlaneswalkerDies => "704.5i planeswalker loyalty 0",
+            Rule::Legends => "704.5j legend rule",
+            Rule::CeasesToExist => "704.5d/e token or spell copy in the wrong zone",
+            Rule::ComesOff => "704.5n/p attached to what it can't be",
+            Rule::AuraFallsOff => "704.5m aura illegally attached / unattached",
+            Rule::SagaEnds => "704.5s saga past final chapter",
+            Rule::BattleDefeated => "704.5v/w battle defeated",
+            Rule::PlayerLoses => "704.5a/b/c player loss",
         }
     }
+
+    /// Do what it says to everything it applies to; `off` is what has to
+    /// come off as this pass began. Did it apply to anything?
+    fn apply(self, state: &mut GameState, off: &[(ObjectId, ObjectId)]) -> bool {
+        match self {
+            Rule::LeavesCombat => remove_noncreatures_from_combat(state),
+            Rule::CreatureDies => check_creature_graveyard(state),
+            Rule::CountersCancel => annihilate_pt_counters(state),
+            Rule::PlaneswalkerDies => check_planeswalker_graveyard(state),
+            Rule::Legends => apply_legend_rule(state),
+            Rule::CeasesToExist => check_token_ceases_to_exist(state),
+            Rule::ComesOff => unattach(state, off),
+            Rule::AuraFallsOff => check_aura_illegal(state),
+            Rule::SagaEnds => check_saga_sacrifice(state),
+            Rule::BattleDefeated => check_battle_defeat(state),
+            Rule::PlayerLoses => check_player_losses(state),
+        }
+    }
+}
+
+/// What the permanent `obj` is now. The rules here read a type, a name and
+/// a supertype of any permanent, and more only of a creature, so one that is
+/// no creature is not computed when nothing in play changes types.
+#[inline]
+fn as_it_is<'a>(state: &'a GameState, obj: &'a GameObject) -> CharsView<'a> {
+    if state.may_change_types() || obj.is_creature() {
+        if let Some(now) = state.characteristics_view(obj.id) { return now; }
+    }
+    CharsView::Printed(&obj.characteristics)
+}
+
+/// The permanents that `applies` to as they are now.
+fn permanents<'a>(
+    state: &'a GameState, applies: impl Fn(&GameObject, &Characteristics) -> bool + 'a,
+) -> impl Iterator<Item = ObjectId> + 'a {
+    state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(move |obj| applies(obj, &as_it_is(state, obj)))
+        .map(|obj| obj.id)
+}
+
+/// The first rule that applies to the permanent `obj` by itself, if any;
+/// `now` is what it is ([`as_it_is`]).
+#[inline]
+fn rule_for(state: &GameState, obj: &GameObject, now: &Characteristics) -> Option<Rule> {
+    if creature_dies(obj, now).is_some() { return Some(Rule::CreatureDies); }
+    if counters_cancel(obj) { return Some(Rule::CountersCancel); }
+    if planeswalker_dies(obj, now) { return Some(Rule::PlaneswalkerDies); }
+    if must_come_off(state, obj).is_some() { return Some(Rule::ComesOff); }
+    if aura_falls_off(state, obj) { return Some(Rule::AuraFallsOff); }
+    if saga_is_over(state, obj) { return Some(Rule::SagaEnds); }
+    if battle_is_defeated(state, obj, now) { return Some(Rule::BattleDefeated); }
+    None
+}
+
+/// Tell `found` each rule that applies, in one read-only walk of the board
+/// and in no order: for an object, the first that applies to it. `found`
+/// says whether to go on. A legend conflict is told even when a pending
+/// choice would defer it; the pass then decides.
+fn rules_that_apply(
+    state: &GameState, mut found: impl FnMut(Rule) -> ControlFlow<()>,
+) -> ControlFlow<()> {
+    if (0..state.num_players()).any(|p| reason_to_lose(state, p).is_some()) { found(Rule::PlayerLoses)?; }
+    if not_creatures_in_combat(state).next().is_some() { found(Rule::LeavesCombat)?; }
     let mut legends: Vec<(PlayerId, SmallString)> = Vec::new();
     for obj in state.objects.iter() {
         if !obj.zone.is_battlefield() {
-            // CR 704.5d, 704.5e.
-            if ceases_to_exist(obj) { return false; }
+            if ceases_to_exist(obj) { found(Rule::CeasesToExist)?; }
             continue;
         }
-        // CR 704.5q.
-        if obj.has_counter(CounterKind::PlusOnePlusOne) && obj.has_counter(CounterKind::MinusOneMinusOne) {
-            return false;
-        }
-        // CR 704.5i.
-        if obj.is_planeswalker() && planeswalker_loyalty(obj) <= 0 { return false; }
-        // CR 704.5j: gathered, compared after the walk.
-        if obj.characteristics.supertypes.is_legendary() {
-            legends.push((obj.controller, obj.characteristics.name));
-        }
-        // CR 704.5n, 704.5p.
-        if must_come_off(state, obj).is_some() { return false; }
-        // CR 704.5m.
-        if obj.characteristics.is_aura && !is_legal_aura_state(state, obj) { return false; }
-        // CR 704.5s.
-        if saga_is_over(state, obj) { return false; }
-        // CR 704.5t.
-        if obj.characteristics.types.is_battle()
-            && obj.count_counters(CounterKind::Defense) == 0
-            && !state.stack.iter().any(|e| e.source == obj.id)
-            && !state.pending_trigger_queue.iter().any(|t| t.source == obj.id)
-        {
-            return false;
-        }
-        // CR 704.5f-g, as check_creature_graveyard decides it, from one
-        // view of the creature: its toughness and indestructibility are
-        // what computed_toughness and has_keyword would read.
-        if let Some(c) = state.creature_view(obj.id) {
-            if let Some(PtValue::Fixed(t)) = c.toughness {
-                if t <= 0 { return false; }
-                let indestructible = c.keywords.contains(&KeywordAbility::Indestructible);
-                if !indestructible
-                    && ((obj.damage_marked as i32) >= t
-                        || obj.has_deathtouch_damage)
-                {
-                    return false;
-                }
-            }
-        }
+        let now = as_it_is(state, obj);
+        if let Some(rule) = rule_for(state, obj, &now) { found(rule)?; }
+        legends.extend(legend(obj, &now));
     }
     if legends.len() >= 2 {
         legends.sort_unstable();
-        if legends.windows(2).any(|w| w[0] == w[1]) { return false; }
+        if legends.windows(2).any(|w| w[0] == w[1]) { found(Rule::Legends)?; }
     }
-    true
+    ControlFlow::Continue(())
+}
+
+/// Could no rule in the pass apply? A rule that applies to nothing changes
+/// nothing, so a quiet board's pass is a no-op.
+fn board_is_quiet(state: &GameState) -> bool {
+    rules_that_apply(state, |_| ControlFlow::Break(())).is_continue()
 }
 
 /// Non-mutating variant: does any SBA apply right now? Useful as a
 /// cheap check ("is resolution pending interruption?") in the engine.
-pub fn has_pending_state_based_actions(state: &GameState) -> bool {
-    pending_state_based_action_kind(state).is_some()
-}
+pub fn has_pending_state_based_actions(state: &GameState) -> bool { !board_is_quiet(state) }
 
 /// Diagnostic variant of [`has_pending_state_based_actions`]: returns the
-/// CR clause + name of the first SBA that still applies, or `None` when
-/// the state is fully settled. Intended for assertions / fuzz harnesses
-/// that want an actionable message, so that a checker asks the engine and
-/// keeps no copy of its own. It is not the pass: it leaves out the removal
-/// from combat of a permanent that stopped being a creature (CR 506.4),
-/// and it names the first of its checks that applies in its own order,
-/// which is not the order [`apply_state_based_actions`] applies them in.
+/// CR clause + name of the SBA that [`apply_state_based_actions`] would
+/// apply first, or `None` when the state is fully settled. Intended for
+/// assertions / fuzz harnesses that want an actionable message, so that a
+/// checker asks the engine and keeps no copy of its own.
 pub fn pending_state_based_action_kind(state: &GameState) -> Option<&'static str> {
-    if pending_player_loss(state) { return Some("704.5a/b/c player loss"); }
-    if pending_creature_to_graveyard(state) {
-        return Some("704.5f/g creature to graveyard");
-    }
-    if pending_planeswalker_to_graveyard(state) {
-        return Some("704.5i planeswalker loyalty 0");
-    }
-    if pending_legend_conflict(state) { return Some("704.5j legend rule"); }
-    if pending_pt_annihilation(state) { return Some("704.5q +1/+1 & -1/-1 annihilation"); }
-    if pending_token_cease(state) { return Some("704.5d token in non-battlefield zone"); }
-    if !coming_off(state).is_empty() {
-        return Some("704.5n/p attached to what it can't be");
-    }
-    if pending_aura_illegal(state) {
-        return Some("704.5m aura illegally attached / unattached");
-    }
-    if pending_saga_sacrifice(state) { return Some("704.5s saga past final chapter"); }
-    if pending_battle_defeat(state) { return Some("704.5t battle defeated"); }
-    None
+    let mut first: Option<Rule> = None;
+    let _ = rules_that_apply(state, |rule| {
+        first = Some(first.map_or(rule, |f| f.min(rule)));
+        ControlFlow::Continue(())
+    });
+    first.map(Rule::name)
 }
 
 // =============================================================================
 // 704.5a / 704.5b / 704.5c — player losses
 // =============================================================================
 
+/// Why player `p` loses now, if they do.
+fn reason_to_lose(state: &GameState, p: PlayerId) -> Option<LoseReason> {
+    let player = state.player(p);
+    if player.has_lost {
+        None
+    } else if player.life <= 0 {
+        Some(LoseReason::LifeZero)
+    } else if player.has_drawn_from_empty_library {
+        Some(LoseReason::Decked)
+    } else if player.poison_counters >= 10 {
+        Some(LoseReason::PoisonCounters)
+    } else {
+        None
+    }
+}
+
 fn check_player_losses(state: &mut GameState) -> bool {
     let mut any = false;
     for p in 0..state.num_players() {
-        let player = state.player(p);
-        if player.has_lost { continue; }
-        let reason = if player.life <= 0 {
-            Some(LoseReason::LifeZero)
-        } else if player.has_drawn_from_empty_library {
-            Some(LoseReason::Decked)
-        } else if player.poison_counters >= 10 {
-            Some(LoseReason::PoisonCounters)
-        } else {
-            None
-        };
-        if let Some(reason) = reason {
+        if let Some(reason) = reason_to_lose(state, p) {
             state.player_mut(p).has_lost = true;
             state.emit(GameEvent::PlayerLoses { player: p, reason });
             any = true;
@@ -273,57 +309,36 @@ fn check_player_losses(state: &mut GameState) -> bool {
     any
 }
 
-fn pending_player_loss(state: &GameState) -> bool {
-    (0..state.num_players()).any(|p| {
-        let pl = state.player(p);
-        !pl.has_lost && (pl.life <= 0
-            || pl.has_drawn_from_empty_library
-            || pl.poison_counters >= 10)
-    })
+// =============================================================================
+// 704.5f / 704.5g / 704.5h — creature to graveyard
+// =============================================================================
+
+/// How `obj` dies now, if it is a creature that does. Toughness 0 or less
+/// puts it into its owner's graveyard without destroying it (CR 704.5f), so
+/// no regeneration shield applies and indestructible doesn't help. Lethal
+/// damage (704.5g) and any damage from a source with deathtouch (704.5h,
+/// 702.2b) destroy it, unless it is indestructible (702.12b).
+///
+/// Deathtouch asks for no marked damage: a source that also has wither or
+/// infect deals its damage as -1/-1 counters (120.3d), and the creature is
+/// destroyed all the same (A1.5jx). The flag is set only by damage that was
+/// dealt (`deal_damage`) and cleared with the damage, at cleanup or on
+/// regeneration.
+#[inline]
+fn creature_dies(obj: &GameObject, now: &Characteristics) -> Option<DeathKind> {
+    if !now.types.is_creature() { return None; }
+    let Some(PtValue::Fixed(toughness)) = now.toughness else { return None };
+    if toughness <= 0 { return Some(DeathKind::Other); }
+    let destroyed = (obj.damage_marked as i32) >= toughness
+        || obj.has_deathtouch_damage;
+    (destroyed && !now.keywords.contains(&crate::effects::KeywordAbility::Indestructible))
+        .then_some(DeathKind::Destruction)
 }
 
-// =============================================================================
-// 704.5f / 704.5g — creature to graveyard
-// =============================================================================
-
-/// A creature with toughness ≤ 0 (704.5f) or lethal damage marked
-/// (704.5g) is put into its owner's graveyard. Also covers CR 702.2b —
-/// any nonzero damage from a deathtouch source counts as lethal.
-/// Indestructible creatures (CR 702.12b) are exempt from both the
-/// lethal-damage and deathtouch branches (but *not* from 0-toughness —
-/// that's what the spec calls out as 704.5f).
 fn check_creature_graveyard(state: &mut GameState) -> bool {
-    use crate::effects::KeywordAbility;
-    let mut to_kill: Vec<(ObjectId, crate::replacement::DeathKind)> = Vec::new();
-    for obj in state.objects.objects_in_zone(Zone::Battlefield) {
-        if !state.is_creature_now(obj.id) { continue; }
-        let Some(t) = state.computed_toughness(obj.id) else { continue; };
-        let indestructible = state.has_keyword(obj.id, &KeywordAbility::Indestructible);
-        let dies_by_toughness = t <= 0;
-        let dies_by_damage = !indestructible
-            && t > 0
-            && (obj.damage_marked as i32) >= t;
-        // CR 704.5h: "it's been dealt damage by a source with deathtouch".
-        // No marked damage is asked for: a source that also has wither or
-        // infect deals its damage as -1/-1 counters (CR 120.3d), and the
-        // creature is destroyed all the same (A1.5jx). The flag is set
-        // only by damage that was dealt (`deal_damage`) and cleared with
-        // the damage, at cleanup or on regeneration.
-        let dies_by_deathtouch = !indestructible
-            && t > 0
-            && obj.has_deathtouch_damage;
-        if dies_by_toughness || dies_by_damage || dies_by_deathtouch {
-            // Zero toughness puts it into the graveyard without
-            // destroying it (CR 704.5f), so no regeneration shield
-            // applies; lethal and deathtouch damage destroy (704.5g-h).
-            let kind = if dies_by_toughness {
-                crate::replacement::DeathKind::Other
-            } else {
-                crate::replacement::DeathKind::Destruction
-            };
-            to_kill.push((obj.id, kind));
-        }
-    }
+    let mut to_kill: Vec<(ObjectId, DeathKind)> = state.objects.objects_in_zone(Zone::Battlefield)
+        .filter_map(|obj| Some((obj.id, creature_dies(obj, &as_it_is(state, obj))?)))
+        .collect();
     if to_kill.is_empty() { return false; }
     to_kill.sort_by_key(|&(id, _)| id);
     // They die at once (CR 704.3): each one's last-known characteristics
@@ -343,51 +358,37 @@ fn check_creature_graveyard(state: &mut GameState) -> bool {
 // 506.4 — a permanent that stops being a creature leaves combat
 // =============================================================================
 
+/// The attacking and blocking permanents that aren't creatures now.
+fn not_creatures_in_combat(state: &GameState) -> impl Iterator<Item = ObjectId> + '_ {
+    state.combat.iter()
+        .flat_map(|c| c.attackers.iter().map(|a| a.object_id).chain(c.blockers.iter().map(|b| b.object_id)))
+        .filter(|&id| !state.is_creature_now(id))
+}
+
 /// CR 506.4: an attacking or blocking permanent that stops being a creature
 /// (its animation ends, say) is removed from combat. Checked with the SBAs,
 /// before any player next gets priority; an attacker it was blocking stays
 /// blocked (CR 506.4c).
 fn remove_noncreatures_from_combat(state: &mut GameState) -> bool {
-    let Some(combat) = state.combat.as_ref() else { return false };
-    let mut gone: Vec<ObjectId> = combat.attackers.iter().map(|a| a.object_id)
-        .chain(combat.blockers.iter().map(|b| b.object_id))
-        .filter(|&id| !state.is_creature_now(id))
-        .collect();
-    if gone.is_empty() { return false; }
+    let mut gone: Vec<ObjectId> = not_creatures_in_combat(state).collect();
     gone.sort_unstable();
     gone.dedup();
-    for id in gone {
+    for &id in &gone {
         state.remove_from_combat(id);
     }
-    true
-}
-
-fn pending_creature_to_graveyard(state: &GameState) -> bool {
-    use crate::effects::KeywordAbility;
-    state.objects.objects_in_zone(Zone::Battlefield).any(|obj| {
-        if !state.is_creature_now(obj.id) { return false; }
-        let indestructible = state.has_keyword(obj.id, &KeywordAbility::Indestructible);
-        match state.computed_toughness(obj.id) {
-            Some(t) if t <= 0 => true,
-            Some(t) if !indestructible && (obj.damage_marked as i32) >= t => true,
-            Some(t) if !indestructible && t > 0 && obj.has_deathtouch_damage => true,
-            _ => false,
-        }
-    })
+    !gone.is_empty()
 }
 
 // =============================================================================
 // 704.5i — planeswalker loyalty = 0
 // =============================================================================
 
+fn planeswalker_dies(obj: &GameObject, now: &Characteristics) -> bool {
+    now.types.is_planeswalker() && planeswalker_loyalty(obj) <= 0
+}
+
 fn check_planeswalker_graveyard(state: &mut GameState) -> bool {
-    let mut to_kill: Vec<ObjectId> = Vec::new();
-    for obj in state.objects.objects_in_zone(Zone::Battlefield) {
-        if !obj.is_planeswalker() { continue; }
-        if planeswalker_loyalty(obj) <= 0 {
-            to_kill.push(obj.id);
-        }
-    }
+    let mut to_kill: Vec<ObjectId> = permanents(state, planeswalker_dies).collect();
     if to_kill.is_empty() { return false; }
     to_kill.sort();
     for id in to_kill {
@@ -398,11 +399,6 @@ fn check_planeswalker_graveyard(state: &mut GameState) -> bool {
             id, crate::replacement::DeathKind::Other, MoveCause::StateBasedAction);
     }
     true
-}
-
-fn pending_planeswalker_to_graveyard(state: &GameState) -> bool {
-    state.objects.objects_in_zone(Zone::Battlefield).any(|obj|
-        obj.is_planeswalker() && planeswalker_loyalty(obj) <= 0)
 }
 
 /// Current loyalty of a planeswalker object = Loyalty counter count.
@@ -416,7 +412,7 @@ fn pending_planeswalker_to_graveyard(state: &GameState) -> bool {
 /// counter count is the sole source of truth; `+N:` / `−N:` costs
 /// modify the counter count via place_counters / remove_counters and
 /// the CR 704.5i check reads the counter count directly here.
-fn planeswalker_loyalty(obj: &crate::objects::GameObject) -> i32 {
+fn planeswalker_loyalty(obj: &GameObject) -> i32 {
     obj.count_counters(CounterKind::Loyalty) as i32
 }
 
@@ -437,6 +433,8 @@ fn planeswalker_loyalty(obj: &crate::objects::GameObject) -> i32 {
 ///
 /// [`apply_resolution_choice`]: crate::engine
 /// [`ChoiceKind::PickCards`]: crate::actions::ChoiceKind
+///
+/// [`legend`] says which permanents count as the same.
 fn apply_legend_rule(state: &mut GameState) -> bool {
     use std::collections::BTreeMap;
 
@@ -455,9 +453,7 @@ fn apply_legend_rule(state: &mut GameState) -> bool {
     // push is deterministic across runs.
     let mut groups: BTreeMap<(PlayerId, SmallString), Vec<ObjectId>> = BTreeMap::new();
     for obj in state.objects.objects_in_zone(Zone::Battlefield) {
-        if !obj.characteristics.supertypes.is_legendary() { continue; }
-        let key = (obj.controller, obj.characteristics.name);
-        groups.entry(key).or_default().push(obj.id);
+        if let Some(key) = legend(obj, &as_it_is(state, obj)) { groups.entry(key).or_default().push(obj.id); }
     }
 
     for ((controller, _name), mut ids) in groups {
@@ -479,25 +475,23 @@ fn apply_legend_rule(state: &mut GameState) -> bool {
     false
 }
 
-fn pending_legend_conflict(state: &GameState) -> bool {
-    use crate::collections::HashMap;
-    let mut counts: HashMap<(PlayerId, SmallString), u32> = HashMap::default();
-    for obj in state.objects.objects_in_zone(Zone::Battlefield) {
-        if !obj.characteristics.supertypes.is_legendary() { continue; }
-        *counts.entry((obj.controller, obj.characteristics.name)).or_insert(0) += 1;
-    }
-    counts.values().any(|&n| n >= 2)
+/// For a permanent that is legendary now, what no other may share with it:
+/// its controller and its name.
+fn legend(obj: &GameObject, now: &Characteristics) -> Option<(PlayerId, SmallString)> {
+    now.supertypes.is_legendary().then_some((obj.controller, now.name))
 }
 
 // =============================================================================
 // 704.5q — +1/+1 / -1/-1 annihilation
 // =============================================================================
 
+fn counters_cancel(obj: &GameObject) -> bool {
+    obj.has_counter(CounterKind::PlusOnePlusOne) && obj.has_counter(CounterKind::MinusOneMinusOne)
+}
+
 fn annihilate_pt_counters(state: &mut GameState) -> bool {
     let ids: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-        .filter(|o|
-            o.has_counter(CounterKind::PlusOnePlusOne)
-            && o.has_counter(CounterKind::MinusOneMinusOne))
+        .filter(|o| counters_cancel(o))
         .map(|o| o.id)
         .collect();
 
@@ -524,21 +518,14 @@ fn annihilate_pt_counters(state: &mut GameState) -> bool {
     any
 }
 
-fn pending_pt_annihilation(state: &GameState) -> bool {
-    state.objects.objects_in_zone(Zone::Battlefield).any(|o|
-        o.has_counter(CounterKind::PlusOnePlusOne)
-        && o.has_counter(CounterKind::MinusOneMinusOne))
-}
-
 // =============================================================================
 // 704.5d — tokens cease to exist in zones other than the battlefield
 // =============================================================================
 
 /// CR 704.5d, 704.5e — a token anywhere but the battlefield ceases to
 /// exist, and so does a copy of a spell anywhere but the stack (one that
-/// resolved onto the battlefield has become a token). The pass and the
-/// quiet-board check both ask this, so they cannot disagree on it.
-fn ceases_to_exist(o: &crate::objects::GameObject) -> bool {
+/// resolved onto the battlefield has become a token).
+fn ceases_to_exist(o: &GameObject) -> bool {
     !o.zone.is_battlefield()
         && (o.is_token || (o.is_spell_copy && o.zone != crate::zones::Zone::Stack))
 }
@@ -565,10 +552,6 @@ fn check_token_ceases_to_exist(state: &mut GameState) -> bool {
     true
 }
 
-fn pending_token_cease(state: &GameState) -> bool {
-    state.objects.iter().any(ceases_to_exist)
-}
-
 // =============================================================================
 // 704.5n, 704.5p — attached to what it can't be attached to
 // =============================================================================
@@ -582,7 +565,8 @@ fn pending_token_cease(state: &GameState) -> bool {
 /// a land, and of an Equipment, which goes on a creature. Equipment is told
 /// heuristically: an artifact that is attached and is neither an enchantment
 /// nor a Fortification.
-fn must_come_off(state: &GameState, obj: &crate::objects::GameObject) -> Option<ObjectId> {
+#[inline]
+fn must_come_off(state: &GameState, obj: &GameObject) -> Option<ObjectId> {
     if !obj.zone.is_battlefield() || obj.characteristics.is_aura { return None; }
     let host = obj.attached_to?;
     let stays = state.objects.get(host).is_some_and(|h| h.zone.is_battlefield())
@@ -602,9 +586,9 @@ fn coming_off(state: &GameState) -> Vec<(ObjectId, ObjectId)> {
 /// Take off what [`coming_off`] found when this check began. All the actions
 /// of a check happen at once (CR 704.3), so an Equipment whose creature dies
 /// in this one is still attached, and comes off in the next.
-fn unattach(state: &mut GameState, coming_off: Vec<(ObjectId, ObjectId)>) -> bool {
+fn unattach(state: &mut GameState, coming_off: &[(ObjectId, ObjectId)]) -> bool {
     let mut any = false;
-    for (id, host) in coming_off {
+    for &(id, host) in coming_off {
         // It may have left the battlefield itself since.
         let Some(obj) = state.objects.get_mut(id) else { continue; };
         obj.detach();
@@ -618,7 +602,7 @@ fn unattach(state: &mut GameState, coming_off: Vec<(ObjectId, ObjectId)>) -> boo
     any
 }
 
-fn is_equipment_style(obj: &crate::objects::GameObject) -> bool {
+fn is_equipment_style(obj: &GameObject) -> bool {
     obj.characteristics.types.is_artifact()
         && !obj.characteristics.types.is_enchantment()
         && !obj.characteristics.is_fortification
@@ -633,7 +617,7 @@ fn is_legal_equipment_target(state: &GameState, equip_id: ObjectId, target: Obje
 
 fn is_legal_fortification_target(state: &GameState, target: ObjectId) -> bool {
     state.objects.get(target).is_some_and(|t|
-        t.zone.is_battlefield() && t.is_land())
+        t.zone.is_battlefield() && state.types_now(t).is_land())
 }
 
 // =============================================================================
@@ -652,10 +636,13 @@ fn is_legal_fortification_target(state: &GameState, target: ObjectId) -> bool {
 /// ("enchant creature" vs "enchant land") compose on top once an
 /// Aura seed card forces the machinery — for Phase 2 no card
 /// distinguishes them in a test.
+fn aura_falls_off(state: &GameState, obj: &GameObject) -> bool {
+    obj.characteristics.is_aura && obj.zone.is_battlefield() && !is_legal_aura_state(state, obj)
+}
+
 fn check_aura_illegal(state: &mut GameState) -> bool {
     let to_move: Vec<ObjectId> = state.objects.iter()
-        .filter(|o| o.characteristics.is_aura && o.zone.is_battlefield())
-        .filter(|o| !is_legal_aura_state(state, o))
+        .filter(|o| aura_falls_off(state, o))
         .map(|o| o.id)
         .collect();
     if to_move.is_empty() { return false; }
@@ -670,15 +657,9 @@ fn check_aura_illegal(state: &mut GameState) -> bool {
     true
 }
 
-fn pending_aura_illegal(state: &GameState) -> bool {
-    state.objects.iter()
-        .filter(|o| o.characteristics.is_aura && o.zone.is_battlefield())
-        .any(|o| !is_legal_aura_state(state, o))
-}
-
 fn is_legal_aura_state(
     state: &GameState,
-    aura: &crate::objects::GameObject,
+    aura: &GameObject,
 ) -> bool {
     let Some(target) = aura.attached_to else { return false; };
     state.objects.get(target).is_some_and(|t| t.zone.is_battlefield())
@@ -691,36 +672,12 @@ fn is_legal_aura_state(
 
 /// CR 715.4, 704.5s — a Saga with chapter abilities whose lore counters have
 /// reached its final chapter number is sacrificed, unless it is the source of
-/// a chapter ability that has triggered but not yet left the stack.
-fn check_saga_sacrifice(state: &mut GameState) -> bool {
-    let to_sacrifice: Vec<(ObjectId, PlayerId)> = state.objects
-        .objects_in_zone(Zone::Battlefield)
-        .filter(|obj| saga_is_over(state, obj))
-        .map(|obj| (obj.id, obj.controller))
-        .collect();
-    if to_sacrifice.is_empty() { return false; }
-    for (id, controller) in to_sacrifice {
-        if state.objects.get(id).is_none() { continue; }
-        // Emit the sacrifice event (CR 701.16) so "whenever you
-        // sacrifice an enchantment / a permanent" triggers see it,
-        // then route the card to graveyard.
-        state.emit(GameEvent::Sacrifice { player: controller, object_id: id });
-        state.put_into_graveyard_dying(
-            id, crate::replacement::DeathKind::Other, MoveCause::StateBasedAction);
-    }
-    true
-}
-
-fn pending_saga_sacrifice(state: &GameState) -> bool {
-    state.objects.objects_in_zone(Zone::Battlefield).any(|obj| saga_is_over(state, obj))
-}
-
-/// Is `obj` a Saga to be sacrificed now? One that has turned into something
-/// else has no final chapter number, and one that has lost its abilities has
-/// no chapter ability (CR 715.4).
-fn saga_is_over(state: &GameState, obj: &crate::objects::GameObject) -> bool {
+/// a chapter ability that has triggered but not yet left the stack. One that
+/// has turned into something else has no final chapter number, and one that
+/// has lost its abilities has no chapter ability.
+fn saga_is_over(state: &GameState, obj: &GameObject) -> bool {
     let Some(last) = obj.characteristics.saga_final_chapter else { return false };
-    obj.count_counters(crate::types::CounterKind::Lore) >= last
+    obj.count_counters(CounterKind::Lore) >= last
         && !state.has_lost_all_abilities(obj.id)
         && !chapter_ability_waits(state, obj.id, last)
 }
@@ -747,14 +704,32 @@ fn chapter_ability_waits(state: &GameState, saga: ObjectId, last: u32) -> bool {
                 && matches!(e, GameEvent::CounterAdded { before, .. } if *before < last))
 }
 
+fn check_saga_sacrifice(state: &mut GameState) -> bool {
+    let to_sacrifice: Vec<(ObjectId, PlayerId)> = state.objects
+        .objects_in_zone(Zone::Battlefield)
+        .filter(|obj| saga_is_over(state, obj))
+        .map(|obj| (obj.id, obj.controller))
+        .collect();
+    if to_sacrifice.is_empty() { return false; }
+    for (id, controller) in to_sacrifice {
+        if state.objects.get(id).is_none() { continue; }
+        // Emit the sacrifice event (CR 701.16) so "whenever you
+        // sacrifice an enchantment / a permanent" triggers see it,
+        // then route the card to graveyard.
+        state.emit(GameEvent::Sacrifice { player: controller, object_id: id });
+        state.put_into_graveyard_dying(
+            id, crate::replacement::DeathKind::Other, MoveCause::StateBasedAction);
+    }
+    true
+}
+
 // =============================================================================
-// 704.5t — Battle with no defense counters is defeated
+// 704.5v, 704.5w — Battle with no defense counters is defeated
 // =============================================================================
 
-/// CR 704.5t — "If a battle has no defense counters on it and it
-/// isn't the source of an ability that has triggered but not yet left
-/// the stack, that battle's controller puts it into its owner's
-/// graveyard." Damage to a battle removes defense counters (CR 310.8,
+/// CR 704.5v — "If a Siege battle has defense 0 and it isn't the source of
+/// an ability that has triggered but not yet left the stack, it's put into
+/// its owner's /// graveyard." Damage to a battle removes defense counters (CR 310.8,
 /// handled in `combat::deal_damage`), so this is how a battle leaves
 /// the battlefield once defeated.
 ///
@@ -764,28 +739,32 @@ fn chapter_ability_waits(state: &GameState, saga: ObjectId, last: u32) -> bool {
 /// face-gated abilities + SelfTransforms{to_face:1} triggers fire. (The
 /// "may cast / from exile / fresh ETB" timing nuance is simplified to a
 /// mandatory transform; battles without a back face still go to the
-/// graveyard.) The pending-trigger / stack guard mirrors
-/// [`check_saga_sacrifice`] so a battle's own ETB or attack-trigger isn't
-/// skipped by an early defeat.
+/// graveyard.) One with an ability waiting stays, so that its own ETB or
+/// attack trigger isn't skipped by an early defeat.
+#[inline]
+fn battle_is_defeated(state: &GameState, obj: &GameObject, now: &Characteristics) -> bool {
+    now.types.is_battle()
+        && obj.count_counters(CounterKind::Defense) == 0
+        && !has_ability_waiting(state, obj.id)
+}
+
+/// Is `id` the source of an ability on the stack, or of one that has
+/// triggered and is still to be put there?
+fn has_ability_waiting(state: &GameState, id: ObjectId) -> bool {
+    state.stack.iter().any(|e| e.source == id)
+        || state.pending_trigger_queue.iter().any(|t| t.source == id)
+}
+
 fn check_battle_defeat(state: &mut GameState) -> bool {
-    use crate::types::CounterKind;
-    let to_defeat: Vec<(ObjectId, PlayerId)> = state.objects
-        .objects_in_zone(Zone::Battlefield)
-        .filter(|obj| obj.characteristics.types.is_battle()
-            && obj.count_counters(CounterKind::Defense) == 0)
-        .filter(|obj| {
-            !state.stack.iter().any(|e| e.source == obj.id)
-            && !state.pending_trigger_queue.iter().any(|t| t.source == obj.id)
-        })
-        .map(|obj| (obj.id, obj.owner))
-        .collect();
+    let to_defeat: Vec<ObjectId> =
+        permanents(state, |obj, now| battle_is_defeated(state, obj, now)).collect();
     if to_defeat.is_empty() { return false; }
-    for (id, _owner) in to_defeat {
+    for id in to_defeat {
         // CR 310.11 — a defeated Siege is cast transformed (its back face).
         // Modeled as an in-place transform: the back-face permanent stays on
         // the battlefield under its controller, firing SelfTransforms{to_face:1}
         // (the back-face's abilities are face-gated to face 1). Battles with no
-        // seeded back face fall back to the graveyard (CR 704.5x).
+        // seeded back face fall back to the graveyard (CR 704.5v).
         let has_back = state.objects.get(id)
             .is_some_and(|o| o.back_face_characteristics.is_some());
         if has_back {
@@ -798,16 +777,6 @@ fn check_battle_defeat(state: &mut GameState) -> bool {
         }
     }
     true
-}
-
-fn pending_battle_defeat(state: &GameState) -> bool {
-    use crate::types::CounterKind;
-    state.objects.objects_in_zone(Zone::Battlefield).any(|obj| {
-        obj.characteristics.types.is_battle()
-            && obj.count_counters(CounterKind::Defense) == 0
-            && !state.stack.iter().any(|e| e.source == obj.id)
-            && !state.pending_trigger_queue.iter().any(|t| t.source == obj.id)
-    })
 }
 
 // =============================================================================
@@ -839,7 +808,11 @@ pub(crate) fn update_game_result(state: &mut GameState) {
 mod tests {
     use super::*;
     use crate::mana::ManaCost;
-    use crate::objects::{Characteristics, GameObject};
+
+    fn applies(state: &GameState, rule: Rule) -> bool {
+        rules_that_apply(state, |r| if r == rule { ControlFlow::Break(()) } else { ControlFlow::Continue(()) })
+            .is_break()
+    }
 
     fn creature_chars(p: i32, t: i32) -> Characteristics {
         Characteristics {
@@ -1256,11 +1229,11 @@ mod tests {
         let mut s = GameState::new(2, 0);
         let t = put_creature(&mut s, 0, Zone::Graveyard(0), 1, 1);
         s.objects.get_mut(t).unwrap().is_token = true;
-        assert!(pending_token_cease(&s));
+        assert!(applies(&s, Rule::CeasesToExist));
         apply_state_based_actions(&mut s);
         assert!(s.objects.get(t).is_none(),
             "token in graveyard was removed");
-        assert!(!pending_token_cease(&s));
+        assert!(!applies(&s, Rule::CeasesToExist));
     }
 
     #[test]
@@ -1337,7 +1310,7 @@ mod tests {
         // graveyard on the next SBA pass.
         let mut s = GameState::new(2, 0);
         let aura = put_aura(&mut s, 0, Zone::Battlefield);
-        assert!(pending_aura_illegal(&s));
+        assert!(applies(&s, Rule::AuraFallsOff));
         apply_state_based_actions(&mut s);
         assert_eq!(s.zone_count(Zone::Graveyard(0)), 1,
             "unattached Aura lands in owner's graveyard");
@@ -1469,7 +1442,7 @@ mod tests {
             ..Default::default()
         };
         s.objects.insert(GameObject::new(id, 0, Zone::Battlefield, 1, chars));
-        assert!(!pending_aura_illegal(&s));
+        assert!(!applies(&s, Rule::AuraFallsOff));
         apply_state_based_actions(&mut s);
         assert_eq!(s.zone_count(Zone::Battlefield), 1,
             "non-Aura enchantment stays put");
@@ -1646,7 +1619,7 @@ mod tests {
         // final chapter (III) hasn't fired yet.
         s.objects.get_mut(saga).unwrap()
             .add_counters(CounterKind::Lore, 2);
-        assert!(!pending_saga_sacrifice(&s));
+        assert!(!applies(&s, Rule::SagaEnds));
         apply_state_based_actions(&mut s);
         assert!(s.objects.get(saga).unwrap().zone.is_battlefield(),
             "Saga must stay on the battlefield until the final chapter");
@@ -1659,7 +1632,7 @@ mod tests {
         s.objects.get_mut(saga).unwrap()
             .add_counters(CounterKind::Lore, 3);
         // Stack is empty and no pending triggers → SBA fires.
-        assert!(pending_saga_sacrifice(&s));
+        assert!(applies(&s, Rule::SagaEnds));
         apply_state_based_actions(&mut s);
         // Zone-change re-IDs the object (CR 400.7); look up the new
         // id by ZoneChange event so we can assert on the post-move
@@ -1679,7 +1652,7 @@ mod tests {
             crate::events::GameEvent::Sacrifice { player: 0, object_id }
                 if *object_id == saga)),
             "sacrifice event emitted for the saga (pre-zone-change id)");
-        assert!(!pending_saga_sacrifice(&s),
+        assert!(!applies(&s, Rule::SagaEnds),
             "SBA settles after the saga leaves the battlefield");
     }
 
@@ -1709,7 +1682,7 @@ mod tests {
             Vec::new(),
         );
         s.stack.push(entry);
-        assert!(!pending_saga_sacrifice(&s),
+        assert!(!applies(&s, Rule::SagaEnds),
             "saga must not be sacrificed while its chapter is on the stack");
         apply_state_based_actions(&mut s);
         assert!(s.objects.get(saga).unwrap().zone.is_battlefield());
@@ -1740,7 +1713,7 @@ mod tests {
             intervening_if: None,
             affected: None,
         });
-        assert!(!pending_saga_sacrifice(&s));
+        assert!(!applies(&s, Rule::SagaEnds));
         apply_state_based_actions(&mut s);
         assert!(s.objects.get(saga).unwrap().zone.is_battlefield());
     }
