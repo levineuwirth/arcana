@@ -7,8 +7,8 @@
 //! Implemented via [`Effect::CopyPermanent`] over the chosen target
 //! creature(s): one token copy is minted per targeted creature. The "up to
 //! one target creature that player controls" clause is modeled as up-to-one
-//! creature target (the common two-player case targets a single opponent's
-//! creature); each declared target yields one `CopyPermanent`.
+//! target creature an opponent controls (the common two-player case); each
+//! declared target yields one `CopyPermanent`.
 //!
 //! GAP: the `CopyPermanent` primitive places the token under the COPIED
 //! creature's controller (the opponent), not under you ("you create a
@@ -23,7 +23,8 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
@@ -42,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                    one target creature that player controls."
                 .into(),
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Creature,
+                filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)),
                 count: TargetCount::UpTo(1),
                 controller: None,
             }],

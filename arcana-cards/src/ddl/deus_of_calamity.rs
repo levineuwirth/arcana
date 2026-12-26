@@ -5,11 +5,10 @@
 //! * Trample (keyword).
 //! * "Whenever this creature deals 6 or more damage to an opponent, destroy
 //!   target land that player controls." — modeled as a `DamageDealt`-to-a-
-//!   player trigger that destroys a target land. GAP on the "6 or more"
-//!   damage threshold (intervening-if has no access to the damage amount) and
-//!   on restricting the target land to the damaged player's lands (the target
-//!   filter is static and can't reference the event's player), so it targets
-//!   any land.
+//!   player trigger that destroys target land an opponent controls. GAP on the
+//!   "6 or more" damage threshold (intervening-if has no access to the damage
+//!   amount); and with three or more players the filter can't name the damaged
+//!   player.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -17,7 +16,8 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -61,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+                    ObjectFilter::permanent().controlled_by(ControllerConstraint::Opponent).with_types(TypeLine::LAND.into()),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

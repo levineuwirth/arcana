@@ -77,11 +77,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: attack_destroy,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // GAP (target scope): "defending player controls" not expressible
-                // as a filter constraint; targets any artifact or enchantment.
+                // GAP: with three or more players, any opponent's: the filter can't name the defending player.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::permanent().with_types_any(TypeLine(
+                        ObjectFilter::permanent().controlled_by(ControllerConstraint::Opponent).with_types_any(TypeLine(
                             TypeLine::ARTIFACT | TypeLine::ENCHANTMENT,
                         )),
                     ),

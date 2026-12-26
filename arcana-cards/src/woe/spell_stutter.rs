@@ -12,7 +12,8 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
@@ -53,7 +54,7 @@ fn resolve(
     };
     let faeries = script::count_matching(
         state,
-        &script::subtype_filter(reg, "Faerie"),
+        &script::subtype_filter(reg, "Faerie").controlled_by(ControllerConstraint::You),
         entry.controller,
     );
     let generic = 2 + faeries;

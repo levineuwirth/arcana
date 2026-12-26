@@ -25,7 +25,9 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -130,7 +132,7 @@ fn plus_one_drain(
         condition: Condition::ControlPermanentMatching(ObjectFilter {
             subtypes_any: Some(subtypes_any),
             ..Default::default()
-        }),
+        }.controlled_by(ControllerConstraint::Player(ctx.controller))),
         then: Box::new(Effect::GainLife { player: ctx.controller, amount: 2 }),
         otherwise: None,
     });

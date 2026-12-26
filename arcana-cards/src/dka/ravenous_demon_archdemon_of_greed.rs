@@ -125,7 +125,7 @@ fn back_upkeep_sacrifice(
     let human = reg.interner().lookup("Human").unwrap_or_default();
     let human_filter = ObjectFilter::creature()
         .with_subtypes_any(vec![human])
-        .controlled_by(ControllerConstraint::You);
+        .controlled_by(ControllerConstraint::Player(trig.controller));
     vec![Effect::Conditional {
         condition: Condition::ControlPermanentMatching(human_filter.clone()),
         then: Box::new(Effect::Sacrifice {

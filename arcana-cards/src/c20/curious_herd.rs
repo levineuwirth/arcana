@@ -14,7 +14,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -44,6 +44,7 @@ fn resolve(
     entry: &StackEntry,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let Some(TargetChoice::Player(p)) = entry.targets.targets.first() else { return Vec::new(); };
     let beast = reg.interner().lookup("Beast").expect("Beast interned during register()");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(beast);
@@ -61,8 +62,8 @@ fn resolve(
         state,
         &ObjectFilter::permanent()
             .with_types(TypeLine::ARTIFACT.into())
-            .controlled_by(ControllerConstraint::Opponent),
-        entry.controller,
+            .controlled_by(ControllerConstraint::You),
+        *p,
     );
     let mut effects = Vec::with_capacity(n as usize);
     for _ in 0..n {

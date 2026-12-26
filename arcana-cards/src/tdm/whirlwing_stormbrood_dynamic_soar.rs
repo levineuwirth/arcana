@@ -11,7 +11,10 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +45,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     let adv_ability = SpellAbilityDef {
         text: "Put three +1/+1 counters on target creature you control.".into(),
-        target_requirements: vec![TargetRequirement::target_creature()],
+        target_requirements: vec![TargetRequirement {
+            filter: TargetFilter::Permanent(
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            ),
+            count: TargetCount::Exactly(1),
+            controller: None,
+        }],
         modal: None,
         effect: dynamic_soar_resolve,
     };

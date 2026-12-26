@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,12 +46,12 @@ fn resolve(
     // GAP: "can't block this turn" rider — no catalog primitive.
     let white_ids = script::ids_matching(
         state,
-        &ObjectFilter::creature().with_colors(ColorSet::white()),
+        &ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_colors(ColorSet::white()),
         p,
     );
     let blue_ids = script::ids_matching(
         state,
-        &ObjectFilter::creature().with_colors(ColorSet::blue()),
+        &ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_colors(ColorSet::blue()),
         p,
     );
     let mut effects = Vec::new();

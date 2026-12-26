@@ -12,7 +12,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -63,6 +63,7 @@ fn on_combat_damage_discard(
 ) -> Vec<Effect> {
     // Check intervening-if: "if you control a Swamp".
     let swamp_filter = script::subtype_filter(reg, "Swamp")
+        .controlled_by(ControllerConstraint::You)
         .with_types(TypeLine::LAND.into());
     let swamp_count = script::count_matching(state, &swamp_filter, trig.controller);
     if swamp_count == 0 {

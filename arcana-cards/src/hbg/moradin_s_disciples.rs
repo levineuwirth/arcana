@@ -4,16 +4,18 @@
 //! (GAP — keyword + Conjure not supported). "Whenever Moradin's
 //! Disciples attacks, tap target creature defending player controls."
 //!
-//! The attack trigger is wired as a target-creature tap. The
-//! "defending player controls" restriction on the target is GAP'd —
-//! the filter can't reference the defending player dynamically.
+//! The attack trigger taps target creature an opponent controls; with
+//! three or more players the filter can't name the defending player (GAP).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,8 +52,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: tap_target_creature,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // GAP: "defending player controls" restriction not on filter.
-                target_requirements: vec![TargetRequirement::target_creature()],
+                // GAP: with three or more players, any opponent's: the filter can't name the defending player.
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }

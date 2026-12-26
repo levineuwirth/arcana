@@ -40,10 +40,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        // NOTE: controller wording ("you control") approximated by caster's choice.
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Permanent(
-                ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into()),
+                ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::ARTIFACT.into()),
             ))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,

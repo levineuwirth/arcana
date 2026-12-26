@@ -76,7 +76,7 @@ fn conditional_keyword_grants(
         .map(|kw| Effect::Conditional {
             condition: Condition::ControlPermanentMatching(
                 ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You)
+                    .controlled_by(ControllerConstraint::Player(trig.controller))
                     .with_keyword(kw.clone()),
             ),
             then: Box::new(Effect::GrantKeyword {

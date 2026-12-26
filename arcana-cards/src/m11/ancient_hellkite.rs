@@ -7,9 +7,8 @@
 //! * `{R}`: This creature deals 1 damage to target creature defending
 //!   player controls. Activate only if this creature is attacking.
 //!
-//! The "defending player controls" restriction on the target is not
-//! expressible as a `TargetFilter` (no defending-player-scoped filter),
-//! so the target falls back to any creature (a fidelity GAP). The
+//! The target is an opponent's creature; with three or more players the
+//! filter can't name the defending player (GAP). The
 //! "only if attacking" gate is enforced via `activation_condition`
 //! using `conditions::source_attacked_this_turn`.
 
@@ -23,7 +22,10 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -56,7 +58,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     }),
                     ..ActivationCost::default()
                 },
-                target_requirements: vec![TargetRequirement::target_creature()],
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Battlefield,
