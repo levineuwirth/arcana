@@ -440,8 +440,8 @@ pub(crate) fn apply_cast_spell(
         for tap in &convoke_taps {
             if !can_tap(tap.creature) || !state.is_creature_now(tap.creature) { return; }
             if let crate::actions::ConvokePayment::Color(mana) = tap.payment {
-                let has_color = mana.as_color().is_some_and(|color| state.objects.get(tap.creature)
-                    .is_some_and(|c| c.characteristics.colors.contains(color)));
+                let has_color = mana.as_color().is_some_and(|color|
+                    state.characteristics_view(tap.creature).is_some_and(|c| c.colors.contains(color)));
                 if !has_color { return; }
             }
         }
@@ -450,7 +450,7 @@ pub(crate) fn apply_cast_spell(
     if !improvise_taps.is_empty() {
         if !keywords.contains(&KeywordAbility::Improvise) { return; }
         let is_artifact = |id: &ObjectId| state.objects.get(*id)
-            .is_some_and(|o| o.characteristics.types.is_artifact());
+            .is_some_and(|o| state.types_now(o).is_artifact());
         if !improvise_taps.iter().all(|id| can_tap(*id) && is_artifact(id)) { return; }
     }
     let for_generic = delve_exiles.len() + improvise_taps.len();

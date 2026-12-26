@@ -1375,7 +1375,7 @@ fn attack_slots(state: &GameState, active: PlayerId) -> AttackSlots {
         pws.sort();
         found.extra_defenders.extend(pws.into_iter().map(DefendingEntity::Planeswalker));
         let mut battles: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-            .filter(|o| o.controller == opp && o.characteristics.types.is_battle())
+            .filter(|o| o.controller == opp && state.types_now(o).is_battle())
             .map(|o| o.id).collect();
         battles.sort();
         found.extra_defenders.extend(battles.into_iter().map(DefendingEntity::Battle));
@@ -2468,10 +2468,9 @@ fn convoke_creature_key(
     state: &GameState,
     id: ObjectId,
 ) -> (crate::types::CardId, Vec<crate::types::Color>, Vec<crate::effects::KeywordAbility>) {
-    let obj = state.objects.get(id);
-    let card_id = obj.map(|o| o.card_id).unwrap_or(0);
-    let mut colors: Vec<crate::types::Color> = obj
-        .map(|o| o.characteristics.colors.iter().collect())
+    let card_id = state.objects.get(id).map(|o| o.card_id).unwrap_or(0);
+    let mut colors: Vec<crate::types::Color> = state.characteristics_view(id)
+        .map(|c| c.colors.iter().collect())
         .unwrap_or_default();
     colors.sort_by_key(|c| format!("{c:?}"));
     let mut kws = state.effective_keywords(id);
@@ -2510,8 +2509,8 @@ fn enumerate_convoke_assignments(
     use crate::actions::ConvokePayment;
     let per_creature: Vec<Vec<ConvokePayment>> = subset.iter()
         .map(|&id| {
-            state.objects.get(id)
-                .map(|o| crate::engine::convoke_eligible_payments(&o.characteristics))
+            state.characteristics_view(id)
+                .map(|c| crate::engine::convoke_eligible_payments(&c))
                 .unwrap_or_else(|| vec![ConvokePayment::Generic])
         })
         .collect();
@@ -2610,7 +2609,7 @@ fn total_pips(cost: &crate::mana::ManaCost) -> u32 {
     }).sum()
 }
 
-// ----- Improvise (CR 702.127) enumeration helpers ---------------------
+// ----- Improvise (CR 702.126) enumeration helpers ---------------------
 
 /// Candidate artifacts for improvise: the caster's untapped artifact
 /// permanents (artifact creatures qualify — artifact-ness is what
@@ -2624,8 +2623,8 @@ fn improvise_candidate_artifacts(
         .filter(|&id| {
             state.objects.get(id).is_some_and(|obj|
                 obj.controller == player
-                && obj.characteristics.types.is_artifact()
-                && !obj.is_tapped())
+                && !obj.is_tapped()
+                && state.types_now(obj).is_artifact())
         })
         .collect()
 }

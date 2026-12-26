@@ -3554,6 +3554,13 @@ impl GameState {
         self.characteristics_view(object_id).is_some_and(|c| c.subtypes.contains(subtype))
     }
 
+    /// `obj`'s card types right now: the printed ones when nothing in play
+    /// can change types.
+    pub(crate) fn types_now(&self, obj: &crate::objects::GameObject) -> crate::types::TypeLine {
+        if !self.may_change_types() { return obj.characteristics.types; }
+        self.characteristics_view(obj.id).map_or(obj.characteristics.types, |c| c.types)
+    }
+
     /// Is `object_id` a planeswalker right now after copy and type-changing
     /// effects? Fast-pathed to printed types when no type-changing effect is
     /// in play, matching [`Self::is_creature_now`].

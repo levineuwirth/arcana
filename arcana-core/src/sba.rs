@@ -56,7 +56,8 @@
 use std::ops::ControlFlow;
 
 use crate::events::{GameEvent, LoseReason, MoveCause};
-use crate::objects::{GameObject, ObjectId};
+use crate::layers::CharsView;
+use crate::objects::{Characteristics, GameObject, ObjectId};
 use crate::replacement::DeathKind;
 use crate::state::{GameResult, GameState};
 use crate::types::*;
@@ -188,18 +189,37 @@ impl Rule {
     }
 }
 
-/// The first rule that applies to `obj` by itself, if any.
-fn rule_for(state: &GameState, obj: &GameObject) -> Option<Rule> {
-    if !obj.zone.is_battlefield() {
-        return ceases_to_exist(obj).then_some(Rule::CeasesToExist);
+/// What the permanent `obj` is now. The rules here read a type, a name and
+/// a supertype of any permanent, and more only of a creature, so one that is
+/// no creature is not computed when nothing in play changes types.
+#[inline]
+fn as_it_is<'a>(state: &'a GameState, obj: &'a GameObject) -> CharsView<'a> {
+    if state.may_change_types() || obj.is_creature() {
+        if let Some(now) = state.characteristics_view(obj.id) { return now; }
     }
+    CharsView::Printed(&obj.characteristics)
+}
+
+/// The permanents that `applies` to as they are now.
+fn permanents<'a>(
+    state: &'a GameState, applies: impl Fn(&GameObject, &Characteristics) -> bool + 'a,
+) -> impl Iterator<Item = ObjectId> + 'a {
+    state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(move |obj| applies(obj, &as_it_is(state, obj)))
+        .map(|obj| obj.id)
+}
+
+/// The first rule that applies to the permanent `obj` by itself, if any;
+/// `now` is what it is ([`as_it_is`]).
+#[inline]
+fn rule_for(state: &GameState, obj: &GameObject, now: &Characteristics) -> Option<Rule> {
     if counters_cancel(obj) { return Some(Rule::CountersCancel); }
-    if creature_dies(state, obj).is_some() { return Some(Rule::CreatureDies); }
-    if planeswalker_dies(obj) { return Some(Rule::PlaneswalkerDies); }
+    if creature_dies(obj, now).is_some() { return Some(Rule::CreatureDies); }
+    if planeswalker_dies(obj, now) { return Some(Rule::PlaneswalkerDies); }
     if must_come_off(state, obj).is_some() { return Some(Rule::ComesOff); }
     if aura_falls_off(state, obj) { return Some(Rule::AuraFallsOff); }
     if saga_is_over(state, obj) { return Some(Rule::SagaEnds); }
-    if battle_is_defeated(state, obj) { return Some(Rule::BattleDefeated); }
+    if battle_is_defeated(state, obj, now) { return Some(Rule::BattleDefeated); }
     None
 }
 
@@ -214,8 +234,13 @@ fn rules_that_apply(
     if not_creatures_in_combat(state).next().is_some() { found(Rule::LeavesCombat)?; }
     let mut legends: Vec<(PlayerId, SmallString)> = Vec::new();
     for obj in state.objects.iter() {
-        if let Some(rule) = rule_for(state, obj) { found(rule)?; }
-        legends.extend(legend(obj));
+        if !obj.zone.is_battlefield() {
+            if ceases_to_exist(obj) { found(Rule::CeasesToExist)?; }
+            continue;
+        }
+        let now = as_it_is(state, obj);
+        if let Some(rule) = rule_for(state, obj, &now) { found(rule)?; }
+        legends.extend(legend(obj, &now));
     }
     if legends.len() >= 2 {
         legends.sort_unstable();
@@ -289,23 +314,20 @@ fn check_player_losses(state: &mut GameState) -> bool {
 /// no regeneration shield applies and indestructible doesn't help. Lethal
 /// damage (704.5g) and any damage from a source with deathtouch (704.5h,
 /// 702.2b) destroy it, unless it is indestructible (702.12b).
-///
-/// Everything is read from one view of the creature: its toughness and
-/// indestructibility are what [`GameState::computed_toughness`] and
-/// [`GameState::has_keyword`] return.
-fn creature_dies(state: &GameState, obj: &GameObject) -> Option<DeathKind> {
-    let creature = state.creature_view(obj.id)?;
-    let Some(PtValue::Fixed(toughness)) = creature.toughness else { return None };
+#[inline]
+fn creature_dies(obj: &GameObject, now: &Characteristics) -> Option<DeathKind> {
+    if !now.types.is_creature() { return None; }
+    let Some(PtValue::Fixed(toughness)) = now.toughness else { return None };
     if toughness <= 0 { return Some(DeathKind::Other); }
     let destroyed = (obj.damage_marked as i32) >= toughness
         || (obj.damage_marked > 0 && obj.has_deathtouch_damage);
-    (destroyed && !creature.keywords.contains(&crate::effects::KeywordAbility::Indestructible))
+    (destroyed && !now.keywords.contains(&crate::effects::KeywordAbility::Indestructible))
         .then_some(DeathKind::Destruction)
 }
 
 fn check_creature_graveyard(state: &mut GameState) -> bool {
     let mut to_kill: Vec<(ObjectId, DeathKind)> = state.objects.objects_in_zone(Zone::Battlefield)
-        .filter_map(|obj| Some((obj.id, creature_dies(state, obj)?)))
+        .filter_map(|obj| Some((obj.id, creature_dies(obj, &as_it_is(state, obj))?)))
         .collect();
     if to_kill.is_empty() { return false; }
     to_kill.sort_by_key(|&(id, _)| id);
@@ -351,13 +373,12 @@ fn remove_noncreatures_from_combat(state: &mut GameState) -> bool {
 // 704.5i — planeswalker loyalty = 0
 // =============================================================================
 
-fn planeswalker_dies(obj: &GameObject) -> bool {
-    obj.is_planeswalker() && planeswalker_loyalty(obj) <= 0
+fn planeswalker_dies(obj: &GameObject, now: &Characteristics) -> bool {
+    now.types.is_planeswalker() && planeswalker_loyalty(obj) <= 0
 }
 
 fn check_planeswalker_graveyard(state: &mut GameState) -> bool {
-    let mut to_kill: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-        .filter(|obj| planeswalker_dies(obj)).map(|obj| obj.id).collect();
+    let mut to_kill: Vec<ObjectId> = permanents(state, planeswalker_dies).collect();
     if to_kill.is_empty() { return false; }
     to_kill.sort();
     for id in to_kill {
@@ -422,7 +443,7 @@ fn apply_legend_rule(state: &mut GameState) -> bool {
     // push is deterministic across runs.
     let mut groups: BTreeMap<(PlayerId, SmallString), Vec<ObjectId>> = BTreeMap::new();
     for obj in state.objects.objects_in_zone(Zone::Battlefield) {
-        if let Some(key) = legend(obj) { groups.entry(key).or_default().push(obj.id); }
+        if let Some(key) = legend(obj, &as_it_is(state, obj)) { groups.entry(key).or_default().push(obj.id); }
     }
 
     for ((controller, _name), mut ids) in groups {
@@ -444,11 +465,10 @@ fn apply_legend_rule(state: &mut GameState) -> bool {
     false
 }
 
-/// For a legendary permanent, what no other may share with it: its
-/// controller and its name.
-fn legend(obj: &GameObject) -> Option<(PlayerId, SmallString)> {
-    (obj.zone.is_battlefield() && obj.characteristics.supertypes.is_legendary())
-        .then_some((obj.controller, obj.characteristics.name))
+/// For a permanent that is legendary now, what no other may share with it:
+/// its controller and its name.
+fn legend(obj: &GameObject, now: &Characteristics) -> Option<(PlayerId, SmallString)> {
+    now.supertypes.is_legendary().then_some((obj.controller, now.name))
 }
 
 // =============================================================================
@@ -535,6 +555,7 @@ fn check_token_ceases_to_exist(state: &mut GameState) -> bool {
 /// a land, and of an Equipment, which goes on a creature. Equipment is told
 /// heuristically: an artifact that is attached and is neither an enchantment
 /// nor a Fortification.
+#[inline]
 fn must_come_off(state: &GameState, obj: &GameObject) -> Option<ObjectId> {
     if !obj.zone.is_battlefield() || obj.characteristics.is_aura { return None; }
     let host = obj.attached_to?;
@@ -586,7 +607,7 @@ fn is_legal_equipment_target(state: &GameState, equip_id: ObjectId, target: Obje
 
 fn is_legal_fortification_target(state: &GameState, target: ObjectId) -> bool {
     state.objects.get(target).is_some_and(|t|
-        t.zone.is_battlefield() && t.is_land())
+        t.zone.is_battlefield() && state.types_now(t).is_land())
 }
 
 // =============================================================================
@@ -705,17 +726,16 @@ fn check_saga_sacrifice(state: &mut GameState) -> bool {
 /// graveyard.) The pending-trigger / stack guard mirrors
 /// [`check_saga_sacrifice`] so a battle's own ETB or attack-trigger isn't
 /// skipped by an early defeat.
-fn battle_is_defeated(state: &GameState, obj: &GameObject) -> bool {
-    obj.characteristics.types.is_battle()
+#[inline]
+fn battle_is_defeated(state: &GameState, obj: &GameObject, now: &Characteristics) -> bool {
+    now.types.is_battle()
         && obj.count_counters(CounterKind::Defense) == 0
         && !has_ability_waiting(state, obj.id)
 }
 
 fn check_battle_defeat(state: &mut GameState) -> bool {
-    let to_defeat: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-        .filter(|obj| battle_is_defeated(state, obj))
-        .map(|obj| obj.id)
-        .collect();
+    let to_defeat: Vec<ObjectId> =
+        permanents(state, |obj, now| battle_is_defeated(state, obj, now)).collect();
     if to_defeat.is_empty() { return false; }
     for id in to_defeat {
         // CR 310.11 — a defeated Siege is cast transformed (its back face).
@@ -766,7 +786,6 @@ pub(crate) fn update_game_result(state: &mut GameState) {
 mod tests {
     use super::*;
     use crate::mana::ManaCost;
-    use crate::objects::{Characteristics, GameObject};
 
     fn applies(state: &GameState, rule: Rule) -> bool {
         rules_that_apply(state, |r| if r == rule { ControlFlow::Break(()) } else { ControlFlow::Continue(()) })
