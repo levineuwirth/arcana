@@ -579,7 +579,7 @@ async function cacheArt() {
 }
 
 // ---- download ALL catalog art (background job + progress polling) ----
-let warmPoll = null;
+let warmPoll = null; // calls off the next look
 async function downloadAllArt() {
   const msg = document.getElementById("cacheart-msg");
   document.getElementById("cacheall").disabled = true;
@@ -588,7 +588,7 @@ async function downloadAllArt() {
   pollWarmAll();
 }
 async function pollWarmAll() {
-  if (warmPoll) { clearTimeout(warmPoll); warmPoll = null; }
+  if (warmPoll) { warmPoll(); warmPoll = null; }
   let s;
   try { s = await Arcana.Api.warmStatus(); } catch (e) { return; }
   const msg = document.getElementById("cacheart-msg");
@@ -597,7 +597,7 @@ async function pollWarmAll() {
     btn.disabled = true;
     const miss = s.failed ? " (" + s.failed + " missing)" : "";
     msg.textContent = "Downloading all art… " + s.done + "/" + s.total + miss;
-    warmPoll = setTimeout(pollWarmAll, 1500);
+    warmPoll = Arcana.later(pollWarmAll, 1500, Infinity);
   } else {
     btn.disabled = false;
     if (s.total) {

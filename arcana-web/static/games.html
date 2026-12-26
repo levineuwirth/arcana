@@ -420,7 +420,7 @@
       take(look);
       if (look.state !== "queued" && look.state !== "scoring") return look;
       paintReview();
-      await new Promise((done) => setTimeout(done, 400));
+      await new Promise((done) => A.later(done, 400, Infinity));
       look = null;
     }
   }

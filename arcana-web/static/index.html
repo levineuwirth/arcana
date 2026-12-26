@@ -1465,15 +1465,18 @@ function tellStops() {
 // socket speaks for its seat; with none, a request does. While the page
 // waits for the other side it asks for the state often. While its own player
 // thinks there is nothing to ask, so it says only that the seat is still
-// taken, well inside the minute.
-let matchOver = null, leaving = false, socketUp = false, poll = null, pollsOften = false, again = null, drops = 0;
+// taken, well inside the minute. In a hidden tab it asks no oftener than that,
+// and at once when the tab is shown.
+let matchOver = null, leaving = false, socketUp = false, poll = null, pollsOften = false, again = null, drops = 0; // poll, again: call it off
 let aliveEvery = 20000;
+function stopPoll() { if (poll) poll(); poll = null; }
+function stopAgain() { if (again) again(); again = null; }
 function waitForThem() {
   if (!A.Match.active() || matchOver || socketUp || !G.resp) return;
   const often = question() === "wait";
   if (poll && pollsOften === often) return;
-  clearTimeout(poll); pollsOften = often;
-  poll = setTimeout(async () => {
+  stopPoll(); pollsOften = often;
+  poll = A.later(async () => {
     poll = null;
     if (socketUp || matchOver) return;
     try {
@@ -1481,22 +1484,24 @@ function waitForThem() {
       await A.Api.matchAlive();
       waitForThem();
     } catch (e) { if (e.isApi) matchEnded(e.message); else waitForThem(); }
-  }, often ? 1500 : aliveEvery);
+  }, often ? 1500 : aliveEvery, aliveEvery);
 }
 /** Open the socket, and open it again whenever it is lost, for as long as
     the match lasts: after a second, then less often while it keeps failing. */
 function openSocket() {
-  clearTimeout(again); again = null;
+  stopAgain();
   if (!A.Match.active() || matchOver || leaving) return;
   const lost = () => {
     socketUp = false;
     if (matchOver || leaving) return;
     waitForThem();
-    again = setTimeout(openSocket, Math.min(15000, 1000 * 2 ** drops++));
+    const wait = Math.min(15000, 1000 * 2 ** drops++);
+    stopAgain();
+    again = A.later(openSocket, wait, wait);
   };
   const ws = A.Match.openSocket((msg) => {
     if (msg && msg.ended) return matchEnded(msg.reason);
-    socketUp = true; drops = 0; clearTimeout(poll); poll = null;
+    socketUp = true; drops = 0; stopPoll();
     adopt(msg, true);
   }, lost);
   if (!ws) lost();
@@ -1506,7 +1511,7 @@ function matchEnded(why) {
   // A match that can't be found was ended by the other side, or by a restart.
   const m = !why || /^no match/i.test(why) ? "Your opponent left, or the server restarted" : why;
   matchOver = m[0].toUpperCase() + m.slice(1) + (/[.!?]$/.test(m) ? "" : ".");
-  A.Match.closeSocket(); clearTimeout(poll); poll = null; clearTimeout(again); again = null;
+  A.Match.closeSocket(); stopPoll(); stopAgain();
   store("arcana.match", null);
   if (G.resp) draw();
   else $("dock").replaceChildren(h("h2", "say", "The match ended"), h("p", "sub", matchOver), h("div", "go", null, button("Back to the front page", "primary", "go", () => A.Full.go("/"))));
@@ -1514,7 +1519,7 @@ function matchEnded(why) {
 async function leaveMatch() {
   if (!(await A.Dialog.confirm("Leave this match? Your opponent will be told it ended.", { ok: "Leave match", danger: true }))) return;
   leaving = true;
-  A.Match.closeSocket(); clearTimeout(poll); poll = null; clearTimeout(again); again = null;
+  A.Match.closeSocket(); stopPoll(); stopAgain();
   try { await A.Api.matchLeave(); } catch (e) { /* it ends without us */ }
   store("arcana.match", null);
   A.Full.go("/");
@@ -1620,8 +1625,9 @@ document.addEventListener("keydown", (e) => {
 });
 let sizing = 0;
 addEventListener("resize", () => { cancelAnimationFrame(sizing); sizing = requestAnimationFrame(() => G.resp && draw()); });
-// Another tab, or the phone's lock screen, may have let the game move on.
-document.addEventListener("visibilitychange", () => { if (!document.hidden && G.resp && !G.busy && !G.pick) look(); });
+// Another tab, or the phone's lock screen, may have let the game move on. A
+// poll that waits for the other side asks by itself when the tab is shown.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && G.resp && !G.busy && !G.pick && !(poll && pollsOften)) look(); });
 
 (async function boot() {
   const p = new URLSearchParams(location.search), code = p.get("code"), seat = p.get("seat"), key = p.get("token");

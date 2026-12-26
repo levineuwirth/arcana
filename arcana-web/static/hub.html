@@ -697,13 +697,15 @@
       setFriendHint("Share this code. The match opens when your friend joins.");
       const pill = document.createElement("span"); pill.className = "code-pill"; pill.textContent = cred.code;
       $("friend-band").replaceChildren(pill);
-      // Poll the lobby until the opponent joins, then drop into the duel.
+      // Poll the lobby until the opponent joins, then drop into the duel. The
+      // server closes a lobby its host has not asked after for a minute, so a
+      // hidden tab still asks, less often.
       const tick = async () => {
         try {
           const info = await A.Api.lobbyInfo(cred.code);
           if (info && info.status === "active") { gotoMatch(cred); return; }
         } catch (e) { /* transient: keep waiting */ }
-        setTimeout(tick, 1500);
+        A.later(tick, 1500, 20000);
       };
       tick();
     } catch (e) {

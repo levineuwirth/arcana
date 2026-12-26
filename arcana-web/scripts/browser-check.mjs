@@ -103,6 +103,9 @@
 //     socket is opened again; with no socket to be had, the seat says it is
 //     there while its player thinks, and the socket returns once it can; and
 //     the guest's moves are in the host's log, each once;
+//   - once, with the page told that its tab is hidden: a duel with no socket
+//     and the hub's lobby stop asking every second or two, and ask at once
+//     when the tab is shown;
 //   - on the hub, once: the solo game begun there is offered to go back to
 //     while it is going, under the decks it was begun with, and a choice made
 //     by hand is for a new game;
@@ -1137,6 +1140,79 @@ async function duelLog(cdp, base, fail) {
   } finally { await duel.leave(); }
 }
 
+// A page that asks again and again asks less in a hidden tab, or not at all,
+// and at once when the tab is shown: a duel with no socket, and the hub's
+// lobby. Chrome's own tab is never hidden here, so the page is told it is.
+async function hiddenTab(cdp, base, fail) {
+  const { identifier } = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.__hidden = false; window.__asked = [];
+    Object.defineProperty(Document.prototype, "hidden", { configurable: true, get: () => window.__hidden });
+    window.__hide = (yes) => { window.__hidden = yes; document.dispatchEvent(new Event("visibilitychange")); };
+    { const get = window.fetch; window.fetch = (u, o) => { window.__asked.push(String(u).split("?")[0]); return get(u, o); }; }
+    window.WebSocket = function () { throw new Error("no sockets here"); };` });
+  const open = async (path) => {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + path });
+    await loaded;
+  };
+  const until = async (what, ms) => { for (let t = 0; t < ms; t += 50) { if (await cdp.eval(what)) return true; await sleep(50); } return false; };
+  // How often `path` is asked for in `ms`, with whatever was on its way let in first.
+  const asked = async (path, ms) => {
+    await sleep(200);
+    await cdp.eval(`window.__asked = []`);
+    await sleep(ms);
+    return cdp.eval(`window.__asked.filter((u) => u.startsWith(${JSON.stringify(path)})).length`);
+  };
+  const check = async (what, path) => {
+    const shown = await asked(path, 3500);
+    await cdp.eval(`window.__hide(true)`);
+    const hidden = await asked(path, 3500);
+    await cdp.eval(`window.__asked = []; window.__hide(false)`);
+    if (!(await until(`window.__asked.some((u) => u.startsWith(${JSON.stringify(path)}))`, 700))) fail(what + " did not ask at once when its tab was shown");
+    const after = await asked(path, 3500);
+    if (shown < 2 || after < 2) fail(`${what} asked ${shown} and then ${after} time(s) in 3.5 s while shown`);
+    if (hidden) fail(`${what} asked ${hidden} time(s) in 3.5 s while hidden`);
+  };
+  const duel = await hostDuel(base);
+  try {
+    // The guest's side waits while the host decides whether to keep.
+    await open("/duel" + duel.at(duel.guest));
+    if (!(await until(`typeof G !== "undefined" && !!G.resp && question() === "wait"`, 10000))) return fail("the guest is not waiting as the duel opens");
+    await check("a duel without its socket", "/m/state");
+
+    // What nobody waits on (a review, an art download) is not asked for at all.
+    const ran = await cdp.eval(`(async () => {
+      const out = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      window.__hide(true);
+      Arcana.later(() => out.push("paused"), 50, Infinity);
+      Arcana.later(() => out.push("called off"), 50, 50)();
+      await wait(300); const hidden = out.join();
+      window.__hide(false);
+      await wait(20); return [hidden, out.join()];
+    })()`);
+    if (String(ran) !== ",paused") fail(`Arcana.later ran ${JSON.stringify(ran)}`);
+
+    await cdp.eval(`localStorage.removeItem("arcana.match")`);
+    await open("/");
+    if (!(await until(`typeof Arcana !== "undefined" && !!document.getElementById("host-btn")`, 10000))) return fail("the hub has no way to host");
+    // A deck to host with, chosen as a player chooses one.
+    await cdp.eval(`(async () => {
+      const sel = document.getElementById("your-deck");
+      for (let i = 0; i < 100 && ![...sel.options].some((o) => o.value); i++) await new Promise((r) => setTimeout(r, 50));
+      sel.selectedIndex = [...sel.options].findIndex((o) => o.value);
+      sel.dispatchEvent(new Event("change"));
+      await new Promise((r) => setTimeout(r, 500));
+      document.getElementById("host-btn").click();
+    })()`);
+    if (!(await until(`!!document.querySelector(".code-pill")`, 5000))) return fail("the hub opened no lobby: " + await cdp.eval(`document.getElementById("friend-hint").textContent`));
+    await check("the hub's lobby", "/lobby/info");
+  } finally {
+    await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+    await cdp.eval(`localStorage.removeItem("arcana.match")`);
+    await duel.leave();
+  }
+}
+
 // The deckbuilder's search is one line read as Scryfall reads it, with the
 // color buttons and the land button beside it: filters narrow what is found,
 // the land button finds lands by the mana they make, and a line that cannot
@@ -1825,7 +1901,7 @@ async function main() {
         if (kept.state !== "ready" || !kept.say || kept.button) fail(`on a second visit, the other seat's review: ${JSON.stringify(kept)}`);
         await gameViewer(cdp, fail);
       } catch (e) { fail(e.message.split("\n")[0]); }
-      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["a duel's log", duelLog], ["opening the play screen", openingTells]]) {
+      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["a duel's log", duelLog], ["a hidden tab", hiddenTab], ["opening the play screen", openingTells]]) {
         const said = (text) => failures.push(what + ": " + text);
         try { await run(cdp, base, said); } catch (e) { said(e.message.split("\n")[0]); }
       }

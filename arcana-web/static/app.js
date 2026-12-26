@@ -61,6 +61,30 @@
     return wrap;
   };
 
+  /* ---- Asking again later -------------------------------------------------- */
+  /** Do `go` in `ms`, or in `hidden` ms while the tab is hidden (Infinity: not
+      until it is shown), and at once when a hidden tab is shown. Returns what
+      calls it off. */
+  Arcana.later = function (go, ms, hidden) {
+    const from = Date.now();
+    let timer = 0, away = document.hidden;
+    const stop = () => { clearTimeout(timer); document.removeEventListener("visibilitychange", turned); };
+    const run = () => { stop(); go(); };
+    const arm = () => {
+      clearTimeout(timer);
+      const wait = (away ? hidden : ms) - (Date.now() - from);
+      if (wait !== Infinity) timer = setTimeout(run, Math.max(0, wait));
+    };
+    function turned() {
+      if (away && !document.hidden) return run();
+      away = document.hidden;
+      arm();
+    }
+    document.addEventListener("visibilitychange", turned);
+    arm();
+    return stop;
+  };
+
   /* ---- A deck's tile ------------------------------------------------------ */
   // Its colors, and over them the card that stands for it. The hub and Decks
   // draw a deck the same way; where the art cannot be had the colors stand alone.
