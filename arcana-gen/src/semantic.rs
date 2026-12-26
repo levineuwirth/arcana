@@ -719,6 +719,23 @@ pub fn control_aura_reason(oracle: &str, source: &str) -> Option<String> {
     ))
 }
 
+/// "Gain control of … until end of turn" that the card does not do (A1.5jr):
+/// left out behind a GAP, or done with no end.
+pub fn control_for_the_turn_reason(oracle: &str, source: &str) -> Option<String> {
+    let text = oracle.to_lowercase();
+    // By sentence, and an ability in quotation marks apart from what grants it.
+    let says = text.split(['.', '\n', '"', '“', '”']).any(|s| s.contains("until end of turn")
+        && (s.contains("gain control of") || s.contains("gains control of")));
+    if !says { return None; }
+    let clean = strip_comments(source);
+    if clean.contains("Effect::ChangeControlEot {") { return None; }
+    Some(format!(
+        "layer-3 control-for-the-turn: the oracle gives control \"until end of turn\" but the card {} — \
+         use Effect::ChangeControlEot {{ target, new_controller }}",
+        if clean.contains("Effect::ChangeControl {") { "gives it for good" } else { "gives none" }
+    ))
+}
+
 /// A requirement that targets a card in a graveyard and does not say whose
 /// (A1.5cz). `Zone::Graveyard(0)` is the kind of zone, not player 0's, so it
 /// reaches every graveyard whatever the text says.
@@ -833,6 +850,29 @@ mod tests {
             include_str!("../../arcana-cards/src/m12/mind_control.rs")).is_none());
         assert!(control_aura_reason("Gain control of target creature.", trigger).is_none());
         assert!(control_aura_reason("When you control enchanted creature, draw.", trigger).is_none());
+    }
+
+    #[test]
+    fn control_until_end_of_turn_has_to_be_given() {
+        let reason = control_for_the_turn_reason;
+        let eot = "Effect::ChangeControlEot { target: *id, new_controller: entry.controller }";
+        let threaten = "Untap target creature and gain control of it until end of turn.";
+        assert!(reason(threaten, eot).is_none());
+        assert!(reason(threaten, "// GAP: no Effect::ChangeControlEot { }\nEffect::Untap { target: *id }")
+            .is_some_and(|r| r.contains("gives none")));
+        assert!(reason(threaten, "Effect::ChangeControl { target: *id, new_controller: p }")
+            .is_some_and(|r| r.contains("for good")));
+        for says in ["Until end of turn, you gain control of target creature and it gains haste.",
+            "You may have that player gain control of Slicer until end of turn."] {
+            assert!(reason(says, "").is_some(), "{says}");
+        }
+        // A card in the catalog, and texts that say something else.
+        assert!(reason(threaten, include_str!("../../arcana-cards/src/s10e/threaten.rs")).is_none());
+        for other in ["Gain control of target creature. It gains haste until end of turn.",
+            "Gain control of target creature for as long as you control this creature.",
+            "Until end of turn, each Vampire you control gains \"{T}: Gain control of target creature.\""] {
+            assert!(reason(other, "").is_none(), "{other}");
+        }
     }
 
     #[test]

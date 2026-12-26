@@ -16,6 +16,19 @@ resolver = "2"
 rust-version = "1.99"
 license = "MIT"
 
+# `cargo test` inherits all of this.
+[profile.dev]
+debug = "line-tables-only"
+
+# Tests play whole games, and these two crates are where the time goes. Level 2
+# plays them faster but costs more than that to compile arcana-core's tests.
+# Debug assertions and overflow checks stay on.
+[profile.dev.package.arcana-core]
+opt-level = 1
+
+[profile.dev.package.arcana-ai]
+opt-level = 1
+
 [profile.bench]
 debug = true
 

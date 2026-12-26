@@ -4,13 +4,6 @@
 //! until end of turn. Untap that creature and roll a six-sided die.
 //! Until end of turn, it gains haste and gets +X/+0, where X is the
 //! result."
-//!
-//! Partial: the engine has no until-end-of-turn gain-control variant
-//! (only permanent ChangeControl), and no six-sided-die roll primitive
-//! to source the dynamic +X/+0. Per catalog guidance for the
-//! Threaten/Act-of-Treason class, emit the expressible pieces (Untap +
-//! grant Haste) and GAP the temporary control and the die-rolled pump
-//! rather than emitting a permanent control change or a hardcoded pump.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -49,10 +42,12 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: no until-end-of-turn gain-control variant (only permanent
-    // ChangeControl), and no six-sided-die roll primitive for the
-    // dynamic +X/+0. Emitting the expressible Untap + Haste pieces only.
+    // GAP: the die roll, and the +X/+0 it decides.
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::GrantKeyword {
             target: *id,

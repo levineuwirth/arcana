@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Traitorous Instinct — `{3}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. Until end of
-//! turn, it gets +2/+0 and gains haste." GAP: temporary gain-control
-//! (Threaten family) — express Untap + Pump+Haste.
+//! turn, it gets +2/+0 and gains haste."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -40,10 +39,13 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: temporary (EOT) gain-control.
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::Untap { target: *id },
         Effect::Pump {
             target: *id,

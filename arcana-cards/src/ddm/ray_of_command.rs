@@ -3,10 +3,7 @@
 //! Ray of Command — `{3}{U}` instant. "Untap target creature an
 //! opponent controls and gain control of it until end of turn. That
 //! creature gains haste until end of turn. When you lose control of
-//! the creature, tap it." Temporary control isn't catalog-shaped —
-//! Effect::ChangeControl is permanent and there's no end-of-turn
-//! variant. Emit Untap + Haste; GAP the gain-control/tap-on-loss
-//! rider.
+//! the creature, tap it."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -55,12 +52,13 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: temporary 'gain control until end of turn' + on-loss tap
-    // rider. ChangeControl in the catalog is permanent; per CARD
-    // SCRIPTING guidance, emit Untap+Haste and GAP the control swap
-    // rather than emit a permanent control change.
+    // GAP: "When you lose control of the creature, tap it."
     vec![
         Effect::Untap { target: *id },
+        Effect::ChangeControlEot {
+            target: *id,
+            new_controller: entry.controller,
+        },
         Effect::GrantKeyword {
             target: *id,
             keyword: KeywordAbility::Haste,
