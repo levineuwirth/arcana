@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: on_dinosaur_enters,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: Vec::new(),
             }),
     )
@@ -63,5 +63,9 @@ fn on_dinosaur_enters(
     if x == 0 {
         return Vec::new();
     }
-    vec![Effect::Cascade { source: trig.source, controller: trig.controller }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Cascade { source: trig.source, controller: trig.controller }),
+        otherwise: None,
+    }]
 }
