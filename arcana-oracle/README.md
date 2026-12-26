@@ -73,5 +73,8 @@ before. The message prints the lines to add, remove or replace.
 - An answer in a scenario's `choices` that the engine never asks for makes
   the scenario `partial`. That can be an engine fault: Arcana does not ask in
   what order triggers go on the stack.
+- `targets` follow the card's words in order, but the targets of one
+  "target" ("two target creatures") have no order (601.2c, 115.3): any
+  order names the same set.
 - The engine does not say what a pick is for, so a `sacrifice` answer fits
   any pick that offers those cards.

@@ -132,11 +132,37 @@ fn plain(t: &TargetChoice) -> TargetChoice {
     }
 }
 
-/// Each target of `selection` is one of the choices its label stands for.
-/// `None` when the scenario leaves the targets open.
+/// Does `selection` aim at what the labels stand for? `None` when the
+/// scenario leaves the targets open.
+///
+/// The labels go to the clauses in the card's order, to each as many as the
+/// selection has targets for it. Inside a clause they fit in any order: the
+/// targets of one "target" are chosen together and have none (CR 601.2c,
+/// 115.3), and the engine offers each set of them once.
 fn aims_at(selection: &TargetSelection, wanted: &Option<Vec<Vec<TargetChoice>>>) -> bool {
-    wanted.as_ref().is_none_or(|w| selection.targets.len() == w.len()
-        && selection.targets.iter().zip(w).all(|(t, any)| any.contains(&plain(t))))
+    let Some(wanted) = wanted else { return true };
+    if selection.targets.len() != wanted.len() { return false; }
+    if selection.clause_lengths.is_empty() {
+        return selection.targets.iter().zip(wanted).all(|(t, label)| label.contains(&plain(t)));
+    }
+    let (mut targets, mut labels) = (&selection.targets[..], &wanted[..]);
+    selection.clause_lengths.iter().all(|&n| {
+        let (mine, my_labels);
+        (mine, targets) = targets.split_at(n as usize);
+        (my_labels, labels) = labels.split_at(n as usize);
+        pair_up(mine, my_labels.iter().collect())
+    })
+}
+
+/// Can every target have a label of its own?
+fn pair_up(targets: &[TargetChoice], labels: Vec<&Vec<TargetChoice>>) -> bool {
+    let Some((first, rest)) = targets.split_first() else { return true };
+    let first = plain(first);
+    (0..labels.len()).filter(|&i| labels[i].contains(&first)).any(|i| {
+        let mut left = labels.clone();
+        left.remove(i);
+        pair_up(rest, left)
+    })
 }
 
 /// What an action sacrifices and discards as its cost, its own source aside.
@@ -1757,6 +1783,36 @@ mod tests {
             assert_eq!(stop, Ok(()), "{aura}");
             assert!(game.unchecked.is_empty(), "{aura}: {:?}", game.unchecked);
         }
+    }
+
+    /// Inside one "target" the labels fit in any order (CR 601.2c, 115.3);
+    /// from one "target" to the next they keep the card's.
+    #[test]
+    fn targets_of_one_clause_have_no_order() {
+        let object = |i| TargetChoice::Object(i);
+        let aims = |lengths: &[u32], chosen: &[ObjectId], labels: &[&[ObjectId]]| aims_at(
+            &TargetSelection { targets: chosen.iter().map(|&i| object(i)).collect(), clause_lengths: lengths.to_vec() },
+            &Some(labels.iter().map(|l| l.iter().map(|&i| object(i)).collect()).collect()));
+        // "Two target creatures".
+        assert!(aims(&[2], &[1, 2], &[&[1], &[2]]));
+        assert!(aims(&[2], &[1, 2], &[&[2], &[1]]), "the other way round");
+        assert!(!aims(&[2], &[1, 2], &[&[1], &[3]]));
+        assert!(!aims(&[2], &[1, 2], &[&[1], &[1]]), "one label each, and 2 has none");
+        assert!(!aims(&[2], &[1, 2], &[&[1]]), "one label too few");
+        // "Target creature you control ... target creature you don't", with
+        // and without the lengths written out.
+        for lengths in [&[1, 1][..], &[]] {
+            assert!(aims(lengths, &[1, 2], &[&[1], &[2]]));
+            assert!(!aims(lengths, &[1, 2], &[&[2], &[1]]), "{lengths:?}: each target has its own words");
+        }
+        // One target, then up to two others.
+        assert!(aims(&[1, 2], &[1, 2, 3], &[&[1], &[3], &[2]]));
+        assert!(!aims(&[1, 2], &[1, 2, 3], &[&[2], &[1], &[3]]));
+        // A label that stands for a spell and for its source takes the one
+        // that leaves the other label a target.
+        assert!(aims(&[2], &[1, 2], &[&[1, 2], &[1]]));
+        // A scenario that leaves the targets open takes any.
+        assert!(aims_at(&TargetSelection::new(), &None));
     }
 
     /// A description that binds a label is read with the same keys.
