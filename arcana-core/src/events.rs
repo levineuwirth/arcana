@@ -79,6 +79,20 @@ pub enum GameEvent {
         trigger_id: TriggerId,
         controller: PlayerId,
     },
+    /// A triggered ability was removed as it would have gone on the stack,
+    /// because no legal target could be chosen for it, or for any mode of it
+    /// (CR 603.3c-d). It never had a stack entry.
+    TriggerRemoved {
+        source: ObjectId,
+        /// The source's name, if every player could see which card it was.
+        /// Written down here because the source may be gone, or hidden, by
+        /// the time anyone reads this.
+        source_name: Option<SmallString>,
+        trigger_id: TriggerId,
+        controller: PlayerId,
+        /// What it triggered on.
+        trigger_event: Box<GameEvent>,
+    },
     SpellResolved { object_id: ObjectId },
     AbilityResolved { object_id: ObjectId },
     SpellCountered { object_id: ObjectId },
@@ -133,7 +147,10 @@ pub enum GameEvent {
     /// color-specialized faces). Emitted by
     /// [`crate::effects::Effect::Specialize`].
     Specialized { object_id: ObjectId },
-    CounterAdded { object_id: ObjectId, kind: CounterKind, count: u32 },
+    /// `count` counters of `kind` were put on an object that had `before` of
+    /// them. "The Nth counter" is read from both (CR 122.7, 715.2b), as the
+    /// object may have more or fewer by the time triggers are looked for.
+    CounterAdded { object_id: ObjectId, kind: CounterKind, before: u32, count: u32 },
     CounterRemoved { object_id: ObjectId, kind: CounterKind, count: u32 },
     AttachedTo { equipment_or_aura: ObjectId, target: ObjectId },
     Detached { equipment_or_aura: ObjectId, from: ObjectId },
@@ -288,6 +305,7 @@ impl GameEvent {
             SpellCast { .. }
             | AbilityActivated { .. }
             | AbilityTriggered { .. }
+            | TriggerRemoved { .. }
             | SpellResolved { .. }
             | AbilityResolved { .. }
             | SpellCountered { .. }
@@ -377,6 +395,7 @@ impl GameEvent {
 
             AbilityActivated { source, .. }
             | AbilityTriggered { source, .. }
+            | TriggerRemoved { source, .. }
             | DamageDealt { source, .. } => *source,
 
             CreatureAttacks { attacker, .. }
@@ -433,6 +452,7 @@ impl GameEvent {
             SpellCast { controller, .. }
             | AbilityActivated { controller, .. }
             | AbilityTriggered { controller, .. }
+            | TriggerRemoved { controller, .. }
             | BecomesTarget { controller, .. } => *controller,
 
             // SearchedLibrary deliberately does NOT map to a single
@@ -552,6 +572,7 @@ mod tests {
             GameEvent::CounterAdded {
                 object_id: 1,
                 kind: CounterKind::PlusOnePlusOne,
+                before: 0,
                 count: 2,
             }.kind(),
             EventKind::PermanentState

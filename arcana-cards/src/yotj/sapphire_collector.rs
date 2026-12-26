@@ -3,7 +3,7 @@
 //! Sapphire Collector — `{2}{R}` 3/3 Human Mercenary.
 //!
 //! Oracle:
-//! * Prowess — not a usable KeywordAbility variant. GAP'd.
+//! * Prowess.
 //! * "When you cast your second noncreature spell in a turn, conjure a card
 //!   named Mox Sapphire into your hand. This ability triggers only once." —
 //!   Conjure is not modeled (Arena-only mechanic; no Effect::Conjure). The
@@ -14,7 +14,7 @@
 //!   granting flashback to a graveyard card is not expressible (no Flashback
 //!   keyword grant). Activated ability registered; effect GAP'd.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -47,8 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess is not a usable KeywordAbility variant.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

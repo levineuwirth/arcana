@@ -69,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 // "up to one other target creature"
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature()),
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 }],

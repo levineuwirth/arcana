@@ -22,7 +22,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -142,6 +142,7 @@ fn minus_four_emblem(
         .lookup("Saheeli, Filigree Master emblem")
         .expect("emblem name interned");
     let artifact_creature = ObjectFilter::new()
+        .controlled_by(ControllerConstraint::You)
         .with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE));
     // GAP: "Artifact spells you cast cost {1} less to cast." — a cost-reduction
     //      static the demonstrated builders can't express; omitted. The

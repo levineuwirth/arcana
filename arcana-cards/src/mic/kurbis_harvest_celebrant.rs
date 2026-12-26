@@ -8,9 +8,9 @@
 //!   characteristic field, so the counter count can't be computed.
 //! * "Remove a +1/+1 counter from Kurbis: Prevent all damage that would be
 //!   dealt this turn to another target creature with a +1/+1 counter on it."
-//!   → an activated ability (remove a +1/+1 counter as the cost) targeting a
-//!   creature that has a +1/+1 counter, preventing all damage to it this
-//!   turn. GAP: the "another" self-exclusion (no self-exclude target field).
+//!   → an activated ability (remove a +1/+1 counter as the cost) targeting
+//!   another creature that has a +1/+1 counter, preventing all damage to it
+//!   this turn.
 
 use arcana_core::effects::Effect;
 use arcana_core::objects::Characteristics;
@@ -58,6 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(ObjectFilter {
                     has_counter: Some(CounterKind::PlusOnePlusOne),
+                    exclude_source: true,
                     ..ObjectFilter::creature()
                 }),
                 count: TargetCount::Exactly(1),

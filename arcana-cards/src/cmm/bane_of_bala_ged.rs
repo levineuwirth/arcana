@@ -10,7 +10,7 @@ use arcana_core::objects::NULL_OBJECT_ID;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -55,7 +55,8 @@ fn exile_two_permanents(
     // Exile up to 2 permanents the defending player controls.
     // GAP: Cannot specifically ask the opponent to choose 2 permanents to exile.
     // Using ForEach over the first 2 matching ids as approximation.
-    let filter = ObjectFilter::permanent().controlled_by(arcana_core::targets::ControllerConstraint::Opponent);
+    // The filter is read from `p`'s side, so `p`'s own permanents are "you".
+    let filter = ObjectFilter::permanent().controlled_by(ControllerConstraint::You);
     let mut ids = script::ids_matching(state, &filter, p);
     ids.truncate(2);
     vec![Effect::ForEach {

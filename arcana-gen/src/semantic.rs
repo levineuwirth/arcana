@@ -691,7 +691,7 @@ pub fn permanent_card_reason(oracle: &str, source: &str) -> Option<String> {
     let text = text.replace("it was a permanent card", "").replace("it's a permanent card", "");
     if !text.contains("permanent card") && !text.contains("permanent spell") { return None; }
     let clean = strip_comments(source);
-    let picks = ["TargetFilter::Card", "TargetFilter::Spell", "Effect::Tutor",
+    let picks = ["TargetFilter::Card", "TargetFilter::SingleGraveyard", "TargetFilter::Spell", "Effect::Tutor",
         "Effect::PutFromHandOntoBattlefield", "Effect::RevealUntil", "Effect::DigTop"];
     let says = ["ObjectFilter::permanent()", "ObjectFilter::creature()", ".permanent_card()", ".is_permanent()",
         "TypeLine::INSTANT", "TypeLine::ENCHANTMENT", "TypeLine::PLANESWALKER"];
@@ -736,6 +736,56 @@ pub fn control_for_the_turn_reason(oracle: &str, source: &str) -> Option<String>
     ))
 }
 
+/// Prowess or cascade printed as the card's own keyword and left out
+/// (A1.5le). The engine has both: `KeywordAbility::Prowess` is the whole of
+/// prowess, and cascade is `KeywordAbility::Cascade` with one
+/// `keywords::cascade_trigger_def` for each printed instance. A keyword a
+/// card grants, or gives a token, is in a sentence and is not counted.
+pub fn printed_keyword_reason(oracle: &str, source: &str) -> Option<String> {
+    let text = crate::classifier::strip_reminder_text(oracle).to_lowercase();
+    let printed = |kw: &str| text.lines()
+        .filter(|l| !l.contains('.') && !l.contains(':'))
+        .flat_map(|l| l.split([',', ';']))
+        .filter(|item| item.trim() == kw)
+        .count();
+    let clean = strip_comments(source);
+    if printed("prowess") > 0 && !mentions_variant(&clean, "Prowess") {
+        return Some("layer-3 printed-keyword: the oracle prints prowess but the card does not list \
+            KeywordAbility::Prowess — list it in `keywords`; the engine does the rest, so write \
+            no SpellCast trigger for it".to_string());
+    }
+    let cascades = printed("cascade");
+    let wired = clean.matches("cascade_trigger_def(").count();
+    if cascades > wired {
+        return Some(format!(
+            "layer-3 printed-keyword: the oracle prints cascade {cascades} time(s) but the card \
+             chains {wired} cascade trigger(s) — list KeywordAbility::Cascade and chain \
+             .with_triggered_ability(arcana_core::keywords::cascade_trigger_def(<id>)) once for \
+             each instance"
+        ));
+    }
+    None
+}
+
+/// "Do this only once each turn" counts what the player does, and "This
+/// ability triggers only once each turn" counts the triggers (CR 603.2h;
+/// A1.5ko): one used for the other, or an action the player is not asked about.
+pub fn once_each_turn_reason(oracle: &str, source: &str) -> Option<String> {
+    let says = oracle.to_lowercase().contains("do this only once each turn");
+    let clean = strip_comments(source);
+    let wrong = match (says, clean.contains("TriggerFrequency::DoOncePerTurn")) {
+        (false, true) => "the card has TriggerFrequency::DoOncePerTurn but the oracle does not say \
+            \"Do this only once each turn\" — use OncePerTurn for \"triggers only once each turn\"",
+        (true, false) => "the oracle says \"Do this only once each turn\" but the card does not — \
+            use TriggerFrequency::DoOncePerTurn, with the action inside Effect::May",
+        (true, true) if !["Effect::May {", "Effect::OptionalPayment {"].iter().any(|e| clean.contains(e)) =>
+            "TriggerFrequency::DoOncePerTurn is used up when the player says yes, and the card \
+            never asks — put the action inside Effect::May",
+        _ => return None,
+    };
+    Some(format!("layer-3 once-each-turn: {wrong}"))
+}
+
 /// A requirement that targets a card in a graveyard and does not say whose
 /// (A1.5cz). `Zone::Graveyard(0)` is the kind of zone, not player 0's, so it
 /// reaches every graveyard whatever the text says.
@@ -752,6 +802,320 @@ pub fn graveyard_whose_reason(source: &str) -> Option<String> {
                 \"your graveyard\", `Opponent` for \"an opponent's\", `Any` for \"a graveyard\""
                 .to_string())
     })
+}
+
+/// "Target cards from a single graveyard" written as cards of any graveyard:
+/// the targets could then come from two (CR 115.1, 601.2c).
+pub fn single_graveyard_reason(oracle: &str, source: &str) -> Option<String> {
+    let text = oracle.to_lowercase();
+    let targeted = text.split(['.', '\n']).any(|sentence|
+        sentence.split_once("from a single graveyard").is_some_and(|(before, _)| before.contains("target")));
+    let clean = strip_comments(source);
+    (targeted && clean.contains("TargetFilter::Card") && !clean.contains("TargetFilter::SingleGraveyard"))
+        .then(|| "layer-3 single-graveyard: the oracle targets cards \"from a single graveyard\" but the \
+            requirement takes them from any — use `TargetFilter::SingleGraveyard(<filter>)` with the \
+            text's `count` and `controller: None`".to_string())
+}
+
+/// Whose permanents a phrase or a filter is about.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Side { You, Opponent }
+
+/// The code from the bracket at `open` to the one that closes it, without them.
+fn bracketed(clean: &str, open: usize) -> &str {
+    let (mut depth, mut quoted) = (0usize, false);
+    for (i, c) in clean[open..].char_indices() {
+        match c {
+            '"' => quoted = !quoted,
+            _ if quoted => {}
+            '(' | '{' | '[' => depth += 1,
+            ')' | '}' | ']' => {
+                depth -= 1;
+                if depth == 0 { return &clean[open + 1..open + i] }
+            }
+            _ => {}
+        }
+    }
+    &clean[open + 1..]
+}
+
+/// The arguments of a call, given what is between its brackets.
+fn arguments(inside: &str) -> Vec<&str> {
+    let (mut depth, mut from, mut quoted, mut found) = (0i32, 0, false, Vec::new());
+    for (i, c) in inside.char_indices() {
+        match c {
+            '"' => quoted = !quoted,
+            _ if quoted => {}
+            '(' | '{' | '[' => depth += 1,
+            ')' | '}' | ']' => depth -= 1,
+            ',' if depth == 0 => { found.push(inside[from..i].trim()); from = i + 1 }
+            _ => {}
+        }
+    }
+    found.push(inside[from..].trim());
+    found.retain(|a| !a.is_empty());
+    found
+}
+
+/// A filter given at `at`, with whatever the variables in it were bound to.
+/// `None` when that does not build an `ObjectFilter`.
+fn filter_code(clean: &str, at: usize, arg: &str) -> Option<String> {
+    let mut code = arg.to_string();
+    let mut seen = Vec::new();
+    // Twice, for `let f = ObjectFilter::creature().with_subtype_sym(rat);`.
+    for _ in 0..2 {
+        for word in code.clone().split(|c: char| c != '_' && !c.is_ascii_alphanumeric()) {
+            if word.is_empty() || !word.starts_with(|c: char| c.is_ascii_lowercase()) || seen.iter().any(|s| s == word) { continue }
+            seen.push(word.to_string());
+            let binding = |before: usize| [format!("let {word} "), format!("let {word}:"), format!("let mut {word} ")].iter()
+                .filter_map(|b| clean[..before].rfind(b.as_str())).max();
+            let Some(mut from) = binding(at) else { continue };
+            // `let f = …; let f = ObjectFilter { …, ..f };` is both of them.
+            while let Some(earlier) = binding(from).filter(|_| clean[from + 4..].split(';').next()
+                .is_some_and(|b| b.split_once('=').is_some_and(|(_, b)| b.contains(word)))) { from = earlier }
+            code += &format!(" {}", &clean[from..from + clean[from..].find(';').unwrap_or(0)]);
+            // And `f = f.controlled_by(…);` after it.
+            for again in clean[from..at].split(';').skip(1).filter(|c| {
+                c.trim_start().trim_start_matches("let ").starts_with(&format!("{word} = "))
+            }) {
+                code += again;
+            }
+        }
+    }
+    (code.contains("ObjectFilter") || code.contains("subtype_filter(")).then_some(code)
+}
+
+fn side_of(code: &str) -> Option<Side> {
+    if code.contains("ControllerConstraint::You") { return Some(Side::You) }
+    code.contains("ControllerConstraint::Opponent").then_some(Side::Opponent)
+}
+
+/// The side each "target …" of a permanent names, `None` where it names none.
+fn target_phrases(text: &str) -> Vec<Option<Side>> {
+    text.match_indices("target ").filter_map(|(at, lead)| {
+        let rest = &text[at + lead.len()..];
+        let rest = &rest[..rest.find(['.', ';', ':', '\n', '"']).unwrap_or(rest.len())];
+        // Up to the verb, or to a comma that does not go on with a list of types.
+        let mut end = [" get", " gain", " become", " to ", " deal", " can't", " until ", " fight", " unless ", " from ",
+            " has ", " have ", " lose", " for ", " into ", " in ", " on ", " where ", " perpetually", " target ", " its ", " and each "].iter()
+            .filter_map(|s| rest.find(s)).min().unwrap_or(rest.len());
+        for (i, _) in rest[..end].match_indices(", ") {
+            let next = rest[i + 2..].split([' ', ',']).next().unwrap_or("");
+            if !["artifact", "creature", "enchantment", "land", "planeswalker", "or", "and/or", "and", "nonland",
+                "nontoken", "nonbasic", "tapped"].contains(&next.trim_end_matches('s')) { end = i; break }
+        }
+        let phrase = &rest[..end];
+        let not_a_permanent = ["player", "opponent", "spell", "card", "abilit"].iter()
+            .any(|w| phrase.find(w).is_some_and(|i| !phrase[i..].contains(" control")));
+        // Whose it is may depend on the player targeted beside it.
+        let either = phrase.contains("that player") && text[..at].contains("target player");
+        if not_a_permanent || either || phrase.starts_with("of ") || text[..at].ends_with("any ") { return None }
+        Some(if phrase.contains(" you control") || phrase.contains(" and control") { Some(Side::You) }
+            else if phrase.contains("a player controls") { None }
+            else if ["controls", "opponents control", "you don't control", "they control"].iter().any(|w| phrase.contains(w)) {
+                Some(Side::Opponent)
+            } else { None })
+    }).collect()
+}
+
+/// Whose the noun `code` filters by is, wherever the text speaks of it: as
+/// the words after it say, or "if you control a …" before it. `None` when it
+/// is said in more ways than one.
+fn whose_noun(text: &str, code: &str) -> Option<(String, &'static str)> {
+    // `.without_types(…)` is not what it is about.
+    let code: String = code.split(".without_types(").enumerate()
+        .map(|(i, c)| if i == 0 { c } else { c.split_once("())").or_else(|| c.split_once("))")).map_or("", |(_, rest)| rest) })
+        .collect();
+    let named = code.split("subtype_filter(").nth(1).or_else(|| code.split("lookup(").nth(1))
+        .and_then(|c| c.split('"').nth(1)).map(str::to_lowercase);
+    let typed = || ["LAND", "ARTIFACT", "ENCHANTMENT", "PLANESWALKER", "CREATURE"].iter()
+        .find(|t| code.contains(&format!("TypeLine::{t}"))).map(|t| t.to_lowercase());
+    let noun = named.or_else(typed)
+        .or_else(|| ["creature", "permanent"].iter().find(|n| code.contains(&format!("{n}()"))).map(|n| n.to_string()))?;
+    let stem = noun.strip_suffix('f').unwrap_or(&noun);
+    let mut found: Vec<(String, &'static str)> = Vec::new();
+    for (at, _) in text.match_indices(stem) {
+        let word = text[at..].split(|c: char| !c.is_alphabetic()).next().unwrap_or("");
+        if text[..at].ends_with(|c: char| c.is_alphabetic()) || word.len() > noun.len() + 2 { continue }
+        let after = &text[at + word.len()..];
+        let after = after.strip_prefix(" creatures").or(after.strip_prefix(" creature")).unwrap_or(after);
+        // "each artifact and/or enchantment you control".
+        let listed = [" and/or ", " and ", " or "].iter().find_map(|j| after.strip_prefix(j))
+            .and_then(|a| a.split_once(' ')).map_or("", |(_, a)| a);
+        let clause = text[..at].rsplit(['.', ',', ';', ':', '\n', '—']).next().unwrap_or("");
+        let before = clause.trim_end().rsplit(' ').next().unwrap_or("");
+        // "if you control two or more Islands", not "if you control the
+        // creature with the greatest power".
+        let has = |who: &str| clause.rsplit_once(who).is_some_and(|(_, between)| {
+            between.split_whitespace().all(|w| ["a", "an", "another", "no", "any", "fewer", "more", "or", "and", "one",
+                "two", "three", "four", "five", "six", "seven", "eight", "ten"].contains(&w))
+        });
+        let one = ["target opponent", "target player", "that player", "defending player"];
+        // "The creatures dealt damage this way" were not picked by a filter.
+        if after.split(['.', ',', '\n']).next().is_some_and(|c| c.contains(" this way")) { continue }
+        let whose = if after.starts_with(" you control") || listed.starts_with("you control")
+                || has("you control ") || has("you don't control ") { "you" }
+            else if one.iter().any(|p| after.starts_with(&format!(" {p} control")) || has(&format!("{p} controls ")))
+                || has("who controls ") || after.starts_with(" that player") { "one player" }
+            // "Each opponent and each creature they control" is all of theirs.
+            else if after.starts_with(" they control") {
+                if text.contains("each opponent and") { continue }
+                "one player"
+            }
+            else if ["all", "each", "every", "other"].contains(&before)
+                || [" get ", " have ", " gain ", " on the battlefield"].iter().any(|v| after.starts_with(v)) { "everyone" }
+            else { continue };
+        if found.iter().all(|(_, w)| *w != whose) { found.push((word.to_string(), whose)) }
+    }
+    (found.len() == 1).then(|| found.remove(0))
+}
+
+/// "Goblins you control", "creatures target player controls", "target
+/// creature an opponent controls": the code asks for no side, or for the
+/// wrong one (A1.5kq). Three ways it went wrong in 198 landed files: a lookup
+/// whose filter names no side (the player it is given only says who `You`
+/// is), one that reads `Opponent` where the text means one player, and a
+/// target or an Aura left open to everyone's permanents.
+pub fn side_reason(oracle: &str, source: &str) -> Option<String> {
+    let clean = strip_comments(source).replace("arcana_core::targets::", "");
+    // Reminder text says nothing of its own.
+    let text: String = oracle.to_lowercase().split('(').enumerate()
+        .map(|(i, s)| if i == 0 { s } else { s.split_once(')').map_or("", |(_, rest)| rest) })
+        .collect();
+    side_of_lookups(&text, &clean).or_else(|| side_of_targets(&text, &clean)).or_else(|| side_of_trigger(&text, &clean))
+}
+
+fn side_of_lookups(text: &str, clean: &str) -> Option<String> {
+    for call in ["ids_matching(", "count_matching(", "max_power_of(", "max_cmc_of(", "distinct_mana_values(",
+        "filtered_pump(", "filtered_keyword("] {
+        for (at, _) in clean.match_indices(call) {
+            if clean[..at].ends_with("graveyard_") { continue }
+            let args = arguments(bracketed(clean, at + call.len() - 1));
+            let (filter, who) = match (args[..].len(), call.starts_with("filtered")) {
+                (3, false) => (args[1], args[2]),
+                (n, true) if n > 2 => (args[1], ""),
+                _ => continue,
+            };
+            let Some(code) = filter_code(clean, at, filter) else { continue };
+            // A player named outright, or combat's own sides.
+            if code.contains("ControllerConstraint::Player(") || code.contains("attacking") || code.contains("blocking") { continue }
+            let name = who.trim_start_matches('*');
+            let bound = clean[..at].rfind(&format!("let {name} = "))
+                .map_or("", |b| clean[b..].lines().next().unwrap_or(""));
+            let own = who.contains("controller") || ["", "you", "me", "caster"].contains(&name) || bound.contains(".controller;");
+            let side = side_of(&code);
+            if !own {
+                if side != Some(Side::You) && !name.contains("active_player") {
+                    return Some(format!(
+                        "layer-3 side: `{call}…, {who})` looks at another player's board but its filter does not \
+                         say `.controlled_by(ControllerConstraint::You)` — the last argument only says who \
+                         `You` is, so without it everyone's permanents match"
+                    ));
+                }
+                continue;
+            }
+            let Some((noun, whose)) = whose_noun(text, &code) else { continue };
+            let wrong = match (side, whose) {
+                (None, "you") => "names no side, so everyone's match — add `.controlled_by(ControllerConstraint::You)`",
+                (Some(Side::Opponent), "one player") => "takes every opponent's — match \
+                    `.controlled_by(ControllerConstraint::You)` from that player, as the last argument",
+                (Some(Side::You), "everyone") if !text.contains("you control") && !text.contains("your") =>
+                    "takes only yours — leave the side out",
+                _ => continue,
+            };
+            return Some(format!("layer-3 side: the oracle's \"{noun}\" are {whose}'s but the filter given to `{call}…)` {wrong}"));
+        }
+    }
+    let open = "Condition::ControlPermanentMatching(";
+    for (at, _) in clean.match_indices(open) {
+        let inside = bracketed(clean, at + open.len() - 1);
+        if filter_code(clean, at, inside).is_some_and(|code| !code.contains("ControllerConstraint::Player(")) {
+            return Some("layer-3 side: `Condition::ControlPermanentMatching` is not told whose effect it is in, so \
+                `You` there is player 0 — name the player: \
+                `.controlled_by(ControllerConstraint::Player(<controller>))`".to_string());
+        }
+    }
+    None
+}
+
+/// The targets, and what an Aura enchants.
+fn side_of_targets(text: &str, clean: &str) -> Option<String> {
+    for line in text.lines().filter(|l| l.starts_with("enchant ")) {
+        let want = if line.contains(" you control") { Side::You }
+            else if line.contains(" an opponent controls") { Side::Opponent } else { continue };
+        if let Some(at) = clean.find("with_enchant(") {
+            if side_of(bracketed(clean, at + "with_enchant".len())) != Some(want) {
+                return Some(format!(
+                    "layer-3 side: the oracle says \"{line}\" but `with_enchant` takes either side's — use \
+                     `TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::{want:?}))`"
+                ));
+            }
+        }
+    }
+    // One requirement can stand for a target in each player's turn.
+    if text.contains("for each player") || text.contains("for each opponent") { return None }
+    let mut asked: Vec<Option<Side>> = vec![None; clean.matches("TargetRequirement::target_creature()").count()];
+    for (at, open) in clean.match_indices("TargetRequirement {") {
+        let block = bracketed(clean, at + open.len() - 1);
+        let filter = if block.contains("TargetFilter::Creature") { String::new() }
+            else if let Some(i) = block.find("TargetFilter::Permanent(") {
+                let inside = bracketed(block, i + "TargetFilter::Permanent".len());
+                // A filter this cannot follow: say nothing about the card.
+                filter_code(clean, at, inside)?
+            } else { continue };
+        let code = format!("{block} {filter}");
+        let side = side_of(&code);
+        if side.is_none() && (code.contains("controlled_by(") || code.contains("owned_by(")) { return None }
+        asked.push(side);
+    }
+    let said = target_phrases(text);
+    let sides = [Some(Side::You), Some(Side::Opponent), None];
+    let count = |list: &[Option<Side>], side| list.iter().filter(|s| **s == side).count();
+    // "Target attacking creature" is yours when you attack, and "target
+    // permanent you own" is a question of its own.
+    let plain = ![" control", " opponent", " own", " attacking ", " blocking "].iter()
+        .any(|w| text.replace("its controller", "").contains(w));
+    for want in sides.into_iter().filter(|w| w.is_some() || plain) {
+        if count(&asked, want) < count(&said, want) && sides.iter().any(|&s| count(&asked, s) > count(&said, s)) {
+            let (says, use_) = match want {
+                Some(Side::You) => ("\"you control\"", "add `.controlled_by(ControllerConstraint::You)`"),
+                Some(Side::Opponent) => ("an opponent's (as \"defending player controls\" and \"that player controls\" are)",
+                    "add `.controlled_by(ControllerConstraint::Opponent)`"),
+                None => ("anyone's", "leave the side out"),
+            };
+            return Some(format!(
+                "layer-3 side: the oracle has {} target(s) that are {says} and the requirements have {} — {use_} \
+                 inside `TargetFilter::Permanent(ObjectFilter::…)`",
+                count(&said, want), count(&asked, want)
+            ));
+        }
+    }
+    None
+}
+
+/// "Whenever another creature enters" is anyone's; "whenever an enchantment
+/// you control …" yours. Asked only of a card with one such clause and one
+/// `ZoneChange` trigger.
+fn side_of_trigger(text: &str, clean: &str) -> Option<String> {
+    let clauses: Vec<&str> = text.split(['.', '\n']).filter_map(|s| s.split("whenever ").nth(1)).filter_map(|s| {
+        // The whole sentence when it goes on "…, if it entered from your graveyard".
+        let clause = if s.contains(", if ") { s } else { s.split(',').next()? };
+        (["a ", "an ", "another ", "one or more "].iter().any(|a| clause.starts_with(a)) || clause.contains(" or another "))
+            .then_some(clause)
+    }).filter(|c| [" enters", " enter", " dies", " die", " is put into", " are put into"].iter().any(|w| c.contains(w))).collect();
+    let open = "TriggerCondition::ZoneChange {";
+    let mut blocks = clean.match_indices(open);
+    let (Some((at, _)), None, [clause]) = (blocks.next(), blocks.next(), &clauses[..]) else { return None };
+    let filter = arguments(bracketed(clean, at + open.len() - 1)).into_iter().find_map(|f| f.strip_prefix("filter:"))?;
+    let code = filter_code(clean, at, filter)?;
+    let said = [" you control", " your control", " your ", " opponent", " player", " own"].iter().any(|w| clause.contains(w));
+    let wrong = match side_of(&code) {
+        Some(Side::You) if !said => "watches only yours — leave the side out",
+        None if clause.contains(" you control ") && !clause.contains(" opponent") && !code.contains("controlled_by(") && !code.contains("owned_by(") =>
+            "watches everyone's — add `.controlled_by(ControllerConstraint::You)`",
+        _ => return None,
+    };
+    Some(format!("layer-3 side: the oracle says \"whenever {clause}\" but the ZoneChange filter {wrong}"))
 }
 
 fn strip_comments(s: &str) -> String {
@@ -806,6 +1170,97 @@ mod tests {
     }
 
     #[test]
+    fn a_lookup_names_the_side_the_text_does() {
+        let goblins = "Create X 1/1 red Goblin creature tokens, where X is the number of Goblins you control.";
+        let look = |filter: &str, who: &str| format!("let x = script::count_matching(state, &{filter}, {who});");
+        let of = |side: &str| format!("script::subtype_filter(reg, \"Goblin\").controlled_by(ControllerConstraint::{side})");
+        let bare = "script::subtype_filter(reg, \"Goblin\")";
+        assert!(side_reason(goblins, &look(bare, "ctx.controller")).is_some());
+        assert!(side_reason(goblins, &look(&of("You"), "ctx.controller")).is_none());
+        // A comment is not the code, and a filter may be a variable.
+        assert!(side_reason(goblins, &format!("// {}\n{}", of("You"), look(bare, "ctx.controller"))).is_some());
+        assert!(side_reason(goblins, &format!("let f = {bare};\n{}", look("f", "ctx.controller"))).is_some());
+        assert!(side_reason(goblins, &format!("let mut f = {bare};\nf = f.controlled_by(ControllerConstraint::You);\n{}",
+            look("f", "ctx.controller"))).is_none());
+        // Everyone's, and "if you control a".
+        assert!(side_reason("Destroy all Goblins.", &look(bare, "entry.controller")).is_none());
+        assert!(side_reason("Other Goblin creatures get +1/+1 until end of turn.", &look(&of("You"), "ctx.controller")).is_some());
+        assert!(side_reason("Draw a card. If you control another Goblin, draw two.", &look(bare, "entry.controller")).is_some());
+        // Another player's board: `You` read from that player, whatever the text.
+        let theirs = "It deals damage to target player equal to the number of Goblins that player controls.";
+        assert!(side_reason(theirs, &look(bare, "*p")).is_some());
+        assert!(side_reason(theirs, &look(&of("Opponent"), "*p")).is_some());
+        assert!(side_reason(theirs, &look(&of("You"), "*p")).is_none());
+        assert!(side_reason(theirs, &look(&of("Opponent"), "trig.controller")).is_some());
+        // Asked as the effect happens, when nobody says who `You` is.
+        let asks = |side: &str| format!("Condition::ControlPermanentMatching({})", of(side));
+        assert!(side_reason("If you control a Goblin, draw a card.", &asks("You")).is_some());
+        assert!(side_reason("If you control a Goblin, draw a card.", &asks("Player(entry.controller)")).is_none());
+    }
+
+    #[test]
+    fn a_target_names_the_side_the_text_does() {
+        let any = "vec![TargetRequirement::target_creature()]";
+        let of = |side: &str| format!("TargetRequirement {{ filter: TargetFilter::Permanent(ObjectFilter::creature()\
+            .controlled_by(ControllerConstraint::{side})), count: TargetCount::Exactly(1), controller: None }}");
+        for (text, right, wrong) in [
+            ("Target creature you control gets +1/+1 until end of turn.", "You", "Opponent"),
+            ("Tap target creature an opponent controls.", "Opponent", "You"),
+            ("Whenever this creature attacks, tap target creature defending player controls.", "Opponent", "You"),
+            ("Whenever this creature deals combat damage to a player, destroy target artifact, creature, or \
+              enchantment that player controls.", "Opponent", "You"),
+        ] {
+            assert!(side_reason(text, any).is_some(), "{text}");
+            assert!(side_reason(text, &of(wrong)).is_some(), "{text}");
+            assert!(side_reason(text, &of(right)).is_none(), "{text}");
+        }
+        assert!(side_reason("Put two +1/+1 counters on target creature.", any).is_none());
+        assert!(side_reason("Put two +1/+1 counters on target creature.", &of("You")).is_some());
+        // One of each, in either order.
+        let fight = "Target creature you control fights target creature you don't control.";
+        assert!(side_reason(fight, &format!("{}, {}", of("You"), of("Opponent"))).is_none());
+        assert!(side_reason(fight, &format!("{}, {any}", of("You"))).is_some());
+        // The creature may be anyone's when the player may be.
+        assert!(side_reason("It deals 3 damage to target player and 3 damage to up to one target creature that player controls.", any).is_none());
+        // What an Aura enchants.
+        let enchant = |filter: &str| format!("CardDefinition::new(name, chars).with_enchant({filter})");
+        let yours = "TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::You))";
+        let aura = "Enchant creature you control\nEnchanted creature gets +2/+2.";
+        assert!(side_reason(aura, &enchant("TargetFilter::Creature")).is_some());
+        assert!(side_reason(aura, &enchant(yours)).is_none());
+        assert!(side_reason("Enchant creature\nEnchanted creature gets +2/+2.", &enchant("TargetFilter::Creature")).is_none());
+    }
+
+    #[test]
+    fn a_trigger_names_the_side_the_text_does() {
+        let on = |filter: &str| format!("TriggerCondition::ZoneChange {{ filter: {filter}, from: None, to: Zone::Battlefield }}");
+        let (every, yours) = ("ObjectFilter::creature().excluding_source()",
+            "ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source()");
+        assert!(side_reason("Whenever another creature enters, you gain 1 life.", &on(yours)).is_some());
+        assert!(side_reason("Whenever another creature enters, you gain 1 life.", &on(every)).is_none());
+        assert!(side_reason("Whenever another creature you control enters, you gain 1 life.", &on(every)).is_some());
+        assert!(side_reason("Whenever another creature you control enters, you gain 1 life.", &on(yours)).is_none());
+        assert!(side_reason("Whenever another creature enters under your control, you gain 1 life.", &on(yours)).is_none());
+    }
+
+    #[test]
+    fn a_single_graveyard_has_to_be_asked_for() {
+        let dealer = "{2}{B}, {T}: Exile up to three target cards from a single graveyard.";
+        let any = "TargetFilter::Card { zone: Zone::Graveyard(0), filter: ObjectFilter::new() }";
+        let single = "TargetFilter::SingleGraveyard(ObjectFilter::new())";
+        assert!(single_graveyard_reason(dealer, any).is_some());
+        assert!(single_graveyard_reason(dealer, single).is_none());
+        assert!(single_graveyard_reason(dealer, &format!("// not {single}\n{any}")).is_some());
+        // Not targeted there, and one graveyard card without the words.
+        assert!(single_graveyard_reason("Destroy target land. Exile two cards from a single graveyard.", any).is_none());
+        assert!(single_graveyard_reason("Exile target card from a graveyard.", any).is_none());
+        // Whose graveyard it is needs no saying: it is any one.
+        assert!(graveyard_whose_reason(&format!("TargetRequirement {{ filter: {single}, controller: None }}")).is_none());
+        // A permanent card is still asked for inside it.
+        assert!(permanent_card_reason("Exile two target permanent cards from a single graveyard.", single).is_some());
+    }
+
+    #[test]
     fn an_aura_controls_by_a_static_ability() {
         let oracle = "Enchant creature\nYou control enchanted creature.";
         let static_one = "CardDefinition::new(name, chars).with_enchant(TargetFilter::Creature)\
@@ -820,6 +1275,36 @@ mod tests {
             include_str!("../../arcana-cards/src/m12/mind_control.rs")).is_none());
         assert!(control_aura_reason("Gain control of target creature.", trigger).is_none());
         assert!(control_aura_reason("When you control enchanted creature, draw.", trigger).is_none());
+    }
+
+    #[test]
+    fn a_printed_prowess_or_cascade_has_to_be_wired() {
+        let reason = printed_keyword_reason;
+        let listed = "keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],";
+        let prowess = "Flying, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)";
+        assert!(reason(prowess, listed).is_none());
+        assert!(reason(prowess, "keywords: vec![KeywordAbility::Flying], // GAP: KeywordAbility::Prowess")
+            .is_some_and(|r| r.contains("KeywordAbility::Prowess")));
+        // Written out as a trigger: the keyword is still missing.
+        assert!(reason("Prowess", "TriggerCondition::SpellCast { .. } effect: prowess_pump").is_some());
+        // A token's prowess and a granted prowess are sentences.
+        for says in ["Create a 1/1 white Monk creature token with prowess.",
+            "Other creatures you control have prowess.",
+            "{1}{R}: Target creature gains prowess until end of turn."] {
+            assert!(reason(says, "keywords: vec![],").is_none(), "{says}");
+        }
+        let one = "keywords: vec![KeywordAbility::Cascade], .with_triggered_ability(cascade_trigger_def(1))";
+        let two = format!("{one} .with_triggered_ability(cascade_trigger_def(2))");
+        let cascade = "Reach, trample\nCascade (When you cast this spell, exile cards from the top of your library.)";
+        assert!(reason(cascade, one).is_none());
+        assert!(reason(cascade, "keywords: vec![KeywordAbility::Cascade],")
+            .is_some_and(|r| r.contains("1 time(s)") && r.contains("0 cascade trigger(s)")));
+        assert!(reason(cascade, "// cascade_trigger_def(1)").is_some());
+        let twice = "Creatures you control have haste.\nCascade, cascade";
+        assert!(reason(twice, &two).is_none());
+        assert!(reason(twice, one).is_some_and(|r| r.contains("2 time(s)")));
+        assert!(reason("Sliver spells you cast have cascade.", "keywords: vec![],").is_none());
+        assert!(reason("Flying", "keywords: vec![KeywordAbility::Flying],").is_none());
     }
 
     #[test]
@@ -843,6 +1328,24 @@ mod tests {
             "Until end of turn, each Vampire you control gains \"{T}: Gain control of target creature.\""] {
             assert!(reason(other, "").is_none(), "{other}");
         }
+    }
+
+    #[test]
+    fn once_each_turn_counts_what_the_oracle_counts() {
+        let reason = once_each_turn_reason;
+        let action = "Whenever you gain life, you may draw a card. Do this only once each turn.";
+        let trigger = "Whenever you gain life, draw a card. This ability triggers only once each turn.";
+        let done = "frequency: TriggerFrequency::DoOncePerTurn, vec![Effect::May { player }]";
+        let fired = "frequency: TriggerFrequency::OncePerTurn, vec![Effect::May { player }]";
+        assert!(reason(action, done).is_none());
+        assert!(reason(trigger, fired).is_none());
+        assert!(reason(action, fired).is_some_and(|r| r.contains("but the card does not")));
+        assert!(reason(trigger, done).is_some_and(|r| r.contains("but the oracle does not")));
+        let unasked = "// no Effect::May {\nfrequency: TriggerFrequency::DoOncePerTurn, vec![Effect::DrawCards { player }]";
+        assert!(reason(action, unasked).is_some_and(|r| r.contains("never asks")));
+        // A card in the catalog, and one that says neither.
+        assert!(reason(action, include_str!("../../arcana-cards/src/mh2/nykthos_paragon.rs")).is_none());
+        assert!(reason("Draw a card.", "TriggerFrequency::EachTime").is_none());
     }
 
     #[test]

@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn resolve(state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let mountains = script::subtype_filter(reg, "Mountain");
+    let mountains = script::subtype_filter(reg, "Mountain").controlled_by(ControllerConstraint::You);
     let x = script::count_matching(state, &mountains, entry.controller);
     let half = (x + 1) / 2;
     let dt = match target {

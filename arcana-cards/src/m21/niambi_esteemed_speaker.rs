@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(creature_you_control),
+                    filter: TargetFilter::Permanent(creature_you_control.excluding_source()),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 }],

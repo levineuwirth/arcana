@@ -56,7 +56,7 @@ use crate::actions::{
 };
 use crate::combat::{CombatPhase, PendingDamagePass};
 use crate::events::{GameEvent, LoseReason, MoveCause};
-use crate::legal_actions::legal_actions;
+use crate::legal_actions::{SpellFace, castable_from_there, kicker, legal_actions};
 use crate::objects::{Characteristics, GameObject, ObjectId};
 use crate::priority::{PriorityOutcome, SpecialAction, receives_priority_at};
 use crate::registry::CardRegistry;
@@ -339,295 +339,145 @@ pub(crate) fn apply_cast_spell(
     cast_modifier: crate::actions::CastModifier,
     cost_reductions: crate::actions::CostReductions,
 ) {
-    // Alt-cost / zone validation. Belt-and-suspenders — legal_actions
-    // is expected to filter invalid combinations, but bogus agent
-    // input shouldn't corrupt state. Each branch rejects silently
-    // (returns early) if the zone/keyword pairing is wrong.
-    match cast_modifier {
-        crate::actions::CastModifier::None => {
-            // Normal cast: source must be in the caster's hand (lands
-            // go through PlayLand, not CastSpell).
-            let from_hand = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Hand(controller));
-            if !from_hand { return; }
-        }
-        crate::actions::CastModifier::Flashback => {
-            let from_own_yard = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Graveyard(controller));
-            if !from_own_yard { return; }
-            if flashback_cost_for(state, object_id).is_none() { return; }
-        }
-        crate::actions::CastModifier::Madness => {
-            // CR 702.34 — cast from exile via madness. Source must
-            // be in Exile with madness_pending=true (i.e. entered
-            // exile via the madness replacement, not some other
-            // exile effect) and must still have the Madness keyword
-            // (granted-madness would also be honored via layers).
-            let flagged_in_exile = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Exile
-                    && o.madness_pending
-                    && o.owner == controller);
-            if !flagged_in_exile { return; }
-            if madness_cost_for(state, object_id).is_none() { return; }
-        }
-        crate::actions::CastModifier::Adventure => {
-            // CR 715 — cast the Adventure half from hand. The card
-            // must currently be in the caster's hand and its
-            // registry definition must declare an Adventure face.
-            let from_hand = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Hand(controller));
-            if !from_hand { return; }
-            if adventure_face_of(state, registry, object_id).is_none() {
-                return;
-            }
-        }
-        crate::actions::CastModifier::AdventureCreature => {
-            // CR 715 — cast the creature half from adventure-exile.
-            // Source must be in Exile with
-            // `adventure_exile_pending=true` and belong to the caster.
-            let flagged_in_exile = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Exile
-                    && o.adventure_exile_pending
-                    && o.owner == controller);
-            if !flagged_in_exile { return; }
-        }
-        crate::actions::CastModifier::ImpulsePlay => {
-            // CR 601.3e — play from impulse-exile. Source must be in
-            // Exile with `impulse_play_pending=true` and belong to the
-            // caster. Normal cost/shape; pure zone override.
-            let flagged_in_exile = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Exile
-                    && o.impulse_play_pending
-                    && o.owner == controller);
-            if !flagged_in_exile { return; }
-        }
-        crate::actions::CastModifier::MdfcBack => {
-            // CR 712.4 — cast the back face from hand. Source must
-            // be in the caster's hand and the card must declare an
-            // MDFC back face. The back face must be a spell — a
-            // land back goes through `Action::PlayLand` with
-            // `mdfc_back = true` instead.
-            let from_hand = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Hand(controller));
-            if !from_hand { return; }
-            let back_is_spell = mdfc_back_face_of(state, registry, object_id)
-                .is_some_and(|f| !f.characteristics.types.is_land());
-            if !back_is_spell { return; }
-        }
-        crate::actions::CastModifier::SplitRight => {
-            // CR 711 — cast the right half of a split card from
-            // hand. Source must be in the caster's hand and the
-            // card must declare a Split relationship.
-            let from_hand = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Hand(controller));
-            if !from_hand { return; }
-            if split_right_face_of(state, registry, object_id).is_none() {
-                return;
-            }
-        }
-        crate::actions::CastModifier::TopOfLibrary => {
-            // CR 601.3e — "you may play the top card of your library"
-            // (Future Sight). Source must be the top card of the
-            // caster's library, a nonland, with the permission active.
-            // Pure zone override; normal cost and post-resolution path.
-            let is_top = state.player(controller).library_top_to_bottom
-                .first() == Some(&object_id);
-            let nonland = state.objects.get(object_id)
-                .is_some_and(|o| !o.is_land());
-            if !(is_top && nonland
-                && state.can_play_from_top_of_library(controller)) {
-                return;
-            }
-        }
-        crate::actions::CastModifier::WithoutPayingManaCost { face } => {
-            // CR 118.9 — either the named exile permission during a
-            // resolution, or the card's own alternative cost from hand.
-            // One authorization cannot substitute for the other.
-            let owned_in_exile = state.objects.get(object_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Exile
-                    && o.owner == controller);
-            let permitted = match permission {
-                CastPermission::FreeInResolution => owned_in_exile,
-                CastPermission::Window =>
-                    hand_free_cast_permitted(state, registry, controller, object_id, face),
-                CastPermission::PaidInResolution => false,
-            };
-            if !permitted { return; }
-            if !face_is_a_spell(state, registry, object_id, face) { return; }
-        }
-        crate::actions::CastModifier::DuringResolution { face } => {
-            // CR 608.2g — only the choice a resolving effect opened for
-            // this card permits it; that choice names the card.
-            if permission != CastPermission::PaidInResolution { return; }
-            if !face_is_a_spell(state, registry, object_id, face) { return; }
-        }
-    }
-
-    // Modal validation (CR 700.2). A modal spell requires the caster to
-    // pick between `min_modes` and `max_modes` clauses; picks must be
-    // in range and the card-order invariant on `ModeChoice` must hold.
-    // Non-modal spells must supply either `vec![]` or a single empty
-    // ModeChoice — both are treated as "no modes." Agent input that
-    // violates this is rejected silently, matching the rest of this
-    // function.
+    use crate::actions::{AdditionalCostPayment, CastFace, CastModifier};
+    use crate::effects::KeywordAbility;
+    // `legal_actions` offers only casts that pass what follows, and asks
+    // with the same functions. A cast that doesn't pass returns before
+    // anything is paid or moved.
+    let Some(obj) = state.objects.get(object_id) else { return };
+    let permitted = match cast_modifier {
+        // CR 118.9 — either the named exile permission during a resolution,
+        // or the card's own alternative cost from hand. One authorization
+        // cannot substitute for the other.
+        CastModifier::WithoutPayingManaCost { face } => match permission {
+            CastPermission::FreeInResolution =>
+                obj.zone == crate::zones::Zone::Exile && obj.owner == controller,
+            CastPermission::Window =>
+                hand_free_cast_permitted(state, registry, controller, object_id, face),
+            CastPermission::PaidInResolution => false,
+        },
+        // CR 608.2g — only the choice a resolving effect opened for this
+        // card permits it; that choice names the card.
+        CastModifier::DuringResolution { .. } => permission == CastPermission::PaidInResolution,
+        how => castable_from_there(state, controller, obj, how),
+    };
+    if !permitted { return; }
+    // Only the face being cast is read from here on (CR 709.3a, 712.8c,
+    // 716.3a).
+    let Some(face) = SpellFace::of(obj, registry, cast_modifier.face()) else { return };
+    if matches!(cast_modifier, CastModifier::Flashback | CastModifier::Madness)
+        && face.base_costs(state, cast_modifier).is_empty()
     {
-        let spell_ability = state.objects.get(object_id)
-            .and_then(|o| registry.get(o.card_id))
-            .and_then(|def| def.spell_ability.as_ref());
-        match spell_ability.and_then(|sa| sa.modal.as_ref()) {
-            Some(modal) => {
-                // Modal spell: need exactly one ModeChoice, count in
-                // [min, max], indices in range and normalized.
-                if modes.len() != 1 { return; }
-                let choice = &modes[0];
-                let n = choice.mode_indices.len();
-                if n < modal.min_modes || n > modal.max_modes { return; }
-                // Indices in bounds.
-                if choice.mode_indices.iter().any(|i| *i >= modal.clauses.len()) {
-                    return;
-                }
-                // Sorted-ascending + unique invariant. `ModeChoice::new`
-                // normalizes on construction, but serialized inputs or
-                // hand-built tests could violate this.
-                if !choice.mode_indices.windows(2).all(|w| w[0] < w[1]) {
-                    return;
-                }
-            }
-            None => {
-                // Non-modal: empty or a single empty ModeChoice.
-                let has_payload = modes.iter().any(|m| !m.is_empty());
-                if has_payload { return; }
-            }
-        }
+        return;
     }
+    let keywords = face.keywords(state);
 
-    // Delve validation (CR 702.66). `Some(vec![])` is a legal "has
-    // delve, chose not to use it"; `None` is "card has no delve."
-    // Both reach cost payment with no exile side effect. `Some(list)`
-    // must pass: card has delve, every id is in caster's graveyard,
-    // ids are distinct, count ≤ the spell's printed generic component.
-    let delve_exiles_vec = cost_reductions.delve_exiles.clone().unwrap_or_default();
-    if !delve_exiles_vec.is_empty() {
-        if !has_delve(state, object_id) { return; }
-        let mut seen = crate::collections::HashSet::default();
-        for &exile_id in &delve_exiles_vec {
-            if !seen.insert(exile_id) { return; }
-            let in_caster_yard = state.objects.get(exile_id)
-                .is_some_and(|o| o.zone == crate::zones::Zone::Graveyard(controller));
-            if !in_caster_yard { return; }
-        }
-        // Bound by the spell's generic component. For flashback casts
-        // the bound is against the flashback cost; for a normal cast
-        // it's against the printed cost.
-        let cost_opt = match cast_modifier {
-            crate::actions::CastModifier::None
-            | crate::actions::CastModifier::AdventureCreature
-            | crate::actions::CastModifier::ImpulsePlay
-            | crate::actions::CastModifier::TopOfLibrary =>
-                state.objects.get(object_id)
-                    .and_then(|o| o.characteristics.mana_cost.clone()),
-            crate::actions::CastModifier::Flashback =>
-                flashback_cost_for(state, object_id),
-            crate::actions::CastModifier::Madness =>
-                madness_cost_for(state, object_id),
-            crate::actions::CastModifier::Adventure =>
-                adventure_face_of(state, registry, object_id)
-                    .and_then(|f| f.characteristics.mana_cost.clone()),
-            crate::actions::CastModifier::MdfcBack =>
-                mdfc_back_face_of(state, registry, object_id)
-                    .and_then(|f| f.characteristics.mana_cost.clone()),
-            crate::actions::CastModifier::SplitRight =>
-                split_right_face_of(state, registry, object_id)
-                    .and_then(|f| f.characteristics.mana_cost.clone()),
-            // No mana cost is paid, so no generic to reduce.
-            crate::actions::CastModifier::WithoutPayingManaCost { .. } => None,
-            // This cast has no cost-reduction track.
-            crate::actions::CastModifier::DuringResolution { .. } => None,
-        };
-        let extra_generic: u32 = if cast_modifier.face() == crate::actions::CastFace::Main {
-            state.objects.get(object_id)
-                .and_then(|o| registry.get(o.card_id))
-                .map(|def| def.spell_additional_costs.iter()
-                    .map(|c| c.max_additional_generic())
-                    .fold(0u32, u32::saturating_add))
-                .unwrap_or(0)
-        } else { 0 };
-        let cost_opt = cost_opt.map(|mut c| {
-            if extra_generic > 0 {
-                c.components.push(crate::mana::ManaCostComponent::Generic(extra_generic));
-            }
-            let chars = state.objects.get(object_id)
-                .map(|o| o.characteristics.clone());
-            match chars {
-                Some(ch) => c.with_generic_delta(crate::legal_actions::cast_cost_delta(
-                    state, registry, object_id, &ch, controller)),
-                None => c,
-            }
-        });
-        let generic_total: u32 = cost_opt.as_ref()
-            .map(|c| c.components.iter().filter_map(|comp|
-                if let crate::mana::ManaCostComponent::Generic(n) = comp {
-                    Some(*n)
-                } else { None }).sum())
-            .unwrap_or(0);
-        if (delve_exiles_vec.len() as u32) > generic_total { return; }
-    }
-
-    // Convoke validation (CR 702.51). Each assignment's creature
-    // must be: caster-controlled, on the battlefield, a creature,
-    // untapped. Payment must match the creature's effective colors
-    // (Generic is always legal; Color(c) requires the creature to
-    // actually be c). Duplicate creature ids are rejected —
-    // a creature can only tap once per cast. Summoning sickness is
-    // *not* a barrier: CR 302.1 restricts tap-for-mana and combat,
-    // not tap-as-cost for non-mana abilities.
-    let convoke_taps_vec = cost_reductions.convoke_taps.clone().unwrap_or_default();
-    if !convoke_taps_vec.is_empty() {
-        if !has_convoke(state, object_id) { return; }
-        let mut seen_creatures = crate::collections::HashSet::default();
-        for assignment in &convoke_taps_vec {
-            if !seen_creatures.insert(assignment.creature) { return; }
-            let Some(creature) = state.objects.get(assignment.creature) else {
+    // Modal validation (CR 700.2a). A modal spell requires the caster to
+    // pick between `min_modes` and `max_modes` clauses; picks must be in
+    // range, sorted and distinct. (`ModeChoice::new` sorts them, but
+    // serialized inputs or hand-built tests could violate this.) A spell
+    // that isn't modal has either `vec![]` or a single empty ModeChoice.
+    match face.ability.and_then(|a| a.modal.as_ref()) {
+        Some(modal) => {
+            let [choice] = &modes[..] else { return };
+            let picks = &choice.mode_indices;
+            if picks.len() < modal.min_modes || picks.len() > modal.max_modes
+                || picks.iter().any(|&i| i >= modal.clauses.len())
+                || !picks.windows(2).all(|w| w[0] < w[1])
+            {
                 return;
-            };
-            if creature.controller != controller { return; }
-            if creature.zone != crate::zones::Zone::Battlefield { return; }
-            if !state.is_creature_now(assignment.creature) { return; }
-            if creature.is_tapped() { return; }
-            // Color check: a Color(c) payment requires the creature
-            // to be that color. Layer-aware via effective colors
-            // (creature's printed colors may be overridden).
-            if let crate::actions::ConvokePayment::Color(mana_color) = assignment.payment {
-                let Some(color) = mana_color.as_color() else {
-                    // Colorless ManaColor shouldn't appear in a
-                    // Color(c) variant — reject.
-                    return;
-                };
-                if !creature.characteristics.colors.contains(color) {
-                    return;
-                }
             }
         }
+        None => if modes.iter().any(|m| !m.is_empty()) { return; },
     }
 
-    // Additional-cost self-consumption and delve/exile-overlap guards
-    // (CR 601.2a): run before step 1a mutates any zone or tap state so a
-    // rejected off-list packet leaves the game untouched.
+    // CR 702.33a — a kicked spell has kicker. Its cost is part of the
+    // payment plan; only the choice is in `additional_costs`.
+    let elected_kicker = additional_costs.iter().any(|c| matches!(c, AdditionalCostPayment::Kicker));
+    if elected_kicker && kicker(&keywords).is_none() { return; }
+
+    // Additional costs can't use the card being cast: it is on the stack
+    // (CR 601.2a).
     let self_consumed = additional_costs.iter().any(|c| match c {
-        crate::actions::AdditionalCostPayment::Discard(id)
-        | crate::actions::AdditionalCostPayment::Sacrifice(id) => *id == object_id,
-        crate::actions::AdditionalCostPayment::ExileFromGraveyard(ids) => ids.contains(&object_id),
+        AdditionalCostPayment::Discard(id) | AdditionalCostPayment::Sacrifice(id) => *id == object_id,
+        AdditionalCostPayment::ExileFromGraveyard(ids) => ids.contains(&object_id),
         _ => false,
     });
     if self_consumed { return; }
-    let delve_exile_overlap = !delve_exiles_vec.is_empty() && additional_costs.iter().any(|c| {
-        matches!(
-            c,
-            crate::actions::AdditionalCostPayment::ExileFromGraveyard(ids)
-                if ids.iter().any(|id| delve_exiles_vec.contains(id))
-        )
-    });
-    if delve_exile_overlap { return; }
+
+    // What is exiled or tapped to pay. `Some(vec![])` is a legal "has the
+    // keyword, chose not to use it"; `None` is "has no such keyword."
+    let crate::actions::CostReductions { delve_exiles, convoke_taps, improvise_taps, .. } = cost_reductions;
+    let delve_exiles = delve_exiles.unwrap_or_default();
+    let convoke_taps = convoke_taps.unwrap_or_default();
+    let improvise_taps = improvise_taps.unwrap_or_default();
+    let mut used: Vec<ObjectId> = delve_exiles.iter()
+        .chain(convoke_taps.iter().map(|t| &t.creature))
+        .chain(&improvise_taps)
+        .copied().collect();
+    used.sort_unstable();
+    if used.windows(2).any(|w| w[0] == w[1]) { return; }
+    // An untapped permanent the caster controls. Summoning sickness is no
+    // barrier: CR 302.6 is about the {T} symbol and attacking.
+    let can_tap = |id: ObjectId| state.objects.get(id).is_some_and(|o|
+        o.controller == controller && o.zone.is_battlefield() && !o.is_tapped());
+
+    // Delve (CR 702.66): cards in the caster's graveyard, other than the
+    // spell and those another cost exiles.
+    if !delve_exiles.is_empty() {
+        if !keywords.contains(&KeywordAbility::Delve) { return; }
+        let exiled_by_another_cost = |id: &ObjectId| additional_costs.iter().any(|c|
+            matches!(c, AdditionalCostPayment::ExileFromGraveyard(ids) if ids.contains(id)));
+        let can_exile = |id: &ObjectId| *id != object_id
+            && state.objects.get(*id).is_some_and(|o| o.zone == crate::zones::Zone::Graveyard(controller))
+            && !exiled_by_another_cost(id);
+        if !delve_exiles.iter().all(can_exile) { return; }
+    }
+    // Convoke (CR 702.51): creatures, each for generic mana or for one of
+    // its colors.
+    if !convoke_taps.is_empty() {
+        if !keywords.contains(&KeywordAbility::Convoke) { return; }
+        for tap in &convoke_taps {
+            if !can_tap(tap.creature) || !state.is_creature_now(tap.creature) { return; }
+            if let crate::actions::ConvokePayment::Color(mana) = tap.payment {
+                let has_color = mana.as_color().is_some_and(|color|
+                    state.characteristics_view(tap.creature).is_some_and(|c| c.colors.contains(color)));
+                if !has_color { return; }
+            }
+        }
+    }
+    // Improvise (CR 702.126): artifacts.
+    if !improvise_taps.is_empty() {
+        if !keywords.contains(&KeywordAbility::Improvise) { return; }
+        let is_artifact = |id: &ObjectId| state.objects.get(*id)
+            .is_some_and(|o| state.types_now(o).is_artifact());
+        if !improvise_taps.iter().all(|id| can_tap(*id) && is_artifact(id)) { return; }
+    }
+    let for_generic = delve_exiles.len() + improvise_taps.len();
+    if for_generic > 0
+        && for_generic > face.most_generic(
+            state, registry, controller, cast_modifier, x_value, elected_kicker) as usize
+    {
+        return;
+    }
+
+    // What the spell will be on the stack. The announced card takes on the
+    // characteristics of the face being cast, unless they are its own: a
+    // split card is only the half being cast there (CR 709.3b), not the two
+    // combined.
+    let card_def = registry.get(obj.card_id);
+    let becomes = (!face.is_the_card()).then(|| face.chars.clone());
+    // For a modal spell the requirements are those of the chosen modes
+    // (CR 700.2c); copies (storm / CopySpell) read them off the entry.
+    let target_requirements = face.ability
+        .map(|a| crate::registry::effective_target_requirements(a, &modes))
+        .unwrap_or_default();
+    // The clauses are declared for the whole card. An Adventure and a split
+    // card's right half are not permanents; a modal back shares them.
+    let enters_with = match face.face {
+        CastFace::Main | CastFace::MdfcBack => card_def.map(|d| d.enters_with.clone()).unwrap_or_default(),
+        CastFace::Adventure | CastFace::SplitRight => Vec::new(),
+    };
 
     // 1a. Exile delve payment (CR 702.66, CR 601.2f-h). This is a
     //     cost-payment sub-event alongside `spend_mana_plan` and
@@ -635,108 +485,19 @@ pub(crate) fn apply_cast_spell(
     //     the exiles first so event log ordering is deterministic,
     //     but they belong to the same atomic "pay total cost" step
     //     semantically.
-    for &exile_id in &delve_exiles_vec {
+    for &exile_id in &delve_exiles {
         state.move_object_to_zone(
             exile_id, crate::zones::Zone::Exile,
             crate::events::MoveCause::Cost);
     }
 
-    // 1b. Tap convoke creatures (CR 702.51). Each tap is a cost-
-    //     payment sub-event. The agent's chosen (creature, payment)
-    //     pairs were already validated above; this just applies the
-    //     tap and emits `Tapped`.
-    for assignment in &convoke_taps_vec {
-        if state.objects.tap(assignment.creature) {
-            state.emit(GameEvent::Tapped {
-                object_id: assignment.creature,
-            });
+    // 1b. Tap convoke creatures (CR 702.51), then improvise artifacts
+    //     (CR 702.126). Each tap is a cost-payment sub-event.
+    for tapped in convoke_taps.iter().map(|t| t.creature).chain(improvise_taps) {
+        if state.objects.tap(tapped) {
+            state.emit(GameEvent::Tapped { object_id: tapped });
         }
     }
-
-    // Improvise validation (CR 702.127). Each id must be: caster-
-    // controlled artifact permanent, on the battlefield, untapped,
-    // distinct. Count bounded by the post-delve generic total.
-    // Summoning sickness is irrelevant (artifact creatures like
-    // Ornithopter with sickness can still tap for improvise — CR
-    // 302.1 restricts tap-for-mana and combat only).
-    let improvise_taps_vec = cost_reductions.improvise_taps.clone().unwrap_or_default();
-    if !improvise_taps_vec.is_empty() {
-        if !has_improvise(state, object_id) { return; }
-        let mut seen_artifacts = crate::collections::HashSet::default();
-        for &art_id in &improvise_taps_vec {
-            if !seen_artifacts.insert(art_id) { return; }
-            let Some(obj) = state.objects.get(art_id) else { return; };
-            if obj.controller != controller { return; }
-            if obj.zone != crate::zones::Zone::Battlefield { return; }
-            if !obj.characteristics.types.is_artifact() { return; }
-            if obj.is_tapped() { return; }
-        }
-        // Bound: improvise taps + delve exiles must not exceed the
-        // spell's generic component. Flashback adjusts the base cost.
-        let cost_opt = match cast_modifier {
-            crate::actions::CastModifier::None
-            | crate::actions::CastModifier::AdventureCreature
-            | crate::actions::CastModifier::ImpulsePlay
-            | crate::actions::CastModifier::TopOfLibrary =>
-                state.objects.get(object_id)
-                    .and_then(|o| o.characteristics.mana_cost.clone()),
-            crate::actions::CastModifier::Flashback =>
-                flashback_cost_for(state, object_id),
-            crate::actions::CastModifier::Madness =>
-                madness_cost_for(state, object_id),
-            crate::actions::CastModifier::Adventure =>
-                adventure_face_of(state, registry, object_id)
-                    .and_then(|f| f.characteristics.mana_cost.clone()),
-            crate::actions::CastModifier::MdfcBack =>
-                mdfc_back_face_of(state, registry, object_id)
-                    .and_then(|f| f.characteristics.mana_cost.clone()),
-            crate::actions::CastModifier::SplitRight =>
-                split_right_face_of(state, registry, object_id)
-                    .and_then(|f| f.characteristics.mana_cost.clone()),
-            // No mana cost is paid, so no generic to reduce.
-            crate::actions::CastModifier::WithoutPayingManaCost { .. } => None,
-            // This cast has no cost-reduction track.
-            crate::actions::CastModifier::DuringResolution { .. } => None,
-        };
-        let extra_generic: u32 = if cast_modifier.face() == crate::actions::CastFace::Main {
-            state.objects.get(object_id)
-                .and_then(|o| registry.get(o.card_id))
-                .map(|def| def.spell_additional_costs.iter()
-                    .map(|c| c.max_additional_generic())
-                    .fold(0u32, u32::saturating_add))
-                .unwrap_or(0)
-        } else { 0 };
-        let generic_total: u32 = cost_opt.as_ref()
-            .map(|c| c.components.iter().filter_map(|comp|
-                if let crate::mana::ManaCostComponent::Generic(n) = comp {
-                    Some(*n)
-                } else { None }).sum::<u32>())
-            .unwrap_or(0)
-            .saturating_add(extra_generic);
-        let used_generic = delve_exiles_vec.len() as u32
-            + improvise_taps_vec.len() as u32;
-        if used_generic > generic_total { return; }
-    }
-
-    // 1b-improvise. Tap improvise artifacts (CR 702.127). Another
-    //     cost-payment sub-event alongside delve exiles and convoke
-    //     taps.
-    for &art_id in &improvise_taps_vec {
-        if state.objects.tap(art_id) {
-            state.emit(GameEvent::Tapped { object_id: art_id });
-        }
-    }
-
-    // Kicker validation (CR 702.32). If the agent elected Kicker, the
-    // card must actually have the keyword (layer-aware) and the
-    // `mana_payment` must cover printed + kicker at the solver level.
-    // `legal_actions` solves the summed cost; here we just guard
-    // against bogus agent input. The kicker mana cost is not spent
-    // separately — it's baked into the payment plan before this
-    // function runs. Only the *flag* lives in `additional_costs`.
-    let elected_kicker = additional_costs.iter().any(|c|
-        matches!(c, crate::actions::AdditionalCostPayment::Kicker));
-    if elected_kicker && !has_kicker(state, object_id) { return; }
 
     // CR 702.43a — record the set of colors of mana actually spent
     // *before* the pool is drained. Each assignment names a pool unit;
@@ -783,126 +544,28 @@ pub(crate) fn apply_cast_spell(
     //    requirements onto the entry so copies (storm / CopySpell)
     //    can push ChooseTargets without registry access.
     //
-    //    For modal spells, the effective target requirements depend on
-    //    which clauses were chosen (CR 700.2c — card order). The
-    //    registry helper resolves this; non-modal spells fall back to
-    //    the flat list.
-    //
-    //    For Adventure casts (CR 715.2) the announced object uses the
-    //    Adventure face's characteristics — name, type line, mana
-    //    cost, and spell ability all come from the face. We swap the
-    //    hand object's characteristics to the face's before announce
-    //    so `announce_spell_on_stack` reads the right sheet onto the
-    //    stack entry; the pre-swap (creature-face) characteristics
-    //    ride on the entry via `pre_adventure_characteristics` so the
-    //    leave-the-stack path can restore them on the exile object.
-    let card_def = state.objects.get(object_id)
-        .and_then(|o| registry.get(o.card_id));
-    // By face, so a free cast (Spell Queller) of an alternate face swaps
-    // characteristics exactly as a paid cast of that face does.
-    use crate::actions::CastFace;
-    let is_adventure_cast = cast_modifier.face() == CastFace::Adventure;
-    let is_mdfc_back_cast = cast_modifier.face() == CastFace::MdfcBack;
-    let is_split_right_cast = cast_modifier.face() == CastFace::SplitRight;
-    // A Normal cast of a Split card resolves as the left half; it
-    // still needs the combined→left swap so the stack entry carries
-    // left-half chars and `pre_split_characteristics` on the entry
-    // restores the combined view on leave-stack (CR 711.4).
-    let is_split_left_cast = matches!(cast_modifier,
-            crate::actions::CastModifier::None
-            | crate::actions::CastModifier::WithoutPayingManaCost { face: CastFace::Main }
-            | crate::actions::CastModifier::DuringResolution { face: CastFace::Main })
-        && card_def.and_then(|d| d.alternate_face.as_ref())
-            .and_then(|af| af.as_split()).is_some();
-    let adventure_face = if is_adventure_cast {
-        card_def.and_then(|d| d.alternate_face.as_ref())
-            .and_then(|af| af.as_adventure())
-    } else { None };
-    let mdfc_back_face = if is_mdfc_back_cast {
-        card_def.and_then(|d| d.alternate_face.as_ref())
-            .and_then(|af| af.as_mdfc())
-    } else { None };
-    let split_right_face = if is_split_right_cast {
-        card_def.and_then(|d| d.alternate_face.as_ref())
-            .and_then(|af| af.as_split())
-    } else { None };
-    let pre_adventure_chars = if is_adventure_cast {
-        let swapped_chars = adventure_face.map(|f| f.characteristics.clone());
-        if let (Some(swapped), Some(obj)) = (swapped_chars,
-            state.objects.get_mut(object_id))
-        {
-            let prior = std::mem::replace(&mut obj.characteristics, swapped);
-            Some(prior)
-        } else { None }
-    } else { None };
-    // MDFC back-face casts swap characteristics the same way as
-    // Adventure — the announced object needs the chosen face's sheet
-    // on the stack entry. Snapshot the pre-swap front-face chars on
-    // the object so `swap_to_zone_reid` can revert per CR 712.2b when
-    // the object leaves the stack or battlefield to any other zone.
-    if is_mdfc_back_cast {
-        let swapped_chars = mdfc_back_face.map(|f| f.characteristics.clone());
-        if let (Some(swapped), Some(obj)) = (swapped_chars,
-            state.objects.get_mut(object_id))
-        {
-            let prior = std::mem::replace(&mut obj.characteristics, swapped);
-            obj.default_face_characteristics = Some(prior);
-            obj.visible_face = 1;
+    //    The card takes on the characteristics of the face being cast
+    //    before that, so the stack entry carries its name, type line and
+    //    cost. What it was before goes on the entry for an Adventure and a
+    //    split card, so leaving the stack can restore it; on the object for
+    //    a modal back, which reverts when it leaves the stack or the
+    //    battlefield (CR 712.8). `visible_face` tells a split card's halves
+    //    apart (0 left, 1 right).
+    let (mut pre_adventure_chars, mut pre_split_chars) = (None, None);
+    if let (Some(chars), Some(obj)) = (becomes, state.objects.get_mut(object_id)) {
+        let before = Some(std::mem::replace(&mut obj.characteristics, chars));
+        match cast_modifier.face() {
+            CastFace::Adventure => pre_adventure_chars = before,
+            CastFace::MdfcBack => {
+                obj.default_face_characteristics = before;
+                obj.visible_face = 1;
+            }
+            half @ (CastFace::Main | CastFace::SplitRight) => {
+                pre_split_chars = before;
+                obj.visible_face = u8::from(half == CastFace::SplitRight);
+            }
         }
     }
-    // Split casts swap the object's characteristics to the chosen
-    // half while it sits on the stack, and snapshot the combined
-    // off-stack view onto the stack entry (stamped below) so
-    // `finalize_resolved_spell` / `counter_resolved_spell` can
-    // restore CR 711.4's combined view when the card moves to the
-    // graveyard. Left casts swap combined → base (left face) chars;
-    // right casts swap combined → right face chars. `visible_face`
-    // tracks which half is on the stack (0 = left, 1 = right).
-    let pre_split_chars = if is_split_right_cast {
-        let swapped_chars = split_right_face.map(|f| f.characteristics.clone());
-        if let (Some(swapped), Some(obj)) = (swapped_chars,
-            state.objects.get_mut(object_id))
-        {
-            let prior = std::mem::replace(&mut obj.characteristics, swapped);
-            obj.visible_face = 1;
-            Some(prior)
-        } else { None }
-    } else if is_split_left_cast {
-        let swapped_chars = card_def.map(|d| d.base_characteristics.clone());
-        if let (Some(swapped), Some(obj)) = (swapped_chars,
-            state.objects.get_mut(object_id))
-        {
-            let prior = std::mem::replace(&mut obj.characteristics, swapped);
-            obj.visible_face = 0;
-            Some(prior)
-        } else { None }
-    } else { None };
-
-    let (spell_ability, enters_with) = if is_adventure_cast {
-        // Adventure face supplies the spell ability; enters_with
-        // belongs to the creature face and does not apply.
-        (adventure_face.and_then(|f| f.spell_ability.as_ref()), Vec::new())
-    } else if is_mdfc_back_cast {
-        // MDFC back face supplies its own spell ability. `enters_with`
-        // clauses on an MDFC card are declared at the CardDefinition
-        // level and don't yet split per-face; none of today's MDFC
-        // seeds need per-face enters_with, so this reads the main
-        // list verbatim.
-        let sa = mdfc_back_face.and_then(|f| f.spell_ability.as_ref());
-        let ew = card_def.map(|d| d.enters_with.clone()).unwrap_or_default();
-        (sa, ew)
-    } else if is_split_right_cast {
-        // Split right half supplies its own spell ability. No
-        // enters_with — both halves are non-permanent spells.
-        (split_right_face.and_then(|f| f.spell_ability.as_ref()), Vec::new())
-    } else {
-        let sa = card_def.and_then(|def| def.spell_ability.as_ref());
-        let ew = card_def.map(|d| d.enters_with.clone()).unwrap_or_default();
-        (sa, ew)
-    };
-    let target_requirements = spell_ability
-        .map(|sa| crate::registry::effective_target_requirements(sa, &modes))
-        .unwrap_or_default();
     let entry_id = state.announce_spell_on_stack(
         object_id, controller, targets, modes, x_value, target_requirements);
 
@@ -911,7 +574,7 @@ pub(crate) fn apply_cast_spell(
     // Same pattern for `enters_with`: finalize_resolved_spell reads
     // the clauses off the entry to apply CR 121.6a "enters with"
     // counters/tapped.
-    let delve_count = delve_exiles_vec.len() as u32;
+    let delve_count = delve_exiles.len() as u32;
     if let Some(entry) = state.stack.iter_mut().find(|e| e.id == entry_id) {
         entry.cast_modifier = cast_modifier;
         entry.enters_with = enters_with;
@@ -935,24 +598,6 @@ pub(crate) fn apply_cast_spell(
 
     // 5. Record the action (priority retained, pass counter reset).
     state.priority.record_action();
-}
-
-/// Does the card `object_id` have `face` as a spell (CR 709.3)? A land face
-/// is played, not cast.
-fn face_is_a_spell(
-    state: &GameState,
-    registry: &CardRegistry,
-    object_id: ObjectId,
-    face: crate::actions::CastFace,
-) -> bool {
-    use crate::actions::CastFace;
-    match face {
-        CastFace::Main => state.objects.get(object_id).is_some_and(|o| !o.is_land()),
-        CastFace::SplitRight => split_right_face_of(state, registry, object_id).is_some(),
-        CastFace::Adventure => adventure_face_of(state, registry, object_id).is_some(),
-        CastFace::MdfcBack => mdfc_back_face_of(state, registry, object_id)
-            .is_some_and(|f| !f.characteristics.types.is_land()),
-    }
 }
 
 /// Emit [`GameEvent::BecomesTarget`] for each `TargetChoice::Object`
@@ -982,166 +627,6 @@ fn emit_becomes_target_events(
         });
     }
 }
-
-/// Return the currently-granted flashback cost for `object_id`, if any.
-/// Walks [`GameState::effective_keywords`] so that layer-6 grants
-/// (Snapcaster Mage-style "gains flashback until end of turn") are
-/// honored — `base_characteristics.keywords` alone would miss them.
-///
-/// Cost reductions are a Phase 2-B concern; this helper returns the
-/// keyword's carried cost verbatim for now. When cost-reduction
-/// effects land, apply them here so `legal_actions` and
-/// `apply_cast_spell` stay in sync (both go through this helper).
-///
-/// Returns the *first* Flashback keyword found; if a card ends up
-/// with multiple (multiple grants stack, per CR 702.33c) the caller
-/// is responsible for enumerating each via
-/// [`all_flashback_costs_for`].
-pub(crate) fn flashback_cost_for(
-    state: &GameState,
-    object_id: ObjectId,
-) -> Option<crate::mana::ManaCost> {
-    state.effective_keywords(object_id).into_iter()
-        .find_map(|kw| match kw {
-            crate::effects::KeywordAbility::Flashback(cost) => Some(cost),
-            _ => None,
-        })
-}
-
-/// Enumerate every granted flashback cost on `object_id`. Usually a
-/// one-element Vec (printed flashback) or empty (none). A card
-/// gaining a second flashback via Snapcaster-on-a-flashback-card is
-/// rare but legal; CR 702.33c says the caster picks one.
-pub(crate) fn all_flashback_costs_for(
-    state: &GameState,
-    object_id: ObjectId,
-) -> Vec<crate::mana::ManaCost> {
-    state.effective_keywords(object_id).into_iter()
-        .filter_map(|kw| match kw {
-            crate::effects::KeywordAbility::Flashback(cost) => Some(cost),
-            _ => None,
-        })
-        .collect()
-}
-
-/// Layer-aware check: does `object_id` currently have the Delve
-/// keyword (CR 702.66)? Walks [`GameState::effective_keywords`] so
-/// granted delve (Snapcaster-style, were any such card to exist) is
-/// honored alongside the printed keyword.
-pub(crate) fn has_delve(state: &GameState, object_id: ObjectId) -> bool {
-    state.effective_keywords(object_id).into_iter()
-        .any(|kw| matches!(kw, crate::effects::KeywordAbility::Delve))
-}
-
-/// Layer-aware check: does `object_id` currently have the Convoke
-/// keyword (CR 702.51)? Walks [`GameState::effective_keywords`] so
-/// granted convoke is honored alongside the printed keyword.
-pub(crate) fn has_convoke(state: &GameState, object_id: ObjectId) -> bool {
-    state.effective_keywords(object_id).into_iter()
-        .any(|kw| matches!(kw, crate::effects::KeywordAbility::Convoke))
-}
-
-/// Layer-aware check: does `object_id` currently have the Improvise
-/// keyword (CR 702.127)? Walks [`GameState::effective_keywords`]
-/// so granted improvise is honored alongside the printed keyword.
-pub(crate) fn has_improvise(state: &GameState, object_id: ObjectId) -> bool {
-    state.effective_keywords(object_id).into_iter()
-        .any(|kw| matches!(kw, crate::effects::KeywordAbility::Improvise))
-}
-
-/// Return the currently-granted kicker cost for `object_id`, if any
-/// (CR 702.32). Walks [`GameState::effective_keywords`] so layer-6
-/// grants of `Kicker` are honored. Returns the first Kicker keyword
-/// found; multikicker (multiple Kicker keywords on one card) is not
-/// yet modeled — when it lands, enumerate each via a sibling
-/// `all_kicker_costs_for` helper like flashback does.
-pub(crate) fn kicker_cost_for(
-    state: &GameState,
-    object_id: ObjectId,
-) -> Option<crate::mana::ManaCost> {
-    state.effective_keywords(object_id).into_iter()
-        .find_map(|kw| match kw {
-            crate::effects::KeywordAbility::Kicker(cost) => Some(cost),
-            _ => None,
-        })
-}
-
-/// Layer-aware check: does `object_id` currently have a Kicker
-/// keyword (CR 702.32)? Distinct from [`kicker_cost_for`] in that
-/// it only reports presence — callers that need the cost should use
-/// the cost helper directly.
-pub(crate) fn has_kicker(state: &GameState, object_id: ObjectId) -> bool {
-    state.effective_keywords(object_id).into_iter()
-        .any(|kw| matches!(kw, crate::effects::KeywordAbility::Kicker(_)))
-}
-
-/// Return the currently-granted madness cost for `object_id`, if
-/// any (CR 702.34). Walks [`GameState::effective_keywords`] so
-/// layer-6 grants compose with printed madness. First match wins;
-/// the rules don't define multiple-madness semantics and no printed
-/// card has it.
-pub(crate) fn madness_cost_for(
-    state: &GameState,
-    object_id: ObjectId,
-) -> Option<crate::mana::ManaCost> {
-    state.effective_keywords(object_id).into_iter()
-        .find_map(|kw| match kw {
-            crate::effects::KeywordAbility::Madness(cost) => Some(cost),
-            _ => None,
-        })
-}
-
-/// Return the Adventure face of the card backing `object_id`, if the
-/// card has one (CR 715). Dispatches on the registry definition, not
-/// on the object's current characteristics — the field is
-/// "characteristic of the printed card" and does not participate in
-/// the layer system (no card grants another card an Adventure).
-///
-/// Today's only multi-face relationship is Adventure;
-/// [`crate::registry::AlternateFace::as_adventure`] filters out the
-/// Split / MDFC / Transform variants when they land.
-pub(crate) fn adventure_face_of<'r>(
-    state: &GameState,
-    registry: &'r crate::registry::CardRegistry,
-    object_id: ObjectId,
-) -> Option<&'r crate::registry::CardFace> {
-    let card_id = state.objects.get(object_id)?.card_id;
-    let def = registry.get(card_id)?;
-    def.alternate_face.as_ref()?.as_adventure()
-}
-
-/// Return the MDFC back face of the card backing `object_id`, if the
-/// card has one (CR 712.4). Sibling of [`adventure_face_of`]; MDFC
-/// and Adventure relationships are mutually exclusive on a
-/// [`CardDefinition`] today (each card has at most one
-/// [`crate::registry::AlternateFace`]), so a match on either
-/// helper's `Some` return tells dispatch code which cast path
-/// applies.
-pub(crate) fn mdfc_back_face_of<'r>(
-    state: &GameState,
-    registry: &'r crate::registry::CardRegistry,
-    object_id: ObjectId,
-) -> Option<&'r crate::registry::CardFace> {
-    let card_id = state.objects.get(object_id)?.card_id;
-    let def = registry.get(card_id)?;
-    def.alternate_face.as_ref()?.as_mdfc()
-}
-
-/// Return the right half of the Split card backing `object_id`, if
-/// the card has a Split relationship (CR 711). Mirrors
-/// [`adventure_face_of`] and [`mdfc_back_face_of`]; the three
-/// `AlternateFace` variants are mutually exclusive on a single card
-/// (at most one relationship per [`CardDefinition`]).
-pub(crate) fn split_right_face_of<'r>(
-    state: &GameState,
-    registry: &'r crate::registry::CardRegistry,
-    object_id: ObjectId,
-) -> Option<&'r crate::registry::CardFace> {
-    let card_id = state.objects.get(object_id)?.card_id;
-    let def = registry.get(card_id)?;
-    def.alternate_face.as_ref()?.as_split()
-}
-
 
 /// Valid [`crate::actions::ConvokePayment`] options for a creature
 /// with the given characteristics (CR 702.51b).
@@ -1747,6 +1232,7 @@ pub(crate) fn apply_resolution_choice(
                     "OptionalCost dispatch: unexpected follow-up {other:?}"),
             };
             if *pay {
+                record_done(state);
                 use crate::actions::OptionalPaymentKind;
                 let chooser = pending.choosing_player;
                 match cost {
@@ -1806,6 +1292,7 @@ pub(crate) fn apply_resolution_choice(
             let crate::actions::ChoiceFollowUp::MayBranch { then, otherwise } =
                 follow_up else { unreachable!() };
             if *answer {
+                record_done(state);
                 execute_optional_branch(state, then);
             } else if let Some(alt) = otherwise {
                 execute_optional_branch(state, alt);
@@ -2871,7 +2358,7 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
         if state.is_game_over() { state.clear_lki(); return; }
 
         // 1b. Drain the APNAP batch, pausing for modes or targets.
-        //     An ability with no legal choices is dropped (CR 603.3c-d).
+        //     An ability with no legal choices is removed (CR 603.3c-d).
         if !state.pending_trigger_queue.is_empty() {
             // Draining a targeted trigger pushes a ChooseTargets choice.
             // If a resolution is already parked on a choice (a scry /
@@ -2938,7 +2425,13 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
         // reading it from `lki_held` until they resolve.
         state.retire_lki();
 
-        if pending.is_empty() { return; }
+        if pending.is_empty() {
+            // State-based actions held a Saga for the chapter its counter
+            // was about to trigger (CR 715.4). None did: look again.
+            if new_events.iter().any(|e| matches!(e, GameEvent::CounterAdded {
+                kind: crate::types::CounterKind::Lore, .. })) { continue; }
+            return;
+        }
 
         // 3. Collection already sorted APNAP. Preserve that order while
         //    pausing for modes and targets, including plain abilities.
@@ -2986,6 +2479,15 @@ fn triggered_ability_requirements(
     registry: &CardRegistry,
     pt: &crate::triggers::PendingTrigger,
 ) -> Option<Vec<crate::targets::TargetRequirement>> {
+    // Soulshift is the one synthesized keyword trigger with a target (CR
+    // 702.46a). Its id is in a sentinel band above the granted range, so
+    // it is read first. A delayed trigger carries its own effect and no
+    // such id.
+    if pt.effect_override.is_none() {
+        if let Some(n) = soulshift_n(pt.trigger_id) {
+            return Some(vec![soulshift_requirement(registry, n)]);
+        }
+    }
     let obj = state.object_or_lki(pt.source)?;
     if pt.trigger_id >= crate::triggers::GRANTED_TRIGGER_ID_BASE {
         return obj.granted_triggered_abilities.iter()
@@ -3000,6 +2502,37 @@ fn triggered_ability_requirements(
         narrow(state, pt, &mut requirements);
     }
     Some(requirements)
+}
+
+/// The N of a synthesized soulshift trigger, from its id in the sentinel
+/// band; `None` for any other trigger.
+fn soulshift_n(trigger_id: crate::types::TriggerId) -> Option<u32> {
+    (SOULSHIFT_TRIGGER_ID_BASE - SOULSHIFT_MAX..SOULSHIFT_TRIGGER_ID_BASE)
+        .contains(&trigger_id)
+        .then(|| SOULSHIFT_TRIGGER_ID_BASE - trigger_id)
+}
+
+/// "Target Spirit card with mana value N or less from your graveyard"
+/// (CR 702.46a). The filter reads the card's subtypes as the layers give
+/// them, so a card with changeling is a Spirit (CR 702.73a), and names no
+/// card type, so a kindred card is one too. "Your" is the trigger's
+/// controller. Where no card has the Spirit subtype nothing is legal, and
+/// the trigger is not put on the stack (CR 603.3d).
+fn soulshift_requirement(registry: &CardRegistry, n: u32) -> crate::targets::TargetRequirement {
+    use crate::targets::{ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
+    let filter = match registry.interner().lookup("Spirit") {
+        Some(spirit) => ObjectFilter::default()
+            .with_subtype_sym(spirit)
+            .with_max_cmc(n)
+            .controlled_by(ControllerConstraint::You),
+        // No Spirit in this registry: an empty disjunction matches nothing.
+        None => ObjectFilter::default().with_subtypes_any(Vec::new()),
+    };
+    TargetRequirement {
+        filter: TargetFilter::Card { zone: Zone::Graveyard(0), filter },
+        count: TargetCount::Exactly(1),
+        controller: None,
+    }
 }
 
 /// The X an activation's costs carry, which becomes its stack entry's
@@ -3082,12 +2615,39 @@ fn push_trigger_stack_entry(
             }
         }
     }
-    if let crate::stack::StackEntryKind::TriggeredAbility { intervening_if, .. } = &mut entry.kind {
+    if let crate::stack::StackEntryKind::TriggeredAbility { intervening_if, do_once, .. } = &mut entry.kind {
         *intervening_if = recheck;
+        *do_once = is_do_once(state, registry, &pt);
     }
     state.push_stack_entry(entry);
     state.record_trigger_fired(pt.source, pt.trigger_id);
     entry_id
+}
+
+/// Does the ability say "Do this only once each turn"? Asked of the source's
+/// own abilities, printed or granted to it; a delayed ability has none.
+fn is_do_once(state: &GameState, registry: &CardRegistry, pt: &crate::triggers::PendingTrigger) -> bool {
+    if pt.effect_override.is_some() { return false; }
+    let Some(o) = state.object_or_lki(pt.source) else { return false };
+    let printed = registry.get(o.card_id).into_iter().flat_map(|d| &d.triggered_abilities);
+    printed.chain(o.granted_triggered_abilities.iter().map(|g| &g.def))
+        .any(|a| a.id == pt.trigger_id && a.frequency == crate::triggers::TriggerFrequency::DoOncePerTurn)
+}
+
+/// What the entry's ability offers "only once each turn", if it does.
+fn once_a_turn(entry: &crate::stack::StackEntry) -> Option<(ObjectId, crate::types::TriggerId, PlayerId)> {
+    match entry.kind {
+        crate::stack::StackEntryKind::TriggeredAbility { trigger_id, do_once: true, .. } =>
+            Some((entry.source, trigger_id, entry.controller)),
+        _ => None,
+    }
+}
+
+/// The answer to what the resolving ability offers was yes. If it says "Do
+/// this only once each turn", that was the once (CR 603.2h).
+fn record_done(state: &mut GameState) {
+    let done = state.pending_resolution.as_ref().and_then(|p| once_a_turn(&p.entry));
+    state.done_this_turn.extend(done);
 }
 
 /// Put the next queued trigger on the stack in APNAP order. A modal
@@ -3111,7 +2671,10 @@ fn drain_one_queued_trigger(
                         &mode.target_requirements, state, pt.source, pt.controller, x_value).is_empty())
                     .map(|(i, mode)| (i, mode.description.clone())).collect()
             });
-            if available.is_empty() { return false; }
+            if available.is_empty() {
+                remove_trigger(state, pt);
+                return false;
+            }
             let controller = pt.controller;
             let entry_id = push_trigger_stack_entry(state, registry, pt, Vec::new());
             state.push_pending_choice(controller,
@@ -3131,16 +2694,35 @@ fn drain_one_queued_trigger(
         push_trigger_stack_entry(state, registry, pt, Vec::new());
         return false;
     }
-    // CR 603.3d — if no legal target set exists, the ability simply
-    // doesn't trigger: no stack entry, no ledger bump, no BecomesTarget.
+    // CR 603.3d — with no legal target the ability has triggered and is
+    // removed. It gets no stack entry and no BecomesTarget.
     if crate::layers::with_ability_targeting(true, || {
         crate::legal_actions::enumerate_target_selections_x(
             &requirements, state, pt.source, pt.controller, x_value).is_empty()
     }) {
+        remove_trigger(state, pt);
         return false;
     }
     let entry_id = push_trigger_stack_entry(state, registry, pt.clone(), requirements.clone());
     prompt_trigger_targets(state, entry_id, pt.controller, requirements)
+}
+
+/// `pt` triggered, and nothing legal can be chosen for it as it would go on
+/// the stack (CR 603.3c-d). No player could act while it was there, so the
+/// event is all it leaves: it takes no object id, which would move every
+/// later one. It has triggered, so "triggers only once each turn" is used up.
+fn remove_trigger(state: &mut GameState, pt: crate::triggers::PendingTrigger) {
+    state.record_trigger_fired(pt.source, pt.trigger_id);
+    let source_name = state.object_or_lki(pt.source)
+        .filter(|o| !o.status.face_down && !matches!(o.zone, Zone::Hand(_) | Zone::Library(_)))
+        .map(|o| o.characteristics.name);
+    state.emit(GameEvent::TriggerRemoved {
+        source: pt.source,
+        source_name,
+        trigger_id: pt.trigger_id,
+        controller: pt.controller,
+        trigger_event: Box::new(pt.trigger_event),
+    });
 }
 
 fn prompt_trigger_targets(
@@ -3278,8 +2860,7 @@ fn collect_pending_triggers(
                                     if let Some(face) = def.trigger_face_gate(ability.id) {
                                         if visible_face != face { continue; }
                                     }
-                                    let limited = ability.frequency
-                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    let limited = ability.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, ability.id)) {
                                         continue;
                                     }
@@ -3301,8 +2882,7 @@ fn collect_pending_triggers(
                             // dies" read only live objects and never fired (A1.5bg).
                             if let Some(obj) = state.object_or_lki(source) {
                                 for granted in &obj.granted_triggered_abilities {
-                                    let limited = granted.def.frequency
-                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    let limited = granted.def.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, granted.def.id)) {
                                         continue;
                                     }
@@ -3323,8 +2903,7 @@ fn collect_pending_triggers(
                         // current attachment nor current ability loss can undo the match.
                         while attached.peek().is_some_and(|c| c.event_index == event_start + offset) {
                             let captured = attached.next().unwrap();
-                            let limited = captured.ability.frequency
-                                != crate::triggers::TriggerFrequency::EachTime;
+                            let limited = captured.ability.frequency.limits_triggering();
                             if limited && batch_fired.contains(&(captured.source, captured.ability.id)) {
                                 continue;
                             }
@@ -3361,8 +2940,7 @@ fn collect_pending_triggers(
                                 .collect();
                             for (filter, ability, grant_src, grant_ts) in &grants {
                                 let Some(src) = state.objects.get(*grant_src) else { continue; };
-                                let limited = ability.frequency
-                                    != crate::triggers::TriggerFrequency::EachTime;
+                                let limited = ability.frequency.limits_triggering();
                                 for &(oid, octrl) in &bf {
                                     if limited && batch_fired.contains(&(oid, ability.id)) {
                                         continue;
@@ -3430,9 +3008,11 @@ fn collect_pending_triggers(
                         //     702.92e), Persist (CR 702.78e), Afterlife (CR 702.107a).
                         //     The `Dies` event carries the pre-move id; we read the
                         //     dying permanent's last-known snapshot (LKI, keyed by
-                        //     that id) for keywords + counters, and pair it with the
-                        //     same-sweep `ZoneChange` to learn the new graveyard id
-                        //     the resolver acts on. The undying/persist "had no
+                        //     that id) for its counters and controller and the
+                        //     characteristics captured at its departure for its
+                        //     keywords, and pair it with the same-sweep
+                        //     `ZoneChange` to learn the new graveyard id the
+                        //     resolver acts on. The undying/persist "had no
                         //     counter" gate is decided here (LKI is gone by
                         //     resolution), so synthesizing the trigger *is* the
                         //     intervening-if.
@@ -3449,8 +3029,17 @@ fn collect_pending_triggers(
                                 (state.lki.get(object_id), zc)
                             {
                                 use crate::effects::KeywordAbility as KA;
-                                let kws = snap.characteristics.keywords.clone();
-                                let owner = snap.owner;
+                                // CR 603.10a: the ability looks back at the
+                                // permanent as it last existed, so the keywords
+                                // are the ones it had after the layers (a granted
+                                // persist counts, a lost one does not), and CR
+                                // 603.3a: the player who controlled it then
+                                // controls the trigger (A1.5jw). The printed
+                                // keywords stand in only where no capture exists.
+                                let kws = state.last_known_characteristics(*object_id)
+                                    .map(|c| c.keywords.clone())
+                                    .unwrap_or_else(|| snap.characteristics.keywords.clone());
+                                let controller = snap.controller;
                                 let no_plus = snap.count_counters(
                                     crate::types::CounterKind::PlusOnePlusOne) == 0;
                                 let no_minus = snap.count_counters(
@@ -3459,7 +3048,7 @@ fn collect_pending_triggers(
                                     pending.push(crate::triggers::PendingTrigger {
                                         source: *object_id,
                                         trigger_id: tid,
-                                        controller: owner,
+                                        controller,
                                         trigger_event: zc.clone(),
                                         targets: crate::targets::TargetSelection::new(),
                                         effect_override: None,
@@ -3479,7 +3068,9 @@ fn collect_pending_triggers(
                                 }) {
                                     synth(AFTERLIFE_TRIGGER_ID_BASE - n.clamp(1, AFTERLIFE_MAX));
                                 }
-                                if let Some(n) = kws.iter().find_map(|k| match k {
+                                // CR 702.46b: each instance of soulshift
+                                // triggers separately (A1.5jy).
+                                for n in kws.iter().filter_map(|k| match k {
                                     KA::Soulshift(n) => Some(*n as u32),
                                     _ => None,
                                 }) {
@@ -3839,9 +3430,7 @@ pub fn advance_phase(state: &mut GameState, _registry: &CardRegistry) {
             // skips the draw step of their first turn. With more players
             // nobody does (CR 103.8c).
             if state.turn.turn_number == 1 && state.num_players() == 2 {
-                state.turn.phase = Phase::PreCombatMain;
-                state.turn.step = Step::Main;
-                emit_phase_and_step_begins(state);
+                begin_precombat_main(state);
             } else {
                 state.turn.step = Step::Draw;
                 emit_step_begins(state);
@@ -3851,9 +3440,7 @@ pub fn advance_phase(state: &mut GameState, _registry: &CardRegistry) {
             }
         }
         (Phase::Beginning, Step::Draw) => {
-            state.turn.phase = Phase::PreCombatMain;
-            state.turn.step = Step::Main;
-            emit_phase_and_step_begins(state);
+            begin_precombat_main(state);
         }
         (Phase::PreCombatMain, Step::Main) => {
             state.turn.phase = Phase::Combat;
@@ -4262,7 +3849,10 @@ fn resolve_top_of_stack(state: &mut GameState, registry: &CardRegistry) {
         }
         ResolutionOutcome::Resolve { target_legality } => {
             let masked = mask_illegal_targets(&entry, &target_legality);
-            let effects = if intervening_if_holds(state, &entry, registry) {
+            // "Do this only once each turn", and it has been done since this
+            // one triggered (CR 603.2h).
+            let done = once_a_turn(&entry).is_some_and(|d| state.done_this_turn.contains(&d));
+            let effects = if !done && intervening_if_holds(state, &entry, registry) {
                 resolution_effects(state, &masked, registry)
             } else {
                 Vec::new()
@@ -4847,7 +4437,7 @@ fn resolution_effects(
             // ZoneChange event.
             if is_keyword_death_trigger(*trigger_id) {
                 return keyword_death_trigger_resolve(
-                    state, registry, *trigger_id, trigger_event);
+                    state, *trigger_id, trigger_event, entry.controller, &entry.targets);
             }
             // Pass 3.3 — attack/combat-damage keyword triggers.
             if is_attack_trigger(*trigger_id) {
@@ -4972,6 +4562,9 @@ pub(crate) fn is_misc_trigger(tid: crate::types::TriggerId) -> bool {
 /// synthesis, so this unconditionally returns the effect. The dying
 /// card's new graveyard id (and its owner) come from the snapshotted
 /// `ZoneChange` the trigger carries — LKI is long gone by now.
+/// `controller` is the trigger's: undying and persist return the card
+/// under its owner's control whoever that is, and afterlife's tokens are
+/// the controller's (CR 702.135a).
 ///
 /// DEBT: Afterlife tokens are 1/1 white-and-black flying creatures
 /// but carry no `Spirit` subtype — the string interner lives on the
@@ -4980,11 +4573,27 @@ pub(crate) fn is_misc_trigger(tid: crate::types::TriggerId) -> bool {
 /// functionally inert; revisit when token subtypes are wired.
 fn keyword_death_trigger_resolve(
     state: &GameState,
-    registry: &CardRegistry,
     trigger_id: crate::types::TriggerId,
     trigger_event: &crate::events::GameEvent,
+    controller: PlayerId,
+    targets: &crate::targets::TargetSelection,
 ) -> Vec<crate::effects::Effect> {
     use crate::effects::Effect;
+    // Soulshift N (CR 702.46a): "you may return target Spirit card with
+    // mana value N or less from your graveyard to your hand." The target
+    // was chosen as the trigger was put on the stack and rechecked as it
+    // began to resolve; the controller is asked only whether to return
+    // it. Where the card that died is now does not matter.
+    if soulshift_n(trigger_id).is_some() {
+        let Some(target) = targets.targets.first().and_then(|t| t.object_id()) else {
+            return Vec::new();
+        };
+        return vec![Effect::May {
+            player: controller,
+            then: Box::new(Effect::ReturnToHand { target }),
+            otherwise: None,
+        }];
+    }
     let crate::events::GameEvent::ZoneChange { new_id, to, .. } =
         trigger_event else { return Vec::new(); };
     if !matches!(to, Zone::Graveyard(_)) { return Vec::new(); }
@@ -5008,30 +4617,8 @@ fn keyword_death_trigger_resolve(
             count: 1,
         }];
     }
-    // Soulshift N (CR 702.49a): optionally return one of the owner's
-    // graveyard Spirits with mana value ≤ N to hand. Candidates are
-    // filtered here (the interner is reachable via `registry`) and
-    // carried into the choice-posting effect.
-    if (SOULSHIFT_TRIGGER_ID_BASE - SOULSHIFT_MAX..SOULSHIFT_TRIGGER_ID_BASE)
-        .contains(&trigger_id)
-    {
-        let n = SOULSHIFT_TRIGGER_ID_BASE - trigger_id;
-        let owner = obj.owner;
-        let interner = registry.interner();
-        let candidates: Vec<ObjectId> = state.objects.iter()
-            .filter(|o| matches!(o.zone, Zone::Graveyard(p) if p == owner))
-            .filter(|o| o.characteristics.mana_cost.as_ref()
-                .map(|c| c.mana_value()).unwrap_or(0) <= n)
-            .filter(|o| o.characteristics.subtypes.iter()
-                .any(|s| interner.resolve(s) == Some("Spirit")))
-            .map(|o| o.id)
-            .collect();
-        if candidates.is_empty() { return Vec::new(); }
-        return vec![Effect::SoulshiftReturn { player: owner, candidates }];
-    }
     // Afterlife N: N decoded from the sentinel band.
     let n = AFTERLIFE_TRIGGER_ID_BASE - trigger_id;
-    let owner = obj.owner;
     let token = crate::effects::TokenDefinition {
         name: 0,
         colors: crate::types::ColorSet::white()
@@ -5044,7 +4631,7 @@ fn keyword_death_trigger_resolve(
         abilities: vec![],
     };
     (0..n).map(|_| Effect::CreateToken {
-        controller: owner,
+        controller,
         token: token.clone(),
     }).collect()
 }
@@ -5870,6 +5457,27 @@ fn emit_step_begins(state: &mut GameState) {
 
 fn emit_phase_and_step_begins(state: &mut GameState) {
     begin_step(state, true);
+}
+
+/// The precombat main phase begins, and its turn-based action happens before
+/// anyone has priority (CR 505.4, 703.4f, 715.3c): the active player puts a
+/// lore counter on each Saga they control with one or more chapter abilities.
+/// What the counters trigger goes on the stack with what the phase's
+/// beginning triggered.
+fn begin_precombat_main(state: &mut GameState) {
+    state.turn.phase = Phase::PreCombatMain;
+    state.turn.step = Step::Main;
+    emit_phase_and_step_begins(state);
+    let active = state.active_player();
+    let sagas: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|o| o.controller == active && o.characteristics.saga_final_chapter.is_some())
+        .map(|o| o.id)
+        .filter(|&id| !state.has_lost_all_abilities(id))
+        .collect();
+    for id in sagas {
+        state.place_counters(
+            crate::replacement::CounterTarget::Object(id), crate::types::CounterKind::Lore, 1);
+    }
 }
 
 /// The one place a step begins, and so the one place the step before it
@@ -8854,12 +8462,12 @@ mod tests {
             "declining the may leaves the enlister unchanged");
     }
 
-    // --- Pass 4.1b: Soulshift optional graveyard return -------------------
+    // --- Pass 4.1b: Soulshift, a targeted death trigger (A1.5jy) -----------
 
-    /// Kill a Soulshift creature, settle to the synthesized death
-    /// trigger, resolve it. Returns the pending choice (or None if no
-    /// Spirit candidate ⇒ no prompt).
-    fn drive_to_soulshift_choice(
+    /// Kill a Soulshift creature and run state-based actions and
+    /// triggers. Returns the question asked as the trigger goes on the
+    /// stack: its target (CR 702.46a), or None when it has no legal one.
+    fn drive_to_soulshift_target(
         state: &mut GameState,
         registry: &crate::registry::CardRegistry,
         creature: ObjectId,
@@ -8867,13 +8475,20 @@ mod tests {
         state.move_object_to_zone(
             creature, Zone::Graveyard(0), MoveCause::StateBasedAction).unwrap();
         run_sba_and_triggers(state, registry);
-        assert_eq!(state.stack_size(), 1, "Soulshift synthesizes a death trigger");
-        resolve_top_of_stack(state, registry);
         state.pending_choice.clone()
     }
 
+    fn target_one(id: ObjectId) -> crate::actions::ChoiceResponse {
+        crate::actions::ChoiceResponse::ChooseTargets {
+            selection: crate::targets::TargetSelection {
+                targets: vec![crate::targets::TargetChoice::Object(id)],
+                clause_lengths: Vec::new(),
+            },
+        }
+    }
+
     #[test]
-    fn soulshift_returns_chosen_spirit_to_hand() {
+    fn soulshift_targets_on_the_stack_and_returns_the_spirit_if_its_controller_says_yes() {
         use crate::effects::KeywordAbility::Soulshift;
         let mut registry = crate::registry::CardRegistry::new();
         let ss = register_kw_pt(&mut registry, vec![Soulshift(3)], 2, 2);
@@ -8882,18 +8497,20 @@ mod tests {
         let creature = deploy_ready(&mut state, &registry, ss);
         let spirit = in_graveyard(&mut state, &registry, spirit_card);
 
-        let pc = drive_to_soulshift_choice(&mut state, &registry, creature)
-            .expect("a MV-2 Spirit in the graveyard ⇒ a prompt");
-        let cands = match pc.kind {
-            crate::actions::ChoiceKind::PickCards { candidates, min, max } => {
-                assert_eq!((min, max), (0, 1)); candidates
-            }
-            other => panic!("expected PickCards, got {other:?}"),
-        };
-        assert!(cands.contains(&spirit), "the MV-2 Spirit is a candidate");
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature)
+            .expect("a MV-2 Spirit in the graveyard: a target is asked for");
+        assert!(matches!(pc.kind, crate::actions::ChoiceKind::ChooseTargets { .. }),
+            "the target is chosen as the trigger goes on the stack, got {:?}", pc.kind);
+        assert_eq!(state.stack_size(), 1, "Soulshift synthesizes a death trigger");
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(spirit));
+        assert_eq!(state.stack.last().unwrap().targets.targets,
+            vec![crate::targets::TargetChoice::Object(spirit)]);
 
-        apply_resolution_choice(&mut state, &registry, pc.id,
-            crate::actions::ChoiceResponse::PickCards { picked: vec![spirit] });
+        resolve_top_of_stack(&mut state, &registry);
+        let may = state.pending_choice.clone().expect("the return is optional");
+        assert!(matches!(may.kind, crate::actions::ChoiceKind::YesNo { .. }), "got {:?}", may.kind);
+        apply_resolution_choice(&mut state, &registry, may.id,
+            crate::actions::ChoiceResponse::YesNo { answer: true });
         // The move re-ids the card (CR 400.7) — check by card_id/zone.
         assert!(state.objects.iter().any(|o|
             o.card_id == spirit_card && o.zone == Zone::Hand(0)),
@@ -8913,16 +8530,20 @@ mod tests {
         let creature = deploy_ready(&mut state, &registry, ss);
         let spirit = in_graveyard(&mut state, &registry, spirit_card);
 
-        let pc = drive_to_soulshift_choice(&mut state, &registry, creature)
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature)
             .expect("prompt expected");
-        apply_resolution_choice(&mut state, &registry, pc.id,
-            crate::actions::ChoiceResponse::PickCards { picked: vec![] });
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(spirit));
+        resolve_top_of_stack(&mut state, &registry);
+        let may = state.pending_choice.clone().expect("the return is optional");
+        apply_resolution_choice(&mut state, &registry, may.id,
+            crate::actions::ChoiceResponse::YesNo { answer: false });
         assert_eq!(state.objects.get(spirit).unwrap().zone, Zone::Graveyard(0),
             "declining the may leaves the Spirit in the graveyard");
+        assert_eq!(state.stack_size(), 0);
     }
 
     #[test]
-    fn soulshift_no_eligible_spirit_no_prompt() {
+    fn soulshift_with_no_legal_spirit_is_not_put_on_the_stack() {
         use crate::effects::KeywordAbility::Soulshift;
         let mut registry = crate::registry::CardRegistry::new();
         let ss = register_kw_pt(&mut registry, vec![Soulshift(3)], 2, 2);
@@ -8932,9 +8553,30 @@ mod tests {
         let creature = deploy_ready(&mut state, &registry, ss);
         in_graveyard(&mut state, &registry, big);
 
-        let pc = drive_to_soulshift_choice(&mut state, &registry, creature);
-        assert!(pc.is_none(),
-            "no Spirit with mana value ≤ 3 ⇒ the trigger resolves to nothing");
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature);
+        assert!(pc.is_none(), "no Spirit with mana value 3 or less: nothing is asked");
+        assert_eq!(state.stack_size(), 0,
+            "a trigger with no legal target is not put on the stack (CR 603.3d)");
+    }
+
+    /// CR 702.46b: two instances are two triggers, each with its own target.
+    #[test]
+    fn each_instance_of_soulshift_triggers() {
+        use crate::effects::KeywordAbility::Soulshift;
+        let mut registry = crate::registry::CardRegistry::new();
+        let ss = register_kw_pt(&mut registry, vec![Soulshift(4), Soulshift(4)], 4, 4);
+        let spirit_card = register_spirit(&mut registry, 2);
+        let mut state = GameState::new(2, 0);
+        let creature = deploy_ready(&mut state, &registry, ss);
+        let first = in_graveyard(&mut state, &registry, spirit_card);
+        let second = in_graveyard(&mut state, &registry, spirit_card);
+
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature).expect("the first target");
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(first));
+        run_sba_and_triggers(&mut state, &registry);
+        let pc = state.pending_choice.clone().expect("the second trigger asks for its target");
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(second));
+        assert_eq!(state.stack_size(), 2, "one trigger for each instance");
     }
 
     // --- Pass 4.1c: Devour ETB sacrifice choice ---------------------------
@@ -9373,9 +9015,9 @@ mod tests {
     }
 
     #[test]
-    fn targeted_etb_with_no_legal_targets_drops_per_cr_603_3d() {
-        // CR 603.3d — no legal target available, so the ability
-        // simply doesn't trigger. Nothing on the stack; no prompt.
+    fn targeted_etb_with_no_legal_targets_is_removed_per_cr_603_3d() {
+        // CR 603.3d — no legal target available, so the ability is
+        // removed. Nothing on the stack; no prompt; one event.
         let mut registry = crate::registry::CardRegistry::new();
         let card = register_etb_target_pinger(&mut registry);
         let mut state = GameState::new(2, 0);
@@ -9451,14 +9093,51 @@ mod tests {
         let _ = state.move_object_to_zone(
             pinger_id, Zone::Battlefield, MoveCause::SpellResolution).unwrap();
 
+        let entered = state.event_log.iter()
+            .find(|e| matches!(e, GameEvent::EntersBattlefield { .. })).unwrap().clone();
+        let pinger_id = entered.subject().unwrap();
+        let next_id = state.clone().allocate_object_id();
         run_sba_and_triggers(&mut state, &registry);
 
         assert_eq!(state.stack_size(), 0,
             "no legal targets → trigger doesn't land on the stack");
         assert!(state.pending_choice.is_none(),
-            "no ChooseTargets prompt when the ability didn't trigger");
+            "no ChooseTargets prompt for a removed ability");
         assert!(state.pending_trigger_queue.is_empty(),
-            "queue drained — the trigger was dropped per CR 603.3d");
+            "queue drained — the trigger was removed per CR 603.3d");
+        assert_eq!(state.event_log.last(), Some(&GameEvent::TriggerRemoved {
+            source: pinger_id, source_name: Some(name), trigger_id: 1, controller: 0,
+            trigger_event: Box::new(entered),
+        }));
+        assert_eq!(state.allocate_object_id(), next_id, "it takes no object id");
+    }
+
+    /// The source of a removed ability is named only if every player could
+    /// see which card it was (CR 400.2, 406.3, 708.2).
+    #[test]
+    fn a_removed_trigger_names_no_hidden_source() {
+        let mut registry = CardRegistry::new();
+        let name = registry.interner_mut().intern("Secret Card");
+        for (zone, face_down, named) in [
+            (Zone::Battlefield, false, true), (Zone::Graveyard(0), false, true),
+            (Zone::Stack, false, true), (Zone::Exile, false, true),
+            (Zone::Battlefield, true, false), (Zone::Exile, true, false),
+            (Zone::Hand(0), false, false), (Zone::Library(0), false, false),
+        ] {
+            let mut state = GameState::new(2, 0);
+            let id = state.allocate_object_id();
+            let mut o = GameObject::new(id, 0, zone, 0, Characteristics { name, ..creature_chars(2, 2) });
+            o.status.face_down = face_down;
+            state.objects.insert(o);
+            remove_trigger(&mut state, crate::triggers::PendingTrigger {
+                effect_override: None, intervening_if: None, affected: None, source: id, trigger_id: 1, controller: 0,
+                trigger_event: GameEvent::TurnBegins { player: 0, turn_number: 1 },
+                targets: crate::targets::TargetSelection::new(),
+            });
+            let line = |p| crate::render::describe_event(state.event_log.last().unwrap(), &state, &registry, p).unwrap();
+            let want = if named { "Secret Card's ability has no legal target" } else { "An ability has no legal target" };
+            assert_eq!([line(0), line(1)], [want, want], "{zone:?}, face down: {face_down}");
+        }
     }
 
     #[test]

@@ -4,10 +4,9 @@
 //! Prowess; "When this creature enters, exile the top card of your library.
 //! Until end of turn, you may play that card."
 //!
-//! Prowess is not in the usable KeywordAbility surface (GAP). The ETB impulse
-//! is emitted via Effect::ImpulseExile.
+//! Prowess is a keyword. The ETB impulse is emitted via Effect::ImpulseExile.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -26,7 +25,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(monk);
 
-    // GAP: Prowess is not in the usable KeywordAbility surface.
 
     let chars = Characteristics {
         name,
@@ -36,7 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

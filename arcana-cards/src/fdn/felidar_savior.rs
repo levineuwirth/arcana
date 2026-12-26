@@ -5,10 +5,6 @@
 //! Lifelink.
 //! When this creature enters, put a +1/+1 counter on each of up to two other
 //! target creatures you control.
-//!
-//! (Fidelity note: "other" — excluding the source itself — is not expressible
-//! on the target filter; the engine has no source-exclusion predicate, so the
-//! filter is "creatures you control".)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -54,7 +50,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::UpTo(2),
                 controller: None,

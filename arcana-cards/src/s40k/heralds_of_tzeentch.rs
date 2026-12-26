@@ -6,14 +6,11 @@
 //! * Flying.
 //! * Cascade.
 //!
-//! Implemented: the Flying keyword.
-//!
-//! GAP: Cascade is not in the engine's `KeywordAbility` surface, and its
-//! "when you cast this spell, …" cast trigger has no representation in
-//! the public `TriggerCondition` set (only `SpellCast { caster }`, which
-//! fires on every spell its controller casts), so Cascade is omitted.
+//! Both are implemented: cascade is the keyword and its cast trigger
+//! (`keywords::cascade_trigger_def`).
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -32,8 +29,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Cascade],
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

@@ -17,7 +17,7 @@ use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -71,7 +71,7 @@ fn etb_deal_damage(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    let vampire_filter = script::subtype_filter(reg, "Vampire");
+    let vampire_filter = script::subtype_filter(reg, "Vampire").controlled_by(ControllerConstraint::You);
     let x = script::count_matching(state, &vampire_filter, trig.controller);
     if x == 0 {
         return Vec::new();

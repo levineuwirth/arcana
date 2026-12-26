@@ -5,7 +5,7 @@
 //! to any target. Create two 1/1 white Monk creature tokens with
 //! prowess. Draw two cards. You gain 4 life."
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -57,8 +57,6 @@ fn resolve(
     let monk = reg.interner().lookup("Monk").expect("Monk interned");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(monk);
-    // GAP: Monk tokens specified with prowess; prowess is not an
-    // expressible keyword, so the tokens are created without it.
     let token = TokenDefinition {
         name: monk,
         colors: ColorSet::white(),
@@ -66,7 +64,7 @@ fn resolve(
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         abilities: vec![],
     };
     let mut effects = Vec::new();

@@ -20,9 +20,6 @@ use arcana_core::triggers::{
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
-// NOTE: "other" (excludes this creature) is not enforceable with a static
-// filter (no self-exclusion target field); the bounce is otherwise faithful.
-
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Air-Cult Elemental");
     let elemental = reg.interner_mut().intern("Elemental");
@@ -51,7 +48,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().with_types(TypeLine::CREATURE.into()),
+                    ObjectFilter::creature().with_types(TypeLine::CREATURE.into())
+                        .excluding_source(),
                 ),
                 count: TargetCount::UpTo(1),
                 controller: None,

@@ -3,15 +3,14 @@
 //! Ty Lee, Artful Acrobat — `{2}{R}` 3/2 legendary Human Performer.
 //!
 //! Rules text:
-//! * Prowess — NOT in the usable keyword surface for this card class,
-//!   so it is GAP'd (no `keywords` entry).
+//! * Prowess.
 //! * "Whenever Ty Lee attacks, you may pay {1}. When you do, target
 //!   creature can't block this turn." — modeled as a `SelfAttacks`
 //!   trigger that targets a creature and posts an optional {1}
 //!   payment; on pay, that creature can't block this turn.
 
 use arcana_core::actions::OptionalPaymentKind;
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -41,8 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Prowess is not in the usable keyword surface for this class.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

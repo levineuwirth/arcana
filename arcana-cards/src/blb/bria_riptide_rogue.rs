@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Bria, Riptide Rogue — `{2}{U}{R}` 3/3 Legendary Otter Rogue.
-//! * Prowess — NOT in the supported keyword surface; GAP (keywords empty).
+//! * Prowess.
 //! * "Other creatures you control have prowess." — a static keyword-grant
 //!   ability; GAP.
 //! * "Whenever you cast a noncreature spell, target creature you control
 //!   can't be blocked this turn."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -40,8 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess is not in the supported keyword surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

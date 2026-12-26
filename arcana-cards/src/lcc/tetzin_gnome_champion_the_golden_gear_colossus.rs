@@ -127,17 +127,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 /// "up to one OTHER target double-faced artifact you control" — a transforming
-/// DFC artifact under your control (the `double_faced()` predicate). Self-exclusion
-/// of "other" is not separately expressible here, but the Colossus's own back face
-/// is already on the battlefield (no front-face artifact back to transform into the
-/// way this clause intends), so targeting another DFC is the meaningful case.
+/// DFC artifact under your control (the `double_faced()` predicate).
 fn colossus_transform_target() -> TargetRequirement {
     TargetRequirement {
         filter: TargetFilter::Permanent(
             ObjectFilter::new()
                 .with_types(TypeLine::ARTIFACT.into())
                 .controlled_by(ControllerConstraint::You)
-                .double_faced(),
+                .double_faced()
+                .excluding_source(),
         ),
         count: TargetCount::UpTo(1),
         controller: None,

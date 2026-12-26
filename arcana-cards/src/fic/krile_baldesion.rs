@@ -59,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: may_return_creature,
             trigger_zones: vec![Zone::Battlefield],
             // "Do this only once each turn."
-            frequency: TriggerFrequency::OncePerTurn,
+            frequency: TriggerFrequency::DoOncePerTurn,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Card {
                     zone: Zone::Graveyard(0),

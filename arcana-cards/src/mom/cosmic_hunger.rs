@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         ObjectFilter::permanent().with_types_any(TypeLine(
                             TypeLine::CREATURE | TypeLine::PLANESWALKER,
                         )),
-                    ),
+                    ).other_than_earlier_targets(),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 },

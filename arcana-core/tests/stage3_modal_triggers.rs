@@ -387,6 +387,11 @@ fn all_modes_unavailable_drops_only_that_trigger_and_large_plain_batches_drain()
     assert!(s.pending_choice.is_none());
     assert_eq!(s.stack.len(), 70);
     assert!(s.stack.iter().all(|e| e.source != unavailable));
+    let removed: Vec<_> = s.event_log.iter().filter_map(|e| match e {
+        GameEvent::TriggerRemoved { source, controller, .. } => Some((*source, *controller)),
+        _ => None,
+    }).collect();
+    assert_eq!(removed, [(unavailable, 0)], "with no mode to choose it is removed (CR 603.3c)");
 }
 
 #[test]

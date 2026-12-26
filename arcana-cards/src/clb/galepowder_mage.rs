@@ -7,16 +7,16 @@
 //!   Return that card to the battlefield under its owner's control at
 //!   the beginning of the next end step." — a `SelfAttacks` trigger
 //!   that exiles the target creature, then schedules a delayed return
-//!   at the next end step (Vizier-of-Deferment idiom). GAP: the
-//!   "another" self-exclusion on the target isn't expressible (no
-//!   exclude-source target filter in the usable surface).
+//!   at the next end step (Vizier-of-Deferment idiom).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -51,9 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: exile_until_end_step,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: "another" — no exclude-source target filter; targets any creature.
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Creature,
+                filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

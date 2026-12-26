@@ -149,6 +149,13 @@ impl TargetRequirement {
         }
     }
 
+    /// "Another target …", "any other target", "a second target …" after an
+    /// earlier target: see [`Other::EarlierTargets`].
+    pub fn other_than_earlier_targets(mut self) -> Self {
+        self.filter = self.filter.other_than_earlier_targets();
+        self
+    }
+
     /// Is every choice in `selection` legal under this requirement, and
     /// is the number of choices consistent with `count`?
     ///
@@ -165,11 +172,33 @@ impl TargetRequirement {
         source_controller: PlayerId,
         x_value: Option<u32>,
     ) -> bool {
-        if !self.count.is_valid_count(selection.len() as u32, x_value) {
-            return false;
-        }
-        selection.targets.iter().all(|c|
-            self.matches_choice(c, state, source, source_controller))
+        self.count.is_valid_count(selection.len() as u32, x_value)
+            && self.legality_of(&selection.targets, state, source, source_controller)
+                .iter().all(|l| *l == TargetLegality::Legal)
+    }
+
+    /// Is each of `chosen`, the targets of this one clause, legal now?
+    ///
+    /// Each is asked for itself, and cards that must come from a single
+    /// graveyard ([`TargetFilter::SingleGraveyard`]) are asked together too:
+    /// the first legal one says which graveyard, and a card in another is
+    /// not legal beside it.
+    pub fn legality_of(
+        &self,
+        chosen: &[TargetChoice],
+        state: &GameState,
+        source: ObjectId,
+        source_controller: PlayerId,
+    ) -> Vec<TargetLegality> {
+        let mut shared = None;
+        chosen.iter().map(|c| {
+            let legal = self.matches_choice(c, state, source, source_controller)
+                && (!self.filter.is_single_graveyard() || {
+                    let zone = c.object_id().and_then(|id| state.objects.get(id)).map(|o| o.zone);
+                    *shared.get_or_insert(zone) == zone
+                });
+            if legal { TargetLegality::Legal } else { TargetLegality::Illegal }
+        }).collect()
     }
 
     /// Legality of a single choice under this requirement (filter AND
@@ -202,7 +231,8 @@ impl TargetRequirement {
             }
         }
         // CR 702.11b — Hexproof: can't be the target of spells or
-        // abilities your opponents control.
+        // abilities your opponents control. CR 702.18a — Shroud: nor of
+        // its controller's.
         //
         // CR 702.21a — Ward: target legality is NOT affected. Ward is a
         // triggered ability that fires on being targeted; the caster
@@ -221,6 +251,15 @@ impl TargetRequirement {
                 if obj.controller != source_controller
                     && state.has_keyword(id, &crate::effects::KeywordAbility::Hexproof)
                 {
+                    return false;
+                }
+                // CR 702.18a — Shroud: can't be the target of spells or
+                // abilities, its controller's included (A1.5ac). The same
+                // check is made again as the spell or ability resolves, so
+                // a target that gained shroud in between is illegal there
+                // (CR 608.2b). An effect that chooses without targeting
+                // does not come this way.
+                if state.has_keyword(id, &crate::effects::KeywordAbility::Shroud) {
                     return false;
                 }
                 // CR 702.16e — Protection: can't be the target of a
@@ -307,6 +346,11 @@ pub enum TargetFilter {
     /// Constrain an object target's owner independently of its controller.
     /// A wrapper keeps ownership-only targeting out of general layer filters.
     OwnedBy { filter: Box<TargetFilter>, owner: ControllerConstraint },
+    /// `filter` with something left out: "any other target", "another target
+    /// creature". Built by [`Self::other_than_source`] and
+    /// [`Self::other_than_earlier_targets`]. When the source is left out of a
+    /// permanent or card filter, [`ObjectFilter::excluding_source`] says it.
+    OtherThan { filter: Box<TargetFilter>, than: Other },
     Spell(ObjectFilter),
     /// "Counter target activated ability" / "target activated or
     /// triggered ability [from a noncreature source]" (Cursecatcher's
@@ -330,6 +374,12 @@ pub enum TargetFilter {
     /// for one) or by the filter's, and a graveyard target always says it
     /// (A1.5cz).
     Card { zone: Zone, filter: ObjectFilter },
+    /// "Target cards from a single graveyard": cards in any one graveyard,
+    /// and all of a clause's targets in the same one (Rag Dealer, Decompose).
+    /// The enumerator offers no set that mixes graveyards, and
+    /// [`TargetRequirement::legality_of`] asks again on resolution. It says
+    /// whose by itself, so the requirement's `controller` is `None`.
+    SingleGraveyard(ObjectFilter),
     /// "Target creature blocking [this creature]" — source-relative
     /// combat pairing (Knight of Dusk, Godo's Irregulars, Flowstone
     /// Salamander). Read from [`GameState::combat`]'s blocker list
@@ -341,6 +391,23 @@ pub enum TargetFilter {
     /// source blocks the candidate.
     CreatureBlockingOrBlockedBySource,
     Custom(fn(&GameObject, &GameState) -> bool),
+}
+
+/// What "another" or "other" leaves out of a target clause, in
+/// [`TargetFilter::OtherThan`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Other {
+    /// The source of the ability: "it deals that much damage to any other
+    /// target" (Screaming Nemesis).
+    Source,
+    /// Whatever the clauses before this one have chosen, objects and players
+    /// alike: "target creature you control fights another target creature".
+    /// Two clauses without this may choose the same target (CR 601.2c).
+    ///
+    /// It is a matter of the whole choice, so the enumerator of target
+    /// selections asks it, and [`TargetFilter::matches`], which sees one
+    /// target, does not. Nor does resolution: ids don't change once chosen.
+    EarlierTargets,
 }
 
 /// Does the combat pairing for [`TargetFilter::CreatureBlockingSource`]
@@ -365,6 +432,34 @@ impl TargetFilter {
         Self::OwnedBy { filter: Box::new(self), owner }
     }
 
+    /// "Any other target", other than the source: [`Other::Source`].
+    pub fn other_than_source(self) -> Self {
+        Self::OtherThan { filter: Box::new(self), than: Other::Source }
+    }
+
+    /// "Another target …" after an earlier target: [`Other::EarlierTargets`].
+    pub fn other_than_earlier_targets(self) -> Self {
+        Self::OtherThan { filter: Box::new(self), than: Other::EarlierTargets }
+    }
+
+    /// Must this clause's targets differ from those of earlier clauses?
+    pub(crate) fn bars_earlier_targets(&self) -> bool {
+        match self {
+            Self::OtherThan { than: Other::EarlierTargets, .. } => true,
+            Self::OtherThan { filter, .. } | Self::OwnedBy { filter, .. } => filter.bars_earlier_targets(),
+            _ => false,
+        }
+    }
+
+    /// Must the targets of one clause share a graveyard?
+    pub(crate) fn is_single_graveyard(&self) -> bool {
+        match self {
+            Self::SingleGraveyard(_) => true,
+            Self::OwnedBy { filter, .. } | Self::OtherThan { filter, .. } => filter.is_single_graveyard(),
+            _ => false,
+        }
+    }
+
     /// Was `id` one of these when it was dealt damage? What is still where it
     /// was is asked as a target is. A permanent that has since left the
     /// battlefield, as one dealt lethal damage has by the time the damage is
@@ -381,6 +476,8 @@ impl TargetFilter {
         let is = |t: u16| chars.types.0 & t != 0;
         match self {
             TargetFilter::OwnedBy { filter, owner } => owner.matches(o.owner, source_controller)
+                && filter.matched_when_damaged(id, state, source, source_controller),
+            TargetFilter::OtherThan { filter, than } => (*than != Other::Source || id != source)
                 && filter.matched_when_damaged(id, state, source, source_controller),
             TargetFilter::Creature | TargetFilter::CreatureOrPlayer => is(TypeLine::CREATURE),
             TargetFilter::AnyTarget => is(TypeLine::CREATURE | TypeLine::PLANESWALKER),
@@ -409,6 +506,10 @@ impl TargetFilter {
             (TargetFilter::OwnedBy { filter, owner }, _) => {
                 choice.object_id().and_then(|id| state.objects.get(id))
                     .is_some_and(|o| owner.matches(o.owner, source_controller))
+                    && filter.matches(choice, state, source, source_controller)
+            }
+            (TargetFilter::OtherThan { filter, than }, _) => {
+                (*than != Other::Source || choice.object_id() != Some(source))
                     && filter.matches(choice, state, source, source_controller)
             }
             // --- Creature: battlefield, computed creature type (A1.5cm) ---
@@ -498,6 +599,13 @@ impl TargetFilter {
                     o.zone.same_kind(*zone)
                         && filter.matches_with_source(o, state, source, source_controller))
             }
+            // Which graveyard is a question for the whole set of targets:
+            // see [`TargetRequirement::legality_of`].
+            (TargetFilter::SingleGraveyard(filter), TargetChoice::Object(id)) => {
+                state.objects.get(*id).is_some_and(|o|
+                    matches!(o.zone, Zone::Graveyard(_))
+                        && filter.matches_with_source(o, state, source, source_controller))
+            }
 
             // --- Source-relative combat pairings ---
             (TargetFilter::CreatureBlockingSource, TargetChoice::Object(id)) => {
@@ -525,10 +633,8 @@ impl TargetFilter {
     /// Enumerate every legal `TargetChoice` for this filter in the current
     /// state. Drives the legal-action enumerator.
     ///
-    /// For `Player` and player-inclusive filters, players are yielded in
-    /// id order. For object filters, iteration order follows the arena's
-    /// `HashMap`, which is nondeterministic — callers that need a
-    /// reproducible order should sort by id.
+    /// Objects come in id order ([`crate::objects::ObjectArena`]), then
+    /// players in seat order.
     pub fn enumerate_legal<'a>(
         &'a self,
         state: &'a GameState,
@@ -537,7 +643,7 @@ impl TargetFilter {
     ) -> Vec<TargetChoice> {
         let mut out = Vec::new();
         match self {
-            TargetFilter::OwnedBy { filter, .. } => {
+            TargetFilter::OwnedBy { filter, .. } | TargetFilter::OtherThan { filter, .. } => {
                 out.extend(filter.enumerate_legal(state, source, source_controller)
                     .into_iter().filter(|choice| self.matches(choice, state, source, source_controller)));
             }
@@ -614,6 +720,13 @@ impl TargetFilter {
             }
             TargetFilter::Card { zone, filter } => {
                 for o in state.objects.objects_in_zone_kind(zone.kind()) {
+                    if filter.matches_with_source(o, state, source, source_controller) {
+                        out.push(TargetChoice::Object(o.id));
+                    }
+                }
+            }
+            TargetFilter::SingleGraveyard(filter) => {
+                for o in state.objects.objects_in_zone_kind(Zone::Graveyard(0).kind()) {
                     if filter.matches_with_source(o, state, source, source_controller) {
                         out.push(TargetChoice::Object(o.id));
                     }
@@ -1542,13 +1655,7 @@ pub fn validate_targets_on_resolution(
     source: ObjectId,
     source_controller: PlayerId,
 ) -> Vec<TargetLegality> {
-    selection.targets.iter().map(|c| {
-        if requirement.matches_choice(c, state, source, source_controller) {
-            TargetLegality::Legal
-        } else {
-            TargetLegality::Illegal
-        }
-    }).collect()
+    requirement.legality_of(&selection.targets, state, source, source_controller)
 }
 
 /// Convenience: `true` if *all* chosen targets are still legal.
@@ -1597,6 +1704,13 @@ impl TargetChoice {
             Self::Player(_)
             | Self::ObjectOrPlayer(ObjectOrPlayer::Player(_)) => None,
         }
+    }
+
+    /// Do both name the same object or the same player? A creature chosen
+    /// for "target creature" and for "any target" is one target, written
+    /// two ways.
+    pub fn is_same_target(&self, other: &Self) -> bool {
+        self.object_id() == other.object_id() && self.player_id() == other.player_id()
     }
 
     /// The `PlayerId` this choice refers to, if any.
@@ -2413,6 +2527,29 @@ mod tests {
             crate::objects::NULL_OBJECT_ID, 0));
     }
 
+    /// "Any other target": everything any target is, but not the source,
+    /// however the choice is written.
+    #[test]
+    fn any_other_target_leaves_out_the_source() {
+        let mut s = GameState::new(2, 0);
+        let mut bear = || put_creature(&mut s, 0, 0, Zone::Battlefield, 2, 2);
+        let (me, other) = (bear(), bear());
+        let f = TargetFilter::AnyTarget.other_than_source();
+        let object = |id| TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id));
+        let listed = f.enumerate_legal(&s, me, 0);
+        assert_eq!(listed.len(), 3);
+        assert!(listed.contains(&object(other)) && !listed.contains(&object(me)));
+        for id in [me, other] {
+            for choice in [object(id), TargetChoice::Object(id)] {
+                assert_eq!(f.matches(&choice, &s, me, 0), id == other);
+            }
+        }
+        // It says nothing of earlier targets, and the other form nothing of the source.
+        let earlier = TargetFilter::AnyTarget.other_than_earlier_targets();
+        assert!(!f.bars_earlier_targets() && earlier.clone().other_than_source().bars_earlier_targets());
+        assert_eq!(earlier.enumerate_legal(&s, me, 0).len(), 4);
+    }
+
     #[test]
     fn target_filter_spell_requires_stack_zone() {
         let mut s = GameState::new(2, 0);
@@ -2522,6 +2659,30 @@ mod tests {
         assert!(!req.matches_choice(&TargetChoice::Object(theirs), &s, crate::objects::NULL_OBJECT_ID, 0));
         // From the creature's own controller (player 1): still OK.
         assert!(req.matches_choice(&TargetChoice::Object(theirs), &s, crate::objects::NULL_OBJECT_ID, 1));
+    }
+
+    /// CR 702.18a: shroud stops every player's spells and abilities, the
+    /// controller's too; CR 113.6: only while it is a permanent.
+    #[test]
+    fn shroud_blocks_targeting_by_either_player_on_the_battlefield_only() {
+        use crate::effects::KeywordAbility;
+        let mut s = GameState::new(2, 0);
+        let theirs = put_creature(&mut s, 1, 1, Zone::Battlefield, 2, 2);
+        let spell = put_creature(&mut s, 1, 1, Zone::Stack, 2, 2);
+        for id in [theirs, spell] {
+            s.objects.get_mut(id).unwrap().characteristics.keywords.push(KeywordAbility::Shroud);
+        }
+        let req = TargetRequirement::target_creature();
+        for p in 0..2 {
+            assert!(!req.matches_choice(&TargetChoice::Object(theirs), &s, crate::objects::NULL_OBJECT_ID, p),
+                "player {p} cannot target the shrouded permanent");
+        }
+        let counter = TargetRequirement {
+            filter: TargetFilter::Spell(ObjectFilter::default()),
+            ..TargetRequirement::target_creature()
+        };
+        assert!(counter.matches_choice(&TargetChoice::Object(spell), &s, crate::objects::NULL_OBJECT_ID, 0),
+            "a creature spell with shroud can be targeted on the stack");
     }
 
     #[test]

@@ -44,10 +44,10 @@ fn resolve(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let filter = script::subtype_filter(reg, "Island")
-        .controlled_by(ControllerConstraint::Opponent);
-    let n = script::count_matching(state, &filter, entry.controller);
+        .controlled_by(ControllerConstraint::You);
     let mut effects = Vec::new();
     for opp in script::opponents(state, entry.controller) {
+        let n = script::count_matching(state, &filter, opp);
         effects.push(Effect::DealDamage {
             source: entry.source,
             target: DamageTarget::Player(opp),

@@ -12,7 +12,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -66,6 +66,7 @@ fn damage_for_nonbasics(
         _ => return Vec::new(),
     };
     let filter = arcana_core::targets::ObjectFilter::permanent()
+        .controlled_by(ControllerConstraint::You)
         .with_types(TypeLine::LAND.into())
         .without_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
     let n = script::count_matching(state, &filter, p);

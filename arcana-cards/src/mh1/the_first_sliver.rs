@@ -3,12 +3,13 @@
 //! The First Sliver — `{W}{U}{B}{R}{G}` 7/7 Legendary Sliver with Cascade.
 //! "Sliver spells you cast have cascade."
 //!
-//! Cascade is a base keyword (the cast-time exile-and-free-cast is
-//! engine-wired). The static "Sliver spells you cast have cascade" is
+//! Cascade is the keyword and its cast trigger
+//! (`keywords::cascade_trigger_def`). The static "Sliver spells you cast have cascade" is
 //! a continuous ability granting cascade to other spells you cast —
 //! not a triggered/activated ability and not expressible here, so GAP'd.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -40,5 +41,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // GAP: static "Sliver spells you cast have cascade" — a continuous
     // ability granting cascade to other spells; not expressible as a
     // triggered/activated ability on this card class.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

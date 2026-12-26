@@ -11,12 +11,11 @@
 //!   Elemental creature token with flying and prowess.
 //!
 //! The cost-reduction line is a static casting modifier with no demonstrated
-//! Effect / static primitive → GAP'd. "Prowess" is not in the usable keyword
-//! surface → keywords: vec![KeywordAbility::Flying] only (prowess GAP'd on
-//! both this card and the token). The second-spell trigger fires on each
+//! Effect / static primitive → GAP'd. Flying and prowess are keywords, on
+//! this card and on the token. The second-spell trigger fires on each
 //! spell you cast and gates inside the resolver via
 //! `script::spells_cast_this_turn == 2`, creating one 4/4 red Dragon
-//! Elemental token with flying.
+//! Elemental token with flying and prowess.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -52,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
         ..Default::default()
     };
 
@@ -95,7 +94,6 @@ fn on_second_spell(
     if let Some(elemental) = reg.interner().lookup("Elemental") {
         token_subtypes.0.insert(elemental);
     }
-    // GAP: the token's prowess — Prowess is not an available KeywordAbility.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -106,7 +104,7 @@ fn on_second_spell(
             subtypes: token_subtypes,
             power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(4)),
-            keywords: vec![KeywordAbility::Flying],
+            keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
             abilities: vec![],
         },
     }]

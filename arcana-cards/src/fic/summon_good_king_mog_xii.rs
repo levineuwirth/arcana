@@ -19,7 +19,6 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -47,18 +46,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -115,14 +102,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_lore_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters { target: trig.source, kind: CounterKind::Lore, count: 1 }]
-}
-
 fn chapter_i(
     _state: &GameState,
     trig: &PendingTrigger,
@@ -168,7 +147,7 @@ fn chapter_iv(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let moogle_filter = script::subtype_filter(reg, "Moogle");
+    let moogle_filter = script::subtype_filter(reg, "Moogle").controlled_by(ControllerConstraint::You);
     let ids = script::ids_matching(state, &moogle_filter, trig.controller);
     ids.into_iter()
         .filter(|id| *id != trig.source)

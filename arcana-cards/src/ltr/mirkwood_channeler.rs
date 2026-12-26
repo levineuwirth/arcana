@@ -77,7 +77,7 @@ fn combat_pump(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    let forest_filter = script::subtype_filter(reg, "Forest");
+    let forest_filter = script::subtype_filter(reg, "Forest").controlled_by(ControllerConstraint::You);
     let x = script::count_matching(state, &forest_filter, trig.controller) as i32;
     vec![Effect::Pump {
         target: *id,

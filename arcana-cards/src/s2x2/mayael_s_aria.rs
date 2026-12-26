@@ -75,7 +75,7 @@ fn aria_upkeep(
     let counter_each = Effect::Conditional {
         condition: Condition::ControlPermanentMatching(
             ObjectFilter::creature()
-                .controlled_by(ControllerConstraint::You)
+                .controlled_by(ControllerConstraint::Player(you))
                 .with_min_power(5),
         ),
         then: Box::new(Effect::ForEach {
@@ -94,7 +94,7 @@ fn aria_upkeep(
     let gain_ten = Effect::Conditional {
         condition: Condition::ControlPermanentMatching(
             ObjectFilter::creature()
-                .controlled_by(ControllerConstraint::You)
+                .controlled_by(ControllerConstraint::Player(you))
                 .with_min_power(10),
         ),
         then: Box::new(Effect::GainLife { player: you, amount: 10 }),

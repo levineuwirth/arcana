@@ -20,7 +20,6 @@ use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequir
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -44,18 +43,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: arcana_core::targets::ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -111,17 +98,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         controller: None,
                     },
                     TargetRequirement {
-                        filter: TargetFilter::Creature,
+                        filter: TargetFilter::Creature.other_than_earlier_targets(),
                         count: TargetCount::Exactly(1),
                         controller: None,
                     },
                 ],
             }),
     )
-}
-
-fn add_lore_counter(_s: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters { target: trig.source, kind: CounterKind::Lore, count: 1 }]
 }
 
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {

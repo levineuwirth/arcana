@@ -108,6 +108,45 @@ fn viviens_plus_one_reaches_up_to_two_creatures() {
     }
 }
 
+/// Rag Dealer: "Exile up to three target cards from a single graveyard."
+/// It is offered each graveyard's cards and no mixture, a set of one
+/// graveyard is exiled, and of a mixture put on the stack by hand only the
+/// first card's graveyard is.
+#[test]
+fn rag_dealer_digs_in_one_graveyard() {
+    let mut reg = CardRegistry::new();
+    let dealer = arcana_cards::chk::rag_dealer::register(&mut reg);
+    let bears = arcana_cards::lea::grizzly_bears::register(&mut reg);
+    let mut s = table();
+    let d = add(&mut s, &reg, 0, dealer, Zone::Battlefield);
+    s.objects.get_mut(d).unwrap().status.summoning_sick = false;
+    s.player_mut(0).mana_pool.add_mana(ManaColor::Black, 3, 0);
+    let mine = [0; 2].map(|_| add(&mut s, &reg, 0, bears, Zone::Graveyard(0)));
+    let theirs = [0; 2].map(|_| add(&mut s, &reg, 1, bears, Zone::Graveyard(1)));
+    let acts = activations(&s, &reg, d, 0);
+    let mut sets: Vec<Vec<ObjectId>> = acts.iter().map(|x| { let mut o = objects(targets_of(x)); o.sort(); o }).collect();
+    sets.sort();
+    let mut fair = vec![vec![]];
+    for [a, b] in [mine, theirs] { fair.extend([vec![a], vec![a, b], vec![b]]); }
+    fair.sort();
+    assert_eq!(sets, fair);
+
+    let exiled = |act: Action| {
+        let (after, y) = step(s.clone(), act, &reg);
+        let after = settle(after, y, &reg);
+        // A card that moves gets a new id (CR 400.7): count each graveyard.
+        [0, 1].map(|p| 2 - after.objects.objects_in_zone(Zone::Graveyard(p)).count())
+    };
+    let both = acts.iter().find(|x| { let o = objects(targets_of(x)); o.len() == 2 && o.contains(&theirs[0]) }).unwrap();
+    assert_eq!(exiled(both.clone()), [0, 2]);
+    let mut mixed = both.clone();
+    if let Action::ActivateAbility { targets, .. } = &mut mixed {
+        *targets = TargetSelection {
+            targets: [theirs[0], mine[0], theirs[1]].map(TargetChoice::Object).to_vec(), clause_lengths: vec![3] };
+    }
+    assert_eq!(exiled(mixed), [0, 2], "the card of the other graveyard is not a legal target");
+}
+
 /// Rishkar's entry trigger aimed at two creatures; one leaves before it
 /// resolves. The other is still a legal target of the same clause, so the
 /// ability resolves and puts its counter there.

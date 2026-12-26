@@ -784,10 +784,10 @@ impl CardDefinition {
     /// effect is empty because the engine performs the attach. Pair it
     /// with the static/triggered abilities the Aura grants while
     /// attached (Layer-6 `ContinuousEffect::attached_*`, ETB triggers,
-    /// etc.) the same way Equipment does. Auras with a controller
-    /// restriction ("enchant creature you control") or a player /
-    /// non-creature enchant clause should set `spell_ability` directly
-    /// with the appropriate [`TargetRequirement`].
+    /// etc.) the same way Equipment does. The filter says whose as well:
+    /// "enchant creature you control" is `TargetFilter::Permanent` with
+    /// `ObjectFilter::creature().controlled_by(ControllerConstraint::You)`,
+    /// where `TargetFilter::Creature` would take anyone's (A1.5kq).
     pub fn with_enchant(mut self, filter: crate::targets::TargetFilter) -> Self {
         self.spell_ability = Some(SpellAbilityDef {
             text: "Enchant".into(),
@@ -1777,14 +1777,17 @@ impl CardRegistry {
         if let Some(other) = definition.alternate_face.as_mut() {
             flag(&mut other.face_mut().characteristics);
         }
-        // CR 716.5d — synthesize the Saga's final-chapter number by
-        // taking the max over the card's chapter-keyed CounterAdded
-        // triggers. This lets the SBA loop sacrifice the Saga without
-        // a registry lookup. `None` for non-Sagas; for Sagas with no
-        // chapter triggers (malformed, but we don't panic) `None` too,
-        // which is a safe no-op.
-        if let Some(n) = compute_saga_final_chapter(&definition) {
-            definition.base_characteristics.saga_final_chapter = Some(n);
+        // CR 715.2d — a face that is a Saga gets its final chapter number.
+        if let Some(saga) = self.interner.lookup("Saga") {
+            if definition.base_characteristics.subtypes.contains(saga) {
+                definition.base_characteristics.saga_final_chapter =
+                    final_chapter(&definition, 0);
+            }
+            let back = final_chapter(&definition, 1);
+            if let Some(other) = definition.alternate_face.as_mut() {
+                let chars = &mut other.face_mut().characteristics;
+                if chars.subtypes.contains(saga) { chars.saga_final_chapter = back; }
+            }
         }
         // CR 711.4 — a Split card's off-stack characteristics combine
         // both halves. Synthesize and stash now, while the interner is
@@ -1851,21 +1854,15 @@ impl CardRegistry {
     pub fn is_empty(&self) -> bool { self.definitions.is_empty() }
 }
 
-/// Compute the printed final-chapter number of a Saga card by scanning
-/// its triggered abilities for the highest chapter-keyed
-/// [`crate::triggers::TriggerCondition::CounterAdded`] arm. The
-/// state-based-action loop reads the result off
-/// [`Characteristics::saga_final_chapter`] to know when the card's
-/// chapter sequence is complete and the Saga should be sacrificed
-/// (CR 716.5d).
-///
-/// Returns `None` for non-Saga cards or for malformed Sagas with no
-/// chapter triggers — in either case the SBA simply never fires.
-fn compute_saga_final_chapter(definition: &CardDefinition) -> Option<u32> {
+/// CR 715.2d — the greatest chapter number among the chapter abilities the
+/// Saga on `face` has: its triggers on the Nth lore counter that no gate
+/// keeps to the other face. The Nth counter of another kind is no chapter.
+fn final_chapter(definition: &CardDefinition, face: u8) -> Option<u32> {
     use crate::triggers::TriggerCondition;
     definition.triggered_abilities.iter()
-        .filter_map(|t| match &t.trigger_condition {
-            TriggerCondition::CounterAdded { chapter: Some(n), .. } => Some(*n),
+        .filter(|t| definition.trigger_face_gate(t.id).is_none_or(|only| only == face))
+        .filter_map(|t| match t.trigger_condition {
+            TriggerCondition::CounterAdded { kind: Some(CounterKind::Lore), chapter, .. } => chapter,
             _ => None,
         })
         .max()

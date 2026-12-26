@@ -4,13 +4,11 @@
 //! Reach, trample.
 //! Cascade.
 //!
-//! Bones + Reach and Trample are faithful. Cascade is a cast-trigger ("when you
-//! cast this spell, …") that fires on THIS card's own cast; the usable
-//! TriggerCondition catalog has no self-cast variant to host the Effect::Cascade
-//! body, and Cascade is not among the usable KeywordAbility variants — so it is
-//! GAP'd (Ethersworn Sphinx precedent).
+//! Bones + Reach and Trample are faithful. Cascade is the keyword and its cast
+//! trigger (`keywords::cascade_trigger_def`).
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -30,12 +28,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Reach, KeywordAbility::Trample],
+        keywords: vec![KeywordAbility::Reach, KeywordAbility::Trample, KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    // GAP: Cascade — fires on this spell's own cast; no self-cast
-    //      TriggerCondition is available to host the Effect::Cascade body, and
-    //      Cascade is not a usable KeywordAbility variant.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

@@ -4,8 +4,7 @@
 //!
 //! Oracle:
 //! * Prowess (Whenever you cast a noncreature spell, this creature gets
-//!   +1/+1 until end of turn.)  — GAP: Prowess is not in the usable
-//!   `KeywordAbility` surface, so it is not emitted.
+//!   +1/+1 until end of turn.)
 //! * Whenever this creature attacks, you may return target creature to
 //!   its owner's hand if its power is less than this creature's power.
 //!
@@ -15,7 +14,7 @@
 //! restriction is enforced in the resolver via `script::power_of`). The
 //! "you may" is the engine's optional resolution.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -38,7 +37,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(djinn);
     subtypes.0.insert(monk);
 
-    // GAP: keyword — Prowess is not in the usable KeywordAbility surface.
 
     let chars = Characteristics {
         name,
@@ -48,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

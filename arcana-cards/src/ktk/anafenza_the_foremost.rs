@@ -5,8 +5,7 @@
 //! Oracle:
 //! * "Whenever Anafenza attacks, put a +1/+1 counter on another target
 //!   tapped creature you control." — a SelfAttacks targeted trigger
-//!   over a tapped creature you control. The "another" self-exclusion
-//!   is a fidelity partial (ObjectFilter has no self-exclude field).
+//!   over another tapped creature you control.
 //! * "If a nontoken creature an opponent owns would die or a creature
 //!   card not on the battlefield would be put into an opponent's
 //!   graveyard, exile that card instead." — GAP: a continuous
@@ -62,7 +61,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: TargetFilter::Permanent(
                     ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .tapped_only(),
+                        .tapped_only()
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

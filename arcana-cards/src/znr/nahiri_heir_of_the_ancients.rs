@@ -26,7 +26,7 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement,
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement,
 };
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
@@ -154,7 +154,7 @@ fn minus_three_burn(state: &GameState, ctx: &ActivationContext, reg: &CardRegist
     };
     let count = script::count_matching(
         state,
-        &ObjectFilter::permanent().with_subtype_sym(equipment),
+        &ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_subtype_sym(equipment),
         ctx.controller,
     );
     vec![Effect::DealDamage { source: ctx.source, target: dt, amount: count * 2 }]

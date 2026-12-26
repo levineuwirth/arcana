@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Target creature gets +1/+1 until end of turn. Another target creature gets -1/-1 until end of turn.".into(),
                 target_requirements: vec![
                     TargetRequirement::target_creature(),
-                    TargetRequirement::target_creature(),
+                    TargetRequirement::target_creature().other_than_earlier_targets(),
                 ],
                 modal: None,
                 effect: resolve,
@@ -44,8 +44,6 @@ fn resolve(
     let targets = &entry.targets.targets;
     let Some(TargetChoice::Object(a)) = targets.first() else { return Vec::new(); };
     let Some(TargetChoice::Object(b)) = targets.get(1) else { return Vec::new(); };
-    // GAP: 'another target creature' (distinctness across slots) isn't
-    // enforced by the target filter.
     vec![
         Effect::Pump {
             target: *a,

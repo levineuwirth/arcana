@@ -28,8 +28,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Put a +1/+1 counter on target creature, two +1/+1 counters on another target creature, and three +1/+1 counters on a third target creature.".into(),
                 target_requirements: vec![
                     TargetRequirement::target_creature(),
-                    TargetRequirement::target_creature(),
-                    TargetRequirement::target_creature(),
+                    TargetRequirement::target_creature().other_than_earlier_targets(),
+                    TargetRequirement::target_creature().other_than_earlier_targets(),
                 ],
                 modal: None,
                 effect: resolve,

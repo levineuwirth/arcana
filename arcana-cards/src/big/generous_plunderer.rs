@@ -83,7 +83,7 @@ fn attack_damage(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) 
     };
     let n = script::count_matching(
         state,
-        &ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into()),
+        &ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::ARTIFACT.into()),
         defender,
     );
     vec![Effect::DealDamage {

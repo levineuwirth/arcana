@@ -4,10 +4,8 @@
 //!
 //! * Flying (base keyword).
 //! * "Whenever this creature attacks, another target creature you control
-//!   gains flying until end of turn." — a `SelfAttacks` trigger targeting a
-//!   creature you control, granting Flying until end of turn. (The
-//!   "another" exclusion of the source is a fidelity nuance the target
-//!   filter does not encode.)
+//!   gains flying until end of turn." — a `SelfAttacks` trigger targeting
+//!   another creature you control, granting Flying until end of turn.
 //! * GAP (static): "Attacking tokens you control have flying." — a pure
 //!   continuous static granting Flying to attacking token creatures you
 //!   control; not expressible as a triggered/activated ability.
@@ -62,7 +60,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

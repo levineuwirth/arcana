@@ -11,11 +11,11 @@
 //!    conditions::graveyard_matching_at_least over instant|sorcery.)
 //!
 //! Back (Voracious Reader, Eldrazi Homunculus):
-//!   Prowess (GAP: Prowess keyword not in engine keyword surface — omitted.)
+//!   Prowess
 //!   Instant and sorcery spells you cast cost {1} less to cast. (GAP: cost reduction not modeled.)
 
 use arcana_core::conditions;
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
@@ -64,8 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             power: Some(PtValue::Fixed(3)),
             toughness: Some(PtValue::Fixed(4)),
-            // GAP: Prowess not in engine keyword surface.
-            keywords: vec![],
+            keywords: vec![KeywordAbility::Prowess],
             ..Default::default()
         },
         spell_ability: None,

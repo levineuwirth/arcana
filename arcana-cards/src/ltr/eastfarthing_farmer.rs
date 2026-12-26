@@ -92,7 +92,7 @@ fn on_etb(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<E
         abilities: vec![],
     };
     // Count Foods including the one being created (+1)
-    let food_filter = script::subtype_filter(reg, "Food");
+    let food_filter = script::subtype_filter(reg, "Food").controlled_by(ControllerConstraint::You);
     let n = script::count_matching(state, &food_filter, trig.controller) + 1;
     vec![
         Effect::CreateToken { controller: trig.controller, token: food_token },

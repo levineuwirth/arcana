@@ -776,9 +776,10 @@ impl GameState {
         match final_target {
             CounterTarget::Object(id) => {
                 let obj = self.objects.get_mut(id)?;
+                let before = obj.count_counters(final_kind);
                 obj.add_counters(final_kind, final_count);
                 self.emit(GameEvent::CounterAdded {
-                    object_id: id, kind: final_kind, count: final_count,
+                    object_id: id, kind: final_kind, before, count: final_count,
                 });
             }
             CounterTarget::Player(p) => {

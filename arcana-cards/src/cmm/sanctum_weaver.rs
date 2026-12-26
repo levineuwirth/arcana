@@ -17,7 +17,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -58,7 +58,7 @@ fn add_enchantment_count_mana(
 ) -> Vec<Effect> {
     let n = script::count_matching(
         state,
-        &ObjectFilter::new().with_types(TypeLine::ENCHANTMENT.into()),
+        &ObjectFilter::new().controlled_by(ControllerConstraint::You).with_types(TypeLine::ENCHANTMENT.into()),
         ctx.controller,
     );
     if n == 0 {

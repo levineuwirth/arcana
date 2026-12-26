@@ -3,17 +3,16 @@
 //! Harmonic Prodigy — `{1}{R}` 1/3 Human Wizard.
 //!
 //! Oracle text:
-//! * Prowess — NOT in the supported `KeywordAbility` surface, so it cannot
-//!   be listed. `keywords: vec![]`.
+//! * Prowess.
 //! * "If a triggered ability of a Shaman or another Wizard you control
 //!   triggers, that ability triggers an additional time." — a continuous
 //!   static replacement on others' triggers; no `Effect` / static primitive
 //!   models trigger-doubling.
 //!
-//! GAP: Prowess keyword not in supported surface (emit no keyword).
 //! GAP: static "triggered ability triggers an additional time" — no
 //! engine primitive for replacement-style trigger doubling.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,7 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

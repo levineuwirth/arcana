@@ -50,12 +50,21 @@ pub const ILLEGAL_TARGET_PLAYER: crate::types::PlayerId = crate::types::PlayerId
 // ObjectArena
 // =============================================================================
 
-/// The arena keeps, beside the objects, each zone's ids in ascending order,
-/// so [`ObjectArena::ids_in_zone_sorted`] and [`ObjectArena::count_in_zone`]
-/// read a list instead of walking every object. The index follows every
-/// write through the arena's own mutators; [`ObjectArena::get_mut`] must not
-/// change an object's zone or id. Iteration over the objects is unchanged
-/// (the map's order), so nothing that walks the arena sees a new order.
+/// Every walk of the arena goes in ascending id order, whichever method
+/// starts it (P.3). An object gets its id as it is made and a new one each
+/// time it changes zones (CR 400.7), so that is the order in which things
+/// got where they are. What a walk decides (the order targets are listed in,
+/// or triggers put on the stack) must not depend on a hash.
+///
+/// An object stays in one slot for as long as it is here, and a slot is used
+/// again once its object is gone. `slot_of` finds one object by its id: a
+/// plain table with an entry for every id so far, because looking one
+/// object up is what the engine does most (ids are given out in turn, so it
+/// is a few kilobytes in a long game). The lists hold every id in order, and
+/// each zone's, with the slot beside it, so a walk looks nothing up and
+/// asking for a zone does not visit the objects of the others. All of it
+/// follows every write through the arena's own mutators;
+/// [`ObjectArena::get_mut`] must not change an object's zone or id.
 ///
 /// Every mutating method counts the arena's version up before it writes,
 /// except [`Self::tap`] and [`Self::untap`], which count only the tap
@@ -64,18 +73,29 @@ pub const ILLEGAL_TARGET_PLAYER: crate::types::PlayerId = crate::types::PlayerId
 /// ([`crate::char_cache::tick`]), so equal lineage and version mean equal
 /// contents (the characteristics cache's key, [`crate::char_cache`]).
 pub struct ObjectArena {
-    objects: HashMap<ObjectId, GameObject>,
-    zones: HashMap<Zone, Vec<ObjectId>>,
+    slots: Vec<Option<GameObject>>,
+    free: Vec<u32>,
+    /// By id, [`NO_SLOT`] for an id with no object here.
+    slot_of: Vec<u32>,
+    order: Vec<Listed>,
+    zones: HashMap<Zone, Vec<Listed>>,
     arrivals: Vec<ObjectId>,
     lineage: u64,
     version: u64,
     tap_version: u64,
 }
 
+const NO_SLOT: u32 = u32::MAX;
+
+/// An object in one of the arena's lists: its id, and the slot it is in.
+#[derive(Clone, Copy)]
+struct Listed { id: ObjectId, slot: u32 }
+
 impl Default for ObjectArena {
     fn default() -> Self {
         ObjectArena {
-            objects: HashMap::default(), zones: HashMap::default(), arrivals: Vec::new(),
+            slots: Vec::new(), free: Vec::new(), slot_of: Vec::new(),
+            order: Vec::new(), zones: HashMap::default(), arrivals: Vec::new(),
             lineage: crate::char_cache::tick(), version: 0, tap_version: 0,
         }
     }
@@ -86,27 +106,40 @@ impl Default for ObjectArena {
 impl Clone for ObjectArena {
     fn clone(&self) -> Self {
         ObjectArena {
-            objects: self.objects.clone(), zones: self.zones.clone(), arrivals: self.arrivals.clone(),
+            slots: self.slots.clone(), free: self.free.clone(), slot_of: self.slot_of.clone(),
+            order: self.order.clone(), zones: self.zones.clone(), arrivals: self.arrivals.clone(),
             lineage: crate::char_cache::tick(), version: self.version, tap_version: self.tap_version,
         }
     }
 }
 
-/// The objects alone: the index is derived from them, and its map holds an
-/// empty list for any zone that once held an object, so printing it would
-/// tell apart two arenas with the same objects.
+/// The objects alone, in id order: which slots they are in, and the empty
+/// list of a zone that once held an object, would tell apart two arenas with
+/// the same objects.
 impl std::fmt::Debug for ObjectArena {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("ObjectArena").field("objects", &self.objects).finish()
+        struct InOrder<'a>(&'a ObjectArena);
+        impl std::fmt::Debug for InOrder<'_> {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.debug_map().entries(self.0.iter().map(|o| (o.id, o))).finish()
+            }
+        }
+        f.debug_struct("ObjectArena").field("objects", &InOrder(self)).finish()
     }
 }
 
 impl Serialize for ObjectArena {
     fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
+        struct InOrder<'a>(&'a ObjectArena);
+        impl Serialize for InOrder<'_> {
+            fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
+                ser.collect_map(self.0.iter().map(|o| (o.id, o)))
+            }
+        }
         #[derive(Serialize)]
         #[serde(rename = "ObjectArena")]
-        struct Repr<'a> { objects: &'a HashMap<ObjectId, GameObject> }
-        Repr { objects: &self.objects }.serialize(ser)
+        struct Repr<'a> { objects: InOrder<'a> }
+        Repr { objects: InOrder(self) }.serialize(ser)
     }
 }
 
@@ -115,35 +148,52 @@ impl<'de> Deserialize<'de> for ObjectArena {
         #[derive(Deserialize)]
         #[serde(rename = "ObjectArena")]
         struct Repr { objects: HashMap<ObjectId, GameObject> }
-        let Repr { objects } = Repr::deserialize(de)?;
-        let mut arena = ObjectArena { objects, ..ObjectArena::default() };
-        arena.rebuild_zone_index();
-        arena.arrivals = arena.objects.keys().copied().collect();
+        let mut objects: Vec<GameObject> = Repr::deserialize(de)?.objects.into_values().collect();
+        objects.sort_unstable_by_key(|o| o.id);
+        let mut arena = ObjectArena::default();
+        for obj in objects { arena.insert(obj); }
         Ok(arena)
     }
 }
 
-fn file_id(zones: &mut HashMap<Zone, Vec<ObjectId>>, zone: Zone, id: ObjectId) {
-    let ids = zones.entry(zone).or_default();
-    let at = ids.partition_point(|&x| x < id);
-    ids.insert(at, id);
+fn list(ids: &mut Vec<Listed>, one: Listed) {
+    let at = ids.partition_point(|x| x.id < one.id);
+    ids.insert(at, one);
 }
 
-fn unfile_id(zones: &mut HashMap<Zone, Vec<ObjectId>>, zone: Zone, id: ObjectId) {
-    let ids = zones.get_mut(&zone).expect("ObjectArena: zone index has no list for a filed object");
-    let at = ids.binary_search(&id).expect("ObjectArena: zone index lost an object");
+fn unlist(ids: &mut Vec<Listed>, id: ObjectId) {
+    let at = ids.binary_search_by_key(&id, |x| x.id).expect("ObjectArena: a list lost an object");
     ids.remove(at);
+}
+
+fn file_id(zones: &mut HashMap<Zone, Vec<Listed>>, zone: Zone, one: Listed) {
+    list(zones.entry(zone).or_default(), one);
+}
+
+fn unfile_id(zones: &mut HashMap<Zone, Vec<Listed>>, zone: Zone, id: ObjectId) {
+    unlist(zones.get_mut(&zone).expect("ObjectArena: zone index has no list for a filed object"), id);
 }
 
 impl ObjectArena {
     pub fn new() -> Self { Self::default() }
 
-    pub fn len(&self) -> usize { self.objects.len() }
-    pub fn is_empty(&self) -> bool { self.objects.is_empty() }
-    pub fn contains(&self, id: ObjectId) -> bool { self.objects.contains_key(&id) }
+    pub fn len(&self) -> usize { self.order.len() }
+    pub fn is_empty(&self) -> bool { self.order.is_empty() }
+    pub fn contains(&self, id: ObjectId) -> bool { self.slot(id).is_some() }
+
+    #[inline]
+    fn slot(&self, id: ObjectId) -> Option<usize> {
+        self.slot_of.get(id as usize).filter(|&&n| n != NO_SLOT).map(|&n| n as usize)
+    }
+
+    /// [`Self::get_mut`] without counting a version up.
+    fn object_mut(&mut self, id: ObjectId) -> Option<&mut GameObject> {
+        let slot = self.slot(id)?;
+        self.slots[slot].as_mut()
+    }
 
     pub fn get(&self, id: ObjectId) -> Option<&GameObject> {
-        self.objects.get(&id)
+        self.slot(id).and_then(|n| self.slots[n].as_ref())
     }
     /// A mutable borrow of one object. Never change its `zone` or `id`
     /// through it: use [`Self::set_zone`], or [`Self::remove`] and
@@ -151,13 +201,13 @@ impl ObjectArena {
     /// index against the objects on every read of it.
     pub fn get_mut(&mut self, id: ObjectId) -> Option<&mut GameObject> {
         self.version += 1;
-        self.objects.get_mut(&id)
+        self.object_mut(id)
     }
 
     /// Tap `id` if it is untapped; `true` if it changed. Stamps only the
     /// tap version: use this, not [`Self::get_mut`], for a tap alone.
     pub fn tap(&mut self, id: ObjectId) -> bool {
-        let changed = self.objects.get_mut(&id).is_some_and(|o| o.tap());
+        let changed = self.object_mut(id).is_some_and(|o| o.tap());
         if changed { self.tap_version += 1; }
         changed
     }
@@ -165,7 +215,7 @@ impl ObjectArena {
     /// Untap `id` if it is tapped; `true` if it changed. Stamps only the
     /// tap version.
     pub fn untap(&mut self, id: ObjectId) -> bool {
-        let changed = self.objects.get_mut(&id).is_some_and(|o| o.untap());
+        let changed = self.object_mut(id).is_some_and(|o| o.untap());
         if changed { self.tap_version += 1; }
         changed
     }
@@ -182,11 +232,12 @@ impl ObjectArena {
     /// [`crate::state::GameState::move_object_to_zone`]'s job).
     pub fn set_zone(&mut self, id: ObjectId, zone: Zone) {
         self.version += 1;
-        let obj = self.objects.get_mut(&id).unwrap_or_else(|| panic!("ObjectArena::set_zone: no object {id}"));
+        let slot = self.slot(id).unwrap_or_else(|| panic!("ObjectArena::set_zone: no object {id}"));
+        let obj = self.slots[slot].as_mut().expect("ObjectArena: an id leads to an empty slot");
         if obj.zone != zone {
-            unfile_id(&mut self.zones, obj.zone, obj.id);
+            unfile_id(&mut self.zones, obj.zone, id);
             obj.zone = zone;
-            file_id(&mut self.zones, zone, obj.id);
+            file_id(&mut self.zones, zone, Listed { id, slot: slot as u32 });
         }
     }
 
@@ -196,10 +247,18 @@ impl ObjectArena {
         self.version += 1;
         let id = obj.id;
         let zone = obj.zone;
-        if self.objects.insert(id, obj).is_some() {
+        if self.contains(id) {
             panic!("ObjectArena: duplicate ObjectId {id} inserted");
         }
-        file_id(&mut self.zones, zone, id);
+        let slot = self.free.pop().unwrap_or_else(|| {
+            self.slots.push(None);
+            (self.slots.len() - 1) as u32
+        });
+        self.slots[slot as usize] = Some(obj);
+        if self.slot_of.len() <= id as usize { self.slot_of.resize(id as usize + 1, NO_SLOT); }
+        self.slot_of[id as usize] = slot;
+        list(&mut self.order, Listed { id, slot });
+        file_id(&mut self.zones, zone, Listed { id, slot });
         self.arrivals.push(id);
         id
     }
@@ -211,87 +270,91 @@ impl ObjectArena {
 
     pub fn remove(&mut self, id: ObjectId) -> Option<GameObject> {
         self.version += 1;
-        let obj = self.objects.remove(&id)?;
-        unfile_id(&mut self.zones, obj.zone, obj.id);
+        let slot = self.slot(id)?;
+        let obj = self.slots[slot].take().expect("ObjectArena: an id leads to an empty slot");
+        self.slot_of[id as usize] = NO_SLOT;
+        self.free.push(slot as u32);
+        unlist(&mut self.order, id);
+        unfile_id(&mut self.zones, obj.zone, id);
         Some(obj)
     }
 
+    /// Every object, in id order.
     pub fn iter(&self) -> impl Iterator<Item = &GameObject> + '_ {
-        self.objects.values()
+        self.listed(&self.order)
     }
-    /// Run `f` on every object, in the map's order, re-filing in the zone
-    /// index any object whose zone `f` changed. `f` must not change an
-    /// object's id (the map is keyed by it): re-id through [`Self::remove`]
-    /// and [`Self::insert`].
+
+    /// The objects of one of the lists.
+    fn listed<'a>(&'a self, list: &'a [Listed]) -> impl Iterator<Item = &'a GameObject> + 'a {
+        list.iter().map(|x| self.slots[x.slot as usize].as_ref().expect("ObjectArena: a list names an empty slot"))
+    }
+
+    /// Run `f` on every object, in id order, re-filing in the zone index any
+    /// object whose zone `f` changed. `f` must not change an object's id
+    /// (the arena finds it by that): re-id through [`Self::remove`] and
+    /// [`Self::insert`].
     pub fn for_each_mut(&mut self, mut f: impl FnMut(&mut GameObject)) {
         self.version += 1;
-        for obj in self.objects.values_mut() {
-            let (zone, id) = (obj.zone, obj.id);
+        for &one in &self.order {
+            let obj = self.slots[one.slot as usize].as_mut().expect("ObjectArena: a list names an empty slot");
+            let zone = obj.zone;
             f(obj);
-            assert_eq!(obj.id, id, "ObjectArena::for_each_mut: an object's id changed");
+            assert_eq!(obj.id, one.id, "ObjectArena::for_each_mut: an object's id changed");
             if obj.zone != zone {
-                unfile_id(&mut self.zones, zone, id);
-                file_id(&mut self.zones, obj.zone, id);
+                unfile_id(&mut self.zones, zone, one.id);
+                file_id(&mut self.zones, obj.zone, one);
             }
         }
     }
+
+    /// Every id, ascending.
     pub fn ids(&self) -> impl Iterator<Item = ObjectId> + '_ {
-        self.objects.keys().copied()
+        self.order.iter().map(|x| x.id)
     }
 
-    fn rebuild_zone_index(&mut self) {
-        self.zones.clear();
-        for o in self.objects.values() {
-            self.zones.entry(o.zone).or_default().push(o.id);
-        }
-        for ids in self.zones.values_mut() {
-            ids.sort_unstable();
-        }
+    /// The index's list for `zone`, checked in debug builds against the
+    /// objects.
+    fn zone_list(&self, zone: Zone) -> &[Listed] {
+        let list = self.zones.get(&zone).map_or(&[][..], |v| v.as_slice());
+        crate::diag::index_read(list.len());
+        debug_assert!(
+            list.is_sorted_by(|a, b| a.id < b.id)
+                && list.iter().zip(self.listed(list)).all(|(x, o)| o.id == x.id && o.zone == zone)
+                && self.iter().filter(|o| o.zone == zone).count() == list.len(),
+            "ObjectArena: zone index for {zone:?} disagrees with the objects",
+        );
+        list
     }
 
-    /// The index's list for `zone`, checked in debug builds against a walk
-    /// of every object.
-    fn zone_ids(&self, zone: Zone) -> &[ObjectId] {
-        let ids = self.zones.get(&zone).map_or(&[][..], |v| v.as_slice());
-        crate::diag::index_read(ids.len());
-        #[cfg(debug_assertions)]
-        {
-            let mut walked: Vec<ObjectId> = self.objects.values().filter(|o| o.zone == zone).map(|o| o.id).collect();
-            walked.sort_unstable();
-            assert_eq!(ids, walked.as_slice(), "ObjectArena: zone index for {zone:?} disagrees with the objects");
-        }
-        ids
-    }
-
-    /// All objects currently in `zone`.
+    /// All objects currently in `zone`, in id order.
     pub fn objects_in_zone(&self, zone: Zone) -> impl Iterator<Item = &GameObject> + '_ {
-        self.iter().filter(move |o| o.zone == zone)
+        self.listed(self.zone_list(zone))
     }
 
-    /// All objects in any zone of kind `kind` (e.g. "any graveyard").
+    /// All objects in any zone of kind `kind` (e.g. "any graveyard"), in id
+    /// order whichever player's zone each is in.
     pub fn objects_in_zone_kind(&self, kind: ZoneKind) -> impl Iterator<Item = &GameObject> + '_ {
         self.iter().filter(move |o| o.zone.kind() == kind)
     }
 
-    /// All objects controlled by `player`.
+    /// All objects controlled by `player`, in id order.
     pub fn objects_controlled_by(&self, player: PlayerId) -> impl Iterator<Item = &GameObject> + '_ {
         self.iter().filter(move |o| o.controller == player)
     }
 
-    /// Does `f` hold for any object in `zone`? Reads the zone's own list, not
-    /// every object, so ask it only what no order can change.
+    /// Does `f` hold for any object in `zone`?
     pub fn any_in_zone(&self, zone: Zone, mut f: impl FnMut(&GameObject) -> bool) -> bool {
-        self.zone_ids(zone).iter().any(|id| f(&self.objects[id]))
+        self.objects_in_zone(zone).any(|o| f(o))
     }
 
     pub fn count_in_zone(&self, zone: Zone) -> usize {
-        self.zone_ids(zone).len()
+        self.zone_list(zone).len()
     }
 
-    /// Ids in a zone, sorted ascending. Useful for deterministic iteration
-    /// (replay, debug dumps) since the underlying HashMap is unordered.
+    /// The ids in a zone, ascending: those of [`Self::objects_in_zone`], for
+    /// a caller that changes the state as it goes.
     pub fn ids_in_zone_sorted(&self, zone: Zone) -> Vec<ObjectId> {
-        self.zone_ids(zone).to_vec()
+        self.zone_list(zone).iter().map(|x| x.id).collect()
     }
 }
 
@@ -859,16 +922,12 @@ pub struct Characteristics {
     /// (must be on a creature) without walking the interner.
     #[serde(default)]
     pub is_fortification: bool,
-    /// CR 716.5d (Saga sacrifice) — for Saga enchantments, the
-    /// printed number of the final chapter (the maximum chapter
-    /// number across the card's chapter triggers). `None` for
-    /// non-Sagas. Synthesized at
-    /// [`crate::registry::CardRegistry::register`] by scanning the
-    /// card's [`TriggerCondition::CounterAdded`] arms whose
-    /// `chapter` field is set, taking the maximum. The
-    /// state-based-action loop reads this directly so it can
-    /// sacrifice the Saga once it has at least this many Lore
-    /// counters AND the chapter ability has fully resolved.
+    /// CR 715.2d — a Saga's final chapter number: the greatest among the
+    /// chapter abilities this face has. `None` for a face that is no Saga or
+    /// has none. Set by [`crate::registry::CardRegistry::register`] on each
+    /// face, so that the engine can ask "is this a Saga with a chapter
+    /// ability" without the registry: for the lore counter each turn
+    /// (CR 715.3c) and the sacrifice (CR 715.4, 704.5s).
     #[serde(default)]
     pub saga_final_chapter: Option<u32>,
     /// CR 702.73a — "this is every creature type" (Changeling CDA;
@@ -983,6 +1042,45 @@ mod tests {
         // The serialized form is the map alone, as before the index.
         let v: serde_json::Value = serde_json::to_value(&a).unwrap();
         assert_eq!(v.as_object().unwrap().keys().collect::<Vec<_>>(), vec!["objects"]);
+    }
+
+    /// Whatever starts a walk, it goes in id order, whatever the order the
+    /// objects came in and whatever has happened to them since.
+    #[test]
+    fn every_walk_goes_in_id_order() {
+        let mut a = ObjectArena::new();
+        let zones = [Zone::Battlefield, Zone::Graveyard(1), Zone::Hand(0), Zone::Graveyard(0), Zone::Battlefield];
+        for n in 0..40 {
+            let mut o = plain(1 + n * 17 % 41, zones[n as usize % zones.len()]);
+            o.controller = (n % 2) as PlayerId;
+            a.insert(o);
+        }
+        for id in [4, 40, 17] { a.remove(id); }
+        for id in [30, 9, 21] { a.set_zone(id, Zone::Battlefield); }
+        a.for_each_mut(|o| if o.id % 7 == 0 { o.zone = Zone::Exile; });
+
+        let read: ObjectArena = serde_json::from_str(&serde_json::to_string(&a).unwrap()).unwrap();
+        for a in [&a, &a.clone(), &read] {
+            let mut all: Vec<ObjectId> = a.slots.iter().flatten().map(|o| o.id).collect();
+            all.sort_unstable();
+            let ids = |walk: &mut dyn Iterator<Item = &GameObject>| walk.map(|o| o.id).collect::<Vec<_>>();
+            let of = |keep: &dyn Fn(&GameObject) -> bool| -> Vec<ObjectId> {
+                all.iter().copied().filter(|&id| keep(a.get(id).unwrap())).collect()
+            };
+            assert_eq!(a.ids().collect::<Vec<_>>(), all);
+            assert_eq!(ids(&mut a.iter()), all);
+            for zone in [Zone::Battlefield, Zone::Hand(0), Zone::Exile, Zone::Graveyard(0), Zone::Graveyard(1)] {
+                let expected = of(&|o| o.zone == zone);
+                assert!(expected.len() > 1, "{zone:?} has an order to keep");
+                assert_eq!(ids(&mut a.objects_in_zone(zone)), expected, "{zone:?}");
+                assert_eq!(a.ids_in_zone_sorted(zone), expected, "{zone:?}");
+            }
+            assert_eq!(ids(&mut a.objects_in_zone_kind(ZoneKind::Graveyard)), of(&|o| o.zone.is_graveyard()));
+            assert_eq!(ids(&mut a.objects_controlled_by(1)), of(&|o| o.controller == 1));
+            let mut seen = Vec::new();
+            a.clone().for_each_mut(|o| seen.push(o.id));
+            assert_eq!(seen, all);
+        }
     }
 
     #[test]

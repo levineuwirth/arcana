@@ -66,6 +66,8 @@
 //   - in the deckbuilder, once (dark, 1000 px), with a seeded deck open: every
 //     stat meter's fill is drawn, with a height and a width in proportion to
 //     the share it was given;
+//   - in the deckbuilder, once (dark, 1000 px): the cards found are reached,
+//     moved between and added from the keyboard, and read by name and count;
 //   - in the library, once (dark, 1000 px): only the lists that can be played
 //     are shown until the rest are asked for; a list opens to its cards;
 //     "Play against" and the hub's "Choose from the library" set the two
@@ -101,7 +103,11 @@
 //     the hub, and one played on from a saved game, opens as itself, not as
 //     the remembered duel; a dropped
 //     socket is opened again; with no socket to be had, the seat says it is
-//     there while its player thinks, and the socket returns once it can;
+//     there while its player thinks, and the socket returns once it can; and
+//     the guest's moves are in the host's log, each once;
+//   - once, with the page told that its tab is hidden: a duel with no socket
+//     and the hub's lobby stop asking every second or two, and ask at once
+//     when the tab is shown;
 //   - on the hub, once: the solo game begun there is offered to go back to
 //     while it is going, under the decks it was begun with, and a choice made
 //     by hand is for a new game;
@@ -495,7 +501,8 @@ async function topBar(cdp, path, fail) {
 }
 
 async function press(cdp, key) {
-  const k = { Escape: ["Escape", 27, ""], Enter: ["Enter", 13, "\r"], Tab: ["Tab", 9, ""] }[key];
+  const k = { Escape: ["Escape", 27, ""], Enter: ["Enter", 13, "\r"], Tab: ["Tab", 9, ""],
+    " ": ["Space", 32, " "], ArrowRight: ["ArrowRight", 39, ""], ArrowDown: ["ArrowDown", 40, ""] }[key];
   await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", key, code: k[0], windowsVirtualKeyCode: k[1], text: k[2] });
   await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key, code: k[0], windowsVirtualKeyCode: k[1] });
   await sleep(50);
@@ -929,7 +936,8 @@ async function fullStore(cdp, fail) {
   if (left) fail(`two changes at once left ${left} more dialog(s) after the first`);
 }
 
-// A duel between this script (the guest) and the page (the host).
+// A duel between this script (the guest) and the page (the host), in which the
+// host goes first: who does is a coin flip, so duels are begun until it is.
 async function hostDuel(base) {
   const post = async (path, body) => {
     const r = await fetch(base + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -937,9 +945,15 @@ async function hostDuel(base) {
     return r.json();
   };
   const deck = await (await fetch(base + "/sample-deck")).json();
-  const host = await post("/lobby/create", { deck });
-  const guest = await post("/lobby/join", { deck, code: host.code });
   const at = (c) => `?code=${encodeURIComponent(c.code)}&seat=${c.seat}&token=${encodeURIComponent(c.token)}`;
+  let host, guest;
+  for (let n = 0; ; n++) {
+    host = await post("/lobby/create", { deck });
+    guest = await post("/lobby/join", { deck, code: host.code });
+    if ((await (await fetch(base + "/m/state" + at(guest))).json()).view.active_player === host.seat) break;
+    await fetch(base + "/m/leave" + at(host), { method: "POST" });
+    if (n > 40) throw new Error("the host never goes first");
+  }
   // The guest has no socket: it says it is there, as a page without one does.
   const here = setInterval(() => fetch(base + "/m/alive" + at(guest)).catch(() => {}), 5000);
   const leave = async () => { clearInterval(here); await fetch(base + "/m/leave" + at(host), { method: "POST" }).catch(() => {}); };
@@ -1101,6 +1115,116 @@ async function duelSocket(cdp, base, fail) {
   } finally { await duel.leave(); }
 }
 
+// What the other player does in a duel is in the log, each move once: here
+// the script, as the guest, keeps its hand and plays a land.
+async function duelLog(cdp, base, fail) {
+  const duel = await hostDuel(base);
+  const guest = async (path, body) => (await fetch(base + path + duel.at(duel.guest), body === undefined ? {}
+    : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
+  try {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + "/duel" + duel.at(duel.host) });
+    await loaded;
+    const pick = `((legal, first) => legal.find((a) => a.label.startsWith(first)) || legal.find((a) => a.label.startsWith("Keep"))
+      || legal.find((a) => a.label === "Pass") || legal.find((a) => a.label !== "Concede"))`;
+    const choose = eval(pick);
+    let land = null;
+    for (let n = 0; n < 200 && !land; n++) {
+      const s = await guest("/m/state");
+      if (s.view.legal.length) {
+        const a = choose(s.view.legal, "Play ");
+        await guest("/m/action", { index: a.index });
+        if (a.label.startsWith("Play ")) land = a.label;
+      } else {
+        await cdp.eval(`(() => { if (typeof G !== "undefined" && G.resp && !G.busy && legal().length) send(${pick}(legal(), "Keep")); })()`);
+        await sleep(100);
+      }
+    }
+    if (!land) return fail("the guest never played a land");
+    await sleep(500);
+    const said = await cdp.eval(`G.log.filter((l) => l.cls === "theirs").map((l) => l.text)`);
+    const first = await cdp.eval(`G.log.filter((l) => /go(es)? first$/.test(l.text)).map((l) => l.text)`);
+    if (String(first) !== "You go first") fail(`who goes first is told as ${JSON.stringify(first)}`);
+    const kept = await cdp.eval(`G.log.filter((l) => l.text.endsWith(" keeps their hand")).length`);
+    if (kept !== 1) fail(`the guest keeping their hand is in the log ${kept} time(s)`);
+    const played = said.filter((t) => t.endsWith(": " + land)).length;
+    if (played !== 1) fail(`the guest's "${land}" is in the log ${played} time(s): ${JSON.stringify(said)}`);
+  } finally { await duel.leave(); }
+}
+
+// A page that asks again and again asks less in a hidden tab, or not at all,
+// and at once when the tab is shown: a duel with no socket, and the hub's
+// lobby. Chrome's own tab is never hidden here, so the page is told it is.
+async function hiddenTab(cdp, base, fail) {
+  const { identifier } = await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.__hidden = false; window.__asked = [];
+    Object.defineProperty(Document.prototype, "hidden", { configurable: true, get: () => window.__hidden });
+    window.__hide = (yes) => { window.__hidden = yes; document.dispatchEvent(new Event("visibilitychange")); };
+    { const get = window.fetch; window.fetch = (u, o) => { window.__asked.push(String(u).split("?")[0]); return get(u, o); }; }
+    window.WebSocket = function () { throw new Error("no sockets here"); };` });
+  const open = async (path) => {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + path });
+    await loaded;
+  };
+  const until = async (what, ms) => { for (let t = 0; t < ms; t += 50) { if (await cdp.eval(what)) return true; await sleep(50); } return false; };
+  // How often `path` is asked for in `ms`, with whatever was on its way let in first.
+  const asked = async (path, ms) => {
+    await sleep(200);
+    await cdp.eval(`window.__asked = []`);
+    await sleep(ms);
+    return cdp.eval(`window.__asked.filter((u) => u.startsWith(${JSON.stringify(path)})).length`);
+  };
+  const check = async (what, path) => {
+    const shown = await asked(path, 3500);
+    await cdp.eval(`window.__hide(true)`);
+    const hidden = await asked(path, 3500);
+    await cdp.eval(`window.__asked = []; window.__hide(false)`);
+    if (!(await until(`window.__asked.some((u) => u.startsWith(${JSON.stringify(path)}))`, 700))) fail(what + " did not ask at once when its tab was shown");
+    const after = await asked(path, 3500);
+    if (shown < 2 || after < 2) fail(`${what} asked ${shown} and then ${after} time(s) in 3.5 s while shown`);
+    if (hidden) fail(`${what} asked ${hidden} time(s) in 3.5 s while hidden`);
+  };
+  const duel = await hostDuel(base);
+  try {
+    // The guest's side waits while the host decides whether to keep.
+    await open("/duel" + duel.at(duel.guest));
+    if (!(await until(`typeof G !== "undefined" && !!G.resp && question() === "wait"`, 10000))) return fail("the guest is not waiting as the duel opens");
+    await check("a duel without its socket", "/m/state");
+
+    // What nobody waits on (a review, an art download) is not asked for at all.
+    const ran = await cdp.eval(`(async () => {
+      const out = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      window.__hide(true);
+      Arcana.later(() => out.push("paused"), 50, Infinity);
+      Arcana.later(() => out.push("called off"), 50, 50)();
+      await wait(300); const hidden = out.join();
+      window.__hide(false);
+      await wait(20); return [hidden, out.join()];
+    })()`);
+    if (String(ran) !== ",paused") fail(`Arcana.later ran ${JSON.stringify(ran)}`);
+
+    await cdp.eval(`localStorage.removeItem("arcana.match")`);
+    await open("/");
+    if (!(await until(`typeof Arcana !== "undefined" && !!document.getElementById("host-btn")`, 10000))) return fail("the hub has no way to host");
+    // A deck to host with, chosen as a player chooses one.
+    await cdp.eval(`(async () => {
+      const sel = document.getElementById("your-deck");
+      for (let i = 0; i < 100 && ![...sel.options].some((o) => o.value); i++) await new Promise((r) => setTimeout(r, 50));
+      sel.selectedIndex = [...sel.options].findIndex((o) => o.value);
+      sel.dispatchEvent(new Event("change"));
+      await new Promise((r) => setTimeout(r, 500));
+      document.getElementById("host-btn").click();
+    })()`);
+    if (!(await until(`!!document.querySelector(".code-pill")`, 5000))) return fail("the hub opened no lobby: " + await cdp.eval(`document.getElementById("friend-hint").textContent`));
+    await check("the hub's lobby", "/lobby/info");
+  } finally {
+    await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+    await cdp.eval(`localStorage.removeItem("arcana.match")`);
+    await duel.leave();
+  }
+}
+
 // The deckbuilder's search is one line read as Scryfall reads it, with the
 // color buttons and the land button beside it: filters narrow what is found,
 // the land button finds lands by the mana they make, and a line that cannot
@@ -1148,6 +1272,41 @@ async function cardSearch(cdp, fail) {
   if (!r.lands.all || !r.lands.n || r.lands.pressed !== "true") fail(`the land button found ${JSON.stringify(r.lands)}`);
   if (!r.red.all || !r.red.mountain || r.red.island) fail(`the land button with red found ${JSON.stringify(r.red)}`);
   if (r.cards.lands || !r.cards.red || !r.cards.other) fail(`red without the land button found ${JSON.stringify(r.cards)}`);
+}
+
+// The cards a search finds, from the keyboard alone: one stop for Tab, the
+// arrows between them, Enter and the space bar to add one, with the keyboard
+// left on it; and a name and a count for a screen reader, as the browser
+// itself works them out.
+async function tileKeys(cdp, base, fail) {
+  const loaded = cdp.once("Page.loadEventFired", 60000);
+  await cdp.send("Page.navigate", { url: base + "/deck" });
+  await loaded;
+  const until = async (what, ms) => { for (let t = 0; t < ms; t += 50) { if (await cdp.eval(what)) return true; await sleep(50); } return false; };
+  if (!(await until(`document.querySelectorAll("#results .ac-card").length > 20`, 10000))) return fail("the deckbuilder found no cards");
+  const at = `(() => { const tiles = [...document.querySelectorAll("#results .ac-card")], e = document.activeElement, i = tiles.indexOf(e);
+    return { i, id: i < 0 ? null : Number(e.dataset.cardId), stops: tiles.filter((t) => t.tabIndex === 0).length, ring: i >= 0 && getComputedStyle(e).outlineStyle !== "none",
+      across: tiles.filter((t) => t.offsetTop === tiles[0].offsetTop).length, shown: document.getElementById("pv").textContent,
+      name: i < 0 ? "" : window._lastResults[i].name, has: i < 0 ? 0 : (main.get(window._lastResults[i].id) || { count: 0 }).count }; })()`;
+  await cdp.eval(`document.getElementById("cacheall").disabled = false; document.getElementById("cacheall").focus()`);
+  await press(cdp, "Tab");
+  const first = await cdp.eval(at);
+  if (first.i !== 0 || first.stops !== 1 || !first.ring) return fail(`Tab into the results reached ${JSON.stringify(first)}`);
+  if (!first.shown.includes(first.name)) fail(`the preview of a card reached by Tab says ${JSON.stringify(first.shown.slice(0, 80))}`);
+  await press(cdp, "ArrowRight");
+  await press(cdp, "ArrowDown");
+  const moved = await cdp.eval(at);
+  if (moved.i !== 1 + moved.across || moved.stops !== 1) fail(`right and down from the first of ${moved.across} across reached ${JSON.stringify(moved)}`);
+  await press(cdp, "Enter");
+  await press(cdp, " ");
+  const added = await cdp.eval(at);
+  if (added.has !== 2 || added.id !== moved.id) fail(`Enter and the space bar on ${moved.name} left ${JSON.stringify(added)}`);
+  const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+  const read = nodes.filter((n) => n.role && n.role.value === "button" && n.name && n.name.value.startsWith(added.name + ", "));
+  if (read.length !== 1 || !read[0].name.value.endsWith("2 in the deck")) fail(`a screen reader is told ${JSON.stringify(read.map((n) => n.name.value))} of ${added.name}`);
+  await press(cdp, "Tab");
+  const left = await cdp.eval(at);
+  if (left.i >= 0) fail(`Tab out of the results stayed on ${JSON.stringify(left)}`);
 }
 
 // The deckbuilder's stat meters, on a seeded deck (A5.2 review, P2): each
@@ -1721,6 +1880,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("Concede check", () => staleConcede(cdp, fail));
     }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("card search", () => cardSearch(cdp, fail));
+    if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("card tiles", () => tileKeys(cdp, base, fail));
     if (pageName === "games" && theme === "dark" && w === 1000 && seededLibrary) await guard("games list", () => gamesList(cdp, fail));
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
     if (pageName === "decks" && theme === "dark" && w === 1000) {
@@ -1789,7 +1949,7 @@ async function main() {
         if (kept.state !== "ready" || !kept.say || kept.button) fail(`on a second visit, the other seat's review: ${JSON.stringify(kept)}`);
         await gameViewer(cdp, fail);
       } catch (e) { fail(e.message.split("\n")[0]); }
-      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["opening the play screen", openingTells]]) {
+      for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["a duel's log", duelLog], ["a hidden tab", hiddenTab], ["opening the play screen", openingTells]]) {
         const said = (text) => failures.push(what + ": " + text);
         try { await run(cdp, base, said); } catch (e) { said(e.message.split("\n")[0]); }
       }

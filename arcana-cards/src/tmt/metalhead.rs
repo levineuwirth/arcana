@@ -57,7 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::new()
-                            .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)),
+                            .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

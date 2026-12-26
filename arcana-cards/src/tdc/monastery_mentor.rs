@@ -6,11 +6,10 @@
 //! Whenever you cast a noncreature spell, create a 1/1 white Monk
 //!   creature token with prowess.
 //!
-//! Prowess is not part of this card class's usable keyword surface, so
-//! the keyword line is empty (GAP). The noncreature-cast trigger creates
-//! a 1/1 white Monk token; the token's own prowess is likewise a GAP.
+//! Prowess is a keyword, on this card and on the token. The
+//! noncreature-cast trigger creates a 1/1 white Monk token with prowess.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -37,11 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP (keyword): Prowess is not in this card class's usable keyword
-        // surface; "this creature gets +1/+1 when you cast a noncreature
-        // spell" is therefore unmodeled.
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 
@@ -74,7 +71,6 @@ fn make_monk_token(
     };
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(monk);
-    // GAP (keyword): the token's printed prowess is not expressible.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -84,7 +80,7 @@ fn make_monk_token(
             subtypes,
             power: Some(PtValue::Fixed(1)),
             toughness: Some(PtValue::Fixed(1)),
-            keywords: vec![],
+            keywords: vec![KeywordAbility::Prowess],
             abilities: vec![],
         },
     }]

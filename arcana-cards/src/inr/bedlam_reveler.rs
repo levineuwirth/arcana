@@ -6,10 +6,9 @@
 //!
 //! GAP: "costs {1} less for each instant and sorcery card in your graveyard"
 //! — cost-reduction statics are not expressible with the allowed primitives.
-//! GAP: Prowess is not in the usable KeywordAbility surface for this class.
-//! The ETB discard-then-draw is expressed.
+//! Prowess is a keyword. The ETB discard-then-draw is expressed.
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(

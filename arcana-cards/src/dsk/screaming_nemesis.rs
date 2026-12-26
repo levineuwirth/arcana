@@ -5,8 +5,8 @@
 //! other target. If a player is dealt damage this way, they can't gain life for
 //! the rest of the game."
 //!
-//! The deal-that-much-damage half is wired (dealt-damage trigger → any target,
-//! amount = damage taken). The "can't gain life for the rest of the game" rider
+//! The deal-that-much-damage half is wired (dealt-damage trigger → any other
+//! target, amount = damage taken). The "can't gain life for the rest of the game" rider
 //! is not expressible with the available effects — GAP'd; the damage still
 //! resolves.
 
@@ -16,7 +16,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -49,7 +49,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: deal_back_damage,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            target_requirements: vec![TargetRequirement::any_target()],
+            target_requirements: vec![TargetRequirement {
+                filter: TargetFilter::AnyTarget.other_than_source(),
+                ..TargetRequirement::any_target()
+            }],
         }),
     )
 }

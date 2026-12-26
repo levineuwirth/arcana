@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}: Another target Minotaur creature gets +1/+1 until end of turn.".into(),
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(minotaur_filter),
+                    filter: TargetFilter::Permanent(minotaur_filter.excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         controller: None,
                     },
                     TargetRequirement {
-                        filter: art_ench(),
+                        filter: art_ench().other_than_earlier_targets(),
                         count: TargetCount::UpTo(1),
                         controller: None,
                     },

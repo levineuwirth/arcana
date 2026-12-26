@@ -3,13 +3,12 @@
 //! Shipwreck Dowser — `{3}{U}{U}` 3/3 Merfolk Wizard (blue).
 //!
 //! Oracle:
-//! * "Prowess" — not in the usable keyword surface (no `KeywordAbility::Prowess`
-//!   available for this card class). GAP'd.
+//! * "Prowess"
 //! * "When this creature enters, return target instant or sorcery card from your
 //!   graveyard to your hand." — an ETB trigger targeting an instant-or-sorcery
 //!   card in your graveyard; returned with `ReturnFromGraveyardToHand`.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -32,7 +31,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(merfolk);
     subtypes.0.insert(wizard);
 
-    // GAP: keyword "Prowess" — not in the usable keyword surface.
 
     let chars = Characteristics {
         name,
@@ -42,6 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

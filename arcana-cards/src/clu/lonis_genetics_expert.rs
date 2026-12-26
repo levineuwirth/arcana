@@ -72,7 +72,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,
@@ -96,9 +97,6 @@ fn counter_on_target(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegis
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // "another target creature" — the filter cannot exclude this source, so the
-    // engine's targeting may permit Lonis itself; functionally faithful for the
-    // +1/+1 counter payload.
     vec![Effect::AddCounters {
         target: *id,
         kind: CounterKind::PlusOnePlusOne,

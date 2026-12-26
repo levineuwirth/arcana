@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "{T}: You may tap or untap another target permanent.".into(),
             cost: ActivationCost::tap_only(),
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(ObjectFilter::permanent()),
+                filter: TargetFilter::Permanent(ObjectFilter::permanent().excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

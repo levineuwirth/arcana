@@ -4,8 +4,7 @@
 //! "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1
 //! until end of turn.)"
 //!
-//! GAP: Prowess is not in the usable KeywordAbility surface for this card class
-//! and is not modeled as a triggered ability here, so only Flying is emitted.
+//! Both are keywords.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -29,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
         ..Default::default()
     };
 

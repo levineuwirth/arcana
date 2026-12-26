@@ -9,6 +9,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -64,7 +65,7 @@ fn attacks_or_blocks_lose_life(
 ) -> Vec<Effect> {
     let demon_count = script::count_matching(
         state,
-        &script::subtype_filter(reg, "Demon"),
+        &script::subtype_filter(reg, "Demon").controlled_by(ControllerConstraint::You),
         trig.controller,
     );
     if demon_count > 0 {
