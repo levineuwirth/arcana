@@ -108,8 +108,6 @@ scenarios/cards/akroma-angel-of-fury.yaml	face-down-akroma-can-be-countered	unsu
 scenarios/cards/akroma-angel-of-fury.yaml	face-up-akroma-not-countered-and-counterspell-additional-effects-happen	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/alesha-who-laughs-at-fate.yaml	only-creature-cards-small-enough	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/cards/alesha-who-laughs-at-fate.yaml	power-drops-before-it-resolves	fail	untriaged	step 6 expect: brazen zone is battlefield, not graveyard
-scenarios/cards/alexis-cloak.yaml	existing-auras-from-both-players-remain-attached	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["cub"]), pay: Some(["f1"]), x: None })
-scenarios/cards/alexis-cloak.yaml	flashing-in-cloak-fizzles-aura-on-stack-while-keeping-attached-aura	fail	untriaged	step 5 expect: pacifism zone is battlefield, not graveyard
 scenarios/cards/ambush-krotiq.yaml	no-other-creatures-on-entry-does-nothing	fail	untriaged	step 6 expect: krotiq zone is hand, not battlefield
 scenarios/cards/ambush-krotiq.yaml	only-other-creature-killed-in-response-leaves-krotiq-on-battlefield	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/ambush-wolf.yaml	target-leaves-graveyard-before-resolution	partial	adapter	player.exile
@@ -302,7 +300,6 @@ scenarios/cards/barbed-bloodletter.yaml	wither-applies-to-noncombat-damage-until
 scenarios/cards/barbed-field.yaml	enchanted-land-damage-not-prevented-by-red-source-prevention	unsupported	adapter	activate.from
 scenarios/cards/bard-the-bowman.yaml	absent-for-second-draw-cannot-trigger-until-next-turn	unsupported	adapter	start in upkeep
 scenarios/cards/bard-the-bowman.yaml	enters-after-first-draw-triggers-on-second-not-third-or-fourth	unsupported	adapter	start in upkeep
-scenarios/cards/bard-the-bowman.yaml	token-created-during-second-draw-resolution-can-be-targeted	prompt	engine	A1.5ac (Shroud not enforced in targets.rs, so shrouded Bard stays targetable alongside the Glimmer token)
 scenarios/cards/barls-cage.yaml	does-not-prevent-untapping-from-other-effects	fail	card	GAP in me3/barl_s_cage.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
 scenarios/cards/barls-cage.yaml	untapped-at-next-untap-step-expires-without-effect	fail	card	GAP in me3/barl_s_cage.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
 scenarios/cards/barrenton-medic.yaml	minus-counter-placed-immediately-as-activation-cost	unsupported	adapter	step 0 activate: which ability
@@ -924,13 +921,11 @@ scenarios/cards/dimir-guildgate.yaml	taps-for-black	unsupported	adapter	activate
 scenarios/cards/dimir-guildgate.yaml	taps-for-blue	unsupported	adapter	activate.mana
 scenarios/cards/dinosaurs-on-a-spaceship.yaml	last-counter-cast-trigger-first-token-enters-as-3-3-no-mentor	unsupported	adapter	start in end
 scenarios/cards/dinosaurs-on-a-spaceship.yaml	last-counter-token-trigger-first-enters-as-2-2-triggers-mentor	unsupported	adapter	start in end
-scenarios/cards/diplomatic-immunity.yaml	can-be-targeted-and-countered-on-stack-before-shroud-applies	fail	untriaged	step 9 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["cub"]), pay: Some(["f1"]), x: None })
 scenarios/cards/dire-fleet-warmonger.yaml	cannot-sacrifice-multiple-creatures	fail	untriaged	step 4 expect: cub_a zone is battlefield, not graveyard
 scenarios/cards/dire-fleet-warmonger.yaml	cannot-sacrifice-self-and-may-decline	fail	untriaged	step 3 expect: warmonger power is Some(5), not 3; warmonger toughness is Some(5), not 3; warmonger has trample
 scenarios/cards/dire-fleet-warmonger.yaml	sacrifice-chosen-on-resolution-and-bonus-is-immediate	unsupported	adapter	cast.mode
 scenarios/cards/dirgur-nemesis.yaml	turning-face-up-while-attacking-keeps-attacking-despite-defender	unsupported	adapter	cast.using
 scenarios/cards/disciple-of-griselbrand.yaml	uses-last-known-toughness-on-battlefield-not-graveyard	unsupported	adapter	activate.sacrifice
-scenarios/cards/domris-ambush.yaml	own-creature-illegal-while-on-battlefield-no-counter-no-damage	fail	untriaged	step 3 expect: sorcerer counters is {PlusOnePlusOne: 1}, not {}; sorcerer power is Some(2), not 1; sorcerer toughness is Some(2), not 1; vampire damage is 2, no
 scenarios/cards/donatello-turtle-techie.yaml	rechecks-on-resolution-and-does-nothing-if-no-artifact-left	unsupported	adapter	cast.mode
 scenarios/cards/doomskar-titan.yaml	affects-only-creatures-controlled-at-resolution-including-self-and-flashed-in	fail	untriaged	step 17 expect: bob has 8 life, not 9
 scenarios/cards/doubling-season.yaml	does-not-double-counters-on-opponents-permanent-or-players	partial	adapter	player.counters
@@ -1411,7 +1406,6 @@ scenarios/cards/gleaming-barrier.yaml	stolen-barrier-dying-gives-treasure-to-con
 scenarios/cards/gleeful-arsonist.yaml	uses-last-known-power-when-no-longer-on-battlefield	unsupported	adapter	activate.sacrifice
 scenarios/cards/glimmerdust-nap.yaml	enchanted-creature-untapping-sends-aura-to-owners-graveyard	fail	untriaged	step 3 expect: nap zone is battlefield, not graveyard; alice's graveyard: nap breaks includes
 scenarios/cards/glimmerdust-nap.yaml	targets-only-tapped-creature-and-keeps-it-tapped	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "nap", targets: Some(["untapped_cub"]), pay: None, x: None })
-scenarios/cards/glimmering-angel.yaml	shroud-in-response-fizzles-single-target-spell-and-ability	fail	untriaged	step 6 expect: angel_a zone is graveyard, not battlefield; angel_a lacks shroud; bob has 22 life, not 20
 scenarios/cards/glimmerpoint-stag.yaml	enters-during-end-step-returns-at-following-turns-end-step	fail	card	GAP in fdn/high_fae_trickster.rs: no flash for other spells
 scenarios/cards/glimmerpoint-stag.yaml	exiled-aura-returns-choosing-shroud-creature-without-targeting	unsupported	adapter	choices.illegal.attach
 scenarios/cards/glimmerpoint-stag.yaml	exiled-token-ceases-to-exist-and-does-not-return	unsupported	adapter	setup.object.token_of
@@ -1641,8 +1635,7 @@ scenarios/cards/hollowsage.yaml	untap-trigger-waits-until-upkeep-stacked-above-u
 scenarios/cards/hollowsage.yaml	untap-trigger-waits-until-upkeep-stacked-below-upkeep-trigger	unsupported	adapter	start in end
 scenarios/cards/holy-mantle.yaml	protection-from-creatures-prevents-combat-and-noncombat-damage-from-creatures-and-creature-cards	unsupported	adapter	activate.x
 scenarios/cards/holy-mantle.yaml	protection-from-creatures-stops-blocking-and-targeting-by-creatures-and-creature-cards	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "maverick", targets: Some(["cub_a"]), pay: Some(["f1"]), x: None })
-scenarios/cards/homarid-warrior.yaml	gaining-shroud-does-not-remove-existing-auras	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["warrior"]), pay: None, x: None })
-scenarios/cards/homarid-warrior.yaml	taps-on-resolution-not-activation-and-activatable-while-tapped	fail	untriaged	step 10 expect: warrior_b power is Some(1), not 3; warrior_b toughness is Some(1), not 3
+scenarios/cards/homarid-warrior.yaml	taps-on-resolution-not-activation-and-activatable-while-tapped	fail	card	GAP in s5ed/homarid_warrior.rs: no "doesn't untap during your next untap step"
 scenarios/cards/homunculus-horde.yaml	entering-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/cards/homunculus-horde.yaml	first-and-third-draws-do-not-trigger-second-creates-copy	fail	card	GAP in fdn/homunculus_horde.rs: triggers on the first draw
 scenarios/cards/homunculus-horde.yaml	token-does-not-copy-tapped-counters-auras-or-noncopy-effects	fail	untriaged	step 9 expect: horde colors is [blue], not [black]; horde subtypes is [Angel, Homunculus], not [Skeleton]; horde power is Some(7), not 6; horde toughness is Som
@@ -2262,7 +2255,6 @@ scenarios/cards/mystic-skyfish.yaml	enters-after-first-draw-triggers-on-second-n
 scenarios/cards/mystic-subdual.yaml	creature-keeps-abilities-gained-after-attachment	fail	untriaged	step 3 expect: skyhunter has flying; skyhunter has menace
 scenarios/cards/mystic-subdual.yaml	one-plus-star-cda-creature-keeps-constant-part-minus-two-zero	fail	untriaged	step 3 expect: scavenger power is Some(1), not -1; scavenger has flying; scavenger has deathtouch; scavenger has lifelink
 scenarios/cards/mystic-subdual.yaml	star-star-cda-creature-becomes-base-zero-zero-minus-two-zero	fail	untriaged	step 3 expect: crusader_a zone is battlefield, not graveyard; subdual_a zone is battlefield, not graveyard; crusader_b power is Some(4), not 3; crusader_b tough
-scenarios/cards/mystic-veil.yaml	existing-auras-stay-attached-after-mystic-veil-grants-shroud	fail	untriaged	step 3 illegal: accepted an illegal move: Cast(Play { card: "hunger_b", targets: Some(["cub"]), pay: Some(["s1", "s2", "s3"]), x: None })
 scenarios/cards/mystic-veil.yaml	flashed-mystic-veil-fizzles-incoming-aura-while-keeping-existing-aura	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "veil", targets: Some(["cub"]), pay: Some(["i1", "i2"]), x: None })
 scenarios/cards/mystical-teachings.yaml	finds-an-instant-and-refuses-sorcery	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/mystical-teachings.yaml	finds-at-most-one-card	partial	adapter	object.shown_to, object.visible_to
@@ -4281,13 +4273,6 @@ scenarios/core/shadow.yaml	losing-shadow-after-blockers-declared-does-not-undo-b
 scenarios/core/shadow.yaml	losing-shadow-before-blockers-flips-legal-blockers	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
 scenarios/core/shadow.yaml	shadow-attacker-refuses-nonshadow-and-accepts-shadow-blocker	partial	adapter	object.has, object.lacks
 scenarios/core/shadow.yaml	shadow-combines-independently-with-fear	partial	adapter	object.has, object.lacks
-scenarios/core/shroud.yaml	granting-shroud-in-response-fizzles-controllers-giant-growth-and-equip	fail	engine	A1.5ac: shroud is not enforced when targets are chosen (CR 702.18a)
-scenarios/core/shroud.yaml	granting-shroud-in-response-fizzles-opponents-spell	fail	engine	A1.5ac: shroud is not enforced when targets are chosen (CR 702.18a)
-scenarios/core/shroud.yaml	multiple-instances-of-shroud-are-redundant	fail	engine	A1.5ac: shroud is not enforced when targets are chosen (CR 702.18a)
-scenarios/core/shroud.yaml	protective-bubble-grants-shroud-and-destroying-it-restores-targeting	fail	engine	A1.5ac: shroud is not enforced when targets are chosen (CR 702.18a)
-scenarios/core/shroud.yaml	shroud-stops-activated-abilities-and-equip	fail	engine	A1.5ac: shroud is not enforced when targets are chosen (CR 702.18a)
-scenarios/core/shroud.yaml	shroud-stops-both-opponents-and-controllers-spells	fail	engine	A1.5ac: shroud is not enforced when targets are chosen (CR 702.18a)
-scenarios/core/shroud.yaml	shroud-stops-triggered-abilities-of-both-players	fail	engine	A1.5ac: shroud is not enforced when targets are chosen (CR 702.18a)
 scenarios/core/shroud.yaml	uncast-aura-attaches-to-shroud-and-removing-shroud-restores-targeting	unsupported	adapter	cast.kicked
 scenarios/core/snow.yaml	snow-spent-spell-can-be-cast-with-zero-snow-mana-and-counts-each-snow-mana	fail	card	GAP in khm/tundra_fumarole.rs: the mana for snow spent is left out
 scenarios/core/soulshift.yaml	losing-soulshift-before-dying-prevents-trigger	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
@@ -5196,15 +5181,11 @@ scenarios/templates/sacrifice-and-untap-2.yaml	snow-hound-returns-self-and-green
 scenarios/templates/sacrifice-and-untap-2.yaml	snow-hound-returns-self-and-multicolored-blue-creature	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "hound", targets: Some(["eagle"]), pay: None, x: None })
 scenarios/templates/sacrifice-and-untap-2.yaml	snow-hound-returns-stolen-creature-to-owners-hand	fail	untriaged	step 4 activate: refused a legal move: Activate(Play { card: "hound", targets: Some(["bob_cub"]), pay: Some(["p1"]), x: None })
 scenarios/templates/sacrifice-and-untap-2.yaml	snow-hound-target-removed-before-resolution-keeps-snow-hound	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "hound", targets: Some(["cub"]), pay: None, x: None })
-scenarios/templates/shroud-and-evasion-1.yaml	algae-gharial-shroud-blocks-spells-and-abilities-from-both-players	fail	untriaged	step 1 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["gharial"]), pay: Some(["forest"]), x: None })
-scenarios/templates/shroud-and-evasion-1.yaml	algae-gharial-shroud-removes-triggered-ability-with-no-legal-target	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/templates/shroud-and-evasion-1.yaml	barbarian-general-horsemanship-blocked-by-horsemanship	partial	adapter	object.has
 scenarios/templates/shroud-and-evasion-1.yaml	barbarian-general-horsemanship-refuses-non-horsemanship-including-flying-and-reach	partial	adapter	object.has, object.lacks
 scenarios/templates/shroud-and-evasion-1.yaml	benalish-cavalry-flanking-does-not-trigger-when-blocked-by-flanking	partial	adapter	object.has
 scenarios/templates/shroud-and-evasion-1.yaml	benalish-cavalry-flanking-shrinks-non-flanking-blocker	partial	adapter	object.has, object.lacks
 scenarios/templates/shroud-and-evasion-1.yaml	benalish-cavalry-flanking-triggers-per-non-flanking-blocker-and-ends-at-cleanup	partial	untriaged	never asked for trigger_order
-scenarios/templates/shroud-and-evasion-1.yaml	protective-bubble-applies-to-opponents-creature	fail	untriaged	step 3 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["bob_cub"]), pay: Some(["mountain"]), x: None })
-scenarios/templates/shroud-and-evasion-1.yaml	protective-bubble-grants-unblockable-and-shroud-only-to-enchanted	fail	untriaged	step 1 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["cub"]), pay: Some(["forest"]), x: None })
 scenarios/templates/skip-next-untap-1.yaml	bontus-last-reckoning-affects-untapped-and-post-resolution-lands	fail	untriaged	step 9 expect: s1 tapped is false, not true; s2 tapped is false, not true; s3 tapped is false, not true; m1 tapped is false, not true; gate tapped is false, not
 scenarios/templates/skip-next-untap-1.yaml	bontus-last-reckoning-locks-only-your-lands-for-next-untap	fail	untriaged	step 6 expect: s1 tapped is false, not true; s2 tapped is false, not true; s3 tapped is false, not true
 scenarios/templates/skip-next-untap-1.yaml	bontus-last-reckoning-two-resolutions-expire-together	fail	untriaged	step 6 expect: s1 tapped is false, not true; s4 tapped is false, not true

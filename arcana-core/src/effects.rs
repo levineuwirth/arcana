@@ -3620,8 +3620,9 @@ pub enum KeywordAbility {
     Defender,
     /// CR 702.18 — Shroud. "This permanent or player can't be the
     /// target of spells or abilities." Static marker, parallel to
-    /// [`KeywordAbility::Hexproof`]; targeting enforcement is DEBT
-    /// pending the same hook used by Hexproof in [`crate::targets`].
+    /// [`KeywordAbility::Hexproof`] and enforced beside it in
+    /// [`crate::targets::TargetRequirement::matches_choice`] for a
+    /// permanent. No player can have it yet (A1.5ke).
     Shroud,
     /// CR 702.14 — Landwalk. "This creature can't be blocked as long
     /// as defending player controls a [land subtype]." The payload is
