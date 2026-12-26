@@ -129,7 +129,7 @@ fn pump_green_creatures(
 fn make_wurm(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let x = script::count_matching(
         state,
-        &ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+        &ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into()),
         ctx.controller,
     );
     let wurm = reg.interner().lookup("Wurm").unwrap_or_default();

@@ -554,12 +554,18 @@ enum SpecificPip {
 /// The empty cost returns a single trivial plan. An unpayable cost
 /// returns an empty vector.
 ///
+/// `life` is what the payer can still pay in life: their total, less any
+/// life the same cost asks for elsewhere. A player can't pay more life than
+/// they have (CR 119.4), so no plan returned pays more than this for
+/// Phyrexian symbols.
+///
 /// **Not** yet implemented: convoke, delve, alternative casts (those
 /// are the caller's problem — flashback/foretell/kicker pass a
 /// *different* cost to this function).
 pub fn enumerate_payment_plans(
     cost: &ManaCost,
     pool: &ManaPool,
+    life: u32,
     x_value: Option<u32>,
     ctx: &SpendContext,
 ) -> Vec<ManaPaymentPlan> {
@@ -589,6 +595,7 @@ pub fn enumerate_payment_plans(
         /*cost_idx=*/ 0, &mut plans,
     );
 
+    plans.retain(|p| p.life_paid() <= life);
     dedup_plans_with_pool(&mut plans, pool);
     plans
 }
@@ -601,10 +608,11 @@ pub fn enumerate_payment_plans(
 pub fn can_afford(
     cost: &ManaCost,
     pool: &ManaPool,
+    life: u32,
     x_value: Option<u32>,
     ctx: &SpendContext,
 ) -> bool {
-    !enumerate_payment_plans(cost, pool, x_value, ctx).is_empty()
+    !enumerate_payment_plans(cost, pool, life, x_value, ctx).is_empty()
 }
 
 // --- Tier 1: greedy simple solver -------------------------------------------
@@ -1313,13 +1321,13 @@ mod tests {
     }
 
     fn solve(cost: &str, pool: &ManaPool, ctx: &SpendContext) -> Vec<ManaPaymentPlan> {
-        enumerate_payment_plans(&parse(cost), pool, None, ctx)
+        enumerate_payment_plans(&parse(cost), pool, 20, None, ctx)
     }
 
     fn solve_x(cost: &str, x: u32, pool: &ManaPool, ctx: &SpendContext)
         -> Vec<ManaPaymentPlan>
     {
-        enumerate_payment_plans(&parse(cost), pool, Some(x), ctx)
+        enumerate_payment_plans(&parse(cost), pool, 20, Some(x), ctx)
     }
 
     #[test]
@@ -1358,7 +1366,7 @@ mod tests {
         let pool = pool_of(&[ManaColor::Red]);
         let plans = solve("{G}", &pool, &nonspell_ctx());
         assert!(plans.is_empty());
-        assert!(!can_afford(&parse("{G}"), &pool, None, &nonspell_ctx()));
+        assert!(!can_afford(&parse("{G}"), &pool, 20, None, &nonspell_ctx()));
     }
 
     // --- Simple costs (greedy fast path) ------------------------------------
@@ -1449,7 +1457,7 @@ mod tests {
             components: vec![ManaCostComponent::Hybrid(Color::White, Color::White)],
         };
         let pool = pool_of(&[ManaColor::White, ManaColor::White]);
-        let plans = enumerate_payment_plans(&cost, &pool, None, &nonspell_ctx());
+        let plans = enumerate_payment_plans(&cost, &pool, 20, None, &nonspell_ctx());
         // Two Whites are fungible for a single pip → 1 plan post-dedup.
         assert_eq!(plans.len(), 1);
     }
@@ -1496,6 +1504,24 @@ mod tests {
         let plans = solve("{W/P}", &pool, &nonspell_ctx());
         assert_eq!(plans.len(), 1);
         assert_eq!(plans[0].phyrexian_life_payments, vec![0]);
+    }
+
+    #[test]
+    fn phyrexian_life_is_paid_only_from_life_the_payer_has() {
+        // CR 119.4. {1}{B/P}{B/P} with one black and one other mana: both
+        // symbols cost 4 life, one costs 2.
+        let pool = pool_of(&[ManaColor::Black, ManaColor::Red]);
+        let life_paid = |life| {
+            let mut paid: Vec<u32> = enumerate_payment_plans(
+                &parse("{1}{B/P}{B/P}"), &pool, life, None, &nonspell_ctx(),
+            ).iter().map(ManaPaymentPlan::life_paid).collect();
+            paid.sort_unstable();
+            paid.dedup();
+            paid
+        };
+        assert_eq!(life_paid(4), vec![2, 4]);
+        assert_eq!(life_paid(3), vec![2]);
+        assert_eq!(life_paid(1), Vec::<u32>::new());
     }
 
     #[test]
@@ -1605,8 +1631,8 @@ mod tests {
     #[test]
     fn can_afford_shortcuts_happy_path() {
         let pool = pool_of(&[ManaColor::Red, ManaColor::Red]);
-        assert!(can_afford(&parse("{1}{R}"), &pool, None, &nonspell_ctx()));
-        assert!(!can_afford(&parse("{R}{R}{R}"), &pool, None, &nonspell_ctx()));
+        assert!(can_afford(&parse("{1}{R}"), &pool, 20, None, &nonspell_ctx()));
+        assert!(!can_afford(&parse("{R}{R}{R}"), &pool, 20, None, &nonspell_ctx()));
     }
 
     // --- Complex realistic cost --------------------------------------------

@@ -6,9 +6,6 @@
 //! control."
 //!
 //! Wired as an upkeep trigger with a targeted `Effect::CopyPermanent`.
-//! GAP (fidelity): "another" — the target filter cannot exclude this
-//! enchantment itself (no exclude-source filter predicate), so the
-//! enchantment is itself a legal target.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -48,13 +45,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    // GAP (fidelity): "ANOTHER target nonland permanent"
-                    // — no exclude-source predicate exists; this filter
-                    // does not rule out the enchantment itself.
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
                             .without_types(TypeLine::LAND.into())
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

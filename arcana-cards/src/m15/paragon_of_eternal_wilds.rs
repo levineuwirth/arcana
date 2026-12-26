@@ -6,9 +6,8 @@
 //! turn.`
 //!
 //! The "+1/+1 to other green creatures" anthem is a static continuous ability with
-//! no trigger/cost — GAP'd. The activated ability targets a green creature you
-//! control and grants it trample until end of turn ("another" — self-exclusion on
-//! the target filter is not expressible and is GAP'd).
+//! no trigger/cost — GAP'd. The activated ability targets another green creature
+//! you control and grants it trample until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -59,7 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature()
                             .controlled_by(ControllerConstraint::You)
-                            .with_colors(ColorSet::green()),
+                            .with_colors(ColorSet::green())
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,
@@ -75,7 +75,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn grant_trample(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Another" (self-exclusion on the target filter) is not expressible.
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![Effect::GrantKeyword {

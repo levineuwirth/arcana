@@ -53,7 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             )),
                             ..Default::default()
                         }
-                        .controlled_by(ControllerConstraint::Any),
+                        .controlled_by(ControllerConstraint::Any)
+                        .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

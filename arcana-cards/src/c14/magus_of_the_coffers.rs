@@ -12,7 +12,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -60,7 +60,7 @@ fn add_black_per_swamp(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let swamp = reg.interner().lookup("Swamp").expect("Swamp interned");
-    let swamp_filter = ObjectFilter::new().with_subtypes_any(vec![swamp]);
+    let swamp_filter = ObjectFilter::new().controlled_by(ControllerConstraint::You).with_subtypes_any(vec![swamp]);
     let n = script::count_matching(state, &swamp_filter, ctx.controller);
     if n == 0 {
         return Vec::new();

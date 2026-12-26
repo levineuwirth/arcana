@@ -5,9 +5,7 @@
 //! control to its owner's hand."
 //!
 //! Reach is a base characteristic. The ETB bounce is implemented as a targeted
-//! return-to-hand (up to one) of a permanent you control. The "other"
-//! (exclude-source) restriction is not separately expressible in the filter and
-//! is left implicit.
+//! return-to-hand (up to one) of a permanent you control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -54,7 +52,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::permanent().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::UpTo(1),
                 controller: None,

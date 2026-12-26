@@ -79,7 +79,7 @@ fn cast_restricted(
     state: &GameState, player: PlayerId, registry: &CardRegistry,
     types: crate::types::TypeLine,
 ) -> bool {
-    state.objects.objects_in_zone(Zone::Battlefield).any(|obj| {
+    state.objects.any_in_zone(Zone::Battlefield, |obj| {
         obj.controller == player
             && registry.get(obj.card_id)
                 .and_then(|d| d.cant_cast)
@@ -711,6 +711,16 @@ fn total_life_paid(list: &[crate::actions::AdditionalCostPayment]) -> u32 {
     }).fold(0u32, u32::saturating_add)
 }
 
+/// The life `player` can still pay once `additional` is paid (CR 119.4):
+/// what the mana part of the same cost may spend on Phyrexian symbols.
+fn life_left_to_pay(
+    state: &GameState,
+    player: PlayerId,
+    additional: &[crate::actions::AdditionalCostPayment],
+) -> u32 {
+    (state.player(player).life.max(0) as u32).saturating_sub(total_life_paid(additional))
+}
+
 /// Enumerate every legal way to satisfy the mandatory additional costs
 /// printed on `object`'s main face ([`crate::registry::CardDefinition::spell_additional_costs`]).
 ///
@@ -863,7 +873,8 @@ pub fn casts_during_resolution(
                 let base = if has_x { printed.with_x_expanded(x) } else { printed.clone() };
                 let variants = combine_cost_variants(&base, kicker.as_ref(), &mandatory, delta);
                 for (cost, additional_costs) in &variants {
-                    for plan in enumerate_payment_plans(cost, pool, None, &ctx) {
+                    let life = life_left_to_pay(state, player, additional_costs);
+                    for plan in enumerate_payment_plans(cost, pool, life, None, &ctx) {
                         for targets in &selections {
                             out.push(Action::CastSpell {
                                 object_id: object,
@@ -965,7 +976,8 @@ fn free_casts_for_face(
         if selections.is_empty() { continue; }
         for (cost, additional_costs) in &variants {
             let plans = enumerate_payment_plans(
-                cost, &state.player(player).mana_pool, None, &ctx);
+                cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, additional_costs), None, &ctx);
             for plan in &plans {
                 for targets in &selections {
                     out.push(Action::CastSpell {
@@ -1120,6 +1132,7 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
             let can_pay = !crate::mana::enumerate_payment_plans(
                 cost,
                 &state.player(pending.choosing_player).mana_pool,
+                life_left_to_pay(state, pending.choosing_player, &[]),
                 /*x_value=*/ None,
                 &crate::mana::SpendContext::unrestricted(),
             ).is_empty();
@@ -1143,6 +1156,7 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
                     !crate::mana::enumerate_payment_plans(
                         mc,
                         &state.player(pending.choosing_player).mana_pool,
+                        life_left_to_pay(state, pending.choosing_player, &[]),
                         /*x_value=*/ None,
                         &crate::mana::SpendContext::unrestricted(),
                     ).is_empty()
@@ -2298,7 +2312,8 @@ fn legal_priority_actions(
                     reduce_generic_cost(cost, subset.len() as u32)
                 };
                 let plans = enumerate_payment_plans(
-                    &reduced_cost, &state.player(player).mana_pool, None, &ctx);
+                    &reduced_cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, kicker_additional), None, &ctx);
                 for plan in plans {
                     for targets in &target_selections {
                         actions.push(Action::CastSpell {
@@ -2343,6 +2358,7 @@ fn legal_priority_actions(
                         else { continue; };
                         let plans = enumerate_payment_plans(
                             &reduced_cost, &state.player(player).mana_pool,
+                            life_left_to_pay(state, player, kicker_additional),
                             None, &ctx);
                         if plans.is_empty() { continue; }
                         let convoke_taps: Vec<crate::actions::ConvokeAssignment> =
@@ -2391,7 +2407,8 @@ fn legal_priority_actions(
                         reduce_generic_cost(cost, subset.len() as u32)
                     };
                     let plans = enumerate_payment_plans(
-                        &reduced_cost, &state.player(player).mana_pool, None, &ctx);
+                        &reduced_cost, &state.player(player).mana_pool,
+                        life_left_to_pay(state, player, kicker_additional), None, &ctx);
                     for plan in plans {
                         for targets in &target_selections {
                             actions.push(Action::CastSpell {
@@ -2495,7 +2512,8 @@ fn legal_priority_actions(
                 let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
                 for (cost, additional_costs) in &variants {
                     let plans = enumerate_payment_plans(
-                        cost, &state.player(player).mana_pool, None, &ctx);
+                        cost, &state.player(player).mana_pool,
+                        life_left_to_pay(state, player, additional_costs), None, &ctx);
                     for plan in plans {
                         for (modes, targets) in &mode_targets {
                             actions.push(Action::CastSpell {
@@ -2567,7 +2585,8 @@ fn legal_priority_actions(
             let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
             for (cost, additional_costs) in &variants {
                 let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool, None, &ctx);
+                    cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, additional_costs), None, &ctx);
                 for plan in plans {
                     for (modes, selections) in &mode_targets {
                         for targets in selections {
@@ -2638,7 +2657,8 @@ fn legal_priority_actions(
             };
             let x_value = if has_x { Some(x) } else { None };
             let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
+                &cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, &[]), None, &ctx);
             for plan in plans {
                 for targets in &target_selections {
                     actions.push(Action::CastSpell {
@@ -2701,7 +2721,8 @@ fn legal_priority_actions(
             };
             let x_value = if has_x { Some(x) } else { None };
             let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
+                &cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, &[]), None, &ctx);
             for plan in plans {
                 for targets in &target_selections {
                     actions.push(Action::CastSpell {
@@ -2770,7 +2791,8 @@ fn legal_priority_actions(
             };
             let x_value = if has_x { Some(x) } else { None };
             let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
+                &cost, &state.player(player).mana_pool,
+                life_left_to_pay(state, player, &[]), None, &ctx);
             for plan in plans {
                 for targets in &target_selections {
                     actions.push(Action::CastSpell {
@@ -2839,7 +2861,8 @@ fn legal_priority_actions(
             let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
             for (cost, additional_costs) in &variants {
                 let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool, None, &ctx);
+                    cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, additional_costs), None, &ctx);
                 for plan in plans {
                     for targets in &target_selections {
                         actions.push(Action::CastSpell {
@@ -2911,7 +2934,8 @@ fn legal_priority_actions(
             let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
             for (cost, additional_costs) in &variants {
                 let plans = enumerate_payment_plans(
-                    cost, &state.player(player).mana_pool, None, &ctx);
+                    cost, &state.player(player).mana_pool,
+                    life_left_to_pay(state, player, additional_costs), None, &ctx);
                 for plan in plans {
                     for (modes, selections) in &mode_targets {
                         for targets in selections {
@@ -3058,6 +3082,16 @@ fn enumerate_multi_target_selections(
             .filter(|c| req.matches_choice(c, state, source, source_controller))
             .collect();
         let n = choices.len();
+        // "From a single graveyard": each graveyard's cards make sets of
+        // their own, and no set mixes them.
+        let groups: Vec<Vec<TargetChoice>> = if req.filter.is_single_graveyard() {
+            (0..state.num_players()).map(|p| choices.iter()
+                .filter(|c| c.object_id().and_then(|id| state.objects.get(id))
+                    .is_some_and(|o| o.zone == Zone::Graveyard(p)))
+                .cloned().collect()).collect()
+        } else {
+            vec![choices]
+        };
         let sizes: Vec<usize> = match req.count {
             TargetCount::Exactly(k) => vec![k as usize],
             TargetCount::UpTo(k) => (0..=k as usize).collect(),
@@ -3066,10 +3100,10 @@ fn enumerate_multi_target_selections(
             TargetCount::X => vec![x_value.unwrap_or(0) as usize],
             TargetCount::UpToX => (0..=x_value.unwrap_or(0) as usize).collect(),
         };
-        let sizes: Vec<usize> = sizes.into_iter().filter(|&k| k <= n).collect();
+        let options = grouped_options(&groups, &sizes, MAX_TARGET_SELECTIONS);
         // A mandatory count the board can't meet: not available at all.
-        if sizes.is_empty() { return Vec::new(); }
-        per_clause.push(clause_options(&choices, &sizes, MAX_TARGET_SELECTIONS));
+        if options.is_empty() { return Vec::new(); }
+        per_clause.push(options);
     }
     let counts: Vec<usize> = per_clause.iter().map(|o| o.len()).collect();
     let mut out = Vec::new();
@@ -3088,6 +3122,26 @@ fn enumerate_multi_target_selections(
         });
         if out.len() >= MAX_TARGET_SELECTIONS { break 'sums; }
     }
+    out
+}
+
+/// One clause's options when its targets come out of one of `groups`: each
+/// group's [`clause_options`] at the sizes it can fill, the groups taken in
+/// turn so each is represented early. The empty choice is the same from any
+/// group and is there once. At most `max`.
+fn grouped_options<T: Clone>(groups: &[Vec<T>], sizes: &[usize], max: usize) -> Vec<Vec<T>> {
+    let mut each: Vec<_> = groups.iter().enumerate().map(|(g, choices)| {
+        let sizes: Vec<usize> = sizes.iter().copied()
+            .filter(|&k| k <= choices.len() && (k > 0 || g == 0)).collect();
+        clause_options(choices, &sizes, max).into_iter()
+    }).collect();
+    let mut out = Vec::new();
+    loop {
+        let before = out.len();
+        out.extend(each.iter_mut().filter_map(|options| options.next()));
+        if out.len() == before || out.len() >= max { break; }
+    }
+    out.truncate(max);
     out
 }
 
@@ -3676,6 +3730,7 @@ fn enumerate_activation_actions(
             // Enumerate payment plans for the mana portion of the cost.
             let ctx = SpendContext::for_activated_ability();
             let pool = &state.player(player).mana_pool;
+            let life = life_left_to_pay(state, player, &[]).saturating_sub(ability.cost.life);
             // Training Grounds class: activated-ability cost
             // modifiers adjust the generic component (floor 0).
             // MANA ABILITIES are exempt (Suppression Field's printed
@@ -3724,7 +3779,7 @@ fn enumerate_activation_actions(
                     if cost.is_empty() {
                         out.push((crate::actions::ManaPaymentPlan::empty(), tag));
                     } else {
-                        for plan in enumerate_payment_plans(&cost, pool, None, &ctx) {
+                        for plan in enumerate_payment_plans(&cost, pool, life, None, &ctx) {
                             out.push((plan, tag));
                         }
                     }
@@ -4749,6 +4804,10 @@ fn ability_is_activatable(
             return false;
         }
     }
+    // Life cost: a player can't pay more life than they have (CR 119.4).
+    if life_left_to_pay(state, activator, &[]) < ability.cost.life {
+        return false;
+    }
     // Counter-removal cost: source must have at least `count`
     // counters of the requested kind.
     if let Some((kind, count)) = ability.cost.remove_self_counter {
@@ -5234,6 +5293,62 @@ mod tests {
         assert_eq!(perms[0], items, "identity ordering must be emitted first");
         // Small inputs stay fully exhaustive (3! = 6).
         assert_eq!(permutations(&[1, 2, 3]).len(), 6);
+    }
+
+    /// "Target cards from a single graveyard": each set is from one
+    /// graveyard, every graveyard has its sets, and a count that no single
+    /// graveyard can meet is not available however many cards there are.
+    #[test]
+    fn a_single_graveyard_clause_never_mixes_graveyards() {
+        use crate::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter};
+        let graveyards = |mine: usize, theirs: usize| {
+            let mut s = GameState::new(2, 0);
+            for (p, n) in [(0, mine), (1, theirs)] {
+                for _ in 0..n { put(&mut s, p, Zone::Graveyard(p), creature_chars(1, 1)); }
+            }
+            s
+        };
+        let single = |count| TargetRequirement {
+            filter: TargetFilter::SingleGraveyard(ObjectFilter::new()), count, controller: None };
+        let offered = |s: &GameState, reqs: &[TargetRequirement]| -> Vec<Vec<PlayerId>> {
+            let sels = enumerate_target_selections(reqs, s, crate::objects::NULL_OBJECT_ID, 0);
+            for (i, a) in sels.iter().enumerate() {
+                assert!(sels[..i].iter().all(|b| a.targets != b.targets), "a set is offered once");
+            }
+            // For each set, whose graveyard each of its cards is in.
+            sels.iter().map(|x| x.targets.iter().map(|t| match t {
+                TargetChoice::Object(id) => match s.objects.get(*id).unwrap().zone {
+                    Zone::Graveyard(p) => p,
+                    z => panic!("{z:?} is no graveyard"),
+                },
+                t => panic!("{t:?} is no card"),
+            }).collect()).collect()
+        };
+        let one = |sets: &[Vec<PlayerId>]| sets.iter().all(|x| x.windows(2).all(|w| w[0] == w[1]));
+
+        // Three cards and two: the empty set, then 3 + 3 and 2 + 1.
+        let s = graveyards(3, 2);
+        let sets = offered(&s, &[single(TargetCount::UpTo(2))]);
+        assert!(one(&sets), "{sets:?}");
+        assert_eq!(sets.len(), 10);
+        for (from, n) in [(0, 6), (1, 3)] { assert_eq!(sets.iter().filter(|x| x.first() == Some(&from)).count(), n); }
+        assert_eq!(sets[..3], [vec![], vec![1], vec![0]], "each graveyard comes up early");
+        // Exactly three: only one graveyard has them. Four: neither, of five.
+        assert_eq!(offered(&s, &[single(TargetCount::Exactly(3))]), [[0, 0, 0]]);
+        assert!(offered(&s, &[single(TargetCount::Exactly(4))]).is_empty());
+        // Two clauses need not agree with each other.
+        let two = offered(&s, &[single(TargetCount::Exactly(2)), single(TargetCount::Exactly(1))]);
+        assert!(two.contains(&vec![0, 0, 1]) && two.contains(&vec![1, 1, 0]) && two.iter().all(|x| x[0] == x[1]));
+        // Past the bound both graveyards are still there.
+        let many = offered(&graveyards(40, 40), &[single(TargetCount::UpTo(3))]);
+        assert_eq!(many.len(), MAX_TARGET_SELECTIONS);
+        assert!(one(&many) && [0, 1].iter().all(|p| many.contains(&vec![*p; 3])));
+        // One graveyard alone is offered as any other clause of its cards is.
+        let mine = graveyards(4, 0);
+        let any = TargetRequirement { filter: TargetFilter::Card { zone: Zone::Graveyard(0), filter: ObjectFilter::new() },
+            count: TargetCount::UpTo(2), controller: None };
+        let sets = |r| enumerate_target_selections(&[r], &mine, crate::objects::NULL_OBJECT_ID, 0);
+        assert_eq!(sets(single(TargetCount::UpTo(2))), sets(any));
     }
 
     /// A1.5aw: clauses of several targets are enumerated as subsets of

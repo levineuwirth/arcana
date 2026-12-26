@@ -60,11 +60,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: mirror_damage,
                 trigger_zones: vec![Zone::Battlefield],
                 target_requirements: vec![TargetRequirement {
-                    // GAP: "that player controls" cannot be expressed in the
-                    // target filter (no link to the damaged player); any
-                    // creature or planeswalker is targetable.
+                    // GAP: with three or more players, any opponent's: the filter can't name the damaged player.
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
+                            .controlled_by(ControllerConstraint::Opponent)
                             .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::PLANESWALKER)),
                     ),
                     count: TargetCount::Exactly(1),

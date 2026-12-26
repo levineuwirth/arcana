@@ -165,11 +165,33 @@ impl TargetRequirement {
         source_controller: PlayerId,
         x_value: Option<u32>,
     ) -> bool {
-        if !self.count.is_valid_count(selection.len() as u32, x_value) {
-            return false;
-        }
-        selection.targets.iter().all(|c|
-            self.matches_choice(c, state, source, source_controller))
+        self.count.is_valid_count(selection.len() as u32, x_value)
+            && self.legality_of(&selection.targets, state, source, source_controller)
+                .iter().all(|l| *l == TargetLegality::Legal)
+    }
+
+    /// Is each of `chosen`, the targets of this one clause, legal now?
+    ///
+    /// Each is asked for itself, and cards that must come from a single
+    /// graveyard ([`TargetFilter::SingleGraveyard`]) are asked together too:
+    /// the first legal one says which graveyard, and a card in another is
+    /// not legal beside it.
+    pub fn legality_of(
+        &self,
+        chosen: &[TargetChoice],
+        state: &GameState,
+        source: ObjectId,
+        source_controller: PlayerId,
+    ) -> Vec<TargetLegality> {
+        let mut shared = None;
+        chosen.iter().map(|c| {
+            let legal = self.matches_choice(c, state, source, source_controller)
+                && (!self.filter.is_single_graveyard() || {
+                    let zone = c.object_id().and_then(|id| state.objects.get(id)).map(|o| o.zone);
+                    *shared.get_or_insert(zone) == zone
+                });
+            if legal { TargetLegality::Legal } else { TargetLegality::Illegal }
+        }).collect()
     }
 
     /// Legality of a single choice under this requirement (filter AND
@@ -202,7 +224,8 @@ impl TargetRequirement {
             }
         }
         // CR 702.11b — Hexproof: can't be the target of spells or
-        // abilities your opponents control.
+        // abilities your opponents control. CR 702.18a — Shroud: nor of
+        // its controller's.
         //
         // CR 702.21a — Ward: target legality is NOT affected. Ward is a
         // triggered ability that fires on being targeted; the caster
@@ -221,6 +244,15 @@ impl TargetRequirement {
                 if obj.controller != source_controller
                     && state.has_keyword(id, &crate::effects::KeywordAbility::Hexproof)
                 {
+                    return false;
+                }
+                // CR 702.18a — Shroud: can't be the target of spells or
+                // abilities, its controller's included (A1.5ac). The same
+                // check is made again as the spell or ability resolves, so
+                // a target that gained shroud in between is illegal there
+                // (CR 608.2b). An effect that chooses without targeting
+                // does not come this way.
+                if state.has_keyword(id, &crate::effects::KeywordAbility::Shroud) {
                     return false;
                 }
                 // CR 702.16e — Protection: can't be the target of a
@@ -330,6 +362,12 @@ pub enum TargetFilter {
     /// for one) or by the filter's, and a graveyard target always says it
     /// (A1.5cz).
     Card { zone: Zone, filter: ObjectFilter },
+    /// "Target cards from a single graveyard": cards in any one graveyard,
+    /// and all of a clause's targets in the same one (Rag Dealer, Decompose).
+    /// The enumerator offers no set that mixes graveyards, and
+    /// [`TargetRequirement::legality_of`] asks again on resolution. It says
+    /// whose by itself, so the requirement's `controller` is `None`.
+    SingleGraveyard(ObjectFilter),
     /// "Target creature blocking [this creature]" — source-relative
     /// combat pairing (Knight of Dusk, Godo's Irregulars, Flowstone
     /// Salamander). Read from [`GameState::combat`]'s blocker list
@@ -363,6 +401,15 @@ impl TargetFilter {
     /// "A target ... you own"; relative players use the ability's controller.
     pub fn owned_by(self, owner: ControllerConstraint) -> Self {
         Self::OwnedBy { filter: Box::new(self), owner }
+    }
+
+    /// Must the targets of one clause share a graveyard?
+    pub(crate) fn is_single_graveyard(&self) -> bool {
+        match self {
+            Self::SingleGraveyard(_) => true,
+            Self::OwnedBy { filter, .. } => filter.is_single_graveyard(),
+            _ => false,
+        }
     }
 
     /// Was `id` one of these when it was dealt damage? What is still where it
@@ -498,6 +545,13 @@ impl TargetFilter {
                     o.zone.same_kind(*zone)
                         && filter.matches_with_source(o, state, source, source_controller))
             }
+            // Which graveyard is a question for the whole set of targets:
+            // see [`TargetRequirement::legality_of`].
+            (TargetFilter::SingleGraveyard(filter), TargetChoice::Object(id)) => {
+                state.objects.get(*id).is_some_and(|o|
+                    matches!(o.zone, Zone::Graveyard(_))
+                        && filter.matches_with_source(o, state, source, source_controller))
+            }
 
             // --- Source-relative combat pairings ---
             (TargetFilter::CreatureBlockingSource, TargetChoice::Object(id)) => {
@@ -614,6 +668,13 @@ impl TargetFilter {
             }
             TargetFilter::Card { zone, filter } => {
                 for o in state.objects.objects_in_zone_kind(zone.kind()) {
+                    if filter.matches_with_source(o, state, source, source_controller) {
+                        out.push(TargetChoice::Object(o.id));
+                    }
+                }
+            }
+            TargetFilter::SingleGraveyard(filter) => {
+                for o in state.objects.objects_in_zone_kind(Zone::Graveyard(0).kind()) {
                     if filter.matches_with_source(o, state, source, source_controller) {
                         out.push(TargetChoice::Object(o.id));
                     }
@@ -1542,13 +1603,7 @@ pub fn validate_targets_on_resolution(
     source: ObjectId,
     source_controller: PlayerId,
 ) -> Vec<TargetLegality> {
-    selection.targets.iter().map(|c| {
-        if requirement.matches_choice(c, state, source, source_controller) {
-            TargetLegality::Legal
-        } else {
-            TargetLegality::Illegal
-        }
-    }).collect()
+    requirement.legality_of(&selection.targets, state, source, source_controller)
 }
 
 /// Convenience: `true` if *all* chosen targets are still legal.
@@ -2522,6 +2577,30 @@ mod tests {
         assert!(!req.matches_choice(&TargetChoice::Object(theirs), &s, crate::objects::NULL_OBJECT_ID, 0));
         // From the creature's own controller (player 1): still OK.
         assert!(req.matches_choice(&TargetChoice::Object(theirs), &s, crate::objects::NULL_OBJECT_ID, 1));
+    }
+
+    /// CR 702.18a: shroud stops every player's spells and abilities, the
+    /// controller's too; CR 113.6: only while it is a permanent.
+    #[test]
+    fn shroud_blocks_targeting_by_either_player_on_the_battlefield_only() {
+        use crate::effects::KeywordAbility;
+        let mut s = GameState::new(2, 0);
+        let theirs = put_creature(&mut s, 1, 1, Zone::Battlefield, 2, 2);
+        let spell = put_creature(&mut s, 1, 1, Zone::Stack, 2, 2);
+        for id in [theirs, spell] {
+            s.objects.get_mut(id).unwrap().characteristics.keywords.push(KeywordAbility::Shroud);
+        }
+        let req = TargetRequirement::target_creature();
+        for p in 0..2 {
+            assert!(!req.matches_choice(&TargetChoice::Object(theirs), &s, crate::objects::NULL_OBJECT_ID, p),
+                "player {p} cannot target the shrouded permanent");
+        }
+        let counter = TargetRequirement {
+            filter: TargetFilter::Spell(ObjectFilter::default()),
+            ..TargetRequirement::target_creature()
+        };
+        assert!(counter.matches_choice(&TargetChoice::Object(spell), &s, crate::objects::NULL_OBJECT_ID, 0),
+            "a creature spell with shroud can be targeted on the stack");
     }
 
     #[test]

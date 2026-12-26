@@ -48,11 +48,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: grant_flying,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // "another target creature you control" — exclusion of self is a
-            // fidelity gap; target restricted to creatures you control.
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

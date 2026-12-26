@@ -64,19 +64,25 @@ fn exploit_then_tutor(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may" optionality on both the exploit-sacrifice and the search is
-    // not expressible; the "exploits a creature" trigger has no dedicated condition,
-    // so the sacrifice and the tutor payoff are combined into the ETB.
+    // GAP: "you may" on the exploit-sacrifice is not expressible; the
+    // "exploits a creature" trigger has no dedicated condition, so the
+    // sacrifice and the tutor payoff are combined into the ETB.
     vec![
         Effect::Sacrifice {
             player: trig.controller,
             filter: ObjectFilter::creature(),
             count: 1,
         },
-        Effect::TutorToHand {
+        // "you may search your library for a card": the search is the
+        // choice, and one that is made finds a card (CR 701.23d).
+        Effect::May {
             player: trig.controller,
-            filter: ObjectFilter::default(),
-            reveal: false,
+            then: Box::new(Effect::TutorToHand {
+                player: trig.controller,
+                filter: ObjectFilter::default(),
+                reveal: false,
+            }),
+            otherwise: None,
         },
     ]
 }

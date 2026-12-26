@@ -63,12 +63,11 @@ fn resolve(
             ObjectOrPlayer::Player(p) => (DamageTarget::Player(*p), *p),
         },
     };
-    let _ = controller;
     let mut effects = vec![Effect::DealDamage { source: entry.source, target: dt, amount: 4 }];
     let ids = script::ids_matching(
         state,
-        &ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
-        entry.controller,
+        &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+        controller,
     );
     for id in ids {
         effects.push(Effect::DealDamage { source: entry.source, target: DamageTarget::Object(id), amount: 4 });

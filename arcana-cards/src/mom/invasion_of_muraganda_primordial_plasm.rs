@@ -13,9 +13,6 @@
 //! # GAPs
 //! - "fights up to one target creature you don't control" — modeled as a fixed-1 fight when a
 //!   second target is chosen; if none chosen the fight is skipped (counter still applied).
-//! - Back-face "another target creature" — the engine has no exclude-source
-//!   target restriction, so the trigger targets any creature (the "another"
-//!   clause is not strictly enforced; the back face is a 4/4 creature itself).
 //! - Siege protector-designation simplified (any opponent may attack it).
 
 use arcana_core::effects::Effect;
@@ -116,7 +113,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

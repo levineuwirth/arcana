@@ -24,7 +24,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet,
     TypeLine,
@@ -99,7 +99,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// `+1: Add X mana, X = creatures you control.` (Colour split approximated as
 /// all red.)
 fn plus_one_mana(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    let x = script::count_matching(state, &ObjectFilter::creature(), ctx.controller);
+    let x = script::count_matching(state, &ObjectFilter::creature().controlled_by(ControllerConstraint::You), ctx.controller);
     if x == 0 {
         return Vec::new();
     }

@@ -14,7 +14,6 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::objects::NULL_OBJECT_ID;
 
@@ -62,8 +61,7 @@ fn pump_orcs(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let orc_filter = script::subtype_filter(reg, "Orc")
-        .controlled_by(ControllerConstraint::You);
+    let orc_filter = script::subtype_filter(reg, "Orc");
     let ids = script::ids_matching(state, &orc_filter, ctx.controller);
     // Exclude self
     let other_ids: Vec<_> = ids.into_iter().filter(|&id| id != ctx.source).collect();

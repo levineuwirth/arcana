@@ -25,7 +25,8 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, ManaColor, SubtypeSet, SupertypeSet, TypeLine};
 
@@ -142,7 +143,7 @@ fn minus_two_add_red(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let mountain = reg.interner().lookup("Mountain").expect("Mountain interned");
-    let filter = ObjectFilter::permanent().with_subtype_sym(mountain);
+    let filter = ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_subtype_sym(mountain);
     let n = script::count_matching(state, &filter, ctx.controller);
     if n == 0 {
         return Vec::new();

@@ -67,7 +67,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
                             .without_types(TypeLine::LAND.into())
-                            .nontoken(),
+                            .nontoken()
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

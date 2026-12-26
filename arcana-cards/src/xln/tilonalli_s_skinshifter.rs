@@ -33,9 +33,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(shaman);
 
-    // "another nonlegendary attacking creature" — restrict to nonlegendary
-    // creatures (the "attacking" + "another" restrictions are documented
-    // over-fire: no attacking-status filter is available here).
+    // GAP: "attacking" is not enforced: any other nonlegendary creature is
+    // a target.
     let target_filter = ObjectFilter::creature()
         .without_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY));
 
@@ -61,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(target_filter),
+                    filter: TargetFilter::Permanent(target_filter.excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

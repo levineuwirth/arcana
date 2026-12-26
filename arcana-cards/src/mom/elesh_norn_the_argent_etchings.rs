@@ -25,8 +25,6 @@
 //!   — wired: non-artifact, non-land, and `.without_subtype_sym(Phyrexian)`.
 //! - Back face Chapter III: "Exile this Saga, then return it front face up" — modeled as
 //!   Transform (back to front).
-//! - Back face's triggered abilities (Chapters) are authored via the CardDefinition and will be
-//!   active regardless of face. Engine doesn't support face-gated triggered abilities.
 //! - Incubate keyword listed by Scryfall — not a keyword ability variant; effect used directly.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -40,7 +38,6 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -85,25 +82,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            // The chapters are the back face's.
+            .with_trigger_face_gate(2, 1)
+            .with_trigger_face_gate(3, 1)
+            .with_trigger_face_gate(4, 1)
             // GAP: "Whenever a source an opponent controls deals damage to you or a permanent
             //   you control" — DamageDealt trigger with opponent-source constraint not modeled.
             // GAP: Activated ability "{2}{W}, Sacrifice three other creatures:" — sacrifice-N
             //   activation cost not expressible; activation omitted.
 
             // Back face: Saga triggers (active on back face only in rules, but modeled globally)
-            // Add lore counter trigger for the Saga back face
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
@@ -144,18 +132,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn add_lore_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_i(
@@ -223,6 +199,8 @@ fn chapter_iii(
         .map(|id| Effect::DestroyPermanent { target: id })
         .collect();
     // Exile this Saga, then return it front face up — modeled as Transform (back→front)
+    // It comes back as a new object, with none of its counters (CR 400.7).
+    effects.push(Effect::RemoveCounters { target: trig.source, kind: CounterKind::Lore, count: u32::MAX });
     effects.push(Effect::Transform { target: trig.source });
     effects
 }

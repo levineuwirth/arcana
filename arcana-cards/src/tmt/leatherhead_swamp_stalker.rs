@@ -6,9 +6,9 @@
 //! - "Whenever Leatherhead deals combat damage to a player, you may remove a
 //!   counter from her. When you do, destroy target artifact or enchantment
 //!   that player controls." Modeled as a combat-damage trigger that destroys
-//!   a target artifact/enchantment. GAP: the optional "remove a counter"
-//!   reflexive gate and the "that player controls" restriction are not
-//!   expressible (no per-player target filter / reflexive cost).
+//!   a target artifact/enchantment an opponent controls. GAP: the optional
+//!   "remove a counter" reflexive gate; and with three or more players the
+//!   filter can't name the damaged player.
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
@@ -19,7 +19,8 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -71,6 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::new()
+                            .controlled_by(ControllerConstraint::Opponent)
                             .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT)),
                     ),
                     count: TargetCount::Exactly(1),
@@ -85,8 +87,7 @@ fn destroy_artifact_or_enchantment(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may remove a counter from her" reflexive cost gate and "that
-    // player controls" restriction are not expressible.
+    // GAP: "you may remove a counter from her" reflexive cost gate.
     let Some(target) = trig.targets.targets.first() else {
         return Vec::new();
     };

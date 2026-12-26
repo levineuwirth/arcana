@@ -80,7 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: arcana_core::targets::ObjectFilter::creature(),
+                        filter: arcana_core::targets::ObjectFilter::creature().excluding_source(),
                     },
                     count: TargetCount::UpTo(1),
                     controller: Some(ControllerConstraint::You),

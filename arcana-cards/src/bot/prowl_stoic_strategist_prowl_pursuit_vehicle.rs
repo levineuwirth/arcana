@@ -98,7 +98,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::new()
-                            .tapped_only(),
+                            .tapped_only()
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

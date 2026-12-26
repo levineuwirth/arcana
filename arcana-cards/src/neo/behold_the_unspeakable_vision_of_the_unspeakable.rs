@@ -12,15 +12,14 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef, TriggerSelf};
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::registry::EntersWithSpec;
 use arcana_core::zones::Zone;
@@ -46,8 +45,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(spirit_sub);
 
-    // GAP: back face static "gets +1/+1 for each card in your hand" (dynamic continuous P/T) not
-    // expressible as a static; printed base P/T is */* — emitting Flying + Trample faithfully.
     let back = CardFace {
         name: back_name,
         characteristics: Characteristics {
@@ -66,21 +63,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(vec![ContinuousEffect::filtered_pump_dynamic(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                cards_in_your_hand,
+                Duration::WhileSourceShowsFace(1),
+            )])
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -124,12 +115,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
+/// +1/+1 for each card in the hand of `source`'s controller.
+fn cards_in_your_hand(state: &GameState, source: ObjectId) -> (i32, i32) {
+    let who = state.objects.get(source).map_or(0, |o| o.controller);
+    let n = state.zone_count(Zone::Hand(who)) as i32;
+    (n, n)
 }
 
 // I — Creatures you don't control get -2/-0 until your next turn.

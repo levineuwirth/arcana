@@ -22,7 +22,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{
     CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -101,7 +101,7 @@ fn make_urami(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let land_filter =
-        ObjectFilter { types: Some(TypeLine::LAND.into()), ..Default::default() };
+        ObjectFilter { types: Some(TypeLine::LAND.into()), ..Default::default() }.controlled_by(ControllerConstraint::You);
     let land_count = script::count_matching(state, &land_filter, ctx.controller);
     let urami = reg.interner().lookup("Urami").unwrap_or_default();
     let mut token_subtypes = SubtypeSet::default();

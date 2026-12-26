@@ -57,14 +57,19 @@ fn on_dies(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Each player tutors for any card — iterate all players as best-effort.
+    // "Each player may search their library for a card": each is asked,
+    // and a search that is made finds a card (CR 701.23d).
     let all = script::all_players(state);
     let effects: Vec<Effect> = all
         .iter()
-        .map(|&p| Effect::TutorToHand {
+        .map(|&p| Effect::May {
             player: p,
-            filter: ObjectFilter::new(),
-            reveal: false,
+            then: Box::new(Effect::TutorToHand {
+                player: p,
+                filter: ObjectFilter::new(),
+                reveal: false,
+            }),
+            otherwise: None,
         })
         .collect();
     effects

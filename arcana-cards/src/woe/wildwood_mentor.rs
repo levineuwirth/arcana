@@ -8,9 +8,8 @@
 //!   battlefield; adds a +1/+1 counter to itself.
 //! * Whenever this creature attacks, another target attacking creature gets
 //!   +X/+X until end of turn, where X is this creature's power. —
-//!   `SelfAttacks` trigger; targets an attacking creature and pumps it by
-//!   this creature's current power. (The "another" exclusion is not
-//!   expressible at the filter level.)
+//!   `SelfAttacks` trigger; targets another attacking creature and pumps it
+//!   by this creature's current power.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -71,7 +70,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().attacking_only().excluding_source(),
+                    ),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

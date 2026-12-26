@@ -52,7 +52,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
-                            .without_types(TypeLine::LAND.into()),
+                            .without_types(TypeLine::LAND.into())
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(3),
                     controller: None,

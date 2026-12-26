@@ -35,7 +35,8 @@ use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
     control_aura_reason, control_for_the_turn_reason, damage_recipient_reason,
     damage_source_reason, dynamic_literal_reason, graveyard_whose_reason, once_each_turn_reason,
-    permanent_card_reason, stub_reason_with_oracle, token_name_reason, type_mask_reason,
+    permanent_card_reason, side_reason, single_graveyard_reason, stub_reason_with_oracle,
+    token_name_reason, type_mask_reason,
 };
 use arcana_gen::structural::{render_harness, Expected};
 use arcana_gen::verify::{
@@ -379,6 +380,8 @@ fn outcomes_batched<'a>(
             .or_else(|| graveyard_whose_reason(&src))
             .or_else(|| control_aura_reason(&oracle, &src))
             .or_else(|| control_for_the_turn_reason(&oracle, &src))
+            .or_else(|| single_graveyard_reason(&oracle, &src))
+            .or_else(|| side_reason(&oracle, &src))
             .or_else(|| once_each_turn_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
@@ -670,7 +673,15 @@ fn verify_one(
     if let Some(reason) = control_for_the_turn_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
-    // Layer 3k: "once each turn", of the trigger or of the action (A1.5ko).
+    // Layer 3k: "from a single graveyard" written as any graveyard's cards.
+    if let Some(reason) = single_graveyard_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3l: another side's permanents, or everyone's (A1.5kq).
+    if let Some(reason) = side_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3m: "once each turn", of the trigger or of the action (A1.5ko).
     if let Some(reason) = once_each_turn_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }

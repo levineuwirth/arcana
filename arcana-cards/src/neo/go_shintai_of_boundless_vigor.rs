@@ -79,7 +79,7 @@ fn end_step_pay_and_counter(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    let n = script::count_matching(state, &script::subtype_filter(reg, "Shrine"), trig.controller);
+    let n = script::count_matching(state, &script::subtype_filter(reg, "Shrine").controlled_by(ControllerConstraint::You), trig.controller);
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),

@@ -54,7 +54,7 @@ fn resolve(
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let id = *id;
     let owner = script::target_controller(state, id, entry.controller);
-    let others = script::ids_matching(state, &ObjectFilter::creature(), owner);
+    let others = script::ids_matching(state, &ObjectFilter::creature().controlled_by(ControllerConstraint::You), owner);
     let mut effects = vec![Effect::DestroyPermanent { target: id }];
     for o in others {
         if o == id { continue; }

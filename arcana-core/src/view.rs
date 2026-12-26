@@ -70,36 +70,6 @@ pub struct CardView {
     pub face_down: bool,
 }
 
-/// A mana amount broken down by color — used for the "available mana" gauge.
-/// `total == white + blue + black + red + green + colorless`.
-#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
-pub struct ManaCounts {
-    pub white: usize,
-    pub blue: usize,
-    pub black: usize,
-    pub red: usize,
-    pub green: usize,
-    pub colorless: usize,
-    pub total: usize,
-}
-
-fn mana_counts(pool: &crate::mana::ManaPool) -> ManaCounts {
-    use crate::types::ManaColor;
-    let mut c = ManaCounts::default();
-    for u in pool.iter() {
-        match u.color {
-            ManaColor::White => c.white += 1,
-            ManaColor::Blue => c.blue += 1,
-            ManaColor::Black => c.black += 1,
-            ManaColor::Red => c.red += 1,
-            ManaColor::Green => c.green += 1,
-            ManaColor::Colorless => c.colorless += 1,
-        }
-        c.total += 1;
-    }
-    c
-}
-
 /// One player's public state plus (for the perspective player) their hand.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct PlayerView {
@@ -118,11 +88,6 @@ pub struct PlayerView {
     /// This player's poison counters — public. 10 = loss (CR 104.3c). Shown in
     /// the HUD when > 0 (Toxic / Infect).
     pub poison: u32,
-    /// Mana this player could produce right now (floating pool + everything
-    /// their untapped mana abilities can still make), by color. Drives the
-    /// "available mana" gauge. See [`crate::legal_actions::available_mana`] for
-    /// the flexible-source caveat.
-    pub available_mana: ManaCounts,
     /// Filled only for the perspective player (hidden information).
     pub hand: Vec<CardView>,
     pub battlefield: Vec<CardView>,
@@ -726,7 +691,6 @@ pub fn view_state(
             mana_pool: state.player(p).mana_pool.total(),
             energy: state.player(p).energy,
             poison: state.player(p).poison_counters,
-            available_mana: mana_counts(&crate::legal_actions::available_mana(state, p, registry)),
             hand: if p == perspective {
                 let mut h = cards_in(Zone::Hand(p));
                 for c in &mut h { usable(c); }
