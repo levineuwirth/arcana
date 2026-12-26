@@ -921,7 +921,7 @@ fn a_counter_gated_static_is_on_at_its_count_and_off_below() {
 
 /// A1.5ji: the two Threaten spells whose files said there was no
 /// temporary-control effect take the creature until end of turn, untapped
-/// and hasty, and still make their token.
+/// and hasty, and make the engine's own Treasure and Blood.
 #[test]
 fn a_threaten_takes_the_creature_until_end_of_turn() {
     use arcana_core::effects::KeywordAbility;
@@ -936,9 +936,23 @@ fn a_threaten_takes_the_creature_until_end_of_turn() {
         let o = s.objects.get(cub).expect("the Cub stays");
         assert_eq!((o.controller, o.owner, o.is_tapped()), (0, 1, false), "{name}");
         assert!(s.has_keyword(cub, &KeywordAbility::Haste), "{name}");
-        let tokens = s.objects.objects_in_zone(Zone::Battlefield)
-            .filter(|o| o.is_token && o.controller == 0).count();
-        assert_eq!(tokens, 1, "{name}");
+        // The token is the engine's own (A1.5es): named, typed, with its
+        // ability.
+        let kind = if name == "Bloody Betrayal" { CommodityToken::Blood } else { CommodityToken::Treasure };
+        let tokens: Vec<ObjectId> = s.objects.objects_in_zone(Zone::Battlefield)
+            .filter(|o| o.is_token && o.controller == 0).map(|o| o.id).collect();
+        assert_eq!(tokens.len(), 1, "{name}");
+        let token = s.objects.get(tokens[0]).unwrap();
+        assert_eq!(token.commodity, Some(kind), "{name}");
+        assert_eq!(r.interner().resolve(token.characteristics.name), Some(kind.display_name()));
+        assert_eq!(what_it_is(&s, &r, tokens[0]).2, [kind.display_name()]);
+        if kind == CommodityToken::Treasure {
+            assert!(
+                legal_actions(&s, &r).iter().any(|a| matches!(a,
+                    Action::ActivateAbility { source, .. } if *source == tokens[0])),
+                "the Treasure can be sacrificed for mana"
+            );
+        }
         let turn = s.turn.turn_number;
         let s = end_step(s, &r, 0, turn);
         assert_eq!(s.objects.get(cub).expect("the Cub stays").controller, 1, "{name}: back at end of turn");
@@ -1054,4 +1068,42 @@ fn a_returned_card_is_what_the_text_says() {
     assert_eq!((s.computed_power(ring), s.computed_toughness(ring)), (Some(1), Some(1)));
     assert!(s.has_keyword(ring, &KeywordAbility::Flying));
     assert_eq!(s.objects.get(ring).unwrap().count_counters(named("finality")), 1);
+}
+
+/// A1.5es: the engine's own tokens have their name and their artifact type
+/// (CR 111.4, 111.10), so they are told apart by name, and "a Food" is
+/// anything with that type: the token, and a card that is a Food.
+#[test]
+fn a_commodity_token_has_its_name_and_type() {
+    let r = registry();
+    let mut s = table(0);
+    for kind in [
+        CommodityToken::Treasure, CommodityToken::Clue, CommodityToken::Food,
+        CommodityToken::Powerstone, CommodityToken::Incubator, CommodityToken::Blood,
+        CommodityToken::Map,
+    ] {
+        let before: Vec<ObjectId> = s.objects.objects_in_zone(Zone::Battlefield).map(|o| o.id).collect();
+        Effect::CreateCommodityToken { controller: 0, kind, count: 1 }.execute(&mut s);
+        let it = s.objects.objects_in_zone(Zone::Battlefield)
+            .find(|o| !before.contains(&o.id)).expect("a token").id;
+        let name = s.objects.get(it).unwrap().characteristics.name;
+        assert_eq!(r.interner().resolve(name), Some(kind.display_name()));
+        assert_eq!(what_it_is(&s, &r, it), (TypeLine::ARTIFACT, 0, vec![kind.display_name().to_string()]));
+        assert_eq!(r.interner().lookup(kind.display_name()), Some(kind.subtype()));
+    }
+
+    // Wicked Wolf's "Sacrifice a Food" takes a Food card as well as a token.
+    let mut s = table(0);
+    let wolf = add(&mut s, &r, 0, "Wicked Wolf", Zone::Battlefield);
+    let sacrifice_food = |s: &GameState| legal_actions(s, &r).into_iter()
+        .filter(|a| matches!(a, Action::ActivateAbility { source, .. } if *source == wolf)).count();
+    assert_eq!(sacrifice_food(&s), 0, "no Food, no activation");
+    add(&mut s, &r, 0, "Sol Ring", Zone::Battlefield);
+    assert_eq!(sacrifice_food(&s), 0, "an artifact is no Food");
+    let brute = add(&mut s, &r, 0, "Gingerbrute", Zone::Battlefield);
+    assert!(sacrifice_food(&s) > 0, "Gingerbrute is a Food");
+    s.move_object_to_zone(brute, Zone::Graveyard(0), MoveCause::SpellResolution);
+    assert_eq!(sacrifice_food(&s), 0);
+    Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Food, count: 1 }.execute(&mut s);
+    assert!(sacrifice_food(&s) > 0, "so is a Food token");
 }

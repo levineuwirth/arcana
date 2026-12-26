@@ -230,8 +230,8 @@ pub fn render_object_brief(state: &GameState, registry: &CardRegistry,
     s
 }
 
-/// As [`render_object_brief`], but a nameless commodity token is called by its
-/// kind: the engine mints Clues, Treasures and the like without a name.
+/// As [`render_object_brief`], but a commodity token is called by its kind
+/// ("Clue token").
 pub fn object_label(state: &GameState, registry: &CardRegistry,
                     id: crate::objects::ObjectId) -> String {
     match state.objects.get(id).and_then(|o| o.commodity) {
