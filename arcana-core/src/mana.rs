@@ -536,6 +536,14 @@ fn unit_matches_specific(
     }
 }
 
+/// The kind of a unit, as a set of one: its color, and whether it is snow.
+/// A symbol asks for nothing else, so units of a kind that can be spent on a
+/// cost at all ([`unit_is_spendable`]) pay the same symbols of it, and which
+/// of them a plan names makes no difference to this payment.
+fn kind_of(unit: &ManaUnit) -> u16 {
+    1 << (2 * unit.color as u16 + u16::from(unit.restrictions.is_snow))
+}
+
 /// Internal: which specific-pip kind is required by a cost component?
 #[derive(Clone, Copy, Debug)]
 enum SpecificPip {
@@ -546,10 +554,10 @@ enum SpecificPip {
 
 // --- Entry points -----------------------------------------------------------
 
-/// Enumerate every valid, deduplicated [`ManaPaymentPlan`] for paying
-/// `cost` from `pool` in `ctx`. `x_value` is required iff `cost`
-/// contains `{X}` (the solver will panic otherwise — that's a caller
-/// bug since X is chosen up-front in [`crate::actions::Action::CastSpell`]).
+/// Enumerate every valid [`ManaPaymentPlan`] for paying `cost` from `pool`
+/// in `ctx`, one for each way to give the symbols kinds of mana
+/// ([`kind_of`]). `x_value` is what `{X}` stands for, chosen up-front in
+/// [`crate::actions::Action::CastSpell`]; without one it is 0 ([`expand_x`]).
 ///
 /// The empty cost returns a single trivial plan. An unpayable cost
 /// returns an empty vector.
@@ -584,7 +592,9 @@ pub fn enumerate_payment_plans(
 
     // Full backtracking: enumerate specific-pip choices, accumulate
     // generic buckets as we go, then enumerate generic consumptions
-    // at the leaf.
+    // at the leaf. Each choice takes the first unit in the pool that is left
+    // of its kind, so no plan is built twice, and they come in the order in
+    // which choosing among all the units would first meet them (A1.5lu).
     let mut plans = Vec::new();
     let mut consumed = vec![false; pool.pool.len()];
     let mut plan = ManaPaymentPlan::empty();
@@ -596,7 +606,6 @@ pub fn enumerate_payment_plans(
     );
 
     plans.retain(|p| p.life_paid() <= life);
-    dedup_plans_with_pool(&mut plans, pool);
     plans
 }
 
@@ -776,9 +785,13 @@ fn branch_specific_pip(
     required: SpecificPip,
     plans: &mut Vec<ManaPaymentPlan>,
 ) {
+    let mut tried = 0;
     for i in 0..pool.pool.len() {
         if consumed[i] { continue; }
         if !unit_matches_specific(&pool.pool[i], required, ctx) { continue; }
+        let kind = kind_of(&pool.pool[i]);
+        if tried & kind != 0 { continue; }
+        tried |= kind;
 
         consumed[i] = true;
         plan.assignments.push(ManaAssignment { pool_index: i, cost_index: cost_idx });
@@ -793,8 +806,8 @@ fn branch_specific_pip(
 
 /// At the end of specific-pip backtracking, distribute remaining
 /// usable units into the accumulated generic buckets. Each bucket is
-/// a (cost_idx, need) pair; fill each bucket by choosing a size-`need`
-/// combination of remaining units.
+/// a (cost_idx, need) pair; fill each bucket by choosing how many units of
+/// each kind it gets, `need` in all.
 #[allow(clippy::too_many_arguments)]
 fn distribute_generic(
     pool: &ManaPool,
@@ -815,15 +828,16 @@ fn distribute_generic(
         return;
     }
 
-    let usable: Vec<usize> = (0..pool.pool.len())
+    let usable: Vec<(usize, u16)> = (0..pool.pool.len())
         .filter(|&i| !consumed[i] && unit_is_spendable(&pool.pool[i], ctx))
+        .map(|i| (i, kind_of(&pool.pool[i])))
         .collect();
 
-    if (usable.len() as u32) < need { return; }
+    let needed: u32 = buckets[bucket_idx..].iter().map(|(_, need)| need).sum();
+    if (usable.len() as u32) < needed { return; }
 
-    // Enumerate combinations of `need` indices from `usable`.
     let mut scratch = Vec::with_capacity(need as usize);
-    enum_combinations(&usable, need as usize, 0, &mut scratch, &mut |combo| {
+    enum_combinations(&usable, need as usize, 0, 0, &mut scratch, &mut |combo| {
         for &i in combo {
             consumed[i] = true;
             plan.assignments.push(ManaAssignment { pool_index: i, cost_index: cost_idx });
@@ -838,12 +852,15 @@ fn distribute_generic(
     });
 }
 
-/// Recursive combination enumeration: all size-`k` subsets of `items`,
-/// reported via `visit` with a borrowed slice.
+/// Recursive combination enumeration: the size-`k` subsets of `items` that
+/// take the first items of each kind, in lexicographic order, reported via
+/// `visit` with a borrowed slice. `passed` holds the kinds of the items
+/// already passed over, which are taken no more.
 fn enum_combinations(
-    items: &[usize],
+    items: &[(usize, u16)],
     k: usize,
     start: usize,
+    mut passed: u16,
     scratch: &mut Vec<usize>,
     visit: &mut impl FnMut(&[usize]),
 ) {
@@ -851,12 +868,16 @@ fn enum_combinations(
         visit(scratch);
         return;
     }
-    let remaining_needed = k - scratch.len();
-    let end = items.len().saturating_sub(remaining_needed - 1);
-    for i in start..end {
-        scratch.push(items[i]);
-        enum_combinations(items, k, i + 1, scratch, visit);
+    for i in start..items.len() {
+        let (item, kind) = items[i];
+        if passed & kind != 0 { continue; }
+        // Go on only while enough is left, so every step ends in a subset.
+        let left = items[i..].iter().filter(|(_, kind)| passed & kind == 0).count();
+        if scratch.len() + left < k { return; }
+        scratch.push(item);
+        enum_combinations(items, k, i + 1, passed, scratch, visit);
         scratch.pop();
+        passed |= kind;
     }
 }
 
@@ -880,63 +901,6 @@ fn expand_x(cost: &ManaCost, x_value: Option<u32>) -> ManaCost {
         other => *other,
     }).collect();
     ManaCost { components }
-}
-
-// --- Deduplication ----------------------------------------------------------
-
-/// Canonical fingerprint for plan equivalence. Two plans hash equal
-/// iff they consume pool units with the same `(color, is_snow)` tags
-/// assigned to the same `cost_index`es, and they paid the same
-/// `cost_index`es via Phyrexian life.
-///
-/// Unit restrictions are intentionally NOT part of the fingerprint:
-/// if two units with different restrictions both pass
-/// [`unit_is_spendable`] for this spend, they're fungible for *this*
-/// cost. Future spends may distinguish them but the plan's outcome
-/// is identical.
-///
-/// Convoke and delve lists are included because those assignments
-/// are distinguishable (different tapped creature = different leftover
-/// battlefield state). Both vectors are empty today but the
-/// fingerprint will keep working when we add the features.
-#[derive(Hash, PartialEq, Eq)]
-struct PlanFingerprint {
-    assignments: Vec<(usize, (ManaColor, bool))>,
-    phyrexian_life: Vec<usize>,
-    convoke: Vec<u32>,
-    delve: Vec<u32>,
-}
-
-fn fingerprint(plan: &ManaPaymentPlan, pool: &ManaPool) -> PlanFingerprint {
-    let mut assignments: Vec<(usize, (ManaColor, bool))> = plan.assignments.iter()
-        .map(|a| {
-            let u = &pool.pool[a.pool_index];
-            (a.cost_index, (u.color, u.restrictions.is_snow))
-        })
-        .collect();
-    // Within a cost_index the ordering of assignments doesn't matter
-    // (Generic(2) paid R then G is the same plan as G then R).
-    assignments.sort();
-
-    let mut phyrexian_life = plan.phyrexian_life_payments.clone();
-    phyrexian_life.sort();
-
-    // Tokens: keep these ordered by id to match canonical form.
-    let mut convoke: Vec<u32> = plan.convoke_creatures.iter().copied().collect();
-    convoke.sort();
-    let mut delve: Vec<u32> = plan.delve_cards.iter().copied().collect();
-    delve.sort();
-
-    PlanFingerprint { assignments, phyrexian_life, convoke, delve }
-}
-
-/// Drop functionally-equivalent plans from `plans` using
-/// [`fingerprint`] as the equivalence key.
-fn dedup_plans_with_pool(plans: &mut Vec<ManaPaymentPlan>, pool: &ManaPool) {
-    if plans.len() <= 1 { return; }
-    use crate::collections::HashSet;
-    let mut seen = HashSet::default();
-    plans.retain(|p| seen.insert(fingerprint(p, pool)));
 }
 
 // =============================================================================
@@ -1665,5 +1629,150 @@ mod tests {
         for _ in 0..5 { pool.add(ManaUnit::plain(ManaColor::Colorless, 0)); }
         let plans = solve("{2/W}{2/U}{2/B}{2/R}{2/G}", &pool, &nonspell_ctx());
         assert!(!plans.is_empty(), "should find at least one plan");
+    }
+
+    // --- Every way to pay, once (A1.5lu) -----------------------------------
+
+    /// Biomantic Mastery's cost with nothing but green mana is paid one way.
+    /// The room left in the list is what was built on the way there: 12 mana
+    /// used to list 166,320 plans, and 48 mana did not fit in memory.
+    #[test]
+    fn a_plan_is_not_built_again_for_each_unit_alike() {
+        let list = |green: usize, blue: usize| {
+            let mut mana = vec![ManaColor::Green; green];
+            mana.extend(vec![ManaColor::Blue; blue]);
+            solve("{4}{G/U}{G/U}{G/U}", &pool_of(&mana), &creature_spell_ctx())
+        };
+        let twelve = list(12, 0);
+        assert_eq!(twelve.len(), 1);
+        assert!(twelve.capacity() < 100, "room for {} plans", twelve.capacity());
+        assert_eq!(list(48, 0), twelve);
+        // Each hybrid symbol green or blue, and none to four of the rest green.
+        assert_eq!(list(24, 24).len(), 2 * 2 * 2 * 5);
+    }
+
+    /// The plans by the long way, for [`payment_plans_are_every_way_to_pay_once`]:
+    /// every unit for every symbol in pool order, and then of the plans that
+    /// give each symbol the same kinds of mana the first.
+    fn every_way_to_pay(
+        cost: &ManaCost, pool: &ManaPool, life: u32, ctx: &SpendContext,
+    ) -> Vec<ManaPaymentPlan> {
+        type Generic = Vec<(usize, u32)>;
+        struct Way<'a> { cost: &'a ManaCost, pool: &'a ManaPool, ctx: &'a SpendContext, out: Vec<ManaPaymentPlan> }
+        impl Way<'_> {
+            fn units(&self, plan: &ManaPaymentPlan, fits: impl Fn(&ManaUnit) -> bool) -> Vec<usize> {
+                (0..self.pool.len())
+                    .filter(|&i| unit_is_spendable(&self.pool.pool[i], self.ctx) && fits(&self.pool.pool[i]))
+                    .filter(|&i| plan.assignments.iter().all(|a| a.pool_index != i))
+                    .collect()
+            }
+            fn symbol(&mut self, at: usize, plan: &ManaPaymentPlan, generic: &Generic) {
+                let Some(&symbol) = self.cost.components.get(at) else {
+                    return self.generic(plan, generic, 0);
+                };
+                let (mut one_of, mut any, mut life) = (Vec::new(), None, false);
+                let mut snow = false;
+                match symbol {
+                    ManaCostComponent::Generic(n) => any = Some(n),
+                    ManaCostComponent::Colored(c) => one_of.push(c.to_mana()),
+                    ManaCostComponent::Colorless => one_of.push(ManaColor::Colorless),
+                    ManaCostComponent::Hybrid(a, b) => one_of.extend([a.to_mana(), b.to_mana()]),
+                    ManaCostComponent::PhyrexianColored(c) => { one_of.push(c.to_mana()); life = true; }
+                    ManaCostComponent::PhyrexianHybrid(a, b) => {
+                        one_of.extend([a.to_mana(), b.to_mana()]); life = true;
+                    }
+                    ManaCostComponent::MonoHybrid(c) => { any = Some(2); one_of.push(c.to_mana()); }
+                    ManaCostComponent::Snow => snow = true,
+                    ManaCostComponent::X => unreachable!("no cost here has an X"),
+                }
+                if let Some(n) = any {
+                    self.symbol(at + 1, plan, &[generic.clone(), vec![(at, n)]].concat());
+                }
+                let mut choices: Vec<usize> = one_of.iter()
+                    .flat_map(|&c| self.units(plan, |u| u.color == c)).collect();
+                if snow { choices = self.units(plan, |u| u.restrictions.is_snow); }
+                for pool_index in choices {
+                    let mut plan = plan.clone();
+                    plan.assignments.push(ManaAssignment { pool_index, cost_index: at });
+                    self.symbol(at + 1, &plan, generic);
+                }
+                if life {
+                    let mut plan = plan.clone();
+                    plan.phyrexian_life_payments.push(at);
+                    self.symbol(at + 1, &plan, generic);
+                }
+            }
+            fn generic(&mut self, plan: &ManaPaymentPlan, generic: &Generic, from: usize) {
+                let Some(next) = generic.iter().position(|g| g.1 > 0) else {
+                    return self.out.push(plan.clone());
+                };
+                for pool_index in self.units(plan, |_| true).into_iter().filter(|&i| i >= from) {
+                    let (mut plan, mut left) = (plan.clone(), generic.clone());
+                    plan.assignments.push(ManaAssignment { pool_index, cost_index: left[next].0 });
+                    left[next].1 -= 1;
+                    self.generic(&plan, &left, if left[next].1 > 0 { pool_index + 1 } else { 0 });
+                }
+            }
+        }
+        let mut way = Way { cost, pool, ctx, out: Vec::new() };
+        way.symbol(0, &ManaPaymentPlan::empty(), &Vec::new());
+        let mut seen = std::collections::BTreeSet::new();
+        way.out.retain(|plan| {
+            let mut given: Vec<_> = plan.assignments.iter().map(|a| {
+                let unit = &pool.pool[a.pool_index];
+                (a.cost_index, unit.color, unit.restrictions.is_snow)
+            }).collect();
+            given.sort();
+            plan.life_paid() <= life && seen.insert((given, plan.phyrexian_life_payments.clone()))
+        });
+        way.out
+    }
+
+    /// The same plans in the same order, down to the unit of the pool, for
+    /// every pool of up to four units out of six that differ in what they pay.
+    #[test]
+    fn payment_plans_are_every_way_to_pay_once() {
+        let snow = |color| {
+            let mut unit = ManaUnit::plain(color, 1);
+            unit.restrictions.is_snow = true;
+            unit
+        };
+        let only = |on| {
+            let mut unit = ManaUnit::plain(ManaColor::Green, 2);
+            unit.restrictions.spend_only_on = Some(on);
+            unit
+        };
+        let units = [
+            ManaUnit::plain(ManaColor::Green, 0), ManaUnit::plain(ManaColor::Blue, 0),
+            ManaUnit::plain(ManaColor::Colorless, 0), snow(ManaColor::Green),
+            only(SpendRestriction::OnlyCastCreatureSpells), only(SpendRestriction::OnlyActivateAbilities),
+        ];
+        let costs = [
+            "{G/U}", "{1}{G/U}", "{2}{G/U}{G/U}", "{G/U}{1}{G}", "{G/P}", "{1}{G/P}{U/P}", "{G/U/P}{G}",
+            "{2/G}", "{2/G}{2/U}", "{1}{2/G}{G/U}", "{S}{G/U}{1}", "{C}{G/U}{G/P}", "{0}{G/U}",
+        ].map(parse);
+        let mut pools = vec![ManaPool::new()];
+        for length in 0..4 {
+            for pool in pools.clone().into_iter().filter(|p| p.len() == length) {
+                pools.extend(units.iter().map(|unit| {
+                    let mut pool = pool.clone();
+                    pool.add(unit.clone());
+                    pool
+                }));
+            }
+        }
+        assert_eq!(pools.len(), 1 + 6 + 36 + 216 + 1296);
+        let mut listed = 0;
+        for cost in &costs {
+            for pool in &pools {
+                for life in [0, 3, 20] {
+                    let plans = enumerate_payment_plans(cost, pool, life, None, &creature_spell_ctx());
+                    assert_eq!(plans, every_way_to_pay(cost, pool, life, &creature_spell_ctx()),
+                        "{cost} from {pool:?} with {life} life");
+                    listed += plans.len();
+                }
+            }
+        }
+        assert!(listed > 50_000, "only {listed} plans were compared");
     }
 }
