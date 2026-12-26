@@ -153,8 +153,8 @@ scenarios/cards/anowon-the-ruin-sage.yaml	both-players-sacrifice-non-vampires-si
 scenarios/cards/anowon-the-ruin-sage.yaml	player-with-no-creatures-sacrifices-nothing	unsupported	adapter	start in end
 scenarios/cards/anowon-the-ruin-sage.yaml	player-with-only-vampires-sacrifices-nothing	unsupported	adapter	start in end
 scenarios/cards/anthem-of-champions.yaml	multiple-anthems-stack-and-control-change-shifts-bonus	fail	untriaged	step 3 expect: alice_cub power is Some(4), not 3; alice_cub toughness is Some(4), not 3; bob_cub power is Some(2), not 3; bob_cub toughness is Some(2), not 3
-scenarios/cards/antler-skulkin.yaml	multiple-instances-of-persist-each-trigger-second-does-nothing	fail	untriaged	step 9 expect: 0 on the stack, not 2
-scenarios/cards/antler-skulkin.yaml	returned-creature-is-new-object-without-persist	fail	untriaged	step 7 expect: 0 on the stack, not 1
+scenarios/cards/antler-skulkin.yaml	multiple-instances-of-persist-each-trigger-second-does-nothing	fail	engine	A1.5kh: a second granted instance of a keyword is dropped, so one persist trigger is made where two are expected (CR 113.2c)
+scenarios/cards/antler-skulkin.yaml	returned-creature-is-new-object-without-persist	unsupported	adapter	step 11 activate: which ability
 scenarios/cards/apex-devastator.yaml	four-cascades-resolve-separately-in-order	fail	untriaged	step 1 expect: 1 on the stack, not 5
 scenarios/cards/apothecary-stomper.yaml	mode-one-can-target-itself	fail	untriaged	step 2 expect: stomper counters is {}, not +1/+1: 2; stomper power is Some(4), not 6; stomper toughness is Some(4), not 6
 scenarios/cards/apothecary-stomper.yaml	mode-one-cannot-target-opponents-creature	fail	untriaged	step 2 expect: stomper counters is {}, not +1/+1: 2; stomper power is Some(4), not 6; stomper toughness is Some(4), not 6
@@ -548,9 +548,9 @@ scenarios/cards/cat-collector.yaml	second-life-gain-same-turn-does-not-trigger-r
 scenarios/cards/cathodion.yaml	cannot-pay-for-spell-using-cathodion-trigger-from-mana-ability	unsupported	adapter	cast.pay by description
 scenarios/cards/cathodion.yaml	sacrificed-to-mana-ability-trigger-still-uses-stack-and-can-be-countered	unsupported	adapter	activate.sacrifice
 scenarios/cards/cauldron-familiar.yaml	return-ability-activates-only-from-your-graveyard	unsupported	adapter	setup.object.token_of
-scenarios/cards/cauldron-haze.yaml	multiple-instances-of-persist-each-trigger-second-does-nothing	fail	untriaged	step 8 expect: 0 on the stack, not 2
-scenarios/cards/cauldron-haze.yaml	returned-creature-is-new-object-without-persist	fail	untriaged	step 7 expect: 0 on the stack, not 1
-scenarios/cards/cauldron-of-souls.yaml	returned-creature-is-new-object-without-persist	fail	untriaged	step 7 expect: 0 on the stack, not 1
+scenarios/cards/cauldron-haze.yaml	multiple-instances-of-persist-each-trigger-second-does-nothing	fail	engine	A1.5kh: a second granted instance of a keyword is dropped, so one persist trigger is made where two are expected (CR 113.2c)
+scenarios/cards/cauldron-haze.yaml	returned-creature-is-new-object-without-persist	fail	card	GAP in fdn/fleeting_flight.rs: prevents all damage, where the card prevents combat damage only
+scenarios/cards/cauldron-of-souls.yaml	returned-creature-is-new-object-without-persist	partial	adapter	object.has, object.lacks
 scenarios/cards/cautery-sliver.yaml	first-ability-targets-any-creature-or-player	unsupported	adapter	activate.from
 scenarios/cards/cautery-sliver.yaml	second-ability-targets-sliver-player-or-planeswalker-not-non-sliver	unsupported	adapter	activate.from
 scenarios/cards/cavalry-master.yaml	adds-only-one-instance-to-creature-with-multiple-flanking	fail	untriaged	step 3 expect: 1 on the stack, not 3
@@ -2501,7 +2501,6 @@ scenarios/cards/purple-worm.yaml	cost-reduction-capped-at-two-when-multiple-crea
 scenarios/cards/pursuit-of-flight.yaml	control-change-of-enchanted-creature-transfers-activation-right	unsupported	adapter	activate.from
 scenarios/cards/pursuit-of-flight.yaml	only-enchanted-creatures-controller-can-activate-flying	unsupported	adapter	activate.from
 scenarios/cards/putrefy.yaml	nonmodal-destroys-target-that-changes-from-artifact-to-creature	unsupported	adapter	activate.tap
-scenarios/cards/putrid-goblin.yaml	lethal-minus-counters-with-plus-counters-prevent-persist	fail	engine	A1.5jc: +1/+1 and -1/-1 counters are removed before the creature dies, not at the same time (CR 704.3)
 scenarios/cards/pyretic-ritual.yaml	cannot-be-cast-while-casting-another-spell	unsupported	adapter	cast.pay by description
 scenarios/cards/pyroconvergence.yaml	hybrid-spell-paid-with-one-color-triggers	prompt	untriaged	step 0 cast: ChooseTargets asked of alice
 scenarios/cards/pyroconvergence.yaml	trigger-resolves-and-deals-damage-before-spell-resolves	unsupported	adapter	cast.mode
@@ -2919,7 +2918,6 @@ scenarios/cards/skirsdag-supplicant.yaml	only-one-player-drops-to-zero-other-pla
 scenarios/cards/skithiryx-the-blight-dragon.yaml	infect-damage-places-minus-counters-poison-counters-and-removes-loyalty	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/skithiryx-the-blight-dragon.yaml	regeneration-replaces-lethal-combat-damage-heals-taps-and-removes-from-combat	unsupported	adapter	step 3 activate: which ability
 scenarios/cards/skithiryx-the-blight-dragon.yaml	regeneration-works-outside-combat-already-tapped-undamaged-and-replaces-next-destroy	unsupported	adapter	step 0 activate: which ability
-scenarios/cards/skyclave-shadowcat.yaml	dies-from-lethal-minus-one-counters-while-having-plus-one-counter-triggers	fail	engine	A1.5jc: +1/+1 and -1/-1 counters are removed before the creature dies, not at the same time (CR 704.3)
 scenarios/cards/skyclave-shadowcat.yaml	shadowcat-with-counter-triggers-on-own-death	unsupported	adapter	activate.sacrifice
 scenarios/cards/skyknight-squire.yaml	gaining-flying-after-blocked-stays-blocked	unsupported	adapter	cast.mode
 scenarios/cards/skystrike-officer.yaml	taps-newly-created-soldier-token-and-rejects-tapped-or-non-soldier	unsupported	adapter	activate.tap
@@ -3853,7 +3851,6 @@ scenarios/core/counters.yaml	doubling-season-doubles-minus-counters-and-zone-cha
 scenarios/core/counters.yaml	entering-with-counters-counts-as-putting-counters-on-permanent	unsupported	adapter	cast.kicked
 scenarios/core/counters.yaml	nine-poison-counters-survive-eleven-lose	unsupported	adapter	setup.player.counters
 scenarios/core/counters.yaml	poison-counters-lose-the-game-at-ten	partial	adapter	player.counters
-scenarios/core/counters.yaml	simultaneous-sba-death-and-counter-annihilation-keeps-both-counters-in-lki	fail	engine	A1.5jc: +1/+1 and -1/-1 counters are removed before the creature dies, not at the same time (CR 704.3)
 scenarios/core/counters.yaml	stun-counter-not-removed-when-permanent-would-not-untap	fail	card	GAP in fdn/slumbering_cerberus.rs: "doesn't untap" is left out
 scenarios/core/counters.yaml	who-puts-counters-on-object-matters	fail	untriaged	step 3 expect: alice's hand has 2 cards, not 1
 scenarios/core/crew.yaml	cant-crew-vehicles-restriction-blocks-tapping-for-crew	unsupported	adapter	activate.tap
@@ -4163,10 +4160,8 @@ scenarios/core/opponent-conditions.yaml	activated-ability-opponent-land-count-ch
 scenarios/core/opponent-conditions.yaml	cost-reduction-opponent-controls-green-permanent-ignores-colorless-lands	fail	card	GAP in eld/oakhame_adversary.rs: the cost reduction is left out
 scenarios/core/opponent-conditions.yaml	intervening-if-opponent-more-lands-no-trigger-when-equal-succeeds-when-more	fail	card	GAP in afr/loyal_warhound.rs: the intervening "if" is left out
 scenarios/core/opponent-conditions.yaml	intervening-if-opponent-more-lands-rechecked-on-resolution-does-nothing-when-equalized	prompt	card	GAP in afr/loyal_warhound.rs: the intervening "if" is left out
-scenarios/core/persist-and-undying.yaml	both-persist-and-undying-on-same-creature-first-wins-second-does-nothing	fail	engine	no item yet: persist and undying are read from the printed keywords, not the last known ones (CR 603.10a)
+scenarios/core/persist-and-undying.yaml	both-persist-and-undying-on-same-creature-first-wins-second-does-nothing	fail	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
 scenarios/core/persist-and-undying.yaml	exiling-card-from-graveyard-before-persist-or-undying-resolves-prevents-return	prompt	card	GAP in dmr/tormod_s_crypt.rs: written as a pick of any number of cards, so it asks
-scenarios/core/persist-and-undying.yaml	lethal-minus-counters-on-persist-creature-with-plus-counter-stop-persist	fail	engine	A1.5jc: +1/+1 and -1/-1 counters are removed before the creature dies, not at the same time (CR 704.3)
-scenarios/core/persist-and-undying.yaml	lethal-minus-counters-on-undying-creature-with-plus-counter-stop-undying	fail	engine	A1.5jc: +1/+1 and -1/-1 counters are removed before the creature dies, not at the same time (CR 704.3)
 scenarios/core/persist-and-undying.yaml	losing-persist-or-undying-before-dying-prevents-trigger	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
 scenarios/core/persist-and-undying.yaml	multiple-instances-of-persist-each-trigger-second-does-nothing	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/core/persist-and-undying.yaml	multiple-persist-creatures-die-simultaneously-apnap-order	partial	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
@@ -4284,7 +4279,7 @@ scenarios/core/soulshift.yaml	soulshift-removed-from-stack-when-no-legal-spirit-
 scenarios/core/soulshift.yaml	soulshift-return-is-optional-but-target-is-required	partial	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
 scenarios/core/soulshift.yaml	soulshift-returns-spirit-at-mv-boundary-and-refuses-higher-mv	partial	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
 scenarios/core/soulshift.yaml	soulshift-triggers-on-board-wipe-and-targets-simultaneously-dying-spirit	partial	engine	no item yet: soulshift goes on the stack with no target and picks as it resolves (CR 702.46a)
-scenarios/core/soulshift.yaml	stolen-soulshift-creature-triggers-for-controller-and-targets-controllers-graveyard	prompt	engine	no item yet: a dies-keyword trigger goes to the card's owner, not its last controller (CR 603.3a)
+scenarios/core/soulshift.yaml	stolen-soulshift-creature-triggers-for-controller-and-targets-controllers-graveyard	prompt	engine	A1.5jy: soulshift picks as it resolves, from its owner's graveyard (CR 702.46a)
 scenarios/core/split-second.yaml	split-second-functions-only-on-stack-not-on-battlefield-sulfur-elemental	fail	card	GAP in tsr/sulfur_elemental.rs: no split second; the engine has none (CR 702.61a)
 scenarios/core/state-based-actions.yaml	copy-of-spell-ceases-to-exist-after-leaving-stack	unsupported	adapter	step 4 pass: label keep
 scenarios/core/state-based-actions.yaml	exiled-token-ceases-to-exist-and-cannot-return	unsupported	adapter	setup.object.token_of
@@ -5036,7 +5031,7 @@ scenarios/templates/permanent-changes-2.yaml	ty-lee-reflexive-trigger-with-no-le
 scenarios/templates/persist-and-counters-1.yaml	butcher-ghoul-undying-does-not-trigger-with-plus-counter	partial	adapter	object.has
 scenarios/templates/persist-and-counters-1.yaml	butcher-ghoul-undying-returns-with-plus-counter	partial	adapter	object.has
 scenarios/templates/persist-and-counters-1.yaml	cauldron-of-souls-allows-zero-targets	partial	adapter	object.lacks
-scenarios/templates/persist-and-counters-1.yaml	cauldron-of-souls-grants-persist-to-multiple-targets-only	fail	untriaged	step 8 expect: 0 on the stack, not 1
+scenarios/templates/persist-and-counters-1.yaml	cauldron-of-souls-grants-persist-to-multiple-targets-only	partial	adapter	object.has, object.lacks
 scenarios/templates/persist-and-counters-1.yaml	cauldron-of-souls-partial-illegal-target-still-affects-remaining	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "cauldron", targets: Some(["cub", "lions"]), pay: None, x: None })
 scenarios/templates/persist-and-counters-1.yaml	cauldron-of-souls-persist-ends-at-end-of-turn	partial	adapter	object.has, object.lacks
 scenarios/templates/persist-and-counters-1.yaml	glen-elendra-archmage-persist-does-not-trigger-with-minus-counter	partial	adapter	object.has

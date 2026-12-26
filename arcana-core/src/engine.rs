@@ -3407,9 +3407,11 @@ fn collect_pending_triggers(
                         //     702.92e), Persist (CR 702.78e), Afterlife (CR 702.107a).
                         //     The `Dies` event carries the pre-move id; we read the
                         //     dying permanent's last-known snapshot (LKI, keyed by
-                        //     that id) for keywords + counters, and pair it with the
-                        //     same-sweep `ZoneChange` to learn the new graveyard id
-                        //     the resolver acts on. The undying/persist "had no
+                        //     that id) for its counters and controller and the
+                        //     characteristics captured at its departure for its
+                        //     keywords, and pair it with the same-sweep
+                        //     `ZoneChange` to learn the new graveyard id the
+                        //     resolver acts on. The undying/persist "had no
                         //     counter" gate is decided here (LKI is gone by
                         //     resolution), so synthesizing the trigger *is* the
                         //     intervening-if.
@@ -3426,8 +3428,17 @@ fn collect_pending_triggers(
                                 (state.lki.get(object_id), zc)
                             {
                                 use crate::effects::KeywordAbility as KA;
-                                let kws = snap.characteristics.keywords.clone();
-                                let owner = snap.owner;
+                                // CR 603.10a: the ability looks back at the
+                                // permanent as it last existed, so the keywords
+                                // are the ones it had after the layers (a granted
+                                // persist counts, a lost one does not), and CR
+                                // 603.3a: the player who controlled it then
+                                // controls the trigger (A1.5jw). The printed
+                                // keywords stand in only where no capture exists.
+                                let kws = state.last_known_characteristics(*object_id)
+                                    .map(|c| c.keywords.clone())
+                                    .unwrap_or_else(|| snap.characteristics.keywords.clone());
+                                let controller = snap.controller;
                                 let no_plus = snap.count_counters(
                                     crate::types::CounterKind::PlusOnePlusOne) == 0;
                                 let no_minus = snap.count_counters(
@@ -3436,7 +3447,7 @@ fn collect_pending_triggers(
                                     pending.push(crate::triggers::PendingTrigger {
                                         source: *object_id,
                                         trigger_id: tid,
-                                        controller: owner,
+                                        controller,
                                         trigger_event: zc.clone(),
                                         targets: crate::targets::TargetSelection::new(),
                                         effect_override: None,
@@ -4824,7 +4835,7 @@ fn resolution_effects(
             // ZoneChange event.
             if is_keyword_death_trigger(*trigger_id) {
                 return keyword_death_trigger_resolve(
-                    state, registry, *trigger_id, trigger_event);
+                    state, registry, *trigger_id, trigger_event, entry.controller);
             }
             // Pass 3.3 — attack/combat-damage keyword triggers.
             if is_attack_trigger(*trigger_id) {
@@ -4949,6 +4960,9 @@ pub(crate) fn is_misc_trigger(tid: crate::types::TriggerId) -> bool {
 /// synthesis, so this unconditionally returns the effect. The dying
 /// card's new graveyard id (and its owner) come from the snapshotted
 /// `ZoneChange` the trigger carries — LKI is long gone by now.
+/// `controller` is the trigger's: undying and persist return the card
+/// under its owner's control whoever that is, and afterlife's tokens are
+/// the controller's (CR 702.135a).
 ///
 /// DEBT: Afterlife tokens are 1/1 white-and-black flying creatures
 /// but carry no `Spirit` subtype — the string interner lives on the
@@ -4960,6 +4974,7 @@ fn keyword_death_trigger_resolve(
     registry: &CardRegistry,
     trigger_id: crate::types::TriggerId,
     trigger_event: &crate::events::GameEvent,
+    controller: PlayerId,
 ) -> Vec<crate::effects::Effect> {
     use crate::effects::Effect;
     let crate::events::GameEvent::ZoneChange { new_id, to, .. } =
@@ -5008,7 +5023,6 @@ fn keyword_death_trigger_resolve(
     }
     // Afterlife N: N decoded from the sentinel band.
     let n = AFTERLIFE_TRIGGER_ID_BASE - trigger_id;
-    let owner = obj.owner;
     let token = crate::effects::TokenDefinition {
         name: 0,
         colors: crate::types::ColorSet::white()
@@ -5021,7 +5035,7 @@ fn keyword_death_trigger_resolve(
         abilities: vec![],
     };
     (0..n).map(|_| Effect::CreateToken {
-        controller: owner,
+        controller,
         token: token.clone(),
     }).collect()
 }

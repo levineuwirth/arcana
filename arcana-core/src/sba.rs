@@ -28,7 +28,7 @@
 //! | 704.5g  | Lethal damage → destroyed           | ✅ |
 //! | 704.5i  | Planeswalker loyalty = 0 → graveyard| ✅ |
 //! | 704.5j  | Legend rule (name duplicate)        | ✅ (deterministic keep-oldest) |
-//! | 704.5p  | ±1/±1 counter annihilation          | ✅ |
+//! | 704.5q  | ±1/±1 counter annihilation          | ✅ |
 //! | 704.5d,e| Tokens/copies in wrong zone         | ✅ |
 //! | 704.5n  | Equipment or Fortification attached to illegal perm | ✅ |
 //! | 704.5p  | Other permanent attached to one that left | ✅ |
@@ -100,8 +100,14 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
         // Order within a pass is canonical and deterministic; the
         // loop ensures simultaneity-of-outcome.
         fired |= remove_noncreatures_from_combat(state); // CR 506.4
-        fired |= annihilate_pt_counters(state);       // CR 704.5p
+        // A creature that dies in this pass dies with the counters it has
+        // now: the removal of +1/+1 and -1/-1 counters in pairs is performed
+        // at the same time as its death (CR 704.3), not before it, and what
+        // looks back at the creature sees both kinds (A1.5jc). Pairing the
+        // counters off changes no toughness, so the deaths are the same in
+        // either order; only the survivors are left to be paired off.
         fired |= check_creature_graveyard(state);     // CR 704.5f, 704.5g
+        fired |= annihilate_pt_counters(state);       // CR 704.5q
         fired |= check_planeswalker_graveyard(state); // CR 704.5i
         fired |= apply_legend_rule(state);            // CR 704.5j
         // An SBA that yields an agent choice (Legend rule) pushes
@@ -157,7 +163,7 @@ fn board_is_quiet(state: &GameState) -> bool {
             if ceases_to_exist(obj) { return false; }
             continue;
         }
-        // CR 704.5p.
+        // CR 704.5q.
         if obj.has_counter(CounterKind::PlusOnePlusOne) && obj.has_counter(CounterKind::MinusOneMinusOne) {
             return false;
         }
@@ -234,7 +240,7 @@ pub fn pending_state_based_action_kind(state: &GameState) -> Option<&'static str
         return Some("704.5i planeswalker loyalty 0");
     }
     if pending_legend_conflict(state) { return Some("704.5j legend rule"); }
-    if pending_pt_annihilation(state) { return Some("704.5p +1/+1 & -1/-1 annihilation"); }
+    if pending_pt_annihilation(state) { return Some("704.5q +1/+1 & -1/-1 annihilation"); }
     if pending_token_cease(state) { return Some("704.5d token in non-battlefield zone"); }
     if !coming_off(state).is_empty() {
         return Some("704.5n/p attached to what it can't be");
@@ -487,7 +493,7 @@ fn pending_legend_conflict(state: &GameState) -> bool {
 }
 
 // =============================================================================
-// 704.5p — +1/+1 / -1/-1 annihilation
+// 704.5q — +1/+1 / -1/-1 annihilation
 // =============================================================================
 
 fn annihilate_pt_counters(state: &mut GameState) -> bool {
@@ -1140,7 +1146,7 @@ mod tests {
         assert_eq!(s.objects.get(theirs).unwrap().zone, Zone::Battlefield);
     }
 
-    // --- 704.5p: +1/+1 / -1/-1 annihilation --------------------------------
+    // --- 704.5q: +1/+1 / -1/-1 annihilation --------------------------------
 
     #[test]
     fn annihilation_removes_matching_pairs() {
