@@ -365,7 +365,7 @@ scenarios/cards/blightcaster.yaml	must-target-own-creature-when-only-controller-
 scenarios/cards/blightcaster.yaml	trigger-resolves-before-enchantment-spell	partial	untriaged	never asked for may
 scenarios/cards/blighted-steppe.yaml	counts-creatures-on-resolution-after-creature-dies	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/blighted-steppe.yaml	counts-creatures-on-resolution-after-flash-creature-enters	unsupported	adapter	step 0 activate: which ability
-scenarios/cards/blightsteel-colossus.yaml	infect-damage-to-creature-puts-minus-counters-not-marked-damage	fail	untriaged	step 3 expect: colossus damage is 1, not 12
+scenarios/cards/blightsteel-colossus.yaml	infect-damage-to-creature-puts-minus-counters-not-marked-damage	partial	adapter	player.counters
 scenarios/cards/blightsteel-colossus.yaml	infect-damage-to-planeswalker-removes-loyalty-counters	partial	adapter	player.counters
 scenarios/cards/blightsteel-colossus.yaml	infect-trample-damage-to-player-gives-poison-without-life-loss	partial	adapter	player.counters
 scenarios/cards/blink-of-an-eye.yaml	kicked-bounces-and-draws-unkicked-bounces-without-drawing	unsupported	adapter	cast.kicked
@@ -2679,7 +2679,7 @@ scenarios/cards/rogues-passage.yaml	needs-four-mana-besides-itself-and-untapped	
 scenarios/cards/rogues-passage.yaml	unblockable-ends-at-end-of-turn	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/rohgahh-kher-keep-overlord.yaml	dragon-cast-trigger-resolves-before-spell	fail	untriaged	step 5 expect: kobold power is Some(0), not 2; kobold toughness is Some(1), not 3
 scenarios/cards/rohgahh-kher-keep-overlord.yaml	dragon-cast-trigger-resolves-when-spell-countered	fail	untriaged	step 10 expect: kobold power is Some(0), not 2; kobold toughness is Some(1), not 3
-scenarios/cards/rot-wolf.yaml	simultaneous-combat-death-triggers-draw	fail	untriaged	step 3 expect: wolf zone is battlefield, not graveyard
+scenarios/cards/rot-wolf.yaml	simultaneous-combat-death-triggers-draw	fail	card	GAP in td2/rot_wolf.rs: the trigger is made for any creature that dies, not only one this creature dealt damage this turn
 scenarios/cards/rot-wolf.yaml	simultaneous-destruction-triggers-only-for-damaged-creature	fail	untriaged	step 6 expect: 3 on the stack, not 1
 scenarios/cards/rotting-rats.yaml	both-players-choose-without-revealing-and-discard-simultaneously	fail	untriaged	step 8 expect: a_cub zone is graveyard, not exile; a_cub counters is {}, not stash: 1; b_cub zone is graveyard, not exile; b_cub counters is {}, not stash: 1
 scenarios/cards/rotting-rats.yaml	unearth-enters-with-empty-hand-still-makes-opponent-discard	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "rats", targets: None, pay: None, x: None })
@@ -4381,10 +4381,8 @@ scenarios/core/winning-and-losing.yaml	ten-poison-counters-loses-regardless-of-l
 scenarios/core/wither.yaml	losing-wither-before-combat-damage-marks-normal-damage	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
 scenarios/core/wither.yaml	wither-combat-damage-puts-minus-counters-and-persists-across-turns	partial	adapter	object.has
 scenarios/core/wither.yaml	wither-combat-damage-to-player-and-planeswalker-is-normal	partial	adapter	player.counters
-scenarios/core/wither.yaml	wither-kills-indestructible-creature-at-zero-toughness	fail	engine	no item yet: a blocker's power is read after the attackers' damage has landed (CR 510.2)
 scenarios/core/wither.yaml	wither-noncombat-damage-and-lki-after-leaving-battlefield	fail	card	GAP in fdn/heartfire_immolator.rs: no prowess, though the keyword exists (then A1.5dv)
 scenarios/core/wither.yaml	wither-prevented-damage-places-no-or-reduced-minus-counters	fail	card	GAP in fdn/crystal_barricade.rs: the prevention of noncombat damage is left out
-scenarios/core/wither.yaml	wither-with-lifelink-and-deathtouch	fail	engine	no item yet: deathtouch damage dealt as -1/-1 counters does not destroy (CR 704.5h)
 scenarios/core/zone-queries.yaml	activation-restriction-no-cards-in-hand-checked-only-on-activation	fail	card	GAP in tmp/fool_s_tome.rs: the "activate only if" condition is left out
 scenarios/core/zone-queries.yaml	crackling-drake-counts-owned-instants-and-sorceries-in-exile-and-graveyard	unsupported	adapter	cast.using
 scenarios/core/zone-queries.yaml	huskburster-swarm-cost-reduction-updates-as-exiled-creatures-enter-and-leave	fail	card	GAP in blb/huskburster_swarm.rs: the cost reduction is left out
@@ -5052,7 +5050,7 @@ scenarios/templates/poison-and-wither-1.yaml	toxic-combat-damage-to-creature-giv
 scenarios/templates/poison-and-wither-1.yaml	toxic-combat-damage-to-player-gives-poison-in-addition-to-life-loss	partial	adapter	object.has, player.counters
 scenarios/templates/poison-and-wither-1.yaml	toxic-n-greater-than-one-uses-n-slot	partial	adapter	object.has, player.counters
 scenarios/templates/poison-and-wither-1.yaml	toxic-noncombat-damage-to-player-gives-no-poison	unsupported	adapter	activate.from
-scenarios/templates/poison-and-wither-1.yaml	wither-combat-damage-puts-minus-counters-on-creature	fail	untriaged	step 4 expect: ram_gang zone is battlefield, not graveyard
+scenarios/templates/poison-and-wither-1.yaml	wither-combat-damage-puts-minus-counters-on-creature	partial	adapter	object.has
 scenarios/templates/poison-and-wither-1.yaml	wither-unblocked-deals-life-loss-not-poison	partial	adapter	player.counters
 scenarios/templates/predefined-tokens-1.yaml	create-tapped-powerstone-token	fail	untriaged	step 7 expect: powerstone tapped is false, not true
 scenarios/templates/predefined-tokens-1.yaml	investigate-creates-clue-token	fail	untriaged	step 8 activate: refused a legal move: Activate(Play { card: "clue", targets: None, pay: None, x: None })

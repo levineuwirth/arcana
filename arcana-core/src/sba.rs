@@ -203,7 +203,7 @@ fn board_is_quiet(state: &GameState) -> bool {
                 let indestructible = c.keywords.contains(&KeywordAbility::Indestructible);
                 if !indestructible
                     && ((obj.damage_marked as i32) >= t
-                        || (obj.damage_marked > 0 && obj.has_deathtouch_damage))
+                        || obj.has_deathtouch_damage)
                 {
                     return false;
                 }
@@ -310,9 +310,14 @@ fn check_creature_graveyard(state: &mut GameState) -> bool {
         let dies_by_damage = !indestructible
             && t > 0
             && (obj.damage_marked as i32) >= t;
+        // CR 704.5h: "it's been dealt damage by a source with deathtouch".
+        // No marked damage is asked for: a source that also has wither or
+        // infect deals its damage as -1/-1 counters (CR 120.3d), and the
+        // creature is destroyed all the same (A1.5jx). The flag is set
+        // only by damage that was dealt (`deal_damage`) and cleared with
+        // the damage, at cleanup or on regeneration.
         let dies_by_deathtouch = !indestructible
             && t > 0
-            && obj.damage_marked > 0
             && obj.has_deathtouch_damage;
         if dies_by_toughness || dies_by_damage || dies_by_deathtouch {
             // Zero toughness puts it into the graveyard without
@@ -372,8 +377,7 @@ fn pending_creature_to_graveyard(state: &GameState) -> bool {
         match state.computed_toughness(obj.id) {
             Some(t) if t <= 0 => true,
             Some(t) if !indestructible && (obj.damage_marked as i32) >= t => true,
-            Some(t) if !indestructible && t > 0
-                && obj.damage_marked > 0 && obj.has_deathtouch_damage => true,
+            Some(t) if !indestructible && t > 0 && obj.has_deathtouch_damage => true,
             _ => false,
         }
     })
