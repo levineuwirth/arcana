@@ -3526,6 +3526,20 @@ fn swiftspear_can_attack_turn_it_enters_via_haste() {
         "Haste creature must be a legal attacker on its first turn");
 }
 
+/// Both players pass once, so the prowess trigger on top of the stack
+/// resolves and the spell under it stays.
+fn resolve_prowess_trigger(
+    mut s: arcana_core::state::GameState, registry: &arcana_core::registry::CardRegistry,
+) -> arcana_core::state::GameState {
+    let n = s.stack_size();
+    for _ in 0..4 {
+        if s.stack_size() < n { break; }
+        s = step(s, Action::PassPriority, registry).0;
+    }
+    assert_eq!(s.stack_size(), n - 1, "one stack object resolved");
+    s
+}
+
 #[test]
 fn swiftspear_prowess_pumps_on_controller_noncreature_cast() {
     let (mut s, registry, ids) = fresh_game();
@@ -3559,8 +3573,11 @@ fn swiftspear_prowess_pumps_on_controller_noncreature_cast() {
         cost_reductions: arcana_core::actions::CostReductions::default(),
     };
     let (s, _) = step(s, cast, &registry);
-    // Prowess fires on SpellCast — at this point (cast announced, on
-    // the stack, not yet resolved) the pump is already live.
+    // Prowess triggers on SpellCast and uses the stack (CR 702.108a,
+    // A1.5dv): nothing until the trigger resolves, above the spell.
+    assert_eq!(s.stack_size(), 2, "the spell and the prowess trigger");
+    assert_eq!(s.computed_power(swift), Some(1), "not pumped while the trigger waits");
+    let s = resolve_prowess_trigger(s, &registry);
     assert_eq!(s.computed_power(swift), Some(2),
         "Prowess pumps power to 2 on controller's noncreature cast");
     assert_eq!(s.computed_toughness(swift), Some(3),
@@ -3640,7 +3657,8 @@ fn swiftspear_prowess_pump_expires_at_end_of_turn() {
         cast_modifier: arcana_core::actions::CastModifier::None,
         cost_reductions: arcana_core::actions::CostReductions::default(),
     };
-    let (mut s, _) = step(s, cast, &registry);
+    let (s, _) = step(s, cast, &registry);
+    let mut s = resolve_prowess_trigger(s, &registry);
     // Pump is live mid-turn.
     assert_eq!(s.computed_power(swift), Some(2));
 

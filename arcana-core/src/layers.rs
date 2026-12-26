@@ -2700,11 +2700,7 @@ impl ContinuousEffectKind {
                 | SelfModification::CantBeBlocked
                 | SelfModification::MustAttack
                 | SelfModification::DontUntap => {}
-                SelfModification::GrantKeyword(kw) => {
-                    if !chars.keywords.contains(kw) {
-                        chars.keywords.push(kw.clone());
-                    }
-                }
+                SelfModification::GrantKeyword(kw) => gain_keyword(chars, kw),
             },
             Self::PumpTarget { power, toughness, .. }
             | Self::AnthemForController { power, toughness, .. }
@@ -2807,11 +2803,7 @@ impl ContinuousEffectKind {
                 let n = state.count_matching_pre_pt(count_filter, source, who) as i32;
                 add_to_pt(chars, per_power * n, per_toughness * n);
             }
-            Self::FilteredGrantKeyword { keyword, .. } => {
-                if !chars.keywords.contains(keyword) {
-                    chars.keywords.push(keyword.clone());
-                }
-            }
+            Self::FilteredGrantKeyword { keyword, .. } => gain_keyword(chars, keyword),
             Self::FilteredRemoveKeyword { keyword, .. } => {
                 chars.keywords.retain(|k| k != keyword);
             }
@@ -2851,11 +2843,7 @@ impl ContinuousEffectKind {
             }
             Self::GrantKeywordTarget { keyword, .. }
             | Self::GrantKeywordToController { keyword, .. }
-            | Self::AttachedCreatureGainsKeyword { keyword } => {
-                if !chars.keywords.contains(keyword) {
-                    chars.keywords.push(keyword.clone());
-                }
-            }
+            | Self::AttachedCreatureGainsKeyword { keyword } => gain_keyword(chars, keyword),
             Self::AttachedCreatureGainsProtection { quality, .. } => {
                 let kw = KeywordAbility::Protection(quality.clone());
                 if !chars.keywords.contains(&kw) {
@@ -2903,6 +2891,15 @@ pub(crate) enum Reach {
     None,
     Only(ObjectId),
     Any,
+}
+
+/// A keyword gained from an effect. An object has most keywords once
+/// however many effects grant them; prowess is counted, because each
+/// instance triggers separately (CR 702.108b).
+fn gain_keyword(chars: &mut Characteristics, keyword: &KeywordAbility) {
+    if matches!(keyword, KeywordAbility::Prowess) || !chars.keywords.contains(keyword) {
+        chars.keywords.push(keyword.clone());
+    }
 }
 
 /// Add a P/T delta to fixed-value characteristics. Leaves
