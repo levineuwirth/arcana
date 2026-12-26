@@ -80,7 +80,7 @@ mod tests {
     fn each_player_is_told_the_others_moves_once_and_no_secrets() {
         let reg = catalog();
         let deck = [some(reg, 10, "Opt"), some(reg, 12, "Memnite"), some(reg, 18, "Island")].concat();
-        let mut core = GameCore::new_two_human(reg, 7, deck.clone(), deck);
+        let mut core = GameCore::new_two_human(reg, 7, deck.clone(), deck, 0);
         let mut told: [Vec<String>; 2] = Default::default();
         let moves = |s: StateResponse| {
             assert!(s.recent.is_empty(), "a duel has no bot: {:?}", s.recent);
@@ -126,7 +126,7 @@ mod tests {
     fn a_hidden_card_is_not_named() {
         let reg = catalog();
         let deck = [some(reg, 20, "Lightning Bolt"), some(reg, 20, "Mountain")].concat();
-        let core = GameCore::new_two_human(reg, 7, deck.clone(), deck);
+        let core = GameCore::new_two_human(reg, 7, deck.clone(), deck, 0);
         let mut state = core.session.state().clone();
         let in_hand = |state: &GameState, name: &str| state.objects.objects_in_zone(Zone::Hand(0))
             .find(|o| reg.interner().resolve(o.characteristics.name) == Some(name)).map(|o| o.id).unwrap();
@@ -161,7 +161,7 @@ mod tests {
     fn a_mulligan_is_told_once() {
         let reg = catalog();
         let deck = some(reg, 40, "Island");
-        let mut core = GameCore::new_two_human(reg, 7, deck.clone(), deck);
+        let mut core = GameCore::new_two_human(reg, 7, deck.clone(), deck, 0);
         core.snapshot_for(0);
         let by = core.awaiting_seat().expect("someone decides first");
         let s = core.snapshot_for(by);

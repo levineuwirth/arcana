@@ -738,7 +738,7 @@ mod tests {
     fn a_networked_game_is_not_saved() {
         let dir = scratch("networked");
         let store = Arc::new(GameStore::new(Some(dir.0.clone())));
-        let mut core = GameCore::new_two_human(catalog(), 3, deck(), deck());
+        let mut core = GameCore::new_two_human(catalog(), 3, deck(), deck(), 0);
         core.keep_in(store.clone());
         for _ in 0..40 {
             let seat = { core.snapshot_for(0); core.awaiting_seat() };

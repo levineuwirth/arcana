@@ -936,7 +936,8 @@ async function fullStore(cdp, fail) {
   if (left) fail(`two changes at once left ${left} more dialog(s) after the first`);
 }
 
-// A duel between this script (the guest) and the page (the host).
+// A duel between this script (the guest) and the page (the host), in which the
+// host goes first: who does is a coin flip, so duels are begun until it is.
 async function hostDuel(base) {
   const post = async (path, body) => {
     const r = await fetch(base + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -944,9 +945,15 @@ async function hostDuel(base) {
     return r.json();
   };
   const deck = await (await fetch(base + "/sample-deck")).json();
-  const host = await post("/lobby/create", { deck });
-  const guest = await post("/lobby/join", { deck, code: host.code });
   const at = (c) => `?code=${encodeURIComponent(c.code)}&seat=${c.seat}&token=${encodeURIComponent(c.token)}`;
+  let host, guest;
+  for (let n = 0; ; n++) {
+    host = await post("/lobby/create", { deck });
+    guest = await post("/lobby/join", { deck, code: host.code });
+    if ((await (await fetch(base + "/m/state" + at(guest))).json()).view.active_player === host.seat) break;
+    await fetch(base + "/m/leave" + at(host), { method: "POST" });
+    if (n > 40) throw new Error("the host never goes first");
+  }
   // The guest has no socket: it says it is there, as a page without one does.
   const here = setInterval(() => fetch(base + "/m/alive" + at(guest)).catch(() => {}), 5000);
   const leave = async () => { clearInterval(here); await fetch(base + "/m/leave" + at(host), { method: "POST" }).catch(() => {}); };
@@ -1136,6 +1143,8 @@ async function duelLog(cdp, base, fail) {
     if (!land) return fail("the guest never played a land");
     await sleep(500);
     const said = await cdp.eval(`G.log.filter((l) => l.cls === "theirs").map((l) => l.text)`);
+    const first = await cdp.eval(`G.log.filter((l) => /go(es)? first$/.test(l.text)).map((l) => l.text)`);
+    if (String(first) !== "You go first") fail(`who goes first is told as ${JSON.stringify(first)}`);
     for (const what of ["Keep this hand", land]) {
       const n = said.filter((t) => t.endsWith(": " + what)).length;
       if (n !== 1) fail(`the guest's "${what}" is in the log ${n} time(s): ${JSON.stringify(said)}`);

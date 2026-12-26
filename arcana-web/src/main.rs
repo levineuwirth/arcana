@@ -2589,6 +2589,51 @@ mod http_tests {
         assert!(body.contains("no match with that code"), "{body}");
     }
 
+    /// The seed of a duel decides both shuffles and who goes first. It is in
+    /// the match's file and in nothing either player is sent.
+    #[tokio::test]
+    async fn no_player_is_sent_the_seed_of_their_duel() {
+        let dir = std::env::temp_dir().join(format!("arcana-web-http-seed-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let state = build_state(catalog(), dir.join("art"), Some(dir.join("matches")), None, None, Some(dir.join("library")));
+        let s = Server { app: router(state), dir };
+        let mut sent = Vec::new();
+        let (_, body) = send(&s, LAN_PEER, "POST", "/lobby/create", lobby_body(good_deck(), None)).await;
+        let host: serde_json::Value = serde_json::from_str(&body).unwrap();
+        let code = host["code"].as_str().unwrap().to_string();
+        sent.push(body);
+        sent.push(send(&s, LAN_PEER, "GET", &format!("/lobby/info?code={code}"), "").await.1);
+        let (_, body) = send(&s, LAN_PEER, "POST", "/lobby/join", lobby_body(good_deck(), Some(&code))).await;
+        let guest: serde_json::Value = serde_json::from_str(&body).unwrap();
+        sent.push(body);
+        sent.push(send(&s, LAN_PEER, "GET", &format!("/lobby/info?code={code}"), "").await.1);
+        let at = |who: &serde_json::Value| format!("?code={code}&seat={}&token={}", who["seat"], who["token"].as_str().unwrap());
+        let mut moved = 0;
+        for _ in 0..12 {
+            for who in [&host, &guest] {
+                let (status, body) = send(&s, LAN_PEER, "GET", &format!("/m/state{}", at(who)), "").await;
+                assert_eq!(status, StatusCode::OK, "{body}");
+                let legal = serde_json::from_str::<serde_json::Value>(&body).unwrap()["view"]["legal"].as_array().unwrap().len();
+                sent.push(body);
+                if legal == 0 { continue; }
+                sent.push(send(&s, LAN_PEER, "GET", &format!("/m/suggest{}", at(who)), "").await.1);
+                let (status, body) = send(&s, LAN_PEER, "POST", &format!("/m/action{}", at(who)), r#"{"index":0}"#).await;
+                assert_eq!(status, StatusCode::OK, "{body}");
+                sent.push(body);
+                moved += 1;
+            }
+        }
+        assert!(moved > 5, "only {moved} moves");
+        // The match's own file has it, by which the search below is known to work.
+        let file = std::fs::read_to_string(s.dir.join(format!("matches/{code}.json"))).unwrap();
+        let seed = serde_json::from_str::<serde_json::Value>(&file).unwrap()["seed"].as_u64().unwrap();
+        let forms = [seed.to_string(), (seed as i64).to_string(), format!("{seed:x}"), format!("{seed:016x}")];
+        assert!(file.contains(&forms[0]));
+        for body in &sent {
+            assert!(!body.contains("\"seed\"") && forms.iter().all(|f| !body.contains(f.as_str())), "the seed is in {body}");
+        }
+    }
+
     #[tokio::test]
     async fn match_routes_refuse_a_bad_seat_token() {
         let s = server("seat", true);

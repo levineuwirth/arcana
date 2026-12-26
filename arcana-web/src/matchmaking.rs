@@ -144,6 +144,15 @@ struct PersistedMatch {
     #[serde(default)]
     commit: String,
     seed: u64,
+    /// The seat that takes the first turn, chosen when the guest joins and
+    /// absent in a lobby's file. Absent too in a match's file from before it
+    /// was chosen, when the host always went first, and read so. A server from
+    /// before then does not know the field and replays every match with the
+    /// host first: where the guest went first it will most likely find a move
+    /// that is not legal and refuse the match, but it could take up another
+    /// game and not notice. That is accepted.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    first: Option<PlayerId>,
     /// The filled seats, in seat order: the host's alone while it is a lobby.
     seats: Vec<PersistedSeat>,
     actions: Vec<Action>,
@@ -508,7 +517,7 @@ impl Matches {
     /// Build the per-match transcript writer handed to its game thread (or `None`
     /// when persistence is off). It records the filled seats only, so a lobby's
     /// transcript holds its host alone.
-    fn persist_writer(&self, code: &str, seed: u64, seats: &[SeatSlot; 2]) -> Option<PersistWriter> {
+    fn persist_writer(&self, code: &str, seed: u64, first: Option<PlayerId>, seats: &[SeatSlot; 2]) -> Option<PersistWriter> {
         let path = self.persist_path(code)?;
         let pseats = seats.iter().filter(|s| s.filled).map(|s| PersistedSeat {
             token: s.token.clone(),
@@ -518,7 +527,7 @@ impl Matches {
         }).collect();
         Some((path, PersistedMatch {
             code: code.to_string(), commit: env!("ARCANA_COMMIT").to_string(),
-            seed, seats: pseats, actions: Vec::new(),
+            seed, first, seats: pseats, actions: Vec::new(),
             auto_pass: Default::default(),
             stops: Default::default(),
         }))
@@ -537,7 +546,7 @@ impl Matches {
     /// The `GameCore` (`!Send` via bots, though two-human has none) is BUILT
     /// INSIDE the thread from `Send` inputs.
     fn spawn_match(
-        reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
+        reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>, first: PlayerId,
         actions: Vec<Action>, auto_pass: [AutoPass; 2], stops: [Stops; 2], code: &str,
         persist: Option<PersistWriter>,
     ) -> Result<mpsc::UnboundedSender<MatchCmd>, String> {
@@ -553,9 +562,9 @@ impl Matches {
                 // unwinding through a poisoned-lock cascade upstream (W-3).
                 let built = crate::contain(&format!("match {code} (build)"), || {
                     let mut core = if actions.is_empty() {
-                        GameCore::new_two_human(reg, seed, deck0, deck1)
+                        GameCore::new_two_human(reg, seed, deck0, deck1, first)
                     } else {
-                        GameCore::resume_two_human(reg, seed, deck0, deck1, &actions)?
+                        GameCore::resume_two_human(reg, seed, deck0, deck1, first, &actions)?
                     };
                     for (seat, level) in (0..).zip(auto_pass) {
                         core.set_auto_pass_for(seat, level);
@@ -636,9 +645,11 @@ impl Matches {
             ([s0, s1], [d0, d1]) => {
                 let seats = [seat_of((s0, d0)), seat_of((s1, d1))];
                 let (deck0, deck1) = (seats[0].deck.clone(), seats[1].deck.clone());
-                let persist = self.persist_writer(&pm.code, pm.seed, &seats);
+                let first = pm.first.unwrap_or(0);
+                if first > 1 { return Err(format!("it says seat {first} went first, of two")); }
+                let persist = self.persist_writer(&pm.code, pm.seed, Some(first), &seats);
                 let tx = Self::spawn_match(
-                    self.reg, pm.seed, deck0, deck1, pm.actions, pm.auto_pass.map(AutoPass::from),
+                    self.reg, pm.seed, deck0, deck1, first, pm.actions, pm.auto_pass.map(AutoPass::from),
                     pm.stops.each_ref().map(|c| stops_of(c)), &pm.code, persist)?;
                 (MatchStatus::Active, seats, Some(tx))
             }
@@ -777,14 +788,15 @@ impl Matches {
         });
         // Persisted from the start, so the code the host shares outlives a
         // restart while the host's Stage keeps polling.
-        if let Some((path, pm)) = self.persist_writer(&code, seed, &self.by_code[&code].seats) {
+        if let Some((path, pm)) = self.persist_writer(&code, seed, None, &self.by_code[&code].seats) {
             write_transcript(&path, &pm, &format!("lobby {code}"));
         }
         Ok(SeatCredentials { code, seat: 0, token })
     }
 
     /// Join an open lobby by `code`, taking seat 1 with `deck`. Builds the
-    /// two-human game (both decks now known) and flips the match to Active.
+    /// two-human game (both decks now known), who goes first decided by
+    /// [`crate::coin_flip`], and flips the match to Active.
     pub fn join(
         &mut self, code: &str, profile: PlayerProfile, identity: DeckIdentity, deck: Vec<CardId>,
     ) -> Result<SeatCredentials, String> {
@@ -805,10 +817,11 @@ impl Matches {
         let (reg, seed) = (self.reg, self.by_code[code].seed);
         let m_ref = &self.by_code[code];
         let (deck0, deck1) = (m_ref.seats[0].deck.clone(), m_ref.seats[1].deck.clone());
-        let persist = self.persist_writer(code, seed, &m_ref.seats);
+        let first = crate::coin_flip(seed);
+        let persist = self.persist_writer(code, seed, Some(first), &m_ref.seats);
         let kickoff = persist.clone();
         let tx = match Self::spawn_match(
-            reg, seed, deck0, deck1, Vec::new(), [AutoPass::default(); 2], [Stops::default(); 2],
+            reg, seed, deck0, deck1, first, Vec::new(), [AutoPass::default(); 2], [Stops::default(); 2],
             code, persist) {
             Ok(tx) => tx,
             Err(e) => {
@@ -1068,6 +1081,7 @@ mod tests {
             code: "RSTR".into(),
             commit: env!("ARCANA_COMMIT").into(),
             seed: 42,
+            first: None,
             seats: vec![
                 PersistedSeat { token: "tok0".into(), name: "Ada".into(),
                     identity: DeckIdentity::default(), deck: deck_names(reg, &deck(reg)) },
@@ -1214,6 +1228,128 @@ mod tests {
             "code": code, "commit": "0000000", "seed": 42,
             "seats": [seat("tok0", "Ada"), seat("tok1", "Ben")], "actions": actions,
         }).to_string()
+    }
+
+    /// Who takes the first turn of a duel is a fair coin flip off its seed: the
+    /// one a solo game makes, over many seeds near half each, and in matches
+    /// made as players make them both seats start. The file says which from
+    /// the moment the guest joins, and each player's log says it once.
+    #[test]
+    fn either_player_can_go_first_and_both_are_told() {
+        let host_first = (0..10_000u64).filter(|&s| crate::coin_flip(s) == 0).count();
+        assert!((4_700..5_300).contains(&host_first), "the host goes first in {host_first} of 10000");
+
+        let reg = leaked_catalog();
+        let dir = state_dir("first");
+        let mut m = Matches::new(reg, 9, Some(dir.clone()));
+        let on_disk = |code: &str| -> serde_json::Value {
+            serde_json::from_str(&std::fs::read_to_string(dir.join(format!("{code}.json"))).unwrap()).unwrap()
+        };
+        let mut started = [0; 2];
+        for _ in 0..24 {
+            let host = m.create(profile("Ada"), DeckIdentity::default(), deck(reg)).unwrap();
+            assert_eq!(on_disk(&host.code).get("first"), None, "nobody is first in a lobby");
+            let guest = m.join(&host.code, profile("Ben"), DeckIdentity::default(), deck(reg)).unwrap();
+            // Before any move, or even a look.
+            let file = on_disk(&host.code);
+            assert_eq!(file["actions"], serde_json::json!([]));
+            let first = file["first"].as_u64().expect("the file says who is first") as usize;
+            started[first] += 1;
+            for (seat, who) in [&host, &guest].into_iter().enumerate() {
+                let s = m.snapshot(&host.code, seat as PlayerId, &who.token).unwrap();
+                assert_eq!(s.view.active_player as usize, first);
+                assert_eq!(s.events, [if seat == first { "You go first" } else { "Opponent goes first" }]);
+                assert!(m.snapshot(&host.code, seat as PlayerId, &who.token).unwrap().events.is_empty(), "told once");
+            }
+            m.leave(&host.code, 0, &host.token).unwrap();
+        }
+        assert!(started.iter().all(|&n| n > 0), "over 24 matches each seat started {started:?} times");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Plays a duel that `first` starts and returns it a step at a time: how
+    /// many moves were made, and the position each seat then sees.
+    fn played(reg: &'static CardRegistry, first: PlayerId) -> (Vec<Action>, Vec<(usize, [StateResponse; 2])>) {
+        let mut core = GameCore::new_two_human(reg, 42, deck(reg), deck(reg), first);
+        let mut steps = Vec::new();
+        for _ in 0..160 {
+            let at = [0, 1].map(|seat| position(core.snapshot_for(seat)));
+            steps.push((core.record().actions.len(), at.clone()));
+            let Some(seat) = core.awaiting_seat() else { break };
+            let legal = &at[seat as usize].view.legal;
+            let i = ["Keep", "Play ", "Cast ", "Attack with "].iter()
+                .find_map(|w| legal.iter().position(|a| a.label.starts_with(w)))
+                .or_else(|| legal.iter().position(|a| a.label != "Concede")).unwrap();
+            core.apply_index_for(seat, i).unwrap();
+        }
+        (core.record().actions.clone(), steps)
+    }
+
+    /// What a seat is shown, without what it is told only once.
+    fn position(mut s: StateResponse) -> StateResponse {
+        (s.events, s.recent, s.seen) = Default::default();
+        s
+    }
+
+    /// A match the guest started comes back from its file at the position it
+    /// was left in, halfway through and at the end.
+    #[test]
+    fn a_match_the_guest_started_is_restored_to_the_same_position() {
+        let reg = leaked_catalog();
+        let (actions, steps) = played(reg, 1);
+        assert_eq!(steps[0].1[0].view.active_player, 1);
+        let (half, end) = (&steps[steps.len() / 2], steps.last().unwrap());
+        assert!(half.1[0].view.turn >= 2 && end.1[0].view.turn > half.1[0].view.turn, "it got somewhere");
+        for (what, (made, seen)) in [("halfway", half), ("at the end", end)] {
+            let dir = state_dir(&format!("guest-first-{made}"));
+            let mut file: serde_json::Value = serde_json::from_str(&transcript("GSTF",
+                serde_json::json!(deck_names(reg, &deck(reg))), serde_json::json!(actions[..*made]))).unwrap();
+            file["first"] = 1.into();
+            std::fs::write(dir.join("GSTF.json"), file.to_string()).unwrap();
+            let mut m = Matches::new(reg, 1, Some(dir.clone()));
+            assert!(m.unrestored().is_empty(), "{what}: {:?}", m.unrestored());
+            for (seat, token) in [(0, "tok0"), (1, "tok1")] {
+                let back = m.snapshot("GSTF", seat, token).unwrap();
+                assert!(back.events.is_empty(), "{what}: a restored match says nothing again: {:?}", back.events);
+                assert!(position(back) == seen[seat as usize], "{what}, seat {seat}: another position");
+            }
+            // And it is still the guest's start once a move is written.
+            let (seat, token) = if seen[0].view.legal.is_empty() { (1, "tok1") } else { (0, "tok0") };
+            m.action("GSTF", seat, token, 0).unwrap();
+            m.snapshot("GSTF", 0, "tok0").unwrap();
+            let kept: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dir.join("GSTF.json")).unwrap()).unwrap();
+            assert_eq!(kept["first"], 1, "{what}");
+            let _ = std::fs::remove_dir_all(&dir);
+        }
+    }
+
+    /// A file from before the field was kept is a match the host started, and
+    /// is restored to where it was. One that names no seat is refused.
+    #[test]
+    fn a_match_file_that_does_not_say_who_started_was_the_hosts() {
+        let reg = leaked_catalog();
+        let (actions, steps) = played(reg, 0);
+        let (made, seen) = steps.last().unwrap();
+        let dir = state_dir("no-first");
+        let old = transcript("OLDF", serde_json::json!(deck_names(reg, &deck(reg))), serde_json::json!(actions[..*made]));
+        assert!(!old.contains("\"first\""));
+        std::fs::write(dir.join("OLDF.json"), &old).unwrap();
+        let mut bad: serde_json::Value = serde_json::from_str(&old).unwrap();
+        (bad["code"], bad["first"]) = ("BADF".into(), 2.into());
+        std::fs::write(dir.join("BADF.json"), bad.to_string()).unwrap();
+        // A match nobody had moved in shows whose turn it is at once.
+        let fresh = transcript("NEWF", serde_json::json!(deck_names(reg, &deck(reg))), serde_json::json!([]));
+        std::fs::write(dir.join("NEWF.json"), fresh).unwrap();
+        let mut m = Matches::new(reg, 1, Some(dir.clone()));
+        let lost = m.unrestored();
+        assert_eq!(lost.iter().map(|u| u.code.as_str()).collect::<Vec<_>>(), ["BADF"], "{lost:?}");
+        assert!(lost[0].why.contains("seat 2 went first"), "{}", lost[0].why);
+        for (seat, token) in [(0, "tok0"), (1, "tok1")] {
+            let back = m.snapshot("OLDF", seat, token).unwrap();
+            assert!(position(back) == seen[seat as usize], "seat {seat}: another position");
+            assert_eq!(m.snapshot("NEWF", seat, token).unwrap().view.active_player, 0);
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// A match's file names its cards and the build that wrote it. Card ids
