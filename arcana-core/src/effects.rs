@@ -2367,12 +2367,8 @@ impl Effect {
                     .unwrap_or(crate::objects::NULL_OBJECT_ID);
                 let Some(had) = state.objects.get(*target).map(|o| o.controller)
                     else { return; };
-                // Control they have already changes nothing now, but it
-                // counts if what gave it to them ends first.
-                if had == *new_controller {
-                    state.give_control(source, *target, *new_controller, Duration::EndOfTurn);
-                    return;
-                }
+                // Added even if they control it already: it changes nothing
+                // now, but counts if what gave it to them ends first.
                 if !state.give_control(source, *target, *new_controller, Duration::Permanent) {
                     return;
                 }
@@ -7818,16 +7814,17 @@ mod tests {
     }
 
     #[test]
-    fn change_control_eot_noop_when_already_controller() {
+    fn change_control_eot_of_ones_own_changes_nothing_and_ends_alike() {
         let mut s = GameState::new(2, 0);
         let c = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
         let before = s.delayed_triggers.len();
-        // Same controller → no-op, no delayed trigger scheduled.
         Effect::ChangeControlEot {
             target: c, new_controller: 0,
         }.execute(&mut s);
         assert_eq!(s.objects.get(c).unwrap().controller, 0);
-        assert_eq!(s.delayed_triggers.len(), before);
+        assert!(!s.event_log.iter().any(|e| matches!(e, GameEvent::ControlChanged { .. })));
+        // It ends when every other control for the turn does.
+        assert_eq!(s.delayed_triggers.len(), before + 1);
     }
 
     #[test]

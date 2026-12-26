@@ -319,7 +319,8 @@ fn each_control_for_a_turn_ends_its_own() {
 }
 
 /// A player who takes control for the turn of what their Aura gave them keeps
-/// it if the Aura leaves, and loses it at cleanup (CR 514.2).
+/// it if the Aura leaves, and loses it when any control for the turn ends: as
+/// the end step begins, until A1.5jn moves them all to cleanup (CR 514.2).
 #[test]
 fn control_for_a_turn_of_what_you_control_outlasts_the_aura() {
     let mut s = GameState::new(2, 0);
@@ -329,7 +330,7 @@ fn control_for_a_turn_of_what_you_control_outlasts_the_aura() {
     assert_eq!(changes(&s), [(c, 1, 0)]);
     destroy(&mut s, aura);
     assert_eq!(who(&s, c), 0);
-    s.expire_end_of_turn_effects();
+    end_step(&mut s);
     assert_eq!(who(&s, c), 1);
 }
 
