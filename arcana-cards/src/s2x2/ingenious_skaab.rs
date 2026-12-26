@@ -3,11 +3,8 @@
 //! Ingenious Skaab — `{2}{U}` 2/3 Zombie Horror.
 //! Prowess.
 //! "{U}: This creature gets +1/-1 until end of turn."
-//!
-//! GAP: "Prowess" — not an expressible KeywordAbility variant for this
-//! card class.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -34,6 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

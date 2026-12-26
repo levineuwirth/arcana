@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Daring Sleuth // Bearer of Overwhelming Truths — {1}{U} Creature — Human Rogue // Human Wizard (2/1)
 //! Front: When you sacrifice a Clue, transform this creature.
-//! Back: Prowess (GAP: Prowess not in engine keyword surface).
+//! Back: Prowess.
 //!   Whenever this creature deals combat damage to a player, investigate.
 //! GAP: "When you sacrifice a Clue" trigger condition not modeled
 //!   (no ZoneChange filter for Clue sacrifice specifically).
-//! GAP: Prowess keyword not in engine keyword surface.
 //! GAP: Back-face-only triggered ability (investigate on combat damage) not modeled.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
@@ -52,8 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             power: Some(PtValue::Fixed(3)),
             toughness: Some(PtValue::Fixed(2)),
-            keywords: vec![],
-            // GAP: Prowess not in engine keyword surface.
+            keywords: vec![KeywordAbility::Prowess],
             ..Default::default()
         },
         spell_ability: None,

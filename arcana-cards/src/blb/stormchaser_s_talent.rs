@@ -3,17 +3,15 @@
 //! Stormchaser's Talent — `{U}` blue Enchantment — Class.
 //!
 //! Level 1: When this Class enters, create a 1/1 blue and red Otter creature token with prowess.
-//!   GAP: Prowess is not in the engine keyword surface; token is created without prowess.
 //!
 //! Level 2 ({3}{U}): When this Class becomes level 2, return target instant or sorcery card
 //!   from your graveyard to your hand.
 //!
 //! Level 3 ({5}{U}): Whenever you cast an instant or sorcery spell, create a 1/1 blue and red
 //!   Otter creature token with prowess.
-//!   GAP: Prowess not in keyword surface; token created without prowess.
 //!   GAP: Level 3 triggered ability fires from level 1 (no level-gate on TriggeredAbilityDef).
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -149,8 +147,7 @@ fn make_otter_token(controller: PlayerId, reg: &CardRegistry) -> Effect {
             colors: ColorSet::blue() | ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: token_subtypes,
-            // GAP: Prowess not in engine keyword surface; omitted.
-            keywords: vec![],
+            keywords: vec![KeywordAbility::Prowess],
             power: Some(PtValue::Fixed(1)),
             toughness: Some(PtValue::Fixed(1)),
             abilities: vec![],

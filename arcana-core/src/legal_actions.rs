@@ -1993,7 +1993,10 @@ pub(crate) fn enumerate_target_selections(
 /// sizes are interleaved so each is represented early; across clauses,
 /// selections run by increasing index sum, a deterministic coverage of
 /// every clause, up to [`MAX_TARGET_SELECTIONS`] in all. Each selection
-/// records its clause lengths. A clause of X or up to X targets takes its
+/// records its clause lengths. A clause whose targets must differ from the
+/// earlier ones ([`crate::targets::Other::EarlierTargets`]) skips what they
+/// chose, so a spell with too few targets to go round is not available. A
+/// clause of X or up to X targets takes its
 /// sizes from `x_value`; with X unknown it keeps the older single empty
 /// selection, which is what the cast sites still get, since they pass none.
 pub(crate) fn enumerate_target_selections_x(
@@ -2024,6 +2027,7 @@ pub(crate) fn enumerate_target_selections_x(
             }
             crate::targets::TargetCount::Exactly(1) => {
                 let choices = req.filter.enumerate_legal(state, source, source_controller);
+                let distinct = req.filter.bars_earlier_targets();
                 let mut next = Vec::new();
                 // Bound the Cartesian product across single-target clauses:
                 // a k-target spell over an n-permanent board is otherwise
@@ -2038,6 +2042,7 @@ pub(crate) fn enumerate_target_selections_x(
                         if !req.matches_choice(choice, state, source, source_controller) {
                             continue;
                         }
+                        if distinct && partial.iter().any(|t| t.is_same_target(choice)) { continue; }
                         let mut extended = partial.clone();
                         extended.push(choice.clone());
                         next.push(extended);
@@ -2109,9 +2114,13 @@ fn enumerate_multi_target_selections(
     let mut index = vec![0usize; counts.len()];
     'sums: for total in 0..=max_sum {
         tuples_with_sum(&counts, 0, total, &mut index, &mut |idx| {
-            let mut targets = Vec::new();
+            let mut targets: Vec<TargetChoice> = Vec::new();
             let mut clause_lengths = Vec::with_capacity(idx.len());
             for (k, &i) in idx.iter().enumerate() {
+                let repeats = |c: &TargetChoice| targets.iter().any(|t| t.is_same_target(c));
+                if requirements[k].filter.bars_earlier_targets() && per_clause[k][i].iter().any(repeats) {
+                    return true;
+                }
                 targets.extend(per_clause[k][i].iter().cloned());
                 clause_lengths.push(per_clause[k][i].len() as u32);
             }
@@ -4375,6 +4384,62 @@ mod tests {
         assert_eq!(sels.len(), 3 * 4);
         assert!(sels.iter().all(|x| x.clause_lengths[0] == 1 && x.targets.len() == 1 + x.clause_lengths[1] as usize));
         assert!(sels.iter().any(|x| x.targets == vec![TargetChoice::Object(ids[0])] && x.clause_lengths == vec![1, 0]));
+    }
+
+    /// "Another target": a clause that says so never has what an earlier one
+    /// chose, whichever way the choice is written. With too few to go round
+    /// nothing is offered. Clauses that don't say it may choose alike
+    /// (CR 601.2c), which `single_target_clauses_keep_the_older_shape` counts.
+    #[test]
+    fn another_target_is_not_an_earlier_one() {
+        use crate::targets::{ControllerConstraint, TargetChoice, TargetCount};
+        let board = |n: usize| {
+            let mut s = GameState::new(2, 0);
+            for _ in 0..n { put(&mut s, 0, Zone::Battlefield, creature_chars(1, 1)); }
+            s
+        };
+        let offered = |n: usize, reqs: &[TargetRequirement]| -> Vec<Vec<TargetChoice>> {
+            let sels = enumerate_target_selections(reqs, &board(n), crate::objects::NULL_OBJECT_ID, 0);
+            for x in &sels {
+                for (i, a) in x.targets.iter().enumerate() {
+                    assert!(!x.targets[..i].iter().any(|b| a.is_same_target(b)), "{x:?}");
+                }
+            }
+            sels.into_iter().map(|x| x.targets).collect()
+        };
+        let one = TargetRequirement::target_creature;
+        let other = || one().other_than_earlier_targets();
+        let of = |count, r: TargetRequirement| TargetRequirement { count, ..r };
+
+        // One target in each clause: every pair, in both orders.
+        let pairs = offered(3, &[one(), other()]);
+        assert_eq!(pairs.len(), 6);
+        assert!(pairs.iter().all(|p| pairs.contains(&vec![p[1].clone(), p[0].clone()])));
+        assert!(offered(1, &[one(), other()]).is_empty());
+        // The third differs from both.
+        assert_eq!(offered(3, &[one(), other(), other()]).len(), 6);
+        assert!(offered(2, &[one(), other(), other()]).is_empty());
+        // "Any target" writes a creature in another way, and it is the same one.
+        let any = TargetRequirement::any_target;
+        assert_eq!(offered(2, &[one(), any().other_than_earlier_targets()]).len(), 2 * (1 + 2));
+        assert_eq!(offered(0, &[any(), any().other_than_earlier_targets()]).len(), 2);
+        // Players.
+        let player = TargetRequirement::target_player;
+        assert_eq!(offered(0, &[player(), player().other_than_earlier_targets()]).len(), 2);
+
+        // Clauses of several targets.
+        let up_to = |n, r| of(TargetCount::UpTo(n), r);
+        assert_eq!(offered(1, &[one(), up_to(1, other())]).len(), 1, "alone, with no other");
+        assert_eq!(offered(3, &[one(), up_to(1, other())]).len(), 3 + 6);
+        assert_eq!(offered(2, &[up_to(1, one()), up_to(1, other())]).len(), 1 + 2 + 2 + 2);
+        let two = |r| of(TargetCount::Exactly(2), r);
+        assert_eq!(offered(3, &[one(), two(other())]).len(), 3);
+        assert!(offered(2, &[one(), two(other())]).is_empty());
+        // Inside another wrapper, and past the bound.
+        let mine = TargetRequirement { filter: other().filter.owned_by(ControllerConstraint::You), ..one() };
+        assert_eq!(offered(3, &[one(), mine]).len(), 6);
+        assert_eq!(offered(40, &[one(), other()]).len(), MAX_TARGET_SELECTIONS);
+        assert_eq!(offered(40, &[one(), up_to(2, other())]).len(), MAX_TARGET_SELECTIONS);
     }
 
     /// A1.5aw: "any number" over a large board is bounded, every size

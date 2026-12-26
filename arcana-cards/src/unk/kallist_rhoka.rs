@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Kallist Rhoka — `{3}{U}{B}` 2/2 Legendary Human Wizard with Deathtouch.
-//! (Prowess is not in the usable keyword surface — GAP.)
+//! Kallist Rhoka — `{3}{U}{B}` 2/2 Legendary Human Wizard with Deathtouch and
+//! Prowess.
 //! "When you cast Kallist Rhoka, you may choose a creature or planeswalker on the
 //! battlefield. Kallist Rhoka becomes a copy of that creature or planeswalker, and that
 //! creature or planeswalker becomes a copy of Kallist Rhoka."
@@ -35,8 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // Prowess not available — only Deathtouch is expressible.
-        keywords: vec![KeywordAbility::Deathtouch],
+        keywords: vec![KeywordAbility::Deathtouch, KeywordAbility::Prowess],
         ..Default::default()
     };
 

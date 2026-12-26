@@ -173,11 +173,14 @@ fn limit_mana_value(
     }
 }
 
-/// The filter a target card or permanent must match, inside any "you own".
+/// The filter a target card or permanent must match, inside any "you own" or
+/// "other than".
 fn object_filter_mut(requirement: &mut crate::targets::TargetRequirement) -> Option<&mut ObjectFilter> {
     use crate::targets::TargetFilter;
     let mut target = &mut requirement.filter;
-    while let TargetFilter::OwnedBy { filter, .. } = target { target = filter; }
+    while let TargetFilter::OwnedBy { filter, .. } | TargetFilter::OtherThan { filter, .. } = target {
+        target = filter;
+    }
     match target {
         TargetFilter::Card { filter, .. } | TargetFilter::SingleGraveyard(filter)
             | TargetFilter::Permanent(filter) => Some(filter),
@@ -1514,12 +1517,13 @@ mod tests {
         };
         let card = || TargetFilter::Card { zone: Zone::Graveyard(0), filter: ObjectFilter::creature() };
         let owned = |f: TargetFilter| f.owned_by(ControllerConstraint::You);
-        let mut requirements: Vec<_> = [card(), owned(card()), owned(owned(card())), TargetFilter::Creature]
+        let mut requirements: Vec<_> = [card(), owned(card()), owned(card().other_than_earlier_targets()), TargetFilter::Creature]
             .map(|filter| TargetRequirement { filter, count: TargetCount::Exactly(1), controller: None }).into();
         lesser_mana_value_than_the_dying(&s, &trig, &mut requirements);
         let limits: Vec<_> = requirements.iter().map(|r| {
             let mut filter = &r.filter;
-            while let TargetFilter::OwnedBy { filter: inner, .. } = filter { filter = inner; }
+            while let TargetFilter::OwnedBy { filter: inner, .. }
+                | TargetFilter::OtherThan { filter: inner, .. } = filter { filter = inner; }
             match filter { TargetFilter::Card { filter, .. } => filter.cmc_condition, _ => None }
         }).collect();
         assert_eq!(limits, [Some(CmcCondition::Lt(3)), Some(CmcCondition::Lt(3)), Some(CmcCondition::Lt(3)), None]);

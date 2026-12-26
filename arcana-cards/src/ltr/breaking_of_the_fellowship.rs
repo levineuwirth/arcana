@@ -32,7 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "Target creature an opponent controls deals damage equal to its power to another target creature that player controls. The Ring tempts you.".into(),
             target_requirements: vec![
                 TargetRequirement::target_creature(),
-                TargetRequirement::target_creature(),
+                TargetRequirement::target_creature().other_than_earlier_targets(),
             ],
             modal: None,
             effect: resolve,

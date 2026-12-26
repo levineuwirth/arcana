@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Noise Marine — `{4}{R}` 3/2 Astartes Warrior.
-//! "Cascade" — not a usable keyword and there is no self-cast trigger to
-//! attach Effect::Cascade to; GAP'd.
+//! "Cascade" — the keyword and its cast trigger (`keywords::cascade_trigger_def`).
 //! "Sonic Blaster — When this creature enters, it deals damage equal to the
 //!  number of spells you've cast this turn to any target."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,12 +35,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Cascade],
         ..Default::default()
     };
-    // GAP: "Cascade" — not a usable keyword; there is no self-cast trigger
-    // condition to attach Effect::Cascade to.
     reg.register(
         CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(2))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

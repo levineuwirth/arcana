@@ -10,7 +10,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetCount, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -27,8 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_spell_ability(SpellAbilityDef {
                 text: "Furious Reprisal deals 2 damage to each of two targets.".into(),
                 target_requirements: vec![
-                    TargetRequirement::any_target(),
-                    TargetRequirement::any_target(),
+                    TargetRequirement { count: TargetCount::Exactly(2), ..TargetRequirement::any_target() },
                 ],
                 modal: None,
                 effect: resolve,

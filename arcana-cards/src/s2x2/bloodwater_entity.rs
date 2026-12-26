@@ -6,10 +6,9 @@
 //! When this creature enters, you may put target instant or sorcery card from
 //! your graveyard on top of your library.
 //!
-//! Flying is a base keyword. Prowess is not in the supported keyword surface
-//! and is GAP'd. The ETB trigger targets an instant or sorcery card in your
-//! graveyard and puts it on top of your library (the "may" is a
-//! resolution-time choice).
+//! Flying and Prowess are keywords. The ETB trigger targets an instant or
+//! sorcery card in your graveyard and puts it on top of your library (the
+//! "may" is a resolution-time choice).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -39,8 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Prowess — not in the supported keyword surface.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
         ..Default::default()
     };
 

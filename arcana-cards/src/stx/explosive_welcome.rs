@@ -29,7 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Explosive Welcome deals 5 damage to any target and 3 damage to any other target. Add {R}{R}{R}.".into(),
                 target_requirements: vec![
                     TargetRequirement::any_target(),
-                    TargetRequirement::any_target(),
+                    TargetRequirement::any_target().other_than_earlier_targets(),
                 ],
                 modal: None,
                 effect: resolve,

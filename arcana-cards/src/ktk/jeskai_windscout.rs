@@ -6,10 +6,6 @@
 //! * Flying
 //! * Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1
 //!   until end of turn.)
-//!
-//! Flying is faithful. Prowess is not a usable KeywordAbility variant in this
-//! card class (and there is no dedicated trigger condition for it in the
-//! demonstrated API), so it is GAP'd — only Flying is emitted.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -33,8 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: Prowess is not an available KeywordAbility variant for this class.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
         ..Default::default()
     };
 

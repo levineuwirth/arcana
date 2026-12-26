@@ -5,11 +5,10 @@
 //!
 //! Oracle:
 //! * Trample (base keyword).
-//! * Prowess — NOT in the usable KeywordAbility surface; GAP'd.
+//! * Prowess.
 //! * Whenever Elsha deals combat damage to a player, create that many 1/1
-//!   white Monk creature tokens. (Wired; the count comes from the combat
-//!   damage dealt. FIDELITY GAP: the tokens' own prowess keyword is not in the
-//!   usable KeywordAbility surface, so the tokens are made without it.)
+//!   white Monk creature tokens with prowess. (Wired; the count comes from
+//!   the combat damage dealt.)
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -40,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Trample],
+        keywords: vec![KeywordAbility::Trample, KeywordAbility::Prowess],
         ..Default::default()
     };
 
@@ -77,9 +76,7 @@ fn make_monks(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
                 subtypes,
                 power: Some(PtValue::Fixed(1)),
                 toughness: Some(PtValue::Fixed(1)),
-                // FIDELITY GAP: token's printed Prowess is not in the usable
-                // KeywordAbility surface.
-                keywords: vec![],
+                keywords: vec![KeywordAbility::Prowess],
                 abilities: vec![],
             },
         });

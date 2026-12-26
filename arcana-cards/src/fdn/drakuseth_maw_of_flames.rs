@@ -56,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 // The "3 damage to each of up to two other targets".
                 TargetRequirement {
-                    filter: TargetFilter::AnyTarget,
+                    filter: TargetFilter::AnyTarget.other_than_earlier_targets(),
                     count: TargetCount::UpTo(2),
                     controller: None,
                 },

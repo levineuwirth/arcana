@@ -4,13 +4,10 @@
 //!
 //! # Rules references
 //!
-//! * CR 702.107 — Prowess. Whenever you cast a noncreature spell, this
+//! * CR 702.108 — Prowess. Whenever you cast a noncreature spell, this
 //!   creature gets +1/+1 until end of turn.
-//!
-//! Prowess is not among the demonstrated `KeywordAbility` variants, so this
-//! card is registered without the keyword pending engine support. The verify
-//! pipeline will flag the gap.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -32,7 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Dragon-Style Twins — `{3}{R}{R}` 3/3 red Human Monk with Double strike.
-//! GAP: Prowess is not in the usable KeywordAbility surface for this card
-//! class; the "+1/+1 on noncreature cast" static is omitted.
+//! Dragon-Style Twins — `{3}{R}{R}` 3/3 red Human Monk with Double strike
+//! and Prowess.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -26,8 +25,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess not available; only Double strike expressed.
-        keywords: vec![KeywordAbility::DoubleStrike],
+        keywords: vec![KeywordAbility::DoubleStrike, KeywordAbility::Prowess],
         ..Default::default()
     };
 

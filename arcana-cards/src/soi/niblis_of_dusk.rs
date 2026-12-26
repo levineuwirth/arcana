@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Niblis of Dusk — `{2}{U}` 2/1 Creature — Spirit.
 //! Flying.
-//! Prowess — GAP: Prowess is not an expressible KeywordAbility variant.
+//! Prowess.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -23,9 +23,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: Prowess is not in the usable KeywordAbility surface; only
-        // Flying is emitted.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(CardDefinition::new(name, chars))

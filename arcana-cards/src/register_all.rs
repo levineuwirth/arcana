@@ -310,7 +310,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::aer::vengeful_rebel::register(reg); n += 1;
     // --- mh2 ---
     crate::mh2::murktide_regent::register(reg); n += 1;
-    crate::mh2::shardless_agent::register(reg); n += 1;
+    readers.push(crate::mh2::shardless_agent::register(reg)); n += 1;
     crate::mh2::jade_avenger::register(reg); n += 1;
     crate::mh2::arcbound_prototype::register(reg); n += 1;
     crate::mh2::healer_s_flock::register(reg); n += 1;
@@ -370,7 +370,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::mh2::skyblade_s_boon::register(reg); n += 1;
     crate::mh2::dakkon_shadow_slayer::register(reg); n += 1;
     crate::mh2::geyadrone_dihada::register(reg); n += 1;
-    crate::mh2::ethersworn_sphinx::register(reg); n += 1;
+    readers.push(crate::mh2::ethersworn_sphinx::register(reg)); n += 1;
     crate::mh2::sanctifier_en_vec::register(reg); n += 1;
     crate::mh2::archfiend_of_sorrows::register(reg); n += 1;
     crate::mh2::chrome_courier::register(reg); n += 1;
@@ -10800,7 +10800,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::clb::jaheira_friend_of_the_forest::register(reg); n += 1;
     crate::clb::pursued_whale::register(reg); n += 1;
     readers.push(crate::clb::calculating_lich::register(reg)); n += 1;
-    crate::clb::aurora_phoenix::register(reg); n += 1;
+    readers.push(crate::clb::aurora_phoenix::register(reg)); n += 1;
     crate::clb::guildsworn_prowler::register(reg); n += 1;
     crate::clb::zellix_sanity_flayer::register(reg); n += 1;
     crate::clb::halsin_emerald_archdruid::register(reg); n += 1;
@@ -10811,7 +10811,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     readers.push(crate::clb::battle_angels_of_tyr::register(reg)); n += 1;
     crate::clb::plague_spitter::register(reg); n += 1;
     crate::clb::raphael_fiendish_savior::register(reg); n += 1;
-    crate::clb::sweet_gum_recluse::register(reg); n += 1;
+    readers.push(crate::clb::sweet_gum_recluse::register(reg)); n += 1;
     readers.push(crate::clb::rug_of_smothering::register(reg)); n += 1;
     crate::clb::goblin_spymaster::register(reg); n += 1;
     crate::clb::squad_commander::register(reg); n += 1;
@@ -13520,8 +13520,8 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmr::goblin_trailblazer::register(reg); n += 1;
     crate::cmr::seraph_of_dawn::register(reg); n += 1;
     crate::cmr::volcanic_dragon::register(reg); n += 1;
-    crate::cmr::apex_devastator::register(reg); n += 1;
-    crate::cmr::maelstrom_colossus::register(reg); n += 1;
+    readers.push(crate::cmr::apex_devastator::register(reg)); n += 1;
+    readers.push(crate::cmr::maelstrom_colossus::register(reg)); n += 1;
     crate::cmr::lumengrid_gargoyle::register(reg); n += 1;
     crate::cmr::explosion_of_riches::register(reg); n += 1;
     crate::cmr::reshape_the_earth::register(reg); n += 1;
@@ -13616,7 +13616,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmr::frenzied_saddlebrute::register(reg); n += 1;
     crate::cmr::gnostro_voice_of_the_crags::register(reg); n += 1;
     crate::cmr::amareth_the_lustrous::register(reg); n += 1;
-    crate::cmr::boarding_party::register(reg); n += 1;
+    readers.push(crate::cmr::boarding_party::register(reg)); n += 1;
     crate::cmr::gilt_leaf_winnower::register(reg); n += 1;
     crate::cmr::patron_of_the_valiant::register(reg); n += 1;
     crate::cmr::anara_wolvid_familiar::register(reg); n += 1;
@@ -13634,7 +13634,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmr::squad_captain::register(reg); n += 1;
     crate::cmr::krark_the_thumbless::register(reg); n += 1;
     crate::cmr::slinn_voda_the_rising_deep::register(reg); n += 1;
-    crate::cmr::sakashima_s_protege::register(reg); n += 1;
+    readers.push(crate::cmr::sakashima_s_protege::register(reg)); n += 1;
     crate::cmr::nadier_agent_of_the_duskenel::register(reg); n += 1;
     crate::cmr::ich_tekik_salvage_splicer::register(reg); n += 1;
     crate::cmr::stormtide_leviathan::register(reg); n += 1;
@@ -13667,7 +13667,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmr::opposition_agent::register(reg); n += 1;
     crate::cmr::elvish_dreadlord::register(reg); n += 1;
     crate::cmr::meloku_the_clouded_mirror::register(reg); n += 1;
-    crate::cmr::imoti_celebrant_of_bounty::register(reg); n += 1;
+    readers.push(crate::cmr::imoti_celebrant_of_bounty::register(reg)); n += 1;
     crate::cmr::revenant::register(reg); n += 1;
     crate::cmr::kinsbaile_courier::register(reg); n += 1;
     crate::cmr::kangee_s_lieutenant::register(reg); n += 1;
@@ -13858,7 +13858,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::sos::textbook_tabulator::register(reg); n += 1;
     crate::sos::cuboid_colony::register(reg); n += 1;
     crate::sos::tenured_concocter::register(reg); n += 1;
-    crate::sos::quandrix_the_proof::register(reg); n += 1;
+    readers.push(crate::sos::quandrix_the_proof::register(reg)); n += 1;
     crate::sos::imperious_inkmage::register(reg); n += 1;
     crate::sos::mindful_biomancer::register(reg); n += 1;
     crate::sos::practiced_scrollsmith::register(reg); n += 1;
@@ -14272,7 +14272,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s40k::plasmancer::register(reg); n += 1;
     readers.push(crate::s40k::termagant_swarm::register(reg)); n += 1;
     crate::s40k::arco_flagellant::register(reg); n += 1;
-    crate::s40k::noise_marine::register(reg); n += 1;
+    readers.push(crate::s40k::noise_marine::register(reg)); n += 1;
     crate::s40k::herald_of_slaanesh::register(reg); n += 1;
     crate::s40k::grey_knight_paragon::register(reg); n += 1;
     crate::s40k::space_marine_devastator::register(reg); n += 1;
@@ -14334,7 +14334,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s40k::redemptor_dreadnought::register(reg); n += 1;
     crate::s40k::haruspex::register(reg); n += 1;
     crate::s40k::royal_warden::register(reg); n += 1;
-    crate::s40k::heralds_of_tzeentch::register(reg); n += 1;
+    readers.push(crate::s40k::heralds_of_tzeentch::register(reg)); n += 1;
     crate::s40k::ghyrson_starn_kelermorph::register(reg); n += 1;
     readers.push(crate::s40k::genestealer_locus::register(reg)); n += 1;
     crate::s40k::chronomancer::register(reg); n += 1;
@@ -14665,7 +14665,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::mh1::ice_fang_coatl::register(reg); n += 1;
     crate::mh1::treetop_ambusher::register(reg); n += 1;
     crate::mh1::hogaak_arisen_necropolis::register(reg); n += 1;
-    crate::mh1::the_first_sliver::register(reg); n += 1;
+    readers.push(crate::mh1::the_first_sliver::register(reg)); n += 1;
     crate::mh1::alpine_guide::register(reg); n += 1;
     crate::mh1::abominable_treefolk::register(reg); n += 1;
     crate::mh1::gluttonous_slug::register(reg); n += 1;
@@ -14913,7 +14913,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::neo::silver_fur_master::register(reg); n += 1;
     crate::neo::brilliant_restoration::register(reg); n += 1;
     // --- pca ---
-    crate::pca::enlisted_wurm::register(reg); n += 1;
+    readers.push(crate::pca::enlisted_wurm::register(reg)); n += 1;
     crate::pca::thunder_thrash_elder::register(reg); n += 1;
     crate::pca::armored_griffin::register(reg); n += 1;
     crate::pca::arc_trail::register(reg); n += 1;
@@ -14941,7 +14941,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::pca::dimir_infiltrator::register(reg); n += 1;
     crate::pca::sakashima_s_student::register(reg); n += 1;
     readers.push(crate::pca::okiba_gang_shinobi::register(reg)); n += 1;
-    crate::pca::kathari_remnant::register(reg); n += 1;
+    readers.push(crate::pca::kathari_remnant::register(reg)); n += 1;
     crate::pca::dragonlair_spider::register(reg); n += 1;
     crate::pca::gluttonous_slime::register(reg); n += 1;
     crate::pca::ink_eyes_servant_of_oni::register(reg); n += 1;
@@ -16608,7 +16608,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::ecc::tree_of_perdition::register(reg); n += 1;
     crate::ecc::selvala_heart_of_the_wilds::register(reg); n += 1;
     readers.push(crate::ecc::dusk_urchins::register(reg)); n += 1;
-    crate::ecc::maelstrom_wanderer::register(reg); n += 1;
+    readers.push(crate::ecc::maelstrom_wanderer::register(reg)); n += 1;
     crate::ecc::endurance::register(reg); n += 1;
     crate::ecc::grave_titan::register(reg); n += 1;
     crate::ecc::devoted_druid::register(reg); n += 1;
@@ -18718,7 +18718,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     readers.push(crate::mh3::nulldrifter::register(reg)); n += 1;
     crate::mh3::ocelot_pride::register(reg); n += 1;
     crate::mh3::nightshade_dryad::register(reg); n += 1;
-    crate::mh3::annoyed_altisaur::register(reg); n += 1;
+    readers.push(crate::mh3::annoyed_altisaur::register(reg)); n += 1;
     crate::mh3::hydra_trainer::register(reg); n += 1;
     crate::mh3::nyxborn_unicorn::register(reg); n += 1;
     crate::mh3::golden_tail_trainer::register(reg); n += 1;
@@ -20176,7 +20176,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::c17::spirit_of_the_hearth::register(reg); n += 1;
     crate::c17::drana_kalastria_bloodchief::register(reg); n += 1;
     crate::c17::kolaghan_the_storm_s_fury::register(reg); n += 1;
-    crate::c17::etherium_horn_sorcerer::register(reg); n += 1;
+    readers.push(crate::c17::etherium_horn_sorcerer::register(reg)); n += 1;
     crate::c17::raksha_golden_cub::register(reg); n += 1;
     crate::c17::qasali_slingers::register(reg); n += 1;
     crate::c17::broodmate_dragon::register(reg); n += 1;
@@ -21208,7 +21208,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::m3c::coram_the_undertaker::register(reg); n += 1;
     readers.push(crate::m3c::rampant_frogantua::register(reg)); n += 1;
     crate::m3c::bismuth_mindrender::register(reg); n += 1;
-    crate::m3c::bloodbraid_challenger::register(reg); n += 1;
+    readers.push(crate::m3c::bloodbraid_challenger::register(reg)); n += 1;
     readers.push(crate::m3c::barrowgoyf::register(reg)); n += 1;
     crate::m3c::blaster_hulk::register(reg); n += 1;
     crate::m3c::chittering_dispatcher::register(reg); n += 1;

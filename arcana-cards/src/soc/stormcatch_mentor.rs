@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Stormcatch Mentor — `{U}{R}` 1/1 Otter Wizard with Haste.
-//! Prowess (GAP: not in supported keyword surface).
+//! Prowess.
 //! Instant and sorcery spells you cast cost {1} less to cast (GAP: static
 //! cost reduction not expressible).
 
@@ -26,8 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: Prowess is not in the supported KeywordAbility surface.
-        keywords: vec![KeywordAbility::Haste],
+        keywords: vec![KeywordAbility::Haste, KeywordAbility::Prowess],
         ..Default::default()
     };
     // GAP: static "Instant and sorcery spells you cast cost {1} less to cast"

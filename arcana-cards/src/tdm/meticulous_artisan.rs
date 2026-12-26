@@ -1,13 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Meticulous Artisan — `{3}{R}` 3/3 Djinn Artificer.
+//! Prowess.
 //! When this creature enters, create a Treasure token.
-//!
-//! GAP: keyword — "Prowess" is not a usable `KeywordAbility` variant for this
-//! card class (the noncreature-spell pump is not in the demonstrated surface);
-//! that ability is omitted.
 
-use arcana_core::effects::{CommodityToken, Effect};
+use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,6 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet::default(),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

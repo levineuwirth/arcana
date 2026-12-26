@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Bloodbraid Challenger — `{3}{R}{G}` 4/3 Elf Berserker with Haste.
-//! Cascade and Escape are cast-time mechanics not in the usable
-//! KeywordAbility surface for this card class.
+//! Cascade is the keyword and its cast trigger
+//! (`keywords::cascade_trigger_def`). Escape is a cast-time mechanic not in the
+//! usable KeywordAbility surface for this card class.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -26,12 +28,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Haste],
+        keywords: vec![KeywordAbility::Haste, KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    // GAP: Cascade — cast trigger, not in the usable keyword surface for this class.
     // GAP: Escape—{3}{R}{G}, Exile three other cards from your graveyard — alternative
     //      cast cost, not in the usable keyword surface.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

@@ -6,11 +6,11 @@
 //! * Haste.
 //! * Cascade.
 //!
-//! Haste is a base characteristic. Cascade is not in the usable keyword
-//! surface for this card class and there is no listed self-cast trigger
-//! condition on which to hang `Effect::Cascade`, so it is GAP'd.
+//! Haste is a base characteristic. Cascade is the keyword and its cast trigger
+//! (`keywords::cascade_trigger_def`).
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -32,11 +32,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Haste],
+        keywords: vec![KeywordAbility::Haste, KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    // GAP: Cascade — not in the usable keyword surface and no listed
-    // self-cast trigger condition to drive Effect::Cascade.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }
