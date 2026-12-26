@@ -66,6 +66,8 @@
 //   - in the deckbuilder, once (dark, 1000 px), with a seeded deck open: every
 //     stat meter's fill is drawn, with a height and a width in proportion to
 //     the share it was given;
+//   - in the deckbuilder, once (dark, 1000 px): the cards found are reached,
+//     moved between and added from the keyboard, and read by name and count;
 //   - in the library, once (dark, 1000 px): only the lists that can be played
 //     are shown until the rest are asked for; a list opens to its cards;
 //     "Play against" and the hub's "Choose from the library" set the two
@@ -499,7 +501,8 @@ async function topBar(cdp, path, fail) {
 }
 
 async function press(cdp, key) {
-  const k = { Escape: ["Escape", 27, ""], Enter: ["Enter", 13, "\r"], Tab: ["Tab", 9, ""] }[key];
+  const k = { Escape: ["Escape", 27, ""], Enter: ["Enter", 13, "\r"], Tab: ["Tab", 9, ""],
+    " ": ["Space", 32, " "], ArrowRight: ["ArrowRight", 39, ""], ArrowDown: ["ArrowDown", 40, ""] }[key];
   await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", key, code: k[0], windowsVirtualKeyCode: k[1], text: k[2] });
   await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key, code: k[0], windowsVirtualKeyCode: k[1] });
   await sleep(50);
@@ -1262,6 +1265,41 @@ async function cardSearch(cdp, fail) {
   if (r.cards.lands || !r.cards.red || !r.cards.other) fail(`red without the land button found ${JSON.stringify(r.cards)}`);
 }
 
+// The cards a search finds, from the keyboard alone: one stop for Tab, the
+// arrows between them, Enter and the space bar to add one, with the keyboard
+// left on it; and a name and a count for a screen reader, as the browser
+// itself works them out.
+async function tileKeys(cdp, base, fail) {
+  const loaded = cdp.once("Page.loadEventFired", 60000);
+  await cdp.send("Page.navigate", { url: base + "/deck" });
+  await loaded;
+  const until = async (what, ms) => { for (let t = 0; t < ms; t += 50) { if (await cdp.eval(what)) return true; await sleep(50); } return false; };
+  if (!(await until(`document.querySelectorAll("#results .ac-card").length > 20`, 10000))) return fail("the deckbuilder found no cards");
+  const at = `(() => { const tiles = [...document.querySelectorAll("#results .ac-card")], e = document.activeElement, i = tiles.indexOf(e);
+    return { i, id: i < 0 ? null : Number(e.dataset.cardId), stops: tiles.filter((t) => t.tabIndex === 0).length, ring: i >= 0 && getComputedStyle(e).outlineStyle !== "none",
+      across: tiles.filter((t) => t.offsetTop === tiles[0].offsetTop).length, shown: document.getElementById("pv").textContent,
+      name: i < 0 ? "" : window._lastResults[i].name, has: i < 0 ? 0 : (main.get(window._lastResults[i].id) || { count: 0 }).count }; })()`;
+  await cdp.eval(`document.getElementById("cacheall").disabled = false; document.getElementById("cacheall").focus()`);
+  await press(cdp, "Tab");
+  const first = await cdp.eval(at);
+  if (first.i !== 0 || first.stops !== 1 || !first.ring) return fail(`Tab into the results reached ${JSON.stringify(first)}`);
+  if (!first.shown.includes(first.name)) fail(`the preview of a card reached by Tab says ${JSON.stringify(first.shown.slice(0, 80))}`);
+  await press(cdp, "ArrowRight");
+  await press(cdp, "ArrowDown");
+  const moved = await cdp.eval(at);
+  if (moved.i !== 1 + moved.across || moved.stops !== 1) fail(`right and down from the first of ${moved.across} across reached ${JSON.stringify(moved)}`);
+  await press(cdp, "Enter");
+  await press(cdp, " ");
+  const added = await cdp.eval(at);
+  if (added.has !== 2 || added.id !== moved.id) fail(`Enter and the space bar on ${moved.name} left ${JSON.stringify(added)}`);
+  const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+  const read = nodes.filter((n) => n.role && n.role.value === "button" && n.name && n.name.value.startsWith(added.name + ", "));
+  if (read.length !== 1 || !read[0].name.value.endsWith("2 in the deck")) fail(`a screen reader is told ${JSON.stringify(read.map((n) => n.name.value))} of ${added.name}`);
+  await press(cdp, "Tab");
+  const left = await cdp.eval(at);
+  if (left.i >= 0) fail(`Tab out of the results stayed on ${JSON.stringify(left)}`);
+}
+
 // The deckbuilder's stat meters, on a seeded deck (A5.2 review, P2): each
 // fill is drawn, in proportion to the share it was given.
 async function deckMeters(cdp, base, fail) {
@@ -1833,6 +1871,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("Concede check", () => staleConcede(cdp, fail));
     }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("card search", () => cardSearch(cdp, fail));
+    if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("card tiles", () => tileKeys(cdp, base, fail));
     if (pageName === "games" && theme === "dark" && w === 1000 && seededLibrary) await guard("games list", () => gamesList(cdp, fail));
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
     if (pageName === "decks" && theme === "dark" && w === 1000) {

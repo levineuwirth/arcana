@@ -154,7 +154,7 @@
         <button type="button" id="cacheall" class="ghost" title="Download + cache the entire catalog's art via Scryfall bulk data (~20k cards / ~2 GB, one-time; fast parallel download; persists + works offline)">Download all art</button>
         <span id="cacheart-msg" class="muted"></span>
       </div>
-      <div id="results" class="grid"><span class="empty">Search the catalog to add cards.</span></div>
+      <div id="results" class="grid" role="group" aria-label="Cards found. Arrow keys move between them, Enter adds one to the deck."><span class="empty">Search the catalog to add cards.</span></div>
     </section>
 
     <aside id="preview" class="panel"><div id="pv" class="pv-empty">Hover a card to preview it.</div></aside>
@@ -203,7 +203,32 @@ function tile(info) {
     onClick: () => addCard(main, info),
   });
   el.addEventListener("mouseenter", () => previewCard(info));
-  return el;
+  el.addEventListener("focus", () => { previewCard(info); reachTile(el); });
+  return Arcana.asButton(el, tileLabel(info, have ? have.count : 0));
+}
+/** A tile in words: what its picture shows, and how many the deck has. */
+function tileLabel(info, count) {
+  const said = [info.name, info.type_line];
+  if (!info.is_land) said.push("mana value " + info.mana_value);
+  if (info.power != null) said.push(info.power + "/" + info.toughness);
+  said.push(count + " in the deck");
+  return said.filter(Boolean).join(", ");
+}
+// The results are one stop for Tab, which would otherwise go through every
+// card found on its way to the deck; the arrow keys, Home and End move in them.
+function reachTile(el) {
+  for (const t of document.querySelectorAll('#results .ac-card[tabindex="0"]')) t.tabIndex = -1;
+  el.tabIndex = 0;
+}
+function moveInResults(e) {
+  const tiles = [...document.querySelectorAll("#results .ac-card")], at = tiles.indexOf(document.activeElement);
+  if (at < 0 || e.ctrlKey || e.metaKey || e.altKey) return;
+  // As many to a row as share the first one's top.
+  const across = tiles.filter((t) => t.offsetTop === tiles[0].offsetTop).length;
+  const to = { ArrowLeft: at - 1, ArrowRight: at + 1, ArrowUp: at - across, ArrowDown: at + across, Home: 0, End: tiles.length - 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  if (tiles[to]) tiles[to].focus();
 }
 
 // ---- deck ops (generic over a map: main or side) ----
@@ -422,9 +447,14 @@ async function search() {
 }
 function renderResults(results) {
   const box = document.getElementById("results");
+  // Drawn again after each card added: the keyboard stays on the card it was on.
+  const held = box.querySelector('.ac-card[tabindex="0"]'), id = held && held.dataset.cardId, focused = held === document.activeElement;
   box.innerHTML = "";
   if (!results.length) { box.innerHTML = '<span class="empty">No matches.</span>'; return; }
   for (const info of results) box.appendChild(tile(info));
+  const tiles = [...box.children], again = tiles.find((t) => t.dataset.cardId === id);
+  reachTile(again || tiles[0]);
+  if (focused && again) again.focus({ preventScroll: true });
 }
 
 // ---- deck library (versioned, lineage-aware store; see Arcana.Decks) ----
@@ -634,6 +664,7 @@ function buildColorPips() {
 buildColorPips();
 
 // ---- wire ----
+document.getElementById("results").addEventListener("keydown", moveInResults);
 document.getElementById("search").onsubmit = (e) => { e.preventDefault(); search(); };
 document.getElementById("cacheart").onclick = cacheArt;
 document.getElementById("cacheall").onclick = downloadAllArt;

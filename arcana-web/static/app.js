@@ -293,6 +293,20 @@
     return card;
   };
 
+  /** Make a card that takes a click a button for the keyboard and a screen
+      reader too, read as `label`. */
+  Arcana.asButton = function (card, label) {
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", label);
+    card.onkeydown = (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault(); e.stopPropagation();
+      if (!e.repeat) card.click();
+    };
+    return card;
+  };
+
   function fallback(name, data) {
     const fb = document.createElement("div");
     fb.className = "ac-fallback";

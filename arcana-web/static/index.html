@@ -1284,10 +1284,7 @@ function closeCards() { $("cards").hidden = true; cardsOpen = searching = null; 
 const closing = ["Close", closeCards];
 function face(c, opts) {
   if (c.face_down) { const b = h("div", "blank"); b.title = "Exiled face down"; return b; }
-  const e = A.renderCard(c, Object.assign({ onClick: () => A.Zoom.show(c) }, opts, { tapped: false }));
-  e.tabIndex = 0; e.setAttribute("role", "button"); e.setAttribute("aria-label", c.name);
-  e.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); e.click(); } };
-  return e;
+  return A.asButton(A.renderCard(c, Object.assign({ onClick: () => A.Zoom.show(c) }, opts, { tapped: false })), c.name);
 }
 const openPile = (title, cards) => openCards("pile", title, plural(cards.length, "card"), closing, h("div", "faces", null, ...cards.map((c) => face(c))));
 function openLibrary() {
