@@ -807,6 +807,20 @@ impl ContinuousEffect {
         }
     }
 
+    /// Build "you control enchanted [permanent]" (Control Magic), layer 2.
+    /// A printed static: it applies while the Aura is on the battlefield,
+    /// with nothing on the stack, and ends as the Aura leaves.
+    pub fn attached_control(source: ObjectId, duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L2Control,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::AttachedControl,
+        }
+    }
+
     /// Build an "enchanted/equipped creature can't be blocked" marker
     /// (Aqueous Form). Follows `source.attached_to`.
     pub fn attached_cant_be_blocked(source: ObjectId, duration: Duration) -> Self {
@@ -1750,6 +1764,18 @@ pub enum ContinuousEffectKind {
     /// of [`Self::CantBeBlocked`]; follows `source.attached_to`;
     /// consumed by [`GameState::cant_be_blocked`].
     AttachedCreatureCantBeBlocked,
+    /// Layer 2 — "You control enchanted creature" (Control Magic, Steal
+    /// Artifact): the controller of the source controls what it is attached
+    /// to. Follows `source.attached_to` and the source's own controller. A
+    /// marker to the characteristics pipeline, since a controller is not a
+    /// characteristic: [`GameState::refresh_control`] applies it.
+    AttachedControl,
+    /// Layer 2 — "Gain control of target creature": `player` controls
+    /// `target`. What [`crate::effects::Effect::ChangeControl`] and
+    /// [`crate::effects::Effect::ChangeControlEot`] add; a printed static
+    /// uses [`Self::AttachedControl`]. Applied by
+    /// [`GameState::refresh_control`], as that one is.
+    ControlTarget { target: ObjectId, player: PlayerId },
     /// Layer 7b — "Enchanted creature has base power and toughness
     /// X/Y" / Zendikon-style "becomes an X/Y creature" (Ensoul
     /// Artifact, Lignify, Guardian Zendikon). SETS base P/T (contrast
@@ -2164,6 +2190,8 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedControl
+            | Self::ControlTarget { .. }
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
             | Self::AttachedCreatureGrantsTriggered { .. }
@@ -2275,6 +2303,8 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedControl
+            | Self::ControlTarget { .. }
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
             | Self::AttachedCreatureGrantsTriggered { .. }
@@ -2372,6 +2402,8 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedControl
+            | Self::ControlTarget { .. }
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
             | Self::AttachedCreatureGrantsTriggered { .. }
@@ -2441,6 +2473,8 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantsActivated { .. }
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedControl
+            | Self::ControlTarget { .. }
             | Self::AttachedCreatureSetsPt { .. }
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
@@ -2494,6 +2528,7 @@ impl ContinuousEffectKind {
             | Self::SetLandTypesTarget { target, .. }
             | Self::SetCardTypesTarget { target, .. }
             | Self::AddSupertypesTarget { target, .. }
+            | Self::ControlTarget { target, .. }
             | Self::DontUntapTarget { target, .. } => Some(target),
             Self::ConditionalSelf { .. }
             | Self::AnthemForController { .. }
@@ -2521,6 +2556,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantsActivated { .. }
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedControl
             | Self::AttachedCreatureSetsPt { .. }
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
@@ -2580,6 +2616,8 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureCantAttack
             | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedControl
+            | Self::ControlTarget { .. }
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureEveryCreatureType
@@ -2784,6 +2822,8 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedControl
+            | Self::ControlTarget { .. }
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
             | Self::AttachedCreatureGrantsTriggered { .. }
@@ -3026,6 +3066,7 @@ impl CacheReads {
             | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureSetColors { .. } | K::AttachedCreatureCantAttack
             | K::AttachedCreatureCantBlock | K::AttachedCreatureGrantsActivated { .. }
             | K::AttachedCreatureDontUntap | K::AttachedCreatureCantBeBlocked
+            | K::AttachedControl | K::ControlTarget { .. }
             | K::AttachedCreatureSetsPt { .. } | K::AttachedCreatureGrantsTriggered { .. }
             | K::DontUntapTarget { .. } | K::AttackTax { .. } | K::MaxHandSize { .. }
             | K::PlayFromTopOfLibrary => {}
@@ -3115,6 +3156,14 @@ impl EffectList {
         let p = &*self.prepared;
         p.by_layer[p.starts[li] as usize..p.starts[li + 1] as usize]
             .iter().map(move |&i| &self.effects[i as usize])
+    }
+
+    /// The control-changing effects (layer 2), live or not, in timestamp
+    /// order.
+    pub(crate) fn control_changing(&self) -> impl Iterator<Item = &ContinuousEffect> + '_ {
+        const L2: usize = 1;
+        debug_assert_eq!(Layer::all_in_order()[L2], Layer::L2Control);
+        self.layer(L2)
     }
 
     /// The "loses all abilities" effects, live or not, in list order.
@@ -3280,7 +3329,9 @@ impl GameState {
             return;
         }
         effect.timestamp = self.next_timestamp();
+        let changes_control = effect.layer == Layer::L2Control;
         self.continuous_effects.push(effect);
+        if changes_control { self.refresh_control(); }
     }
 
     /// Is a live "loses all abilities" effect aimed at `id`
@@ -3345,7 +3396,9 @@ impl GameState {
             }
         }
         if !added.is_empty() {
+            let changes_control = added.iter().any(|e| e.layer == Layer::L2Control);
             self.continuous_effects.modify(|v| v.extend(added));
+            if changes_control { self.refresh_control(); }
         }
     }
 
@@ -3432,8 +3485,14 @@ impl GameState {
     {
         let before = self.continuous_effects.len();
         let mut pred = pred;
+        let mut changes_control = false;
         // `pred(e)` returns true for "remove".
-        self.continuous_effects.retain(|e| !pred(e));
+        self.continuous_effects.retain(|e| {
+            let remove = pred(e);
+            changes_control |= remove && e.layer == Layer::L2Control;
+            !remove
+        });
+        if changes_control { self.refresh_control(); }
         before - self.continuous_effects.len()
     }
 

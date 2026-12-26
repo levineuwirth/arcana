@@ -3,24 +3,18 @@
 //! Domineer — `{1}{U}{U}` enchantment — Aura.
 //! "Enchant artifact creature. You control enchanted artifact creature."
 //!
-//! Control-change Aura (Control Magic class): on ETB (id 1) the engine has
-//! already attached the Aura, so the host is `source.attached_to`; we
-//! `ChangeControl` it to the Aura's controller. When the Aura leaves (id 2)
-//! we revert control to the host's owner. The "enchant artifact creature"
-//! restriction is approximated by enchant creature (the caster's choice
-//! honors it in practice).
+//! "You control enchanted artifact creature" is a static ability: control
+//! changes as the Aura is attached and goes back as it leaves, with no
+//! trigger (A1.5jm). The "enchant artifact creature" restriction is
+//! approximated by enchant creature (the caster's choice honors it in
+//! practice).
 
-use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Domineer");
@@ -39,54 +33,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // NOTE: "enchant artifact creature" approximated by enchant creature
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Creature)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_gain_control,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfLeavesBattlefield,
-                intervening_if: None,
-                effect: leaves_revert_control,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(vec![ContinuousEffect::attached_control(
+                NULL_OBJECT_ID,
+                Duration::WhileSourceOnBattlefield,
+            )]),
     )
-}
-
-fn etb_gain_control(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(host) = state.object_or_lki(trig.source).and_then(|o| o.attached_to) else {
-        return Vec::new();
-    };
-    vec![Effect::ChangeControl {
-        target: host,
-        new_controller: trig.controller,
-    }]
-}
-
-fn leaves_revert_control(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(host) = state.object_or_lki(trig.source).and_then(|o| o.attached_to) else {
-        return Vec::new();
-    };
-    let Some(owner) = state.object_or_lki(host).map(|o| o.owner) else {
-        return Vec::new();
-    };
-    vec![Effect::ChangeControl {
-        target: host,
-        new_controller: owner,
-    }]
 }

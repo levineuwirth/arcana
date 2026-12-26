@@ -33,7 +33,7 @@ use std::process::{Command, ExitCode};
 use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
-    damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
+    control_aura_reason, damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
     graveyard_whose_reason, permanent_card_reason, single_graveyard_reason, stub_reason_with_oracle,
     token_name_reason, type_mask_reason,
 };
@@ -377,6 +377,7 @@ fn outcomes_batched<'a>(
             .or_else(|| type_mask_reason(&oracle, &src))
             .or_else(|| permanent_card_reason(&oracle, &src))
             .or_else(|| graveyard_whose_reason(&src))
+            .or_else(|| control_aura_reason(&oracle, &src))
             .or_else(|| single_graveyard_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
@@ -660,7 +661,11 @@ fn verify_one(
     if let Some(reason) = graveyard_whose_reason(source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
-    // Layer 3i: "from a single graveyard" written as any graveyard's cards.
+    // Layer 3i: "You control enchanted …" that is not a static ability (A1.5jm).
+    if let Some(reason) = control_aura_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3k: "from a single graveyard" written as any graveyard's cards.
     if let Some(reason) = single_graveyard_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }

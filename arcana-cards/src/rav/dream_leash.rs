@@ -4,23 +4,17 @@
 //! "Enchant permanent. You can't choose an untapped permanent as this
 //!  spell's target as you cast it. You control enchanted permanent."
 //!
-//! Control-change Aura over any permanent (mirrors Control Magic). On ETB
-//! (id 1) the host is `source.attached_to`; we `ChangeControl` it to the Aura's
-//! controller, reverting on leave (id 2). The "can't choose an untapped
-//! permanent as you cast it" cast-targeting restriction has no expressible
-//! hook — GAP.
+//! "You control enchanted permanent" is a static ability: control changes as
+//! the Aura is attached and goes back as it leaves, with no trigger (A1.5jm).
+//! GAP: the "can't choose an untapped permanent as you cast it"
+//! cast-targeting restriction has no expressible hook.
 
-use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Dream Leash");
@@ -40,54 +34,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // cast-targeting tap restriction hook on with_enchant.
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Permanent(ObjectFilter::permanent()))
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_gain_control,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 2,
-                trigger_condition: TriggerCondition::SelfLeavesBattlefield,
-                intervening_if: None,
-                effect: leaves_revert_control,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(vec![ContinuousEffect::attached_control(
+                NULL_OBJECT_ID,
+                Duration::WhileSourceOnBattlefield,
+            )]),
     )
-}
-
-fn etb_gain_control(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(host) = state.object_or_lki(trig.source).and_then(|o| o.attached_to) else {
-        return Vec::new();
-    };
-    vec![Effect::ChangeControl {
-        target: host,
-        new_controller: trig.controller,
-    }]
-}
-
-fn leaves_revert_control(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(host) = state.object_or_lki(trig.source).and_then(|o| o.attached_to) else {
-        return Vec::new();
-    };
-    let Some(owner) = state.object_or_lki(host).map(|o| o.owner) else {
-        return Vec::new();
-    };
-    vec![Effect::ChangeControl {
-        target: host,
-        new_controller: owner,
-    }]
 }
