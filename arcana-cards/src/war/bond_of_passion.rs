@@ -27,6 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {
                 text: "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Bond of Passion deals 2 damage to any other target.".into(),
+                // GAP: "any other target". The second target can be the creature.
                 target_requirements: vec![
                     TargetRequirement::target_creature(),
                     TargetRequirement::any_target(),
