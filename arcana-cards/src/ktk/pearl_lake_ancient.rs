@@ -24,8 +24,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(7)),
-        // GAP: Prowess — not in the supported keyword surface.
-        keywords: vec![KeywordAbility::Flash],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Prowess],
         ..Default::default()
     };
     // GAP: "This spell can't be countered." — no can't-be-countered static in

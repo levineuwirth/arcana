@@ -5,15 +5,13 @@
 //! Cascade.
 //! Instant and sorcery spells you cast from your hand have cascade.
 //!
-//! GAP: Cascade is not a usable KeywordAbility variant and its "When you cast
-//! this spell" cast-trigger has no battlefield TriggerCondition — recorded but
-//! unwired. (Effect::Cascade exists but only as a resolution body, with no
-//! cast-trigger hook to fire it.)
+//! Cascade is the keyword and its cast trigger (`keywords::cascade_trigger_def`).
 //! GAP (static): "Instant and sorcery spells you cast from your hand have
 //! cascade" is a pure continuous ability granting an ability to a class of
 //! spells — not a triggered/activated ability and not expressible here.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,9 +34,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(6)),
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Trample],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Trample, KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

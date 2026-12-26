@@ -4,15 +4,16 @@
 //!
 //! # Rules references
 //!
-//! * CR 702.84 — Cascade. When you cast this spell, exile cards from the top
+//! * CR 702.85 — Cascade. When you cast this spell, exile cards from the top
 //!   of your library until you exile a nonland card that costs less. You may
 //!   cast it without paying its mana cost. Put the exiled cards on the bottom
 //!   in a random order. Multiple instances each trigger separately.
 //!
-//! Cascade is not among the demonstrated `KeywordAbility` variants, so this
-//! card is registered as a vanilla creature pending engine support. The verify
-//! pipeline will flag the gap.
+//! Each of the four instances is the keyword and its own cast trigger
+//! (`keywords::cascade_trigger_def`).
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -34,9 +35,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(10)),
         toughness: Some(PtValue::Fixed(10)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Cascade, KeywordAbility::Cascade, KeywordAbility::Cascade, KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1))
+            .with_triggered_ability(cascade_trigger_def(2))
+            .with_triggered_ability(cascade_trigger_def(3))
+            .with_triggered_ability(cascade_trigger_def(4)),
+    )
 }

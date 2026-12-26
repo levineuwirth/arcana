@@ -4,6 +4,7 @@
 //! Prowess.
 //! Afflict 2.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -27,8 +28,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: Prowess and Afflict are not in the usable KeywordAbility surface.
-        keywords: vec![],
+        // GAP: Afflict is not in the usable KeywordAbility surface.
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -488,6 +488,10 @@ fn evergreen_variant(scryfall_kw: &str) -> Option<&'static str> {
         // rules text) → dropped like Cycling/Ward, asserted by neither
         // (Pass 4.4b made it a real graveyard activated ability).
         "changeling" => "Changeling",
+        // A1.5le — prowess is engine-side from the keyword alone; cascade
+        // is the keyword and a `cascade_trigger_def` (layer 3 counts those).
+        "prowess" => "Prowess",
+        "cascade" => "Cascade",
         // Pass 3.8 — Banding recognized (choice-control; Phase-1
         // inert, documented DEBT). Asserted like any unit keyword.
         "banding" => "Banding",
@@ -1281,6 +1285,16 @@ mod tests {
         }), "");
         // Flying + Vigilance map; Ward is parametrised → dropped.
         assert_eq!(e.keywords, vec!["Flying", "Vigilance"]);
+    }
+
+    #[test]
+    fn prowess_and_cascade_are_asserted() {
+        let e = Expected::from_row(&row(|r| {
+            r.name = "Etherium-Horn Sorcerer".into();
+            r.type_line = "Artifact Creature — Minotaur Wizard".into();
+            r.keywords = vec!["Cascade".into(), "Prowess".into(), "Escape".into()];
+        }), "");
+        assert_eq!(e.keywords, vec!["Cascade", "Prowess"]);
     }
 
     #[test]

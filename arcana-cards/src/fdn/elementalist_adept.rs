@@ -3,8 +3,7 @@
 //! Elementalist Adept — `{1}{U}` 2/1 Human Wizard.
 //! Flash. Prowess.
 //!
-//! Flash is a base keyword. Prowess is not an available KeywordAbility
-//! variant, so it is GAP'd.
+//! Both are keywords.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -12,8 +11,6 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
-// GAP: Prowess — not an available KeywordAbility variant (would be a cast-a-
-// noncreature-spell self-pump trigger), emitted with Flash only.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Elementalist Adept");
@@ -31,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Flash],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Prowess],
         ..Default::default()
     };
 

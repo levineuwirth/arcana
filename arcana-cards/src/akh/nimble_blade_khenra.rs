@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Nimble-Blade Khenra — `{1}{R}` 1/3 Jackal Warrior.
-//! Has Prowess (keyword not yet in engine API; best-effort stub).
+//! Prowess.
 //!
 //! # Rules references
 //!
 //! * Prowess — Whenever you cast a noncreature spell, this creature gets
-//!   +1/+1 until end of turn. Not expressible with current KeywordAbility
-//!   variants; verify pipeline will flag for human routing.
+//!   +1/+1 until end of turn.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -30,7 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

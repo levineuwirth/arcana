@@ -736,6 +736,37 @@ pub fn control_for_the_turn_reason(oracle: &str, source: &str) -> Option<String>
     ))
 }
 
+/// Prowess or cascade printed as the card's own keyword and left out
+/// (A1.5le). The engine has both: `KeywordAbility::Prowess` is the whole of
+/// prowess, and cascade is `KeywordAbility::Cascade` with one
+/// `keywords::cascade_trigger_def` for each printed instance. A keyword a
+/// card grants, or gives a token, is in a sentence and is not counted.
+pub fn printed_keyword_reason(oracle: &str, source: &str) -> Option<String> {
+    let text = crate::classifier::strip_reminder_text(oracle).to_lowercase();
+    let printed = |kw: &str| text.lines()
+        .filter(|l| !l.contains('.') && !l.contains(':'))
+        .flat_map(|l| l.split([',', ';']))
+        .filter(|item| item.trim() == kw)
+        .count();
+    let clean = strip_comments(source);
+    if printed("prowess") > 0 && !mentions_variant(&clean, "Prowess") {
+        return Some("layer-3 printed-keyword: the oracle prints prowess but the card does not list \
+            KeywordAbility::Prowess — list it in `keywords`; the engine does the rest, so write \
+            no SpellCast trigger for it".to_string());
+    }
+    let cascades = printed("cascade");
+    let wired = clean.matches("cascade_trigger_def(").count();
+    if cascades > wired {
+        return Some(format!(
+            "layer-3 printed-keyword: the oracle prints cascade {cascades} time(s) but the card \
+             chains {wired} cascade trigger(s) — list KeywordAbility::Cascade and chain \
+             .with_triggered_ability(arcana_core::keywords::cascade_trigger_def(<id>)) once for \
+             each instance"
+        ));
+    }
+    None
+}
+
 /// A requirement that targets a card in a graveyard and does not say whose
 /// (A1.5cz). `Zone::Graveyard(0)` is the kind of zone, not player 0's, so it
 /// reaches every graveyard whatever the text says.
@@ -1225,6 +1256,36 @@ mod tests {
             include_str!("../../arcana-cards/src/m12/mind_control.rs")).is_none());
         assert!(control_aura_reason("Gain control of target creature.", trigger).is_none());
         assert!(control_aura_reason("When you control enchanted creature, draw.", trigger).is_none());
+    }
+
+    #[test]
+    fn a_printed_prowess_or_cascade_has_to_be_wired() {
+        let reason = printed_keyword_reason;
+        let listed = "keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],";
+        let prowess = "Flying, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)";
+        assert!(reason(prowess, listed).is_none());
+        assert!(reason(prowess, "keywords: vec![KeywordAbility::Flying], // GAP: KeywordAbility::Prowess")
+            .is_some_and(|r| r.contains("KeywordAbility::Prowess")));
+        // Written out as a trigger: the keyword is still missing.
+        assert!(reason("Prowess", "TriggerCondition::SpellCast { .. } effect: prowess_pump").is_some());
+        // A token's prowess and a granted prowess are sentences.
+        for says in ["Create a 1/1 white Monk creature token with prowess.",
+            "Other creatures you control have prowess.",
+            "{1}{R}: Target creature gains prowess until end of turn."] {
+            assert!(reason(says, "keywords: vec![],").is_none(), "{says}");
+        }
+        let one = "keywords: vec![KeywordAbility::Cascade], .with_triggered_ability(cascade_trigger_def(1))";
+        let two = format!("{one} .with_triggered_ability(cascade_trigger_def(2))");
+        let cascade = "Reach, trample\nCascade (When you cast this spell, exile cards from the top of your library.)";
+        assert!(reason(cascade, one).is_none());
+        assert!(reason(cascade, "keywords: vec![KeywordAbility::Cascade],")
+            .is_some_and(|r| r.contains("1 time(s)") && r.contains("0 cascade trigger(s)")));
+        assert!(reason(cascade, "// cascade_trigger_def(1)").is_some());
+        let twice = "Creatures you control have haste.\nCascade, cascade";
+        assert!(reason(twice, &two).is_none());
+        assert!(reason(twice, one).is_some_and(|r| r.contains("2 time(s)")));
+        assert!(reason("Sliver spells you cast have cascade.", "keywords: vec![],").is_none());
+        assert!(reason("Flying", "keywords: vec![KeywordAbility::Flying],").is_none());
     }
 
     #[test]

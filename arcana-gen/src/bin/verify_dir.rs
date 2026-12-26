@@ -35,7 +35,8 @@ use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
     control_aura_reason, control_for_the_turn_reason, damage_recipient_reason,
     damage_source_reason, dynamic_literal_reason, graveyard_whose_reason, permanent_card_reason,
-    side_reason, single_graveyard_reason, stub_reason_with_oracle, token_name_reason, type_mask_reason,
+    printed_keyword_reason, side_reason, single_graveyard_reason, stub_reason_with_oracle,
+    token_name_reason, type_mask_reason,
 };
 use arcana_gen::structural::{render_harness, Expected};
 use arcana_gen::verify::{
@@ -381,6 +382,7 @@ fn outcomes_batched<'a>(
             .or_else(|| control_for_the_turn_reason(&oracle, &src))
             .or_else(|| single_graveyard_reason(&oracle, &src))
             .or_else(|| side_reason(&oracle, &src))
+            .or_else(|| printed_keyword_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -677,6 +679,10 @@ fn verify_one(
     }
     // Layer 3l: another side's permanents, or everyone's (A1.5kq).
     if let Some(reason) = side_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3m: prowess or cascade printed and left out (A1.5le).
+    if let Some(reason) = printed_keyword_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 
