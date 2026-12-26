@@ -784,10 +784,10 @@ impl CardDefinition {
     /// effect is empty because the engine performs the attach. Pair it
     /// with the static/triggered abilities the Aura grants while
     /// attached (Layer-6 `ContinuousEffect::attached_*`, ETB triggers,
-    /// etc.) the same way Equipment does. Auras with a controller
-    /// restriction ("enchant creature you control") or a player /
-    /// non-creature enchant clause should set `spell_ability` directly
-    /// with the appropriate [`TargetRequirement`].
+    /// etc.) the same way Equipment does. The filter says whose as well:
+    /// "enchant creature you control" is `TargetFilter::Permanent` with
+    /// `ObjectFilter::creature().controlled_by(ControllerConstraint::You)`,
+    /// where `TargetFilter::Creature` would take anyone's (A1.5kq).
     pub fn with_enchant(mut self, filter: crate::targets::TargetFilter) -> Self {
         self.spell_ability = Some(SpellAbilityDef {
             text: "Enchant".into(),

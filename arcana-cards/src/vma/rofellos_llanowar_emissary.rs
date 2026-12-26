@@ -12,6 +12,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -54,7 +55,7 @@ fn add_green_per_forest(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let forest_filter = script::subtype_filter(reg, "Forest");
+    let forest_filter = script::subtype_filter(reg, "Forest").controlled_by(ControllerConstraint::You);
     let n = script::count_matching(state, &forest_filter, ctx.controller);
     let mana = vec![ManaUnit::plain(ManaColor::Green, ctx.source); n as usize];
     if mana.is_empty() {

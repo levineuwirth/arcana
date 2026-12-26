@@ -12,6 +12,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -56,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn make_soldiers(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let soldier = reg.interner().lookup("Soldier").unwrap_or_default();
-    let filter = script::subtype_filter(reg, "Soldier");
+    let filter = script::subtype_filter(reg, "Soldier").controlled_by(ControllerConstraint::You);
     let ids = script::ids_matching(state, &filter, trig.controller);
     if ids.is_empty() {
         return Vec::new();

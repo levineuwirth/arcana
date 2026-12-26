@@ -84,16 +84,15 @@ fn attack_sweep(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
     // event-specific player the conditions:: helpers cannot reach): the
     // sweep only happens if the defending player controls no Walls.
     let wall_filter =
-        script::subtype_filter(reg, "Wall").controlled_by(ControllerConstraint::Opponent);
-    if script::count_matching(state, &wall_filter, trig.controller) > 0 {
+        script::subtype_filter(reg, "Wall").controlled_by(ControllerConstraint::You);
+    if script::count_matching(state, &wall_filter, defender) > 0 {
         return Vec::new();
     }
     // 2 damage to each creature without flying that player controls.
     let targets_filter = ObjectFilter::creature()
-        .controlled_by(ControllerConstraint::Opponent)
+        .controlled_by(ControllerConstraint::You)
         .without_keyword(KeywordAbility::Flying);
-    let ids = script::ids_matching(state, &targets_filter, trig.controller);
-    let _ = defender;
+    let ids = script::ids_matching(state, &targets_filter, defender);
     if ids.is_empty() {
         return Vec::new();
     }

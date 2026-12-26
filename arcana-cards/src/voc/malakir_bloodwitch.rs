@@ -16,6 +16,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -58,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn etb_drain(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let n = script::count_matching(
         state,
-        &script::subtype_filter(reg, "Vampire"),
+        &script::subtype_filter(reg, "Vampire").controlled_by(ControllerConstraint::You),
         trig.controller,
     );
     if n == 0 {

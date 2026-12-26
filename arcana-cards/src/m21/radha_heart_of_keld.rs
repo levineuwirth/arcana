@@ -19,7 +19,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -71,7 +71,7 @@ fn pump_by_lands(
 ) -> Vec<Effect> {
     let x = script::count_matching(
         state,
-        &ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+        &ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into()),
         ctx.controller,
     ) as i32;
     vec![Effect::Pump {

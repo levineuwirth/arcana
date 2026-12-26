@@ -137,13 +137,13 @@ fn chapter_ii(
     _: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Player(_p) = target else { return Vec::new(); };
+    let TargetChoice::Player(p) = target else { return Vec::new(); };
     let ids = script::ids_matching(
         state,
         &ObjectFilter::permanent()
             .without_types(TypeLine::LAND.into())
-            .controlled_by(ControllerConstraint::Opponent),
-        trig.controller,
+            .controlled_by(ControllerConstraint::You),
+        *p,
     );
     // GAP: "don't untap during controller's next untap step" — not in catalog
     ids.into_iter()

@@ -174,7 +174,7 @@ fn chapter_iii(
         return Vec::new();
     };
     let filter = ObjectFilter::creature()
-        .controlled_by(ControllerConstraint::Opponent)
+        .controlled_by(ControllerConstraint::You)
         .tapped_only();
     let count = script::count_matching(state, &filter, *opp);
     vec![Effect::DrawCards {

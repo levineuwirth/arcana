@@ -74,7 +74,7 @@ fn landfall_set_pt(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry
     };
     let lands = script::count_matching(
         state,
-        &ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+        &ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into()),
         trig.controller,
     );
     let pt: i32 = if lands >= 6 { 6 } else { 3 };

@@ -6,9 +6,8 @@
 //! Morph {1}{W}.
 //!
 //! Morph is not in the usable keyword set (GAP). The combat-damage
-//! trigger destroys a target enchantment; the "that player controls"
-//! restriction can't be tied to the damaged player at target-selection
-//! time, so the target is any enchantment (best-effort) and the "may"
+//! trigger destroys target enchantment an opponent controls (with three or
+//! more players the filter can't name the damaged player) and the "may"
 //! optionality is a GAP.
 
 use arcana_core::effects::Effect;
@@ -17,7 +16,8 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -47,8 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: "you may" optionality and "that player controls"
-            // restriction not modeled — destroys any target enchantment.
+            // GAP: "you may"; and with three or more players, any opponent's: the
+            // filter can't name the damaged player.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -63,6 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
+                            .controlled_by(ControllerConstraint::Opponent)
                             .with_types(TypeLine::ENCHANTMENT.into()),
                     ),
                     count: TargetCount::UpTo(1),

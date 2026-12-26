@@ -174,7 +174,7 @@ fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) ->
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     // "If you control a creature with power 4 or greater, draw two cards."
     let filter = ObjectFilter::creature()
-        .controlled_by(ControllerConstraint::You)
+        .controlled_by(ControllerConstraint::Player(trig.controller))
         .with_min_power(4);
     vec![Effect::Conditional {
         condition: Condition::ControlPermanentMatching(filter),

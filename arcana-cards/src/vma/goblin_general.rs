@@ -11,6 +11,7 @@ use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -53,7 +54,7 @@ fn on_attack_pump_goblins(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Goblin");
+    let filter = script::subtype_filter(reg, "Goblin").controlled_by(ControllerConstraint::You);
     let ids = script::ids_matching(state, &filter, trig.controller);
     vec![Effect::ForEach {
         targets: ids,

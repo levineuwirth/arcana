@@ -22,7 +22,8 @@ use arcana_core::registry::{
 use arcana_core::replacement::ReplacementDuration;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -44,10 +45,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        // NOTE: "land you control" approximated by caster's land choice.
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Permanent(
-                ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+                ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into()),
             ))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,

@@ -4,10 +4,6 @@
 //! "Whenever this creature attacks, each opponent who doesn't control an Elf
 //! loses 1 life."
 //!
-//! GAP: "each opponent who doesn't control an Elf" — conditional per-opponent
-//! filter (checking whether that opponent has an Elf) requires per-player
-//! board inspection. Using script::opponents + script::count_matching to
-//! approximate: subtract those who have an Elf.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -63,7 +59,7 @@ fn on_attacks(
         .into_iter()
         .filter_map(|p| {
             let elf_filter = script::subtype_filter(reg, "Elf")
-                .controlled_by(ControllerConstraint::Any);
+                .controlled_by(ControllerConstraint::You);
             let elves = script::count_matching(state, &elf_filter, p);
             if elves == 0 {
                 Some(Effect::LoseLife { player: p, amount: 1 })
