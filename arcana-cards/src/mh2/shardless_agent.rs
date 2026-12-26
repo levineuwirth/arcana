@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Shardless Agent — `{1}{G}{U}` 2/2 Artifact Creature — Human Rogue with Cascade.
-//! Planechase 2012 / Modern Horizons 2 uncommon; a blue-green artifact creature
-//! whose Cascade ability (exile cards until finding a cheaper nonland, cast it free)
-//! is not representable with the current keyword API.
-//! Best-effort: Cascade is omitted; verify pipeline should flag the gap.
+//! Planechase 2012 / Modern Horizons 2 uncommon; a blue-green artifact creature.
+//! Cascade is the keyword and its cast trigger (`keywords::cascade_trigger_def`).
 //! Type line includes both ARTIFACT and CREATURE.
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -28,9 +28,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

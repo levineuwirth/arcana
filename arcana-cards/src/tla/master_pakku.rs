@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Master Pakku — `{1}{U}` 1/3 Legendary Creature — Human Advisor Ally.
 //!
-//! * Prowess — not in the usable keyword surface; GAP'd.
+//! * Prowess.
 //! * "Whenever Master Pakku becomes tapped, target player mills X
 //!   cards, where X is the number of Lesson cards in your graveyard."
 //!   — SelfBecomesTapped trigger; X computed via graveyard_matching on
 //!   the Lesson subtype.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -44,10 +44,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 
-    // GAP: Prowess — not in the usable keyword surface.
 
     reg.register(
         CardDefinition::new(name, chars)

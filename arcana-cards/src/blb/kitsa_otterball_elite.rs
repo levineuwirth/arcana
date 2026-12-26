@@ -3,8 +3,7 @@
 //! Kitsa, Otterball Elite — `{1}{U}` 1/3 Legendary Otter Wizard.
 //!
 //! * Vigilance.
-//! * GAP (static): Prowess — not in the supported `KeywordAbility` surface and
-//!   has no triggered/activated form expressible here.
+//! * Prowess.
 //! * `{T}`: Draw a card, then discard a card.
 //! * `{2}, {T}`: Copy target instant or sorcery spell you control. (You may
 //!   choose new targets for the copy.) Activate only if Kitsa's power is 3 or
@@ -42,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Vigilance, KeywordAbility::Prowess],
         ..Default::default()
     };
 

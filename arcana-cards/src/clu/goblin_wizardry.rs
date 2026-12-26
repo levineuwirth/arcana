@@ -3,10 +3,9 @@
 //! Goblin Wizardry — `{3}{R}` instant. "Create two 1/1 red Goblin Wizard
 //! creature tokens with prowess."
 //!
-//! Prowess is not in the engine's KeywordAbility enum — emit tokens without it
-//! and GAP the prowess rider.
+//! The tokens have prowess.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -56,8 +55,7 @@ fn resolve(
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: prowess is not in KeywordAbility enum.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         abilities: vec![],
     };
     vec![

@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Elsha of the Infinite — `{2}{U}{R}{W}` 3/3 Legendary Djinn Monk.
 //!
-//! All three non-bones abilities are GAP'd:
-//! * "Prowess" — not in the KeywordAbility surface (keyword line empty).
+//! Prowess is a keyword. The two other abilities are GAP'd:
 //! * "You may look at the top card of your library any time." — a static
 //!   information permission with no expressible primitive.
 //! * "You may cast noncreature spells from the top of your library; if you
@@ -12,6 +11,7 @@
 //!
 //! Only the bones are emitted.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,6 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(CardDefinition::new(name, chars))

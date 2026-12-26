@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Heartfire Immolator — `{1}{R}` 2/2 Creature — Human Wizard.
-//! Prowess. (not in usable keyword surface — GAP)
+//! Prowess.
 //! {R}, Sacrifice this creature: It deals damage equal to its power to
 //! target creature or planeswalker.
 //!
-//! Prowess is GAP'd. The sacrifice-pinger activation is wired: cost is
+//! The sacrifice-pinger activation is wired: cost is
 //! {R} + sacrifice self, and it deals damage equal to its power (read at
 //! resolution) to a target creature or planeswalker.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -32,7 +32,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(wizard);
 
-    // GAP: Prowess — not in the usable keyword surface.
 
     let chars = Characteristics {
         name,
@@ -42,6 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -3,8 +3,7 @@
 //! Dragon Bell Monk — `{2}{W}` 2/2 white Human Monk.
 //! Vigilance; Prowess.
 //!
-//! GAP: Prowess is not in the usable KeywordAbility surface for this class.
-//! Only Vigilance is emitted.
+//! Both are keywords.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -27,7 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Vigilance, KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(CardDefinition::new(name, chars))

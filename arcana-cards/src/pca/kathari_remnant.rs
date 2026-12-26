@@ -3,10 +3,10 @@
 //! Kathari Remnant — {2}{U}{B} 0/1 Creature — Bird Skeleton.
 //! Flying.
 //! {B}: Regenerate this creature.
-//! Cascade (GAP — Cascade is not a KeywordAbility, and there is no
-//! self-cast TriggerCondition to hang the Effect::Cascade body on).
+//! Cascade (the keyword and its cast trigger, `keywords::cascade_trigger_def`).
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -32,12 +32,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(0)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Cascade],
         ..Default::default()
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1))
+            .with_activated_ability(ActivatedAbilityDef {
             text: "{B}: Regenerate this creature.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{B}").expect("valid cost"),

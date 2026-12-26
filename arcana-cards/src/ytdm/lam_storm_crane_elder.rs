@@ -2,14 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Lam, Storm Crane Elder — `{2}{W}{W}` 3/3 Legendary Human Monk.
 //!
-//! * "Prowess" — not a supported KeywordAbility for this card class, GAP
-//!   (keywords left empty).
+//! * "Prowess".
 //! * "Whenever you cast a noncreature spell, conjure a card named Monastery
 //!   Mentor onto the battlefield." — the SpellCast trigger (noncreature, You) is
 //!   wired, but Conjure is an Arena-only mechanic with no Effect variant, so the
 //!   effect body is GAP'd.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -38,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess is not a supported KeywordAbility for this card class.
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

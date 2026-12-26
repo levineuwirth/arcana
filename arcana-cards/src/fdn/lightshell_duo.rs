@@ -2,11 +2,10 @@
 // SPDX-License-Identifier: MIT
 //! Lightshell Duo — `{3}{U}` 3/4 Rat Otter.
 //!
-//! Prowess. (GAP — Prowess is not in the usable KeywordAbility surface
-//! for this card class.)
+//! Prowess.
 //! When this creature enters, surveil 2.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -33,9 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: Prowess is not an available KeywordAbility variant for
-        // this card class; emit no keyword for it.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

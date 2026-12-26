@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Jaya, Fiery Negotiator — `{2}{R}{R}` Legendary Planeswalker — Jaya, starting loyalty 4.
-//! +1: Create a 1/1 red Monk creature token with prowess. IMPLEMENTED (prowess omitted — not a
-//!     KeywordAbility variant; GAP note).
+//! +1: Create a 1/1 red Monk creature token with prowess. IMPLEMENTED.
 //! −1: Exile top two, choose one, may play this turn. IMPLEMENTED via Effect::ImpulseExile
 //!     { count: 2 } (close approximation — may slightly overshoot by allowing both to be played).
 //! −2: Choose target creature an opponent controls; delayed "whenever you attack this turn" combat
@@ -10,7 +9,7 @@
 //! −8: You get an emblem with "Whenever you cast a red instant or sorcery spell, copy it twice."
 //!     Emblem emitted; copy-spell not buildable so the emblem's ability is GAP'd (empty).
 
-use arcana_core::effects::{Effect, EmblemDefinition, TokenDefinition};
+use arcana_core::effects::{Effect, EmblemDefinition, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -118,7 +117,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// `+1` — create a 1/1 red Monk token with prowess (prowess omitted — not a KeywordAbility).
+/// `+1` — create a 1/1 red Monk token with prowess.
 fn plus_one_monk(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let monk = reg.interner().lookup("Monk").expect("Monk interned");
     let mut token_subtypes = SubtypeSet::default();
@@ -132,8 +131,7 @@ fn plus_one_monk(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry
             subtypes: token_subtypes,
             power: Some(PtValue::Fixed(1)),
             toughness: Some(PtValue::Fixed(1)),
-            // GAP: prowess is not a KeywordAbility variant — omitted.
-            keywords: vec![],
+            keywords: vec![KeywordAbility::Prowess],
             abilities: vec![],
         },
     }]
