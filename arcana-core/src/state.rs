@@ -18,6 +18,8 @@
 //! before Python bindings land.
 
 use serde::{Serialize, Deserialize};
+use std::collections::BTreeMap;
+
 use crate::collections::{HashMap, HashSet};
 
 use crate::combat::CombatState;
@@ -248,8 +250,9 @@ pub struct GameState {
     /// these entries as trigger sources, then retires them into
     /// [`Self::lki_held`] — one full SBA+trigger pass is the
     /// CR-mandated retention window for LKI used by triggers that
-    /// watch zone changes.
-    pub lki: HashMap<ObjectId, GameObject>,
+    /// watch zone changes. In id order, like the arena, since that scan
+    /// decides the order the triggers go on the stack in.
+    pub lki: BTreeMap<ObjectId, GameObject>,
     /// LKI snapshots from earlier sweeps, kept so an ability that
     /// triggered on a zone change can still read its source and the
     /// moved object when it is put on the stack and when it resolves
@@ -258,7 +261,7 @@ pub struct GameState {
     /// [`Self::lki`] and [`Self::object_or_lki`]; released once the
     /// stack, the trigger queue and any parked resolution are all
     /// empty.
-    pub lki_held: HashMap<ObjectId, GameObject>,
+    pub lki_held: BTreeMap<ObjectId, GameObject>,
     /// A1.5bp: each permanent's characteristics after the layer system
     /// as it last existed on the battlefield, keyed by its battlefield
     /// id (CR 113.7a, 608.2h). Captured by [`Self::move_object_to_zone`]
@@ -418,8 +421,8 @@ impl GameState {
             currently_resolving: None,
             currently_resolving_controller: None,
             pending_choice_follow_up: None,
-            lki: HashMap::default(),
-            lki_held: HashMap::default(),
+            lki: BTreeMap::new(),
+            lki_held: BTreeMap::new(),
             departed_characteristics: HashMap::default(),
             staged_departures: HashMap::default(),
             control_is_stale: false,
@@ -688,7 +691,7 @@ impl GameState {
     /// retention window CR requires for leaves-the-battlefield
     /// triggers, but the abilities it found still read the snapshots.
     pub fn retire_lki(&mut self) {
-        self.lki_held.extend(self.lki.drain());
+        self.lki_held.append(&mut self.lki);
     }
 
     /// Drop [`Self::lki_held`] once nothing can read it: no stack
