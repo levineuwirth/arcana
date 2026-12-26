@@ -289,6 +289,12 @@ pub struct GameObject {
     pub id: ObjectId,
     pub owner: PlayerId,
     pub controller: PlayerId,
+    /// While a control-changing effect applies to this permanent, the player
+    /// who controls it without one: whoever's control it entered under
+    /// (CR 110.2). It goes back to them when the last such effect ends.
+    /// `None` otherwise. Kept by [`crate::state::GameState::refresh_control`].
+    #[serde(default)]
+    pub(crate) base_controller: Option<PlayerId>,
     pub zone: Zone,
     /// Key into [`crate::registry::CardRegistry`]. The registry holds
     /// the printed card data (spell abilities, triggers, etc.). Real
@@ -502,6 +508,7 @@ impl GameObject {
             id,
             owner,
             controller: owner,
+            base_controller: None,
             zone,
             card_id,
             characteristics,
@@ -769,6 +776,8 @@ impl GameObject {
         // so the spent-colors record must not survive the re-id. The
         // cast path re-stamps this in `finalize_resolved_spell`.
         self.colors_paid = ColorSet::new();
+        // Control-changing effects applied to the old object only.
+        self.base_controller = None;
         // A new object has no timestamp until it enters the battlefield.
         self.timestamp = 0;
     }

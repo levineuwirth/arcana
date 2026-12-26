@@ -4,16 +4,17 @@
 //! "Enchant creature. You control enchanted creature. At the beginning of
 //!  your upkeep, enchanted creature deals 1 damage to its owner."
 //!
-//! "You control enchanted creature" is a control-change aura with no
-//! expressible control-grant builder — GAP. The upkeep "deals 1 damage to
-//! its owner" is wired as a `StepBegins(Upkeep, You)` trigger that deals 1
-//! damage to the host's OWNER (the host is reached via `source.attached_to`,
-//! the damage source being the host creature).
+//! "You control enchanted creature" is a static ability: control changes as
+//! the Aura is attached and goes back as it leaves, with no trigger (A1.5jm).
+//! The upkeep "deals 1 damage to its owner" is wired as a `StepBegins(Upkeep,
+//! You)` trigger that deals 1 damage to the host's OWNER (the host is reached
+//! via `source.attached_to`, the damage source being the host creature).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, TargetFilter};
@@ -40,6 +41,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Creature)
+            .with_static(vec![ContinuousEffect::attached_control(
+                NULL_OBJECT_ID,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
@@ -55,12 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn upkeep_damage(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "You control enchanted creature" — no control-change builder.
+fn upkeep_damage(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
     let Some(host) = state.object_or_lki(trig.source).and_then(|o| o.attached_to) else {
         return Vec::new();
     };

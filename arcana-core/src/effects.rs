@@ -555,15 +555,25 @@ pub enum Effect {
     },
 
     // --- state flip --------------------------------------------------------
+    /// "Gain control of target permanent", with no end of its own. Adds a
+    /// layer 2 effect, and the newest one decides
+    /// ([`crate::layers::ContinuousEffectKind::ControlTarget`]). Not for
+    /// "You control enchanted creature", which is a static ability
+    /// ([`crate::layers::ContinuousEffect::attached_control`]).
     ChangeControl { target: ObjectId, new_controller: PlayerId },
     /// Threaten / Act of Treason — same as [`Self::ChangeControl`]
     /// but schedules a one-shot delayed trigger at the next end step
-    /// that returns the permanent to its original controller. The
-    /// caller pairs this with [`Self::Untap`] +
-    /// [`Self::GrantKeyword`]`(Haste, EndOfTurn)` for the full
-    /// Threaten suite. The revert silently no-ops if the target has
-    /// left the battlefield.
+    /// that ends the effect it added; whichever control-changing effects
+    /// are left then decide, and with none left the permanent goes back to
+    /// the player it was under before. The caller pairs this with
+    /// [`Self::Untap`] + [`Self::GrantKeyword`]`(Haste, EndOfTurn)` for the
+    /// full Threaten suite. The end does nothing if the target has left the
+    /// battlefield.
     ChangeControlEot { target: ObjectId, new_controller: PlayerId },
+    /// End the control of `target` that the spell or ability `given_by` gave
+    /// it: how [`Self::ChangeControlEot`] ends. Any other control-changing
+    /// effect on `target` goes on.
+    EndControl { target: ObjectId, given_by: ObjectId },
     Transform { target: ObjectId },
     Tap { target: ObjectId },
     Untap { target: ObjectId },
@@ -1397,6 +1407,7 @@ impl Effect {
             | Effect::GrantFlashback { target, .. }
             | Effect::ChangeControl { target, .. }
             | Effect::ChangeControlEot { target, .. }
+            | Effect::EndControl { target, .. }
             | Effect::Transform { target, .. }
             | Effect::Tap { target }
             | Effect::Untap { target }
@@ -1673,6 +1684,7 @@ impl Effect {
             | Effect::GrantFlashback { .. }
             | Effect::ChangeControl { .. }
             | Effect::ChangeControlEot { .. }
+            | Effect::EndControl { .. }
             | Effect::Transform { .. }
             | Effect::Tap { .. }
             | Effect::Untap { .. }
@@ -2340,24 +2352,40 @@ impl Effect {
 
             // --- state flips --------------------------------------------
             Effect::ChangeControl { target, new_controller } => {
-                change_control(state, *target, *new_controller);
+                let source = state.currently_resolving
+                    .unwrap_or(crate::objects::NULL_OBJECT_ID);
+                state.give_control(source, *target, *new_controller,
+                    crate::layers::Duration::Permanent);
+            }
+            Effect::EndControl { target, given_by } => {
+                state.end_control(*given_by, *target);
             }
             Effect::ChangeControlEot { target, new_controller } => {
+                use crate::layers::Duration;
                 use crate::triggers::{DelayedTrigger, TriggerCondition};
-                let Some(original) = change_control(state, *target, *new_controller)
+                let source = state.currently_resolving
+                    .unwrap_or(crate::objects::NULL_OBJECT_ID);
+                let Some(had) = state.objects.get(*target).map(|o| o.controller)
                     else { return; };
-                // Schedule the revert at the next end step. The
-                // DelayedTrigger's `source` carries the target's id;
-                // its `controller` field carries the player who gets
-                // it back — see `revert_control_to_original`.
-                state.register_delayed_trigger(DelayedTrigger::one_shot(
-                    *target, original,
+                // Added even if they control it already: it changes nothing
+                // now, but counts if what gave it to them ends first.
+                if !state.give_control(source, *target, *new_controller, Duration::Permanent) {
+                    return;
+                }
+                // End this effect, and no other, at the next end step. It
+                // should last until the cleanup step (CR 514.2; A1.5jn).
+                // The trigger's `source` carries the target's id and its
+                // `affected` what gave control; see `end_control_given`.
+                let mut ends = DelayedTrigger::one_shot(
+                    *target, had,
                     TriggerCondition::StepBegins {
                         step: crate::turn::Step::End,
                         whose: crate::targets::ControllerConstraint::Any,
                     },
-                    revert_control_to_original,
-                ));
+                    end_control_given,
+                );
+                ends.affected = Some(source);
+                state.register_delayed_trigger(ends);
             }
             Effect::Transform { target } => {
                 // CR 712 — swap the live characteristics to the other
@@ -2411,6 +2439,8 @@ impl Effect {
                 // `is_replacement_suppressed`).
                 state.install_printed_replacements(*target);
                 state.emit(GameEvent::Transformed { object_id: *target });
+                // A static bound to one face starts or stops with it.
+                state.refresh_control_from(*target);
             }
             Effect::Tap { target } => {
                 if state.objects.tap(*target) {
@@ -3100,21 +3130,19 @@ fn delayed_return_hand(
 ) -> Vec<Effect> {
     vec![Effect::ReturnToHand { target: pt.affected.unwrap_or(pt.source) }]
 }
-/// Delayed-trigger callback for `Effect::ChangeControlEot` — restores
-/// the target's controller. The trigger's `source` carries the target
-/// id; `controller` carries the player who originally controlled it
-/// (and gets it back at end of turn). No-ops if the target has left
-/// the battlefield (the inner `ChangeControl` is itself a no-op for
-/// missing objects).
-fn revert_control_to_original(
+/// Delayed-trigger callback for [`Effect::ChangeControlEot`]: ends the
+/// control that spell or ability gave. The trigger's `source` carries the
+/// permanent and `affected` what gave control of it. Who controls the
+/// permanent then follows from the effects that are left, so it need not go
+/// back to the player who had it before. Does nothing if it has left the
+/// battlefield.
+fn end_control_given(
     _state: &GameState,
     trig: &crate::triggers::PendingTrigger,
     _reg: &crate::registry::CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ChangeControl {
-        target: trig.source,
-        new_controller: trig.controller,
-    }]
+    let Some(given_by) = trig.affected else { return Vec::new(); };
+    vec![Effect::EndControl { target: trig.source, given_by }]
 }
 
 fn delayed_return_exile_bf(
@@ -3928,26 +3956,7 @@ fn valid_player(state: &GameState, p: PlayerId) -> bool {
 /// control. Also rejects the illegal-target player sentinel (A1.5aw)
 /// before any zone move, controller assignment, event, or delayed revert.
 fn can_receive_control(state: &GameState, p: PlayerId) -> bool {
-    valid_player(state, p) && state.player(p).is_alive()
-}
-
-/// Give control of `target` to `to`, and say who had it. `None`, and nothing
-/// happens, if they have it already, can't have it, or `target` is gone.
-///
-/// The one place control changes on the battlefield. The permanent is newly
-/// controlled, as one that has just entered is: until its controller begins
-/// a turn with it, it can't attack or pay a {T} cost as a creature without
-/// haste (CR 302.6, A1.5cx). An effect that ends and gives it back comes
-/// through here too, since its owner has not had it continuously either.
-fn change_control(state: &mut GameState, target: ObjectId, to: PlayerId) -> Option<PlayerId> {
-    if !can_receive_control(state, to) { return None; }
-    let obj = state.objects.get_mut(target)?;
-    let old = obj.controller;
-    if old == to { return None; }
-    obj.controller = to;
-    obj.status.summoning_sick = true;
-    state.emit(GameEvent::ControlChanged { object_id: target, old, new_ctrl: to });
-    Some(old)
+    state.can_receive_control(p)
 }
 
 /// CR 701.25 — greedy proliferate. Choose every permanent and player
@@ -4564,6 +4573,7 @@ fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
     state.emit(GameEvent::AttachedTo {
         equipment_or_aura: attacher, target,
     });
+    state.refresh_control_from(attacher);
 }
 
 fn create_emblem(
@@ -7788,15 +7798,15 @@ mod tests {
         assert_eq!(s.objects.get(c).unwrap().controller, 1);
         assert!(s.event_log.iter().any(|e| matches!(e,
             GameEvent::ControlChanged { old: 0, new_ctrl: 1, .. })));
-        // A delayed-revert trigger was scheduled.
+        // A delayed trigger was scheduled to end it.
         assert_eq!(s.delayed_triggers.len(), before + 1);
-        // Fire the next end step; the revert restores control.
+        // Fire the next end step; the effect ends and control goes back.
         let fired = s.take_matching_delayed_triggers(
             &GameEvent::StepBegins { step: crate::turn::Step::End },
             &crate::registry::CardRegistry::new());
         assert_eq!(fired.len(), 1);
         let revert_effects = (fired[0].trigger_event.clone(), &fired[0]);
-        let effects = revert_control_to_original(&s, fired.first().unwrap(), &crate::registry::CardRegistry::new());
+        let effects = end_control_given(&s, fired.first().unwrap(), &crate::registry::CardRegistry::new());
         let _ = revert_effects;
         for e in &effects { e.execute(&mut s); }
         assert_eq!(s.objects.get(c).unwrap().controller, 0,
@@ -7804,16 +7814,17 @@ mod tests {
     }
 
     #[test]
-    fn change_control_eot_noop_when_already_controller() {
+    fn change_control_eot_of_ones_own_changes_nothing_and_ends_alike() {
         let mut s = GameState::new(2, 0);
         let c = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
         let before = s.delayed_triggers.len();
-        // Same controller → no-op, no delayed trigger scheduled.
         Effect::ChangeControlEot {
             target: c, new_controller: 0,
         }.execute(&mut s);
         assert_eq!(s.objects.get(c).unwrap().controller, 0);
-        assert_eq!(s.delayed_triggers.len(), before);
+        assert!(!s.event_log.iter().any(|e| matches!(e, GameEvent::ControlChanged { .. })));
+        // It ends when every other control for the turn does.
+        assert_eq!(s.delayed_triggers.len(), before + 1);
     }
 
     #[test]

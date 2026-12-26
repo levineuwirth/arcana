@@ -271,6 +271,10 @@ pub struct GameState {
     /// emptied by [`Self::departing_together`]; a staged entry whose
     /// permanent stays (regenerated, replaced) is dropped unused.
     pub(crate) staged_departures: HashMap<ObjectId, crate::objects::Characteristics>,
+    /// A layer 2 effect started or ended while permanents were leaving
+    /// together: control is worked out again when the last of them has left
+    /// ([`Self::refresh_control`]).
+    pub(crate) control_is_stale: bool,
     /// CR 606.3 — the set of planeswalkers whose controller has
     /// activated a loyalty ability this turn. Each PW can have at most
     /// one loyalty ability activated by its controller per turn; this
@@ -414,6 +418,7 @@ impl GameState {
             lki_held: HashMap::default(),
             departed_characteristics: HashMap::default(),
             staged_departures: HashMap::default(),
+            control_is_stale: false,
             loyalty_activated_this_turn: crate::collections::HashSet::default(),
             abilities_activated_this_turn: crate::collections::HashSet::default(),
             turn_event_log_start: 0,
@@ -772,6 +777,7 @@ impl GameState {
         for id in staged {
             self.staged_departures.remove(id);
         }
+        if self.control_is_stale { self.refresh_control(); }
     }
 
     /// Untap `id`, honoring CR 122.1d stun counters ("If a permanent with a
@@ -1030,6 +1036,7 @@ impl GameState {
         }
 
         let (new_id, from) = self.swap_to_zone_reid(id, destination)?;
+        if from_battlefield { self.forget_control_of(id); }
 
         self.emit(GameEvent::ZoneChange {
             object_id: id, from, to: destination, new_id, cause,

@@ -13,6 +13,7 @@ pub mod stack;
 pub mod combat;
 pub mod sba;
 pub mod layers;
+mod control;
 pub mod replacement;
 pub mod triggers;
 pub mod effects;
