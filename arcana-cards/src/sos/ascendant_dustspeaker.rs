@@ -4,9 +4,6 @@
 //!
 //! * "When this creature enters, put a +1/+1 counter on another target
 //!   creature you control." — ETB trigger, target creature you control.
-//!   Fidelity note: "another" (exclude this creature) is not expressible on
-//!   the target filter; the engine's self-exclusion is unmodeled here, so the
-//!   filter is "creature you control".
 //! * "At the beginning of combat on your turn, exile up to one target card
 //!   from a graveyard." — combat-begin trigger, up-to-one graveyard card.
 
@@ -53,9 +50,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    // GAP: "another" (exclude source) not expressible on filter.
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

@@ -8,8 +8,7 @@
 //! Decomposition:
 //! 1. Keyword line: Flying, Vigilance.
 //! 2. {2}, {T}, Sacrifice ~ → ActivationCost { mana + tap + sacrifice: true };
-//!    targets an artifact (the source is being sacrificed, so "another" is
-//!    naturally satisfied); sorcery-speed (is_instant_speed: false).
+//!    targets another artifact; sorcery-speed (is_instant_speed: false).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -52,7 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
+                        ObjectFilter::new().with_types(TypeLine::ARTIFACT.into())
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

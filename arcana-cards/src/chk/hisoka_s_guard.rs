@@ -14,9 +14,6 @@
 //!      a static untap-restriction with no expressible primitive; omitted.
 //! GAP: the grant's duration "for as long as this creature remains tapped" has
 //!      no matching Duration variant — approximated with Duration::EndOfTurn.
-//! GAP: "other than this creature" self-exclusion is not an ObjectFilter
-//!      predicate — the target filter is creature you control (restriction
-//!      relaxed).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -67,7 +64,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             },
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

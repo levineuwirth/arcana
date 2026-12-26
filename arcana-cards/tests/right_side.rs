@@ -78,10 +78,10 @@ const LOOKUPS: &[Row] = &[
     ("Jangling Automaton", Trig(0), That, TAPPED_BEAR), ("Borrowing 100,000 Arrows", Spell, That, TAPPED_BEAR),
     ("Anathemancer", Trig(0), That, NONBASIC), ("Generous Plunderer", Trig(1), That, ARTIFACT),
     ("Terra Ravager", Trig(0), That, FOREST), ("The Motherlode, Excavator", Trig(0), That, NONBASIC),
-    ("The Fall of Kroog", Spell, That, BEAR), ("Scroll of Isildur", Trig(3), That, TAPPED_BEAR),
+    ("The Fall of Kroog", Spell, That, BEAR), ("Scroll of Isildur", Trig(2), That, TAPPED_BEAR),
     ("Siege Dragon", Trig(1), That, BEAR), ("Siege Dragon", Trig(1), That, &["Wall of Wood"]),
     ("Tempest Caller", Trig(0), That, BEAR), ("Overwhelming Forces", Spell, That, BEAR),
-    ("Theft of Dreams", Spell, That, TAPPED_BEAR), ("Kiora Bests the Sea God", Trig(2), That, BEAR),
+    ("Theft of Dreams", Spell, That, TAPPED_BEAR), ("Kiora Bests the Sea God", Trig(1), That, BEAR),
     ("Flame Wave", Spell, That, BEAR), ("Curious Herd", Spell, That, ARTIFACT),
     // Each player's own.
     ("Incite Rebellion", Spell, Each, BEAR), ("Sunspine Lynx", Trig(0), Each, NONBASIC),
@@ -114,7 +114,7 @@ const LOOKUPS: &[Row] = &[
     ("Voja, Jaws of the Conclave", Trig(0), You, &["Tundra Wolves"]), ("Spell Stutter", Spell, You, FAERIE),
     ("Goblin General", Trig(0), You, GOBLIN), ("Rofellos, Llanowar Emissary", Act(0), You, FOREST),
     ("Ishkanah, Grafwidow", Act(0), You, &["Giant Spider"]), ("Magus of the Coffers", Act(0), You, SWAMP),
-    ("Malakir Bloodwitch", Trig(0), You, VAMPIRE), ("Summon: Good King Mog XII", Trig(4), You, &["Stiltzkin, Moogle Merchant"]),
+    ("Malakir Bloodwitch", Trig(0), You, VAMPIRE), ("Summon: Good King Mog XII", Trig(3), You, &["Stiltzkin, Moogle Merchant"]),
     ("Nessian Game Warden", Trig(0), You, FOREST), ("Marrow-Gnawer", Act(0), You, &["Typhoid Rats"]),
     ("Xenagos, the Reveler", Act(0), You, BEAR), ("Lasyd Prowler", Trig(0), You, FOREST),
     ("Calamitous Cave-In", Spell, You, &["Echoing Deeps"]), ("Invasion of Lorwyn", Trig(0), You, FOREST),
@@ -123,7 +123,7 @@ const LOOKUPS: &[Row] = &[
     ("Loyal Inventor", Trig(0), You, &["Royal Assassin"]), ("Aquitect's Will", Spell, You, MERFOLK),
     ("Ravenous Demon", Trig(0), You, &["Elite Vanguard"]), ("Mayael's Aria", Trig(0), You, BIG),
     ("Mayael's Aria", Trig(0), You, &["Worldspine Wurm"]), ("Thunderous Orator", Trig(0), You, &["Wind Drake"]),
-    ("Shepherd of the Clouds", Trig(0), You, &["Gloryheath Lynx"]), ("The First Iroan Games", Trig(3), You, BIG),
+    ("Shepherd of the Clouds", Trig(0), You, &["Gloryheath Lynx"]), ("The First Iroan Games", Trig(2), You, BIG),
     ("Ob Nixilis, the Adversary", Act(0), You, &["Forge Devil"]),
     // Everyone's.
     ("Orc General", Act(0), Everyone, &["Mardu Roughrider"]), ("Phyrexian Driver", Trig(0), Everyone, &["Bog Smugglers"]),
@@ -370,7 +370,7 @@ fn each_opponent_is_compared_with_you_alone() {
         hand(&t.s) - had
     };
     let mut bad = Vec::new();
-    for (name, i, each) in [("Voice of Many", 0, 1), ("Birth of the Imperium", 3, 2)] {
+    for (name, i, each) in [("Voice of Many", 0, 1), ("Birth of the Imperium", 2, 2)] {
         let own = usize::from(name == "Voice of Many"); // a creature itself
         let cards = [drawn(name, i, 0, [3 - own, 2, 2]), drawn(name, i, 1, [2, 3 - own, 5]), drawn(name, i, 0, [3 - own, 3, 4])];
         if cards != [2 * each, each, 0] { bad.push(format!("{name} draws {cards:?}")) }

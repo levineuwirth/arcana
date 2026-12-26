@@ -5,8 +5,7 @@
 //! "{R}: Another target Barbarian creature gets +1/+0 until end of turn."
 //!
 //! The first line is a pure static anthem (no trigger/cost) and is GAP'd.
-//! The activated pump is faithful; "another" (excluding Balthor itself) is
-//! not expressible as a target filter (no self-exclusion), a minor gap.
+//! The activated pump is faithful.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -53,9 +52,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 mana_cost: ManaCost::parse("{R}").expect("valid cost"),
                 ..ActivationCost::default()
             },
-            // GAP: "Another" (exclude Balthor) not expressible as a filter.
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(barbarian_filter),
+                filter: TargetFilter::Permanent(barbarian_filter.excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

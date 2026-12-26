@@ -7,10 +7,8 @@
 //! * "When this creature enters, put a +1/+1 counter on another target
 //!   Soldier you control."
 //!
-//! Both abilities wired. The ETB trigger targets a Soldier you
-//! control; "another" (excluding this creature) is not separately
-//! expressible on the target filter, but the engine's targeting
-//! offers any Soldier you control.
+//! Both abilities wired. The ETB trigger targets another Soldier you
+//! control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -59,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(soldier_filter),
+                filter: TargetFilter::Permanent(soldier_filter.excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

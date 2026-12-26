@@ -79,7 +79,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // ETB trigger: return up to two other target nonland permanents to their owners' hands
     let nonland_permanent_req = TargetRequirement {
         filter: TargetFilter::Permanent(
-            ObjectFilter::new().without_types(TypeLine::LAND.into()),
+            ObjectFilter::new().without_types(TypeLine::LAND.into()).excluding_source(),
         ),
         count: TargetCount::UpTo(2),
         controller: None,

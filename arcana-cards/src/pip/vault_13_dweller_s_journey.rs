@@ -7,8 +7,7 @@
 //!     Exile wired via Effect::ExileUntilSourceLeaves (engine returns the
 //!     card when this Saga leaves).
 //!     (GAP: "for each player … that player controls" per-player multi-target
-//!     shape and the "other" self-exclusion not expressible; one up-to-one
-//!     target total.)
+//!     shape not expressible; one up-to-one target total.)
 //! II — You gain 2 life and scry 2.
 //! III — Return two cards exiled with this Saga to the battlefield under their
 //!        owners' control and put the rest on the bottom.
@@ -23,13 +22,12 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef, TriggerSelf,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -54,18 +52,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: 1,
             })
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
                     on: TriggerSelf::Source,
@@ -77,13 +63,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 // GAP: "for each player, … up to one … that player controls"
-                // per-player multi-target shape and the "other" self-exclusion
-                // not expressible; one up-to-one target total.
+                // per-player multi-target shape not expressible; one up-to-one
+                // target total.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::new().with_types_any(TypeLine(
                             TypeLine::ENCHANTMENT | TypeLine::CREATURE,
-                        )),
+                        )).excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,
@@ -116,18 +102,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn add_lore_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_i(

@@ -84,7 +84,7 @@ pub fn describe_event(
         Dies { object_id } => format!("{} dies", name(*object_id)),
         Sacrifice { player, object_id } => format!("{} {}", act(*player, "sacrifice"), name(*object_id)),
         Exiled { object_id, .. } => format!("{} is exiled", name(*object_id)),
-        CounterAdded { object_id, kind, count } => format!(
+        CounterAdded { object_id, kind, count, .. } => format!(
             "{} gets {count} {} counter{}",
             name(*object_id), counter_label(kind, registry), if *count == 1 { "" } else { "s" }),
         TokenCreated { object_id, controller } => format!("{} {}", act(*controller, "create"), name(*object_id)),

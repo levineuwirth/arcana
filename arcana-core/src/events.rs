@@ -147,7 +147,10 @@ pub enum GameEvent {
     /// color-specialized faces). Emitted by
     /// [`crate::effects::Effect::Specialize`].
     Specialized { object_id: ObjectId },
-    CounterAdded { object_id: ObjectId, kind: CounterKind, count: u32 },
+    /// `count` counters of `kind` were put on an object that had `before` of
+    /// them. "The Nth counter" is read from both (CR 122.7, 715.2b), as the
+    /// object may have more or fewer by the time triggers are looked for.
+    CounterAdded { object_id: ObjectId, kind: CounterKind, before: u32, count: u32 },
     CounterRemoved { object_id: ObjectId, kind: CounterKind, count: u32 },
     AttachedTo { equipment_or_aura: ObjectId, target: ObjectId },
     Detached { equipment_or_aura: ObjectId, from: ObjectId },
@@ -569,6 +572,7 @@ mod tests {
             GameEvent::CounterAdded {
                 object_id: 1,
                 kind: CounterKind::PlusOnePlusOne,
+                before: 0,
                 count: 2,
             }.kind(),
             EventKind::PermanentState

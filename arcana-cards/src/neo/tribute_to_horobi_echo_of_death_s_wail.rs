@@ -15,6 +15,9 @@
 //!      another creature, if you do draw a card" are back-face-only abilities; per the
 //!      transforming-Saga precedent, back-face triggers are not attached to the front def
 //!      (they would also fire pre-transform), so they are noted but unimplemented.
+//!
+//! GAP: chapter III turns the Saga over in place, as the other transforming
+//!      Sagas do; it is not exiled and returned as a new object (A1.5lf).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -22,11 +25,9 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -74,19 +75,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::Lore,
                 count: 1,
             })
-            // First main phase: add a lore counter.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             // I — Each opponent creates a 1/1 black Rat Rogue creature token.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -132,14 +120,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
-}
-
 fn chapter_i_ii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let rogue = reg.interner().lookup("Rogue").unwrap_or_default();
@@ -168,9 +148,5 @@ fn chapter_i_ii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
 }
 
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![
-        Effect::ExilePermanent { target: trig.source },
-        Effect::ReturnFromExileToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::Transform { target: trig.source }]
 }

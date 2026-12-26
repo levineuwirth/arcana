@@ -50,10 +50,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: pump_attacker,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // "another target attacking creature" — restricted to attacking
-            // creatures; the "another" self-exclusion is left to the engine.
+            // "another target attacking creature" — restricted to other
+            // attacking creatures.
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                filter: TargetFilter::Permanent(
+                    ObjectFilter::creature().attacking_only().excluding_source(),
+                ),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],
