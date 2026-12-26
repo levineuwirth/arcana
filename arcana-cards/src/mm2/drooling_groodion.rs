@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         controller: None,
                     },
                     TargetRequirement {
-                        filter: TargetFilter::Creature,
+                        filter: TargetFilter::Creature.other_than_earlier_targets(),
                         count: TargetCount::Exactly(1),
                         controller: None,
                     },

@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Return target creature to its owner's hand. Then return another target creature to its owner's hand unless its controller pays {1}.".into(),
                 target_requirements: vec![
                     TargetRequirement::target_creature(),
-                    TargetRequirement::target_creature(),
+                    TargetRequirement::target_creature().other_than_earlier_targets(),
                 ],
                 modal: None,
                 effect: resolve,

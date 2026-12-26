@@ -378,7 +378,6 @@ scenarios/cards/blood-aspirant.yaml	can-sacrifice-itself-to-pay-own-ability	unsu
 scenarios/cards/blood-aspirant.yaml	first-ability-is-triggered-not-activated	unsupported	adapter	activate.sacrifice
 scenarios/cards/blood-aspirant.yaml	illegal-target-on-resolution-can-still-block	unsupported	adapter	activate.sacrifice
 scenarios/cards/blood-aspirant.yaml	prevented-damage-still-stops-target-from-blocking	unsupported	adapter	activate.sacrifice
-scenarios/cards/blood-feud.yaml	can-target-two-creatures-opponent-controls	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "feud", targets: Some(["vampire", "vampire"]), pay: None, x: None })
 scenarios/cards/blood-host.yaml	leaves-battlefield-before-resolution-still-gains-life	unsupported	adapter	activate.sacrifice
 scenarios/cards/blood-researcher.yaml	single-lifegain-event-triggers-once-regardless-of-amount	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
 scenarios/cards/blood-researcher.yaml	single-lifelinker-multiple-blockers-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
@@ -629,7 +628,6 @@ scenarios/cards/city-of-brass.yaml	tap-while-casting-spell-resolves-trigger-firs
 scenarios/cards/clan-guildmage.yaml	first-ability-after-block-does-not-remove-blocker	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/clan-guildmage.yaml	first-ability-before-block-prevents-blocking	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/clan-guildmage.yaml	second-ability-does-not-untap-tapped-land	unsupported	adapter	step 0 activate: which ability
-scenarios/cards/clash-of-titans.yaml	can-target-two-creatures-controlled-by-same-player-not-same-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "clash_a", targets: Some(["bob_vamp", "bob_vamp"]), pay: None, x: None })
 scenarios/cards/claws-out.yaml	affinity-cannot-reduce-colored-mana	unsupported	adapter	setup.object.token_of
 scenarios/cards/claws-out.yaml	affinity-reduces-nonzero-alternative-cost	unsupported	adapter	cast.using
 scenarios/cards/cliffhaven-vampire.yaml	one-lifelinker-damaging-multiple-recipients-triggers-once	fail	untriaged	step 2 pass_until: refused the damage [("cub", [("lions_a", 1), ("lions_b", 1), ("ajani", 2)])]
@@ -820,7 +818,6 @@ scenarios/cards/deadly-brew.yaml	players-may-sacrifice-planeswalkers	fail	untria
 scenarios/cards/deadly-brew.yaml	return-chosen-on-resolution-after-sacrifices	fail	untriaged	step 6 expect: lions zone is graveyard, not hand
 scenarios/cards/deadly-brew.yaml	sacrificing-a-token-counts-for-return	unsupported	adapter	setup.object.token_of
 scenarios/cards/deadly-brew.yaml	simultaneous-sacrifice-triggers-both-dies-abilities	fail	untriaged	step 3 expect: 1 on the stack, not 2
-scenarios/cards/deadshot.yaml	targets-already-tapped-creature-and-still-deals-damage	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "deadshot", targets: Some(["vampire", "vampire"]), pay: None, x: None })
 scenarios/cards/death-baron.yaml	applies-dynamically-when-permanent-gains-creature-types	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/death-baron.yaml	buffs-skeletons-and-other-zombies-you-control	unsupported	adapter	setup.object.token_of
 scenarios/cards/death-greeters-champion.yaml	dash-and-backup-grants-double-strike-only-not-dash-or-haste	unsupported	adapter	cast.using
@@ -945,9 +942,6 @@ scenarios/cards/drainpipe-vermin.yaml	may-pay-black-only-once-for-one-discard	fa
 scenarios/cards/drake-hatcher.yaml	has-vigilance-and-prowess	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/cards/drake-hatcher.yaml	noncombat-damage-does-not-trigger	fail	untriaged	step 2 expect: cub zone is battlefield, not graveyard; hatcher power is Some(1), not 2; hatcher toughness is Some(3), not 4
 scenarios/cards/drake-hatcher.yaml	remove-three-incubation-counters-creates-drake-token	partial	adapter	object.lacks
-scenarios/cards/drakuseth-maw-of-flames.yaml	cannot-choose-first-target-again-as-third-target	fail	untriaged	step 0 attack: accepted targets ["bob", "elemental", "bob"] for drakuseth
-scenarios/cards/drakuseth-maw-of-flames.yaml	cannot-choose-same-creature-for-four-and-three	fail	untriaged	step 0 attack: accepted targets ["ceratops", "ceratops"] for drakuseth
-scenarios/cards/drakuseth-maw-of-flames.yaml	cannot-choose-same-target-for-four-and-three	fail	untriaged	step 0 attack: accepted targets ["bob", "bob"] for drakuseth
 scenarios/cards/dread-presence.yaml	mode-two-illegal-target-does-not-resolve-or-switch-mode	fail	untriaged	step 9 expect: alice has 19 life, not 20; alice's hand has 1 cards, not 0; alice's library has 0 cards, not 1; alice's library: top_card breaks top
 scenarios/cards/dreadful-apathy.yaml	aura-destroyed-in-response-still-exiles-last-enchanted-creature	fail	untriaged	step 7 expect: cub zone is battlefield, not exile
 scenarios/cards/dreadwing-scavenger.yaml	attack-discard-turns-on-threshold-before-combat-damage	fail	untriaged	step 3 expect: scavenger power is Some(2), not 3; scavenger toughness is Some(2), not 3; scavenger lacks deathtouch
@@ -1911,7 +1905,6 @@ scenarios/cards/lava-coil.yaml	applies-even-when-damage-is-prevented	fail	untria
 scenarios/cards/lavaborn-muse.yaml	does-not-trigger-with-three-cards-even-if-hand-drops-to-two	unsupported	adapter	start in end
 scenarios/cards/lavaborn-muse.yaml	rechecks-on-resolution-and-does-nothing-if-hand-grows-to-three	unsupported	adapter	start in end
 scenarios/cards/lavaborn-muse.yaml	triggers-and-deals-damage-with-two-cards-not-on-own-upkeep	unsupported	adapter	start in end
-scenarios/cards/leeching-bite.yaml	requires-two-different-target-creatures	fail	untriaged	step 1 illegal: accepted an illegal move: Cast(Play { card: "bite", targets: Some(["cub_a", "cub_a"]), pay: Some(["f1", "f2"]), x: None })
 scenarios/cards/leering-emblem.yaml	attached-before-resolution-still-pumps	fail	untriaged	step 4 expect: emblem attached_to is None, not cub; cub power is Some(2), not 4; cub toughness is Some(2), not 4
 scenarios/cards/leering-emblem.yaml	bonus-goes-to-creature-equipped-at-resolution	fail	untriaged	step 5 expect: emblem attached_to is Some(42), not lions
 scenarios/cards/leering-emblem.yaml	bonus-stays-after-moving-emblem	fail	untriaged	step 2 expect: cub power is Some(2), not 4; cub toughness is Some(2), not 4
@@ -2429,7 +2422,6 @@ scenarios/cards/pillory-of-the-sleepless.yaml	aura-control-change-still-makes-cr
 scenarios/cards/pillory-of-the-sleepless.yaml	enchanted-creatures-controller-loses-life-not-auras-controller	fail	untriaged	step 4 expect: 0 on the stack, not 1
 scenarios/cards/pincer-spider.yaml	kicked-enters-with-one-counter-as-replacement-effect	unsupported	adapter	cast.kicked
 scenarios/cards/piper-of-the-swarm.yaml	control-change-lasts-past-cleanup-and-after-piper-leaves	unsupported	adapter	setup.object.token_of
-scenarios/cards/pit-fight.yaml	second-target-may-be-own-other-creature-but-not-same	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "pit", targets: Some(["vampire", "vampire"]), pay: Some(["m1", "m2"]), x: None })
 scenarios/cards/plunge-into-winter.yaml	chosen-target-becomes-illegal-no-scry-no-draw	partial	adapter	object.shown_to
 scenarios/cards/popular-egotist.yaml	sacrifice-cost-trigger-resolves-before-activated-ability-and-survives-stifle	unsupported	adapter	activate.sacrifice
 scenarios/cards/port-town.yaml	put-onto-battlefield-tapped-still-enters-tapped-when-revealing	unsupported	adapter	activate.mana
@@ -2550,7 +2542,6 @@ scenarios/cards/ral-caller-of-storms.yaml	minus-two-all-targets-illegal-does-not
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-partial-illegal-target-keeps-original-division	unsupported	adapter	activate.divide
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-three-targets-one-leaves-battlefield-keeps-division	unsupported	adapter	activate.divide
 scenarios/cards/ral-crackling-wit.yaml	storm-copies-are-not-cast-and-not-counted-by-later-storm	unsupported	adapter	step 0 activate: which ability
-scenarios/cards/rally-maneuver.yaml	cannot-target-same-creature-twice	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "rally", targets: Some(["cub_a", "cub_a"]), pay: None, x: None })
 scenarios/cards/ramos-dragon-engine.yaml	counts-distinct-colors-not-mana-symbols-or-mana-spent	fail	untriaged	step 2 expect: ramos counters is {}, not +1/+1: 1; ramos power is Some(4), not 5; ramos toughness is Some(4), not 5
 scenarios/cards/ramos-dragon-engine.yaml	mana-ability-adds-ten-mana-without-stack-and-pays-for-progenitus	fail	untriaged	step 5 expect: ramos counters is {}, not +1/+1: 5; ramos power is Some(4), not 9; ramos toughness is Some(4), not 9
 scenarios/cards/ramos-dragon-engine.yaml	monocolored-and-multicolored-spells-add-counters	fail	untriaged	step 2 expect: ramos counters is {}, not +1/+1: 1; ramos power is Some(4), not 5; ramos toughness is Some(4), not 5
@@ -3354,7 +3345,6 @@ scenarios/cards/ultimate-price.yaml	colorless-creature-made-monocolored-becomes-
 scenarios/cards/ultimate-price.yaml	destroys-monocolored-refuses-colorless-and-multicolored	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "price", targets: Some(["guide"]), pay: None, x: None })
 scenarios/cards/ulvenwald-observer.yaml	does-not-trigger-when-toughness-reduced-below-four-before-dying	fail	untriaged	step 8 expect: 1 on the stack, not 0
 scenarios/cards/ulvenwald-observer.yaml	triggers-for-each-qualifying-creature-on-simultaneous-death	fail	untriaged	step 3 expect: 4 on the stack, not 3
-scenarios/cards/ulvenwald-tracker.yaml	second-target-may-be-own-creature-but-not-same-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "tracker", targets: Some(["vampire", "vampire"]), pay: None, x: None })
 scenarios/cards/umbral-expanse.yaml	has-plains-and-swamp-subtypes-for-snarl-checkland-mana-and-nonbasic-removal	fail	untriaged	step 1 expect: snarl tapped is true, not false
 scenarios/cards/umbral-expanse.yaml	not-basic-so-basic-land-searches-cannot-find-it	unsupported	adapter	cast.mode
 scenarios/cards/unauthorized-exit.yaml	illegal-target-on-resolution-skips-surveil	partial	adapter	object.shown_to, object.visible_to
@@ -3371,7 +3361,6 @@ scenarios/cards/undercity-scavenger.yaml	cannot-sacrifice-multiple-creatures	fai
 scenarios/cards/undercity-scavenger.yaml	declining-sacrifice-on-resolution-gives-no-counters-and-no-scry	prompt	untriaged	step 5 pass: OrderCards asked of alice
 scenarios/cards/undercity-scavenger.yaml	sacrifice-chosen-on-resolution-with-no-priority-between-steps	unsupported	adapter	cast.mode
 scenarios/cards/undercity-uprising.yaml	prevented-fight-damage-does-not-destroy-with-deathtouch	fail	untriaged	step 2 expect: bob_vampire zone is graveyard, not battlefield
-scenarios/cards/undo.yaml	returns-creatures-with-different-owners-to-respective-hands	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "undo", targets: Some(["alice_cub", "alice_cub"]), pay: Some(["i1", "i2", "i3"]), x: None })
 scenarios/cards/undying-malice.yaml	creature-dies-returns-tapped-with-counter	fail	untriaged	step 8 expect: cub tapped is false, not true
 scenarios/cards/undying-malice.yaml	returned-creature-loses-granted-ability	fail	untriaged	step 5 expect: cub tapped is false, not true
 scenarios/cards/undying-malice.yaml	returns-under-owners-control	fail	untriaged	step 6 expect: cub tapped is false, not true
@@ -4258,7 +4247,6 @@ scenarios/core/state-based-actions.yaml	world-rule-puts-older-world-permanent-in
 scenarios/core/storm.yaml	multiple-storm-instances-double-copies-and-one-shot-grant-is-consumed	fail	untriaged	step 9 expect: 1 on the stack, not 3
 scenarios/core/support.yaml	support-on-permanent-excludes-itself-and-refuses-duplicate-or-excess-targets	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "aux", targets: Some(["aux"]), pay: Some(["f1", "p1", "p2", "p3", "p4", "p5"]), x: None })
 scenarios/core/support.yaml	support-on-permanent-with-no-other-creatures-chooses-zero-targets	fail	untriaged	step 2 pass: accepted targets ["lagac"] for lagac
-scenarios/core/support.yaml	support-on-spell-targets-up-to-n-distinct-creatures-and-refuses-duplicates-or-excess	fail	card	A1.5db
 scenarios/core/surveil.yaml	surveil-replaced-by-exile	fail	untriaged	step 2 expect: bolt zone is graveyard, not exile; alice's graveyard has 2 cards, not 1
 scenarios/core/surveil.yaml	surveil-replaced-by-shuffle	fail	untriaged	step 2 expect: colossus zone is graveyard, not library; alice's library has 0 cards, not 1; alice's library: colossus breaks includes; alice's graveyard has 2 c
 scenarios/core/suspend.yaml	suspend-aeon-chronicler-order-cast-first-dies-as-zero-zero	unsupported	adapter	start in end
@@ -4602,7 +4590,6 @@ scenarios/templates/counters-and-prevention-1.yaml	shield-of-the-realm-prevents-
 scenarios/templates/counters-and-prevention-1.yaml	sphere-of-law-ignores-nonred-sources-and-prevents-your-own-red-source	unsupported	adapter	cast.mode
 scenarios/templates/counters-and-prevention-1.yaml	sphere-of-law-prevents-two-from-each-red-combat-and-noncombat-event	unsupported	adapter	cast.kicked
 scenarios/templates/counters-and-tokens-1.yaml	aerie-auxiliary-support-cannot-target-self-but-can-target-another-auxiliary	fail	untriaged	step 2 pass: accepted targets ["aux_b"] for aux_b
-scenarios/templates/counters-and-tokens-1.yaml	lead-by-example-support-spell-target-limits-and-zero-targets	fail	untriaged	step 1 illegal: accepted an illegal move: Cast(Play { card: "lead", targets: Some(["lions", "lions"]), pay: None, x: None })
 scenarios/templates/counters-and-tokens-1.yaml	prickly-pair-creates-mercenary-token-with-working-ability	fail	untriaged	step 11 activate: refused a legal move: Activate(Play { card: "merc", targets: Some(["pair"]), pay: None, x: None })
 scenarios/templates/counters-and-tokens-1.yaml	prickly-pair-token-ability-sorcery-timing	partial	untriaged	refused for want of any activated ability
 scenarios/templates/counters-and-tokens-1.yaml	prickly-pair-token-ability-target-restrictions	fail	untriaged	step 7 activate: refused a legal move: Activate(Play { card: "merc", targets: Some(["merc"]), pay: None, x: None })
@@ -4974,7 +4961,6 @@ scenarios/templates/opponent-conditions-1.yaml	zealots-conviction-corrupted-adds
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-adds-blue-black-or-red	unsupported	adapter	activate.mana
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-cannot-activate-when-tapped	unsupported	adapter	activate.mana
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-rejects-other-colors-and-colorless	unsupported	adapter	activate.mana
-scenarios/templates/permanent-changes-1.yaml	hostile-takeover-rejects-same-target-noncreature-or-three-targets	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "takeover", targets: Some(["cub_a", "cub_a"]), pay: None, x: None })
 scenarios/templates/permanent-changes-1.yaml	phantasmal-forces-gone-before-trigger-resolves	unsupported	adapter	start in end
 scenarios/templates/permanent-changes-1.yaml	phantasmal-forces-opponent-upkeep-does-not-trigger	unsupported	adapter	start in end
 scenarios/templates/permanent-changes-1.yaml	phantasmal-forces-pay-from-mana-pool	unsupported	adapter	start in end
@@ -5180,7 +5166,6 @@ scenarios/templates/stack-library-zones-1.yaml	pathmaker-requires-mana-and-persi
 scenarios/templates/stack-library-zones-1.yaml	quench-cannot-target-nonspell-ability-or-itself	unsupported	adapter	cast.targets by description
 scenarios/templates/stack-library-zones-1.yaml	quench-counters-when-controller-cannot-pay	prompt	untriaged	step 4 pass_until: PayOrDecline asked of bob
 scenarios/templates/stack-library-zones-1.yaml	quench-uncounterable-spell-still-resolves	fail	untriaged	step 4 expect: sphinx zone is graveyard, not battlefield
-scenarios/templates/stack-library-zones-1.yaml	undo-requires-exactly-two-distinct-creatures	fail	untriaged	step 2 illegal: accepted an illegal move: Cast(Play { card: "undo", targets: Some(["cub", "cub"]), pay: None, x: None })
 scenarios/templates/stack-library-zones-2.yaml	avarax-cannot-search-opponents-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/stack-library-zones-2.yaml	avarax-empty-library-search-finds-nothing-without-losing	partial	untriaged	never asked for search
 scenarios/templates/stack-library-zones-2.yaml	avarax-finds-named-card-reveals-and-puts-into-hand	partial	adapter	object.shown_to, object.visible_to
@@ -5256,8 +5241,6 @@ scenarios/templates/subject-combinations-1.yaml	bloodline-necromancer-returns-wi
 scenarios/templates/subject-combinations-1.yaml	bumi-bash-destroys-noncreature-nonbasic-land	unsupported	adapter	cast.mode
 scenarios/templates/subject-combinations-1.yaml	bumi-bash-refuses-basic-noncreature-land-and-nonland-creature	unsupported	adapter	cast.mode
 scenarios/templates/subject-combinations-1.yaml	drooling-groodion-source-can-be-second-target	unsupported	adapter	activate.sacrifice
-scenarios/templates/subject-combinations-1.yaml	steal-strength-cannot-cast-with-one-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "steal", targets: Some(["cub", "cub"]), pay: None, x: None })
-scenarios/templates/subject-combinations-1.yaml	steal-strength-refuses-same-creature-twice	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "steal", targets: Some(["cub", "cub"]), pay: None, x: None })
 scenarios/templates/subject-parts-1.yaml	creature-token-destroys-creature-token-refuses-noncreature-token-and-nontoken	unsupported	adapter	setup.object.token_of
 scenarios/templates/subject-parts-1.yaml	multicolored-refuses-monocolored-and-colorless-spells	fail	untriaged	step 3 illegal: accepted an illegal move: Cast(Play { card: "blast", targets: Some(["cub"]), pay: None, x: None })
 scenarios/templates/subject-parts-2.yaml	damage-control-crew-mv-three-only-removes-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0

@@ -30,17 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![
                     TargetRequirement {
                         filter: TargetFilter::Permanent(ObjectFilter::creature()),
-                        count: TargetCount::UpTo(1),
-                        controller: None,
-                    },
-                    TargetRequirement {
-                        filter: TargetFilter::Permanent(ObjectFilter::creature()),
-                        count: TargetCount::UpTo(1),
-                        controller: None,
-                    },
-                    TargetRequirement {
-                        filter: TargetFilter::Permanent(ObjectFilter::creature()),
-                        count: TargetCount::UpTo(1),
+                        count: TargetCount::UpTo(3),
                         controller: None,
                     },
                 ],

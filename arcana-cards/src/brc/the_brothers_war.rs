@@ -82,8 +82,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![
-                    TargetRequirement::target_player(),
-                    TargetRequirement::target_player(),
+                    TargetRequirement { count: TargetCount::Exactly(2), ..TargetRequirement::target_player() },
                 ],
             })
             .with_triggered_ability(TriggeredAbilityDef {

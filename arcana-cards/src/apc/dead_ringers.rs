@@ -31,13 +31,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Destroy two target nonblack creatures unless either one is a color the other isn't. They can't be regenerated.".into(),
                 target_requirements: vec![
                     TargetRequirement {
-                        filter: TargetFilter::Permanent(nonblack.clone()),
-                        count: TargetCount::Exactly(1),
-                        controller: None,
-                    },
-                    TargetRequirement {
                         filter: TargetFilter::Permanent(nonblack),
-                        count: TargetCount::Exactly(1),
+                        count: TargetCount::Exactly(2),
                         controller: None,
                     },
                 ],

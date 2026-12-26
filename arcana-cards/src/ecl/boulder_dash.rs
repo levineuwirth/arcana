@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Boulder Dash deals 2 damage to any target and 1 damage to any other target.".into(),
                 target_requirements: vec![
                     TargetRequirement::any_target(),
-                    TargetRequirement::any_target(),
+                    TargetRequirement::any_target().other_than_earlier_targets(),
                 ],
                 modal: None,
                 effect: resolve,

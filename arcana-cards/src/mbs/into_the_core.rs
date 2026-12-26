@@ -32,15 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             ObjectFilter::permanent()
                                 .with_types(TypeLine::ARTIFACT.into()),
                         ),
-                        count: TargetCount::Exactly(1),
-                        controller: None,
-                    },
-                    TargetRequirement {
-                        filter: TargetFilter::Permanent(
-                            ObjectFilter::permanent()
-                                .with_types(TypeLine::ARTIFACT.into()),
-                        ),
-                        count: TargetCount::Exactly(1),
+                        count: TargetCount::Exactly(2),
                         controller: None,
                     },
                 ],

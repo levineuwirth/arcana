@@ -1,10 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Fight On! — `{2}{B}` instant. "Return up to two target creature
-//! cards from your graveyard to your hand." The catalog's
-//! `ReturnFromGraveyardToHand` is a single-target primitive — the
-//! up-to-two-target shape is expressed with two TargetRequirements,
-//! each with `TargetCount::UpTo(1)`.
+//! cards from your graveyard to your hand." One clause of up to two
+//! targets, and a `ReturnFromGraveyardToHand` for each.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -37,15 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             zone: Zone::Graveyard(0),
                             filter: ObjectFilter::creature(),
                         },
-                        count: TargetCount::UpTo(1),
-                        controller: Some(ControllerConstraint::You),
-                    },
-                    TargetRequirement {
-                        filter: TargetFilter::Card {
-                            zone: Zone::Graveyard(0),
-                            filter: ObjectFilter::creature(),
-                        },
-                        count: TargetCount::UpTo(1),
+                        count: TargetCount::UpTo(2),
                         controller: Some(ControllerConstraint::You),
                     },
                 ],
