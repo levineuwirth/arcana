@@ -9,7 +9,7 @@
 //!   without being played, you may search your library for a Plains card, put
 //!   it onto the battlefield tapped, then shuffle. Do this only once each
 //!   turn." — ZoneChange trigger (a land an opponent controls → battlefield),
-//!   `TutorToBattlefield` for a Plains tapped, `OncePerTurn`.
+//!   `May` with `TutorToBattlefield` for a Plains tapped, `DoOncePerTurn`.
 //!   GAP: the "without being played" qualifier is not expressible (the trigger
 //!   fires on any opponent land entering).
 
@@ -59,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: tutor_plains_tapped,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: Vec::new(),
             }),
     )
@@ -72,9 +72,13 @@ fn tutor_plains_tapped(
 ) -> Vec<Effect> {
     let filter = script::subtype_filter(reg, "Plains")
         .with_types(TypeLine::LAND.into());
-    vec![Effect::TutorToBattlefield {
+    vec![Effect::May {
         player: trig.controller,
-        filter,
-        tapped: true,
+        then: Box::new(Effect::TutorToBattlefield {
+            player: trig.controller,
+            filter,
+            tapped: true,
+        }),
+        otherwise: None,
     }]
 }

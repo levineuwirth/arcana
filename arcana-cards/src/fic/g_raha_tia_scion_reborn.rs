@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             intervening_if: None,
             effect: throw_wide_the_gates,
             trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::OncePerTurn,
+            frequency: TriggerFrequency::DoOncePerTurn,
             target_requirements: Vec::new(),
         }),
     )

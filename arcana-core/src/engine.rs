@@ -1747,6 +1747,7 @@ pub(crate) fn apply_resolution_choice(
                     "OptionalCost dispatch: unexpected follow-up {other:?}"),
             };
             if *pay {
+                record_done(state);
                 use crate::actions::OptionalPaymentKind;
                 let chooser = pending.choosing_player;
                 match cost {
@@ -1806,6 +1807,7 @@ pub(crate) fn apply_resolution_choice(
             let crate::actions::ChoiceFollowUp::MayBranch { then, otherwise } =
                 follow_up else { unreachable!() };
             if *answer {
+                record_done(state);
                 execute_optional_branch(state, then);
             } else if let Some(alt) = otherwise {
                 execute_optional_branch(state, alt);
@@ -3082,12 +3084,39 @@ fn push_trigger_stack_entry(
             }
         }
     }
-    if let crate::stack::StackEntryKind::TriggeredAbility { intervening_if, .. } = &mut entry.kind {
+    if let crate::stack::StackEntryKind::TriggeredAbility { intervening_if, do_once, .. } = &mut entry.kind {
         *intervening_if = recheck;
+        *do_once = is_do_once(state, registry, &pt);
     }
     state.push_stack_entry(entry);
     state.record_trigger_fired(pt.source, pt.trigger_id);
     entry_id
+}
+
+/// Does the ability say "Do this only once each turn"? Asked of the source's
+/// own abilities, printed or granted to it; a delayed ability has none.
+fn is_do_once(state: &GameState, registry: &CardRegistry, pt: &crate::triggers::PendingTrigger) -> bool {
+    if pt.effect_override.is_some() { return false; }
+    let Some(o) = state.object_or_lki(pt.source) else { return false };
+    let printed = registry.get(o.card_id).into_iter().flat_map(|d| &d.triggered_abilities);
+    printed.chain(o.granted_triggered_abilities.iter().map(|g| &g.def))
+        .any(|a| a.id == pt.trigger_id && a.frequency == crate::triggers::TriggerFrequency::DoOncePerTurn)
+}
+
+/// What the entry's ability offers "only once each turn", if it does.
+fn once_a_turn(entry: &crate::stack::StackEntry) -> Option<(ObjectId, crate::types::TriggerId, PlayerId)> {
+    match entry.kind {
+        crate::stack::StackEntryKind::TriggeredAbility { trigger_id, do_once: true, .. } =>
+            Some((entry.source, trigger_id, entry.controller)),
+        _ => None,
+    }
+}
+
+/// The answer to what the resolving ability offers was yes. If it says "Do
+/// this only once each turn", that was the once (CR 603.2h).
+fn record_done(state: &mut GameState) {
+    let done = state.pending_resolution.as_ref().and_then(|p| once_a_turn(&p.entry));
+    state.done_this_turn.extend(done);
 }
 
 /// Put the next queued trigger on the stack in APNAP order. A modal
@@ -3135,8 +3164,7 @@ fn drain_one_queued_trigger(
         return false;
     }
     // CR 603.3d — with no legal target the ability has triggered and is
-    // removed. It gets no stack entry and no BecomesTarget. It should use up
-    // "triggers only once each turn", and does not yet (A1.5ko).
+    // removed. It gets no stack entry and no BecomesTarget.
     if crate::layers::with_ability_targeting(true, || {
         crate::legal_actions::enumerate_target_selections_x(
             &requirements, state, pt.source, pt.controller, x_value).is_empty()
@@ -3151,8 +3179,9 @@ fn drain_one_queued_trigger(
 /// `pt` triggered, and nothing legal can be chosen for it as it would go on
 /// the stack (CR 603.3c-d). No player could act while it was there, so the
 /// event is all it leaves: it takes no object id, which would move every
-/// later one.
+/// later one. It has triggered, so "triggers only once each turn" is used up.
 fn remove_trigger(state: &mut GameState, pt: crate::triggers::PendingTrigger) {
+    state.record_trigger_fired(pt.source, pt.trigger_id);
     let source_name = state.object_or_lki(pt.source)
         .filter(|o| !o.status.face_down && !matches!(o.zone, Zone::Hand(_) | Zone::Library(_)))
         .map(|o| o.characteristics.name);
@@ -3300,8 +3329,7 @@ fn collect_pending_triggers(
                                     if let Some(face) = def.trigger_face_gate(ability.id) {
                                         if visible_face != face { continue; }
                                     }
-                                    let limited = ability.frequency
-                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    let limited = ability.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, ability.id)) {
                                         continue;
                                     }
@@ -3323,8 +3351,7 @@ fn collect_pending_triggers(
                             // dies" read only live objects and never fired (A1.5bg).
                             if let Some(obj) = state.object_or_lki(source) {
                                 for granted in &obj.granted_triggered_abilities {
-                                    let limited = granted.def.frequency
-                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    let limited = granted.def.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, granted.def.id)) {
                                         continue;
                                     }
@@ -3345,8 +3372,7 @@ fn collect_pending_triggers(
                         // current attachment nor current ability loss can undo the match.
                         while attached.peek().is_some_and(|c| c.event_index == event_start + offset) {
                             let captured = attached.next().unwrap();
-                            let limited = captured.ability.frequency
-                                != crate::triggers::TriggerFrequency::EachTime;
+                            let limited = captured.ability.frequency.limits_triggering();
                             if limited && batch_fired.contains(&(captured.source, captured.ability.id)) {
                                 continue;
                             }
@@ -3383,8 +3409,7 @@ fn collect_pending_triggers(
                                 .collect();
                             for (filter, ability, grant_src, grant_ts) in &grants {
                                 let Some(src) = state.objects.get(*grant_src) else { continue; };
-                                let limited = ability.frequency
-                                    != crate::triggers::TriggerFrequency::EachTime;
+                                let limited = ability.frequency.limits_triggering();
                                 for &(oid, octrl) in &bf {
                                     if limited && batch_fired.contains(&(oid, ability.id)) {
                                         continue;
@@ -4284,7 +4309,10 @@ fn resolve_top_of_stack(state: &mut GameState, registry: &CardRegistry) {
         }
         ResolutionOutcome::Resolve { target_legality } => {
             let masked = mask_illegal_targets(&entry, &target_legality);
-            let effects = if intervening_if_holds(state, &entry, registry) {
+            // "Do this only once each turn", and it has been done since this
+            // one triggered (CR 603.2h).
+            let done = once_a_turn(&entry).is_some_and(|d| state.done_this_turn.contains(&d));
+            let effects = if !done && intervening_if_holds(state, &entry, registry) {
                 resolution_effects(state, &masked, registry)
             } else {
                 Vec::new()
