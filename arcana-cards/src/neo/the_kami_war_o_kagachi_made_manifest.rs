@@ -12,9 +12,9 @@
 //!       a nonland card in your graveyard. Return that card to your hand. This
 //!       creature gets +X/+0 until end of turn, where X is that card's mana value.
 //!
-//! GAP: Chapter III's "exile, then return transformed under your control" is not
-//! auto-wired (CR 716 saga-transform is engine debt). Emitting Effect::Transform on
-//! trig.source as a best effort; the final-chapter sacrifice SBA may still fire.
+//! GAP: Chapter III's "exile, then return transformed under your control" turns the
+//! Saga over in place with Effect::Transform. What it becomes is not sacrificed
+//! (CR 715.4).
 //! GAP: back-face attack trigger ("defending player chooses a nonland card in your
 //! graveyard, return it, +X/+0 where X is its mana value") has no expressible trigger
 //! condition (no defending-player-chooses-from-graveyard primitive) — not wired.
@@ -32,7 +32,6 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::effects::KeywordAbility;
 use arcana_core::zones::Zone;
@@ -83,19 +82,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Lore,
                 count: 1,
-            })
-            // Add a lore counter at the beginning of your first main phase.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
             })
             // I — Exile target nonland permanent an opponent controls.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -155,14 +141,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn add_lore_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
 }
 
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

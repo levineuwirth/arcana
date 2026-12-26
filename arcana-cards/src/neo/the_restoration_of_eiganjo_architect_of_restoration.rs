@@ -11,9 +11,8 @@
 //!   Whenever this creature attacks or blocks, create a 1/1 colorless Spirit creature token.
 //!
 //! GAPs noted inline: the Saga's final chapter (III) is a transform-into-back rather than the usual
-//! self-sacrifice — the engine's automatic final-chapter sacrifice SBA does not model the
-//! exile-and-return-transformed flow, so chapter III emits Effect::Transform as a best effort and the
-//! reflexive "when you do" of chapter II has its target chosen before the discard.
+//! sacrifice: chapter III turns it over in place with Effect::Transform, not exiled and returned as a
+//! new object. The reflexive "when you do" of chapter II has its target chosen before the discard.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -26,7 +25,6 @@ use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
-use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::zones::Zone;
@@ -78,19 +76,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::Lore,
                 count: 1,
             })
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::PhaseBegins {
-                    phase: Phase::PreCombatMain,
-                    whose: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: add_lore_counter,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_trigger_face_gate(1, 0)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
@@ -174,14 +159,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_lore_counter(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::Lore,
-        count: 1,
-    }]
-}
-
 fn chapter_i(_: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let plains = reg.interner().lookup("Plains").expect("Plains interned");
     vec![Effect::TutorToHand {
@@ -218,8 +195,8 @@ fn chapter_ii(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Eff
 }
 
 fn chapter_iii(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // "Exile this Saga, then return it transformed under your control." The engine's final-chapter
-    // sacrifice SBA does not model exile-and-return-transformed; emit Transform as a best effort.
+    // "Exile this Saga, then return it transformed under your control."
+    // GAP: turned over in place.
     vec![Effect::Transform { target: trig.source }]
 }
 

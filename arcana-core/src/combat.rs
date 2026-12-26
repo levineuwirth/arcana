@@ -567,6 +567,7 @@ impl GameState {
                     0
                 };
                 let creature_result = is_creature || !is_planeswalker;
+                let minus_before = obj.count_counters(CounterKind::MinusOneMinusOne);
                 if creature_result {
                     if deals_minus_counters {
                         // CR 702.90b/702.91b — dealt as −1/−1 counters
@@ -595,6 +596,7 @@ impl GameState {
                     self.emit(GameEvent::CounterAdded {
                         object_id: id,
                         kind: CounterKind::MinusOneMinusOne,
+                        before: minus_before,
                         count: amount,
                     });
                 }

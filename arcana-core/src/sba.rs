@@ -177,15 +177,8 @@ fn board_is_quiet(state: &GameState) -> bool {
         if must_come_off(state, obj).is_some() { return false; }
         // CR 704.5m.
         if obj.characteristics.is_aura && !is_legal_aura_state(state, obj) { return false; }
-        // CR 716.5d (704.5s).
-        if let Some(final_chapter) = obj.characteristics.saga_final_chapter {
-            if obj.count_counters(CounterKind::Lore) >= final_chapter
-                && !state.stack.iter().any(|e| e.source == obj.id)
-                && !state.pending_trigger_queue.iter().any(|t| t.source == obj.id)
-            {
-                return false;
-            }
-        }
+        // CR 704.5s.
+        if saga_is_over(state, obj) { return false; }
         // CR 704.5t.
         if obj.characteristics.types.is_battle()
             && obj.count_counters(CounterKind::Defense) == 0
@@ -696,36 +689,14 @@ fn is_legal_aura_state(
 // 704.5s — Saga sacrificed after the final chapter ability leaves the stack
 // =============================================================================
 
-/// CR 716.5d — "After the last chapter ability of a Saga has left the
-/// stack, that Saga's controller sacrifices it."
-///
-/// Detection rides on the [`Characteristics::saga_final_chapter`]
-/// number synthesized at [`crate::registry::CardRegistry::register`]
-/// from the card's chapter-keyed CounterAdded triggers. Sacrifice
-/// fires only when:
-/// 1. The Saga has at least `saga_final_chapter` Lore counters
-///    (so the final chapter has triggered at least once).
-/// 2. No stack entry is sourced from the Saga (the chapter ability
-///    has left the stack).
-/// 3. No pending trigger is queued from the Saga (no chapter ability
-///    is waiting to go on the stack — without this guard the SBA
-///    would race the trigger queue and sacrifice the Saga before its
-///    own final chapter goes on the stack).
+/// CR 715.4, 704.5s — a Saga with chapter abilities whose lore counters have
+/// reached its final chapter number is sacrificed, unless it is the source of
+/// a chapter ability that has triggered but not yet left the stack.
 fn check_saga_sacrifice(state: &mut GameState) -> bool {
-    use crate::types::CounterKind;
     let to_sacrifice: Vec<(ObjectId, PlayerId)> = state.objects
         .objects_in_zone(Zone::Battlefield)
-        .filter_map(|obj| {
-            let final_chapter = obj.characteristics.saga_final_chapter?;
-            (obj.count_counters(CounterKind::Lore) >= final_chapter)
-                .then_some((obj.id, obj.controller))
-        })
-        .filter(|(id, _)| {
-            // Chapter ability has fully resolved (no live stack entry).
-            !state.stack.iter().any(|e| e.source == *id)
-            // ...and is not still pending a trip onto the stack.
-            && !state.pending_trigger_queue.iter().any(|t| t.source == *id)
-        })
+        .filter(|obj| saga_is_over(state, obj))
+        .map(|obj| (obj.id, obj.controller))
         .collect();
     if to_sacrifice.is_empty() { return false; }
     for (id, controller) in to_sacrifice {
@@ -741,15 +712,39 @@ fn check_saga_sacrifice(state: &mut GameState) -> bool {
 }
 
 fn pending_saga_sacrifice(state: &GameState) -> bool {
-    use crate::types::CounterKind;
-    state.objects.objects_in_zone(Zone::Battlefield).any(|obj| {
-        let Some(final_chapter) = obj.characteristics.saga_final_chapter else {
-            return false;
-        };
-        obj.count_counters(CounterKind::Lore) >= final_chapter
-            && !state.stack.iter().any(|e| e.source == obj.id)
-            && !state.pending_trigger_queue.iter().any(|t| t.source == obj.id)
-    })
+    state.objects.objects_in_zone(Zone::Battlefield).any(|obj| saga_is_over(state, obj))
+}
+
+/// Is `obj` a Saga to be sacrificed now? One that has turned into something
+/// else has no final chapter number, and one that has lost its abilities has
+/// no chapter ability (CR 715.4).
+fn saga_is_over(state: &GameState, obj: &crate::objects::GameObject) -> bool {
+    let Some(last) = obj.characteristics.saga_final_chapter else { return false };
+    obj.count_counters(crate::types::CounterKind::Lore) >= last
+        && !state.has_lost_all_abilities(obj.id)
+        && !chapter_ability_waits(state, obj.id, last)
+}
+
+/// Has a chapter ability of `saga` triggered and not yet left the stack? It
+/// may be on the stack, queued to be put there, or not collected yet:
+/// state-based actions are checked before triggers are looked for, so the
+/// counter that reaches the last chapter is still only an event the first
+/// time round. One that is resolving with a question open is not looked for:
+/// the pass stops at a pending choice before it comes to the Sagas.
+fn chapter_ability_waits(state: &GameState, saga: ObjectId, last: u32) -> bool {
+    use crate::stack::StackEntryKind;
+    use crate::types::CounterKind::Lore;
+    let lore_on_it = |e: &GameEvent|
+        matches!(e, GameEvent::CounterAdded { object_id, kind: Lore, .. } if *object_id == saga);
+    let chapter = |e: &crate::stack::StackEntry| e.source == saga
+        && matches!(&e.kind, StackEntryKind::TriggeredAbility { trigger_event, .. }
+            if lore_on_it(trigger_event));
+    state.stack.iter().any(chapter)
+        || state.pending_trigger_queue.iter()
+            .any(|t| t.source == saga && lore_on_it(&t.trigger_event))
+        || state.event_log.get(state.trigger_event_cursor..).unwrap_or_default().iter()
+            .any(|e| lore_on_it(e)
+                && matches!(e, GameEvent::CounterAdded { before, .. } if *before < last))
 }
 
 // =============================================================================
@@ -1706,7 +1701,8 @@ mod tests {
             crate::events::GameEvent::CounterAdded {
                 object_id: saga,
                 kind: CounterKind::Lore,
-                count: 3,
+                before: 2,
+                count: 1,
             },
             "Chapter III".into(),
             crate::targets::TargetSelection::default(),
@@ -1736,7 +1732,8 @@ mod tests {
             trigger_event: crate::events::GameEvent::CounterAdded {
                 object_id: saga,
                 kind: CounterKind::Lore,
-                count: 3,
+                before: 2,
+                count: 1,
             },
             targets: crate::targets::TargetSelection::default(),
             effect_override: None,
