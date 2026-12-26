@@ -15,6 +15,9 @@
 //!      another creature, if you do draw a card" are back-face-only abilities; per the
 //!      transforming-Saga precedent, back-face triggers are not attached to the front def
 //!      (they would also fire pre-transform), so they are noted but unimplemented.
+//!
+//! GAP: chapter III turns the Saga over in place, as the other transforming
+//!      Sagas do; it is not exiled and returned as a new object (A1.5lf).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -145,9 +148,5 @@ fn chapter_i_ii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
 }
 
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![
-        Effect::ExilePermanent { target: trig.source },
-        Effect::ReturnFromExileToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::Transform { target: trig.source }]
 }

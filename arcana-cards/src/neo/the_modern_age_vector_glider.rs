@@ -8,11 +8,10 @@
 //!   under your control (becomes Vector Glider, an Enchantment Creature —
 //!   Spirit with Flying).
 //!
-//! Engine wiring: ETB lore counter via `EntersWithSpec::Counters`, the
-//! first-main-phase lore add via a `PhaseBegins` trigger, and one
-//! `CounterAdded`/chapter trigger per chapter (chapters I and II share the same
-//! "draw, then discard" payload). The final-chapter sacrifice SBA is automatic
-//! (max chapter = 3).
+//! Engine wiring: the lore counter it enters with via `EntersWithSpec::Counters`,
+//! and one `CounterAdded`/chapter trigger per chapter (chapters I and II share
+//! the same "draw, then discard" payload). The counter each turn and the
+//! sacrifice are the engine's.
 
 use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::objects::Characteristics;

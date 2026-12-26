@@ -10,16 +10,11 @@
 //!
 //! Back: Enchantment Creature — Human Noble.
 //!   "This creature gets +1/+1 for each artifact and/or enchantment you control."
-//!
-//! GAP: the back-face static self-buff ("gets +1/+1 for each artifact and/or
-//! enchantment you control") is a continuous dynamic-P/T characteristic — there
-//! is no static-ability surface for a self-referential dynamic pump. The back
-//! face carries base P/T 0/0 with no abilities; the dynamic buff is unmodeled.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -111,7 +106,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_transform_back(back),
+            .with_transform_back(back)
+            .with_static(vec![ContinuousEffect::filtered_pump_per_match(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                ObjectFilter::permanent()
+                    .controlled_by(ControllerConstraint::You)
+                    .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT)),
+                1,
+                1,
+                Duration::WhileSourceShowsFace(1),
+            )]),
     )
 }
 

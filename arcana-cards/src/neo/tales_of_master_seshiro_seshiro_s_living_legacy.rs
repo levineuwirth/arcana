@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Tales of Master Seshiro // Seshiro's Living Legacy (transforming Saga, CR 716 + CR 712)
+//! Tales of Master Seshiro // Seshiro's Living Legacy (transforming Saga, CR 715 + CR 712)
 //!
 //! Front face: Tales of Master Seshiro — {4}{G} Enchantment — Saga (G).
 //!   (As this Saga enters and after your draw step, add a lore counter.)

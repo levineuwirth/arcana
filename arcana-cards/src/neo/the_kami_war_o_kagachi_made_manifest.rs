@@ -12,9 +12,9 @@
 //!       a nonland card in your graveyard. Return that card to your hand. This
 //!       creature gets +X/+0 until end of turn, where X is that card's mana value.
 //!
-//! GAP: Chapter III's "exile, then return transformed under your control" is not
-//! auto-wired (CR 716 saga-transform is engine debt). Emitting Effect::Transform on
-//! trig.source as a best effort; the final-chapter sacrifice SBA may still fire.
+//! GAP: Chapter III's "exile, then return transformed under your control" turns the
+//! Saga over in place with Effect::Transform. What it becomes is not sacrificed
+//! (CR 715.4).
 //! GAP: back-face attack trigger ("defending player chooses a nonland card in your
 //! graveyard, return it, +X/+0 where X is its mana value") has no expressible trigger
 //! condition (no defending-player-chooses-from-graveyard primitive) — not wired.

@@ -17,9 +17,6 @@
 //! triggers + a face-gated lore-counter trigger, mirroring The Long Reach of Night):
 //! I/II — each opponent discards a card and you draw a card; III — each opponent
 //! sacrifices two creatures of their choice via `Effect::ChooseNFromZone` per opponent.
-//! GAP: "As this Saga enters … add a lore counter" — the transform is an in-place flip
-//!      (no re-entry), so no enters-with lore counter; chapter I fires at the next
-//!      precombat main (the "after your draw step" lore-add approximation).
 //! GAP: Transform trigger condition is "whenever Jecht deals combat damage to a player" —
 //!      approximated via TriggerCondition::DamageDealt with combat_only: true.
 //! GAP: "you may exile it, then return it transformed" — exile+return-transformed not a
@@ -199,5 +196,9 @@ fn jecht_damage_transform(
     // "You may exile it, then return it to the battlefield transformed."
     // GAP: exile+return-transformed not a single Effect; using Transform as approximation.
     // GAP: "you may" — optional choice not modeled; fires unconditionally.
-    vec![Effect::Transform { target: trig.source }]
+    vec![
+        Effect::Transform { target: trig.source },
+        // A Saga enters with a lore counter (CR 715.3a).
+        Effect::AddCounters { target: trig.source, kind: CounterKind::Lore, count: 1 },
+    ]
 }

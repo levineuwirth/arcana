@@ -5,10 +5,8 @@
 //! {2}{U} Enchantment — Saga
 //! Bedtime story variant: GAP: The "Bedtime story" reminder says lore counters
 //! go at the beginning of your END STEP rather than main phase, and the Saga
-//! does NOT enter with a counter. This is non-standard Saga behavior; the engine
-//! Saga primitives use PreCombatMain + ETB counter. We approximate with the
-//! standard engine Saga wiring (ETB counter + PreCombatMain trigger). The
-//! precise Bedtime story timing difference is a GAP.
+//! does NOT enter with a counter. The engine tells it as any other Saga: it
+//! enters with a counter, and gets one as each precombat main phase begins.
 //!
 //! I — Create two 1/1 blue Merfolk creature tokens.
 //! II — Put a flying counter on each tapped creature you control.

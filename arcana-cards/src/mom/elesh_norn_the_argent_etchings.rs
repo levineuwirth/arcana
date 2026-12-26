@@ -25,8 +25,6 @@
 //!   — wired: non-artifact, non-land, and `.without_subtype_sym(Phyrexian)`.
 //! - Back face Chapter III: "Exile this Saga, then return it front face up" — modeled as
 //!   Transform (back to front).
-//! - Back face's triggered abilities (Chapters) are authored via the CardDefinition and will be
-//!   active regardless of face. Engine doesn't support face-gated triggered abilities.
 //! - Incubate keyword listed by Scryfall — not a keyword ability variant; effect used directly.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -84,6 +82,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            // The chapters are the back face's.
+            .with_trigger_face_gate(2, 1)
+            .with_trigger_face_gate(3, 1)
+            .with_trigger_face_gate(4, 1)
             // GAP: "Whenever a source an opponent controls deals damage to you or a permanent
             //   you control" — DamageDealt trigger with opponent-source constraint not modeled.
             // GAP: Activated ability "{2}{W}, Sacrifice three other creatures:" — sacrifice-N
@@ -197,6 +199,8 @@ fn chapter_iii(
         .map(|id| Effect::DestroyPermanent { target: id })
         .collect();
     // Exile this Saga, then return it front face up — modeled as Transform (back→front)
+    // It comes back as a new object, with none of its counters (CR 400.7).
+    effects.push(Effect::RemoveCounters { target: trig.source, kind: CounterKind::Lore, count: u32::MAX });
     effects.push(Effect::Transform { target: trig.source });
     effects
 }

@@ -155,8 +155,8 @@ fn chapter_iii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
             targets: walls,
             effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
         },
-        // GAP: "exile this Saga, then return it transformed" is approximated by Transform; the
-        // engine's final-chapter sacrifice SBA does not model exile-and-return-transformed.
+        // GAP: "exile this Saga, then return it transformed" is approximated by Transform,
+        // which turns it over in place.
         Effect::Transform { target: trig.source },
     ]
 }

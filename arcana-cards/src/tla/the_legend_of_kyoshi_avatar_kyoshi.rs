@@ -17,10 +17,8 @@
 //! - Chapter II "Earthbend X ... That land becomes an Island": the Earthbend keyword
 //!   action (put +1/+1 counters on a land you control / animate it) is not modeled,
 //!   and there is no land target to convert. Emitted as a no-op.
-//! - Chapter III is modeled as Effect::Transform on the Saga. NOTE: the engine's
-//!   automatic final-chapter sacrifice SBA may sacrifice the Saga rather than letting
-//!   the transform stand — exile-and-return-transformed is the intended behavior;
-//!   only the transform half is expressible here.
+//! - Chapter III is modeled as Effect::Transform on the Saga: only the transform half of
+//!   exile-and-return-transformed is expressible here.
 //! - Back face static "Lands you control have trample and hexproof" — board-wide
 //!   anthem granting keywords to lands; not expressible. Not modeled.
 //! - Back face "{T}: Add X mana of any one color" — a mana amount tied to greatest

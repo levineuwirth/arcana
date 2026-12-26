@@ -13,8 +13,7 @@
 //! GAPs:
 //! - Chapter III "Exile, then return transformed under your control" is approximated with
 //!   Effect::Transform on the Saga's source. The engine has no exile-and-return-transformed
-//!   primitive, and the automatic final-chapter sacrifice SBA (CR 716.5d) is NOT suppressed for
-//!   transforming Sagas — so the flip-instead-of-sacrifice semantics are engine debt.
+//!   primitive. Avatar Kuruk is not sacrificed (CR 715.4).
 //! - Spirit token's "can't block or be blocked by non-Spirit creatures" rider is not expressible
 //!   on a TokenDefinition (no per-token static ability surface) — minted as a bare 1/1 Spirit.
 //! - "Exhaust — Waterbend {20}" activation cost (once-per-game exhaust + waterbend alternate cost)

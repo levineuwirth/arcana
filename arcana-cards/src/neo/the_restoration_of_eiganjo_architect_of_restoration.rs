@@ -11,9 +11,8 @@
 //!   Whenever this creature attacks or blocks, create a 1/1 colorless Spirit creature token.
 //!
 //! GAPs noted inline: the Saga's final chapter (III) is a transform-into-back rather than the usual
-//! self-sacrifice — the engine's automatic final-chapter sacrifice SBA does not model the
-//! exile-and-return-transformed flow, so chapter III emits Effect::Transform as a best effort and the
-//! reflexive "when you do" of chapter II has its target chosen before the discard.
+//! sacrifice: chapter III turns it over in place with Effect::Transform, not exiled and returned as a
+//! new object. The reflexive "when you do" of chapter II has its target chosen before the discard.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -196,8 +195,8 @@ fn chapter_ii(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Eff
 }
 
 fn chapter_iii(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // "Exile this Saga, then return it transformed under your control." The engine's final-chapter
-    // sacrifice SBA does not model exile-and-return-transformed; emit Transform as a best effort.
+    // "Exile this Saga, then return it transformed under your control."
+    // GAP: turned over in place.
     vec![Effect::Transform { target: trig.source }]
 }
 

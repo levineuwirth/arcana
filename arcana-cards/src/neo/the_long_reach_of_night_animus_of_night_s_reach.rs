@@ -20,8 +20,7 @@
 //! GAP (chapter III): "Exile this Saga, then return it transformed under your control" — the
 //! engine has Effect::Transform (an in-place flip) but no exile-and-return-transformed
 //! primitive. Best-effort: Effect::Transform { target } flips the Saga to its creature back
-//! face in place (the SBA final-chapter sacrifice would otherwise fire, so this chapter's flip
-//! is authored as the chapter-III payload).
+//! face in place.
 //!
 //! GAP (back face): "it gets +X/+0 ... where X is the number of creature cards in defending
 //! player's graveyard" — the defending player is not knowable from the attack trigger's

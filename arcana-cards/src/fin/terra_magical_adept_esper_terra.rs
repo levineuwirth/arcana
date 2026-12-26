@@ -108,6 +108,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            // The chapters are the back face's.
+            .with_trigger_face_gate(3, 1)
+            .with_trigger_face_gate(4, 1)
+            .with_trigger_face_gate(5, 1)
+            .with_trigger_face_gate(6, 1)
             // ETB trigger: mill 5, then put up to one enchantment into hand.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -247,7 +252,11 @@ fn trance_transform(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // GAP: "exile, then return transformed" not expressible — modeled as in-place transform.
-    vec![Effect::Transform { target: ctx.source }]
+    vec![
+        Effect::Transform { target: ctx.source },
+        // A Saga enters with a lore counter (CR 715.3a).
+        Effect::AddCounters { target: ctx.source, kind: CounterKind::Lore, count: 1 },
+    ]
 }
 
 fn chapter_i_ii_iii(
@@ -294,6 +303,8 @@ fn chapter_iv(
         Effect::AddMana { player: p, mana: vec![ManaUnit::plain(ManaColor::Green, src)] },
         // Exile Esper Terra, then return front face up = Transform back to front.
         // GAP: "exile, then return" — modeled as in-place Transform.
+        // It comes back as a new object, with none of its counters (CR 400.7).
+        Effect::RemoveCounters { target: src, kind: CounterKind::Lore, count: u32::MAX },
         Effect::Transform { target: src },
     ]
 }

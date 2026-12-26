@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Befriending the Moths // Imperial Moth — {3}{W} white transforming Saga (CR 716 / 712).
+//! Befriending the Moths // Imperial Moth — {3}{W} white transforming Saga (CR 715 / 712).
 //!
 //! Front face (Befriending the Moths): Enchantment — Saga.
 //!   (As this Saga enters and after your draw step, add a lore counter.)
@@ -12,8 +12,7 @@
 //! - Chapters I and II share the same payload (pump +1/+1 and grant flying until end of turn
 //!   to a target creature you control); authored as two separate chapter triggers.
 //! - Chapter III "Exile this Saga, then return it transformed" is modeled as a self-transform
-//!   to the back face (the documented transform path; the engine's final-chapter sacrifice SBA
-//!   handles cleanup otherwise).
+//!   to the back face; the creature it becomes is not sacrificed (CR 715.4).
 //! - Back face P/T is the printed 2/4 (Imperial Moth).
 
 use arcana_core::effects::{Effect, KeywordAbility};

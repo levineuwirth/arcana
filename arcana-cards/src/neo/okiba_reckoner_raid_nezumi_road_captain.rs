@@ -7,6 +7,9 @@
 //!   III   — Exile this Saga, then return it to the battlefield transformed under your control.
 //! Back (Nezumi Road Captain): Enchantment Creature — Rat Rogue 2/2 with Menace.
 //!   "Vehicles you control have menace." (GAP — see below.)
+//!
+//! GAP: chapter III turns the Saga over in place, as the other transforming
+//!      Sagas do; it is not exiled and returned as a new object (A1.5lf).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -129,10 +132,5 @@ fn drain_one(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> V
 }
 
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // Exile this Saga, then return it transformed under your control.
-    vec![
-        Effect::ExilePermanent { target: trig.source },
-        Effect::ReturnFromExileToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::Transform { target: trig.source }]
 }

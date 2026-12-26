@@ -8,6 +8,9 @@
 //!   II — Creatures you control get +1/+0 until end of turn.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
 //! Back (Nameless Conqueror): Enchantment Creature — Human Samurai 3/3 with Trample, Haste.
+//!
+//! GAP: chapter III turns the Saga over in place, as the other transforming
+//!      Sagas do; it is not exiled and returned as a new object (A1.5lf).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -147,10 +150,5 @@ fn chapter_ii(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> 
 }
 
 fn chapter_iii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // Exile this Saga, then return it transformed under your control.
-    vec![
-        Effect::ExilePermanent { target: trig.source },
-        Effect::ReturnFromExileToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    vec![Effect::Transform { target: trig.source }]
 }

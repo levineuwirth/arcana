@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Jugan Defends the Temple // Remnant of the Rising Star — {2}{G} green transforming
-//! Saga (CR 716 / 712).
+//! Saga (CR 715 / 712).
 //!
 //! Front face (Jugan Defends the Temple): Enchantment — Saga.
 //!   (As this Saga enters and after your draw step, add a lore counter.)
@@ -19,7 +19,7 @@
 //!   abilities are not in the demonstrated surface) — the bare 1/1 green Human Monk token is
 //!   created.
 //! - Chapter III "Exile this Saga, then return it transformed" is modeled as a self-transform
-//!   to the back face. The engine's final-chapter sacrifice SBA is the documented transform path.
+//!   to the back face; what it becomes is not sacrificed (CR 715.4).
 //! - Back face P/T is the printed 2/2 (Scryfall).
 //! - GAP: back-face "Whenever another creature you control enters, you may pay {X}. When you
 //!   do, put X +1/+1 counters on that creature." — the {X} optional payment with the variable

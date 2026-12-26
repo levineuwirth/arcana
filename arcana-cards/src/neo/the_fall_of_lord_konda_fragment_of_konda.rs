@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! The Fall of Lord Konda // Fragment of Konda — `{2}{W}` white transforming Saga (CR 716/712).
+//! The Fall of Lord Konda // Fragment of Konda — `{2}{W}` white transforming Saga (CR 715/712).
 //!
 //! Front face (The Fall of Lord Konda): Enchantment — Saga.
 //!   (As this Saga enters and after your draw step, add a lore counter.)
@@ -15,9 +15,8 @@
 //! - Chapter II ("Each player gains control of all permanents they own") has no documented
 //!   mass control-return primitive — GAP'd as a no-op rather than a wrong literal.
 //! - Chapter III is modeled as `Effect::Transform { target }` (the saga's final chapter flips
-//!   the permanent to its back face). The engine's final-chapter sacrifice SBA is suppressed in
-//!   intent by transforming; this is the documented transform path. The "exile then return"
-//!   wording is rendered as a same-permanent transform.
+//!   the permanent to its back face, which is not sacrificed: CR 715.4). The "exile then
+//!   return" wording is rendered as a same-permanent transform.
 //! - Back-face death trigger (draw a card) is authored and gated to face 1; the front-face
 //!   lore/chapter machinery is gated to the front by being saga-only triggers (faces share the
 //!   def — chapter triggers only fire while the saga face is showing in practice).

@@ -16,10 +16,6 @@
 //! - Trance "exile, then return transformed" modeled as in-place Transform.
 //! - Cold Snap "exile Shiva, then return front face up" modeled as Transform
 //!   (blink-back GAP same as Trance).
-//! - GAP: back-face-only triggered abilities (Saga chapter triggers) are authored
-//!   on the CardDefinition but only fire when the Saga is active (back face).
-//!   The engine's face-gate for TriggeredAbilityDef is not supported, so these
-//!   triggers would fire even on the front face. This is a known deferred engine debt.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -92,6 +88,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            // The chapters are the back face's.
+            .with_trigger_face_gate(3, 1)
+            .with_trigger_face_gate(4, 1)
+            .with_trigger_face_gate(5, 1)
             // Front ETB: return up to one other target nonland permanent to hand.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -125,8 +125,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: Some(0), // front face only
                 effect: trance_transform,
             })
-            // GAP: Saga lore counters from transform not auto-seeded;
-            // the PhaseBegins trigger adds lore counters going forward.
             // Chapter I: Mesmerize — target creature can't be blocked.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
@@ -189,7 +187,11 @@ fn trance_transform(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // GAP: "exile, then return transformed" — modeled as in-place transform.
-    vec![Effect::Transform { target: ctx.source }]
+    vec![
+        Effect::Transform { target: ctx.source },
+        // A Saga enters with a lore counter (CR 715.3a).
+        Effect::AddCounters { target: ctx.source, kind: CounterKind::Lore, count: 1 },
+    ]
 }
 
 fn chapter_mesmerize(
@@ -221,6 +223,8 @@ fn chapter_cold_snap(
         .collect();
     // Exile Shiva, then return front face up = Transform back to front.
     // GAP: "exile, then return" — modeled as in-place Transform.
+    // It comes back as a new object, with none of its counters (CR 400.7).
+    effects.push(Effect::RemoveCounters { target: trig.source, kind: CounterKind::Lore, count: u32::MAX });
     effects.push(Effect::Transform { target: trig.source });
     effects
 }

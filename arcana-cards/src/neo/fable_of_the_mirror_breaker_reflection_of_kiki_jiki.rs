@@ -20,8 +20,8 @@
 //!   to a variable draw; the demonstrated discard/draw effects take fixed counts and the
 //!   draw cannot read the number actually discarded. Emitted as a no-op.
 //! GAP (chapter III): "Exile this Saga, then return it transformed" — modeled with the
-//!   closest primitive `Effect::Transform`. The exact exile-and-return-transformed flow
-//!   (and its interaction with the automatic final-chapter sacrifice SBA) is engine debt.
+//!   closest primitive `Effect::Transform`, which turns it over in place; exile and
+//!   return as a new object is engine debt.
 //! GAP (back activated ability): the copy's "except it has haste" + "sacrifice at the next
 //!   end step" riders cannot be attached to the new token id produced by `CopyPermanent`.
 //!   `Effect::CopyPermanent` is emitted; haste and the delayed sacrifice are engine debt.
