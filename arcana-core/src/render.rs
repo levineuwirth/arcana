@@ -75,6 +75,12 @@ pub fn describe_event(
         Exerted { object_id, player } => format!("{} {}", act(*player, "exert"), name(*object_id)),
         Discarded { player, object_id } => format!("{} {}", act(*player, "discard"), name(*object_id)),
         Milled { player, object_id } => format!("{} {}", act(*player, "mill"), name(*object_id)),
+        // The name everyone could see as it triggered, not the one the
+        // source has now.
+        TriggerRemoved { source_name, .. } => {
+            let source = source_name.and_then(|n| registry.interner().resolve(n)).filter(|n| !n.is_empty());
+            source.map_or("An ability".to_string(), |n| format!("{n}'s ability")) + " has no legal target"
+        }
         Dies { object_id } => format!("{} dies", name(*object_id)),
         Sacrifice { player, object_id } => format!("{} {}", act(*player, "sacrifice"), name(*object_id)),
         Exiled { object_id, .. } => format!("{} is exiled", name(*object_id)),

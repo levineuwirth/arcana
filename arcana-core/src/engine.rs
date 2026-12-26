@@ -2867,7 +2867,7 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
         if state.is_game_over() { state.clear_lki(); return; }
 
         // 1b. Drain the APNAP batch, pausing for modes or targets.
-        //     An ability with no legal choices is dropped (CR 603.3c-d).
+        //     An ability with no legal choices is removed (CR 603.3c-d).
         if !state.pending_trigger_queue.is_empty() {
             // Draining a targeted trigger pushes a ChooseTargets choice.
             // If a resolution is already parked on a choice (a scry /
@@ -3107,7 +3107,10 @@ fn drain_one_queued_trigger(
                         &mode.target_requirements, state, pt.source, pt.controller, x_value).is_empty())
                     .map(|(i, mode)| (i, mode.description.clone())).collect()
             });
-            if available.is_empty() { return false; }
+            if available.is_empty() {
+                remove_trigger(state, pt);
+                return false;
+            }
             let controller = pt.controller;
             let entry_id = push_trigger_stack_entry(state, registry, pt, Vec::new());
             state.push_pending_choice(controller,
@@ -3127,16 +3130,35 @@ fn drain_one_queued_trigger(
         push_trigger_stack_entry(state, registry, pt, Vec::new());
         return false;
     }
-    // CR 603.3d — if no legal target set exists, the ability simply
-    // doesn't trigger: no stack entry, no ledger bump, no BecomesTarget.
+    // CR 603.3d — with no legal target the ability has triggered and is
+    // removed. It gets no stack entry and no BecomesTarget. It should use up
+    // "triggers only once each turn", and does not yet (A1.5ko).
     if crate::layers::with_ability_targeting(true, || {
         crate::legal_actions::enumerate_target_selections_x(
             &requirements, state, pt.source, pt.controller, x_value).is_empty()
     }) {
+        remove_trigger(state, pt);
         return false;
     }
     let entry_id = push_trigger_stack_entry(state, registry, pt.clone(), requirements.clone());
     prompt_trigger_targets(state, entry_id, pt.controller, requirements)
+}
+
+/// `pt` triggered, and nothing legal can be chosen for it as it would go on
+/// the stack (CR 603.3c-d). No player could act while it was there, so the
+/// event is all it leaves: it takes no object id, which would move every
+/// later one.
+fn remove_trigger(state: &mut GameState, pt: crate::triggers::PendingTrigger) {
+    let source_name = state.object_or_lki(pt.source)
+        .filter(|o| !o.status.face_down && !matches!(o.zone, Zone::Hand(_) | Zone::Library(_)))
+        .map(|o| o.characteristics.name);
+    state.emit(GameEvent::TriggerRemoved {
+        source: pt.source,
+        source_name,
+        trigger_id: pt.trigger_id,
+        controller: pt.controller,
+        trigger_event: Box::new(pt.trigger_event),
+    });
 }
 
 fn prompt_trigger_targets(
@@ -9374,9 +9396,9 @@ mod tests {
     }
 
     #[test]
-    fn targeted_etb_with_no_legal_targets_drops_per_cr_603_3d() {
-        // CR 603.3d — no legal target available, so the ability
-        // simply doesn't trigger. Nothing on the stack; no prompt.
+    fn targeted_etb_with_no_legal_targets_is_removed_per_cr_603_3d() {
+        // CR 603.3d — no legal target available, so the ability is
+        // removed. Nothing on the stack; no prompt; one event.
         let mut registry = crate::registry::CardRegistry::new();
         let card = register_etb_target_pinger(&mut registry);
         let mut state = GameState::new(2, 0);
@@ -9452,14 +9474,51 @@ mod tests {
         let _ = state.move_object_to_zone(
             pinger_id, Zone::Battlefield, MoveCause::SpellResolution).unwrap();
 
+        let entered = state.event_log.iter()
+            .find(|e| matches!(e, GameEvent::EntersBattlefield { .. })).unwrap().clone();
+        let pinger_id = entered.subject().unwrap();
+        let next_id = state.clone().allocate_object_id();
         run_sba_and_triggers(&mut state, &registry);
 
         assert_eq!(state.stack_size(), 0,
             "no legal targets → trigger doesn't land on the stack");
         assert!(state.pending_choice.is_none(),
-            "no ChooseTargets prompt when the ability didn't trigger");
+            "no ChooseTargets prompt for a removed ability");
         assert!(state.pending_trigger_queue.is_empty(),
-            "queue drained — the trigger was dropped per CR 603.3d");
+            "queue drained — the trigger was removed per CR 603.3d");
+        assert_eq!(state.event_log.last(), Some(&GameEvent::TriggerRemoved {
+            source: pinger_id, source_name: Some(name), trigger_id: 1, controller: 0,
+            trigger_event: Box::new(entered),
+        }));
+        assert_eq!(state.allocate_object_id(), next_id, "it takes no object id");
+    }
+
+    /// The source of a removed ability is named only if every player could
+    /// see which card it was (CR 400.2, 406.3, 708.2).
+    #[test]
+    fn a_removed_trigger_names_no_hidden_source() {
+        let mut registry = CardRegistry::new();
+        let name = registry.interner_mut().intern("Secret Card");
+        for (zone, face_down, named) in [
+            (Zone::Battlefield, false, true), (Zone::Graveyard(0), false, true),
+            (Zone::Stack, false, true), (Zone::Exile, false, true),
+            (Zone::Battlefield, true, false), (Zone::Exile, true, false),
+            (Zone::Hand(0), false, false), (Zone::Library(0), false, false),
+        ] {
+            let mut state = GameState::new(2, 0);
+            let id = state.allocate_object_id();
+            let mut o = GameObject::new(id, 0, zone, 0, Characteristics { name, ..creature_chars(2, 2) });
+            o.status.face_down = face_down;
+            state.objects.insert(o);
+            remove_trigger(&mut state, crate::triggers::PendingTrigger {
+                effect_override: None, intervening_if: None, affected: None, source: id, trigger_id: 1, controller: 0,
+                trigger_event: GameEvent::TurnBegins { player: 0, turn_number: 1 },
+                targets: crate::targets::TargetSelection::new(),
+            });
+            let line = |p| crate::render::describe_event(state.event_log.last().unwrap(), &state, &registry, p).unwrap();
+            let want = if named { "Secret Card's ability has no legal target" } else { "An ability has no legal target" };
+            assert_eq!([line(0), line(1)], [want, want], "{zone:?}, face down: {face_down}");
+        }
     }
 
     #[test]
