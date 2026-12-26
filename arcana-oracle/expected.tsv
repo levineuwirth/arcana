@@ -2692,7 +2692,6 @@ scenarios/cards/ruin-ghost.yaml	stolen-land-returns-under-your-control-not-owner
 scenarios/cards/ruinous-rampage.yaml	x-artifacts-have-x-zero-on-battlefield-and-are-exiled	unsupported	adapter	cast.mode
 scenarios/cards/rummaging-goblin.yaml	cannot-activate-with-empty-hand	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "goblin", targets: None, pay: None, x: None })
 scenarios/cards/rummaging-goblin.yaml	discard-is-paid-as-cost-before-draw-resolves	fail	untriaged	step 1 expect: goblin tapped is false, not true; fodder zone is hand, not graveyard
-scenarios/cards/rune-scarred-demon.yaml	must-find-a-card-when-library-nonempty	fail	untriaged	step 1 pass_until: accepted search []
 scenarios/cards/runners-bane.yaml	power-four-or-greater-sends-aura-to-graveyard	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "bane", targets: Some(["vampire"]), pay: None, x: None })
 scenarios/cards/runners-bane.yaml	skips-untap-step-but-untaps-from-other-effect	fail	untriaged	step 7 expect: cub tapped is false, not true
 scenarios/cards/rush-of-blood.yaml	bonus-stays-fixed-when-power-drops-later	fail	untriaged	step 0 expect: angel power is Some(2), not 4; angel toughness is Some(2), not 4
@@ -4046,7 +4045,7 @@ scenarios/core/hidden-information.yaml	search-and-find-nothing-shows-library-whi
 scenarios/core/hidden-information.yaml	search-library-shows-every-card-to-searcher-only	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/hidden-information.yaml	search-with-reveal-into-hand-shows-opponent-but-ends-visibility	unsupported	adapter	cast.mode
 scenarios/core/hidden-information.yaml	search-with-reveal-puts-on-top-and-ends-reveal	fail	card	GAP in fdn/campus_guide.rs: puts the card into hand, not on top of the library (A1.5jk)
-scenarios/core/hidden-information.yaml	search-without-reveal-into-hand-is-not-shown-to-opponent	fail	engine	no item yet: a search for "a card" may find nothing (CR 701.23d)
+scenarios/core/hidden-information.yaml	search-without-reveal-into-hand-is-not-shown-to-opponent	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/hidden-information.yaml	surveil-by-nonactive-player-shows-only-surveiling-player	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/hidden-information.yaml	surveil-looks-at-top-cards-and-graveyard-card-is-not-revealed	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/hidden-information.yaml	targeting-yourself-with-reveal-hand-spell-reveals-entire-hand-to-opponent	prompt	card	GAP in m12/distress.rs: the wrong player chooses the discard

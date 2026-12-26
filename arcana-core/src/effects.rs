@@ -5478,13 +5478,32 @@ fn push_search_choice(
         crate::actions::ChoiceFollowUp::MoveToZone {
             destination, reveal, shuffle_library_owner: shuffle_owner,
         });
+    let min = search_minimum(source_zone, filter);
     state.push_pending_choice(
         player,
         crate::actions::ChoiceContext::ResolvingStack(stack_entry),
         crate::actions::ChoiceKind::PickCards {
-            candidates, min: 0, max: 1,
+            candidates, min, max: 1,
         },
     );
+}
+
+/// The fewest cards a search of `zone` for one card matching `filter` may
+/// find, given that a card matches (A1.5jz).
+///
+/// A player searching a hidden zone "simply for a quantity of cards, such
+/// as 'a card'" must find that many, or as many as there are (CR
+/// 701.23d): Demonic Tutor finds a card. A player searching it for cards
+/// with a stated quality need not find one though it is there (CR
+/// 701.23b): Rampant Growth may find no land. The filter says which it
+/// is: with no constraint at all the search is for a quantity. "A
+/// permanent card" is a quality; a card file whose printed quality it
+/// cannot write marks the filter with [`crate::script::unwritten_quality`].
+/// The library is the hidden zone searched here; a search of a public
+/// zone is left as it was.
+fn search_minimum(zone: Zone, filter: &ObjectFilter) -> u32 {
+    let for_a_quantity = filter.is_unconstrained() && !filter.permanent_card;
+    u32::from(matches!(zone, Zone::Library(_)) && for_a_quantity)
 }
 
 /// Begin an [`Effect::SearchLibrary`]: announce the one search and ask for
@@ -5613,11 +5632,12 @@ fn push_tutor_to_battlefield_choice(
             controller: player, tapped,
             shuffle_library_owner: Some(player),
         });
+    let min = search_minimum(source_zone, filter);
     state.push_pending_choice(
         player,
         crate::actions::ChoiceContext::ResolvingStack(stack_entry),
         crate::actions::ChoiceKind::PickCards {
-            candidates, min: 0, max: 1,
+            candidates, min, max: 1,
         },
     );
 }
