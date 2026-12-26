@@ -87,8 +87,9 @@ fn valid(state: &GameState, p: PlayerId) -> bool {
 /// Battlefield permanents matching `filter`. `you` is the resolving
 /// controller — it disambiguates `ControllerConstraint::You`/
 /// `Opponent` inside the filter (pass `entry.controller`). Ids are
-/// returned in the arena's stable battlefield order so a
-/// [`crate::effects::Effect::ForEach`] over them is deterministic.
+/// returned in ascending order, which is the order the permanents entered,
+/// so a [`crate::effects::Effect::ForEach`] over them is deterministic.
+/// Taking the first one is not a player's choice.
 pub fn ids_matching(
     state: &GameState,
     filter: &ObjectFilter,

@@ -1663,7 +1663,6 @@ scenarios/cards/imperious-perfect.yaml	nonlethal-damage-becomes-lethal-when-perf
 scenarios/cards/incursion-specialist.yaml	triggers-once-resolves-before-second-spell-and-blocks-refused	fail	untriaged	step 1 expect: 2 on the stack, not 1
 scenarios/cards/incursion-specialist.yaml	triggers-when-first-spell-was-countered	fail	untriaged	step 4 expect: spec power is Some(3), not 1
 scenarios/cards/incursion-specialist.yaml	triggers-while-first-spell-is-still-on-stack	fail	untriaged	step 1 expect: 2 on the stack, not 1
-scenarios/cards/indestructibility.yaml	simultaneous-destruction-destroys-only-indestructibility	fail	untriaged	step 3 expect: cub zone is graveyard, not battlefield
 scenarios/cards/indulgent-aristocrat.yaml	can-sacrifice-itself-as-only-creature-controlled	unsupported	adapter	activate.sacrifice
 scenarios/cards/indulgent-aristocrat.yaml	can-sacrifice-itself-to-pay-its-own-ability	unsupported	adapter	activate.sacrifice
 scenarios/cards/inescapable-brute.yaml	must-be-blocked-by-at-least-one-eligible-blocker	fail	untriaged	step 1 illegal: accepted an illegal move: Block([])
@@ -2005,8 +2004,8 @@ scenarios/cards/malfunctioning-holodeck.yaml	leaves-battlefield-before-trigger-r
 scenarios/cards/malleable-impostor.yaml	copying-a-token-copies-original-values-and-stays-nontoken	unsupported	adapter	setup.object.token_of
 scenarios/cards/malleable-impostor.yaml	declining-to-copy-dies-as-zero-zero-or-survives-with-anthem	partial	untriaged	never asked for choose
 scenarios/cards/malleable-impostor.yaml	simultaneous-entry-cannot-copy-simultaneously-entering-creature	fail	untriaged	step 6 pass_until: refused targets ["impostor"] for light_b
-scenarios/cards/mana-breach.yaml	caster-chooses-which-land-to-return	partial	untriaged	never asked for return
-scenarios/cards/mana-breach.yaml	trigger-controlled-by-mana-breach-controller-apnap-order	fail	untriaged	step 4 expect: m1 zone is battlefield, not hand
+scenarios/cards/mana-breach.yaml	caster-chooses-which-land-to-return	fail	untriaged	step 4 expect: f1 zone is battlefield, not hand; m1 zone is hand, not battlefield; m1 tapped is false, not true
+scenarios/cards/mana-breach.yaml	trigger-controlled-by-mana-breach-controller-apnap-order	partial	untriaged	never asked for return
 scenarios/cards/manticore-of-the-gauntlet.yaml	removed-from-stack-when-no-legal-opponent-or-planeswalker	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/manticore-of-the-gauntlet.yaml	second-target-illegal-still-puts-counter	fail	untriaged	step 2 pass: refused targets ["cub", "ajani"] for manticore
 scenarios/cards/mantle-of-the-wolf.yaml	put-into-graveyard-from-battlefield-creates-two-wolves	fail	untriaged	step 7 expect: 0 on the stack, not 1
@@ -3802,7 +3801,7 @@ scenarios/core/cycling.yaml	basic-landcycling-searches-reveals-shuffles-and-allo
 scenarios/core/cycling.yaml	cleanup-step-discard-triggers-cycle-or-discard-grants-priority-and-second-cleanup	unsupported	adapter	start in end
 scenarios/core/cycling.yaml	cycle-or-discard-triggers-once-on-cycling-and-matches-discard-triggers	fail	card	fdn/tinybones_bauble_burglar.rs GAP: discard trigger does not exile discarded card with stash counter (no roadmap item yet)
 scenarios/core/cycling.yaml	cycling-discard-is-paid-as-cost-and-countering-does-not-return-card	unsupported	adapter	cast.targets by description
-scenarios/core/cycling.yaml	discard-trigger-gives-no-permission-and-triggers-on-normal-discard	partial	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
+scenarios/core/cycling.yaml	discard-trigger-gives-no-permission-and-triggers-on-normal-discard	prompt	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
 scenarios/core/cycling.yaml	effect-looking-for-card-with-cycling-finds-typecycling	fail	card	A1.5dz: akh/sacred_excavation.rs accepts any graveyard card
 scenarios/core/cycling.yaml	granted-cycling-from-rhet-tomb-mystic-applies-only-to-your-creature-cards	unsupported	adapter	activate.from
 scenarios/core/cycling.yaml	landcycling-finds-nonbasic-land-with-matching-subtype-and-may-fail-to-find	fail	untriaged	step 5 expect: alice's hand has 2 cards, not 1; alice's library has 2 cards, not 3; alice's library: lib_island breaks includes
@@ -4004,9 +4003,9 @@ scenarios/core/land-subtypes.yaml	desert-subtype-recognized-by-cards-and-grants-
 scenarios/core/land-subtypes.yaml	effect-putting-common-land-onto-battlefield-tapped-overrides-type-count	fail	untriaged	step 7 expect: cabin_gy tapped is false, not true; 1 on the stack, not 0
 scenarios/core/land-subtypes.yaml	planet-subtype-has-no-intrinsic-abilities-and-is-recognized-by-cards	unsupported	adapter	cast.mode
 scenarios/core/land-subtypes.yaml	ramunap-ruins-can-sacrifice-itself-for-sacrifice-a-desert-cost	unsupported	adapter	activate.sacrifice
-scenarios/core/landfall.yaml	controller-orders-several-landfall-triggers	fail	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
+scenarios/core/landfall.yaml	controller-orders-several-landfall-triggers	partial	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
 scenarios/core/landfall.yaml	landfall-trigger-order-changes-outcome-counters-and-doubling	fail	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
-scenarios/core/landfall.yaml	landfall-trigger-order-token-created-before-team-counters	partial	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
+scenarios/core/landfall.yaml	landfall-trigger-order-token-created-before-team-counters	fail	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
 scenarios/core/landwalk.yaml	artifact-landwalk-requires-artifact-land-not-nonland-artifact	fail	card	GAP in mh2/vectis_gloves.rs: the landwalk is left out; the engine has landwalk by land subtype only (CR 702.14c)
 scenarios/core/landwalk.yaml	legendary-landwalk-requires-legendary-land-not-nonland-legendary	fail	untriaged	step 8 illegal: accepted an illegal move: Block([("lions", "ayumi")])
 scenarios/core/landwalk.yaml	losing-landwalk-allows-normal-blocking	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
@@ -4086,7 +4085,7 @@ scenarios/core/persist-and-undying.yaml	both-persist-and-undying-on-same-creatur
 scenarios/core/persist-and-undying.yaml	exiling-card-from-graveyard-before-persist-or-undying-resolves-prevents-return	prompt	card	GAP in dmr/tormod_s_crypt.rs: written as a pick of any number of cards, so it asks
 scenarios/core/persist-and-undying.yaml	losing-persist-or-undying-before-dying-prevents-trigger	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
 scenarios/core/persist-and-undying.yaml	multiple-instances-of-persist-each-trigger-second-does-nothing	fail	untriaged	step 6 expect: 1 on the stack, not 2
-scenarios/core/persist-and-undying.yaml	multiple-persist-creatures-die-simultaneously-apnap-order	partial	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
+scenarios/core/persist-and-undying.yaml	multiple-persist-creatures-die-simultaneously-apnap-order	fail	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
 scenarios/core/persist-and-undying.yaml	non-death-zone-changes-do-not-trigger-persist-or-undying	unsupported	adapter	cast.mode
 scenarios/core/persist-and-undying.yaml	stolen-persist-and-undying-creatures-return-under-owners-control	partial	untriaged	never asked for trigger_order
 scenarios/core/persist-and-undying.yaml	token-with-persist-triggers-then-ceases-to-exist-and-cannot-return	unsupported	adapter	setup.object.token_of
@@ -4312,7 +4311,7 @@ scenarios/interactions/combat-damage-assignment-and-keywords.yaml	fynn-double-st
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	prevented-combat-damage-suppresses-and-reduces-greatwurm-triggers	fail	untriaged	step 6 expect: bank zone is graveyard, not battlefield; 2 on the stack, not 1
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	trample-deathtouch-lifelink-vs-indestructible-and-fog-bank	fail	untriaged	step 3 expect: bank zone is graveyard, not battlefield; alice has 31 life, not 30
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	attacking-status-persists-through-end-of-combat-and-clears-before-extra-combat	fail	untriaged	step 8 expect: cub zone is graveyard, not exile
-scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	aurelia-extra-combat-retriggers-beginning-of-combat-and-enables-ferocious	fail	untriaged	step 3 expect: aurelia power is Some(6), not 7; aurelia toughness is Some(7), not 8; aurelia counters is {PlusOnePlusOne: 3}, not +1/+1: 4
+scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	aurelia-extra-combat-retriggers-beginning-of-combat-and-enables-ferocious	fail	untriaged	step 13 expect: 0 on the stack, not 3
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	aurelia-savage-ventmaw-mana-persists-and-accumulates-across-extra-combat	fail	card	Aurelia, the Warleader: the additional combat phase is a stated GAP (step 7 expect: alice's mana is {}, not R: 3, G: 3)
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	aurelia-stacks-uot-attack-buffs-stolen-attacker-and-oriflamme-toggles	fail	untriaged	step 6 expect: veteran power is Some(3), not 4; veteran toughness is Some(2), not 3
 scenarios/interactions/combat-restrictions-requirements-and-extra-combats.yaml	joraga-invocation-three-way-disjoint-restrictions-requires-global-matching	fail	untriaged	step 3 illegal: accepted an illegal move: Block([])
@@ -4344,7 +4343,7 @@ scenarios/interactions/lands-landfall-and-play-permissions.yaml	shared-land-play
 scenarios/interactions/life-total-and-draw-trigger-interactions.yaml	angel-of-vitality-replacement-feeds-sanguine-indulgence-and-midnight-snack	fail	untriaged	step 3 expect: alice has 22 life, not 23
 scenarios/interactions/life-total-and-draw-trigger-interactions.yaml	dragon-mage-seven-individual-draws-chain-crawler-conqueror-and-pridemate	partial	untriaged	never asked for trigger_order
 scenarios/interactions/life-total-and-draw-trigger-interactions.yaml	giant-cindermaw-blocked-life-gain-does-not-consume-first-time-each-turn	fail	untriaged	step 3 expect: alice has 22 life, not 20; 2 on the stack, not 0
-scenarios/interactions/life-total-and-draw-trigger-interactions.yaml	niv-mizzet-impact-tremors-nested-chain-with-second-card-draw-triggers	fail	untriaged	step 2 expect: bob has 0 life, not 19; alice's hand has 20 cards, not 2; alice's tokens are {"Homunculus Horde": 19}, not {}; wizard counters is {PlusOnePlusOne
+scenarios/interactions/life-total-and-draw-trigger-interactions.yaml	niv-mizzet-impact-tremors-nested-chain-with-second-card-draw-triggers	fail	untriaged	step 2 expect: bob has 0 life, not 19; alice's hand has 20 cards, not 2; alice's tokens are {"Homunculus Horde": 19}, not {}
 scenarios/interactions/mana-restrictions-and-special-mana.yaml	mana-ability-vs-loyalty-mana-ability-during-spell-payment	unsupported	adapter	cast.pay by description
 scenarios/interactions/mana-restrictions-and-special-mana.yaml	pyromancers-goggles-mana-via-tinybones-keeps-red-spell-requirement	unsupported	adapter	cast.mode
 scenarios/interactions/mana-restrictions-and-special-mana.yaml	pyromancers-goggles-pays-hybrid-teach-by-example-and-doubles-copies	fail	untriaged	step 2 expect: 1 on the stack, not 2

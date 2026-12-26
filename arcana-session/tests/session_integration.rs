@@ -76,11 +76,10 @@ fn session_random_vs_random_terminates() {
 /// same order and reach the same final state.
 ///
 /// This depends on `arcana-core`'s deterministic hasher (see
-/// `tests/determinism.rs` in that crate). With the default
-/// `RandomState`-backed `HashMap`, two independently-built games hash
-/// object ids into different iteration orders and would legitimately
-/// diverge under random agents — this test would fail and the
-/// diagnosis would be core, not session.
+/// `tests/determinism.rs` in that crate). A walk over a `HashMap` with
+/// the default `RandomState` would differ between two independently
+/// built games, and random agents would legitimately diverge — this
+/// test would fail and the diagnosis would be core, not session.
 #[test]
 fn session_matches_direct_step_loop() {
     use arcana_core::engine::{new_game_with_format, step, EngineYield};

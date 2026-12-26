@@ -14,7 +14,9 @@
 //!    on hash iteration order (legal-action enumeration, SBA
 //!    ordering, trigger collection). Determinism is the top-level
 //!    principle P5 in the engine spec — it has to hold across
-//!    processes, not just within one.
+//!    processes, not just within one. The objects themselves are
+//!    walked in id order and not in any map's
+//!    ([`crate::objects::ObjectArena`]); this is for the rest.
 //! 2. **Speed.** `FxHasher` is the hasher `rustc` itself uses. For
 //!    small integer and tuple keys (the shape of every engine key)
 //!    it's meaningfully faster than SipHash, which matters in the
