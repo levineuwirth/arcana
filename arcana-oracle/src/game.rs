@@ -5,12 +5,12 @@
 //! Moves go through [`legal_actions`], as any other host's do: a move is
 //! legal if the engine lists it.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use arcana_core::actions::{
     Action, AdditionalCostPayment, CardDestination, CastModifier, ChoiceAction, ChoiceFollowUp,
-    ChoiceKind, ChoiceResponse, OptionalPaymentKind,
+    ChoiceKind, ChoiceResponse, OptionalPaymentKind, WaitingTrigger,
 };
 use arcana_core::combat::DefendingEntity;
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -23,11 +23,12 @@ use arcana_core::priority::SpecialAction;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::replacement::ReplacementDuration;
+use arcana_core::stack::StackEntryKind;
 use arcana_core::state::{GameResult, GameState};
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetSelection};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition};
 use arcana_core::turn::{Phase, Step as TurnStep};
-use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SupertypeSet, TypeLine};
+use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SupertypeSet, TriggerId, TypeLine};
 use arcana_core::zones::Zone;
 use serde_yaml_ng::{Mapping, Value};
 
@@ -70,6 +71,10 @@ struct Game<'a> {
     events_seen: usize,
     unchecked: BTreeSet<String>,
     answers: [Answers; 2],
+    /// Whose triggered abilities went on the stack in this step, and of what.
+    arrived: Vec<(PlayerId, ObjectId)>,
+    /// Which ability a line of a permanent's text is, where an order said.
+    lines: HashMap<(ObjectId, u64), TriggerId>,
 }
 
 /// Plays `script`. `Err` carries the index and name of the step it stopped at.
@@ -260,7 +265,7 @@ impl<'a> Game<'a> {
         state.priority.give_to(active);
         let mut g = Game {
             state, registry, labels: HashMap::new(), events_seen: 0, unchecked: BTreeSet::new(),
-            answers: Default::default(),
+            answers: Default::default(), arrived: Vec::new(), lines: HashMap::new(),
         };
 
         let mut attached: Vec<(ObjectId, String)> = Vec::new();
@@ -497,7 +502,10 @@ impl<'a> Game<'a> {
                 t.step, self.state.priority_player(), self.state.stack.len());
         }
         let state = std::mem::replace(&mut self.state, GameState::new(1, 0));
+        let before: HashSet<ObjectId> = state.stack.iter().map(|e| e.id).collect();
         self.state = engine::step(state, a, self.registry).0;
+        self.arrived.extend(self.state.stack.iter()
+            .filter(|e| e.is_triggered() && !before.contains(&e.id)).map(|e| (e.controller, e.source)));
         self.follow_labels();
     }
 
@@ -599,6 +607,7 @@ impl<'a> Game<'a> {
                 self.submit(ChoiceResponse::ChooseColor { color });
                 Ok(true)
             }
+            ChoiceKind::NextTrigger { options } => self.next_trigger(p, &options),
             ChoiceKind::ChooseTargets { source } => self.choose_targets(p, source),
             ChoiceKind::ChooseTriggerMode { source, modes } => {
                 let offered = |m: usize| modes.iter().any(|(i, _)| i + 1 == m);
@@ -622,6 +631,66 @@ impl<'a> Game<'a> {
             ChoiceKind::DistributeCounters { .. } | ChoiceKind::DistributeDamage { .. } =>
                 Ok(false),
         }
+    }
+
+    /// Puts a waiting triggered ability on the stack. A scenario lists them
+    /// from the top of the stack down, so its last entry goes first, and one
+    /// that says nothing of the order leaves it to the engine.
+    fn next_trigger(&mut self, p: usize, options: &[WaitingTrigger]) -> Result<bool> {
+        let order = self.answers[p].trigger_order();
+        let Some(next) = order.last() else {
+            self.submit(ChoiceResponse::NextTrigger { pick: 0 });
+            return Ok(true);
+        };
+        let at = |o: &WaitingTrigger| o.at.iter().map(|&i| &self.state.pending_trigger_queue[i]).collect::<Vec<_>>();
+        let mut fit: Vec<usize> = (0..options.len())
+            .filter(|&i| at(&options[i]).iter().any(|t| self.was(&next.trigger, t.source))).collect();
+        if fit.is_empty() {
+            // One that nothing tells apart from another card's, which is
+            // listed once under either.
+            let card = |id: ObjectId| self.state.object_or_lki(id).map(|o| o.card_id);
+            let named = self.labels.get(&next.trigger).and_then(|ids| card(*ids.last()?));
+            fit = (0..options.len()).filter(|&i| options[i].at.len() > 1 && card(options[i].source) == named).collect();
+        }
+        if let Some(on) = &next.on {
+            let of: Vec<usize> = fit.iter().copied().filter(|&i| at(&options[i]).iter()
+                .any(|t| t.trigger_event.subject().is_some_and(|s| self.was(on, s)))).collect();
+            if !of.is_empty() { fit = of; }
+        }
+        // The engine numbers a card's abilities as they are printed, so with
+        // every line of the card's that is waiting named, the lines in order
+        // are the numbers in order.
+        let mut lines: Vec<u64> = order.iter().filter(|w| w.trigger == next.trigger).filter_map(|w| w.line).collect();
+        let mut ids: Vec<_> = fit.iter().map(|&i| options[i].trigger_id).collect();
+        lines.sort_unstable();
+        lines.dedup();
+        ids.sort_unstable();
+        ids.dedup();
+        if let (Some(line), true) = (next.line, lines.len() == ids.len()) {
+            let known: Vec<_> = lines.into_iter().zip(ids).collect();
+            let id = known.iter().find(|(l, _)| *l == line).expect("its own line is listed").1;
+            fit.retain(|&i| options[i].trigger_id == id);
+            if let Some(&i) = fit.first() {
+                let source = options[i].source;
+                self.lines.extend(known.into_iter().map(|(line, id)| ((source, line), id)));
+            }
+        }
+        let Some(&pick) = fit.first() else { return Err(Fail(format!("no waiting trigger is {next:?}"))) };
+        self.answers[p].use_trigger_order(order.len() - 1);
+        self.submit(ChoiceResponse::NextTrigger { pick });
+        Ok(true)
+    }
+
+    /// What is left of an order when the engine asked nothing more: abilities
+    /// between which there is no difference, or the last one. It holds if all
+    /// of them went on the stack.
+    fn finish_trigger_order(&mut self, p: usize) {
+        let mut arrived: Vec<ObjectId> = self.arrived.iter().filter(|(c, _)| *c as usize == p).map(|(_, s)| *s).collect();
+        let all = self.answers[p].trigger_order().iter().all(|w| {
+            let i = arrived.iter().position(|s| self.was(&w.trigger, *s));
+            i.map(|i| arrived.remove(i)).is_some()
+        });
+        if all { self.answers[p].use_trigger_order(0); }
     }
 
     fn choose_who_starts(&mut self) -> Result<bool> {
@@ -834,9 +903,15 @@ impl<'a> Game<'a> {
     fn trigger_entry(&self, p: usize, on_stack: ObjectId)
         -> Option<(usize, crate::answers::TriggerTargets)>
     {
-        let source = self.state.find_stack_entry(on_stack)?.source;
+        let entry = self.state.find_stack_entry(on_stack)?;
+        let (source, id) = (entry.source, match &entry.kind {
+            StackEntryKind::TriggeredAbility { trigger_id, .. } => Some(*trigger_id),
+            _ => None,
+        });
+        // An order that named the card's lines said which ability each is.
+        let another = |line: Option<u64>| line.and_then(|l| self.lines.get(&(source, l))).is_some_and(|k| Some(*k) != id);
         self.answers[p].trigger_targets().into_iter().enumerate()
-            .find(|(_, t)| self.was(&t.trigger, source))
+            .find(|(_, t)| self.was(&t.trigger, source) && !another(t.line))
     }
 
     fn choose_targets(&mut self, p: usize, on_stack: ObjectId) -> Result<bool> {
@@ -1063,7 +1138,9 @@ impl<'a> Game<'a> {
     /// `false` if the engine refuses the move.
     fn step(&mut self, step: &Step) -> Result<bool> {
         self.answers = PLAYERS.map(|p| Answers::of(&step.choices, p));
+        self.arrived.clear();
         let done = self.take(&step.act)?;
+        for p in 0..PLAYERS.len() { self.finish_trigger_order(p); }
         self.unchecked.extend(self.answers.iter().flat_map(Answers::left)
             .map(|k| format!("{NEVER_ASKED}{k}")));
         Ok(done)

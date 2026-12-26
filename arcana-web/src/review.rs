@@ -23,6 +23,7 @@ use arcana_ai::review::{self as rules, taps_attackers};
 use arcana_ai::search::PimcPolicy;
 use arcana_core::actions::Action;
 use arcana_core::engine::{new_game_first_player, step, EngineYield};
+use arcana_core::record::Catchup;
 use arcana_core::legal_actions::is_mana_activation;
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::describe_action;
@@ -157,7 +158,9 @@ pub fn replays(
     }
     let decks = deck_ids(game, reg)?;
     let (mut state, mut yld) = new_game_first_player(decks, reg, game.seed, summary.first);
+    let mut catchup = Catchup::new(game.asks_order);
     for (a, m) in game.actions.iter().zip(&game.moves).take(upto) {
+        while let Some(first) = catchup.missing(&state) { (state, yld) = step(state, first, reg); }
         let EngineYield::PendingDecision { player, legal_actions, .. } = &yld else {
             return Err(CHANGED.into());
         };
@@ -165,7 +168,7 @@ pub fn replays(
         if *player != m.by || choices != m.legal || kind(a, &state, reg) != m.kind {
             return Err(CHANGED.into());
         }
-        (state, yld) = step(state, a.clone(), reg);
+        (state, yld) = step(state, catchup.renumber(a), reg);
     }
     if upto == game.actions.len() {
         let winner = match &yld {
@@ -216,8 +219,10 @@ pub fn score(
     let (mut state, mut yld) = new_game_first_player(decks, reg, game.seed, summary.first);
     let total = game.actions.len();
     let mut busy = 0;
+    let mut catchup = Catchup::new(game.asks_order);
     for n in 0..total {
-        let a = &game.actions[n];
+        while let Some(first) = catchup.missing(&state) { (state, yld) = step(state, first, reg); }
+        let a = &catchup.renumber(&game.actions[n]);
         let EngineYield::PendingDecision { player, legal_actions, .. } = &yld else { unreachable!("it replays") };
         if n >= busy && *player == seat && game.moves[n].legal > 1 && !matches!(a, Action::Concede) {
             // The choice is this move and, after a tap for mana, the same
@@ -228,9 +233,9 @@ pub fn score(
                 end += 1;
             }
             busy = end + 1;
-            let made = &game.actions[n..=end];
+            let made: Vec<Action> = game.actions[n..=end].iter().map(|a| catchup.renumber(a)).collect();
             let scored = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                point(&mut first, &mut longer, &state, reg, seat, legal_actions, made, n)
+                point(&mut first, &mut longer, &state, reg, seat, legal_actions, &made, n)
             }));
             match scored {
                 Ok(Some((p, cleared))) => { review.cleared += cleared as usize; review.points.push(p); }
@@ -526,6 +531,62 @@ mod tests {
         let mut two = summary.clone();
         two.seats[1].human = true;
         assert!(GameCore::play_on(catalog(), &two, &game, upto, 99).is_err());
+    }
+
+    /// A game saved before the engine asked for the order of triggered
+    /// abilities (CR 603.3b) goes as it did, and is scored and played on by
+    /// the moves it has. One that says it was asked, and lacks the answers,
+    /// is refused.
+    #[test]
+    fn a_game_saved_before_triggers_were_ordered_still_opens() {
+        use arcana_ai::search::{RandomStatePolicy, StatePolicy};
+        use arcana_ai::session::{Seat, Session, Turn};
+        use arcana_core::actions::{ChoiceKind, ChoiceResponse};
+        let reg = catalog();
+        let deck: Vec<CardId> = [("Plains", 24), ("Soul Warden", 18), ("Soul's Attendant", 18)].iter()
+            .flat_map(|(name, n)| vec![reg.card_id_by_name(name).unwrap(); *n]).collect();
+        let mut s = Session::new(vec![deck.clone(), deck], reg, vec![Seat::Human, Seat::Human], 4);
+        let mut random = RandomStatePolicy::new(4);
+        while let Turn::AwaitingHuman { player, legal, .. } = s.advance() {
+            // The first option was the engine's own order.
+            let order = matches!(s.state().pending_choice.as_ref().map(|c| &c.kind), Some(ChoiceKind::NextTrigger { .. }));
+            let a = if s.record().len() > 500 { Action::Concede } else if order { legal[0].clone() }
+                else { random.choose(s.state(), reg, player, &legal) };
+            s.apply(a);
+        }
+        let seats = [true, false].map(|human| crate::savedgame::SavedSeat {
+            name: String::new(), human, difficulty: None, deck: String::new(), colors: Vec::new(), life: 0 });
+        let (summary, new) = crate::savedgame::capture(s.record(), reg, 0, seats.to_vec());
+        assert!(replays(&summary, &new, reg, new.actions.len()).is_ok());
+
+        let (mut old, mut gone) = (new.clone(), 0);
+        (old.actions, old.moves) = (Vec::new(), Vec::new());
+        for (a, m) in new.actions.iter().zip(&new.moves) {
+            let mut a = a.clone();
+            if let Action::SubmitResolutionChoice { id, response } = &mut a {
+                if matches!(response, ChoiceResponse::NextTrigger { .. }) { gone += 1; continue; }
+                *id -= gone;
+            }
+            old.actions.push(a);
+            old.moves.push(m.clone());
+        }
+        assert!(gone > 3, "only {gone} orders were asked for");
+        let mut json = serde_json::to_value(&old).unwrap();
+        json.as_object_mut().unwrap().remove("asks_order").expect("a new file says it asks");
+        let old: SavedGame = serde_json::from_value(json).unwrap();
+        let all = old.actions.len();
+        assert!(replays(&summary, &old, reg, all).is_ok());
+
+        let r = score(&summary, &old, reg, QUICK, Whose::Player, &mut |_, _| {}).unwrap();
+        assert!(!r.points.is_empty() && r.failed == 0, "{} scored, {} failed", r.points.len(), r.failed);
+        assert!(r.points.iter().all(|p| old.moves[p.mv].by == 0 && old.moves[p.mv].legal > 1));
+        for upto in [all / 3, all - 1] {
+            let mut core = GameCore::play_on(reg, &summary, &old, upto, 99).unwrap();
+            assert_eq!(core.snapshot().view.turn, old.positions[old.moves[upto].at].turn);
+        }
+
+        let claims = SavedGame { asks_order: true, ..old };
+        assert!(replays(&summary, &claims, reg, all).is_err());
     }
 
     /// A game whose moves no longer fit the engine is refused, not scored.

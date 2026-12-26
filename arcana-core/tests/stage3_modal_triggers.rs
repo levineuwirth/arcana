@@ -9,6 +9,7 @@ use arcana_core::events::{GameEvent, MoveCause};
 use arcana_core::layers::Duration;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId};
+use arcana_core::record::Catchup;
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -356,8 +357,15 @@ fn apnap_queue_continues_through_modes_targets_and_plain_triggers() {
         let other_prince = enter(&mut s, &r, 1-active, PRINCE);
         let mut s = pass(s, &r);
         let mut seen = Vec::new();
+        let mut ordered = Vec::new();
         for _ in 0..8 {
             let Some(pc) = &s.pending_choice else { break; };
+            // Each player orders their two, the active player first.
+            if let Some(first) = Catchup::new(false).missing(&s) {
+                ordered.push(pc.choosing_player);
+                s = step(s, first, &r).0;
+                continue;
+            }
             seen.push(pc.choosing_player);
             s = match pc.kind {
                 ChoiceKind::ChooseTriggerMode { .. } => mode(s, &r, 1),
@@ -366,6 +374,7 @@ fn apnap_queue_continues_through_modes_targets_and_plain_triggers() {
             };
         }
         assert_eq!(seen, vec![active, active, 1-active]);
+        assert_eq!(ordered, vec![active, 1-active]);
         assert_eq!(s.stack.iter().map(|e| e.controller).collect::<Vec<_>>(), vec![active, active, 1-active, 1-active]);
         assert_eq!(s.stack.first().unwrap().source, prince);
         assert!(s.pending_trigger_queue.is_empty());
@@ -383,7 +392,10 @@ fn all_modes_unavailable_drops_only_that_trigger_and_large_plain_batches_drain()
     let mut s = table(0);
     let unavailable = enter(&mut s, &r, 0, "Unavailable");
     for _ in 0..70 { enter(&mut s, &r, 0, "Plain"); }
-    let s = pass(s, &r);
+    let mut s = pass(s, &r);
+    // Which of two kinds goes first is asked. The 70 left are alike.
+    let first = Catchup::new(false).missing(&s).expect("two kinds of ability");
+    s = step(s, first, &r).0;
     assert!(s.pending_choice.is_none());
     assert_eq!(s.stack.len(), 70);
     assert!(s.stack.iter().all(|e| e.source != unavailable));

@@ -16,9 +16,18 @@ Mechanical + idempotent: walks `src/<set>/mod.rs` for the authoritative
 preserving raw-identifier escaping (`pub mod r#override;` →
 `r#override::register`). The `generated` staging module is excluded
 (scratch, not catalog). Run after land_cards.py (or via it).
+
+It also says which cards have a triggered ability that can tell what set
+it off (`reads_its_event`). The engine asks a player to order such
+triggers when they come from different events (CR 603.3b), and does not
+ask about the others. So run it too after an edit that has an ability read
+its event, or no longer. CI runs it with `--check`, which writes nothing and
+fails if the file would change, and `arcana-cards/tests/event_readers.rs`
+holds the result to what the abilities do.
 """
 from __future__ import annotations
 import re
+import sys
 from pathlib import Path
 
 from spdx_headers import header
@@ -56,6 +65,38 @@ def slugs_for_set(set_ident: str) -> list[str]:
     return slugs
 
 
+COMMENT = re.compile(r"//[^\n]*")
+FN = re.compile(r"\bfn\s+\w+\s*(?:<[^>]*>)?\s*\(([^)]*)\)[^{;]*\{")
+TRIGGER_ARG = re.compile(r"(\w+)\s*:\s*&(?:'\w+\s+)?(?:[\w:]*::)?PendingTrigger\b")
+# What an ability may ask of its trigger without learning what set it off.
+PLAIN = {".source", ".controller", ".trigger_id", ".targets"}
+
+
+def reads_its_event(text: str) -> bool:
+    """May a triggered ability in this card file read its event? Yes if the
+    file names `trigger_event`, uses a trigger the engine builds
+    (`cascade_trigger_def`), or gives a function a `&PendingTrigger` that it
+    uses for more than `PLAIN`: an accessor, or the whole trigger handed on.
+    A trigger taken without a named parameter counts too."""
+    text = COMMENT.sub("", text)
+    if "trigger_event" in text or re.search(r"\b\w+_trigger_def\b", text):
+        return True
+    named = 0
+    for m in FN.finditer(text):
+        arg = TRIGGER_ARG.search(m[1])
+        if not arg:
+            continue
+        named += 1
+        end, depth = m.end(), 1
+        while depth and end < len(text):
+            depth += (text[end] == "{") - (text[end] == "}")
+            end += 1
+        uses = re.finditer(rf"\b{arg[1]}\b(\.\w+)?", text[m.end():end])
+        if any(u[1] not in PLAIN for u in uses):
+            return True
+    return len(re.findall(r"&(?:'\w+\s+)?(?:[\w:]*::)?PendingTrigger\b", text)) > named
+
+
 def main() -> int:
     lines = [
         *header(".rs").splitlines(),
@@ -78,18 +119,31 @@ def main() -> int:
         "/// surface in the standing test.",
         "pub fn register_all(reg: &mut CardRegistry) -> usize {",
         "    let mut n = 0usize;",
+        "    // The cards with a triggered ability that can tell what set it off.",
+        "    let (first, mut readers) = (reg.next_id(), Vec::new());",
     ]
-    total = 0
+    total = readers = 0
     for s in sets_from_lib():
         slugs = slugs_for_set(s)
         if not slugs:
             continue
         lines.append(f"    // --- {s} ---")
         for slug in slugs:
-            lines.append(f"    crate::{s}::{slug}::register(reg); n += 1;")
+            call = f"crate::{s}::{slug}::register(reg)"
+            card = SRC / s.removeprefix("r#") / f"{slug.removeprefix('r#')}.rs"
+            if reads_its_event(card.read_text()):
+                call = f"readers.push({call})"
+                readers += 1
+            lines.append(f"    {call}; n += 1;")
             total += 1
-    lines += ["    n", "}", ""]
-    OUT.write_text("\n".join(lines))
+    lines += ["    reg.only_these_read_their_event(first, &readers);", "    n", "}", ""]
+    text = "\n".join(lines)
+    if "--check" in sys.argv[1:]:
+        if OUT.read_text() == text:
+            return 0
+        print("register_all.rs is not what gen_register_all.py writes: run it")
+        return 1
+    OUT.write_text(text)
     # Ensure lib.rs declares the module (once, just before `generated`).
     lib = LIB.read_text()
     if re.search(r"^pub mod register_all;\s*$", lib, re.M) is None:
@@ -98,7 +152,8 @@ def main() -> int:
         lib = lib.replace(anchor, decl + anchor, 1)
         LIB.write_text(lib)
     print(f"register_all.rs: wrote {total} register calls "
-          f"across {len(sets_from_lib())} set modules")
+          f"across {len(sets_from_lib())} set modules; {readers} cards "
+          f"read their trigger's event")
     return 0
 
 

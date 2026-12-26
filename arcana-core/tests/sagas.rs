@@ -19,6 +19,7 @@ use arcana_core::events::GameEvent;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::replacement::CounterTarget;
 use arcana_core::state::GameState;
@@ -220,7 +221,10 @@ fn two_counters_at_once_trigger_two_chapters() {
     let card = saga(&mut reg, 4);
     let mut s = upkeep(0);
     let id = put(&mut s, &reg, 0, card, 1);
-    let s = add_lore(s, &reg, id, 2);
+    let mut s = add_lore(s, &reg, id, 2);
+    // Its controller says which goes on the stack first (CR 603.3b).
+    let first = Catchup::new(false).missing(&s).expect("two chapters are two abilities");
+    s = step(s, first, &reg).0;
     assert_eq!((lore(&s, id), s.stack.len()), (3, 2), "chapters II and III");
     let mut s = resolved(s, &reg);
     let mut t = told(&s);

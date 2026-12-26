@@ -21,6 +21,7 @@ use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCo
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry, SpellAbilityDef,
@@ -833,6 +834,9 @@ fn emrakul_cast_extra_turn_colored_spells_protection_annihilator_and_gy_shuffle(
                 && attackers[0].defending == DefendingEntity::Planeswalker(pw)))
         .expect("can attack planeswalker");
     let (s, _) = engine::step(s, atk_pw, &reg);
+    // Annihilator 1 goes on the stack first.
+    let first = Catchup::new(false).missing(&s).expect("two different abilities");
+    let (s, _) = engine::step(s, first, &reg);
     assert_eq!(s.stack_size(), 2, "two separate Annihilator triggers stacked (CR 702.86b)");
     // Resolve first trigger (Annihilator 2 is on top of stack).
     let s = pass_both(s, &reg);

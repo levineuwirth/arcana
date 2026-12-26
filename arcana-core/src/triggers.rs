@@ -1187,8 +1187,10 @@ impl PendingTrigger {
 /// Sort `triggers` in-place by APNAP order of their `controller` —
 /// active player's triggers first, then each subsequent opponent in
 /// turn order (CR 603.3b). Stable within a player's own triggers, so
-/// input order is preserved per-player; the engine lets the player
-/// choose that ordering explicitly as a follow-up decision.
+/// input order is preserved per-player; the player then chooses among
+/// them as they go on the stack ([`crate::trigger_order`], which also
+/// says why there is no second round for abilities that trigger on
+/// another ability triggering).
 pub fn sort_by_apnap(
     triggers: &mut [PendingTrigger],
     active_player: PlayerId,

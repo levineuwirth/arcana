@@ -22,6 +22,7 @@ use arcana_core::engine;
 use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
+use arcana_core::record::Catchup;
 use arcana_core::registry::CardRegistry;
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -784,6 +785,9 @@ fn vincent_at_seven_power_hits_each_other_opponent() {
         let vincent = put(&mut s, &reg, 0, "Vincent, Vengeful Atoner");
         s.objects.get_mut(vincent).unwrap().add_counters(CounterKind::PlusOnePlusOne, counters);
         let s = connect(s, &reg, vincent);
+        // Its controller chooses the order: here the counter trigger first.
+        let first = Catchup::new(false).missing(&s).expect("two different abilities");
+        let (s, _) = engine::step(s, first, &reg);
         let stacked = s.stack.iter().filter(|e| e.source == vincent).count();
         assert_eq!(stacked, 2, "the counter trigger and Chaos");
         let life = [0u8, 1, 2].map(|p| script::life(&s, p));

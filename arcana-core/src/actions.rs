@@ -630,6 +630,14 @@ pub enum ChoiceKind {
         source: ObjectId,
         modes: Vec<(usize, String)>,
     },
+    /// Which of the chooser's waiting triggered abilities goes on the stack
+    /// next (CR 603.3b)? Asked while at least two of them differ, one pick
+    /// at a time; the last one on resolves first. The first option is the
+    /// one the engine would put there itself. Alike ones are one option.
+    /// Answer: [`ChoiceResponse::NextTrigger`].
+    NextTrigger {
+        options: Vec<WaitingTrigger>,
+    },
     /// Choose one of the five colors (CR 700.4 — "choose a color").
     /// Answer: [`ChoiceResponse::ChooseColor`]. The follow-up that
     /// consumes the chosen color lives on
@@ -661,6 +669,18 @@ pub enum ChoiceKind {
     Exert {
         attacker: ObjectId,
     },
+}
+
+/// A triggered ability waiting to go on the stack, as
+/// [`ChoiceKind::NextTrigger`] offers it.
+#[derive(Clone, Debug, Hash, PartialEq, Eq, Serialize, Deserialize)]
+pub struct WaitingTrigger {
+    pub source: ObjectId,
+    pub trigger_id: crate::types::TriggerId,
+    /// Where it waits in [`crate::state::GameState::pending_trigger_queue`],
+    /// which says what set it off, and after it where those wait that it
+    /// makes no difference to put there instead.
+    pub at: Vec<usize>,
 }
 
 /// Destinations a card can be placed during an `OrderCards` choice.
@@ -798,6 +818,8 @@ pub enum ChoiceResponse {
     ChooseTargets { selection: crate::targets::TargetSelection },
     /// Reply to [`ChoiceKind::ChooseTriggerMode`]. Saved in action replays.
     ChooseTriggerMode { mode: usize },
+    /// Reply to [`ChoiceKind::NextTrigger`]: an index into its options.
+    NextTrigger { pick: usize },
     /// Reply to [`ChoiceKind::ChooseColor`].
     ChooseColor { color: crate::types::Color },
     /// Reply to [`ChoiceKind::CastWithoutPaying`]: `None` declines; `Some`
