@@ -9,8 +9,7 @@
 //! * Whenever you cast a noncreature spell, create a 1/1 white Ally
 //!   creature token.
 //!
-//! Menace is a base keyword. GAPs:
-//! * Prowess is not a usable `KeywordAbility` variant.
+//! Menace and prowess are keywords. GAP:
 //! * "Other Allies you control have menace and prowess" is a static
 //!   continuous anthem, not expressible via a trigger/activation.
 
@@ -45,8 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Menace],
-        // GAP: prowess — not a usable KeywordAbility variant.
+        keywords: vec![KeywordAbility::Menace, KeywordAbility::Prowess],
         ..Default::default()
     };
 

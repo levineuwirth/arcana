@@ -5,7 +5,7 @@
 //!
 //! Oracle:
 //! * Double strike.
-//! * Prowess — NOT in the usable keyword surface; omitted (GAP).
+//! * Prowess.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -29,8 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: keyword "Prowess" — not in the usable keyword surface.
-        keywords: vec![KeywordAbility::DoubleStrike],
+        keywords: vec![KeywordAbility::DoubleStrike, KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -37,8 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess is not in the usable KeywordAbility surface for this class.
-        keywords: vec![KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Vigilance, KeywordAbility::Prowess],
         ..Default::default()
     };
 

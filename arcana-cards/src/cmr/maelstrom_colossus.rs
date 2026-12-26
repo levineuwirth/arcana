@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Maelstrom Colossus — `{8}` 7/7 Artifact Creature — Golem with Cascade.
-//! A massive colorless golem whose Cascade keyword is not yet
-//! representable in the engine's demonstrated API; the keyword list
-//! is left empty as a best-effort stub for the verify pipeline.
 //!
 //! # Rules references
 //!
-//! * CR 702.84 — Cascade. (Not yet wired; verify pipeline will flag.)
+//! * CR 702.85 — Cascade: the keyword and its cast trigger
+//!   (`keywords::cascade_trigger_def`).
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -27,9 +27,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(7)),
         toughness: Some(PtValue::Fixed(7)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

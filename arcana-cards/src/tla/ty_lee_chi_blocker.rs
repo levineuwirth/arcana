@@ -6,8 +6,7 @@
 //! doesn't untap during its controller's untap step for as long as you
 //! control Ty Lee."
 //!
-//! Flash is a base keyword. Prowess is not an available KeywordAbility
-//! variant and is GAP'd. The ETB taps the (up to one) target creature;
+//! Flash and Prowess are keywords. The ETB taps the (up to one) target creature;
 //! the "doesn't untap … for as long as you control Ty Lee" lock-down
 //! rider is not expressible and is GAP'd.
 
@@ -44,11 +43,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Flash],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Prowess],
         ..Default::default()
     };
 
-    // GAP: Prowess — not an available KeywordAbility variant.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,

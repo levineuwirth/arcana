@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Seeker of the Way — `{1}{W}` 2/2 Human Warrior.
-//! Prowess (GAP — Prowess is not an expressible keyword for this class).
+//! Prowess.
 //! "Whenever you cast a noncreature spell, this creature gains lifelink
 //! until end of turn."
 
@@ -33,6 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(

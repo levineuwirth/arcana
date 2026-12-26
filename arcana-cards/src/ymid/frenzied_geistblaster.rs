@@ -1,13 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Frenzied Geistblaster — `{1}{R}` 2/2 Human Wizard.
-//! "Prowess" (not in the usable keyword surface) / "Seek" (no engine
-//!  primitive).
+//! "Prowess" / "Seek" (no engine primitive).
 //! "When this creature enters, if there are twenty or more instant and/or
 //!  sorcery cards among cards in your graveyard, hand, and library, you may
 //!  discard a card. If you do, seek an instant or sorcery card."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -33,7 +32,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP keyword: Prowess and Seek are not in the usable keyword surface.
+        // GAP: Seek has no engine primitive.
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(

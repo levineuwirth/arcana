@@ -3,7 +3,7 @@
 //! Aurora Phoenix — `{4}{R}{R}` 5/3 Phoenix.
 //!
 //! Flying
-//! Cascade (GAP: keyword not on the usable surface for this card class)
+//! Cascade
 //! Whenever you cast a spell with cascade, return this card from your
 //! graveyard to your hand.
 //!
@@ -12,6 +12,7 @@
 //! is not expressible via `ObjectFilter`, so it over-fires (documented).
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: Cascade — keyword not on the usable KeywordAbility surface.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Cascade],
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(3)),
         ..Default::default()
@@ -44,6 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(2))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 // GAP: "with cascade" restriction on the cast spell is not

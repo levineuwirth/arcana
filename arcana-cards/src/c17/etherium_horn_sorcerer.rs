@@ -7,10 +7,11 @@
 //! Cascade (When you cast this spell, exile cards from the top of your library
 //! until you exile a nonland card that costs less. …)
 //!
-//! The bounce activated ability is wired. Cascade is a cast-trigger keyword not
-//! in the usable surface and is not cleanly self-filterable here, so it is GAP'd.
+//! The bounce activated ability is wired. Cascade is the keyword and its cast
+//! trigger (`keywords::cascade_trigger_def`).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -38,13 +39,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(6)),
+        keywords: vec![KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    // GAP: Cascade keyword/cast-trigger — not in the usable keyword surface and
-    // not self-filterable via the SpellCast condition.
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1))
+            .with_activated_ability(ActivatedAbilityDef {
             text: "{1}{U}{R}: Return this creature to its owner's hand.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{1}{U}{R}").expect("valid cost"),

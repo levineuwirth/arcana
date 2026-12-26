@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Salacinder and Soot, Rascals — `{2}{U}{R}` 3/3 Legendary Elemental.
-//! Prowess (not an expressible keyword — GAP'd), Trample.
+//! Prowess, Trample.
 //! When Salacinder and Soot enters and whenever you cast an Elemental spell,
 //! choose one — conjure Rite of Flame / conjure Take Inventory.
 //! Both modes are Conjure (Arena-only, not modeled) — GAP'd; the two
@@ -35,8 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess is not an expressible KeywordAbility.
-        keywords: vec![KeywordAbility::Trample],
+        keywords: vec![KeywordAbility::Trample, KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(

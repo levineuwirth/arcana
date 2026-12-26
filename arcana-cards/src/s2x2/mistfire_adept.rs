@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Mistfire Adept — `{3}{U}` 3/3 Human Monk.
-//! Prowess. — GAP: Prowess is not in the implemented keyword surface for this
-//! card class.
+//! Prowess.
 //! Whenever you cast a noncreature spell, target creature gains flying until
 //! end of turn.
 
@@ -34,8 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Prowess is not an available KeywordAbility variant.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
     reg.register(

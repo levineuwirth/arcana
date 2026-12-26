@@ -3,8 +3,7 @@
 //! Emberheart Challenger — `{1}{R}` 2/2 red Mouse Warrior.
 //!
 //! Haste.
-//! Prowess — GAP: not an expressible keyword and the spell-cast pump is
-//! a self-pump-on-cast static idiom not modeled here.
+//! Prowess.
 //! Valiant — Whenever this creature becomes the target of a spell or
 //! ability you control for the first time each turn, exile the top card
 //! of your library. Until end of turn, you may play that card.
@@ -37,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Haste],
+        keywords: vec![KeywordAbility::Haste, KeywordAbility::Prowess],
         ..Default::default()
     };
 

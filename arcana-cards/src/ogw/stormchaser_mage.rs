@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Stormchaser Mage — `{U}{R}` 1/3 Human Wizard with Flying and Haste.
-//! Prowess is not in the supported keyword surface, so it is GAP'd.
+//! Stormchaser Mage — `{U}{R}` 1/3 Human Wizard with Flying, Haste and
+//! Prowess.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -24,9 +24,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Haste],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Haste, KeywordAbility::Prowess],
         ..Default::default()
     };
-    // GAP: Prowess — not in the supported KeywordAbility surface.
     reg.register(CardDefinition::new(name, chars))
 }

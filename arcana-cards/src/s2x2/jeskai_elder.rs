@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Jeskai Elder — `{1}{U}` 1/2 Human Monk.
 //!
-//! * Prowess — GAP: not in the available KeywordAbility surface.
+//! * Prowess.
 //! * Whenever this creature deals combat damage to a player, you may draw a
 //!   card; if you do, discard a card. (The "may" is modeled as always drawing
 //!   then discarding — looter-style; the optional skip is a fidelity gap.)
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,8 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Prowess is not in the available KeywordAbility set.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

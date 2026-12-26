@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Ral, Crackling Wit — `{2}{U}{R}` Legendary Planeswalker — Ral, starting loyalty 4.
 //! Static triggered: whenever you cast a noncreature spell, put a loyalty counter on Ral.
-//! +1: Create a 1/1 blue and red Otter token with prowess (prowess omitted — not a KeywordAbility variant).
+//! +1: Create a 1/1 blue and red Otter token with prowess.
 //! -3: Draw three cards, then discard two cards.
 //! -10: Draw three cards; emblem "Instant and sorcery spells you cast have storm" — storm not buildable,
 //!      so the emblem is emitted as a shell (empty statics/abilities); the draw is implemented.
 
-use arcana_core::effects::{DiscardChoice, Effect, EmblemDefinition, TokenDefinition};
+use arcana_core::effects::{DiscardChoice, Effect, EmblemDefinition, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -131,7 +131,6 @@ fn plus_one_otter(
     let otter = reg.interner().lookup("Otter").expect("Otter interned");
     let mut otter_subtypes = SubtypeSet::default();
     otter_subtypes.0.insert(otter);
-    // GAP: prowess is not a KeywordAbility variant — token created without it.
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
@@ -141,7 +140,7 @@ fn plus_one_otter(
             subtypes: otter_subtypes,
             power: Some(PtValue::Fixed(1)),
             toughness: Some(PtValue::Fixed(1)),
-            keywords: vec![],
+            keywords: vec![KeywordAbility::Prowess],
             abilities: vec![],
         },
     }]

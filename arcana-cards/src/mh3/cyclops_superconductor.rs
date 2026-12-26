@@ -6,11 +6,10 @@
 //! When this creature dies, you may pay {E}{E}{E}. When you do, this
 //! creature deals damage equal to its power to any target.
 //!
-//! Prowess is not in the usable keyword surface for this card class —
-//! GAP'd (see below). The ETB energy-gain is wired. The dies ability is
+//! Prowess is a keyword. The ETB energy-gain is wired. The dies ability is
 //! GAP'd: spending energy as a cost/gate is not modeled.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -29,8 +28,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(cyclops);
     subtypes.0.insert(wizard);
 
-    // GAP: keyword Prowess is not in the usable keyword surface for this
-    // card class — emitting keywords: vec![].
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{U}{R}").expect("valid cost")),
@@ -39,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

@@ -4,9 +4,9 @@
 //! "Prowess. This creature attacks each combat if able."
 //!
 //! The self must-attack requirement (CR 508.1a) is installed on ETB.
-//! Prowess is GAP'd (not in the supported KeywordAbility surface).
+//! Prowess is a keyword.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -32,9 +32,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: Prowess is not in the supported KeywordAbility surface.
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 

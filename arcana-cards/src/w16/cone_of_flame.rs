@@ -30,8 +30,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                        to another target, and 3 damage to a third target.".into(),
                 target_requirements: vec![
                     TargetRequirement::any_target(),
-                    TargetRequirement::any_target(),
-                    TargetRequirement::any_target(),
+                    TargetRequirement::any_target().other_than_earlier_targets(),
+                    TargetRequirement::any_target().other_than_earlier_targets(),
                 ],
                 modal: None,
                 effect: resolve,

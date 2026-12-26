@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Imoti, Celebrant of Bounty — `{3}{G}{U}` 3/1 Legendary Snake Druid.
-//! Cascade.
+//! Cascade — the keyword and its cast trigger (`keywords::cascade_trigger_def`).
 //! Spells you cast with mana value 6 or greater have cascade. — GAP: granting
 //! cascade to other spells (a continuous static) is not expressible.
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -26,12 +28,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: Cascade is a cast-trigger keyword; it is not in the implemented
-        // KeywordAbility surface for this card class, and the static "Spells you
-        // cast with mana value 6 or greater have cascade" grants cascade to
-        // other spells — a continuous static that is also not expressible.
-        keywords: vec![],
+        // GAP: the static "Spells you cast with mana value 6 or greater have
+        // cascade" grants cascade to other spells — a continuous static that
+        // is not expressible.
+        keywords: vec![KeywordAbility::Cascade],
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

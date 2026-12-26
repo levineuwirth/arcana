@@ -1,16 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Enlisted Wurm — `{4}{G}{W}` 5/5 green/white Wurm.
-//! Has Cascade (keyword not yet in engine API; best-effort stub).
+//! Cascade.
 //!
 //! # Rules references
 //!
 //! * Cascade — When you cast this spell, exile cards from the top of your
 //!   library until you exile a nonland card that costs less. You may cast it
 //!   without paying its mana cost. Put the exiled cards on the bottom in a
-//!   random order. Not expressible with current KeywordAbility variants;
-//!   verify pipeline will flag for human routing.
+//!   random order. The keyword and its cast trigger
+//!   (`keywords::cascade_trigger_def`).
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::keywords::cascade_trigger_def;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -30,9 +32,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Cascade],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(cascade_trigger_def(1)),
+    )
 }

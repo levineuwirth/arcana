@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Target creature fights another target creature. (Each deals damage equal to its power to the other.)".into(),
                 target_requirements: vec![
                     TargetRequirement::target_creature(),
-                    TargetRequirement::target_creature(),
+                    TargetRequirement::target_creature().other_than_earlier_targets(),
                 ],
                 modal: None,
                 effect: resolve,

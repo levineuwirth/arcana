@@ -4,7 +4,6 @@
 //!
 //! Oracle:
 //! * Prowess
-//!   (GAP: Prowess is not in the demonstrated KeywordAbility surface.)
 //! * This creature has first strike as long as it's attacking.
 //!   Modeled as a SelfAttacks trigger granting first strike until end of turn —
 //!   a faithful approximation of the attack-only conditional static (first
@@ -36,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Prowess is not in the usable keyword surface.
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 
