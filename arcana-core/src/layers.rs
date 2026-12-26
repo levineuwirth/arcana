@@ -4202,7 +4202,7 @@ impl GameState {
     /// [`crate::objects::CastTimingRestriction`].
     pub fn casts_restricted_to_sorcery_timing(&self, player: crate::types::PlayerId) -> bool {
         use crate::objects::CastTimingRestriction;
-        self.objects.objects_in_zone(crate::zones::Zone::Battlefield).any(|obj|
+        self.objects.any_in_zone(crate::zones::Zone::Battlefield, |obj|
             obj.controller != player
                 && obj.characteristics.cast_timing
                     == Some(CastTimingRestriction::OpponentsSorceryTiming))

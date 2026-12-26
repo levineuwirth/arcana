@@ -278,6 +278,12 @@ impl ObjectArena {
         self.iter().filter(move |o| o.controller == player)
     }
 
+    /// Does `f` hold for any object in `zone`? Reads the zone's own list, not
+    /// every object, so ask it only what no order can change.
+    pub fn any_in_zone(&self, zone: Zone, mut f: impl FnMut(&GameObject) -> bool) -> bool {
+        self.zone_ids(zone).iter().any(|id| f(&self.objects[id]))
+    }
+
     pub fn count_in_zone(&self, zone: Zone) -> usize {
         self.zone_ids(zone).len()
     }
@@ -943,6 +949,9 @@ mod tests {
         a.set_zone(2, Zone::Battlefield); // no move
         assert_eq!(a.ids_in_zone_sorted(Zone::Battlefield), vec![2, 7, 9]);
         assert_eq!(a.ids_in_zone_sorted(Zone::Hand(0)), vec![3]);
+        assert!(a.any_in_zone(Zone::Battlefield, |o| o.id == 7));
+        assert!(!a.any_in_zone(Zone::Battlefield, |o| o.id == 3), "3 is in the hand");
+        assert!(!a.any_in_zone(Zone::Exile, |_| true), "nothing is in exile");
 
         a.for_each_mut(|o| if o.id == 3 { o.zone = Zone::Exile; });
         assert_eq!(a.ids_in_zone_sorted(Zone::Exile), vec![3]);
