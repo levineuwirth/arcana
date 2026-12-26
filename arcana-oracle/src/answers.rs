@@ -17,10 +17,10 @@ use crate::scenario::PLAYERS;
 /// Answers that name cards to pick, in the order they are tried.
 pub const PICKS: [&str; 5] = ["sacrifice", "discard", "return", "search", "choose"];
 
-const KNOWN: [&str; 17] = [
+const KNOWN: [&str; 20] = [
     "trigger_targets", "trigger_order", "may", "pay_cost", "choose", "discard", "sacrifice",
     "return", "search", "color", "scry", "surveil", "library_order", "damage", "new_targets",
-    "mode", "casts",
+    "mode", "casts", "starting_player", "mulligans", "bottom",
 ];
 
 /// What one player will answer during one step.
@@ -40,6 +40,13 @@ pub struct TriggerTargets {
     /// 1-based, as printed.
     pub mode: Option<usize>,
     pub targets: Vec<String>,
+}
+
+/// A card for the bottom of a library: a label, or a card of this name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Pick {
+    Label(String),
+    Named(String),
 }
 
 /// Every answer must be of a kind and shape [`Answers`] can give.
@@ -76,6 +83,11 @@ fn check_one(k: &str, v: &Value) -> Result<(), String> {
         "trigger_targets" => v.as_sequence().is_some_and(|a| a.iter().all(|e| trigger(e).is_some())),
         // Only a plain cast, or none.
         "casts" => v.as_sequence().is_some_and(|a| a.iter().all(|e| cast(e).is_some())),
+        "starting_player" => v.as_str().is_some_and(|p| PLAYERS.contains(&p)),
+        "mulligans" => v.is_u64(),
+        // One list for each mulligan, and nothing for a mulligan of which an
+        // `illegal` says nothing.
+        "bottom" => v.as_sequence().is_some_and(|a| a.iter().all(|r| r.is_null() || picks(r).is_some())),
         // Arcana never asks, so the answer is never read.
         "trigger_order" => true,
         _ => unreachable!("KNOWN is matched above"),
@@ -90,6 +102,18 @@ fn labels(v: &Value) -> Option<Vec<String>> {
         Value::Sequence(a) => a.iter().map(|x| x.as_str().map(str::to_string)).collect(),
         _ => None,
     }
+}
+
+/// One mulligan's cards for the bottom, each a label or
+/// `{ match: { name: … } }`.
+fn picks(v: &Value) -> Option<Vec<Pick>> {
+    v.as_sequence()?.iter().map(|x| match x {
+        Value::String(l) => Some(Pick::Label(l.clone())),
+        _ => {
+            let only = |v: &Value, k: &str| v.as_mapping().filter(|m| m.len() == 1)?.get(k).cloned();
+            Some(Pick::Named(only(&only(x, "match")?, "name")?.as_str()?.to_string()))
+        }
+    }).collect()
 }
 
 fn trigger(e: &Value) -> Option<TriggerTargets> {
@@ -187,6 +211,36 @@ impl Answers {
     /// Drops a lone `may: true`: the pick just made said as much.
     pub fn use_plain_yes(&mut self) {
         if self.get("may") == Some(&Value::Bool(true)) { self.drop_given("may"); }
+    }
+
+    pub fn starting_player(&mut self) -> Option<String> {
+        let p = self.get("starting_player")?.as_str().map(str::to_string);
+        self.drop_given("starting_player");
+        p
+    }
+
+    /// Whether to take another mulligan: yes until `mulligans` of them are
+    /// declared, then no, once. A player asked again has no answer.
+    pub fn mulligan(&mut self) -> Option<bool> {
+        let left = self.get("mulligans")?.as_u64()?;
+        self.drop_given("mulligans");
+        if left > 0 { self.given.push(("mulligans".into(), (left - 1).into())); }
+        Some(left > 0)
+    }
+
+    /// The next mulligan's cards for the bottom: those that must be refused,
+    /// if any, and those to put there. `None` when `bottom` is not given.
+    pub fn bottom(&mut self) -> Option<(Option<Vec<Pick>>, Vec<Pick>)> {
+        let take = |all: &mut Vec<(String, Value)>| {
+            let i = all.iter().position(|(g, _)| g == "bottom")?;
+            let mut rounds = all.remove(i).1.as_sequence()?.clone();
+            if rounds.is_empty() { return None; }
+            let first = rounds.remove(0);
+            if !rounds.is_empty() { all.push(("bottom".into(), Value::Sequence(rounds))); }
+            Some(first)
+        };
+        let refused = take(&mut self.refused).as_ref().and_then(picks);
+        Some((refused, picks(&take(&mut self.given)?)?))
     }
 
     pub fn pay_cost(&mut self) -> Option<bool> {

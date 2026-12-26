@@ -78,3 +78,7 @@ before. The message prints the lines to add, remove or replace.
   order names the same set.
 - The engine does not say what a pick is for, so a `sacrifice` answer fits
   any pick that offers those cards.
+- A scenario with `step: start` begins with the opening hands drawn and the
+  chooser asked who goes first. The engine lists one set of cards for the
+  bottom of a library after a mulligan and takes any legal one, so a set is
+  refused when the engine panics on it.
