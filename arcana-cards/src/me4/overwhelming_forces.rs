@@ -40,14 +40,11 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: filter 'creatures controlled by target player' — we can
-    // only use ControllerConstraint::Opponent (any opponent). For the
-    // typical 1v1 case this matches the target opponent.
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Player(_p) = target else { return Vec::new(); };
+    let TargetChoice::Player(p) = target else { return Vec::new(); };
     let filter = ObjectFilter::creature()
-        .controlled_by(arcana_core::targets::ControllerConstraint::Opponent);
-    let ids = script::ids_matching(state, &filter, entry.controller);
+        .controlled_by(arcana_core::targets::ControllerConstraint::You);
+    let ids = script::ids_matching(state, &filter, *p);
     let n = ids.len() as u32;
     let mut effects: Vec<Effect> = ids.into_iter()
         .map(|id| Effect::DestroyPermanent { target: id })

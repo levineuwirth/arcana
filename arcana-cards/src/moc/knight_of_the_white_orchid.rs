@@ -16,7 +16,7 @@ use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -62,7 +62,7 @@ fn if_opponent_controls_more_lands(
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    let land = ObjectFilter::permanent().with_types(TypeLine::LAND.into());
+    let land = ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into());
     let your_lands = script::count_matching(s, &land, you);
     script::opponents(s, you)
         .into_iter()

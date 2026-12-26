@@ -58,9 +58,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn on_attack(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let elves = script::count_matching(state, &script::subtype_filter(reg, "Elf"), trig.controller);
+    let elves = script::count_matching(state, &script::subtype_filter(reg, "Elf").controlled_by(ControllerConstraint::You), trig.controller);
     let wolves =
-        script::count_matching(state, &script::subtype_filter(reg, "Wolf"), trig.controller);
+        script::count_matching(state, &script::subtype_filter(reg, "Wolf").controlled_by(ControllerConstraint::You), trig.controller);
     let creatures = script::ids_matching(
         state,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),

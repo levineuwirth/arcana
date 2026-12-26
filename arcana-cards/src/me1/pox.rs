@@ -14,7 +14,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -62,7 +62,7 @@ fn resolve(
     for p in script::all_players(state) {
         let creatures = script::count_matching(
             state,
-            &ObjectFilter::creature(),
+            &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
             p,
         );
         seq.push(Effect::Sacrifice {
@@ -74,7 +74,7 @@ fn resolve(
     for p in script::all_players(state) {
         let lands = script::count_matching(
             state,
-            &ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+            &ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into()),
             p,
         );
         seq.push(Effect::Sacrifice {

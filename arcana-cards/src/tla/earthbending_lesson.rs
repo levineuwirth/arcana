@@ -18,7 +18,8 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 
@@ -37,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "Earthbend 4. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)".into(),
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::new().with_types(TypeLine::LAND.into()),
+                    ObjectFilter::new().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into()),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

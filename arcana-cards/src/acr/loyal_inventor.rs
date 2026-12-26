@@ -68,7 +68,7 @@ fn etb_search_artifact(
     // tutor-to-top-of-library effect; only the if-you-control-an-Assassin
     // to-hand branch is modeled.
     let assassin = script::subtype_filter(reg, "Assassin")
-        .controlled_by(ControllerConstraint::You);
+        .controlled_by(ControllerConstraint::Player(trig.controller));
     vec![Effect::Conditional {
         condition: Condition::ControlPermanentMatching(assassin),
         then: Box::new(Effect::TutorToHand {

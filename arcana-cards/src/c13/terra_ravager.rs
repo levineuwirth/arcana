@@ -10,7 +10,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -58,6 +58,7 @@ fn on_attacks_pump(
     let x = script::count_matching(
         state,
         &ObjectFilter::new()
+            .controlled_by(ControllerConstraint::You)
             .with_types(TypeLine::LAND.into()),
         defending,
     ) as i32;

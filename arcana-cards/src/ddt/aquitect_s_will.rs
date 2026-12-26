@@ -20,7 +20,8 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 
@@ -71,7 +72,7 @@ fn resolve(_state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Ef
         // recorded; the continuous Island grant is dropped.
         Effect::Conditional {
             condition: Condition::ControlPermanentMatching(
-                script::subtype_filter(reg, "Merfolk"),
+                script::subtype_filter(reg, "Merfolk").controlled_by(ControllerConstraint::Player(entry.controller)),
             ),
             then: Box::new(Effect::DrawCards {
                 player: entry.controller,

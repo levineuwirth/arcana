@@ -13,7 +13,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,11 @@ fn resolve(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let cave = script::subtype_filter(reg, "Cave");
-    let on_bf = script::count_matching(state, &cave, entry.controller);
+    let on_bf = script::count_matching(
+        state,
+        &cave.clone().controlled_by(ControllerConstraint::You),
+        entry.controller,
+    );
     let in_gy = script::graveyard_matching(state, &cave, entry.controller, entry.controller);
     let x = on_bf + in_gy;
     let targets = script::ids_matching(

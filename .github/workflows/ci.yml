@@ -28,15 +28,28 @@ jobs:
         run: python3 arcana-gen/scripts/spdx_headers.py --check
       - name: Install the pinned toolchain
         run: rustup show active-toolchain || rustup toolchain install
+      # The action hashes the member manifests but not the root one. A profile
+      # change there makes the cached dependencies useless, and under an
+      # unchanged key the rebuilt ones are never saved. This file is in the key
+      # because its commands decide what gets built.
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ hashFiles('Cargo.toml', '.github/workflows/ci.yml') }}
       # The two scripts that land generated cards and attest the catalog
       # check their own name and path rules; nothing else runs them.
       - name: Landing scripts
         run: |
           python3 arcana-gen/scripts/land_cards.py --self-test
           python3 arcana-gen/scripts/verify_catalog.py --self-test
+      # The test-only dependencies turn on features of serde, zerocopy and
+      # rustix. This proves that the crates compile without them.
+      - name: Check without test-only features
+        run: cargo check --workspace --locked
+      # Naming the test targets gives this step the features `cargo test` uses,
+      # so the Test step compiles nothing again. `cargo test --no-run` would
+      # share as much but leave out four binaries and arcana-py's library.
       - name: Build
-        run: cargo build --workspace --locked
+        run: cargo build --workspace --locked --lib --bins --tests --examples
       - name: Test
         env:
           PREME_ORACLE_DIR: ${{ github.workspace }}/preme-oracle

@@ -4,10 +4,8 @@
 //! "When this creature enters, exile up to two target cards from a
 //! single graveyard. If at least one creature card was exiled this
 //! way, each opponent loses 2 life and you gain 2 life."
-//! GAP: "from a single graveyard" constraint on multiple targets not
-//! expressible; "if at least one creature card" conditional on what
-//! was exiled not expressible. Emitting exile for both targets and
-//! unconditional life effects.
+//! GAP: "if at least one creature card" conditional on what was exiled
+//! not expressible. Emitting unconditional life effects.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -16,7 +14,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -50,12 +48,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new(),
-                    },
+                    filter: TargetFilter::SingleGraveyard(ObjectFilter::new()),
                     count: TargetCount::UpTo(2),
-                    controller: Some(ControllerConstraint::Any),
+                    controller: None,
                 }],
             }),
     )

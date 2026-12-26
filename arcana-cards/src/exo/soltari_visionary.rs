@@ -16,7 +16,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
 use arcana_core::triggers::{
@@ -59,10 +59,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    // GAP: target restricted to the damaged player's enchantments not
-                    // modeled — any enchantment permanent is a legal target here.
+                    // GAP: with three or more players, any opponent's: the filter can't name the damaged player.
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::permanent().with_types(TypeLine::ENCHANTMENT.into()),
+                        ObjectFilter::permanent().controlled_by(ControllerConstraint::Opponent).with_types(TypeLine::ENCHANTMENT.into()),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

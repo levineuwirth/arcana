@@ -14,7 +14,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -52,7 +52,7 @@ fn resolve(
     // Domain: count distinct basic land types among lands you control.
     let mut domain: i32 = 0;
     for kind in ["Plains", "Island", "Swamp", "Mountain", "Forest"] {
-        let filter = script::subtype_filter(reg, kind);
+        let filter = script::subtype_filter(reg, kind).controlled_by(ControllerConstraint::You);
         if script::count_matching(state, &filter, entry.controller) > 0 {
             domain += 1;
         }

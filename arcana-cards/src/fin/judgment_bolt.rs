@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -47,7 +47,7 @@ fn resolve(
     let controller = script::target_controller(state, id, entry.controller);
     let x = script::count_matching(
         state,
-        &script::subtype_filter(reg, "Equipment"),
+        &script::subtype_filter(reg, "Equipment").controlled_by(ControllerConstraint::You),
         entry.controller,
     );
     vec![

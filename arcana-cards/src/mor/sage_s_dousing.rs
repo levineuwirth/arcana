@@ -12,7 +12,8 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
@@ -55,7 +56,7 @@ fn resolve(
         cost: ManaCost::parse("{3}").expect("valid cost"),
     }];
     let wizards =
-        script::count_matching(state, &script::subtype_filter(reg, "Wizard"), entry.controller);
+        script::count_matching(state, &script::subtype_filter(reg, "Wizard").controlled_by(ControllerConstraint::You), entry.controller);
     if wizards > 0 {
         out.push(Effect::DrawCards { player: entry.controller, count: 1 });
     }

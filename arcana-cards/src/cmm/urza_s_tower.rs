@@ -14,6 +14,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{CardId, ColorSet, ManaColor, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -62,12 +63,12 @@ fn add_tron_mana(
     // so a single-subtype check is faithful.
     let has_mine = script::count_matching(
         state,
-        &script::subtype_filter(reg, "Mine"),
+        &script::subtype_filter(reg, "Mine").controlled_by(ControllerConstraint::You),
         ctx.controller,
     ) >= 1;
     let has_power_plant = script::count_matching(
         state,
-        &script::subtype_filter(reg, "Power-Plant"),
+        &script::subtype_filter(reg, "Power-Plant").controlled_by(ControllerConstraint::You),
         ctx.controller,
     ) >= 1;
     let count = if has_mine && has_power_plant { 3 } else { 1 };

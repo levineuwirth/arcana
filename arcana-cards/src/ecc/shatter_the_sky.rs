@@ -11,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,7 @@ fn resolve(
 ) -> Vec<Effect> {
     let mut effects = Vec::new();
     // Each player controlling a power-4+ creature draws a card.
-    let big = ObjectFilter::creature().with_min_power(4);
+    let big = ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_min_power(4);
     for p in script::all_players(state) {
         if script::count_matching(state, &big, p) > 0 {
             effects.push(Effect::DrawCards { player: p, count: 1 });

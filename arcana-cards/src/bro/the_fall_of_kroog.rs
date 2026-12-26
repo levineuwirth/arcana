@@ -68,7 +68,7 @@ fn resolve(
             amount: 3,
         });
         let filter =
-            ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
+            ObjectFilter::creature().controlled_by(ControllerConstraint::You);
         let ids = script::ids_matching(state, &filter, *p);
         for id in ids {
             effects.push(Effect::DealDamage {

@@ -134,7 +134,7 @@ fn etb_resolve(
         return Vec::new();
     };
     // X = number of lands you control
-    let land_filter = ObjectFilter::new().with_types(TypeLine::LAND.into());
+    let land_filter = ObjectFilter::new().controlled_by(ControllerConstraint::You).with_types(TypeLine::LAND.into());
     let x = script::count_matching(state, &land_filter, trig.controller);
     // Gate: target's power must be ≤ X
     let target_power = script::power_of(state, *id);

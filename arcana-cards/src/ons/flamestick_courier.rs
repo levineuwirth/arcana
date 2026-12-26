@@ -23,9 +23,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
-};
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // GAP: static "You may choose not to untap this creature during your
     // untap step" has no expressible primitive.
 
-    let goblin_filter = script::subtype_filter(reg, "Goblin").controlled_by(ControllerConstraint::You);
+    let goblin_filter = script::subtype_filter(reg, "Goblin");
 
     reg.register(
         CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {

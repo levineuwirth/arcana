@@ -10,7 +10,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,7 @@ fn resolve(
     let TargetChoice::Player(p) = target else { return Vec::new(); };
     let ids = script::ids_matching(
         state,
-        &ObjectFilter::permanent().without_types(TypeLine::LAND.into()),
+        &ObjectFilter::permanent().controlled_by(ControllerConstraint::You).without_types(TypeLine::LAND.into()),
         *p,
     );
     vec![Effect::ForEach {
