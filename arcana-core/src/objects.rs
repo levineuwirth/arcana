@@ -419,9 +419,9 @@ pub struct GameObject {
     /// graveyard, exile, library) it ceases to exist immediately.
     pub is_spell_copy: bool,
     /// For commodity tokens (Treasure / Clue / Food / …) minted by
-    /// [`crate::effects::Effect::CreateCommodityToken`]: which kind. These tokens
-    /// are built without an interned name (no interner at effect-resolution
-    /// time), so renderers read the display name / subtype from here.
+    /// [`crate::effects::Effect::CreateCommodityToken`]: which kind. The token
+    /// also has the kind's name and artifact type; "a Treasure" is matched by
+    /// the type, not by this mark.
     pub commodity: Option<crate::effects::CommodityToken>,
     /// CR 715 — Adventure exile marker. Set when an Adventure spell
     /// (cast via [`crate::actions::CastModifier::Adventure`]) leaves

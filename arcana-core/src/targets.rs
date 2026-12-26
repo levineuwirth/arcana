@@ -749,13 +749,6 @@ pub struct ObjectFilter {
     /// `Some(true)` = only commanders (CR 903.3 designation —
     /// Background statics); `Some(false)` = only non-commanders.
     pub is_commander: Option<bool>,
-    /// Match a predefined commodity token by kind (Treasure / Clue /
-    /// Food / Powerstone / Incubator / Blood / Map). These artifact
-    /// subtypes are token-only in real Magic and are minted engine-side
-    /// without an interner, so they carry a [`CommodityToken`] marker
-    /// (`GameObject::commodity`) rather than a subtype symbol. "sacrifice
-    /// a Treasure" / "for each Clue you control" filters match on this.
-    pub commodity: Option<crate::effects::CommodityToken>,
     /// A "permanent card" or "permanent spell" has at least one permanent
     /// type, so it is no instant or sorcery (CR 110.4a, 110.4b; A1.5jh).
     /// Nothing is asked of an object on the battlefield: whatever is there
@@ -783,7 +776,7 @@ impl ObjectFilter {
             keywords, keywords_any, not_keywords, combat_status, controller,
             cmc_condition, power_condition, toughness_condition, pt_compare,
             is_double_faced, name, not_name, not_object, is_token, has_counter,
-            any_counter, is_commander, commodity, custom,
+            any_counter, is_commander, custom,
         } = self;
         types.is_none() && types_any.is_none() && not_types.is_none()
             && colors.is_none() && not_colors.is_none() && tapped.is_none()
@@ -795,7 +788,7 @@ impl ObjectFilter {
             && toughness_condition.is_none() && pt_compare.is_none()
             && is_double_faced.is_none() && name.is_none() && not_name.is_none()
             && not_object.is_none() && is_token.is_none() && has_counter.is_none()
-            && !*any_counter && is_commander.is_none() && commodity.is_none()
+            && !*any_counter && is_commander.is_none()
             && custom.is_none() && !*only_source
     }
 
@@ -1021,11 +1014,11 @@ impl ObjectFilter {
         self.combat_status = Some(CombatStatusFilter::Blocked);
         self
     }
-    /// Builder: match a commodity token of the given kind ("sacrifice a
-    /// Treasure", "Food you control"). See [`Self::commodity`].
-    pub fn commodity_kind(mut self, kind: crate::effects::CommodityToken) -> Self {
-        self.commodity = Some(kind);
-        self
+    /// Builder: a permanent of the commodity's artifact type ("sacrifice a
+    /// Treasure", "Food you control"): the engine's own tokens, and any
+    /// other permanent with the subtype, such as a Food card.
+    pub fn commodity_kind(self, kind: crate::effects::CommodityToken) -> Self {
+        self.with_subtype_sym(kind.subtype())
     }
     /// Builder: only tapped permanents.
     pub fn tapped_only(mut self) -> Self {
@@ -1389,15 +1382,6 @@ impl ObjectFilter {
         }
         if self.any_counter && !obj.has_any_counter() {
             return false;
-        }
-
-        // --- commodity token (Treasure / Clue / Food / …): minted
-        // engine-side with no interner, so matched by the kind marker
-        // rather than a subtype symbol. ---
-        if let Some(kind) = self.commodity {
-            if obj.commodity != Some(kind) {
-                return false;
-            }
         }
 
         // --- custom escape hatch ---

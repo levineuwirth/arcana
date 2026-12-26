@@ -58,14 +58,6 @@ pub fn is_own_cast(event: &crate::events::GameEvent, _: &GameState, source: Obje
 /// `.creature()`-style refinements if a card truly means "creatures of
 /// this subtype".
 pub fn subtype_filter(reg: &CardRegistry, subtype: &str) -> ObjectFilter {
-    // Commodity-token "subtypes" (Treasure/Clue/Food/…) are token-only
-    // in real Magic and are minted engine-side without an interner, so
-    // they never carry a subtype symbol — match them by the kind marker
-    // instead. One chokepoint fixes every "sacrifice a Treasure" /
-    // "for each Food you control" card.
-    if let Some(kind) = commodity_kind_by_name(subtype) {
-        return ObjectFilter::permanent().commodity_kind(kind);
-    }
     match reg.interner().lookup(subtype) {
         Some(sym) => ObjectFilter::new().with_subtype_sym(sym),
         // Never interned ⇒ a filter that matches no object.
@@ -74,23 +66,6 @@ pub fn subtype_filter(reg: &CardRegistry, subtype: &str) -> ObjectFilter {
             ..ObjectFilter::default()
         },
     }
-}
-
-/// Map a commodity-token subtype name to its [`CommodityToken`] kind, or
-/// `None` for any ordinary subtype. Mirrors
-/// [`crate::effects::CommodityToken::display_name`].
-pub fn commodity_kind_by_name(subtype: &str) -> Option<crate::effects::CommodityToken> {
-    use crate::effects::CommodityToken::*;
-    Some(match subtype {
-        "Treasure" => Treasure,
-        "Clue" => Clue,
-        "Food" => Food,
-        "Powerstone" => Powerstone,
-        "Incubator" => Incubator,
-        "Blood" => Blood,
-        "Map" => Map,
-        _ => return None,
-    })
 }
 
 /// `true` iff `p` indexes a real player (guards the panicking
@@ -1243,31 +1218,39 @@ mod tests {
         assert!(graveyard_ids_matching(&s, &ObjectFilter::creature(), 99, 0).is_empty());
     }
 
+    /// A1.5es: the engine's own tokens carry their artifact type, so "a
+    /// Treasure" is a subtype filter like any other, and a permanent that is
+    /// a Food by its own type line is a Food too.
     #[test]
-    fn commodity_subtype_filter_matches_by_kind_marker() {
+    fn commodity_subtype_filter_matches_by_subtype() {
         use crate::registry::CardRegistry;
-        use crate::effects::CommodityToken;
+        use crate::effects::{CommodityToken, Effect};
         let reg = CardRegistry::new(); // no cards interned — works anyway
         let mut s = GameState::new(2, 0);
         let art = || Characteristics {
             types: TypeLine::ARTIFACT.into(), ..Default::default() };
-        // A Treasure, a Clue, and a plain (unmarked) artifact.
-        let treasure = put(&mut s, Zone::Battlefield, 0, art());
-        s.objects.get_mut(treasure).unwrap().commodity = Some(CommodityToken::Treasure);
-        let clue = put(&mut s, Zone::Battlefield, 0, art());
-        s.objects.get_mut(clue).unwrap().commodity = Some(CommodityToken::Clue);
-        put(&mut s, Zone::Battlefield, 0, art()); // plain artifact, no marker
+        Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Treasure, count: 1 }
+            .execute(&mut s);
+        Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Clue, count: 1 }
+            .execute(&mut s);
+        put(&mut s, Zone::Battlefield, 0, art()); // plain artifact
+        // A card that is a Food, not a token.
+        let mut cookie = art();
+        cookie.subtypes.0.insert(CommodityToken::Food.subtype());
+        let cookie = put(&mut s, Zone::Battlefield, 0, cookie);
 
-        // Each commodity name matches only its own kind; an unminted
-        // commodity (Food) matches nothing; the plain artifact is no Treasure.
         assert_eq!(count_matching(&s, &subtype_filter(&reg, "Treasure"), 0), 1);
         assert_eq!(count_matching(&s, &subtype_filter(&reg, "Clue"), 0), 1);
-        assert_eq!(count_matching(&s, &subtype_filter(&reg, "Food"), 0), 0);
-        assert_eq!(ids_matching(&s, &subtype_filter(&reg, "Treasure"), 0), vec![treasure]);
-
-        assert_eq!(commodity_kind_by_name("Treasure"), Some(CommodityToken::Treasure));
-        assert_eq!(commodity_kind_by_name("Map"), Some(CommodityToken::Map));
-        assert!(commodity_kind_by_name("Goblin").is_none(),
-            "ordinary subtypes fall through to interner lookup");
+        assert_eq!(ids_matching(&s, &subtype_filter(&reg, "Food"), 0), vec![cookie]);
+        assert_eq!(count_matching(&s, &subtype_filter(&reg, "Blood"), 0), 0);
+        let treasure = ids_matching(&s, &subtype_filter(&reg, "Treasure"), 0)[0];
+        let o = s.objects.get(treasure).unwrap();
+        assert_eq!(o.commodity, Some(CommodityToken::Treasure));
+        assert_eq!(reg.interner().resolve(o.characteristics.name), Some("Treasure"));
+        // The builder is the same filter.
+        assert_eq!(
+            ids_matching(&s, &ObjectFilter::permanent().commodity_kind(CommodityToken::Food), 0),
+            vec![cookie]);
     }
+
 }

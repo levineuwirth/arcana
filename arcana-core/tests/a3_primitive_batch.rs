@@ -1406,7 +1406,7 @@ fn a_return_carries_what_the_permanent_becomes() {
         ..Default::default()
     }));
     let mut state = GameState::new(2, 0);
-    let mut add = |state: &mut GameState, zone: Zone| {
+    let add = |state: &mut GameState, zone: Zone| {
         let id = state.allocate_object_id();
         let chars = reg.get(cid).unwrap().initial_characteristics().clone();
         state.objects.insert(GameObject::new(id, 0, zone, cid, chars));
