@@ -938,11 +938,6 @@ pub enum Effect {
     /// choice for `enlister`; the follow-up taps it and adds its
     /// power to `enlister` until end of turn. No-op if no candidate.
     EnlistTap { enlister: ObjectId },
-    /// Pass 4.1b — Soulshift (CR 702.49a). Posts the optional "return
-    /// a Spirit from your graveyard to hand" choice. `candidates`
-    /// are precomputed (Spirit subtype + mana value ≤ N) by the
-    /// resolver, which has the interner; no-op if empty.
-    SoulshiftReturn { player: PlayerId, candidates: Vec<ObjectId> },
     /// Pass 4.1c — Devour (CR 702.82a). Posts the optional "sacrifice
     /// any number of creatures you control" choice for `devourer`;
     /// the follow-up sacrifices the picks and puts `per` × count
@@ -1520,7 +1515,6 @@ impl Effect {
             | Effect::ChoosePlayerThen { .. }
             | Effect::Sacrifice { .. }
             | Effect::EnlistTap { .. }
-            | Effect::SoulshiftReturn { .. }
             | Effect::DevourSacrifice { .. }
             | Effect::AmplifyReveal { .. }
             | Effect::UnleashCounter { .. }
@@ -1596,7 +1590,6 @@ impl Effect {
             | Effect::PlayExtraLand { player, .. }
             | Effect::EmptyManaPool { player, .. }
             | Effect::Search { player, .. }
-            | Effect::SoulshiftReturn { player, .. }
             | Effect::FlipCoin { player, .. }
             | Effect::RollDie { player, .. } => *player = p,
             // NameCardAndExile's `target` IS a player (whose hand is exiled from).
@@ -2781,9 +2774,6 @@ impl Effect {
             Effect::EnlistTap { enlister } => {
                 push_enlist_choice(state, *enlister);
             }
-            Effect::SoulshiftReturn { player, candidates } => {
-                push_soulshift_choice(state, *player, candidates);
-            }
             Effect::DevourSacrifice { devourer, per } => {
                 push_devour_choice(state, *devourer, *per);
             }
@@ -3620,8 +3610,9 @@ pub enum KeywordAbility {
     Defender,
     /// CR 702.18 — Shroud. "This permanent or player can't be the
     /// target of spells or abilities." Static marker, parallel to
-    /// [`KeywordAbility::Hexproof`]; targeting enforcement is DEBT
-    /// pending the same hook used by Hexproof in [`crate::targets`].
+    /// [`KeywordAbility::Hexproof`] and enforced beside it in
+    /// [`crate::targets::TargetRequirement::matches_choice`] for a
+    /// permanent. No player can have it yet (A1.5ke).
     Shroud,
     /// CR 702.14 — Landwalk. "This creature can't be blocked as long
     /// as defending player controls a [land subtype]." The payload is
@@ -3689,13 +3680,13 @@ pub enum KeywordAbility {
     Fading(u8),
     /// CR 702.61a — Vanishing N. As Fading but with time counters.
     Vanishing(u8),
-    /// CR 702.49a — Soulshift N. "When this dies, you may return
-    /// target Spirit card with mana value N or less from your
-    /// graveyard to your hand." Fully wired (Pass 4.1b): synthesized
-    /// death trigger (N encoded in the sentinel band) →
-    /// [`Effect::SoulshiftReturn`] posts a real `PickCards{0,1}` over
-    /// the owner's graveyard Spirits with mana value ≤ N; the pick
-    /// returns to hand.
+    /// CR 702.46a — Soulshift N. "When this permanent is put into a
+    /// graveyard from the battlefield, you may return target Spirit card
+    /// with mana value N or less from your graveyard to your hand." A
+    /// synthesized death trigger, one for each instance (CR 702.46b),
+    /// with N in its sentinel id. Its controller chooses the target as it
+    /// goes on the stack and is asked whether to return the card as it
+    /// resolves (A1.5jy).
     Soulshift(u8),
     /// CR 702.41a — Scavenge [cost]. "[cost], Exile this card from
     /// your graveyard: Put a number of +1/+1 counters equal to this
@@ -5487,13 +5478,32 @@ fn push_search_choice(
         crate::actions::ChoiceFollowUp::MoveToZone {
             destination, reveal, shuffle_library_owner: shuffle_owner,
         });
+    let min = search_minimum(source_zone, filter);
     state.push_pending_choice(
         player,
         crate::actions::ChoiceContext::ResolvingStack(stack_entry),
         crate::actions::ChoiceKind::PickCards {
-            candidates, min: 0, max: 1,
+            candidates, min, max: 1,
         },
     );
+}
+
+/// The fewest cards a search of `zone` for one card matching `filter` may
+/// find, given that a card matches (A1.5jz).
+///
+/// A player searching a hidden zone "simply for a quantity of cards, such
+/// as 'a card'" must find that many, or as many as there are (CR
+/// 701.23d): Demonic Tutor finds a card. A player searching it for cards
+/// with a stated quality need not find one though it is there (CR
+/// 701.23b): Rampant Growth may find no land. The filter says which it
+/// is: with no constraint at all the search is for a quantity. "A
+/// permanent card" is a quality; a card file whose printed quality it
+/// cannot write marks the filter with [`crate::script::unwritten_quality`].
+/// The library is the hidden zone searched here; a search of a public
+/// zone is left as it was.
+fn search_minimum(zone: Zone, filter: &ObjectFilter) -> u32 {
+    let for_a_quantity = filter.is_unconstrained() && !filter.permanent_card;
+    u32::from(matches!(zone, Zone::Library(_)) && for_a_quantity)
 }
 
 /// Begin an [`Effect::SearchLibrary`]: announce the one search and ask for
@@ -5622,11 +5632,12 @@ fn push_tutor_to_battlefield_choice(
             controller: player, tapped,
             shuffle_library_owner: Some(player),
         });
+    let min = search_minimum(source_zone, filter);
     state.push_pending_choice(
         player,
         crate::actions::ChoiceContext::ResolvingStack(stack_entry),
         crate::actions::ChoiceKind::PickCards {
-            candidates, min: 0, max: 1,
+            candidates, min, max: 1,
         },
     );
 }
@@ -5807,35 +5818,6 @@ fn push_enlist_choice(state: &mut GameState, enlister: ObjectId) {
         ctx,
         crate::actions::ChoiceKind::PickCards {
             candidates, min: 0, max: 1,
-        },
-    );
-}
-
-/// Push the optional Soulshift choice (CR 702.49a). `candidates`
-/// were already filtered (Spirit, mana value ≤ N, owner's graveyard)
-/// by the resolver. `PickCards{min:0,max:1}`; the pick returns to
-/// the player's hand. No prompt if there are no candidates.
-fn push_soulshift_choice(
-    state: &mut GameState,
-    player: PlayerId,
-    candidates: &[ObjectId],
-) {
-    if candidates.is_empty() { return; }
-    let ctx = match state.currently_resolving {
-        Some(e) => crate::actions::ChoiceContext::ResolvingStack(e),
-        None => crate::actions::ChoiceContext::Other,
-    };
-    state.pending_choice_follow_up = Some(
-        crate::actions::ChoiceFollowUp::MoveToZone {
-            destination: Zone::Hand(player),
-            reveal: false,
-            shuffle_library_owner: None,
-        });
-    state.push_pending_choice(
-        player,
-        ctx,
-        crate::actions::ChoiceKind::PickCards {
-            candidates: candidates.to_vec(), min: 0, max: 1,
         },
     );
 }

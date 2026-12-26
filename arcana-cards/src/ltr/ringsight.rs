@@ -41,7 +41,13 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
     // creature you control' filter — emit an unfiltered tutor.
     vec![Effect::TutorToHand {
         player: entry.controller,
-        filter: ObjectFilter::new(),
+        filter: ObjectFilter {
+            // The printed quality is not written (see the GAP above): the
+            // search is still one for a stated quality and may fail to
+            // find (CR 701.23b).
+            custom: Some(arcana_core::script::unwritten_quality),
+            ..ObjectFilter::new()
+        },
         reveal: true,
     }]
 }

@@ -4,10 +4,6 @@
 //! "Whenever you sacrifice a creature, you may return target creature card
 //! with lesser mana value from your graveyard to the battlefield tapped.
 //! Do this only once each turn."
-//!
-//! GAP: "Do this only once each turn" lets the ability trigger until a card is
-//! returned. `OncePerTurn` stops at the first trigger, so declining uses up the
-//! turn.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -42,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: return_lesser_creature,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),

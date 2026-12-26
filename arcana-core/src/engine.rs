@@ -1747,6 +1747,7 @@ pub(crate) fn apply_resolution_choice(
                     "OptionalCost dispatch: unexpected follow-up {other:?}"),
             };
             if *pay {
+                record_done(state);
                 use crate::actions::OptionalPaymentKind;
                 let chooser = pending.choosing_player;
                 match cost {
@@ -1806,6 +1807,7 @@ pub(crate) fn apply_resolution_choice(
             let crate::actions::ChoiceFollowUp::MayBranch { then, otherwise } =
                 follow_up else { unreachable!() };
             if *answer {
+                record_done(state);
                 execute_optional_branch(state, then);
             } else if let Some(alt) = otherwise {
                 execute_optional_branch(state, alt);
@@ -2986,6 +2988,15 @@ fn triggered_ability_requirements(
     registry: &CardRegistry,
     pt: &crate::triggers::PendingTrigger,
 ) -> Option<Vec<crate::targets::TargetRequirement>> {
+    // Soulshift is the one synthesized keyword trigger with a target (CR
+    // 702.46a). Its id is in a sentinel band above the granted range, so
+    // it is read first. A delayed trigger carries its own effect and no
+    // such id.
+    if pt.effect_override.is_none() {
+        if let Some(n) = soulshift_n(pt.trigger_id) {
+            return Some(vec![soulshift_requirement(registry, n)]);
+        }
+    }
     let obj = state.object_or_lki(pt.source)?;
     if pt.trigger_id >= crate::triggers::GRANTED_TRIGGER_ID_BASE {
         return obj.granted_triggered_abilities.iter()
@@ -3000,6 +3011,37 @@ fn triggered_ability_requirements(
         narrow(state, pt, &mut requirements);
     }
     Some(requirements)
+}
+
+/// The N of a synthesized soulshift trigger, from its id in the sentinel
+/// band; `None` for any other trigger.
+fn soulshift_n(trigger_id: crate::types::TriggerId) -> Option<u32> {
+    (SOULSHIFT_TRIGGER_ID_BASE - SOULSHIFT_MAX..SOULSHIFT_TRIGGER_ID_BASE)
+        .contains(&trigger_id)
+        .then(|| SOULSHIFT_TRIGGER_ID_BASE - trigger_id)
+}
+
+/// "Target Spirit card with mana value N or less from your graveyard"
+/// (CR 702.46a). The filter reads the card's subtypes as the layers give
+/// them, so a card with changeling is a Spirit (CR 702.73a), and names no
+/// card type, so a kindred card is one too. "Your" is the trigger's
+/// controller. Where no card has the Spirit subtype nothing is legal, and
+/// the trigger is not put on the stack (CR 603.3d).
+fn soulshift_requirement(registry: &CardRegistry, n: u32) -> crate::targets::TargetRequirement {
+    use crate::targets::{ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
+    let filter = match registry.interner().lookup("Spirit") {
+        Some(spirit) => ObjectFilter::default()
+            .with_subtype_sym(spirit)
+            .with_max_cmc(n)
+            .controlled_by(ControllerConstraint::You),
+        // No Spirit in this registry: an empty disjunction matches nothing.
+        None => ObjectFilter::default().with_subtypes_any(Vec::new()),
+    };
+    TargetRequirement {
+        filter: TargetFilter::Card { zone: Zone::Graveyard(0), filter },
+        count: TargetCount::Exactly(1),
+        controller: None,
+    }
 }
 
 /// The X an activation's costs carry, which becomes its stack entry's
@@ -3082,12 +3124,39 @@ fn push_trigger_stack_entry(
             }
         }
     }
-    if let crate::stack::StackEntryKind::TriggeredAbility { intervening_if, .. } = &mut entry.kind {
+    if let crate::stack::StackEntryKind::TriggeredAbility { intervening_if, do_once, .. } = &mut entry.kind {
         *intervening_if = recheck;
+        *do_once = is_do_once(state, registry, &pt);
     }
     state.push_stack_entry(entry);
     state.record_trigger_fired(pt.source, pt.trigger_id);
     entry_id
+}
+
+/// Does the ability say "Do this only once each turn"? Asked of the source's
+/// own abilities, printed or granted to it; a delayed ability has none.
+fn is_do_once(state: &GameState, registry: &CardRegistry, pt: &crate::triggers::PendingTrigger) -> bool {
+    if pt.effect_override.is_some() { return false; }
+    let Some(o) = state.object_or_lki(pt.source) else { return false };
+    let printed = registry.get(o.card_id).into_iter().flat_map(|d| &d.triggered_abilities);
+    printed.chain(o.granted_triggered_abilities.iter().map(|g| &g.def))
+        .any(|a| a.id == pt.trigger_id && a.frequency == crate::triggers::TriggerFrequency::DoOncePerTurn)
+}
+
+/// What the entry's ability offers "only once each turn", if it does.
+fn once_a_turn(entry: &crate::stack::StackEntry) -> Option<(ObjectId, crate::types::TriggerId, PlayerId)> {
+    match entry.kind {
+        crate::stack::StackEntryKind::TriggeredAbility { trigger_id, do_once: true, .. } =>
+            Some((entry.source, trigger_id, entry.controller)),
+        _ => None,
+    }
+}
+
+/// The answer to what the resolving ability offers was yes. If it says "Do
+/// this only once each turn", that was the once (CR 603.2h).
+fn record_done(state: &mut GameState) {
+    let done = state.pending_resolution.as_ref().and_then(|p| once_a_turn(&p.entry));
+    state.done_this_turn.extend(done);
 }
 
 /// Put the next queued trigger on the stack in APNAP order. A modal
@@ -3135,8 +3204,7 @@ fn drain_one_queued_trigger(
         return false;
     }
     // CR 603.3d — with no legal target the ability has triggered and is
-    // removed. It gets no stack entry and no BecomesTarget. It should use up
-    // "triggers only once each turn", and does not yet (A1.5ko).
+    // removed. It gets no stack entry and no BecomesTarget.
     if crate::layers::with_ability_targeting(true, || {
         crate::legal_actions::enumerate_target_selections_x(
             &requirements, state, pt.source, pt.controller, x_value).is_empty()
@@ -3151,8 +3219,9 @@ fn drain_one_queued_trigger(
 /// `pt` triggered, and nothing legal can be chosen for it as it would go on
 /// the stack (CR 603.3c-d). No player could act while it was there, so the
 /// event is all it leaves: it takes no object id, which would move every
-/// later one.
+/// later one. It has triggered, so "triggers only once each turn" is used up.
 fn remove_trigger(state: &mut GameState, pt: crate::triggers::PendingTrigger) {
+    state.record_trigger_fired(pt.source, pt.trigger_id);
     let source_name = state.object_or_lki(pt.source)
         .filter(|o| !o.status.face_down && !matches!(o.zone, Zone::Hand(_) | Zone::Library(_)))
         .map(|o| o.characteristics.name);
@@ -3300,8 +3369,7 @@ fn collect_pending_triggers(
                                     if let Some(face) = def.trigger_face_gate(ability.id) {
                                         if visible_face != face { continue; }
                                     }
-                                    let limited = ability.frequency
-                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    let limited = ability.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, ability.id)) {
                                         continue;
                                     }
@@ -3323,8 +3391,7 @@ fn collect_pending_triggers(
                             // dies" read only live objects and never fired (A1.5bg).
                             if let Some(obj) = state.object_or_lki(source) {
                                 for granted in &obj.granted_triggered_abilities {
-                                    let limited = granted.def.frequency
-                                        != crate::triggers::TriggerFrequency::EachTime;
+                                    let limited = granted.def.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, granted.def.id)) {
                                         continue;
                                     }
@@ -3345,8 +3412,7 @@ fn collect_pending_triggers(
                         // current attachment nor current ability loss can undo the match.
                         while attached.peek().is_some_and(|c| c.event_index == event_start + offset) {
                             let captured = attached.next().unwrap();
-                            let limited = captured.ability.frequency
-                                != crate::triggers::TriggerFrequency::EachTime;
+                            let limited = captured.ability.frequency.limits_triggering();
                             if limited && batch_fired.contains(&(captured.source, captured.ability.id)) {
                                 continue;
                             }
@@ -3383,8 +3449,7 @@ fn collect_pending_triggers(
                                 .collect();
                             for (filter, ability, grant_src, grant_ts) in &grants {
                                 let Some(src) = state.objects.get(*grant_src) else { continue; };
-                                let limited = ability.frequency
-                                    != crate::triggers::TriggerFrequency::EachTime;
+                                let limited = ability.frequency.limits_triggering();
                                 for &(oid, octrl) in &bf {
                                     if limited && batch_fired.contains(&(oid, ability.id)) {
                                         continue;
@@ -3452,9 +3517,11 @@ fn collect_pending_triggers(
                         //     702.92e), Persist (CR 702.78e), Afterlife (CR 702.107a).
                         //     The `Dies` event carries the pre-move id; we read the
                         //     dying permanent's last-known snapshot (LKI, keyed by
-                        //     that id) for keywords + counters, and pair it with the
-                        //     same-sweep `ZoneChange` to learn the new graveyard id
-                        //     the resolver acts on. The undying/persist "had no
+                        //     that id) for its counters and controller and the
+                        //     characteristics captured at its departure for its
+                        //     keywords, and pair it with the same-sweep
+                        //     `ZoneChange` to learn the new graveyard id the
+                        //     resolver acts on. The undying/persist "had no
                         //     counter" gate is decided here (LKI is gone by
                         //     resolution), so synthesizing the trigger *is* the
                         //     intervening-if.
@@ -3471,8 +3538,17 @@ fn collect_pending_triggers(
                                 (state.lki.get(object_id), zc)
                             {
                                 use crate::effects::KeywordAbility as KA;
-                                let kws = snap.characteristics.keywords.clone();
-                                let owner = snap.owner;
+                                // CR 603.10a: the ability looks back at the
+                                // permanent as it last existed, so the keywords
+                                // are the ones it had after the layers (a granted
+                                // persist counts, a lost one does not), and CR
+                                // 603.3a: the player who controlled it then
+                                // controls the trigger (A1.5jw). The printed
+                                // keywords stand in only where no capture exists.
+                                let kws = state.last_known_characteristics(*object_id)
+                                    .map(|c| c.keywords.clone())
+                                    .unwrap_or_else(|| snap.characteristics.keywords.clone());
+                                let controller = snap.controller;
                                 let no_plus = snap.count_counters(
                                     crate::types::CounterKind::PlusOnePlusOne) == 0;
                                 let no_minus = snap.count_counters(
@@ -3481,7 +3557,7 @@ fn collect_pending_triggers(
                                     pending.push(crate::triggers::PendingTrigger {
                                         source: *object_id,
                                         trigger_id: tid,
-                                        controller: owner,
+                                        controller,
                                         trigger_event: zc.clone(),
                                         targets: crate::targets::TargetSelection::new(),
                                         effect_override: None,
@@ -3501,7 +3577,9 @@ fn collect_pending_triggers(
                                 }) {
                                     synth(AFTERLIFE_TRIGGER_ID_BASE - n.clamp(1, AFTERLIFE_MAX));
                                 }
-                                if let Some(n) = kws.iter().find_map(|k| match k {
+                                // CR 702.46b: each instance of soulshift
+                                // triggers separately (A1.5jy).
+                                for n in kws.iter().filter_map(|k| match k {
                                     KA::Soulshift(n) => Some(*n as u32),
                                     _ => None,
                                 }) {
@@ -4284,7 +4362,10 @@ fn resolve_top_of_stack(state: &mut GameState, registry: &CardRegistry) {
         }
         ResolutionOutcome::Resolve { target_legality } => {
             let masked = mask_illegal_targets(&entry, &target_legality);
-            let effects = if intervening_if_holds(state, &entry, registry) {
+            // "Do this only once each turn", and it has been done since this
+            // one triggered (CR 603.2h).
+            let done = once_a_turn(&entry).is_some_and(|d| state.done_this_turn.contains(&d));
+            let effects = if !done && intervening_if_holds(state, &entry, registry) {
                 resolution_effects(state, &masked, registry)
             } else {
                 Vec::new()
@@ -4869,7 +4950,7 @@ fn resolution_effects(
             // ZoneChange event.
             if is_keyword_death_trigger(*trigger_id) {
                 return keyword_death_trigger_resolve(
-                    state, registry, *trigger_id, trigger_event);
+                    state, *trigger_id, trigger_event, entry.controller, &entry.targets);
             }
             // Pass 3.3 — attack/combat-damage keyword triggers.
             if is_attack_trigger(*trigger_id) {
@@ -4994,6 +5075,9 @@ pub(crate) fn is_misc_trigger(tid: crate::types::TriggerId) -> bool {
 /// synthesis, so this unconditionally returns the effect. The dying
 /// card's new graveyard id (and its owner) come from the snapshotted
 /// `ZoneChange` the trigger carries — LKI is long gone by now.
+/// `controller` is the trigger's: undying and persist return the card
+/// under its owner's control whoever that is, and afterlife's tokens are
+/// the controller's (CR 702.135a).
 ///
 /// DEBT: Afterlife tokens are 1/1 white-and-black flying creatures
 /// but carry no `Spirit` subtype — the string interner lives on the
@@ -5002,11 +5086,27 @@ pub(crate) fn is_misc_trigger(tid: crate::types::TriggerId) -> bool {
 /// functionally inert; revisit when token subtypes are wired.
 fn keyword_death_trigger_resolve(
     state: &GameState,
-    registry: &CardRegistry,
     trigger_id: crate::types::TriggerId,
     trigger_event: &crate::events::GameEvent,
+    controller: PlayerId,
+    targets: &crate::targets::TargetSelection,
 ) -> Vec<crate::effects::Effect> {
     use crate::effects::Effect;
+    // Soulshift N (CR 702.46a): "you may return target Spirit card with
+    // mana value N or less from your graveyard to your hand." The target
+    // was chosen as the trigger was put on the stack and rechecked as it
+    // began to resolve; the controller is asked only whether to return
+    // it. Where the card that died is now does not matter.
+    if soulshift_n(trigger_id).is_some() {
+        let Some(target) = targets.targets.first().and_then(|t| t.object_id()) else {
+            return Vec::new();
+        };
+        return vec![Effect::May {
+            player: controller,
+            then: Box::new(Effect::ReturnToHand { target }),
+            otherwise: None,
+        }];
+    }
     let crate::events::GameEvent::ZoneChange { new_id, to, .. } =
         trigger_event else { return Vec::new(); };
     if !matches!(to, Zone::Graveyard(_)) { return Vec::new(); }
@@ -5030,30 +5130,8 @@ fn keyword_death_trigger_resolve(
             count: 1,
         }];
     }
-    // Soulshift N (CR 702.49a): optionally return one of the owner's
-    // graveyard Spirits with mana value ≤ N to hand. Candidates are
-    // filtered here (the interner is reachable via `registry`) and
-    // carried into the choice-posting effect.
-    if (SOULSHIFT_TRIGGER_ID_BASE - SOULSHIFT_MAX..SOULSHIFT_TRIGGER_ID_BASE)
-        .contains(&trigger_id)
-    {
-        let n = SOULSHIFT_TRIGGER_ID_BASE - trigger_id;
-        let owner = obj.owner;
-        let interner = registry.interner();
-        let candidates: Vec<ObjectId> = state.objects.iter()
-            .filter(|o| matches!(o.zone, Zone::Graveyard(p) if p == owner))
-            .filter(|o| o.characteristics.mana_cost.as_ref()
-                .map(|c| c.mana_value()).unwrap_or(0) <= n)
-            .filter(|o| o.characteristics.subtypes.iter()
-                .any(|s| interner.resolve(s) == Some("Spirit")))
-            .map(|o| o.id)
-            .collect();
-        if candidates.is_empty() { return Vec::new(); }
-        return vec![Effect::SoulshiftReturn { player: owner, candidates }];
-    }
     // Afterlife N: N decoded from the sentinel band.
     let n = AFTERLIFE_TRIGGER_ID_BASE - trigger_id;
-    let owner = obj.owner;
     let token = crate::effects::TokenDefinition {
         name: 0,
         colors: crate::types::ColorSet::white()
@@ -5066,7 +5144,7 @@ fn keyword_death_trigger_resolve(
         abilities: vec![],
     };
     (0..n).map(|_| Effect::CreateToken {
-        controller: owner,
+        controller,
         token: token.clone(),
     }).collect()
 }
@@ -8876,12 +8954,12 @@ mod tests {
             "declining the may leaves the enlister unchanged");
     }
 
-    // --- Pass 4.1b: Soulshift optional graveyard return -------------------
+    // --- Pass 4.1b: Soulshift, a targeted death trigger (A1.5jy) -----------
 
-    /// Kill a Soulshift creature, settle to the synthesized death
-    /// trigger, resolve it. Returns the pending choice (or None if no
-    /// Spirit candidate ⇒ no prompt).
-    fn drive_to_soulshift_choice(
+    /// Kill a Soulshift creature and run state-based actions and
+    /// triggers. Returns the question asked as the trigger goes on the
+    /// stack: its target (CR 702.46a), or None when it has no legal one.
+    fn drive_to_soulshift_target(
         state: &mut GameState,
         registry: &crate::registry::CardRegistry,
         creature: ObjectId,
@@ -8889,13 +8967,20 @@ mod tests {
         state.move_object_to_zone(
             creature, Zone::Graveyard(0), MoveCause::StateBasedAction).unwrap();
         run_sba_and_triggers(state, registry);
-        assert_eq!(state.stack_size(), 1, "Soulshift synthesizes a death trigger");
-        resolve_top_of_stack(state, registry);
         state.pending_choice.clone()
     }
 
+    fn target_one(id: ObjectId) -> crate::actions::ChoiceResponse {
+        crate::actions::ChoiceResponse::ChooseTargets {
+            selection: crate::targets::TargetSelection {
+                targets: vec![crate::targets::TargetChoice::Object(id)],
+                clause_lengths: Vec::new(),
+            },
+        }
+    }
+
     #[test]
-    fn soulshift_returns_chosen_spirit_to_hand() {
+    fn soulshift_targets_on_the_stack_and_returns_the_spirit_if_its_controller_says_yes() {
         use crate::effects::KeywordAbility::Soulshift;
         let mut registry = crate::registry::CardRegistry::new();
         let ss = register_kw_pt(&mut registry, vec![Soulshift(3)], 2, 2);
@@ -8904,18 +8989,20 @@ mod tests {
         let creature = deploy_ready(&mut state, &registry, ss);
         let spirit = in_graveyard(&mut state, &registry, spirit_card);
 
-        let pc = drive_to_soulshift_choice(&mut state, &registry, creature)
-            .expect("a MV-2 Spirit in the graveyard ⇒ a prompt");
-        let cands = match pc.kind {
-            crate::actions::ChoiceKind::PickCards { candidates, min, max } => {
-                assert_eq!((min, max), (0, 1)); candidates
-            }
-            other => panic!("expected PickCards, got {other:?}"),
-        };
-        assert!(cands.contains(&spirit), "the MV-2 Spirit is a candidate");
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature)
+            .expect("a MV-2 Spirit in the graveyard: a target is asked for");
+        assert!(matches!(pc.kind, crate::actions::ChoiceKind::ChooseTargets { .. }),
+            "the target is chosen as the trigger goes on the stack, got {:?}", pc.kind);
+        assert_eq!(state.stack_size(), 1, "Soulshift synthesizes a death trigger");
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(spirit));
+        assert_eq!(state.stack.last().unwrap().targets.targets,
+            vec![crate::targets::TargetChoice::Object(spirit)]);
 
-        apply_resolution_choice(&mut state, &registry, pc.id,
-            crate::actions::ChoiceResponse::PickCards { picked: vec![spirit] });
+        resolve_top_of_stack(&mut state, &registry);
+        let may = state.pending_choice.clone().expect("the return is optional");
+        assert!(matches!(may.kind, crate::actions::ChoiceKind::YesNo { .. }), "got {:?}", may.kind);
+        apply_resolution_choice(&mut state, &registry, may.id,
+            crate::actions::ChoiceResponse::YesNo { answer: true });
         // The move re-ids the card (CR 400.7) — check by card_id/zone.
         assert!(state.objects.iter().any(|o|
             o.card_id == spirit_card && o.zone == Zone::Hand(0)),
@@ -8935,16 +9022,20 @@ mod tests {
         let creature = deploy_ready(&mut state, &registry, ss);
         let spirit = in_graveyard(&mut state, &registry, spirit_card);
 
-        let pc = drive_to_soulshift_choice(&mut state, &registry, creature)
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature)
             .expect("prompt expected");
-        apply_resolution_choice(&mut state, &registry, pc.id,
-            crate::actions::ChoiceResponse::PickCards { picked: vec![] });
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(spirit));
+        resolve_top_of_stack(&mut state, &registry);
+        let may = state.pending_choice.clone().expect("the return is optional");
+        apply_resolution_choice(&mut state, &registry, may.id,
+            crate::actions::ChoiceResponse::YesNo { answer: false });
         assert_eq!(state.objects.get(spirit).unwrap().zone, Zone::Graveyard(0),
             "declining the may leaves the Spirit in the graveyard");
+        assert_eq!(state.stack_size(), 0);
     }
 
     #[test]
-    fn soulshift_no_eligible_spirit_no_prompt() {
+    fn soulshift_with_no_legal_spirit_is_not_put_on_the_stack() {
         use crate::effects::KeywordAbility::Soulshift;
         let mut registry = crate::registry::CardRegistry::new();
         let ss = register_kw_pt(&mut registry, vec![Soulshift(3)], 2, 2);
@@ -8954,9 +9045,30 @@ mod tests {
         let creature = deploy_ready(&mut state, &registry, ss);
         in_graveyard(&mut state, &registry, big);
 
-        let pc = drive_to_soulshift_choice(&mut state, &registry, creature);
-        assert!(pc.is_none(),
-            "no Spirit with mana value ≤ 3 ⇒ the trigger resolves to nothing");
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature);
+        assert!(pc.is_none(), "no Spirit with mana value 3 or less: nothing is asked");
+        assert_eq!(state.stack_size(), 0,
+            "a trigger with no legal target is not put on the stack (CR 603.3d)");
+    }
+
+    /// CR 702.46b: two instances are two triggers, each with its own target.
+    #[test]
+    fn each_instance_of_soulshift_triggers() {
+        use crate::effects::KeywordAbility::Soulshift;
+        let mut registry = crate::registry::CardRegistry::new();
+        let ss = register_kw_pt(&mut registry, vec![Soulshift(4), Soulshift(4)], 4, 4);
+        let spirit_card = register_spirit(&mut registry, 2);
+        let mut state = GameState::new(2, 0);
+        let creature = deploy_ready(&mut state, &registry, ss);
+        let first = in_graveyard(&mut state, &registry, spirit_card);
+        let second = in_graveyard(&mut state, &registry, spirit_card);
+
+        let pc = drive_to_soulshift_target(&mut state, &registry, creature).expect("the first target");
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(first));
+        run_sba_and_triggers(&mut state, &registry);
+        let pc = state.pending_choice.clone().expect("the second trigger asks for its target");
+        apply_resolution_choice(&mut state, &registry, pc.id, target_one(second));
+        assert_eq!(state.stack_size(), 2, "one trigger for each instance");
     }
 
     // --- Pass 4.1c: Devour ETB sacrifice choice ---------------------------

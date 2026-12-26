@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: flying_creature_copy,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: Vec::new(),
             }),
     )
@@ -66,5 +66,9 @@ fn flying_creature_copy(
     // GAP: "copy it as a 1/1 Spirit" — CopySpell doesn't support type/PT override.
     // GAP: filter for "nonlegendary + flying" creature spells — ObjectFilter can't check
     // supertypes or keywords on the stack object.
-    vec![Effect::CopySpell { target: trig.source }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::CopySpell { target: trig.source }),
+        otherwise: None,
+    }]
 }
