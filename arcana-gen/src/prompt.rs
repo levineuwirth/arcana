@@ -88,9 +88,9 @@ pub enum PromptShape {
     /// permanent — creature, land, or planeswalker). Layout
     /// "transform".
     TransformCreature,
-    /// CR 716 — Saga enchantment. Adds a lore counter on enter + on
-    /// post-draw, with chapter abilities triggered by counter
-    /// placements. Layout "saga".
+    /// CR 715 — Saga enchantment. The card enters with a lore counter and
+    /// has chapter abilities; the engine adds the counter each turn and
+    /// sacrifices the Saga. Layout "saga".
     Saga,
     /// CR 717 — Class enchantment. Levels up via activated abilities;
     /// each level grants new abilities. Typeline includes "Class".
@@ -1055,7 +1055,7 @@ Other permanents / events:
 - `TriggerCondition::DamageDealt { source_filter: ObjectFilter, target_filter: TargetFilter, combat_only: bool }` — `source_filter` is matched against WHATEVER dealt the damage, so it must say who. "Whenever ~ / this creature deals combat damage to a player" → `source_filter: ObjectFilter::this_object(), target_filter: TargetFilter::Player, combat_only: true` (`this_object()` is this permanent alone — never `ObjectFilter::new()`, never "a creature you control", never a filter on the card's own name). "Whenever a creature you control deals combat damage to a player" → `source_filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You)`. Only "whenever a source deals damage to you" / "whenever an opponent is dealt damage" (no dealer named) takes `ObjectFilter::new()`. `target_filter` says WHO is dealt the damage: "to a player" → `TargetFilter::Player`; "deals damage to an opponent" / "to one of your opponents" / "an opponent is dealt damage" → `TargetFilter::PlayerIs(ControllerConstraint::Opponent)`; "deals damage to you" / "damage is dealt to you" → `TargetFilter::PlayerIs(ControllerConstraint::You)` (never `TargetFilter::Player` for those — it fires for the other player's damage too). "Whenever an instant or sorcery spell you control deals damage" → `source_filter: ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY)).controlled_by(ControllerConstraint::You)`. "Whenever enchanted / equipped creature deals combat damage to a player" → wrap it: `TriggerCondition::AttachedCreatureDoes { condition: Box::new(TriggerCondition::DamageDealt { source_filter: ObjectFilter::this_object(), target_filter: TargetFilter::Player, combat_only: true }) }` (inside the wrapper `this_object()` is the creature this is attached to).
 - `TriggerCondition::LifeGained { player: ControllerConstraint }` · `TriggerCondition::CardDrawn { player: ControllerConstraint }` ("your second card each turn" → `TriggerCondition::Custom(your_nth_draw::<2>)`) · `TriggerCondition::CardDiscarded { player: ControllerConstraint }` · `TriggerCondition::DiceRolled { player: ControllerConstraint }` ("whenever you roll one or more dice" — dice-matters; pairs with `Effect::RollDie`).
 - `TriggerCondition::Sacrificed { filter: ObjectFilter }` — "Whenever you sacrifice a permanent". "Whenever you sacrifice ANOTHER permanent" → end the filter with `.excluding_source()`.
-- `TriggerCondition::CounterAdded { on: TriggerSelf, kind: Option<CounterKind>, chapter: Option<u32> }` — "Whenever a +1/+1 counter is put on ~" → `on: TriggerSelf::Source, kind: Some(CounterKind::PlusOnePlusOne), chapter: None`. For Saga chapter dispatch ("II — do X") use `kind: Some(CounterKind::Lore), chapter: Some(2)` — the trigger fires only when the lore-counter-add event's `count` equals 2.
+- `TriggerCondition::CounterAdded { on: TriggerSelf, kind: Option<CounterKind>, chapter: Option<u32> }` — "Whenever a +1/+1 counter is put on ~" → `on: TriggerSelf::Source, kind: Some(CounterKind::PlusOnePlusOne), chapter: None`. For Saga chapter dispatch ("II — do X") use `kind: Some(CounterKind::Lore), chapter: Some(2)` — the trigger fires when the source had fewer than 2 counters of that kind and now has 2 or more (CR 122.7, 715.2b). "When the Nth [kind] counter is put on ~" is the same condition with that kind and `chapter: Some(N)`.
 
 `TriggeredAbilityDef` always: `id` is a per-card `u32` from 1; `intervening_if: None` (or `Some(my_condition)` when the oracle has an intervening-if clause — see INTERVENING-IF in the system prompt); `trigger_zones: vec![Zone::Battlefield]`; `frequency: TriggerFrequency::EachTime` (or `OncePerTurn` for "once each turn"); `target_requirements: Vec::new()` unless the trigger targets. The effect fn does NOT need to inspect `trig.trigger_event` for the common cases — read `trig.controller` and `trig.source`. If the oracle's trigger truly matches no variant above, pick the closest, add `// GAP: trigger — <describe>`, and do NOT invent a variant or a `GameEvent` arm."#;
 
@@ -1461,18 +1461,21 @@ Generate the Rust source. Output only the file contents.",
     )
 }
 
-/// Per-card prompt block for Saga (CR 716). Enchantment subtype Saga;
-/// gains lore counters on ETB + first main phase; chapter abilities
-/// trigger on lore-counter placement with the matching count.
+/// Per-card prompt block for Saga (CR 715). The card says that it enters
+/// with a lore counter and what each chapter does. The counter each turn and
+/// the sacrifice are the engine's.
 fn user_saga(card: &Card) -> String {
     format!(
-        "Generate a SAGA ENCHANTMENT (CR 716). A saga is an Enchantment — Saga that enters with one lore counter and adds another lore counter at the beginning of its controller's first main phase. Chapter abilities I, II, III ... fire when the matching N-th lore counter is placed (CR 716.5). The saga is sacrificed after the final chapter resolves (CR 716.6).
+        "Generate a SAGA ENCHANTMENT (CR 715). A Saga is an Enchantment — Saga that enters with one lore counter (CR 715.3a) and gets another as its controller's precombat main phase begins (CR 715.3c). Chapter abilities I, II, III ... trigger as the N-th lore counter is reached (CR 715.2b), and the Saga is sacrificed once its last chapter ability has left the stack (CR 715.4).
 
-ENGINE STATUS — saga dispatch primitives are in place:
-- `EntersWithSpec::Counters {{ kind: CounterKind::Lore, count: 1 }}` for the ETB lore counter (CR 716.2).
-- A 'first main phase, add a lore counter' triggered ability you author with `TriggerCondition::PhaseBegins {{ phase: Phase::PreCombatMain, whose: ControllerConstraint::You }}` whose effect is `Effect::AddCounters {{ target: trig.source, kind: CounterKind::Lore, count: 1 }}` (CR 716.3).
-- Chapter abilities: one `TriggeredAbilityDef` per chapter with `TriggerCondition::CounterAdded {{ on: TriggerSelf::Source, kind: Some(CounterKind::Lore), chapter: Some(N) }}` where N is the chapter number (1 for I, 2 for II, etc.). The chapter fires when the N-th lore counter is placed.
-- FINAL-CHAPTER SACRIFICE (CR 716.5d) is now AUTOMATIC. The engine synthesizes the Saga's final chapter number at registration time by taking the MAX of the chapter numbers in your `CounterAdded` triggers, then a state-based action sacrifices the Saga once it has that many Lore counters AND no chapter ability is pending or on the stack. You do NOT author a self-sacrifice effect — emitting one would double-sacrifice. Just author each chapter's payload; the SBA handles the cleanup.
+WHAT THE CARD SAYS:
+- `EntersWithSpec::Counters {{ kind: CounterKind::Lore, count: 1 }}` for the counter it enters with.
+- One `TriggeredAbilityDef` per chapter with `TriggerCondition::CounterAdded {{ on: TriggerSelf::Source, kind: Some(CounterKind::Lore), chapter: Some(N) }}`, where N is the chapter number (1 for I, 2 for II, etc.). \"I, II — X\" is two of them with the same effect fn, chapters 1 and 2.
+- The subtype `Saga`. Without it the engine does not treat the card as a Saga.
+
+WHAT THE ENGINE DOES — author NEITHER of these:
+- THE LORE COUNTER EACH TURN. It is a turn-based action, not a triggered ability (CR 505.4): the engine puts it on every Saga the active player controls. A trigger that adds one would tell the story twice as fast.
+- THE SACRIFICE. The engine reads the final chapter number from your chapter triggers and sacrifices the Saga by a state-based action. An effect that sacrifices it would be a second one. If the last chapter turns the Saga into something else, it is not sacrificed.
 
 BUILD PATTERN (rough sketch — fill in details from the card spec):
 ```rust
@@ -1492,18 +1495,6 @@ reg.register(
         }})
         .with_triggered_ability(TriggeredAbilityDef {{
             id: 1,
-            trigger_condition: TriggerCondition::PhaseBegins {{
-                phase: Phase::PreCombatMain,
-                whose: ControllerConstraint::You,
-            }},
-            intervening_if: None,
-            effect: add_lore_counter,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }})
-        .with_triggered_ability(TriggeredAbilityDef {{
-            id: 2,
             trigger_condition: TriggerCondition::CounterAdded {{
                 on: TriggerSelf::Source,
                 kind: Some(CounterKind::Lore),
@@ -1515,7 +1506,7 @@ reg.register(
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }})
-        // ... one .with_triggered_ability per chapter
+        // ... one .with_triggered_ability per chapter, ids 2, 3, ...
 )
 ```
 
@@ -3284,6 +3275,11 @@ mod tests {
         });
         let p = render_prompt(&c, Tier::Three).expect("saga renders");
         assert_eq!(p.shape, PromptShape::Saga);
+        // The counter each turn is the engine's (CR 505.4, 715.3c). The
+        // prompt used to ask for a trigger that adds one (A1.5lf).
+        let saga = &p.user[..p.user.find("=== TARGET CARD ===").unwrap()];
+        assert!(!saga.contains("add_lore_counter") && !saga.contains("phase: Phase::PreCombatMain"));
+        assert!(saga.contains("author NEITHER") && saga.contains("chapter: Some(1)"));
     }
 
     /// Shape census over the live (cached) Scryfall oracle pool —
