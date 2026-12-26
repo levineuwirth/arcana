@@ -724,6 +724,7 @@ fn score_candidate_from<'s, 'l>(
 /// ends there.
 fn apply_plan(state: GameState, plan: &[Action], legal: &[Action], registry: &CardRegistry,
               decider: PlayerId) -> (GameState, EngineYield) {
+    arcana_core::diag::plan_applied(plan.len());
     if plan.len() > 1 {
         assert!(legal.contains(&plan[0]), "a play's first action is not legal here: {:?}", plan[0]);
     }

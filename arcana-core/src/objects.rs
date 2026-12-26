@@ -245,6 +245,7 @@ impl ObjectArena {
     /// of every object.
     fn zone_ids(&self, zone: Zone) -> &[ObjectId] {
         let ids = self.zones.get(&zone).map_or(&[][..], |v| v.as_slice());
+        crate::diag::index_read(ids.len());
         #[cfg(debug_assertions)]
         {
             let mut walked: Vec<ObjectId> = self.objects.values().filter(|o| o.zone == zone).map(|o| o.id).collect();
