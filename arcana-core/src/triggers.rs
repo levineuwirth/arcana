@@ -176,7 +176,8 @@ fn object_filter_mut(requirement: &mut crate::targets::TargetRequirement) -> Opt
     let mut target = &mut requirement.filter;
     while let TargetFilter::OwnedBy { filter, .. } = target { target = filter; }
     match target {
-        TargetFilter::Card { filter, .. } | TargetFilter::Permanent(filter) => Some(filter),
+        TargetFilter::Card { filter, .. } | TargetFilter::SingleGraveyard(filter)
+            | TargetFilter::Permanent(filter) => Some(filter),
         _ => None,
     }
 }
@@ -242,8 +243,8 @@ pub struct TriggeredAbilityDef {
     /// cards). When non-empty, the engine's settle loop pushes a
     /// [`crate::actions::ChoiceKind::ChooseTargets`] prompt at the
     /// same moment it pushes the trigger; if no legal target exists
-    /// per the combined requirements, the ability doesn't trigger
-    /// and never lands on the stack.
+    /// per the combined requirements, the ability is removed and
+    /// never lands on the stack ([`GameEvent::TriggerRemoved`]).
     pub target_requirements: Vec<crate::targets::TargetRequirement>,
 }
 

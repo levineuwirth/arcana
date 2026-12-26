@@ -28,6 +28,7 @@ pub mod review;
 pub mod library;
 pub mod deckrecord;
 pub mod cardsearch;
+mod moves;
 #[cfg(test)]
 mod theme_contrast;
 #[cfg(test)]
@@ -349,6 +350,8 @@ pub struct CardPower {
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct StateResponse {
     pub view: ViewState,
+    /// What the bot did during the latest advance. Empty in a networked match,
+    /// where the other player's moves are lines of [`Self::events`].
     pub recent: Vec<RecentAction>,
     /// Heuristic position eval from the human's seat.
     pub eval: Eval,
@@ -1000,6 +1003,10 @@ pub struct MatchConfig {
     pub seed: u64,
 }
 
+/// Who goes first in a game of this seed when nobody was chosen to: a coin
+/// flip, fair across seeds and the same each time for one.
+pub(crate) fn coin_flip(seed: u64) -> PlayerId { (splitmix64(seed) & 1) as PlayerId }
+
 /// Upper bound on a submitted deck — generous (Battle-of-Wits territory), but
 /// it keeps a hostile client from posting an arbitrarily large list.
 pub const MAX_DECK_SIZE: usize = 600;
@@ -1189,6 +1196,9 @@ pub struct GameCore {
     /// Per-seat: the other players' hidden cards this seat has been shown as
     /// revealed.
     known_seen: Vec<Option<std::collections::HashSet<ObjectId>>>,
+    /// Per-seat: what the other player did and this seat has yet to be told.
+    /// The engine's event log has no line for it.
+    told: [Vec<String>; 2],
     /// Who sits where and who went first, for the saved game. `None` in a
     /// networked match, which is not saved.
     origin: Option<Origin>,
@@ -1283,7 +1293,7 @@ impl GameCore {
         let (seed, first) = match cfg.first_player {
             FirstPlayer::Random => {
                 let seed = cfg.seed ^ 0xF1257;
-                (seed, (splitmix64(seed) & 1) as u8)
+                (seed, coin_flip(seed))
             }
             FirstPlayer::Seat { index } => (cfg.seed, (index as u8).min(1)),
         };
@@ -1300,7 +1310,7 @@ impl GameCore {
         let decks = vec![human_deck, opp_deck];
         let seats = vec![Seat::Human, Self::make_bot_styled(seed, difficulty, style, decks.clone())];
         let session = Session::new_first_player(decks, reg, seats, seed, first);
-        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                   origin: Some(origin), keep: None, reviewer: None, saved: None })
     }
 
@@ -1329,24 +1339,26 @@ impl GameCore {
         let decks = vec![human, opponent];
         let seats = vec![Seat::Human, Self::make_bot(seed, decks.clone())];
         let session = Session::new(decks, reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                origin: Some(origin), keep: None, reviewer: None, saved: None }
     }
 
     /// Start a networked duel: BOTH seats are human (no bot). Seat 0 plays
-    /// `deck0`, seat 1 plays `deck1`. Each client drives its own seat via the
+    /// `deck0`, seat 1 plays `deck1`, and `first` takes the first turn, which
+    /// is the first thing each is told. Each client drives its own seat via the
     /// `*_for(seat, …)` API; see [`snapshot_for`](Self::snapshot_for).
     pub fn new_two_human(
-        reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
+        reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>, first: PlayerId,
     ) -> Self {
         let seats = vec![Seat::Human, Seat::Human];
-        let session = Session::new(vec![deck0, deck1], reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+        let session = Session::new_first_player(vec![deck0, deck1], reg, seats, seed, first);
+        let told = [0, 1].map(|seat| vec![if seat == first { "You go first" } else { "Opponent goes first" }.to_string()]);
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told, session, legal: Vec::new(), awaiting: None,
                origin: None, keep: None, reviewer: None, saved: None }
     }
 
     /// Resume a two-human game from a persisted action transcript: build a fresh
-    /// game with the same seed/decks, then make the recorded moves again to the
+    /// game with the same seed, decks and first player, then make the recorded moves again to the
     /// current state. Used to reconstruct in-progress networked matches after a
     /// server restart.
     ///
@@ -1357,9 +1369,9 @@ impl GameCore {
     /// that goes otherwise and stays legal to the last move is not noticed.
     pub fn resume_two_human(
         reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
-        actions: &[Action],
+        first: PlayerId, actions: &[Action],
     ) -> Result<Self, String> {
-        let mut core = Self::new_two_human(reg, seed, deck0, deck1);
+        let mut core = Self::new_two_human(reg, seed, deck0, deck1, first);
         let all = actions.len();
         for (made, a) in actions.iter().enumerate() {
             let n = made + 1;
@@ -1373,6 +1385,7 @@ impl GameCore {
                 .map_err(|_| format!("the rules engine failed at move {n} of {all}"))?;
         }
         core.events_seen = Self::fresh_event_cursor(&core.session); // don't replay logs
+        core.told = Default::default();
         Ok(core)
     }
 
@@ -1418,7 +1431,7 @@ impl GameCore {
         let seats = vec![Seat::Human, Self::make_bot_styled(bot_seed, difficulty, style, decks.clone())];
         let mut session = Session::new_first_player(decks, reg, seats, game.seed, summary.first);
         session.replay(&game.actions[..upto]);
-        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                   origin: Some(origin), keep: None, reviewer: None, saved: None })
     }
 
@@ -1612,8 +1625,9 @@ impl GameCore {
         let start = self.events_seen[idx].min(log_len);
         self.events_seen[idx] = log_len;
         let state = self.session.state();
-        let lines = state.event_log[start..].iter()
-            .filter_map(|e| arcana_core::render::describe_event(e, state, self.reg, seat))
+        let lines = self.told.get_mut(idx).map(std::mem::take).unwrap_or_default().into_iter()
+            .chain(state.event_log[start..].iter()
+                .filter_map(|e| arcana_core::render::describe_event(e, state, self.reg, seat)))
             .collect();
 
         let mut seen = Vec::new();
@@ -1804,9 +1818,31 @@ impl GameCore {
     /// old list into the new position. An action the engine panics on
     /// leaves session and cache as they were, so it can be answered again.
     fn apply_to_session(&mut self, action: Action) {
+        // Declarations are public, and so is how many cards go to the bottom.
+        // Which cards they are is not (CR 103.5, 402.3).
+        let line = match &action {
+            Action::MulliganKeep => Some("Opponent keeps their hand".to_string()),
+            Action::MulliganAgain => Some("Opponent takes a mulligan".to_string()),
+            Action::BottomCards(cards) => Some(format!("Opponent puts {} card{} on the bottom of their library",
+                cards.len(), if cards.len() == 1 { "" } else { "s" })),
+            _ => self.line_for_the_other(&action),
+        };
         self.session.apply(action);
+        if let (Some(line), Some(by)) = (line, self.awaiting) {
+            for (seat, told) in self.told.iter_mut().enumerate() {
+                if seat != by as usize { told.push(line.clone()); }
+            }
+        }
         self.legal = Vec::new();
         self.awaiting = None;
+    }
+
+    /// What the other player's log says of `action`, about to be made by the
+    /// seat to act, once the opening hands are settled. Nothing in a solo
+    /// game, where the session reports the bot's moves and the bot reads no log.
+    fn line_for_the_other(&self, action: &Action) -> Option<String> {
+        if self.origin.is_some() { return None; }
+        moves::line(self.session.state(), self.reg, self.awaiting?, action)
     }
 
     /// Guard a seat-scoped mutation: the game must have a pending decision and it
@@ -2318,14 +2354,11 @@ mod tests {
         let again = s.view.legal.iter()
             .position(|a| a.label == "Mulligan (draw a new hand)").expect("can mulligan");
         let s = core.apply_index(again).expect("mulligan applies");
-        // Keep the new hand.
-        let keep = s.view.legal.iter()
-            .position(|a| a.label == "Keep this hand").expect("can keep");
-        let s = core.apply_index(keep).expect("keep applies");
 
-        // The human must now choose ONE card to bottom — not auto-resolved.
-        assert_eq!(s.bottom, Some(1), "one mulligan + keep => bottom 1, surfaced to the human");
-        assert!(!s.view.players[0].hand.is_empty(), "the full kept hand is shown to choose from");
+        // The human must now choose ONE card to bottom — not auto-resolved —
+        // before deciding on the new hand.
+        assert_eq!(s.bottom, Some(1), "one mulligan => bottom 1, surfaced to the human");
+        assert_eq!(s.view.players[0].hand.len(), 7, "the full new hand is shown to choose from");
 
         // Malformed submissions are rejected, not panicked.
         assert!(matches!(core.bottom_cards(vec![]), Err(ApplyError::IllegalBottom { owed: 1 })));
@@ -2335,6 +2368,72 @@ mod tests {
         let card = s.view.players[0].hand[0].id;
         let after = core.bottom_cards(vec![card]).expect("valid bottom applies");
         assert_eq!(after.bottom, None, "bottoming resolved");
+        // Then the six cards are kept or not.
+        assert_eq!(after.view.players[0].hand.len(), 6);
+        let keep = after.view.legal.iter()
+            .position(|a| a.label == "Keep this hand").expect("can keep");
+        assert!(after.view.legal.iter().any(|a| a.label == "Mulligan (draw a new hand)"));
+        let begun = core.apply_index(keep).expect("keep applies");
+        assert_eq!(begun.view.players[0].hand_count, 6);
+    }
+
+    /// In a match between two people the other player learns who declared a
+    /// mulligan and how many cards went to the bottom, and never which
+    /// (CR 103.5, 402.3). The first deck holds no card of the second, so a
+    /// name of it anywhere in what the second player is sent is a leak.
+    #[test]
+    fn the_other_player_sees_that_a_mulligan_was_taken_and_not_the_cards() {
+        let reg = leaked_catalog();
+        let names = ["Forest", "Grizzly Bears", "Giant Growth", "Llanowar Elves", "Shivan Dragon",
+            "Serra Angel", "Lightning Bolt", "Counterspell", "Dark Ritual", "Swords to Plowshares"];
+        let id = |n: &str| reg.card_id_by_name(n).unwrap_or_else(|| panic!("{n} is registered"));
+        let decks = vec![names.iter().flat_map(|n| vec![id(n); 4]).collect(), vec![id("Island"); 40]];
+        let mut core = bare_core(reg, Session::new(decks, reg, vec![Seat::Human, Seat::Human], 7));
+        let index = |s: &StateResponse, label: &str| s.view.legal.iter()
+            .position(|a| a.label == label).unwrap_or_else(|| panic!("{label} is offered"));
+        // What the second player is sent, checked for the first one's cards.
+        let told = |core: &mut GameCore| {
+            let s = core.snapshot_for(1);
+            let sent = serde_json::to_string(&s).unwrap();
+            for n in names { assert!(!sent.contains(n), "{n} is in what the other player is sent"); }
+            assert!(s.view.players[0].hand.is_empty() && s.bottom.is_none());
+            s
+        };
+        // The lines about the opening hand, each told once.
+        let said = |s: &StateResponse| -> Vec<String> {
+            s.events.iter().filter(|l| !l.contains(" draw") && !l.contains(" shuffle")).cloned().collect()
+        };
+
+        let s = core.snapshot_for(0);
+        let dealt: Vec<ObjectId> = s.view.players[0].hand.iter().map(|c| c.id).collect();
+        let s = core.apply_index_for(0, index(&s, "Mulligan (draw a new hand)")).unwrap();
+        let held: Vec<ObjectId> = s.view.players[0].hand.iter().map(|c| c.id).collect();
+        assert_eq!(held, dealt, "the hand stays until the other player has declared");
+        // The second player is asked knowing what the first declared.
+        let s = told(&mut core);
+        assert_eq!(said(&s), ["Opponent takes a mulligan"]);
+        assert_eq!((s.view.players[0].hand_count, s.view.players[0].library_count), (7, 33));
+        core.apply_index_for(1, index(&s, "Keep this hand")).unwrap();
+
+        // Now the first player has seven new cards, and picks one to put back.
+        let s = core.snapshot_for(0);
+        assert_eq!((s.bottom, s.view.players[0].hand.len()), (Some(1), 7));
+        assert_eq!(said(&s), ["Opponent keeps their hand"]);
+        assert!(s.view.players[0].hand.iter().all(|c| !dealt.contains(&c.id)));
+        let s1 = told(&mut core);
+        assert_eq!((s1.view.players[0].hand_count, said(&s1)), (7, vec![]), "told once, and not of their own keep");
+        assert!(matches!(core.bottom_cards_for(1, vec![s.view.players[0].hand[2].id]),
+            Err(ApplyError::NotYourTurn { .. })), "the other player can't choose for them");
+        core.bottom_cards_for(0, vec![s.view.players[0].hand[2].id]).unwrap();
+        let s = told(&mut core);
+        assert_eq!(said(&s), ["Opponent puts 1 card on the bottom of their library"]);
+        assert_eq!((s.view.players[0].hand_count, s.view.players[0].library_count), (6, 34));
+        // The next round asks the first player alone.
+        assert_eq!(core.awaiting_seat(), Some(0));
+        assert!(s.view.legal.is_empty());
+        let s = core.snapshot_for(0);
+        core.apply_index_for(0, index(&s, "Keep this hand")).unwrap();
+        assert_eq!(said(&told(&mut core)), ["Opponent keeps their hand"]);
     }
 
     /// A game started with a custom deck actually plays that deck: the human's
@@ -3074,7 +3173,7 @@ mod tests {
         }).unwrap();
         let deck0: DeckList = [vec![named("Thought Scour"); 10], vec![named("Island"); 30]].concat();
         let deck1: DeckList = [vec![named("Basking Rootwalla"); 8], vec![named("Borderland Ranger"); 6], vec![named("Forest"); 26]].concat();
-        let mut core = GameCore::new_two_human(reg, 7, deck0, deck1);
+        let mut core = GameCore::new_two_human(reg, 7, deck0, deck1, 0);
         let (mut seen, mut theirs): (Vec<Seen>, Vec<Seen>) = (Vec::new(), Vec::new());
         let (mut scoured, mut pumped) = (false, false);
         // One Ranger is enough.
@@ -3185,7 +3284,7 @@ mod tests {
     /// store, no reviewer. The one place the tests name every field, so a
     /// new field is added here and nowhere else.
     fn bare_core(reg: &'static CardRegistry, session: Session<'static>) -> GameCore {
-        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                    origin: None, keep: None, reviewer: None, saved: None }
     }
 
@@ -3307,7 +3406,7 @@ mod tests {
             false
         }
 
-        let mut a = GameCore::new_two_human(reg, 123, deck0.clone(), deck1.clone());
+        let mut a = GameCore::new_two_human(reg, 123, deck0.clone(), deck1.clone(), 0);
         for _ in 0..12 {
             if !play_one(&mut a) {
                 break;
@@ -3317,7 +3416,7 @@ mod tests {
         assert!(!transcript.is_empty(), "the game recorded some actions");
 
         // Rebuild from the transcript and compare the resulting decision state.
-        let mut b = GameCore::resume_two_human(reg, 123, deck0, deck1, &transcript).expect("it replays");
+        let mut b = GameCore::resume_two_human(reg, 123, deck0, deck1, 0, &transcript).expect("it replays");
         assert_eq!(b.record().actions.len(), transcript.len(),
             "the resumed record replays the whole transcript");
         for seat in [0u8, 1] {
@@ -3341,7 +3440,7 @@ mod tests {
         reg: &'static CardRegistry, seed: u64, most: usize, mut pick: impl FnMut(usize) -> usize,
     ) -> (GameCore, [Vec<CardId>; 2]) {
         let decks = [seed, seed + 1].map(|s| arcana_ai::deckeval::sample_deck(reg, s));
-        let mut core = GameCore::new_two_human(reg, seed, decks[0].clone(), decks[1].clone());
+        let mut core = GameCore::new_two_human(reg, seed, decks[0].clone(), decks[1].clone(), 0);
         for _ in 0..most {
             let Some((seat, s)) = [0u8, 1].map(|p| (p, core.snapshot_for(p))).into_iter()
                 .find(|(_, s)| !s.view.legal.is_empty()) else { break };
@@ -3366,9 +3465,9 @@ mod tests {
             let stored = serde_json::to_string(&core.record().actions).unwrap();
             let moves: Vec<Action> = serde_json::from_str(&stored).unwrap();
             assert!(moves.len() > 100, "seed {seed}: {} moves", moves.len());
-            GameCore::resume_two_human(reg, seed, d0.clone(), d1.clone(), &moves[..moves.len() / 2])
+            GameCore::resume_two_human(reg, seed, d0.clone(), d1.clone(), 0, &moves[..moves.len() / 2])
                 .unwrap_or_else(|why| panic!("seed {seed}, halfway: {why}"));
-            let mut back = GameCore::resume_two_human(reg, seed, d0, d1, &moves)
+            let mut back = GameCore::resume_two_human(reg, seed, d0, d1, 0, &moves)
                 .unwrap_or_else(|why| panic!("seed {seed}: {why}"));
             for p in [0, 1] {
                 let labels = |c: &mut GameCore| c.snapshot_for(p).view.legal.into_iter().map(|l| l.label).collect::<Vec<_>>();
@@ -3417,7 +3516,7 @@ mod tests {
         // bottom; the list names its first.
         let reg = leaked_catalog();
         let decks = [7, 9].map(|s| arcana_ai::deckeval::sample_deck(reg, s));
-        let mut core = GameCore::new_two_human(reg, 123, decks[0].clone(), decks[1].clone());
+        let mut core = GameCore::new_two_human(reg, 123, decks[0].clone(), decks[1].clone(), 0);
         let press = |core: &mut GameCore, seat, label: &str| {
             let s = core.snapshot_for(seat);
             let i = s.view.legal.iter().position(|l| l.label.starts_with(label)).unwrap_or_else(|| panic!("{label}"));
@@ -3435,7 +3534,7 @@ mod tests {
         core.bottom_cards_for(0, vec![*hand.last().unwrap()]).unwrap();
         let moves = core.record().actions.clone();
         assert!(moves.contains(&last));
-        let resume = |moves: &[Action]| GameCore::resume_two_human(reg, 123, decks[0].clone(), decks[1].clone(), moves).map(|_| ());
+        let resume = |moves: &[Action]| GameCore::resume_two_human(reg, 123, decks[0].clone(), decks[1].clone(), 0, moves).map(|_| ());
         assert_eq!(resume(&moves), Ok(()));
         // One card too many is not what was owed.
         let mut greedy = moves.clone();
