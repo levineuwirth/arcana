@@ -609,6 +609,7 @@ fn unattach(state: &mut GameState, coming_off: Vec<(ObjectId, ObjectId)>) -> boo
             holder.attachments.retain(|&a| a != id);
         }
         state.emit(GameEvent::Detached { equipment_or_aura: id, from: host });
+        state.refresh_control_from(id);
         any = true;
     }
     any
