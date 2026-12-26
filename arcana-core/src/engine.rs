@@ -112,13 +112,16 @@ impl EngineYield {
 ///
 /// Consumes `state` by value — the caller clones first if they need
 /// to retain the pre-action state (typical for MCTS branching).
+#[cfg_attr(feature = "off-list", track_caller)]
 pub fn step(
     mut state: GameState,
     action: Action,
     registry: &CardRegistry,
 ) -> (GameState, EngineYield) {
+    let sent = crate::off_list::sent(&state, &action, registry);
     // Fast path: already ended.
     if let Some(result) = state.result.clone() {
+        sent.done(&state);
         return (state, EngineYield::GameOver(result));
     }
 
@@ -127,6 +130,7 @@ pub fn step(
     apply_action(&mut state, action, registry);
     settle(&mut state, registry);
     detect_and_mark_loop_draw(&mut state);
+    sent.done(&state);
 
     let yld = compute_next_decision(&state, registry);
     (state, yld)

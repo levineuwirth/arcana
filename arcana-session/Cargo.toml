@@ -5,6 +5,10 @@ edition = "2021"
 rust-version.workspace = true
 license.workspace = true
 
+[features]
+# The count of actions off the list (`arcana_core::off_list`).
+off-list = ["arcana-core/off-list"]
+
 [dependencies]
 arcana-core = { path = "../arcana-core" }
 rand = { workspace = true }

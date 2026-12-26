@@ -641,12 +641,14 @@ impl<'a> Session<'a> {
     /// Call `advance` afterward to continue. Panics if no decision is pending.
     /// If the engine panics on the action, the session is left as it was
     /// before the call: same position, same pending decision, same transcript.
+    #[cfg_attr(feature = "off-list", track_caller)]
     pub fn apply(&mut self, action: Action) {
         assert!(matches!(self.yld, EngineYield::PendingDecision { .. }),
             "Session::apply called with no pending decision");
         self.apply_internal(action);
     }
 
+    #[cfg_attr(feature = "off-list", track_caller)]
     fn apply_internal(&mut self, action: Action) {
         // `step` takes the state by value and can panic part-way through an
         // action (an engine invariant, a card script, an off-list action).
