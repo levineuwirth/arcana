@@ -7,13 +7,18 @@
 //! Demonic Tutor could be cast for nothing.
 
 use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
+use arcana_core::effects::{Effect, SearchFor, SearchTo};
 use arcana_core::engine::step;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::GameObject;
-use arcana_core::registry::CardRegistry;
+use arcana_core::mana::ManaCost;
+use arcana_core::objects::Characteristics;
+use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
+use arcana_core::stack::StackEntry;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::state::GameState;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CardId, ManaColor, PlayerId};
+use arcana_core::types::{CardId, ColorSet, ManaColor, PlayerId, TypeLine};
 use arcana_core::zones::Zone;
 use arcana_core::{EngineYield, ObjectId};
 
@@ -27,6 +32,10 @@ struct Cards {
     courier: CardId,
     bears: CardId,
     forest: CardId,
+    vegetation: CardId,
+    they_search: CardId,
+    up_to_two: CardId,
+    onto_battlefield: CardId,
 }
 
 fn cards() -> Cards {
@@ -44,10 +53,51 @@ fn cards() -> Cards {
         sidisi: arcana_cards::dtk::sidisi_undead_vizier::register(&mut reg),
         // "search your library for a Food card": a quality its file leaves out.
         courier: arcana_cards::tmt::courier_of_comestibles::register(&mut reg),
+        // "Search your library for up to two basic land cards."
+        vegetation: arcana_cards::dsc::explosive_vegetation::register(&mut reg),
+        they_search: test_sorcery(&mut reg, "Test They Search", |_, _, _| vec![Effect::Search {
+            player: 1,
+            zone: Zone::Library(1),
+            filter: ObjectFilter::new(),
+            destination: Zone::Library(1),
+            reveal: false,
+        }]),
+        up_to_two: test_sorcery(&mut reg, "Test Up To Two", |_, entry, _| vec![Effect::SearchLibrary {
+            player: entry.controller,
+            find: vec![SearchFor::up_to(2, ObjectFilter::new(), SearchTo::Hand { reveal: false })],
+            different_names: false,
+        }]),
+        onto_battlefield: test_sorcery(&mut reg, "Test Onto Battlefield", |_, entry, _| vec![
+            Effect::TutorToBattlefield { player: entry.controller, filter: ObjectFilter::new(), tapped: false },
+        ]),
         bears: arcana_cards::lea::grizzly_bears::register(&mut reg),
         forest: arcana_cards::lea::forest::register(&mut reg),
         reg,
     }
+}
+
+/// A {B} sorcery for this file only, for a search no registered card has:
+/// "up to two cards" of no stated quality, and "a card" put onto the
+/// battlefield.
+fn test_sorcery(
+    reg: &mut CardRegistry,
+    name: &str,
+    effect: fn(&GameState, &StackEntry, &CardRegistry) -> Vec<Effect>,
+) -> CardId {
+    let name = reg.interner_mut().intern(name);
+    let chars = Characteristics {
+        name,
+        mana_cost: Some(ManaCost::parse("{B}").expect("valid cost")),
+        colors: ColorSet::black(),
+        types: TypeLine::SORCERY.into(),
+        ..Default::default()
+    };
+    reg.register(CardDefinition::new(name, chars).with_spell_ability(SpellAbilityDef {
+        text: "A search.".into(),
+        target_requirements: vec![],
+        modal: None,
+        effect,
+    }))
 }
 
 fn add(s: &mut GameState, c: &Cards, owner: PlayerId, card: CardId, zone: Zone) -> ObjectId {
@@ -204,4 +254,121 @@ fn a_search_whose_quality_the_file_leaves_out_may_still_fail_to_find() {
     let (s, y) = cast(table(&c), &c, c.courier);
     assert_eq!(bounds(&s), Some((0, 1)));
     assert_eq!(pick_sizes(&y), vec![0, 1]);
+}
+
+fn empty_library(s: &mut GameState, p: PlayerId) {
+    let cards: Vec<ObjectId> = s.objects.objects_in_zone(Zone::Library(p)).map(|o| o.id).collect();
+    for id in cards { s.objects.remove(id); }
+    s.player_mut(p).library_top_to_bottom.clear();
+}
+
+fn pick_none(a: &Action) -> bool {
+    matches!(a, Action::SubmitResolutionChoice { response: ChoiceResponse::PickCards { picked }, .. } if picked.is_empty())
+}
+
+/// "Up to two basic land cards" (Explosive Vegetation): each pick may be
+/// left empty, and a search that finds none still ends and shuffles.
+#[test]
+fn a_search_for_up_to_two_of_a_quality_may_find_none() {
+    let c = cards();
+    let mut s = table(&c);
+    s.player_mut(0).mana_pool.add_mana(ManaColor::Green, 2, 0);
+    let (s, y) = cast(s, &c, c.vegetation);
+    assert_eq!(bounds(&s), Some((0, 1)), "the first of up to two");
+    assert_eq!(pick_sizes(&y), vec![0, 1]);
+    let (s, _) = answer(s, &y, &c, pick_none);
+    assert!(s.pending_choice.is_none(), "no second pick after none was found");
+    assert!(s.stack_is_empty());
+    assert_eq!(count(&s, c.forest, Zone::Library(0)), 1, "the Forest stays in the library");
+    assert_eq!(count(&s, c.vegetation, Zone::Graveyard(0)), 1, "the spell resolved");
+}
+
+/// "Up to two cards" with no quality at all is still "up to": the number
+/// found is the player's to choose, none included (CR 701.23d speaks of a
+/// search for a quantity, and "up to two" is not one quantity). The rule
+/// of this file does not reach `Effect::SearchLibrary`.
+#[test]
+fn a_search_for_up_to_two_cards_of_no_quality_may_find_none() {
+    for take in [0usize, 1, 2] {
+        let c = cards();
+        let (mut s, mut y) = cast(table(&c), &c, c.up_to_two);
+        let mut asked = 0;
+        while s.pending_choice.is_some() {
+            assert_eq!(bounds(&s), Some((0, 1)), "pick {asked} of take {take}");
+            assert!(pick_sizes(&y).contains(&0), "finding none is offered at pick {asked}");
+            let stop = asked == take;
+            (s, y) = answer(s, &y, &c, |a| if stop { pick_none(a) }
+                else { matches!(a, Action::SubmitResolutionChoice { .. }) && !pick_none(a) });
+            asked += 1;
+            assert!(asked <= 3, "the search ends");
+        }
+        assert!(s.stack_is_empty());
+        assert_eq!(s.zone_count(Zone::Hand(0)), take, "take {take}");
+        assert_eq!(s.zone_count(Zone::Library(0)), 2 - take);
+    }
+}
+
+/// A search that must find, made of an empty library, asks nothing and
+/// the spell or ability goes on to resolve: into the hand, into the
+/// graveyard, onto the battlefield, and by a trigger.
+#[test]
+fn a_required_search_of_an_empty_library_asks_nothing() {
+    for name in ["tutor", "entomb", "onto_battlefield", "demon"] {
+        let c = cards();
+        let card = match name {
+            "tutor" => c.tutor, "entomb" => c.entomb, "onto_battlefield" => c.onto_battlefield, _ => c.demon,
+        };
+        let mut s = table(&c);
+        empty_library(&mut s, 0);
+        let (s, y) = cast(s, &c, card);
+        assert!(s.pending_choice.is_none(), "{name}: nothing is asked");
+        assert!(s.stack_is_empty(), "{name}: the stack empties");
+        assert!(s.result.is_none(), "{name}: the game goes on");
+        assert!(matches!(y, EngineYield::PendingDecision { .. }), "{name}: a player has priority");
+        let (zone, n) = if name == "demon" { (Zone::Battlefield, 1) } else { (Zone::Graveyard(0), 1) };
+        assert_eq!(count(&s, card, zone), n, "{name} resolved");
+    }
+}
+
+/// The same when the last card is found by the first of two searches in
+/// one resolution, and when a required search has exactly one card to
+/// find: it is found, with no way round it and nothing left pending.
+#[test]
+fn a_required_search_of_one_card_finds_it_and_ends() {
+    for name in ["tutor", "onto_battlefield"] {
+        let c = cards();
+        let mut s = table(&c);
+        empty_library(&mut s, 0);
+        add(&mut s, &c, 0, c.bears, Zone::Library(0));
+        let (s, y) = cast(s, &c, if name == "tutor" { c.tutor } else { c.onto_battlefield });
+        assert_eq!(bounds(&s), Some((1, 1)), "{name}");
+        assert_eq!(pick_sizes(&y), vec![1], "{name}");
+        let (s, _) = answer(s, &y, &c, |a| matches!(a, Action::SubmitResolutionChoice { .. }));
+        assert!(s.pending_choice.is_none() && s.stack_is_empty(), "{name}");
+        assert_eq!(s.zone_count(Zone::Library(0)), 0, "{name}");
+        let to = if name == "tutor" { Zone::Hand(0) } else { Zone::Battlefield };
+        assert_eq!(count(&s, c.bears, to), 1, "{name}");
+    }
+}
+
+/// Another player's required search of their own empty library (the
+/// effect of Varragoth's boast, with the player fixed): the spell
+/// resolves and asks no one. With a card there, that player must take it.
+#[test]
+fn a_required_search_by_another_player_asks_only_when_a_card_is_there() {
+    for stocked in [false, true] {
+        let c = cards();
+        let mut s = table(&c);
+        if stocked { add(&mut s, &c, 1, c.bears, Zone::Library(1)); }
+        let (s, y) = cast(s, &c, c.they_search);
+        if stocked {
+            assert_eq!(bounds(&s), Some((1, 1)));
+            assert_eq!(pick_sizes(&y), vec![1]);
+            assert_eq!(s.pending_choice.as_ref().map(|pc| pc.choosing_player), Some(1), "the searching player picks");
+        } else {
+            assert!(s.pending_choice.is_none(), "nothing is asked");
+            assert!(s.stack_is_empty());
+            assert!(matches!(y, EngineYield::PendingDecision { .. }));
+        }
+    }
 }
