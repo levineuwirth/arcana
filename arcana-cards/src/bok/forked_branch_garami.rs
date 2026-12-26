@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Forked-Branch Garami — `{3}{G}{G}` 4/4 Spirit with Soulshift 4.
-//! A branching spirit who returns fallen companions; printed "soulshift 4" appears
-//! twice on the physical card, but Scryfall records a single keyword entry — emitted once.
+//! Forked-Branch Garami — `{3}{G}{G}` 4/4 Spirit with Soulshift 4, soulshift 4.
+//! A branching spirit who returns fallen companions; "soulshift 4" is printed
+//! twice, and both instances are listed: each triggers separately.
 //!
 //! # Rules references
-//! * CR 702.45 — Soulshift
+//! * CR 702.46a, 702.46b — Soulshift
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -27,7 +27,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Soulshift(4)],
+        // "Soulshift 4, soulshift 4": two instances, and each triggers
+        // separately (CR 702.46b).
+        keywords: vec![KeywordAbility::Soulshift(4), KeywordAbility::Soulshift(4)],
         ..Default::default()
     };
 

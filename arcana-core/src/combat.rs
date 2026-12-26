@@ -1196,6 +1196,13 @@ impl GameState {
     }
 
     /// Shared damage-pass implementation used by both combat damage steps.
+    ///
+    /// All of a step's combat damage is dealt at once (CR 510.2), so every
+    /// amount is worked out first, from the board as the step finds it,
+    /// and only then is any of it dealt. A blocker's power is the power it
+    /// has before an attacker with wither or infect puts counters on it
+    /// (A1.5jx); before, the attackers' damage was dealt first and each
+    /// blocker's power read after it.
     fn deal_damage_pass(&mut self, pass: PendingDamagePass) {
         let Some(combat) = self.combat.clone() else { return; };
         // CR 510.1 — damage within a single pass is assigned
@@ -1206,6 +1213,10 @@ impl GameState {
             .chain(combat.blockers.iter().map(|b| b.object_id))
             .filter(|id| self.is_dead_in_combat(*id))
             .collect();
+
+        // What each creature deals, in the order it was dealt before:
+        // the attackers in declaration order, then the blockers.
+        let mut dealt: Vec<(ObjectId, DamageTarget, u32)> = Vec::new();
 
         for atk in &combat.attackers {
             if dead_at_start.contains(&atk.object_id) { continue; }
@@ -1221,7 +1232,7 @@ impl GameState {
                     Some(pw) => DamageTarget::Object(pw),
                     None => DamageTarget::Player(atk.defending_player),
                 };
-                self.deal_damage(atk.object_id, target, atk_power as u32, true);
+                dealt.push((atk.object_id, target, atk_power as u32));
             } else {
                 let live_blockers: Vec<ObjectId> = atk.blocked_by.iter()
                     .copied()
@@ -1237,8 +1248,7 @@ impl GameState {
                             Some(pw) => DamageTarget::Object(pw),
                             None => DamageTarget::Player(atk.defending_player),
                         };
-                        self.deal_damage(
-                            atk.object_id, target, atk_power as u32, true);
+                        dealt.push((atk.object_id, target, atk_power as u32));
                     }
                     continue;
                 }
@@ -1263,19 +1273,14 @@ impl GameState {
                         self, atk.object_id, &live_blockers, atk_power as u32),
                 };
                 for (blk, amt) in dist {
-                    self.deal_damage(
-                        atk.object_id,
-                        DamageTarget::Object(blk),
-                        amt, true);
+                    dealt.push((atk.object_id, DamageTarget::Object(blk), amt));
                 }
                 if overflow_to_defender > 0 {
                     let target = match atk.defending_planeswalker {
                         Some(pw) => DamageTarget::Object(pw),
                         None => DamageTarget::Player(atk.defending_player),
                     };
-                    self.deal_damage(
-                        atk.object_id, target,
-                        overflow_to_defender, true);
+                    dealt.push((atk.object_id, target, overflow_to_defender));
                 }
             }
         }
@@ -1286,10 +1291,11 @@ impl GameState {
             if !self.should_deal_damage_this_pass(blk.object_id, pass) { continue; }
             let blk_power = self.computed_power(blk.object_id).unwrap_or(0);
             if blk_power <= 0 { continue; }
-            self.deal_damage(
-                blk.object_id,
-                DamageTarget::Object(blk.blocking),
-                blk_power as u32, true);
+            dealt.push((blk.object_id, DamageTarget::Object(blk.blocking), blk_power as u32));
+        }
+
+        for (source, target, amount) in dealt {
+            self.deal_damage(source, target, amount, true);
         }
     }
 
@@ -1371,7 +1377,9 @@ impl GameState {
         if t <= 0 { return true; }
         if self.has_keyword(id, &KeywordAbility::Indestructible) { return false; }
         if (obj.damage_marked as i32) >= t { return true; }
-        if obj.damage_marked > 0 && obj.has_deathtouch_damage { return true; }
+        // CR 704.5h asks for damage dealt, not damage marked: a source with
+        // wither or infect deals its damage as -1/-1 counters (A1.5jx).
+        if obj.has_deathtouch_damage { return true; }
         false
     }
 
