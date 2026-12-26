@@ -11,15 +11,15 @@
 //! Back face: Creature — Human Cleric.
 //! When this creature transforms into Lunarch Inquisitors, you may exile another target
 //! creature until this creature leaves the battlefield.
-//! GAP: "another" (excluding this creature) is not expressible in the target filter;
-//! the exile trigger targets any creature.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     ControllerConstraint, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -87,8 +87,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // When this creature transforms into Lunarch Inquisitors, you may
             // exile another target creature until this creature leaves the
             // battlefield.
-            // GAP: "another" (excluding this creature) not expressible in the
-            // target filter; "you may" modeled via the up-to-one target count.
+            // "You may" is modeled via the up-to-one target count.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfTransforms { to_face: Some(1) },
@@ -97,7 +96,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 }],

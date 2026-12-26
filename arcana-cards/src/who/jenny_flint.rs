@@ -11,8 +11,8 @@
 //! emittable KeywordAbilities — GAP'd. Training (its "attacks with another
 //! creature of greater power → +1/+1 counter" trigger) has no expressible
 //! "greater power" attack condition — GAP'd.
-//! The Clue/Food sacrifice trigger is wired: it puts a +1/+1 counter on a
-//! target creature you control.
+//! The Clue/Food sacrifice trigger is wired: it puts a +1/+1 counter on
+//! another target creature you control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -69,7 +69,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

@@ -9,10 +9,8 @@
 //!
 //! Decomposition:
 //! * Flying → `KeywordAbility::Flying`.
-//! * Upkeep trigger → "return up to one target enchantment you control to its
-//!   owner's hand" wired with `TargetCount::UpTo(1)` + `ReturnToHand`. (The
-//!   "other" self-exclusion is a minor fidelity nuance; no exclude-source
-//!   predicate is demonstrated, and the source need not be chosen anyway.)
+//! * Upkeep trigger → "return up to one other target enchantment you control
+//!   to its owner's hand" wired with `TargetCount::UpTo(1)` + `ReturnToHand`.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -63,7 +61,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: TargetFilter::Permanent(
                     ObjectFilter::new()
                         .with_types(TypeLine::ENCHANTMENT.into())
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::UpTo(1),
                 controller: None,

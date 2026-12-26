@@ -8,8 +8,7 @@
 //!   your graveyard. — approximated by `Effect::Surveil { count: 2 }` (look at
 //!   the top two, then put any number into the graveyard).
 //! * `−3`: Return another target nonland permanent to its owner's hand. —
-//!   `Effect::ReturnToHand`. Approximation: the "another" self-exclusion is
-//!   not expressible in the target filter.
+//!   `Effect::ReturnToHand`.
 //! * `−8`: Each player shuffles their hand and graveyard into their library,
 //!   then draws seven cards. — multi-player hand+graveyard library reset. GAP:
 //!   not expressible; the contingent seven-card draw is part of the same
@@ -77,7 +76,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::permanent()
-                            .without_types(TypeLine::LAND.into()),
+                            .without_types(TypeLine::LAND.into())
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,
@@ -116,7 +116,7 @@ fn plus_one_surveil(
     vec![Effect::Surveil { player: ctx.controller, count: 2 }]
 }
 
-/// `−3`: bounce a nonland permanent ("another" self-exclusion approximated).
+/// `−3`: bounce another nonland permanent.
 fn minus_three_bounce(
     _state: &GameState,
     ctx: &ActivationContext,

@@ -11,8 +11,7 @@
 //!   player), so this Partner-with ability is GAP'd.
 //! * "When this creature enters, support 2. (Put a +1/+1 counter on each of up
 //!   to two other target creatures.)" — emitted as an ETB targeting up to two
-//!   creatures, each receiving a +1/+1 counter. ("Other" = excluding this
-//!   creature; ObjectFilter can't exclude by source id, a minor fidelity gap.)
+//!   other creatures, each receiving a +1/+1 counter.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -58,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature()),
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
                     count: TargetCount::UpTo(2),
                     controller: None,
                 }],

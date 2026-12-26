@@ -4,10 +4,6 @@
 //! "Whenever you gain life for the first time each turn, create a 1/1
 //! white Cat creature token."
 //! "{2}{W}: Another target Cleric gains lifelink until end of turn."
-//!
-//! The activated ability's "Another" self-exclusion is not expressible
-//! in the target filter (no exclude-source predicate shown); it targets
-//! any Cleric — a minor fidelity gap noted here.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
@@ -69,7 +65,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(script::subtype_filter(reg, "Cleric")),
+                    filter: TargetFilter::Permanent(
+                        script::subtype_filter(reg, "Cleric").excluding_source(),
+                    ),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

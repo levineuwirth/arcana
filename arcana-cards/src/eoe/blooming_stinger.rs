@@ -5,9 +5,7 @@
 //!  deathtouch until end of turn."
 //!
 //! Deathtouch is a base keyword. The ETB grant is expressible via
-//! Effect::GrantKeyword on a targeted creature you control. The "another"
-//! (exclude-source) restriction has no documented ObjectFilter refinement, so
-//! the target filter is "a creature you control" — a minor fidelity note.
+//! Effect::GrantKeyword on another targeted creature you control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -57,7 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature()
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

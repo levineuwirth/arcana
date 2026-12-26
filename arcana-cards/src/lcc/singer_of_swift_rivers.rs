@@ -7,10 +7,8 @@
 //!  You may cast Merfolk spells as though they had flash."
 //!
 //! Flash is a base keyword.
-//! 1. ETB trigger → put a shield counter on a target creature you control.
-//!    GAP: the "another" (self-exclusion) restriction is not expressible via
-//!    an `ObjectFilter` self-exclusion in the demonstrated API; the target
-//!    filter is "a creature you control".
+//! 1. ETB trigger → put a shield counter on another target creature you
+//!    control.
 //! 2. GAP: "You may cast Merfolk spells as though they had flash." — a static
 //!    casting-timing-permission ability; no primitive exists, and it is
 //!    neither triggered nor activated.
@@ -60,8 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
-                    // GAP: "another" (self-exclusion) not enforced.
-                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,

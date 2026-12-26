@@ -9,12 +9,10 @@
 //! control. If you have a full party, put three +1/+1 counters on that
 //! creature instead."
 //!
-//! Lifelink is a base keyword. The activated ability grants a target
-//! creature you control lifelink (the "another" self-exclusion is not
-//! expressible — GAP'd, but the target filter is creature-you-control).
-//! The gain-life trigger puts a +1/+1 counter on a target creature you
-//! control; the "full party → three counters" upgrade has no party
-//! helper — GAP'd (always puts one).
+//! Lifelink is a base keyword. The activated ability grants another target
+//! creature you control lifelink. The gain-life trigger puts a +1/+1
+//! counter on a target creature you control; the "full party → three
+//! counters" upgrade has no party helper — GAP'd (always puts one).
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
@@ -68,12 +66,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     tap: true,
                     ..ActivationCost::default()
                 },
-                // GAP: "another" self-exclusion not expressible; filter is
-                // creature-you-control.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature()
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

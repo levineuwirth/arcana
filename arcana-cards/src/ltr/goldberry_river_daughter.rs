@@ -8,9 +8,7 @@
 //! target permanent you control. If you do, draw a card.
 //!
 //! Both abilities move counters between specific permanents. The
-//! demonstrated Effect catalog has no counter-MOVE primitive, and
-//! "another target permanent you control" (self-excluded targeting)
-//! is not expressible with the shown ObjectFilter API — so the
+//! demonstrated Effect catalog has no counter-MOVE primitive — so the
 //! effects are GAP'd; the ability shells (cost + target) are emitted.
 
 use arcana_core::effects::Effect;
@@ -51,7 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,
@@ -72,7 +71,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

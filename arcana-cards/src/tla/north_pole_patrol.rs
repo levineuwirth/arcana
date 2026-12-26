@@ -49,7 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

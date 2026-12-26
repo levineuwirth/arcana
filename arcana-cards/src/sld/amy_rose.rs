@@ -68,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // up to one other target attacking creature
                 TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().attacking_only(),
+                        ObjectFilter::creature().attacking_only().excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

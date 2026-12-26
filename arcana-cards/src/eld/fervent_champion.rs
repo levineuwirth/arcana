@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Fervent Champion — `{R}` 1/1 red Human Knight with First strike and Haste.
 //! "Whenever this creature attacks, another target attacking Knight you control
-//!  gets +1/+0 until end of turn." (Fidelity note: the "another" / "attacking"
-//!  constraints are not expressible via the usable ObjectFilter refinements —
-//!  the target is a Knight you control; the +1/+0 pump is faithful.)
+//!  gets +1/+0 until end of turn." (GAP: "attacking" is not enforced: the
+//!  target is another Knight you control.)
 //! "Equip abilities you activate that target this creature cost {3} less to
 //!  activate." — GAP: static equip-cost reduction has no usable primitive.
 
@@ -57,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(knight_filter),
+                filter: TargetFilter::Permanent(knight_filter.excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

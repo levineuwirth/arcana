@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let slime_target = || TargetRequirement {
-        filter: TargetFilter::Permanent(ObjectFilter::creature()),
+        filter: TargetFilter::Permanent(ObjectFilter::creature().excluding_source()),
         count: TargetCount::UpTo(1),
         controller: None,
     };

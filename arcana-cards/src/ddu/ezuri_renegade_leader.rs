@@ -6,10 +6,9 @@
 //! * {G}: Regenerate another target Elf.
 //! * {2}{G}{G}{G}: Elf creatures you control get +3/+3 and gain trample until end of turn.
 //!
-//! Both are activated abilities. The first regenerates a chosen Elf
-//! (targeted). "another" — the engine can't exclude the source from the
-//! target filter, so any Elf is targetable; minor fidelity note. The second
-//! is a non-targeted board pump over every Elf you control.
+//! Both are activated abilities. The first regenerates another chosen Elf
+//! (targeted). The second is a non-targeted board pump over every Elf you
+//! control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -57,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(elf_target),
+                    filter: TargetFilter::Permanent(elf_target.excluding_source()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

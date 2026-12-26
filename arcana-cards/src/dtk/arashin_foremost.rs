@@ -40,17 +40,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // "another target Warrior creature you control" — the "another"
-    // (exclude self) restriction isn't expressible in the target filter.
     let warrior_filter =
         script::subtype_filter(reg, "Warrior").controlled_by(ControllerConstraint::You);
     let warrior_req_1 = TargetRequirement {
-        filter: TargetFilter::Permanent(warrior_filter.clone()),
+        filter: TargetFilter::Permanent(warrior_filter.clone().excluding_source()),
         count: TargetCount::Exactly(1),
         controller: None,
     };
     let warrior_req_2 = TargetRequirement {
-        filter: TargetFilter::Permanent(warrior_filter),
+        filter: TargetFilter::Permanent(warrior_filter.excluding_source()),
         count: TargetCount::Exactly(1),
         controller: None,
     };
