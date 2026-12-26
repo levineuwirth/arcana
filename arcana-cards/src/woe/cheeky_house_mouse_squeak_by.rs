@@ -13,7 +13,10 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,7 +46,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     let adv_ability = SpellAbilityDef {
         text: "Target creature you control gets +1/+1 until end of turn. It can't be blocked by creatures with power 3 or greater this turn.".into(),
-        target_requirements: vec![TargetRequirement::target_creature()],
+        target_requirements: vec![TargetRequirement {
+            filter: TargetFilter::Permanent(
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            ),
+            count: TargetCount::Exactly(1),
+            controller: None,
+        }],
         modal: None,
         effect: squeak_by_resolve,
     };

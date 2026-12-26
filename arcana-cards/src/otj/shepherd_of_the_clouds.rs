@@ -72,7 +72,7 @@ fn etb_recur(
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let id = *id;
     // "Return that card to the battlefield instead if you control a Mount."
-    let mount = script::subtype_filter(reg, "Mount").controlled_by(ControllerConstraint::You);
+    let mount = script::subtype_filter(reg, "Mount").controlled_by(ControllerConstraint::Player(trig.controller));
     vec![Effect::Conditional {
         condition: Condition::ControlPermanentMatching(mount),
         then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: id }),

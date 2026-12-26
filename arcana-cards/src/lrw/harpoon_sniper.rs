@@ -13,7 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::script;
 
@@ -65,7 +65,7 @@ fn deal_damage(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    let merfolk_filter = script::subtype_filter(reg, "Merfolk");
+    let merfolk_filter = script::subtype_filter(reg, "Merfolk").controlled_by(ControllerConstraint::You);
     let x = script::count_matching(state, &merfolk_filter, ctx.controller);
     if x == 0 {
         return Vec::new();

@@ -15,8 +15,8 @@
 //!  2. Attack trigger — fires when a creature you control attacks (the
 //!     "with a +1/+1 counter on it" restriction is not an expressible
 //!     `ObjectFilter` predicate, a noted over-approximation) and taps a
-//!     target creature (the "defending player controls" restriction is also
-//!     not expressible, so it targets any creature).
+//!     target creature an opponent controls (with three or more players the
+//!     filter can't name the defending player, a GAP).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -24,7 +24,8 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -71,7 +72,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: tap_target_creature,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![TargetRequirement::target_creature()],
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }

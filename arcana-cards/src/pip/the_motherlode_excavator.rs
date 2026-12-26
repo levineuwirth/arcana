@@ -88,6 +88,7 @@ fn etb_energy_from_nonbasics(
     };
     // Nonbasic lands the chosen player controls.
     let filter = ObjectFilter::new()
+        .controlled_by(ControllerConstraint::You)
         .with_types(TypeLine::LAND.into())
         .without_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC));
     let n = script::count_matching(state, &filter, *them);

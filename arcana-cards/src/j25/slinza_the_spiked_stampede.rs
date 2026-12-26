@@ -60,7 +60,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You)
                         .with_min_power(4),
                     from: None,
                     to: Zone::Battlefield,

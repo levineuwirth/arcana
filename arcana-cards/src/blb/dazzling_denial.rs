@@ -12,7 +12,8 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
@@ -49,7 +50,7 @@ fn resolve(
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let bird_count = script::count_matching(
         state,
-        &script::subtype_filter(reg, "Bird"),
+        &script::subtype_filter(reg, "Bird").controlled_by(ControllerConstraint::You),
         entry.controller,
     );
     let cost = if bird_count > 0 {

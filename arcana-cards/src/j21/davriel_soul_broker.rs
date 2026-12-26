@@ -40,7 +40,9 @@ use arcana_core::registry::{
     CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -101,7 +103,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     remove_self_counter: Some((CounterKind::Loyalty, 3)),
                     ..ActivationCost::default()
                 },
-                target_requirements: vec![TargetRequirement::target_creature()],
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
                 is_mana_ability: false,
                 is_loyalty_ability: true,
                 activation_zone: arcana_core::registry::ActivationZone::Battlefield,

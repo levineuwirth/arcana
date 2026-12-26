@@ -316,8 +316,6 @@ scenarios/cards/battle-rattle-shaman.yaml	can-target-opponents-creature-or-self-
 scenarios/cards/battle-rattle-shaman.yaml	may-decline-bonus-after-choosing-required-target	fail	untriaged	step 3 expect: cub power is Some(4), not 2
 scenarios/cards/battle-rattle-shaman.yaml	triggers-at-beginning-of-combat-before-declare-attackers	partial	untriaged	never asked for may
 scenarios/cards/battle-rattle-shaman.yaml	triggers-during-each-combat-phase-of-same-turn	fail	untriaged	step 8 expect: 0 on the stack, not 1
-scenarios/cards/battlesong-berserker.yaml	attack-triggers-and-grants-power-and-menace	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/battlesong-berserker.yaml	cannot-target-opponents-creature	fail	untriaged	step 0 attack: accepted targets ["cub"] for berserker
 scenarios/cards/battlesong-berserker.yaml	triggers-once-for-two-attackers-and-can-target-non-attacker	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/battlewing-mystic.yaml	kicked-triggers-discard-hand-and-draw-two	unsupported	adapter	cast.kicked
 scenarios/cards/battlewing-mystic.yaml	kicked-with-empty-hand-still-draws-two	unsupported	adapter	cast.kicked
@@ -345,7 +343,7 @@ scenarios/cards/benalish-commander.yaml	last-time-counter-cast-trigger-ordered-b
 scenarios/cards/benalish-commander.yaml	last-time-counter-token-trigger-ordered-before-cast-trigger	unsupported	adapter	special
 scenarios/cards/benthic-biomancer.yaml	draw-and-discard-happen-in-one-resolution-before-triggers-stack	fail	untriaged	step 8 expect: drawn_card zone is graveyard, not exile; drawn_card counters is {}, not stash: 1
 scenarios/cards/betrayal.yaml	sba-puts-betrayal-in-graveyard-when-controller-gains-control-of-creature	fail	untriaged	step 8 expect: betrayal zone is battlefield, not graveyard
-scenarios/cards/betrayal.yaml	sba-puts-betrayal-in-graveyard-when-opponent-gains-control-of-betrayal	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "betrayal_b", targets: Some(["alice_cub"]), pay: Some(["i1"]), x: None })
+scenarios/cards/betrayal.yaml	sba-puts-betrayal-in-graveyard-when-opponent-gains-control-of-betrayal	fail	untriaged	step 3 expect: betrayal zone is battlefield, not graveyard; alice's graveyard: betrayal breaks includes
 scenarios/cards/bigfin-bouncer.yaml	bounced-token-ceases-to-exist	unsupported	adapter	setup.object.token_of
 scenarios/cards/billowing-shriekmass.yaml	enters-mill-reaches-threshold	fail	untriaged	step 5 expect: shriekmass power is Some(2), not 4; shriekmass toughness is Some(3), not 4
 scenarios/cards/billowing-shriekmass.yaml	losing-threshold-makes-marked-damage-lethal	unsupported	adapter	cast.mode
@@ -1635,7 +1633,6 @@ scenarios/cards/homunculus-horde.yaml	token-does-not-copy-tapped-counters-auras-
 scenarios/cards/honest-rutstein.yaml	cost-reduction-does-not-change-mana-value	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["f1"]), x: None })
 scenarios/cards/honest-rutstein.yaml	reduces-only-generic-mana-not-colored-mana	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["f1"]), x: None })
 scenarios/cards/hoofprints-of-the-stag.yaml	four-hoofprint-counters-from-draws-activate-elemental-token	unsupported	adapter	start in upkeep
-scenarios/cards/hope-against-hope.yaml	enchanting-opponents-creature-counts-only-aura-controllers-creatures	fail	untriaged	step 2 expect: bob_cub power is Some(3), not 2; bob_cub toughness is Some(3), not 2
 scenarios/cards/hornswoggle.yaml	targets-uncounterable-creature-spell-and-creates-treasure	fail	untriaged	step 5 expect: nothing fits treasure: token: true, name: Treasure Token; tokens without a label: []; 0 on the stack, not 1; alice's tokens are {}, not {"Treasur
 scenarios/cards/house-guildmage.yaml	targets-untapped-creature-does-not-tap-and-expires-at-next-untap	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/house-guildmage.yaml	untapped-target-that-taps-later-and-tapped-target-both-stay-tapped	unsupported	adapter	step 0 activate: which ability
@@ -2160,7 +2157,6 @@ scenarios/cards/miraculous-recovery.yaml	no-actions-between-return-and-counter	f
 scenarios/cards/mirage-mesa.yaml	enters-tapped-chooses-color-and-produces-only-chosen-color	unsupported	adapter	step 2 illegal: which ability
 scenarios/cards/mirage-mesa.yaml	reentering-resets-linked-color-choice	fail	untriaged	step 9 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["pup"]), pay: None, x: None })
 scenarios/cards/mirage-mesa.yaml	two-mirage-mesas-track-chosen-colors-independently	unsupported	adapter	step 6 activate: which ability
-scenarios/cards/mirkwood-channeler.yaml	counts-forests-on-resolution-not-trigger-and-stays-fixed	fail	untriaged	step 8 expect: elves power is Some(5), not 4; elves toughness is Some(5), not 4
 scenarios/cards/mischievous-mystic.yaml	entering-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/cards/mischievous-pup.yaml	cannot-target-self	fail	untriaged	step 1 pass_until: accepted targets ["pup"] for pup
 scenarios/cards/mishras-groundbreaker.yaml	animation-lasts-across-turns-until-leaving-battlefield	fail	untriaged	step 5 expect: forest types is [Land], not [Artifact, Creature, Land]; forest power is None, not 3; forest toughness is None, not 3
@@ -2540,7 +2536,6 @@ scenarios/cards/radha-heir-to-keld.yaml	unspent-mana-lost-before-blockers-are-de
 scenarios/cards/radiant-strike.yaml	legal-indestructible-target-still-resolves-and-gains-life	unsupported	adapter	cast.mode
 scenarios/cards/radiant-strike.yaml	target-untapped-artifact-loses-artifact-type-no-life-gained	fail	untriaged	step 5 expect: mascot types is [Artifact, Creature], not [Creature]; mascot subtypes is [Shapeshifter] and every creature type, not [Skeleton]; 2 on the stack,
 scenarios/cards/radiating-lightning.yaml	player-hexproof-stops-targeting-opponent	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "lightning", targets: Some(["bob"]), pay: None, x: None })
-scenarios/cards/radiating-lightning.yaml	targets-only-player-and-damages-hexproof-creatures	fail	untriaged	step 4 expect: cub damage is 1, not 0
 scenarios/cards/rage-thrower.yaml	dies-simultaneously-in-board-wipe-triggers-for-each-other-creature	fail	untriaged	step 2 pass: refused targets ["ajani"] for thrower
 scenarios/cards/ragged-playmate.yaml	raising-power-above-two-after-resolution-stays-unblockable	fail	untriaged	step 6 illegal: accepted an illegal move: Block([("bob_cub", "cub")])
 scenarios/cards/raging-regisaur.yaml	attack-trigger-damage-to-opponent-is-noncombat-damage	fail	card	Niv-Mizzet, Visionary: combat damage triggers it too, a stated GAP (step 9 expect: 1 on the stack, not 0)
@@ -2646,9 +2641,7 @@ scenarios/cards/rishadan-port.yaml	casting-spell-or-activating-ability-completes
 scenarios/cards/rishadan-port.yaml	port-in-upkeep-denies-main-phase-mana-while-instant-can-respond	unsupported	adapter	start in upkeep
 scenarios/cards/rite-of-the-dragoncaller.yaml	opponents-spell-and-spell-copy-do-not-trigger	unsupported	adapter	step 8 pass_until: label keep
 scenarios/cards/rivers-rebuke.yaml	animated-land-stays-on-battlefield	unsupported	adapter	step 2 activate: which ability
-scenarios/cards/rivers-rebuke.yaml	can-target-yourself	fail	untriaged	step 2 expect: lions zone is hand, not battlefield
 scenarios/cards/rivers-rebuke.yaml	cannot-target-permanent-or-hexproof-opponent	fail	untriaged	step 1 illegal: accepted an illegal move: Cast(Play { card: "rebuke", targets: Some(["bob"]), pay: None, x: None })
-scenarios/cards/rivers-rebuke.yaml	returns-all-nonland-permanent-types-keeps-lands-and-other-player	fail	untriaged	step 2 expect: cub zone is hand, not battlefield
 scenarios/cards/rivers-rebuke.yaml	tokens-cease-to-exist	unsupported	adapter	setup.object.token_of
 scenarios/cards/rix-maadi-dungeon-palace.yaml	both-players-choose-without-revealing-and-discard-simultaneously	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/rix-maadi-dungeon-palace.yaml	empty-hand-still-makes-opponent-discard-and-sorcery-timing	unsupported	adapter	step 1 illegal: which ability
@@ -2869,8 +2862,6 @@ scenarios/cards/siege-veteran.yaml	dies-simultaneously-with-other-nontoken-soldi
 scenarios/cards/sigardas-imprisonment.yaml	changing-control-of-aura-transfers-activation-permission	fail	untriaged	step 6 activate: refused a legal move: Activate(Play { card: "imprisonment", targets: None, pay: Some(["bp1", "bp2", "bp3", "bp4", "bp5"]), x: None })
 scenarios/cards/sigardas-imprisonment.yaml	only-auras-controller-may-activate-exile-ability	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "imprisonment", targets: None, pay: Some(["p1", "p2", "p3", "p4", "p5"]), x: None })
 scenarios/cards/sigardian-priest.yaml	human-with-other-creature-types-cannot-be-targeted	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "priest", targets: Some(["arch"]), pay: None, x: None })
-scenarios/cards/sigil-of-the-nayan-gods.yaml	enchanting-opponents-creature-counts-aura-controllers-creatures	fail	untriaged	step 0 expect: bob_cub power is Some(6), not 3; bob_cub toughness is Some(6), not 3
-scenarios/cards/sigil-of-the-nayan-gods.yaml	enchanting-own-creature-includes-it-and-ignores-opponents-creatures	fail	untriaged	step 2 expect: cub power is Some(7), not 4; cub toughness is Some(7), not 4
 scenarios/cards/silent-assassin.yaml	activated-before-end-of-combat-destroys-at-current-end-of-combat	fail	untriaged	step 5 expect: turtle_a zone is graveyard, not battlefield; turtle_a damage is 0, not 2
 scenarios/cards/silent-assassin.yaml	activated-during-end-of-combat-destroys-at-next-turns-end-of-combat	fail	untriaged	step 7 expect: turtle zone is graveyard, not battlefield
 scenarios/cards/silent-sentinel.yaml	aura-with-no-legal-object-stays-in-graveyard-without-entering	fail	untriaged	step 4 expect: 1 on the stack, not 0
@@ -3342,7 +3333,7 @@ scenarios/cards/trygon-predator.yaml	destroys-artifact-creature	prompt	untriaged
 scenarios/cards/trygon-predator.yaml	destroys-target-enchantment	prompt	untriaged	step 1 pass_until: ChooseTargets asked of alice
 scenarios/cards/trygon-predator.yaml	has-flying-and-destroys-target-artifact	prompt	untriaged	step 3 pass_until: ChooseTargets asked of alice
 scenarios/cards/trygon-predator.yaml	indestructible-artifact-survives-destroy	prompt	untriaged	step 1 pass_until: ChooseTargets asked of alice
-scenarios/cards/trygon-predator.yaml	no-legal-target-ignores-own-artifact-and-opponents-plain-creature	prompt	untriaged	step 1 pass_until: ChooseTargets asked of alice
+scenarios/cards/trygon-predator.yaml	no-legal-target-ignores-own-artifact-and-opponents-plain-creature	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/cards/trygon-predator.yaml	target-is-required-but-destruction-is-optional	fail	untriaged	step 1 pass_until: accepted targets [] for predator
 scenarios/cards/trygon-predator.yaml	target-leaves-before-resolution-fizzles-without-asking	prompt	untriaged	step 1 pass_until: ChooseTargets asked of alice
 scenarios/cards/tura-kenner-d-skyknight.yaml	trigger-resolves-before-triggering-spell	fail	untriaged	step 8 expect: tura damage is 2, not 0
@@ -3696,7 +3687,7 @@ scenarios/core/auras.yaml	aura-entering-without-being-cast-attaches-bypassing-he
 scenarios/core/auras.yaml	aura-entering-without-being-cast-cannot-enchant-itself	unsupported	adapter	choices.illegal.attach
 scenarios/core/auras.yaml	aura-with-no-legal-object-remains-in-exile	fail	untriaged	step 9 expect: pacifism zone is graveyard, not exile
 scenarios/core/auras.yaml	enchant-creature-you-control-dies-when-opponent-gains-control-of-aura	fail	untriaged	step 3 expect: cub power is Some(3), not 2; cub toughness is Some(3), not 2; mantle zone is battlefield, not graveyard; alice's graveyard: mantle breaks include
-scenarios/core/auras.yaml	enchant-creature-you-control-dies-when-opponent-gains-control-of-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "mantle", targets: Some(["bob_cub"]), pay: Some(["i1", "i2"]), x: None })
+scenarios/core/auras.yaml	enchant-creature-you-control-dies-when-opponent-gains-control-of-creature	fail	untriaged	step 8 expect: cub power is Some(3), not 2; cub toughness is Some(3), not 2; mantle zone is battlefield, not graveyard; alice's graveyard: mantle breaks include
 scenarios/core/auras.yaml	exiled-aura-returns-choosing-hexproof-permanent-without-targeting	unsupported	adapter	choices.illegal.attach
 scenarios/core/auras.yaml	exiled-aura-with-no-legal-object-remains-in-exile-even-after-new-creature-enters	fail	untriaged	step 9 expect: pacifism zone is graveyard, not exile
 scenarios/core/auras.yaml	only-enchanted-permanents-controller-can-activate-granted-ability	unsupported	adapter	activate.from
@@ -4481,7 +4472,7 @@ scenarios/templates/attack-restrictions-and-cda-1.yaml	vow-of-duty-on-opponents-
 scenarios/templates/becomes-1.yaml	living-brain-animates-and-untaps-artifact-until-eot	fail	untriaged	step 3 expect: tome types is [Artifact], not [Artifact, Creature]
 scenarios/templates/becomes-1.yaml	living-brain-cannot-target-equipment	fail	untriaged	step 0 pass_until: accepted targets ["gear"] for brain
 scenarios/templates/becomes-1.yaml	quirion-druid-animates-land-indefinitely	fail	untriaged	step 2 expect: mountain types is [Land], not [Creature, Land]; mountain colors is [], not [green]; mountain power is None, not 2; mountain toughness is None, no
-scenarios/templates/becomes-1.yaml	quirion-druid-can-target-opponents-land	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "druid_a", targets: Some(["bob_plains"]), pay: None, x: None })
+scenarios/templates/becomes-1.yaml	quirion-druid-can-target-opponents-land	fail	untriaged	step 2 expect: bob_plains types is [Land], not [Creature, Land]; bob_plains colors is [], not [green]; bob_plains power is None, not 3; bob_plains toughness is
 scenarios/templates/becomes-2.yaml	voyager-glidecar-activation-cost-restrictions	unsupported	adapter	activate.tap
 scenarios/templates/becomes-2.yaml	voyager-glidecar-animates-gains-flying-and-counter-until-eot	unsupported	adapter	activate.tap
 scenarios/templates/blocking-restrictions-1.yaml	battlefield-percher-blocks-only-flyers-and-only-affects-itself	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("percher", "cub")])

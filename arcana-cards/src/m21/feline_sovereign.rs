@@ -63,6 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::new()
+                            .controlled_by(ControllerConstraint::Opponent)
                             .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT)),
                     ),
                     count: TargetCount::UpTo(1),
@@ -77,9 +78,7 @@ fn destroy_artifact_or_enchantment(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "that player controls" — the target can't be dynamically
-    // restricted to the damaged player's permanents via a static filter; any
-    // chosen artifact or enchantment is destroyed.
+    // GAP: with three or more players, any opponent's: the filter can't name the damaged player.
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![Effect::DestroyPermanent { target: *id }]

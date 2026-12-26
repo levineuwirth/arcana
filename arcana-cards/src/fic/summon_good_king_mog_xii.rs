@@ -168,7 +168,7 @@ fn chapter_iv(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let moogle_filter = script::subtype_filter(reg, "Moogle");
+    let moogle_filter = script::subtype_filter(reg, "Moogle").controlled_by(ControllerConstraint::You);
     let ids = script::ids_matching(state, &moogle_filter, trig.controller);
     ids.into_iter()
         .filter(|id| *id != trig.source)

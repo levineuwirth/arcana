@@ -17,7 +17,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -96,7 +96,7 @@ fn plus_one(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> 
         player: ctx.controller,
         count: 2,
     }];
-    let artifact_filter = ObjectFilter::new().with_types(TypeLine::ARTIFACT.into());
+    let artifact_filter = ObjectFilter::new().controlled_by(ControllerConstraint::You).with_types(TypeLine::ARTIFACT.into());
     if script::count_matching(state, &artifact_filter, ctx.controller) > 0 {
         effects.push(Effect::DrawCards {
             player: ctx.controller,
@@ -145,6 +145,7 @@ fn minus_four(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -
         .lookup("A-Saheeli, Filigree Master emblem")
         .expect("emblem name interned");
     let artifact_creature = ObjectFilter::new()
+        .controlled_by(ControllerConstraint::You)
         .with_types(TypeLine::ARTIFACT.into())
         .with_types(TypeLine::CREATURE.into());
     // GAP: "Artifact spells you cast cost {1} less to cast." — cost reduction is not

@@ -18,9 +18,8 @@
 //!    spells last turn, transform this creature."
 //!
 //! GAP: the back-face damage trigger's "opponent OR planeswalker" target
-//! is modeled as a player target, and the "up to one creature that player
-//! controls" rider is modeled as an unconstrained up-to-one creature
-//! target (controller restriction not enforced).
+//! is modeled as target opponent; and with three or more players the
+//! creature can be any opponent's: the filter can't name the one targeted.
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
@@ -30,7 +29,8 @@ use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -124,7 +124,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         controller: Some(ControllerConstraint::Opponent),
                     },
                     TargetRequirement {
-                        filter: TargetFilter::Creature,
+                        filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)),
                         count: TargetCount::UpTo(1),
                         controller: None,
                     },

@@ -8,7 +8,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter { types_any: Some(TypeLine::ENCHANTMENT.into()), ..Default::default() },
+                filter: ObjectFilter { types_any: Some(TypeLine::ENCHANTMENT.into()), ..Default::default() }.controlled_by(ControllerConstraint::You),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

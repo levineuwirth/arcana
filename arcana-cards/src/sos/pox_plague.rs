@@ -10,7 +10,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,7 @@ fn resolve(
     for p in script::all_players(state) {
         let life = script::life(state, p).max(0) as u32;
         let hand = script::hand_size(state, p);
-        let perms = script::count_matching(state, &ObjectFilter::permanent(), p);
+        let perms = script::count_matching(state, &ObjectFilter::permanent().controlled_by(ControllerConstraint::You), p);
         effects.push(Effect::LoseLife { player: p, amount: life / 2 });
         effects.push(Effect::Discard {
             player: p,

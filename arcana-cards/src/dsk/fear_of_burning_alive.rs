@@ -56,8 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             // GAP: intervening-if "four or more card types in your graveyard" has
             // no available conditions:: helper; left as None (fires unconditionally).
-            // GAP: target restriction "creature that player controls" cannot bind
-            // to the damaged opponent dynamically — targets any creature instead.
+            // GAP: with three or more players, any opponent's: the filter can't name the damaged player.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -71,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
