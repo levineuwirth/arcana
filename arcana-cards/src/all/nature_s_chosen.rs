@@ -24,7 +24,8 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -46,9 +47,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        // NOTE: "creature you control" approximated by caster's Creature choice.
         CardDefinition::new(name, chars)
-            .with_enchant(TargetFilter::Creature)
+            .with_enchant(TargetFilter::Permanent(
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            ))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

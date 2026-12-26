@@ -14,9 +14,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
-};
+use arcana_core::targets::{ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -49,8 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     TargetRequirement {
                         filter: TargetFilter::Permanent(
                             ObjectFilter::permanent()
-                                .with_types(TypeLine::LAND.into())
-                                .controlled_by(ControllerConstraint::You),
+                                .with_types(TypeLine::LAND.into()),
                         ),
                         count: TargetCount::Exactly(1),
                         controller: None,

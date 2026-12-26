@@ -156,11 +156,11 @@ fn chapter_iii(
     );
     let opponents = script::opponents(state, trig.controller);
     let mut effects = Vec::new();
-    for _opp in opponents {
+    for opp in opponents {
         let their_creatures = script::count_matching(
             state,
-            &ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
-            trig.controller,
+            &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            opp,
         );
         if their_creatures < my_creatures {
             effects.push(Effect::DrawCards { player: trig.controller, count: 2 });

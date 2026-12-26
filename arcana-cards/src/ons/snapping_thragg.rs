@@ -6,11 +6,9 @@
 //! "Morph {4}{R}{R}."
 //!
 //! The combat-damage trigger targets a creature and deals 3 damage to it. The
-//! "you may" is a resolution-time choice (not an intervening-if). The printed
-//! "creature THAT PLAYER controls" controller restriction is keyed on the
-//! damaged player (dynamic) and cannot be baked into the static target filter;
-//! the target is therefore declared as any creature (a fidelity gap noted
-//! below). Morph is not in the available keyword surface — GAP'd.
+//! "you may" is a resolution-time choice (not an intervening-if). The target is
+//! an opponent's creature; with three or more players the filter can't name the
+//! damaged player (GAP). Morph is not in the available keyword surface — GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -18,7 +16,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -56,11 +56,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: deal_three_to_creature,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: "creature THAT PLAYER controls" controller restriction is
-            // keyed on the dynamic damaged player and cannot be expressed in a
-            // static target filter — declared as target creature.
+            // GAP: with three or more players, any opponent's: the filter can't name the damaged player.
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Creature,
+                filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)),
                 count: arcana_core::targets::TargetCount::Exactly(1),
                 controller: None,
             }],

@@ -5,7 +5,7 @@
 //!  enchantment you control."
 //!
 //! Dynamic buff: an ETB-installed `attached_pt_dynamic` whose compute fn counts
-//! the Aura controller's artifacts and enchantments (a type-only `with_types_any`
+//! the Aura controller's artifacts and enchantments (a `with_types_any`
 //! filter, fully expressible — no double counting of artifact-enchantments).
 
 use arcana_core::effects::Effect;
@@ -15,7 +15,7 @@ use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -69,6 +69,7 @@ fn artifacts_and_enchantments(state: &GameState, source: ObjectId) -> (i32, i32)
         return (0, 0);
     };
     let filter = ObjectFilter::permanent()
+        .controlled_by(ControllerConstraint::You)
         .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT));
     let n = script::count_matching(state, &filter, controller) as i32;
     (n, n)

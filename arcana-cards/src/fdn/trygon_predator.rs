@@ -4,9 +4,8 @@
 //!
 //! * Flying (keyword).
 //! * Whenever this creature deals combat damage to a player, you may destroy
-//!   target artifact or enchantment that player controls. (The "that player
-//!   controls" restriction and the "may" are fidelity gaps — any artifact or
-//!   enchantment is a legal target.)
+//!   target artifact or enchantment that player controls. (GAP: with three or
+//!   more players, any opponent's: the filter can't name the damaged player.)
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
@@ -15,7 +14,8 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -56,6 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
                     ObjectFilter::new()
+                        .controlled_by(ControllerConstraint::Opponent)
                         .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT)),
                 ),
                 count: TargetCount::UpTo(1),

@@ -11,9 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetRequirement,
-};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,12 +39,13 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let Some(TargetChoice::Player(p)) = entry.targets.targets.first() else { return Vec::new(); };
     let n = script::count_matching(
         state,
         &ObjectFilter::creature()
-            .controlled_by(ControllerConstraint::Opponent)
+            .controlled_by(ControllerConstraint::You)
             .tapped_only(),
-        entry.controller,
+        *p,
     );
     vec![Effect::DrawCards { player: entry.controller, count: n }]
 }

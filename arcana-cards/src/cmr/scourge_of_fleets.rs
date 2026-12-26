@@ -57,7 +57,7 @@ fn on_etb(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let island_filter = script::subtype_filter(reg, "Island");
+    let island_filter = script::subtype_filter(reg, "Island").controlled_by(ControllerConstraint::You);
     let x = script::count_matching(state, &island_filter, trig.controller);
     let target_filter = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::Opponent)

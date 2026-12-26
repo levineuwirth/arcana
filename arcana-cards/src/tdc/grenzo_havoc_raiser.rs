@@ -58,10 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // (Goad) is implemented below; mode 2 (exile top card of the
             // damaged player's library + any-color cast permission) is
             // GAP'd — the trigger always Goads instead of offering the
-            // choice. The target filter is also a fidelity widening: we
-            // can't constrain "a creature THAT PLAYER controls" because
-            // the damaged player isn't known until resolution, so it
-            // targets any creature.
+            // choice. With three or more players, any opponent's creature:
+            // the filter can't name the damaged player.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -75,7 +73,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

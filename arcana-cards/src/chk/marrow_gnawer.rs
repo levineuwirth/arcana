@@ -14,7 +14,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -69,7 +69,7 @@ fn make_rat_tokens(
         Some(r) => r,
         None => return Vec::new(),
     };
-    let filter = ObjectFilter::creature().with_subtype_sym(rat);
+    let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_subtype_sym(rat);
     let n = script::count_matching(state, &filter, ctx.controller);
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);

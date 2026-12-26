@@ -59,7 +59,7 @@ fn resolve(
         })
         .collect();
     let kithkin =
-        script::count_matching(state, &script::subtype_filter(reg, "Kithkin"), entry.controller);
+        script::count_matching(state, &script::subtype_filter(reg, "Kithkin").controlled_by(ControllerConstraint::You), entry.controller);
     if kithkin > 0 {
         out.push(Effect::DrawCards { player: entry.controller, count: 1 });
     }
