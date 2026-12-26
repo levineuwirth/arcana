@@ -186,10 +186,10 @@ const LKI_SEED: u64 = 0x4c4b_4900;
 /// you control dies" trigger (three of them say "another") and an
 /// effect that leaves a different trace in the event log, die to one
 /// Wrath of God. Each death event then fires all of them but a dying
-/// "another" from last-known information, so they reach the stack in `GameState::lki`'s iteration order, and the event
-/// log records the order they resolve in. A self-"dies" trigger
-/// would not do: each matches only its own event, so its order is
-/// the event order whatever the map's.
+/// "another" from last-known information, so they reach the stack in the order `GameState::lki` is walked in, by id,
+/// and the event log records the order they resolve in. A self-"dies"
+/// trigger would not do: each matches only its own event, so its order
+/// is the event order whatever the map's.
 fn play_lki_scenario() -> (Vec<Action>, GameState) {
     let mut registry = CardRegistry::new();
     let watchers: Vec<CardId> = vec![

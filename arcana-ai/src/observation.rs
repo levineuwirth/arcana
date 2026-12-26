@@ -287,8 +287,8 @@ pub const VISIBLE_ID_ZONES: usize = ID_ZONES;
 ///
 /// Multiple copies of a card in the same zone emit multiple identical tokens so
 /// `EmbeddingBag(mode="sum")` equals a linear projection of the count vector.
-/// Tokens are appended to `out` and the appended slice is sorted for
-/// determinism across arena hash order.
+/// Tokens are appended to `out` and the appended slice is sorted, so the same
+/// cards give the same tokens whatever order they came in.
 ///
 /// Caller must pass a projected state (`information_set::project`) when
 /// opponent face-down permanents may exist on the battlefield.

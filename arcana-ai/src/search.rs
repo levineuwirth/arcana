@@ -3018,6 +3018,12 @@ mod tests {
     /// the other agrees through its first 1014 actions and is re-recorded at
     /// 1200 decisions. Putting that one card file back reproduces 1003/1091
     /// bit for bit.
+    /// With the objects walked in id order (P.3) each game parts at a decision
+    /// that offers the same actions as before. The one with plays agrees to
+    /// decision 932 and at 933, in turn 47's main phase, plays a land where it
+    /// passed; the other agrees to 933 and at 934, in turn 46's combat damage
+    /// step, takes another of the same six targets, which it now lists by id.
+    /// They are re-recorded at 1067 and 1096 decisions.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -3038,15 +3044,15 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1200, GameResult::Win(0)));
-        assert_eq!(every.2, 0x9f36_660a_0271_c7a1, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0xc29c_1895_4945_8479, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1096, GameResult::Win(0)));
+        assert_eq!(every.2, 0xd6ee_c7d9_9d9f_dfc2, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0x6322_8a1c_d1e4_0aa6, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and
     /// two fingerprints.
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
-        (1003, GameResult::Win(0), 0xdfb5_b1e0_b423_f311, 0x3005_0f6c_706a_f311);
+        (1067, GameResult::Win(0), 0xe3a9_e557_f549_826b, 0xae2b_e729_e3ee_035d);
 
     /// The fixture game's two decks, by name, in deck order: what
     /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the
