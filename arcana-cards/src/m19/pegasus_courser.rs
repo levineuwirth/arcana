@@ -3,9 +3,6 @@
 //! Pegasus Courser — `{2}{W}` 1/3 Pegasus with Flying.
 //! "Whenever this creature attacks, another target attacking creature
 //! gains flying until end of turn."
-//!
-//! (The "another" self-exclusion is a fidelity nuance the target filter
-//! does not encode.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -47,7 +44,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                filter: TargetFilter::Permanent(
+                    ObjectFilter::creature().attacking_only().excluding_source(),
+                ),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

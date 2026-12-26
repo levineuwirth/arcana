@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: counter_each,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: Vec::new(),
             })
             .with_activated_ability(ActivatedAbilityDef {
@@ -90,13 +90,17 @@ fn counter_each(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
         trig.controller,
     );
-    vec![Effect::ForEach {
-        targets: ids,
-        effect: Box::new(Effect::AddCounters {
-            target: NULL_OBJECT_ID,
-            kind: CounterKind::PlusOnePlusOne,
-            count: 1,
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ForEach {
+            targets: ids,
+            effect: Box::new(Effect::AddCounters {
+                target: NULL_OBJECT_ID,
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
+            }),
         }),
+        otherwise: None,
     }]
 }
 

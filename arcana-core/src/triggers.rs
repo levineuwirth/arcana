@@ -48,8 +48,11 @@
 //! ledger. [`GameState`] grows two `HashMap<(ObjectId, TriggerId),
 //! u32>`s to track counts; [`TriggeredAbilityDef::should_fire`]
 //! respects them by default.
+//!
+//! [`TriggerFrequency::DoOncePerTurn`] counts what the player did and not
+//! the trigger (CR 603.2h), in `GameState::done_this_turn`.
 
-use crate::collections::HashMap;
+use crate::collections::{HashMap, HashSet};
 
 use crate::events::GameEvent;
 use crate::objects::ObjectId;
@@ -361,7 +364,7 @@ impl TriggeredAbilityDef {
         }
 
         // Frequency budget.
-        if !state.trigger_budget_allows(source, self.id, self.frequency) {
+        if !state.trigger_budget_allows(source, self.id, source_controller, self.frequency) {
             return None;
         }
 
@@ -525,12 +528,13 @@ pub enum TriggerCondition {
     PhaseBegins { phase: crate::turn::Phase, whose: ControllerConstraint },
     /// "Whenever you gain life".
     LifeGained { player: ControllerConstraint },
-    /// "Whenever a counter is put on ~." When `chapter: Some(n)`,
-    /// only fires when the post-add count on the target object equals
-    /// `n` — used for Saga chapter dispatch (CR 716.5: chapter N
-    /// triggers when the N-th lore counter is placed). For the
-    /// non-saga case (Hardened Scales-style "whenever a +1/+1 is
-    /// placed on ~"), set `chapter: None`.
+    /// "Whenever a counter is put on ~." With `chapter: Some(n)`, only when
+    /// the object had fewer than `n` counters of the kind and now has at
+    /// least `n`: a Saga's chapter N (CR 715.2b), and "when the Nth counter
+    /// is put on ~", a Class becoming level N among them (CR 122.7). Two
+    /// counters at once can reach two chapters, and a counter put back after
+    /// a removal reaches its chapter again. For "whenever a +1/+1 counter is
+    /// put on ~", set `chapter: None`.
     CounterAdded {
         on: TriggerSelf,
         kind: Option<CounterKind>,
@@ -837,13 +841,13 @@ impl TriggerCondition {
             }
 
             CounterAdded { on, kind, chapter } => {
-                let GameEvent::CounterAdded { object_id, kind: k, count: ev_count } = event
+                let GameEvent::CounterAdded { object_id, kind: k, before, count } = event
                     else { return false; };
                 if let Some(want) = kind {
                     if k != want { return false; }
                 }
-                if let Some(want_count) = chapter {
-                    if *ev_count != *want_count { return false; }
+                if let Some(n) = chapter {
+                    if before >= n || before + count < *n { return false; }
                 }
                 on.matches(*object_id, source, source_controller, state)
             }
@@ -945,8 +949,24 @@ impl TriggerSelf {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TriggerFrequency {
     EachTime,
+    /// "This ability triggers only once each turn." It is used up as it
+    /// triggers, whatever becomes of it.
     OncePerTurn,
     OncePerGame,
+    /// "You may … Do this only once each turn." It triggers every time until
+    /// its controller has said yes to the [`crate::effects::Effect::May`] or
+    /// [`crate::effects::Effect::OptionalPayment`] in it; one still waiting
+    /// then does nothing (CR 603.2h). For an ability the object has itself:
+    /// one that another permanent gives it is not counted, and no card
+    /// prints one.
+    DoOncePerTurn,
+}
+
+impl TriggerFrequency {
+    /// Can it trigger only so many times, however it turns out?
+    pub fn limits_triggering(self) -> bool {
+        matches!(self, Self::OncePerTurn | Self::OncePerGame)
+    }
 }
 
 /// Does the object with `id` pass `filter` for an ability of `source`? One
@@ -1400,12 +1420,13 @@ impl GameState {
 
     /// Has (`source`, `trigger_id`) still got fires left under
     /// `frequency`? Does not record a fire — use
-    /// [`Self::record_trigger_fired`] once the engine actually puts
-    /// the trigger on the stack.
+    /// [`Self::record_trigger_fired`] once the engine takes the trigger
+    /// off its queue.
     pub fn trigger_budget_allows(
         &self,
         source: ObjectId,
         trigger_id: TriggerId,
+        controller: PlayerId,
         frequency: TriggerFrequency,
     ) -> bool {
         match frequency {
@@ -1418,21 +1439,25 @@ impl GameState {
                 self.triggers_fired_this_game.get(&(source, trigger_id))
                     .copied().unwrap_or(0) == 0
             }
+            TriggerFrequency::DoOncePerTurn =>
+                !self.done_this_turn.contains(&(source, trigger_id, controller)),
         }
     }
 
     /// Record that (`source`, `trigger_id`) fired, for frequency
     /// bookkeeping. Called by the engine after pushing the trigger
-    /// onto the stack.
+    /// onto the stack, or removing it for want of a target: either way
+    /// it has triggered (CR 603.3d).
     pub fn record_trigger_fired(&mut self, source: ObjectId, trigger_id: TriggerId) {
         *self.triggers_fired_this_turn.entry((source, trigger_id)).or_insert(0) += 1;
         *self.triggers_fired_this_game.entry((source, trigger_id)).or_insert(0) += 1;
     }
 
-    /// Clear the per-turn trigger ledger. Called by the engine at the
+    /// Clear the per-turn trigger ledgers. Called by the engine at the
     /// start of each new turn.
     pub fn clear_per_turn_trigger_ledger(&mut self) {
         self.triggers_fired_this_turn.clear();
+        self.done_this_turn.clear();
     }
 }
 
@@ -1442,6 +1467,9 @@ impl GameState {
 // HashMaps are added there. We expose their aliases here so the
 // struct field types read naturally in state.rs.
 pub type TriggerLedger = HashMap<(ObjectId, TriggerId), u32>;
+/// Who has done what a [`TriggerFrequency::DoOncePerTurn`] ability offers.
+/// By player: under a new controller the source has not been used (CR 603.2h).
+pub type DoneLedger = HashSet<(ObjectId, TriggerId, PlayerId)>;
 
 // =============================================================================
 // Tests
@@ -2228,7 +2256,7 @@ mod tests {
     fn counter_added_on_source() {
         let s = GameState::new(2, 0);
         let event = GameEvent::CounterAdded {
-            object_id: 42, kind: CounterKind::PlusOnePlusOne, count: 1,
+            object_id: 42, kind: CounterKind::PlusOnePlusOne, before: 0, count: 1,
         };
         let cond = TriggerCondition::CounterAdded {
             on: TriggerSelf::Source,
@@ -2243,7 +2271,7 @@ mod tests {
     fn counter_added_kind_filter() {
         let s = GameState::new(2, 0);
         let event = GameEvent::CounterAdded {
-            object_id: 42, kind: CounterKind::Loyalty, count: 1,
+            object_id: 42, kind: CounterKind::Loyalty, before: 0, count: 1,
         };
         let cond = TriggerCondition::CounterAdded {
             on: TriggerSelf::Source,
@@ -2253,28 +2281,30 @@ mod tests {
         assert!(!cond.matches(&event, 42, 0, &s));
     }
 
+    /// CR 715.2b: chapter N triggers when lore counters take the Saga from
+    /// fewer than N to at least N. Real counters are put on a real object
+    /// here: an event made up with a count of N was matched by a check for
+    /// `count == N`, and no counter put on a Saga in play ever was (A1.5lf).
     #[test]
-    fn counter_added_chapter_dispatch_only_at_matching_count() {
-        // Saga chapter dispatch (CR 716.5): chapter N fires only when
-        // the lore-counter-add event's `count` equals N.
-        let s = GameState::new(2, 0);
-        let chapter_ii = TriggerCondition::CounterAdded {
-            on: TriggerSelf::Source,
-            kind: Some(CounterKind::Lore),
-            chapter: Some(2),
+    fn a_chapter_triggers_as_its_counter_is_reached() {
+        let mut s = GameState::new(2, 0);
+        let saga = s.allocate_object_id();
+        s.objects.insert(crate::objects::GameObject::new(
+            saga, 0, Zone::Battlefield, 0, Default::default()));
+        let mut put = |kind: CounterKind, count: u32, remove: u32| -> Vec<u32> {
+            s.objects.get_mut(saga).unwrap().remove_counters(kind, remove);
+            s.place_counters(crate::replacement::CounterTarget::Object(saga), kind, count);
+            let event = s.event_log.last().unwrap();
+            (1..=5).filter(|n| TriggerCondition::CounterAdded {
+                on: TriggerSelf::Source, kind: Some(CounterKind::Lore), chapter: Some(*n),
+            }.matches(event, saga, 0, &s)).collect()
         };
-        let count_one = GameEvent::CounterAdded {
-            object_id: 42, kind: CounterKind::Lore, count: 1,
-        };
-        let count_two = GameEvent::CounterAdded {
-            object_id: 42, kind: CounterKind::Lore, count: 2,
-        };
-        let count_three = GameEvent::CounterAdded {
-            object_id: 42, kind: CounterKind::Lore, count: 3,
-        };
-        assert!(!chapter_ii.matches(&count_one, 42, 0, &s));
-        assert!( chapter_ii.matches(&count_two, 42, 0, &s));
-        assert!(!chapter_ii.matches(&count_three, 42, 0, &s));
+        assert_eq!(put(CounterKind::Lore, 1, 0), [1]);
+        assert_eq!(put(CounterKind::Lore, 1, 0), [2]);
+        assert_eq!(put(CounterKind::Charge, 3, 0), [0; 0], "another kind of counter");
+        assert_eq!(put(CounterKind::Lore, 2, 0), [3, 4], "two counters at once");
+        assert_eq!(put(CounterKind::Lore, 1, 1), [4], "one removed and put back");
+        assert_eq!(put(CounterKind::Lore, 3, 4), [1, 2, 3], "from none to three");
     }
 
     #[test]
@@ -2364,6 +2394,34 @@ mod tests {
         // New turn resets.
         s.clear_per_turn_trigger_ledger();
         assert!(def.should_fire(&event, src, 0, &s, &crate::registry::CardRegistry::new()).is_some());
+    }
+
+    /// "Do this only once each turn" (CR 603.2h): triggering uses nothing up,
+    /// doing it does, for the player who did it and until the turn ends.
+    #[test]
+    fn should_fire_until_the_action_is_taken() {
+        let mut s = GameState::new(2, 0);
+        let src = put_creature(&mut s, 0, Zone::Battlefield);
+        let def = TriggeredAbilityDef {
+            id: 1,
+            trigger_condition: TriggerCondition::SelfEntersBattlefield,
+            intervening_if: None,
+            effect: no_effect,
+            trigger_zones: vec![Zone::Battlefield],
+            frequency: TriggerFrequency::DoOncePerTurn,
+            target_requirements: Vec::new(),
+        };
+        let event = GameEvent::EntersBattlefield {
+            object_id: src, from_zone: Zone::Hand(0), was_cast: true,
+        };
+        let fires = |s: &GameState, p| def.should_fire(&event, src, p, s, &crate::registry::CardRegistry::new()).is_some();
+        s.record_trigger_fired(src, 1);
+        assert!(fires(&s, 0));
+        s.done_this_turn.insert((src, 1, 0));
+        assert!(!fires(&s, 0));
+        assert!(fires(&s, 1), "a new controller has not done it");
+        s.clear_per_turn_trigger_ledger();
+        assert!(fires(&s, 0));
     }
 
     #[test]

@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "{T}: Regenerate another target Goblin.".into(),
             cost: ActivationCost::tap_only(),
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(goblin_filter),
+                filter: TargetFilter::Permanent(goblin_filter.excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

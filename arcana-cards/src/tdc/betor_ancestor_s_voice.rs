@@ -70,7 +70,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // up to one OTHER target creature you control
                 TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

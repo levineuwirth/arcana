@@ -83,7 +83,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: copy_enchantment,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(nonleg_enchantment),
                     count: TargetCount::UpTo(1),
@@ -118,5 +118,9 @@ fn copy_enchantment(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::CopyPermanent { target: *id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::CopyPermanent { target: *id }),
+        otherwise: None,
+    }]
 }

@@ -10,13 +10,12 @@
 //! {10}, {T}, Sacrifice Pizza Face: You gain 15 life.
 //!
 //! The ETB creates a Food token. The end-step trigger puts three +1/+1
-//! counters on a target artifact or creature. The sacrifice ability gains
-//! 15 life. GAPs: the intervening-if "if a permanent left the battlefield
-//! under your control this turn" has no script helper (the trigger fires
-//! unconditionally as a partial); the "other" self-exclusion is not an
-//! ObjectFilter predicate; and the "becomes a 0/0 Mutant creature"
-//! animation rider is GAP'd (it would need the chosen target's type at
-//! resolution and a conditional animate).
+//! counters on another target artifact or creature. The sacrifice ability
+//! gains 15 life. GAPs: the intervening-if "if a permanent left the
+//! battlefield under your control this turn" has no script helper (the
+//! trigger fires unconditionally as a partial); and the "becomes a 0/0
+//! Mutant creature" animation rider is GAP'd (it would need the chosen
+//! target's type at resolution and a conditional animate).
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
@@ -84,7 +83,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::new()
-                            .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)),
+                            .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(1),
                     controller: None,

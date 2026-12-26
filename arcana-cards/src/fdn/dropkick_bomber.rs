@@ -60,7 +60,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
                     script::subtype_filter(reg, "Goblin")
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),
                 controller: None,
@@ -80,8 +81,6 @@ fn grant_flying_and_sac_trigger(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "another target Goblin" — the self-exclusion isn't expressible on the
-    // target filter (documented fidelity gap); the filter restricts to Goblins.
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };

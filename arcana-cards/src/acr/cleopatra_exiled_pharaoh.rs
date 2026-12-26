@@ -62,7 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         ObjectFilter::creature()
-                            .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
+                            .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY))
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(2),
                     controller: None,

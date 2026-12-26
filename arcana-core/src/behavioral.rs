@@ -273,16 +273,7 @@ fn probe_triggered_seeing(
         // this" triggers (Bristlebane's counter-removal, Spike creatures)
         // delta instead of no-op'ing on a counterless source.
         seed_source_counters(&mut state, src);
-        // Saga fidelity: actually PLACE the lore counters on the source so
-        // chapter dispatch that reads the COUNT (not just the event) fires.
-        if let crate::triggers::TriggerCondition::CounterAdded { kind, chapter, .. } =
-            &ability.trigger_condition
-        {
-            state.place_counters(
-                crate::replacement::CounterTarget::Object(src),
-                kind.unwrap_or(crate::types::CounterKind::Lore),
-                chapter.unwrap_or(1));
-        }
+        let counter = put_awaited_counter(&mut state, &ability.trigger_condition, src);
         let stack_spell = add_dummy_stack_spell(&mut state);
         let dummy = first_battlefield_creature(&state, 0);
         let targets = selection_for(&state, &ability.target_requirements, dummy, stack_spell);
@@ -290,7 +281,8 @@ fn probe_triggered_seeing(
         // (Saga lore counter, transform, combat, death, cast, …) so it
         // fires faithfully; falls back to a generic ETB for execution
         // (panic-catching) when the condition can't be synthesized.
-        let synth = synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy);
+        let synth = counter.or_else(||
+            synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy));
         let event = synth.clone().unwrap_or(
             crate::events::GameEvent::EntersBattlefield {
                 object_id: src, from_zone: Zone::Stack, was_cast: true,
@@ -409,14 +401,16 @@ fn synth_event(
         TC::ZoneChange { to, from, .. } => GE::ZoneChange {
             object_id: source, from: from.unwrap_or(Zone::Battlefield), to: *to,
             new_id: source, cause: crate::events::MoveCause::SpellResolution },
-        // Saga chapter / counter triggers: stamp the source with the
-        // condition's counter kind + chapter number.
+        // Reached only from inside another condition: a trigger of the
+        // probed card's own gets the event of a counter really put on it
+        // ([`put_awaited_counter`]).
         TC::CounterAdded { on, kind, chapter } => {
             let object_id = match on { TriggerSelf::Source => source, _ => source };
             GE::CounterAdded {
                 object_id,
                 kind: kind.unwrap_or(crate::types::CounterKind::PlusOnePlusOne),
-                count: chapter.unwrap_or(1),
+                before: chapter.map_or(0, |n| n.saturating_sub(1)),
+                count: 1,
             }
         }
         // Aura host trigger: synthesize the INNER condition's event on
@@ -646,16 +640,12 @@ pub fn noop_mechanisms(reg: &CardRegistry, card_id: CardId) -> Vec<(&'static str
         state.objects.insert(src_obj);
         state.currently_resolving = Some(src);
         seed_source_counters(&mut state, src);
-        if let crate::triggers::TriggerCondition::CounterAdded { kind, chapter, .. } =
-            &ability.trigger_condition
-        {
-            state.place_counters(crate::replacement::CounterTarget::Object(src),
-                kind.unwrap_or(crate::types::CounterKind::Lore), chapter.unwrap_or(1));
-        }
+        let counter = put_awaited_counter(&mut state, &ability.trigger_condition, src);
         let stack_spell = add_dummy_stack_spell(&mut state);
         let dummy = first_battlefield_creature(&state, 0);
         let targets = selection_for(&state, &ability.target_requirements, dummy, stack_spell);
-        let synth = synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy);
+        let synth = counter.or_else(||
+            synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy));
         let event = synth.clone().unwrap_or(crate::events::GameEvent::EntersBattlefield {
             object_id: src, from_zone: Zone::Stack, was_cast: true });
         let pt = crate::triggers::PendingTrigger {
@@ -1082,6 +1072,26 @@ fn seed_source_counters(state: &mut GameState, src: ObjectId) {
     for kind in [CK::PlusOnePlusOne, CK::MinusOneMinusOne, CK::Charge] {
         state.place_counters(CounterTarget::Object(src), kind, 2);
     }
+}
+
+/// For a trigger that waits for a counter, put on `src` the counters it waits
+/// for, one at a time as the game does, and return the event of the last. A
+/// chapter has to match that event: an event made up with a count of N once
+/// passed every Saga whose chapters never triggered in play (A1.5lf).
+fn put_awaited_counter(
+    state: &mut GameState, condition: &crate::triggers::TriggerCondition, src: ObjectId,
+) -> Option<crate::events::GameEvent> {
+    let crate::triggers::TriggerCondition::CounterAdded { kind, chapter, .. } = condition
+        else { return None };
+    let kind = kind.unwrap_or(crate::types::CounterKind::Lore);
+    let have = state.objects.get(src)?.count_counters(kind);
+    for _ in have..chapter.unwrap_or(have + 1) {
+        state.place_counters(crate::replacement::CounterTarget::Object(src), kind, 1);
+    }
+    let event = state.event_log.last()?.clone();
+    assert!(chapter.is_none() || condition.matches(&event, src, 0, state),
+        "chapter {chapter:?} does not trigger on {event:?}");
+    Some(event)
 }
 
 /// Mirror of the engine's resolution-time flattening (see

@@ -111,11 +111,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
-                    // "another target artifact" — the MoveCounter resolver no-ops if
-                    // the target is Blaster itself (from == to), faithfully covering
-                    // the "another" restriction.
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
+                        ObjectFilter::new().with_types(TypeLine::ARTIFACT.into())
+                            .excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

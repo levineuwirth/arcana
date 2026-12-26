@@ -13,6 +13,7 @@
 //!   express, so the target filter is over-permissive on toughness.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::state::GameState;
@@ -67,8 +68,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: TargetCount::UpTo(1),
                 controller: None,
             }],
-        }),
+        })
+        .with_trigger_targets(1, another),
     )
+}
+
+/// "Other": not the card of the creature that died, which has a new id in the
+/// graveyard (CR 400.7).
+fn another(state: &GameState, trig: &PendingTrigger, requirements: &mut Vec<TargetRequirement>) {
+    let card = state.event_log.iter().rev().find_map(|e| match e {
+        GameEvent::ZoneChange { object_id, new_id, .. } if Some(*object_id) == trig.dying_object() => Some(*new_id),
+        _ => None,
+    });
+    for r in requirements {
+        if let TargetFilter::Card { filter, .. } = &mut r.filter { filter.not_object = card; }
+    }
 }
 
 /// Return up to one target creature card from your graveyard to hand.

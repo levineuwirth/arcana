@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: enchantment_etb_copy,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::DoOncePerTurn,
                 target_requirements: Vec::new(),
             }),
     )
@@ -60,5 +60,9 @@ fn enchantment_etb_copy(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let id = trig.entering_object().unwrap_or(trig.source);
-    vec![Effect::CopyPermanent { target: id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::CopyPermanent { target: id }),
+        otherwise: None,
+    }]
 }

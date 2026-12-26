@@ -49,12 +49,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: etb_counters,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // "up to two other target creatures" — the "other" exclusion
-                // of the source isn't a filter primitive; modeled as up to
-                // two target creatures.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::Any),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Any)
+                            .excluding_source(),
                     ),
                     count: TargetCount::UpTo(2),
                     controller: None,

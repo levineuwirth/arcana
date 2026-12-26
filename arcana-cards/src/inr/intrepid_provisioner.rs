@@ -5,9 +5,8 @@
 //! Oracle:
 //! * Trample — base keyword.
 //! * "When this creature enters, another target Human you control gets
-//!   +2/+2 until end of turn." — targeted ETB pump over a Human you
-//!   control. The "another" self-exclusion is a fidelity partial
-//!   (ObjectFilter has no self-exclude field).
+//!   +2/+2 until end of turn." — targeted ETB pump over another Human you
+//!   control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -58,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(human_filter),
+                filter: TargetFilter::Permanent(human_filter.excluding_source()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

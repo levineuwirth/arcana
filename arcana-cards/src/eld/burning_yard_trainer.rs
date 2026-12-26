@@ -6,7 +6,6 @@
 //! * "When this creature enters, another target Knight you control gets +2/+2
 //!   and gains trample and haste until end of turn." — SelfEnters trigger
 //!   pumping a target Knight you control by +2/+2 with Trample and Haste.
-//!   (The "another" self-exclusion is a minor fidelity gap.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -55,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         trigger_zones: vec![Zone::Battlefield],
         frequency: TriggerFrequency::EachTime,
         target_requirements: vec![TargetRequirement {
-            filter: TargetFilter::Permanent(knight_filter),
+            filter: TargetFilter::Permanent(knight_filter.excluding_source()),
             count: TargetCount::Exactly(1),
             controller: None,
         }],

@@ -27,7 +27,7 @@ use crate::mana::ManaPool;
 use crate::objects::{ObjectArena, ObjectId, GameObject};
 use crate::priority::PriorityState;
 use crate::stack::StackEntry;
-use crate::triggers::{DelayedTrigger, TriggerLedger};
+use crate::triggers::{DelayedTrigger, DoneLedger, TriggerLedger};
 use crate::turn::TurnState;
 use crate::types::PlayerId;
 use crate::zones::{Zone, ZoneKind};
@@ -121,6 +121,9 @@ pub struct GameState {
     /// Fires-per-game ledger for `TriggerFrequency::OncePerGame`.
     /// Cumulative across turns.
     pub triggers_fired_this_game: TriggerLedger,
+    /// What was done this turn by abilities that say "Do this only once
+    /// each turn" (`TriggerFrequency::DoOncePerTurn`).
+    pub done_this_turn: DoneLedger,
     /// Monotonic counter for continuous-effect timestamps (CR 613.7).
     pub timestamp_counter: u64,
     /// Index into [`event_log`] marking how far the engine's
@@ -392,6 +395,7 @@ impl GameState {
             delayed_triggers: Vec::new(),
             triggers_fired_this_turn: TriggerLedger::default(),
             triggers_fired_this_game: TriggerLedger::default(),
+            done_this_turn: DoneLedger::default(),
             timestamp_counter: 0,
             trigger_event_cursor: 0,
             captured_attachment_triggers: Vec::new(),
