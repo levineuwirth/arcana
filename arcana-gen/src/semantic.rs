@@ -736,6 +736,25 @@ pub fn control_for_the_turn_reason(oracle: &str, source: &str) -> Option<String>
     ))
 }
 
+/// "Do this only once each turn" counts what the player does, and "This
+/// ability triggers only once each turn" counts the triggers (CR 603.2h;
+/// A1.5ko): one used for the other, or an action the player is not asked about.
+pub fn once_each_turn_reason(oracle: &str, source: &str) -> Option<String> {
+    let says = oracle.to_lowercase().contains("do this only once each turn");
+    let clean = strip_comments(source);
+    let wrong = match (says, clean.contains("TriggerFrequency::DoOncePerTurn")) {
+        (false, true) => "the card has TriggerFrequency::DoOncePerTurn but the oracle does not say \
+            \"Do this only once each turn\" — use OncePerTurn for \"triggers only once each turn\"",
+        (true, false) => "the oracle says \"Do this only once each turn\" but the card does not — \
+            use TriggerFrequency::DoOncePerTurn, with the action inside Effect::May",
+        (true, true) if !["Effect::May {", "Effect::OptionalPayment {"].iter().any(|e| clean.contains(e)) =>
+            "TriggerFrequency::DoOncePerTurn is used up when the player says yes, and the card \
+            never asks — put the action inside Effect::May",
+        _ => return None,
+    };
+    Some(format!("layer-3 once-each-turn: {wrong}"))
+}
+
 /// A requirement that targets a card in a graveyard and does not say whose
 /// (A1.5cz). `Zone::Graveyard(0)` is the kind of zone, not player 0's, so it
 /// reaches every graveyard whatever the text says.
@@ -843,6 +862,24 @@ mod tests {
             "Until end of turn, each Vampire you control gains \"{T}: Gain control of target creature.\""] {
             assert!(reason(other, "").is_none(), "{other}");
         }
+    }
+
+    #[test]
+    fn once_each_turn_counts_what_the_oracle_counts() {
+        let reason = once_each_turn_reason;
+        let action = "Whenever you gain life, you may draw a card. Do this only once each turn.";
+        let trigger = "Whenever you gain life, draw a card. This ability triggers only once each turn.";
+        let done = "frequency: TriggerFrequency::DoOncePerTurn, vec![Effect::May { player }]";
+        let fired = "frequency: TriggerFrequency::OncePerTurn, vec![Effect::May { player }]";
+        assert!(reason(action, done).is_none());
+        assert!(reason(trigger, fired).is_none());
+        assert!(reason(action, fired).is_some_and(|r| r.contains("but the card does not")));
+        assert!(reason(trigger, done).is_some_and(|r| r.contains("but the oracle does not")));
+        let unasked = "// no Effect::May {\nfrequency: TriggerFrequency::DoOncePerTurn, vec![Effect::DrawCards { player }]";
+        assert!(reason(action, unasked).is_some_and(|r| r.contains("never asks")));
+        // A card in the catalog, and one that says neither.
+        assert!(reason(action, include_str!("../../arcana-cards/src/mh2/nykthos_paragon.rs")).is_none());
+        assert!(reason("Draw a card.", "TriggerFrequency::EachTime").is_none());
     }
 
     #[test]
