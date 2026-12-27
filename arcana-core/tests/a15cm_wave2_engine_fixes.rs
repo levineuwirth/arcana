@@ -12,6 +12,7 @@ use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, GameObject, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry, SpellAbilityDef,
@@ -46,10 +47,12 @@ fn pass_both_until_empty(mut state: GameState, reg: &CardRegistry) -> GameState 
             break;
         }
         let legal = legal_actions(&state, reg);
+        // Abilities go on the stack in the engine's own order.
         let pass = legal
             .iter()
             .find(|a| matches!(a, Action::PassPriority))
             .cloned()
+            .or_else(|| Catchup::new(false).missing(&state))
             .expect("PassPriority available while resolving stack");
         (state, _) = engine::step(state, pass, reg);
     }

@@ -738,7 +738,8 @@ pub fn control_for_the_turn_reason(oracle: &str, source: &str) -> Option<String>
 
 /// Prowess or cascade printed as the card's own keyword and left out
 /// (A1.5le). The engine has both: `KeywordAbility::Prowess` is the whole of
-/// prowess, and cascade is `KeywordAbility::Cascade` with one
+/// prowess, listed once for each printed instance since each is a trigger
+/// of its own (A1.5dv), and cascade is `KeywordAbility::Cascade` with one
 /// `keywords::cascade_trigger_def` for each printed instance. A keyword a
 /// card grants, or gives a token, is in a sentence and is not counted.
 pub fn printed_keyword_reason(oracle: &str, source: &str) -> Option<String> {
@@ -749,10 +750,19 @@ pub fn printed_keyword_reason(oracle: &str, source: &str) -> Option<String> {
         .filter(|item| item.trim() == kw)
         .count();
     let clean = strip_comments(source);
-    if printed("prowess") > 0 && !mentions_variant(&clean, "Prowess") {
+    let prowess = printed("prowess");
+    if prowess > 0 && !mentions_variant(&clean, "Prowess") {
         return Some("layer-3 printed-keyword: the oracle prints prowess but the card does not list \
             KeywordAbility::Prowess — list it in `keywords`; the engine does the rest, so write \
             no SpellCast trigger for it".to_string());
+    }
+    let listed = clean.matches("KeywordAbility::Prowess").count();
+    if prowess > listed {
+        return Some(format!(
+            "layer-3 printed-keyword: the oracle prints prowess {prowess} time(s) but the card \
+             lists KeywordAbility::Prowess {listed} time(s) — list it once for each instance; \
+             each is a trigger of its own, so write no SpellCast trigger for the second"
+        ));
     }
     let cascades = printed("cascade");
     let wired = clean.matches("cascade_trigger_def(").count();
@@ -1287,6 +1297,10 @@ mod tests {
             .is_some_and(|r| r.contains("KeywordAbility::Prowess")));
         // Written out as a trigger: the keyword is still missing.
         assert!(reason("Prowess", "TriggerCondition::SpellCast { .. } effect: prowess_pump").is_some());
+        // "Prowess, prowess" is two instances, each listed.
+        let twice = "Flying, vigilance, prowess, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn twice.)";
+        assert!(reason(twice, listed).is_some_and(|r| r.contains("2 time(s)") && r.contains("Prowess 1 time(s)")));
+        assert!(reason(twice, "keywords: vec![KeywordAbility::Prowess, KeywordAbility::Prowess],").is_none());
         // A token's prowess and a granted prowess are sentences.
         for says in ["Create a 1/1 white Monk creature token with prowess.",
             "Other creatures you control have prowess.",

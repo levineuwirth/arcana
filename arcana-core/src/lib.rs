@@ -15,6 +15,7 @@ pub mod sba;
 pub mod layers;
 mod control;
 pub mod replacement;
+pub(crate) mod trigger_order;
 pub mod triggers;
 pub mod effects;
 pub mod keywords;

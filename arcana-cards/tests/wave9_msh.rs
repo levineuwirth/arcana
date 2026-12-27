@@ -24,6 +24,7 @@ use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -535,6 +536,8 @@ fn crossbones_whiplash_and_hawkeyes_bow_skip_dead_opponents_in_multiplayer() {
         },
         "declare Whiplash attacking",
     );
+    let first = Catchup::new(false).missing(&s).expect("asked for the order of the two");
+    s = engine::step(s, first, &reg).0;
     s = pass_until_choice_or_stack_empty(s, &reg);
     // Whiplash drain: P1 loses 1, P0 gains 1; Hawkeye's Bow ping: P1 takes 1. Dead P2 stays at 5.
     assert_eq!(s.player(0).life, 21, "P0 gained 1 from Whiplash");
@@ -765,11 +768,11 @@ fn thor_odinson_double_prowess_grants_plus_two_plus_two() {
         |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell),
         "cast Vision of Love",
     );
-    // Engine applies KeywordAbility::Prowess (+1/+1) inline on cast, and queues the
-    // second prowess TriggeredAbilityDef on the stack beside Vision of Love.
-    assert_eq!(s.computed_power(thor), Some(5), "4 + 1 from first prowess");
-    assert_eq!(s.computed_toughness(thor), Some(5), "4 + 1 from first prowess");
-    assert_eq!(s.stack_size(), 2, "spell + 2nd prowess trigger on stack");
+    // Each instance of prowess is a trigger on the stack above Vision of Love
+    // (CR 702.108b, A1.5dv); nothing is pumped until they resolve.
+    assert_eq!(s.computed_power(thor), Some(4), "not pumped while the triggers wait");
+    assert_eq!(s.computed_toughness(thor), Some(4), "not pumped while the triggers wait");
+    assert_eq!(s.stack_size(), 3, "spell + two prowess triggers on stack");
     s = pass_until_choice_or_stack_empty(s, &reg);
     assert_eq!(s.computed_power(thor), Some(6), "4 + 2 prowess total");
     assert_eq!(s.computed_toughness(thor), Some(6), "4 + 2 prowess total");

@@ -19,6 +19,7 @@ use arcana_core::engine;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -646,6 +647,8 @@ fn jeskai_ascendancy_pumps_untaps_and_may_loots() {
 
     add_mana(&mut s, 0, ManaColor::Blue, 1);
     let s = cast_card(s, &reg, spell);
+    let first = Catchup::new(false).missing(&s).expect("asked for the order of the two");
+    let (s, _) = engine::step(s, first, &reg);
     assert_eq!(s.stack.len(), 3, "two Ascendancy triggers stacked above spell");
 
     let s = pass_until_choice_or_stack_empty(s, &reg);

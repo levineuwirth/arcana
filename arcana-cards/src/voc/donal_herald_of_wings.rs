@@ -5,10 +5,11 @@
 //! the copy is a 1/1 Spirit in addition to its other types. Do this only once each turn."
 //!
 //! # Notes
-//! GAP: "copy the spell, except the copy is a 1/1 Spirit" — CopySpell effect exists but
-//! modifying the copy's type/PT is not supported. Modeled as CopySpell without modification.
+//! GAP: "except the copy is a 1/1 Spirit in addition to its other types" — CopySpell
+//! cannot change what it copies, so the copy keeps its power, toughness and types.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -43,10 +44,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(ObjectFilter {
-                        types_any: Some(TypeLine::CREATURE.into()),
-                        ..Default::default()
-                    }),
+                    filter: Some(
+                        ObjectFilter::creature()
+                            .without_supertypes(SupertypeSet(SupertypeSet::LEGENDARY))
+                            .with_keyword(KeywordAbility::Flying),
+                    ),
                     caster: ControllerConstraint::You,
                 },
                 intervening_if: None,
@@ -63,12 +65,10 @@ fn flying_creature_copy(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "copy it as a 1/1 Spirit" — CopySpell doesn't support type/PT override.
-    // GAP: filter for "nonlegendary + flying" creature spells — ObjectFilter can't check
-    // supertypes or keywords on the stack object.
+    let GameEvent::SpellCast { object_id, .. } = &trig.trigger_event else { return Vec::new(); };
     vec![Effect::May {
         player: trig.controller,
-        then: Box::new(Effect::CopySpell { target: trig.source }),
+        then: Box::new(Effect::CopySpell { target: *object_id }),
         otherwise: None,
     }]
 }
