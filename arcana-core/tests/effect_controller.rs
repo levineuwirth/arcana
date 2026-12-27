@@ -125,7 +125,7 @@ fn readers() -> Vec<(&'static str, Build, Ask)> {
                 src, ObjectFilter::default(), ControllerConstraint::You, -1, TURN),
             |t| t.s.spell_cost_delta(&creature_chars(), 0) == -1 && t.s.spell_cost_delta(&creature_chars(), 1) == 0),
         ("ability_cost_delta", |src| ContinuousEffect::ability_cost_modifier(src, you(), -1, TURN),
-            |t| t.s.ability_cost_delta(t.mine) == -1 && t.s.ability_cost_delta(t.theirs) == 0),
+            |t| t.s.ability_cost_delta(t.mine, false) == -1 && t.s.ability_cost_delta(t.theirs, false) == 0),
         ("attack_tax_total", |src| ContinuousEffect::attack_tax(src, 2, TURN),
             |t| t.s.attack_tax_total(0) == 2 && t.s.attack_tax_total(1) == 0),
         ("granted_activated_for", |src| ContinuousEffect::filtered_grant_activated(src, you(), ActivatedAbilityDef {
