@@ -6,7 +6,6 @@
 //! legal if the engine lists it.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use arcana_core::actions::{
     Action, AdditionalCostPayment, CardDestination, CastModifier, ChoiceAction, ChoiceFollowUp,
@@ -17,7 +16,7 @@ use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine;
 use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
-use arcana_core::legal_actions::{auto_tap_for, is_mana_activation, legal_actions};
+use arcana_core::legal_actions::{auto_tap_for, check_action, is_mana_activation, legal_actions};
 use arcana_core::mana::ManaCost;
 use arcana_core::priority::SpecialAction;
 use arcana_core::objects::{Characteristics, ObjectId};
@@ -649,15 +648,12 @@ impl<'a> Game<'a> {
     }
 
     /// The engine lists one set of cards for the bottom and takes any legal
-    /// one, so what it refuses is what it panics on, as for any action it did
-    /// not list.
+    /// one.
     fn bottom_cards(&mut self) -> Result<bool> {
         let p = self.state.priority_player();
         let Some((refused, chosen)) = self.answers[p as usize].bottom() else { return Ok(false) };
-        let takes = |g: &Self, ids: &[ObjectId]| {
-            let (state, a) = (g.state.clone(), Action::BottomCards(ids.to_vec()));
-            catch_unwind(AssertUnwindSafe(|| engine::step(state, a, g.registry))).is_ok()
-        };
+        let takes = |g: &Self, ids: &[ObjectId]|
+            check_action(&g.state, &Action::BottomCards(ids.to_vec()), g.registry).is_ok();
         if let Some(no) = refused {
             if takes(self, &self.picked(p, &no)?) {
                 return Err(Fail(format!("accepted {no:?} for the bottom")));

@@ -12,6 +12,7 @@
 
 use arcana_cards::{register_seed, SeedIds};
 use arcana_core::engine::step;
+use arcana_core::legal_actions::check_action;
 use arcana_core::objects::GameObject;
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
@@ -1571,19 +1572,11 @@ fn serra_angel_attacks_without_tapping_and_is_unblockable_by_ground() {
         "Serra Angel has Vigilance; attacking must not tap it");
 
     s.enter_declare_blockers();
-    s.apply_declared_blockers(vec![
-        arcana_core::combat::BlockerDeclaration {
-            blocker: bears, blocking: angel,
-        },
-    ]);
-
-    // CR 702.9b — Flying: a ground creature without Reach/Flying
-    // cannot block, so the declaration is rejected and the attacker
-    // remains unblocked.
-    let combat = s.combat.as_ref().unwrap();
-    assert!(combat.blockers.is_empty(),
-        "Bears (no Flying, no Reach) must not block a Flying attacker");
-    assert!(!combat.attacker(angel).unwrap().is_blocked);
+    s.priority.give_to(1);
+    // CR 702.9b — Flying: a ground creature without Reach/Flying cannot block.
+    let ground = Action::DeclareBlockers { blockers: vec![
+        arcana_core::combat::BlockerDeclaration { blocker: bears, blocking: angel }] };
+    assert_eq!(check_action(&s, &ground, &registry).unwrap_err().to_string(), "a blocker can't block that attacker");
 }
 
 #[test]
@@ -1777,9 +1770,7 @@ fn abrade_mode_1_destroys_target_artifact() {
 
 #[test]
 fn abrade_mode_validation_rejects_empty_mode_choice() {
-    // Modal spell cast with `modes: vec![]` must be rejected by
-    // apply_cast_spell — the engine keeps its invariants (no mana
-    // spent, no spell on stack).
+    // A modal spell can't be cast with `modes: vec![]`.
     let (mut s, registry, ids) = fresh_game();
     let abrade = put_in_hand(&mut s, &registry, 0, ids.abrade);
     let bears = put_on_battlefield(&mut s, &registry, 1, ids.grizzly_bears);
@@ -1787,7 +1778,6 @@ fn abrade_mode_validation_rejects_empty_mode_choice() {
     give_mana(&mut s, 0, ManaColor::Colorless, 1);
     priority_to_main(&mut s, 0);
 
-    let pool_before = s.player(0).mana_pool.total();
     let cast = Action::CastSpell {
         object_id: abrade,
         targets: arcana_core::targets::TargetSelection {
@@ -1806,11 +1796,7 @@ fn abrade_mode_validation_rejects_empty_mode_choice() {
         cast_modifier: arcana_core::actions::CastModifier::None,
         cost_reductions: arcana_core::actions::CostReductions::default(),
     };
-    let (s, _) = step(s, cast, &registry);
-    assert!(s.stack_is_empty(),
-        "rejected modal cast must not put the spell on the stack");
-    assert_eq!(s.player(0).mana_pool.total(), pool_before,
-        "rejected modal cast must not spend mana");
+    assert_eq!(check_action(&s, &cast, &registry).unwrap_err().to_string(), "it needs one choice of modes");
 }
 
 #[test]
@@ -2353,10 +2339,7 @@ fn burst_lightning_both_variants_offered_when_affordable() {
 
 #[test]
 fn burst_lightning_apply_rejects_kicker_flag_without_keyword() {
-    // Belt-and-suspenders: if an agent hand-crafts a CastSpell with
-    // AdditionalCostPayment::Kicker on a card that lacks the Kicker
-    // keyword (Lightning Bolt), apply_cast_spell silently rejects.
-    // The card stays in hand and no spell reaches the stack.
+    // A card without the Kicker keyword (Lightning Bolt) can't be kicked.
     let (mut s, registry, ids) = fresh_game();
     let bolt = put_in_hand(&mut s, &registry, 0, ids.lightning_bolt);
     let bears = put_on_battlefield(&mut s, &registry, 1, ids.grizzly_bears);
@@ -2384,12 +2367,7 @@ fn burst_lightning_apply_rejects_kicker_flag_without_keyword() {
         cast_modifier: arcana_core::actions::CastModifier::None,
         cost_reductions: arcana_core::actions::CostReductions::default(),
     };
-    let (s, _) = step(s, cast, &registry);
-
-    assert!(s.stack_is_empty(),
-        "bogus Kicker on non-kicker card must be rejected — stack stays empty");
-    assert!(s.objects.objects_in_zone(Zone::Hand(0)).any(|o| o.id == bolt),
-        "Lightning Bolt stays in hand after silent rejection");
+    assert_eq!(check_action(&s, &cast, &registry).unwrap_err().to_string(), "it has no kicker");
 }
 
 // ---------------------------------------------------------------------
@@ -3272,7 +3250,7 @@ fn singleton_block_action_for(
 }
 
 #[test]
-fn menace_apply_drops_single_blocker_declaration() {
+fn menace_refuses_a_single_blocker() {
     let (mut s, registry, ids) = fresh_game();
     let crasher = put_on_battlefield(&mut s, &registry, 0, ids.ahn_crop_crasher);
     let bears = put_on_battlefield(&mut s, &registry, 1, ids.grizzly_bears);
@@ -3287,20 +3265,11 @@ fn menace_apply_drops_single_blocker_declaration() {
         },
     ]);
     s.enter_declare_blockers();
-    // Submit a single-blocker declaration — the generalized
-    // constraint check must drop it because Menace's
-    // min_blockers=2 is unsatisfied.
-    s.apply_declared_blockers(vec![
-        arcana_core::combat::BlockerDeclaration {
-            blocker: bears, blocking: crasher,
-        },
-    ]);
-
-    let combat = s.combat.as_ref().unwrap();
-    assert!(combat.blockers.is_empty(),
-        "single blocker on a Menace attacker must be dropped");
-    assert!(!combat.attacker(crasher).unwrap().is_blocked,
-        "attacker remains unblocked when the declaration is dropped");
+    s.priority.give_to(1);
+    let alone = Action::DeclareBlockers { blockers: vec![
+        arcana_core::combat::BlockerDeclaration { blocker: bears, blocking: crasher }] };
+    assert_eq!(check_action(&s, &alone, &registry).unwrap_err().to_string(),
+        "an attacker can't be blocked by that many creatures");
 }
 
 #[test]

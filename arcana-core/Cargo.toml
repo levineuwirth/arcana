@@ -18,9 +18,6 @@ tracing = { workspace = true }
 [features]
 # Outcome-blind diagnostic counters (`diag.rs`); off by default.
 diag = []
-# Counts the actions sent to `step` that `legal_actions` does not list
-# (`off_list.rs`); off by default.
-off-list = []
 
 [dev-dependencies]
 proptest = "1"

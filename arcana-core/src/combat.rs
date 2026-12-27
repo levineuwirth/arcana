@@ -292,7 +292,6 @@ pub fn legal_block_declaration(
     defender: PlayerId,
     chosen: &[BlockerDeclaration],
 ) -> Option<Action> {
-    use crate::collections::{HashMap, HashSet};
     let combat = state.combat.as_ref()?;
     // Blocks are declared once, by the defender, as the step begins: not in
     // the priority windows before and after, where the defender is also the
@@ -302,33 +301,7 @@ pub fn legal_block_declaration(
     {
         return None;
     }
-    let mut seen: HashSet<ObjectId> = HashSet::default();
-    let mut per_attacker: HashMap<ObjectId, u32> = HashMap::default();
-    for d in chosen {
-        let blk = state.objects.get(d.blocker)?;
-        if blk.controller != defender || !state.can_block_at_all(d.blocker) {
-            return None;
-        }
-        if !combat.is_attacker(d.blocking) {
-            return None;
-        }
-        if !state.blocker_eligible(d.blocker, d.blocking) {
-            return None;
-        }
-        // CR 509.1a — a creature blocks only one attacker (no multi-block
-        // grants modeled yet).
-        if !seen.insert(d.blocker) {
-            return None;
-        }
-        *per_attacker.entry(d.blocking).or_insert(0) += 1;
-    }
-    // Menace / max-blockers: each blocked attacker's blocker count must be
-    // within its constraints (unblocked attackers — count 0 — are always ok).
-    for (atk, count) in &per_attacker {
-        if !state.block_constraints(*atk).allows_block_count(*count) {
-            return None;
-        }
-    }
+    crate::legal_actions::check_block(state, defender, chosen).ok()?;
     Some(Action::DeclareBlockers { blockers: chosen.to_vec() })
 }
 
@@ -658,65 +631,35 @@ impl GameState {
     ///   for the batch.
     /// - Advances the combat phase to `PostDeclareAttackers`.
     ///
-    /// Invalid entries (missing object, not a creature, already
-    /// tapped, or summoning-sick) are silently skipped — the
-    /// legal-action enumerator is the canonical gate.
+    /// The attack is legal ([`crate::legal_actions::check_action`]). A build
+    /// with debug assertions asks that again, all but whether it is time to
+    /// attack, for the tests that call this directly.
     pub fn apply_declared_attackers(&mut self, decls: Vec<AttackerDeclaration>) {
+        if cfg!(debug_assertions) {
+            if let Err(why) = crate::legal_actions::check_attack(self, self.active_player(), &decls) {
+                panic!("illegal attack: {why}: {decls:?}");
+            }
+        }
         // Ensure combat state exists.
         if self.combat.is_none() { self.combat = Some(CombatState::new()); }
 
-        // Validate and build AttackerInfos.
         let mut infos: Vec<AttackerInfo> = Vec::with_capacity(decls.len());
         let mut events: Vec<GameEvent> = Vec::new();
         let mut tap_ids: Vec<ObjectId> = Vec::new();
 
         for d in &decls {
-            let Some(obj) = self.objects.get(d.attacker) else { continue; };
-            // Every gate here must match `legal_actions::can_attack` so a
-            // malicious or buggy agent can't smuggle an illegal attacker
-            // past the apply path:
-            //
-            // * summoning sickness (CR 302.1), overridden by Haste (CR 702.10b)
-            // * Defender (CR 702.3b)
-            // * Pacifism-style "can't attack" continuous effects
-            //
-            // All three go through the layer-aware `has_keyword` /
-            // `cant_attack` dispatch so granted variants (e.g. an
-            // opponent's Lure-adjacent effect granting Defender, or a
-            // Pacifism enchantment installing `CantAttack`) compose
-            // the same as printed ones. Keyword-query layer audit:
-            // clean as of 2026-04-20.
-            let sick_and_no_haste = obj.status.summoning_sick
-                && !self.has_keyword(d.attacker, &KeywordAbility::Haste);
-            let has_defender = self.has_keyword(
-                d.attacker, &KeywordAbility::Defender);
-            let restricted = self.cant_attack(d.attacker);
-            let attacker_controller = obj.controller;
-            if !self.is_creature_now(d.attacker)
-                || !obj.zone.is_battlefield()
-                || obj.is_tapped()
-                || sick_and_no_haste
-                || has_defender
-                || restricted
-            {
-                continue;
-            }
             // Ghostly Prison / Propaganda (CR 508.1e): attacking a
-            // taxed player costs {N} per attacker, paid HERE from the
-            // attacker's FLOATED pool once every other gate has
-            // passed — no float, no attack. Since pools empty as each
-            // step ends (CR 500.5) nothing is floating at the
-            // declaration, which offers no mana ability beside it
+            // taxed player costs {N} per attacker, paid here from the
+            // attacker's FLOATED pool — no float, no attack. Since pools
+            // empty as each step ends (CR 500.5) nothing is floating at
+            // the declaration, which offers no mana ability beside it
             // (CR 508.1i), so a taxed player cannot be attacked until
             // it does (A1.5cf).
             if let DefendingEntity::Player(p) = &d.defending {
                 let tax = self.attack_tax_total(*p) as usize;
-                if tax > 0
-                    && !self.player_mut(attacker_controller)
-                        .mana_pool.remove_any(tax)
-                {
-                    continue;
-                }
+                let active = self.active_player();
+                let paid = tax == 0 || self.player_mut(active).mana_pool.remove_any(tax);
+                assert!(paid, "a legal attack is paid for");
             }
             // Determine the defending player from the declaration.
             let (defending_player, defending_pw) = match d.defending {
@@ -986,34 +929,28 @@ impl GameState {
     ///   the batch.
     /// - Advances the phase to `PostDeclareBlockers`.
     ///
-    /// Invalid entries are silently skipped (see
-    /// [`Self::apply_declared_attackers`]).
+    /// The block is legal, as for [`Self::apply_declared_attackers`].
     pub fn apply_declared_blockers(&mut self, decls: Vec<BlockerDeclaration>) {
         // Ensure combat exists — otherwise declarations are meaningless.
         if self.combat.is_none() { return; }
 
-        // First pass: validate against current state + combat.attackers.
-        let mut valid: Vec<BlockerDeclaration> = Vec::with_capacity(decls.len());
-        for d in &decls {
-            if !self.can_block_at_all(d.blocker) { continue; }
-            let combat = self.combat.as_ref().unwrap();
-            if !combat.is_attacker(d.blocking) { continue; }
-            // A creature can only block once; skip duplicates.
-            if valid.iter().any(|v| v.blocker == d.blocker) { continue; }
-            // CR 509.1b — per-pairing evasion (Flying/Reach,
-            // Protection, Fear, Intimidate, Shadow, Horsemanship,
-            // Skulk). Shared with the legal-action enumerator.
-            if !self.blocker_eligible(d.blocker, d.blocking) { continue; }
-            valid.push(d.clone());
+        if cfg!(debug_assertions) {
+            if let Err(why) = crate::legal_actions::check_block(self, self.blocking_player(), &decls) {
+                panic!("illegal block: {why}: {decls:?}");
+            }
         }
+        let mut valid = decls.clone();
 
         // CR 702.39a — Provoke: a creature under a must-block
         // requirement blocks the named attacker this combat *if
         // able*. Phase-1 enforces by auto-injecting the forced block
-        // (apply_declared_blockers filters rather than rejects, so we
-        // add rather than reject-and-reprompt). "Able" = the same
+        // rather than by refusing a block without it. "Able" = the same
         // gate as a player-declared block; a creature already
-        // blocking something keeps that choice (not double-forced).
+        // blocking something keeps that choice (not double-forced), and
+        // blocks that leave an attacker with a number of blockers it
+        // doesn't allow (CR 702.110 Menace and future variants, see
+        // [`AttackerBlockConstraints`]) are not forced: the declared ones
+        // stand.
         let forced: Vec<(ObjectId, ObjectId)> = self.combat.as_ref()
             .map(|c| c.must_block.clone()).unwrap_or_default();
         for (b, a) in forced {
@@ -1027,32 +964,16 @@ impl GameState {
             }
         }
 
-        // Aggregate block-count enforcement (CR 702.110 Menace and
-        // future variants). Per-attacker: count declared blockers,
-        // compare against the attacker's
-        // [`AttackerBlockConstraints`]. Violators (counts below
-        // `min_blockers` or above `max_blockers`) drop all their
-        // blocker declarations — same shape as the previous
-        // Menace-specific check, but now factored to handle every
-        // constraint keyword through a single path.
-        let constraint_violators: Vec<ObjectId> = {
-            let mut violators = Vec::new();
-            let mut seen: crate::collections::HashSet<ObjectId>
-                = crate::collections::HashSet::default();
-            for d in &valid {
-                if !seen.insert(d.blocking) { continue; }
-                let constraints = self.block_constraints(d.blocking);
-                let count = valid.iter()
-                    .filter(|v| v.blocking == d.blocking).count() as u32;
-                if !constraints.allows_block_count(count) {
-                    violators.push(d.blocking);
-                }
-            }
-            violators
-        };
-        if !constraint_violators.is_empty() {
-            valid.retain(|d| !constraint_violators.contains(&d.blocking));
-        }
+        let not_allowed: Vec<ObjectId> = valid[decls.len()..].iter().map(|d| d.blocking)
+            .filter(|&attacker| {
+                let count = valid.iter().filter(|v| v.blocking == attacker).count() as u32;
+                !self.block_constraints(attacker).allows_block_count(count)
+            }).collect();
+        let mut at = 0;
+        valid.retain(|d| {
+            at += 1;
+            at <= decls.len() || !not_allowed.contains(&d.blocking)
+        });
 
         // Second pass: update combat state + emit per-pairing events.
         let mut blocker_infos: Vec<BlockerInfo> = Vec::with_capacity(valid.len());
@@ -1521,6 +1442,20 @@ mod tests {
         }
     }
 
+    /// Why these creatures can't attack player 1 together.
+    fn refused_attack(s: &GameState, attackers: &[ObjectId]) -> String {
+        let decls: Vec<_> = attackers.iter()
+            .map(|&attacker| AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) }).collect();
+        crate::legal_actions::check_attack(s, 0, &decls).expect_err("the attack is not legal").to_string()
+    }
+
+    /// Why player 1 can't make these blocks, each a blocker and an attacker.
+    fn refused_block(s: &GameState, pairs: &[(ObjectId, ObjectId)]) -> String {
+        let decls: Vec<_> = pairs.iter()
+            .map(|&(blocker, blocking)| BlockerDeclaration { blocker, blocking }).collect();
+        crate::legal_actions::check_block(s, 1, &decls).expect_err("the block is not legal").to_string()
+    }
+
     fn put_creature(s: &mut GameState, owner: PlayerId, p: i32, t: i32) -> ObjectId {
         let id = s.allocate_object_id();
         let mut obj = GameObject::new(id, owner, Zone::Battlefield, 1, creature_chars(p, t));
@@ -1601,7 +1536,7 @@ mod tests {
     }
 
     #[test]
-    fn declare_attackers_filters_invalid() {
+    fn an_attack_with_one_that_cannot_is_refused_whole() {
         let mut s = GameState::new(2, 0);
         s.begin_combat();
         // Summoning-sick → invalid attacker.
@@ -1611,19 +1546,18 @@ mod tests {
         let tapped = put_creature(&mut s, 0, 2, 2);
         s.objects.get_mut(tapped).unwrap().tap();
 
-        s.apply_declared_attackers(vec![
-            AttackerDeclaration { attacker: sick, defending: DefendingEntity::Player(1) },
-            AttackerDeclaration { attacker: tapped, defending: DefendingEntity::Player(1) },
-        ]);
-        assert!(s.combat.as_ref().unwrap().attackers.is_empty());
+        let fresh = put_creature(&mut s, 0, 2, 2);
+        ready(fresh, &mut s);
+
+        // One that can't attack refuses the attack, whoever goes with it.
+        for bad in [sick, tapped, 999] {
+            assert_eq!(refused_attack(&s, &[fresh, bad]), "an attacker can't attack");
+        }
     }
 
-    /// CR 702.3b — a creature with Defender can't attack. The apply
-    /// path must silently drop a Defender declaration even though the
-    /// creature is otherwise eligible; otherwise an agent feeding raw
-    /// declarations could bypass `legal_actions::can_attack`.
+    /// CR 702.3b — a creature with Defender can't attack.
     #[test]
-    fn declare_attackers_drops_defender_keyword() {
+    fn declare_attackers_refuses_defender_keyword() {
         let mut s = GameState::new(2, 0);
         s.begin_combat();
         let wall = put_creature(&mut s, 0, 0, 4);
@@ -1631,26 +1565,13 @@ mod tests {
         s.objects.get_mut(wall).unwrap().characteristics.keywords
             .push(KeywordAbility::Defender);
 
-        s.apply_declared_attackers(vec![AttackerDeclaration {
-            attacker: wall,
-            defending: DefendingEntity::Player(1),
-        }]);
-
-        assert!(s.combat.as_ref().unwrap().attackers.is_empty(),
-            "Defender creature must not be recorded as attacker");
-        assert!(!s.objects.get(wall).unwrap().is_tapped(),
-            "dropped attacker must not be tapped");
-        assert!(!s.event_log.iter().any(|e|
-            matches!(e, GameEvent::CreatureAttacks { attacker, .. }
-                if *attacker == wall)),
-            "no CreatureAttacks event for a dropped Defender attacker");
+        assert_eq!(refused_attack(&s, &[wall]), "an attacker can't attack");
     }
 
     /// CR 509.1a — a Pacifism-style "can't attack" continuous effect
-    /// blocks attack declaration. Apply-path re-check mirrors
-    /// `legal_actions::can_attack`.
+    /// blocks attack declaration.
     #[test]
-    fn declare_attackers_drops_cant_attack_restriction() {
+    fn declare_attackers_refuses_cant_attack_restriction() {
         use crate::effects::Effect;
         use crate::layers::Duration;
         let mut s = GameState::new(2, 0);
@@ -1663,15 +1584,7 @@ mod tests {
         }.execute(&mut s);
         assert!(s.cant_attack(atk), "test precondition");
 
-        s.apply_declared_attackers(vec![AttackerDeclaration {
-            attacker: atk,
-            defending: DefendingEntity::Player(1),
-        }]);
-
-        assert!(s.combat.as_ref().unwrap().attackers.is_empty(),
-            "cant_attack creature must not be recorded as attacker");
-        assert!(!s.objects.get(atk).unwrap().is_tapped(),
-            "dropped attacker must not be tapped");
+        assert_eq!(refused_attack(&s, &[atk]), "an attacker can't attack");
     }
 
     #[test]
@@ -1818,7 +1731,7 @@ mod tests {
     }
 
     #[test]
-    fn declare_blockers_filters_tapped_or_missing() {
+    fn declare_blockers_refuses_tapped_or_missing() {
         let mut s = GameState::new(2, 0);
         s.begin_combat();
         let atk = put_creature(&mut s, 0, 3, 3);
@@ -1831,15 +1744,12 @@ mod tests {
         let tapped_blk = put_creature(&mut s, 1, 2, 2);
         s.objects.get_mut(tapped_blk).unwrap().tap();
 
-        s.apply_declared_blockers(vec![
-            BlockerDeclaration { blocker: tapped_blk, blocking: atk },
-            BlockerDeclaration { blocker: 999, blocking: atk }, // missing
-        ]);
-        assert!(s.combat.as_ref().unwrap().blockers.is_empty());
+        assert_eq!(refused_block(&s, &[(tapped_blk, atk)]), "a blocker can't block");
+        assert_eq!(refused_block(&s, &[(999, atk)]), "a blocker isn't controlled by the defending player");
     }
 
     #[test]
-    fn declare_blockers_ignores_duplicate_blocker_entries() {
+    fn declare_blockers_refuses_duplicate_blocker_entries() {
         let mut s = GameState::new(2, 0);
         s.begin_combat();
         let atk = put_creature(&mut s, 0, 3, 3);
@@ -1851,11 +1761,7 @@ mod tests {
 
         let blk = put_creature(&mut s, 1, 2, 2);
         ready(blk, &mut s);
-        s.apply_declared_blockers(vec![
-            BlockerDeclaration { blocker: blk, blocking: atk },
-            BlockerDeclaration { blocker: blk, blocking: atk }, // dup
-        ]);
-        assert_eq!(s.combat.as_ref().unwrap().blockers.len(), 1);
+        assert_eq!(refused_block(&s, &[(blk, atk), (blk, atk)]), "a blocker is named twice");
     }
 
     #[test]
@@ -1873,14 +1779,7 @@ mod tests {
 
         let ground = put_creature(&mut s, 1, 2, 2);
         ready(ground, &mut s);
-        s.apply_declared_blockers(vec![BlockerDeclaration {
-            blocker: ground, blocking: atk,
-        }]);
-
-        // Ground blocker was rejected — attacker remains unblocked.
-        let combat = s.combat.as_ref().unwrap();
-        assert!(combat.blockers.is_empty());
-        assert!(!combat.attacker(atk).unwrap().is_blocked);
+        assert_eq!(refused_block(&s, &[(ground, atk)]), "a blocker can't block that attacker");
     }
 
     #[test]
@@ -1922,11 +1821,7 @@ mod tests {
 
         let blk = put_creature(&mut s, 1, 2, 2);
         ready(blk, &mut s);
-        s.apply_declared_blockers(vec![BlockerDeclaration {
-            blocker: blk, blocking: atk,
-        }]);
-        // Menace: single blocker dropped.
-        assert!(s.combat.as_ref().unwrap().blockers.is_empty());
+        assert_eq!(refused_block(&s, &[(blk, atk)]), "an attacker can't be blocked by that many creatures");
     }
 
     // --- CR 702.14 Landwalk ------------------------------------------------
@@ -1977,12 +1872,7 @@ mod tests {
 
         let blk = put_creature(&mut s, 1, 2, 2);
         ready(blk, &mut s);
-        s.apply_declared_blockers(vec![BlockerDeclaration {
-            blocker: blk, blocking: atk,
-        }]);
-        // Landwalk: the declared blocker is dropped.
-        assert!(s.combat.as_ref().unwrap().blockers.is_empty());
-        assert!(!s.combat.as_ref().unwrap().attacker(atk).unwrap().is_blocked);
+        assert_eq!(refused_block(&s, &[(blk, atk)]), "an attacker can't be blocked by that many creatures");
     }
 
     /// Landwalk reads the defender's lands as they are now: an artifact an
@@ -2138,11 +2028,7 @@ mod tests {
         s.enter_declare_blockers();
         let green = put_creature(&mut s, 1, 2, 2);
         ready(green, &mut s);
-        s.apply_declared_blockers(vec![BlockerDeclaration {
-            blocker: green, blocking: atk,
-        }]);
-        // Non-artifact non-black blocker rejected by the shared filter.
-        assert!(s.combat.as_ref().unwrap().blockers.is_empty());
+        assert_eq!(refused_block(&s, &[(green, atk)]), "a blocker can't block that attacker");
     }
 
     #[test]
@@ -3361,14 +3247,7 @@ mod tests {
         s.add_continuous_effect(
             ContinuousEffect::cant_be_blocked(atk, atk, Duration::EndOfTurn));
         s.enter_declare_blockers();
-        s.apply_declared_blockers(vec![
-            BlockerDeclaration { blocker: blk, blocking: atk },
-        ]);
-        // The block must not stick — the attacker stays unblocked.
-        let combat = s.combat.as_ref().unwrap();
-        let atk_info = combat.attackers.iter().find(|a| a.object_id == atk).unwrap();
-        assert!(atk_info.blocked_by.is_empty(),
-            "a can't-be-blocked attacker takes no blockers");
+        assert_eq!(refused_block(&s, &[(blk, atk)]), "an attacker can't be blocked by that many creatures");
     }
 
     // --- incremental-combat helpers ----------------------------------------

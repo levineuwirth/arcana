@@ -19,7 +19,7 @@
 //!   the new state. Out-of-range `N` → 400.
 //! * `POST /combat` → body `{ "kind":"attackers", "attackers":[…] }` or
 //!   `{ "kind":"blockers", "blockers":[…] }`, the incremental combat builder's
-//!   declaration; matched against the legal enumeration. Illegal set → 400.
+//!   declaration; checked against the rules. Illegal set → 400.
 //! * `POST /autotap`→ body `{ "object_id": N }`, MTGA-style "click to play":
 //!   auto-tap mana for hand card N and cast/play it (or float mana and surface
 //!   the cast variants if a choice remains). Not playable → 400.

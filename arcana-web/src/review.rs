@@ -22,7 +22,7 @@ use arcana_ai::plays::top_candidates;
 use arcana_ai::review::{self as rules, taps_attackers};
 use arcana_ai::search::PimcPolicy;
 use arcana_core::actions::Action;
-use arcana_core::engine::{new_game_first_player, step, EngineYield};
+use arcana_core::engine::{new_game_first_player, step, try_step, EngineYield};
 use arcana_core::legal_actions::is_mana_activation;
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::describe_action;
@@ -165,7 +165,7 @@ pub fn replays(
         if *player != m.by || choices != m.legal || kind(a, &state, reg) != m.kind {
             return Err(CHANGED.into());
         }
-        (state, yld) = step(state, a.clone(), reg);
+        (state, yld) = try_step(&state, a.clone(), reg).map_err(|_| CHANGED)?;
     }
     if upto == game.actions.len() {
         let winner = match &yld {

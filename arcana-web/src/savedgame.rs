@@ -23,7 +23,7 @@ use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use arcana_core::actions::Action;
-use arcana_core::engine::{new_game_first_player, step, EngineYield};
+use arcana_core::engine::{new_game_first_player, try_step, EngineYield};
 use arcana_core::legal_actions::is_mana_activation;
 use arcana_core::objects::{GameObject, ObjectId};
 use arcana_core::record::GameRecord;
@@ -378,7 +378,13 @@ pub fn capture(
             prompt: decision_prompt(&state, reg, *player),
             legal: real.len(), choices,
         });
-        (state, yld) = step(state, a.clone(), reg);
+        match try_step(&state, a.clone(), reg) {
+            Ok(next) => (state, yld) = next,
+            Err(why) => {
+                incomplete = Some(format!("move {} of {} is not legal in the replay: {why}", n + 1, record.actions.len()));
+                break;
+            }
+        }
     }
     let end = album.position(&state, reg);
     let got = match &yld { EngineYield::GameOver(r) => Some(r.clone()), _ => None };

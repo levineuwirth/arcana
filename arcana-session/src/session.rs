@@ -107,7 +107,6 @@ impl GameSession {
     /// of any events emitted by the step.
     ///
     /// [`run`]: Self::run
-    #[cfg_attr(feature = "off-list", track_caller)]
     pub fn apply(&mut self, action: Action) {
         if self.history_depth > 0 {
             if self.history.len() == self.history_depth {
