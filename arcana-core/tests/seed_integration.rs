@@ -4931,13 +4931,9 @@ fn bonesplitter_attached_to_non_creature_detaches_via_sba() {
     // Second Bonesplitter as the illegal target (artifact, non-creature).
     let other_artifact = put_on_battlefield(&mut s, &registry, 0, ids.bonesplitter);
 
-    // Force-attach skipping the normal equip-cost pipeline.
-    arcana_core::effects::Effect::Attach {
-        equipment_or_aura: bones,
-        target: other_artifact,
-    }.execute(&mut s);
-    assert_eq!(s.objects.get(bones).unwrap().attached_to, Some(other_artifact),
-        "pre-SBA: forced attachment in place");
+    // Forced onto it: no effect would attach it there (CR 701.3b).
+    s.objects.get_mut(bones).unwrap().attach_to(other_artifact);
+    s.objects.get_mut(other_artifact).unwrap().attachments.push(bones);
 
     // SBA pass — CR 704.5q detaches.
     arcana_core::sba::apply_state_based_actions(&mut s);

@@ -45,7 +45,7 @@ scenarios/cards/aether-gale.yaml	partial-illegal-targets-returns-remaining-legal
 scenarios/cards/aether-gale.yaml	requires-six-different-nonland-permanent-targets	fail	untriaged	step 8 cast: refused a legal move: Cast(Play { card: "gale", targets: Some(["cub_a", "cub_b", "gear", "gear_b", "lions_a", "lions_b"]), pay: Some(["i1", "i2", "
 scenarios/cards/aether-helix.yaml	cannot-cast-without-permanent-on-battlefield	unsupported	adapter	activate.mana
 scenarios/cards/aether-meltdown.yaml	illegal-creature-target-on-resolution-gives-no-energy	partial	adapter	player.counters
-scenarios/cards/aether-meltdown.yaml	illegal-vehicle-target-on-resolution-gives-no-energy	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "meltdown_a", targets: Some(["caravan_a"]), pay: Some(["i1", "i2"]), x: None })
+scenarios/cards/aether-meltdown.yaml	illegal-vehicle-target-on-resolution-gives-no-energy	partial	adapter	player.counters
 scenarios/cards/aether-membrane.yaml	does-not-return-blocked-creature-that-left-battlefield	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/cards/aether-membrane.yaml	returns-blocked-creature-even-if-membrane-dies	fail	untriaged	step 8 expect: 0 on the stack, not 1
 scenarios/cards/aetherflame-wall.yaml	blocks-both-shadow-and-nonshadow-creatures	fail	untriaged	step 2 block: refused a legal move: Block([("wall_a", "cutthroat"), ("wall_b", "cub")])
@@ -273,8 +273,6 @@ scenarios/cards/befoul.yaml	illegal-targets-at-cast-and-becoming-black-creature-
 scenarios/cards/benalish-commander.yaml	last-time-counter-cast-trigger-ordered-before-token-trigger	fail	untriaged	step 3 expect: 0 on the stack, not 2
 scenarios/cards/benalish-commander.yaml	last-time-counter-token-trigger-ordered-before-cast-trigger	unsupported	adapter	special
 scenarios/cards/benthic-biomancer.yaml	draw-and-discard-happen-in-one-resolution-before-triggers-stack	fail	untriaged	step 8 expect: drawn_card zone is graveyard, not exile; drawn_card counters is {}, not stash: 1
-scenarios/cards/betrayal.yaml	sba-puts-betrayal-in-graveyard-when-controller-gains-control-of-creature	fail	untriaged	step 8 expect: betrayal zone is battlefield, not graveyard
-scenarios/cards/betrayal.yaml	sba-puts-betrayal-in-graveyard-when-opponent-gains-control-of-betrayal	fail	untriaged	step 3 expect: betrayal zone is battlefield, not graveyard; alice's graveyard: betrayal breaks includes
 scenarios/cards/billowing-shriekmass.yaml	enters-mill-reaches-threshold	fail	untriaged	step 5 expect: shriekmass power is Some(2), not 4; shriekmass toughness is Some(3), not 4
 scenarios/cards/billowing-shriekmass.yaml	losing-threshold-makes-marked-damage-lethal	fail	untriaged	step 0 expect: shriekmass power is Some(2), not 4; shriekmass toughness is Some(3), not 4
 scenarios/cards/billowing-shriekmass.yaml	losing-threshold-next-turn-after-damage-cleared-survives	fail	untriaged	step 3 expect: shriekmass zone is graveyard, not battlefield; shriekmass power is Some(2), not 4; shriekmass toughness is Some(3), not 4; shriekmass damage is 0
@@ -392,7 +390,6 @@ scenarios/cards/bushwhack.yaml	mode-1-searches-for-basic-land	partial	adapter	ob
 scenarios/cards/bushwhack.yaml	mode-1-with-no-basic-lands-in-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/cache-raiders.yaml	mandatory-return-accepts-noncreature-permanent-and-returns-self-when-sole	prompt	untriaged	step 0 pass_until: ChooseTargets asked of alice
 scenarios/cards/cackling-prowler.yaml	morbid-ignores-creature-exiled-instead-of-dying	fail	untriaged	step 2 expect: cub zone is graveyard, not exile
-scenarios/cards/cackling-prowler.yaml	ward-two-counters-when-only-one-mana-remains	prompt	untriaged	step 3 pass_until: PayOrDecline asked of bob
 scenarios/cards/cackling-prowler.yaml	ward-two-paid-allows-spell	partial	adapter	object.has
 scenarios/cards/cage-of-hands.yaml	leaves-battlefield-before-return-ability-resolves-stays-in-new-zone	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "cage", targets: None, pay: None, x: None })
 scenarios/cards/cage-of-hands.yaml	return-ability-only-activatable-on-battlefield	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "cage_bf", targets: None, pay: None, x: None })
@@ -962,7 +959,6 @@ scenarios/cards/flame-blessed-bolt.yaml	planeswalker-survives-then-reaches-zero-
 scenarios/cards/flamecache-gecko.yaml	etb-ability-is-not-a-mana-ability-uses-stack-and-can-be-countered	unsupported	adapter	cast.targets by description
 scenarios/cards/flames-of-the-firebrand.yaml	divides-three-damage-among-one-two-or-three-targets-with-minimum-one	unsupported	adapter	cast.divide
 scenarios/cards/flames-of-the-firebrand.yaml	division-locked-on-cast-not-reassigned-if-one-target-leaves	unsupported	adapter	cast.divide
-scenarios/cards/flamewake-phoenix.yaml	ferocious-cannot-pay-without-red-mana	prompt	untriaged	step 2 pass_until: OptionalCost asked of alice
 scenarios/cards/flashback.yaml	granted-flashback-allows-optional-kicker-additional-cost	unsupported	adapter	cast.using
 scenarios/cards/flashback.yaml	granted-flashback-requires-mandatory-additional-cost	unsupported	adapter	cast.using
 scenarios/cards/flashfreeze.yaml	counters-green-creature-spell	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "freeze", targets: Some(["cub"]), pay: None, x: None })
@@ -1343,8 +1339,6 @@ scenarios/cards/inescapable-brute.yaml	must-be-blocked-by-at-least-one-eligible-
 scenarios/cards/inescapable-brute.yaml	no-blocker-required-when-no-creature-can-legally-block-it	fail	untriaged	step 5 illegal: accepted an illegal move: Block([("interloper", "brute")])
 scenarios/cards/infernal-scarring.yaml	creatures-controller-when-it-dies-draws-not-auras-controller	fail	untriaged	step 6 expect: bob_draw_1 zone is library, not hand; bob's hand has 1 cards, not 2; bob's hand: bob_draw_1 breaks includes; alice's hand has 2 cards, not 1
 scenarios/cards/infernal-scarring.yaml	destroyed-simultaneously-with-enchanted-creature-still-draws	unsupported	adapter	activate.x
-scenarios/cards/inferno-fist.yaml	opponent-gains-control-of-enchanted-creature-sba-removes-aura	fail	untriaged	step 3 expect: cub power is Some(4), not 2; fist zone is battlefield, not graveyard; alice's graveyard: fist breaks includes
-scenarios/cards/inferno-fist.yaml	opponent-gains-control-of-inferno-fist-sba-removes-aura	fail	untriaged	step 3 expect: cub power is Some(4), not 2; fist zone is battlefield, not graveyard; alice's graveyard: fist breaks includes; confiscate zone is battlefield, no
 scenarios/cards/ingenious-leonin.yaml	cannot-target-blocker-or-opponents-attacker	fail	untriaged	step 5 illegal: accepted an illegal move: Activate(Play { card: "leonin", targets: Some(["lions"]), pay: None, x: None })
 scenarios/cards/ingenious-leonin.yaml	cannot-target-self-or-non-attacking-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "leonin", targets: Some(["lions"]), pay: None, x: None })
 scenarios/cards/ingenious-leonin.yaml	losing-cat-subtype-before-resolution-skips-first-strike	fail	untriaged	step 5 expect: lions has first strike
@@ -1476,7 +1470,6 @@ scenarios/cards/knight-of-dawns-light.yaml	two-lifelinkers-apply-replacement-sep
 scenarios/cards/knightly-valor.yaml	requires-existing-creature-target-attaches-before-creating-token	fail	untriaged	step 6 expect: lions power is Some(2), not 4; lions toughness is Some(1), not 3; lions lacks vigilance
 scenarios/cards/koma-world-eater.yaml	cannot-be-countered-by-spell-additional-effects-still-happen	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/koma-world-eater.yaml	cannot-be-countered-by-triggered-ability	fail	untriaged	step 7 expect: koma zone is graveyard, not battlefield
-scenarios/cards/koma-world-eater.yaml	ward-four-counters-unless-four-mana-paid	prompt	untriaged	step 3 pass_until: PayOrDecline asked of bob
 scenarios/cards/kor-aeronaut.yaml	kicked-triggers-and-grants-flying-until-end-of-turn	unsupported	adapter	cast.kicked
 scenarios/cards/kor-aeronaut.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kor-hookmaster.yaml	can-target-already-tapped-creature-and-still-skips-next-untap	fail	untriaged	step 7 expect: bob_cub tapped is false, not true
@@ -2650,7 +2643,6 @@ scenarios/cards/tolarian-terror.yaml	cost-cannot-be-reduced-below-blue	fail	untr
 scenarios/cards/tolarian-terror.yaml	cost-reduced-by-instants-and-sorceries-in-your-graveyard	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
 scenarios/cards/tolarian-terror.yaml	cost-reduction-ignores-other-card-types-and-opponents-graveyard	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
 scenarios/cards/tolarian-terror.yaml	mana-value-remains-seven-when-cast-for-reduced-cost	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
-scenarios/cards/tolarian-terror.yaml	ward-two-counters-when-only-one-mana-remains	prompt	untriaged	step 3 pass_until: PayOrDecline asked of bob
 scenarios/cards/tolsimir-friend-to-wolves.yaml	all-four-tolsimir-and-voja-coexist	fail	untriaged	step 2 expect: voja_old supertypes is [], not [Legendary]; alice's tokens are {"Voja": 1, "Wolf": 1}, not {"LOCAL-card-bbe907689861879ceca28dbb-29-50": 1, "Voja
 scenarios/cards/tolsimir-friend-to-wolves.yaml	illegal-target-on-resolution-gains-no-life	partial	adapter	bind.name
 scenarios/cards/tolsimir-friend-to-wolves.yaml	tolsimir-gone-before-voja-enters-no-second-trigger	fail	untriaged	step 11 expect: alice's tokens are {"Wolf": 1}, not {"LOCAL-card-bbe907689861879ceca28dbb-29-50": 1}
@@ -2962,8 +2954,6 @@ scenarios/core/auras.yaml	aura-cannot-attach-to-protection-creature-and-stays-in
 scenarios/core/auras.yaml	aura-entering-without-being-cast-attaches-bypassing-hexproof	unsupported	adapter	cast.kicked
 scenarios/core/auras.yaml	aura-entering-without-being-cast-cannot-enchant-itself	unsupported	adapter	choices.illegal.attach
 scenarios/core/auras.yaml	aura-with-no-legal-object-remains-in-exile	fail	untriaged	step 9 expect: pacifism zone is graveyard, not exile
-scenarios/core/auras.yaml	enchant-creature-you-control-dies-when-opponent-gains-control-of-aura	fail	untriaged	step 3 expect: cub power is Some(3), not 2; cub toughness is Some(3), not 2; mantle zone is battlefield, not graveyard; alice's graveyard: mantle breaks include
-scenarios/core/auras.yaml	enchant-creature-you-control-dies-when-opponent-gains-control-of-creature	fail	untriaged	step 8 expect: cub power is Some(3), not 2; cub toughness is Some(3), not 2; mantle zone is battlefield, not graveyard; alice's graveyard: mantle breaks include
 scenarios/core/auras.yaml	exiled-aura-returns-choosing-hexproof-permanent-without-targeting	unsupported	adapter	choices.illegal.attach
 scenarios/core/auras.yaml	exiled-aura-with-no-legal-object-remains-in-exile-even-after-new-creature-enters	fail	untriaged	step 9 expect: pacifism zone is graveyard, not exile
 scenarios/core/auras.yaml	only-enchanted-permanents-controller-can-activate-granted-ability	unsupported	adapter	activate.from
@@ -4108,7 +4098,6 @@ scenarios/templates/opponent-conditions-1.yaml	zealots-conviction-corrupted-adds
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-adds-blue-black-or-red	unsupported	adapter	activate.mana
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-cannot-activate-when-tapped	unsupported	adapter	activate.mana
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-rejects-other-colors-and-colorless	unsupported	adapter	activate.mana
-scenarios/templates/permanent-changes-1.yaml	phantasmal-forces-wrong-mana-color-cannot-pay	prompt	untriaged	step 3 pass: OptionalCost asked of alice
 scenarios/templates/permanent-changes-2.yaml	ty-lee-can-target-creature-flashed-in-before-payment	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/templates/permanent-changes-2.yaml	ty-lee-decline-payment-creates-no-reflexive-trigger	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/templates/permanent-changes-2.yaml	ty-lee-duration-expires-at-cleanup	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
@@ -4263,7 +4252,6 @@ scenarios/templates/stack-library-zones-1.yaml	pathmaker-exiled-land-obeys-land-
 scenarios/templates/stack-library-zones-1.yaml	pathmaker-exiles-top-card-face-up-and-lets-you-cast-it	partial	adapter	object.visible_to
 scenarios/templates/stack-library-zones-1.yaml	pathmaker-requires-mana-and-persists-through-next-turn-even-if-pathmaker-dies	fail	untriaged	step 11 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["forest_a", "mountain_a"]), x: None })
 scenarios/templates/stack-library-zones-1.yaml	quench-cannot-target-nonspell-ability-or-itself	unsupported	adapter	cast.targets by description
-scenarios/templates/stack-library-zones-1.yaml	quench-counters-when-controller-cannot-pay	prompt	untriaged	step 4 pass_until: PayOrDecline asked of bob
 scenarios/templates/stack-library-zones-1.yaml	quench-uncounterable-spell-still-resolves	fail	untriaged	step 4 expect: sphinx zone is graveyard, not battlefield
 scenarios/templates/stack-library-zones-2.yaml	avarax-cannot-search-opponents-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/stack-library-zones-2.yaml	avarax-empty-library-search-finds-nothing-without-losing	partial	untriaged	never asked for search
