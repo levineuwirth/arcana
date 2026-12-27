@@ -1,15 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Foundry Assembler — `{5}` 3/3 colorless Artifact Creature — Assembly-Worker.
-//! Has Improvise (keyword not yet in engine API; best-effort stub).
+//! Improvise.
 //!
 //! # Rules references
 //!
-//! * Improvise — Your artifacts can help cast this spell. Each artifact you tap
+//! * CR 702.126 — Improvise. Your artifacts can help cast this spell. Each artifact you tap
 //!   after you're done activating mana abilities pays for {1}.
-//!   Not expressible with current KeywordAbility variants;
-//!   verify pipeline will flag for human routing.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -29,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Improvise],
         ..Default::default()
     };
 

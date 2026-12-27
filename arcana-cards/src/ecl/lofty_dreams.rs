@@ -5,8 +5,7 @@
 //! Enchanted creature gets +2/+2 and has flying."
 //!
 //! ETB draws a card (full) and installs +2/+2 (attached_pt) plus flying
-//! (attached_keyword). Convoke is not in the usable keyword surface for
-//! this card class — GAP (keywords left empty).
+//! (attached_keyword).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -26,14 +25,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let aura = reg.interner_mut().intern("Aura");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(aura);
-    // GAP: Convoke not available for this card class.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{U}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::ENCHANTMENT.into(),
         subtypes,
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
     reg.register(

@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Freejam Regent — `{4}{R}{R}` 4/4 Creature — Cat Dragon with Flying.
-//! Improvise (a cast-time cost-reduction mechanic — not an available
-//! KeywordAbility variant, so it is GAP'd; only Flying is recorded).
+//! Freejam Regent — `{4}{R}{R}` 4/4 Creature — Cat Dragon with Improvise and
+//! Flying.
 //! "{1}{R}: This creature gets +2/+0 until end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -32,9 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: Improvise (cast-time artifact-tap cost reduction) is not an
-        // available KeywordAbility variant.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Improvise, KeywordAbility::Flying],
         ..Default::default()
     };
 

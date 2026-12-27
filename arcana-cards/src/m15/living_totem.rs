@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Living Totem — `{3}{G}` 2/3 Creature — Plant Elemental.
-//! Convoke — not in the usable keyword surface; GAP'd.
+//! Convoke.
 //! "When this creature enters, you may put a +1/+1 counter on another target
 //! creature." — wired as an ETB with an UpTo(1) target ("you may ... target")
 //! over creatures other than itself.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Convoke — not in the usable keyword surface.
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sweatworks Brawler — `{3}{R}` 3/3 Creature — Human Artificer. Red.
-//! Improvise (GAP'd — not in the demonstrated keyword surface; the
-//! artifact-tap cost-reduction cast mechanic is not modeled).
+//! Improvise.
 //! Menace.
 
 use arcana_core::effects::KeywordAbility;
@@ -27,8 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Improvise — cast-time cost-reduction keyword not in surface.
-        keywords: vec![KeywordAbility::Menace],
+        keywords: vec![KeywordAbility::Improvise, KeywordAbility::Menace],
         ..Default::default()
     };
 

@@ -59,15 +59,37 @@ pub enum Act {
 }
 
 /// A spell or an activation.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct Play {
     pub card: String,
+    /// The line of the card's text that prints the ability to activate.
+    pub line: Option<usize>,
+    /// The modes to choose, each by its place among the card's bullets and
+    /// with how many of `targets` are its own.
+    pub modes: Vec<(usize, usize)>,
     /// `None` when the scenario leaves the targets out.
     pub targets: Option<Vec<String>>,
+    /// All that an activation sacrifices as its cost, but for "sacrifice
+    /// this". `None` when the scenario says nothing of it.
+    pub sacrifice: Option<Vec<String>>,
     /// Permanents to tap for mana, in order; `None` leaves it to the
     /// auto-tapper.
     pub pay: Option<Vec<String>>,
     pub x: Option<u32>,
+}
+
+/// What a play gives beyond the usual is shown only when it is given.
+impl std::fmt::Debug for Play {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut out = f.debug_struct("Play");
+        out.field("card", &self.card).field("targets", &self.targets)
+            .field("pay", &self.pay).field("x", &self.x);
+        if !self.modes.is_empty() {
+            out.field("modes", &self.modes.iter().map(|m| m.0).collect::<Vec<_>>());
+        }
+        if let Some(sacrifice) = &self.sacrifice { out.field("sacrifice", sacrifice); }
+        out.finish()
+    }
 }
 
 impl Act {
@@ -215,6 +237,11 @@ pub(crate) fn script(s: &Value) -> Result<Script, String> {
 /// Does the scenario begin before the game does (CR 103)?
 pub fn starts(setup: &Value) -> bool { setup["turn"]["step"].as_str() == Some("start") }
 
+/// The steps a scenario can begin in, besides `start`. The others are inside
+/// a combat, and a setup has no attack to put there.
+const STEPS: [&str; 7] = ["pregame", "upkeep", "draw", "precombat_main", "beginning_of_combat",
+    "postcombat_main", "end"];
+
 fn check_setup(setup: &Value) -> Result<(), String> {
     let Some(m) = setup.as_mapping() else { return Err("setup".into()) };
     only(m, &["turn", "alice", "bob"]).map_err(|k| format!("setup.{k}"))?;
@@ -223,7 +250,8 @@ fn check_setup(setup: &Value) -> Result<(), String> {
         only(turn, if start { &["step", "chooser"] } else { &["active", "step"] })
             .map_err(|k| format!("setup.turn.{k}"))?;
         match turn.get("step").and_then(Value::as_str) {
-            None | Some("precombat_main" | "postcombat_main") => {}
+            None => {}
+            Some(step) if STEPS.contains(&step) => {}
             Some("start") if turn.get("chooser").and_then(Value::as_str)
                 .is_some_and(|p| PLAYERS.contains(&p)) => {}
             Some("start") => return Err("start without a chooser".into()),
@@ -241,8 +269,11 @@ fn check_setup(setup: &Value) -> Result<(), String> {
             for item in player.get(z).and_then(Value::as_sequence).into_iter().flatten() {
                 let (_, spec) = item_spec(item)?;
                 if let Some(spec) = spec.as_mapping() {
-                    only(spec, &["card", "count", "tapped", "sick", "attached_to", "counters"])
+                    only(spec, &["card", "token_of", "token_name", "count", "tapped", "sick", "attached_to", "counters"])
                         .map_err(|k| format!("setup.object.{k}"))?;
+                    if spec.contains_key("token_of") && (z != "battlefield" || spec.contains_key("card")) {
+                        return Err("setup.object.token_of of this shape".into());
+                    }
                 }
             }
         }
@@ -250,11 +281,12 @@ fn check_setup(setup: &Value) -> Result<(), String> {
     Ok(())
 }
 
-/// A zone entry is a card name, a spec with a `card`, or `label: either`.
+/// A zone entry is a card name, a spec with a `card` or a `token_of`, or
+/// `label: either`.
 pub fn item_spec(item: &Value) -> Result<(Option<&str>, &Value), String> {
     match item {
         Value::String(_) => Ok((None, item)),
-        Value::Mapping(m) if m.contains_key("card") => Ok((None, item)),
+        Value::Mapping(m) if m.contains_key("card") || m.contains_key("token_of") => Ok((None, item)),
         Value::Mapping(m) if m.len() == 1 => {
             let (label, spec) = m.iter().next().expect("one entry");
             Ok((Some(label.as_str().ok_or("setup.object.label")?), spec))
@@ -279,10 +311,8 @@ fn step(v: &Value) -> Result<Step, String> {
 fn act(k: &str, v: &Value, refused: bool) -> Result<Act, String> {
     let name = |v: &Value| v.as_str().map(str::to_string);
     Ok(match k {
-        "cast" => Act::Cast(play(v, "cast", &["card", "targets", "pay", "x"])?),
-        // `line` is checked when the card is at hand: it only matters if the
-        // card has more than one ability.
-        "activate" => Act::Activate(play(v, "activate", &["card", "line", "targets", "pay"])?),
+        "cast" => Act::Cast(play(v, "cast", &["card", "mode", "targets", "pay", "x"])?),
+        "activate" => Act::Activate(play(v, "activate", &["card", "line", "targets", "pay", "sacrifice"])?),
         "play_land" => Act::PlayLand(name(v).ok_or("play_land.face")?),
         "pass" => Act::Pass(name(v).ok_or("pass")?),
         "pass_until" => Act::PassUntil(name(v).ok_or("pass_until")?),
@@ -317,9 +347,41 @@ fn play(v: &Value, what: &str, allowed: &[&str]) -> Result<Play, String> {
                 .map(Some).ok_or_else(|| format!("{what}.{k} by description")),
         }
     };
+    // With a list of modes `targets` has a list for each, in the same order.
+    let mut modes = Vec::new();
+    let targets = match m.get("mode") {
+        None => labels("targets")?,
+        Some(Value::Sequence(list)) => {
+            let shape = || format!("{what}.mode of this shape");
+            for mode in list { modes.push((mode.as_u64().ok_or_else(shape)? as usize, 0)); }
+            match m.get("targets") {
+                None | Some(Value::Null) => None,
+                Some(all) => {
+                    let all = all.as_sequence().filter(|all| all.len() == modes.len()).ok_or_else(shape)?;
+                    let mut flat = Vec::new();
+                    for ((_, own), its) in modes.iter_mut().zip(all) {
+                        let its = its.as_sequence().ok_or_else(shape)?;
+                        *own = its.len();
+                        for t in its {
+                            flat.push(t.as_str().ok_or_else(|| format!("{what}.targets by description"))?.to_string());
+                        }
+                    }
+                    Some(flat)
+                }
+            }
+        }
+        Some(mode) => {
+            let targets = labels("targets")?;
+            let mode = mode.as_u64().ok_or_else(|| format!("{what}.mode of this shape"))?;
+            modes.push((mode as usize, targets.as_ref().map_or(0, Vec::len)));
+            targets
+        }
+    };
     Ok(Play {
         card: m.get("card").and_then(Value::as_str).ok_or_else(|| format!("{what}.card"))?.into(),
-        targets: labels("targets")?,
+        line: m.get("line").and_then(Value::as_u64).map(|n| n as usize),
+        modes, targets,
+        sacrifice: labels("sacrifice")?,
         pay: labels("pay")?,
         x: m.get("x").and_then(Value::as_u64).map(|x| x as u32),
     })

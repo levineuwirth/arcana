@@ -3,12 +3,8 @@
 //! Bastion Inventor — `{5}{U}` 4/4 Vedalken Artificer with Hexproof.
 //!
 //! Oracle:
-//! * Improvise (your artifacts can help cast this spell). (GAP — Improvise is
-//!   a cost-reduction casting mechanic, not in the expressible keyword surface.)
-//! * Hexproof (keyword).
-//!
-//! Only Hexproof is expressible. Improvise has no `KeywordAbility` variant and
-//! no cost-reduction effect representation, so it is GAP'd.
+//! * Improvise.
+//! * Hexproof.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -24,8 +20,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(vedalken);
     subtypes.0.insert(artificer);
 
-    // GAP: "Improvise" — a casting cost-reduction mechanic with no expressible
-    // KeywordAbility variant or cost-reduction effect.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{5}{U}").expect("valid cost")),
@@ -34,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Hexproof],
+        keywords: vec![KeywordAbility::Improvise, KeywordAbility::Hexproof],
         ..Default::default()
     };
 

@@ -3,10 +3,6 @@
 //! Sun-Dappled Celebrant — `{4}{W}{W}` 5/6 Creature — Treefolk Cleric.
 //! Convoke.
 //! Vigilance.
-//!
-//! Vigilance is a base keyword. Convoke is not in the usable
-//! `KeywordAbility` surface for this card class (the alternative-cost
-//! tap-creatures-to-help-cast mechanic is not modeled here) — GAP'd.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -30,8 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(6)),
-        // GAP: keyword — "Convoke" is not in the usable KeywordAbility surface.
-        keywords: vec![KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Vigilance],
         ..Default::default()
     };
 

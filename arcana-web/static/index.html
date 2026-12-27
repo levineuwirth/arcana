@@ -432,8 +432,8 @@ const enlarge = (c) => { if (c.name) { hidePeek(); A.Zoom.show(c); } };
 
 // ----- the question ---------------------------------------------------------
 /** What is being asked: "over", "wait", "attackers", "blockers",
-    "assigndamage", "bottom", "pick" (a card's targets or modes), "cards" (a
-    search), "priority", or "choice". */
+    "assigndamage", "bottom", "pick" (a card's targets or modes), "pay" (what
+    helps to pay for it), "cards" (a search), "priority", or "choice". */
 function question() {
   const r = G.resp, v = r.view;
   if (v.game_over) return "over";
@@ -441,7 +441,7 @@ function question() {
   if (r.combat) return r.combat.kind;
   if (r.bottom != null) return "bottom";
   if (v.choice) return "cards";
-  if (G.pick) return "pick";
+  if (G.pick) return G.pick.naming ? "pay" : "pick";
   return v.legal.some(isPass) ? "priority" : "choice";
 }
 
@@ -472,11 +472,15 @@ function beginPick(card, acts, title, said, again) {
   // One way with nothing to aim: selecting the card was the choice. A
   // target is always chosen, even the only one, and so is an X (`said`:
   // it just was).
-  if (acts.length === 1 && !(acts[0].targets || []).length && (said || acts[0].x == null)) return send(acts[0]);
+  // What could be tapped or exiled to help pay is the player's to choose.
+  const helpers = again ? G.resp.helpers || [] : [];
+  if (acts.length === 1 && !(acts[0].targets || []).length && (said || acts[0].x == null && !helpers.length)) return send(acts[0]);
   // `again` asks the server for the card's ways with some permanents kept
-  // untapped; a narrower choice among the same ways keeps what was kept.
+  // untapped, or with exactly what helps to pay; a narrower choice among the
+  // same ways keeps what was kept and named.
   const from = !again && G.pick && G.pick.card && card && G.pick.card.id === card.id ? G.pick : null;
-  G.pick = { card, acts, title, chosen: [], again: again || (from && from.again) || null, keep: from ? from.keep : new Set(), whole: !!again };
+  G.pick = { card, acts, title, chosen: [], again: again || (from && from.again) || null, keep: from ? from.keep : new Set(), whole: !!again,
+    heads: new Set(acts.map(head)), helpers: from ? from.helpers : helpers, with: from ? from.with : null, naming: false };
   draw();
 }
 /** What a pick or a choice offers now: targets on the table, buttons, and
@@ -499,17 +503,35 @@ function xAt(name, os) {
   while (want != null && k > 0 && os[k].acts[0].x > want) k--;
   return k;
 }
-/** The permanents the play being chosen would tap for mana, known once
-    every way still open taps the same ones. Null before that, and for a
-    choice whose ways carry no plan. */
-function paying(q) {
-  if (q !== "pick" || !G.pick.again) return null;
-  const n = offered(q), open = [];
+/** The ways still open, each X stepper's at the X it shows. */
+function openActs() {
+  const n = offered("pick"), open = [];
   for (const [name, os] of n.steps) open.push(...os[xAt(name, os)].acts);
   for (const o of n.buttons) open.push(...(o.acts || (o.act ? [o.act] : [])));
   for (const acts of n.targets.values()) open.push(...acts);
-  const each = new Set(open.map((a) => [...(a.taps || [])].sort((x, y) => x - y).join()));
-  return each.size === 1 ? new Set(open[0].taps || []) : null;
+  return open;
+}
+/** What `list` gives for every way still open, or null when they differ. */
+function agreed(list) {
+  const open = openActs(), each = new Set(open.map((a) => [...list(a)].sort((x, y) => x - y).join()));
+  return each.size === 1 ? list(open[0]) : null;
+}
+/** The permanents the play being chosen would tap, known once every way
+    still open taps the same ones. Null before that, and for a choice whose
+    ways carry no plan. */
+function paying(q) {
+  if (q !== "pick" || !G.pick.again) return null;
+  const taps = agreed((a) => [...(a.taps || []), ...(helpersLie() ? [] : a.with || [])]);
+  return taps && new Set(taps);
+}
+/** Are the cards that could help to pay in the graveyard? They are exiled
+    then, and otherwise tapped. */
+const helpersLie = () => view().players[mySeat()].graveyard.some((c) => G.pick.helpers.includes(c.id));
+/** What a way taps or exiles beside its lands, or "". */
+function helpNote(ids) {
+  if (!ids || !ids.length) return "";
+  if (helpersLie()) return "Exiles " + ids.length + " from your graveyard.";
+  return "Taps " + (ids.length > 3 ? ids.length + " to help pay." : listed(ids.map((id) => (G.card.get(id) || { name: "a permanent" }).name)) + " to help pay.");
 }
 const pays = (id) => !!G.paying && G.paying.has(id);
 const isKept = (id) => !!(G.pick && G.pick.again && G.pick.keep.has(id));
@@ -517,20 +539,37 @@ const isKept = (id) => !!(G.pick && G.pick.again && G.pick.keep.has(id));
     again. The server finds the ways anew, and the choice so far stands
     where it still can. */
 async function keepBack(id) {
-  const p = G.pick, keep = new Set(p.keep), heads = new Set(p.acts.map(head));
+  const p = G.pick, keep = new Set(p.keep);
   keep.delete(id) || keep.add(id);
-  if (!(await ask(() => p.again([...keep])))) {
-    if (keep.has(id) && G.pick === p) { G.hint = "Nothing else can pay for " + p.card.name + ", so that one has to be tapped."; draw(); }
-    return;
+  if (!(await payWith(p, keep, p.with)) && keep.has(id) && G.pick === p) {
+    G.hint = "Nothing else can pay for " + p.card.name + ", so that one has to be tapped."; draw();
   }
-  if (G.pick !== p) return;
-  const ways = distinct(G.resp.ways || [], (a) => a.label), same = ways.filter((w) => heads.has(head(w)));
-  p.keep = keep;
-  if (p.whole || !same.length) { p.acts = ways; p.whole = true; } else p.acts = same;
-  const n = narrowing(p.acts, p.chosen, false);
-  if (p.chosen.length && !n.targets.size && !n.buttons.length) p.chosen = [];
-  draw();
 }
+/** Find the ways anew with these kept untapped and, unless null, exactly
+    `cards` helping to pay. There may be none with those cards. */
+async function payWith(p, keep, cards) {
+  if (!(await ask(() => p.again([...keep], cards ? [...cards] : undefined))) || G.pick !== p) return false;
+  const ways = distinct(G.resp.ways || [], (a) => a.label), same = ways.filter((w) => p.heads.has(head(w)));
+  p.keep = keep; p.with = cards;
+  if (p.whole || ways.length && !same.length) { p.acts = ways; p.whole = true; } else p.acts = same;
+  const n = narrowing(p.acts, p.chosen, false);
+  if (p.acts.length && p.chosen.length && !n.targets.size && !n.buttons.length) p.chosen = [];
+  draw();
+  return true;
+}
+/** Choose what helps to pay, starting from what would now. */
+function nameHelpers() {
+  const p = G.pick;
+  p.naming = true;
+  payWith(p, p.keep, new Set(p.with || agreed((a) => a.with || []) || []));
+}
+/** Let a card help to pay, or stop it. */
+function nameOne(id) {
+  const p = G.pick, cards = new Set(p.with);
+  cards.delete(id) || cards.add(id);
+  payWith(p, p.keep, cards);
+}
+const namedNote = () => (G.pick.with ? G.pick.with.size : 0) + " chosen." + (G.pick.acts.length ? "" : " That doesn't pay for it.");
 function choose(key) {
   const p = G.pick || (G.pick = { acts: choices(), chosen: [], asked: true });
   p.chosen.push(key);
@@ -565,6 +604,7 @@ function usable(q) {
     if (q === "pick") for (const k of G.pick.chosen) if (k[0] === "o") on.set(Number(k.slice(1)), { can: false, on: true, run: () => {} });
     for (const k of n.targets.keys()) if (k[0] === "o") on.set(Number(k.slice(1)), { can: true, key: k, run: () => choose(k) });
   }
+  if (q === "pay" && G.pick.with) for (const id of G.pick.helpers) on.set(id, { can: true, on: G.pick.with.has(id), run: () => nameOne(id) });
   if (q === "attackers") for (const o of r.combat.attackers) {
     on.set(o.id, { can: true, on: G.attack.has(o.id), run: () => toggleAttacker(o) });
   }
@@ -730,7 +770,9 @@ function draw() {
   drawDock(q, on);
   drawSeen();
   if (G.logOpen) drawLog();
-  if (q === "cards") openSearch(v.choice); else if (cardsOpen === "search") closeCards();
+  if (q === "cards") openSearch(v.choice);
+  else if (q === "pay" && helpersLie()) openHelpers();
+  else if (cardsOpen === "search" || cardsOpen === "pay") closeCards();
 
   for (const k of pictures.keys()) if (!pictured.has(k)) pictures.delete(k);
   G.seen = new Set(v.players.flatMap((p) => p.battlefield.map((c) => c.id)));
@@ -833,7 +875,7 @@ function seenHead(g) {
 }
 function drawSeen() {
   // On a phone it lies over the opponent's side: out of the way of a choice made there.
-  $("seen").classList.toggle("asking", ["pick", "attackers", "blockers", "assigndamage"].includes(question()));
+  $("seen").classList.toggle("asking", ["pick", "pay", "attackers", "blockers", "assigndamage"].includes(question()));
   $("seen").replaceChildren(...G.glimpse.slice().reverse().map((g) => {
     const x = h("button", "x", "×");
     x.type = "button"; x.setAttribute("aria-label", "Close"); x.dataset.k = "seenx" + g.key;
@@ -926,6 +968,7 @@ function unit(c, n, how, aimed, q) {
   else if (blocking != null) { cls += " blk"; state = "Blocking " + (G.card.get(blocking) || { name: "" }).name; }
   else if (m.attacking) { cls += " att"; state = "Attacking"; }
   else if (q === "pick" && how && how.on) state = "Chosen";
+  else if (q === "pay" && how && how.on) { cls += " pay"; state = "Helps pay"; }
   else if (G.blocker === c.id) state = "Blocks which?";
   else if (aimed) state = "Targeted";
   else if (pays(c.id)) { cls += " pay"; state = "Pays for this"; }
@@ -957,7 +1000,7 @@ function drawHand(me, on, q) {
   // A card you may play from elsewhere sits with the hand while you may.
   for (const [pile, from] of [[me.exile, "In exile"], [me.graveyard, "In graveyard"]]) for (const c of pile) {
     const how = on.get(c.id);
-    if (how && how.can) shown.push([c, from]);
+    if (how && how.can && q !== "pay") shown.push([c, from]);
   }
   const usableHere = shown.some(([c]) => on.has(c.id) && on.get(c.id).can);
   $("hand").className = usableHere || q === "bottom" ? "" : "idle";
@@ -1007,6 +1050,7 @@ function mainAction(q, on) {
     return { label: "Put " + plural(r.bottom, "card") + " back", fill: !left, key: !left, off: !!left,
       run: () => ask(() => A.Api.bottom([...G.bottom]), "Put " + plural(r.bottom, "card") + " on the bottom") };
   }
+  if (q === "pay") return { label: "Done", fill: true, key: true, off: !G.pick.acts.length, run: () => { G.pick.naming = false; draw(); } };
   if (q !== "priority") return null;
   if (G.held != null && on.has(G.held)) {
     const c = G.card.get(G.held);
@@ -1026,6 +1070,7 @@ function asking(q, on) {
   if (q === "assigndamage") return ["Divide the damage", ""];
   if (q === "bottom") return ["Choose " + plural(r.bottom, "card") + " to put back", "They go to the bottom of your library."];
   if (q === "cards") return [v.choice.prompt, ""];
+  if (q === "pay") return ["Choose what helps pay for " + G.pick.card.name, namedNote()];
   if (q === "pick") {
     const p = G.pick;
     if (p.asked) return [words(v.prompt || "Choose what else"), p.chosen.length + " chosen."];
@@ -1039,6 +1084,9 @@ function asking(q, on) {
     const n = offered(q), one = !n.steps.length && n.buttons.length === 1 ? n.buttons[0].act || n.buttons[0].acts[0] : null;
     const lone = one && one.x != null && !(one.targets || []).length ? one.x : null;
     const onlyX = !n.targets.size && (lone != null || n.steps.length === 1 && !n.buttons.length);
+    // One way with nothing to aim is still a question when something could
+    // help to pay.
+    if (one && !onlyX && !n.targets.size && !p.chosen.length && p.helpers.length) return ["Cast " + p.card.name + "?", pay];
     return [onlyX ? "Choose X for " + p.card.name : modes ? "How do you want to use " + p.card.name + "?"
       : (p.chosen.length ? "Choose another target for " : "Choose a target for ") + p.card.name,
       [lone != null ? "Only X = " + lone + " can be paid for." : "", pay].filter(Boolean).join(" ")];
@@ -1136,6 +1184,11 @@ function drawDock(q, on) {
       if (short && !n.targets.size && /^(Keep|Yes|Pay)/.test(n.buttons[0].label)) list[0].classList.add("primary");
       kids.push(h("div", "opts" + (short ? " two" : ""), null, ...list));
     }
+    if (q === "pick" && (G.pick.helpers || []).length) {
+      const note = helpNote(agreed((a) => a.with || []));
+      if (note) kids.push(p("foot", note));
+      kids.push(button("Choose what to " + (helpersLie() ? "exile" : "tap"), "extra", "help", nameHelpers));
+    }
     if (q === "pick") kids.push(h("div", "go", null, button(G.pick.asked ? "Start over" : "Cancel", "", "cancel", () => { G.pick = null; draw(); })));
   }
   const main = mainAction(q, on);
@@ -1155,6 +1208,7 @@ function drawDock(q, on) {
       more.onclick = () => { pop.hidden = !pop.hidden; more.setAttribute("aria-expanded", !pop.hidden); };
       row.append(more, pop);
     }
+    if (q === "pay") row.append(button("Cancel", "", "cancel", () => { G.pick = null; draw(); }));
     if (G.held != null) row.append(button("Read it", "more", "read", () => enlarge(G.card.get(G.held))));
     kids.push(row);
   }
@@ -1205,7 +1259,7 @@ function xStepper(name, os, i) {
 function tapsNote(a) {
   const taps = a.taps || [], free = new Set(legal().filter((l) => l.mana).map((l) => l.source));
   const left = [...free].filter((id) => !taps.includes(id)).length, kept = G.pick.keep.size;
-  if (!taps.length) return view().players[mySeat()].mana_pool ? "Paid with the mana you have made." : "Taps nothing.";
+  if (!taps.length) return view().players[mySeat()].mana_pool ? "Paid with the mana you have made." : (a.with || []).length ? "" : "Taps nothing.";
   if (!left) return "Taps everything you have.";
   return "Taps " + taps.length + " and leaves " + left + " untapped" + (kept ? ", " + kept + " of them kept." : ".");
 }
@@ -1276,7 +1330,7 @@ function openCards(kind, title, note, close, ...body) {
   cardsOpen = kind;
   $("cards-title").textContent = title; $("cards-note").textContent = note; $("cards-note").style.margin = 0;
   $("cards-body").replaceChildren(...body);
-  $("cards-close").hidden = !close; $("cards-close").textContent = close ? close[0] : ""; $("cards-close").onclick = close ? close[1] : null;
+  $("cards-close").disabled = false; $("cards-close").hidden = !close; $("cards-close").textContent = close ? close[0] : ""; $("cards-close").onclick = close ? close[1] : null;
   $("cards").hidden = false;
   if (close) $("cards-close").focus();
 }
@@ -1291,6 +1345,27 @@ function openLibrary() {
   const lib = G.resp.library, t = h("table", "left", null, h("tr", "", null, h("th", "", "Card"), h("th", "", "Left"), h("th", "", "Next draw")));
   for (const [name, n] of lib.by_name) t.append(h("tr", "", null, h("td", "", name), h("td", "tnum", n), h("td", "tnum", Math.round(1000 * n / lib.total) / 10 + "%")));
   openCards("pile", "What's left in your library", plural(lib.total, "card") + ", order unknown", closing, t);
+}
+/** The graveyard cards that could be exiled to help pay. The same picker is
+    left in place while cards are chosen, so the keyboard stays where it is. */
+let naming = null;
+function openHelpers() {
+  const p = G.pick, done = ["Done", () => { p.naming = false; draw(); }];
+  if (cardsOpen !== "pay" || naming !== p) {
+    naming = p;
+    const cards = view().players[mySeat()].graveyard.filter((c) => p.helpers.includes(c.id));
+    openCards("pay", "Choose what to exile for " + p.card.name, "", done, h("div", "faces", null, ...cards.map((c) => {
+      const f = face(c, { onClick: () => act(() => nameOne(c.id)) });
+      f.dataset.helper = c.id;
+      return f;
+    })));
+  }
+  for (const f of $("cards-body").querySelectorAll("[data-helper]")) {
+    const on = !!p.with && p.with.has(Number(f.dataset.helper));
+    f.classList.toggle("match", on); f.setAttribute("aria-pressed", on);
+  }
+  $("cards-note").textContent = namedNote();
+  $("cards-close").disabled = !p.acts.length;
 }
 function openSearch(ch) {
   // The table is drawn again for many reasons while a search is open. The
@@ -1420,7 +1495,7 @@ function openWays(c, ways) {
 }
 async function castCard(c) {
   if (!(await ask(() => A.Api.autotap(c.id), (c.is_land ? "Play " : "Cast ") + c.name))) return;
-  beginPick(c, G.resp.ways || [], undefined, false, (keep) => A.Api.autotap(c.id, keep));
+  beginPick(c, G.resp.ways || [], undefined, false, (keep, cards) => A.Api.autotap(c.id, keep, cards));
 }
 async function usePermanent(c) {
   const now = () => legal().filter((a) => a.source === c.id && !a.mana && !/^(Cast|Play) /.test(a.label));

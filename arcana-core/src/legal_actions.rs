@@ -53,8 +53,10 @@
 
 mod casts;
 mod check;
+mod pay_with;
 use casts::{CastWindow, cast_variants, mode_choices};
 pub(crate) use casts::{SpellFace, kicker};
+pub use casts::{casts_helped_by, helpers_to_cast};
 pub(crate) use check::{check_answer, check_attack, check_block};
 pub use check::{Illegal, check_action};
 
@@ -318,7 +320,7 @@ pub fn casts_without_paying(
     let mut out = Vec::new();
     for face in resolution_cast_faces(state, registry, player, object) {
         cast_variants(state, registry, player, face,
-            CastModifier::WithoutPayingManaCost { face: face.face }, &mut out);
+            CastModifier::WithoutPayingManaCost { face: face.face }, None, &mut out);
     }
     out
 }
@@ -359,7 +361,7 @@ pub fn can_cast_without_paying(
         .filter(|f| has_castable_mode(state, player, f))
         .flat_map(|f| f.extra_costs(state, registry, player, &f.keywords(state))
             .totals(&crate::mana::ManaCost::default()))
-        .map(|(cost, _)| total_pips(&cost))
+        .map(|(cost, _)| pay_with::total_pips(&cost))
         .min();
     min_pips.is_some_and(|need| avail.total() >= need as usize)
 }
@@ -415,7 +417,8 @@ pub(crate) fn cast_cost_delta(
 const MAX_ADDITIONAL_COST_VARIANTS: usize = 256;
 
 /// Equivalence key for a battlefield permanent when deduplicating
-/// mandatory spell sacrifice costs (`SpellAdditionalCost::Sacrifice`).
+/// mandatory spell sacrifice costs (`SpellAdditionalCost::Sacrifice`) and
+/// what is tapped for convoke or improvise.
 /// Collapses identical permanents (e.g. 24 untapped Treasure tokens) while
 /// keeping permanents distinct whenever tapping, summoning sickness,
 /// counters, damage, attachments, owner, token/commodity identity, P/T, or
@@ -797,7 +800,7 @@ pub fn casts_during_resolution(
     let mut out = Vec::new();
     for face in resolution_cast_faces(state, registry, player, object) {
         cast_variants(state, registry, player, face,
-            CastModifier::DuringResolution { face: face.face }, &mut out);
+            CastModifier::DuringResolution { face: face.face }, None, &mut out);
     }
     out
 }
@@ -2214,10 +2217,6 @@ fn enumerate_mode_combinations(
 /// delve-subset enumeration exploding as `C(n,k)` and as the number
 /// of distinct *multisets* of equivalence classes.
 ///
-/// Intended for cost-modifier enumeration (delve today, convoke /
-/// improvise when they land — each will project to a different key
-/// while reusing this shape).
-///
 /// Emits the empty subset first, then extends greedily through the
 /// groups. Enumeration order is stable given stable iteration over
 /// `candidates`.
@@ -2225,13 +2224,19 @@ pub(crate) fn enumerate_equivalence_subsets<T, K, F>(
     candidates: &[T],
     max_size: usize,
     cap: usize,
-    mut key: F,
+    key: F,
 ) -> Vec<Vec<T>>
 where
     T: Copy,
     K: std::hash::Hash + Eq,
     F: FnMut(&T) -> K,
 {
+    enumerate_groups(&group_alike(candidates, key), max_size, cap)
+}
+
+/// `candidates` in groups with the same key, in the order of each group's
+/// first.
+fn group_alike<T: Copy, K: std::hash::Hash + Eq>(candidates: &[T], mut key: impl FnMut(&T) -> K) -> Vec<Vec<T>> {
     let mut groups: Vec<Vec<T>> = Vec::new();
     let mut index: crate::collections::HashMap<K, usize> =
         crate::collections::HashMap::default();
@@ -2245,13 +2250,12 @@ where
             }
         }
     }
-
-    enumerate_groups(&groups, max_size, cap)
+    groups
 }
 
-/// `cap` bounds the number of subsets emitted. Mana-reduction callers
-/// (delve / convoke / improvise) pass `usize::MAX` and are naturally
-/// bounded by `max_size` (the cost's generic pips); the combat blocker
+/// `cap` bounds the number of subsets emitted. What helps to pay for a spell
+/// (delve / convoke / improvise) is counted before and passes `usize::MAX`
+/// (see `pay_with`); the combat blocker
 /// enumerator passes [`MAX_COMBAT_ENUM`] because its `max_size` is the
 /// eligible-blocker count and the subset space is otherwise 2^k.
 ///
@@ -2333,7 +2337,7 @@ fn enumerate_groups_recursive<T: Copy>(
 
 /// Equivalence key for a graveyard object from the perspective of
 /// cost-modifier dedup. Two objects with the same key are
-/// interchangeable for delve / convoke / improvise purposes.
+/// interchangeable for delve purposes.
 ///
 /// Uses `(card_id, effective keywords)` — card_id covers the common
 /// case, effective_keywords covers layer-granted variations (the
@@ -2352,285 +2356,6 @@ fn object_equivalence_key(
     // implementation detail, but dedup must be position-stable.
     kws.sort_by_key(|k| format!("{k:?}"));
     (card_id, kws)
-}
-
-/// Return a copy of `cost` with its generic component reduced by
-/// `by`. Drains Generic pips left-to-right, consuming whole pips
-/// first, then partially consuming one if needed. Colored, hybrid,
-/// Phyrexian, X, Colorless, and Snow components are untouched —
-/// delve / convoke / improvise cannot reduce non-generic pips.
-///
-/// If `by` exceeds the total generic, the result has zero generic.
-/// Caller is responsible for bounding `by`; this helper clamps
-/// silently (the bound check lives in [`enumerate_delve_subsets`]).
-fn reduce_generic_cost(cost: &crate::mana::ManaCost, by: u32) -> crate::mana::ManaCost {
-    let mut out = cost.clone();
-    let mut remaining = by;
-    out.components.retain_mut(|c| {
-        if remaining == 0 { return true; }
-        if let crate::mana::ManaCostComponent::Generic(n) = c {
-            if *n <= remaining {
-                remaining -= *n;
-                false
-            } else {
-                *n -= remaining;
-                remaining = 0;
-                true
-            }
-        } else {
-            true
-        }
-    });
-    out
-}
-
-/// Sum of `Generic(n)` components in `cost`. Used as the upper bound
-/// on delve exile count (CR 702.66a: each exiled card pays for `{1}`
-/// generic; you cannot delve colored pips).
-fn generic_total(cost: &crate::mana::ManaCost) -> u32 {
-    cost.components.iter().filter_map(|c| match c {
-        crate::mana::ManaCostComponent::Generic(n) => Some(*n),
-        _ => None,
-    }).sum()
-}
-
-/// Enumerate delve-exile subsets for a given caster's graveyard.
-///
-/// Bounded by `max_generic` (the spell's generic mana requirement —
-/// delve can only reduce generic, never colored). Always includes the
-/// empty subset (zero-delve cast). Applies characteristic-equivalence
-/// dedup so N copies of the same card produce N+1 distinct counts
-/// rather than 2^N subsets.
-///
-/// Returns `Vec::new()` if the graveyard is empty; the single-empty-
-/// subset case (`vec![vec![]]`) means "delve is legal with zero
-/// exiles only," useful when the spell has zero generic cost.
-fn enumerate_delve_subsets(
-    state: &GameState,
-    player: PlayerId,
-    max_generic: usize,
-    excluded: &[ObjectId],
-) -> Vec<Vec<ObjectId>> {
-    let candidates: Vec<ObjectId> =
-        sorted_ids_in_zone(state, Zone::Graveyard(player))
-            .into_iter()
-            .filter(|id| !excluded.contains(id))
-            .collect();
-    enumerate_equivalence_subsets(
-        &candidates, max_generic, usize::MAX,
-        |&id| object_equivalence_key(state, id),
-    )
-}
-
-// ----- Convoke (CR 702.51) enumeration helpers -----------------------
-
-/// Candidate creatures for convoke: the caster's untapped creature
-/// permanents. Sorted by object id for stable enumeration.
-fn convoke_candidate_creatures(
-    state: &GameState,
-    player: PlayerId,
-) -> Vec<ObjectId> {
-    state.objects.ids_in_zone_sorted(Zone::Battlefield)
-        .into_iter()
-        .filter(|&id| {
-            state.objects.get(id).is_some_and(|obj|
-                obj.controller == player
-                && !obj.is_tapped())
-            && state.is_creature_now(id)
-        })
-        .collect()
-}
-
-/// Equivalence key for a battlefield creature from the perspective
-/// of convoke dedup. Two creatures with the same key are
-/// interchangeable for tap-as-cost: they offer the same payment
-/// options and leave equivalent game state when tapped.
-///
-/// Key = (card_id, colors, sorted effective keywords). Does NOT
-/// include counters or attachments — two creatures that differ only
-/// in counters/attachments still collapse in this key, which
-/// over-dedups in edge cases. **Phase 2 limitation**: when a counter-
-/// or aura-mattering card lands, extend this key.
-fn convoke_creature_key(
-    state: &GameState,
-    id: ObjectId,
-) -> (crate::types::CardId, Vec<crate::types::Color>, Vec<crate::effects::KeywordAbility>) {
-    let card_id = state.objects.get(id).map(|o| o.card_id).unwrap_or(0);
-    let mut colors: Vec<crate::types::Color> = state.characteristics_view(id)
-        .map(|c| c.colors.iter().collect())
-        .unwrap_or_default();
-    colors.sort_by_key(|c| format!("{c:?}"));
-    let mut kws = state.effective_keywords(id);
-    kws.sort_by_key(|k| format!("{k:?}"));
-    (card_id, colors, kws)
-}
-
-/// Enumerate creature subsets for convoke, bounded by `max_pips`
-/// (total pips in the spell's cost — convoke can never tap more
-/// creatures than there are pips). Uses characteristic-equivalence
-/// dedup, so identical creatures collapse to a per-count axis.
-fn enumerate_convoke_subsets(
-    state: &GameState,
-    player: PlayerId,
-    max_pips: usize,
-) -> Vec<Vec<ObjectId>> {
-    let candidates = convoke_candidate_creatures(state, player);
-    enumerate_equivalence_subsets(
-        &candidates, max_pips, usize::MAX,
-        |&id| convoke_creature_key(state, id),
-    )
-}
-
-/// Enumerate every payment assignment over `subset`. Each creature
-/// in the subset independently chooses one of its eligible payment
-/// options (Generic, or Color(c) for each of its colors). Returns
-/// the full Cartesian product — the caller filters by pip-coherence.
-///
-/// A multicolored creature contributes multiple options, which is
-/// the AI's real decision ("save the multicolor for flexibility vs.
-/// pay the colored pip with it"). Do NOT canonicalize here.
-fn enumerate_convoke_assignments(
-    state: &GameState,
-    subset: &[ObjectId],
-) -> Vec<Vec<crate::actions::ConvokePayment>> {
-    use crate::actions::ConvokePayment;
-    let per_creature: Vec<Vec<ConvokePayment>> = subset.iter()
-        .map(|&id| {
-            state.characteristics_view(id)
-                .map(|c| crate::engine::convoke_eligible_payments(&c))
-                .unwrap_or_else(|| vec![ConvokePayment::Generic])
-        })
-        .collect();
-
-    let mut out: Vec<Vec<ConvokePayment>> = vec![Vec::new()];
-    for options in &per_creature {
-        let mut next = Vec::with_capacity(out.len() * options.len());
-        for partial in &out {
-            for opt in options {
-                let mut extended = partial.clone();
-                extended.push(*opt);
-                next.push(extended);
-            }
-        }
-        out = next;
-    }
-    out
-}
-
-/// Subtract a convoke assignment's payments from `cost`. Returns
-/// `None` if the assignment over-pays (pays more of some color than
-/// the cost has, or more generic than the cost has). Otherwise
-/// returns the post-convoke cost, which still needs mana-solving.
-///
-/// Phase 2 limit: only simple costs (Generic + Colored) are
-/// supported. Hybrid / Phyrexian / monohybrid costs return `None` —
-/// the convoke-hybrid case is flagged as a Phase 2-B follow-up.
-fn reduce_cost_by_convoke(
-    cost: &crate::mana::ManaCost,
-    assignment: &[crate::actions::ConvokePayment],
-) -> Option<crate::mana::ManaCost> {
-    use crate::actions::ConvokePayment;
-    use crate::mana::ManaCostComponent;
-
-    let mut generic_paid: u32 = 0;
-    let mut color_paid: crate::collections::HashMap<crate::types::ManaColor, u32> =
-        crate::collections::HashMap::default();
-    for p in assignment {
-        match p {
-            ConvokePayment::Generic => generic_paid += 1,
-            ConvokePayment::Color(c) => {
-                *color_paid.entry(*c).or_insert(0) += 1;
-            }
-        }
-    }
-
-    let mut out = cost.clone();
-    // Reduce generic first.
-    let mut remaining_generic = generic_paid;
-    out.components.retain_mut(|c| {
-        if remaining_generic == 0 { return true; }
-        if let ManaCostComponent::Generic(n) = c {
-            if *n <= remaining_generic {
-                remaining_generic -= *n;
-                false
-            } else {
-                *n -= remaining_generic;
-                remaining_generic = 0;
-                true
-            }
-        } else {
-            true
-        }
-    });
-    if remaining_generic > 0 { return None; }
-
-    // Reduce colored pips per color.
-    for (mana_color, count) in &color_paid {
-        let mut to_remove = *count;
-        let target_color = mana_color.as_color()?;
-        out.components.retain_mut(|c| {
-            if to_remove == 0 { return true; }
-            if let ManaCostComponent::Colored(cc) = c {
-                if *cc == target_color {
-                    to_remove -= 1;
-                    return false;
-                }
-            }
-            true
-        });
-        if to_remove > 0 { return None; }
-    }
-
-    Some(out)
-}
-
-/// Total non-X pip count in `cost`. Used as upper bound on convoke
-/// subset size.
-fn total_pips(cost: &crate::mana::ManaCost) -> u32 {
-    cost.components.iter().map(|c| match c {
-        crate::mana::ManaCostComponent::Generic(n) => *n,
-        crate::mana::ManaCostComponent::Colored(_) => 1,
-        // Other variants don't cleanly accept convoke; conservative
-        // bound as 1-per-component.
-        _ => 1,
-    }).sum()
-}
-
-// ----- Improvise (CR 702.126) enumeration helpers ---------------------
-
-/// Candidate artifacts for improvise: the caster's untapped artifact
-/// permanents (artifact creatures qualify — artifact-ness is what
-/// matters, not creature-ness). Sorted by object id.
-fn improvise_candidate_artifacts(
-    state: &GameState,
-    player: PlayerId,
-) -> Vec<ObjectId> {
-    state.objects.ids_in_zone_sorted(Zone::Battlefield)
-        .into_iter()
-        .filter(|&id| {
-            state.objects.get(id).is_some_and(|obj|
-                obj.controller == player
-                && !obj.is_tapped()
-                && state.types_now(obj).is_artifact())
-        })
-        .collect()
-}
-
-/// Enumerate improvise artifact subsets for a caster, bounded by
-/// `max_generic` (improvise can only reduce generic pips, same
-/// constraint as delve). Uses the same `object_equivalence_key`
-/// dedup as delve — artifacts with same (card_id, effective
-/// keywords) collapse to per-count axis.
-fn enumerate_improvise_subsets(
-    state: &GameState,
-    player: PlayerId,
-    max_generic: usize,
-) -> Vec<Vec<ObjectId>> {
-    let candidates = improvise_candidate_artifacts(state, player);
-    enumerate_equivalence_subsets(
-        &candidates, max_generic, usize::MAX,
-        |&id| object_equivalence_key(state, id),
-    )
 }
 
 /// Emit one [`Action::ActivateAbility`] per (permanent, ability,
@@ -3613,12 +3338,15 @@ pub fn auto_tap_for_keys<K: PartialEq>(
 /// cheapest first. Empty if no play is ever legal. It plans on a clone and
 /// changes nothing.
 ///
+/// `plays` picks the plays out of the legal list of a moment, or finds legal
+/// ones it leaves out ([`casts_helped_by`]).
+///
 /// `may_tap` says which mana abilities the walk may use: a person keeping a
 /// land untapped leaves its abilities out, and the walk pays with the rest
 /// or finds fewer ways.
 pub fn auto_tap_ways<K: PartialEq>(
     state: &GameState, registry: &CardRegistry, player: PlayerId,
-    cost: Option<&crate::mana::ManaCost>, is_play: impl Fn(&Action) -> bool,
+    cost: Option<&crate::mana::ManaCost>, plays: impl Fn(&GameState, &[Action]) -> Vec<Action>,
     may_tap: impl Fn(&Action) -> bool,
     key_of: impl Fn(&GameState, &Action) -> K,
 ) -> Vec<(Vec<Action>, Action, K)> {
@@ -3631,9 +3359,9 @@ pub fn auto_tap_ways<K: PartialEq>(
 
     for _ in 0..guard {
         let legal = legal_actions(&sim, registry);
-        for a in legal.iter().filter(|a| is_play(a)) {
-            let key = key_of(&sim, a);
-            if !ways.iter().any(|(_, _, k)| *k == key) { ways.push((seq.clone(), a.clone(), key)); }
+        for a in plays(&sim, &legal) {
+            let key = key_of(&sim, &a);
+            if !ways.iter().any(|(_, _, k)| *k == key) { ways.push((seq.clone(), a, key)); }
         }
         let candidates: Vec<Action> = legal.into_iter()
             .filter(|a| is_mana_activation(&sim, a, registry) && may_tap(a)).collect();

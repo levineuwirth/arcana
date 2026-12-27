@@ -26,8 +26,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: Convoke is not in the usable KeywordAbility surface.
         keywords: vec![
+            KeywordAbility::Convoke,
             KeywordAbility::Flying,
             KeywordAbility::Lifelink,
             KeywordAbility::Haste,

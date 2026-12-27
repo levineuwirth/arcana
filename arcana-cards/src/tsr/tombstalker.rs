@@ -5,12 +5,6 @@
 //! Oracle:
 //! * Flying.
 //! * Delve.
-//!
-//! Decomposition: only the Flying keyword is expressible.
-//!
-//! GAP: Delve (exile cards from your graveyard while casting to pay for {1}
-//!      each) is a cast-time cost reduction not in the supported keyword
-//!      surface — omitted.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -32,7 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Delve],
         ..Default::default()
     };
 

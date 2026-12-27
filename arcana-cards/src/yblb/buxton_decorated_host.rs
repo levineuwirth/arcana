@@ -7,15 +7,14 @@
 //! number of tapped creatures you control. Put that card onto the
 //! battlefield."
 //!
-//! Convoke is not in the usable keyword surface (GAP'd). The end-step
-//! trigger is wired: the "if you control a tapped creature" clause is an
-//! intervening-if, and the seek-and-put-onto-battlefield is modeled with
+//! The end-step trigger is wired: the "if you control a tapped creature"
+//! clause is an intervening-if, and the seek-and-put-onto-battlefield is modeled with
 //! `TutorToBattlefield` over a nonland-permanent filter capped at X =
 //! the number of tapped creatures you control (computed at resolution).
 //! Seek (random, no library search) is modeled by the closest demonstrated
 //! library→battlefield primitive — a fidelity note.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -46,8 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: Convoke / Seek — neither is in the usable keyword surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 
