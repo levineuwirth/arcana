@@ -3593,6 +3593,7 @@ impl TokenDefinition {
             cant_be_countered: false,
             cast_timing: None,
             static_abilities: (!statics.is_empty()).then(|| statics.into()),
+            enchant: None,
         }
     }
 }
@@ -4535,15 +4536,14 @@ fn install_regenerate_shield(state: &mut GameState, target: ObjectId) {
 }
 
 fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
-    if state.objects.get(attacher).is_none()
-        || state.objects.get(target).is_none()
-    { return; }
-    // CR 701.3b: attaching a permanent to what it is already on does nothing.
-    if state.objects.get(attacher).unwrap().attached_to == Some(target) { return; }
-    // CR 702.16e — Protection prevents being enchanted/equipped by
-    // qualifying sources. Once Protection quality matching lands, it
-    // will gate this step; the detector is wired in `Protection` task.
-    if state.is_protected_from_attachment(target, attacher) {
+    let Some(attachment) = state.objects.get(attacher) else { return; };
+    // CR 701.3b: attaching a permanent to what it is already on does nothing,
+    // and it doesn't move onto what it can't be attached to. Nothing goes on
+    // what has protection from it (CR 702.16c, 702.16d).
+    if attachment.attached_to == Some(target)
+        || !crate::sba::can_be_attached(state, attachment, target)
+        || state.is_protected_from_attachment(target, attacher)
+    {
         return;
     }
     // Detach from prior target, if any.

@@ -118,7 +118,8 @@ struct Plan<'a> {
     targets: &'a [ObjectId],
     /// The answer to "you may".
     yes: bool,
-    /// Before this permanent's trigger resolves, another player takes it.
+    /// Before this permanent's trigger resolves, another player takes it, and
+    /// what it enchants, which "enchant creature you control" asks for.
     stolen: Option<ObjectId>,
 }
 
@@ -138,7 +139,8 @@ fn play(mut s: GameState, reg: &CardRegistry, plan: &Plan) -> (GameState, Asked)
     for _ in 0..300 {
         if let (Some(id), false) = (plan.stolen, stolen) {
             if s.pending_choice.is_none() && s.stack.iter().any(|e| e.source == id) {
-                s.objects.get_mut(id).unwrap().controller = 1;
+                let host = s.objects.get(id).unwrap().attached_to;
+                for id in std::iter::once(id).chain(host) { s.objects.get_mut(id).unwrap().controller = 1; }
                 stolen = true;
             }
         }

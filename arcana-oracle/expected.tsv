@@ -45,7 +45,7 @@ scenarios/cards/aether-gale.yaml	partial-illegal-targets-returns-remaining-legal
 scenarios/cards/aether-gale.yaml	requires-six-different-nonland-permanent-targets	fail	untriaged	step 8 cast: refused a legal move: Cast(Play { card: "gale", targets: Some(["cub_a", "cub_b", "gear", "gear_b", "lions_a", "lions_b"]), pay: Some(["i1", "i2", "
 scenarios/cards/aether-helix.yaml	cannot-cast-without-permanent-on-battlefield	unsupported	adapter	activate.mana
 scenarios/cards/aether-meltdown.yaml	illegal-creature-target-on-resolution-gives-no-energy	partial	adapter	player.counters
-scenarios/cards/aether-meltdown.yaml	illegal-vehicle-target-on-resolution-gives-no-energy	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "meltdown_a", targets: Some(["caravan_a"]), pay: Some(["i1", "i2"]), x: None })
+scenarios/cards/aether-meltdown.yaml	illegal-vehicle-target-on-resolution-gives-no-energy	partial	adapter	player.counters
 scenarios/cards/aether-membrane.yaml	does-not-return-blocked-creature-that-left-battlefield	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/cards/aether-membrane.yaml	returns-blocked-creature-even-if-membrane-dies	fail	untriaged	step 8 expect: 0 on the stack, not 1
 scenarios/cards/aetherflame-wall.yaml	blocks-both-shadow-and-nonshadow-creatures	fail	untriaged	step 2 block: refused a legal move: Block([("wall_a", "cutthroat"), ("wall_b", "cub")])
@@ -273,8 +273,6 @@ scenarios/cards/befoul.yaml	illegal-targets-at-cast-and-becoming-black-creature-
 scenarios/cards/benalish-commander.yaml	last-time-counter-cast-trigger-ordered-before-token-trigger	fail	untriaged	step 3 expect: 0 on the stack, not 2
 scenarios/cards/benalish-commander.yaml	last-time-counter-token-trigger-ordered-before-cast-trigger	unsupported	adapter	special
 scenarios/cards/benthic-biomancer.yaml	draw-and-discard-happen-in-one-resolution-before-triggers-stack	fail	untriaged	step 8 expect: drawn_card zone is graveyard, not exile; drawn_card counters is {}, not stash: 1
-scenarios/cards/betrayal.yaml	sba-puts-betrayal-in-graveyard-when-controller-gains-control-of-creature	fail	untriaged	step 8 expect: betrayal zone is battlefield, not graveyard
-scenarios/cards/betrayal.yaml	sba-puts-betrayal-in-graveyard-when-opponent-gains-control-of-betrayal	fail	untriaged	step 3 expect: betrayal zone is battlefield, not graveyard; alice's graveyard: betrayal breaks includes
 scenarios/cards/billowing-shriekmass.yaml	enters-mill-reaches-threshold	fail	untriaged	step 5 expect: shriekmass power is Some(2), not 4; shriekmass toughness is Some(3), not 4
 scenarios/cards/billowing-shriekmass.yaml	losing-threshold-makes-marked-damage-lethal	fail	untriaged	step 0 expect: shriekmass power is Some(2), not 4; shriekmass toughness is Some(3), not 4
 scenarios/cards/billowing-shriekmass.yaml	losing-threshold-next-turn-after-damage-cleared-survives	fail	untriaged	step 3 expect: shriekmass zone is graveyard, not battlefield; shriekmass power is Some(2), not 4; shriekmass toughness is Some(3), not 4; shriekmass damage is 0
@@ -1343,8 +1341,6 @@ scenarios/cards/inescapable-brute.yaml	must-be-blocked-by-at-least-one-eligible-
 scenarios/cards/inescapable-brute.yaml	no-blocker-required-when-no-creature-can-legally-block-it	fail	untriaged	step 5 illegal: accepted an illegal move: Block([("interloper", "brute")])
 scenarios/cards/infernal-scarring.yaml	creatures-controller-when-it-dies-draws-not-auras-controller	fail	untriaged	step 6 expect: bob_draw_1 zone is library, not hand; bob's hand has 1 cards, not 2; bob's hand: bob_draw_1 breaks includes; alice's hand has 2 cards, not 1
 scenarios/cards/infernal-scarring.yaml	destroyed-simultaneously-with-enchanted-creature-still-draws	unsupported	adapter	activate.x
-scenarios/cards/inferno-fist.yaml	opponent-gains-control-of-enchanted-creature-sba-removes-aura	fail	untriaged	step 3 expect: cub power is Some(4), not 2; fist zone is battlefield, not graveyard; alice's graveyard: fist breaks includes
-scenarios/cards/inferno-fist.yaml	opponent-gains-control-of-inferno-fist-sba-removes-aura	fail	untriaged	step 3 expect: cub power is Some(4), not 2; fist zone is battlefield, not graveyard; alice's graveyard: fist breaks includes; confiscate zone is battlefield, no
 scenarios/cards/ingenious-leonin.yaml	cannot-target-blocker-or-opponents-attacker	fail	untriaged	step 5 illegal: accepted an illegal move: Activate(Play { card: "leonin", targets: Some(["lions"]), pay: None, x: None })
 scenarios/cards/ingenious-leonin.yaml	cannot-target-self-or-non-attacking-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "leonin", targets: Some(["lions"]), pay: None, x: None })
 scenarios/cards/ingenious-leonin.yaml	losing-cat-subtype-before-resolution-skips-first-strike	fail	untriaged	step 5 expect: lions has first strike
@@ -2962,8 +2958,6 @@ scenarios/core/auras.yaml	aura-cannot-attach-to-protection-creature-and-stays-in
 scenarios/core/auras.yaml	aura-entering-without-being-cast-attaches-bypassing-hexproof	unsupported	adapter	cast.kicked
 scenarios/core/auras.yaml	aura-entering-without-being-cast-cannot-enchant-itself	unsupported	adapter	choices.illegal.attach
 scenarios/core/auras.yaml	aura-with-no-legal-object-remains-in-exile	fail	untriaged	step 9 expect: pacifism zone is graveyard, not exile
-scenarios/core/auras.yaml	enchant-creature-you-control-dies-when-opponent-gains-control-of-aura	fail	untriaged	step 3 expect: cub power is Some(3), not 2; cub toughness is Some(3), not 2; mantle zone is battlefield, not graveyard; alice's graveyard: mantle breaks include
-scenarios/core/auras.yaml	enchant-creature-you-control-dies-when-opponent-gains-control-of-creature	fail	untriaged	step 8 expect: cub power is Some(3), not 2; cub toughness is Some(3), not 2; mantle zone is battlefield, not graveyard; alice's graveyard: mantle breaks include
 scenarios/core/auras.yaml	exiled-aura-returns-choosing-hexproof-permanent-without-targeting	unsupported	adapter	choices.illegal.attach
 scenarios/core/auras.yaml	exiled-aura-with-no-legal-object-remains-in-exile-even-after-new-creature-enters	fail	untriaged	step 9 expect: pacifism zone is graveyard, not exile
 scenarios/core/auras.yaml	only-enchanted-permanents-controller-can-activate-granted-ability	unsupported	adapter	activate.from
