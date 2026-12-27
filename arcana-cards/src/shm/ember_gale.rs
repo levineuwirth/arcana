@@ -3,12 +3,12 @@
 //! Ember Gale — `{3}{R}` sorcery. Creatures target player controls
 //! can't block this turn. Deals 1 damage to each white and/or blue
 //! creature that player controls.
-//! GAP: a creature that arrives later may block (CR 611.2c); a filtered
-//! effect installed by a spell dies with the spell (A1.5lz).
+//! The first sentence is a filtered restriction until end of turn, so it
+//! also holds a creature that player gets later (CR 611.2c).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -57,18 +57,15 @@ fn resolve(
         p,
     );
     // "Creatures target player controls can't block this turn."
-    // GAP: a creature that arrives later may block (CR 611.2c). A filtered
-    // effect would cover it, but one installed by a spell dies with the
-    // spell (A1.5lz).
-    let theirs = script::ids_matching(
-        state,
-        &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-        p,
-    );
-    let mut effects: Vec<Effect> = theirs.into_iter().map(|id| Effect::ForbidBlocking {
-        target: id,
-        duration: Duration::EndOfTurn,
-    }).collect();
+    // A rule for the turn, not a change to the creatures there: it also
+    // holds one that arrives later (CR 611.2c).
+    let mut effects = vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::filtered_cant_block(
+            entry.source,
+            ObjectFilter::creature().controlled_by(ControllerConstraint::Player(p)),
+            Duration::EndOfTurn,
+        ),
+    }];
     let mut seen = Vec::new();
     for id in white_ids.into_iter().chain(blue_ids.into_iter()) {
         if seen.contains(&id) {

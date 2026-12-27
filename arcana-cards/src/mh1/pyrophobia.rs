@@ -2,16 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Pyrophobia — `{1}{R}` sorcery. "Pyrophobia deals 3 damage to target
 //! creature. Cowards can't block this turn."
-//! GAP: a creature that becomes a Coward later may block (CR 611.2c); a
-//! filtered effect installed by a spell dies with the spell (A1.5lz).
+//! The second sentence is a filtered restriction until end of turn, so it
+//! also holds a creature that becomes a Coward later (CR 611.2c).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
-use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
@@ -37,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    state: &GameState,
+    _state: &GameState,
     entry: &StackEntry,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -49,21 +48,17 @@ fn resolve(
         target: DamageTarget::Object(*id),
         amount: 3,
     }];
-    // "Cowards can't block this turn." Nothing is a Coward until a card has
-    // named the type.
-    // GAP: a creature that becomes a Coward later may block (CR 611.2c). A
-    // filtered effect would cover it, but one installed by a spell dies
-    // with the spell (A1.5lz).
+    // "Cowards can't block this turn."
+    // A rule for the turn, not a change to the creatures there: it also
+    // holds one that arrives later (CR 611.2c).
     if let Some(coward) = reg.interner().lookup("Coward") {
-        let cowards = script::ids_matching(
-            state,
-            &ObjectFilter::creature().with_subtype_sym(coward),
-            entry.controller,
-        );
-        effects.extend(cowards.into_iter().map(|id| Effect::ForbidBlocking {
-            target: id,
-            duration: Duration::EndOfTurn,
-        }));
+        effects.push(Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::filtered_cant_block(
+                entry.source,
+                ObjectFilter::creature().with_subtype_sym(coward),
+                Duration::EndOfTurn,
+            ),
+        });
     }
     effects
 }
