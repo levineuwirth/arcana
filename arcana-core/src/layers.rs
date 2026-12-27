@@ -2895,9 +2895,11 @@ pub(crate) enum Reach {
 
 /// A keyword gained from an effect. An object has most keywords once
 /// however many effects grant them; prowess is counted, because each
-/// instance triggers separately (CR 702.108b).
+/// instance triggers separately (CR 702.108b), and so is toxic, whose values
+/// are added up (CR 702.164b).
 fn gain_keyword(chars: &mut Characteristics, keyword: &KeywordAbility) {
-    if matches!(keyword, KeywordAbility::Prowess) || !chars.keywords.contains(keyword) {
+    let counted = matches!(keyword, KeywordAbility::Prowess | KeywordAbility::Toxic(_));
+    if counted || !chars.keywords.contains(keyword) {
         chars.keywords.push(keyword.clone());
     }
 }

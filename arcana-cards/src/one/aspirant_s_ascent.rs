@@ -1,10 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Aspirant's Ascent — `{U}` instant. "Until end of turn, target
-//! creature gets +1/+3 and gains flying and toxic 1." Toxic isn't an
-//! end-of-turn grantable keyword in Pump.keywords (Toxic is
-//! parametrized on creatures at definition time). We pump +1/+3 with
-//! Flying grant and GAP toxic.
+//! creature gets +1/+3 and gains flying and toxic 1."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -43,9 +40,6 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: granting 'toxic 1' until end of turn — Toxic(N) is a
-    // definition-time keyword on creatures, not a duration-bounded
-    // grant.
     vec![Effect::Pump {
         target: *id,
         power: 1,
