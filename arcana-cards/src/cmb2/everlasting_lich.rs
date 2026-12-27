@@ -6,12 +6,14 @@
 //!  doesn't die to having 0 toughness).
 //!
 //! Both lines are pure continuous statics with no trigger word or activation
-//! cost. "Can't block" has no static keyword/Effect form here, and "can't die"
-//! is a bespoke replacement static — both are GAP'd. Only bones are emitted.
+//! cost. "Can't block" is a printed static; "can't die" is a bespoke
+//! replacement static and is GAP'd.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,8 +33,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "can't block" (no static can't-block form here).
+    // "Everlasting Lich can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: static — "can't die" (bespoke replacement: indestructible +
     // can't-be-sacrificed + ignores 0-toughness SBA; no keyword/Effect form).
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(cant_block))
 }

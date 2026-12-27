@@ -6,8 +6,9 @@
 //! this effect.`  Enchanted creature can't block.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -34,11 +35,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP (static): "Enchanted creature can't block" — only relevant once the
-    // Licid is an attached Aura; the licid transform itself is unmodeled.
-
+    // "Enchanted creature can't block." It follows whatever the Licid is
+    // attached to, so it does nothing until the Licid ability below is modeled.
+    let cant_block = vec![ContinuousEffect::attached_cant_block(
+        NULL_OBJECT_ID,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(cant_block)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{R}, {T}: This creature loses this ability and becomes an Aura enchantment with enchant creature. Attach it to target creature. You may pay {R} to end this effect.".into(),
                 cost: ActivationCost {

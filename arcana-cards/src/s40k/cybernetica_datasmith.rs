@@ -8,17 +8,18 @@
 //!
 //! The activated ability is wired with two player targets (first draws, second
 //! mints the Robot). "Protection from Robots" is not an available KeywordAbility
-//! (GAP), and the Robot token's "can't block" static is a GAP on the token body.
+//! (GAP); the Robot token's "can't block" is its printed static.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetRequirement, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -81,7 +82,6 @@ fn field_reprogramming(
         let robot = reg.interner().lookup("Robot").unwrap_or_default();
         let mut subtypes = SubtypeSet::default();
         subtypes.0.insert(robot);
-        // GAP: Robot token's "This token can't block." static is unexpressible.
         effects.push(Effect::CreateToken {
             controller: *p,
             token: TokenDefinition {
@@ -93,7 +93,12 @@ fn field_reprogramming(
                 toughness: Some(PtValue::Fixed(4)),
                 keywords: vec![],
                 abilities: vec![],
-            },
+            }
+            .with_static(vec![ContinuousEffect::filtered_cant_block(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                Duration::WhileSourceOnBattlefield,
+            )]),
         });
     }
     effects

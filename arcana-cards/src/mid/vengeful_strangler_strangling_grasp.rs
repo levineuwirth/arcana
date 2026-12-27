@@ -18,8 +18,9 @@
 //! Sacrifice, plus that player loses 1 life. No-op while the Aura is unattached.
 
 use arcana_core::effects::{Effect, PickAction};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -46,7 +47,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: "This creature can't block" — static cant-block not modeled as a keyword
         ..Default::default()
     };
 
@@ -75,9 +75,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // — ReturnFromGraveyardToBattlefield + Transform + Attach is approximate; targeting
     // constraint (opponent's creature or planeswalker) not enforced in trigger.
 
+    // "This creature can't block." The front face's: the back is an Aura.
+    let front_static = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceShowsFace(0),
+    )];
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(front_static)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,

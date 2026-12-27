@@ -12,15 +12,16 @@
 //!      tracking (exile-specific play-this-turn flag) not in engine; ability GAP'd.
 //! GAP: Transform trigger "when you play a card exiled with this creature" — exile-source
 //!      tracking not expressible; trigger GAP'd.
-//! GAP: Back-face-only static "this creature can't block" not auto-installed on transform.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration, StaticAbilityDef, push_static_ability};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationCost, ActivationZone, CardDefinition, CardFace, CardRegistry,
 };
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -49,23 +50,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(back_human_sub);
     back_subtypes.0.insert(back_berserker_sub);
+    // "This creature can't block."
+    let back_static = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceShowsFace(1),
+    )];
+    let mut back_chars = Characteristics {
+        name: back_name,
+        colors: ColorSet::red(),
+        types: TypeLine::CREATURE.into(),
+        subtypes: back_subtypes,
+        power: Some(PtValue::Fixed(4)),
+        toughness: Some(PtValue::Fixed(3)),
+        ..Default::default()
+    };
+    push_static_ability(&mut back_chars, StaticAbilityDef::new(back_static.clone()));
     let back = CardFace {
         name: back_name,
-        characteristics: Characteristics {
-            name: back_name,
-            colors: ColorSet::red(),
-            types: TypeLine::CREATURE.into(),
-            subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(3)),
-            ..Default::default()
-        },
+        characteristics: back_chars,
         spell_ability: None,
     };
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(back_static)
             // {T}: deals 2 damage to you, exile top card, may play this turn — sorcery speed.
             // GAP: exile-top + play-this-turn impulse not expressible; only the self-damage fires.
             .with_activated_ability(ActivatedAbilityDef {
@@ -84,7 +94,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             }),
         // GAP: "When you play a card exiled with this creature, transform" trigger not modeled
         //      (exile-source tracking not in engine).
-        // GAP: back-face static "this creature can't block" not auto-installed on transform.
     )
 }
 

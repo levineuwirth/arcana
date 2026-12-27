@@ -17,10 +17,12 @@
 //! expressible).
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -71,11 +73,8 @@ fn etb_make_tokens(
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let mut rat_subtypes = SubtypeSet::default();
     rat_subtypes.0.insert(rat);
-    // GAP: the Rat token's "This creature can't block" static is not expressible
-    // on a TokenDefinition (no per-token static-ability primitive) — minting the
-    // bare 1/1 black Rat. GAP: the "Royal role token attached to a creature you
-    // control" is not expressible (role-token attach with stat/keyword grant has
-    // no primitive).
+    // GAP: the "Royal role token attached to a creature you control" is not
+    // expressible (role-token attach with stat/keyword grant has no primitive).
     vec![Effect::Sequence(vec![
         Effect::CreateCommodityToken {
             controller: trig.controller,
@@ -93,7 +92,12 @@ fn etb_make_tokens(
                 toughness: Some(PtValue::Fixed(1)),
                 keywords: vec![],
                 abilities: vec![],
-            },
+            }
+            .with_static(vec![ContinuousEffect::filtered_cant_block(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                Duration::WhileSourceOnBattlefield,
+            )]),
         },
     ])]
 }

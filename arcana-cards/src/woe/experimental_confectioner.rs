@@ -4,17 +4,15 @@
 //! "When this creature enters, create a Food token."
 //! "Whenever you sacrifice a Food, create a 1/1 black Rat creature
 //! token with 'This token can't block.'"
-//!
-//! GAP: the Rat token's "can't block" rider is not expressible as a
-//! token ability — a bare 1/1 black Rat is created.
 
 use arcana_core::effects::{CommodityToken, Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -80,8 +78,6 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);
-    // GAP: token's printed "This token can't block." is not an
-    // expressible token ability — the bare 1/1 black Rat is created.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -93,6 +89,11 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

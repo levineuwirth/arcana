@@ -3,14 +3,15 @@
 //! Young Red Dragon // Bathe in Gold — `{3}{R}` // `{1}{R}` red Adventure creature.
 //! Creature: 3/2 Dragon. Flying. "This creature can't block."
 //! Adventure (Bathe in Gold — Instant): Create a Treasure token.
-//! GAP: "can't block" — no KeywordAbility for can't-block.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -50,8 +51,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         characteristics: adv_chars,
         spell_ability: Some(adv_ability),
     };
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, main_chars)
+        CardDefinition::new(name, main_chars).with_static(cant_block)
             .with_adventure(adventure),
     )
 }

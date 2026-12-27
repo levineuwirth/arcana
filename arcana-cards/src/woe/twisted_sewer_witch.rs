@@ -9,16 +9,14 @@
 //! you control) is not expressible with the current Effect catalog — Role
 //! token attachment/creation is not a supported Effect variant.
 //! The Rat token creation is implemented; the Role token loop is GAP'd.
-//!
-//! Note: "This creature can't block" on the Rat token is a static ability
-//! on the token; TokenDefinition.abilities does not support static abilities,
-//! so it is omitted (GAP: token static ability "can't block").
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -74,10 +72,13 @@ fn etb_rat_and_roles(
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
-        // GAP: token static ability "This creature can't block" not expressible
-        // via TokenDefinition.abilities
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     vec![
         Effect::CreateToken { controller: trig.controller, token: rat_token },
         // GAP: for each Rat you control, create a Wicked Role token attached

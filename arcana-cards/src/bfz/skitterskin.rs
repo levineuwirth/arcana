@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Skitterskin — `{3}{B}` 4/3 Eldrazi Drone with Devoid (it has no color).
-//! "This creature can't block" (a static) is GAP'd.
+//! "This creature can't block."
 //! "{1}{B}: Regenerate this creature. Activate only if you control another
 //! colorless creature." — the regenerate + the activation gate are wired;
 //! "another" is approximated by requiring at least two colorless creatures
@@ -9,8 +9,9 @@
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -39,10 +40,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't block" — no Effect/keyword for a
-    // permanent self can't-block static here.
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_activated_ability(ActivatedAbilityDef {
             text: "{1}{B}: Regenerate this creature. Activate only if you control another colorless creature.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),

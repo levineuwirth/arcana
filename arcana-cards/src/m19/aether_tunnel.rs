@@ -3,14 +3,13 @@
 //! Aether Tunnel — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and can't be blocked."
 //!
-//! The +1/+0 buff is an ETB-installed `attached_pt`. The "can't be
-//! blocked" evasion has no attached_* follow-the-host builder in the
-//! demonstrated API, so that clause is GAP'd.
+//! The +1/+0 buff is an ETB-installed `attached_pt`. "Can't be blocked" is a
+//! printed static that follows the enchanted creature.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -36,6 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Creature)
+            .with_static(vec![ContinuousEffect::attached_cant_be_blocked(
+                NULL_OBJECT_ID,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -53,7 +56,6 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked" evasion — no attached_* follow-the-host builder.
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_pt(
             trig.source,

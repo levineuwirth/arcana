@@ -7,13 +7,15 @@
 //! Blood Drain — {1}{B}, Pay 1 life, Sacrifice this creature: Draw a card.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +38,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't block" not expressible (no ForbidBlocking
-    // static for self; ForbidBlocking is a targeted one-shot effect).
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{B}, Pay 1 life, Sacrifice this creature: Draw a card.".into(),
                 cost: ActivationCost {

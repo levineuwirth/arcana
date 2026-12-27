@@ -9,8 +9,8 @@
 //!   `CreateToken` per opponent (a 1/1 red Pirate). The "attack each
 //!   combat if able" static is wired as a token-borne
 //!   SelfEntersBattlefield trigger installing a board-wide
-//!   `filtered_must_attack`. GAP: "This token can't block" has no
-//!   attached/static can't-block restriction primitive.
+//!   `filtered_must_attack`. "This token can't block" is the token's printed
+//!   static.
 //! * Spells your opponents cast that target this creature cost {3} more
 //!   to cast. — GAP: static cost-increase replacement effect, not a
 //!   triggered/activated ability and not in this surface.
@@ -18,7 +18,7 @@
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -71,9 +71,9 @@ fn each_opponent_makes_pirate(
     let pirate = reg.interner().lookup("Pirate").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(pirate);
-    // GAP: token's "This token can't block" — no attached/static can't-block
-    // restriction primitive. The "Creatures you control attack each combat if
-    // able" static is wired as the token-borne trigger below.
+    // "This token can't block" is the token's printed static. The "Creatures you
+    // control attack each combat if able" static is wired as the token-borne
+    // trigger below.
     let opponents = script::opponents(state, trig.controller);
     opponents
         .into_iter()
@@ -96,7 +96,12 @@ fn each_opponent_makes_pirate(
                     frequency: TriggerFrequency::EachTime,
                     target_requirements: Vec::new(),
                 }],
-            },
+            }
+            .with_static(vec![ContinuousEffect::filtered_cant_block(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                Duration::WhileSourceOnBattlefield,
+            )]),
         })
         .collect()
 }

@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Voracious Vermin — `{2}{B}` 2/1 Creature — Rat. Black.
 //! "When this creature enters, create a 1/1 black Rat creature token with
-//! 'This token can't block.'" — the token is minted; its printed "can't
-//! block" static is not expressible on a TokenDefinition (GAP, fidelity).
+//! 'This token can't block.'"
 //! "Whenever another creature you control dies, put a +1/+1 counter on this
 //! creature." — ZoneChange (battlefield→graveyard) on creatures you control.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -70,8 +70,6 @@ fn etb_make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);
-    // GAP (fidelity): the token's printed "This token can't block" static is
-    // not expressible on a TokenDefinition.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -83,7 +81,12 @@ fn etb_make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }
 

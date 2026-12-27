@@ -1,20 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Cephalid Facetaker — `{2}{U}` 1/4 Octopus Rogue.
-//! "This creature can't be blocked." (static)
+//! "This creature can't be blocked."
 //! "At the beginning of combat on your turn, you may have this creature
 //! become a copy of another target creature until end of turn, except
 //! it's 1/4 and has 'This creature can't be blocked.'"
 //!
 //! The combat trigger is wired with a creature target, but its body is
 //! GAP'd: CopyPermanent MINTS A NEW TOKEN copy — there is no "have this
-//! creature BECOME a copy of another creature" effect in the API. The
-//! leading can't-be-blocked static likewise has no static-ability hook
-//! in this card class.
+//! creature BECOME a copy of another creature" effect in the API.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -46,11 +45,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't be blocked" — no static-ability hook
-    // in this card class (CantBeBlocked is an effect, applied via abilities).
-
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(unblockable).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::PhaseBegins {
                 phase: Phase::Combat,

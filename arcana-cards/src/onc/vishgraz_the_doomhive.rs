@@ -4,18 +4,18 @@
 //!
 //! * Menace, Toxic 1 (keywords).
 //! * ETB: create three 1/1 colorless Phyrexian Mite artifact creature tokens
-//!   with toxic 1. (The token's "This token can't block" clause is a static
-//!   ability on a token and is not expressible — GAP'd, but the tokens and
-//!   their Toxic 1 keyword are emitted.)
+//!   with toxic 1 and "This token can't block", the token's printed static.
 //! * GAP (static): "Vishgraz gets +1/+1 for each poison counter your
 //!   opponents have." — a continuous self-pump static, not a trigger/activated
 //!   ability, and no poison-counter board read is available here.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -82,7 +82,12 @@ fn etb_make_mites(
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![KeywordAbility::Toxic(1)],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     vec![
         Effect::CreateToken { controller: trig.controller, token: token.clone() },
         Effect::CreateToken { controller: trig.controller, token: token.clone() },

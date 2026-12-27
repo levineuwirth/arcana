@@ -9,15 +9,14 @@
 //! Decomposition:
 //! 1. Behold keyword / additional cast cost — GAP: there is no KeywordAbility
 //!    for Behold and no additional-cost surface on this card class.
-//! 2. "This creature can't block." — GAP: a pure continuous self-static with no
-//!    trigger or cost; ForbidBlocking is a one-shot targeted effect, not a
-//!    self-static (mirrors Nezumi Cutthroat).
+//! 2. "This creature can't block." → a printed static.
 //! 3. "When this creature dies, destroy target creature an opponent controls
 //!    with power 2 or less." → SelfDies trigger with a targeted DestroyPermanent.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -46,8 +45,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(1)),
         ..Default::default()
     };
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,

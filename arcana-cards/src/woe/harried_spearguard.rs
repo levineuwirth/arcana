@@ -6,10 +6,12 @@
 //! "This token can't block."
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -60,8 +62,6 @@ fn dies_make_rat(
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);
-    // GAP: the token's "This token can't block." static is not expressible on a
-    // TokenDefinition; the Rat token is minted without that rider.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -73,6 +73,11 @@ fn dies_make_rat(
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

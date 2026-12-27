@@ -13,15 +13,14 @@
 //! # GAP
 //! - The dies-return happens at once, not "at the beginning of the next end
 //!   step".
-//! - Back-face static "this creature can't block" is a continuous self-restriction
-//!   active only on the back face; there is no static can't-block characteristic
-//!   field, only the targeted Effect::ForbidBlocking. Documented as a GAP.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, StaticAbilityDef, push_static_ability};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -55,25 +54,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(zombie);
     back_subtypes.0.insert(soldier);
+    // "This creature can't block."
+    let back_static = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceShowsFace(1),
+    )];
+    let mut back_chars = Characteristics {
+        name: back_name,
+        colors: ColorSet::black(),
+        types: TypeLine::CREATURE.into(),
+        subtypes: back_subtypes,
+        power: Some(PtValue::Fixed(2)),
+        toughness: Some(PtValue::Fixed(1)),
+        ..Default::default()
+    };
+    push_static_ability(&mut back_chars, StaticAbilityDef::new(back_static.clone()));
     let back = CardFace {
         name: back_name,
-        characteristics: Characteristics {
-            name: back_name,
-            colors: ColorSet::black(),
-            types: TypeLine::CREATURE.into(),
-            subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(1)),
-            // GAP: back-face static "this creature can't block" not modeled
-            // (only targeted Effect::ForbidBlocking exists; no static field).
-            ..Default::default()
-        },
+        characteristics: back_chars,
         spell_ability: None,
     };
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(back_static)
             // Front face: when this dies, return it transformed.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,

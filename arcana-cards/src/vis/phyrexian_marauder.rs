@@ -5,9 +5,11 @@
 //!  This creature can't block.
 //!  This creature can't attack unless you pay {1} for each +1/+1 counter on it."
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,9 +33,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: "enters with X +1/+1 counters on it" — enters-with-counters keyed on
     // the spell's X is a static enters replacement with no accessor to X here.
-    // GAP: static "can't block" — no continuous can't-block self-static.
     // GAP: "can't attack unless you pay {1} for each +1/+1 counter" — a
     // dynamic attack-tax static is not expressible in this card class.
 
-    reg.register(CardDefinition::new(name, chars))
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(cant_block))
 }

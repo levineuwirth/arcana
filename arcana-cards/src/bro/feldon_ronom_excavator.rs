@@ -7,17 +7,18 @@
 //! your library. Choose one of them. Until the end of your next turn, you
 //! may play that card.
 //!
-//! "Feldon can't block" is a static restriction with no engine hook — GAP'd.
 //! The dealt-damage trigger is implemented with Effect::ImpulseExile of
 //! N = damage taken (closest primitive: it exiles N cards with play-
 //! permission; "choose one of them" / the until-end-of-next-turn window are
 //! a fidelity gap vs ImpulseExile's "play any of them this turn").
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::objects::Characteristics;
+use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,9 +46,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP static: "Feldon can't block" — no can't-block restriction hook.
+    // "Feldon can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfIsDealtDamage { combat_only: false },
             intervening_if: None,

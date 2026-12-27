@@ -5,15 +5,15 @@
 //! Fungus creature token with 'This token can't block.'"
 //!
 //! GAP: "descended this turn" (a permanent card was put into your graveyard from anywhere)
-//! is not expressible as an intervening-if. Emitting unconditionally. Also "can't block"
-//! on a token is not expressible in TokenDefinition.
+//! is not expressible as an intervening-if. Emitting unconditionally.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -64,7 +64,6 @@ fn on_end_step(
     let fungus = reg.interner().lookup("Fungus").expect("Fungus interned during register()");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(fungus);
-    // GAP: "can't block" ability on token not expressible in TokenDefinition.
     let token = TokenDefinition {
         name: fungus,
         colors: ColorSet::black(),
@@ -74,6 +73,11 @@ fn on_end_step(
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     vec![Effect::CreateToken { controller: trig.controller, token }]
 }

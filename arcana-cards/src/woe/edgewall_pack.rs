@@ -4,14 +4,15 @@
 //!
 //! * Menace (keyword).
 //! * When this creature enters, create a 1/1 black Rat creature token with
-//!   "This token can't block." (The token's can't-block static is GAP'd — a
-//!   plain 1/1 black Rat is minted instead.)
+//!   "This token can't block."
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -57,7 +58,6 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
     };
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);
-    // GAP: token's "This token can't block" static ability is not modeled.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -69,6 +69,11 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

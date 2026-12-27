@@ -3,17 +3,18 @@
 //! Marang River Prowler — `{2}{U}` 2/1 Creature — Human Rogue.
 //!
 //! Oracle:
-//! * This creature can't block and can't be blocked. (Static combat
-//!   restriction — no trigger/cost; GAP'd.)
+//! * This creature can't block and can't be blocked.
 //! * You may cast this card from your graveyard as long as you control a black
 //!   or green permanent. (Static casting-permission — GAP'd.)
 //!
-//! Both lines are pure statics / casting permissions with no triggered or
-//! activated ability to decompose, so only the bones are emitted.
+//! The casting permission has no triggered or activated ability to decompose,
+//! so it is left out.
 
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,11 +36,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "This creature can't block and can't be blocked." — a self-applied
-    // static combat restriction; no continuous-static hook on this card class.
     // GAP: "You may cast this card from your graveyard as long as you control a
     // black or green permanent." — a conditional casting permission; no
     // alternate-cast-zone mechanic in the demonstrated API.
 
-    reg.register(CardDefinition::new(name, chars))
+    // "This creature can't block and can't be blocked."
+    let evasive = vec![
+        ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        ),
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::CantBeBlocked,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ];
+    reg.register(CardDefinition::new(name, chars).with_static(evasive))
 }

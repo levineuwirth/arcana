@@ -1,12 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Vampire Soulcaller — `{4}{B}` 3/2 Vampire Warlock with Flying.
-//! "This creature can't block" is a static restriction (GAP'd). When it
-//! enters, return target creature card from your graveyard to your hand.
+//! "This creature can't block." When it enters, return target creature card
+//! from your graveyard to your hand.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -26,8 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(vampire);
     subtypes.0.insert(warlock);
 
-    // GAP: "This creature can't block" — static combat restriction not
-    // expressible via the documented surface.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{B}").expect("valid cost")),
@@ -40,8 +39,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,

@@ -5,17 +5,17 @@
 //! kind of counter among creatures you control, put a counter of that
 //! kind on either of those tokens."
 //!
-//! The two Fish tokens are created. Two clauses can't be expressed:
-//! the token's intrinsic "can't be blocked" static (TokenDefinition has
-//! no can't-be-blocked granting mechanism / continuous self-effect), and
+//! The two Fish tokens are created, with "can't be blocked" as their printed
+//! static. One clause can't be expressed:
 //! the "for each kind of counter among creatures you control, put a
 //! counter of that kind on a token" enumeration (no helper enumerates
 //! the distinct counter KINDS present on permanents, nor lets the new
 //! token ids be referenced at resolution).
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -56,8 +56,6 @@ fn resolve(
         .expect("Fish interned during register()");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(fish);
-    // GAP: token's intrinsic "This token can't be blocked." static cannot be
-    // baked into a TokenDefinition.
     let token = TokenDefinition {
         name: fish,
         colors: ColorSet::blue(),
@@ -67,7 +65,13 @@ fn resolve(
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )]);
     // GAP: "for each kind of counter among creatures you control, put a
     // counter of that kind on either of those tokens" — no helper enumerates
     // the distinct counter kinds on permanents, and the new token ids aren't

@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Expendable Lackey — `{U}` 1/1 blue Human Citizen.
 //! "{1}{U}, Exile this card from your graveyard: Create a 1/1 blue Fish creature
-//! token with 'This token can't block.' Activate only as a sorcery."
-//! GAP: "can't block" static on token not in TokenDefinition.
+//! token with 'This token can't be blocked.' Activate only as a sorcery."
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{1}{U}, Exile this card from your graveyard: Create a 1/1 blue Fish creature token with \"can't block\". Activate only as a sorcery.".into(),
+                text: "{1}{U}, Exile this card from your graveyard: Create a 1/1 blue Fish creature token with \"This token can't be blocked.\" Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{U}").unwrap(),
                     exile_self: true,
@@ -68,9 +68,14 @@ fn create_fish_token(
         subtypes: token_subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: "can't block" not in TokenDefinition keywords.
         keywords: vec![],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )]);
     vec![Effect::CreateToken { controller: ctx.controller, token }]
 }

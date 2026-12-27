@@ -3,16 +3,14 @@
 //! Goblin Glider — `{1}{R}` 1/1 Goblin with Flying.
 //! "This creature can't block."
 //!
-//! Flying is a base keyword. "This creature can't block" is a pure
-//! static continuous ability with no trigger/activation hook and no
-//! expressible self-static primitive (Effect::ForbidBlocking is a
-//! targeted, duration-bound effect, not a permanent self-static), so
-//! it is GAP'd.
+//! Flying is a base keyword. "This creature can't block" is a printed static.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -29,9 +27,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![KeywordAbility::Flying],
-        // GAP: "This creature can't block" — a pure self-static with no
-        // expressible permanent primitive.
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(cant_block))
 }

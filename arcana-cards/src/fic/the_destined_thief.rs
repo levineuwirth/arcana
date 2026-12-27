@@ -1,23 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! The Destined Thief — `{2}{U}` legendary 2/2 Human Rogue.
-//! "The Destined Thief can't be blocked." (static — GAP'd below)
+//! "The Destined Thief can't be blocked."
 //! "{U}, {T}: Another target creature you control can't be blocked this turn."
 //! "Whenever one or more creatures you control deal combat damage to one
 //!  or more players, draw a card, then discard a card. If you have a full
 //!  party, instead draw three cards."
 //!
-//! GAP: the "~ can't be blocked" line is a pure static continuous ability
-//! (no trigger word, no cost) — not expressible as a triggered/activated
-//! ability; omitted.
 //! GAP: the "full party" alternative (draw three instead) cannot be tested
 //! with the documented helpers — only the base "draw a card, then discard
 //! a card" is wired on the combat-damage trigger.
 
 use arcana_core::effects::{DiscardChoice, Effect};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -53,8 +50,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "The Destined Thief can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(unblockable)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{U}, {T}: Another target creature you control can't be blocked this turn.".into(),
                 cost: ActivationCost {

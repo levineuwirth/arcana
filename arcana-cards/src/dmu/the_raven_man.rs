@@ -5,24 +5,23 @@
 //! Oracle:
 //! * At the beginning of each end step, if a player discarded a card this
 //!   turn, create a 1/1 black Bird creature token with flying and "This
-//!   token can't block." — intervening-if gated; the token's "can't
-//!   block" static rider is not expressible (TokenDefinition has no
-//!   restriction field) → that rider is GAP'd, the Bird with flying is
-//!   created.
+//!   token can't block." — intervening-if gated; the Bird has flying and
+//!   its "can't block" as a printed static.
 //! * {3}{B}, {T}: Each opponent discards a card. Activate only as a
 //!   sorcery. — mana + tap activation; sorcery-speed (is_instant_speed:
 //!   false).
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -99,9 +98,6 @@ fn if_a_player_discarded_this_turn(
 }
 
 fn make_bird_token(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: the token's "This token can't block" static rider is not
-    // expressible (TokenDefinition has no block-restriction field). The
-    // 1/1 black flying Bird is created faithfully.
     let bird = reg.interner().lookup("Bird").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(bird);
@@ -116,7 +112,12 @@ fn make_bird_token(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![KeywordAbility::Flying],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }
 
