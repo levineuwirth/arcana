@@ -21,12 +21,13 @@
 //!   `{ "kind":"blockers", "blockers":[…] }`, the incremental combat builder's
 //!   declaration; checked against the rules. Illegal set → 400.
 //! * `POST /autotap`→ body `{ "object_id": N }`, MTGA-style "click to play":
-//!   auto-tap mana for hand card N and cast/play it (or float mana and surface
-//!   the cast variants if a choice remains). Not playable → 400.
-//! * `POST /play`   → body `{ "plan": [Action, …] }`, a suggested play from
-//!   `/suggest` (its mana abilities, then its cast): each action is applied by
-//!   its index in the legal list of the moment. A stale plan → 400, and
-//!   nothing is applied.
+//!   auto-tap mana for hand card N and cast/play it, or answer with the ways
+//!   to if a choice remains. With `keep` (permanents to leave untapped) or
+//!   `with` (exactly what to tap or exile for convoke, improvise or delve) it
+//!   only answers with the ways. Not playable → 400.
+//! * `POST /play`   → body `{ "plan": [Action, …] }`, a play from `/suggest`
+//!   or a way from `/autotap` (its mana abilities, then its cast), checked
+//!   against the rules. A stale plan → 400, and nothing is applied.
 //! * `POST /bottom` → body `{ "ids": [N, …] }`, the London-mulligan bottoming:
 //!   put the chosen cards on the bottom of the library. Malformed → 400.
 //! * `POST /search` → body `{ q, colors, lands, limit }`, the deckbuilder's card
@@ -90,7 +91,7 @@ use arcana_web::review::{Look, Reviewer, Whose};
 use arcana_web::savedgame::GameStore;
 use arcana_web::{
     deck_identity_view, personalities, resolve_import, CombatSubmission, DeckIdentity,
-    GameCore, MatchConfig, PlayerProfile,
+    GameCore, MatchConfig, PayWish, PlayerProfile,
     StateResponse, Suggestion,
 };
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
@@ -122,7 +123,7 @@ enum Command {
     State(oneshot::Sender<StateResponse>),
     Action { index: usize, reply: oneshot::Sender<Result<StateResponse, String>> },
     Combat { sub: CombatSubmission, reply: oneshot::Sender<Result<StateResponse, String>> },
-    AutoTap { target: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
+    AutoTap { target: ObjectId, wish: Option<PayWish>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Play { plan: Vec<arcana_core::actions::Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Activate { source: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     SetAutoPass { level: AutoPass, stops: Option<Stops>, reply: oneshot::Sender<StateResponse> },
@@ -570,6 +571,17 @@ struct AutoTapRequest {
     /// answer only offers the ways and nothing is tapped or played.
     #[serde(default)]
     keep: Option<Vec<ObjectId>>,
+    /// Exactly what to tap or exile to help pay for a card. This too only
+    /// asks for the ways.
+    #[serde(default)]
+    with: Option<Vec<ObjectId>>,
+}
+
+impl AutoTapRequest {
+    fn wish(self) -> Option<PayWish> {
+        (self.keep.is_some() || self.with.is_some())
+            .then(|| PayWish { keep: self.keep.unwrap_or_default(), with: self.with })
+    }
 }
 
 /// `POST /play` and `/m/play` body: a suggested play's actions, in order.
@@ -758,10 +770,10 @@ fn run_worker(
                     || core.apply_combat(sub).map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
-            Command::AutoTap { target, keep, reply } => {
-                let res = arcana_web::contain(WHAT, || match &keep {
+            Command::AutoTap { target, wish, reply } => {
+                let res = arcana_web::contain(WHAT, || match &wish {
                     None => core.auto_tap_and_cast(target),
-                    Some(keep) => core.ways_to_cast_keeping(arcana_web::HUMAN, target, keep),
+                    Some(wish) => core.ways_to_cast_paying(arcana_web::HUMAN, target, wish),
                 }.map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
@@ -1303,7 +1315,7 @@ async fn match_autotap(State(app): State<AppState>, Query(at): Query<MatchRef>, 
         Err(e) => return (StatusCode::BAD_REQUEST, err(format!("invalid /m/autotap body: {e}"))).into_response(),
     };
     let sender = match route_match(&app, &at) { Ok(s) => s, Err(r) => return r };
-    match_play_response(&app, &at.code, sender.auto_tap(at.seat, req.object_id, req.keep).await)
+    match_play_response(&app, &at.code, sender.auto_tap(at.seat, req.object_id, req.wish()).await)
 }
 
 async fn match_play(State(app): State<AppState>, Query(at): Query<MatchRef>, body: String) -> Response {
@@ -1530,7 +1542,7 @@ async fn post_autotap(State(app): State<AppState>, body: String) -> Response {
         }
     };
     let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::AutoTap { target: req.object_id, keep: req.keep, reply }).is_err() {
+    if app.tx.send(Command::AutoTap { target: req.object_id, wish: req.wish(), reply }).is_err() {
         return worker_gone();
     }
     match rx.await {
@@ -2866,6 +2878,9 @@ mod http_tests {
                 let offered: Value = serde_json::from_str(&body).unwrap();
                 assert_eq!(offered["ways"].as_array().map(Vec::len), Some(1), "{body}");
                 assert!(holds(&offered, 0, id), "the land was offered, not played");
+                // `with` reaches the game too: nothing helps to pay for a land.
+                let (status, body) = send(&s, LOOPBACK, "POST", "/autotap", format!(r#"{{"object_id":{id},"with":[]}}"#)).await;
+                assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
                 let (status, body) = send(&s, LOOPBACK, "POST", "/autotap", format!(r#"{{"object_id":{id}}}"#)).await;
                 assert_eq!(status, StatusCode::OK, "{body}");
                 let played: Value = serde_json::from_str(&body).unwrap();
@@ -2901,6 +2916,8 @@ mod http_tests {
                     let offered: Value = serde_json::from_str(&body).unwrap();
                     assert_eq!(offered["ways"].as_array().map(Vec::len), Some(1), "{body}");
                     assert!(holds(&offered, seat, id), "seat {seat}: the land was offered, not played");
+                    let (status, body) = send(&s, peer, "POST", &uri, format!(r#"{{"object_id":{id},"with":[]}}"#)).await;
+                    assert_eq!(status, StatusCode::BAD_REQUEST, "seat {seat}: {body}");
                     asked = true;
                     break 'game;
                 }

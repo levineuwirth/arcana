@@ -8,11 +8,12 @@
 
 use arcana_core::actions::{Action, ConvokePayment, ManaPaymentPlan};
 use arcana_core::effects::KeywordAbility as K;
-use arcana_core::legal_actions::legal_actions;
+use arcana_core::legal_actions::{casts_helped_by, check_action, helpers_to_cast, legal_actions};
 use arcana_core::mana::{enumerate_payment_plans, ManaCost, ManaCostComponent, SpendContext};
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{CardDefinition, CardRegistry, SpellAdditionalCost};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::turn::{Phase, Step};
 use arcana_core::types::{Color, ColorSet, ManaColor, PtValue, TypeLine};
 use arcana_core::zones::Zone;
@@ -57,13 +58,27 @@ impl Table {
         id
     }
     fn creature(&mut self, colors: &[Color]) -> ObjectId { self.card(Zone::Battlefield, CREATURE, colors, "{1}", Vec::new()) }
+    /// Another copy of `of`, where it is.
+    fn twin(&mut self, of: ObjectId) -> ObjectId {
+        let twin = self.s.objects.get(of).unwrap().clone();
+        let id = self.s.allocate_object_id();
+        self.s.objects.insert(GameObject::new(id, 0, twin.zone, twin.card_id, twin.characteristics));
+        id
+    }
     fn mana(&mut self, colors: &[ManaColor]) {
         for &c in colors { self.s.player_mut(0).mana_pool.add_mana(c, 1, 0); }
     }
     /// The casts of `spell` on offer: what is tapped or exiled for it, and
     /// its payment.
-    fn casts(&self, spell: ObjectId) -> Vec<Cast> {
-        legal_actions(&self.s, &self.reg).into_iter().filter_map(|a| match a {
+    fn casts(&self, spell: ObjectId) -> Vec<Cast> { Self::of(spell, legal_actions(&self.s, &self.reg)) }
+    /// The casts of `spell` that tap or exile exactly `cards`, each legal.
+    fn helped_by(&self, spell: ObjectId, cards: &[ObjectId]) -> Vec<Cast> {
+        let casts = casts_helped_by(&self.s, &self.reg, spell, cards);
+        for a in &casts { assert_eq!(check_action(&self.s, a, &self.reg), Ok(()), "{a:?}"); }
+        Self::of(spell, casts)
+    }
+    fn of(spell: ObjectId, actions: Vec<Action>) -> Vec<Cast> {
+        actions.into_iter().filter_map(|a| match a {
             Action::CastSpell { object_id, mana_payment, x_value, cost_reductions: r, .. } if object_id == spell => Some(Cast {
                 x: x_value,
                 creatures: r.convoke_taps.map(|t| t.iter().map(|t| (t.creature, t.payment)).collect()),
@@ -201,4 +216,75 @@ fn tapping_nothing_is_not_a_second_cast() {
         assert_eq!(casts.iter().map(|c| c.takes().1.len()).collect::<Vec<_>>(), [0, 1, 1, 2], "{keyword:?}: {casts:#?}");
         assert!(casts[0].creatures.is_none() && casts[0].cards.is_none(), "{keyword:?}");
     }
+}
+
+/// Any set of creatures may be named, one of several alike as well, and
+/// gets every cast on which exactly those are tapped (A8.1, audit L3-4).
+#[test]
+fn any_creatures_may_be_named() {
+    use Color::{Green as G, Red as R};
+    let mut t = Table::new();
+    let red = t.creature(&[R]);
+    let creatures = [red, t.twin(red), t.creature(&[G]), t.creature(&[R, G]), t.twin(red)];
+    let colors: Vec<_> = [&[R][..], &[R], &[G], &[R, G], &[R]].iter().map(|c| set_of(c)).collect();
+    let tapped = t.creature(&[R]);
+    t.s.objects.get_mut(tapped).unwrap().status.tapped = true;
+    let spell = t.card(Zone::Hand(0), TypeLine::INSTANT, &[], "{1}{R}{R}{G}", vec![K::Convoke]);
+    t.mana(&[ManaColor::Red, ManaColor::Green]);
+    assert_eq!(helpers_to_cast(&t.s, &t.reg, spell), creatures);
+
+    let cost = ManaCost::parse("{1}{R}{R}{G}").unwrap();
+    let full = every_assignment(&t, &creatures.iter().copied().zip(colors).collect::<Vec<_>>(), &cost);
+    let listed = t.casts(spell);
+    let (mut unlisted, mut unpaid) = (0, 0);
+    for set in subsets(&creatures, 9) {
+        let mut once: Vec<Cast> = Vec::new();
+        for c in full.iter().filter(|c| c.takes().1 == set) {
+            if !once.iter().any(|o| o.takes() == c.takes()) { once.push(c.clone()); }
+        }
+        let mut backwards = set.clone();
+        backwards.reverse();
+        assert_eq!(t.helped_by(spell, &set), once, "{set:?}");
+        assert_eq!(t.helped_by(spell, &backwards).len(), once.len(), "in any order: {set:?}");
+        unpaid += usize::from(once.is_empty());
+        unlisted += usize::from(!once.is_empty() && !listed.iter().any(|c| c.takes().1 == set));
+    }
+    assert!(unlisted > 5 && unpaid > 5, "{unlisted} sets are not listed, {unpaid} don't pay");
+
+    let foreign = t.creature(&[R]);
+    t.s.objects.get_mut(foreign).unwrap().controller = 1;
+    for bad in [vec![red, red], vec![red, tapped], vec![red, foreign], vec![red, spell]] {
+        assert!(t.helped_by(spell, &[red, creatures[1]]).len() == 1 && t.helped_by(spell, &bad).is_empty(), "{bad:?}");
+    }
+    // The other player has priority, and the spell isn't theirs.
+    t.s.priority.give_to(1);
+    assert!(t.helped_by(spell, &creatures[..2]).is_empty() && helpers_to_cast(&t.s, &t.reg, spell).is_empty());
+}
+
+/// A sorcery is no more castable for naming what pays, and a card that
+/// another cost exiles can't be delved as well (CR 601.2h).
+#[test]
+fn naming_cards_keeps_the_other_rules() {
+    let mut t = Table::new();
+    let graveyard: Vec<_> = (0..4).map(|_| t.card(Zone::Graveyard(0), TypeLine::INSTANT, &[], "{1}", Vec::new())).collect();
+    let spell = t.card(Zone::Hand(0), TypeLine::SORCERY, &[], "{2}{U}", vec![K::Delve]);
+    t.mana(&[ManaColor::Blue]);
+    assert_eq!(helpers_to_cast(&t.s, &t.reg, spell), graveyard);
+    assert_eq!(t.helped_by(spell, &graveyard[2..]).len(), 1);
+    assert!(t.helped_by(spell, &graveyard[1..]).is_empty(), "delve pays for generic mana only");
+    t.s.turn.phase = Phase::Beginning;
+    t.s.turn.step = Step::Upkeep;
+    assert!(t.helped_by(spell, &graveyard[2..]).is_empty() && helpers_to_cast(&t.s, &t.reg, spell).is_empty(), "in the upkeep");
+
+    let mut t = Table::new();
+    let graveyard: Vec<_> = (0..3).map(|_| t.card(Zone::Graveyard(0), TypeLine::INSTANT, &[], "{1}", Vec::new())).collect();
+    let spell = t.card(Zone::Hand(0), TypeLine::SORCERY, &[], "{2}", vec![K::Delve]);
+    let name = t.reg.interner_mut().intern("Exiling Spell");
+    let chars = Characteristics { name, ..t.s.objects.get(spell).unwrap().characteristics.clone() };
+    let def = CardDefinition::new(name, chars)
+        .with_additional_cost(SpellAdditionalCost::exile_from_graveyard(ObjectFilter::default(), 1));
+    t.s.objects.get_mut(spell).unwrap().card_id = t.reg.register(def);
+    let casts = t.helped_by(spell, &graveyard[..2]);
+    assert_eq!(casts.len(), 1, "the third card pays the other cost");
+    assert!(t.helped_by(spell, &graveyard).is_empty());
 }

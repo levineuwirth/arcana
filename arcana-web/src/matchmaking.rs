@@ -34,7 +34,7 @@ use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
 
 use crate::{
-    contain, CombatSubmission, DeckIdentity, GameCore, PlayerProfile, StateResponse, Suggestion,
+    contain, CombatSubmission, DeckIdentity, GameCore, PayWish, PlayerProfile, StateResponse, Suggestion,
 };
 
 /// Code alphabet: uppercase, no visually-ambiguous glyphs (O/0, I/1/L).
@@ -252,7 +252,7 @@ enum MatchCmd {
     State { seat: PlayerId, reply: oneshot::Sender<Result<StateResponse, String>> },
     Action { seat: PlayerId, index: usize, reply: oneshot::Sender<Result<StateResponse, String>> },
     Combat { seat: PlayerId, sub: CombatSubmission, reply: oneshot::Sender<Result<StateResponse, String>> },
-    AutoTap { seat: PlayerId, target: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
+    AutoTap { seat: PlayerId, target: ObjectId, wish: Option<PayWish>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Play { seat: PlayerId, plan: Vec<Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Activate { seat: PlayerId, source: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Bottom { seat: PlayerId, ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
@@ -291,10 +291,10 @@ fn run_match(
                 let _ = reply.send(contain(&what,
                     || core.apply_combat_for(seat, sub).map_err(|e| e.to_string())));
             }
-            MatchCmd::AutoTap { seat, target, keep, reply } => {
-                let _ = reply.send(contain(&what, || match &keep {
+            MatchCmd::AutoTap { seat, target, wish, reply } => {
+                let _ = reply.send(contain(&what, || match &wish {
                     None => core.auto_tap_and_cast_for(seat, target),
-                    Some(keep) => core.ways_to_cast_keeping(seat, target, keep),
+                    Some(wish) => core.ways_to_cast_paying(seat, target, wish),
                 }.map_err(|e| e.to_string())));
             }
             MatchCmd::Play { seat, plan, reply } => {
@@ -369,8 +369,8 @@ impl MatchSender {
     pub async fn combat(&self, seat: PlayerId, sub: CombatSubmission) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::Combat { seat, sub, reply }).await
     }
-    pub async fn auto_tap(&self, seat: PlayerId, target: ObjectId, keep: Option<Vec<ObjectId>>) -> Result<StateResponse, String> {
-        self.ask(|reply| MatchCmd::AutoTap { seat, target, keep, reply }).await
+    pub async fn auto_tap(&self, seat: PlayerId, target: ObjectId, wish: Option<PayWish>) -> Result<StateResponse, String> {
+        self.ask(|reply| MatchCmd::AutoTap { seat, target, wish, reply }).await
     }
     pub async fn play(&self, seat: PlayerId, plan: Vec<Action>) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::Play { seat, plan, reply }).await
