@@ -420,6 +420,11 @@ pub struct StateResponse {
     /// way carries its whole plan, its taps then itself, for `/play`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub ways: Vec<Way>,
+    /// What could be tapped or exiled to help pay for the card asked for with
+    /// `/autotap` (convoke, improvise, delve): permanents of this seat, or
+    /// cards in its graveyard. It names those it wants with `with`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub helpers: Vec<ObjectId>,
     /// Cards that became public since this seat last looked, and the
     /// opponent's spells and abilities that went on the stack and are gone from it, for
     /// the table to show a moment ([`Seen`]).
@@ -459,6 +464,9 @@ pub struct Way {
     /// marks while this way is the one being chosen.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub taps: Vec<ObjectId>,
+    /// What this way taps or exiles to help pay ([`StateResponse::helpers`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub with: Vec<ObjectId>,
     pub plan: Vec<Action>,
 }
 
@@ -472,6 +480,25 @@ fn chosen_x(a: &Action) -> Option<u32> {
         }),
         _ => None,
     }
+}
+
+/// What a cast taps or exiles to help pay for it.
+fn helped_by(a: &Action) -> Vec<ObjectId> {
+    let Action::CastSpell { cost_reductions: r, .. } = a else { return Vec::new() };
+    r.convoke_taps.iter().flatten().map(|t| t.creature)
+        .chain(r.improvise_taps.iter().flatten().copied())
+        .chain(r.delve_exiles.iter().flatten().copied()).collect()
+}
+
+/// How a player wants a card they cast paid for.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PayWish {
+    /// Permanents to leave untapped.
+    pub keep: Vec<ObjectId>,
+    /// Exactly what to tap or exile to help pay, whether or not the legal
+    /// list has that set; the rest is paid with mana. `None` leaves it to
+    /// the list.
+    pub with: Option<Vec<ObjectId>>,
 }
 
 /// Whether a finished game was saved.
@@ -1589,7 +1616,7 @@ impl GameCore {
             && state.objects.objects_in_zone(arcana_core::zones::Zone::Battlefield)
                 .any(|o| o.controller == seat && arcana_core::legal_actions::can_attack(state, o));
         StateResponse { view, recent, eval, library, combat, bottom, card_power, events,
-                        saved: self.saved.clone(), table, looking, names, stops, shown, can_attack, ways: Vec::new(), seen }
+                        saved: self.saved.clone(), table, looking, names, stops, shown, can_attack, ways: Vec::new(), helpers: Vec::new(), seen }
     }
 
     /// Notable resolved events since `seat` last saw the state, as log lines from
@@ -1742,36 +1769,29 @@ impl GameCore {
         self.apply_plan_for(HUMAN, plan)
     }
 
-    /// Apply a suggested play for `seat`: each planned action is looked up in
-    /// the legal list of the moment and applied by its index, as `/action`
-    /// applies one. The whole plan is first checked on a clone, each action
-    /// in its moment's legal list with `seat` deciding, so a stale plan is
-    /// refused with [`ApplyError::StalePlan`] and changes nothing.
+    /// Apply a play for `seat`, a suggested one or a way it chose. The engine
+    /// checks each action against the rules, not the list, which doesn't have
+    /// every set of creatures or cards that may help to pay. The whole plan
+    /// is first tried on a copy with `seat` deciding throughout, so a stale
+    /// one is refused with [`ApplyError::StalePlan`] and changes nothing.
     pub fn apply_plan_for(&mut self, seat: PlayerId, plan: &[Action]) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
         if plan.is_empty() {
             return Err(ApplyError::StalePlan { step: 0 });
         }
         let mut sim = self.session.state().clone();
-        let mut legal = self.legal.clone();
         for (step, a) in plan.iter().enumerate() {
-            if !legal.contains(a) {
-                return Err(ApplyError::StalePlan { step });
-            }
-            let (s, y) = arcana_core::engine::step(sim, a.clone(), self.reg);
-            sim = s;
-            legal = match y {
-                arcana_core::engine::EngineYield::PendingDecision { player, legal_actions, .. }
-                    if player == seat => legal_actions,
-                _ if step + 1 == plan.len() => Vec::new(),
-                _ => return Err(ApplyError::StalePlan { step: step + 1 }),
-            };
+            let (next, y) = arcana_core::engine::try_step(&sim, a.clone(), self.reg)
+                .map_err(|_| ApplyError::StalePlan { step })?;
+            sim = next;
+            let deciding = matches!(y, arcana_core::engine::EngineYield::PendingDecision { player, .. } if player == seat);
+            if !deciding && step + 1 < plan.len() { return Err(ApplyError::StalePlan { step: step + 1 }); }
         }
         let mut resp = None;
         for (step, a) in plan.iter().enumerate() {
-            let index = self.legal.iter().position(|l| l == a)
-                .ok_or(ApplyError::StalePlan { step })?;
-            resp = Some(self.apply_index_for(seat, index)?);
+            self.ensure_turn(seat)?;
+            self.apply_to_session(a.clone()).map_err(|_| ApplyError::StalePlan { step })?;
+            resp = Some(self.snapshot_for(seat));
         }
         Ok(resp.expect("the plan is not empty"))
     }
@@ -1892,29 +1912,56 @@ impl GameCore {
     /// As [`auto_tap_and_cast`](Self::auto_tap_and_cast) but for a specific `seat`.
     pub fn auto_tap_and_cast_for(&mut self, seat: PlayerId, target: ObjectId) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
-        let found = self.ways_to_cast(seat, target, &[]);
-        self.do_or_offer(seat, found).ok_or(ApplyError::NotPlayable { id: target })
+        let found = self.ways_to_cast(seat, target, &PayWish::default());
+        // What helps to pay is the player's to choose.
+        let helpers = self.helpers(seat, target);
+        let resp = if helpers.is_empty() { self.do_or_offer(seat, found) } else { self.offer(seat, found) };
+        resp.map(|r| StateResponse { helpers, ..r }).ok_or(ApplyError::NotPlayable { id: target })
     }
 
-    /// The ways to play a card with the permanents in `keep` left untapped:
-    /// the answer to a player who, shown what a way would tap, holds some of
-    /// it back. It only ever offers. Nothing is tapped or played, even when
-    /// one way is left with nothing to choose, because the player is in the
-    /// middle of choosing. [`ApplyError::NotPlayable`] when nothing else can
-    /// pay for it.
-    pub fn ways_to_cast_keeping(&mut self, seat: PlayerId, target: ObjectId, keep: &[ObjectId]) -> Result<StateResponse, ApplyError> {
+    /// The ways to play a card paid for as `wish` says: the answer to a player
+    /// who, shown what a way would tap, holds some of it back, or names the
+    /// creatures, artifacts or graveyard cards that help to pay. It only ever
+    /// offers. Nothing is tapped or played, even when one way is left with
+    /// nothing to choose, because the player is in the middle of choosing.
+    /// [`ApplyError::NotPlayable`] when what isn't kept can't pay for it. A
+    /// set of helpers that doesn't pay is no error: the answer has no ways,
+    /// and the player goes on choosing.
+    pub fn ways_to_cast_paying(&mut self, seat: PlayerId, target: ObjectId, wish: &PayWish) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
-        let found = self.ways_to_cast(seat, target, keep);
-        self.offer(seat, found).ok_or(ApplyError::NotPlayable { id: target })
+        let found = self.ways_to_cast(seat, target, wish);
+        let helpers = self.helpers(seat, target);
+        let choosing = wish.with.is_some() && !helpers.is_empty();
+        match self.offer(seat, found) {
+            Some(resp) => Ok(StateResponse { helpers, ..resp }),
+            None if choosing => Ok(StateResponse { helpers, ..self.snapshot_for(seat) }),
+            None => Err(ApplyError::NotPlayable { id: target }),
+        }
     }
 
-    fn ways_to_cast(&self, seat: PlayerId, target: ObjectId, keep: &[ObjectId]) -> Vec<(Vec<Action>, Action, String)> {
+    /// What could be tapped or exiled to help `seat`, who has priority, pay
+    /// for `target`.
+    fn helpers(&self, seat: PlayerId, target: ObjectId) -> Vec<ObjectId> {
+        let state = self.session.state();
+        if state.priority_player() != seat { return Vec::new(); }
+        arcana_core::legal_actions::helpers_to_cast(state, self.reg, target)
+    }
+
+    fn ways_to_cast(&self, seat: PlayerId, target: ObjectId, wish: &PayWish) -> Vec<(Vec<Action>, Action, String)> {
         let reg = self.reg;
         let state = self.session.state();
         let cost = state.objects.get(target).and_then(|o| o.characteristics.mana_cost.clone());
+        // What is named helps by itself, and isn't tapped for mana first.
+        let spoken_for = |id: ObjectId| wish.keep.contains(&id) || wish.with.iter().flatten().any(|&c| c == id);
         arcana_core::legal_actions::auto_tap_ways(state, reg, seat, cost.as_ref(),
-            |a| matches!(a, Action::CastSpell { object_id, .. } | Action::PlayLand { object_id, .. } if *object_id == target),
-            |a| !action_source(a).is_some_and(|s| keep.contains(&s)),
+            |sim, legal| match &wish.with {
+                Some(cards) => arcana_core::legal_actions::casts_helped_by(sim, reg, target, cards),
+                None => legal.iter().filter(|a| matches!(a,
+                    Action::CastSpell { object_id, .. } | Action::PlayLand { object_id, .. } if *object_id == target)
+                    && !helped_by(a).iter().any(|c| wish.keep.contains(c)))
+                    .cloned().collect(),
+            },
+            |a| !action_source(a).is_some_and(spoken_for),
             |sim, a| arcana_core::render::render_action(a, sim, reg))
     }
 
@@ -1944,6 +1991,7 @@ impl GameCore {
             view: ActionView { index, label, source: action_source(&play), targets: action_targets(&play), mana: false },
             x: chosen_x(&play),
             taps: taps.iter().filter_map(action_source).collect(),
+            with: helped_by(&play),
             plan: taps.into_iter().chain([play]).collect(),
         }).collect();
         let mut resp = self.snapshot_for(seat);
@@ -1965,8 +2013,9 @@ impl GameCore {
         self.do_or_offer(seat, found).ok_or(ApplyError::NotPlayable { id: source })
     }
 
-    /// As [`ways_to_cast_keeping`](Self::ways_to_cast_keeping), for a
-    /// permanent's abilities.
+    /// The ways to use a permanent's abilities with those in `keep` left
+    /// untapped, as [`ways_to_cast_paying`](Self::ways_to_cast_paying) offers
+    /// a card's.
     pub fn ways_to_activate_keeping(&mut self, seat: PlayerId, source: ObjectId, keep: &[ObjectId]) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
         let found = self.ways_to_activate(seat, source, keep);
@@ -1977,8 +2026,8 @@ impl GameCore {
         let reg = self.reg;
         let state = self.session.state();
         arcana_core::legal_actions::auto_tap_ways(state, reg, seat, None,
-            |a| matches!(a, Action::ActivateAbility { source: s, .. } if *s == source)
-                && !arcana_core::legal_actions::is_mana_activation(state, a, reg),
+            |_, legal| legal.iter().filter(|a| matches!(a, Action::ActivateAbility { source: s, .. } if *s == source)
+                && !arcana_core::legal_actions::is_mana_activation(state, a, reg)).cloned().collect(),
             |a| !action_source(a).is_some_and(|s| keep.contains(&s)),
             |sim, a| arcana_core::render::render_action(a, sim, reg))
     }
@@ -2015,6 +2064,8 @@ mod tests {
     fn leaked_catalog() -> &'static CardRegistry {
         Box::leak(Box::new(arcana_cards::build_catalog()))
     }
+
+    fn keeping(keep: &[ObjectId]) -> PayWish { PayWish { keep: keep.to_vec(), with: None } }
 
     /// Omitting a creature that MUST attack (Reckless Brute / Goad) yields a
     /// clear, named reason instead of a bare "not legal".
@@ -3001,7 +3052,7 @@ mod tests {
         }
         let duress = cur.view.players[0].hand.iter().find(|c| c.playable && c.name == "Duress").expect("Duress is castable").id;
         let swamps: Vec<ObjectId> = cur.view.players[0].battlefield.iter().filter(|c| c.is_land).map(|c| c.id).collect();
-        assert!(matches!(core.ways_to_cast_keeping(0, duress, &swamps), Err(ApplyError::NotPlayable { .. })),
+        assert!(matches!(core.ways_to_cast_paying(0, duress, &keeping(&swamps)), Err(ApplyError::NotPlayable { .. })),
             "with every land kept, nothing pays for Duress");
         let asked = core.auto_tap_and_cast(duress).expect("Duress is playable");
         let me = &asked.view.players[0];
@@ -3104,7 +3155,7 @@ mod tests {
             cur = match me.hand.iter().find(|c| c.playable && c.is_land) {
                 Some(c) => {
                     let id = c.id;
-                    let asked = core.ways_to_cast_keeping(0, id, &[]).expect("the land can be played");
+                    let asked = core.ways_to_cast_paying(0, id, &keeping(&[])).expect("the land can be played");
                     assert_eq!(asked.ways.len(), 1, "{:?}", asked.ways);
                     assert!(asked.view.players[0].hand.iter().any(|c| c.id == id), "asked with lands kept, a land is offered and not played");
                     offered_a_land = true;
@@ -3121,16 +3172,16 @@ mod tests {
         assert!(taps[2].iter().all(|id| lands.contains(id)) && taps[2].starts_with(&taps[1]), "lands, and the same ones first: {taps:?}");
 
         let kept = taps[2][0];
-        let one = core.ways_to_cast_keeping(0, ballista, &[kept]).expect("four lands still pay");
+        let one = core.ways_to_cast_paying(0, ballista, &keeping(&[kept])).expect("four lands still pay");
         assert_eq!(xs(&one), [Some(0), Some(1), Some(2)], "{:?}", one.ways);
         assert!(one.ways.iter().all(|w| !w.taps.contains(&kept)), "the kept land is in no way's taps: {:?}", one.ways);
         assert_eq!(one.ways[2].taps.len(), 4, "the fifth land pays in its place");
         let me = &one.view.players[0];
         assert!(me.hand.iter().any(|c| c.id == ballista) && me.mana_pool == 0 && me.battlefield.iter().all(|c| !c.tapped), "asking did nothing");
 
-        let two = core.ways_to_cast_keeping(0, ballista, &[kept, taps[2][1]]).expect("three lands still pay");
+        let two = core.ways_to_cast_paying(0, ballista, &keeping(&[kept, taps[2][1]])).expect("three lands still pay");
         assert_eq!(xs(&two), [Some(0), Some(1)], "{:?}", two.ways);
-        let none = core.ways_to_cast_keeping(0, ballista, &lands).expect("X = 0 costs nothing");
+        let none = core.ways_to_cast_paying(0, ballista, &keeping(&lands)).expect("X = 0 costs nothing");
         assert_eq!(xs(&none), [Some(0)], "{:?}", none.ways);
         assert!(none.ways[0].taps.is_empty());
 
@@ -3189,6 +3240,138 @@ mod tests {
         let me = &used.view.players[0];
         assert_eq!(me.battlefield.iter().filter(|c| c.is_land && c.tapped).count(), 2, "two lands paid for X = 2");
         assert!(me.battlefield.iter().any(|c| c.id == dissector && c.tapped), "and the Dissector tapped");
+    }
+
+    /// Play a deck of `cards` against one of lands only, the first of them:
+    /// up to `lands` lands and whatever `cast` names, until nothing of the
+    /// player's is tapped in a main phase and `ready` finds a card to ask
+    /// about.
+    fn play_until(
+        cards: &[(&str, usize)], seed: u64, lands: usize, cast: &[&str], ready: impl Fn(&StateResponse) -> Option<ObjectId>,
+    ) -> (GameCore, ObjectId) {
+        let reg = leaked_catalog();
+        let deck: DeckList = cards.iter()
+            .flat_map(|&(n, k)| vec![reg.card_id_by_name(n).unwrap_or_else(|| panic!("no {n}")); k]).collect();
+        let other = vec![deck[0]; 40];
+        let mut core = GameCore::new_with_decks(reg, seed, deck, other);
+        core.set_auto_pass(arcana_ai::session::AutoPass::FullControl);
+        let mut cur = core.snapshot();
+        loop {
+            let main = cur.table.stack.is_empty() && cur.view.active_player == 0 && cur.view.phase.ends_with("Main");
+            let untapped = cur.view.players[0].battlefield.iter().all(|c| !c.tapped);
+            if let (true, Some(id)) = (main && untapped, ready(&cur)) { return (core, id); }
+            assert!(cur.view.turn < 40 && cur.view.game_over.is_none(), "the board never came");
+            let out = cur.view.players[0].battlefield.iter().filter(|c| c.is_land).count();
+            let next = cur.view.players[0].hand.iter()
+                .find(|c| c.playable && main && if c.is_land { out < lands } else { cast.contains(&c.name.as_str()) }).map(|c| c.id);
+            let asked = next.map(|id| core.auto_tap_and_cast(id).expect("a playable card can be played"));
+            cur = match asked {
+                Some(r) if r.ways.is_empty() => r,
+                Some(r) => core.apply_plan(&r.ways[0].plan).expect("an offered way applies"),
+                None => {
+                    let i = cur.view.legal.iter().position(|a| ["Pass", "Keep", "No attack", "Attack with nothing"].iter().any(|p| a.label.starts_with(p)));
+                    core.apply_index(i.unwrap_or(0)).expect("a listed action applies")
+                }
+            };
+        }
+    }
+
+    fn naming(cards: &[ObjectId]) -> PayWish { PayWish { keep: Vec::new(), with: Some(cards.to_vec()) } }
+
+    /// Every subset of `of`.
+    fn subsets(of: &[ObjectId]) -> Vec<Vec<ObjectId>> {
+        (0..1u32 << of.len()).map(|bits| of.iter().enumerate()
+            .filter(|(i, _)| bits >> i & 1 == 1).map(|(_, &id)| id).collect()).collect()
+    }
+
+    /// A spell with convoke is never cast unasked while a creature could help
+    /// to pay: the answer names the creatures, and any of them may be chosen,
+    /// alike or not. Mana pays what they don't. A set that doesn't pay gets
+    /// no way and is no error.
+    #[test]
+    fn a_player_names_the_creatures_that_convoke() {
+        let (mut core, stoke) = play_until(
+            &[("Mountain", 18), ("Memnite", 12), ("Raging Goblin", 6), ("Stoke the Flames", 6)], 3, 3, &["Memnite", "Raging Goblin"],
+            |s| {
+                let me = &s.view.players[0];
+                let out = |name: &str| me.battlefield.iter().filter(|c| c.name == name).count();
+                me.hand.iter().find(|c| c.name == "Stoke the Flames")
+                    .filter(|_| out("Mountain") == 3 && out("Memnite") >= 3 && out("Raging Goblin") >= 2).map(|c| c.id)
+            });
+        let asked = core.auto_tap_and_cast(stoke).expect("Stoke the Flames can be cast");
+        let me = asked.view.players[0].clone();
+        assert!(me.battlefield.iter().all(|c| !c.tapped) && me.hand.iter().any(|c| c.id == stoke), "it was only offered");
+        let mut creatures: Vec<ObjectId> = me.battlefield.iter().filter(|c| !c.is_land).map(|c| c.id).collect();
+        creatures.sort_unstable();
+        assert_eq!(asked.helpers, creatures, "every untapped creature may help");
+        assert!(asked.ways.iter().all(|w| w.with.len() + w.taps.len() == 4), "a way says what it taps: {:?}", asked.ways);
+
+        let lands = me.battlefield.iter().filter(|c| c.is_land).count();
+        let goblins: Vec<ObjectId> = me.battlefield.iter().filter(|c| c.name == "Raging Goblin").map(|c| c.id).collect();
+        let (mut paid, mut not) = (0, 0);
+        for set in subsets(&creatures) {
+            // {2}{R}{R}: a land or a Goblin pays for {R}, a Memnite for {1}.
+            let red = set.iter().filter(|c| goblins.contains(c)).count();
+            let pays = set.len() <= 4 && 4 - set.len() <= lands && red + 4 - set.len() >= 2;
+            let named = core.ways_to_cast_paying(0, stoke, &naming(&set)).expect("asking is no error");
+            assert_eq!(!named.ways.is_empty(), pays, "{set:?}: {:?}", named.ways);
+            assert_eq!(named.helpers, creatures);
+            assert!(named.view.players[0].battlefield.iter().all(|c| !c.tapped), "asking taps nothing");
+            for w in &named.ways {
+                assert_eq!((&w.with, w.taps.len()), (&set, 4 - set.len()));
+            }
+            if pays { paid += 1 } else { not += 1 }
+        }
+        assert!(paid > 10 && not > 3, "{paid} sets pay and {not} don't");
+
+        // A creature kept untapped helps in no way.
+        let kept = core.ways_to_cast_paying(0, stoke, &keeping(&[creatures[0]])).expect("the others still pay");
+        assert!(kept.ways.iter().all(|w| !w.with.contains(&creatures[0])));
+        // What is another's, or no creature, can't be named.
+        let mountain = me.battlefield.iter().find(|c| c.is_land).unwrap().id;
+        assert!(core.ways_to_cast_paying(0, stoke, &naming(&[mountain])).unwrap().ways.is_empty());
+
+        let two = [creatures[1], creatures[3]];
+        let named = core.ways_to_cast_paying(0, stoke, &naming(&two)).unwrap();
+        let after = core.apply_plan(&named.ways[0].plan).expect("the way applies");
+        for c in &after.view.players[0].battlefield {
+            if !c.is_land { assert_eq!(c.tapped, two.contains(&c.id), "exactly the two named are tapped"); }
+        }
+        assert!(matches!(core.apply_plan(&named.ways[0].plan), Err(ApplyError::StalePlan { step: 0 })));
+    }
+
+    /// The same for delve: the cards exiled are the player's to name, even
+    /// when there is one way to cast the card and it has no target.
+    #[test]
+    fn a_player_names_the_cards_that_are_delved() {
+        let (mut core, cruise) = play_until(
+            &[("Island", 20), ("Thought Scour", 12), ("Treasure Cruise", 8)], 4, 5, &["Thought Scour"],
+            |s| {
+                let me = &s.view.players[0];
+                let lands = me.battlefield.iter().filter(|c| c.is_land && !c.tapped).count();
+                me.hand.iter().find(|c| c.name == "Treasure Cruise").filter(|_| lands >= 4 && me.graveyard.len() >= 5).map(|c| c.id)
+            });
+        let asked = core.auto_tap_and_cast(cruise).expect("Treasure Cruise can be cast");
+        let me = asked.view.players[0].clone();
+        assert!(me.hand.iter().any(|c| c.id == cruise) && me.exile.is_empty(), "it was only offered");
+        let mut graveyard: Vec<ObjectId> = me.graveyard.iter().map(|c| c.id).collect();
+        graveyard.sort_unstable();
+        assert_eq!(asked.helpers, graveyard);
+        let lands = me.battlefield.iter().filter(|c| c.is_land).count();
+        for n in 0..=graveyard.len().min(8) {
+            let named = core.ways_to_cast_paying(0, cruise, &naming(&graveyard[graveyard.len() - n..])).unwrap();
+            assert_eq!(named.ways.len(), usize::from(n < 8 && 8 - n <= lands), "{n} cards and {lands} lands");
+        }
+        let need = 8 - lands.min(7);
+        let mut chosen = vec![graveyard[0]];
+        chosen.extend(&graveyard[graveyard.len() + 1 - need.max(2)..]);
+        let named = core.ways_to_cast_paying(0, cruise, &naming(&chosen)).unwrap();
+        let after = core.apply_plan(&named.ways[0].plan).expect("the way applies");
+        // A card is a new object once it has moved, so those left are told apart.
+        let me = &after.view.players[0];
+        assert_eq!(me.exile.len(), chosen.len());
+        assert!(graveyard.iter().all(|&id| me.graveyard.iter().any(|c| c.id == id) != chosen.contains(&id)),
+            "exactly the named cards are exiled");
     }
 
     /// The table is shown what became public and what came and went: the
