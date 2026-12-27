@@ -390,7 +390,6 @@ scenarios/cards/bushwhack.yaml	mode-1-searches-for-basic-land	partial	adapter	ob
 scenarios/cards/bushwhack.yaml	mode-1-with-no-basic-lands-in-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/cache-raiders.yaml	mandatory-return-accepts-noncreature-permanent-and-returns-self-when-sole	prompt	untriaged	step 0 pass_until: ChooseTargets asked of alice
 scenarios/cards/cackling-prowler.yaml	morbid-ignores-creature-exiled-instead-of-dying	fail	untriaged	step 2 expect: cub zone is graveyard, not exile
-scenarios/cards/cackling-prowler.yaml	ward-two-counters-when-only-one-mana-remains	prompt	untriaged	step 3 pass_until: PayOrDecline asked of bob
 scenarios/cards/cackling-prowler.yaml	ward-two-paid-allows-spell	partial	adapter	object.has
 scenarios/cards/cage-of-hands.yaml	leaves-battlefield-before-return-ability-resolves-stays-in-new-zone	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "cage", targets: None, pay: None, x: None })
 scenarios/cards/cage-of-hands.yaml	return-ability-only-activatable-on-battlefield	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "cage_bf", targets: None, pay: None, x: None })
@@ -960,7 +959,6 @@ scenarios/cards/flame-blessed-bolt.yaml	planeswalker-survives-then-reaches-zero-
 scenarios/cards/flamecache-gecko.yaml	etb-ability-is-not-a-mana-ability-uses-stack-and-can-be-countered	unsupported	adapter	cast.targets by description
 scenarios/cards/flames-of-the-firebrand.yaml	divides-three-damage-among-one-two-or-three-targets-with-minimum-one	unsupported	adapter	cast.divide
 scenarios/cards/flames-of-the-firebrand.yaml	division-locked-on-cast-not-reassigned-if-one-target-leaves	unsupported	adapter	cast.divide
-scenarios/cards/flamewake-phoenix.yaml	ferocious-cannot-pay-without-red-mana	prompt	untriaged	step 2 pass_until: OptionalCost asked of alice
 scenarios/cards/flashback.yaml	granted-flashback-allows-optional-kicker-additional-cost	unsupported	adapter	cast.using
 scenarios/cards/flashback.yaml	granted-flashback-requires-mandatory-additional-cost	unsupported	adapter	cast.using
 scenarios/cards/flashfreeze.yaml	counters-green-creature-spell	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "freeze", targets: Some(["cub"]), pay: None, x: None })
@@ -1472,7 +1470,6 @@ scenarios/cards/knight-of-dawns-light.yaml	two-lifelinkers-apply-replacement-sep
 scenarios/cards/knightly-valor.yaml	requires-existing-creature-target-attaches-before-creating-token	fail	untriaged	step 6 expect: lions power is Some(2), not 4; lions toughness is Some(1), not 3; lions lacks vigilance
 scenarios/cards/koma-world-eater.yaml	cannot-be-countered-by-spell-additional-effects-still-happen	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/koma-world-eater.yaml	cannot-be-countered-by-triggered-ability	fail	untriaged	step 7 expect: koma zone is graveyard, not battlefield
-scenarios/cards/koma-world-eater.yaml	ward-four-counters-unless-four-mana-paid	prompt	untriaged	step 3 pass_until: PayOrDecline asked of bob
 scenarios/cards/kor-aeronaut.yaml	kicked-triggers-and-grants-flying-until-end-of-turn	unsupported	adapter	cast.kicked
 scenarios/cards/kor-aeronaut.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kor-hookmaster.yaml	can-target-already-tapped-creature-and-still-skips-next-untap	fail	untriaged	step 7 expect: bob_cub tapped is false, not true
@@ -2646,7 +2643,6 @@ scenarios/cards/tolarian-terror.yaml	cost-cannot-be-reduced-below-blue	fail	untr
 scenarios/cards/tolarian-terror.yaml	cost-reduced-by-instants-and-sorceries-in-your-graveyard	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
 scenarios/cards/tolarian-terror.yaml	cost-reduction-ignores-other-card-types-and-opponents-graveyard	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
 scenarios/cards/tolarian-terror.yaml	mana-value-remains-seven-when-cast-for-reduced-cost	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
-scenarios/cards/tolarian-terror.yaml	ward-two-counters-when-only-one-mana-remains	prompt	untriaged	step 3 pass_until: PayOrDecline asked of bob
 scenarios/cards/tolsimir-friend-to-wolves.yaml	all-four-tolsimir-and-voja-coexist	fail	untriaged	step 2 expect: voja_old supertypes is [], not [Legendary]; alice's tokens are {"Voja": 1, "Wolf": 1}, not {"LOCAL-card-bbe907689861879ceca28dbb-29-50": 1, "Voja
 scenarios/cards/tolsimir-friend-to-wolves.yaml	illegal-target-on-resolution-gains-no-life	partial	adapter	bind.name
 scenarios/cards/tolsimir-friend-to-wolves.yaml	tolsimir-gone-before-voja-enters-no-second-trigger	fail	untriaged	step 11 expect: alice's tokens are {"Wolf": 1}, not {"LOCAL-card-bbe907689861879ceca28dbb-29-50": 1}
@@ -4102,7 +4098,6 @@ scenarios/templates/opponent-conditions-1.yaml	zealots-conviction-corrupted-adds
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-adds-blue-black-or-red	unsupported	adapter	activate.mana
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-cannot-activate-when-tapped	unsupported	adapter	activate.mana
 scenarios/templates/permanent-changes-1.yaml	crumbling-necropolis-rejects-other-colors-and-colorless	unsupported	adapter	activate.mana
-scenarios/templates/permanent-changes-1.yaml	phantasmal-forces-wrong-mana-color-cannot-pay	prompt	untriaged	step 3 pass: OptionalCost asked of alice
 scenarios/templates/permanent-changes-2.yaml	ty-lee-can-target-creature-flashed-in-before-payment	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/templates/permanent-changes-2.yaml	ty-lee-decline-payment-creates-no-reflexive-trigger	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/templates/permanent-changes-2.yaml	ty-lee-duration-expires-at-cleanup	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
@@ -4257,7 +4252,6 @@ scenarios/templates/stack-library-zones-1.yaml	pathmaker-exiled-land-obeys-land-
 scenarios/templates/stack-library-zones-1.yaml	pathmaker-exiles-top-card-face-up-and-lets-you-cast-it	partial	adapter	object.visible_to
 scenarios/templates/stack-library-zones-1.yaml	pathmaker-requires-mana-and-persists-through-next-turn-even-if-pathmaker-dies	fail	untriaged	step 11 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["forest_a", "mountain_a"]), x: None })
 scenarios/templates/stack-library-zones-1.yaml	quench-cannot-target-nonspell-ability-or-itself	unsupported	adapter	cast.targets by description
-scenarios/templates/stack-library-zones-1.yaml	quench-counters-when-controller-cannot-pay	prompt	untriaged	step 4 pass_until: PayOrDecline asked of bob
 scenarios/templates/stack-library-zones-1.yaml	quench-uncounterable-spell-still-resolves	fail	untriaged	step 4 expect: sphinx zone is graveyard, not battlefield
 scenarios/templates/stack-library-zones-2.yaml	avarax-cannot-search-opponents-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/stack-library-zones-2.yaml	avarax-empty-library-search-finds-nothing-without-losing	partial	untriaged	never asked for search

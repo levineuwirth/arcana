@@ -102,6 +102,13 @@ before. The message prints the lines to add, remove or replace.
   than one of them could be meant, the scenario stays `which ability`.
 - The engine does not say what a pick is for, so a `sacrifice` answer fits
   any pick that offers those cards.
+- "You may sacrifice a creature" is asked as yes or no and then as a pick.
+  `sacrifice` answers both: names say yes, and an empty list says no.
+- A cost the scenario says nothing of ("you may pay {R}", ward) is declined
+  when the player has no way to pay it, and is `prompt` when they have. No
+  way means that no use of the mana abilities the engine lists for them, from
+  any permanent and in any order, gets the payment listed. Past 4,096 sets of
+  them nothing is known and it is `prompt`.
 - A scenario with `step: start` begins with the opening hands drawn and the
   chooser asked who goes first. The engine lists one set of cards for the
   bottom of a library after a mulligan and takes any legal one, so a set is
