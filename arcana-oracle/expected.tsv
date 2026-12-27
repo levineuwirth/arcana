@@ -3090,7 +3090,6 @@ scenarios/core/cycling.yaml	cycling-discard-is-paid-as-cost-and-countering-does-
 scenarios/core/cycling.yaml	discard-trigger-gives-no-permission-and-triggers-on-normal-discard	partial	untriaged	refused for want of any activated ability
 scenarios/core/cycling.yaml	granted-cycling-from-rhet-tomb-mystic-applies-only-to-your-creature-cards	unsupported	adapter	activate.from
 scenarios/core/cycling.yaml	landcycling-finds-nonbasic-land-with-matching-subtype-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
-scenarios/core/cycling.yaml	sojourner-dual-trigger-control-on-cycle-and-dies	fail	card	GAP in arb/naya_sojourners.rs: no "when you cycle" trigger; the engine has no such condition (CR 702.29c)
 scenarios/core/delayed-triggers.yaml	becomes-blocked-triggers-once-for-multiple-blockers	partial	untriaged	never asked for may
 scenarios/core/delayed-triggers.yaml	end-of-combat-clockwork-loses-counter-even-when-damage-prevented	fail	untriaged	step 0 expect: avian power is Some(0), not 4
 scenarios/core/delayed-triggers.yaml	end-of-combat-tracked-target-left-or-reentered-does-nothing	fail	card	GAP in fdn/high_fae_trickster.rs: no flash for other spells
@@ -3777,8 +3776,6 @@ scenarios/templates/cycling-1.yaml	rhet-tomb-mystic-only-affects-controllers-cre
 scenarios/templates/cycling-1.yaml	street-wraith-cycling-pays-life-discards-and-draws	partial	adapter	object.visible_to
 scenarios/templates/cycling-triggers-1.yaml	curator-of-mysteries-cycling-another-card-scries-once-before-draw	partial	adapter	object.shown_to
 scenarios/templates/cycling-triggers-1.yaml	curator-of-mysteries-discarding-another-card-triggers-scry	partial	adapter	object.shown_to
-scenarios/templates/cycling-triggers-1.yaml	drannith-healer-normal-discard-does-not-trigger	fail	card	GAP in iko/drannith_healer.rs: any discard counts as cycling
-scenarios/templates/cycling-triggers-1.yaml	prickly-marmoset-normal-discard-does-not-trigger	fail	card	GAP in iko/prickly_marmoset.rs: any discard counts as cycling
 scenarios/templates/damage-1.yaml	lunge-target-type-restrictions	fail	untriaged	step 3 illegal: accepted an illegal move: Cast(Play { card: "lunge", targets: Some(["cub", "vampire"]), pay: None, x: None })
 scenarios/templates/damage-2.yaml	aether-charge-beast-deals-damage-to-opponent	partial	untriaged	never asked for may
 scenarios/templates/damage-2.yaml	aether-charge-decline-may-deals-no-damage	fail	untriaged	step 6 expect: bob has 16 life, not 20

@@ -55,6 +55,9 @@ pub enum GameEvent {
     Exiled { object_id: ObjectId, from: Zone },
     DrawCard { player: PlayerId, object_id: ObjectId },
     Discarded { player: PlayerId, object_id: ObjectId },
+    /// CR 702.29c — `player` cycled a card: discarded it to pay the cost of a
+    /// cycling ability. Follows its [`Self::Discarded`], with the same id.
+    Cycled { player: PlayerId, object_id: ObjectId },
     /// Library → graveyard (not cast or discarded).
     Milled { player: PlayerId, object_id: ObjectId },
 
@@ -300,6 +303,7 @@ impl GameEvent {
             | Exiled { .. }
             | DrawCard { .. }
             | Discarded { .. }
+            | Cycled { .. }
             | Milled { .. } => ZoneTransition,
 
             SpellCast { .. }
@@ -371,6 +375,7 @@ impl GameEvent {
             | Exiled { object_id, .. }
             | DrawCard { object_id, .. }
             | Discarded { object_id, .. }
+            | Cycled { object_id, .. }
             | Milled { object_id, .. }
             | SpellCast { object_id, .. }
             | SpellResolved { object_id }
@@ -430,6 +435,7 @@ impl GameEvent {
             | Exiled { object_id, .. }
             | DrawCard { object_id, .. }
             | Discarded { object_id, .. }
+            | Cycled { object_id, .. }
             | Milled { object_id, .. }
             | SpellCast { object_id, .. }
             | SpellResolved { object_id }
@@ -487,6 +493,7 @@ impl GameEvent {
         Some(match self {
             DrawCard { player, .. }
             | Discarded { player, .. }
+            | Cycled { player, .. }
             | Milled { player, .. }
             | LifeGained { player, .. }
             | LifeLost { player, .. }

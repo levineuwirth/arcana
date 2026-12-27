@@ -1539,7 +1539,8 @@ pub struct ActivationCost {
     /// to its owner's graveyard and emits `Discarded`.
     pub discard_self: bool,
     /// This is a cycling ability, and what it does (CR 702.29a, 702.29e).
-    /// Effects that change the cost of cycling ask for it. Set on the
+    /// Paying the cost is cycling the card ([`crate::events::GameEvent::Cycled`]),
+    /// and effects that change the cost of cycling ask for it. Set on the
     /// abilities made from [`crate::effects::KeywordAbility::Cycling`] and
     /// `Typecycling`; a card file sets it only on a cycling ability it has to
     /// write itself. Goes with [`Self::discard_self`].

@@ -3,10 +3,8 @@
 //! Esper Sojourners — `{W}{U}{B}` 2/3 Artifact Creature — Vedalken Wizard.
 //!
 //! * "When you cycle this card and when this creature dies, you may tap or
-//!   untap target permanent." — the dies half is wired as a `SelfDies`
-//!   trigger that targets a permanent. The cycling half has no
-//!   `TriggerCondition` variant (no "when you cycle ~" condition), so it is
-//!   gapped. The "may tap OR untap" player choice has no single Effect to
+//!   untap target permanent." Two abilities, one for each event, each with its
+//!   target. The "may tap OR untap" player choice has no single Effect to
 //!   express the choice, so the targeted-permanent effect itself is gapped.
 //! * Cycling {2}{U} (keyword — engine synthesizes the cycling activation).
 
@@ -19,7 +17,7 @@ use arcana_core::targets::{
     ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -46,8 +44,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: the "when you cycle this card" half has no TriggerCondition variant
-    // for a cycling event; only the dies half is wired below.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -56,6 +52,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: tap_or_untap_target,
                 trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::permanent()),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(self_cycled),
+                intervening_if: None,
+                effect: tap_or_untap_target,
+                // The card was in the hand (CR 702.29c).
+                trigger_zones: vec![Zone::Hand(0)],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(ObjectFilter::permanent()),

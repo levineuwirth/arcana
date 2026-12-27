@@ -17,10 +17,11 @@ use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{ActivationZone, CardRegistry, CyclingAbility};
+use arcana_core::stack::StackEntryKind;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice};
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{ManaColor, PlayerId};
+use arcana_core::types::{CounterKind, ManaColor, PlayerId};
 use arcana_core::zones::Zone;
 
 /// Every registered card with typecycling: what it finds, and its cost. Not
@@ -509,5 +510,190 @@ fn cost_changers_reach_a_hand_only_when_they_say_so() {
         g.cast(changer);
         g.settle();
         assert_eq!(ids.map(|id| g.cost(id)), want, "{enchantment}");
+    }
+}
+
+// What triggers on cycling. Before, "whenever you cycle a card" triggered on
+// any discard, and "when you cycle this card" was left out.
+
+impl Game {
+    /// Discard the only card in player 0's hand to pay Wild Mongrel's cost.
+    fn discard(&mut self) {
+        let mongrel = self.creature(0, "Wild Mongrel");
+        assert_eq!(self.count(Zone::Hand(0)), 1);
+        let discard = self.abilities(mongrel).remove(0);
+        self.act(discard);
+        assert_eq!(self.count(Zone::Hand(0)), 0);
+    }
+
+    /// The triggered abilities of `source` on the stack, once their targets
+    /// are chosen.
+    fn triggers(&mut self, source: ObjectId) -> usize {
+        while self.s.pending_choice.is_some() { self.next(); }
+        self.s.stack.iter().filter(|e| e.source == source && matches!(e.kind, StackEntryKind::TriggeredAbility { .. })).count()
+    }
+}
+
+#[test]
+fn cycling_a_card_is_an_event_of_its_own() {
+    let mut g = Game::new();
+    let cougar = g.hand(0, "Chartooth Cougar");
+    let boseiju = g.hand(0, "Boseiju, Who Endures");
+    g.creature(1, "Ornithopter");
+    let start = g.s.event_log.len();
+    g.announce(cougar);
+    let seen: Vec<_> = g.s.event_log[start..].iter().filter(|e| matches!(e, GameEvent::Discarded { .. } | GameEvent::Cycled { .. })).cloned().collect();
+    assert_eq!(seen, [GameEvent::Discarded { player: 0, object_id: cougar }, GameEvent::Cycled { player: 0, object_id: cougar }]);
+    // Channel discards the card too.
+    g.settle();
+    g.announce(boseiju);
+    assert_eq!(g.s.event_log.iter().filter(|e| matches!(e, GameEvent::Cycled { .. })).count(), 1);
+}
+
+#[test]
+fn a_cycle_trigger_sees_cycling_and_no_other_discard() {
+    for (name, any_player) in [
+        ("Invigorating Boon", true), ("Lightning Rift", true), ("Warped Researcher", true), ("Astral Slide", true), ("Stoic Champion", true),
+        ("Drannith Healer", false), ("Drannith Stinger", false), ("Escape Protocol", false), ("Prickly Marmoset", false),
+        ("Reptilian Reflection", false), ("Snare Tactician", false),
+    ] {
+        let mut start = Game::new();
+        let watcher = start.creature(0, name);
+        for player in [0, 1] { start.creature(player, "Ornithopter"); }
+        let mut seen = Vec::new();
+        for (player, card) in [(0, "Fuel the Flames"), (0, "Chartooth Cougar"), (1, "Fuel the Flames")] {
+            let mut g = Game { s: start.s.clone(), ..Game::new() };
+            let card = g.hand(player, card);
+            g.announce(card);
+            seen.push(g.triggers(watcher));
+        }
+        let mut g = start;
+        g.hand(0, "Fuel the Flames");
+        g.discard();
+        seen.push(g.triggers(watcher));
+        assert_eq!(seen, [1, 1, usize::from(any_player), 0], "{name}: cycling, typecycling, an opponent's, a discard");
+    }
+}
+
+/// It goes on the stack above the cycling ability, so it resolves before the
+/// card is drawn.
+#[test]
+fn a_cycle_trigger_resolves_before_the_cycling_ability() {
+    let mut g = Game::new();
+    let healer = g.creature(0, "Drannith Healer");
+    let card = g.hand(0, "Fuel the Flames");
+    let life = g.s.players[0].life;
+    g.announce(card);
+    assert_eq!((g.triggers(healer), g.s.stack.len()), (1, 2));
+    while g.s.stack.len() == 2 { g.next(); }
+    assert_eq!((g.s.players[0].life, g.count(Zone::Hand(0))), (life + 1, 0));
+    g.settle();
+    assert_eq!((g.s.players[0].life, g.count(Zone::Hand(0))), (life + 1, 1));
+}
+
+/// "Whenever you cycle or discard a card" triggers once for a card cycled
+/// (CR 702.29d).
+#[test]
+fn cycle_or_discard_triggers_once() {
+    for cycle in [true, false] {
+        let mut g = Game::new();
+        let curator = g.creature(0, "Curator of Mysteries");
+        let card = g.hand(0, "Fuel the Flames");
+        if cycle { g.announce(card) } else { g.discard() }
+        assert_eq!(g.triggers(curator), 1, "cycled: {cycle}");
+    }
+}
+
+/// "When you cycle this card and when this creature dies, you may": two
+/// abilities, of which each event is one.
+#[test]
+fn a_sojourner_triggers_as_it_is_cycled_and_as_it_dies() {
+    for name in ["Bant Sojourners", "Esper Sojourners", "Grixis Sojourners", "Jund Sojourners", "Naya Sojourners"] {
+        for (cycled, yes) in [(true, true), (true, false), (false, true), (false, false)] {
+            let mut g = Game::new();
+            g.yes = yes;
+            let bears = g.creature(1, "Grizzly Bears");
+            let bolt = g.put(1, Zone::Graveyard(1), "Lightning Bolt");
+            g.aim = Some(if name == "Grixis Sojourners" { bolt } else { bears });
+            let sojourners = g.put(0, if cycled { Zone::Hand(0) } else { Zone::Battlefield }, name);
+            if cycled {
+                g.announce(sojourners);
+            } else {
+                Effect::DestroyPermanent { target: sojourners }.execute(&mut g.s);
+                g.next();
+            }
+            assert_eq!(g.triggers(sojourners), 1, "{name}, cycled: {cycled}");
+            g.settle();
+            let soldiers = g.s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.controller == 0).count();
+            let bears = g.s.objects.get(bears).unwrap();
+            let did = [soldiers, g.count(Zone::Exile), bears.damage_marked as usize, bears.count_counters(CounterKind::PlusOnePlusOne) as usize];
+            let mut want = [0; 4];
+            // Esper's "tap or untap" is not written.
+            if let Some(n) = ["Bant", "Grixis", "Jund", "Naya"].iter().position(|n| name.starts_with(n)) { want[n] = usize::from(yes); }
+            assert_eq!(did, want, "{name}, cycled: {cycled}, yes: {yes}");
+            assert_eq!(g.count(Zone::Hand(0)), usize::from(cycled));
+        }
+    }
+}
+
+/// It triggers wherever the card goes from the hand (CR 702.29c), and only
+/// when it is cycled.
+#[test]
+fn when_you_cycle_this_card_asks_only_that_it_was_cycled() {
+    let mut g = Game::new();
+    let sojourners = g.hand(0, "Bant Sojourners");
+    g.s.objects.get_mut(sojourners).unwrap().characteristics.keywords
+        .push(KeywordAbility::Madness(ManaCost::parse("{9}").unwrap()));
+    g.announce(sojourners);
+    assert_eq!((g.count(Zone::Exile), g.count(Zone::Graveyard(0))), (1, 0), "madness exiles it");
+    assert!(g.s.stack.iter().any(|e| e.source == sojourners && matches!(e.kind, StackEntryKind::TriggeredAbility { .. })));
+
+    let mut g = Game::new();
+    let sojourners = g.hand(0, "Bant Sojourners");
+    let another = g.creature(0, "Bant Sojourners");
+    g.discard();
+    assert_eq!((g.triggers(sojourners), g.triggers(another)), (0, 0), "discarded");
+    let [card, waiting] = ["Fuel the Flames", "Bant Sojourners"].map(|n| g.hand(0, n));
+    g.announce(card);
+    assert_eq!([sojourners, another, waiting].map(|id| g.triggers(id)), [0, 0, 0], "another card");
+}
+
+/// "When you cast or cycle this spell": casting another spell while it is on
+/// the stack is neither.
+#[test]
+fn drownyard_lurker_triggers_as_it_is_cast_or_cycled() {
+    let tokens = |g: &Game| g.in_zone(Zone::Battlefield, "Eldrazi Spawn");
+    let mut g = Game::new();
+    let lurker = g.hand(0, "Drownyard Lurker");
+    g.cycle(lurker);
+    assert_eq!(tokens(&g), 1);
+
+    let mut g = Game::new();
+    let [lurker, inquiry] = ["Drownyard Lurker", "Opt"].map(|n| g.hand(0, n));
+    g.cast(lurker);
+    g.cast(inquiry);
+    g.settle();
+    assert_eq!(tokens(&g), 1);
+}
+
+#[test]
+fn spellpyre_phoenix_returns_if_you_cycled_two_cards() {
+    // Cards cycled by player 0, by player 1, and one of player 0's discarded.
+    for (mine, theirs, discard) in [(0, 0, false), (1, 1, true), (0, 2, false), (2, 0, false), (3, 1, false)] {
+        let mut g = Game::new();
+        g.put(0, Zone::Graveyard(0), "Spellpyre Phoenix");
+        if discard {
+            g.hand(0, "Fuel the Flames");
+            g.discard();
+            g.settle();
+        }
+        for (player, n) in [(0, mine), (1, theirs)] {
+            for _ in 0..n {
+                let card = g.hand(player, "Fuel the Flames");
+                g.cycle(card);
+            }
+        }
+        g.until(|s| s.turn.step == Step::End);
+        assert_eq!(g.in_zone(Zone::Hand(0), "Spellpyre Phoenix"), usize::from(mine >= 2), "{mine}, {theirs}, {discard}");
     }
 }

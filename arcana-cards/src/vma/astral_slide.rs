@@ -5,20 +5,16 @@
 //! If you do, return that card to the battlefield under its owner's
 //! control at the beginning of the next end step."
 //!
-//! GAP: there is no dedicated "cycles a card" trigger condition;
-//! cycling is the engine-synthesized discard-to-draw activation, so
-//! the closest condition is `CardDiscarded { player: Any }` — this
-//! over-fires on non-cycling discards. The blink itself is exile +
-//! a delayed return at the next end step.
+//! The blink itself is exile + a delayed return at the next end step.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    a_player_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -36,12 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "whenever a player cycles a card" has no
-                // dedicated condition; CardDiscarded(Any) is the closest
-                // (cycling pays a discard) but also fires on plain discards.
-                trigger_condition: TriggerCondition::CardDiscarded {
-                    player: ControllerConstraint::Any,
-                },
+                trigger_condition: TriggerCondition::Custom(a_player_cycled),
                 intervening_if: None,
                 effect: slide_out,
                 trigger_zones: vec![Zone::Battlefield],

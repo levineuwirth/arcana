@@ -166,6 +166,7 @@ fn what_happened<'a>(
         LifeLost { player: p, amount } => format!("{} lost {amount} life", player(p)),
         DrawCard { player: p, .. } => format!("{} drew a card", player(p)),
         Discarded { player: p, .. } => format!("{} discarded a card", player(p)),
+        Cycled { player: p, .. } => format!("{} cycled a card", player(p)),
         Milled { player: p, .. } => format!("{} milled a card", player(p)),
         Sacrifice { player: p, object_id } => format!("{} sacrificed {}", player(p), card(object_id)),
         CreatureAttacks { attacker, .. } => format!("{} attacked", card(attacker)),

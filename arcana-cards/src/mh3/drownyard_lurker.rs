@@ -7,22 +7,18 @@
 //! Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
 //! Cycling {2}{U}.
 //!
-//! Wired here: Vigilance keyword; Cycling {2}{U} keyword (the engine
-//! synthesizes the discard-to-draw ability). The cast-or-cycle ETB-ish
-//! trigger fires "when you cast" via SpellCast on this card — we model
-//! the "when you cast" half as a self-spell-cast trigger creating the
-//! token. (The token's "Sacrifice this token: Add {C}" intrinsic
-//! activation is not expressible on a hand-rolled TokenDefinition — see
-//! GAP below.)
+//! "When you cast or cycle" is two abilities, one for each event. (The token's
+//! "Sacrifice this token: Add {C}" intrinsic activation is not expressible on a
+//! hand-rolled TokenDefinition — see GAP below.)
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -58,18 +54,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // "When you cast ... Drownyard Lurker, create a token."
-            // (The "or cycle" half fires off a different event that is
-            // not separately expressible as a trigger condition here.)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: make_spawn_token,
                 trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(self_cycled),
+                intervening_if: None,
+                effect: make_spawn_token,
+                // The card was in the hand (CR 702.29c).
+                trigger_zones: vec![Zone::Hand(0)],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),

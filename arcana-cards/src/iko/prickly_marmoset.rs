@@ -5,10 +5,6 @@
 //! * First strike
 //! * Whenever you cycle a card, this creature gets +2/+0 until end of
 //!   turn.
-//!
-//! GAP: trigger — there is no dedicated TriggerCondition for the
-//! Cycling discard event; using `CardDiscarded { You }` as the closest
-//! match (cycling is a discard, but this over-fires on any discard).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -16,9 +12,8 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    you_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -45,9 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDiscarded {
-                    player: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(you_cycled),
                 intervening_if: None,
                 effect: pump_self,
                 trigger_zones: vec![Zone::Battlefield],

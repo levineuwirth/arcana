@@ -3,8 +3,6 @@
 //! Warped Researcher — `{4}{U}` 3/4 blue Creature — Human Wizard Mutant.
 //! "Whenever a player cycles a card, this creature gains flying and shroud
 //! until end of turn."
-//! GAP: trigger "whenever a player cycles a card" — no TriggerCondition for
-//! cycling; using CardDiscarded/Any as closest approximation.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -12,9 +10,8 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    a_player_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -42,11 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "player cycles a card" not available; using
-                // CardDiscarded/Any as best effort
-                trigger_condition: TriggerCondition::CardDiscarded {
-                    player: ControllerConstraint::Any,
-                },
+                trigger_condition: TriggerCondition::Custom(a_player_cycled),
                 intervening_if: None,
                 effect: on_cycle_gain_evasion,
                 trigger_zones: vec![Zone::Battlefield],

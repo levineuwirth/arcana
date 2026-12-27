@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Jund Sojourners — `{B}{R}{G}` 3/2 Lizard Shaman with Cycling {2}{R}.
 //! "When you cycle this card and when this creature dies, you may have it deal
-//! 1 damage to any target."
+//! 1 damage to any target." Two abilities, one for each event.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -39,18 +39,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: the "when you cycle this card" half of the trigger — there is no
-    // TriggerCondition for "you cycle this card". Only the dies half is wired.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfDies,
-            intervening_if: None,
-            effect: deal_one_any_target,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: vec![TargetRequirement::any_target()],
-        }),
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfDies,
+                intervening_if: None,
+                effect: deal_one_any_target,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement::any_target()],
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(self_cycled),
+                intervening_if: None,
+                effect: deal_one_any_target,
+                // The card was in the hand (CR 702.29c).
+                trigger_zones: vec![Zone::Hand(0)],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement::any_target()],
+            }),
     )
 }
 
@@ -68,5 +77,9 @@ fn deal_one_any_target(
             ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
         },
     };
-    vec![Effect::DealDamage { source: trig.source, target: dt, amount: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DealDamage { source: trig.source, target: dt, amount: 1 }),
+        otherwise: None,
+    }]
 }

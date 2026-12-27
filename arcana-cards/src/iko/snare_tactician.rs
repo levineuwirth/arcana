@@ -3,10 +3,6 @@
 //! Snare Tactician — `{2}{W}` 2/3 white creature (Human Soldier).
 //! "Whenever you cycle a card, tap target creature an opponent
 //! controls."
-//!
-//! GAP: "whenever you cycle a card" — no TriggerCondition for the
-//! Cycling discard event. Using CardDiscarded You as closest
-//! approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    you_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -42,12 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "whenever you cycle a card" — no
-                // TriggerCondition for Cycling; using CardDiscarded You
-                // as closest approximation.
-                trigger_condition: TriggerCondition::CardDiscarded {
-                    player: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(you_cycled),
                 intervening_if: None,
                 effect: on_cycle,
                 trigger_zones: vec![Zone::Battlefield],

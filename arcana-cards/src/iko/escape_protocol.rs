@@ -5,10 +5,7 @@
 //! target artifact or creature you control, then return it to the
 //! battlefield under its owner's control."
 //!
-//! Cycling has no dedicated trigger; `CardDiscarded { You }` is the
-//! closest condition (cycling discards the card — GAP: it also fires on
-//! non-cycling discards). The pay-{1} blink is an OptionalPayment
-//! wrapping exile + return.
+//! The pay-{1} blink is an OptionalPayment wrapping exile + return.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -21,7 +18,7 @@ use arcana_core::targets::{
     TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    you_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -39,13 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "whenever you CYCLE a card" has no
-                // dedicated condition; CardDiscarded(You) is the closest
-                // (cycling pays a discard) but also fires on ordinary
-                // discards. The pay-{1} gate keeps the over-fire optional.
-                trigger_condition: TriggerCondition::CardDiscarded {
-                    player: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(you_cycled),
                 intervening_if: None,
                 effect: pay_and_blink,
                 trigger_zones: vec![Zone::Battlefield],

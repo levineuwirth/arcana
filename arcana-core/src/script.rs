@@ -526,6 +526,16 @@ pub fn cards_discarded_this_turn(
         .count() as u32
 }
 
+/// Number of cards `player` has cycled this turn: "if you cycled two or more
+/// cards this turn".
+pub fn cards_cycled_this_turn(state: &GameState, player: PlayerId) -> u32 {
+    if !valid(state, player) { return 0; }
+    this_turn_events(state).iter()
+        .filter(|ev| matches!(ev,
+            crate::events::GameEvent::Cycled { player: p, .. } if *p == player))
+        .count() as u32
+}
+
 /// Creatures currently blocking `attacker` (CR 509) — "each creature
 /// blocking it" sweeps (Battle-Scarred Goblin, Electryte, Gang of
 /// Elk). Empty outside combat or when unblocked. Declared order.

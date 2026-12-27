@@ -281,8 +281,9 @@ fn probe_triggered_seeing(
         // (Saga lore counter, transform, combat, death, cast, …) so it
         // fires faithfully; falls back to a generic ETB for execution
         // (panic-catching) when the condition can't be synthesized.
-        let synth = counter.or_else(||
-            synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy));
+        let synth = counter
+            .or_else(|| synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy))
+            .or_else(|| cycled_event(&ability.trigger_condition, &state, src));
         let event = synth.clone().unwrap_or(
             crate::events::GameEvent::EntersBattlefield {
                 object_id: src, from_zone: Zone::Stack, was_cast: true,
@@ -314,6 +315,16 @@ fn probe_triggered_seeing(
         }
     }
     out
+}
+
+/// The cycling of `source`, if that is what the condition function in `cond`
+/// asks for ([`crate::triggers::you_cycled`] and its like).
+fn cycled_event(
+    cond: &crate::triggers::TriggerCondition, state: &GameState, source: ObjectId,
+) -> Option<crate::events::GameEvent> {
+    let crate::triggers::TriggerCondition::Custom(asks) = cond else { return None };
+    let event = crate::events::GameEvent::Cycled { player: 0, object_id: source };
+    asks(&event, state, source).then_some(event)
 }
 
 /// Synthesize a [`crate::events::GameEvent`] that fires `cond` on
@@ -644,8 +655,9 @@ pub fn noop_mechanisms(reg: &CardRegistry, card_id: CardId) -> Vec<(&'static str
         let stack_spell = add_dummy_stack_spell(&mut state);
         let dummy = first_battlefield_creature(&state, 0);
         let targets = selection_for(&state, &ability.target_requirements, dummy, stack_spell);
-        let synth = counter.or_else(||
-            synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy));
+        let synth = counter
+            .or_else(|| synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy))
+            .or_else(|| cycled_event(&ability.trigger_condition, &state, src));
         let event = synth.clone().unwrap_or(crate::events::GameEvent::EntersBattlefield {
             object_id: src, from_zone: Zone::Stack, was_cast: true });
         let pt = crate::triggers::PendingTrigger {

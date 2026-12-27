@@ -3,10 +3,7 @@
 //! Grixis Sojourners — `{1}{U}{B}{R}` 4/3 Zombie Ogre with Cycling {2}{B}.
 //!
 //! * "When you cycle this card and when this creature dies, you may exile target card
-//!   from a graveyard." Two distinct triggers. The dies half is wired (SelfDies →
-//!   exile target graveyard card). GAP: the cycle half — no "when you cycle this card"
-//!   TriggerCondition variant. The "you may" is modeled as a mandatory exile (no
-//!   optional-trigger gate available).
+//!   from a graveyard." Two abilities, one for each event.
 //! * Cycling {2}{B}.
 
 use arcana_core::effects::Effect;
@@ -19,7 +16,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -47,23 +44,40 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        // GAP: the "when you cycle this card" trigger half — no cycle TriggerCondition.
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfDies,
-            intervening_if: None,
-            effect: exile_graveyard_card,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Card {
-                    zone: Zone::Graveyard(0),
-                    filter: ObjectFilter::default(),
-                },
-                count: TargetCount::Exactly(1),
-                controller: Some(ControllerConstraint::Any),
-            }],
-        }),
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfDies,
+                intervening_if: None,
+                effect: exile_graveyard_card,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Card {
+                        zone: Zone::Graveyard(0),
+                        filter: ObjectFilter::default(),
+                    },
+                    count: TargetCount::Exactly(1),
+                    controller: Some(ControllerConstraint::Any),
+                }],
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(self_cycled),
+                intervening_if: None,
+                effect: exile_graveyard_card,
+                // The card was in the hand (CR 702.29c).
+                trigger_zones: vec![Zone::Hand(0)],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Card {
+                        zone: Zone::Graveyard(0),
+                        filter: ObjectFilter::default(),
+                    },
+                    count: TargetCount::Exactly(1),
+                    controller: Some(ControllerConstraint::Any),
+                }],
+            }),
     )
 }
 
@@ -78,5 +92,9 @@ fn exile_graveyard_card(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::ExileFromGraveyard { target: *id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ExileFromGraveyard { target: *id }),
+        otherwise: None,
+    }]
 }

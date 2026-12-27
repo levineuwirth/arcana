@@ -7,9 +7,8 @@
 //! with mana value X."
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::stack::StackEntryKind;
 use arcana_core::state::GameState;
@@ -17,7 +16,7 @@ use arcana_core::targets::{
     CmcCondition, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -62,13 +61,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_trigger_targets(1, narrow_to_cycling_x),
     )
-}
-
-fn self_cycled(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
-    matches!(event, GameEvent::Discarded { object_id, .. } if *object_id == source)
-        && state.stack.iter().any(|e| {
-            e.source == source && matches!(e.kind, StackEntryKind::ActivatedAbility { .. })
-        })
 }
 
 fn narrow_to_cycling_x(
