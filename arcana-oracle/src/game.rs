@@ -23,6 +23,7 @@ use arcana_core::priority::SpecialAction;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::replacement::ReplacementDuration;
+use arcana_core::stack::ModeChoice;
 use arcana_core::state::{GameResult, GameState};
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetSelection};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition};
@@ -159,6 +160,22 @@ fn aims_at(selection: &TargetSelection, wanted: &Option<Vec<Vec<TargetChoice>>>)
     })
 }
 
+/// Do the first modes of a spell's text get as many targets as the scenario
+/// gives them? `modes` has each mode's number of "target"s and the labels it
+/// is given. Without this a target could pass for that of the next mode.
+fn shares(selection: &TargetSelection, modes: &[(usize, usize)]) -> bool {
+    if selection.clause_lengths.is_empty() {
+        return modes.iter().all(|(clauses, labels)| clauses == labels);
+    }
+    let mut lengths = selection.clause_lengths.iter().map(|&n| n as usize);
+    modes.iter().all(|&(clauses, labels)| lengths.by_ref().take(clauses).sum::<usize>() == labels)
+}
+
+/// The modes a cast chooses, in the card file's order.
+fn chosen_modes(modes: &[ModeChoice]) -> Vec<usize> {
+    modes.iter().flat_map(|m| m.mode_indices.iter().copied()).collect()
+}
+
 /// Can every target have a label of its own?
 fn pair_up(targets: &[TargetChoice], labels: Vec<&Vec<TargetChoice>>) -> bool {
     let Some((first, rest)) = targets.split_first() else { return true };
@@ -196,6 +213,14 @@ fn searches(effect: &Effect) -> bool {
 
 fn same_set(a: &[ObjectId], b: &[ObjectId]) -> bool {
     a.len() == b.len() && a.iter().all(|x| b.contains(x))
+}
+
+/// A mode a scenario chooses: its place among the card file's modes, its
+/// number of "target"s, and its place in the scenario's own list.
+struct Mode {
+    index: usize,
+    clauses: usize,
+    given: usize,
 }
 
 /// The two keys of an expectation that give a label to an object found by
@@ -1124,13 +1149,26 @@ impl<'a> Game<'a> {
             }
             Act::Cast(play) => {
                 let id = self.id(&play.card)?;
-                let wanted = self.targets(&play.targets)?;
+                let mut wanted = self.targets(&play.targets)?;
+                let modes = self.which_modes(id, &play.modes, self.printed(id))?;
+                // The engine has the targets in the order of the card file's
+                // modes, the scenario in that of its own list.
+                if let (Some(modes), Some(all)) = (&modes, &mut wanted) {
+                    let mut left = std::mem::take(all).into_iter();
+                    let mut each: Vec<_> = play.modes.iter().map(|&(_, n)| left.by_ref().take(n).collect::<Vec<_>>()).collect();
+                    all.extend(modes.iter().flat_map(|m| std::mem::take(&mut each[m.given])));
+                }
+                let of_modes = modes.map(|modes| (
+                    modes.iter().map(|m| m.index).collect::<Vec<_>>(),
+                    modes.iter().map(|m| (m.clauses, play.modes[m.given].1)).collect::<Vec<_>>()));
                 let x = play.x;
                 let card = self.state.objects.get(id)
                     .ok_or_else(|| Unsupported("a cast of nothing".into()))?;
                 let cost = card.characteristics.mana_cost.clone();
                 let chosen = self.choose_play(play, cost, &|a| matches!(a,
-                    Action::CastSpell { object_id, targets, x_value, .. } if *object_id == id
+                    Action::CastSpell { object_id, targets, x_value, modes, .. } if *object_id == id
+                        && of_modes.as_ref().is_none_or(|(which, each)| chosen_modes(modes) == *which
+                            && (wanted.is_none() || shares(targets, each)))
                         && aims_at(targets, &wanted) && (x.is_none() || *x_value == x)))?;
                 self.act_if(chosen)
             }
@@ -1192,6 +1230,31 @@ impl<'a> Game<'a> {
             self.unchecked.insert(format!("{WANTING}any activated ability"));
         }
         Ok(None)
+    }
+
+    /// The modes of the card file that the scenario's `modes` are, in the
+    /// file's order; `None` where it names none. A mode named twice is there
+    /// twice, and the engine offers no such cast.
+    fn which_modes(&mut self, id: ObjectId, modes: &[(usize, usize)], row: Option<&Printed>)
+        -> Result<Option<Vec<Mode>>>
+    {
+        if modes.is_empty() { return Ok(None); }
+        let o = self.state.objects.get(id).ok_or_else(|| Unsupported("a cast of nothing".into()))?;
+        let modal = self.registry.get(o.card_id)
+            .and_then(|d| d.spell_ability.as_ref()?.modal.as_ref());
+        let row = row.map_or(&[][..], |r| &r.modes);
+        let clauses = modal.map_or(&[][..], |m| &m.clauses);
+        if row.is_empty() || row.len() != clauses.len() {
+            return Err(Unsupported("which mode: printed.tsv does not have the card file's modes".into()));
+        }
+        let mut out = Vec::new();
+        for (given, &(bullet, _)) in modes.iter().enumerate() {
+            let index = row.iter().position(|&b| b == bullet)
+                .ok_or_else(|| Unsupported(format!("which mode: no bullet {bullet}")))?;
+            out.push(Mode { index, clauses: clauses[index].target_requirements.len(), given });
+        }
+        out.sort_by_key(|m| m.index);
+        Ok(Some(out))
     }
 
     fn act_if(&mut self, a: Option<Action>) -> bool {
@@ -1278,6 +1341,12 @@ impl<'a> Game<'a> {
         if abilities.len() > 1 {
             return Err(Unsupported(format!("which ability: line {} is {} of them",
                 play.line.unwrap_or(0), abilities.len())));
+        }
+        // A modal spell is cast with modes the scenario names, or not at all.
+        if play.modes.is_empty() && found.iter()
+            .any(|a| matches!(a, Action::CastSpell { modes, .. } if !chosen_modes(modes).is_empty()))
+        {
+            return Err(Unsupported("which mode: none is named".into()));
         }
         let Some(chosen) = found.into_iter().next() else { return Ok(None) };
 
@@ -1849,7 +1918,7 @@ mod tests {
         let (mut game, _) = played(&registry,
             "setup:\n  alice:\n    battlefield: [{passage: Rogue's Passage}]\n  bob: {}\nsteps: []\n");
         let id = game.id("passage").unwrap();
-        let row = Printed { abilities: vec![1, 2], missing: vec![4] };
+        let row = Printed { abilities: vec![1, 2], missing: vec![4], modes: vec![] };
         let mut which = |line: usize, row: &Printed| {
             let which = game.which_ability(id, Some(line), Some(row));
             (which, std::mem::take(&mut game.unchecked).into_iter().collect::<Vec<_>>())
@@ -1923,6 +1992,51 @@ mod tests {
              - pass_until: precombat_main\n  - expect: {priority: alice, alice: {hand: {count: 2, includes: [a]}}}\n");
         assert_eq!(stop, Ok(()));
         assert_eq!(game.state.turn.turn_number, 2);
+    }
+
+    /// Kolaghan's Command has its modes in another order in its card file:
+    /// `mode` counts the printed bullets, and each mode takes its own list of
+    /// targets, whichever comes first.
+    #[test]
+    fn a_mode_is_named_by_its_bullet() {
+        let registry = registry();
+        let command = |cast: &str, then: &str| {
+            let (game, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    battlefield: [Swamp, Mountain, Mountain]\n    hand: [{{command: Kolaghan's Command}}]\n    \
+                 graveyard: [{{dead: Bear Cub}}]\n  bob:\n    battlefield: [{{axe: Bearded Axe}}, {{cub: Bear Cub}}]\n    \
+                 hand: [Plains]\nsteps:\n  - cast: {{card: command, {cast}}}\n  - pass_until: stack_empty\n  - expect: {then}\n"));
+            drop(game);
+            stop
+        };
+        // Return a creature card; two damage. In the file: the other way.
+        let then = "{dead: {zone: hand}, cub: {zone: graveyard}, axe: {zone: battlefield}, bob: {hand: {count: 1}}}";
+        assert_eq!(command("mode: [1, 4], targets: [[dead], [cub]]", then), Ok(()));
+        assert_eq!(command("mode: [4, 1], targets: [[cub], [dead]]", then), Ok(()));
+        // Discard; destroy an artifact.
+        let then = "{axe: {zone: graveyard}, cub: {zone: battlefield}, dead: {zone: graveyard}, bob: {hand: {count: 0}}}";
+        assert_eq!(command("mode: [2, 3], targets: [[bob], [axe]]", then), Ok(()));
+        let refused = Err(Fail("refused".into()));
+        for cast in ["mode: [3, 4], targets: [[cub], [axe]]", "mode: [3, 4], targets: [[], [axe, cub]]",
+            "mode: [4, 4], targets: [[bob], [cub]]", "mode: [4], targets: [[bob]]", "mode: [1, 2, 4], targets: [[dead], [bob], [cub]]"]
+        {
+            assert_eq!(command(cast, "{}"), refused, "{cast}");
+        }
+        for (cast, why) in [("targets: [cub]", None), ("mode: 5, targets: [cub]", Some("which mode: no bullet 5"))] {
+            let stop = command(cast, "{}");
+            assert!(match why {
+                Some(why) => stop == Err(Unsupported(why.into())),
+                None => stop != Ok(()),
+            }, "{cast}: {stop:?}");
+        }
+    }
+
+    /// A modal spell cast without saying how is not given a mode.
+    #[test]
+    fn a_mode_left_out_is_not_guessed() {
+        let registry = registry();
+        let (_, stop) = played(&registry, "setup:\n  alice:\n    battlefield: [{card: Mountain, count: 3}]\n    \
+            hand: [{storm: Slagstorm}]\n  bob: {}\nsteps:\n  - cast: {card: storm}\n");
+        assert_eq!(stop, Err(Unsupported("which mode: none is named".into())));
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";

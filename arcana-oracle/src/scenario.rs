@@ -64,6 +64,9 @@ pub struct Play {
     pub card: String,
     /// The line of the card's text that prints the ability to activate.
     pub line: Option<usize>,
+    /// The modes to choose, each by its place among the card's bullets and
+    /// with how many of `targets` are its own.
+    pub modes: Vec<(usize, usize)>,
     /// `None` when the scenario leaves the targets out.
     pub targets: Option<Vec<String>>,
     /// Permanents to tap for mana, in order; `None` leaves it to the
@@ -75,8 +78,13 @@ pub struct Play {
 /// What a play gives beyond the usual is shown only when it is given.
 impl std::fmt::Debug for Play {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Play").field("card", &self.card).field("targets", &self.targets)
-            .field("pay", &self.pay).field("x", &self.x).finish()
+        let mut out = f.debug_struct("Play");
+        out.field("card", &self.card).field("targets", &self.targets)
+            .field("pay", &self.pay).field("x", &self.x);
+        if !self.modes.is_empty() {
+            out.field("modes", &self.modes.iter().map(|m| m.0).collect::<Vec<_>>());
+        }
+        out.finish()
     }
 }
 
@@ -295,7 +303,7 @@ fn step(v: &Value) -> Result<Step, String> {
 fn act(k: &str, v: &Value, refused: bool) -> Result<Act, String> {
     let name = |v: &Value| v.as_str().map(str::to_string);
     Ok(match k {
-        "cast" => Act::Cast(play(v, "cast", &["card", "targets", "pay", "x"])?),
+        "cast" => Act::Cast(play(v, "cast", &["card", "mode", "targets", "pay", "x"])?),
         "activate" => Act::Activate(play(v, "activate", &["card", "line", "targets", "pay"])?),
         "play_land" => Act::PlayLand(name(v).ok_or("play_land.face")?),
         "pass" => Act::Pass(name(v).ok_or("pass")?),
@@ -331,10 +339,40 @@ fn play(v: &Value, what: &str, allowed: &[&str]) -> Result<Play, String> {
                 .map(Some).ok_or_else(|| format!("{what}.{k} by description")),
         }
     };
+    // With a list of modes `targets` has a list for each, in the same order.
+    let mut modes = Vec::new();
+    let targets = match m.get("mode") {
+        None => labels("targets")?,
+        Some(Value::Sequence(list)) => {
+            let shape = || format!("{what}.mode of this shape");
+            for mode in list { modes.push((mode.as_u64().ok_or_else(shape)? as usize, 0)); }
+            match m.get("targets") {
+                None | Some(Value::Null) => None,
+                Some(all) => {
+                    let all = all.as_sequence().filter(|all| all.len() == modes.len()).ok_or_else(shape)?;
+                    let mut flat = Vec::new();
+                    for ((_, own), its) in modes.iter_mut().zip(all) {
+                        let its = its.as_sequence().ok_or_else(shape)?;
+                        *own = its.len();
+                        for t in its {
+                            flat.push(t.as_str().ok_or_else(|| format!("{what}.targets by description"))?.to_string());
+                        }
+                    }
+                    Some(flat)
+                }
+            }
+        }
+        Some(mode) => {
+            let targets = labels("targets")?;
+            let mode = mode.as_u64().ok_or_else(|| format!("{what}.mode of this shape"))?;
+            modes.push((mode as usize, targets.as_ref().map_or(0, Vec::len)));
+            targets
+        }
+    };
     Ok(Play {
         card: m.get("card").and_then(Value::as_str).ok_or_else(|| format!("{what}.card"))?.into(),
         line: m.get("line").and_then(Value::as_u64).map(|n| n as usize),
-        targets: labels("targets")?,
+        modes, targets,
         pay: labels("pay")?,
         x: m.get("x").and_then(Value::as_u64).map(|x| x as u32),
     })

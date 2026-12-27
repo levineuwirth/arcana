@@ -83,6 +83,10 @@ before. The message prints the lines to add, remove or replace.
   or loses an ability, or a new card needs a row, count the lines of its
   Oracle text, across faces, and write the line of each ability in the file's
   order; list a printed ability that the file lacks under `missing`.
+- `cast` names a mode by its place among the card's bullets. `printed.tsv` has
+  that too, under `modes`: Kolaghan's Command has its four in another order in
+  its card file. A modal spell without a row, or cast without a `mode`, is
+  `which mode`.
 - One printed ability can be several in the engine, one to a color. If more
   than one of them could be meant, the scenario stays `which ability`.
 - The engine does not say what a pick is for, so a `sacrifice` answer fits
