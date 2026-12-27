@@ -3,12 +3,8 @@
 //! Arboretum Elemental — `{7}{G}{G}` 7/5 Creature — Elemental.
 //!
 //! Oracle:
-//! * Convoke (cast-cost reduction; NOT in the usable keyword surface — GAP'd)
+//! * Convoke
 //! * Hexproof
-//!
-//! Convoke is a casting-cost mechanic with no `KeywordAbility` variant and
-//! no expressible primitive, so it is GAP'd. Hexproof is an evergreen
-//! keyword and is emitted normally.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -22,7 +18,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elemental);
 
-    // GAP: Convoke — casting-cost reduction mechanic, no KeywordAbility variant.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{7}{G}{G}").expect("valid cost")),
@@ -31,7 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(7)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Hexproof],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Hexproof],
         ..Default::default()
     };
 

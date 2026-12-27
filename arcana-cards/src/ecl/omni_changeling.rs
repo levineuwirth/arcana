@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Omni-Changeling — `{3}{U}{U}` 0/0 blue Shapeshifter.
 //!
-//! * Changeling (keyword). Convoke is not in the usable keyword surface; GAP'd.
+//! * Changeling and Convoke (keywords).
 //! * "You may have this creature enter as a copy of any creature on the
 //!   battlefield, except it has changeling." — an enters-as-a-copy replacement
 //!   is not expressible with the available API; GAP'd.
@@ -27,8 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(0)),
         toughness: Some(PtValue::Fixed(0)),
-        // GAP: Convoke not expressible.
-        keywords: vec![KeywordAbility::Changeling],
+        keywords: vec![KeywordAbility::Changeling, KeywordAbility::Convoke],
         ..Default::default()
     };
 

@@ -2,14 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Fen Hauler — `{6}{B}` 5/5 black Insect.
 //!
-//! * Improvise. — GAP: Improvise (a cast-time cost-reduction mechanic) is
-//!   not in the usable `KeywordAbility` surface for this card class, so it
-//!   is omitted (`keywords: vec![]`).
+//! * Improvise.
 //! * This creature can't be blocked by artifact creatures. — GAP: this is
 //!   a static, source-filtered evasion ability. `Effect::CantBeBlocked` is
 //!   unconditional (no "by [filter]" form), so the filtered evasion can't
-//!   be expressed; emitted as a vanilla 5/5.
+//!   be expressed; omitted.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -29,6 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
+        keywords: vec![KeywordAbility::Improvise],
         ..Default::default()
     };
 

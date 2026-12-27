@@ -4,9 +4,8 @@
 //! "Convoke. Enchant creature. When this Aura enters, draw a card.
 //!  Enchanted creature gets +2/+2 and has flying."
 //!
-//! Convoke (a cost-reduction cast mechanic) is outside the usable keyword
-//! surface, so it is not emitted (GAP). The ETB trigger draws a card and
-//! installs the +2/+2 `attached_pt` and the flying `attached_keyword`.
+//! The ETB trigger draws a card and installs the +2/+2 `attached_pt` and the
+//! flying `attached_keyword`.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -26,14 +25,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let aura = reg.interner_mut().intern("Aura");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(aura);
-    // GAP: Convoke (cost-reduction cast mechanic) is outside the keyword surface.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::ENCHANTMENT.into(),
         subtypes,
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
     reg.register(

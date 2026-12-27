@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Flight of Equenauts — `{7}{W}` 4/5 Human Knight with Flying.
-//! Convoke is not in the usable keyword surface (GAP — no KeywordAbility
-//! variant) and is a casting-cost mechanic, not a triggered/activated ability.
+//! Flight of Equenauts — `{7}{W}` 4/5 Human Knight with Convoke and Flying.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -26,8 +24,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: Convoke keyword has no usable KeywordAbility variant.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Flying],
         ..Default::default()
     };
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Angel of Salvation — `{6}{W}{W}` 5/5 Angel with Flash and Flying.
 //!
-//! * Flash; convoke (GAP: Convoke is not a modeled keyword).
+//! * Flash; convoke.
 //! * Flying.
 //! * When this creature enters, prevent the next 5 damage that would be dealt
 //!   this turn to any number of targets, divided as you choose.
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Flash, KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Convoke, KeywordAbility::Flying],
         ..Default::default()
     };
 

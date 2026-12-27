@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Shambling Attendants — `{7}{B}` 3/5 Zombie with Deathtouch.
-//! Delve is not in the available keyword surface (GAP).
+//! Shambling Attendants — `{7}{B}` 3/5 Zombie with Delve and Deathtouch.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -23,8 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: Delve not in the available KeywordAbility surface for this card class.
-        keywords: vec![KeywordAbility::Deathtouch],
+        keywords: vec![KeywordAbility::Delve, KeywordAbility::Deathtouch],
         ..Default::default()
     };
 

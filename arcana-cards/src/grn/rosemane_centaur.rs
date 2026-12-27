@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Rosemane Centaur — `{3}{G}{W}` 4/4 green-white Centaur Soldier.
 //! Convoke. Vigilance.
-//!
-//! Vigilance is a base keyword. Convoke is a cost-reduction casting keyword
-//! not in the usable keyword surface — GAP'd.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -28,10 +25,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Vigilance],
         ..Default::default()
     };
 
-    // GAP: Convoke — cost-reduction casting keyword, not in usable surface.
     reg.register(CardDefinition::new(name, chars))
 }

@@ -1,11 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Zephyr Singer — `{2}{U}{U}` 3/4 blue Siren Pirate with Flying and
-//! Vigilance.
+//! Zephyr Singer — `{2}{U}{U}` 3/4 blue Siren Pirate with Convoke, Flying
+//! and Vigilance.
 //!
-//! * Flying, Vigilance — keyword line. (Convoke is not a usable
-//!   `KeywordAbility` variant; the engine's cast-time convoke is not
-//!   modeled here — GAP'd.)
 //! * "When this creature enters, put a flying counter on each creature
 //!   that convoked it." → a `SelfEntersBattlefield` trigger. GAP
 //!   (effect): the set of creatures that convoked this spell is not
@@ -39,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Flying, KeywordAbility::Vigilance],
         ..Default::default()
     };
 

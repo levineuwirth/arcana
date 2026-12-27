@@ -1,11 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Hooting Mandrills — `{5}{G}` 4/4 green Ape. Trample.
+//! Hooting Mandrills — `{5}{G}` 4/4 green Ape.
 //! "Delve. Trample."
-//!
-//! Only the Trample keyword is expressible.
-//! GAP: Delve (exile graveyard cards to pay for {1} each while casting) is
-//!      not part of the usable keyword surface — keyword omitted.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -27,7 +23,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Trample],
+        keywords: vec![KeywordAbility::Delve, KeywordAbility::Trample],
         ..Default::default()
     };
 

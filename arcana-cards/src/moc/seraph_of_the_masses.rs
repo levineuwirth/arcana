@@ -5,10 +5,9 @@
 //! Oracle: "Convoke. Flying. Seraph of the Masses's power and toughness are
 //! each equal to the number of creatures you control."
 //!
-//! Flying is a base keyword. Convoke is not in the available keyword surface,
-//! so it is omitted (GAP). The CDA (P/T = creatures you control) is wired at
-//! Layer 7a via a printed-static self_pt_from_match (symmetric); bones
-//! are `*/*` (PtValue::Star).
+//! The CDA (P/T = creatures you control) is wired at Layer 7a via a
+//! printed-static self_pt_from_match (symmetric); bones are `*/*`
+//! (PtValue::Star).
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -33,8 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // */* — CDA "P/T equal to creatures you control" wired below.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),
-        // GAP: Convoke is not in the available keyword surface; omitted.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Flying],
         ..Default::default()
     };
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Referee Squad — `{2}{U}` 2/2 Homunculus with Vigilance.
-//! Convoke (unavailable keyword — GAP'd).
+//! Convoke
 //! Vigilance
 //! "When this creature enters, tap target creature an opponent controls and
 //!  put a stun counter on it."
@@ -34,8 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Vigilance],
-        // GAP: Convoke — not an available keyword.
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Vigilance],
         ..Default::default()
     };
 

@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sly Requisitioner — `{4}{B}` 2/2 Human Artificer.
-//! (Improvise is a cost-reduction static — not in the usable keyword surface — GAP.)
+//! Improvise.
 //! "Whenever a nontoken artifact you control is put into a graveyard from the
 //! battlefield, create a 1/1 colorless Servo artifact creature token."
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -39,6 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Improvise],
         ..Default::default()
     };
 

@@ -1,14 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Gurmag Angler — `{6}{B}` 5/5 Zombie Fish with Delve.
-//! Delve is not expressible with the current demonstrated KeywordAbility API;
-//! the verify pipeline should flag this for manual wiring.
 //!
 //! # Rules references
 //!
-//! * CR 702.65 — Delve. Each card exiled from the graveyard while casting
+//! * CR 702.66 — Delve. Each card exiled from the graveyard while casting
 //!   this spell pays for {1}.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -30,7 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Delve],
         ..Default::default()
     };
 

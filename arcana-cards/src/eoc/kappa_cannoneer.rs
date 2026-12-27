@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Kappa Cannoneer — `{5}{U}` 4/4 Artifact Creature — Turtle Warrior.
-//! Improvise (GAP: not a usable KeywordAbility variant; the artifact-tap
-//! cost reduction is engine debt).
+//! Improvise.
 //! Ward {4}.
 //! "Whenever this creature or another artifact you control enters, put a
 //! +1/+1 counter on this creature. It can't be blocked this turn."
@@ -36,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Ward(
+        keywords: vec![KeywordAbility::Improvise, KeywordAbility::Ward(
             ManaCost::parse("{4}").expect("valid cost"),
         )],
         ..Default::default()
