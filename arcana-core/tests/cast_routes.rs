@@ -532,8 +532,96 @@ fn what_is_exiled_or_tapped_pays_the_whole_generic_total() {
                 let after = step(t.s.clone(), a.clone(), &t.reg).0;
                 want(after.stack.len() == 1, &format!("{keyword:?}: nothing happens: {a:?}"))?;
             }
-            // X is 1 at most, for the one mana in the pool: 1 + X + 1 + 1.
+            // The total is X + 1 + 1, and 1 more kicked. X goes to 3, for the
+            // four and the one mana in the pool.
             want(most == 4, &format!("{keyword:?} pays {most} of 4"))
         });
     }
+}
+
+/// Every X on offer, once each, in order.
+fn x_values(t: &Table) -> Vec<u32> {
+    let mut xs: Vec<u32> = t.casts().iter().filter_map(|a| match a {
+        Action::CastSpell { x_value, .. } => *x_value,
+        _ => None,
+    }).collect();
+    xs.sort_unstable();
+    xs.dedup();
+    xs
+}
+
+fn with_x(a: &Action, x: u32) -> bool { matches!(a, Action::CastSpell { x_value: Some(v), .. } if *v == x) }
+
+/// X is chosen before the total cost is known (601.2b, 601.2f), and convoke,
+/// improvise and delve pay for the total, X included (702.51b, 702.126b,
+/// 702.66b). With {X}{R}, one red mana and five to tap or exile, X may be 5.
+#[test]
+fn x_reaches_what_can_be_tapped_or_exiled_every_way() {
+    for (keyword, zone, types) in [
+        (K::Convoke, Zone::Battlefield, CREATURE),
+        (K::Improvise, Zone::Battlefield, TypeLine::ARTIFACT),
+        (K::Delve, Zone::Graveyard(0), CREATURE),
+    ] {
+        check(|way| {
+            let mut sp = spell(INSTANT, "{X}{R}");
+            sp.keywords.push(keyword.clone());
+            let mut t = table(way, &sp, 0, 1);
+            let helpers: Vec<ObjectId> = (0..5).map(|_| t.thing(0, zone, types)).collect();
+            let xs = x_values(&t);
+            want(xs == [0, 1, 2, 3, 4, 5], &format!("{keyword:?}: X may be {xs:?}, not 0 to 5"))?;
+            let after = t.cast(|a| with_x(a, 5));
+            want(after.stack[0].x_value == Some(5), "X is not 5 on the stack")?;
+            want(after.player(0).mana_pool.is_empty(), "the red mana is not spent")?;
+            want(helpers.iter().all(|&h| after.objects.get(h).is_none_or(|o| o.is_tapped() || o.zone != zone)),
+                &format!("{keyword:?}: five are not used"))
+        });
+    }
+}
+
+/// What a reduction takes off, X need not be paid for (601.2f): with {X}{R},
+/// three red mana and a reduction of 3, X may be 5.
+#[test]
+fn x_reaches_what_a_reduction_takes_off_every_way() {
+    check(|way| {
+        let mut t = table(way, &spell(INSTANT, "{X}{R}"), 0, 3);
+        cheaper(&mut t, 3);
+        let xs = x_values(&t);
+        want(xs == [0, 1, 2, 3, 4, 5], &format!("X may be {xs:?}, not 0 to 5"))?;
+        let after = t.cast(|a| with_x(a, 5));
+        want(mana_spent(&after) == 3 && after.stack[0].x_value == Some(5), "X = 5 is not cast for three mana")
+    });
+}
+
+/// The X on offer are those that can be paid, and no others, over small
+/// pools, numbers of creatures, reductions and taxes. The creatures have no
+/// color, so red mana pays each {R}.
+#[test]
+fn x_is_offered_when_it_can_be_paid_and_only_then() {
+    // The cost, how many {X}, the generic part and the red part.
+    let costs = [("{X}", 1, 0, 0), ("{X}{R}", 1, 0, 1), ("{X}{X}{R}", 2, 0, 1), ("{X}{2}{R}", 1, 2, 1),
+        // Two life pays for the Phyrexian symbol (107.4f).
+        ("{X}{R/P}", 1, 0, 0)];
+    let mut wrong = Vec::new();
+    for (mana, per_x, generic, red_part) in costs {
+        for red in 0..4u32 {
+            for creatures in 0..4u32 {
+                for change in [-3i32, -1, 0, 2] {
+                    let mut sp = spell(INSTANT, mana);
+                    sp.keywords.push(K::Convoke);
+                    let mut t = table(Hand, &sp, 0, red);
+                    for _ in 0..creatures { t.thing(0, Zone::Battlefield, CREATURE); }
+                    if change != 0 { cheaper(&mut t, -change); }
+                    let payable: Vec<u32> = (0..30).filter(|x| {
+                        let owed = (per_x * x + generic) as i32 + change;
+                        red >= red_part && owed.max(0) as u32 <= red - red_part + creatures
+                    }).collect();
+                    let xs = x_values(&t);
+                    if xs != payable {
+                        wrong.push(format!("{mana}, {red} red, {creatures} creatures, {change:+}: {xs:?}, not {payable:?}"));
+                    }
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{} of 320 boards:\n{}", wrong.len(), wrong.join("\n"));
 }

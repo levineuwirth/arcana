@@ -152,6 +152,15 @@ impl<'a> SpellFace<'a> {
     }
 }
 
+/// The least mana that pays `cost`, each Phyrexian symbol paid with life.
+fn least_mana(cost: &ManaCost) -> usize {
+    cost.components.iter().map(|c| match c {
+        ManaCostComponent::Generic(n) => *n as usize,
+        ManaCostComponent::PhyrexianColored(_) | ManaCostComponent::PhyrexianHybrid(..) => 0,
+        _ => 1,
+    }).sum()
+}
+
 /// The kicker cost among `keywords`. Multikicker is not modeled.
 pub(crate) fn kicker(keywords: &[KeywordAbility]) -> Option<&ManaCost> {
     keywords.iter().find_map(|k| match k {
@@ -188,6 +197,16 @@ impl ExtraCosts {
             }
         }
         out
+    }
+
+    /// The least mana any total with `base` asks for; that is one without
+    /// kicker.
+    fn least_mana(&self, base: &ManaCost) -> usize {
+        self.mandatory.iter().map(|(mana, _)| {
+            let mut cost = base.clone();
+            cost.components.extend(&mana.components);
+            least_mana(&cost.with_generic_delta(self.changes))
+        }).min().unwrap_or(0)
     }
 
     /// Can the total with `base` ask for mana at all?
@@ -271,7 +290,7 @@ impl<'a> CastWindow<'a> {
 }
 
 /// Every cast of `face` this way: for each cost the way has, each choice of
-/// modes that has targets, each X the pool could cover, with and without
+/// modes that has targets, each X that could be paid for, with and without
 /// kicker, each way to pay the mandatory additional costs, each set of cards
 /// exiled or permanents tapped to pay, each payment from the pool and each
 /// selection of targets, in that order. The total is the cost with X, plus
@@ -302,12 +321,23 @@ pub(super) fn cast_variants(
     let ctx = SpendContext::for_spell(face.chars.types, face.chars.colors);
     let pool = &state.player(player).mana_pool;
     let mode_choices = mode_choices(face.ability);
+    // All that can pay for the total, X included, a mana each.
+    let payers = LazyCell::new(|| pool.total() + if delve {
+        state.objects.ids_in_zone_sorted(Zone::Graveyard(player)).len()
+    } else if convoke && !improvise {
+        convoke_candidate_creatures(state, player).len()
+    } else if improvise && !convoke {
+        improvise_candidate_artifacts(state, player).len()
+    } else {
+        0
+    });
 
     for base in costs.iter() {
-        // Without paying the mana cost, or a cost with X in it, X is 0
-        // (107.3b).
+        // X is chosen before the total is known (601.2b, 601.2f), so it goes
+        // as far as the total can be paid, by whatever pays it. Without
+        // paying the mana cost, or a cost with X in it, X is 0 (107.3b).
         let x_values: Vec<Option<u32>> = if base.x_count() > 0 {
-            (0..=pool.total() as u32).map(Some).collect()
+            (0..).take_while(|&x| extra.least_mana(&base.with_x_expanded(x)) <= *payers).map(Some).collect()
         } else if free && face.chars.mana_cost.as_ref().is_some_and(|c| c.x_count() > 0) {
             vec![Some(0)]
         } else {
@@ -356,7 +386,10 @@ pub(super) fn cast_variants(
                     pay(cost, &CostReductions::default());
                     if convoke && !improvise {
                         let most = total_pips(cost) as usize;
+                        let owed = least_mana(cost);
                         for creatures in some_or_none(most, |most| enumerate_convoke_subsets(state, player, most)) {
+                            // Too few to pay, whatever each pays for.
+                            if creatures.len() + pool.total() < owed { continue; }
                             for assignment in enumerate_convoke_assignments(state, &creatures) {
                                 let Some(cost) = reduce_cost_by_convoke(cost, &assignment) else { continue };
                                 let taps = creatures.iter().zip(&assignment)
