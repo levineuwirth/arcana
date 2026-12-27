@@ -76,6 +76,15 @@ before. The message prints the lines to add, remove or replace.
 - `targets` follow the card's words in order, but the targets of one
   "target" ("two target creatures") have no order (601.2c, 115.3): any
   order names the same set.
+- `activate` names an ability by the `line` of the card that prints it. The
+  registry has no lines, so `printed.tsv` has them for each card with several
+  activated abilities, and for one whose only ability is not the one asked
+  for. Without a row the scenario is `which ability`. When a card file gains
+  or loses an ability, or a new card needs a row, count the lines of its
+  Oracle text, across faces, and write the line of each ability in the file's
+  order; list a printed ability that the file lacks under `missing`.
+- One printed ability can be several in the engine, one to a color. If more
+  than one of them could be meant, the scenario stays `which ability`.
 - The engine does not say what a pick is for, so a `sacrifice` answer fits
   any pick that offers those cards.
 - A scenario with `step: start` begins with the opening hands drawn and the

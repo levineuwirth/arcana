@@ -13,6 +13,7 @@
 //! - [`game`] sets a scenario up and plays it through the legal-action list,
 //!   as any other host does.
 //! - [`answers`] holds a step's `choices` until the engine asks for them.
+//! - [`printed`] says on which line of a card each of its abilities is.
 //! - [`expected`] compares a run with the committed `expected.tsv`.
 //! - [`suite`] runs everything, one scenario to a thread.
 //!
@@ -23,5 +24,6 @@
 pub mod answers;
 pub mod expected;
 pub mod game;
+pub mod printed;
 pub mod scenario;
 pub mod suite;

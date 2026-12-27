@@ -59,15 +59,25 @@ pub enum Act {
 }
 
 /// A spell or an activation.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct Play {
     pub card: String,
+    /// The line of the card's text that prints the ability to activate.
+    pub line: Option<usize>,
     /// `None` when the scenario leaves the targets out.
     pub targets: Option<Vec<String>>,
     /// Permanents to tap for mana, in order; `None` leaves it to the
     /// auto-tapper.
     pub pay: Option<Vec<String>>,
     pub x: Option<u32>,
+}
+
+/// What a play gives beyond the usual is shown only when it is given.
+impl std::fmt::Debug for Play {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Play").field("card", &self.card).field("targets", &self.targets)
+            .field("pay", &self.pay).field("x", &self.x).finish()
+    }
 }
 
 impl Act {
@@ -280,8 +290,6 @@ fn act(k: &str, v: &Value, refused: bool) -> Result<Act, String> {
     let name = |v: &Value| v.as_str().map(str::to_string);
     Ok(match k {
         "cast" => Act::Cast(play(v, "cast", &["card", "targets", "pay", "x"])?),
-        // `line` is checked when the card is at hand: it only matters if the
-        // card has more than one ability.
         "activate" => Act::Activate(play(v, "activate", &["card", "line", "targets", "pay"])?),
         "play_land" => Act::PlayLand(name(v).ok_or("play_land.face")?),
         "pass" => Act::Pass(name(v).ok_or("pass")?),
@@ -319,6 +327,7 @@ fn play(v: &Value, what: &str, allowed: &[&str]) -> Result<Play, String> {
     };
     Ok(Play {
         card: m.get("card").and_then(Value::as_str).ok_or_else(|| format!("{what}.card"))?.into(),
+        line: m.get("line").and_then(Value::as_u64).map(|n| n as usize),
         targets: labels("targets")?,
         pay: labels("pay")?,
         x: m.get("x").and_then(Value::as_u64).map(|x| x as u32),

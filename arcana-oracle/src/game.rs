@@ -17,7 +17,7 @@ use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine;
 use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
-use arcana_core::legal_actions::{auto_tap_for, is_mana_activation, legal_actions};
+use arcana_core::legal_actions::{auto_tap_for, auto_tap_ways, is_mana_activation, legal_actions};
 use arcana_core::mana::ManaCost;
 use arcana_core::priority::SpecialAction;
 use arcana_core::objects::{Characteristics, ObjectId};
@@ -32,7 +32,8 @@ use arcana_core::zones::Zone;
 use serde_yaml_ng::{Mapping, Value};
 
 use crate::answers::{Answers, Pick, PICKS};
-use crate::expected::{NEVER_ASKED, NO_ABILITY};
+use crate::expected::{NEVER_ASKED, WANTING};
+use crate::printed::{self, Printed};
 use crate::scenario::{item_spec, starts, Act, Play, Script, Step, PLAYERS};
 
 /// Why a scenario stopped.
@@ -802,7 +803,7 @@ impl<'a> Game<'a> {
                 response: ChoiceResponse::PayOrDecline { pay: true }
                     | ChoiceResponse::OptionalCost { pay: true }, .. })
         }
-        let plan = |g: &Self| g.tap_plan(p as PlayerId, cost.as_ref(), &pays);
+        let plan = |g: &Self| g.tap_plan(p as PlayerId, cost.as_ref(), &[], &pays);
         if self.answers[p].refused_pay_cost() == Some(true) && plan(self).is_some() {
             return Err(Fail("accepted a cost that can't be paid".into()));
         }
@@ -1115,17 +1116,11 @@ impl<'a> Game<'a> {
             Act::Activate(play) => {
                 let id = self.id(&play.card)?;
                 let wanted = self.targets(&play.targets)?;
-                let o = self.state.objects.get(id)
-                    .ok_or_else(|| Unsupported("an activation of nothing".into()))?;
-                let abilities = o.intrinsic_activated_abilities.len() + self.registry.get(o.card_id)
-                    .map_or(0, |d| d.activated_abilities.len());
-                if abilities > 1 { return Err(Unsupported("which ability".into())); }
-                let none = abilities == 0 && !o.characteristics.types.is_land();
+                let which = self.which_ability(id, play.line, self.printed(id))?;
                 let chosen = self.choose_play(play, None, &|a| matches!(a,
-                    Action::ActivateAbility { source, targets, .. }
-                        if *source == id && aims_at(targets, &wanted)))?;
-                // Refused, but perhaps only because the card file lacks it.
-                if none && chosen.is_none() { self.unchecked.insert(NO_ABILITY.into()); }
+                    Action::ActivateAbility { source, ability_index, targets, .. }
+                        if *source == id && which.as_ref().is_none_or(|w| w.contains(ability_index))
+                            && aims_at(targets, &wanted)))?;
                 self.act_if(chosen)
             }
             Act::Attack(with) => return self.attack(with),
@@ -1142,6 +1137,40 @@ impl<'a> Game<'a> {
         };
         if done { self.settle()?; }
         Ok(done)
+    }
+
+    /// The `printed.tsv` row of the card this object is.
+    fn printed(&self, id: ObjectId) -> Option<&'static Printed> {
+        let card = self.registry.get(self.state.objects.get(id)?.card_id)?;
+        printed::of(self.registry.interner().resolve(card.name)?)
+    }
+
+    /// The abilities `line` of the card's text can mean, by their place in
+    /// the engine's list: every one that is printed there. No ability if the
+    /// line prints none, or if the card file lacks it, which is noted since
+    /// the refusal to come may then be a gap in the file. `None` where there
+    /// is only one to mean.
+    fn which_ability(&mut self, id: ObjectId, line: Option<usize>, row: Option<&Printed>)
+        -> Result<Option<Vec<usize>>>
+    {
+        let o = self.state.objects.get(id)
+            .ok_or_else(|| Unsupported("an activation of nothing".into()))?;
+        let of_the_card = self.registry.get(o.card_id).map_or(0, |d| d.activated_abilities.len());
+        let all = of_the_card + o.intrinsic_activated_abilities.len();
+        if let (Some(row), Some(line)) = (row, line) {
+            if row.abilities.len() != of_the_card {
+                return Err(Unsupported("which ability: printed.tsv does not fit the card file".into()));
+            }
+            if row.missing.contains(&line) {
+                self.unchecked.insert(format!("{WANTING}the ability on line {line}"));
+            }
+            return Ok(Some((0..of_the_card).filter(|&i| row.abilities[i] == line).collect()));
+        }
+        if all > 1 { return Err(Unsupported("which ability".into())); }
+        if all == 0 && !o.characteristics.types.is_land() {
+            self.unchecked.insert(format!("{WANTING}any activated ability"));
+        }
+        Ok(None)
     }
 
     fn act_if(&mut self, a: Option<Action>) -> bool {
@@ -1217,6 +1246,18 @@ impl<'a> Game<'a> {
             aims.dedup();
             if aims.len() > 1 { return Err(Prompt("targets left out".into())); }
         }
+        // One printed ability can be several in the engine, one to a color,
+        // and here the scenario has not said which.
+        let mut abilities: Vec<usize> = found.iter().filter_map(|a| match a {
+            Action::ActivateAbility { ability_index, .. } => Some(*ability_index),
+            _ => None,
+        }).collect();
+        abilities.sort_unstable();
+        abilities.dedup();
+        if abilities.len() > 1 {
+            return Err(Unsupported(format!("which ability: line {} is {} of them",
+                play.line.unwrap_or(0), abilities.len())));
+        }
         let Some(chosen) = found.into_iter().next() else { return Ok(None) };
 
         let paid = cost_cards(&chosen);
@@ -1257,7 +1298,10 @@ impl<'a> Game<'a> {
                 None => Vec::new(),
             });
         }
-        let Some(taps) = self.tap_plan(p, cost, is_it) else { return Ok(Vec::new()) };
+        // What is activated is not tapped for its own cost while anything
+        // else can pay it.
+        let own = [self.id(&play.card)?];
+        let Some(taps) = self.tap_plan(p, cost, &own, is_it) else { return Ok(Vec::new()) };
         for a in taps {
             if is_it(&a) { break; }
             self.act(a);
@@ -1268,8 +1312,10 @@ impl<'a> Game<'a> {
     /// The taps for a play whose payment the scenario leaves open, from lands
     /// alone if they are enough (`docs/SCENARIOS.md`: "the adapter may use
     /// available lands"). The planner itself would as soon tap a creature that
-    /// a later step needs.
-    fn tap_plan(&self, p: PlayerId, cost: Option<&ManaCost>, is_it: &dyn Fn(&Action) -> bool)
+    /// a later step needs. Nor does it know that a land with "{4}, {T}: …"
+    /// must not be tapped for the four: what is in `keep` pays only if the
+    /// play cannot be made without it.
+    fn tap_plan(&self, p: PlayerId, cost: Option<&ManaCost>, keep: &[ObjectId], is_it: &dyn Fn(&Action) -> bool)
         -> Option<Vec<Action>>
     {
         let mut lands_only = self.state.clone();
@@ -1277,7 +1323,16 @@ impl<'a> Game<'a> {
             .filter(|o| o.zone.is_battlefield() && !o.characteristics.types.is_land())
             .map(|o| o.id).collect();
         for id in others { lands_only.objects.tap(id); }
-        auto_tap_for(&lands_only, self.registry, p, cost, is_it)
+        let sparing = |state: &GameState| -> Option<Vec<Action>> {
+            let spared = |a: &Action| matches!(a, Action::ActivateAbility { source, .. } if keep.contains(source));
+            if !self.legal().iter().any(|a| spared(a) && is_mana_activation(&self.state, a, self.registry)) {
+                return None;
+            }
+            let ways = auto_tap_ways(state, self.registry, p, cost, is_it, |a| !spared(a), |_, _| ());
+            ways.into_iter().next().map(|(mut taps, play, ())| { taps.push(play); taps })
+        };
+        sparing(&lands_only).or_else(|| sparing(&self.state))
+            .or_else(|| auto_tap_for(&lands_only, self.registry, p, cost, is_it))
             .or_else(|| auto_tap_for(&self.state, self.registry, p, cost, is_it))
     }
 
@@ -1731,6 +1786,73 @@ mod tests {
         assert_eq!(hands, [0, 0]);
         let (_, stop) = from_the_start(&registry, &format!("{{mulligans: 8, bottom: [{bottom}]}}"), bob);
         assert_eq!(stop, Err(Fail("refused MulliganAgain of alice".into())));
+    }
+
+    /// `line` picks the ability printed there, in whatever order the card
+    /// file has them: Cranial Plating's has "Equip {1}", the last line, first.
+    #[test]
+    fn a_line_names_the_ability_printed_there() {
+        let registry = registry();
+        let plating = |line: usize, swamps: usize| {
+            let (game, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    battlefield: [{{plating: Cranial Plating}}, {{cub: Bear Cub}}, \
+                 {{card: Swamp, count: {swamps}}}]\n  bob: {{}}\nsteps:\n  \
+                 - activate: {{card: plating, line: {line}, targets: [cub]}}\n  \
+                 - expect: {{stack: [{{ability: plating}}]}}\n  - pass_until: stack_empty\n  \
+                 - expect: {{plating: {{attached_to: cub}}}}\n"));
+            let lands = game.state.objects.iter().filter(|o| o.is_tapped()).count();
+            (stop, lands)
+        };
+        assert_eq!(plating(3, 2), (Ok(()), 1), "Equip {{1}}");
+        assert_eq!(plating(2, 2), (Ok(()), 2), "{{B}}{{B}}: Attach");
+        assert_eq!(plating(2, 1).0, Err(Fail("refused".into())), "one Swamp does not pay {{B}}{{B}}");
+        assert_eq!(plating(1, 2).0, Err(Fail("refused".into())), "a static ability is not activated");
+    }
+
+    /// Distorting Lens has one printed ability and five in the engine, one
+    /// to a color. The scenario does not say which, so none is taken.
+    #[test]
+    fn a_line_that_is_several_abilities_is_not_guessed() {
+        let registry = registry();
+        let (_, stop) = played(&registry, "setup:\n  alice:\n    battlefield: [{lens: Distorting Lens}, {cub: Bear Cub}]\n  \
+            bob: {}\nsteps:\n  - activate: {card: lens, line: 1, targets: [cub]}\n");
+        assert_eq!(stop, Err(Unsupported("which ability: line 1 is 5 of them".into())));
+    }
+
+    /// An ability that the card prints and its file lacks cannot be
+    /// activated, and the refusal says so; a line with no activated ability
+    /// is refused without more. A row that does not fit the file says nothing.
+    #[test]
+    fn a_line_without_an_ability_is_refused() {
+        let registry = registry();
+        let (mut game, _) = played(&registry,
+            "setup:\n  alice:\n    battlefield: [{passage: Rogue's Passage}]\n  bob: {}\nsteps: []\n");
+        let id = game.id("passage").unwrap();
+        let row = Printed { abilities: vec![1, 2], missing: vec![4] };
+        let mut which = |line: usize, row: &Printed| {
+            let which = game.which_ability(id, Some(line), Some(row));
+            (which, std::mem::take(&mut game.unchecked).into_iter().collect::<Vec<_>>())
+        };
+        assert_eq!(which(2, &row), (Ok(Some(vec![1])), vec![]));
+        assert_eq!(which(3, &row), (Ok(Some(vec![])), vec![]));
+        assert_eq!(which(4, &row), (Ok(Some(vec![])), vec!["refused for want of the ability on line 4".to_string()]));
+        let old = Printed { abilities: vec![1], ..row };
+        assert!(matches!(which(1, &old).0, Err(Unsupported(_))));
+    }
+
+    /// Rogue's Passage makes mana and has a "{4}, {T}: …": it is not tapped
+    /// for the four while four other lands are there, and with three it
+    /// cannot be activated at all.
+    #[test]
+    fn what_is_activated_does_not_pay_for_itself() {
+        let registry = registry();
+        for (plains, held) in [(4, Ok(())), (3, Err(Fail("refused".into())))] {
+            let (_, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    battlefield: [{{passage: Rogue's Passage}}, {{cub: Bear Cub}}, \
+                 {{card: Plains, count: {plains}}}]\n  bob: {{}}\nsteps:\n  \
+                 - activate: {{card: passage, line: 2, targets: [cub]}}\n"));
+            assert_eq!(stop, held, "{plains} Plains");
+        }
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";
