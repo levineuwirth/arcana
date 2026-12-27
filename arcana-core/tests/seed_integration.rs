@@ -2415,13 +2415,13 @@ fn tranquil_thicket_cycling_discards_and_draws() {
     // in hand post-cycle (as a re-ided Battlefield-free object,
     // but the zone assertion is what we actually check).
     let _lib_card = put_in_library(&mut s, &registry, 0, ids.grizzly_bears);
-    // Payment for cycling {2}.
-    give_mana(&mut s, 0, ManaColor::Colorless, 2);
+    // Payment for cycling {G}.
+    give_mana(&mut s, 0, ManaColor::Green, 1);
     priority_to_main(&mut s, 0);
 
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
     let cycle = cycling_activation(&actions, thicket)
-        .expect("cycling action must be offered with {{2}} in pool");
+        .expect("cycling action must be offered with {{G}} in pool");
 
     let (s, _) = step(s, cycle, &registry);
     // After activation: the thicket cost has already moved the card
@@ -2445,7 +2445,7 @@ fn tranquil_thicket_cycling_is_instant_speed() {
     let (mut s, registry, ids) = fresh_game();
     let thicket = put_in_hand(&mut s, &registry, 1, ids.tranquil_thicket);
     let _lib = put_in_library(&mut s, &registry, 1, ids.grizzly_bears);
-    give_mana(&mut s, 1, ManaColor::Colorless, 2);
+    give_mana(&mut s, 1, ManaColor::Green, 1);
     // Player 0 is the active player; give player 1 priority during a
     // non-main phase (end step).
     s.priority.give_to(1);
@@ -2469,6 +2469,23 @@ fn tranquil_thicket_cycling_not_offered_without_mana() {
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
     assert!(cycling_activation(&actions, thicket).is_none(),
         "no mana → no cycling action enumerated");
+
+    // Mana that cannot pay {G}.
+    give_mana(&mut s, 0, ManaColor::Colorless, 2);
+    let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
+    assert!(cycling_activation(&actions, thicket).is_none(),
+        "cycling costs {{G}}");
+}
+
+#[test]
+fn tranquil_thicket_enters_tapped() {
+    let (mut s, registry, ids) = fresh_game();
+    let thicket = put_in_hand(&mut s, &registry, 0, ids.tranquil_thicket);
+    priority_to_main(&mut s, 0);
+    let (s, _) = step(s, Action::PlayLand { object_id: thicket, mdfc_back: false }, &registry);
+    let lands: Vec<_> = s.objects.objects_in_zone(Zone::Battlefield).collect();
+    assert_eq!(lands.len(), 1);
+    assert!(lands[0].is_tapped(), "it enters tapped");
 }
 
 #[test]
@@ -2502,7 +2519,7 @@ fn tranquil_thicket_only_cycling_offered_from_hand() {
     let (mut s, registry, ids) = fresh_game();
     let thicket = put_in_hand(&mut s, &registry, 0, ids.tranquil_thicket);
     let _lib = put_in_library(&mut s, &registry, 0, ids.grizzly_bears);
-    give_mana(&mut s, 0, ManaColor::Colorless, 2);
+    give_mana(&mut s, 0, ManaColor::Green, 1);
     priority_to_main(&mut s, 0);
 
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
