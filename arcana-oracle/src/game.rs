@@ -1690,6 +1690,11 @@ impl<'a> Game<'a> {
                 // A name the suite gives as a reference into card text it
                 // does not ship cannot be read here.
                 ("name", Some(_)) if w.as_str().is_some_and(|n| n.starts_with(LOCAL)) => unread.push(k.to_string()),
+                // An emblem has no name (CR 114.3). The suite calls one after
+                // its maker ("Vivien Reid Emblem"), and Arcana keeps the
+                // maker of none.
+                ("name", Some(o)) if o.zone == Zone::Command
+                    && w.as_str().is_some_and(|n| n.ends_with(" Emblem")) => unread.push(k.to_string()),
                 ("name", Some(o)) => {
                     let name = now.map_or(o.characteristics.name, |c| c.name);
                     let name = self.registry.interner().resolve(name).unwrap_or("?");
@@ -2069,6 +2074,19 @@ mod tests {
                 None => stop != Ok(()),
             }, "{cast}: {stop:?}");
         }
+    }
+
+    /// An emblem is found where it is, and what the suite calls it is
+    /// reported as unread: it has no name (CR 114.3).
+    #[test]
+    fn an_emblem_is_found_without_its_name() {
+        let registry = registry();
+        let (game, stop) = played(&registry,
+            "setup:\n  alice:\n    battlefield: [{vivien: {card: Vivien Reid, counters: {loyalty: 8}}}, {cub: Bear Cub}]\n  bob: {}\nsteps:\n  \
+             - activate: {card: vivien, line: 3}\n  - pass_until: stack_empty\n  \
+             - expect: {bind: {emblem: {zone: command, name: Vivien Reid Emblem, owner: alice}}, cub: {power: 4}}\n");
+        assert_eq!(stop, Ok(()));
+        assert_eq!(game.unchecked.into_iter().collect::<Vec<_>>(), ["bind.name"]);
     }
 
     /// A modal spell cast without saying how is not given a mode.

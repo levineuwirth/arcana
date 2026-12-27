@@ -1428,9 +1428,9 @@ scenarios/cards/juniper-order-rootweaver.yaml	kicked-can-target-itself	unsupport
 scenarios/cards/juniper-order-rootweaver.yaml	kicked-puts-counter-on-target-creature-you-control	unsupported	adapter	cast.kicked
 scenarios/cards/juniper-order-rootweaver.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/juri-master-of-the-revue.yaml	first-ability-cannot-be-activated-to-sacrifice	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "ghoul", targets: None, pay: None, x: None, sacrifice: ["cub"] })
-scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-before-triggering-spell	fail	untriaged	step 2 expect: nothing fits emblem: zone: command, name: Kaito, Cunning Infiltrator Emblem; tokens without a label: []
-scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-even-if-spell-is-countered	fail	untriaged	step 2 expect: nothing fits emblem: zone: command, name: Kaito, Cunning Infiltrator Emblem; tokens without a label: []
-scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-triggers-on-either-players-spells-not-lands	fail	untriaged	step 3 expect: nothing fits emblem: zone: command, name: Kaito, Cunning Infiltrator Emblem, owner: alice, controller: alice; tokens without a label: []
+scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-before-triggering-spell	partial	adapter	bind.name, player.emblems
+scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-even-if-spell-is-countered	partial	adapter	bind.name, player.emblems
+scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-triggers-on-either-players-spells-not-lands	partial	adapter	bind.name, player.emblems
 scenarios/cards/kaitos-pursuit.yaml	losing-ninja-or-rogue-type-after-resolution-keeps-menace	fail	untriaged	step 7 expect: bloodthief subtypes is [Rogue, Vampire], not [Coward]; ninja subtypes is [Ninja], not [Coward]
 scenarios/cards/kalastria-highborn.yaml	another-vampire-dies-pay-on-resolution	partial	untriaged	never asked for pay_cost
 scenarios/cards/kalastria-highborn.yaml	can-target-self	partial	untriaged	never asked for pay_cost
@@ -2085,7 +2085,7 @@ scenarios/cards/rakdos-pit-dragon.yaml	hellbent-double-strike-deals-damage-in-bo
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-all-targets-illegal-does-not-resolve	unsupported	adapter	activate.divide
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-partial-illegal-target-keeps-original-division	unsupported	adapter	activate.divide
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-three-targets-one-leaves-battlefield-keeps-division	unsupported	adapter	activate.divide
-scenarios/cards/ral-crackling-wit.yaml	storm-copies-are-not-cast-and-not-counted-by-later-storm	fail	untriaged	step 3 expect: nothing fits emblem: zone: command, name: Ral, Crackling Wit Emblem, owner: alice, controller: alice; tokens without a label: []
+scenarios/cards/ral-crackling-wit.yaml	storm-copies-are-not-cast-and-not-counted-by-later-storm	fail	untriaged	step 5 expect: 2 on the stack, not 3
 scenarios/cards/ramos-dragon-engine.yaml	counts-distinct-colors-not-mana-symbols-or-mana-spent	fail	untriaged	step 2 expect: ramos counters is {}, not +1/+1: 1; ramos power is Some(4), not 5; ramos toughness is Some(4), not 5
 scenarios/cards/ramos-dragon-engine.yaml	mana-ability-adds-ten-mana-without-stack-and-pays-for-progenitus	fail	untriaged	step 5 expect: ramos counters is {}, not +1/+1: 5; ramos power is Some(4), not 9; ramos toughness is Some(4), not 9
 scenarios/cards/ramos-dragon-engine.yaml	monocolored-and-multicolored-spells-add-counters	fail	untriaged	step 2 expect: ramos counters is {}, not +1/+1: 1; ramos power is Some(4), not 5; ramos toughness is Some(4), not 5
@@ -2853,7 +2853,7 @@ scenarios/cards/vivid-revival.yaml	some-targets-illegal-returns-remaining-and-ex
 scenarios/cards/vivien-natures-avenger.yaml	no-creature-in-library-reveals-all-and-puts-back-in-random-order	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vivien-natures-avenger.yaml	reveals-until-creature-puts-into-hand-and-rest-on-bottom	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vivien-of-the-arkbow.yaml	last-ability-locks-in-creatures-controlled-at-resolution	fail	untriaged	step 5 expect: lions power is Some(6), not 2; lions toughness is Some(5), not 1
-scenarios/cards/vivien-reid.yaml	minus-eight-emblem-buffs-own-creatures-and-persists	fail	untriaged	step 3 expect: nothing fits emblem: zone: command, name: Vivien Reid Emblem, owner: alice, controller: alice; tokens without a label: []
+scenarios/cards/vivien-reid.yaml	minus-eight-emblem-buffs-own-creatures-and-persists	partial	adapter	bind.name, player.emblems
 scenarios/cards/vivien-reid.yaml	minus-three-fails-if-target-loses-flying-in-response	fail	untriaged	step 4 expect: skyhunter zone is graveyard, not battlefield; skyhunter power is Some(2), not 1; skyhunter toughness is Some(2), not 1; skyhunter has flying; pir
 scenarios/cards/vivien-reid.yaml	plus-one-may-decline-even-with-matches	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vivien-reid.yaml	plus-one-puts-creature-in-hand-and-bottoms-rest	partial	adapter	object.shown_to, object.visible_to
@@ -3282,7 +3282,7 @@ scenarios/core/hexproof.yaml	player-hexproof-stops-opponents-activated-ability	f
 scenarios/core/hexproof.yaml	player-hexproof-stops-opponents-spell	fail	card	GAP in fdn/crystal_barricade.rs: "You have hexproof" is left out; the engine has no hexproof for a player (CR 702.11c)
 scenarios/core/hexproof.yaml	player-hexproof-stops-opponents-triggered-ability	prompt	card	GAP in fdn/crystal_barricade.rs: "You have hexproof" is left out; the engine has no hexproof for a player (CR 702.11c)
 scenarios/core/hexproof.yaml	removing-ability-from-source-ends-player-hexproof	fail	card	GAP in fdn/crystal_barricade.rs: "You have hexproof" is left out; the engine has no hexproof for a player (CR 702.11c)
-scenarios/core/hidden-information.yaml	command-zone-emblem-is-visible-to-both-players	fail	untriaged	step 2 expect: nothing fits emblem: zone: command, name: Vivien Reid Emblem, visible_to:, - alice, - bob, shown_to: []; tokens without a label: []
+scenarios/core/hidden-information.yaml	command-zone-emblem-is-visible-to-both-players	partial	adapter	bind.name, bind.shown_to, bind.visible_to, player.emblems
 scenarios/core/hidden-information.yaml	continuous-look-at-top-of-library-ends-when-source-leaves	partial	adapter	object.visible_to
 scenarios/core/hidden-information.yaml	draw-step-shows-card-only-to-drawer-via-hand	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/hidden-information.yaml	look-at-top-cards-with-optional-reveal	fail	card	GAP in fdn/squad_rallier.rs: written as a search of the whole library
@@ -3403,7 +3403,7 @@ scenarios/core/persist-and-undying.yaml	multiple-persist-creatures-die-simultane
 scenarios/core/persist-and-undying.yaml	stolen-persist-and-undying-creatures-return-under-owners-control	partial	untriaged	never asked for trigger_order
 scenarios/core/planeswalkers.yaml	blocking-protects-planeswalker-and-trample-spills-to-planeswalker	fail	adapter	the runner reads damage that tramples over only for a player, not for an attacked planeswalker (game.rs)
 scenarios/core/planeswalkers.yaml	doubling-season-doubles-entering-loyalty-not-activation-cost	fail	untriaged	step 5 expect: ajani counters is {Loyalty: 10}, not loyalty: 9
-scenarios/core/planeswalkers.yaml	emblem-exists-in-command-zone-with-no-characteristics-and-persists	fail	untriaged	step 2 expect: nothing fits emblem: zone: command, name: Vivien Reid Emblem, owner: alice, controller: alice; tokens without a label: []
+scenarios/core/planeswalkers.yaml	emblem-exists-in-command-zone-with-no-characteristics-and-persists	partial	adapter	bind.name, player.emblems
 scenarios/core/planeswalkers.yaml	indestructible-planeswalker-still-dies-to-zero-loyalty	unsupported	adapter	cast.kicked
 scenarios/core/planeswalkers.yaml	loyalty-ability-adding-mana-uses-stack-not-mana-ability	fail	untriaged	step 3 expect: c1 zone is library, not exile; c2 zone is library, not exile; c3 zone is library, not exile
 scenarios/core/planeswalkers.yaml	noncombat-damage-removes-loyalty-and-kills-at-zero-no-redirection	fail	untriaged	step 6 cast: refused a legal move: Cast(Play { card: "charm", targets: Some(["ajani"]), pay: None, x: None, modes: [1] })
@@ -3636,7 +3636,7 @@ scenarios/interactions/paying-mana.yaml	new-horizons-enchanted-forest-auto-pays-
 scenarios/interactions/planeswalker-and-emblem-interactions.yaml	extravagant-replication-copies-planeswalker-with-doubling-season-and-legend-rule	unsupported	adapter	choices.choose of this shape
 scenarios/interactions/planeswalker-and-emblem-interactions.yaml	kaito-with-doubling-season-doubles-triggered-loyalty-not-activation-cost	fail	untriaged	step 4 expect: kaito counters is {Loyalty: 8}, not loyalty: 7
 scenarios/interactions/planeswalker-and-emblem-interactions.yaml	trample-attacker-does-not-spill-to-player-when-attacked-planeswalker-dies	fail	untriaged	step 4 expect: ajani zone is graveyard, not exile
-scenarios/interactions/planeswalker-and-emblem-interactions.yaml	vivien-emblem-tracks-control-changes-and-cannot-be-donated	fail	untriaged	step 2 expect: nothing fits emblem: zone: command, name: Vivien Reid Emblem; tokens without a label: []
+scenarios/interactions/planeswalker-and-emblem-interactions.yaml	vivien-emblem-tracks-control-changes-and-cannot-be-donated	fail	untriaged	step 8 cast: refused a legal move: Cast(Play { card: "confiscate", targets: Some(["alice_cub"]), pay: None, x: None })
 scenarios/interactions/protection-hexproof-ward-and-nontargeting.yaml	non-cast-aura-bypasses-hexproof-and-ward-but-respects-protection	unsupported	adapter	choices.illegal.attach
 scenarios/interactions/protection-hexproof-ward-and-nontargeting.yaml	ward-still-counters-two-target-spell-after-warded-target-gains-hexproof	partial	adapter	object.has
 scenarios/interactions/pt-layer-sublayers.yaml	bulk-up-on-zero-base-animated-land-with-counters-and-anthem	partial	untriaged	never asked for may
