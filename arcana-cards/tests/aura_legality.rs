@@ -285,6 +285,23 @@ fn an_aura_does_not_move_onto_what_it_cannot_enchant() {
     }
 }
 
+/// The same for an Equipment and what is no creature.
+#[test]
+fn an_equipment_does_not_move_onto_what_is_no_creature() {
+    let mut s = table();
+    let bears = put(&mut s, 0, Zone::Battlefield, "Grizzly Bears");
+    let vault = put(&mut s, 0, Zone::Battlefield, "Mutavault");
+    let loose = attached(&mut s, 0, "Bonesplitter", vault);
+    assert_eq!(now(&s, loose, vault), Now::Unattached);
+    let equipment = attached(&mut s, 0, "Bonesplitter", bears);
+    attach(&mut s, equipment, vault);
+    apply_state_based_actions(&mut s);
+    assert_eq!(now(&s, equipment, bears), Now::On, "it didn't move");
+    animate(&mut s, vault);
+    attach(&mut s, equipment, vault);
+    assert_eq!(now(&s, equipment, vault), Now::On, "it moved onto the animated land");
+}
+
 /// "Enchant creature or Vehicle": cast on a Vehicle that nobody has crewed,
 /// the Aura is there a turn later. A creature may be chosen as well, and an
 /// artifact that is neither may not.

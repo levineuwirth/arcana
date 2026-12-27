@@ -4536,15 +4536,13 @@ fn install_regenerate_shield(state: &mut GameState, target: ObjectId) {
 }
 
 fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
-    if state.objects.get(attacher).is_none()
-        || state.objects.get(target).is_none()
-    { return; }
-    // CR 701.3b: attaching a permanent to what it is already on does nothing.
-    if state.objects.get(attacher).unwrap().attached_to == Some(target) { return; }
-    // CR 701.3b: an Aura that can't enchant the target doesn't move, and
-    // nothing moves onto what is protected from it (CR 702.16c, 702.16d).
-    if state.is_protected_from_attachment(target, attacher)
-        || !crate::sba::enchant_ability_allows(state, attacher, target)
+    let Some(attachment) = state.objects.get(attacher) else { return; };
+    // CR 701.3b: attaching a permanent to what it is already on does nothing,
+    // and it doesn't move onto what it can't be attached to. Nothing goes on
+    // what has protection from it (CR 702.16c, 702.16d).
+    if attachment.attached_to == Some(target)
+        || !crate::sba::can_be_attached(state, attachment, target)
+        || state.is_protected_from_attachment(target, attacher)
     {
         return;
     }

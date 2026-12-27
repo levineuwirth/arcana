@@ -565,21 +565,30 @@ fn check_token_ceases_to_exist(state: &mut GameState) -> bool {
 /// stays on the battlefield, unattached (CR 704.5n, 704.5p). An Aura goes to
 /// the graveyard instead ([`aura_falls_off`]).
 ///
-/// Whether the host is a legal one is asked of a Fortification, which goes on
-/// a land, and of an Equipment, which goes on a creature. Equipment is told
-/// heuristically: an artifact that is attached and is neither an enchantment
-/// nor a Fortification.
+/// Whether the host is a legal one is asked as [`can_be_attached`] has it.
 #[inline]
 fn must_come_off(state: &GameState, obj: &GameObject) -> Option<ObjectId> {
     if !obj.zone.is_battlefield() || obj.characteristics.is_aura { return None; }
     let host = obj.attached_to?;
-    let stays = state.objects.get(host).is_some_and(|h| h.zone.is_battlefield())
-        && if obj.characteristics.is_fortification {
+    (!can_be_attached(state, obj, host)).then_some(host)
+}
+
+/// May `attachment` be attached to `host`, and so stay on it? An Aura goes on
+/// what its enchant ability allows (CR 303.4c), an Equipment on a creature
+/// (CR 301.5), a Fortification on a land (CR 301.6). An effect that would
+/// attach it to anything else doesn't move it (CR 701.3b), which is why
+/// `Effect::Attach` asks here too.
+pub(crate) fn can_be_attached(state: &GameState, attachment: &GameObject, host: ObjectId) -> bool {
+    let c = &attachment.characteristics;
+    state.objects.get(host).is_some_and(|h| h.zone.is_battlefield())
+        && if c.is_aura {
+            !state.is_protected_from_attachment(host, attachment.id)
+                && enchant_ability_allows(state, attachment, host)
+        } else if c.is_fortification {
             is_legal_fortification_target(state, host)
         } else {
-            !is_equipment_style(obj) || is_legal_equipment_target(state, obj.id, host)
-        };
-    (!stays).then_some(host)
+            !is_equipment(attachment) || is_legal_equipment_target(state, attachment.id, host)
+        }
 }
 
 /// Every attachment that has to come off, with what it is on.
@@ -606,11 +615,12 @@ fn unattach(state: &mut GameState, coming_off: &[(ObjectId, ObjectId)]) -> bool 
     any
 }
 
-fn is_equipment_style(obj: &GameObject) -> bool {
-    obj.characteristics.types.is_artifact()
-        && !obj.characteristics.types.is_enchantment()
-        && !obj.characteristics.is_fortification
-        && obj.attached_to.is_some()
+/// Is `attachment`, which is attached to something or about to be, an
+/// Equipment? Told heuristically: it is an artifact and neither an
+/// enchantment nor a Fortification.
+fn is_equipment(attachment: &GameObject) -> bool {
+    let c = &attachment.characteristics;
+    c.types.is_artifact() && !c.types.is_enchantment() && !c.is_fortification
 }
 
 fn is_legal_equipment_target(state: &GameState, equip_id: ObjectId, target: ObjectId) -> bool {
@@ -635,9 +645,10 @@ fn is_legal_fortification_target(state: &GameState, target: ObjectId) -> bool {
 /// check stay registry-free.
 ///
 /// Its host is legal while it is on the battlefield, has no protection from
-/// the Aura, and is what the enchant ability asks for.
+/// the Aura, and is what the enchant ability asks for ([`can_be_attached`]).
 fn aura_falls_off(state: &GameState, obj: &GameObject) -> bool {
-    obj.characteristics.is_aura && obj.zone.is_battlefield() && !is_legal_aura_state(state, obj)
+    obj.characteristics.is_aura && obj.zone.is_battlefield()
+        && !obj.attached_to.is_some_and(|host| can_be_attached(state, obj, host))
 }
 
 /// Every Aura to put into a graveyard.
@@ -663,26 +674,15 @@ fn put_fallen_auras_into_graveyards(state: &mut GameState, falling: &[ObjectId])
     any
 }
 
-fn is_legal_aura_state(
-    state: &GameState,
-    aura: &GameObject,
-) -> bool {
-    let Some(target) = aura.attached_to else { return false; };
-    state.objects.get(target).is_some_and(|t| t.zone.is_battlefield())
-        && !state.is_protected_from_attachment(target, aura.id)
-        && enchant_ability_allows(state, aura.id, target)
-}
-
 /// Does the enchant ability of `aura`, if it has one, let it enchant `host`
 /// (CR 303.4c, 702.5a)? "You" is the controller of the Aura (CR 109.5,
 /// 303.4e). It asks what `host` is now, through the layers. That it can't be
 /// a target, by hexproof or shroud, is no matter: an enchant ability targets
 /// only as the Aura is cast.
-pub(crate) fn enchant_ability_allows(state: &GameState, aura: ObjectId, host: ObjectId) -> bool {
-    let Some(a) = state.objects.get(aura) else { return false; };
-    let Some(enchant) = a.characteristics.enchant.as_deref() else { return true; };
-    enchant.controller.is_none_or(|c| state.objects.get(host).is_some_and(|h| c.matches(h.controller, a.controller)))
-        && enchant.filter.matches(&TargetChoice::Object(host), state, aura, a.controller)
+fn enchant_ability_allows(state: &GameState, aura: &GameObject, host: ObjectId) -> bool {
+    let Some(enchant) = aura.characteristics.enchant.as_deref() else { return true; };
+    enchant.controller.is_none_or(|c| state.objects.get(host).is_some_and(|h| c.matches(h.controller, aura.controller)))
+        && enchant.filter.matches(&TargetChoice::Object(host), state, aura.id, aura.controller)
 }
 
 // =============================================================================
@@ -1585,7 +1585,7 @@ mod tests {
         // heuristic (artifact + !enchantment + attached_to.is_some())
         // would match a Fortification on a land and wrongly detach it
         // because lands aren't creatures. With is_fortification now
-        // excluded from is_equipment_style, the Fort stays attached.
+        // excluded from is_equipment, the Fort stays attached.
         let mut s = GameState::new(2, 0);
         let land = put_land(&mut s, 0);
         let fort = put_fortification(&mut s, 0);
@@ -1611,6 +1611,28 @@ mod tests {
         assert!(!coming_off(&s).is_empty());
         apply_state_based_actions(&mut s);
         assert_eq!(s.objects.get(equip).unwrap().attached_to, None);
+    }
+
+    /// CR 701.3b: an effect that would attach a Fortification to what is no
+    /// land, or an Equipment to what is no creature, leaves it where it is.
+    #[test]
+    fn an_attachment_does_not_move_onto_what_it_cannot_be_on() {
+        use crate::effects::Effect;
+        let mut s = GameState::new(2, 0);
+        let creature = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        let land = put_land(&mut s, 0);
+        let fort = put_fortification(&mut s, 0);
+        let equip = put_equipment(&mut s, 0);
+        for (attachment, right, wrong) in [(fort, land, creature), (equip, creature, land)] {
+            let mut attach = |target| {
+                Effect::Attach { equipment_or_aura: attachment, target }.execute(&mut s);
+                s.objects.get(attachment).unwrap().attached_to
+            };
+            assert_eq!(attach(wrong), None);
+            assert_eq!(attach(right), Some(right));
+            assert_eq!(attach(wrong), Some(right));
+            assert!(!s.objects.get(wrong).unwrap().attachments.contains(&attachment));
+        }
     }
 
     // === 704.5s — Saga sacrifice =========================================
