@@ -3847,7 +3847,15 @@ pub enum KeywordAbility {
     // Returning / frequent
     Convoke, Delve, Improvise, Prowess, Affinity(SubtypeFilter),
     Equip(crate::mana::ManaCost), Enchant(EnchantFilter),
-    Cycling(crate::mana::ManaCost), Flashback(crate::mana::ManaCost),
+    /// CR 702.29a — Cycling. The payload is the mana in the cost. A cost of
+    /// another kind (Street Wraith pays 2 life) leaves it empty, and the card
+    /// file writes the ability, marked in
+    /// [`crate::registry::ActivationCost::cycling`].
+    Cycling(crate::mana::ManaCost),
+    /// CR 702.29e — Typecycling: "Plainscycling {2}", "Basic landcycling
+    /// {1}". Built with [`Self::typecycling`]; boxed to keep the enum small.
+    Typecycling(Box<Typecycling>),
+    Flashback(crate::mana::ManaCost),
     Kicker(crate::mana::ManaCost), Madness(crate::mana::ManaCost),
     Morph(crate::mana::ManaCost), Manifest,
     // Set-specific (extensible)
@@ -3875,8 +3883,7 @@ pub enum KeywordAbility {
 ///
 /// Only keywords that the cards printing them carry are here. Most cards with
 /// kicker, foretell or madness don't, and a filter for one would miss them
-/// without a word. `Cycling` still misses seven cards with typecycling, whose
-/// files don't carry it (A1.5nd).
+/// without a word. `Cycling` includes typecycling (CR 702.29f).
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
 pub enum KeywordKind { Toxic, Modular, Cycling, Flashback }
 
@@ -3886,8 +3893,55 @@ impl KeywordKind {
         match self {
             Self::Toxic => matches!(keyword, KeywordAbility::Toxic(_)),
             Self::Modular => matches!(keyword, KeywordAbility::Modular(_)),
-            Self::Cycling => matches!(keyword, KeywordAbility::Cycling(_)),
+            Self::Cycling => matches!(keyword,
+                KeywordAbility::Cycling(_) | KeywordAbility::Typecycling(_)),
             Self::Flashback => matches!(keyword, KeywordAbility::Flashback(_)),
+        }
+    }
+}
+
+impl KeywordAbility {
+    /// "[Type]cycling [cost]" (CR 702.29e).
+    pub fn typecycling(cost: crate::mana::ManaCost, find: CyclingFor) -> Self {
+        Self::Typecycling(Box::new(Typecycling { cost, find }))
+    }
+}
+
+/// The cost of a typecycling ability, and what it searches for.
+#[derive(Clone, Debug, Hash, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Typecycling {
+    pub cost: crate::mana::ManaCost,
+    pub find: CyclingFor,
+}
+
+/// What a typecycling ability searches for: a subtype, or card types with
+/// any supertypes (CR 702.29e).
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum CyclingFor {
+    /// "Plainscycling", "Slivercycling": any card with the subtype, by its
+    /// interned name.
+    Subtype(SmallString),
+    /// "Basic landcycling", "Artifact landcycling": a card with every one of
+    /// these.
+    Types { supertypes: crate::types::SupertypeSet, types: crate::types::TypeLine },
+}
+
+impl CyclingFor {
+    pub const BASIC_LAND: Self = Self::Types {
+        supertypes: crate::types::SupertypeSet(crate::types::SupertypeSet::BASIC),
+        types: crate::types::TypeLine(crate::types::TypeLine::LAND),
+    };
+    pub const ARTIFACT_LAND: Self = Self::Types {
+        supertypes: crate::types::SupertypeSet(0),
+        types: crate::types::TypeLine(crate::types::TypeLine::ARTIFACT | crate::types::TypeLine::LAND),
+    };
+
+    /// The cards it finds.
+    pub fn filter(self) -> ObjectFilter {
+        match self {
+            Self::Subtype(subtype) => ObjectFilter::new().with_subtype_sym(subtype),
+            Self::Types { supertypes, types } =>
+                ObjectFilter::new().with_types(types).with_supertypes(supertypes),
         }
     }
 }

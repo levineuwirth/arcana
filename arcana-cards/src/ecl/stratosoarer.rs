@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Stratosoarer — `{4}{U}` 3/5 Elemental with Flying.
 //! When this creature enters, target creature gains flying until end of
-//! turn. Basic landcycling {1}{U} is GAP (Basic landcycling / Typecycling
-//! are not in the usable keyword surface, and the discard-from-hand
-//! search activation is not expressible for this card class).
+//! turn. Basic landcycling {1}{U}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -33,12 +31,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![
+            KeywordAbility::Flying,
+            KeywordAbility::typecycling(
+                ManaCost::parse("{1}{U}").expect("valid cost"),
+                CyclingFor::BASIC_LAND,
+            ),
+        ],
         ..Default::default()
     };
 
-    // GAP: Basic landcycling {1}{U} (and Typecycling/Cycling variants) —
-    // not in the usable keyword surface.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {

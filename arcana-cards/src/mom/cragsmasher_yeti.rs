@@ -1,14 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Cragsmasher Yeti — `{4}{R}{R}` 4/2 Yeti.
-//! Mountaincycling {2} (modeled as generic Cycling {2}; the type-search
-//! variant is not separately modeled).
+//! Mountaincycling {2}.
 //! Backup 2 — When this creature enters, put two +1/+1 counters on target
 //! creature. (The "if that's another creature it gains <ability>" rider is
 //! GAP'd; Backup is not a stand-alone KeywordAbility.)
 //! Trample.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -22,6 +21,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cragsmasher Yeti");
+    let mountain = reg.interner_mut().intern("Mountain");
     let yeti = reg.interner_mut().intern("Yeti");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(yeti);
@@ -35,7 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(2)),
         keywords: vec![
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(mountain),
+            ),
             KeywordAbility::Trample,
         ],
         ..Default::default()

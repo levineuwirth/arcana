@@ -3,10 +3,9 @@
 //! Zog, Triceraton Castaway — `{4}{R}` 5/4 Legendary Dinosaur Soldier.
 //! Reach, trample.
 //! When Zog enters, target creature can't block this turn.
-//! Mountaincycling {2} — emitted as generic Cycling {2} (the type-search variant
-//! is not separately modeled).
+//! Mountaincycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -21,6 +20,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Zog, Triceraton Castaway");
+    let mountain = reg.interner_mut().intern("Mountain");
     let dinosaur = reg.interner_mut().intern("Dinosaur");
     let soldier = reg.interner_mut().intern("Soldier");
     let mut subtypes = SubtypeSet::default();
@@ -39,7 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![
             KeywordAbility::Reach,
             KeywordAbility::Trample,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(mountain),
+            ),
         ],
         ..Default::default()
     };

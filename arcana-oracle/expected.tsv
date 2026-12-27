@@ -480,8 +480,8 @@ scenarios/cards/charmbreaker-devils.yaml	non-targeting-trigger-returns-spell-put
 scenarios/cards/charmbreaker-devils.yaml	random-return-from-public-graveyard-shows-which-card-left	unsupported	adapter	step 4 expect: bind.shown_to
 scenarios/cards/charming-prince.yaml	mode-three-exiling-a-token-does-not-return-it	partial	adapter	player.exile
 scenarios/cards/chart-a-course.yaml	opponents-attack-does-not-satisfy-you-attacked	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "chart", targets: None, pay: None, x: None })
-scenarios/cards/chartooth-cougar.yaml	mountaincycling-finds-nonbasic-mountain-and-may-fail-to-find	fail	untriaged	step 5 expect: lib_mtn zone is hand, not library; alice's hand has 2 cards, not 1; alice's library has 2 cards, not 3; alice's library: lib_mtn breaks includes
-scenarios/cards/chartooth-cougar.yaml	mountaincycling-searches-and-reveals-without-drawing	fail	untriaged	step 3 expect: lib_mtn zone is library, not hand; top_cub zone is hand, not library; alice's hand: lib_mtn breaks includes; alice's library: top_cub breaks incl
+scenarios/cards/chartooth-cougar.yaml	mountaincycling-finds-nonbasic-mountain-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
+scenarios/cards/chartooth-cougar.yaml	mountaincycling-searches-and-reveals-without-drawing	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/chieftain-en-dal.yaml	gives-itself-and-other-attackers-first-strike	fail	untriaged	step 3 expect: staying_cub has first strike
 scenarios/cards/child-of-gaea.yaml	control-lost-before-resolution-decline-cannot-sacrifice	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "offering", targets: Some(["bob", "child"]), pay: Some(["m1", "m2", "m3"]), x: None })
 scenarios/cards/child-of-gaea.yaml	upkeep-choice-on-resolution-pay-keeps-decline-sacrifices	fail	untriaged	step 10 expect: child zone is battlefield, not graveyard
@@ -817,7 +817,7 @@ scenarios/cards/elspeths-smite.yaml	deals-three-damage-to-attacker-and-exiles-in
 scenarios/cards/elspeths-smite.yaml	deals-three-damage-to-blocker-and-exiles-it	fail	untriaged	step 4 expect: vampire zone is graveyard, not exile
 scenarios/cards/elspeths-smite.yaml	exiles-indestructible-attacker-killed-by-zero-toughness	fail	untriaged	step 10 expect: ooze zone is graveyard, not exile; bob's graveyard has 1 cards, not 0
 scenarios/cards/elusive-spellfist.yaml	trigger-before-blockers-prevents-blocking	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("cub", "spellfist")])
-scenarios/cards/elvish-aberration.yaml	forestcycling-searches-basic-or-nonbasic-forest-instead-of-drawing	fail	untriaged	step 5 expect: bayou zone is library, not hand; top_cub zone is hand, not library; alice's hand: bayou breaks includes; alice's hand: top_cub breaks excludes; a
+scenarios/cards/elvish-aberration.yaml	forestcycling-searches-basic-or-nonbasic-forest-instead-of-drawing	partial	adapter	object.has, object.shown_to, object.visible_to
 scenarios/cards/elvish-champion.yaml	affects-opponents-elves-too	partial	adapter	object.has, object.lacks
 scenarios/cards/elvish-champion.yaml	does-not-buff-itself-but-two-champions-buff-each-other	partial	adapter	object.has, object.lacks
 scenarios/cards/elvish-hunter.yaml	control-change-applies-to-new-controllers-next-untap	fail	untriaged	step 4 cast: refused a legal move: Cast(Play { card: "offering", targets: Some(["bob", "cub"]), pay: Some(["m1", "m2", "m3"]), x: None })
@@ -2684,7 +2684,7 @@ scenarios/cards/twinblade-paladin.yaml	gains-double-strike-during-first-strike-d
 scenarios/cards/twinblade-paladin.yaml	gains-double-strike-during-regular-damage-no-extra-step	fail	untriaged	step 2 expect: paladin lacks double strike
 scenarios/cards/twinblade-paladin.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; paladin counters is {}, not +1/+1: 1; paladin power is Some(3), not 4; paladin toughness is Some(3), not 4
 scenarios/cards/twinblade-paladin.yaml	one-lifelinker-multiple-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
-scenarios/cards/twisted-abomination.yaml	swampcycling-searches-without-drawing-finds-nonbasic-and-may-fail-to-find	fail	untriaged	step 4 expect: 1 on the stack, not 0; bayou zone is library, not hand; top_cub zone is hand, not library; alice's hand: bayou breaks includes; alice's library:
+scenarios/cards/twisted-abomination.yaml	swampcycling-searches-without-drawing-finds-nonbasic-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/ultima.yaml	destroys-artifacts-and-creatures-ceases-death-triggers-and-ends-turn	fail	untriaged	step 9 expect: ultima zone is graveyard, not exile; ooze power is Some(5), not 2; ooze toughness is Some(5), not 2; ooze damage is 2, not 0; 3 on the stack, not
 scenarios/cards/ultima.yaml	exiles-uncounterable-spell-from-stack	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "ultima", targets: None, pay: None, x: None })
 scenarios/cards/ultima.yaml	removes-indestructible-combatants-from-combat	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "ultima", targets: None, pay: None, x: None })
@@ -2743,9 +2743,9 @@ scenarios/cards/vampires-kiss.yaml	illegal-target-player-prevents-lifegain-and-b
 scenarios/cards/vanguard-seraph.yaml	life-gained-before-seraph-enters-prevents-trigger	fail	untriaged	step 9 expect: 1 on the stack, not 0
 scenarios/cards/vanguards-shield.yaml	two-shields-stack-cumulatively-to-block-three-refuses-four	unsupported	adapter	block: one creature blocks several
 scenarios/cards/vanishing-verse.yaml	refuses-colorless-and-multicolored-exiles-monocolored	fail	untriaged	step 1 illegal: accepted an illegal move: Cast(Play { card: "verse_a", targets: Some(["mascot"]), pay: Some(["p1", "s1"]), x: None })
-scenarios/cards/vedalken-aethermage.yaml	finds-kindred-changeling-card	partial	card	A1.5je: Wizardcycling is written as plain cycling
-scenarios/cards/vedalken-aethermage.yaml	finds-noncreature-wizard-and-changeling-or-fails-to-find	fail	untriaged	step 8 expect: adept zone is hand, not library; alice's hand has 3 cards, not 2; alice's library has 1 cards, not 2; alice's library: adept breaks includes
-scenarios/cards/vedalken-aethermage.yaml	wizardcycling-searches-reveals-and-shuffles-without-drawing	fail	untriaged	step 3 expect: 1 on the stack, not 0; adept zone is library, not hand; cub zone is hand, not library
+scenarios/cards/vedalken-aethermage.yaml	finds-kindred-changeling-card	partial	adapter	object.shown_to, object.visible_to
+scenarios/cards/vedalken-aethermage.yaml	finds-noncreature-wizard-and-changeling-or-fails-to-find	partial	adapter	object.shown_to, object.visible_to
+scenarios/cards/vedalken-aethermage.yaml	wizardcycling-searches-reveals-and-shuffles-without-drawing	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vedalken-infuser.yaml	may-decline-and-cannot-target-nonartifact	fail	untriaged	step 4 expect: gear counters is {Charge: 1}, not {}
 scenarios/cards/vedalken-infuser.yaml	puts-charge-counter-on-artifact-without-charge-ability	partial	untriaged	never asked for may
 scenarios/cards/veilborn-ghoul.yaml	triggers-when-in-graveyard-and-returns-to-hand	partial	untriaged	never asked for may
@@ -2903,7 +2903,7 @@ scenarios/cards/windbrisk-raptor.yaml	raptor-leaves-battlefield-attackers-lose-l
 scenarios/cards/windbrisk-raptor.yaml	static-lifelink-from-declare-attackers-until-combat-ends	fail	untriaged	step 2 expect: raptor lacks lifelink; cub lacks lifelink
 scenarios/cards/wingspan-stride.yaml	creature-leaves-before-return-resolves-aura-goes-to-graveyard	fail	untriaged	step 1 activate: refused a legal move: Activate(Play { card: "stride", targets: None, pay: None, x: None })
 scenarios/cards/wingspan-stride.yaml	return-ability-bounces-aura-when-creature-stays-legal	fail	untriaged	step 1 activate: refused a legal move: Activate(Play { card: "stride", targets: None, pay: None, x: None })
-scenarios/cards/wirewood-guardian.yaml	forestcycling-finds-nonbasic-forest-without-drawing-and-may-fail-to-find	fail	untriaged	step 3 expect: bayou zone is library, not hand; top_cub zone is hand, not library; skymage counters is {PlusOnePlusOne: 1}, not {}; skymage power is Some(2), no
+scenarios/cards/wirewood-guardian.yaml	forestcycling-finds-nonbasic-forest-without-drawing-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/wispdrinker-vampire.yaml	trigger-includes-counters-a-creature-enters-with	fail	untriaged	step 10 expect: 1 on the stack, not 0
 scenarios/cards/witch-engine.yaml	targeted-ability-cannot-activate-when-opponent-has-hexproof	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "engine", targets: Some(["bob"]), pay: None, x: None })
 scenarios/cards/witch-engine.yaml	targeted-ability-is-not-mana-ability-and-uses-stack	unsupported	adapter	cast.pay by description
@@ -3088,9 +3088,8 @@ scenarios/core/cycling.yaml	cleanup-step-discard-triggers-cycle-or-discard-grant
 scenarios/core/cycling.yaml	cycle-or-discard-triggers-once-on-cycling-and-matches-discard-triggers	fail	card	fdn/tinybones_bauble_burglar.rs GAP: discard trigger does not exile discarded card with stash counter (no roadmap item yet)
 scenarios/core/cycling.yaml	cycling-discard-is-paid-as-cost-and-countering-does-not-return-card	unsupported	adapter	cast.targets by description
 scenarios/core/cycling.yaml	discard-trigger-gives-no-permission-and-triggers-on-normal-discard	partial	untriaged	refused for want of any activated ability
-scenarios/core/cycling.yaml	effect-looking-for-card-with-cycling-finds-typecycling	fail	card	A1.5dz: akh/sacred_excavation.rs accepts any graveyard card
 scenarios/core/cycling.yaml	granted-cycling-from-rhet-tomb-mystic-applies-only-to-your-creature-cards	unsupported	adapter	activate.from
-scenarios/core/cycling.yaml	landcycling-finds-nonbasic-land-with-matching-subtype-and-may-fail-to-find	fail	untriaged	step 5 expect: alice's hand has 2 cards, not 1; alice's library has 2 cards, not 3; alice's library: lib_island breaks includes
+scenarios/core/cycling.yaml	landcycling-finds-nonbasic-land-with-matching-subtype-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/cycling.yaml	sojourner-dual-trigger-control-on-cycle-and-dies	fail	card	GAP in arb/naya_sojourners.rs: no "when you cycle" trigger; the engine has no such condition (CR 702.29c)
 scenarios/core/delayed-triggers.yaml	becomes-blocked-triggers-once-for-multiple-blockers	partial	untriaged	never asked for may
 scenarios/core/delayed-triggers.yaml	end-of-combat-clockwork-loses-counter-even-when-damage-prevented	fail	untriaged	step 0 expect: avian power is Some(0), not 4

@@ -2618,7 +2618,8 @@ fn activation_mana_cost(
     if ability.is_mana_ability { return ability.cost.mana_cost.clone(); }
     let own_reduction = ability.cost.cost_reduction
         .map_or(0, |f| f(state, source, player, registry) as i32);
-    ability.cost.mana_cost.with_generic_delta(state.ability_cost_delta(source) - own_reduction)
+    let delta = state.ability_cost_delta(source, ability.cost.cycling.is_some());
+    ability.cost.mana_cost.with_generic_delta(delta - own_reduction)
 }
 
 /// Candidate graveyard cards the activator can exile to pay an

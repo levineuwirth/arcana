@@ -1,11 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Jhessian Zombies — `{4}{U}{B}` 2/4 Zombie with Fear.
-//! "Islandcycling {2}, swampcycling {2}" — typecycling variants are rendered as
-//! generic Cycling {2} (the engine synthesizes "{2}, discard this card: draw a
-//! card"; the type-search variant is not separately modeled).
+//! Islandcycling {2}, swampcycling {2}.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -13,6 +11,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Jhessian Zombies");
+    let island = reg.interner_mut().intern("Island");
+    let swamp = reg.interner_mut().intern("Swamp");
     let zombie = reg.interner_mut().intern("Zombie");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(zombie);
@@ -25,11 +25,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: Islandcycling/Swampcycling type-search variants are not separately
-        // modeled — rendered as generic Cycling {2}.
         keywords: vec![
             KeywordAbility::Fear,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(island),
+            ),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(swamp),
+            ),
         ],
         ..Default::default()
     };

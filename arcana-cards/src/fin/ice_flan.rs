@@ -3,13 +3,9 @@
 //! Ice Flan — `{4}{U}{U}` 5/4 Elemental Ooze.
 //! "When this creature enters, tap target artifact or creature an
 //! opponent controls. Put a stun counter on it."
-//! Islandcycling {2} (modeled as generic Cycling {2}).
-//!
-//! Scryfall lists Islandcycling / Landcycling / Typecycling / Cycling;
-//! the type-search variants are not separately modeled, so the printed
-//! `{2}` cost is wired as the generic Cycling keyword.
+//! Islandcycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -25,6 +21,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ice Flan");
+    let island = reg.interner_mut().intern("Island");
     let elemental = reg.interner_mut().intern("Elemental");
     let ooze = reg.interner_mut().intern("Ooze");
     let mut subtypes = SubtypeSet::default();
@@ -38,8 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(island),
         )],
         ..Default::default()
     };

@@ -6,12 +6,8 @@
 //! * When this creature enters, put target card from an opponent's graveyard on
 //!   the bottom of their library.
 //! * Basic landcycling {1}{W}.
-//!
-//! GAP: Basic landcycling / typecycling are not in the usable keyword surface
-//! (only generic `Cycling {cost}` is, and no generic Cycling cost is printed).
-//! The basic-landcycling activated ability is therefore omitted.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -42,6 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(6)),
+        keywords: vec![KeywordAbility::typecycling(
+            ManaCost::parse("{1}{W}").expect("valid cost"),
+            CyclingFor::BASIC_LAND,
+        )],
         ..Default::default()
     };
 

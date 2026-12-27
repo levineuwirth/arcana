@@ -3,13 +3,8 @@
 //! Zenith Flare — `{2}{R}{W}` instant. "Zenith Flare deals X damage to
 //! any target and you gain X life, where X is the number of cards with
 //! a cycling ability in your graveyard."
-//!
-//! GAP: no graveyard filter for "has cycling ability" in
-//! graveyard_matching. Best-effort: use graveyard_size as approximation
-//! (over-counts). Using Vec::new() since graveyard_matching with a
-//! cycling-keyword filter is not available.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordKind};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -17,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,9 +41,8 @@ fn resolve(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    // GAP: count only cards with cycling keyword in graveyard; using
-    // graveyard_size as over-broad approximation.
-    let x = script::graveyard_size(state, entry.controller);
+    let cycling = ObjectFilter::new().with_keyword_kind(KeywordKind::Cycling);
+    let x = script::graveyard_matching(state, &cycling, entry.controller, entry.controller);
     if x == 0 {
         return Vec::new();
     }

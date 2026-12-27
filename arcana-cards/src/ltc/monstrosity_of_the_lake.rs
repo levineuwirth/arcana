@@ -4,13 +4,9 @@
 //! When this enters, you may pay {5}. If you do, tap all creatures your
 //! opponents control, then put a stun counter on each of those creatures.
 //! Islandcycling {2}.
-//!
-//! Islandcycling is a typecycling variant — per convention it is emitted
-//! as the generic `Cycling` with its printed cost (the type-search of the
-//! cycled card is not separately modeled).
 
 use arcana_core::actions::OptionalPaymentKind;
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -25,6 +21,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Monstrosity of the Lake");
+    let island = reg.interner_mut().intern("Island");
     let kraken = reg.interner_mut().intern("Kraken");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(kraken);
@@ -38,7 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(6)),
-        keywords: vec![KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost"))],
+        keywords: vec![KeywordAbility::typecycling(
+            ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(island),
+        )],
         ..Default::default()
     };
 

@@ -8,7 +8,7 @@
 //! * {1}, {T}: Target creature can't block this turn.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::layers::{AbilityScope, ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // GAP: "Companion" keyword (deck-building restriction) is not a usable
         // KeywordAbility variant. The static "non-mana activated abilities you
         // control cost {2} less" reduction is wired via a SelfEntersBattlefield
-        // `ContinuousEffect::ability_cost_modifier` (the engine auto-exempts
+        // `ContinuousEffect::ability_cost_modifier_for` (the engine auto-exempts
         // mana abilities and floors the generic component at 0).
         ..Default::default()
     };
@@ -91,9 +91,10 @@ fn etb_install_discount(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::ability_cost_modifier(
+        effect: ContinuousEffect::ability_cost_modifier_for(
             trig.source,
-            ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+            AbilityScope::AnyZone,
+            ObjectFilter::new().controlled_by(ControllerConstraint::You),
             -2,
             Duration::WhileSourceOnBattlefield,
         ),

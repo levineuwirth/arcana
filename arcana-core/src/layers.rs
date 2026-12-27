@@ -1184,8 +1184,20 @@ impl ContinuousEffect {
         }
     }
 
-    /// Build an activated-ability cost modifier (Training Grounds).
+    /// "Activated abilities of [filter] permanents cost {N} more/less to
+    /// activate" (Training Grounds).
     pub fn ability_cost_modifier(source: ObjectId,
+                                 source_filter: crate::targets::ObjectFilter,
+                                 generic_delta: i32,
+                                 duration: Duration) -> Self {
+        Self::ability_cost_modifier_for(
+            source, AbilityScope::Permanents, source_filter, generic_delta, duration)
+    }
+
+    /// [`Self::ability_cost_modifier`] for abilities other than those of
+    /// permanents: "abilities you activate", "cycling abilities you activate".
+    pub fn ability_cost_modifier_for(source: ObjectId,
+                                 scope: AbilityScope,
                                  source_filter: crate::targets::ObjectFilter,
                                  generic_delta: i32,
                                  duration: Duration) -> Self {
@@ -1196,7 +1208,7 @@ impl ContinuousEffect {
             duration,
             dependency: None, printed: None,
             kind: ContinuousEffectKind::AbilityCostModifier {
-                source_filter, generic_delta,
+                scope, source_filter, generic_delta,
             },
         }
     }
@@ -1523,6 +1535,19 @@ pub enum StarTerm {
     Matching(Vec<crate::targets::ObjectFilter>),
     /// The counters of one kind on the source, `each` times over.
     CountersOnSource { kind: CounterKind, each: i32 },
+}
+
+/// Whose activated abilities a cost change reaches, before its filter.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AbilityScope {
+    /// "Activated abilities of creatures you control": of permanents, so not
+    /// the cycling of a creature card in a hand (CR 109.2).
+    Permanents,
+    /// "Abilities you activate", "activated abilities": wherever they are.
+    AnyZone,
+    /// "Cycling abilities you activate" (Fluctuator), typecycling included
+    /// (CR 702.29f).
+    Cycling,
 }
 
 // TODO(serialize): `Custom` carries a bare fn pointer.
@@ -1945,9 +1970,10 @@ pub enum ContinuousEffectKind {
     /// Marker — ACTIVATED-ABILITY cost modifier: "activated abilities
     /// of [filter] permanents [you control] cost {N} less to
     /// activate" (Training Grounds, Heartstone class). The filter
-    /// matches the ability's SOURCE permanent. Consumed by
+    /// matches the ability's SOURCE. Consumed by
     /// [`GameState::ability_cost_delta`].
     AbilityCostModifier {
+        scope: AbilityScope,
         source_filter: crate::targets::ObjectFilter,
         generic_delta: i32,
     },
@@ -4355,19 +4381,26 @@ impl GameState {
     }
 
     /// Net generic-cost delta for activating an ability of
-    /// `ability_source` (Training Grounds class).
+    /// `ability_source` (Training Grounds class). `cycling` says that it is
+    /// a cycling ability.
     pub fn ability_cost_delta(
         &self,
         ability_source: ObjectId,
+        cycling: bool,
     ) -> i32 {
         self.continuous_effects.iter().filter_map(|e| match &e.kind {
             ContinuousEffectKind::AbilityCostModifier {
-                source_filter, generic_delta,
+                scope, source_filter, generic_delta,
             } if e.is_live(self) => {
                 let src_ctrl = self.objects.get(e.source)
                     .map(|s| s.controller)?;
                 let m = self.objects.get(ability_source).is_some_and(|o|
-                    source_filter.matches_base_with_source(o, self, e.source, src_ctrl));
+                    match scope {
+                        AbilityScope::Permanents => o.zone.is_battlefield(),
+                        AbilityScope::AnyZone => true,
+                        AbilityScope::Cycling => cycling,
+                    }
+                    && source_filter.matches_base_with_source(o, self, e.source, src_ctrl));
                 m.then_some(*generic_delta)
             }
             _ => None,
@@ -5368,7 +5401,7 @@ mod tests {
             chill,
             ObjectFilter::creature().controlled_by(ControllerConstraint::You),
             -2, Duration::WhileSourceOnBattlefield));
-        assert_eq!(s.ability_cost_delta(dork), -2);
+        assert_eq!(s.ability_cost_delta(dork, false), -2);
     }
 
     #[test]

@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Censor — `{1}{U}` instant. "Counter target spell unless its controller pays
-//! {1}." (Cycling {U} is GAP'd — the counter mode only; cycling is a
-//! from-hand activated ability not yet modeled here.)
+//! {1}." Cycling {U}.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -22,6 +21,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::INSTANT.into(),
+        keywords: vec![KeywordAbility::Cycling(ManaCost::parse("{U}").expect("valid cost"))],
         ..Default::default()
     };
     reg.register(

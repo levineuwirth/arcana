@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sacred Excavation — `{3}{U}` sorcery. "Return up to two target cards
-//! with cycling from your graveyard to your hand." The cycling qualifier
-//! cannot be filtered; targets are graveyard cards returned to hand.
+//! with cycling from your graveyard to your hand."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordKind};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -31,7 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Card {
                     zone: Zone::Graveyard(0),
-                    filter: ObjectFilter::default(),
+                    filter: ObjectFilter::new().with_keyword_kind(KeywordKind::Cycling),
                 },
                 count: TargetCount::UpTo(2),
                 controller: Some(ControllerConstraint::You),
@@ -43,7 +42,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // Note: "with cycling" is not a filterable property; any graveyard card.
     entry
         .targets
         .targets

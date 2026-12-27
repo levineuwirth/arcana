@@ -2,25 +2,18 @@
 // SPDX-License-Identifier: MIT
 //! Roxxon Brutes — `{4}{B}` 4/4 Human Berserker Villain with Menace,
 //! "Whenever you draw your second card each turn, put a +1/+1 counter on target
-//! creature.", and Basic landcycling `{2}` (implemented directly as a Hand-zone
-//! activated ability rather than `KeywordAbility::Cycling` so it tutors a basic
-//! land per CR 702.29e instead of synthesizing a card-draw ability).
+//! creature.", and Basic landcycling `{2}`.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     your_nth_draw, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
-};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,7 +34,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Menace],
+        keywords: vec![
+            KeywordAbility::Menace,
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::BASIC_LAND,
+            ),
+        ],
         ..Default::default()
     };
 
@@ -55,21 +54,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement::target_creature()],
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "Basic landcycling {2} ({2}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}").expect("valid cost"),
-                    discard_self: true,
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Hand,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: basic_landcycling,
             }),
     )
 }
@@ -86,19 +70,5 @@ fn second_draw_counter(
         target: *id,
         kind: CounterKind::PlusOnePlusOne,
         count: 1,
-    }]
-}
-
-fn basic_landcycling(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::TutorToHand {
-        player: ctx.controller,
-        filter: ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .with_supertypes(SupertypeSet(SupertypeSet::BASIC)),
-        reveal: true,
     }]
 }

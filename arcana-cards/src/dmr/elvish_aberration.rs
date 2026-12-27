@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Elvish Aberration — `{5}{G}` 4/5 Elf Mutant.
 //! "{T}: Add {G}{G}{G}."
-//! "Forestcycling {2}" (a typecycling variant) — modeled as the generic
-//!  Cycling keyword with its printed {2} cost; the type-search variant is not
-//!  separately modeled.
+//! Forestcycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -18,6 +16,7 @@ use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeL
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Elvish Aberration");
+    let forest = reg.interner_mut().intern("Forest");
     let elf = reg.interner_mut().intern("Elf");
     let mutant = reg.interner_mut().intern("Mutant");
     let mut subtypes = SubtypeSet::default();
@@ -32,8 +31,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(forest),
         )],
         ..Default::default()
     };

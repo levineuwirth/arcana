@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Gloomfang Mauler — `{5}{B}{B}` 5/5 Nightmare. Menace.
-//! Swampcycling {2} (typecycling — emitted as generic Cycling {2}).
+//! Swampcycling {2}.
 //! Backup 2 — "When this creature enters, put two +1/+1 counters on target creature."
 //! (The "if that's another creature, it gains [this creature's abilities]" rider is GAP'd.)
 
 use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -20,6 +20,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Gloomfang Mauler");
+    let swamp = reg.interner_mut().intern("Swamp");
     let nightmare = reg.interner_mut().intern("Nightmare");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(nightmare);
@@ -34,7 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(5)),
         keywords: vec![
             KeywordAbility::Menace,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(swamp),
+            ),
         ],
         ..Default::default()
     };

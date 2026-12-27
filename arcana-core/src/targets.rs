@@ -2345,7 +2345,8 @@ mod tests {
         let kinds = [
             (KeywordKind::Toxic, [KeywordAbility::Toxic(1), KeywordAbility::Toxic(3)]),
             (KeywordKind::Modular, [KeywordAbility::Modular(1), KeywordAbility::Modular(6)]),
-            (KeywordKind::Cycling, [KeywordAbility::Cycling(cost("{2}")), KeywordAbility::Cycling(cost("{U}"))]),
+            (KeywordKind::Cycling, [KeywordAbility::Cycling(cost("{2}")),
+                KeywordAbility::typecycling(cost("{U}"), crate::effects::CyclingFor::BASIC_LAND)]),
             (KeywordKind::Flashback, [KeywordAbility::Flashback(cost("{2}{U}")), KeywordAbility::Flashback(cost("{1}{B}"))]),
         ];
         for (kind, own) in &kinds {

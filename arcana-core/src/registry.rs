@@ -647,18 +647,10 @@ impl CardDefinition {
         self
     }
 
-    /// CR 702.29 — Cycling. Adds [`KeywordAbility::Cycling(cost)`] to
-    /// the card's base characteristics (if not already present) and
-    /// appends the canonical cycling activated ability: activate from
-    /// hand, pay the cycling cost, discard this card, draw a card.
-    ///
-    /// The keyword copy is load-bearing: future "when you cycle a
-    /// card, …" triggers and Astral Slide-style opponents-respond
-    /// cards both look up the presence of the Cycling keyword via
-    /// [`crate::state::GameState::has_keyword`]. A card that hand-
-    /// rolled the cycling ability without setting the keyword would
-    /// be invisible to those cross-card queries, so the helper
-    /// encapsulates the pair.
+    /// CR 702.29a — Cycling. Adds [`KeywordAbility::Cycling(cost)`] to
+    /// the card's base characteristics (if not already present). A card
+    /// that wrote the ability by hand without the keyword would not be a
+    /// card "with cycling" ([`crate::effects::KeywordKind::Cycling`]).
     pub fn with_cycling(mut self, cost: crate::mana::ManaCost) -> Self {
         use crate::effects::KeywordAbility;
         let already_has = self.base_characteristics.keywords.iter().any(|kw|
@@ -924,14 +916,16 @@ fn synthesize_keyword_abilities(def: &mut CardDefinition) {
     };
     // Collect first — we mutate `def.activated_abilities` below and
     // can't hold a borrow of `def.base_characteristics.keywords`.
-    let cycling: Option<crate::mana::ManaCost> =
-        def.base_characteristics.keywords.iter().find_map(|kw| match kw {
-            KA::Cycling(c) => Some(c.clone()),
+    // A card can have two typecycling abilities (Igneous Pouncer).
+    let cycling: Vec<(crate::mana::ManaCost, CyclingAbility)> =
+        def.base_characteristics.keywords.iter().filter_map(|kw| match kw {
+            KA::Cycling(cost) => Some((cost.clone(), CyclingAbility::Draw)),
+            KA::Typecycling(t) => Some((t.cost.clone(), CyclingAbility::Find(t.find))),
             _ => None,
-        });
-    if let Some(cost) = cycling {
-        if !has_effect(def, cycling_draw_one) {
-            def.activated_abilities.push(cycling_ability(cost));
+        }).collect();
+    for (cost, does) in cycling {
+        if !def.activated_abilities.iter().any(|a| a.cost.cycling == Some(does)) {
+            def.activated_abilities.push(cycling_ability(cost, does));
         }
     }
     let scavenge: Option<crate::mana::ManaCost> =
@@ -946,20 +940,29 @@ fn synthesize_keyword_abilities(def: &mut CardDefinition) {
     }
 }
 
-/// Build the canonical Cycling activated ability (CR 702.29a):
-/// "[cost], Discard this card: Draw a card." Activatable only from
-/// hand, at instant speed. Synthesized from the
-/// [`crate::effects::KeywordAbility::Cycling`] keyword by
-/// [`CardRegistry::register`]; the only per-printing variation is the
-/// cycling cost.
-pub(crate) fn cycling_ability(cost: crate::mana::ManaCost)
+/// Build the canonical cycling activated ability: "[cost], Discard this card:
+/// Draw a card" (CR 702.29a), or the search of typecycling (CR 702.29e).
+/// Activatable only from hand, at instant speed. Synthesized from the
+/// [`crate::effects::KeywordAbility::Cycling`] and `Typecycling` keywords by
+/// [`CardRegistry::register`].
+pub(crate) fn cycling_ability(cost: crate::mana::ManaCost, does: CyclingAbility)
     -> ActivatedAbilityDef
 {
+    let (text, effect): (_, ActivatedEffectFn) = match does {
+        CyclingAbility::Draw =>
+            (format!("Cycling {cost}: Discard this card: Draw a card."), cycling_draw_one),
+        CyclingAbility::Find(_) => (
+            format!("Typecycling {cost}: Discard this card: Search your library for a card of \
+                     that type, reveal it, and put it into your hand. Then shuffle."),
+            cycling_search,
+        ),
+    };
     ActivatedAbilityDef {
-        text: format!("Cycling {cost}: Discard this card: Draw a card."),
+        text,
         cost: ActivationCost {
             mana_cost: cost,
             discard_self: true,
+            cycling: Some(does),
             ..ActivationCost::default()
         },
         target_requirements: Vec::new(),
@@ -968,7 +971,7 @@ pub(crate) fn cycling_ability(cost: crate::mana::ManaCost)
         activation_zone: ActivationZone::Hand,
         is_instant_speed: true,
         face_gate: None,
-        effect: cycling_draw_one,
+        effect,
     }
 }
 
@@ -1042,6 +1045,23 @@ fn cycling_draw_one(
     vec![crate::effects::Effect::DrawCards {
         player: ctx.controller,
         count: 1,
+    }]
+}
+
+/// Canonical typecycling effect (CR 702.29e). The search asks for a card with
+/// a quality, so it may find nothing (CR 701.23b). Which of the card's
+/// abilities this is says what to look for.
+fn cycling_search(
+    _state: &GameState,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
+) -> Vec<crate::effects::Effect> {
+    let ability = reg.get(ctx.card_id).and_then(|d| d.activated_abilities.get(ctx.ability_index));
+    let Some(CyclingAbility::Find(find)) = ability.and_then(|a| a.cost.cycling) else {
+        return Vec::new();
+    };
+    vec![crate::effects::Effect::TutorToHand {
+        player: ctx.controller, filter: find.filter(), reveal: true,
     }]
 }
 
@@ -1518,6 +1538,12 @@ pub struct ActivationCost {
     /// source id; the shared cost-payment path then moves the card
     /// to its owner's graveyard and emits `Discarded`.
     pub discard_self: bool,
+    /// This is a cycling ability, and what it does (CR 702.29a, 702.29e).
+    /// Effects that change the cost of cycling ask for it. Set on the
+    /// abilities made from [`crate::effects::KeywordAbility::Cycling`] and
+    /// `Typecycling`; a card file sets it only on a cycling ability it has to
+    /// write itself. Goes with [`Self::discard_self`].
+    pub cycling: Option<CyclingAbility>,
     /// CR 702.41a (Scavenge) — exile the ability's source from the
     /// graveyard as part of the cost. Legal-action enumeration emits
     /// [`crate::actions::AdditionalCostPayment::ExileFromGraveyard`]
@@ -1665,6 +1691,16 @@ pub struct ActivationCost {
     /// [`crate::layers`] `ability_cost_delta` (Training Grounds class).
     /// `None` = no intrinsic reduction. See [`ActivationCostReductionFn`].
     pub cost_reduction: Option<ActivationCostReductionFn>,
+}
+
+/// What a cycling ability does once the card is discarded.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CyclingAbility {
+    /// "Draw a card."
+    Draw,
+    /// "Search your library for a [type] card, reveal it, and put it into
+    /// your hand. Then shuffle."
+    Find(crate::effects::CyclingFor),
 }
 
 impl ActivationCost {

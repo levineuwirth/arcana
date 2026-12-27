@@ -962,6 +962,7 @@ fn make_tribal_creature(state: &mut GameState, owner: PlayerId, zone: Zone,
         keywords: vec![
             KA::Flying, KA::Shadow, KA::Horsemanship, KA::Defender,
             KA::Deathtouch, KA::Reach, KA::Trample, KA::Toxic(1), KA::Modular(1),
+            KA::Cycling(crate::mana::ManaCost::default()),
         ],
         ..Default::default()
     };

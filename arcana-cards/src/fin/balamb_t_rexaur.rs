@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Balamb T-Rexaur — `{4}{G}{G}` 6/6 Dinosaur with Trample.
 //! When this creature enters, you gain 3 life.
-//! Forestcycling {2} — modeled as generic Cycling {2} (typecycling search is not
-//!   separately modeled).
+//! Forestcycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -18,6 +17,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Balamb T-Rexaur");
+    let forest = reg.interner_mut().intern("Forest");
     let dinosaur = reg.interner_mut().intern("Dinosaur");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dinosaur);
@@ -32,7 +32,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(6)),
         keywords: vec![
             KeywordAbility::Trample,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(forest),
+            ),
         ],
         ..Default::default()
     };

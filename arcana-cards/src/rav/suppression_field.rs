@@ -4,18 +4,12 @@
 //! {2} more to activate unless they're mana abilities."
 //!
 //! Implementation: ETB installs
-//! `ContinuousEffect::ability_cost_modifier` over ALL permanents
-//! (unscoped `ObjectFilter::permanent()`) with a +2 generic delta and
-//! `Duration::WhileSourceOnBattlefield`.
-//!
-//! Approximations: the oracle text exempts mana abilities and also
-//! reaches abilities activated from non-battlefield zones — the
-//! modifier surface taxes activated abilities of permanents; the
-//! mana-ability carve-out is not separately expressible and is noted
-//! here as a residual gap.
+//! `ContinuousEffect::ability_cost_modifier_for` over every activated
+//! ability, in any zone, with a +2 generic delta and
+//! `Duration::WhileSourceOnBattlefield`. The engine leaves mana abilities out.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::layers::{AbilityScope, ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -58,12 +52,11 @@ fn etb_install_tax(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP (partial): the "unless they're mana abilities" exemption is
-    // not expressible on the cost-modifier surface.
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::ability_cost_modifier(
+        effect: ContinuousEffect::ability_cost_modifier_for(
             trig.source,
-            ObjectFilter::permanent(),
+            AbilityScope::AnyZone,
+            ObjectFilter::new(),
             2,
             Duration::WhileSourceOnBattlefield,
         ),
