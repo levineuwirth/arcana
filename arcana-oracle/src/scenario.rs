@@ -69,6 +69,9 @@ pub struct Play {
     pub modes: Vec<(usize, usize)>,
     /// `None` when the scenario leaves the targets out.
     pub targets: Option<Vec<String>>,
+    /// All that an activation sacrifices as its cost, but for "sacrifice
+    /// this". `None` when the scenario says nothing of it.
+    pub sacrifice: Option<Vec<String>>,
     /// Permanents to tap for mana, in order; `None` leaves it to the
     /// auto-tapper.
     pub pay: Option<Vec<String>>,
@@ -84,6 +87,7 @@ impl std::fmt::Debug for Play {
         if !self.modes.is_empty() {
             out.field("modes", &self.modes.iter().map(|m| m.0).collect::<Vec<_>>());
         }
+        if let Some(sacrifice) = &self.sacrifice { out.field("sacrifice", sacrifice); }
         out.finish()
     }
 }
@@ -308,7 +312,7 @@ fn act(k: &str, v: &Value, refused: bool) -> Result<Act, String> {
     let name = |v: &Value| v.as_str().map(str::to_string);
     Ok(match k {
         "cast" => Act::Cast(play(v, "cast", &["card", "mode", "targets", "pay", "x"])?),
-        "activate" => Act::Activate(play(v, "activate", &["card", "line", "targets", "pay"])?),
+        "activate" => Act::Activate(play(v, "activate", &["card", "line", "targets", "pay", "sacrifice"])?),
         "play_land" => Act::PlayLand(name(v).ok_or("play_land.face")?),
         "pass" => Act::Pass(name(v).ok_or("pass")?),
         "pass_until" => Act::PassUntil(name(v).ok_or("pass_until")?),
@@ -377,6 +381,7 @@ fn play(v: &Value, what: &str, allowed: &[&str]) -> Result<Play, String> {
         card: m.get("card").and_then(Value::as_str).ok_or_else(|| format!("{what}.card"))?.into(),
         line: m.get("line").and_then(Value::as_u64).map(|n| n as usize),
         modes, targets,
+        sacrifice: labels("sacrifice")?,
         pay: labels("pay")?,
         x: m.get("x").and_then(Value::as_u64).map(|x| x as u32),
     })

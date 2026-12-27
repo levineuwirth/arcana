@@ -92,6 +92,9 @@ before. The message prints the lines to add, remove or replace.
   that too, under `modes`: Kolaghan's Command has its four in another order in
   its card file. A modal spell without a row, or cast without a `mode`, is
   `which mode`.
+- `activate.sacrifice` is all that pays the cost, the source too when it is
+  what a "sacrifice a creature" takes; "sacrifice this" is not named. If the
+  scenario names nothing and there is a choice, it is `which sacrifice`.
 - One printed ability can be several in the engine, one to a color. If more
   than one of them could be meant, the scenario stays `which ability`.
 - The engine does not say what a pick is for, so a `sacrifice` answer fits

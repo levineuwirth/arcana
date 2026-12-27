@@ -1183,10 +1183,22 @@ impl<'a> Game<'a> {
                 let id = self.id(&play.card)?;
                 let wanted = self.targets(&play.targets)?;
                 let which = self.which_ability(id, play.line, self.printed(id))?;
+                let sacrifice = play.sacrifice.as_ref().map(|s| self.ids(s)).transpose()?;
+                let itself = self.sacrifices_itself(id);
                 let chosen = self.choose_play(play, None, &|a| matches!(a,
-                    Action::ActivateAbility { source, ability_index, targets, .. }
+                    Action::ActivateAbility { source, ability_index, targets, additional_costs, .. }
                         if *source == id && which.as_ref().is_none_or(|w| w.contains(ability_index))
-                            && aims_at(targets, &wanted)))?;
+                            && aims_at(targets, &wanted)
+                            && sacrifice.as_ref().is_none_or(|named| {
+                                let mut all: Vec<_> = additional_costs.iter().filter_map(|c| match c {
+                                    AdditionalCostPayment::Sacrifice(i) => Some(*i),
+                                    _ => None,
+                                }).collect();
+                                same_set(named, &all) || itself.contains(ability_index) && {
+                                    all.retain(|i| *i != id);
+                                    same_set(named, &all)
+                                }
+                            })))?;
                 self.act_if(chosen)
             }
             Act::Attack(with) => return self.attack(with),
@@ -1209,6 +1221,16 @@ impl<'a> Game<'a> {
     fn printed(&self, id: ObjectId) -> Option<&'static Printed> {
         let card = self.registry.get(self.state.objects.get(id)?.card_id)?;
         printed::of(self.registry.interner().resolve(card.name)?)
+    }
+
+    /// The abilities of an object, by their place in the engine's list, whose
+    /// cost says "sacrifice this". A scenario leaves that one unnamed, and
+    /// names the source where it is chosen for "sacrifice a creature".
+    fn sacrifices_itself(&self, id: ObjectId) -> Vec<usize> {
+        let Some(o) = self.state.objects.get(id) else { return Vec::new() };
+        self.registry.get(o.card_id).into_iter().flat_map(|d| &d.activated_abilities)
+            .chain(&o.intrinsic_activated_abilities)
+            .enumerate().filter(|(_, a)| a.cost.sacrifice).map(|(i, _)| i).collect()
     }
 
     /// The abilities `line` of the card's text can mean, by their place in
@@ -1310,7 +1332,11 @@ impl<'a> Game<'a> {
             g.answers[p as usize].labels(k)
                 .map(|l| l.iter().filter_map(|l| g.id(l).ok()).collect())
         };
-        let (sacrifice, discard) = (named(self, "sacrifice"), named(self, "discard"));
+        // What an activation names in its own `sacrifice` is compared by
+        // `is_it`; the step's choice is then for something that resolves.
+        let own = play.sacrifice.is_some();
+        let sacrifice = if own { None } else { named(self, "sacrifice") };
+        let discard = named(self, "discard");
         let paid_by = |paid: &[ObjectId], with: &Option<Vec<ObjectId>>|
             with.as_ref().is_none_or(|w| paid.iter().all(|i| w.contains(i)));
         let wanted = |a: &Action| is_it(a) && {
@@ -1355,11 +1381,18 @@ impl<'a> Game<'a> {
         {
             return Err(Unsupported("which mode: none is named".into()));
         }
+        // Nor is a sacrifice chosen for it.
+        if matches!(found.first(), Some(Action::ActivateAbility { .. })) && !own && sacrifice.is_none() {
+            let first = cost_cards(&found[0]).0;
+            if found.iter().any(|a| !same_set(&cost_cards(a).0, &first)) {
+                return Err(Unsupported("which sacrifice: none is named".into()));
+            }
+        }
         let Some(chosen) = found.into_iter().next() else { return Ok(None) };
 
         let paid = cost_cards(&chosen);
         for (k, paid, other) in [("sacrifice", paid.0, false), ("discard", paid.1, true)] {
-            if paid.is_empty() { continue; }
+            if paid.is_empty() || (own && k == "sacrifice") { continue; }
             if let Some(no) = self.answers[p as usize].refused_labels(k) {
                 let no_ids: Vec<_> = no.iter().filter_map(|l| self.id(l).ok()).collect();
                 let refused = |a: &Action| is_it(a) && {
@@ -1395,10 +1428,11 @@ impl<'a> Game<'a> {
                 None => Vec::new(),
             });
         }
-        // What is activated is not tapped for its own cost while anything
-        // else can pay it.
-        let own = [self.id(&play.card)?];
-        let Some(taps) = self.tap_plan(p, cost, &own, is_it) else { return Ok(Vec::new()) };
+        // What is activated or sacrificed is not tapped for that cost while
+        // anything else can pay it.
+        let mut keep = self.ids(play.sacrifice.as_deref().unwrap_or_default())?;
+        keep.push(self.id(&play.card)?);
+        let Some(taps) = self.tap_plan(p, cost, &keep, is_it) else { return Ok(Vec::new()) };
         for a in taps {
             if is_it(&a) { break; }
             self.act(a);
@@ -2064,6 +2098,33 @@ mod tests {
         let script = crate::scenario::script(&doc).expect("a scenario this crate reads");
         assert_eq!(Game::set_up(&script.setup, &registry).err(),
             Some(Unsupported("token_of: Cat Collector makes 2 kinds".into())));
+    }
+
+    /// `sacrifice` is all that pays "Sacrifice a creature", the source itself
+    /// if it is named, and nothing else will do.
+    #[test]
+    fn an_activation_sacrifices_what_is_named() {
+        let registry = registry();
+        let imp = |sacrifice: &str, then: &str| played(&registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{imp: Flesh-Eater Imp}}, {{a: Bear Cub}}, {{b: Bear Cub}}, {{land: Forest}}]\n  \
+             bob:\n    battlefield: [{{c: Bear Cub}}]\nsteps:\n  - activate: {{card: imp, line: 3{sacrifice}}}\n  - expect: {then}\n")).1;
+        assert_eq!(imp(", sacrifice: [b]", "{a: {zone: battlefield}, b: {zone: graveyard}}"), Ok(()));
+        assert_eq!(imp(", sacrifice: [imp]", "{a: {zone: battlefield}, imp: {zone: graveyard}}"), Ok(()));
+        for no in ["[land]", "[c]", "[a, b]", "[]"] {
+            assert_eq!(imp(&format!(", sacrifice: {no}"), "{}"), Err(Fail("refused".into())), "{no}");
+        }
+        assert_eq!(imp("", "{}"), Err(Unsupported("which sacrifice: none is named".into())));
+    }
+
+    /// "Sacrifice this" is not named, and is not missed.
+    #[test]
+    fn sacrifice_this_is_not_named() {
+        let registry = registry();
+        let (_, stop) = played(&registry,
+            "setup:\n  alice:\n    battlefield: [{food: {token_of: Midnight Snack}}, {forest: Forest}, Forest]\n  bob: {}\nsteps:\n  \
+             - illegal: {activate: {card: food, line: 1, sacrifice: [forest]}}\n  - activate: {card: food, line: 1, sacrifice: []}\n  \
+             - expect: {alice: {battlefield: {tokens: []}}}\n");
+        assert_eq!(stop, Ok(()));
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";
