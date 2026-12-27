@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Goblin Sledder — `{R}` 1/1 Goblin.
 //! `Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.`
-//! GAP: "Sacrifice a Goblin" (not self) as cost — ActivationCost.sacrifice is self-sacrifice; sacrificing another Goblin not supported.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -13,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.".into(),
                 cost: ActivationCost {
-                    sacrifice: true, // GAP: should sacrifice another Goblin, not self
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

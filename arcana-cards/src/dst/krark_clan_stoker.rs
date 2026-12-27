@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Krark-Clan Stoker — `{2}{R}` 2/2 Creature — Goblin Shaman.
 //! `{T}, Sacrifice an artifact: Add {R}{R}.`
-//! GAP: ActivationCost::sacrifice is self-only; "sacrifice an artifact" (any artifact) not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice an artifact: Add {R}{R}.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: "sacrifice an artifact" (any artifact you control) not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

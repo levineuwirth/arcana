@@ -12,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}, Sacrifice a permanent: Return target creature to its owner's hand.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

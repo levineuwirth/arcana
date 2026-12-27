@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Keldon Arsonist — `{2}{R}` 1/1 red Human Soldier.
 //! "{1}, Sacrifice two lands: Destroy target land."
-//! GAP: "Sacrifice two lands" as an activation cost is not expressible in
-//! ActivationCost (which only sacrifices self).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -39,7 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice two lands: Destroy target land.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    // GAP: "Sacrifice two lands" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
+                    sacrifice_other_count: 2,
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

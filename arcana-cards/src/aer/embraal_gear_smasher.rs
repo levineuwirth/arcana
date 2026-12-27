@@ -13,6 +13,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice an artifact: This creature deals 2 damage to each opponent.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

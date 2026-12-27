@@ -126,7 +126,7 @@ const PLAIN: &[&str] = &[
     "Towering Titan", "Toxrill, the Corrosive", "Tradewind Rider", "Transmogrant Altar",
     "Trap Digger", "Trenching Steed", "Troubled Healer", "Turntimber Sower", "Uktabi Kong",
     "Uktabi Wildcats", "Unshakable Tail", "Utopia Mycon", "Uurg, Spawn of Turg", "Valleymaker",
-    "Vampiric Rites", "Veko, Death's Doorkeeper", "Viscerid Drone", "Vish Kal, Blood Arbiter",
+    "Vampiric Rites", "Veko, Death's Doorkeeper", "Vish Kal, Blood Arbiter",
     "Vitaspore Thallid", "Vodalian Hexcatcher", "Vodalian War Machine", "Voidmage Prodigy",
     "Wake of Vultures", "Wall of Mulch", "Warden of the Inner Sky", "Whirler Rogue",
     "Wick, the Whorled Mind", "Wicked Wolf", "Witch's Cauldron", "Witch's Oven", "World Breaker",
@@ -140,7 +140,7 @@ const NOT_OFFERED: &[&str] = &[
     "Eldrazi Ravager/0", "Ertai, the Corrupted/0", "Extricator of Sin/0", "Falkenrath Pit Fighter/0",
     "General Kudro of Drannith/0", "Goblin Trashmaster/0", "Gollum, Patient Plotter/0",
     "Grafted Butcher/0", "Jerren, Corrupted Bishop/1", "Metalwork Colossus/0",
-    "Nita, Forum Conciliator/0", "Purple Pentapus/0", "Sephiroth, Fallen Hero/0",
+    "Nita, Forum Conciliator/0", "Purple Pentapus/0",
     "Shieldmage Elder/1", "The Cinematic Phoenix/1", "Turntimber Sower/0",
     "Tymaret, the Murder King/1", "Vodalian Hexcatcher/0", "Voidmage Prodigy/0",
     "Zombie Trailblazer/0",
@@ -285,7 +285,10 @@ fn a_card_pays_with_itself_unless_it_says_another() {
     }
     // 246 since A1.5iv: Slobad's "another artifact or creature" asked for an
     // artifact creature, which Slobad is not, so its cost was never counted.
-    assert_eq!((paid, kept), (228, 246), "both seats, every cost the card's own type could pay");
+    // 222 since A1.5md: Rune-Brand Juggler asks for a suspected creature, which
+    // it is not here, and Viscerid Drone's two costs, a creature "and a Swamp",
+    // are left out.
+    assert_eq!((paid, kept), (222, 246), "both seats, every cost the card's own type could pay");
     not_offered.sort(); not_offered.dedup();
     assert_eq!(not_offered, NOT_OFFERED);
 }

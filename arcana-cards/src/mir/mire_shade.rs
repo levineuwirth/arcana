@@ -3,9 +3,6 @@
 //! Mire Shade — `{1}{B}` 1/1 black Shade.
 //! "{B}, Sacrifice a Swamp: Put a +1/+1 counter on this creature.
 //! Activate only as a sorcery."
-//!
-//! GAP: "sacrifice a Swamp" (non-self land) — ActivationCost::sacrifice
-//! sacrifices self only.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,10 +12,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mire Shade");
+    let swamp = reg.interner_mut().intern("Swamp");
     let shade = reg.interner_mut().intern("Shade");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(shade);
@@ -36,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{B}, Sacrifice a Swamp: Put a +1/+1 counter on this creature. Activate only as a sorcery.".into(),
-                // GAP: "sacrifice a Swamp" (non-self) not expressible.
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(swamp)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

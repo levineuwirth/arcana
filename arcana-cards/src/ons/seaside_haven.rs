@@ -42,9 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{W}{U}").expect("valid cost"),
                     tap: true,
-                    sacrifice_other: Some(
-                        ObjectFilter::creature().with_subtypes_any(vec![bird]),
-                    ),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(bird)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

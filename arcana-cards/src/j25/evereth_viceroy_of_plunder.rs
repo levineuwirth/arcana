@@ -3,14 +3,15 @@
 //! Evereth, Viceroy of Plunder — `{2}{B}` 2/2 Legendary Vampire Soldier
 //! with Flying.
 //! "Sacrifice another creature or artifact: Put a +1/+1 counter on
-//! Evereth. (If the sacrificed permanent was a Treasure, Evereth gains
-//! lifelink until end of turn.) Activate only as a sorcery."
+//! Evereth. If the sacrificed permanent was a Treasure, Evereth gains
+//! lifelink until end of turn. Activate only as a sorcery."
 //! "When Evereth dies, you may pay {1}{B/R}. When you do, Evereth deals
 //! damage equal to its power to each opponent."
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -28,6 +29,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Evereth, Viceroy of Plunder");
+    let _treasure = reg.interner_mut().intern("Treasure");
     let vampire = reg.interner_mut().intern("Vampire");
     let soldier = reg.interner_mut().intern("Soldier");
     let mut subtypes = SubtypeSet::default();
@@ -78,15 +80,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn sac_for_counter(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "If the sacrificed permanent was a Treasure, Evereth gains
-    // lifelink until end of turn" — inspecting the just-sacrificed
-    // permanent's type is not expressible.
-    vec![Effect::AddCounters {
-        target: ctx.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+fn sac_for_counter(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let mut effects = vec![Effect::AddCounters {
+        target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: 1,
+    }];
+    let treasure = script::subtype_filter(reg, "Treasure");
+    if ctx.sacrificed.iter().any(|&paid| script::was(state, paid, &treasure, ctx.controller)) {
+        effects.push(Effect::GrantKeyword {
+            target: ctx.source, keyword: KeywordAbility::Lifelink, duration: Duration::EndOfTurn,
+        });
+    }
+    effects
 }
 
 fn death_pay_burn(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

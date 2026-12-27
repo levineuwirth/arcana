@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Slobad, Iron Goblin — `{2}{R}` 3/3 Legendary Phyrexian Goblin Artificer.
 //! `{T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed artifact's mana value. Spend this mana only to cast artifact spells or activate abilities of artifacts.`
-//! GAP: "sacrifice an artifact" (not self) as cost — using self-sacrifice as approximation.
-//! GAP: "amount of {R} equal to mana value" — dynamic mana amount not computable without knowing the sacrificed artifact.
 //! GAP: "spend only on artifact spells/abilities" — mana restriction not modeled.
 
 use arcana_core::effects::Effect;
@@ -13,7 +11,9 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed artifact's mana value.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true, // GAP: should sacrifice another artifact; using self
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -56,14 +56,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_red_mana(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "equal to sacrificed artifact's mana value" — emitting 1 {R} as placeholder
+fn add_red_mana(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    // GAP: "Spend this mana only to cast artifact spells or activate abilities
+    // of artifacts": no restriction covers both.
     vec![Effect::AddMana {
         player: ctx.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Red, ctx.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Red, ctx.source); x as usize],
     }]
 }

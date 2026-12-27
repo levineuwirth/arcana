@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Soulreaper of Mogis — `{2}{B}` 2/3 black Enchantment Creature — Minotaur Shaman.
 //! `{2}{B}, Sacrifice a creature: Draw a card.`
-//! GAP: ActivationCost has no "sacrifice any creature" cost field (only sacrifice self).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{B}, Sacrifice a creature: Draw a card.".into(),
-                // GAP: no "sacrifice any creature" cost field; using mana + sacrifice self
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

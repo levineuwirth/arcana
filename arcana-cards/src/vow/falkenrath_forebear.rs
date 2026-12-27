@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let blood_filter = ObjectFilter::permanent().with_subtype_sym(blood);
+    let blood_filter = ObjectFilter::permanent().with_subtype_sym(blood).tokens_only();
 
     // GAP: static "This creature can't block." — a pure continuous self-static
     // with no static-can't-block primitive in this card class.

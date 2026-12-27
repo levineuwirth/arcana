@@ -11,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,8 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{B}, Sacrifice a creature: Regenerate this creature.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
-                    // GAP: "Sacrifice a creature" (any creature not self) —
-                    // sacrifice field sacrifices self only.
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

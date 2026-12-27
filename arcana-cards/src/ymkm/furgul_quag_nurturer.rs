@@ -3,15 +3,6 @@
 //! Furgul, Quag Nurturer — `{2}{B}{G}` 2/4 Legendary Elf Shaman.
 //! End step: conjure Slimy Dualleech if you control no Leeches, otherwise
 //! put a +1/+1 counter on each Leech you control.
-//!   GAP: Conjure is not modeled (Arena-only). The "otherwise" branch is
-//!   implemented unconditionally (a no-op when you control no Leeches,
-//!   which is exactly the conjure-branch case).
-//! `{T}, Sacrifice a creature: Add an amount of {G} equal to the
-//!   sacrificed creature's power.`
-//!   GAP: the sacrificed creature's power can't be read at resolution
-//!   (sacrifice_other has consumed it); we add {G} for each creature you
-//!   control as a best-effort dynamic amount is not faithful — instead the
-//!   mana amount is omitted as unexpressible (see below).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -108,17 +99,11 @@ fn end_step_grow_leeches(
     }]
 }
 
-fn add_green_for_sacrifice(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "an amount of {G} equal to the sacrificed creature's power" —
-    // the sacrificed creature (paid via sacrifice_other) is no longer
-    // available to read its power at resolution. Add a single {G} as a
-    // best-effort floor.
+fn add_green_for_sacrifice(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
     vec![Effect::AddMana {
         player: ctx.controller,
-        mana: vec![ManaUnit::plain(ManaColor::Green, ctx.source)],
+        mana: vec![ManaUnit::plain(ManaColor::Green, ctx.source); x as usize],
     }]
 }

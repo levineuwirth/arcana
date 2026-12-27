@@ -3,9 +3,6 @@
 //! A-Sepulcher Ghoul — `{1}{B}` 2/2 black Zombie.
 //! "Sacrifice another creature: Sepulcher Ghoul gets +2/+2 until end of turn.
 //! Activate only once each turn."
-//!
-//! GAP: "sacrifice another creature" (non-self) — ActivationCost::sacrifice
-//! sacrifices self.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -16,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice another creature: Sepulcher Ghoul gets +2/+2 until end of turn.".into(),
-                // GAP: "sacrifice another creature" (non-self) not expressible.
                 cost: ActivationCost {
-                    sacrifice: true,
                     once_per_turn: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

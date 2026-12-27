@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Vanguard of the Rose — `{1}{W}` 3/1 white Vampire Knight.
 //! `{1}, Sacrifice another creature or artifact: This creature gains indestructible until end of turn. Tap it.`
-//! GAP: ActivationCost has no "sacrifice another creature or artifact" cost field.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -13,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Sacrifice another creature or artifact: This creature gains indestructible until end of turn. Tap it.".into(),
-                // GAP: no "sacrifice another creature or artifact" cost field; using mana + sacrifice self
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

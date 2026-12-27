@@ -5,8 +5,6 @@
 //! Front: Creature — Vampire {1}{B}, 1/3
 //! At the beginning of your end step, if you gained life this turn, create a Blood token.
 //! Sacrifice two Blood tokens: Transform this creature. Activate only as a sorcery.
-//! (GAP: "Sacrifice two Blood tokens" as an activated ability cost not modeled —
-//!  SacrificeOther cost not in OptionalPaymentKind. The transform is not triggered here.)
 //! ("if you gained life this turn" wired as intervening_if via
 //!  conditions::you_gained_life_this_turn.)
 //!
@@ -29,7 +27,7 @@ use arcana_core::script;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -43,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     front_subtypes.0.insert(vampire);
 
     // Pre-intern Blood subtype for resolver use
-    let _blood = reg.interner_mut().intern("Blood");
+    let blood = reg.interner_mut().intern("Blood");
 
     let chars = Characteristics {
         name,
@@ -127,9 +125,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // trigger only on the back face.
             .with_trigger_face_gate(1, 0)
             .with_trigger_face_gate(2, 1)
-            // GAP: the front-face "Sacrifice two Blood tokens: Transform this creature"
-            // activated ability is not wired — ActivationCost has no "sacrifice N
-            // tokens matching a filter" cost (no SacrificeOther-by-filter cost kind).
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Sacrifice two Blood tokens: Transform this creature. Activate only as a sorcery.".into(),
+                cost: ActivationCost {
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(blood).tokens_only()),
+                    sacrifice_other_count: 2,
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: false,
+                face_gate: Some(0),
+                effect: transform_self,
+            }),
     )
 }
 
@@ -176,4 +186,8 @@ fn end_step_blood_token(
         controller: trig.controller,
         token,
     }]
+}
+
+fn transform_self(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Transform { target: ctx.source }]
 }

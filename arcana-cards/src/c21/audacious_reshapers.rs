@@ -12,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::effects::Effect;
 
@@ -38,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice an artifact: Reveal until artifact card, put it onto battlefield, rest on bottom. Deal damage to you equal to cards revealed.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

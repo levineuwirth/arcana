@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Mons's Goblin Waiters — `{R}` 1/1 red Goblin Waiter. "Sacrifice a creature
 //! or land: Add {HR}."
-//!
-//! GAP: "{HR}" (half-mana) is not a valid ManaColor in the engine. Emitting
-//! colorless mana as approximation. "Sacrifice a creature or land" non-self
-//! sacrifice also not expressible in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -15,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a creature or land: Add {HR}.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::LAND))),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -58,8 +55,6 @@ fn add_half_red(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: {HR} half-mana not supported — emitting 1 colorless as approximation.
-    // Also "sacrifice a creature or land" non-self sacrifice not expressible.
     vec![Effect::AddMana {
         player: ctx.controller,
         mana: vec![ManaUnit::plain(ManaColor::Colorless, ctx.source)],

@@ -4,9 +4,6 @@
 //! "{1}, Sacrifice a Food: This creature gets +2/+2 until end of turn.
 //! Activate only once each turn."
 //! Adventure face "Bakery Raid" (`{G}` Sorcery): "Create a Food token."
-//! GAP: "Sacrifice a Food" cost uses specific subtype — ActivationCost.sacrifice
-//! is general; can't filter to Food only.
-//! "Activate only once each turn" enforced via `ActivationCost::once_per_turn`.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::layers::Duration;
@@ -18,10 +15,12 @@ use arcana_core::registry::{
 };
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Hollow Scavenger");
+    let food = reg.interner_mut().intern("Food");
     let wolf = reg.interner_mut().intern("Wolf");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(wolf);
@@ -62,11 +61,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Sacrifice a Food: This creature gets +2/+2 until end of turn. Activate only once each turn.".into(),
-                // GAP: sacrifice a Food (specific token type) not filterable in ActivationCost
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    sacrifice: true, // GAP: should be sacrifice-a-Food, not any creature
                     once_per_turn: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(food)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Cleaver Skaab — `{3}{U}` 2/4 blue Zombie Horror. "{3}, {T}, Sacrifice another
 //! Zombie: Create two tokens that are copies of the sacrificed creature."
-//! GAP: "Sacrifice another Zombie" is not in ActivationCost. CopyPermanent targets
-//! a battlefield creature, but the sacrificed creature is already gone.
+//! GAP: the tokens. `CopyPermanent` copies a permanent on the battlefield, and
+//! the sacrificed creature has left it, so the ability resolves to nothing.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}").unwrap(),
                     tap: true,
-                    // GAP: "Sacrifice another Zombie (not self)" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(zombie).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -58,7 +59,5 @@ fn copy_zombie_tokens(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Creating tokens that are copies of the sacrificed creature (which is
-    // now in graveyard) is not expressible in the Effect catalog.
     Vec::new()
 }

@@ -3,8 +3,6 @@
 //! Vito's Inquisitor — `{3}{B}` 3/3 Creature — Vampire Knight.
 //! `{B}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature.
 //!  It gains menace until end of turn.`
-//! NOTE: "Sacrifice another creature or artifact" — ActivationCost.sacrifice = true
-//! sacrifices SELF. Sacrificing another permanent is a GAP.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -15,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,9 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{B}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature. It gains menace until end of turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)).excluding_source()),
                     ..ActivationCost::default()
                 },
-                // GAP: ActivationCost has no field for "sacrifice another permanent"
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,

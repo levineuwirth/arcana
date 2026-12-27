@@ -50,8 +50,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let sac_human = ObjectFilter::creature().with_subtype_sym(human);
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -70,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Human: Regenerate this creature.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(sac_human),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(human)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

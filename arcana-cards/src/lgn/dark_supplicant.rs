@@ -3,7 +3,6 @@
 //! Dark Supplicant — `{B}` 1/1 Creature — Human Cleric.
 //! `{T}, Sacrifice three Clerics: Search your graveyard, hand, and/or library for a card
 //!  named Scion of Darkness and put it onto the battlefield.`
-//! GAP: "Sacrifice three Clerics" — no ActivationCost for sacrificing N other typed creatures.
 //! GAP: "search by name" — no by-name tutor.
 
 use arcana_core::effects::Effect;
@@ -14,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,9 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice three Clerics: Search your graveyard, hand, and/or library for a card named Scion of Darkness and put it onto the battlefield.".into(),
                 cost: ActivationCost {
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(cleric)),
+                    sacrifice_other_count: 3,
                     ..ActivationCost::default()
                 },
-                // GAP: "Sacrifice three Clerics" — no multi-sacrifice ActivationCost
                 // GAP: "search by card name" — no name-based tutor
                 target_requirements: Vec::new(),
                 is_mana_ability: false,

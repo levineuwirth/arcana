@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Warren Soultrader — `{2}{B}` 3/3 Creature — Zombie Goblin Wizard.
 //! Pay 1 life, Sacrifice another creature: Create a Treasure token.
-//! GAP: "sacrifice another creature" (not self) — ActivationCost::sacrifice only supports self-sacrifice.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Pay 1 life, Sacrifice another creature: Create a Treasure token.".into(),
                 cost: ActivationCost {
                     life: 1,
-                    // GAP: "sacrifice another creature" (not self) not in ActivationCost fields
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

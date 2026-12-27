@@ -3,18 +3,18 @@
 //! Freyalise Supplicant — `{1}{G}` 1/1 green Human Cleric.
 //! "{T}, Sacrifice a red or white creature: This creature deals damage to
 //! any target equal to half the sacrificed creature's power, rounded down."
-//! GAP: "sacrificed creature's power / 2" — the sacrificed creature is gone
-//! at resolve time; emitting Vec::new().
 
 use arcana_core::effects::Effect;
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a red or white creature: This creature deals damage to any target equal to half the sacrificed creature's power, rounded down.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter { custom: Some(red_or_white), ..ObjectFilter::creature() }),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::any_target()],
@@ -54,12 +54,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn half_power_damage(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "sacrificed creature's power / 2" — the sacrificed creature is
-    // no longer in GameState at resolve time.
-    Vec::new()
+fn half_power_damage(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    let target = match ctx.targets.targets.first() {
+        Some(TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => DamageTarget::Object(*id),
+        Some(TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => DamageTarget::Player(*p),
+        None => return Vec::new(),
+    };
+    vec![Effect::DealDamage { target, amount: x / 2, source: ctx.source }]
+}
+
+/// "A red or white creature": a filter's colors must all be there, so the
+/// "or" is asked of the creature as it is now.
+fn red_or_white(object: &GameObject, state: &GameState) -> bool {
+    let colors = state.compute_characteristics(object.id).map_or(object.characteristics.colors, |c| c.colors);
+    colors.0 & (ColorSet::red().0 | ColorSet::white().0) != 0
 }

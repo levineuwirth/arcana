@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Foratog — `{2}{G}` 1/2 green Atog.
 //! `{G}, Sacrifice a Forest: This creature gets +2/+2 until end of turn.`
-//! GAP: ActivationCost has no "sacrifice a permanent matching filter" field (sacrifice_filter);
-//! the cost field `sacrifice: true` sacrifices self, not a Forest. Emitting best-effort with
-//! a mana cost of {G} and sacrifice: true as closest approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -15,10 +12,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Foratog");
+    let forest = reg.interner_mut().intern("Forest");
     let atog = reg.interner_mut().intern("Atog");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(atog);
@@ -36,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{G}, Sacrifice a Forest: This creature gets +2/+2 until end of turn.".into(),
-                // GAP: no sacrifice_filter cost field; sacrifice: true sacrifices self not a Forest
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{G}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(forest)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

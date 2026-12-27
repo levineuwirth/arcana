@@ -3,9 +3,6 @@
 //! Kuldotha Forgemaster — `{5}` 3/5 colorless Artifact Creature — Construct.
 //! "{T}, Sacrifice three artifacts: Search your library for an artifact card,
 //! put it onto the battlefield, then shuffle."
-//!
-//! GAP: "sacrifice three artifacts" (non-self, quantity > 1) — ActivationCost
-//! sacrifice only sacrifices self.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -37,10 +34,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice three artifacts: Search your library for an artifact card, put it onto the battlefield, then shuffle.".into(),
-                // GAP: "sacrifice three artifacts" (non-self) not expressible.
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
+                    sacrifice_other_count: 3,
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

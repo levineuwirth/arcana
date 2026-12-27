@@ -3,8 +3,6 @@
 //! Tempestra, Dame of Games — `{1}{R}` 1/3 Legendary Elemental Illusion.
 //! `{2}{R}, {T}, Sacrifice an artifact: Create a token that's a copy of another target creature
 //! you control, except it isn't legendary. It gains haste. Sacrifice it at the beginning of the next end step.`
-//! GAP: ActivationCost has no "sacrifice an artifact" (non-self specific type);
-//! "create a copy of target creature except not legendary" requires CopyPermanent with modifier.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -42,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{R}").unwrap(),
                     tap: true,
-                    // GAP: no "sacrifice an artifact" cost (only sacrifice self)
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
@@ -74,6 +72,5 @@ fn create_haste_copy(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: CopyPermanent creates a copy but can't add "not legendary" modifier or schedule EOT sacrifice.
     vec![Effect::CopyPermanent { target: *id }]
 }

@@ -3,22 +3,22 @@
 //! Ghoulcaller Gisa — `{3}{B}{B}` 3/4 black Legendary Human Wizard.
 //! "{B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature
 //! tokens, where X is the sacrificed creature's power."
-//!
-//! GAP: "sacrifice another creature" (non-self) as cost not expressible.
-//! GAP: "X = sacrificed creature's power" — not trackable after sacrifice.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ghoulcaller Gisa");
+    let _zombie = reg.interner_mut().intern("Zombie");
     let human = reg.interner_mut().intern("Human");
     let wizard = reg.interner_mut().intern("Wizard");
     let mut subtypes = SubtypeSet::default();
@@ -39,11 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie tokens where X = sacrificed creature's power.".into(),
-                // GAP: "sacrifice another creature" (non-self) not expressible.
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -57,11 +56,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn create_zombies(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "X = sacrificed creature's power" — not computable after sacrifice.
-    Vec::new()
+fn create_zombies(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    let zombie = reg.interner().lookup("Zombie").expect("interned during register()");
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(zombie);
+    let token = TokenDefinition {
+        name: zombie,
+        colors: ColorSet::black(),
+        types: TypeLine::CREATURE.into(),
+        subtypes,
+        power: Some(PtValue::Fixed(2)),
+        toughness: Some(PtValue::Fixed(2)),
+        keywords: Vec::new(),
+        abilities: Vec::new(),
+    };
+    vec![Effect::CreateToken { controller: ctx.controller, token }; x as usize]
 }

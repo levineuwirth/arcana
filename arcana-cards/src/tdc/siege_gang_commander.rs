@@ -53,9 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     .into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{R}").expect("valid cost"),
-                    sacrifice_other: Some(
-                        ObjectFilter::creature().with_subtype_sym(goblin),
-                    ),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::any_target()],

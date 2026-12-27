@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Orcish Bloodpainter — `{2}{R}` 2/1 red Orc Shaman.
 //! "{T}, Sacrifice a creature: This creature deals 1 damage to any target."
-//!
-//! GAP: "Sacrifice a creature" (not self) is not expressible in ActivationCost.
-//! Using tap-only as approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -15,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a creature: This creature deals 1 damage to any target.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: "Sacrifice a creature" (non-self) not expressible.
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::any_target()],

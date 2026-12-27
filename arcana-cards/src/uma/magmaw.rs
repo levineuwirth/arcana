@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Magmaw — `{3}{R}{R}` 4/4 red Elemental. "{1}, Sacrifice a nonland permanent:
 //! This creature deals 1 damage to any target."
-//!
-//! GAP: "Sacrifice a nonland permanent" (non-self) activation cost not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,6 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice a nonland permanent: This creature deals 1 damage to any target.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::permanent().without_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::any_target()],
@@ -56,7 +55,6 @@ fn deal_one_any_target(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice a nonland permanent" (non-self) activation cost not expressible.
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let dt = match target {
         TargetChoice::Object(id) => DamageTarget::Object(*id),

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Earthblighter — `{1}{B}` 1/1 black Human Cleric. "{2}{B}, {T}, Sacrifice a
 //! Goblin: Destroy target land."
-//! GAP: "Sacrifice a Goblin" as activation cost is not in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -17,6 +16,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Earthblighter");
+    let goblin = reg.interner_mut().intern("Goblin");
     let human = reg.interner_mut().intern("Human");
     let cleric = reg.interner_mut().intern("Cleric");
     let mut subtypes = SubtypeSet::default();
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{B}").unwrap(),
                     tap: true,
-                    // GAP: "Sacrifice a Goblin" (not self) not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Ragamuffyn — `{2}{B}` 2/2 black Zombie Cleric.
 //! "Hellbent — {T}, Sacrifice a creature or land: Draw a card. Activate only if you have no cards in hand."
-//!
-//! GAP: "Sacrifice a creature or land" (not self) is not expressible in ActivationCost.
-//! "Activate only if you have no cards in hand" precondition also not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,8 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Hellbent — {T}, Sacrifice a creature or land: Draw a card. Activate only if you have no cards in hand.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: "Sacrifice a creature or land" (non-self) not expressible.
-                    // GAP: "Activate only if no cards in hand" precondition not expressible.
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::LAND))),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Sylvan Safekeeper — `{G}` 1/1 green Human Wizard.
 //! "Sacrifice a land: Target creature you control gains shroud until end of turn."
-//! GAP: "Sacrifice a land" (not self) as activation cost not modeled in ActivationCost.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -40,8 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a land: Target creature you control gains shroud until end of turn.".into(),
                 cost: ActivationCost {
-                    // GAP: "sacrifice a land" (not self) not modeled; sacrifice: true sacrifices self
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

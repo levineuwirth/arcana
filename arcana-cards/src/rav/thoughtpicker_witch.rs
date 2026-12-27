@@ -3,8 +3,7 @@
 //! Thoughtpicker Witch — `{B}` 1/1 black Human Wizard.
 //! "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library,
 //! then exile one of them."
-//! GAP: "Sacrifice a creature" (not self) is not an ActivationCost field; approximated
-//! as mana only. GAP: "Look at top two cards... exile one" — no matching Effect variant.
+//! GAP: "Look at top two cards... exile one" — no matching Effect variant.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,7 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{ObjectFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,10 +36,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: cost "Sacrifice a creature" (not self); approximated as {1} mana only.
                 text: "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library, then exile one of them.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_opponent()],

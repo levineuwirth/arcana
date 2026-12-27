@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a green creature: Target land becomes a Forest.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().with_colors(ColorSet::green())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

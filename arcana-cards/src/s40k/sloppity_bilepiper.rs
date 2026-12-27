@@ -5,7 +5,6 @@
 //! this turn has cascade."
 //! GAP: "the next creature spell you cast this turn has cascade" — granting cascade to
 //! the next spell is a delayed continuous effect not in the catalog.
-//! GAP: "Sacrifice a creature" (not self) — using sacrifice: true as approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,6 +14,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,8 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").unwrap(),
                     tap: true,
-                    // GAP: "Sacrifice a creature" (not self) — using sacrifice: true.
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

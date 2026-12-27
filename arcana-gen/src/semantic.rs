@@ -796,6 +796,132 @@ pub fn once_each_turn_reason(oracle: &str, source: &str) -> Option<String> {
     Some(format!("layer-3 once-each-turn: {wrong}"))
 }
 
+/// How many a cost asks for, from its first word: "a", "another" and "two" to "ten".
+fn how_many(word: &str) -> Option<u32> {
+    ["", "a", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].iter()
+        .position(|n| *n == word).map(|n| n as u32)
+        .filter(|n| *n > 0)
+        .or_else(|| ["an", "another"].contains(&word).then_some(1))
+}
+
+/// The sacrifices printed in activation costs: the words of each one whose
+/// permanent is chosen ("another green creature"), and whether any cost
+/// sacrifices its own source.
+fn printed_sacrifices(oracle: &str) -> (Vec<String>, bool) {
+    let (mut chosen, mut own) = (Vec::new(), false);
+    let text = crate::classifier::strip_reminder_text(oracle);
+    for piece in text.lines().flat_map(|l| l.split('"')) {
+        let Some((cost, _)) = piece.split_once(':') else { continue };
+        let cost = cost.rsplit("— ").next().unwrap_or(cost);
+        let mut parts = cost.split(", ").skip_while(|part| !part.to_lowercase().starts_with("sacrifice "));
+        let Some(first) = parts.next() else { continue };
+        let mut words = first["sacrifice ".len()..].to_string();
+        for part in parts {
+            // "a red creature, a green creature, and a white creature", or "an
+            // artifact, creature, or land"
+            let next = part.trim_start_matches("and ").trim_start_matches("or ").split(' ').next().unwrap_or("");
+            if how_many(next).is_none() && !["creature", "artifact", "land", "enchantment"].contains(&next) { break }
+            words += &format!(", {part}");
+        }
+        // "two lands and this artifact"
+        if let Some((with, _)) = words.clone().split_once(" and this ") {
+            own = true;
+            words = with.to_string();
+        }
+        let start = words.split(' ').next().unwrap_or("").to_lowercase();
+        let counts = |word: &str| how_many(word).is_some() || ["x", "any", "up", "all", "one"].contains(&word);
+        if counts(&start) {
+            chosen.push(words);
+        } else {
+            own = true;
+            // "Sacrifice this creature and another green creature"
+            if let Some((_, with)) = words.split_once(" and ") {
+                if counts(with.split(' ').next().unwrap_or("")) { chosen.push(with.to_string()) }
+            }
+        }
+    }
+    (chosen, own)
+}
+
+/// Is `words` a cost no `ActivationCost` can charge: a number chosen as it is
+/// paid, a mana value of X, or permanents of two descriptions?
+fn unwritable_sacrifice(words: &str) -> bool {
+    let lower = words.to_lowercase();
+    how_many(lower.split(' ').next().unwrap_or("")).is_none() || lower.contains("mana value x")
+        || [" and a ", " and an ", ", a ", ", an "].iter().any(|second| lower.contains(second))
+}
+
+/// Does `filter` ask for what `words` say: every card type, color and "token"
+/// in them, and no creature where only a creature type is printed?
+fn sacrifice_filter_fits(words: &str, filter: &str) -> bool {
+    if filter.contains("custom:") { return true }
+    let words: Vec<&str> = words.split(' ').skip(1).map(|w| w.trim_end_matches(',')).collect();
+    let says = |w: &str| words.iter().any(|x| *x == w || x.strip_suffix('s') == Some(w));
+    let types = ["creature", "artifact", "land", "enchantment", "planeswalker"];
+    let asks = |ty: &str| filter.contains(&format!("TypeLine::{}", ty.to_uppercase()))
+        || (ty == "creature" && filter.contains("::creature()"));
+    let quality = words.iter().any(|w| w.starts_with(|c: char| c.is_ascii_uppercase()));
+    types.iter().all(|ty| !says(ty) || asks(ty))
+        && ["white", "blue", "black", "red", "green"].iter()
+            .all(|color| !says(color) || filter.contains(&format!("ColorSet::{color}()")))
+        && (!says("token") || filter.contains("tokens_only") || filter.contains("is_token: Some(true)"))
+        && (!says("nontoken") || filter.contains("nontoken()") || filter.contains("is_token: Some(false)"))
+        && (!says("nonland") || filter.contains("not_types") || filter.contains("without_types"))
+        && (!quality || ["subtype", "commodity_kind", "name:"].iter().any(|f| filter.contains(f)))
+        && (!quality || types.iter().any(|ty| says(ty)) || !asks("creature"))
+}
+
+/// "Sacrifice a creature: …" left out, paid with the source alone, or paid
+/// with something else than the words say (A1.5md). A chosen sacrifice is
+/// `sacrifice_other`; "another" leaves the source out and "a" does not
+/// (CR 109.5, 601.2h, 602.2b).
+pub fn sacrifice_cost_reason(oracle: &str, source: &str) -> Option<String> {
+    let (printed, own) = printed_sacrifices(oracle);
+    let clean = strip_comments(source);
+    let fail = |said: String| Some(format!("layer-3 sacrifice-cost: {said}"));
+    let alone = clean.contains("sacrifice: true") && !own;
+    let (open, said): (Vec<_>, Vec<_>) = printed.iter().partition(|w| unwritable_sacrifice(w));
+    let filters: Vec<String> = clean.match_indices("sacrifice_other:")
+        .filter_map(|(at, field)| Some((at, *arguments(&clean[at + field.len()..]).first()?)))
+        .filter(|(_, arg)| *arg != "None")
+        .map(|(at, arg)| filter_code(&clean, at, arg).unwrap_or_else(|| arg.to_string()))
+        // `Some(saproling_filter(reg))` is what that function builds.
+        .map(|code| clean.split("\nfn ").skip(1).filter(|f| f.split_once('(').is_some_and(|(name, _)|
+            code.contains(&format!("{name}(")))).fold(code.clone(), |all, body| all + " " + body))
+        .collect();
+    if let Some(words) = said.first().filter(|_| filters.len() < said.len()) {
+        return fail(format!(
+            "the oracle prints {} cost(s) that sacrifice a chosen permanent (\"Sacrifice {words}\") but \
+             the card charges {}{} — write `sacrifice_other: Some(<filter>)`, with \
+             `sacrifice_other_count` for more than one; `sacrifice: true` is only this card itself",
+            said.len(), filters.len(), if alone { " and sacrifices itself instead" } else { "" }));
+    }
+    // An ability with such a cost is there, whatever it charges.
+    let unbroken: String = clean.split("\\\n").map(str::trim_start).collect();
+    if let Some(words) = open.iter().find(|w| alone || unbroken.contains(&format!("acrifice {w}"))
+        || unbroken.contains(&format!(" and {w}"))) {
+        return fail(format!("no ActivationCost charges \"Sacrifice {words}\" — leave that ability out \
+            under a GAP note, never at a cheaper cost"));
+    }
+    if filters.len() > said.len() { return None }
+    if let Some(words) = said.iter().find(|w| !filters.iter().any(|f| sacrifice_filter_fits(w, f))) {
+        return fail(format!("no `sacrifice_other` filter asks for \"{words}\" — it must name each card type, \
+            color and \"token\" in those words, and no CREATURE for a creature type alone (\"a Goblin\")"));
+    }
+    let others = said.iter().filter(|w| w.contains("another ") || w.contains(" other ")).count();
+    let without = filters.iter().filter(|f| f.contains("excluding_source()") || f.contains("exclude_source: true")).count();
+    if others != without {
+        return fail(format!("{others} printed cost(s) say \"another\" or \"other\" but {without} filter(s) leave \
+            the source out — end the filter with `.excluding_source()` for \"another\", and not for \"a\""));
+    }
+    let sorted = |mut counts: Vec<u32>| { counts.retain(|n| *n > 1); counts.sort_unstable(); counts };
+    let asked = sorted(said.iter().filter_map(|w| how_many(w.split(' ').next()?)).collect());
+    let charged = sorted(clean.split("sacrifice_other_count:").skip(1)
+        .filter_map(|c| c.trim_start().split(|d: char| !d.is_ascii_digit()).next()?.parse().ok()).collect());
+    (asked != charged).then(|| format!("layer-3 sacrifice-cost: the printed costs sacrifice {asked:?} permanents \
+        at a time but the card's `sacrifice_other_count`s are {charged:?}"))
+}
+
 /// A requirement that targets a card in a graveyard and does not say whose
 /// (A1.5cz). `Zone::Graveyard(0)` is the kind of zone, not player 0's, so it
 /// reaches every graveyard whatever the text says.
@@ -1319,6 +1445,77 @@ mod tests {
         assert!(reason(twice, one).is_some_and(|r| r.contains("2 time(s)")));
         assert!(reason("Sliver spells you cast have cascade.", "keywords: vec![],").is_none());
         assert!(reason("Flying", "keywords: vec![KeywordAbility::Flying],").is_none());
+    }
+
+    #[test]
+    fn a_chosen_sacrifice_has_to_be_charged_as_printed() {
+        let reason = sacrifice_cost_reason;
+        let cost = |inside: &str| format!("ActivationCost {{ tap: true, {inside} ..ActivationCost::default() }}");
+        let other = |filter: &str| cost(&format!("sacrifice_other: Some({filter}),"));
+        let creature = "ObjectFilter::creature()";
+        let seer = "Sacrifice a creature: Scry 1.";
+        assert!(reason(seer, &other(creature)).is_none());
+        // Left out, left out under a note, and paid with the source alone.
+        assert!(reason(seer, &cost("")).is_some_and(|r| r.contains("sacrifice_other")));
+        assert!(reason(seer, &format!("// {}\n{}", other(creature), cost(""))).is_some());
+        assert!(reason(seer, &cost("sacrifice: true,")).is_some_and(|r| r.contains("itself instead")));
+        // "A" may be the source; "another" and "other" may not.
+        let another = "ObjectFilter::creature().excluding_source()";
+        assert!(reason(seer, &other(another)).is_some());
+        let priest = "{1}{B}, {T}, Sacrifice another creature: You gain 2 life.";
+        assert!(reason(priest, &other(another)).is_none());
+        assert!(reason(priest, &other("ObjectFilter { exclude_source: true, types: Some(TypeLine::CREATURE.into()), ..ObjectFilter::default() }")).is_none());
+        assert!(reason(priest, &other(creature)).is_some_and(|r| r.contains("another")));
+        // The filter by a name bound before it.
+        assert!(reason(priest, &format!("let f = {another}; {}", other("f"))).is_none());
+        assert!(reason("Sacrifice a Saproling: Draw a card.", &format!("{}\nfn saproling_filter(reg: &CardRegistry) \
+            -> ObjectFilter {{\n    script::subtype_filter(reg, \"Saproling\")\n}}\n", other("saproling_filter(reg)"))).is_none());
+        // Each word: type, subtype, color, token.
+        let of = |ty: &str| format!("ObjectFilter::permanent().with_types(TypeLine::{ty}.into())");
+        assert!(reason("Sacrifice an artifact: Draw a card.", &other(&of("ARTIFACT"))).is_none());
+        assert!(reason("Sacrifice an artifact: Draw a card.", &other(creature)).is_some());
+        let goblin = "ObjectFilter::new().with_subtype_sym(goblin)";
+        assert!(reason("Sacrifice a Goblin: Draw a card.", &other(goblin)).is_none());
+        assert!(reason("Sacrifice a Goblin: Draw a card.", &other("ObjectFilter::creature().with_subtype_sym(goblin)")).is_some());
+        assert!(reason("Sacrifice a Goblin: Draw a card.", &other(&of("LAND"))).is_some());
+        assert!(reason("Sacrifice a Goblin creature: Draw a card.", &other("ObjectFilter::creature().with_subtype_sym(goblin)")).is_none());
+        assert!(reason("Sacrifice a green creature: Draw a card.", &other(creature)).is_some());
+        assert!(reason("Sacrifice a green creature: Draw a card.", &other("ObjectFilter::creature().with_colors(ColorSet::green())")).is_none());
+        assert!(reason("Sacrifice a token: Draw a card.", &other("ObjectFilter::permanent()")).is_some());
+        assert!(reason("Sacrifice a token: Draw a card.", &other("ObjectFilter::permanent().tokens_only()")).is_none());
+        let either = "ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)).excluding_source()";
+        assert!(reason("Boast — Sacrifice another creature or artifact: Draw a card.", &other(either)).is_none());
+        let any = "ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE | TypeLine::LAND))";
+        assert!(reason("Sacrifice an artifact, creature, or land: Draw a card.", &other(any)).is_none());
+        assert!(reason("Sacrifice an artifact, creature, or land: Draw a card.", &other(either)).is_some());
+        // The number.
+        let lands = "{1}, Sacrifice two lands, Discard a card: Draw three cards.";
+        let two = cost(&format!("sacrifice_other: Some({}), sacrifice_other_count: 2,", of("LAND")));
+        assert!(reason(lands, &two).is_none());
+        assert!(reason(lands, &other(&of("LAND"))).is_some_and(|r| r.contains("[2]")));
+        // The source and another: both.
+        let magus = "{G}, {T}, Sacrifice this creature and another green creature: Search your library for a green creature card.";
+        let green = "ObjectFilter::creature().with_colors(ColorSet::green()).excluding_source()";
+        assert!(reason(magus, &cost(&format!("sacrifice: true, sacrifice_other: Some({green}),"))).is_none());
+        assert!(reason(magus, &cost("sacrifice: true,")).is_some());
+        let both = cost(&format!("sacrifice: true, sacrifice_other: Some({}), sacrifice_other_count: 2,", of("LAND")));
+        assert!(reason("{1}, {T}, Sacrifice two lands and this artifact: Destroy all lands.", &both).is_none());
+        // Costs that cannot be written are left out, not paid with the source.
+        for says in ["{B}, Sacrifice X Squirrels: Target creature gets +X/-X until end of turn.",
+            "{2}{U}, {T}, Sacrifice a white creature, a blue creature, and a black creature: Draw a card."] {
+            assert!(reason(says, &cost("")).is_none(), "{says}");
+            assert!(reason(says, &cost("sacrifice: true,")).is_some_and(|r| r.contains("GAP")), "{says}");
+            // Nor charged in part, or not at all.
+            let there = format!("text: \"{}\".into(), cost: {}", says.replace("creature, ", "creature, \\\n    "), cost(""));
+            assert!(reason(says, &there).is_some_and(|r| r.contains("GAP")), "{there}");
+        }
+        // The source's own sacrifice, an effect, a granted cost and a reminder.
+        assert!(reason("{T}, Sacrifice this artifact: Draw a card.", &cost("sacrifice: true,")).is_none());
+        assert!(reason("When this creature enters, sacrifice a land.", "Effect::Sacrifice { .. }").is_none());
+        assert!(reason("Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")", "").is_none());
+        let granted = "Enchanted creature has \"Sacrifice a creature: This creature gets +2/+1 until end of turn.\"";
+        assert!(reason(granted, "attached_pt(").is_some());
+        assert!(reason(granted, &other(creature)).is_none());
     }
 
     #[test]

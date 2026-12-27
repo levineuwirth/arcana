@@ -13,12 +13,8 @@
 //! Front-face transform condition "three or more creatures where toughness >
 //! power" is expressed as an `intervening_if` over
 //! `ObjectFilter::creature().with_pt_compare(PtCompare::ToughnessGreater)`.
-//! GAP: Back-face life-loss amount "equal to the sacrificed creature's
-//!      toughness" — the sacrificed creature is gone by resolution time and
-//!      ActivationContext exposes no sacrificed-object accessor; 1 life loss
-//!      is emitted as a placeholder (amount materially wrong).
 
-use arcana_core::conditions;
+use arcana_core::{conditions, script};
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
@@ -27,9 +23,7 @@ use arcana_core::registry::{
     CardDefinition, CardFace, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, PtCompare, TargetChoice, TargetRequirement,
-};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, PtCompare, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -93,8 +87,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             // Back face: {2}{B}, {T}, Sacrifice another creature: Target opponent loses life.
             // Wired on the shared CardDefinition, gated to the back face (face_gate: Some(1)).
-            // GAP: life loss amount should equal sacrificed creature's toughness (not expressible
-            //      — sacrificed object gone by resolution, no ActivationContext accessor).
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{B}, {T}, Sacrifice another creature: Target opponent loses life equal to the sacrificed creature's toughness.".into(),
                 cost: ActivationCost {
@@ -138,19 +130,9 @@ fn front_combat_transform(
     vec![Effect::Transform { target: trig.source }]
 }
 
-fn back_activated(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: life loss should equal sacrificed creature's toughness, which cannot
-    //      be queried after the sacrifice cost is paid. Emitting 1 as placeholder.
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Player(p) = target else { return Vec::new(); };
-    // GAP: dynamic amount (sacrificed creature's toughness) not expressible;
-    //      effect body is correct structure but amount is wrong.
-    vec![
-        // GAP: amount should be sacrificed creature's toughness at cost payment time.
-        Effect::LoseLife { player: *p, amount: 1 },
-    ]
+fn back_activated(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::toughness_of(state, paid).max(0) as u32;
+    let Some(player) = ctx.targets.targets.first().and_then(|t| t.player_id()) else { return Vec::new() };
+    vec![Effect::LoseLife { player, amount: x }]
 }

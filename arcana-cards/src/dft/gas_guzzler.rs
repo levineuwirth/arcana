@@ -7,7 +7,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -17,7 +17,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine, seeded_subtype};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -56,13 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Max speed — {B}, Sacrifice another creature or Vehicle: Draw a card.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").expect("valid cost"),
-                    // GAP: "or Vehicle" subtype branch not expressible in one filter;
-                    // GAP: the "Max speed" precondition (speed == 4) is not modeled.
-                    sacrifice_other: Some(ObjectFilter {
-                        exclude_source: true,
-                        types: Some(TypeLine::CREATURE.into()),
-                        ..ObjectFilter::default()
-                    }),
+                    sacrifice_other: Some(ObjectFilter { custom: Some(creature_or_vehicle), ..ObjectFilter::permanent() }.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -82,4 +76,13 @@ fn enters_tapped(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry)
 
 fn draw_a_card(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::DrawCards { player: ctx.controller, count: 1 }]
+}
+
+/// "Creature or Vehicle", asked of the permanent as it is now.
+fn creature_or_vehicle(object: &GameObject, state: &GameState) -> bool {
+    let (types, is_vehicle) = state.compute_characteristics(object.id).map_or(
+        (object.characteristics.types, false),
+        |c| (c.types, seeded_subtype("Vehicle").is_some_and(|s| c.subtypes.contains(s))),
+    );
+    types.is_creature() || is_vehicle
 }

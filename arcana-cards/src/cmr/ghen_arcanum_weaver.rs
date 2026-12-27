@@ -42,8 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}{W}{B}").unwrap(),
                     tap: true,
-                    // GAP: ActivationCost::sacrifice is "sacrifice self"; "sacrifice an enchantment
-                    // you control" (any enchantment) is not expressible
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ENCHANTMENT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

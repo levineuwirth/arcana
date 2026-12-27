@@ -3,9 +3,6 @@
 //! Krark-Clan Shaman — `{R}` 1/1 red Goblin Shaman.
 //! `Sacrifice an artifact: This creature deals 1 damage to each
 //! creature without flying.`
-//!
-//! GAP: ActivationCost.sacrifice sacrifices self. "Sacrifice an
-//! artifact" (not self) is not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -41,9 +38,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an artifact: This creature deals 1 damage to each creature without flying.".into(),
-                // GAP: "sacrifice an artifact" (not self).
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

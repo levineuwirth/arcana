@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Akki Scrapchomper — `{R}` 1/1 red Phyrexian Goblin.
 //! "{1}{R}, {T}, Sacrifice an artifact or land: Draw a card."
-//!
-//! GAP: ActivationCost cannot sacrifice "an artifact or land" (another
-//! specific-type permanent). Approximated as mana+tap.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,10 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{R}, {T}, Sacrifice an artifact or land: Draw a card.".into(),
-                // GAP: cannot sacrifice "an artifact or land" as cost
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{R}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::LAND))),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

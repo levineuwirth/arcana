@@ -3,8 +3,7 @@
 //! Vish Kal, Blood Arbiter — `{4}{W}{B}{B}` 5/5 Legendary Vampire with
 //! Flying and Lifelink.
 //! "Sacrifice a creature: Put X +1/+1 counters on Vish Kal, where X is the
-//!  sacrificed creature's power." (X = sacrificed creature's power is not
-//!  recoverable post-sacrifice.)
+//!  sacrificed creature's power."
 //! "Remove all +1/+1 counters from Vish Kal: Target creature gets -1/-1
 //!  until end of turn for each +1/+1 counter removed this way." ("remove
 //!  all" cost not expressible.)
@@ -16,9 +15,12 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Vish Kal, Blood Arbiter");
@@ -66,10 +68,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn sacrifice_for_counters(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "X is the sacrificed creature's power" — the sacrificed creature is
-    //      gone from the battlefield by resolution and the cost machinery
-    //      exposes no accessor for its power, so the AddCounters amount cannot
-    //      be computed.
-    Vec::new()
+fn sacrifice_for_counters(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    vec![Effect::AddCounters { target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: x }]
 }

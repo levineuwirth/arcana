@@ -3,9 +3,6 @@
 //! Undercity Informer — `{2}{B}` 2/3 black Human Rogue.
 //! "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until
 //! they reveal a land card, then puts those cards into their graveyard."
-//!
-//! GAP: "Sacrifice a creature" (not self) not expressible in ActivationCost.
-//! "Mill until land" is not a discrete Effect variant (Mill mills a fixed count).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{ObjectFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    // GAP: "Sacrifice a creature" (non-self) not expressible.
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_player()],

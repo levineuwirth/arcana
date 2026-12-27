@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Anje, Maid of Dishonor — `{2}{B}{R}` 4/5 Legendary Vampire (B/R).
 //! Whenever Anje and/or one or more other Vampires you control enter, create a Blood
-//! token (once each turn). {2}, Sacrifice another creature: each opponent loses 2 life
-//! and you gain 2 life (the "or a Blood token" sacrifice alternative is a fidelity GAP).
+//! token (once each turn). {2}, Sacrifice another creature or a Blood token: each
+//! opponent loses 2 life and you gain 2 life.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -18,7 +18,9 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine, seeded_subtype,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -62,9 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}, Sacrifice another creature or a Blood token: Each opponent loses 2 life and you gain 2 life.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").expect("valid cost"),
-                    // GAP: "or a Blood token" — sacrifice_other is one ObjectFilter;
-                    // restricted to another creature you control.
-                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
+                    sacrifice_other: Some(ObjectFilter { custom: Some(creature_or_blood_token), ..ObjectFilter::permanent() }.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -101,4 +101,13 @@ fn drain_each_opponent(
         .collect();
     effects.push(Effect::GainLife { player: ctx.controller, amount: 2 });
     effects
+}
+
+/// "Creature or a Blood token", asked of the permanent as it is now.
+fn creature_or_blood_token(object: &GameObject, state: &GameState) -> bool {
+    let (types, is_blood) = state.compute_characteristics(object.id).map_or(
+        (object.characteristics.types, false),
+        |c| (c.types, seeded_subtype("Blood").is_some_and(|s| c.subtypes.contains(s))),
+    );
+    types.is_creature() || is_blood && object.is_token
 }

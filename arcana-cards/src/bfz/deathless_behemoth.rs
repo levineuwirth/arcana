@@ -22,10 +22,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(eldrazi);
 
-    let sac_filter = ObjectFilter::creature()
-        .with_subtype_sym(eldrazi)
-        .with_subtype_sym(scion);
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{6}").expect("valid cost")),
@@ -41,10 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
             text: "Sacrifice two Eldrazi Scions: Return this card from your graveyard to your hand. Activate only as a sorcery.".into(),
-            // GAP: "two Eldrazi Scions" — there is no sacrifice_other_count field;
-            // modeled as sacrificing one Eldrazi Scion.
             cost: ActivationCost {
-                sacrifice_other: Some(sac_filter),
+                sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(eldrazi).with_subtype_sym(scion)),
+                sacrifice_other_count: 2,
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

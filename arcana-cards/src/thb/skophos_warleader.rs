@@ -3,9 +3,6 @@
 //! Skophos Warleader — `{4}{R}` 4/5 red Minotaur Warrior.
 //! "{R}, Sacrifice another creature or an enchantment: This creature gets +1/+0
 //! and gains menace until end of turn."
-//! GAP: The sacrifice cost requires sacrificing "another creature or an enchantment"
-//! which is not expressible as `ActivationCost::sacrifice` (that sacrifices this
-//! creature itself). Using `sacrifice: false` and noting the gap.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -16,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,8 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{R}, Sacrifice another creature or an enchantment: This creature gets +1/+0 and gains menace until end of turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}").unwrap(),
-                    // GAP: sacrifice cost requires sacrificing another creature or enchantment,
-                    // not self-sacrifice; ActivationCost::sacrifice only handles self-sacrifice
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

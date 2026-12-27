@@ -3,9 +3,6 @@
 //! Blood Host — `{3}{B}{B}` 3/3 black Vampire.
 //! "{1}{B}, Sacrifice another creature: Put a +1/+1 counter on this creature
 //! and you gain 2 life."
-//! GAP: "Sacrifice another creature" (sacrifice a different creature, not self) —
-//! ActivationCost sacrifice field is self-sacrifice only; using sacrifice: true
-//! as best approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,12 +34,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{B}, Sacrifice another creature: Put a +1/+1 counter on this creature and you gain 2 life.".into(),
-                // GAP: "Sacrifice another creature" means sacrificing a different
-                // creature, not self. Using sacrifice: true (self-sacrifice) as
-                // best approximation.
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -90,11 +90,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                    until end of turn."
                 .into(),
             cost: ActivationCost {
-                sacrifice_other: Some(ObjectFilter {
-                    types: Some(TypeLine::CREATURE.into()),
-                    subtypes: Some(vec![saproling]),
-                    ..ObjectFilter::default()
-                }),
+                sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(saproling)),
                 ..ActivationCost::default()
             },
             target_requirements: vec![TargetRequirement::target_creature()],

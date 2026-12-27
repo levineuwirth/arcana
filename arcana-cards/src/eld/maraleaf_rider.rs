@@ -3,7 +3,6 @@
 //! Maraleaf Rider — `{1}{G}` 3/1 green Elf Knight.
 //! `Sacrifice a Food: Target creature blocks this creature this turn if able.`
 //! GAP: "target creature blocks this creature if able" effect not modeled in engine effect catalog.
-//! GAP: ActivationCost has no "sacrifice a Food token" cost field.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -12,12 +11,13 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::effects::Effect;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Maraleaf Rider");
+    let food = reg.interner_mut().intern("Food");
     let elf = reg.interner_mut().intern("Elf");
     let knight = reg.interner_mut().intern("Knight");
     let mut subtypes = SubtypeSet::default();
@@ -37,9 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Food: Target creature blocks this creature this turn if able.".into(),
-                // GAP: no "sacrifice a Food token" cost field; using sacrifice self as best effort
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(food)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

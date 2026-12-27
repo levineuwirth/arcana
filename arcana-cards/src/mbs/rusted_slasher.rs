@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Rusted Slasher — `{4}` 4/1 colorless Artifact Creature — Phyrexian Horror.
 //! "Sacrifice an artifact: Regenerate this creature."
-//!
-//! GAP: "Sacrifice an artifact" activation cost (non-self artifact) is not
-//! expressible via ActivationCost — sacrifice: true only sacrifices the
-//! source itself.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an artifact: Regenerate this creature.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -58,7 +55,5 @@ fn regenerate_self(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice an artifact" (non-self) cost not expressible; sacrifice: true
-    // sacrifices the source. Using as closest approximation.
     vec![Effect::Regenerate { target: ctx.source }]
 }

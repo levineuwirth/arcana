@@ -4,13 +4,6 @@
 //! "{2}{W}, {T}: Put a trap counter on target land you control.
 //!  Sacrifice a land with a trap counter on it: This creature deals 3 damage
 //!  to target attacking creature without flying."
-//!
-//! Two activated abilities. The first is a mana+tap activation that puts a
-//! named "trap" counter on a target land you control. The second is a
-//! "sacrifice a land [with a trap counter]" activation that pings a target
-//! attacking creature for 3 — the cost's "with a trap counter on it" rider is
-//! a GAP (ActivationCost.sacrifice_other can filter by type, not by counter),
-//! and "without flying" is approximated by a no-flying filter via without_keyword.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -31,7 +24,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Trap Digger");
     let human = reg.interner_mut().intern("Human");
     let soldier = reg.interner_mut().intern("Soldier");
-    let _trap = reg.interner_mut().intern("trap");
+    let trap = reg.interner_mut().intern("trap");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(soldier);
@@ -74,18 +67,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: put_trap_counter,
             })
-            // GAP: the activation cost "Sacrifice a land WITH A TRAP COUNTER on it"
-            // can't filter by counter presence (sacrifice_other filters by type
-            // only); modeled here as "Sacrifice a land". "without flying" is
-            // expressed via without_keyword on the target filter.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a land with a trap counter on it: This creature \
                        deals 3 damage to target attacking creature without flying."
                     .into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(
-                        ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
-                    ),
+                    sacrifice_other: Some(ObjectFilter {
+                        has_counter: Some(CounterKind::Named(trap)),
+                        ..ObjectFilter::permanent().with_types(TypeLine::LAND.into())
+                    }),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

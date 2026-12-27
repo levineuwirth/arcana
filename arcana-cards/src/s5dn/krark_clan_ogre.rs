@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Krark-Clan Ogre — `{3}{R}{R}` 3/3 red Ogre. "{R}, Sacrifice an artifact: Target
 //! creature can't block this turn."
-//! GAP: "Sacrifice an artifact (not self)" is not expressible in ActivationCost.
-//! No ForbidBlocking Effect variant (only ForbidAttacking exists).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{R}, Sacrifice an artifact: Target creature can't block this turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}").unwrap(),
-                    // GAP: "Sacrifice an artifact (not self)" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],
@@ -53,9 +52,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_block(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No ForbidBlocking Effect variant. "Can't block" ≠ "can't attack".
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new() };
+    vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]
 }

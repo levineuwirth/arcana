@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Marsh Lurker — `{3}{B}` 3/2 Creature — Beast.
 //! `Sacrifice a Swamp: This creature gains fear until end of turn.`
-//! NOTE: "Sacrifice a Swamp" — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing a named-subtype land is a GAP.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -14,10 +12,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Marsh Lurker");
+    let swamp = reg.interner_mut().intern("Swamp");
     let beast = reg.interner_mut().intern("Beast");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(beast);
@@ -36,10 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Swamp: This creature gains fear until end of turn.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(swamp)),
                     ..ActivationCost::default()
                 },
-                // GAP: sacrifice = true sacrifices SELF, not a Swamp land
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,

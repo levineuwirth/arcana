@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Krark-Clan Engineers — `{3}{R}` 2/2 red Goblin Artificer.
 //! "{R}, Sacrifice two artifacts: Destroy target artifact."
-//!
-//! GAP: "Sacrifice two artifacts" (not self) not expressible in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -39,7 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{R}, Sacrifice two artifacts: Destroy target artifact.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}").unwrap(),
-                    // GAP: "Sacrifice two artifacts" (non-self) not expressible.
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
+                    sacrifice_other_count: 2,
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

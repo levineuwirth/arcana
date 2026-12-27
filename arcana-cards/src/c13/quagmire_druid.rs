@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Quagmire Druid — `{2}{B}` 2/2 black Zombie Druid.
 //! "{G}, {T}, Sacrifice a creature: Destroy target enchantment."
-//! GAP: "Sacrifice a creature" (not self) — not in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -35,11 +34,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: "Sacrifice a creature" (not self) — approximated as {G}+tap only.
                 text: "{G}, {T}, Sacrifice a creature: Destroy target enchantment.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{G}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

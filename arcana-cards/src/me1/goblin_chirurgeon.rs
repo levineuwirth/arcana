@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Goblin Chirurgeon — `{R}` 0/2 red Goblin Shaman.
 //! "Sacrifice a Goblin: Regenerate target creature."
-//! GAP: "Sacrifice a Goblin" (not self) — sacrifice: true is self-sacrifice only.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Goblin: Regenerate target creature.".into(),
                 cost: ActivationCost {
-                    // GAP: "Sacrifice a Goblin" (not self) — using sacrifice: true.
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

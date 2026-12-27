@@ -13,6 +13,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, TypeLine};
@@ -50,23 +51,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn pod_artifact(
-    state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(&sac_id) = ctx.sacrificed.first() else {
-        return Vec::new();
-    };
-    let sac_mv = state
-        .last_known_characteristics(sac_id)
-        .or_else(|| state.object_or_lki(sac_id).map(|o| &o.characteristics))
-        .map_or(0, |c| c.mana_value());
+fn pod_artifact(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
-        filter: ObjectFilter::new()
-            .with_types(TypeLine::ARTIFACT.into())
-            .with_exact_cmc(sac_mv.saturating_add(1)),
+        filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()).with_exact_cmc(x + 1),
         tapped: false,
     }]
 }

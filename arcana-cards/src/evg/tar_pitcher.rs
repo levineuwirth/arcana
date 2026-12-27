@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Tar Pitcher — `{3}{R}` 2/2 red Goblin Shaman. "{T}, Sacrifice a Goblin: This
 //! creature deals 2 damage to any target."
-//!
-//! GAP: "Sacrifice a Goblin" (non-self, specific subtype) activation cost not
-//! expressible via ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -15,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +36,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice a Goblin: This creature deals 2 damage to any target.".into(),
-                cost: ActivationCost::tap_only(),
+                cost: ActivationCost {
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
+                    ..ActivationCost::default()
+                },
                 target_requirements: vec![TargetRequirement::any_target()],
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -56,7 +57,6 @@ fn deal_two_any_target(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice a Goblin" activation cost not expressible.
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let dt = match target {
         TargetChoice::Object(id) => DamageTarget::Object(*id),

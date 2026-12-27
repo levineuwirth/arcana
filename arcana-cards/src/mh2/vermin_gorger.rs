@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Vermin Gorger — `{1}{B}` 2/2 Vampire.
 //! `{T}, Sacrifice another creature: Each opponent loses 2 life and you gain 2 life.`
-//! GAP: ActivationCost has no "sacrifice another creature" field (only sacrifice self).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +12,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice another creature: Each opponent loses 2 life and you gain 2 life.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: no "sacrifice another creature" field
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -3,17 +3,18 @@
 //! Atogatog — `{W}{U}{B}{R}{G}` 5/5 Legendary Creature — Atog.
 //! `Sacrifice an Atog creature: Atogatog gets +X/+X until end of turn, where X is the
 //!  sacrificed creature's power.`
-//! NOTE: "Sacrifice an Atog creature" — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing another creature is a GAP. Also X = sacrificed creature's power not trackable.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,10 +38,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an Atog creature: Atogatog gets +X/+X until end of turn, where X is the sacrificed creature's power.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().with_subtype_sym(atog)),
                     ..ActivationCost::default()
                 },
-                // GAP: sacrifice = true sacrifices SELF, not another Atog; X = sacrificed power not trackable
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -52,11 +52,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn pump_self(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: X = sacrificed creature's power — not accessible after sacrifice is paid
-    Vec::new()
+fn pump_self(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid);
+    vec![Effect::Pump {
+        target: ctx.source, power: x, toughness: x, duration: Duration::EndOfTurn, keywords: Vec::new(),
+    }]
 }

@@ -58,10 +58,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Build the sacrifice-cost filter from already-interned symbols before the
-    // `reg.register` borrow (avoids a double mutable borrow of `reg`).
-    let sac_filter = ObjectFilter::creature().with_subtypes_any(vec![serpent, squirrel]);
-
     // GAP: "This spell can't be countered" — cast-time static, no primitive.
     reg.register(
         CardDefinition::new(name, chars)
@@ -84,7 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                        Compleated gains indestructible until end of turn."
                     .into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(sac_filter.excluding_source()),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtypes_any(vec![serpent, squirrel]).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

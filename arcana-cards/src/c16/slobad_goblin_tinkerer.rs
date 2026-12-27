@@ -3,9 +3,6 @@
 //! Slobad, Goblin Tinkerer — `{1}{R}` 1/2 Legendary red Goblin Artificer.
 //! `Sacrifice an artifact: Target artifact gains indestructible until
 //! end of turn.`
-//!
-//! GAP: "sacrifice an artifact" (not self) — sacrifice: true sacrifices
-//! self. Using sacrifice: true as best effort.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -42,10 +39,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an artifact: Target artifact gains indestructible until end of turn.".into(),
-                // GAP: "sacrifice an artifact" (not self) — sacrifice: true
-                // sacrifices self.
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

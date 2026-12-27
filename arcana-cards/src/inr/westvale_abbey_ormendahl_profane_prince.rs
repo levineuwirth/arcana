@@ -7,11 +7,6 @@
 //!   {5}, {T}, Sacrifice five creatures: Transform Westvale Abbey, then untap it.
 //! Back (Ormendahl, Profane Prince — Legendary Creature — Demon, 9/7):
 //!   Flying, lifelink, indestructible, haste.
-//!
-//! GAP (third activated ability): the cost "Sacrifice five creatures" is not
-//!   expressible — `ActivationCost::sacrifice_other` sacrifices a single chosen
-//!   permanent, with no count for five. Emitted with that ability omitted; the
-//!   front->back transform is therefore unreachable via its printed cost.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -21,6 +16,7 @@ use arcana_core::registry::{
     CardFace, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -101,10 +97,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: true,
                 face_gate: Some(0),
                 effect: make_cleric,
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{5}, {T}, Sacrifice five creatures: Transform this land, then untap it.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{5}").expect("valid cost"),
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other_count: 5,
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: Some(0),
+                effect: transform_and_untap,
             }),
-        // GAP: "{5}, {T}, Sacrifice five creatures: Transform Westvale Abbey, then
-        //   untap it." — sacrificing five chosen creatures as a cost is not
-        //   expressible (sacrifice_other is single-permanent). Ability omitted.
     )
 }
 
@@ -136,4 +146,8 @@ fn make_cleric(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) 
         controller: ctx.controller,
         token,
     }]
+}
+
+fn transform_and_untap(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Transform { target: ctx.source }, Effect::Untap { target: ctx.source }]
 }

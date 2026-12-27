@@ -151,9 +151,9 @@ pub struct ActivationContext {
     /// [permanent]" cost, by the ids they had on the battlefield, in the
     /// order they were paid (A1.5bp). The source's own "sacrifice this"
     /// is not listed: that permanent is `source`. Read what they were
-    /// with [`crate::script::last_known_power`] and
-    /// [`crate::script::last_known_toughness`] ("the sacrificed
-    /// creature's toughness").
+    /// with [`crate::script::power_of`], [`crate::script::toughness_of`]
+    /// and [`crate::script::mana_value_of`] ("the sacrificed creature's
+    /// toughness"), and [`crate::script::was`] ("if it was a Human").
     pub sacrificed: Vec<ObjectId>,
 }
 

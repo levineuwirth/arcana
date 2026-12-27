@@ -4,10 +4,7 @@
 //! "{T}, Sacrifice two lands and this artifact: Destroy target
 //! attacking creature."
 //!
-//! The cost is approximated: tap + sacrifice-self + sacrifice ONE land
-//! (sacrifice_other supports a single permanent — the second land is a
-//! GAP). The "attacking" restriction on the target is likewise not
-//! expressible in the demonstrated filter surface (GAP noted).
+//! GAP: the "attacking" restriction on the target is not modeled.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -35,8 +32,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice two lands and this artifact: Destroy \
                        target attacking creature."
                     .into(),
-                // GAP: cost requires sacrificing TWO lands; sacrifice_other
-                // supports only one chosen permanent — modeled as one land.
                 cost: ActivationCost {
                     tap: true,
                     sacrifice: true,
@@ -44,6 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         types: Some(TypeLine::LAND.into()),
                         ..ObjectFilter::default()
                     }),
+                    sacrifice_other_count: 2,
                     ..ActivationCost::default()
                 },
                 // GAP: target must be an ATTACKING creature — the attacking
