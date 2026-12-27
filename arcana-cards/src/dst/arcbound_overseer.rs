@@ -4,7 +4,7 @@
 //! "At the beginning of your upkeep, put a +1/+1 counter on each creature you
 //! control with modular."
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -58,12 +58,11 @@ fn counter_each_modular(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP fidelity: "with modular" can't be filtered (no keyword predicate in the
-    // available ObjectFilter refinements), so this applies to every creature you
-    // control — closest expressible form for the dynamic "each".
     let ids = script::ids_matching(
         state,
-        &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+        &ObjectFilter::creature()
+            .controlled_by(ControllerConstraint::You)
+            .with_keyword_kind(KeywordKind::Modular),
         trig.controller,
     );
     vec![Effect::ForEach {

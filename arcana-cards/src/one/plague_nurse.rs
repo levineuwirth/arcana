@@ -5,14 +5,17 @@
 //! {2}{G}: Each other creature you control with toxic gains toxic 1 until
 //! end of turn. Activate only once each turn.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -55,13 +58,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn grant_toxic(
-    _state: &GameState,
-    _ctx: &ActivationContext,
+    state: &GameState,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Each other creature you control with toxic gains toxic 1" — no
-    // ObjectFilter predicate matches a parametrized Toxic(N) of any value
-    // ("with toxic"), and granting Toxic per-id to a value-filtered board
-    // set (plus the "other" self-exclusion) is not faithfully expressible.
-    Vec::new()
+    let with_toxic = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .with_keyword_kind(KeywordKind::Toxic);
+    script::ids_matching(state, &with_toxic, ctx.controller)
+        .into_iter()
+        .filter(|&id| id != ctx.source)
+        .map(|target| Effect::GrantKeyword {
+            target,
+            keyword: KeywordAbility::Toxic(1),
+            duration: Duration::EndOfTurn,
+        })
+        .collect()
 }

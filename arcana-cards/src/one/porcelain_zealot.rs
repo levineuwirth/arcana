@@ -4,11 +4,8 @@
 //! "At the beginning of combat on your turn, target creature you control
 //! gets +1/+1 until end of turn. If that creature has toxic, instead it
 //! gets +2/+2 until end of turn."
-//!
-//! GAP: "if that creature has toxic" conditional on the target having a
-//! keyword is not expressible with the Effect catalog. Emitting +1/+1 only.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordKind};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -67,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn on_begin_combat(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -77,12 +74,11 @@ fn on_begin_combat(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "if that creature has toxic, +2/+2 instead" — conditional on
-    // target keyword not expressible; emitting base +1/+1 only.
+    let n = if state.has_keyword_kind(*id, KeywordKind::Toxic) { 2 } else { 1 };
     vec![Effect::Pump {
         target: *id,
-        power: 1,
-        toughness: 1,
+        power: n,
+        toughness: n,
         duration: Duration::EndOfTurn,
         keywords: vec![],
     }]

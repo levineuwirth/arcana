@@ -3870,6 +3870,28 @@ pub enum KeywordAbility {
     Custom { name: String, implementation: KeywordImpl },
 }
 
+/// A keyword whatever its number or cost, as a card asks for it: "with
+/// toxic", "with a cycling ability". [`KeywordAbility`] compares both.
+///
+/// Only keywords that the cards printing them carry are here. Most cards with
+/// kicker, foretell or madness don't, and a filter for one would miss them
+/// without a word. `Cycling` still misses seven cards with typecycling, whose
+/// files don't carry it (A1.5nd).
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
+pub enum KeywordKind { Toxic, Modular, Cycling, Flashback }
+
+impl KeywordKind {
+    /// Is `keyword` of this kind?
+    pub fn includes(self, keyword: &KeywordAbility) -> bool {
+        match self {
+            Self::Toxic => matches!(keyword, KeywordAbility::Toxic(_)),
+            Self::Modular => matches!(keyword, KeywordAbility::Modular(_)),
+            Self::Cycling => matches!(keyword, KeywordAbility::Cycling(_)),
+            Self::Flashback => matches!(keyword, KeywordAbility::Flashback(_)),
+        }
+    }
+}
+
 /// Placeholder for keyword implementation details. Filled in once the
 /// registry-dispatched keyword system (Tasks #15-16) lands.
 #[derive(Clone, Debug, Hash, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
