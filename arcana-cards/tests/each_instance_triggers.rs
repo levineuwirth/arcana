@@ -9,8 +9,9 @@ use std::sync::OnceLock;
 
 use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
 use arcana_core::combat::{AttackerDeclaration, BlockerDeclaration, DefendingEntity};
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine::{instantiate_card_object, step};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaUnit;
 use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
@@ -291,4 +292,53 @@ fn each_battle_cry_pumps_the_other_attackers() {
     g.attack(&[horde, bear]);
     g.resolve();
     assert_eq!(g.size(bear), (4, 2));
+}
+
+/// How many flanking abilities each of `creatures` has.
+fn flanking(g: &Game, creatures: &[ObjectId]) -> Vec<usize> {
+    creatures.iter().map(|&id| g.s.effective_keywords(id).iter().filter(|k| **k == KeywordAbility::Flanking).count()).collect()
+}
+
+/// "Other creatures you control with flanking have flanking": one more for
+/// each that has it, however many it has, and none for Cavalry Master itself,
+/// a creature without flanking or another player's.
+#[test]
+fn cavalry_master_gives_one_more_flanking() {
+    let mut g = Game::new();
+    let cavalry = g.creature(0, "Benalish Cavalry");
+    let twice = g.creature(0, "Benalish Cavalry");
+    g.cast("Agility", Some(twice));
+    let bear = g.creature(0, "Grizzly Bears");
+    let theirs = g.creature(1, "Benalish Cavalry");
+    let master = g.cast("Cavalry Master", None);
+    assert_eq!(flanking(&g, &[cavalry, twice, bear, theirs, master]), [2, 3, 0, 1, 1]);
+    let second = g.cast("Cavalry Master", None);
+    assert_eq!(flanking(&g, &[cavalry, twice, bear, theirs, master, second]), [3, 4, 0, 1, 2, 2]);
+    let elemental = g.creature(1, "Fire Elemental");
+    g.attack(&[cavalry]);
+    g.block(elemental, cavalry);
+    assert_eq!(g.s.stack.len(), 3);
+    g.resolve();
+    assert_eq!(g.size(elemental), (2, 1));
+}
+
+/// What gives a creature flanking applies first, though it came later (CR
+/// 613.8a), and so does what takes it away.
+#[test]
+fn cavalry_master_waits_for_what_gives_flanking() {
+    let mut g = Game::new();
+    let master = g.cast("Cavalry Master", None);
+    let bear = g.creature(0, "Grizzly Bears");
+    let cavalry = g.creature(0, "Benalish Cavalry");
+    assert_eq!(flanking(&g, &[bear, cavalry]), [0, 2]);
+    g.cast("Agility", Some(bear));
+    assert_eq!(flanking(&g, &[bear, cavalry]), [2, 2]);
+    g.cast("Cavalry Master", None);
+    assert_eq!(flanking(&g, &[bear, cavalry, master]), [3, 3, 2]);
+    g.s.add_continuous_effect(ContinuousEffect::lose_all_abilities(master, cavalry, Duration::EndOfTurn));
+    assert_eq!(flanking(&g, &[bear, cavalry, master]), [3, 0, 2]);
+    g.cast("Agility", Some(cavalry));
+    assert_eq!(flanking(&g, &[cavalry]), [3], "Agility came after it lost its abilities");
+    Effect::DestroyPermanent { target: master }.execute(&mut g.s);
+    assert_eq!(flanking(&g, &[bear, cavalry]), [2, 2]);
 }
