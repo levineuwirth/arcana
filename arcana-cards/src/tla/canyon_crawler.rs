@@ -5,10 +5,9 @@
 //! Oracle:
 //! * Deathtouch
 //! * When this creature enters, create a Food token.
-//! * Swampcycling {2} — modeled as the generic Cycling {2} (the
-//!   type-search variant is not separately modeled).
+//! * Swampcycling {2}.
 
-use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::effects::{CommodityToken, CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -21,6 +20,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Canyon Crawler");
+    let swamp = reg.interner_mut().intern("Swamp");
     let spider = reg.interner_mut().intern("Spider");
     let beast = reg.interner_mut().intern("Beast");
     let mut subtypes = SubtypeSet::default();
@@ -37,7 +37,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(6)),
         keywords: vec![
             KeywordAbility::Deathtouch,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(swamp),
+            ),
         ],
         ..Default::default()
     };

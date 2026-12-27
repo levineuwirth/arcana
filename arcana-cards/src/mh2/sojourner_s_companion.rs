@@ -3,14 +3,8 @@
 //! Sojourner's Companion — `{7}` 4/4 Artifact Creature — Salamander.
 //! Affinity for artifacts (GAP — not a usable KeywordAbility for this
 //! class). Artifact landcycling {2}.
-//!
-//! Per cycling conventions, the typecycling/landcycling variant maps to
-//! generic `KeywordAbility::Cycling` with its printed cost {2}; the
-//! library-search-for-an-artifact-land specialization is not separately
-//! modeled (a documented partial). Affinity for artifacts (the cost
-//! reduction) is not expressible — GAP'd.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -32,8 +26,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(4)),
         // GAP: "Affinity for artifacts" (cost reduction) is not a usable
         // KeywordAbility variant for this class.
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::ARTIFACT_LAND,
         )],
         ..Default::default()
     };

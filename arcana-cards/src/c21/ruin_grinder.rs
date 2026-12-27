@@ -6,16 +6,14 @@
 //! * Menace
 //! * When this creature dies, each player may discard their hand and draw
 //!   seven cards.
-//! * Mountaincycling {2}  (a typecycling variant — emitted as generic
-//!   Cycling {2} per the keyword conventions; the basic-type search is not
-//!   separately modeled.)
+//! * Mountaincycling {2}
 //!
 //! The dies trigger discards each player's whole hand (count = current hand
 //! size) then draws seven, per player. The optional "may" is a resolution-time
 //! choice that is not gateable here, so the discard/draw is applied to each
 //! player (fidelity: the per-player "may" opt-out is unmodeled).
 
-use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -29,6 +27,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ruin Grinder");
+    let mountain = reg.interner_mut().intern("Mountain");
     let construct = reg.interner_mut().intern("Construct");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(construct);
@@ -43,7 +42,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![
             KeywordAbility::Menace,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(mountain),
+            ),
         ],
         ..Default::default()
     };

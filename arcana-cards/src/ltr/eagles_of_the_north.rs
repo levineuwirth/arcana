@@ -9,13 +9,10 @@
 //! * Plainscycling {1} ({1}, Discard this card: Search your library for a
 //!   Plains card, ...).
 //!
-//! Flying is on the keyword line. Plainscycling is recorded as the generic
-//! `Cycling({1})` keyword (the engine synthesizes the discard-to-draw
-//! activated ability; the basic-land-type search variant degrades to plain
-//! cycling — a documented fidelity gap). The ETB anthem pumps each creature
-//! you control +1/+0 and grants first strike until end of turn.
+//! The ETB anthem pumps each creature you control +1/+0 and grants first strike
+//! until end of turn.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -31,6 +28,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eagles of the North");
+    let plains = reg.interner_mut().intern("Plains");
     let bird = reg.interner_mut().intern("Bird");
     let soldier = reg.interner_mut().intern("Soldier");
     let mut subtypes = SubtypeSet::default();
@@ -47,7 +45,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(3)),
         keywords: vec![
             KeywordAbility::Flying,
-            KeywordAbility::Cycling(ManaCost::parse("{1}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{1}").expect("valid cost"),
+                CyclingFor::Subtype(plains),
+            ),
         ],
         ..Default::default()
     };

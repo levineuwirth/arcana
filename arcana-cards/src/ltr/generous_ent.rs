@@ -6,12 +6,9 @@
 //! * Reach (evergreen keyword).
 //! * "When this creature enters, create a Food token." — modeled via
 //!   `Effect::CreateCommodityToken` (Food).
-//! * "Forestcycling {1}" — modeled as `KeywordAbility::Cycling({1})`.
-//!   GAP: the engine synthesizes generic cycling (discard, draw a card);
-//!   the search-by-type fidelity (search for a Forest card) is not
-//!   separately modeled.
+//! * "Forestcycling {1}"
 
-use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::effects::{CommodityToken, CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -24,6 +21,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Generous Ent");
+    let forest = reg.interner_mut().intern("Forest");
     let treefolk = reg.interner_mut().intern("Treefolk");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(treefolk);
@@ -38,7 +36,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(7)),
         keywords: vec![
             KeywordAbility::Reach,
-            KeywordAbility::Cycling(ManaCost::parse("{1}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{1}").expect("valid cost"),
+                CyclingFor::Subtype(forest),
+            ),
         ],
         ..Default::default()
     };

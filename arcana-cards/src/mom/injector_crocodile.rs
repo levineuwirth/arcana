@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Injector Crocodile — `{4}{B}{B}` 5/5 Phyrexian Crocodile.
-//! When it dies, incubate 3. Swampcycling {2} (modeled as generic Cycling {2}
-//! per the typecycling convention).
+//! When it dies, incubate 3. Swampcycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -17,6 +16,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Injector Crocodile");
+    let swamp = reg.interner_mut().intern("Swamp");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let crocodile = reg.interner_mut().intern("Crocodile");
     let mut subtypes = SubtypeSet::default();
@@ -30,8 +30,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(swamp),
         )],
         ..Default::default()
     };

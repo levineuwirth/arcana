@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Noble Templar — `{5}{W}` 3/6 Human Cleric Soldier.
 //! Vigilance.
-//! Plainscycling {2} — modeled as generic Cycling {2} (the type-search
-//! variant is not separately modeled; per ENGINE CONVENTIONS emit the
-//! generic Cycling with its printed cost). The engine synthesizes the
-//! "{2}, discard this card: draw a card" activated ability.
+//! Plainscycling {2}.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -15,6 +12,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Noble Templar");
+    let plains = reg.interner_mut().intern("Plains");
     let human = reg.interner_mut().intern("Human");
     let cleric = reg.interner_mut().intern("Cleric");
     let soldier = reg.interner_mut().intern("Soldier");
@@ -33,7 +31,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(6)),
         keywords: vec![
             KeywordAbility::Vigilance,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(plains),
+            ),
         ],
         ..Default::default()
     };

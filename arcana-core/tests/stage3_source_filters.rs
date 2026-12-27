@@ -119,9 +119,9 @@ fn ability_cost_filter_excludes_the_granting_source() {
         let (mut s, source, ally, foe) = fixture(p);
         s.add_continuous_effect(ContinuousEffect::ability_cost_modifier(source,
             others(), -1, Duration::WhileSourceOnBattlefield));
-        assert_eq!(s.ability_cost_delta(source), 0);
-        assert_eq!(s.ability_cost_delta(ally), -1);
-        assert_eq!(s.ability_cost_delta(foe), 0);
+        assert_eq!(s.ability_cost_delta(source, false), 0);
+        assert_eq!(s.ability_cost_delta(ally, false), -1);
+        assert_eq!(s.ability_cost_delta(foe, false), 0);
     }
 }
 

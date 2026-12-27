@@ -3,13 +3,8 @@
 //! Hill Gigas — `{4}{R}{R}` 5/4 Giant with Trample and Haste.
 //! "Mountaincycling {2} ({2}, Discard this card: Search your library for a
 //! Mountain card, reveal it, put it into your hand, then shuffle.)"
-//!
-//! Trample and Haste are keywords. Mountaincycling is a typecycling variant;
-//! per the keyword rule it maps to the generic `KeywordAbility::Cycling`
-//! with its printed `{2}` cost (the type-search refinement is not separately
-//! modeled). The engine synthesizes the discard-this-card-to-draw ability.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -17,6 +12,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Hill Gigas");
+    let mountain = reg.interner_mut().intern("Mountain");
     let giant = reg.interner_mut().intern("Giant");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(giant);
@@ -32,7 +28,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![
             KeywordAbility::Trample,
             KeywordAbility::Haste,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(mountain),
+            ),
         ],
         ..Default::default()
     };

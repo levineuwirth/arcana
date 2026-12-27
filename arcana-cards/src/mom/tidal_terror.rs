@@ -3,9 +3,9 @@
 //! Tidal Terror — `{4}{U}{U}` 5/6 Octopus.
 //! Whenever it attacks, you may tap two other untapped creatures you control;
 //! if you do, it can't be blocked this turn.
-//! Islandcycling {2} (modeled as generic Cycling {2}).
+//! Islandcycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -18,6 +18,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tidal Terror");
+    let island = reg.interner_mut().intern("Island");
     let octopus = reg.interner_mut().intern("Octopus");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(octopus);
@@ -30,8 +31,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(6)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(island),
         )],
         ..Default::default()
     };

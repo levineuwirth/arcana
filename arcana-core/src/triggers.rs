@@ -576,6 +576,28 @@ pub fn self_exerted(event: &GameEvent, _state: &GameState, source: ObjectId) -> 
     matches!(event, GameEvent::Exerted { object_id, .. } if *object_id == source)
 }
 
+/// "Whenever you cycle a card" (CR 702.29c), typecycling included. "Another
+/// card" is the same on a permanent, since the card cycled is in a hand. For
+/// "whenever you cycle or discard a card" use
+/// [`TriggerCondition::CardDiscarded`]: a card is cycled by discarding it, and
+/// the ability triggers once (CR 702.29d). For [`TriggerCondition::Custom`].
+pub fn you_cycled(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    matches!(event, GameEvent::Cycled { player, .. }
+        if state.object_or_lki(source).is_some_and(|o| o.controller == *player))
+}
+
+/// "Whenever a player cycles a card". See [`you_cycled`].
+pub fn a_player_cycled(event: &GameEvent, _state: &GameState, _source: ObjectId) -> bool {
+    matches!(event, GameEvent::Cycled { .. })
+}
+
+/// "When you cycle this card" (CR 702.29c). The card was in the hand, so the
+/// ability needs `trigger_zones: vec![Zone::Hand(0)]`; it triggers wherever
+/// the card went from there. For [`TriggerCondition::Custom`].
+pub fn self_cycled(event: &GameEvent, _state: &GameState, source: ObjectId) -> bool {
+    matches!(event, GameEvent::Cycled { object_id, .. } if *object_id == source)
+}
+
 /// "When this creature enters, if you cast it": matches the source's own entry
 /// as a spell that was cast. A token, a copy of a spell, or a card put onto the
 /// battlefield was not cast, and does not trigger (CR 603.4). For

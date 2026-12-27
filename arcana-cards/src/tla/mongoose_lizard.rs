@@ -5,16 +5,13 @@
 //! Mountaincycling {2} ({2}, Discard this card: Search your library for a
 //! Mountain card, reveal it, put it into your hand, then shuffle.)"
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -25,7 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mongoose Lizard");
     let mongoose = reg.interner_mut().intern("Mongoose");
     let lizard = reg.interner_mut().intern("Lizard");
-    let _ = reg.interner_mut().intern("Mountain");
+    let mountain = reg.interner_mut().intern("Mountain");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(mongoose);
     subtypes.0.insert(lizard);
@@ -38,8 +35,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(6)),
-        // Not `KeywordAbility::Cycling`: that would add the ability that draws.
-        keywords: vec![KeywordAbility::Menace],
+        keywords: vec![
+            KeywordAbility::Menace,
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(mountain),
+            ),
+        ],
         ..Default::default()
     };
 
@@ -53,21 +55,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement::any_target()],
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}").expect("valid cost"),
-                    discard_self: true,
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Hand,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: mountaincycling,
             }),
     )
 }
@@ -88,19 +75,5 @@ fn deal_one_damage(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
         source: trig.source,
         target,
         amount: 1,
-    }]
-}
-
-fn mountaincycling(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
-    let mountain = reg
-        .interner()
-        .lookup("Mountain")
-        .expect("Mountain interned during register()");
-    vec![Effect::TutorToHand {
-        player: ctx.controller,
-        filter: ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .with_subtype_sym(mountain),
-        reveal: true,
     }]
 }

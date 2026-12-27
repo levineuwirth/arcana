@@ -618,7 +618,7 @@ fn activate_ability_as(
     // that happens when a cost like sacrifice-self or discard-self
     // moves the card before the ability resolves (CR 400.7).
     let (card_id, is_mana_ability, is_loyalty_ability, tap, sacrifice,
-         discard_random, once_per_turn, effect_fn) = {
+         discard_random, cycling, once_per_turn, effect_fn) = {
         let obj = state.objects.get(source).expect("a legal activation has a source");
         // Flat index covers registry-backed abilities first, then the
         // object's intrinsic abilities (commodity tokens). Snapshot the
@@ -635,6 +635,7 @@ fn activate_ability_as(
             ability.cost.tap,
             ability.cost.sacrifice,
             ability.cost.discard_random,
+            ability.cost.cycling.is_some(),
             ability.cost.once_per_turn,
             ability.effect,
         )
@@ -677,6 +678,9 @@ fn activate_ability_as(
     // AdditionalCostPayment. legal_actions already gated on hand size.
     if discard_random > 0 {
         state.discard_at_random(controller, discard_random);
+    }
+    if cycling {
+        state.emit(GameEvent::Cycled { player: controller, object_id: source });
     }
 
     if is_mana_ability {

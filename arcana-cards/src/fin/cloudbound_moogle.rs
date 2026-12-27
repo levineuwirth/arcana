@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Cloudbound Moogle — `{3}{W}{W}` 2/3 white Moogle with Flying.
 //! "When this creature enters, put a +1/+1 counter on target creature."
-//! Plainscycling {2} (the engine synthesizes Cycling from the keyword;
-//! the type-search Plainscycling variant maps to generic Cycling).
+//! Plainscycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -19,11 +18,11 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cloudbound Moogle");
+    let plains = reg.interner_mut().intern("Plains");
     let moogle = reg.interner_mut().intern("Moogle");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(moogle);
 
-    // Typecycling/Plainscycling map to generic Cycling at its printed cost.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}{W}").expect("valid cost")),
@@ -34,7 +33,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(3)),
         keywords: vec![
             KeywordAbility::Flying,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(plains),
+            ),
         ],
         ..Default::default()
     };

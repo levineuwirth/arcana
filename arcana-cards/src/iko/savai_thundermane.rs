@@ -4,8 +4,9 @@
 //! card, you may pay {2}. When you do, this creature deals 2 damage to target
 //! creature and you gain 2 life."
 //!
-//! GAP: no TriggerCondition for cycling; no "may pay additional cost" mechanic.
-//! Using best-effort SelfAttacks placeholder. Effect also uses target creature.
+//! GAP: "you may pay {2}. When you do" — an ability that triggers on the
+//! payment and only then takes its target. Until then the damage is a
+//! placeholder that triggers as this creature attacks.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -42,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — no TriggerCondition for "whenever you cycle a card"
+                // GAP: placeholder for `Custom(you_cycled)`, see above.
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
                 effect: cycle_trigger,

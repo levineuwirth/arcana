@@ -5,12 +5,9 @@
 //! Oracle:
 //! * "Ward—Discard a card." — a NON-mana ward cost; not expressible
 //!   (only `KeywordAbility::Ward(ManaCost)` exists). GAP.
-//! * "Swampcycling {2}" — a typecycling/landcycling variant; per the
-//!   cycling convention, emit the generic `KeywordAbility::Cycling`
-//!   with the printed `{2}` cost (the type-search rider is the
-//!   documented simplification).
+//! * "Swampcycling {2}"
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -21,6 +18,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Spectral Snatcher");
+    let swamp = reg.interner_mut().intern("Swamp");
     let spirit = reg.interner_mut().intern("Spirit");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit);
@@ -33,8 +31,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(swamp),
         )],
         ..Default::default()
     };

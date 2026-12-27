@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Alabaster Host Intercessor — `{5}{W}` 3/4 Phyrexian Samurai.
-//! Plainscycling {2} (modeled as generic Cycling {2}).
+//! Plainscycling {2}.
 //! When this creature enters, exile target creature an opponent controls until
 //! this creature leaves the battlefield.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -21,6 +21,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Alabaster Host Intercessor");
+    let plains = reg.interner_mut().intern("Plains");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let samurai = reg.interner_mut().intern("Samurai");
     let mut subtypes = SubtypeSet::default();
@@ -35,9 +36,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        // Plainscycling {2} modeled as generic Cycling {2} (type-search variant
-        // not separately modeled).
-        keywords: vec![KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost"))],
+        keywords: vec![KeywordAbility::typecycling(
+            ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(plains),
+        )],
         ..Default::default()
     };
 

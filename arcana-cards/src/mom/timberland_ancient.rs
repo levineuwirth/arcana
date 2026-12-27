@@ -4,12 +4,9 @@
 //!
 //! Oracle:
 //! * Reach, trample — keywords.
-//! * Forestcycling {2} — a typecycling variant; per engine convention it is
-//!   emitted as the generic `Cycling({2})` keyword (the engine synthesizes
-//!   the discard-to-draw activation; the Forest-search variant is not
-//!   separately modeled).
+//! * Forestcycling {2}.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -17,6 +14,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Timberland Ancient");
+    let forest = reg.interner_mut().intern("Forest");
     let treefolk = reg.interner_mut().intern("Treefolk");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(treefolk);
@@ -32,7 +30,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![
             KeywordAbility::Reach,
             KeywordAbility::Trample,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(forest),
+            ),
         ],
         ..Default::default()
     };

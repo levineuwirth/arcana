@@ -1,13 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ash Barrens — nonbasic land.
-//! "{T}: Add {C}." and "Basic landcycling {1}". Per the keyword
-//! conventions, the landcycling variant is emitted as the generic
-//! `Cycling` keyword with its printed cost — the engine synthesizes the
-//! "[cost], discard this card: draw a card" activation; the basic-land
-//! SEARCH variant of the cycling effect is a documented fidelity gap.
+//! "{T}: Add {C}." and "Basic landcycling {1}".
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -24,11 +20,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: None,
         colors: ColorSet::new(),
         types: TypeLine::LAND.into(),
-        // GAP (fidelity): 'Basic landcycling {1}' searches for a basic
-        // land card; the generic Cycling keyword draws a card instead —
-        // the type-search variant is not separately modeled.
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{1}").expect("valid cost"),
+            CyclingFor::BASIC_LAND,
         )],
         ..Default::default()
     };

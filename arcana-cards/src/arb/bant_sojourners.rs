@@ -4,9 +4,7 @@
 //! "When you cycle this card and when this creature dies, you may create a 1/1
 //! white Soldier creature token."
 //!
-//! Cycling {2}{W} is expressible as a keyword. The dies half of the combined
-//! trigger is modeled (SelfDies -> create the token). The "when you cycle this
-//! card" half is GAP'd (no cycling-event trigger condition).
+//! That is two abilities, one for each event.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -14,7 +12,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -43,14 +41,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: "When you cycle this card, ..." — no cycling-event trigger condition.
-            // Dies half: create a 1/1 white Soldier token (the "may" is a resolution choice).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,
                 intervening_if: None,
                 effect: make_soldier,
                 trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(self_cycled),
+                intervening_if: None,
+                effect: make_soldier,
+                // The card was in the hand (CR 702.29c).
+                trigger_zones: vec![Zone::Hand(0)],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
@@ -61,17 +67,21 @@ fn make_soldier(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
     let soldier = reg.interner().lookup("Soldier").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(soldier);
-    vec![Effect::CreateToken {
-        controller: trig.controller,
-        token: TokenDefinition {
-            name: soldier,
-            colors: ColorSet::white(),
-            types: TypeLine::CREATURE.into(),
-            subtypes,
-            power: Some(PtValue::Fixed(1)),
-            toughness: Some(PtValue::Fixed(1)),
-            keywords: vec![],
-            abilities: vec![],
-        },
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::CreateToken {
+            controller: trig.controller,
+            token: TokenDefinition {
+                name: soldier,
+                colors: ColorSet::white(),
+                types: TypeLine::CREATURE.into(),
+                subtypes,
+                power: Some(PtValue::Fixed(1)),
+                toughness: Some(PtValue::Fixed(1)),
+                keywords: vec![],
+                abilities: vec![],
+            },
+        }),
+        otherwise: None,
     }]
 }

@@ -2,13 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Twisted Abomination — `{5}{B}` 5/3 Zombie Mutant.
 //! "{B}: Regenerate this creature."; Swampcycling {2}.
-//!
-//! The regenerate activated ability is wired. Swampcycling {2} is
-//! emitted as the generic Cycling {2} keyword (the engine synthesizes
-//! the discard-to-draw activation; the type-search variant of
-//! landcycling is not separately modeled).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -20,6 +15,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Twisted Abomination");
+    let swamp = reg.interner_mut().intern("Swamp");
     let zombie = reg.interner_mut().intern("Zombie");
     let mutant = reg.interner_mut().intern("Mutant");
     let mut subtypes = SubtypeSet::default();
@@ -34,8 +30,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(swamp),
         )],
         ..Default::default()
     };
