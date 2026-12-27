@@ -586,8 +586,9 @@ pub enum Effect {
     /// CR 702.21a — Ward trigger resolution: push a
     /// [`crate::actions::ChoiceKind::PayOrDecline`] to `caster`. On
     /// decline, `counter_target` (the targeting spell/ability's stack
-    /// entry id) is countered. Emitted by the synthesized Ward trigger
-    /// handler ([`crate::engine::WARD_TRIGGER_ID`] dispatch).
+    /// entry id) is countered. If that has left the stack, there is nothing
+    /// to counter and nothing is asked. Emitted by the synthesized Ward
+    /// trigger handler ([`crate::engine::WARD_TRIGGER_ID_BASE`] dispatch).
     WardPrompt {
         caster: PlayerId,
         cost: crate::mana::ManaCost,
@@ -2445,6 +2446,7 @@ impl Effect {
             }
             Effect::WardPrompt { caster, cost, counter_target } => {
                 if !valid_player(state, *caster) { return; }
+                if !state.stack.iter().any(|e| e.id == *counter_target) { return; }
                 // Resolution of a Ward trigger. Push a PayOrDecline on
                 // the targeting spell's controller; a decline routes
                 // to CounterStackEntry on the original source.
