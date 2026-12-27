@@ -195,13 +195,14 @@ fn sets_in_all(groups: &[Vec<ObjectId>], most: usize) -> usize {
 type Takes = Vec<usize>;
 
 /// What a set of cards pays for: some of the colored symbols of a cost, by
-/// color, and some of its generic mana.
+/// which symbol it is, and some of its generic mana.
 struct Share {
     size: usize,
     /// For each set of the colors asked for, as bits: how many symbols the
-    /// cards that have no color outside it can pay for. By Hall's theorem
-    /// the cards can pay for as many symbols as there are of them if no set
-    /// of colors has more cards than this.
+    /// cards that have no color outside it can pay for, which are those with
+    /// a color in it and the generic mana. By Hall's theorem the cards can
+    /// pay for as many symbols as there are of them if no set of colors has
+    /// more cards than this.
     room: Vec<usize>,
 }
 
@@ -227,41 +228,43 @@ impl<'a> SetChoice<'a> {
     /// With what the cards can pay for taken from `cost`, `pays` tells
     /// whether mana can pay the rest.
     fn new(kinds: &'a [Kind], cost: &ManaCost, pays: impl Fn(&ManaCost) -> bool) -> Self {
-        let mut asked: Vec<(Color, usize)> = Vec::new();
-        for c in cost.components.iter().filter_map(|c| if let C::Colored(c) = c { Some(*c) } else { None }) {
+        // The colors that some kind has and some symbol asks for. A symbol of
+        // no other color is mana's to pay.
+        let held = kinds.iter().fold(ColorSet::default(), |all, k| all | k.colors);
+        let colors: Vec<Color> = held.iter().filter(|c| cost.colors().contains(*c)).collect();
+        let bits = |of: ColorSet| -> usize {
+            colors.iter().enumerate().filter(|(_, c)| of.contains(**c)).map(|(i, _)| 1 << i).sum()
+        };
+        // Each colored symbol that one of them pays for, and how many there
+        // are of it. A hybrid symbol has more than one color (CR 107.4e).
+        let mut asked: Vec<(C, usize)> = Vec::new();
+        for &c in cost.components.iter().filter(|c| bits(c.colors()) != 0) {
             match asked.iter_mut().find(|(a, _)| *a == c) {
                 Some((_, n)) => *n += 1,
                 None => asked.push((c, 1)),
             }
         }
-        // A color no kind has is mana's to pay.
-        asked.retain(|(c, _)| kinds.iter().any(|k| k.colors.contains(*c)));
         let mut order: Vec<usize> = (0..kinds.len()).collect();
         order.sort_by_key(|&k| kinds[k].loss);
         let mut rank = vec![0; kinds.len()];
         for (place, &k) in order.iter().enumerate() { rank[k] = place; }
-        let bits = |of: &dyn Fn(Color) -> bool| -> usize {
-            asked.iter().enumerate().filter(|(_, (c, _))| of(*c)).map(|(i, _)| 1 << i).sum()
-        };
-        let colors = kinds.iter().map(|k| bits(&|c| k.colors.contains(c))).collect();
         let cards: usize = kinds.iter().map(|k| k.cards.len()).sum();
 
         let mut shares = Vec::new();
-        // How many symbols of each color, counting up like a clock.
+        // How many of each symbol, counting up like a clock.
         let mut paid = vec![0; asked.len()];
         loop {
             let colored: usize = paid.iter().sum();
             let mut left = cost.clone();
-            for ((c, _), &n) in asked.iter().zip(&paid) {
-                for _ in 0..n {
-                    left = less_one_symbol(&left, ConvokePayment::Color(c.to_mana())).expect("the cost has as many");
-                }
+            for (&(symbol, _), &n) in asked.iter().zip(&paid) {
+                for _ in 0..n { left = less_symbol(&left, symbol); }
             }
             for generic in 0..=generic_total(cost) as usize {
                 if colored + generic > cards { break; }
                 if !pays(&less_generic(&left, generic as u32)) { continue; }
-                let room = (0..1 << asked.len()).map(|set: usize| {
-                    generic + paid.iter().enumerate().filter(|(i, _)| set >> i & 1 == 1).map(|(_, n)| n).sum::<usize>()
+                let room = (0..1 << colors.len()).map(|set: usize| {
+                    generic + asked.iter().zip(&paid)
+                        .filter(|((symbol, _), _)| bits(symbol.colors()) & set != 0).map(|(_, n)| n).sum::<usize>()
                 }).collect();
                 shares.push(Share { size: colored + generic, room });
             }
@@ -269,7 +272,7 @@ impl<'a> SetChoice<'a> {
             paid[..next].fill(0);
             paid[next] += 1;
         }
-        SetChoice { kinds, order, rank, colors, shares }
+        SetChoice { kinds, order, rank, colors: kinds.iter().map(|k| bits(k.colors)).collect(), shares }
     }
 
     /// The sets to list, all of them that pay if there are few enough. Else
@@ -400,6 +403,13 @@ fn less_generic(cost: &ManaCost, mut by: u32) -> ManaCost {
     left
 }
 
+/// `cost` without one `symbol`, the first of them.
+fn less_symbol(cost: &ManaCost, symbol: C) -> ManaCost {
+    let mut left = cost.clone();
+    left.components.remove(cost.components.iter().position(|c| *c == symbol).expect("the cost has it"));
+    left
+}
+
 /// The ways `creatures`, all of them tapped, can pay part of `cost`: what
 /// each pays for, and the cost that is left. Each creature pays for {1} or
 /// for one mana of a color it has (CR 702.51b), and never for more than the
@@ -408,8 +418,10 @@ fn less_generic(cost: &ManaCost, mut by: u32) -> ManaCost {
 /// which of the creatures pays for which symbol changes nothing that happens
 /// later.
 ///
-/// Creatures pay for generic and colored symbols only. A hybrid, Phyrexian,
-/// colorless or snow symbol is left for mana to pay.
+/// A creature pays for any symbol that has its color: a hybrid symbol is of
+/// both its colors, and a Phyrexian one is colored too (CR 107.4e, 107.4f).
+/// The {2} of {2/W} is left for mana to pay, though [`check_action`] allows
+/// creatures to: no card with convoke has such a cost.
 fn convoke_payments(
     state: &GameState, creatures: &[ObjectId], cost: &ManaCost,
 ) -> Vec<(Vec<ConvokePayment>, ManaCost)> {
@@ -421,11 +433,12 @@ fn convoke_payments(
         let mut next: Vec<(Vec<_>, ManaCost)> = Vec::new();
         for (paid, left) in &ways {
             for &payment in &options {
-                let Some(left) = less_one_symbol(left, payment) else { continue };
-                if next.iter().any(|(_, seen)| *seen == left) { continue; }
-                let mut paid = paid.clone();
-                paid.push(payment);
-                next.push((paid, left));
+                for left in less_one_symbol(left, payment) {
+                    if next.iter().any(|(_, seen)| *seen == left) { continue; }
+                    let mut paid = paid.clone();
+                    paid.push(payment);
+                    next.push((paid, left));
+                }
             }
         }
         ways = next;
@@ -433,18 +446,15 @@ fn convoke_payments(
     ways
 }
 
-/// `cost` without what one creature's `payment` covers, from the left.
-/// `None` when it asks for nothing of the kind.
-fn less_one_symbol(cost: &ManaCost, payment: ConvokePayment) -> Option<ManaCost> {
-    let at = cost.components.iter().position(|c| match (c, payment) {
-        (C::Generic(n), ConvokePayment::Generic) => *n > 0,
-        (C::Colored(c), ConvokePayment::Color(paid)) => c.to_mana() == paid,
-        _ => false,
-    })?;
-    let mut left = cost.clone();
-    match &mut left.components[at] {
-        C::Generic(n) if *n > 1 => *n -= 1,
-        _ => { left.components.remove(at); }
+/// What can be left of `cost` once one creature's `payment` covers a symbol:
+/// a cost for each symbol it can pay for, from the left. Alike symbols leave
+/// the same.
+fn less_one_symbol(cost: &ManaCost, payment: ConvokePayment) -> Vec<ManaCost> {
+    match payment {
+        ConvokePayment::Generic if generic_total(cost) == 0 => Vec::new(),
+        ConvokePayment::Generic => vec![less_generic(cost, 1)],
+        ConvokePayment::Color(paid) => cost.components.iter()
+            .filter(|c| c.colors().iter().any(|c| c.to_mana() == paid))
+            .map(|&c| less_symbol(cost, c)).collect(),
     }
-    Some(left)
 }

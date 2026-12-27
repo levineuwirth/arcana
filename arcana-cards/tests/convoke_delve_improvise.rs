@@ -5,9 +5,8 @@
 //! 702.66, 702.126). The rules of the three are the engine's
 //! (`arcana-core/tests/pay_with_cards.rs`); here each card is cast with them.
 //!
-//! Two cards that print one are not here, since the engine lacks something
-//! they need: no mana may be spent on Hogaak, Arisen Necropolis, and the cost
-//! of Merrow Skyswimmer has hybrid symbols, for which no creature is offered.
+//! Hogaak, Arisen Necropolis prints two of them and is not here, since the
+//! engine lacks something it needs: no mana may be spent on it.
 
 use std::sync::OnceLock;
 
@@ -24,14 +23,14 @@ use arcana_core::turn::{Phase, Step};
 use arcana_core::types::{Color, ManaColor, PlayerId};
 use arcana_core::zones::Zone;
 
-const CONVOKE: [&str; 36] = [
+const CONVOKE: [&str; 37] = [
     "Ancient Imperiosaur", "Angel of Salvation", "Arboretum Elemental", "Astral Wingspan",
     "Autochthon Wurm", "Buxton, Decorated Host", "Conclave Equenaut", "Conclave Phalanx",
     "Disruptor of Currents", "Flight of Equenauts", "Guardian of Vitu-Ghazi", "Halo Hopper",
     "Interdisciplinary Mascot", "Kasla, the Broken Halo", "Kavu Primarch", "Knight-Errant of Eos",
     "Ledev Guardian", "Living Totem", "Lofty Dreams", "Loxodon Restorer", "Markov Baron",
-    "Martyr's Soul", "Omni-Changeling", "Order of Sacred Dusk", "Referee Squad", "Root-Kin Ally",
-    "Rosemane Centaur", "Seraph of the Masses", "Shivan Branch-Burner", "Siege Wurm",
+    "Martyr's Soul", "Merrow Skyswimmer", "Omni-Changeling", "Order of Sacred Dusk", "Referee Squad",
+    "Root-Kin Ally", "Rosemane Centaur", "Seraph of the Masses", "Shivan Branch-Burner", "Siege Wurm",
     "Sun-Dappled Celebrant", "The Wandering Rescuer", "Wildfire Awakener", "Will-Forged Golem",
     "Worldsoul Colossus", "Zephyr Singer",
 ];
@@ -132,7 +131,7 @@ fn table_without(
         match c {
             P::Generic(n) => generic += n,
             P::X => generic += X,
-            P::Colored(c) => colored.push(c),
+            P::Colored(c) | P::Hybrid(c, _) => colored.push(c),
             other => panic!("{name}: {other:?} in its cost"),
         }
     }
@@ -228,6 +227,34 @@ fn every_card_is_cast_with_what_its_keyword_lets_pay() {
         }
     }
     assert!(wrong.is_empty(), "{} wrong: {wrong:#?}", wrong.len());
+}
+
+/// Merrow Skyswimmer costs {3}{W/U}{W/U}. White creatures pay for its hybrid
+/// symbols, and so do blue ones and one of each (A1.5mt); a red one doesn't,
+/// and a sixth creature has nothing to pay for.
+#[test]
+fn white_and_blue_creatures_pay_for_merrow_skyswimmer() {
+    use Color::{Blue, Red, White};
+    let cast = |extra: &[Color]| {
+        let (mut s, spell, helpers) = table("Merrow Skyswimmer", &KeywordAbility::Convoke);
+        // Three Memnites pay for {3}.
+        for &white in &helpers[3..] { s.objects.get_mut(white).unwrap().status.tapped = true; }
+        for &c in extra { put(&mut s, Zone::Battlefield, creature_of(c)); }
+        let taps = |a: &Action| match a {
+            Action::CastSpell { object_id, cost_reductions, .. } if *object_id == spell =>
+                Some(cost_reductions.convoke_taps.as_ref().map_or(0, Vec::len)),
+            _ => None,
+        };
+        legal_actions(&s, catalog()).iter().filter_map(taps).collect::<Vec<_>>()
+    };
+    for pay in [[White, White], [Blue, Blue], [White, Blue]] {
+        assert_eq!(cast(&pay), [5], "{pay:?}");
+    }
+    for short in [&[White][..], &[Blue], &[Red, Red], &[Red, White], &[Blue, Red]] {
+        assert_eq!(cast(short), [], "{short:?}");
+    }
+    let more = cast(&[White, Blue, White, Blue]);
+    assert!(!more.is_empty() && more.iter().all(|&n| n == 5), "{more:?}");
 }
 
 /// What a spell's helpers do is seen by the card that enters: Conclave

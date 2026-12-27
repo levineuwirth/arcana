@@ -6,14 +6,16 @@
 //!
 //! The cards here are made for the test.
 
-use arcana_core::actions::{Action, ConvokePayment, ManaPaymentPlan};
+use std::collections::{BTreeMap, BTreeSet};
+
+use arcana_core::actions::{Action, CastModifier, ConvokeAssignment, ConvokePayment, CostReductions, ManaAssignment, ManaPaymentPlan};
 use arcana_core::effects::KeywordAbility as K;
 use arcana_core::legal_actions::{casts_helped_by, check_action, helpers_to_cast, legal_actions};
 use arcana_core::mana::{enumerate_payment_plans, ManaCost, ManaCostComponent, SpendContext};
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::registry::{ActivatedAbilityDef, ActivationCost, ActivationZone, CardDefinition, CardRegistry, SpellAdditionalCost};
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ObjectFilter, TargetSelection};
 use arcana_core::turn::{Phase, Step};
 use arcana_core::types::{Color, ColorSet, ManaColor, PtValue, TypeLine};
 use arcana_core::zones::Zone;
@@ -140,22 +142,27 @@ fn subsets(from: &[ObjectId], most: usize) -> Vec<Vec<ObjectId>> {
     out
 }
 
-/// `cost` less what these creatures pay for, or nothing when it doesn't ask
-/// for that much of a kind.
-fn less(cost: &ManaCost, paid: &[ConvokePayment]) -> Option<ManaCost> {
-    let mut left = cost.clone();
+/// What can be left of `cost` once each creature has paid: for {1}, or for
+/// any symbol that has the color it pays (CR 107.4e, 702.51a). Nothing when
+/// one of them finds no such symbol.
+fn less(cost: &ManaCost, paid: &[ConvokePayment]) -> Vec<ManaCost> {
+    let mut ways = vec![cost.clone()];
     for p in paid {
-        let at = left.components.iter().position(|c| match (c, p) {
-            (ManaCostComponent::Generic(_), ConvokePayment::Generic) => true,
-            (ManaCostComponent::Colored(c), ConvokePayment::Color(p)) => c.to_mana() == *p,
-            _ => false,
-        })?;
-        match &mut left.components[at] {
-            ManaCostComponent::Generic(n) if *n > 1 => *n -= 1,
-            _ => { left.components.remove(at); }
+        let mut next: Vec<ManaCost> = Vec::new();
+        for (way, at) in ways.iter().flat_map(|w| (0..w.components.len()).map(move |at| (w, at))) {
+            let mut left = way.clone();
+            match (way.components[at], p) {
+                (ManaCostComponent::Generic(n), ConvokePayment::Generic) if n > 1 =>
+                    left.components[at] = ManaCostComponent::Generic(n - 1),
+                (ManaCostComponent::Generic(_), ConvokePayment::Generic) => { left.components.remove(at); }
+                (c, ConvokePayment::Color(p)) if c.colors().iter().any(|c| c.to_mana() == *p) => { left.components.remove(at); }
+                _ => continue,
+            }
+            if !next.contains(&left) { next.push(left); }
         }
+        ways = next;
     }
-    Some(left)
+    ways
 }
 
 /// All casts there would be with one entry for each symbol a creature could
@@ -175,8 +182,9 @@ fn every_assignment(t: &Table, creatures: &[(ObjectId, ColorSet)], cost: &ManaCo
             })).collect();
         }
         for paid in assignments {
-            let Some(left) = less(cost, &paid) else { continue };
-            for plan in enumerate_payment_plans(&left, &t.s.player(0).mana_pool, 20, None, &ctx) {
+            for plan in less(cost, &paid).iter()
+                .flat_map(|left| enumerate_payment_plans(left, &t.s.player(0).mana_pool, 20, None, &ctx))
+            {
                 let creatures = (!set.is_empty()).then(|| set.iter().copied().zip(paid.iter().copied()).collect());
                 out.push(Cast { x: None, creatures, cards: None, plan });
             }
@@ -234,6 +242,142 @@ fn tapping_nothing_is_not_a_second_cast() {
         assert_eq!(casts.iter().map(|c| c.takes().1.len()).collect::<Vec<_>>(), [0, 1, 1, 2], "{keyword:?}: {casts:#?}");
         assert!(casts[0].creatures.is_none() && casts[0].cards.is_none(), "{keyword:?}");
     }
+}
+
+/// What a cast takes: the creatures tapped, how much mana and how much life.
+/// Which mana it is isn't convoke's to list.
+type Paid = (Vec<ObjectId>, usize, u32);
+
+/// Every way to pay for `spell` that [`check_action`] allows, with the fewest
+/// creatures that pay generic mana in it. All there are have been tried: any
+/// creatures, each for {1} or for a color it has, any part of the pool, and
+/// life for up to `most_life` symbols.
+fn every_legal_payment(
+    t: &Table, spell: ObjectId, creatures: &[(ObjectId, ColorSet)], most_life: usize,
+) -> BTreeMap<Paid, usize> {
+    let pool = t.s.player(0).mana_pool.pool.len();
+    let mut taps: Vec<Vec<ConvokeAssignment>> = vec![Vec::new()];
+    for &(creature, colors) in creatures {
+        let options: Vec<_> = std::iter::once(ConvokePayment::Generic)
+            .chain(colors.iter().map(|c| ConvokePayment::Color(c.to_mana()))).collect();
+        for set in taps.clone() {
+            taps.extend(options.iter().map(|&payment| {
+                let mut set = set.clone(); set.push(ConvokeAssignment { creature, payment }); set
+            }));
+        }
+    }
+    let mut legal = BTreeMap::new();
+    for taps in &taps {
+        let generic = taps.iter().filter(|t| t.payment == ConvokePayment::Generic).count();
+        for units in 0..1usize << pool {
+            let units: Vec<usize> = (0..pool).filter(|i| units >> i & 1 == 1).collect();
+            for life in 0..=most_life {
+                let action = Action::CastSpell {
+                    object_id: spell,
+                    targets: TargetSelection::new(),
+                    modes: Vec::new(),
+                    mana_payment: ManaPaymentPlan {
+                        assignments: units.iter().map(|&pool_index| ManaAssignment { pool_index, cost_index: 0 }).collect(),
+                        phyrexian_life_payments: vec![0; life],
+                        ..ManaPaymentPlan::empty()
+                    },
+                    additional_costs: Vec::new(),
+                    x_value: None,
+                    cast_modifier: CastModifier::None,
+                    cost_reductions: CostReductions {
+                        convoke_taps: (!taps.is_empty()).then(|| taps.clone()), ..CostReductions::default()
+                    },
+                };
+                if check_action(&t.s, &action, &t.reg).is_err() { continue; }
+                let paid = (taps.iter().map(|t| t.creature).collect(), units.len(), 2 * life as u32);
+                let fewest = legal.entry(paid).or_insert(generic);
+                *fewest = generic.min(*fewest);
+            }
+        }
+    }
+    legal
+}
+
+/// A creature pays for any symbol that has one of its colors: a hybrid or
+/// Phyrexian one as well as a plain one, and {2/W} as {W} (CR 107.4e, 107.4f,
+/// 702.51a). For any creatures that are named, every way to pay that the
+/// rules allow is found, and no other.
+///
+/// One thing the rules allow isn't found: creatures that pay for the {2} of
+/// {2/W}, that is, more of them for generic mana than the cost has besides
+/// (A1.5mu).
+#[test]
+fn creatures_pay_for_every_symbol_that_has_their_color() {
+    use Color::{Black as B, Blue as U, White as W};
+    use ManaColor as M;
+    let costs = ["{1}{W}{U}", "{W/U}{W/U}", "{1}{W/U}{W/U}", "{W/U}{W}", "{W/U}{U/B}{B}", "{W/P}{U}", "{1}{W/U/P}{B}",
+        "{W/P}{W/P}{W/U}", "{2/W}{1}", "{2/W}{2/U}", "{W/U}{C}"];
+    let pools: [&[M]; 4] = [&[], &[M::White], &[M::Blue, M::Red], &[M::Black, M::Green, M::Colorless]];
+    let (mut wrong, mut ways, mut not_found) = (Vec::new(), 0, BTreeSet::new());
+    for cost in costs {
+        for mana in pools {
+            let mut t = Table::new();
+            let creatures: Vec<_> = [&[W][..], &[U], &[W, U], &[B], &[]].iter()
+                .map(|c| (t.creature(c), set_of(c))).collect();
+            let spell = t.card(Zone::Hand(0), TypeLine::INSTANT, &[], cost, vec![K::Convoke]);
+            t.mana(mana);
+            let printed = ManaCost::parse(cost).unwrap().components;
+            let life = printed.iter().filter(|c| matches!(c,
+                ManaCostComponent::PhyrexianColored(_) | ManaCostComponent::PhyrexianHybrid(..))).count();
+            let generic: usize = printed.iter().map(|c| if let ManaCostComponent::Generic(n) = c { *n as usize } else { 0 }).sum();
+
+            let legal = every_legal_payment(&t, spell, &creatures, life + 1);
+            let ids: Vec<_> = creatures.iter().map(|c| c.0).collect();
+            let mut found: BTreeSet<Paid> = BTreeSet::new();
+            for set in subsets(&ids, 9) {
+                found.extend(t.helped_by(spell, &set).iter().map(Cast::takes).map(|(_, set, units, life)| (set, units.len(), life)));
+            }
+            let expected: BTreeSet<Paid> = legal.iter().filter(|(_, &taps)| taps <= generic).map(|(p, _)| p.clone()).collect();
+            if expected.len() < legal.len() { not_found.insert(cost); }
+            let missing = expected.difference(&found).count();
+            if missing > 0 { wrong.push(format!("{cost} with {mana:?}: {missing} of {} ways aren't found", expected.len())); }
+            let extra: Vec<_> = found.difference(&expected).collect();
+            assert!(extra.is_empty(), "{cost} with {mana:?}: found and not legal: {extra:?}");
+            ways += found.len();
+        }
+    }
+    assert!(wrong.is_empty(), "{} wrong: {wrong:#?}", wrong.len());
+    assert_eq!(not_found.into_iter().collect::<Vec<_>>(), ["{2/W}{1}", "{2/W}{2/U}"], "the {{2}} of {{2/W}}");
+    assert!(ways > 300, "only {ways} ways to pay");
+}
+
+/// {W/U}{W/U} is cast with a white and a blue creature. Each symbol is paid
+/// once: not by three creatures, nor twice by one that is white and blue.
+#[test]
+fn a_hybrid_symbol_is_paid_once() {
+    use Color::{Blue as U, Red as R, White as W};
+    let mut t = Table::new();
+    let [white, blue, other, both] = [&[W][..], &[U], &[W], &[W, U]].map(|c| t.creature(c));
+    for c in [&[R][..], &[]] { t.creature(c); }
+    let spell = t.card(Zone::Hand(0), TypeLine::INSTANT, &[], "{W/U}{W/U}", vec![K::Convoke]);
+    let mut sets = listed_sets(&t, spell, None);
+    sets.sort_unstable();
+    assert_eq!(sets, [[white, blue], [white, other], [white, both], [blue, other], [blue, both], [other, both]]);
+
+    let cast = legal_actions(&t.s, &t.reg).into_iter().find(|a| matches!(a,
+        Action::CastSpell { object_id, cost_reductions: r, .. } if *object_id == spell
+            && r.convoke_taps.iter().flatten().map(|t| t.creature).eq([white, blue]))).expect("a white and a blue creature");
+    let paid_by = |taps: &[(ObjectId, Color)]| {
+        let mut cast = cast.clone();
+        let Action::CastSpell { cost_reductions, .. } = &mut cast else { unreachable!() };
+        cost_reductions.convoke_taps = Some(taps.iter()
+            .map(|&(creature, c)| ConvokeAssignment { creature, payment: ConvokePayment::Color(c.to_mana()) }).collect());
+        check_action(&t.s, &cast, &t.reg)
+    };
+    assert_eq!(paid_by(&[(white, W), (blue, U)]), Ok(()));
+    for bad in [&[(white, W), (blue, U), (other, W)][..], &[(both, W), (both, U)], &[(both, W)]] {
+        assert!(paid_by(bad).is_err(), "{bad:?}");
+    }
+
+    let s = arcana_core::engine::step(t.s.clone(), cast.clone(), &t.reg).0;
+    assert_eq!(s.stack_size(), 1);
+    let tapped = |id| s.objects.get(id).unwrap().is_tapped();
+    assert_eq!([white, blue, other, both].map(tapped), [true, true, false, false]);
 }
 
 /// Any set of creatures may be named, one of several alike as well, and
@@ -362,13 +506,16 @@ fn check_the_choice(t: &Table, spell: ObjectId, x: Option<u32>, cards: &[ObjectI
 fn at_most_256_sets_of_creatures_are_listed_for_each_x() {
     use Color::{Green as G, Red as R, White as W};
     use ManaColor as M;
-    let boards: [(&str, &[M], bool, Phase, Step); 6] = [
+    let boards: [(&str, &[M], bool, Phase, Step); 9] = [
         ("{2}{R}{R}", &[M::Red, M::Red, M::Green, M::Green], true, Phase::PreCombatMain, Step::Main),
         ("{3}{R}{G}{W}", &[M::Red], true, Phase::Combat, Step::BeginCombat),
         ("{5}{R}{R}{R}", &[M::Green, M::Green], true, Phase::PostCombatMain, Step::Main),
         ("{8}{R}", &[], false, Phase::PreCombatMain, Step::Main),
         ("{3}{G}{G}", &[M::White], true, Phase::PreCombatMain, Step::Main),
         ("{X}{G}{G}", &[M::Green, M::White], true, Phase::PreCombatMain, Step::Main),
+        ("{3}{R/G}{R/G}{W}", &[M::Red], true, Phase::PreCombatMain, Step::Main),
+        ("{4}{G/W}{R/W}{G}", &[], true, Phase::PreCombatMain, Step::Main),
+        ("{3}{R/P}{2/G}{R/W}", &[M::Red, M::Green], true, Phase::PreCombatMain, Step::Main),
     ];
     let mut capped = 0;
     for (i, (cost, mana, mine, phase, step)) in boards.into_iter().enumerate() {
@@ -400,7 +547,7 @@ fn at_most_256_sets_of_creatures_are_listed_for_each_x() {
             capped += usize::from(listed < pay);
         }
     }
-    assert!(capped >= 5, "only {capped} lists were cut");
+    assert!(capped >= 8, "only {capped} lists were cut");
 }
 
 /// The same for cards exiled for delve, those with a use in the graveyard
