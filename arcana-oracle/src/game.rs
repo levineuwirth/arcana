@@ -1539,7 +1539,8 @@ impl<'a> Game<'a> {
             if !self.legal().iter().any(|a| spared(a) && is_mana_activation(&self.state, a, self.registry)) {
                 return None;
             }
-            let ways = auto_tap_ways(state, self.registry, p, cost, is_it, |a| !spared(a), |_, _| ());
+            let ways = auto_tap_ways(state, self.registry, p, cost,
+                |_, legal| legal.iter().filter(|a| is_it(a)).cloned().collect(), |a| !spared(a), |_, _| ());
             ways.into_iter().next().map(|(mut taps, play, ())| { taps.push(play); taps })
         };
         sparing(&lands_only).or_else(|| sparing(&self.state))
