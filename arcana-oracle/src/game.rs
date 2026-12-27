@@ -220,6 +220,16 @@ fn searches(effect: &Effect) -> bool {
     }
 }
 
+/// Does `effect` have `player` sacrifice something they pick?
+fn sacrifices(effect: &Effect, player: PlayerId) -> bool {
+    match effect {
+        Effect::Sacrifice { player: who, .. } => *who == player,
+        Effect::Sequence(all) => all.iter().any(|e| sacrifices(e, player)),
+        Effect::Conditional { then, .. } => sacrifices(then, player),
+        _ => false,
+    }
+}
+
 fn same_set(a: &[ObjectId], b: &[ObjectId]) -> bool {
     a.len() == b.len() && a.iter().all(|x| b.contains(x))
 }
@@ -629,13 +639,25 @@ impl<'a> Game<'a> {
                 _ => self.pay_or_not(p, None, None),
             },
             ChoiceKind::YesNo { .. } => {
-                let to_search = matches!(&self.state.pending_choice_follow_up,
-                    Some(ChoiceFollowUp::MayBranch { then, .. }) if searches(then));
+                let me = p as PlayerId;
+                let (to_search, to_sacrifice) = match &self.state.pending_choice_follow_up {
+                    Some(ChoiceFollowUp::MayBranch { then, otherwise }) => (searches(then),
+                        sacrifices(then, me) && !otherwise.as_ref().is_some_and(|e| sacrifices(e, me))),
+                    _ => (false, false),
+                };
                 let a = &mut self.answers[p];
                 // What to find says yes to "you may search".
-                let Some(answer) = a.may().or_else(|| a.pay_cost())
-                    .or_else(|| (to_search && a.has("search")).then_some(true))
-                    else { return Ok(false) };
+                let said = a.may().or_else(|| a.pay_cost())
+                    .or_else(|| (to_search && a.has("search")).then_some(true));
+                // And what to sacrifice says yes to "you may sacrifice": the
+                // pick that follows takes the names. An empty list is a no.
+                let named = if to_sacrifice { a.labels("sacrifice") } else { None };
+                let answer = match (said, named) {
+                    (Some(answer), _) => answer,
+                    (None, Some(l)) if l.is_empty() => { a.use_labels("sacrifice", &[]); false }
+                    (None, Some(_)) => true,
+                    (None, None) => return Ok(false),
+                };
                 self.submit(ChoiceResponse::YesNo { answer });
                 Ok(true)
             }
@@ -2307,6 +2329,26 @@ mod tests {
             assert_eq!(stop, Err(Prompt("OptionalCost asked of alice".into())), "{sources}");
             assert!(game.state.objects.iter().all(|o| !o.status.tapped), "{sources}: something is tapped");
         }
+    }
+
+    /// "You may sacrifice another creature or artifact" is one question and
+    /// then a pick: Comet Crawler, a 2/3, gets +2/+0 for it. `sacrifice` answers
+    /// both, an empty list says no, and what the pick does not offer is
+    /// refused there. Without it the scenario has not said.
+    #[test]
+    fn what_to_sacrifice_says_yes_to_you_may_sacrifice() {
+        let registry = registry();
+        let crawler = |choices: &str, then: &str| played(&registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{crawler: Comet Crawler}}, {{a: Bear Cub}}, {{b: Bear Cub}}]\n  \
+             bob:\n    battlefield: [{{c: Bear Cub}}]\nsteps:\n  - attack: [crawler]\n  \
+             - pass_until: stack_empty{choices}\n  - expect: {then}\n")).1;
+        let alice = |answer: &str| format!("\n    choices: {{alice: {{{answer}}}}}");
+        assert_eq!(crawler(&alice("sacrifice: [b]"),
+            "{a: {zone: battlefield}, b: {zone: graveyard}, crawler: {power: 4}}"), Ok(()));
+        assert_eq!(crawler(&alice("sacrifice: []"),
+            "{a: {zone: battlefield}, b: {zone: battlefield}, crawler: {power: 2}}"), Ok(()));
+        assert_eq!(crawler(&alice("sacrifice: [c]"), "{}"), Err(Fail("refused sacrifice [\"c\"]".into())));
+        assert_eq!(crawler("", "{}"), Err(Prompt("YesNo asked of alice".into())));
     }
 
     /// The same for a cost that is not optional. Bob's Stab is countered by
