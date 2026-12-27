@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Loxodon Restorer — `{4}{W}{W}` 3/4 Elephant Cleric (W).
-//! Convoke (not in the supported keyword surface — GAP).
+//! Convoke.
 //! When this creature enters, you gain 4 life.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -31,7 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: Convoke is not in the supported keyword surface.
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

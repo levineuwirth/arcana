@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Knight-Errant of Eos — `{4}{W}` 4/4 Human Knight.
-//! "Convoke" — not a supported KeywordAbility variant, GAP.
+//! Convoke.
 //! "When this creature enters, look at the top six cards of your library. You
 //! may reveal up to two creature cards with mana value X or less from among
 //! them, where X is the number of creatures that convoked this creature. Put
@@ -9,7 +9,7 @@
 //! count) plus a two-card take from a fixed top-N is not expressible
 //! (DigTopN is single-take, no convoke-count accessor), GAP.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,6 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

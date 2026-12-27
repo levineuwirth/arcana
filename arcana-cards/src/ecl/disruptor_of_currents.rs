@@ -3,8 +3,7 @@
 //! Disruptor of Currents — `{3}{U}{U}` 3/3 blue Merfolk Wizard.
 //!
 //! * Flash (keyword).
-//! * Convoke — cast-cost-reduction keyword, not in the supported
-//!   surface; GAP.
+//! * Convoke (keyword).
 //! * "When this creature enters, return up to one other target nonland
 //!   permanent to its owner's hand." (ETB, UpTo(1) nonland permanent)
 
@@ -37,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Convoke not in supported keyword surface.
-        keywords: vec![KeywordAbility::Flash],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Convoke],
         ..Default::default()
     };
     reg.register(

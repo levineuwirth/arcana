@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Autochthon Wurm — `{10}{G}{G}{G}{W}{W}` 9/14 Wurm. Trample, Convoke.
-//! Convoke is a cast-time cost-reduction mechanic not in the supported
-//! keyword surface — GAP'd. Trample is a base keyword.
+//! Autochthon Wurm — `{10}{G}{G}{G}{W}{W}` 9/14 Wurm. Convoke, Trample.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -23,9 +21,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(9)),
         toughness: Some(PtValue::Fixed(14)),
-        // GAP: Convoke — cast-time cost reduction, not in the supported keyword
-        // surface.
-        keywords: vec![KeywordAbility::Trample],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Trample],
         ..Default::default()
     };
     reg.register(CardDefinition::new(name, chars))

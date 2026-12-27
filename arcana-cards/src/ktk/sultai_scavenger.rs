@@ -1,12 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sultai Scavenger — `{5}{B}` 3/3 Bird Warrior.
-//! Delve (cast-cost reduction by exiling graveyard cards).
+//! Delve.
 //! Flying.
-//!
-//! Flying is wired. Delve is GAP'd: it is not in the usable keyword surface
-//! (no `KeywordAbility::Delve`), and the alternative-cost-reduction cast
-//! mechanic is not expressible here.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -30,8 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Delve — not in the usable keyword surface.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Delve, KeywordAbility::Flying],
         ..Default::default()
     };
 

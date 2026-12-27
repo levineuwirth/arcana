@@ -8,11 +8,10 @@
 //! * When this creature enters, create a 1/1 white and blue Merfolk
 //!   creature token.
 //!
-//! Flying and Vigilance are base keywords. Convoke is not in the usable
-//! keyword surface for this card class (an alternative-cost reduction), so
-//! it is GAP'd. The ETB makes a 1/1 W/U Merfolk token.
+//! The ETB makes a 1/1 W/U Merfolk token.
 //!
-//! GAP: Convoke — no usable KeywordAbility variant in this card class.
+//! GAP: Convoke — the engine finds no cast in which a creature pays for a
+//!      hybrid symbol, and this cost has two.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;

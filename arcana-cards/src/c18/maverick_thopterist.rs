@@ -4,9 +4,6 @@
 //! "When this creature enters, create two 1/1 colorless Thopter artifact
 //! creature tokens with flying."
 //! Improvise.
-//!
-//! GAP: Improvise is not a supported KeywordAbility variant — emitted as no
-//! keyword; the artifact-tapping cost reduction is unmodeled.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -35,7 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Improvise],
         ..Default::default()
     };
 

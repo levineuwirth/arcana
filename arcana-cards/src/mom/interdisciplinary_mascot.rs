@@ -6,9 +6,8 @@
 //! your library. Put one of them into your hand and the rest on the
 //! bottom of your library in a random order."
 //!
-//! Ward {3} is a usable parametrized keyword. Convoke is a cast-time
-//! cost reducer not in the usable keyword set (GAP). The ETB dig is a
-//! DigTopN(4) with an unfiltered pick, rest to the bottom at random.
+//! The ETB dig is a DigTopN(4) with an unfiltered pick, rest to the bottom
+//! at random.
 
 use arcana_core::effects::{DigRest, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -37,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet::default(),
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: Convoke not in usable KeywordAbility set.
-        keywords: vec![KeywordAbility::Ward(ManaCost::parse("{3}").expect("valid cost"))],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Ward(ManaCost::parse("{3}").expect("valid cost"))],
         ..Default::default()
     };
     reg.register(

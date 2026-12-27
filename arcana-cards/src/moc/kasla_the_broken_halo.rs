@@ -1,9 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Kasla, the Broken Halo — `{3}{U}{R}{W}` 5/4 Legendary Angel Ally.
-//! Convoke (GAP — not in the usable keyword surface). Flying, vigilance,
-//! haste. "Whenever you cast another spell that has convoke, scry 2,
-//! then draw a card."
+//! Convoke. Flying, vigilance, haste. "Whenever you cast another spell that
+//! has convoke, scry 2, then draw a card."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -16,8 +15,6 @@ use arcana_core::triggers::{
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
-
-// GAP: Convoke is not in the usable keyword surface for this card class.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Kasla, the Broken Halo");
@@ -37,6 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![
+            KeywordAbility::Convoke,
             KeywordAbility::Flying,
             KeywordAbility::Vigilance,
             KeywordAbility::Haste,

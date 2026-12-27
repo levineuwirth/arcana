@@ -4,14 +4,13 @@
 //! "You can't spend mana to cast this spell. Convoke, delve. You may cast
 //! this card from your graveyard. Trample."
 //!
-//! Only Trample is expressible from the keyword line. Convoke and delve are
-//! not in the supported keyword surface, and the "can't spend mana" /
-//! "cast from your graveyard" alternative-casting statics are not
-//! expressible — all recorded as GAPs. Bones plus Trample are emitted.
+//! Bones plus Trample are emitted.
 //!
-//! GAP: Convoke (alternative-cost cast mechanic, not in the keyword surface).
-//! GAP: delve (alternative-cost cast mechanic, not in the keyword surface).
-//! GAP: static — "You can't spend mana to cast this spell."
+//! GAP: static — "You can't spend mana to cast this spell." The engine has no
+//!      such restriction.
+//! GAP: Convoke, delve — left out while mana could pay for the rest, which
+//!      the card forbids. The engine also lists a spell that has both with
+//!      delve alone.
 //! GAP: static — "You may cast this card from your graveyard."
 
 use arcana_core::effects::KeywordAbility;

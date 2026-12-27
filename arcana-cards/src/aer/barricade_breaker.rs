@@ -4,11 +4,10 @@
 //! * "Improvise" (artifacts help cast this spell).
 //! * "This creature attacks each combat if able."
 //!
-//! GAP: Improvise is not in the usable keyword surface — emitted as no
-//! keyword. "Attacks each combat if able" is wired as an ETB-installed
+//! "Attacks each combat if able" is wired as an ETB-installed
 //! `must_attack` continuous effect (CR 508.1a).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -34,8 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(7)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: Improvise is not in the usable keyword surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Improvise],
         ..Default::default()
     };
 

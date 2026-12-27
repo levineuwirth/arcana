@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Sibsig Muckdraggers — `{8}{B}` 3/6 black Zombie.
 //!
-//! * Delve. (No KeywordAbility::Delve variant — GAP.)
+//! * Delve.
 //! * When this creature enters, return target creature card from your
 //!   graveyard to your hand.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -26,8 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(zombie);
 
-    // GAP: Delve — no KeywordAbility::Delve variant (it's an alternative-cost
-    // graveyard-exile mechanic).
 
     let chars = Characteristics {
         name,
@@ -37,6 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(6)),
+        keywords: vec![KeywordAbility::Delve],
         ..Default::default()
     };
 

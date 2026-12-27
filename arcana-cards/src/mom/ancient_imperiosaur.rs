@@ -1,10 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Ancient Imperiosaur — `{5}{G}{G}` 6/6 Dinosaur with Trample and
-//! Ward {2}.
+//! Ancient Imperiosaur — `{5}{G}{G}` 6/6 Dinosaur with Convoke, Trample
+//! and Ward {2}.
 //!
-//! GAP: Convoke is not in the usable KeywordAbility surface for this
-//! card class — omitted.
 //! GAP: "enters with two +1/+1 counters for each creature that
 //! convoked it" — there is no convoke-count accessor / enters-with
 //! replacement primitive to express this; omitted.
@@ -30,6 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(6)),
         keywords: vec![
+            KeywordAbility::Convoke,
             KeywordAbility::Trample,
             KeywordAbility::Ward(ManaCost::parse("{2}").expect("valid cost")),
         ],
