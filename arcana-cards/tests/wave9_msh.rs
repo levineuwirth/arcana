@@ -768,11 +768,11 @@ fn thor_odinson_double_prowess_grants_plus_two_plus_two() {
         |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell),
         "cast Vision of Love",
     );
-    // Engine applies KeywordAbility::Prowess (+1/+1) inline on cast, and queues the
-    // second prowess TriggeredAbilityDef on the stack beside Vision of Love.
-    assert_eq!(s.computed_power(thor), Some(5), "4 + 1 from first prowess");
-    assert_eq!(s.computed_toughness(thor), Some(5), "4 + 1 from first prowess");
-    assert_eq!(s.stack_size(), 2, "spell + 2nd prowess trigger on stack");
+    // Each instance of prowess is a trigger on the stack above Vision of Love
+    // (CR 702.108b, A1.5dv); nothing is pumped until they resolve.
+    assert_eq!(s.computed_power(thor), Some(4), "not pumped while the triggers wait");
+    assert_eq!(s.computed_toughness(thor), Some(4), "not pumped while the triggers wait");
+    assert_eq!(s.stack_size(), 3, "spell + two prowess triggers on stack");
     s = pass_until_choice_or_stack_empty(s, &reg);
     assert_eq!(s.computed_power(thor), Some(6), "4 + 2 prowess total");
     assert_eq!(s.computed_toughness(thor), Some(6), "4 + 2 prowess total");

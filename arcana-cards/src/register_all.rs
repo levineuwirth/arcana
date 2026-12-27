@@ -20663,7 +20663,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::voc::anowon_the_ruin_sage::register(reg); n += 1;
     crate::voc::midnight_arsonist::register(reg); n += 1;
     crate::voc::kami_of_the_crescent_moon::register(reg); n += 1;
-    crate::voc::donal_herald_of_wings::register(reg); n += 1;
+    readers.push(crate::voc::donal_herald_of_wings::register(reg)); n += 1;
     crate::voc::rakish_heir::register(reg); n += 1;
     crate::voc::stromkirk_condemned::register(reg); n += 1;
     crate::voc::moorland_haunt::register(reg); n += 1;

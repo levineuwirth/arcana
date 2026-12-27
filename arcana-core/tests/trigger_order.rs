@@ -44,13 +44,18 @@ impl Table {
         self.s = s;
     }
 
-    /// Player 0 casts `card` with `mana`, and it resolves.
-    fn cast(&mut self, card: CardId, mana: &[(ManaColor, u32)]) {
+    /// Player 0 casts `card` with `mana`.
+    fn begin(&mut self, card: CardId, mana: &[(ManaColor, u32)]) {
         let spell = self.put(card, 0, Zone::Hand(0));
         for (color, n) in mana { self.s.player_mut(0).mana_pool.add_mana(*color, *n, 0); }
         let cast = arcana_core::legal_actions::legal_actions(&self.s, &self.reg).into_iter()
             .find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell)).expect("it can be cast");
         self.step(cast);
+    }
+
+    /// Player 0 casts `card` with `mana`, and it resolves.
+    fn cast(&mut self, card: CardId, mana: &[(ManaColor, u32)]) {
+        self.begin(card, mana);
         while self.s.stack.first().is_some_and(|e| e.is_spell()) { self.step(Action::PassPriority); }
     }
 
@@ -97,6 +102,11 @@ const ARTIST: fn(&mut CardRegistry) -> CardId = arcana_cards::soc::blood_artist:
 const CUTTHROAT: fn(&mut CardRegistry) -> CardId = arcana_cards::soc::zulaport_cutthroat::register;
 const WRATH: fn(&mut CardRegistry) -> CardId = arcana_cards::cmm::wrath_of_god::register;
 const FOR_WRATH: &[(ManaColor, u32)] = &[(ManaColor::White, 4)];
+const MENTOR: fn(&mut CardRegistry) -> CardId = arcana_cards::tdc::monastery_mentor::register;
+const STUDENT: fn(&mut CardRegistry) -> CardId = arcana_cards::ktk::jeskai_student::register;
+const PYROMANCER: fn(&mut CardRegistry) -> CardId = arcana_cards::m14::young_pyromancer::register;
+const DIVINATION: fn(&mut CardRegistry) -> CardId = arcana_cards::m19::divination::register;
+const FOR_DIVINATION: &[(ManaColor, u32)] = &[(ManaColor::Blue, 3)];
 
 /// Two different abilities, one creature entering. The first option is the
 /// order the engine used before it asked, and either order can be had.
@@ -232,4 +242,74 @@ fn hidden_cards_do_not_show_in_the_question() {
             assert_eq!((t.asked(), t.stack()), (None, vec![dreams, dreams]));
         }
     }
+}
+
+/// Prowess is a triggered ability like any other (A1.5dv): one cast sets off
+/// two Students' prowess, a Mentor's prowess and its other ability, and a
+/// Pyromancer's, and the player puts them on the stack in any order. The
+/// Mentor's two are told apart, and the Students' are alike.
+#[test]
+fn several_prowess_abilities_are_ordered_with_the_others() {
+    let (mut t, c) = Table::new(&[STUDENT, MENTOR, PYROMANCER, DIVINATION], &[2]);
+    let [first, second, mentor, pyromancer] = [c[0], c[0], c[1], c[2]].map(|card| t.put(card, 0, Zone::Battlefield));
+    t.begin(c[3], FOR_DIVINATION);
+    let spell = t.stack()[0];
+    let label = |l: &str| format!("{l}: Divination was cast");
+    let (who, mut asked) = t.asked().expect("they differ");
+    assert_eq!(who, 0);
+    asked.sort();
+    assert_eq!(asked, [label("Jeskai Student") + " (2 waiting)", label("Monastery Mentor, ability 1"),
+        label("Monastery Mentor, prowess"), label("Young Pyromancer")]);
+
+    // From the bottom up: the Pyromancer's, the Mentor's prowess, the two
+    // Students', and the Mentor's other ability on top.
+    let now = |t: &Table, l: &str| t.asked().expect("asked").1.iter().position(|o| *o == l).unwrap_or_else(|| panic!("{l}: {:?}", t.asked()));
+    for l in [label("Young Pyromancer"), label("Monastery Mentor, prowess"),
+              label("Jeskai Student") + " (2 waiting)", label("Jeskai Student")] {
+        let pick = now(&t, &l);
+        t.pick(pick);
+    }
+    assert_eq!(t.asked(), None, "the last one needs no question");
+    let stack = t.stack();
+    assert_eq!((stack[0], stack[1], stack[2], stack[5]), (spell, pyromancer, mentor, mentor));
+    let mut students = [stack[3], stack[4]];
+    students.sort();
+    assert_eq!(students, [first, second]);
+
+    // They resolve from the top: the Monk comes first, when nothing has been
+    // pumped, and the Mentor's own prowess after the Students'.
+    let resolve = |t: &mut Table| { let n = t.s.stack.len(); while t.s.stack.len() == n { t.step(Action::PassPriority); } };
+    let powers = |t: &Table| [first, second, mentor].map(|id| t.s.computed_power(id).unwrap());
+    let creatures = |t: &Table| t.s.objects.count_in_zone(Zone::Battlefield);
+    let mut seen = Vec::new();
+    for _ in 0..5 {
+        resolve(&mut t);
+        let [a, b, m] = powers(&t);
+        seen.push((creatures(&t), a + b, m));
+    }
+    assert_eq!(seen, [(5, 2, 2), (5, 3, 2), (5, 4, 2), (5, 4, 3), (6, 4, 3)]);
+    assert_eq!(t.stack(), [spell], "the Monk was not there for the cast, so its prowess is not set off");
+}
+
+/// Two instances of prowess on one creature are alike, and so are those of
+/// two creatures nothing tells apart. Those of creatures that differ are not.
+#[test]
+fn alike_prowess_abilities_are_not_asked_about() {
+    use arcana_core::effects::KeywordAbility::Prowess;
+    let table = |change: fn(&mut GameObject)| {
+        let (mut t, c) = Table::new(&[STUDENT, DIVINATION], &[]);
+        let ids = [0, 1].map(|_| t.put(c[0], 0, Zone::Battlefield));
+        change(t.s.objects.get_mut(ids[1]).unwrap());
+        t.begin(c[1], FOR_DIVINATION);
+        (t.asked().map(|a| a.1), t.stack().len() - 1)
+    };
+    assert_eq!(table(|_| {}), (None, 2));
+    assert_eq!(table(|o| o.status.tapped = true), (Some(vec![
+        "Jeskai Student 1/3: Divination was cast".into(), "Jeskai Student 1/3, tapped: Divination was cast".into()]), 0));
+
+    let (mut t, c) = Table::new(&[STUDENT, DIVINATION], &[]);
+    let one = t.put(c[0], 0, Zone::Battlefield);
+    t.s.objects.get_mut(one).unwrap().characteristics.keywords.push(Prowess);
+    t.begin(c[1], FOR_DIVINATION);
+    assert_eq!((t.asked(), t.stack()[1..].to_vec()), (None, vec![one, one]));
 }

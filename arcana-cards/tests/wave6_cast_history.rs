@@ -372,7 +372,11 @@ fn flurry_triggers_on_second_spell_only_and_aligned_heart_mints_native_prowess_m
         .find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == b3))
         .unwrap();
     let (s, _) = engine::step(s, c3, &reg);
-    assert_eq!(s.stack_size(), 1, "spell 3 must NOT trigger Flurry again");
+    // The spell and the token's prowess trigger, which uses the stack (A1.5dv).
+    assert_eq!(s.stack_size(), 2, "spell 3 must NOT trigger Flurry again");
+    assert_eq!(s.computed_power(tok_id), Some(1), "not pumped while the trigger waits");
+    let s = pass_both(s, &reg);
+    assert_eq!(s.stack_size(), 1, "the prowess trigger resolved above the spell");
     assert_eq!(s.computed_power(tok_id), Some(2), "Monk token prowess pumped on noncreature cast");
 }
 
@@ -579,7 +583,8 @@ fn reverberating_summons_animates_and_doctor_strange_requires_noncreature_cast()
             .find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == b))
             .unwrap();
         let (ns, _) = engine::step(s, c, &reg);
-        s = pass_both(ns, &reg);
+        // Doctor Strange's prowess trigger resolves first, then the Balm.
+        s = pass_both(pass_both(ns, &reg), &reg);
     }
     assert!(s.stack_is_empty());
 

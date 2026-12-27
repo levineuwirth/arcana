@@ -115,6 +115,7 @@ fn keyword(name: &str) -> Option<KeywordAbility> {
         "flash" => K::Flash,
         "defender" => K::Defender,
         "shroud" => K::Shroud,
+        "prowess" => K::Prowess,
         _ => return None,
     })
 }
@@ -659,15 +660,22 @@ impl<'a> Game<'a> {
         }
         // The engine numbers a card's abilities as they are printed, so with
         // every line of the card's that is waiting named, the lines in order
-        // are the numbers in order.
+        // are the numbers in order. One the engine makes from a keyword, as it
+        // does prowess, is not among them, and a card prints its keywords
+        // first.
         let mut lines: Vec<u64> = order.iter().filter(|w| w.trigger == next.trigger).filter_map(|w| w.line).collect();
-        let mut ids: Vec<_> = fit.iter().map(|&i| options[i].trigger_id).collect();
+        let mut ids: Vec<_> = fit.iter().map(|&i| {
+            let (source, id) = (options[i].source, options[i].trigger_id);
+            let numbered = self.state.object_or_lki(source).and_then(|o| self.registry.get(o.card_id))
+                .is_some_and(|d| d.triggered_abilities.iter().any(|a| a.id == id));
+            (numbered, id)
+        }).collect();
         lines.sort_unstable();
         lines.dedup();
         ids.sort_unstable();
         ids.dedup();
         if let (Some(line), true) = (next.line, lines.len() == ids.len()) {
-            let known: Vec<_> = lines.into_iter().zip(ids).collect();
+            let known: Vec<_> = lines.into_iter().zip(ids.into_iter().map(|(_, id)| id)).collect();
             let id = known.iter().find(|(l, _)| *l == line).expect("its own line is listed").1;
             fit.retain(|&i| options[i].trigger_id == id);
             if let Some(&i) = fit.first() {

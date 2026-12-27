@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! A1.5le: cards that print prowess or cascade as their own keyword have it.
-//! Prowess is `KeywordAbility::Prowess` and nothing more: the engine gives
-//! +1/+1 when the creature's controller casts a noncreature spell (CR
-//! 702.108a). Cascade is the keyword and one `keywords::cascade_trigger_def`
+//! Prowess is `KeywordAbility::Prowess` and nothing more: the engine puts
+//! the trigger on the stack when the creature's controller casts a
+//! noncreature spell, and it resolves as +1/+1 (CR 702.108a). Cascade is the keyword and one `keywords::cascade_trigger_def`
 //! for each printed instance (CR 702.85a, 702.85c). A token made "with
 //! prowess" has the keyword too.
 
@@ -136,6 +136,26 @@ fn settle(mut s: GameState) -> GameState {
     panic!("the stack never emptied: {:?}", s.pending_choice);
 }
 
+/// Pass, and answer what is asked with yes or the first option, until only
+/// spells are left on the stack.
+fn resolve_triggers(mut s: GameState) -> GameState {
+    for _ in 0..60 {
+        let triggers = s.stack_entries().iter()
+            .any(|e| matches!(e.kind, StackEntryKind::TriggeredAbility { .. }));
+        if !triggers && s.pending_choice.is_none() { return s; }
+        s = if s.pending_choice.is_some() {
+            let legal = legal_actions(&s, catalog());
+            let yes = legal.iter().find(|a| matches!(a,
+                Action::SubmitResolutionChoice { response: ChoiceResponse::YesNo { answer: true }, .. }));
+            let a = yes.or(legal.first()).expect("an answer").clone();
+            engine::step(s, a, catalog()).0
+        } else {
+            act(s, "a pass", |a| matches!(a, Action::PassPriority))
+        };
+    }
+    panic!("the triggers never resolved: {:?}", s.pending_choice);
+}
+
 fn prowess_count(c: &Characteristics) -> usize {
     c.keywords.iter().filter(|k| matches!(k, KeywordAbility::Prowess)).count()
 }
@@ -178,6 +198,10 @@ fn prowess_pumps_for_a_noncreature_spell_of_your_own() {
             }
             let card = put_card(&mut s, caster, Zone::Hand(caster), spell);
             let s = cast(s, card);
+            // Prowess uses the stack (A1.5dv): nothing until its trigger resolves.
+            let early = s.computed_power(it).expect("a power") - before;
+            if early != 0 { wrong.push(format!("{name}: {early:+} before anything resolved")); }
+            let s = resolve_triggers(s);
             let got = s.computed_power(it).expect("a power") - before;
             if got != pump { wrong.push(format!("{name}: {got:+} for {spell} cast by player {caster}")); }
         }

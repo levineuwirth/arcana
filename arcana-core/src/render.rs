@@ -96,8 +96,8 @@ pub fn describe_event(
 /// What to call each of the waiting triggered abilities a player may put on
 /// the stack next. The engine has no text for a triggered ability, so it is
 /// its source's name, which of its abilities it is when two of them wait
-/// ("ability 2", in printed order), and what set it off. No two labels are
-/// the same.
+/// ("prowess", or "ability 2" in printed order), and what set it off. No two
+/// labels are the same.
 fn waiting_trigger_labels(
     state: &GameState, registry: &CardRegistry, options: &[crate::actions::WaitingTrigger],
 ) -> Vec<String> {
@@ -109,7 +109,11 @@ fn waiting_trigger_labels(
         if options.iter().any(|p| p.source == o.source && p.trigger_id != o.trigger_id) {
             let printed = state.object_or_lki(o.source).and_then(|x| registry.get(x.card_id))
                 .and_then(|def| def.triggered_abilities.iter().position(|a| a.id == o.trigger_id));
-            if let Some(n) = printed { let _ = write!(s, ", ability {}", n + 1); }
+            if let Some(n) = printed {
+                let _ = write!(s, ", ability {}", n + 1);
+            } else if o.trigger_id == crate::engine::PROWESS_TRIGGER_ID {
+                s += ", prowess";
+            }
         }
         if let Some(why) = state.pending_trigger_queue.get(o.at[0]).and_then(|t| what_happened(&t.trigger_event, &named, who)) {
             let _ = write!(s, ": {why}");
