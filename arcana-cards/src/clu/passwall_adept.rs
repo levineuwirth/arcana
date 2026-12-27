@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Passwall Adept — `{1}{U}` 1/3 blue Human Wizard. "{2}{U}: Target creature
 //! can't be blocked this turn."
-//!
-//! GAP: "Can't be blocked this turn" is not expressible — no Effect variant
-//! for granting unblockability.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -59,9 +57,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No Effect::CantBeBlocked variant — unblockability not modeled.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::CantBeBlocked {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }

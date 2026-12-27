@@ -3071,6 +3071,14 @@ mod tests {
     /// passed; the other agrees to 933 and at 934, in turn 46's combat damage
     /// step, takes another of the same six targets, which it now lists by id.
     /// They are re-recorded at 1067 and 1096 decisions.
+    /// Searing Barb's "If it's a creature, it can't block this turn" was left
+    /// out and is now written (A1.5ly). The game with plays never casts the
+    /// card and is unchanged. In the other the card is in seat 0's hand from
+    /// turn 35, where the rollouts can cast it: the game agrees to decision
+    /// 830 and at 831, in turn 43's draw step, taps another Mountain; at 903,
+    /// in turn 45, the card goes at Mana Skimmer where it went at the player.
+    /// It is re-recorded at 1449 decisions, won by the other seat. Putting
+    /// that one card file back reproduces 1096 bit for bit.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -3091,9 +3099,9 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1096, GameResult::Win(0)));
-        assert_eq!(every.2, 0xd6ee_c7d9_9d9f_dfc2, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0x6322_8a1c_d1e4_0aa6, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1449, GameResult::Win(1)));
+        assert_eq!(every.2, 0xecf0_1b1a_b6e3_c38b, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0x28a3_6f3d_9f3a_1d9e, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and

@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Thundersong Trumpeter — `{R}{W}` 2/1 red/white Human Soldier.
 //! `{T}: Target creature can't attack or block this turn.`
-//!
-//! GAP: "can't attack or block this turn" — ForbidAttacking only
-//! prevents attacking; no "can't block" variant exists.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -56,13 +53,17 @@ fn forbid_attack_and_block(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    // ForbidAttacking is partial; "can't block" has no Effect variant.
-    // GAP: "can't block this turn" not modeled.
-    vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]
+    vec![
+        Effect::ForbidAttacking {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
+        Effect::ForbidBlocking {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

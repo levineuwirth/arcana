@@ -56,5 +56,5 @@ fn prevent_blocking(
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]
+    vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]
 }

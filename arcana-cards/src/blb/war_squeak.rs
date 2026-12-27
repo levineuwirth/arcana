@@ -5,9 +5,9 @@
 //!  controls can't block this turn. Enchanted creature gets +1/+1 and has
 //!  haste."
 //!
-//! ETB installs +1/+1 (`attached_pt`) and haste (`attached_keyword`). The ETB
-//! targeted "target creature an opponent controls can't block this turn" is
-//! GAP'd (the ETB trigger carries no target in the demonstrated Aura pattern).
+//! ETB installs +1/+1 (`attached_pt`) and haste (`attached_keyword`). The printed
+//! ETB trigger, "target creature an opponent controls can't block this turn",
+//! is a second trigger with its own target.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -15,7 +15,10 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -46,8 +49,34 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // The printed ETB trigger, with its own target.
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                intervening_if: None,
+                effect: etb_cant_block,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
+}
+
+fn etb_cant_block(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ForbidBlocking {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }
 
 fn etb_install(
@@ -55,8 +84,6 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: ETB "target creature an opponent controls can't block this turn" —
-    // the ETB trigger carries no target requirement in the Aura pattern.
     vec![
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_pt(

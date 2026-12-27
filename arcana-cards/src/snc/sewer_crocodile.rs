@@ -4,10 +4,10 @@
 //! "{3}{U}: This creature can't be blocked this turn. This ability costs {3} less to activate if
 //! there are five or more mana values among cards in your graveyard."
 //!
-//! GAP: "Can't be blocked" not expressible. Dynamic cost reduction based on graveyard mana value
-//! count also not expressible.
+//! GAP: dynamic cost reduction based on graveyard mana value count is not expressible.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -53,9 +53,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Can't be blocked" not expressible; no Effect variant.
-    Vec::new()
+    vec![Effect::CantBeBlocked {
+        target: ctx.source,
+        duration: Duration::EndOfTurn,
+    }]
 }

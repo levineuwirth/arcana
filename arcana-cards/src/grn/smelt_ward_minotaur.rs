@@ -68,7 +68,5 @@ fn forbid_blocking(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]
-    // GAP: ForbidAttacking prevents attacking; "can't block" is not separately modeled.
-    // Using ForbidAttacking as closest available effect.
+    vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]
 }

@@ -66,5 +66,5 @@ fn on_attack(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]
+    vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]
 }

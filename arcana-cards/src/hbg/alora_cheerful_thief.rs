@@ -4,10 +4,11 @@
 //! "Whenever you attack, up to one target attacking creature can't be blocked this turn.
 //! At the beginning of the next end step, return that creature to its owner's hand.
 //! If you do, a creature of your choice an opponent controls perpetually gets -1/-0."
-//! GAP: "can't be blocked" effect, perpetual -1/-0 debuff, and multi-step conditional
-//! not in engine effect catalog. Best-effort: bounce the targeting creature at next end step.
+//! GAP: the perpetual -1/-0 and its "if you do" are not in the engine. The targeted
+//! creature can't be blocked and returns to its owner's hand at the next end step.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -63,16 +64,20 @@ fn on_attack(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked" and perpetual -1/-0 not in engine.
-    // Best-effort: schedule a bounce at end step.
-    if let Some(TargetChoice::Object(_id)) = trig.targets.targets.first() {
-        vec![Effect::DelayedAction {
-            source: trig.source,
+    // GAP: the perpetual -1/-0 is not in the engine.
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![
+        Effect::CantBeBlocked {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
+        Effect::DelayedAction {
+            source: *id,
             controller: trig.controller,
             when: DelayedWhen::NextEndStep,
             action: DelayedAction::ReturnToHand,
-        }]
-    } else {
-        Vec::new()
-    }
+        },
+    ]
 }

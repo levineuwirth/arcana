@@ -1,26 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ahn-Crop Crasher — AKH uncommon. `{2}{R}` 3/2 Minotaur Warrior with
-//! Menace, plus a triggered ability that hobbles a chosen creature
-//! for the turn (stubbed — see below). The seed's touchstone for
+//! Menace. "You may exert this creature as it attacks. When you do,
+//! target creature can't block this turn." The seed's touchstone for
 //! CR 702.110 Menace.
 //!
-//! # Scope compression
-//!
-//! The printed oracle includes a second ability: "Whenever Ahn-Crop
-//! Crasher attacks, target creature can't block this turn." This is
-//! a triggered ability that installs a continuous "can't block"
-//! restriction until end of turn, expiring at cleanup like Prowess's
-//! +1/+1 pump. The engine doesn't yet model "can't block" continuous
-//! effects on creatures (CR 509.1c restrictions orthogonal to
-//! blocker eligibility), so the ability is deferred.
-//!
-//! TODO(menace-seed): Ahn-Crop Crasher's "target creature can't
-//! block this turn" trigger is stubbed. Land it when the engine
-//! gains support for creature-level combat-restriction continuous
-//! effects (same layer/duration shape as the Prowess pump or the
-//! Snapcaster flashback grant, but applied to a targeted creature
-//! rather than the source).
+//! The exert is `with_exert_as_it_attacks`; the "when you do" trigger
+//! matches the creature's own exert and forbids its target to block
+//! until end of turn (`Effect::ForbidBlocking`).
 //!
 //! # Rules references
 //!
@@ -37,16 +24,23 @@
 //! through the layer-aware
 //! [`arcana_core::state::GameState::has_keyword`] lookup —
 //! [`arcana_core::combat::GameState::block_constraints`] raises
-//! `min_blockers` to 2 when it sees the keyword. No per-card effect
-//! function is needed; the keyword is declarative.
+//! `min_blockers` to 2 when it sees the keyword. Menace needs no
+//! per-card effect function; the keyword is declarative.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::state::GameState;
+use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
+};
 use arcana_core::types::{
     CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ahn-Crop Crasher");
@@ -67,5 +61,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Menace],
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_exert_as_it_attacks()
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::Custom(arcana_core::triggers::self_exerted),
+                intervening_if: None,
+                effect: exert_cant_block,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement::target_creature()],
+            }),
+    )
+}
+
+fn exert_cant_block(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ForbidBlocking {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }

@@ -6,10 +6,9 @@
 //!
 //! GAP: trigger — "second spell each turn" tracking not supported; using
 //! SpellCast You OncePerTurn as best-effort.
-//! GAP: effect — "can't be blocked this turn" not expressible. Emitting counter
-//! only.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -62,10 +61,15 @@ fn second_spell_counter(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked this turn" not expressible
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+    vec![
+        Effect::AddCounters {
+            target: trig.source,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

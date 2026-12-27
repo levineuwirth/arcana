@@ -3,9 +3,9 @@
 //! Frostpeak Yeti — `{3}{U}` 3/3 Snow Creature — Yeti.
 //! `{1}{S}: This creature can't be blocked this turn.`
 //! NOTE: Snow supertype uses the Snow/Basic super. {S} snow mana cost is parsed via ManaCost.
-//! "Can't be blocked" — no Effect variant; GAP.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -52,9 +52,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No Effect::CantBeBlocked variant in the engine catalog
-    Vec::new()
+    vec![Effect::CantBeBlocked {
+        target: ctx.source,
+        duration: Duration::EndOfTurn,
+    }]
 }

@@ -3,10 +3,6 @@
 //! Grotag Thrasher — `{4}{R}` 3/3 red creature (Lizard).
 //! "Whenever this creature attacks, target creature can't block this
 //! turn."
-//!
-//! GAP: "target creature can't block this turn" — no Effect variant
-//! for blocking restriction. Using ForbidAttacking as closest
-//! approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -62,7 +58,5 @@ fn on_attacks(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "can't block this turn" — no Effect for blocking restriction;
-    // using ForbidAttacking as closest approximation.
-    vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]
+    vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]
 }

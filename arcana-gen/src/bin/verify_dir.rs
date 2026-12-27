@@ -33,7 +33,7 @@ use std::process::{Command, ExitCode};
 use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
-    control_aura_reason, control_for_the_turn_reason, damage_recipient_reason,
+    block_this_turn_reason, control_aura_reason, control_for_the_turn_reason, damage_recipient_reason,
     damage_source_reason, dynamic_literal_reason, graveyard_whose_reason, once_each_turn_reason,
     permanent_card_reason, printed_keyword_reason, side_reason, single_graveyard_reason,
     stub_reason_with_oracle, token_name_reason, type_mask_reason,
@@ -384,6 +384,7 @@ fn outcomes_batched<'a>(
             .or_else(|| side_reason(&oracle, &src))
             .or_else(|| once_each_turn_reason(&oracle, &src))
             .or_else(|| printed_keyword_reason(&oracle, &src))
+            .or_else(|| block_this_turn_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -688,6 +689,11 @@ fn verify_one(
     }
     // Layer 3n: prowess or cascade printed and left out (A1.5le).
     if let Some(reason) = printed_keyword_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3o: "can't be blocked this turn" or "can't block this turn" left
+    // out, or written with another effect (A1.5ly).
+    if let Some(reason) = block_this_turn_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

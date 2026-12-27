@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Bola Warrior — `{1}{R}` 1/1 Human Spellshaper Warrior.
 //! `{R}, {T}, Discard a card: Target creature can't block this turn.`
-//! GAP: ActivationCost has no "discard a card" field (non-self discard cost);
-//! also no Effect variant for "can't block this turn".
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,6 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}").unwrap(),
                     tap: true,
+                    discard_other: Some(ObjectFilter::default()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],
@@ -57,10 +57,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_block(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: ActivationCost has no "discard a card" field (non-self discard cost).
-    // GAP: No Effect variant for "target creature can't block this turn".
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ForbidBlocking {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }

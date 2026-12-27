@@ -5,10 +5,10 @@
 //! creature and it can't be blocked this turn."
 //!
 //! GAP: intervening_if — "if at least four mana was spent" not expressible.
-//! GAP: effect — "can't be blocked this turn" (self unblockable) not expressible.
-//! Emitting counter only as best-effort.
+//! The counter and the evasion are emitted without that condition.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -60,10 +60,15 @@ fn noncreature_cast_counter(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: effect — "can't be blocked this turn" not expressible
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+    vec![
+        Effect::AddCounters {
+            target: trig.source,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

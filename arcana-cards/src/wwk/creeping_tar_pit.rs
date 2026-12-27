@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Creeping Tar Pit — Worldwake-style creature-land. "This land enters tapped." Taps for
 //! its colors, and "{1}{U}{B}: until end of turn this land becomes a 3/2
-//! creature. It's still a land." ("can't be blocked this turn" is GAP'd.) Animation reuses the
+//! creature. It's still a land. It can't be blocked this turn." Animation reuses the
 //! add_type + set_pt (+ grant_keyword) layer idiom (cf. Crew).
 
 use arcana_core::effects::Effect;
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: add_black,
             })
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{1}{U}{B}: This land becomes a 3/2 creature until end of turn.".into(),
+                text: "{1}{U}{B}: This land becomes a 3/2 creature until end of turn. It can't be blocked this turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{U}{B}").expect("valid cost"),
                     ..Default::default()
@@ -71,6 +71,7 @@ fn animate(_s: &GameState, ctx: &ActivationContext, _r: &CardRegistry) -> Vec<Ef
     vec![
         Effect::InstallContinuousEffect { effect: ContinuousEffect::add_type(ctx.source, ctx.source, TypeLine::CREATURE.into(), Duration::EndOfTurn) },
         Effect::InstallContinuousEffect { effect: ContinuousEffect::set_pt(ctx.source, ctx.source, 3, 2, Duration::EndOfTurn) },
+        Effect::CantBeBlocked { target: ctx.source, duration: Duration::EndOfTurn },
     ]
 }
 
