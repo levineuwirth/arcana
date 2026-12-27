@@ -14,13 +14,14 @@ use std::sync::OnceLock;
 use arcana_core::actions::Action;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::engine;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCostComponent as P;
 use arcana_core::objects::{GameObject, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{Color, ManaColor};
+use arcana_core::types::{Color, ManaColor, PlayerId};
 use arcana_core::zones::Zone;
 
 const CONVOKE: [&str; 36] = [
@@ -245,4 +246,114 @@ fn the_creatures_that_pay_stay_on_the_battlefield() {
     let card = catalog().card_id_by_name("Martyr's Soul").unwrap();
     let soul = s.objects.objects_in_zone(Zone::Battlefield).find(|o| o.card_id == card).expect("it entered").id;
     assert_eq!(s.computed_power(soul), Some(5), "3/2 with two +1/+1 counters");
+}
+
+/// The cards that watch for you casting "a spell that has convoke".
+const WATCHERS: [&str; 3] = ["Joyful Stormsculptor", "Kasla, the Broken Halo", "Saint Traft and Rem Karolus"];
+
+/// `player`'s main phase, with `name` in their hand and the mana to pay all
+/// of its cost, which has no color but `color`. Player 0 has `watcher` out,
+/// tapped, so nobody has a creature that could convoke.
+fn watched(watcher: &str, name: &str, color: ManaColor, player: PlayerId) -> (GameState, ObjectId, ObjectId) {
+    let mut s = GameState::new(2, 42);
+    s.turn.turn_number = 3;
+    s.turn.active_player = player;
+    s.turn.phase = Phase::PreCombatMain;
+    s.turn.step = Step::Main;
+    s.priority.give_to(player);
+    for _ in 0..8 {
+        let id = put(&mut s, Zone::Library(0), "Forest");
+        s.player_mut(0).library_top_to_bottom.push(id);
+    }
+    let watcher = put(&mut s, Zone::Battlefield, watcher);
+    s.objects.get_mut(watcher).unwrap().status.tapped = true;
+    let spell = put(&mut s, Zone::Hand(player), name);
+    let o = s.objects.get_mut(spell).unwrap();
+    (o.owner, o.controller) = (player, player);
+    let cost = def(name).base_characteristics.mana_cost.as_ref().expect("a cost").mana_value();
+    s.player_mut(player).mana_pool.add_mana(color, cost, NULL_OBJECT_ID);
+    (s, watcher, spell)
+}
+
+/// Cast `spell` with mana only, and say how often `watcher` triggered.
+fn cast_with_mana(s: &GameState, watcher: ObjectId, spell: ObjectId) -> (GameState, usize) {
+    let cast = a_cast(s, spell).expect("a cast");
+    assert!(matches!(&cast, Action::CastSpell { cost_reductions, .. } if cost_reductions.convoke_taps.is_none()));
+    let s = engine::step(s.clone(), cast, catalog()).0;
+    let triggers = s.stack.iter().filter(|e| e.source == watcher).count();
+    assert_eq!(s.stack_size(), 1 + triggers, "the spell and what it triggered");
+    (s, triggers)
+}
+
+/// Has the ability of `watcher` done what it says, once: a damage to the
+/// opponent, a card drawn, or itself untapped?
+fn has_acted(watcher: &str, id: ObjectId, s: &GameState) -> bool {
+    let done = (
+        20 - s.player(1).life,
+        s.objects.objects_in_zone(Zone::Hand(0)).count(),
+        !s.objects.get(id).unwrap().is_tapped(),
+    );
+    s.player(0).life == 20 && done == match watcher {
+        "Joyful Stormsculptor" => (1, 0, false),
+        "Kasla, the Broken Halo" => (0, 1, false),
+        _ => (0, 0, true),
+    }
+}
+
+/// "Whenever you cast a spell that has convoke" asks what the spell has, not
+/// who paid: it triggers on Siege Wurm paid with mana alone. It doesn't on
+/// Grizzly Bears, nor on an opponent's Siege Wurm.
+#[test]
+fn a_spell_that_has_convoke_is_seen_when_mana_pays_for_it() {
+    let mut wrong = Vec::new();
+    for watcher in WATCHERS {
+        let (s, id, spell) = watched(watcher, "Siege Wurm", ManaColor::Green, 0);
+        let (s, triggers) = cast_with_mana(&s, id, spell);
+        if triggers != 1 { wrong.push(format!("{watcher}: triggers {triggers} times on Siege Wurm")); }
+        if !has_acted(watcher, id, &settle(s)) { wrong.push(format!("{watcher}: does nothing on Siege Wurm")); }
+
+        for (name, player) in [("Grizzly Bears", 0), ("Siege Wurm", 1)] {
+            let (s, id, spell) = watched(watcher, name, ManaColor::Green, player);
+            let (_, triggers) = cast_with_mana(&s, id, spell);
+            if triggers != 0 { wrong.push(format!("{watcher}: triggers on player {player}'s {name}")); }
+        }
+    }
+    assert!(wrong.is_empty(), "{} wrong: {wrong:#?}", wrong.len());
+}
+
+/// It is the spell as it is on the stack that is asked, not its printed text:
+/// Grizzly Bears that something gives convoke are seen, and a Siege Wurm that
+/// has lost it isn't.
+#[test]
+fn convoke_is_read_from_the_spell_as_it_is_now() {
+    let gains = |id| ContinuousEffect::grant_keyword(NULL_OBJECT_ID, id, KeywordAbility::Convoke, Duration::EndOfTurn);
+    let loses = |id| ContinuousEffect::lose_all_abilities(NULL_OBJECT_ID, id, Duration::EndOfTurn);
+    let mut wrong = Vec::new();
+    for watcher in WATCHERS {
+        for (name, change, seen) in [
+            ("Grizzly Bears", &gains as &dyn Fn(ObjectId) -> ContinuousEffect, 1),
+            ("Siege Wurm", &loses, 0),
+        ] {
+            let (mut s, id, spell) = watched(watcher, name, ManaColor::Green, 0);
+            // The spell is a new object on the stack, the same one each time.
+            let on_stack = cast_with_mana(&s, id, spell).0.stack[0].id;
+            s.add_continuous_effect(change(on_stack));
+            let (s, triggers) = cast_with_mana(&s, id, spell);
+            assert_eq!(s.has_keyword(on_stack, &KeywordAbility::Convoke), seen == 1, "{name} has been changed");
+            if triggers != seen { wrong.push(format!("{watcher}: triggers {triggers} times on {name}")); }
+        }
+    }
+    assert!(wrong.is_empty(), "{} wrong: {wrong:#?}", wrong.len());
+}
+
+/// Kasla has convoke and asks for "another spell": casting her triggers
+/// nothing, and a second Kasla triggers the first.
+#[test]
+fn kasla_sees_another_kasla_and_not_herself() {
+    let kasla = "Kasla, the Broken Halo";
+    for (watcher, seen) in [("Grizzly Bears", 0), (kasla, 1)] {
+        let (mut s, id, spell) = watched(watcher, kasla, ManaColor::Blue, 0);
+        for c in [ManaColor::Red, ManaColor::White] { s.player_mut(0).mana_pool.add_mana(c, 1, NULL_OBJECT_ID); }
+        assert_eq!(cast_with_mana(&s, id, spell).1, seen, "{watcher} is out");
+    }
 }

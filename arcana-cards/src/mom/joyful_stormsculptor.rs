@@ -6,17 +6,19 @@
 //!  Whenever you cast a spell that has convoke, this creature deals 1 damage to
 //!  each opponent and each battle they protect."
 //!
-//! No keyword line. The ETB mints two 1/1 blue-and-red Elemental tokens. The
-//! convoke-spell trigger cannot be filtered ("a spell that has convoke" has no
-//! spell-keyword filter), so firing on every spell would be materially wrong —
-//! the trigger effect is GAP'd. ("Each battle they protect" is also unmodeled.)
+//! No keyword line. The ETB mints two 1/1 blue-and-red Elemental tokens.
+//!
+//! GAP: "each battle they protect" — the engine doesn't keep who protects a
+//!      battle, so the damage is dealt to opponents only.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -55,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
+                    filter: Some(ObjectFilter::new().with_keyword(KeywordAbility::Convoke)),
                     caster: ControllerConstraint::You,
                 },
                 intervening_if: None,
@@ -97,9 +99,9 @@ fn etb_make_elementals(
     ]
 }
 
-fn convoke_damage(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "a spell that has convoke" cannot be filtered (no spell-keyword spell
-    // filter); firing 1 damage on every spell cast would be materially wrong.
-    // "Each battle they protect" is also unmodeled.
-    Vec::new()
+fn convoke_damage(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    script::opponents(state, trig.controller)
+        .into_iter()
+        .map(|p| Effect::DealDamage { source: trig.source, target: DamageTarget::Player(p), amount: 1 })
+        .collect()
 }
