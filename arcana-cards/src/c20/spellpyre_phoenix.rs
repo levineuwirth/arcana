@@ -6,7 +6,7 @@
 //! "At the beginning of each end step, if you cycled two or more cards this
 //! turn, return this card from your graveyard to your hand."
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -46,16 +46,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: etb_return_spell,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // GAP: "with a cycling ability" sub-filter is not expressible;
-                // restricting to instant-or-sorcery cards in your graveyard.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::new()
                             .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
+                            .with_keyword_kind(KeywordKind::Cycling)
                             .controlled_by(ControllerConstraint::You),
                     },
-                    count: TargetCount::UpTo(1),
+                    count: TargetCount::Exactly(1),
                     controller: None,
                 }],
             })
@@ -83,7 +82,11 @@ fn etb_return_spell(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToHand { target: *id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardToHand { target: *id }),
+        otherwise: None,
+    }]
 }
 
 fn return_self_from_graveyard(

@@ -5,21 +5,20 @@
 //!  toxic, that creature gains hexproof until end of turn. Enchanted creature
 //!  gets +2/+2."
 //!
-//! ETB installs +2/+2 (`attached_pt`). The conditional "if enchanted creature
-//! has toxic, gains hexproof until end of turn" is GAP'd (no host-keyword
-//! intervening-if for the enchanted creature). Flash is a usable keyword.
+//! +2/+2 is a static ability, so it doesn't wait on the trigger, which has
+//! an intervening-if (CR 603.4).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,11 +38,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Creature)
+            .with_static(vec![ContinuousEffect::attached_pt(
+                NULL_OBJECT_ID,
+                2,
+                2,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install,
+                intervening_if: Some(enchanted_creature_has_toxic),
+                effect: hexproof_this_turn,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -51,19 +56,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_install(
-    _state: &GameState,
+/// The creature the Aura is on, or was on as it left.
+fn enchanted(state: &GameState, aura: ObjectId) -> Option<ObjectId> {
+    state.object_or_lki(aura).and_then(|o| o.attached_to)
+}
+
+fn enchanted_creature_has_toxic(
+    state: &GameState,
+    source: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    enchanted(state, source).is_some_and(|c| state.has_keyword_kind(c, KeywordKind::Toxic))
+}
+
+fn hexproof_this_turn(
+    state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if enchanted creature has toxic, that creature gains hexproof until
-    // end of turn" — conditional host-keyword ETB grant is not expressible.
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_pt(
-            trig.source,
-            2,
-            2,
-            Duration::WhileSourceOnBattlefield,
-        ),
+    let Some(target) = enchanted(state, trig.source) else { return Vec::new(); };
+    vec![Effect::GrantKeyword {
+        target,
+        keyword: KeywordAbility::Hexproof,
+        duration: Duration::EndOfTurn,
     }]
 }

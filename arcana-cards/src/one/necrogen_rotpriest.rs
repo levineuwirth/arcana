@@ -9,14 +9,9 @@
 //! The "additional poison counter" trigger effect is wired via
 //!      Effect::GivePlayerCounters { player: trig.damaged_player(), kind: Poison,
 //!      count: 1 }.
-//! GAP: the trigger's "with toxic" source restriction is dropped (Toxic is a
-//!      parametrized keyword that can't be filtered generically) — it fires on
-//!      any creature you control dealing combat damage to a player.
-//! Partial: the activated ability's "with toxic" restriction is likewise dropped;
-//!      it targets a creature you control.
 
 use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, KeywordKind};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -62,7 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
                     source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .with_keyword_kind(KeywordKind::Toxic),
                     target_filter: TargetFilter::Player,
                     combat_only: true,
                 },
@@ -80,7 +76,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                            .with_keyword_kind(KeywordKind::Toxic),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

@@ -10,11 +10,9 @@
 //! Two tap-for-mana mana abilities are wired. "Any color" is modeled as
 //! colorless mana (the catalog's fidelity convention — no any-color
 //! choice primitive); the graveyard-cast spend restriction on the
-//! second is also a fidelity gap. The third ability is GAP'd: a target
-//! card in exile filtered by "has flashback" is not expressible, and
-//! there is no return-from-exile-to-hand effect.
+//! second is also a fidelity gap.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordKind};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -22,7 +20,11 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rootcoil Creeper");
@@ -66,12 +68,43 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: false,
                 face_gate: None,
                 effect: add_two,
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{G}{U}, {T}, Exile this creature: Return target card with flashback you own from exile to your hand.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{G}{U}").expect("valid cost"),
+                    tap: true,
+                    exile_self: true,
+                    ..ActivationCost::default()
+                },
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Card {
+                        zone: Zone::Exile,
+                        // A card exiled face down has no characteristics
+                        // (CR 406.3a), and so no flashback.
+                        filter: ObjectFilter {
+                            custom: Some(|card, _| !card.status.face_down),
+                            ..ObjectFilter::default()
+                        }
+                        .with_keyword_kind(KeywordKind::Flashback),
+                    }
+                    .owned_by(ControllerConstraint::You),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: return_from_exile,
             }),
-        // GAP: "{G}{U}, {T}, Exile this creature: Return target card with
-        // flashback you own from exile to your hand." — "card with
-        // flashback" filter is not expressible and there is no
-        // return-from-exile-to-hand effect. Whole ability omitted.
     )
+}
+
+fn return_from_exile(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new(); };
+    vec![Effect::ReturnToHand { target: *id }]
 }
 
 fn add_one(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

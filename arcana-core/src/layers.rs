@@ -59,7 +59,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::effects::KeywordAbility;
+use crate::effects::{KeywordAbility, KeywordKind};
 use crate::objects::{Characteristics, ObjectId};
 use crate::state::GameState;
 use crate::types::*;
@@ -3855,7 +3855,8 @@ impl GameState {
         let checks_colors = filter.colors.is_some() || filter.not_colors.is_some();
         let checks_keywords = filter.keywords.is_some()
             || filter.keywords_any.is_some()
-            || filter.not_keywords.is_some();
+            || filter.not_keywords.is_some()
+            || filter.keyword_kind.is_some();
 
         let raw_needed: Option<Layer> = if checks_keywords && self.continuous_effects.may_write_keywords() {
             Some(Layer::L6Ability)
@@ -4062,11 +4063,21 @@ impl GameState {
 
     /// Does `object_id` have the given keyword (base or granted)?
     pub fn has_keyword(&self, object_id: ObjectId, kw: &KeywordAbility) -> bool {
+        self.any_keyword(object_id, |k| k == kw)
+    }
+
+    /// Does `object_id` have a keyword of this kind (base or granted),
+    /// whatever its number or cost?
+    pub fn has_keyword_kind(&self, object_id: ObjectId, kind: KeywordKind) -> bool {
+        self.any_keyword(object_id, |k| kind.includes(k))
+    }
+
+    fn any_keyword(&self, object_id: ObjectId, is: impl Fn(&KeywordAbility) -> bool) -> bool {
         if let Some(k) = self.printed_keywords_if_final(object_id) {
-            return k.contains(kw);
+            return k.iter().any(is);
         }
         self.characteristics_view_through_l6(object_id)
-            .is_some_and(|c| c.keywords.contains(kw))
+            .is_some_and(|c| c.keywords.iter().any(is))
     }
 
     /// The keyword shortcut (D42): with no effect in the list that can write
@@ -5251,6 +5262,30 @@ mod tests {
         assert_eq!(s.computed_power(my_grounded), Some(2));
         assert_eq!(s.computed_power(their_flyer), Some(2));
         assert!(!s.has_keyword(their_flyer, &KeywordAbility::Vigilance));
+    }
+
+    /// "Creatures with toxic get +1/+1", and a count of them, follow a
+    /// toxic that comes and goes (A1.5nb).
+    #[test]
+    fn a_filter_on_a_keyword_kind_follows_the_keyword() {
+        let mut s = GameState::new(2, 0);
+        let source = put_creature(&mut s, 0, 0, 0);
+        let (one, other) = (put_creature(&mut s, 0, 2, 2), put_creature(&mut s, 0, 2, 2));
+        let filter = crate::targets::ObjectFilter::creature().with_keyword_kind(KeywordKind::Toxic);
+        s.add_continuous_effect(ContinuousEffect::filtered_pump(
+            source, filter.clone(), 1, 1, Duration::WhileSourceOnBattlefield));
+        let now = |s: &GameState| (s.computed_power(one), s.computed_power(other),
+            s.count_matching_pre_pt(&filter, source, 0));
+        assert_eq!(now(&s), (Some(2), Some(2), 0));
+        s.objects.get_mut(one).unwrap().characteristics.keywords.push(KeywordAbility::Toxic(1));
+        assert_eq!(now(&s), (Some(3), Some(2), 1));
+        s.add_continuous_effect(ContinuousEffect::grant_keyword(
+            source, other, KeywordAbility::Toxic(4), Duration::EndOfTurn));
+        assert_eq!(now(&s), (Some(3), Some(3), 2));
+        s.add_continuous_effect(ContinuousEffect::lose_all_abilities(source, one, Duration::Permanent));
+        assert_eq!(now(&s), (Some(2), Some(3), 1));
+        s.continuous_effects.retain(|e| e.duration != Duration::EndOfTurn);
+        assert_eq!(now(&s), (Some(2), Some(2), 0));
     }
 
     #[test]
