@@ -12,12 +12,12 @@
 //! id or its place among the card's activated abilities.
 
 use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
-use arcana_core::combat::{AttackerDeclaration, CombatPhase, DefendingEntity};
+use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::layers::Duration;
-use arcana_core::legal_actions::legal_actions;
+use arcana_core::legal_actions::{legal_actions, legal_attack_declaration};
 use arcana_core::mana::{ManaCost, ManaCostComponent as Pip, ManaUnit};
 use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{ActivationZone, CardDefinition, CardRegistry};
@@ -74,17 +74,17 @@ impl Game<'_> {
         self.act(cast);
     }
 
-    /// The next step of a game in which nobody does anything, except that the
-    /// `attackers` attack.
+    /// The next step of a game in which nobody does anything, except that
+    /// those of the `attackers` that can attack do, on player 0's turns.
     fn drift(&mut self, attackers: &[ObjectId]) {
-        if self.s.combat.as_ref().is_some_and(|c| c.phase == CombatPhase::DeclareAttackers)
-            && self.s.pending_choice.is_none()
-        {
+        let legal = legal_actions(&self.s, self.r);
+        if legal.iter().any(|a| matches!(a, Action::DeclareAttackers { .. })) {
             let attackers = attackers.iter()
-                .map(|&attacker| AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) }).collect();
+                .map(|&attacker| AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) })
+                .filter(|a| legal_attack_declaration(&self.s, 0, std::slice::from_ref(a)).is_some())
+                .collect();
             return self.act(Action::DeclareAttackers { attackers });
         }
-        let legal = legal_actions(&self.s, self.r);
         let pass = legal.iter().find(|a| matches!(a, Action::PassPriority | Action::DeclareBlockers { .. }));
         let next = pass.or(legal.first()).expect("the game goes on").clone();
         self.act(next);

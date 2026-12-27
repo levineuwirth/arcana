@@ -52,11 +52,14 @@
 //!   instant speed even by its controller outside their main phase.
 
 mod casts;
+mod check;
 use casts::{CastWindow, cast_variants, mode_choices};
-pub(crate) use casts::{SpellFace, castable_from_there, kicker};
+pub(crate) use casts::{SpellFace, kicker};
+pub(crate) use check::{check_answer, check_attack, check_block};
+pub use check::{Illegal, check_action};
 
 use crate::actions::{Action, CastModifier, ChoiceAction};
-use crate::combat::{AttackerDeclaration, BlockerDeclaration, CombatPhase, DefendingEntity};
+use crate::combat::{AttackerDeclaration, BlockerDeclaration, CombatPhase, DefendingEntity, PendingDamagePass};
 use crate::mana::{SpendContext, enumerate_payment_plans};
 use crate::objects::ObjectId;
 use crate::priority::SpecialAction;
@@ -94,42 +97,66 @@ pub fn legal_actions(state: &GameState, registry: &CardRegistry) -> Vec<Action> 
     // computed during it can be kept until it returns.
     let legal = crate::exact::with_memo(state, |state| legal_actions_in_memo(state, registry));
     crate::diag::legal_call(legal.len());
+    // What is offered can be done. Every test that lists actions asks this.
+    if cfg!(debug_assertions) {
+        crate::exact::with_memo(state, |state| for action in &legal {
+            if let Err(why) = check_action(state, action, registry) {
+                panic!("an action on the list is not legal: {why}: {action:?}");
+            }
+        });
+    }
     legal
+}
+
+/// What a position asks for. [`legal_actions`] lists the answers and
+/// [`check_action`] judges one. Each case comes before those below it.
+enum Asked<'a> {
+    /// The answer to a choice a resolution, or a state-based action, waits for.
+    Choice(&'a crate::actions::PendingChoice),
+    /// A mulligan, a discard to hand size or who goes first.
+    Special(&'a SpecialAction),
+    /// How attackers divide their damage (CR 510.1c).
+    Damage(PendingDamagePass),
+    /// Which creatures attack, and which block.
+    Attackers,
+    Blockers,
+    /// What the player with priority does with it.
+    Priority,
+}
+
+fn asked(state: &GameState) -> Asked<'_> {
+    if let Some(choice) = &state.pending_choice { return Asked::Choice(choice); }
+    if let Some(special) = &state.priority.special_action { return Asked::Special(special); }
+    let player = state.priority_player();
+    if let Some(combat) = &state.combat {
+        match combat.pending_damage_assignment {
+            Some(pass) if player == state.active_player() => return Asked::Damage(pass),
+            _ => {}
+        }
+        if combat_declaration_pending(state, player) {
+            return if combat.phase == CombatPhase::DeclareAttackers { Asked::Attackers } else { Asked::Blockers };
+        }
+    }
+    Asked::Priority
 }
 
 fn legal_actions_in_memo(state: &GameState, registry: &CardRegistry) -> Vec<Action> {
     if state.is_game_over() {
         return Vec::new();
     }
-    // A pending mid-resolution choice preempts every other action family.
-    // Only `SubmitResolutionChoice` (with the matching id) and
-    // `Concede` are legal.
-    if state.pending_choice.is_some() {
-        return legal_resolution_choice_actions(state, registry);
-    }
     let player = state.priority_player();
-
-    if let Some(special) = &state.priority.special_action {
-        return legal_special_actions(state, player, special);
+    match asked(state) {
+        Asked::Choice(_) => legal_resolution_choice_actions(state, registry),
+        Asked::Special(special) => legal_special_actions(state, player, special),
+        Asked::Damage(_) => {
+            let mut out = enumerate_combat_damage_assignments(state);
+            out.push(Action::Concede);
+            out
+        }
+        Asked::Attackers => enumerate_attacker_declarations(state, player),
+        Asked::Blockers => enumerate_blocker_declarations(state, player),
+        Asked::Priority => legal_priority_actions(state, player, registry),
     }
-
-    // CR 510.1c — a pending combat-damage assignment preempts every
-    // priority-style action; only the AssignCombatDamage submission
-    // (plus Concede) is legal.
-    if state.combat.as_ref()
-        .and_then(|c| c.pending_damage_assignment).is_some()
-        && player == state.active_player()
-    {
-        let mut out = enumerate_combat_damage_assignments(state);
-        out.push(Action::Concede);
-        return out;
-    }
-
-    if let Some(combat_actions) = legal_combat_declaration_actions(state, player) {
-        return combat_actions;
-    }
-
-    legal_priority_actions(state, player, registry)
 }
 
 /// Fan out the real placements for a 2-destination `OrderCards` (scry / surveil /
@@ -555,6 +582,18 @@ fn consumed_object_ids(payments: &[crate::actions::AdditionalCostPayment]) -> Ve
     ids
 }
 
+/// Can `player` give up `o`, a card or permanent in `zone`, for an
+/// additional cost of casting `spell` that asks for `filter`? The spell is on
+/// the stack by then (CR 601.2a).
+fn can_give_up(
+    state: &GameState, player: PlayerId, spell: ObjectId, filter: &crate::targets::ObjectFilter,
+    zone: Zone, o: &crate::objects::GameObject,
+) -> bool {
+    o.id != spell && o.zone == zone
+        && (!zone.is_battlefield() || o.controller == player)
+        && filter.matches_with_source(o, state, spell, player)
+}
+
 /// Enumerate every legal payment option for one [`crate::registry::SpellAdditionalCost`]
 /// clause as `(extra_mana, non_mana_payments)`, excluding `object` itself
 /// and any id in `already_consumed` (from earlier conjunctive clauses).
@@ -572,18 +611,21 @@ fn enumerate_spell_additional_cost(
     if cap == 0 {
         return Vec::new();
     }
+    let candidates = |filter: &crate::targets::ObjectFilter, zone: Zone| -> Vec<ObjectId> {
+        sorted_ids_in_zone(state, zone)
+            .into_iter()
+            .filter(|id| !already_consumed.contains(id))
+            .filter(|&id| state.objects.get(id)
+                .is_some_and(|o| can_give_up(state, player, object, filter, zone, o)))
+            .collect()
+    };
     match clause {
         C::Discard { filter, count } => {
             let n = *count as usize;
             if n == 0 {
                 return vec![(crate::mana::ManaCost::default(), Vec::new())];
             }
-            let candidates: Vec<ObjectId> = sorted_ids_in_zone(state, Zone::Hand(player))
-                .into_iter()
-                .filter(|&id| id != object && !already_consumed.contains(&id))
-                .filter(|&id| state.objects.get(id)
-                    .is_some_and(|o| filter.matches_with_source(o, state, object, player)))
-                .collect();
+            let candidates = candidates(filter, Zone::Hand(player));
             enumerate_equivalence_exact(&candidates, n, cap, |&id| object_equivalence_key(state, id))
                 .into_iter()
                 .map(|combo| (
@@ -597,13 +639,7 @@ fn enumerate_spell_additional_cost(
             if n == 0 {
                 return vec![(crate::mana::ManaCost::default(), Vec::new())];
             }
-            let candidates: Vec<ObjectId> = sorted_ids_in_zone(state, Zone::Battlefield)
-                .into_iter()
-                .filter(|&id| id != object && !already_consumed.contains(&id))
-                .filter(|&id| state.objects.get(id).is_some_and(|o|
-                    o.controller == player
-                        && filter.matches_with_source(o, state, object, player)))
-                .collect();
+            let candidates = candidates(filter, Zone::Battlefield);
             enumerate_equivalence_exact(&candidates, n, cap, |&id| sacrifice_equivalence_key(state, id))
                 .into_iter()
                 .map(|combo| (
@@ -631,12 +667,7 @@ fn enumerate_spell_additional_cost(
             if n == 0 {
                 return vec![(crate::mana::ManaCost::default(), Vec::new())];
             }
-            let candidates: Vec<ObjectId> = sorted_ids_in_zone(state, Zone::Graveyard(player))
-                .into_iter()
-                .filter(|&id| id != object && !already_consumed.contains(&id))
-                .filter(|&id| state.objects.get(id)
-                    .is_some_and(|o| filter.matches_with_source(o, state, object, player)))
-                .collect();
+            let candidates = candidates(filter, Zone::Graveyard(player));
             enumerate_equivalence_exact(&candidates, n, cap, |&id| object_equivalence_key(state, id))
                 .into_iter()
                 .map(|combo| (
@@ -674,11 +705,21 @@ fn life_left_to_pay(
     (state.player(player).life.max(0) as u32).saturating_sub(total_life_paid(additional))
 }
 
+/// The mandatory additional costs of casting `object` as the face `chars`
+/// ([`crate::registry::CardDefinition::spell_additional_costs`]). They are
+/// printed on the main face and apply only to it (`def.name == chars.name`),
+/// matching [`cast_cost_delta`].
+fn mandatory_costs<'a>(
+    state: &GameState, registry: &'a CardRegistry, object: ObjectId, chars: &crate::objects::Characteristics,
+) -> &'a [crate::registry::SpellAdditionalCost] {
+    state.objects.get(object)
+        .and_then(|o| registry.get(o.card_id))
+        .filter(|def| def.name == chars.name)
+        .map_or(&[], |def| &def.spell_additional_costs)
+}
+
 /// Enumerate every legal way to satisfy the mandatory additional costs
-/// printed on `object`'s main face ([`crate::registry::CardDefinition::spell_additional_costs`]).
-///
-/// Applies only when casting the main face (`def.name == chars.name`),
-/// matching [`cast_cost_delta`]. Returns a single empty `(ManaCost::default(),
+/// ([`mandatory_costs`]). Returns a single empty `(ManaCost::default(),
 /// Vec::new())` entry when no mandatory additional cost is declared; returns
 /// an empty `Vec` when a declared mandatory cost cannot be paid.
 fn mandatory_additional_cost_variants(
@@ -688,14 +729,7 @@ fn mandatory_additional_cost_variants(
     chars: &crate::objects::Characteristics,
     player: PlayerId,
 ) -> Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> {
-    let Some(clauses) = state.objects.get(object)
-        .and_then(|o| registry.get(o.card_id))
-        .filter(|def| def.name == chars.name && !def.spell_additional_costs.is_empty())
-        .map(|def| &def.spell_additional_costs)
-    else {
-        return vec![(crate::mana::ManaCost::default(), Vec::new())];
-    };
-
+    let clauses = mandatory_costs(state, registry, object, chars);
     let mut acc: Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> =
         vec![(crate::mana::ManaCost::default(), Vec::new())];
     let life = state.player(player).life;
@@ -926,14 +960,7 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
             // can actually afford the (mana) cost — otherwise the
             // pay-branch hits the solver with no valid plan and panics
             // in `auto_pay_ward_cost`. Mirrors the `OptionalCost` gate.
-            let can_pay = !crate::mana::enumerate_payment_plans(
-                cost,
-                &state.player(pending.choosing_player).mana_pool,
-                life_left_to_pay(state, pending.choosing_player, &[]),
-                /*x_value=*/ None,
-                &crate::mana::SpendContext::unrestricted(),
-            ).is_empty();
-            if can_pay {
+            if can_pay_mana(state, pending.choosing_player, cost) {
                 out.push(Action::SubmitResolutionChoice {
                     id,
                     response: ChoiceResponse::PayOrDecline { pay: true },
@@ -945,42 +972,8 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
             });
         }
         ChoiceKind::OptionalCost { cost } => {
-            // Decline is always available. Offer pay only if the
-            // chooser actually has the resources — CR 119.4 / mana
-            // solver legality.
-            let can_pay = match cost {
-                crate::actions::OptionalPaymentKind::Mana(mc) => {
-                    !crate::mana::enumerate_payment_plans(
-                        mc,
-                        &state.player(pending.choosing_player).mana_pool,
-                        life_left_to_pay(state, pending.choosing_player, &[]),
-                        /*x_value=*/ None,
-                        &crate::mana::SpendContext::unrestricted(),
-                    ).is_empty()
-                }
-                crate::actions::OptionalPaymentKind::Life(amount) => {
-                    state.player(pending.choosing_player).life
-                        >= *amount as i32
-                }
-                crate::actions::OptionalPaymentKind::Energy(amount) => {
-                    state.player(pending.choosing_player).energy >= *amount
-                }
-                // Same candidate predicate as push_sacrifice_choice, so
-                // "pay" is offered iff the sacrifice will find a target.
-                crate::actions::OptionalPaymentKind::Sacrifice(sf) => {
-                    let filter = sf.to_object_filter();
-                    let chooser = pending.choosing_player;
-                    state.objects.iter().any(|o| o.is_permanent_on_battlefield()
-                        && o.controller == chooser
-                        && filter.matches(o, state, chooser))
-                }
-                crate::actions::OptionalPaymentKind::Discard(n) => {
-                    *n > 0 && sorted_ids_in_zone(
-                        state, Zone::Hand(pending.choosing_player),
-                    ).len() as u32 >= *n
-                }
-            };
-            if can_pay {
+            // Decline is always available, paying only if the chooser can.
+            if can_pay_optional(state, pending.choosing_player, cost) {
                 out.push(Action::SubmitResolutionChoice {
                     id,
                     response: ChoiceResponse::OptionalCost { pay: true },
@@ -1089,6 +1082,35 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
     // Concede is always legal (spec §41.6 R3).
     out.push(Action::Concede);
     out
+}
+
+/// Can `player` pay `cost` from their pool, and life for its Phyrexian
+/// symbols?
+fn can_pay_mana(state: &GameState, player: PlayerId, cost: &crate::mana::ManaCost) -> bool {
+    crate::mana::can_afford(
+        cost, &state.player(player).mana_pool, life_left_to_pay(state, player, &[]),
+        /*x_value=*/ None, &SpendContext::unrestricted())
+}
+
+/// Does `player` have what an optional cost asks for (CR 119.4 for life)?
+fn can_pay_optional(
+    state: &GameState, player: PlayerId, cost: &crate::actions::OptionalPaymentKind,
+) -> bool {
+    use crate::actions::OptionalPaymentKind as P;
+    match cost {
+        P::Mana(cost) => can_pay_mana(state, player, cost),
+        P::Life(amount) => state.player(player).life >= *amount as i32,
+        P::Energy(amount) => state.player(player).energy >= *amount,
+        // Same candidate predicate as push_sacrifice_choice, so
+        // "pay" is offered iff the sacrifice will find a target.
+        P::Sacrifice(sf) => {
+            let filter = sf.to_object_filter();
+            state.objects.iter().any(|o| o.is_permanent_on_battlefield()
+                && o.controller == player
+                && filter.matches(o, state, player))
+        }
+        P::Discard(n) => *n > 0 && state.objects.count_in_zone(Zone::Hand(player)) as u32 >= *n,
+    }
 }
 
 /// Does the pending choice ask its chooser for a mana payment (CR 605.3a,
@@ -1203,21 +1225,6 @@ pub(crate) fn combat_declaration_pending(state: &GameState, player: PlayerId) ->
         CombatPhase::DeclareBlockers => player != state.active_player(),
         _ => false,
     }
-}
-
-fn legal_combat_declaration_actions(
-    state: &GameState,
-    player: PlayerId,
-) -> Option<Vec<Action>> {
-    if !combat_declaration_pending(state, player) {
-        return None;
-    }
-    let combat = state.combat.as_ref()?;
-    Some(match combat.phase {
-        CombatPhase::DeclareAttackers => enumerate_attacker_declarations(state, player),
-        CombatPhase::DeclareBlockers => enumerate_blocker_declarations(state, player),
-        _ => unreachable!("combat_declaration_pending gated the phase"),
-    })
 }
 
 /// CR 510.1c — enumerate every legal [`Action::AssignCombatDamage`]
@@ -1434,28 +1441,7 @@ pub fn legal_attack_declaration(
         .is_some_and(|c| c.phase == CombatPhase::DeclareAttackers);
     if !declaring || !combat_declaration_pending(state, active) { return None; }
 
-    let AttackSlots { slots, .. } = attack_slots(state, active);
-    let mut seen: crate::collections::HashSet<ObjectId> = Default::default();
-    for d in chosen {
-        let (_, defs) = slots.iter().find(|(atk, _)| *atk == d.attacker)?;
-        if !defs.contains(&d.defending) || !seen.insert(d.attacker) { return None; }
-    }
-    let floated = state.player(active).mana_pool.total() as u32;
-    if attack_tax(state, chosen) > floated { return None; }
-
-    // CR 508.1a: the cheapest declaration holding every creature that must
-    // attack sends each at its cheapest defender. If that can be paid for,
-    // one of them left out makes this declaration illegal.
-    let required: Vec<&(ObjectId, Vec<DefendingEntity>)> = slots.iter()
-        .filter(|(atk, _)| state.must_attack(*atk))
-        .collect();
-    if required.iter().any(|(atk, _)| !seen.contains(atk)) {
-        let least: u32 = required.iter()
-            .map(|(_, defs)| defs.iter().map(|&d| defender_tax(state, d)).min().unwrap_or(0))
-            .sum();
-        if least <= floated { return None; }
-    }
-
+    check_attack(state, active, chosen).ok()?;
     let mut attackers = chosen.to_vec();
     attackers.sort_by_key(|d| d.attacker);
     Some(Action::DeclareAttackers { attackers })
@@ -1902,22 +1888,9 @@ fn legal_priority_actions(
     if can_play_land_now(state, player) {
         for id in sorted_ids_in_zone(state, Zone::Hand(player)).into_iter().chain(top_lib_land) {
             let obj = state.objects.get(id).unwrap();
-            if obj.is_land() {
-                actions.push(Action::PlayLand {
-                    object_id: id,
-                    mdfc_back: false,
-                });
-            }
-            if let Some(def) = registry.get(obj.card_id) {
-                if let Some(back) = def.alternate_face.as_ref()
-                    .and_then(|af| af.as_mdfc())
-                {
-                    if back.characteristics.types.is_land() {
-                        actions.push(Action::PlayLand {
-                            object_id: id,
-                            mdfc_back: true,
-                        });
-                    }
+            for mdfc_back in [false, true] {
+                if is_land_face(obj, registry, mdfc_back) {
+                    actions.push(Action::PlayLand { object_id: id, mdfc_back });
                 }
             }
         }
@@ -2688,12 +2661,7 @@ fn enumerate_activation_actions(
         // thing in printed cards, and owner == controller for cards
         // in non-battlefield zones in Phase 2 (no control-changing
         // effects that reach into hand/graveyard yet).
-        let activating_player = if obj.zone == Zone::Battlefield {
-            obj.controller
-        } else {
-            obj.owner
-        };
-        if activating_player != player { continue; }
+        if activator_of(obj) != player { continue; }
         // Registry-backed abilities first, then intrinsic abilities
         // (used by commodity tokens whose canonical activations are
         // stashed directly on the object). Index space is flat:
@@ -2732,27 +2700,7 @@ fn enumerate_activation_actions(
             let ctx = SpendContext::for_activated_ability();
             let pool = &state.player(player).mana_pool;
             let life = life_left_to_pay(state, player, &[]).saturating_sub(ability.cost.life);
-            // Training Grounds class: activated-ability cost
-            // modifiers adjust the generic component (floor 0).
-            // MANA ABILITIES are exempt (Suppression Field's printed
-            // exception, and a +N tax on land taps would otherwise
-            // deadlock mana production entirely).
-            let modified_ability_cost = if ability.is_mana_ability {
-                ability.cost.mana_cost.clone()
-            } else {
-                // External Training-Grounds delta plus the ability's own
-                // intrinsic self-referential reduction (Tamiyo's Logbook /
-                // Mirror of Galadriel: "{1} less per other artifact you
-                // control"). Both adjust the generic component (floor 0);
-                // they stack additively.
-                let intrinsic_reduction = ability.cost.cost_reduction
-                    .map(|f| f(state, obj.id, player, registry) as i32)
-                    .unwrap_or(0);
-                ability.cost.mana_cost
-                    .with_generic_delta(
-                        state.ability_cost_delta(obj.id) - intrinsic_reduction,
-                    )
-            };
+            let modified_ability_cost = activation_mana_cost(state, registry, player, id, ability);
             // Generic-{X} fan-out (CR 107.3 / 601.2b for activated costs):
             // expand {X} to each affordable value (0..=pool total, a safe
             // over-approximation the mana solver filters), tagging each
@@ -2813,10 +2761,7 @@ fn enumerate_activation_actions(
             // "Discard N at random" gates on hand size but is NOT enumerated
             // (the cards are chosen by the engine RNG in apply, so no
             // per-card fan-out and no baked payment). Skip if too few cards.
-            if ability.cost.discard_random > 0 {
-                let hand = state.objects.objects_in_zone(Zone::Hand(player)).count();
-                if hand < ability.cost.discard_random as usize { continue; }
-            }
+            if !can_discard_at_random(state, ability, player) { continue; }
 
             // CR 606.5 "−X" loyalty: fan out one activation per X in
             // 1..=current loyalty, each removing X Loyalty counters. The
@@ -2925,6 +2870,27 @@ fn enumerate_activation_actions(
     out
 }
 
+/// Who may activate an ability of `obj` where it is.
+fn activator_of(obj: &crate::objects::GameObject) -> PlayerId {
+    if obj.zone.is_battlefield() { obj.controller } else { obj.owner }
+}
+
+/// The mana cost for `player` to activate `ability` of `source`, X unexpanded.
+/// Activated-ability cost modifiers (the Training Grounds class) and the
+/// ability's own reduction (Tamiyo's Logbook, Mirror of Galadriel: "{1} less
+/// per other artifact you control") both adjust the generic part, floor 0.
+/// Mana abilities are exempt (Suppression Field's printed exception, and a
+/// +N tax on land taps would otherwise stop mana production entirely).
+fn activation_mana_cost(
+    state: &GameState, registry: &CardRegistry, player: PlayerId, source: ObjectId,
+    ability: &crate::registry::ActivatedAbilityDef,
+) -> crate::mana::ManaCost {
+    if ability.is_mana_ability { return ability.cost.mana_cost.clone(); }
+    let own_reduction = ability.cost.cost_reduction
+        .map_or(0, |f| f(state, source, player, registry) as i32);
+    ability.cost.mana_cost.with_generic_delta(state.ability_cost_delta(source) - own_reduction)
+}
+
 /// Candidate graveyard cards the activator can exile to pay an
 /// `exile_graveyard_other` cost (mirror of [`enumerate_cost_sacrifices`],
 /// but the activator's GRAVEYARD). `vec![vec![]]` = no such cost (loop runs
@@ -2934,17 +2900,34 @@ fn enumerate_cost_exile_graveyard(
     ability: &crate::registry::ActivatedAbilityDef,
     player: crate::types::PlayerId,
 ) -> Vec<Vec<ObjectId>> {
-    let Some(filter) = ability.cost.exile_graveyard_other.as_ref() else {
-        return vec![vec![]];
-    };
-    let candidates: Vec<ObjectId> = state.objects
-        .objects_in_zone(Zone::Graveyard(player))
+    exile_candidates(state, ability, player).map_or_else(|| vec![vec![]], |(from, n)| choose(&from, n))
+}
+
+/// The cards an "exile N cards from your graveyard" cost can take, and how
+/// many it takes; `None` without such a cost. The three below are the same
+/// for sacrifices, taps and discards.
+fn exile_candidates(
+    state: &GameState, ability: &crate::registry::ActivatedAbilityDef, player: PlayerId,
+) -> Option<(Vec<ObjectId>, usize)> {
+    let filter = ability.cost.exile_graveyard_other.as_ref()?;
+    let from = state.objects.objects_in_zone(Zone::Graveyard(player))
         .filter(|o| filter.matches(o, state, player))
         .map(|o| o.id)
         .collect();
-    let n = ability.cost.exile_graveyard_count.max(1) as usize;
-    if candidates.len() < n { return Vec::new(); }
-    combinations(&candidates, n)
+    Some((from, ability.cost.exile_graveyard_count.max(1) as usize))
+}
+
+/// Is there enough in hand for a "discard N cards at random" cost?
+fn can_discard_at_random(
+    state: &GameState, ability: &crate::registry::ActivatedAbilityDef, player: PlayerId,
+) -> bool {
+    ability.cost.discard_random == 0
+        || state.objects.count_in_zone(Zone::Hand(player)) >= ability.cost.discard_random as usize
+}
+
+/// Every `n` of `from`; none when there are too few.
+fn choose<T: Copy>(from: &[T], n: usize) -> Vec<Vec<T>> {
+    if from.len() < n { Vec::new() } else { combinations(from, n) }
 }
 
 /// Candidate permanents the activator can sacrifice to pay a
@@ -2964,17 +2947,20 @@ fn enumerate_cost_sacrifices(
     player: crate::types::PlayerId,
     source: ObjectId,
 ) -> Vec<Vec<ObjectId>> {
-    let Some(filter) = ability.cost.sacrifice_other.as_ref() else {
-        return vec![vec![]];
-    };
-    let candidates: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
+    sacrifice_candidates(state, ability, player, source)
+        .map_or_else(|| vec![vec![]], |(from, n)| choose(&from, n))
+}
+
+fn sacrifice_candidates(
+    state: &GameState, ability: &crate::registry::ActivatedAbilityDef, player: PlayerId, source: ObjectId,
+) -> Option<(Vec<ObjectId>, usize)> {
+    let filter = ability.cost.sacrifice_other.as_ref()?;
+    let from = state.objects.objects_in_zone(Zone::Battlefield)
         .filter(|o| o.controller == player && !(ability.cost.sacrifice && o.id == source))
         .filter(|o| filter.matches_with_source(o, state, source, player))
         .map(|o| o.id)
         .collect();
-    let n = ability.cost.sacrifice_other_count.max(1) as usize;
-    if candidates.len() < n { return Vec::new(); }
-    combinations(&candidates, n)
+    Some((from, ability.cost.sacrifice_other_count.max(1) as usize))
 }
 
 /// Untapped permanents the activator can tap to pay a `tap_other`
@@ -2995,13 +2981,7 @@ fn enumerate_cost_taps(
     // attackers free), skipping non-positive-power creatures. Empty outer Vec
     // when the available power can't reach N (ability not activatable).
     if let Some(crew_n) = ability.cost.crew {
-        let candidate_ids: Vec<ObjectId> = state.objects
-            .objects_in_zone(Zone::Battlefield)
-            .filter(|o| o.controller == player && o.id != source
-                && !o.is_tapped() && state.is_creature_now(o.id))
-            .map(|o| o.id)
-            .collect();
-        let mut crewers: Vec<(ObjectId, i32)> = candidate_ids.into_iter()
+        let mut crewers: Vec<(ObjectId, i32)> = crew_candidates(state, player, source).into_iter()
             .filter_map(|id| state.computed_power(id)
                 .filter(|&p| p > 0)
                 .map(|p| (id, p)))
@@ -3016,18 +2996,31 @@ fn enumerate_cost_taps(
         }
         return if total >= crew_n as i32 { vec![taps] } else { Vec::new() };
     }
-    let Some(filter) = ability.cost.tap_other.as_ref() else {
-        return vec![vec![]];
-    };
-    let candidates: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
+    tap_candidates(state, ability, player, source)
+        .map_or_else(|| vec![vec![]], |(from, n)| choose(&from, n))
+}
+
+/// The creatures `player` may tap to crew `source`: any other untapped ones
+/// they control, summoning sick or not (CR 702.122a, 702.122b).
+fn crew_candidates(state: &GameState, player: PlayerId, source: ObjectId) -> Vec<ObjectId> {
+    state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|o| o.controller == player && o.id != source
+            && !o.is_tapped() && state.is_creature_now(o.id))
+        .map(|o| o.id)
+        .collect()
+}
+
+fn tap_candidates(
+    state: &GameState, ability: &crate::registry::ActivatedAbilityDef, player: PlayerId, source: ObjectId,
+) -> Option<(Vec<ObjectId>, usize)> {
+    let filter = ability.cost.tap_other.as_ref()?;
+    let from = state.objects.objects_in_zone(Zone::Battlefield)
         .filter(|o| o.controller == player && !o.is_tapped()
             && !((ability.cost.tap || ability.cost.sacrifice) && o.id == source))
         .filter(|o| filter.matches_with_source(o, state, source, player))
         .map(|o| o.id)
         .collect();
-    let n = ability.cost.tap_other_count.max(1) as usize;
-    if candidates.len() < n { return Vec::new(); }
-    combinations(&candidates, n)
+    Some((from, ability.cost.tap_other_count.max(1) as usize))
 }
 
 /// Card-sets the activator can discard to pay the discard cost. Each
@@ -3047,31 +3040,33 @@ fn enumerate_cost_discards(
     player: crate::types::PlayerId,
     source: ObjectId,
 ) -> Vec<Vec<ObjectId>> {
-    if ability.cost.discard_hand {
-        let hand: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Hand(player))
-            .filter(|o| o.id != source)
-            .map(|o| o.id)
-            .collect();
-        return vec![hand];
+    match discard_candidates(state, ability, player, source) {
+        None => vec![vec![]],
+        Some((hand, _)) if ability.cost.discard_hand => vec![hand],
+        Some((from, n)) => choose(&from, n),
     }
-    let Some(filter) = ability.cost.discard_other.as_ref() else {
-        return vec![vec![]];
-    };
-    let candidates: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Hand(player))
+}
+
+fn discard_candidates(
+    state: &GameState, ability: &crate::registry::ActivatedAbilityDef, player: PlayerId, source: ObjectId,
+) -> Option<(Vec<ObjectId>, usize)> {
+    let whole = ability.cost.discard_hand;
+    let filter = ability.cost.discard_other.as_ref();
+    if !whole && filter.is_none() { return None; }
+    let from: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Hand(player))
         .filter(|o| o.id != source)
-        .filter(|o| filter.matches(o, state, player))
+        .filter(|o| whole || filter.is_some_and(|f| f.matches(o, state, player)))
         .map(|o| o.id)
         .collect();
-    let n = ability.cost.discard_other_count.max(1) as usize;
-    if candidates.len() < n { return Vec::new(); }
-    combinations(&candidates, n)
+    let n = if whole { from.len() } else { ability.cost.discard_other_count.max(1) as usize };
+    Some((from, n))
 }
 
 /// All `k`-element combinations of `items` (order-independent), as
 /// owned `Vec`s. `k == 0` yields a single empty combination. Used for
 /// multi-card discard-cost enumeration; hands are small so this stays
 /// cheap.
-fn combinations(items: &[ObjectId], k: usize) -> Vec<Vec<ObjectId>> {
+fn combinations<T: Copy>(items: &[T], k: usize) -> Vec<Vec<T>> {
     if k == 0 { return vec![vec![]]; }
     if k > items.len() { return Vec::new(); }
     let mut out = Vec::new();
@@ -3905,6 +3900,15 @@ fn build_additional_costs(
         });
     }
     v
+}
+
+/// Is the front of `obj`, or its back as a modal double-faced card, a land
+/// (CR 712.4)?
+fn is_land_face(obj: &crate::objects::GameObject, registry: &CardRegistry, back: bool) -> bool {
+    if !back { return obj.is_land(); }
+    registry.get(obj.card_id)
+        .and_then(|def| def.alternate_face.as_ref()?.as_mdfc())
+        .is_some_and(|f| f.characteristics.types.is_land())
 }
 
 fn can_play_land_now(state: &GameState, player: PlayerId) -> bool {

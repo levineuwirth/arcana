@@ -350,22 +350,6 @@ impl SpellAdditionalCost {
     pub fn either(a: Self, b: Self) -> Self {
         Self::Either(Box::new(a), Box::new(b))
     }
-
-    /// Upper bound on generic mana pips this clause can add to a spell's
-    /// total mana cost. Used by delve/improvise validation in `engine.rs`.
-    pub(crate) fn max_additional_generic(&self) -> u32 {
-        match self {
-            Self::PayMana(cost) => cost.components.iter().filter_map(|c| match c {
-                crate::mana::ManaCostComponent::Generic(n) => Some(*n),
-                _ => None,
-            }).sum(),
-            Self::Either(a, b) => a.max_additional_generic().max(b.max_additional_generic()),
-            Self::Discard { .. }
-            | Self::Sacrifice { .. }
-            | Self::PayLife(_)
-            | Self::ExileFromGraveyard { .. } => 0,
-        }
-    }
 }
 
 /// A spell's own dynamic reduction of its generic mana cost: "this spell

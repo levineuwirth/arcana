@@ -414,7 +414,7 @@ fn a_payment_of_nothing_opens_no_window() {
 /// An activation while a choice asks for no mana is off the legal list,
 /// and the engine refuses it.
 #[test]
-#[should_panic(expected = "asks for no mana")]
+#[should_panic(expected = "the choice that is asked needs no mana")]
 fn an_activation_during_a_scry_panics() {
     let r = registry();
     let Tax { mut s, islands, .. } = wanderer_tax(&r, 0, 1, 3);
@@ -433,7 +433,7 @@ fn an_activation_during_a_scry_panics() {
 /// The window is for mana abilities only: the payer's own Wanderer cannot
 /// be sacrificed in it.
 #[test]
-#[should_panic(expected = "only a mana ability")]
+#[should_panic(expected = "only a mana ability may be activated during a choice")]
 fn a_non_mana_activation_in_the_window_panics() {
     let r = registry();
     let Tax { mut s, opp, .. } = wanderer_tax(&r, 0, 1, 3);
