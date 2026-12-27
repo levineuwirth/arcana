@@ -1466,7 +1466,6 @@ scenarios/cards/krosan-druid.yaml	unkicked-does-not-trigger	fail	untriaged	step 
 scenarios/cards/kumena-tyrant-of-orazca.yaml	first-ability-after-blocked-does-not-unblock-but-blocks-prevented-beforehand	unsupported	adapter	activate.tap
 scenarios/cards/kumena-tyrant-of-orazca.yaml	line-one-and-line-three-tap-summoning-sick-merfolk-including-kumena	unsupported	adapter	activate.tap
 scenarios/cards/kumena-tyrant-of-orazca.yaml	line-one-excludes-kumena-while-line-two-taps-sick-merfolk-and-kumena	unsupported	adapter	activate.tap
-scenarios/cards/kwende-pride-of-femeref.yaml	gaining-first-strike-after-kwende-enters-grants-double-strike	fail	untriaged	step 3 expect: cub lacks double strike
 scenarios/cards/kykar-winds-fury.yaml	trigger-resolves-before-spell-but-after-targets-are-chosen	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "decay", targets: Some(["kykar"]), pay: Some(["s1", "f1"]), x: None })
 scenarios/cards/kykar-zephyr-awakener.yaml	artifact-and-planeswalker-spells-trigger-kykar	partial	untriaged	never asked for mode
 scenarios/cards/kykar-zephyr-awakener.yaml	countered-spell-still-resolves-trigger	partial	untriaged	never asked for mode
