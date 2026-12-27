@@ -1106,6 +1106,11 @@ impl ObjectFilter {
         self.keyword_kind = Some(kind);
         self
     }
+    /// Does the filter ask for any keyword, or for the lack of one?
+    pub(crate) fn asks_for_keywords(&self) -> bool {
+        self.keywords.is_some() || self.keywords_any.is_some()
+            || self.not_keywords.is_some() || self.keyword_kind.is_some()
+    }
     /// Builder: only attacking creatures ("target attacking creature").
     pub fn attacking_only(mut self) -> Self {
         self.combat_status = Some(CombatStatusFilter::Attacking);

@@ -211,25 +211,7 @@ impl GameState {
             let depends_on = |a: usize, b: usize| matches!(waiting[a].gives_to,
                 GivesTo::ControllerOf(source) if waiting[b].target == source
                     && result(&waiting[b]) != controller(&so_far, source));
-            // Everything each one waits for, directly or not.
-            let waits_for: Vec<Vec<bool>> = (0..waiting.len()).map(|i| {
-                let mut reached = vec![false; waiting.len()];
-                let mut open = vec![i];
-                while let Some(a) = open.pop() {
-                    for b in 0..waiting.len() {
-                        if depends_on(a, b) && !reached[b] {
-                            reached[b] = true;
-                            open.push(b);
-                        }
-                    }
-                }
-                reached
-            }).collect();
-            // The first in timestamp order that waits for nothing, or only
-            // for effects that wait for it in turn.
-            let next = (0..waiting.len())
-                .find(|&i| (0..waiting.len()).all(|b| !waits_for[i][b] || waits_for[b][i]))
-                .expect("a dependency that never ends is a loop");
+            let next = crate::layers::next_by_dependency(waiting.len(), depends_on);
             let gives = result(&waiting[next]);
             let Control { target, .. } = waiting.remove(next);
             match so_far.iter_mut().find(|(id, _)| *id == target) {

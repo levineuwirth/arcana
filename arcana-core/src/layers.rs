@@ -28,10 +28,12 @@
 //! ```
 //!
 //! Within each layer, effects are sorted by **timestamp** (the order
-//! they were created). A full implementation also solves a
-//! **dependency** graph per CR 613.8 — effects that change whether
-//! *another* effect applies at all. Phase 1 sorts by (layer,
-//! timestamp) only and stubs dependency handling.
+//! they were created), except that one that **depends** on another waits
+//! for it (CR 613.8). Two kinds of dependency are built: control effects
+//! (layer 2, `control.rs`), and in layer 6 an effect on creatures "with
+//! flanking" or another keyword, which waits for what gives or takes that
+//! keyword. Elsewhere, as in layer 4, dependent effects still go by
+//! timestamp.
 //!
 //! # Scope
 //!
@@ -2468,6 +2470,18 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// Does the effect give or take abilities by a filter that asks for a
+    /// keyword? One that doesn't apply in the layers, as a restriction
+    /// doesn't, is asked when all of them are done.
+    fn asks_for_keywords(&self) -> bool {
+        match self {
+            Self::FilteredGrantKeyword { filter, .. }
+            | Self::FilteredRemoveKeyword { filter, .. }
+            | Self::FilteredLoseAllAbilities { filter } => filter.asks_for_keywords(),
+            _ => false,
+        }
+    }
+
     /// Can [`Self::apply`] change an object's keywords? `true` for the arms
     /// that write `keywords` and for `Custom`, whose function may write any
     /// field. Exhaustive, so a new kind must be classed here. With no such
@@ -2953,6 +2967,29 @@ fn gain_keyword(chars: &mut Characteristics, keyword: &KeywordAbility) {
     }
 }
 
+/// Of `n` effects in timestamp order, the one that applies next (CR 613.8b):
+/// the first that waits for nothing, or only for effects that wait for it in
+/// turn. `depends_on(a, b)` says whether `a` waits for `b` as things are now;
+/// ask again after each effect (CR 613.8c).
+pub(crate) fn next_by_dependency(n: usize, depends_on: impl Fn(usize, usize) -> bool) -> usize {
+    // Everything `i` waits for, directly or not.
+    let waits_for = |i: usize| {
+        let mut reached = vec![false; n];
+        let mut open = vec![i];
+        while let Some(a) = open.pop() {
+            for b in 0..n {
+                if !reached[b] && depends_on(a, b) {
+                    reached[b] = true;
+                    open.push(b);
+                }
+            }
+        }
+        reached
+    };
+    (0..n).find(|&i| waits_for(i).iter().enumerate().all(|(b, &waits)| !waits || waits_for(b)[i]))
+        .expect("a dependency that never ends is a loop")
+}
+
 /// Add a P/T delta to fixed-value characteristics. Leaves
 /// `PtValue::Star`/`StarPlus` alone (those are CDA territory, Layer 7a).
 fn add_to_pt(chars: &mut Characteristics, p: i32, t: i32) {
@@ -3019,6 +3056,10 @@ struct Prepared {
     /// Is there an effect that can write keywords, live or not
     /// ([`ContinuousEffectKind::may_write_keywords`])?
     may_write_keywords: bool,
+    /// Does an effect of layer 6, live or not, ask for a keyword
+    /// ([`ContinuousEffectKind::asks_for_keywords`])? Then the order in that
+    /// layer is not always the timestamps'.
+    asks_for_keywords: bool,
     /// A version no other list shares unless cloned from this one
     /// ([`crate::char_cache::tick`]); zero for the empty default.
     version: u64,
@@ -3162,6 +3203,8 @@ impl Prepared {
             may_add_subtypes: effects.iter()
                 .any(|e| e.layer == Layer::L1Copy || e.kind.may_add_subtypes()),
             may_write_keywords: effects.iter().any(|e| e.kind.may_write_keywords()),
+            asks_for_keywords: effects.iter()
+                .any(|e| e.layer == Layer::L6Ability && e.kind.asks_for_keywords()),
             version: crate::char_cache::tick(),
             reads: effects.iter().fold(CacheReads::default(), |r, e| r.or(CacheReads::of(&e.kind))),
         }
@@ -3248,6 +3291,8 @@ impl EffectList {
     fn may_add_subtypes(&self) -> bool { self.prepared.may_add_subtypes }
 
     fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
+
+    fn asks_for_keywords(&self) -> bool { self.prepared.asks_for_keywords }
 
     /// Is any Layer 1 (copy) or Layer 5 (color) effect present?
     fn may_change_colors(&self) -> bool {
@@ -4010,6 +4055,60 @@ impl GameState {
             .map(|o| o.id)
     }
 
+    /// Does `e` apply to the object as it is so far? CR 613.6: a static
+    /// whose effect spans layers applies, in each later layer, to the objects
+    /// it applied to in its first. The later parts do not ask their filter
+    /// again, which the earlier part may have changed: `groups` has what the
+    /// first part found. If this is the first, its group comes back too, to
+    /// be added there. A marker part is not applied here, so it fixes no set.
+    #[inline]
+    fn applies_now(
+        &self, e: &ContinuousEffect, object_id: ObjectId, kept: Option<PlayerId>,
+        chars: &Characteristics, groups: &[((ObjectId, u16), bool)],
+    ) -> (bool, Option<(ObjectId, u16)>) {
+        let group = e.printed.filter(|tag| tag.grouped && !e.kind.is_marker())
+            .map(|tag| (e.source, tag.index));
+        if let Some((_, applied)) = groups.iter().find(|(g, _)| Some(*g) == group) {
+            return (*applied, None);
+        }
+        (e.kind.applies_to_in_layer(object_id, e.source, kept, chars, self, e.layer), group)
+    }
+
+    /// The live effects of layer 6 (the `li`th) in the order they apply to
+    /// the object, which has `chars` before them: by timestamp, but one that
+    /// asks for a keyword waits for any that would change the answer (CR
+    /// 613.8a). The question is asked for this object alone. The rule asks it
+    /// of all of them at once, which differs only if an effect that takes
+    /// abilities from several creatures meets one on creatures "without" a
+    /// keyword; no registered card has such a one.
+    fn layer_6_by_dependency(
+        &self, li: usize, object_id: ObjectId, chars: &Characteristics,
+        groups: &[((ObjectId, u16), bool)],
+    ) -> Vec<&ContinuousEffect> {
+        let kept = |e: &ContinuousEffect| self.continuous_effects.kept_controller(e);
+        let mut waiting: Vec<&ContinuousEffect> =
+            self.continuous_effects.layer(li).filter(|e| e.is_live(self)).collect();
+        let (mut chars, mut groups) = (chars.clone(), groups.to_vec());
+        let mut order = Vec::with_capacity(waiting.len());
+        while !waiting.is_empty() {
+            let applies = |e: &ContinuousEffect, chars: &Characteristics|
+                self.applies_now(e, object_id, kept(e), chars, &groups).0;
+            let next = next_by_dependency(waiting.len(), |a, b| {
+                let (a, b) = (waiting[a], waiting[b]);
+                if std::ptr::eq(a, b) || !a.kind.asks_for_keywords() || !applies(b, &chars) { return false; }
+                let mut after = chars.clone();
+                b.kind.apply(object_id, b.source, kept(b), &mut after, self);
+                applies(a, &after) != applies(a, &chars)
+            });
+            let e = waiting.remove(next);
+            let (applies, asked) = self.applies_now(e, object_id, kept(e), &chars, &groups);
+            groups.extend(asked.map(|group| (group, applies)));
+            if applies { e.kind.apply(object_id, e.source, kept(e), &mut chars, self); }
+            order.push(e);
+        }
+        order
+    }
+
     /// Run the partitioned CR 613 pipeline up through `max_layer` (inclusive).
     fn compute_characteristics_through(
         &self,
@@ -4066,7 +4165,10 @@ impl GameState {
                     part.kind.apply(object_id, object_id, None, &mut chars, self);
                 }
             }
-            for e in self.continuous_effects.layer(li) {
+            let waiting = (layer == Layer::L6Ability && self.continuous_effects.asks_for_keywords())
+                .then(|| self.layer_6_by_dependency(li, object_id, &chars, &group_applies));
+            let by_timestamp = waiting.is_none().then(|| self.continuous_effects.layer(li));
+            for e in waiting.into_iter().flatten().chain(by_timestamp.into_iter().flatten()) {
                 if !e.duration_is_live(self) { continue; }
                 // A printed static whose source has lost its abilities is
                 // suppressed, as in `ContinuousEffect::is_live`.
@@ -4083,27 +4185,8 @@ impl GameState {
                 // Applicability observes earlier layers AND earlier timestamps
                 // in this layer; gathering only applicable effects up front
                 // would miss a keyword granted by an earlier effect.
-                let applies = match e.printed {
-                    // CR 613.6: a static whose effect spans layers applies,
-                    // in each later layer, to the objects it applied to in
-                    // its first. The later parts do not ask their filter
-                    // again, which the earlier part may have changed. A
-                    // marker part is not applied here, so it fixes no set.
-                    Some(tag) if tag.grouped && !e.kind.is_marker() => {
-                        let key = (e.source, tag.index);
-                        match group_applies.iter().find(|(k, _)| *k == key) {
-                            Some((_, applied)) => *applied,
-                            None => {
-                                let applied = e.kind.applies_to_in_layer(
-                                    object_id, e.source, None, &chars, self, e.layer);
-                                group_applies.push((key, applied));
-                                applied
-                            }
-                        }
-                    }
-                    _ => e.kind.applies_to_in_layer(
-                        object_id, e.source, kept, &chars, self, e.layer),
-                };
+                let (applies, asked) = self.applies_now(e, object_id, kept, &chars, &group_applies);
+                group_applies.extend(asked.map(|group| (group, applies)));
                 if applies {
                     e.kind.apply(object_id, e.source, kept, &mut chars, self);
                 }
@@ -4817,6 +4900,7 @@ mod tests {
     use crate::effects::Effect;
     use crate::mana::ManaCost;
     use crate::objects::{Characteristics, GameObject};
+    use crate::targets::ObjectFilter;
     use crate::zones::Zone;
 
     fn creature_chars(p: i32, t: i32) -> Characteristics {
@@ -6697,6 +6781,82 @@ mod tests {
         assert!(s.continuous_effects.may_change_types());
         s.continuous_effects.modify(|v| v.clear());
         assert!(!s.continuous_effects.may_change_types());
+    }
+
+    /// The keywords of a flanking creature under these layer 6 effects of
+    /// one player's, added in this order.
+    fn keywords_under(effects: &[(bool, ObjectFilter, KeywordAbility)]) -> Vec<KeywordAbility> {
+        let mut s = GameState::new(2, 0);
+        let source = put_creature(&mut s, 0, 1, 1);
+        let c = put_creature(&mut s, 0, 2, 2);
+        s.objects.get_mut(c).unwrap().characteristics.keywords.push(KeywordAbility::Flanking);
+        for (gives, filter, keyword) in effects {
+            let build = if *gives { ContinuousEffect::filtered_keyword }
+                else { ContinuousEffect::filtered_remove_keyword };
+            s.add_continuous_effect(build(source, filter.clone(), keyword.clone(), Duration::Permanent));
+        }
+        s.effective_keywords(c)
+    }
+
+    #[test]
+    fn a_layer_6_effect_waits_for_what_it_depends_on() {
+        use KeywordAbility::{Flanking, Flying, Reach};
+        let with = |k| ObjectFilter::creature().with_keyword(k);
+        let gives_flying = (true, with(Flanking), Flying);
+        let gives_reach = (true, with(Flying), Reach);
+        // Reach waits for flying, and flying for the loss of flanking.
+        let takes_flanking = (false, ObjectFilter::creature(), Flanking);
+        for order in [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]] {
+            let effects = order.map(|i| [&gives_flying, &gives_reach, &takes_flanking][i].clone());
+            assert_eq!(keywords_under(&effects), [], "{order:?}");
+        }
+    }
+
+    /// What waits for what is asked again after each effect (CR 613.8c): the
+    /// loss waits for reach only once the creature flies.
+    #[test]
+    fn a_layer_6_dependency_can_start_part_way() {
+        use KeywordAbility::{Flanking, Flying, Reach};
+        let with = |k| ObjectFilter::creature().with_keyword(k);
+        let gives_flying = (true, with(Flanking), Flying);
+        let takes_flanking = (false, with(Reach), Flanking);
+        let gives_reach = (true, with(Flying), Reach);
+        assert_eq!(keywords_under(&[gives_flying.clone(), takes_flanking.clone(), gives_reach.clone()]),
+            [Flying, Reach]);
+        // First of all, it waits for nothing and finds nothing.
+        assert_eq!(keywords_under(&[takes_flanking, gives_flying, gives_reach]),
+            [Flanking, Flying, Reach]);
+    }
+
+    #[test]
+    fn a_layer_6_effect_waits_only_for_what_changes_its_answer() {
+        use KeywordAbility::{Flanking, Flying, Reach, Vigilance};
+        let creature = ObjectFilter::creature;
+        // "Without" asks for a keyword too.
+        let gives_reach = (true, creature().without_keyword(Flying), Reach);
+        assert_eq!(keywords_under(&[gives_reach, (true, creature(), Flying)]), [Flanking, Flying]);
+        // The last one would take the flanking the first asks for, but not
+        // from this creature. So the first doesn't wait, and the second
+        // takes the flying it gave.
+        assert_eq!(keywords_under(&[
+            (true, creature().with_keyword(Flanking), Flying),
+            (false, creature(), Flying),
+            (false, creature().with_keyword(Vigilance), Flanking),
+        ]), [Flanking]);
+    }
+
+    #[test]
+    fn layer_6_effects_that_wait_for_each_other_go_by_timestamp() {
+        use KeywordAbility::{Flanking, Flying, Reach, Vigilance};
+        let without = |k| ObjectFilter::creature().without_keyword(k);
+        let flying = (true, without(Reach), Flying);
+        let reach = (true, without(Flying), Reach);
+        assert_eq!(keywords_under(&[flying.clone(), reach.clone()]), [Flanking, Flying]);
+        assert_eq!(keywords_under(&[reach.clone(), flying]), [Flanking, Reach]);
+        // Three in a ring: each waits for the next.
+        let flying = (true, without(Vigilance), Flying);
+        let vigilance = (true, without(Reach), Vigilance);
+        assert_eq!(keywords_under(&[flying, reach, vigilance]), [Flanking, Flying, Vigilance]);
     }
 
     #[test]

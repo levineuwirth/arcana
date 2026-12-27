@@ -426,8 +426,8 @@ scenarios/cards/cauldron-haze.yaml	returned-creature-is-new-object-without-persi
 scenarios/cards/cauldron-of-souls.yaml	returned-creature-is-new-object-without-persist	partial	adapter	object.has, object.lacks
 scenarios/cards/cautery-sliver.yaml	first-ability-targets-any-creature-or-player	unsupported	adapter	activate.from
 scenarios/cards/cautery-sliver.yaml	second-ability-targets-sliver-player-or-planeswalker-not-non-sliver	unsupported	adapter	activate.from
-scenarios/cards/cavalry-master.yaml	adds-only-one-instance-to-creature-with-multiple-flanking	fail	untriaged	step 3 expect: 2 on the stack, not 3
-scenarios/cards/cavalry-master.yaml	grants-second-instance-to-creature-given-flanking-by-another-effect	fail	untriaged	step 6 expect: 1 on the stack, not 2
+scenarios/cards/cavalry-master.yaml	adds-only-one-instance-to-creature-with-multiple-flanking	partial	adapter	object.has
+scenarios/cards/cavalry-master.yaml	grants-second-instance-to-creature-given-flanking-by-another-effect	partial	adapter	object.has, object.lacks
 scenarios/cards/cavern-stomper.yaml	reducing-blockers-power-after-block-does-not-unblock-stomper	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub", "stomper")])
 scenarios/cards/celestial-armor.yaml	hexproof-in-response-makes-opponents-spell-fail	unsupported	adapter	cast.kicked
 scenarios/cards/celestial-crusader.yaml	damage-removed-at-cleanup-survives-crusader-leaving-next-turn	fail	untriaged	step 3 expect: lions zone is graveyard, not battlefield; lions power is Some(2), not 3; lions toughness is Some(1), not 2; lions damage is 0, not 1
@@ -3153,7 +3153,6 @@ scenarios/core/flanking.yaml	flanking-triggers-when-blocked-by-nonflanking-befor
 scenarios/core/flanking.yaml	granting-flanking-to-blocker-before-blockers-prevents-trigger	partial	adapter	object.has
 scenarios/core/flanking.yaml	granting-flanking-to-blocker-in-response-does-not-stop-trigger-and-debuff-lasts-until-eot	partial	adapter	object.has, object.lacks
 scenarios/core/flanking.yaml	losing-flanking-before-blockers-and-removing-attacker-after-trigger	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
-scenarios/core/flanking.yaml	multiple-instances-via-cavalry-master-trigger-separately	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/core/flashback.yaml	bounced-flashback-spell-is-exiled-instead-of-returning-to-hand	unsupported	adapter	cast.using
 scenarios/core/flashback.yaml	cannot-flash-back-from-opponents-graveyard	unsupported	adapter	cast.using
 scenarios/core/flashback.yaml	countered-flashback-spell-is-exiled	unsupported	adapter	cast.using
