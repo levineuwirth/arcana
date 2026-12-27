@@ -3,7 +3,7 @@
 //! Compleat Devotion — `{1}{W}` instant. "Target creature you control
 //! gets +2/+2 until end of turn. If that creature has toxic, draw a card."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordKind};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -43,20 +43,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    _state: &GameState,
+    state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: conditional "if that creature has toxic, draw a card" — no
-    // catalog predicate exposes a keyword check on a specific permanent
-    // for use inside Effect::Conditional.
-    vec![Effect::Pump {
+    let mut effects = vec![Effect::Pump {
         target: *id,
         power: 2,
         toughness: 2,
         duration: Duration::EndOfTurn,
         keywords: vec![],
-    }]
+    }];
+    if state.has_keyword_kind(*id, KeywordKind::Toxic) {
+        effects.push(Effect::DrawCards { player: entry.controller, count: 1 });
+    }
+    effects
 }

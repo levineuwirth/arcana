@@ -3,11 +3,8 @@
 //! Hexgold Slash — `{R}` instant. "Hexgold Slash deals 2 damage to
 //! target creature. If that creature has toxic, Hexgold Slash deals 4
 //! damage to that creature instead."
-//!
-//! GAP: target's keyword-set isn't readable from the resolver; emit
-//! the base 2 damage.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordKind};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -37,17 +34,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    _state: &GameState,
+    state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(t) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = t else { return Vec::new(); };
-    // GAP: keyword-presence check on target ("has toxic") isn't
-    // expressible from the resolver.
     vec![Effect::DealDamage {
         source: entry.source,
         target: DamageTarget::Object(*id),
-        amount: 2,
+        amount: if state.has_keyword_kind(*id, KeywordKind::Toxic) { 4 } else { 2 },
     }]
 }
