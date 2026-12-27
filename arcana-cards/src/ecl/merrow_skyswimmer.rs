@@ -9,9 +9,6 @@
 //!   creature token.
 //!
 //! The ETB makes a 1/1 W/U Merfolk token.
-//!
-//! GAP: Convoke — the engine finds no cast in which a creature pays for a
-//!      hybrid symbol, and this cost has two.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -40,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Flying, KeywordAbility::Vigilance],
         ..Default::default()
     };
 

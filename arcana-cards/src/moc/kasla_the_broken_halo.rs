@@ -9,7 +9,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,10 +45,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: "that has convoke" restriction is not expressible as an
-            // ObjectFilter predicate, so this fires on every spell you cast.
             trigger_condition: TriggerCondition::SpellCast {
-                filter: None,
+                filter: Some(ObjectFilter::new().with_keyword(KeywordAbility::Convoke)),
                 caster: ControllerConstraint::You,
             },
             intervening_if: None,

@@ -502,7 +502,9 @@ pub enum TriggerCondition {
     AttacksAlone { filter: ObjectFilter },
     /// "Whenever a creature enters the battlefield under your control".
     ZoneChange { filter: ObjectFilter, from: Option<Zone>, to: Zone },
-    /// "Whenever you cast a spell" (optionally filtered).
+    /// "Whenever you cast a spell" (optionally filtered). The filter asks
+    /// about the spell as it is on the stack, its keywords too: "a spell that
+    /// has convoke" is [`ObjectFilter::with_keyword`].
     SpellCast { filter: Option<ObjectFilter>, caster: ControllerConstraint },
     /// "Whenever you cast a spell from [zone]" (CR 601.2a) — flashback /
     /// foretell / impulse / escape / Disturb / commander payoffs. Reads the

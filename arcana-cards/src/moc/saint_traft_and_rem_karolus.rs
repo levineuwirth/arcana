@@ -4,12 +4,12 @@
 //! Becomes-tapped: create an escalating token (1st Human, 2nd Spirit, 3rd
 //! Angel). Cast a spell with convoke: untap this creature.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -48,12 +48,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // GAP: SpellCast has no "has convoke" filter; this fires on any
-            // spell you cast (over-broad) rather than only convoke spells.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
+                    filter: Some(ObjectFilter::new().with_keyword(KeywordAbility::Convoke)),
                     caster: ControllerConstraint::You,
                 },
                 intervening_if: None,
