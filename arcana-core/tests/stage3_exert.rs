@@ -13,6 +13,7 @@ use arcana_core::engine::step;
 use arcana_core::events::{GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId};
+use arcana_core::record::Catchup;
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetChoice;
@@ -355,6 +356,9 @@ fn exert_is_chosen_before_attack_triggers_go_on_the_stack() {
         assert_eq!(exert_asked(&s), Some((you, glory)));
         assert!(s.stack_is_empty(), "seat {you}: Kari Zev's trigger waits for the choice");
         s = answer_exert(s, &r, true);
+        // One batch: the attacker puts both on the stack in either order.
+        let first = Catchup::new(false).missing(&s).expect("asked which goes first");
+        s = step(s, first, &r).0;
         s = aim(s, &r, bears);
         let sources: Vec<ObjectId> = s.stack.iter().map(|e| e.source).collect();
         assert_eq!(sources.len(), 2);

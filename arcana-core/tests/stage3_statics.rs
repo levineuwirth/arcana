@@ -12,6 +12,7 @@ use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice};
@@ -783,7 +784,8 @@ fn a_face_down_permanent_installs_no_statics() {
 // --- attachment grants at the event, before SBA and later instructions -----
 
 /// A small instruction sequence may change the grant before the next
-/// priority. Flush its events through step, then accept every optional draw.
+/// priority. Flush its events through step, then accept every optional draw,
+/// in the engine's own order.
 fn resolve_event_draws(mut s: GameState, r: &CardRegistry) -> GameState {
     s = step(s, Action::PassPriority, r).0;
     for _ in 0..50 {
@@ -792,8 +794,9 @@ fn resolve_event_draws(mut s: GameState, r: &CardRegistry) -> GameState {
         let actions = legal_actions(&s, r);
         let action = actions.iter().find(|a| matches!(a, Action::SubmitResolutionChoice {
                 response: ChoiceResponse::OptionalCost { pay: true }, .. }))
-            .or_else(|| actions.iter().find(|a| a.is_pass()))
-            .expect("draw or priority decision").clone();
+            .or_else(|| actions.iter().find(|a| a.is_pass())).cloned()
+            .or_else(|| Catchup::new(false).missing(&s))
+            .expect("draw, order or priority decision");
         s = step(s, action, r).0;
     }
     panic!("event triggers did not settle");

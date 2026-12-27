@@ -220,6 +220,12 @@ pub struct CardDefinition {
     /// trigger event and is not checked again on resolution. Wire via
     /// [`Self::with_trigger_time_condition`].
     pub trigger_time_conditions: Vec<crate::types::TriggerId>,
+    /// Can a triggered ability of this card tell what set it off, other than
+    /// by the targets chosen for it? If not, two of its triggers from
+    /// different events are the same to the player who orders them (CR
+    /// 603.3b), who is not asked about them. `true` until the catalog says
+    /// otherwise ([`CardRegistry::only_these_read_their_event`]).
+    pub reads_trigger_event: bool,
     /// "Choose one" clauses for registered triggers, keyed by ability id.
     /// Modes are chosen at stack placement, before their own targets.
     pub trigger_modes: Vec<(crate::types::TriggerId, Vec<crate::triggers::TriggerMode>)>,
@@ -419,6 +425,7 @@ impl CardDefinition {
             dynamic_x: Vec::new(),
             trigger_targets: Vec::new(),
             trigger_time_conditions: Vec::new(),
+            reads_trigger_event: true,
             trigger_modes: Vec::new(),
             mode_effects: None,
             trigger_face_gates: Vec::new(),
@@ -1794,6 +1801,23 @@ impl CardRegistry {
         synthesize_keyword_abilities(&mut definition);
         self.definitions.insert(id, definition);
         id
+    }
+
+    /// The id the next card registered will get.
+    pub fn next_id(&self) -> CardId { self.next_card_id }
+
+    /// Of the cards registered since `first`, only `readers` have a triggered
+    /// ability that can tell what set it off
+    /// ([`CardDefinition::reads_trigger_event`]). They are given in the order
+    /// they were registered. The catalog's generated registration says so,
+    /// from a scan of the card files.
+    pub fn only_these_read_their_event(&mut self, first: CardId, readers: &[CardId]) {
+        debug_assert!(readers.is_sorted());
+        for id in first..self.next_card_id {
+            if let Some(def) = self.definitions.get_mut(&id) {
+                def.reads_trigger_event = readers.binary_search(&id).is_ok();
+            }
+        }
     }
 
     /// Does this registry know about `card_id`? `CardId::0` (the

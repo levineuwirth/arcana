@@ -29,6 +29,7 @@ use arcana_cards::register_seed;
 use arcana_core::engine::{new_game_with_format, step, EngineYield};
 use arcana_core::events::GameEvent;
 use arcana_core::objects::GameObject;
+use arcana_core::record::Catchup;
 use arcana_core::registry::{build_deck, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ManaColor};
@@ -223,14 +224,16 @@ fn play_lki_scenario() -> (Vec<Action>, GameState) {
         .expect("Wrath of God is castable from four white mana");
     let mut actions = vec![cast.clone()];
     let (mut s, mut yld) = step(s, cast, &registry);
-    while !s.stack_is_empty() {
+    while !s.stack_is_empty() || s.pending_choice.is_some() {
         let EngineYield::PendingDecision { legal_actions, .. } = &yld else {
             panic!("game ended with the stack non-empty");
         };
-        let pass = legal_actions.iter().find(|a| a.is_pass()).cloned()
+        // The engine's own order is the first one offered each time.
+        let next = legal_actions.iter().find(|a| a.is_pass()).cloned()
+            .or_else(|| Catchup::new(false).missing(&s))
             .unwrap_or_else(|| panic!("no pass among {legal_actions:?}"));
-        actions.push(pass.clone());
-        (s, yld) = step(s, pass, &registry);
+        actions.push(next.clone());
+        (s, yld) = step(s, next, &registry);
     }
     (actions, s)
 }

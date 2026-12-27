@@ -16,6 +16,7 @@ use arcana_core::engine;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::CardRegistry;
 use arcana_core::stack::StackEntryKind;
 use arcana_core::state::GameState;
@@ -269,7 +270,9 @@ fn prowess_granted_by_a_card_counts_with_the_printed_instance() {
         .find(|o| catalog().interner().resolve(o.characteristics.name) == Some("Narset, Enlightened Exile"))
         .map(|o| o.id).expect("Narset resolved");
     assert!(s.has_keyword(bears, &KeywordAbility::Prowess) && !s.has_keyword(theirs, &KeywordAbility::Prowess));
-    let s = shock_face(s, 0);
+    let mut s = shock_face(s, 0);
+    // Three creatures that differ: their controller orders the triggers.
+    while let Some(first) = Catchup::new(false).missing(&s) { s = engine::step(s, first, catalog()).0; }
     assert_eq!([narset, bears, student, theirs].map(|id| triggers_of(&s, id)), [1, 1, 2, 0]);
     let s = resolve_triggers(s);
     assert_eq!([pt(&s, narset), pt(&s, bears), pt(&s, student), pt(&s, theirs)],

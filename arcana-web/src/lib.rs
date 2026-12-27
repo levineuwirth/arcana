@@ -48,6 +48,7 @@ use arcana_core::combat::{
 use arcana_core::effects::KeywordAbility;
 use arcana_core::legal_actions::Illegal;
 use arcana_core::objects::ObjectId;
+use arcana_core::record::Catchup;
 use arcana_core::state::GameState;
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameResult;
@@ -1098,6 +1099,11 @@ fn panic_text(p: &(dyn std::any::Any + Send)) -> String {
         .unwrap_or_else(|| "unknown panic".to_string())
 }
 
+/// What a player who is asked to order their triggered abilities can say
+/// instead of picking them one by one ([`Session::leave_order`]). The snapshot
+/// lists it after the legal actions.
+pub const ANY_ORDER: &str = "Any order";
+
 /// Explain why an attacker declaration was rejected, when we can. The common,
 /// confusing case (CR 508.1a): a creature that MUST attack if able (Reckless
 /// Brute / Goad / …) was left out — so "Declare no attackers" / a partial set is
@@ -1338,15 +1344,23 @@ impl GameCore {
     /// Another build may have written the transcript, so the first move that
     /// is not legal in the position it is made in ends the attempt. The error
     /// names no card. A game that goes otherwise and stays legal to the last
-    /// move is not noticed.
+    /// move is not noticed. `asks_order` is the transcript's
+    /// ([`GameRecord::asks_order`](arcana_core::record::GameRecord::asks_order)).
     pub fn resume_two_human(
         reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
-        first: PlayerId, actions: &[Action],
+        first: PlayerId, actions: &[Action], asks_order: bool,
     ) -> Result<Self, String> {
         let mut core = Self::new_two_human(reg, seed, deck0, deck1, first);
         let all = actions.len();
+        let mut catchup = Catchup::new(asks_order);
         for (made, a) in actions.iter().enumerate() {
             let n = made + 1;
+            while let Some(first) = catchup.missing(core.session.state()) {
+                contain(&format!("before move {n} of {all}, made again"), || Ok(core.session.try_apply(&first)))
+                    .map_err(|_| format!("the rules engine failed before move {n} of {all}"))?
+                    .map_err(|_| format!("the order before move {n} of {all} is not legal in this version"))?;
+            }
+            let a = &catchup.renumber(a);
             if core.session.pending().is_none() {
                 return Err(format!("the game is over after move {made} of {all}"));
             }
@@ -1400,7 +1414,7 @@ impl GameCore {
         let origin = Origin { seats: summary.seats.clone(), first: summary.first };
         let seats = vec![Seat::Human, Self::make_bot_styled(bot_seed, difficulty, style, decks.clone())];
         let mut session = Session::new_first_player(decks, reg, seats, game.seed, summary.first);
-        session.replay(&game.actions[..upto]);
+        session.replay(&game.actions[..upto], game.asks_order);
         Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), told: Default::default(), session, legal: Vec::new(), awaiting: None,
                   origin: Some(origin), keep: None, reviewer: None, saved: None })
     }
@@ -1527,6 +1541,10 @@ impl GameCore {
                                 said.label = arcana_core::render::render_action(action, state, self.reg);
                             }
                         }
+                    }
+                    if self.session.may_leave_order(seat) {
+                        vs.legal.push(ActionView { index: self.legal.len(), label: ANY_ORDER.into(),
+                            source: None, targets: Vec::new(), mana: false });
                     }
                     (vs, table_for(&view.state, self.reg))
                 } else {
@@ -1761,7 +1779,8 @@ impl GameCore {
     /// Apply the human's chosen action by its `index` into the legal list from
     /// the most recent [`snapshot`](Self::snapshot), then advance and snapshot
     /// again. Returns the new state, or an [`ApplyError`] for a stale/out-of-range
-    /// index or a finished game — never panics on bad input.
+    /// index or a finished game — never panics on bad input. One index past the
+    /// list is [`ANY_ORDER`], while the snapshot offers it.
     pub fn apply_index(&mut self, index: usize) -> Result<StateResponse, ApplyError> {
         self.apply_index_for(HUMAN, index)
     }
@@ -1771,6 +1790,11 @@ impl GameCore {
     /// belongs to `seat` (so a networked client can't act out of turn).
     pub fn apply_index_for(&mut self, seat: PlayerId, index: usize) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
+        if index == self.legal.len() && self.session.may_leave_order(seat) {
+            self.session.leave_order(seat);
+            (self.legal, self.awaiting) = (Vec::new(), None);
+            return Ok(self.snapshot_for(seat));
+        }
         let action = self
             .legal
             .get(index)
@@ -3424,7 +3448,7 @@ mod tests {
         assert!(!transcript.is_empty(), "the game recorded some actions");
 
         // Rebuild from the transcript and compare the resulting decision state.
-        let mut b = GameCore::resume_two_human(reg, 123, deck0, deck1, 0, &transcript).expect("it replays");
+        let mut b = GameCore::resume_two_human(reg, 123, deck0, deck1, 0, &transcript, true).expect("it replays");
         assert_eq!(b.record().actions.len(), transcript.len(),
             "the resumed record replays the whole transcript");
         for seat in [0u8, 1] {
@@ -3473,15 +3497,119 @@ mod tests {
             let stored = serde_json::to_string(&core.record().actions).unwrap();
             let moves: Vec<Action> = serde_json::from_str(&stored).unwrap();
             assert!(moves.len() > 100, "seed {seed}: {} moves", moves.len());
-            GameCore::resume_two_human(reg, seed, d0.clone(), d1.clone(), 0, &moves[..moves.len() / 2])
+            GameCore::resume_two_human(reg, seed, d0.clone(), d1.clone(), 0, &moves[..moves.len() / 2], true)
                 .unwrap_or_else(|why| panic!("seed {seed}, halfway: {why}"));
-            let mut back = GameCore::resume_two_human(reg, seed, d0, d1, 0, &moves)
+            let mut back = GameCore::resume_two_human(reg, seed, d0, d1, 0, &moves, true)
                 .unwrap_or_else(|why| panic!("seed {seed}: {why}"));
             for p in [0, 1] {
                 let labels = |c: &mut GameCore| c.snapshot_for(p).view.legal.into_iter().map(|l| l.label).collect::<Vec<_>>();
                 assert_eq!(labels(&mut core), labels(&mut back), "seed {seed}, seat {p}");
             }
         }
+    }
+
+    /// A game of creatures that watch creatures enter, played with the first
+    /// thing there is to do, up to the point where `at` holds of what the
+    /// player to act is shown. Gives the seat with it.
+    fn watchers_until(core: &mut GameCore, at: impl Fn(&StateResponse) -> bool) -> (PlayerId, StateResponse) {
+        for _ in 0..600 {
+            let (seat, s) = [0u8, 1].map(|p| (p, core.snapshot_for(p))).into_iter()
+                .find(|(_, s)| !s.view.legal.is_empty()).expect("the game goes on");
+            if at(&s) { return (seat, s); }
+            let start = ["Keep", "Play ", "Soul", "Attack with nothing", "Pass"];
+            let land = s.view.legal.iter().any(|l| l.label.starts_with("Play "));
+            let spell = s.view.players[seat as usize].hand.iter().find(|c| !land && c.playable && !c.is_land);
+            if spell.is_some_and(|c| core.auto_tap_and_cast_for(seat, c.id).is_ok()) { continue; }
+            let i = start.iter().find_map(|p| s.view.legal.iter().position(|l| l.label.starts_with(p))).unwrap_or(0);
+            core.apply_index_for(seat, i).expect("a listed move");
+        }
+        panic!("it never came to that");
+    }
+
+    fn watchers(reg: &'static CardRegistry) -> Vec<CardId> {
+        [("Plains", 24), ("Soul Warden", 18), ("Soul's Attendant", 18)].iter()
+            .flat_map(|(name, n)| vec![reg.card_id_by_name(name).unwrap(); *n]).collect()
+    }
+
+    /// A player asked to order their triggered abilities (CR 603.3b) picks
+    /// them one by one, each a button that says what set it off, or says that
+    /// any order will do and is not asked again about these.
+    #[test]
+    fn a_player_orders_their_triggers_or_says_any_order() {
+        let reg = leaked_catalog();
+        let mut core = GameCore::new_two_human(reg, 5, watchers(reg), watchers(reg), 0);
+        let asks = |s: &StateResponse| s.view.legal.iter().any(|l| l.label.contains(" entered"));
+        // Two waiting: the one pick settles both, so there is nothing to skip.
+        let (seat, two) = watchers_until(&mut core, asks);
+        let labels: Vec<&str> = two.view.legal.iter().map(|l| l.label.as_str()).collect();
+        assert!(labels.iter().all(|l| l.contains(" entered") || *l == "Concede") && labels.len() == 3, "{labels:?}");
+        assert!(two.view.legal.iter().all(|l| l.source.is_none() && l.targets.is_empty()), "each is a button");
+        assert!(two.view.prompt.as_deref().unwrap().starts_with("Choose which ability goes on the stack next"));
+        assert!(core.apply_index_for(seat, two.view.legal.len()).is_err(), "it was not offered");
+
+        let (seat, more) = watchers_until(&mut core, |s| s.view.legal.iter().any(|l| l.label == ANY_ORDER));
+        let any = more.view.legal.last().unwrap();
+        assert_eq!((any.label.as_str(), any.index), (ANY_ORDER, more.view.legal.len() - 1));
+        let after = core.apply_index_for(seat, any.index).unwrap();
+        assert!(!asks(&after), "{:?}", after.view.legal.iter().map(|l| &l.label).collect::<Vec<_>>());
+        // The next creature is a new batch.
+        watchers_until(&mut core, asks);
+    }
+
+    /// A match (seed 42) of creatures that watch creatures enter and lands
+    /// that scry, both with the deck given back, in which every order was
+    /// answered with the first option, the engine's own order from before it
+    /// asked. With it, its moves as a build that did not ask would have
+    /// written them: without those answers, and with the later choices
+    /// numbered as if they had not been.
+    pub(crate) fn a_match_and_its_older_transcript(reg: &'static CardRegistry) -> (GameCore, Vec<CardId>, Vec<Action>) {
+        use arcana_core::actions::ChoiceResponse;
+        let deck: Vec<CardId> = [("Plains", 12), ("Temple of Enlightenment", 12), ("Soul Warden", 18), ("Soul's Attendant", 18)].iter()
+            .flat_map(|(name, n)| vec![reg.card_id_by_name(name).unwrap(); *n]).collect();
+        let mut core = GameCore::new_two_human(reg, 42, deck.clone(), deck.clone(), 0);
+        let asks = |s: &StateResponse| s.view.legal.iter().any(|l| l.label.contains(" entered"));
+        for _ in 0..6 {
+            let (seat, _) = watchers_until(&mut core, asks);
+            core.apply_index_for(seat, 0).unwrap();
+        }
+        // The last move is one the older build would have too.
+        let (seat, _) = watchers_until(&mut core, |s| !asks(s));
+        core.apply_index_for(seat, 0).unwrap();
+        core.snapshot_for(0);
+        let (mut old, mut gone, mut later) = (Vec::new(), 0, 0);
+        for a in &core.record().actions {
+            let mut a = a.clone();
+            if let Action::SubmitResolutionChoice { id, response } = &mut a {
+                if matches!(response, ChoiceResponse::NextTrigger { .. }) { gone += 1; continue; }
+                *id -= gone;
+                later += usize::from(gone > 0);
+            }
+            old.push(a);
+        }
+        assert!(gone >= 6 && later > 0, "{gone} orders and {later} choices after them: the match does not test this");
+        (core, deck, old)
+    }
+
+    /// A match from before the engine asked for the order of triggers is
+    /// taken up again with the order it had, its later choices answered as
+    /// they were. One that says it was asked, and has no answer, is not.
+    #[test]
+    fn a_match_from_before_triggers_were_ordered_is_resumed() {
+        let reg = leaked_catalog();
+        let (core, deck, old) = a_match_and_its_older_transcript(reg);
+        let new = core.record().actions.clone();
+        let resume = |moves: &[Action], asks| GameCore::resume_two_human(reg, 42, deck.clone(), deck.clone(), 0, moves, asks);
+        let mut back = resume(&old, false).unwrap();
+        assert!(back.record().actions == new, "{} moves of {}", back.record().actions.len(), new.len());
+        assert!(back.record().asks_order && back.awaiting_seat().is_none());
+        back.snapshot_for(0);
+        let why = resume(&old, true).err().expect("it lacks the answers");
+        assert!(why.ends_with("is not legal in this version"), "{why}");
+        // A move that is not legal is still refused, by its number in the file.
+        let mut off = old.clone();
+        let last = off.len();
+        off.push(Action::SubmitResolutionChoice { id: 0, response: arcana_core::actions::ChoiceResponse::NextTrigger { pick: 9 } });
+        assert_eq!(resume(&off, false).err(), Some(format!("move {} of {} is not legal in this version", last + 1, last + 1)));
     }
 
     /// The moves a player puts together are not all in the list: an attack
@@ -3543,7 +3671,7 @@ mod tests {
         core.bottom_cards_for(0, vec![*hand.last().unwrap()]).unwrap();
         let moves = core.record().actions.clone();
         assert!(moves.contains(&last));
-        let resume = |moves: &[Action]| GameCore::resume_two_human(reg, 123, decks[0].clone(), decks[1].clone(), 0, moves).map(|_| ());
+        let resume = |moves: &[Action]| GameCore::resume_two_human(reg, 123, decks[0].clone(), decks[1].clone(), 0, moves, true).map(|_| ());
         assert_eq!(resume(&moves), Ok(()));
         // One card too many is not what was owed.
         let mut greedy = moves.clone();

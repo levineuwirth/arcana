@@ -14,6 +14,7 @@ use arcana_core::engine;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaUnit;
 use arcana_core::objects::{GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::CardRegistry;
 use arcana_core::stack::ModeChoice;
 use arcana_core::state::GameState;
@@ -103,7 +104,12 @@ fn cast_and_resolve(mut s: GameState, reg: &CardRegistry, card_obj: ObjectId) ->
         |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == card_obj),
         "cast spell",
     );
-    pass_until_choice_or_stack_empty(s, reg)
+    s = pass_until_choice_or_stack_empty(s, reg);
+    // Two abilities at once go on the stack in the engine's own order.
+    while let Some(first) = Catchup::new(false).missing(&s) {
+        s = pass_until_choice_or_stack_empty(engine::step(s, first, reg).0, reg);
+    }
+    s
 }
 
 fn cast_at(s: GameState, reg: &CardRegistry, card: ObjectId, want: &[TargetChoice]) -> GameState {

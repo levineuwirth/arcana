@@ -17,6 +17,7 @@ use arcana_core::combat::{
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::{render, render_action, render_for, render_object_brief};
 use arcana_core::state::GameState;
+use arcana_core::view::decision_prompt;
 use arcana_ai::search::{
     FlatMonteCarloPolicy, MaterialValue, PimcPolicy, RandomStatePolicy, ValueMcPolicy,
 };
@@ -75,6 +76,16 @@ pub fn play(args: &[String]) -> Result<()> {
                 print_recent(session.recent_actions());
                 println!("\n{}", render_for(&view.state, &reg, view.perspective));
                 println!("── P{player} to act ──");
+                if session.may_leave_order(player) {
+                    print_menu(&view.state, &reg, &legal);
+                    println!("  [{}] Any order", legal.len());
+                    match read_index(legal.len() + 1)? {
+                        None => { println!("(quit)"); return Ok(()); }
+                        Some(i) if i == legal.len() => session.leave_order(player),
+                        Some(i) => session.apply(legal[i].clone()),
+                    }
+                    continue;
+                }
                 let Some(action) = prompt_action(&view.state, &reg, &legal)? else {
                     println!("(quit)");
                     return Ok(());
@@ -115,13 +126,20 @@ fn prompt_action(
     }
 }
 
+/// The legal actions with their numbers, under the question they answer.
+fn print_menu(state: &GameState, reg: &CardRegistry, legal: &[Action]) {
+    let asked = state.pending_choice.as_ref().and_then(|c| decision_prompt(state, reg, c.choosing_player));
+    if let Some(question) = asked { println!("{question}"); }
+    for (i, a) in legal.iter().enumerate() {
+        println!("  [{i}] {}", render_action(a, state, reg));
+    }
+}
+
 /// Generic numbered menu over the legal actions.
 fn choose_from_menu(
     state: &GameState, reg: &CardRegistry, legal: &[Action],
 ) -> Result<Option<Action>> {
-    for (i, a) in legal.iter().enumerate() {
-        println!("  [{i}] {}", render_action(a, state, reg));
-    }
+    print_menu(state, reg, legal);
     Ok(read_index(legal.len())?.map(|i| legal[i].clone()))
 }
 

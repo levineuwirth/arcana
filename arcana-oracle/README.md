@@ -76,8 +76,11 @@ before. The message prints the lines to add, remove or replace.
   that makes none there, or several kinds without a `token_name`, leaves the
   scenario unsupported.
 - An answer in a scenario's `choices` that the engine never asks for makes
-  the scenario `partial`. That can be an engine fault: Arcana does not ask in
-  what order triggers go on the stack.
+  the scenario `partial`. That can be an engine fault.
+- `trigger_order` lists abilities with the last one put on the stack first,
+  as the stack is read. Arcana asks for one at a time, does not ask about
+  alike ones, and with no order given takes its own. An order it had no
+  question for counts as used if every ability it names went on the stack.
 - `targets` follow the card's words in order, but the targets of one
   "target" ("two target creatures") have no order (601.2c, 115.3): any
   order names the same set.

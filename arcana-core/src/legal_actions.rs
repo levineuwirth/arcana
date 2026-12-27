@@ -1031,6 +1031,11 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
                 });
             }
         }
+        ChoiceKind::NextTrigger { options } => {
+            for pick in 0..options.len() {
+                out.push(Action::SubmitResolutionChoice { id, response: ChoiceResponse::NextTrigger { pick } });
+            }
+        }
         ChoiceKind::ChooseColor => {
             for color in crate::types::Color::all() {
                 out.push(Action::SubmitResolutionChoice {
