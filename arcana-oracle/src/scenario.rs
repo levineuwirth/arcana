@@ -265,8 +265,11 @@ fn check_setup(setup: &Value) -> Result<(), String> {
             for item in player.get(z).and_then(Value::as_sequence).into_iter().flatten() {
                 let (_, spec) = item_spec(item)?;
                 if let Some(spec) = spec.as_mapping() {
-                    only(spec, &["card", "count", "tapped", "sick", "attached_to", "counters"])
+                    only(spec, &["card", "token_of", "token_name", "count", "tapped", "sick", "attached_to", "counters"])
                         .map_err(|k| format!("setup.object.{k}"))?;
+                    if spec.contains_key("token_of") && (z != "battlefield" || spec.contains_key("card")) {
+                        return Err("setup.object.token_of of this shape".into());
+                    }
                 }
             }
         }
@@ -274,11 +277,12 @@ fn check_setup(setup: &Value) -> Result<(), String> {
     Ok(())
 }
 
-/// A zone entry is a card name, a spec with a `card`, or `label: either`.
+/// A zone entry is a card name, a spec with a `card` or a `token_of`, or
+/// `label: either`.
 pub fn item_spec(item: &Value) -> Result<(Option<&str>, &Value), String> {
     match item {
         Value::String(_) => Ok((None, item)),
-        Value::Mapping(m) if m.contains_key("card") => Ok((None, item)),
+        Value::Mapping(m) if m.contains_key("card") || m.contains_key("token_of") => Ok((None, item)),
         Value::Mapping(m) if m.len() == 1 => {
             let (label, spec) = m.iter().next().expect("one entry");
             Ok((Some(label.as_str().ok_or("setup.object.label")?), spec))

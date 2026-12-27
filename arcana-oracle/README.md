@@ -70,6 +70,11 @@ before. The message prints the lines to add, remove or replace.
 - Permanents are placed on the battlefield and do not enter it, so nothing
   that triggers on entering happens. Static abilities that a card installs
   through such a trigger are installed all the same.
+- A token in a setup (`token_of: Dragon Fodder`) is the one its maker's card
+  file makes, faults and all: some files make a Food that cannot be eaten.
+  `tokens.rs` runs the maker's abilities in a scratch game to get it. A maker
+  that makes none there, or several kinds without a `token_name`, leaves the
+  scenario unsupported.
 - An answer in a scenario's `choices` that the engine never asks for makes
   the scenario `partial`. That can be an engine fault: Arcana does not ask in
   what order triggers go on the stack.

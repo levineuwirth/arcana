@@ -14,6 +14,7 @@
 //!   as any other host does.
 //! - [`answers`] holds a step's `choices` until the engine asks for them.
 //! - [`printed`] says on which line of a card each of its abilities is.
+//! - [`tokens`] finds the token a card makes, for a setup that has one.
 //! - [`expected`] compares a run with the committed `expected.tsv`.
 //! - [`suite`] runs everything, one scenario to a thread.
 //!
@@ -26,4 +27,5 @@ pub mod expected;
 pub mod game;
 pub mod printed;
 pub mod scenario;
+pub mod tokens;
 pub mod suite;

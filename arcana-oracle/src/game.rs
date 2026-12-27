@@ -36,6 +36,7 @@ use crate::answers::{Answers, Pick, PICKS};
 use crate::expected::{NEVER_ASKED, WANTING};
 use crate::printed::{self, Printed};
 use crate::scenario::{item_spec, starts, Act, Play, Script, Step, PLAYERS};
+use crate::tokens;
 
 /// Why a scenario stopped.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -413,8 +414,10 @@ impl<'a> Game<'a> {
     fn place(&mut self, p: PlayerId, zone: &str, label: Option<&str>, spec: &Value,
              attached: &mut Vec<(ObjectId, String)>) -> Result
     {
-        let card = spec.as_str().or_else(|| spec["card"].as_str())
-            .ok_or_else(|| Unsupported("setup.object".into()))?;
+        let token = spec["token_of"].as_str()
+            .map(|maker| tokens::token_of(self.registry, maker, spec["token_name"].as_str()))
+            .transpose().map_err(|why| Unsupported(format!("token_of: {why}")))?;
+        let card = spec.as_str().or_else(|| spec["card"].as_str());
         let mut counters = Vec::new();
         for (k, n) in spec.get("counters").and_then(Value::as_mapping).into_iter().flatten() {
             let kind = k.as_str().and_then(|k| self.counter(k))
@@ -429,7 +432,11 @@ impl<'a> Game<'a> {
             _ => Zone::Battlefield,
         };
         for _ in 0..spec.get("count").and_then(Value::as_u64).unwrap_or(1) {
-            let id = self.put(card, p, to)?;
+            let id = match (&token, card) {
+                (Some(token), _) => tokens::put_as(token, &mut self.state, p as usize),
+                (None, Some(card)) => self.put(card, p, to)?,
+                (None, None) => return Err(Unsupported("setup.object".into())),
+            };
             if let Some(l) = label { self.labels.insert(l.to_string(), vec![id]); }
             if to != Zone::Battlefield {
                 // A suspended card has its time counters in exile.
@@ -2037,6 +2044,26 @@ mod tests {
         let (_, stop) = played(&registry, "setup:\n  alice:\n    battlefield: [{card: Mountain, count: 3}]\n    \
             hand: [{storm: Slagstorm}]\n  bob: {}\nsteps:\n  - cast: {card: storm}\n");
         assert_eq!(stop, Err(Unsupported("which mode: none is named".into())));
+    }
+
+    /// A setup can have a token on the battlefield: named by its maker, in
+    /// the state it is given, and with the abilities it has.
+    #[test]
+    fn a_setup_can_have_tokens() {
+        let registry = registry();
+        let (game, stop) = played(&registry,
+            "setup:\n  alice:\n    battlefield:\n      - food: {token_of: Midnight Snack}\n      - {token_of: Dragon Fodder, count: 2}\n      \
+               - goblin: {token_of: Dragon Fodder, tapped: true, counters: {+1/+1: 1}}\n      - {card: Forest, count: 2}\n  \
+             bob: {}\nsteps:\n  - expect:\n      goblin: {token: true, name: Goblin Token, tapped: true, power: 2, types: [Creature]}\n      \
+             alice: {battlefield: {tokens: [{name: Goblin Token, count: 3}, {name: Food Token}]}}\n  \
+             - activate: {card: food, line: 1}\n  - pass_until: stack_empty\n  \
+             - expect: {alice: {life: 23, battlefield: {tokens: [{name: Goblin Token, count: 3}]}}}\n");
+        assert_eq!((stop, game.unchecked), (Ok(()), BTreeSet::new()));
+        let doc: Value = serde_yaml_ng::from_str(
+            "setup: {alice: {battlefield: [{token_of: Cat Collector}]}, bob: {}}\nsteps: []\n").unwrap();
+        let script = crate::scenario::script(&doc).expect("a scenario this crate reads");
+        assert_eq!(Game::set_up(&script.setup, &registry).err(),
+            Some(Unsupported("token_of: Cat Collector makes 2 kinds".into())));
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";
