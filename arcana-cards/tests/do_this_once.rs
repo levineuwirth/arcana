@@ -112,7 +112,7 @@ fn happen(mut s: GameState, name: &str, id: ObjectId) -> GameState {
 /// asked, in order.
 fn resolve(mut s: GameState, say: &[bool]) -> (GameState, Vec<PlayerId>) {
     let mut asked = Vec::new();
-    s = step(s, Action::PassPriority, catalog()).0;
+    if s.pending_choice.is_none() { s = step(s, Action::PassPriority, catalog()).0; }
     for _ in 0..60 {
         let Some(choice) = s.pending_choice.clone() else {
             if s.stack.is_empty() {

@@ -56,7 +56,7 @@ use crate::actions::{
 };
 use crate::combat::{CombatPhase, PendingDamagePass};
 use crate::events::{GameEvent, LoseReason, MoveCause};
-use crate::legal_actions::{SpellFace, castable_from_there, kicker, legal_actions};
+use crate::legal_actions::{Illegal, SpellFace, check_action, legal_actions};
 use crate::objects::{Characteristics, GameObject, ObjectId};
 use crate::priority::{PriorityOutcome, SpecialAction, receives_priority_at};
 use crate::registry::CardRegistry;
@@ -108,12 +108,18 @@ impl EngineYield {
 // =============================================================================
 
 /// The core engine function. Apply `action` to `state`, settle the
-/// state machine, and return the next [`EngineYield`].
+/// state machine, and return the next [`EngineYield`]. A game that is over
+/// stays as it is, whatever the action.
+///
+/// Panics, before anything changes, on an action that is not legal
+/// ([`check_action`] says why). The caller chose it from the list or put it
+/// together by the rules, so it is a mistake in the caller. One that can't
+/// vouch for its action uses [`try_step`].
 ///
 /// Consumes `state` by value — the caller clones first if they need
 /// to retain the pre-action state (typical for MCTS branching).
 pub fn step(
-    mut state: GameState,
+    state: GameState,
     action: Action,
     registry: &CardRegistry,
 ) -> (GameState, EngineYield) {
@@ -121,7 +127,30 @@ pub fn step(
     if let Some(result) = state.result.clone() {
         return (state, EngineYield::GameOver(result));
     }
+    if let Err(why) = check_action(&state, &action, registry) {
+        panic!("illegal action: {why}: {action:?}");
+    }
+    carry_out(state, action, registry)
+}
 
+/// [`step`] for an action that may not be legal, such as one from a player
+/// or from a game another build recorded. If it isn't, says why; `state` is
+/// as it was either way.
+pub fn try_step(
+    state: &GameState,
+    action: Action,
+    registry: &CardRegistry,
+) -> Result<(GameState, EngineYield), Illegal> {
+    check_action(state, &action, registry)?;
+    Ok(carry_out(state.clone(), action, registry))
+}
+
+/// Take a legal action and go on to the next decision.
+fn carry_out(
+    mut state: GameState,
+    action: Action,
+    registry: &CardRegistry,
+) -> (GameState, EngineYield) {
     crate::diag::engine_step(state.objects.len(), state.continuous_effects.len());
     state.cache_entry_specs(registry);
     apply_action(&mut state, action, registry);
@@ -174,6 +203,9 @@ fn detect_and_mark_loop_draw(state: &mut GameState) {
 /// Dispatch on the incoming [`Action`] and mutate state accordingly.
 /// Runs no follow-up — the caller invokes [`settle`] afterward.
 ///
+/// The action is legal: [`step`] has asked [`check_action`], and the handlers
+/// below don't ask again. Other callers take theirs from the list.
+///
 /// `pub(crate)` so mana-availability analysis
 /// ([`crate::legal_actions::available_mana`]) can replay mana-ability
 /// activations on a cloned state: CR 605 mana abilities resolve entirely within
@@ -188,7 +220,7 @@ pub(crate) fn apply_action(state: &mut GameState, action: Action, registry: &Car
         } => {
             let caster = state.priority_player();
             apply_cast_spell(
-                state, registry, caster, CastPermission::Window, object_id, targets, modes,
+                state, registry, caster, object_id, targets, modes,
                 mana_payment, additional_costs, x_value, cast_modifier,
                 cost_reductions,
             );
@@ -319,17 +351,13 @@ pub(crate) enum CastPermission {
 }
 
 /// Cast `object_id` for `controller`: the priority holder in a priority
-/// window, or the player answering a mid-resolution cast choice.
-/// `permission` names which; a resolution-time permission is given only on
-/// its own choice's path. An ordinary free cast instead requires the
-/// card's explicit hand permission; normal timing is enforced by
-/// legal-action enumeration.
+/// window, or the player answering a mid-resolution cast choice. The cast is
+/// legal ([`check_action`]).
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn apply_cast_spell(
     state: &mut GameState,
     registry: &CardRegistry,
     controller: PlayerId,
-    permission: CastPermission,
     object_id: ObjectId,
     targets: crate::targets::TargetSelection,
     modes: Vec<crate::stack::ModeChoice>,
@@ -339,127 +367,20 @@ pub(crate) fn apply_cast_spell(
     cast_modifier: crate::actions::CastModifier,
     cost_reductions: crate::actions::CostReductions,
 ) {
-    use crate::actions::{AdditionalCostPayment, CastFace, CastModifier};
-    use crate::effects::KeywordAbility;
-    // `legal_actions` offers only casts that pass what follows, and asks
-    // with the same functions. A cast that doesn't pass returns before
-    // anything is paid or moved.
-    let Some(obj) = state.objects.get(object_id) else { return };
-    let permitted = match cast_modifier {
-        // CR 118.9 — either the named exile permission during a resolution,
-        // or the card's own alternative cost from hand. One authorization
-        // cannot substitute for the other.
-        CastModifier::WithoutPayingManaCost { face } => match permission {
-            CastPermission::FreeInResolution =>
-                obj.zone == crate::zones::Zone::Exile && obj.owner == controller,
-            CastPermission::Window =>
-                hand_free_cast_permitted(state, registry, controller, object_id, face),
-            CastPermission::PaidInResolution => false,
-        },
-        // CR 608.2g — only the choice a resolving effect opened for this
-        // card permits it; that choice names the card.
-        CastModifier::DuringResolution { .. } => permission == CastPermission::PaidInResolution,
-        how => castable_from_there(state, controller, obj, how),
-    };
-    if !permitted { return; }
+    use crate::actions::{AdditionalCostPayment, CastFace};
+    let obj = state.objects.get(object_id).expect("a legal cast is of a card");
     // Only the face being cast is read from here on (CR 709.3a, 712.8c,
     // 716.3a).
-    let Some(face) = SpellFace::of(obj, registry, cast_modifier.face()) else { return };
-    if matches!(cast_modifier, CastModifier::Flashback | CastModifier::Madness)
-        && face.base_costs(state, cast_modifier).is_empty()
-    {
-        return;
-    }
-    let keywords = face.keywords(state);
-
-    // Modal validation (CR 700.2a). A modal spell requires the caster to
-    // pick between `min_modes` and `max_modes` clauses; picks must be in
-    // range, sorted and distinct. (`ModeChoice::new` sorts them, but
-    // serialized inputs or hand-built tests could violate this.) A spell
-    // that isn't modal has either `vec![]` or a single empty ModeChoice.
-    match face.ability.and_then(|a| a.modal.as_ref()) {
-        Some(modal) => {
-            let [choice] = &modes[..] else { return };
-            let picks = &choice.mode_indices;
-            if picks.len() < modal.min_modes || picks.len() > modal.max_modes
-                || picks.iter().any(|&i| i >= modal.clauses.len())
-                || !picks.windows(2).all(|w| w[0] < w[1])
-            {
-                return;
-            }
-        }
-        None => if modes.iter().any(|m| !m.is_empty()) { return; },
-    }
-
-    // CR 702.33a — a kicked spell has kicker. Its cost is part of the
-    // payment plan; only the choice is in `additional_costs`.
+    let face = SpellFace::of(obj, registry, cast_modifier.face()).expect("a legal cast is of a face it has");
+    // CR 702.33a: the kicker's cost is part of the payment plan; only the
+    // choice is in `additional_costs`.
     let elected_kicker = additional_costs.iter().any(|c| matches!(c, AdditionalCostPayment::Kicker));
-    if elected_kicker && kicker(&keywords).is_none() { return; }
-
-    // Additional costs can't use the card being cast: it is on the stack
-    // (CR 601.2a).
-    let self_consumed = additional_costs.iter().any(|c| match c {
-        AdditionalCostPayment::Discard(id) | AdditionalCostPayment::Sacrifice(id) => *id == object_id,
-        AdditionalCostPayment::ExileFromGraveyard(ids) => ids.contains(&object_id),
-        _ => false,
-    });
-    if self_consumed { return; }
-
-    // What is exiled or tapped to pay. `Some(vec![])` is a legal "has the
-    // keyword, chose not to use it"; `None` is "has no such keyword."
-    let crate::actions::CostReductions { delve_exiles, convoke_taps, improvise_taps, .. } = cost_reductions;
+    // What is exiled or tapped to pay. `Some(vec![])` is "has the keyword,
+    // chose not to use it"; `None` is "has no such keyword."
+    let crate::actions::CostReductions { delve_exiles, convoke_taps, improvise_taps } = cost_reductions;
     let delve_exiles = delve_exiles.unwrap_or_default();
     let convoke_taps = convoke_taps.unwrap_or_default();
     let improvise_taps = improvise_taps.unwrap_or_default();
-    let mut used: Vec<ObjectId> = delve_exiles.iter()
-        .chain(convoke_taps.iter().map(|t| &t.creature))
-        .chain(&improvise_taps)
-        .copied().collect();
-    used.sort_unstable();
-    if used.windows(2).any(|w| w[0] == w[1]) { return; }
-    // An untapped permanent the caster controls. Summoning sickness is no
-    // barrier: CR 302.6 is about the {T} symbol and attacking.
-    let can_tap = |id: ObjectId| state.objects.get(id).is_some_and(|o|
-        o.controller == controller && o.zone.is_battlefield() && !o.is_tapped());
-
-    // Delve (CR 702.66): cards in the caster's graveyard, other than the
-    // spell and those another cost exiles.
-    if !delve_exiles.is_empty() {
-        if !keywords.contains(&KeywordAbility::Delve) { return; }
-        let exiled_by_another_cost = |id: &ObjectId| additional_costs.iter().any(|c|
-            matches!(c, AdditionalCostPayment::ExileFromGraveyard(ids) if ids.contains(id)));
-        let can_exile = |id: &ObjectId| *id != object_id
-            && state.objects.get(*id).is_some_and(|o| o.zone == crate::zones::Zone::Graveyard(controller))
-            && !exiled_by_another_cost(id);
-        if !delve_exiles.iter().all(can_exile) { return; }
-    }
-    // Convoke (CR 702.51): creatures, each for generic mana or for one of
-    // its colors.
-    if !convoke_taps.is_empty() {
-        if !keywords.contains(&KeywordAbility::Convoke) { return; }
-        for tap in &convoke_taps {
-            if !can_tap(tap.creature) || !state.is_creature_now(tap.creature) { return; }
-            if let crate::actions::ConvokePayment::Color(mana) = tap.payment {
-                let has_color = mana.as_color().is_some_and(|color|
-                    state.characteristics_view(tap.creature).is_some_and(|c| c.colors.contains(color)));
-                if !has_color { return; }
-            }
-        }
-    }
-    // Improvise (CR 702.126): artifacts.
-    if !improvise_taps.is_empty() {
-        if !keywords.contains(&KeywordAbility::Improvise) { return; }
-        let is_artifact = |id: &ObjectId| state.objects.get(*id)
-            .is_some_and(|o| state.types_now(o).is_artifact());
-        if !improvise_taps.iter().all(|id| can_tap(*id) && is_artifact(id)) { return; }
-    }
-    let for_generic = delve_exiles.len() + improvise_taps.len();
-    if for_generic > 0
-        && for_generic > face.most_generic(
-            state, registry, controller, cast_modifier, x_value, elected_kicker) as usize
-    {
-        return;
-    }
 
     // What the spell will be on the stack. The announced card takes on the
     // characteristics of the face being cast, unless they are its own: a
@@ -664,22 +585,12 @@ fn apply_activate_ability(
     mana_payment: crate::actions::ManaPaymentPlan,
     additional_costs: Vec<crate::actions::AdditionalCostPayment>,
 ) {
-    let Some(pending) = state.pending_choice.as_ref() else {
+    if state.pending_choice.is_none() {
         let controller = state.priority_player();
         activate_ability_as(state, registry, controller, source, ability_index,
             targets, mana_payment, additional_costs);
         return;
-    };
-    assert!(crate::legal_actions::pending_choice_asks_mana(state, registry),
-        "apply_activate_ability: the pending choice {:?} asks for no mana",
-        pending.kind);
-    let is_mana_ability = state.objects.get(source)
-        .and_then(|obj| crate::legal_actions::lookup_activated_ability(
-            obj, registry, state, ability_index))
-        .is_some_and(|ability| ability.is_mana_ability);
-    assert!(is_mana_ability,
-        "apply_activate_ability: only a mana ability may be activated \
-         while a choice is pending");
+    }
     let window = state.pending_choice.take().unwrap();
     activate_ability_as(state, registry, window.choosing_player, source,
         ability_index, targets, mana_payment, additional_costs);
@@ -702,23 +613,21 @@ fn activate_ability_as(
     mana_payment: crate::actions::ManaPaymentPlan,
     additional_costs: Vec<crate::actions::AdditionalCostPayment>,
 ) {
-    // Look up the ability. Bail silently on unregistered / invalid —
-    // legal_actions shouldn't have emitted such an action. Snapshot
-    // `card_id` up front so resolution-time dispatch survives the
-    // source-object re-id'ing that happens when a cost like
-    // sacrifice-self or discard-self moves the card before the
-    // ability resolves (CR 400.7).
+    // Look up the ability. Snapshot `card_id` up front so
+    // resolution-time dispatch survives the source-object re-id'ing
+    // that happens when a cost like sacrifice-self or discard-self
+    // moves the card before the ability resolves (CR 400.7).
     let (card_id, is_mana_ability, is_loyalty_ability, tap, sacrifice,
          discard_random, once_per_turn, effect_fn) = {
-        let Some(obj) = state.objects.get(source) else { return; };
+        let obj = state.objects.get(source).expect("a legal activation has a source");
         // Flat index covers registry-backed abilities first, then the
         // object's intrinsic abilities (commodity tokens). Snapshot the
         // effect fn here too so the resolver doesn't need to re-look-up
         // an intrinsic ability after the source object has been
         // sacrificed as part of the cost.
-        let Some(ability) = crate::legal_actions::lookup_activated_ability(
+        let ability = crate::legal_actions::lookup_activated_ability(
             obj, registry, state, ability_index,
-        ) else { return; };
+        ).expect("a legal activation is of an ability it has");
         (
             obj.card_id,
             ability.is_mana_ability,
@@ -730,17 +639,6 @@ fn activate_ability_as(
             ability.effect,
         )
     };
-    // CR 606.3 — loyalty activation: belt-and-suspenders validation in
-    // addition to legal_actions gating. Rejects controller mismatch,
-    // non-empty stack, or an already-activated PW. `legal_actions`
-    // filters these upstream; this mirrors the style of the rest of
-    // apply_activate_ability (silent rejection on bogus input).
-    if is_loyalty_ability {
-        let Some(obj) = state.objects.get(source) else { return; };
-        if obj.controller != controller { return; }
-        if !state.stack_is_empty() { return; }
-        if state.loyalty_activated_this_turn.contains(&source) { return; }
-    }
 
     // --- Pay costs ---
     spend_mana_plan(state, controller, &mana_payment);
@@ -885,16 +783,9 @@ fn apply_play_land(
     if mdfc_back {
         let back_chars = state.objects.get(object_id)
             .and_then(|o| registry.get(o.card_id))
-            .and_then(|def| def.alternate_face.as_ref())
-            .and_then(|af| af.as_mdfc())
-            .map(|f| f.characteristics.clone());
-        let Some(back_chars) = back_chars else {
-            // Agent requested an MDFC land play on a card with no
-            // MDFC back face — reject silently, matching the rest of
-            // this function.
-            return;
-        };
-        if !back_chars.types.is_land() { return; }
+            .and_then(|def| def.alternate_face.as_ref()?.as_mdfc())
+            .map(|f| f.characteristics.clone())
+            .expect("a legal land play is of a face it has");
         if let Some(obj) = state.objects.get_mut(object_id) {
             let prior = std::mem::replace(&mut obj.characteristics, back_chars);
             obj.default_face_characteristics = Some(prior);
@@ -914,23 +805,22 @@ fn apply_play_land(
     state.priority.record_action();
 }
 
-/// Route a [`Action::SubmitResolutionChoice`] to its dispatcher. The
-/// id in the action must match [`GameState::pending_choice`]'s id —
-/// a mismatch panics (stale response from the session layer after
-/// the choice it was answering has already resolved).
+/// Route a [`Action::SubmitResolutionChoice`] to its dispatcher. It answers
+/// the choice that is asked, by its id ([`check_action`]); a build with debug
+/// assertions asks that again, for the tests that call this directly.
 pub(crate) fn apply_resolution_choice(
     state: &mut GameState,
     registry: &CardRegistry,
     id: u64,
     response: crate::actions::ChoiceResponse,
 ) {
+    if cfg!(debug_assertions) {
+        if let Err(why) = crate::legal_actions::check_answer(state, registry, id, &response) {
+            panic!("illegal answer: {why}: {response:?}");
+        }
+    }
     let pending = state.pending_choice.take()
         .expect("apply_resolution_choice: no pending choice");
-    assert_eq!(
-        pending.id, id,
-        "apply_resolution_choice: stale id {id}, expected {}",
-        pending.id,
-    );
 
     use crate::actions::{ChoiceKind, ChoiceContext, ChoiceResponse};
 
@@ -942,34 +832,29 @@ pub(crate) fn apply_resolution_choice(
         ) => state.answer_entry_payment(*object_id, *pay),
         // The reveal clause of an entering permanent: one card or none.
         (
-            ChoiceKind::PickCards { candidates, min, max },
+            ChoiceKind::PickCards { .. },
             ChoiceContext::EnteringBattlefield { object_id },
             ChoiceResponse::PickCards { picked },
-        ) => {
-            assert_pick_cards_well_formed(candidates, picked, *min, *max);
-            state.answer_entry_reveal(*object_id, picked);
-        }
+        ) => state.answer_entry_reveal(*object_id, picked),
         // --- OrderCards (Scry, Surveil, Fateseal) --------------------
         (
-            ChoiceKind::OrderCards { cards, allowed },
+            ChoiceKind::OrderCards { cards, .. },
             ChoiceContext::ResolvingStack(_),
             ChoiceResponse::OrderCards { placements },
         ) => {
-            apply_order_cards(state, pending.choosing_player,
-                cards, allowed, placements);
+            apply_order_cards(state, pending.choosing_player, cards, placements);
         }
 
         // --- OrderCards (Vancouver mulligan scry 1, CR 103.4) -------
         // Lives outside any stack resolution: apply the placement,
         // then advance the mulligan phase for this player.
         (
-            ChoiceKind::OrderCards { cards, allowed },
+            ChoiceKind::OrderCards { cards, .. },
             ChoiceContext::MulliganScry { player },
             ChoiceResponse::OrderCards { placements },
         ) => {
             let scry_player = *player;
-            apply_order_cards(state, pending.choosing_player,
-                cards, allowed, placements);
+            apply_order_cards(state, pending.choosing_player, cards, placements);
             finish_mulligan_decision(state, scry_player);
         }
 
@@ -977,11 +862,10 @@ pub(crate) fn apply_resolution_choice(
         // The pushing effect stored semantics in
         // `pending_choice_follow_up`; we dispatch on that.
         (
-            ChoiceKind::PickCards { candidates, min, max },
+            ChoiceKind::PickCards { .. },
             ChoiceContext::ResolvingStack(_),
             ChoiceResponse::PickCards { picked },
         ) => {
-            assert_pick_cards_well_formed(candidates, picked, *min, *max);
             let follow_up = state.pending_choice_follow_up.take()
                 .expect("apply_resolution_choice: PickCards at \
                          ResolvingStack context requires a \
@@ -992,12 +876,10 @@ pub(crate) fn apply_resolution_choice(
         // --- PickPlayer mid-resolution ("choose a player; that
         // player …" — Effect::ChoosePlayerThen) -----------------------
         (
-            ChoiceKind::PickPlayer { candidates },
+            ChoiceKind::PickPlayer { .. },
             ChoiceContext::ResolvingStack(_),
             ChoiceResponse::PickPlayer { picked },
         ) => {
-            assert!(candidates.contains(picked),
-                "apply_resolution_choice: picked player not a candidate");
             let follow_up = state.pending_choice_follow_up.take()
                 .expect("apply_resolution_choice: PickPlayer at \
                          ResolvingStack context requires a \
@@ -1015,7 +897,7 @@ pub(crate) fn apply_resolution_choice(
         // resolution, or declines. The cast is an ordinary one from
         // here, applied for the owner, not the priority holder.
         (
-            ChoiceKind::CastWithoutPaying { object },
+            ChoiceKind::CastWithoutPaying { .. },
             ChoiceContext::ResolvingStack(_),
             ChoiceResponse::CastWithoutPaying { cast },
         ) => {
@@ -1026,14 +908,8 @@ pub(crate) fn apply_resolution_choice(
                 } = cast.as_ref().clone() else {
                     panic!("apply_resolution_choice: CastWithoutPaying answer must be a CastSpell");
                 };
-                assert_eq!(object_id, *object,
-                    "apply_resolution_choice: CastWithoutPaying answer casts another card");
-                assert!(matches!(cast_modifier,
-                    crate::actions::CastModifier::WithoutPayingManaCost { .. }),
-                    "apply_resolution_choice: CastWithoutPaying answer must cast without paying");
                 apply_cast_spell(
-                    state, registry, pending.choosing_player,
-                    CastPermission::FreeInResolution, object_id, targets,
+                    state, registry, pending.choosing_player, object_id, targets,
                     modes, mana_payment, additional_costs, x_value, cast_modifier,
                     cost_reductions,
                 );
@@ -1058,7 +934,7 @@ pub(crate) fn apply_resolution_choice(
         // then runs. A cast made suppresses it whatever becomes of the
         // spell.
         (
-            ChoiceKind::CastDuringResolution { object },
+            ChoiceKind::CastDuringResolution { .. },
             ChoiceContext::ResolvingStack(_),
             ChoiceResponse::CastDuringResolution { cast },
         ) => {
@@ -1077,20 +953,11 @@ pub(crate) fn apply_resolution_choice(
                     } = cast.as_ref().clone() else {
                         panic!("apply_resolution_choice: CastDuringResolution answer must be a CastSpell");
                     };
-                    assert_eq!(object_id, *object,
-                        "apply_resolution_choice: CastDuringResolution answer casts another card");
-                    assert!(matches!(cast_modifier,
-                        crate::actions::CastModifier::DuringResolution { .. }),
-                        "apply_resolution_choice: CastDuringResolution answer must cast during the resolution");
-                    let spells = state.stack.iter().filter(|e| e.is_spell()).count();
                     apply_cast_spell(
-                        state, registry, pending.choosing_player,
-                        CastPermission::PaidInResolution, object_id, targets,
+                        state, registry, pending.choosing_player, object_id, targets,
                         modes, mana_payment, additional_costs, x_value, cast_modifier,
                         cost_reductions,
                     );
-                    assert_eq!(state.stack.iter().filter(|e| e.is_spell()).count(), spells + 1,
-                        "apply_resolution_choice: the CastDuringResolution answer was refused");
                 }
                 None => execute_optional_branch(state, otherwise),
             }
@@ -1172,11 +1039,10 @@ pub(crate) fn apply_resolution_choice(
 
         // --- PickCards at SBA time: Legend rule (CR 704.5j) ----------
         (
-            ChoiceKind::PickCards { candidates, min, max },
+            ChoiceKind::PickCards { candidates, .. },
             ChoiceContext::Sba,
             ChoiceResponse::PickCards { picked },
         ) => {
-            assert_pick_cards_well_formed(candidates, picked, *min, *max);
             // Current SBA users of PickCards: Legend rule — `picked`
             // is the keeper set (typically one id); everything else in
             // `candidates` is sacrificed to its owner's graveyard.
@@ -1454,46 +1320,14 @@ pub(crate) fn apply_resolution_choice(
     resume_parked_resolution(state);
 }
 
-/// Validate a `PickCards` answer against its prompt. Panics on count
-/// out-of-range or id-not-in-candidates (agent / programmer bug).
-fn assert_pick_cards_well_formed(
-    candidates: &[ObjectId],
-    picked: &[ObjectId],
-    min: u32,
-    max: u32,
-) {
-    assert!(picked.len() >= min as usize && picked.len() <= max as usize,
-        "PickCards: picked.len() = {} not in [{min}, {max}]",
-        picked.len());
-    for id in picked {
-        assert!(candidates.contains(id),
-            "PickCards: picked id {id} not in candidates");
-    }
-}
-
 /// Route cards to their chosen destinations in an `OrderCards` answer.
-/// Destinations are validated against `allowed`; invalid placements
-/// panic (agent-layer bug).
 fn apply_order_cards(
     state: &mut GameState,
     choosing_player: PlayerId,
     cards: &[ObjectId],
-    allowed: &[crate::actions::CardDestination],
     placements: &[(ObjectId, crate::actions::CardDestination)],
 ) {
     use crate::actions::CardDestination;
-
-    assert_eq!(placements.len(), cards.len(),
-        "apply_order_cards: placement count {} ≠ card count {}",
-        placements.len(), cards.len());
-
-    // Validate every placement's card + destination.
-    for (pid, dest) in placements {
-        assert!(cards.contains(pid),
-            "apply_order_cards: {pid} not in prompt's cards");
-        assert!(allowed.contains(dest),
-            "apply_order_cards: destination {dest:?} not in allowed set");
-    }
 
     // Placements are applied in submitted order. `Top` preserves the
     // declared order (first submitted = ends up on top); `Bottom` puts
@@ -2032,20 +1866,15 @@ fn apply_choice_follow_up_to(
     }
 }
 
+/// The answer to a [`SpecialAction`] that has no action of its own. A choice
+/// a resolution asks for is a [`Action::SubmitResolutionChoice`].
 fn apply_make_choice(state: &mut GameState, choice: ChoiceAction) {
-    // MakeChoice is the catch-all action for state-driven decisions
-    // outside the normal cast/play/declare flow. The active
-    // `SpecialAction` (or a stack-entry resolution context, once
-    // Phase 2 wires them) disambiguates what the choice means.
     let player = state.priority_player();
-
-    match state.priority.special_action.clone() {
-        Some(SpecialAction::DiscardToHandSize) => {
-            if let ChoiceAction::ChooseObject(id) = choice {
-                // The discard every other path uses, so a card with
-                // madness is exiled here as it is anywhere else.
-                let _ = state.discard_object(player, id, MoveCause::Cost);
-            }
+    match (state.priority.special_action.clone(), choice) {
+        (Some(SpecialAction::DiscardToHandSize), ChoiceAction::ChooseObject(id)) => {
+            // The discard every other path uses, so a card with
+            // madness is exiled here as it is anywhere else.
+            let _ = state.discard_object(player, id, MoveCause::Cost);
             // Clear the special action once the hand is within size;
             // otherwise re-prompt (compute_next_decision re-reads
             // `priority.special_action`).
@@ -2055,41 +1884,17 @@ fn apply_make_choice(state: &mut GameState, choice: ChoiceAction) {
                 state.priority.end_special_action();
             }
         }
-
-        Some(SpecialAction::ChooseFirstPlayer) => {
-            if let ChoiceAction::ChoosePlayer(p) = choice {
-                // The chosen player takes turn 1. Bump the turn's
-                // active_player and reset priority to them.
-                state.turn.active_player = p;
-                state.priority.end_special_action();
-                // Begin the mulligan decision for the newly active
-                // player; settle() will take it from there.
-                state.priority.begin_special_action(
-                    SpecialAction::MulliganDecision, p);
-            }
+        (Some(SpecialAction::ChooseFirstPlayer), ChoiceAction::ChoosePlayer(p)) => {
+            // The chosen player takes turn 1. Bump the turn's
+            // active_player and reset priority to them.
+            state.turn.active_player = p;
+            state.priority.end_special_action();
+            // Begin the mulligan decision for the newly active
+            // player; settle() will take it from there.
+            state.priority.begin_special_action(
+                SpecialAction::MulliganDecision, p);
         }
-
-        // Sideboarding isn't a Phase 1 concern; no-op for now.
-        Some(SpecialAction::Sideboarding) => {}
-
-        // Mulligan decision and London-bottom-cards use their own
-        // dedicated actions (MulliganKeep/Again, BottomCards) —
-        // MakeChoice would be spurious.
-        Some(SpecialAction::MulliganDecision)
-        | Some(SpecialAction::LondonMulliganBottomCards(_)) => {}
-
-        // No pending special action: the choice must be for a
-        // mid-resolution prompt. Phase 1 doesn't expose any spell
-        // whose resolution yields such a prompt — Phase 2 wires the
-        // `PendingResolutionChoice` pipeline in. Silently drop
-        // unexpected choices so a future card author sees a "no
-        // effect" bug surface quickly rather than a panic on an
-        // incorrect choice.
-        None => {
-            // TODO(phase-2): route through a `PendingResolutionChoice`
-            // queue on GameState once modal/scry/distribute-style
-            // resolution-time decisions are implemented.
-        }
+        (special, choice) => unreachable!("{choice:?} is no legal answer to {special:?}"),
     }
 }
 
@@ -2216,43 +2021,6 @@ fn next_mulligan_bottoming(state: &mut GameState) {
 
 fn apply_bottom_cards(state: &mut GameState, ids: Vec<ObjectId>) {
     let player = state.priority_player();
-
-    // Validate length against the owed count. Only meaningful during
-    // a London-mulligan bottoming window — everywhere else this
-    // action is spurious and silently dropped.
-    let owed = match state.priority.special_action {
-        Some(SpecialAction::LondonMulliganBottomCards(n)) => n,
-        _ => return,
-    };
-    // A player never bottoms more cards than are in hand: a library too
-    // short for a full hand can leave fewer than are owed, and then the
-    // whole hand goes. `legal_actions` already clamps the canonical
-    // pick to `hand.len()`; clamp the required count the same way here
-    // so a legal submission can never trip the length check.
-    let hand_size = state.objects.iter()
-        .filter(|o| o.zone == Zone::Hand(player))
-        .count() as u32;
-    let owed = owed.min(hand_size);
-    if ids.len() as u32 != owed {
-        // Malformed submission. We panic because a correctly
-        // behaving agent consulting `legal_actions` would never
-        // submit the wrong length.
-        panic!(
-            "BottomCards: submitted {} ids but {} are owed",
-            ids.len(), owed,
-        );
-    }
-
-    // Ensure every id really is in this player's hand, and named once —
-    // otherwise we'd move some opponent's card, or too few. Malformed
-    // actions panic rather than silently skip; agents should validate
-    // before submission.
-    for (n, &id) in ids.iter().enumerate() {
-        assert!(!ids[..n].contains(&id), "BottomCards: id {id} is named twice");
-        let zone = state.objects.get(id).map(|o| o.zone);
-        assert_eq!(zone, Some(Zone::Hand(player)),
-            "BottomCards: id {id} is not in player {player}'s hand");
-    }
 
     for id in ids {
         state.move_object_to_zone(
@@ -3569,32 +3337,14 @@ fn deal_damage_for(state: &mut GameState, pass: PendingDamagePass) {
     }
 }
 
-/// CR 510.1c handler: validate + post the player-chosen damage
-/// distributions, deal the damage, and give the active player priority in
-/// the same step (CR 510.3). Rejects (no-op, stays pending) if any
-/// distribution is illegal or required attackers are missing, so the agent
-/// can re-submit.
+/// CR 510.1c handler: post the player-chosen damage distributions, deal the
+/// damage, and give the active player priority in the same step (CR 510.3).
 fn apply_assign_combat_damage(
     state: &mut GameState,
     distributions: Vec<crate::combat::DamageAssignment>,
 ) {
-    let Some(combat) = state.combat.as_ref() else { return; };
-    let Some(pass) = combat.pending_damage_assignment else { return; };
-
-    // Every attacker requiring CR 510.1c assignment must be present.
-    let required: Vec<ObjectId> = state
-        .attackers_needing_damage_assignment(pass);
-    let provided: crate::collections::HashSet<ObjectId> =
-        distributions.iter().map(|d| d.attacker).collect();
-    if !required.iter().all(|a| provided.contains(a)) { return; }
-
-    // Validate every distribution before posting any — keeps the
-    // reject path atomic.
-    for d in &distributions {
-        if !state.is_legal_damage_assignment(d.attacker, &d.distribution) {
-            return;
-        }
-    }
+    let pass = state.combat.as_ref().and_then(|c| c.pending_damage_assignment)
+        .expect("a legal division of damage is asked for");
     for d in distributions {
         state.set_damage_assignment(d);
     }
@@ -5593,7 +5343,7 @@ mod resolution_choice_framework_tests {
 
     /// Submitting a response with the wrong id panics (stale reply).
     #[test]
-    #[should_panic(expected = "stale id")]
+    #[should_panic(expected = "it answers another choice than the one asked")]
     fn stale_id_panics() {
         let mut s = GameState::new(2, 0);
         let good = s.push_pending_choice(
@@ -5606,7 +5356,7 @@ mod resolution_choice_framework_tests {
 
     /// Mismatched response shape (OrderCards answer to YesNo prompt) panics.
     #[test]
-    #[should_panic(expected = "does not match pending kind")]
+    #[should_panic(expected = "it answers another kind of choice")]
     fn mismatched_shape_panics() {
         let mut s = GameState::new(2, 0);
         let id = s.push_pending_choice(
@@ -8848,16 +8598,15 @@ mod tests {
         let info = state.combat.as_ref().unwrap().attacker(provoker).unwrap().clone();
         assert!(!info.is_blocked, "it cannot block, so it is not made to: {:?}", info.blocked_by);
 
-        // Nor does a block declared for it stand.
+        // Nor can it be declared to block.
         let mut state = GameState::new(2, 0);
         let provoker = deploy_ready(&mut state, &registry, pv);
         let target = deploy_owned(&mut state, &registry, def, 1);
         state.objects.get_mut(target).unwrap().status.suspected = true;
         declare_attackers(&mut state, vec![provoker]);
         state.enter_declare_blockers();
-        state.apply_declared_blockers(vec![crate::combat::BlockerDeclaration {
-            blocker: target, blocking: provoker }]);
-        assert!(!state.combat.as_ref().unwrap().attacker(provoker).unwrap().is_blocked);
+        let block = [crate::combat::BlockerDeclaration { blocker: target, blocking: provoker }];
+        assert_eq!(crate::legal_actions::check_block(&state, 1, &block).unwrap_err().to_string(), "a blocker can't block");
     }
 
     /// Provoke targets a creature the defending player controls, by what
@@ -9786,7 +9535,7 @@ mod tests {
     }
 
     #[test]
-    #[should_panic(expected = "submitted")]
+    #[should_panic(expected = "another number of cards is owed to the bottom")]
     fn bottom_cards_panics_on_wrong_length() {
         let (state, _y) = start(17);
         let (state, _y) = mulligan_alone(state);
@@ -10100,10 +9849,11 @@ mod tests {
 
     #[test]
     fn play_land_moves_card_to_battlefield_and_decrements_plays() {
-        // Skip mulligans so we're in turn 1 main phase.
+        // Skip mulligans and go on to the main phase of turn 1.
         let (s, _) = start(1);
         let (s, _) = step(s, Action::MulliganKeep, &reg());
-        let (state, _) = step(s, Action::MulliganKeep, &reg());
+        let (mut state, _) = step(s, Action::MulliganKeep, &reg());
+        while state.turn.step != Step::Main { state = step(state, Action::PassPriority, &reg()).0; }
 
         // Find a land in player 0's hand.
         let land_id = state.objects
@@ -11297,6 +11047,19 @@ mod tests {
         obj_id
     }
 
+    /// A payment with the first `n` units of the pool.
+    fn first_units(n: usize) -> crate::actions::ManaPaymentPlan {
+        crate::actions::ManaPaymentPlan {
+            assignments: (0..n).map(|i| crate::actions::ManaAssignment { pool_index: i, cost_index: 0 }).collect(),
+            ..Default::default()
+        }
+    }
+
+    /// Why `action` is not legal.
+    fn refused(state: &GameState, action: Action, registry: &CardRegistry) -> String {
+        check_action(state, &action, registry).expect_err("the action is not legal").to_string()
+    }
+
     fn give_mana(state: &mut GameState, player: PlayerId, cost: &str) {
         let cost = crate::mana::ManaCost::parse(cost).unwrap();
         for c in cost.components.iter() {
@@ -11380,7 +11143,7 @@ mod tests {
         let cast = Action::CastSpell {
             object_id: gy_id, targets,
             modes: Vec::new(),
-            mana_payment: crate::actions::ManaPaymentPlan::default(),
+            mana_payment: first_units(3),
             additional_costs: Vec::new(),
             x_value: None,
             cast_modifier: crate::actions::CastModifier::Flashback,
@@ -11421,7 +11184,7 @@ mod tests {
         let cast = Action::CastSpell {
             object_id: gy_id, targets,
             modes: Vec::new(),
-            mana_payment: crate::actions::ManaPaymentPlan::default(),
+            mana_payment: first_units(3),
             additional_costs: Vec::new(),
             x_value: None,
             cast_modifier: crate::actions::CastModifier::Flashback,
@@ -11503,12 +11266,9 @@ mod tests {
 
     #[test]
     fn flashback_cast_modifier_none_does_not_pay_flashback_cost() {
-        // Mutual-exclusion pin: if the agent passes CastModifier::None
-        // on a card in the graveyard, apply_cast_spell does not treat
-        // it as a flashback cast and — since no non-flashback cast
-        // path exists from graveyard — silently rejects. (A hand cast
-        // with the same cast_modifier=None would succeed; this test
-        // specifically asserts "from graveyard with None is a no-op".)
+        // Mutual-exclusion pin: CastModifier::None on a card in the
+        // graveyard is no flashback cast, and no other way casts it from
+        // there. (A hand cast with the same modifier would be legal.)
         let mut registry = CardRegistry::new();
         let card = register_flashback_bolt(&mut registry);
         let mut s = GameState::new(2, 0);
@@ -11529,11 +11289,8 @@ mod tests {
             cast_modifier: crate::actions::CastModifier::None,
             cost_reductions: crate::actions::CostReductions::default(),
         };
-        let (s, _) = step(s, cast, &registry);
-        // Cast modifier = None but source is graveyard — nothing
-        // should move to the stack.
-        assert!(s.stack_is_empty(),
-            "None modifier shouldn't let a graveyard cast sneak through");
+        assert_eq!(refused(&s, cast, &registry),
+            "it can't be cast from there this way");
     }
 
     #[test]
@@ -11725,12 +11482,8 @@ mod tests {
                 improvise_taps: None,
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        // Exceeds generic (3) — apply_cast_spell bails, no exile,
-        // no stack entry.
-        assert!(s.stack_is_empty(),
-            "over-generic delve must be rejected");
-        assert_eq!(s.zone_count(Zone::Exile), 0);
+        assert_eq!(refused(&s, cast, &registry),
+            "the payment isn't the total cost");
     }
 
     #[test]
@@ -12205,10 +11958,8 @@ mod tests {
                 improvise_taps: None,
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "duplicate delve-exile id must be rejected");
-        assert_eq!(s.zone_count(Zone::Exile), 0);
+        assert_eq!(refused(&s, cast, &registry),
+            "a card can't be exiled for delve");
     }
 
     // =========================================================================
@@ -12397,10 +12148,8 @@ mod tests {
                 improvise_taps: None,
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "green creature paying {{U}} must be rejected");
-        assert!(!s.objects.get(green_creature).unwrap().is_tapped());
+        assert_eq!(refused(&s, cast, &registry),
+            "a creature can't be tapped for convoke this way");
     }
 
     #[test]
@@ -12436,9 +12185,8 @@ mod tests {
                 improvise_taps: None,
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "already-tapped creature must be rejected");
+        assert_eq!(refused(&s, cast, &registry),
+            "a creature can't be tapped for convoke this way");
     }
 
     #[test]
@@ -12474,10 +12222,8 @@ mod tests {
                 improvise_taps: None,
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "opponent's creature must be rejected");
-        assert!(!s.objects.get(opp_creature).unwrap().is_tapped());
+        assert_eq!(refused(&s, cast, &registry),
+            "a creature can't be tapped for convoke this way");
     }
 
     #[test]
@@ -12516,9 +12262,8 @@ mod tests {
                 improvise_taps: None,
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "duplicate creature id must be rejected");
+        assert_eq!(refused(&s, cast, &registry),
+            "a permanent is tapped twice to pay");
     }
 
     #[test]
@@ -12639,9 +12384,8 @@ mod tests {
                 improvise_taps: None,
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "colorless creature can't pay colored pip");
+        assert_eq!(refused(&s, cast, &registry),
+            "a creature can't be tapped for convoke this way");
     }
 
     #[test]
@@ -13058,9 +12802,8 @@ mod tests {
                 improvise_taps: Some(vec![artifact]),
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "already-tapped artifact must be rejected");
+        assert_eq!(refused(&s, cast, &registry),
+            "an artifact can't be tapped for improvise");
     }
 
     #[test]
@@ -13090,10 +12833,8 @@ mod tests {
                 improvise_taps: Some(vec![creature]),
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "non-artifact creature must be rejected for improvise");
-        assert!(!s.objects.get(creature).unwrap().is_tapped());
+        assert_eq!(refused(&s, cast, &registry),
+            "an artifact can't be tapped for improvise");
     }
 
     #[test]
@@ -13122,9 +12863,8 @@ mod tests {
                 improvise_taps: Some(vec![opp_art]),
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "opponent's artifact must be rejected");
+        assert_eq!(refused(&s, cast, &registry),
+            "an artifact can't be tapped for improvise");
     }
 
     #[test]
@@ -13153,9 +12893,8 @@ mod tests {
                 improvise_taps: Some(vec![a1, a1]),
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "duplicate artifact id must be rejected");
+        assert_eq!(refused(&s, cast, &registry),
+            "a permanent is tapped twice to pay");
     }
 
     #[test]
@@ -13186,9 +12925,8 @@ mod tests {
                 improvise_taps: Some(vec![a1, a2]),
             },
         };
-        let (s, _) = step(s, cast, &registry);
-        assert!(s.stack_is_empty(),
-            "improvise count > generic must be rejected");
+        assert_eq!(refused(&s, cast, &registry),
+            "the payment isn't the total cost");
     }
 
     #[test]

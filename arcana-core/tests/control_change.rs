@@ -8,6 +8,7 @@
 
 use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::legal_actions::legal_attack_declaration;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::state::GameState;
 use arcana_core::types::{PlayerId, PtValue, TypeLine};
@@ -29,8 +30,8 @@ fn settled(s: &mut GameState, owner: PlayerId, keywords: Vec<KeywordAbility>) ->
 fn can_attack(s: &GameState, id: ObjectId, defender: PlayerId) -> bool {
     let mut s = s.clone();
     s.enter_declare_attackers();
-    s.apply_declared_attackers(vec![AttackerDeclaration { attacker: id, defending: DefendingEntity::Player(defender) }]);
-    s.combat.as_ref().is_some_and(|c| c.is_attacker(id))
+    let attack = [AttackerDeclaration { attacker: id, defending: DefendingEntity::Player(defender) }];
+    legal_attack_declaration(&s, 0, &attack).is_some()
 }
 
 fn sick(s: &GameState, id: ObjectId) -> bool {

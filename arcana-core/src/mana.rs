@@ -42,7 +42,7 @@ impl ManaCost {
             ManaCostComponent::Generic(n) => *n as i64,
             _ => 0,
         }).sum();
-        let new_generic = (current + delta as i64).max(0) as u32;
+        let new_generic = (current + delta as i64).clamp(0, u32::MAX as i64) as u32;
         let mut components: Vec<ManaCostComponent> = self.components.iter()
             .filter(|c| !matches!(c, ManaCostComponent::Generic(_)))
             .cloned()
@@ -456,7 +456,7 @@ impl ManaPool {
 // Payment solver — Section 8 / Listing 14
 // =============================================================================
 
-use crate::actions::{ManaAssignment, ManaPaymentPlan};
+use crate::actions::{ConvokePayment, ManaAssignment, ManaPaymentPlan};
 
 /// What the solver needs to evaluate [`SpendRestriction`]s on pool
 /// units. Deliberately minimal — the solver should not need to reach
@@ -622,6 +622,116 @@ pub fn can_afford(
     ctx: &SpendContext,
 ) -> bool {
     !enumerate_payment_plans(cost, pool, life, x_value, ctx).is_empty()
+}
+
+// --- Checking a payment -----------------------------------------------------
+
+/// Does `plan` pay `cost`, exactly, together with what is tapped or exiled
+/// for it (`taps`, each as what it pays)? If not, why not.
+///
+/// Only which units are spent matters, and how often life is paid. The
+/// symbols the plan puts them down to are not looked at: nothing that happens
+/// later depends on them. `cost` has its X expanded; `life` is what the payer
+/// can still pay, as for [`enumerate_payment_plans`].
+pub(crate) fn check_payment(
+    cost: &ManaCost,
+    pool: &ManaPool,
+    plan: &ManaPaymentPlan,
+    taps: &[ConvokePayment],
+    life: u32,
+    ctx: &SpendContext,
+) -> Result<(), &'static str> {
+    if !plan.convoke_creatures.is_empty() || !plan.delve_cards.is_empty() {
+        return Err("what is tapped or exiled to pay is named with the cast, not in its payment");
+    }
+    if cost.components.is_empty() && taps.is_empty()
+        && plan.assignments.is_empty() && plan.phyrexian_life_payments.is_empty()
+    {
+        return Ok(());
+    }
+    let mut purse = Purse::default();
+    let mut spent = vec![false; pool.pool.len()];
+    let snow = cost.components.contains(&ManaCostComponent::Snow);
+    for a in &plan.assignments {
+        let unit = pool.pool.get(a.pool_index).ok_or("it spends mana that isn't in the pool")?;
+        if std::mem::replace(&mut spent[a.pool_index], true) { return Err("it spends the same mana twice"); }
+        if !unit_is_spendable(unit, ctx) { return Err("it spends mana that may not be spent on this"); }
+        purse.of_color[unit.color as usize][1 + usize::from(snow && unit.restrictions.is_snow)] += 1;
+    }
+    for tap in taps {
+        match tap {
+            ConvokePayment::Generic => purse.generic += 1,
+            ConvokePayment::Color(color) => purse.of_color[*color as usize][0] += 1,
+        }
+    }
+    purse.life = plan.phyrexian_life_payments.len();
+    if plan.life_paid() > life { return Err("the player hasn't that much life to pay (CR 119.4)"); }
+    // Those with the fewest ways to be paid first.
+    let mut symbols: Vec<ManaCostComponent> = cost.components.iter().copied()
+        .filter(|c| !matches!(c, ManaCostComponent::Generic(_) | ManaCostComponent::X)).collect();
+    symbols.sort_by_key(|c| !matches!(c, ManaCostComponent::Colored(_) | ManaCostComponent::Colorless));
+    let generic = cost.components.iter()
+        .map(|c| if let ManaCostComponent::Generic(n) = c { u64::from(*n) } else { 0 }).sum();
+    if purse.pays(&symbols, generic) { Ok(()) } else { Err("the payment isn't the total cost") }
+}
+
+/// What a payment spends, and has still to be put to a symbol.
+#[derive(Default)]
+struct Purse {
+    /// By color: creatures tapped for it, its mana, and its snow mana where
+    /// the cost asks for snow. Each can pay for all that the one before can.
+    of_color: [[u64; 3]; 6],
+    /// Cards and permanents that pay for generic mana only.
+    generic: u64,
+    /// Phyrexian symbols paid with life.
+    life: usize,
+}
+
+impl Purse {
+    /// Can all that is left pay `symbols` and then `generic`, with nothing
+    /// over?
+    fn pays(&mut self, symbols: &[ManaCostComponent], generic: u64) -> bool {
+        use ManaCostComponent as C;
+        let Some((symbol, rest)) = symbols.split_first() else {
+            return self.life == 0 && self.of_color.iter().all(|held| held[0] == 0)
+                && self.generic + self.of_color.iter().flatten().sum::<u64>() == generic;
+        };
+        let of = |c: &Color| c.to_mana() as usize;
+        match symbol {
+            C::Colored(c) => self.pays_with(of(c), rest, generic),
+            C::Colorless => self.pays_with(ManaColor::Colorless as usize, rest, generic),
+            C::Hybrid(a, b) => self.pays_with(of(a), rest, generic) || self.pays_with(of(b), rest, generic),
+            C::PhyrexianColored(c) => self.pays_with(of(c), rest, generic) || self.pays_with_life(rest, generic),
+            C::PhyrexianHybrid(a, b) => self.pays_with(of(a), rest, generic)
+                || self.pays_with(of(b), rest, generic) || self.pays_with_life(rest, generic),
+            C::MonoHybrid(c) => self.pays_with(of(c), rest, generic) || self.pays(rest, generic + 2),
+            C::Snow => (0..6).any(|color| self.spends(color, 2, rest, generic)),
+            C::Generic(_) | C::X => unreachable!("counted apart"),
+        }
+    }
+
+    /// The same, the first symbol paid by something of `color`: what can pay
+    /// the least else. If that leaves the rest unpaid, so does any other.
+    fn pays_with(&mut self, color: usize, rest: &[ManaCostComponent], generic: u64) -> bool {
+        let least = (0..3).find(|&which| self.of_color[color][which] > 0);
+        least.is_some_and(|which| self.spends(color, which, rest, generic))
+    }
+
+    fn spends(&mut self, color: usize, which: usize, rest: &[ManaCostComponent], generic: u64) -> bool {
+        if self.of_color[color][which] == 0 { return false; }
+        self.of_color[color][which] -= 1;
+        let paid = self.pays(rest, generic);
+        self.of_color[color][which] += 1;
+        paid
+    }
+
+    fn pays_with_life(&mut self, rest: &[ManaCostComponent], generic: u64) -> bool {
+        if self.life == 0 { return false; }
+        self.life -= 1;
+        let paid = self.pays(rest, generic);
+        self.life += 1;
+        paid
+    }
 }
 
 // --- Tier 1: greedy simple solver -------------------------------------------
@@ -1774,5 +1884,116 @@ mod tests {
             }
         }
         assert!(listed > 50_000, "only {listed} plans were compared");
+    }
+
+    /// Any units of the pool, with any number of symbols paid with life, are
+    /// a payment exactly when some way to pay spends units like them. The
+    /// symbols a plan puts them down to don't matter.
+    #[test]
+    fn a_payment_is_legal_when_some_way_to_pay_spends_the_like() {
+        let snow = |color| {
+            let mut unit = ManaUnit::plain(color, 1);
+            unit.restrictions.is_snow = true;
+            unit
+        };
+        let only = |on| {
+            let mut unit = ManaUnit::plain(ManaColor::Green, 2);
+            unit.restrictions.spend_only_on = Some(on);
+            unit
+        };
+        let units = [
+            ManaUnit::plain(ManaColor::Green, 0), ManaUnit::plain(ManaColor::Blue, 0),
+            ManaUnit::plain(ManaColor::Colorless, 0), snow(ManaColor::Green),
+            only(SpendRestriction::OnlyCastCreatureSpells), only(SpendRestriction::OnlyActivateAbilities),
+        ];
+        let costs = [
+            "{0}", "{2}{G}", "{1}{G/U}", "{G/U}{1}{G}", "{1}{G/P}{U/P}", "{G/U/P}{G}",
+            "{2/G}{U}", "{1}{2/G}", "{S}{G/U}", "{S}{1}{G}", "{C}{G/U}{G/P}",
+        ].map(parse);
+        let mut pools = vec![ManaPool::new()];
+        for length in 0..3 {
+            for pool in pools.clone().into_iter().filter(|p| p.len() == length) {
+                pools.extend(units.iter().map(|unit| {
+                    let mut pool = pool.clone();
+                    pool.add(unit.clone());
+                    pool
+                }));
+            }
+        }
+        let ctx = creature_spell_ctx();
+        let (mut legal, mut asked) = (0, 0);
+        for cost in &costs {
+            for pool in &pools {
+                for life in [0, 3, 20] {
+                    let like = |spent: &[usize]| {
+                        let mut like: Vec<_> = spent.iter()
+                            .map(|&i| (pool.pool[i].color, pool.pool[i].restrictions.is_snow)).collect();
+                        like.sort();
+                        like
+                    };
+                    let ways: std::collections::BTreeSet<_> = every_way_to_pay(cost, pool, life, &ctx).iter()
+                        .map(|plan| {
+                            let spent: Vec<usize> = plan.assignments.iter().map(|a| a.pool_index).collect();
+                            (like(&spent), plan.phyrexian_life_payments.len())
+                        }).collect();
+                    for some in 0..1usize << pool.len() {
+                        let spent: Vec<usize> = (0..pool.len()).filter(|i| some >> i & 1 == 1).collect();
+                        for with_life in 0..=2 {
+                            // Every symbol number is wrong, and nobody minds.
+                            let plan = ManaPaymentPlan {
+                                assignments: spent.iter().rev()
+                                    .map(|&pool_index| ManaAssignment { pool_index, cost_index: 99 }).collect(),
+                                phyrexian_life_payments: vec![99; with_life],
+                                ..ManaPaymentPlan::empty()
+                            };
+                            let wanted = spent.iter().all(|&i| unit_is_spendable(&pool.pool[i], &ctx))
+                                && ways.contains(&(like(&spent), with_life));
+                            let got = check_payment(cost, pool, &plan, &[], life, &ctx);
+                            assert_eq!(got.is_ok(), wanted,
+                                "{cost} by {spent:?} of {pool:?}, {with_life} symbols of {life} life: {got:?}");
+                            legal += usize::from(wanted);
+                            asked += 1;
+                        }
+                    }
+                }
+            }
+        }
+        assert!(legal > 3_000 && asked > 100_000, "only {legal} legal payments of {asked}");
+    }
+
+    /// Creatures tapped for a color pay a symbol of it and nothing else;
+    /// what is tapped or exiled for generic mana pays no symbol. No unit is
+    /// spent twice, or from outside the pool.
+    #[test]
+    fn what_is_tapped_pays_only_what_it_is_tapped_for() {
+        use ConvokePayment::{Color as For, Generic as Any};
+        let mut pool = ManaPool::new();
+        pool.add(ManaUnit::plain(ManaColor::Green, 0));
+        let green = For(ManaColor::Green);
+        let pays = |cost: &str, units: &[usize], taps: &[ConvokePayment]| {
+            let plan = ManaPaymentPlan {
+                assignments: units.iter().map(|&pool_index| ManaAssignment { pool_index, cost_index: 0 }).collect(),
+                ..ManaPaymentPlan::empty()
+            };
+            check_payment(&parse(cost), &pool, &plan, taps, 20, &creature_spell_ctx())
+        };
+        let not_the_total = Err("the payment isn't the total cost");
+        for (cost, units, taps, wanted) in [
+            ("{G}{G}", &[0][..], &[green][..], Ok(())),
+            ("{1}{G}", &[0], &[green], Ok(())), // the mana pays the {1}
+            ("{1}{G}", &[0], &[Any], Ok(())),
+            ("{2}", &[0], &[green], not_the_total), // tapped for green, not for {1}
+            ("{G}{G}", &[0], &[Any], not_the_total),
+            ("{2/G}", &[], &[green], Ok(())),
+            ("{2/G}", &[], &[Any, Any], Ok(())),
+            ("{G/U}", &[], &[For(ManaColor::Blue)], Ok(())),
+            ("{G/U}", &[], &[For(ManaColor::Red)], not_the_total),
+            ("{1}", &[0], &[Any], not_the_total), // too much
+            ("{2}", &[0], &[], not_the_total),    // too little
+            ("{2}", &[0, 0], &[], Err("it spends the same mana twice")),
+            ("{2}", &[0, 1], &[], Err("it spends mana that isn't in the pool")),
+        ] {
+            assert_eq!(pays(cost, units, taps), wanted, "{cost} by {units:?} and {taps:?}");
+        }
     }
 }

@@ -17,7 +17,7 @@ use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine::step;
 use arcana_core::events::MoveCause;
 use arcana_core::layers::{ContinuousEffect, Duration};
-use arcana_core::legal_actions::{is_mana_activation, legal_actions};
+use arcana_core::legal_actions::{check_action, is_mana_activation, legal_actions};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::registry::{
@@ -217,7 +217,7 @@ fn lightning_axe_cannot_discard_itself() {
         }
     }
 
-    // Belt-and-suspenders engine guard: a bogus self-discard packet is ignored.
+    // Belt-and-suspenders engine guard: a bogus self-discard packet is refused.
     let bogus = Action::CastSpell {
         object_id: axe,
         targets: TargetSelection {
@@ -231,12 +231,7 @@ fn lightning_axe_cannot_discard_itself() {
         cast_modifier: CastModifier::None,
         cost_reductions: CostReductions::default(),
     };
-    let (after, _) = step(s, bogus, &r);
-    assert!(after.stack_is_empty(), "bogus self-discard cast must not reach stack");
-    assert!(
-        after.objects.objects_in_zone(Zone::Hand(0)).any(|o| o.id == axe),
-        "Lightning Axe remains in hand"
-    );
+    assert_eq!(check_action(&s, &bogus, &r).unwrap_err().to_string(), "its additional costs aren't what it asks for");
 }
 
 /// 3. Discarding a card with Madness (Fiery Temper) to Lightning Axe sends
@@ -1384,15 +1379,9 @@ fn delve_exile_disjoint_and_pre_mutation_guards() {
             improvise_taps: None,
         },
     };
-    let (after_overlap, _) = step(s.clone(), overlap_bogus, &r);
-    assert!(after_overlap.stack_is_empty());
-    assert!(
-        after_overlap.objects.objects_in_zone(Zone::Graveyard(0)).any(|o| o.id == g1),
-        "g1 must stay in graveyard when overlapping delve/exile packet is rejected"
-    );
+    assert_eq!(check_action(&s, &overlap_bogus, &r).unwrap_err().to_string(), "a card can't be exiled for delve");
 
-    // Engine guard 2: off-list self-discard packet WITH a delve exile is rejected
-    // BEFORE step 1a exiles g2.
+    // Engine guard 2: neither can the spell be discarded for itself.
     let self_bogus = Action::CastSpell {
         object_id: spell,
         targets: TargetSelection::new(),
@@ -1407,14 +1396,5 @@ fn delve_exile_disjoint_and_pre_mutation_guards() {
             improvise_taps: None,
         },
     };
-    let (after_self, _) = step(s, self_bogus, &r);
-    assert!(after_self.stack_is_empty());
-    assert!(
-        after_self.objects.objects_in_zone(Zone::Graveyard(0)).any(|o| o.id == g2),
-        "g2 must stay in graveyard when self-consumption packet is rejected"
-    );
-    assert!(
-        after_self.objects.objects_in_zone(Zone::Hand(0)).any(|o| o.id == spell),
-        "spell stays in hand"
-    );
+    assert_eq!(check_action(&s, &self_bogus, &r).unwrap_err().to_string(), "its additional costs aren't what it asks for");
 }

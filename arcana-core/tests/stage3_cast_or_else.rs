@@ -14,7 +14,7 @@ use arcana_core::effects::KeywordAbility;
 use arcana_core::engine::step;
 use arcana_core::events::MoveCause;
 use arcana_core::layers::{ContinuousEffect, Duration};
-use arcana_core::legal_actions::legal_actions;
+use arcana_core::legal_actions::{check_action, legal_actions};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -279,7 +279,7 @@ fn declining_deals_two_and_leaves_the_card_in_exile() {
         assert!(!legal_actions(&s, &r).iter().any(|a| matches!(a,
             Action::CastSpell { object_id, .. } if *object_id == opt)));
         // A forged cast under the resolution's modifier is refused.
-        let (s, _) = step(s, Action::CastSpell {
+        let forged = Action::CastSpell {
             object_id: opt,
             targets: TargetSelection::new(),
             modes: Vec::new(),
@@ -288,10 +288,8 @@ fn declining_deals_two_and_leaves_the_card_in_exile() {
             x_value: None,
             cast_modifier: CastModifier::DuringResolution { face: CastFace::Main },
             cost_reductions: CostReductions::default(),
-        }, &r);
-        assert_eq!(s.objects.get(opt).map(|o| o.zone), Some(Zone::Exile), "still in exile");
-        assert!(s.stack_is_empty());
-        assert_eq!(s.player(you).mana_pool.total(), 1, "and nothing was spent");
+        };
+        assert_eq!(check_action(&s, &forged, &r).unwrap_err().to_string(), "it can't be cast from there this way");
     }
 }
 
@@ -631,7 +629,7 @@ fn a_free_spell_is_offered_without_a_window() {
 /// One authorization never substitutes for another: Chandra's choice
 /// refuses a cast "without paying its mana cost".
 #[test]
-#[should_panic(expected = "must cast during the resolution")]
+#[should_panic(expected = "the effect doesn't let it be cast this way")]
 fn chandras_choice_refuses_a_free_cast() {
     let r = registry();
     let Board { s, exiled, .. } = chandra_asks(&r, 0, Some("Opt"), "Island", 2);
@@ -655,10 +653,10 @@ fn chandras_choice_refuses_a_free_cast() {
 /// a cast with no payment is refused loudly, and "if you don't" does not
 /// quietly vanish.
 #[test]
-#[should_panic(expected = "was refused")]
+#[should_panic(expected = "the payment isn't the total cost")]
 fn an_unpaid_cast_answer_panics() {
     let r = registry();
-    let Board { s, exiled, .. } = chandra_asks(&r, 0, Some("Mountain"), "Island", 2);
+    let Board { s, exiled, .. } = chandra_asks(&r, 0, Some("Opt"), "Island", 2);
     let id = s.pending_choice.as_ref().unwrap().id;
     let _ = step(s, Action::SubmitResolutionChoice {
         id,
