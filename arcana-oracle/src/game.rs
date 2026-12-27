@@ -71,6 +71,8 @@ struct Game<'a> {
     events_seen: usize,
     unchecked: BTreeSet<String>,
     answers: [Answers; 2],
+    /// The setup gives the opening hands, so nobody is asked about them.
+    hands_kept: bool,
 }
 
 /// Plays `script`. `Err` carries the index and name of the step it stopped at.
@@ -252,16 +254,21 @@ impl<'a> Game<'a> {
         let active = turn["active"].as_str().and_then(player).unwrap_or(0);
         state.turn.active_player = active;
         state.turn.turn_number = 3;
-        state.turn.phase = if turn["step"].as_str() == Some("postcombat_main") {
-            Phase::PostCombatMain
-        } else {
-            Phase::PreCombatMain
+        // The step has begun, and what happens as it begins is over: nothing
+        // triggers on it, and the turn's draw is made.
+        (state.turn.phase, state.turn.step) = match turn["step"].as_str() {
+            Some("upkeep") => (Phase::Beginning, TurnStep::Upkeep),
+            Some("draw") => (Phase::Beginning, TurnStep::Draw),
+            Some("beginning_of_combat") => (Phase::Combat, TurnStep::BeginCombat),
+            Some("postcombat_main") => (Phase::PostCombatMain, TurnStep::Main),
+            Some("end") => (Phase::Ending, TurnStep::End),
+            _ => (Phase::PreCombatMain, TurnStep::Main),
         };
-        state.turn.step = TurnStep::Main;
+        if state.turn.step == TurnStep::BeginCombat { state.begin_combat(); }
         state.priority.give_to(active);
         let mut g = Game {
             state, registry, labels: HashMap::new(), events_seen: 0, unchecked: BTreeSet::new(),
-            answers: Default::default(),
+            answers: Default::default(), hands_kept: false,
         };
 
         let mut attached: Vec<(ObjectId, String)> = Vec::new();
@@ -293,6 +300,14 @@ impl<'a> Game<'a> {
         if starts(setup) {
             g.deal(turn["chooser"].as_str().and_then(player).unwrap_or(0));
             return Ok(g);
+        }
+        if turn["step"].as_str() == Some("pregame") {
+            // The hands are drawn and the mulligans over: `active` is about
+            // to begin the game's first turn (CR 103.8).
+            g.state.turn = GameState::new(2, 0).turn;
+            g.state.turn.active_player = active;
+            g.state.priority.begin_special_action(SpecialAction::MulliganDecision, active);
+            g.hands_kept = true;
         }
         let placed: Vec<_> = g.state.objects.objects_in_zone(Zone::Battlefield).map(|o| o.id).collect();
         for id in &placed { g.state.install_printed_replacements(*id); }
@@ -391,7 +406,12 @@ impl<'a> Game<'a> {
         for _ in 0..spec.get("count").and_then(Value::as_u64).unwrap_or(1) {
             let id = self.put(card, p, to)?;
             if let Some(l) = label { self.labels.insert(l.to_string(), vec![id]); }
-            if to != Zone::Battlefield { continue; }
+            if to != Zone::Battlefield {
+                // A suspended card has its time counters in exile.
+                self.state.objects.get_mut(id).expect("just placed")
+                    .counters.extend(counters.iter().cloned());
+                continue;
+            }
             // Its printed replacement effects wait until the whole board is
             // down (`set_up`): a Doubling Season listed first would double the
             // loyalty of a planeswalker listed after it.
@@ -637,7 +657,8 @@ impl<'a> Game<'a> {
 
     fn keep_or_mulligan(&mut self) -> Result<bool> {
         let p = self.state.priority_player() as usize;
-        let Some(again) = self.answers[p].mulligan() else {
+        let asked = if self.hands_kept { Some(false) } else { self.answers[p].mulligan() };
+        let Some(again) = asked else {
             // Even a hand of no cards is asked about, and a player who has
             // kept must not be.
             return Err(Prompt(format!("a mulligan offered to {}", PLAYERS[p])));
@@ -1853,6 +1874,55 @@ mod tests {
                  - activate: {{card: passage, line: 2, targets: [cub]}}\n"));
             assert_eq!(stop, held, "{plains} Plains");
         }
+    }
+
+    /// A scenario that starts in a step has priority there. What begins with
+    /// the step has happened: Verdant Force, which makes a Saproling at the
+    /// beginning of each upkeep, makes none for the upkeep it starts in and
+    /// one for the next.
+    #[test]
+    fn a_scenario_can_begin_in_a_step() {
+        let registry = registry();
+        let run = |step: &str, then: &str| played(&registry, &format!(
+            "setup:\n  turn: {{active: alice, step: {step}}}\n  alice:\n    hand: [{{bolt: Lightning Bolt}}]\n    \
+             battlefield: [{{force: Verdant Force}}, {{cub: Bear Cub}}, Mountain]\n  bob: {{}}\nsteps:\n{then}"));
+        use TurnStep as T;
+        for (step, at) in [("upkeep", T::Upkeep), ("draw", T::Draw), ("precombat_main", T::Main),
+            ("beginning_of_combat", T::BeginCombat), ("postcombat_main", T::Main), ("end", T::End)]
+        {
+            let (game, stop) = run(step, "  - cast: {card: bolt, targets: [bob]}\n  - pass_until: stack_empty\n  \
+                - expect: {priority: alice, stack: [], bob: {life: 17}, alice: {hand: {count: 0}, battlefield: {tokens: []}}}\n");
+            assert_eq!(stop, Ok(()), "{step}");
+            assert!(game.state.turn.is_valid() && game.state.turn.step == at, "{step}");
+        }
+        let next = "  - pass_until: upkeep\n  - expect: {priority: bob, stack: [{trigger: force}]}\n";
+        for step in ["upkeep", "end"] { assert_eq!(run(step, next).1, Ok(()), "{step}"); }
+        let (_, stop) = run("beginning_of_combat", "  - attack: [cub]\n  - pass_until: combat_damage\n  - expect: {bob: {life: 18}}\n");
+        assert_eq!(stop, Ok(()));
+    }
+
+    /// A card outside the battlefield has the counters the setup gives it.
+    #[test]
+    fn a_card_in_exile_has_its_counters() {
+        let registry = registry();
+        let (_, stop) = played(&registry,
+            "setup:\n  alice:\n    exile: [{cub: {card: Bear Cub, counters: {time: 2}}}]\n  bob: {}\nsteps:\n  \
+             - expect: {cub: {zone: exile, counters: {time: 2}}}\n");
+        assert_eq!(stop, Ok(()));
+    }
+
+    /// `pregame`: the hands are as given, and the game's first turn begins.
+    /// The player who takes it does not draw (CR 103.8a).
+    #[test]
+    fn a_scenario_can_begin_with_the_hands_kept() {
+        let registry = registry();
+        let (game, stop) = played(&registry,
+            "setup:\n  turn: {active: bob, step: pregame}\n  alice: {hand: [{a: Bear Cub}]}\n  bob: {hand: [{b: Bear Cub}]}\n\
+             steps:\n  - pass_until: upkeep\n  - expect: {priority: bob, bob: {hand: {count: 1}}}\n  \
+             - pass_until: precombat_main\n  - expect: {priority: bob, bob: {hand: {count: 1}}}\n  \
+             - pass_until: precombat_main\n  - expect: {priority: alice, alice: {hand: {count: 2, includes: [a]}}}\n");
+        assert_eq!(stop, Ok(()));
+        assert_eq!(game.state.turn.turn_number, 2);
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";

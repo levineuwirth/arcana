@@ -225,6 +225,11 @@ pub(crate) fn script(s: &Value) -> Result<Script, String> {
 /// Does the scenario begin before the game does (CR 103)?
 pub fn starts(setup: &Value) -> bool { setup["turn"]["step"].as_str() == Some("start") }
 
+/// The steps a scenario can begin in, besides `start`. The others are inside
+/// a combat, and a setup has no attack to put there.
+const STEPS: [&str; 7] = ["pregame", "upkeep", "draw", "precombat_main", "beginning_of_combat",
+    "postcombat_main", "end"];
+
 fn check_setup(setup: &Value) -> Result<(), String> {
     let Some(m) = setup.as_mapping() else { return Err("setup".into()) };
     only(m, &["turn", "alice", "bob"]).map_err(|k| format!("setup.{k}"))?;
@@ -233,7 +238,8 @@ fn check_setup(setup: &Value) -> Result<(), String> {
         only(turn, if start { &["step", "chooser"] } else { &["active", "step"] })
             .map_err(|k| format!("setup.turn.{k}"))?;
         match turn.get("step").and_then(Value::as_str) {
-            None | Some("precombat_main" | "postcombat_main") => {}
+            None => {}
+            Some(step) if STEPS.contains(&step) => {}
             Some("start") if turn.get("chooser").and_then(Value::as_str)
                 .is_some_and(|p| PLAYERS.contains(&p)) => {}
             Some("start") => return Err("start without a chooser".into()),
