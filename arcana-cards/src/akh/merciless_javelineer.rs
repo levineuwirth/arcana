@@ -3,10 +3,9 @@
 //! Merciless Javelineer — `{2}{B}{R}` 4/2 black/red Minotaur Warrior.
 //! "{2}, Discard a card: Put a -1/-1 counter on target creature. That
 //! creature can't block this turn."
-//! GAP: "can't block this turn" rider is not in the Effect catalog;
-//! the -1/-1 counter is emitted.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -14,7 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}, Discard a card: Put a -1/-1 counter on target creature. That creature can't block this turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").unwrap(),
-                    discard_self: true,
+                    discard_other: Some(ObjectFilter::default()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],
@@ -59,12 +58,18 @@ fn minus_counter(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "can't block this turn" effect is not in the catalog.
-    vec![Effect::AddCounters {
-        target: *id,
-        kind: CounterKind::MinusOneMinusOne,
-        count: 1,
-    }]
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![
+        Effect::AddCounters {
+            target: *id,
+            kind: CounterKind::MinusOneMinusOne,
+            count: 1,
+        },
+        Effect::ForbidBlocking {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

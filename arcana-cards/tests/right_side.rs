@@ -457,6 +457,8 @@ const OPPONENTS: &[&str] = &[
 const ANOTHER: &[(&str, &str)] = &[
     ("Faith Unbroken", "opponents'"), ("Hardlight Containment", "opponents'"), ("Greatsword of Tyr", "own"),
     ("Fire Whip", "all"), ("Inferno Fist", "all"), ("Joven and Chandler", "all"), ("Mortal Obstinacy", "all"),
+    // "When this Aura enters, target creature can't block this turn."
+    ("Cartouche of Zeal", "all"),
 ];
 
 /// A target is only what the ability names (CR 115.1), and an Aura spell

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Wormhole Serpent — `{4}{U}` 3/5 Serpent.
 //! `{3}{U}: Target creature can't be blocked this turn.`
-//! GAP: No Effect variant for "can't be blocked this turn".
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -12,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -51,9 +51,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No Effect variant for "target creature can't be blocked this turn".
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::CantBeBlocked {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }

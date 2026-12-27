@@ -62,7 +62,7 @@ fn make_creature_cant_block(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::CantBeBlocked {
+    vec![Effect::ForbidBlocking {
         target: *id,
         duration: Duration::EndOfTurn,
     }]

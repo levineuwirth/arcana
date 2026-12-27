@@ -8,8 +8,6 @@
 //! a supported TriggerCondition variant. Using CardDrawn as the closest
 //! approximation (fires on any card drawn by you); the "second card"
 //! gate cannot be enforced.
-//! GAP: "can't be blocked this turn" — no Effect variant for
-//! "this creature can't be blocked until end of turn".
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -64,12 +62,17 @@ fn pump_self(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked this turn" — no Effect variant for that.
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 2,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    vec![
+        Effect::Pump {
+            target: trig.source,
+            power: 1,
+            toughness: 2,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

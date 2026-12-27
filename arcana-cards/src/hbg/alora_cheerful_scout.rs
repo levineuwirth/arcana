@@ -6,10 +6,10 @@
 //! return that creature to its owner's hand. If you do, it perpetually
 //! gets +1/+1."
 //!
-//! GAP: "can't be blocked this turn" — no Effect for unblockable.
 //! GAP: "it perpetually gets +1/+1" — no Effect for perpetual buff.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -68,9 +68,12 @@ fn on_attack(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "can't be blocked" — no Effect for unblockable.
     // GAP: "perpetually gets +1/+1" — no Effect for perpetual buff.
     vec![
+        Effect::CantBeBlocked {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
         Effect::DelayedAction {
             source: *id,
             controller: trig.controller,

@@ -3,9 +3,6 @@
 //! Kaseto, Orochi Archmage — `{1}{G}{U}` 2/2 green/blue Legendary Snake Wizard.
 //! "{G}{U}: Target creature can't be blocked this turn. If that creature is
 //! a Snake, it gets +2/+2 until end of turn."
-//!
-//! GAP: "can't be blocked this turn" — no Effect variant for unblockability.
-//! The conditional Snake pump is expressible but the primary effect is a GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -62,26 +59,23 @@ fn make_unblockable_snake(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    let creature_id = *id;
-    // GAP: no Effect for "can't be blocked this turn"
-    // Conditional Snake pump
-    let snake_filter = script::subtype_filter(reg, "Snake");
-    let is_snake = script::count_matching(state, &snake_filter, ctx.controller) > 0;
-    if is_snake {
-        vec![Effect::Pump {
-            target: creature_id,
+    let mut effects = vec![Effect::CantBeBlocked {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }];
+    // "If that creature is a Snake, it gets +2/+2 until end of turn."
+    let snake = script::subtype_filter(reg, "Snake");
+    if state.objects.get(*id).is_some_and(|o| snake.matches(o, state, ctx.controller)) {
+        effects.push(Effect::Pump {
+            target: *id,
             power: 2,
             toughness: 2,
             duration: Duration::EndOfTurn,
             keywords: vec![],
-        }]
-    } else {
-        Vec::new()
+        });
     }
+    effects
 }

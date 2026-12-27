@@ -2,11 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Crossway Vampire — `{1}{R}{R}` 3/2 red creature (Vampire).
 //! "When this creature enters, target creature can't block this turn."
-//!
-//! GAP: "target creature can't block this turn" — no Effect variant
-//! for making a creature unable to block. Using ForbidAttacking as the
-//! closest available restriction effect, though it restricts attacking
-//! rather than blocking.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -62,7 +57,5 @@ fn on_enters(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "can't block this turn" — no Effect for blocking restriction;
-    // using ForbidAttacking as closest approximation.
-    vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]
+    vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]
 }

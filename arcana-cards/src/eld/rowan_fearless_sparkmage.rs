@@ -8,11 +8,6 @@
 //!   creatures can't block this turn.
 //! −9: Gain control of all creatures until end of turn. Untap them. They gain
 //!   haste until end of turn.
-//!
-//! GAP: −2 "those creatures can't block this turn" — there is no can't-block
-//!   continuous effect in the demonstrated surface (only CantBeBlocked, which
-//!   is the inverse). The 1 damage to each target is modeled; the can't-block
-//!   rider is GAP'd.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
@@ -129,19 +124,21 @@ fn minus_two_damage(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "those creatures can't block this turn" — no can't-block effect.
-    ctx.targets
-        .targets
-        .iter()
-        .filter_map(|t| match t {
-            TargetChoice::Object(id) => Some(Effect::DealDamage {
+    let mut effects = Vec::new();
+    for target in &ctx.targets.targets {
+        if let TargetChoice::Object(id) = target {
+            effects.push(Effect::DealDamage {
                 source: ctx.source,
                 target: DamageTarget::Object(*id),
                 amount: 1,
-            }),
-            _ => None,
-        })
-        .collect()
+            });
+            effects.push(Effect::ForbidBlocking {
+                target: *id,
+                duration: Duration::EndOfTurn,
+            });
+        }
+    }
+    effects
 }
 
 fn minus_nine_control(

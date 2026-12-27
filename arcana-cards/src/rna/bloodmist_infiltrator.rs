@@ -4,13 +4,15 @@
 //! attacks, you may sacrifice another creature. If you do, this creature can't
 //! be blocked this turn."
 //!
-//! GAP: "if you do, can't be blocked" conditional evasion replacement not
-//! expressible. Sacrifice effect emitted as best-effort.
+//! The sacrifice is offered when there is another creature to sacrifice
+//! (`Effect::May`); on yes this creature can't be blocked this turn.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -50,14 +52,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn sac_for_evasion(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if you do, can't be blocked this turn" conditional evasion not expressible
-    vec![Effect::Sacrifice {
+    // Offered only when there is another creature to sacrifice.
+    let mut another = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    another.not_object = Some(trig.source);
+    if script::count_matching(state, &another, trig.controller) == 0 {
+        return Vec::new();
+    }
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-        count: 1,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::Sacrifice {
+                player: trig.controller,
+                filter: another,
+                count: 1,
+            },
+            Effect::CantBeBlocked {
+                target: trig.source,
+                duration: Duration::EndOfTurn,
+            },
+        ])),
+        otherwise: None,
     }]
 }

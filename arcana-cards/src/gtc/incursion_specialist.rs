@@ -60,12 +60,17 @@ fn pump_and_unblockable(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked" effect not available.
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 2,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    vec![
+        Effect::Pump {
+            target: trig.source,
+            power: 2,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

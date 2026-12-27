@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Coralhelm Guide — `{1}{U}` 2/1 Merfolk Scout Ally.
 //! `{4}{U}:` Target creature can't be blocked this turn.
-//! GAP: "can't be blocked" — no Effect variant for making a creature
-//! unblockable; ForbidAttacking prevents attacking not blocking.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -56,10 +55,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn make_unblockable(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "target creature can't be blocked this turn" — no Effect variant
-    // for granting unblockable status to a target creature.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::CantBeBlocked {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }

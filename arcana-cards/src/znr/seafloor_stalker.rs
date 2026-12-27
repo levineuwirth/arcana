@@ -4,9 +4,7 @@
 //! `{4}{U}: This creature gets +1/+0 until end of turn and can't be blocked this turn.
 //!  This ability costs {1} less to activate for each creature in your party.`
 //! NOTE: The "costs {1} less for each creature in your party" is a cost reduction GAP
-//! (no cost-reduction mechanism in ActivationCost). Also "can't be blocked" is not in
-//! the Effect catalog. Emitting best-effort: mana-only cost + Pump; the cost reduction
-//! and unblockable rider are GAPs.
+//! (no cost-reduction mechanism in ActivationCost); the full mana cost is charged.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -44,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     mana_cost: ManaCost::parse("{4}{U}").unwrap(),
                     ..ActivationCost::default()
                 },
-                // GAP: cost reduction per party creature not supported; "can't be blocked" not in Effect catalog
+                // GAP: cost reduction per party creature not supported
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -61,11 +59,17 @@ fn pump_self(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::Pump {
-        target: ctx.source,
-        power: 1,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    vec![
+        Effect::Pump {
+            target: ctx.source,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: ctx.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }
