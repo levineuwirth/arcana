@@ -368,6 +368,8 @@ pub(super) fn cast_variants(
     let helpers = help.map(|h| h.helpers(state, player, id)).unwrap_or_default();
     if named.is_some_and(|cards| !cards.iter().all(|c| helpers.contains(c))) { return; }
     let payers = pool.total() + named.map_or(helpers.len(), <[ObjectId]>::len);
+    // Read once: which are alike doesn't depend on what the cast costs.
+    let kinds = LazyCell::new(|| help.map(|h| h.kinds(state, registry, &helpers)).unwrap_or_default());
 
     for base in costs.iter() {
         // X is chosen before the total is known (601.2b, 601.2f), so it goes
@@ -416,17 +418,20 @@ pub(super) fn cast_variants(
                         AdditionalCostPayment::ExileFromGraveyard(ids) => Some(ids),
                         _ => None,
                     }).flatten().copied().collect();
-                    let left = |cards: &[ObjectId]| -> Vec<ObjectId> {
-                        cards.iter().copied().filter(|c| !taken.contains(c)).collect()
-                    };
+                    // Too few to pay, whatever each pays for.
+                    let too_few = |cards: usize| cards + pool.total() < owed;
+                    let pays = |left: &ManaCost| least_mana(left) <= pool.total() && !plans(left).is_empty();
                     let sets = match named {
-                        Some(cards) if cards.len() > help.most(cost) || left(cards).len() < cards.len() => Vec::new(),
+                        Some(cards) if cards.len() > help.most(cost) || cards.iter().any(|c| taken.contains(c)) => Vec::new(),
                         Some(cards) => vec![cards.to_vec()],
-                        None => help.sets(state, &left(&helpers), help.most(cost)),
+                        None if taken.is_empty() => help.sets(&kinds, cost, pays),
+                        None => {
+                            let others: Vec<_> = helpers.iter().copied().filter(|c| !taken.contains(c)).collect();
+                            help.sets(&help.kinds(state, registry, &others), cost, pays)
+                        }
                     };
                     for cards in &sets {
-                        // Too few to pay, whatever each pays for.
-                        if cards.len() + pool.total() < owed { continue; }
+                        if too_few(cards.len()) { continue; }
                         // Which symbol each pays for changes nothing that
                         // happens later, so what is spent beside them is
                         // listed once.

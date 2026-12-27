@@ -417,7 +417,8 @@ pub(crate) fn cast_cost_delta(
 const MAX_ADDITIONAL_COST_VARIANTS: usize = 256;
 
 /// Equivalence key for a battlefield permanent when deduplicating
-/// mandatory spell sacrifice costs (`SpellAdditionalCost::Sacrifice`).
+/// mandatory spell sacrifice costs (`SpellAdditionalCost::Sacrifice`) and
+/// what is tapped for convoke or improvise.
 /// Collapses identical permanents (e.g. 24 untapped Treasure tokens) while
 /// keeping permanents distinct whenever tapping, summoning sickness,
 /// counters, damage, attachments, owner, token/commodity identity, P/T, or
@@ -2211,10 +2212,6 @@ fn enumerate_mode_combinations(
 /// delve-subset enumeration exploding as `C(n,k)` and as the number
 /// of distinct *multisets* of equivalence classes.
 ///
-/// Intended for cost-modifier enumeration (delve today, convoke /
-/// improvise when they land — each will project to a different key
-/// while reusing this shape).
-///
 /// Emits the empty subset first, then extends greedily through the
 /// groups. Enumeration order is stable given stable iteration over
 /// `candidates`.
@@ -2222,13 +2219,19 @@ pub(crate) fn enumerate_equivalence_subsets<T, K, F>(
     candidates: &[T],
     max_size: usize,
     cap: usize,
-    mut key: F,
+    key: F,
 ) -> Vec<Vec<T>>
 where
     T: Copy,
     K: std::hash::Hash + Eq,
     F: FnMut(&T) -> K,
 {
+    enumerate_groups(&group_alike(candidates, key), max_size, cap)
+}
+
+/// `candidates` in groups with the same key, in the order of each group's
+/// first.
+fn group_alike<T: Copy, K: std::hash::Hash + Eq>(candidates: &[T], mut key: impl FnMut(&T) -> K) -> Vec<Vec<T>> {
     let mut groups: Vec<Vec<T>> = Vec::new();
     let mut index: crate::collections::HashMap<K, usize> =
         crate::collections::HashMap::default();
@@ -2242,13 +2245,12 @@ where
             }
         }
     }
-
-    enumerate_groups(&groups, max_size, cap)
+    groups
 }
 
-/// `cap` bounds the number of subsets emitted. Mana-reduction callers
-/// (delve / convoke / improvise) pass `usize::MAX` and are naturally
-/// bounded by `max_size` (the cost's generic pips); the combat blocker
+/// `cap` bounds the number of subsets emitted. What helps to pay for a spell
+/// (delve / convoke / improvise) is counted before and passes `usize::MAX`
+/// (see `pay_with`); the combat blocker
 /// enumerator passes [`MAX_COMBAT_ENUM`] because its `max_size` is the
 /// eligible-blocker count and the subset space is otherwise 2^k.
 ///
@@ -2330,7 +2332,7 @@ fn enumerate_groups_recursive<T: Copy>(
 
 /// Equivalence key for a graveyard object from the perspective of
 /// cost-modifier dedup. Two objects with the same key are
-/// interchangeable for delve / convoke / improvise purposes.
+/// interchangeable for delve purposes.
 ///
 /// Uses `(card_id, effective keywords)` — card_id covers the common
 /// case, effective_keywords covers layer-granted variations (the
