@@ -351,8 +351,8 @@ fn hammerhand_enchants_one_creature_and_stops_another() {
 /// resolved, with the card in the graveyard by the time blockers are named.
 /// Cosmotronic Wave and Hazardous Blast: "Creatures your opponents control
 /// can't block this turn." Tectonic Rift and Fire of Orthanc destroy a land:
-/// "Creatures without flying can't block this turn." A creature that arrives
-/// after the spell may still block, which CR 611.2c forbids (A1.5lz).
+/// "Creatures without flying can't block this turn." What becomes of a
+/// creature that arrives after the spell is in `effect_controller.rs`.
 #[test]
 fn a_resolved_spell_still_stops_the_blockers() {
     let mut wrong = Vec::new();

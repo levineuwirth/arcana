@@ -1,17 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Fire of Orthanc — `{3}{R}` sorcery. "Destroy target artifact or land.
-//! Creatures without flying can't block this turn." Each creature
-//! without flying is forbidden to block until end of turn.
-//! GAP: a creature that arrives later may block (CR 611.2c); a filtered
-//! effect installed by a spell dies with the spell (A1.5lz).
+//! Creatures without flying can't block this turn." The second sentence
+//! is a filtered restriction until end of turn, so it also holds a
+//! creature that arrives later, and frees one that gains flying (CR
+//! 611.2c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
-use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -44,25 +43,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    state: &GameState,
+    _state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    let mut effects = vec![Effect::DestroyPermanent { target: *id }];
-    // "Creatures without flying can't block this turn."
-    // GAP: a creature that arrives later may block (CR 611.2c). A filtered
-    // effect would cover it, but one installed by a spell dies with the
-    // spell (A1.5lz).
-    let grounded = script::ids_matching(
-        state,
-        &ObjectFilter::creature().without_keyword(KeywordAbility::Flying),
-        entry.controller,
-    );
-    effects.extend(grounded.into_iter().map(|id| Effect::ForbidBlocking {
-        target: id,
-        duration: Duration::EndOfTurn,
-    }));
-    effects
+    vec![
+        Effect::DestroyPermanent { target: *id },
+        // "Creatures without flying can't block this turn."
+        // A rule for the turn, not a change to the creatures there: it also
+        // holds one that arrives later (CR 611.2c).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::filtered_cant_block(
+                entry.source,
+                ObjectFilter::creature().without_keyword(KeywordAbility::Flying),
+                Duration::EndOfTurn,
+            ),
+        },
+    ]
 }

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Intimidation Bolt — `{1}{R}{W}` instant. "Intimidation Bolt deals
 //! 3 damage to target creature. Other creatures can't attack this
-//! turn." The attack restriction is a filtered can't-attack static
-//! until end of turn. GAP (narrowed): no exclude-by-id filter, so the
-//! targeted creature is also restricted (oracle exempts it).
+//! turn." The attack restriction is a filtered one until end of turn
+//! that leaves the target out, so it also holds a creature that arrives
+//! later (CR 611.2c).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -44,20 +44,17 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
+    let mut others = ObjectFilter::creature();
+    others.not_object = Some(*id);
     vec![
         Effect::DealDamage {
             source: entry.source,
             target: DamageTarget::Object(*id),
             amount: 3,
         },
-        // "Other creatures can't attack this turn." GAP (narrowed): no
-        // exclude-by-id filter — the targeted creature is restricted too.
+        // "Other creatures can't attack this turn."
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::filtered_cant_attack(
-                entry.source,
-                ObjectFilter::creature(),
-                Duration::EndOfTurn,
-            ),
+            effect: ContinuousEffect::filtered_cant_attack(entry.source, others, Duration::EndOfTurn),
         },
     ]
 }

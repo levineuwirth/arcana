@@ -1335,10 +1335,8 @@ scenarios/cards/inordinate-rage.yaml	no-scry-when-target-gains-hexproof-before-r
 scenarios/cards/inordinate-rage.yaml	no-scry-when-target-leaves-before-resolution	partial	adapter	object.shown_to
 scenarios/cards/insolence.yaml	triggers-however-enchanted-creature-becomes-tapped	prompt	untriaged	step 0 cast: targets left out
 scenarios/cards/inspiration-from-beyond.yaml	flashback-from-graveyard	unsupported	adapter	cast.using
-scenarios/cards/inspiring-call.yaml	counter-added-after-resolution-does-not-grant-indestructible	fail	untriaged	step 2 expect: marked_cub lacks indestructible
-scenarios/cards/inspiring-call.yaml	draws-per-creature-not-per-counter-and-grants-indestructible	fail	untriaged	step 2 expect: cub_a lacks indestructible; cub_b lacks indestructible
-scenarios/cards/inspiring-call.yaml	indestructible-remains-after-losing-all-counters	fail	untriaged	step 3 expect: ramos counters is {PlusOnePlusOne: 4}, not +1/+1: 5; ramos lacks indestructible
-scenarios/cards/inspiring-call.yaml	indestructible-saves-from-destroy-in-response	fail	untriaged	step 5 expect: cub zone is graveyard, not battlefield; cub lacks indestructible
+scenarios/cards/inspiring-call.yaml	counter-added-after-resolution-does-not-grant-indestructible	fail	card	A1.5mr: fdn/inspiring_call.rs grants the keyword through a filter that is asked all turn, so a creature that gets its counter after the spell is included (CR 611.2c)
+scenarios/cards/inspiring-call.yaml	indestructible-remains-after-losing-all-counters	fail	untriaged	step 3 expect: ramos counters is {PlusOnePlusOne: 4}, not +1/+1: 5
 scenarios/cards/inspiring-paladin.yaml	does-not-grant-first-strike-to-opponents-creatures	fail	untriaged	step 0 expect: paladin lacks first strike
 scenarios/cards/inspiring-paladin.yaml	gaining-first-strike-after-first-strike-damage-still-deals-regular-damage	fail	untriaged	step 2 expect: bob has 15 life, not 17
 scenarios/cards/inspiring-paladin.yaml	grants-first-strike-to-own-creatures-with-plus-one-counters	fail	untriaged	step 0 expect: cub lacks first strike
