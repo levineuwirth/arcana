@@ -64,6 +64,10 @@ pub struct Checked {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Declaring { Attackers, Blockers, Damage }
 
+/// How many sets of mana abilities [`Game::can_ever`] tries before it gives
+/// up: twelve lands with one ability each are 4,096.
+const WAYS_TRIED: usize = 4096;
+
 struct Game<'a> {
     state: GameState,
     registry: &'a CardRegistry,
@@ -921,7 +925,9 @@ impl<'a> Game<'a> {
 
     /// A cost offered during a resolution. Mana is tapped for if it is paid.
     /// `by` is the answer that implies paying when the scenario only names
-    /// the card it is paid with.
+    /// the card it is paid with. A scenario that says nothing is not
+    /// answered for, unless the cost cannot be paid: then there is one
+    /// answer, as for any other question `settle` meets with one.
     fn pay_or_not(&mut self, p: usize, cost: Option<ManaCost>, by: Option<&str>) -> Result<bool> {
         fn pays(a: &Action) -> bool {
             matches!(a, Action::SubmitResolutionChoice {
@@ -934,13 +940,18 @@ impl<'a> Game<'a> {
         }
         let a = &mut self.answers[p];
         let named = by.and_then(|k| Some((k, a.labels(k)?)));
-        let pay = match a.pay_cost().or_else(|| a.may()) {
-            Some(pay) => pay,
+        let said = match a.pay_cost().or_else(|| a.may()) {
+            Some(pay) => Some(pay),
             None => match named {
-                Some((_, l)) if !l.is_empty() => true,
-                Some((k, _)) => { a.use_labels(k, &[]); false }
-                None => return Ok(false),
+                Some((_, l)) if !l.is_empty() => Some(true),
+                Some((k, _)) => { a.use_labels(k, &[]); Some(false) }
+                None => None,
             },
+        };
+        let pay = match said {
+            Some(pay) => pay,
+            None if self.can_ever(&pays) == Some(false) => false,
+            None => return Ok(false),
         };
         if pay {
             for tap in plan(self).ok_or_else(|| Fail("refused a cost that can be paid".into()))? {
@@ -954,6 +965,37 @@ impl<'a> Game<'a> {
             .ok_or_else(|| Fail("refused a cost that can be paid".into()))?;
         self.submit(open);
         Ok(true)
+    }
+
+    /// Whether the player being asked can reach an answer `is_it` picks out,
+    /// by any use of the mana abilities the engine lists for them: every
+    /// source they could still tap, in every order, and not the lands alone.
+    /// The answer has to be listed, so the engine decides what pays, and
+    /// where it is wrong about a source (its Treasure makes colorless mana)
+    /// this is wrong with it. `None` if there are more ways than
+    /// [`WAYS_TRIED`], or if a mana ability asks a question of its own: then
+    /// nothing is known.
+    fn can_ever(&self, is_it: &dyn Fn(&Action) -> bool) -> Option<bool> {
+        let asked = self.state.pending_choice.as_ref()?.id;
+        // The mana abilities used so far, without their order: the same ones
+        // in another order leave the same mana.
+        let mut tried: HashSet<Vec<String>> = HashSet::new();
+        let mut to_try = vec![(self.state.clone(), Vec::new())];
+        while let Some((state, used)) = to_try.pop() {
+            if state.pending_choice.as_ref().map(|c| c.id) != Some(asked) { return None; }
+            let legal = legal_actions(&state, self.registry);
+            if legal.iter().any(is_it) { return Some(true); }
+            for a in legal {
+                if !is_mana_activation(&state, &a, self.registry) { continue; }
+                let mut used: Vec<String> = used.clone();
+                used.push(format!("{a:?}"));
+                used.sort_unstable();
+                if !tried.insert(used.clone()) { continue; }
+                if tried.len() > WAYS_TRIED { return None; }
+                to_try.push((engine::step(state.clone(), a, self.registry).0, used));
+            }
+        }
+        Some(false)
     }
 
     /// The `trigger_targets` entry for the ability at this place on the stack.
@@ -2224,6 +2266,72 @@ mod tests {
              - illegal: {activate: {card: food, line: 1, sacrifice: [forest]}}\n  - activate: {card: food, line: 1, sacrifice: []}\n  \
              - expect: {alice: {battlefield: {tokens: []}}}\n");
         assert_eq!(stop, Ok(()));
+    }
+
+    /// Flamewake Phoenix in Alice's graveyard asks her for {R} at the
+    /// beginning of combat, beside `sources` on her battlefield. The scenario
+    /// says nothing of the cost.
+    fn phoenix<'a>(registry: &'a CardRegistry, sources: &str) -> (Game<'a>, Result) {
+        played(registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{vampire: Highborn Vampire}}{sources}]\n    \
+             graveyard: [{{phoenix: Flamewake Phoenix}}]\n  bob: {{}}\nsteps:\n  \
+             - pass_until: beginning_of_combat\n  - expect: {{stack: [{{trigger: phoenix}}]}}\n  \
+             - pass_until: stack_empty\n  - expect: {{phoenix: {{zone: graveyard}}}}\n"))
+    }
+
+    /// A cost the player has no way to pay has one answer, and the scenario
+    /// need not give it: nothing of Alice's makes red mana, whether she has
+    /// no mana ability, a Plains, a creature that taps for green, or a Signet
+    /// with nothing to pay its {1}. Nothing is tapped for it.
+    #[test]
+    fn a_cost_nobody_can_pay_is_declined() {
+        let registry = registry();
+        for sources in ["", ", Plains", ", Plains, Forest, Llanowar Elves", ", Boros Signet"] {
+            let (game, stop) = phoenix(&registry, sources);
+            assert_eq!(stop, Ok(()), "{sources}");
+            assert!(game.state.objects.iter().all(|o| !o.status.tapped), "{sources}: something is tapped");
+        }
+    }
+
+    /// A cost the player could pay is theirs to decide, so a scenario that
+    /// says nothing stops there. The red mana may come from a land, a
+    /// creature, an artifact to sacrifice, one of a land's two colors, or a
+    /// Signet that the Plains pays for: the engine's mana abilities are
+    /// tried, not the lands.
+    #[test]
+    fn a_cost_somebody_can_pay_is_still_asked() {
+        let registry = registry();
+        for sources in [", Mountain", ", Plains, Iron Myr", ", Lotus Petal",
+                        ", Plains, Battlefield Forge", ", Plains, Boros Signet"] {
+            let (game, stop) = phoenix(&registry, sources);
+            assert_eq!(stop, Err(Prompt("OptionalCost asked of alice".into())), "{sources}");
+            assert!(game.state.objects.iter().all(|o| !o.status.tapped), "{sources}: something is tapped");
+        }
+    }
+
+    /// The same for a cost that is not optional. Bob's Stab is countered by
+    /// Cackling Prowler's ward {2} when one Swamp is left to him, and with
+    /// two left he is asked.
+    #[test]
+    fn ward_nobody_can_pay_is_not_asked_about() {
+        let registry = registry();
+        let stab = |left: usize| played(&registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{prowler: Cackling Prowler}}]\n  bob:\n    \
+             battlefield: [{{first: Swamp}}, {{card: Swamp, count: {left}}}]\n    hand: [{{stab: Stab}}]\n\
+             steps:\n  - pass: alice\n  - cast: {{card: stab, targets: [prowler], pay: [first]}}\n  \
+             - pass_until: stack_empty\n  \
+             - expect: {{stab: {{zone: graveyard}}, prowler: {{zone: battlefield, power: 4, toughness: 3}}}}\n")).1;
+        assert_eq!(stab(1), Ok(()));
+        assert_eq!(stab(2), Err(Prompt("PayOrDecline asked of bob".into())));
+    }
+
+    /// Past [`WAYS_TRIED`] nothing is known, and the scenario has to say.
+    #[test]
+    fn too_many_ways_to_try_are_not_guessed() {
+        let registry = registry();
+        assert_eq!(phoenix(&registry, ", {card: Plains, count: 12}").1, Ok(()));
+        assert_eq!(phoenix(&registry, ", {card: Plains, count: 13}").1,
+            Err(Prompt("OptionalCost asked of alice".into())));
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";
