@@ -10,7 +10,7 @@
 //! 712.8c, 716.3a): whether the cast is permitted and timely ([`CastWindow::offer`]),
 //! and its modes, X, additional costs, cost changes, what is tapped or exiled
 //! to pay, payment and targets ([`cast_variants`]).
-//! [`crate::engine::apply_cast_spell`] checks a cast with the same functions.
+//! [`super::check`] judges a cast with the same functions.
 
 use std::borrow::Cow;
 use std::cell::{LazyCell, OnceCell};
@@ -128,28 +128,6 @@ impl<'a> SpellFace<'a> {
             changes: cast_cost_delta(state, registry, self.obj.id, self.chars, player),
         }
     }
-
-    /// The most generic mana in the total cost of casting it this way: what
-    /// delve and improvise can pay for together (CR 702.66a, 702.126a).
-    pub(crate) fn most_generic(
-        &self, state: &GameState, registry: &CardRegistry, player: PlayerId, how: CastModifier,
-        x_value: Option<u32>, kicked: bool,
-    ) -> u32 {
-        let mut added: Vec<ManaCostComponent> = registry.get(self.obj.card_id)
-            .filter(|_| self.face == CastFace::Main)
-            .into_iter().flat_map(|def| &def.spell_additional_costs)
-            .map(|c| ManaCostComponent::Generic(c.max_additional_generic()))
-            .collect();
-        if kicked {
-            added.extend(kicker(&self.keywords(state)).into_iter().flat_map(|k| &k.components));
-        }
-        let changes = cast_cost_delta(state, registry, self.obj.id, self.chars, player);
-        self.base_costs(state, how).iter().map(|base| {
-            let mut cost = base.with_x_expanded(x_value.unwrap_or(0));
-            cost.components.extend(&added);
-            generic_total(&cost.with_generic_delta(changes))
-        }).max().unwrap_or(0)
-    }
 }
 
 /// The least mana that pays `cost`, each Phyrexian symbol paid with life.
@@ -188,12 +166,10 @@ impl ExtraCosts {
         let mut out = Vec::with_capacity(self.mandatory.len() * if self.kicker.is_some() { 2 } else { 1 });
         for kicker in std::iter::once(None).chain(self.kicker.iter().map(Some)) {
             for (mana, payments) in &self.mandatory {
-                let mut cost = base.clone();
-                cost.components.extend(kicker.iter().flat_map(|k| &k.components).chain(&mana.components));
                 let mut paid = Vec::with_capacity(payments.len() + usize::from(kicker.is_some()));
                 paid.extend(kicker.map(|_| AdditionalCostPayment::Kicker));
                 paid.extend_from_slice(payments);
-                out.push((cost.with_generic_delta(self.changes), paid));
+                out.push((total_cost(base, kicker, mana, self.changes), paid));
             }
         }
         out
@@ -215,10 +191,19 @@ impl ExtraCosts {
     }
 }
 
+/// The total cost (CR 601.2f): `base` with its X, the kicker if it is paid
+/// and the mana of the mandatory additional costs, then the `changes` to the
+/// generic part.
+pub(super) fn total_cost(base: &ManaCost, kicker: Option<&ManaCost>, mandatory: &ManaCost, changes: i32) -> ManaCost {
+    let mut cost = base.clone();
+    cost.components.extend(kicker.iter().flat_map(|k| &k.components).chain(&mandatory.components));
+    cost.with_generic_delta(changes)
+}
+
 /// Does this way of casting let `player` cast `obj` from where it is? The
 /// casts a resolving effect or a card's own free cast permits are not ways
 /// of the priority window, and ask elsewhere.
-pub(crate) fn castable_from_there(
+fn castable_from_there(
     state: &GameState, player: PlayerId, obj: &GameObject, how: CastModifier,
 ) -> bool {
     let from_exile = |flag: bool| flag && obj.zone == Zone::Exile && obj.owner == player;
@@ -261,21 +246,32 @@ impl<'a> CastWindow<'a> {
         }
     }
 
-    /// Add every cast of `id` this way that `player` may make now.
-    pub(super) fn offer(&self, id: ObjectId, how: CastModifier, out: &mut Vec<Action>) {
+    /// The face `player` may cast `id` as this way now, or why they may not.
+    pub(super) fn permits(&self, id: ObjectId, how: CastModifier) -> Result<SpellFace<'a>, &'static str> {
         let &CastWindow { state, registry, player, .. } = self;
-        let Some(obj) = state.objects.get(id) else { return };
-        if !castable_from_there(state, player, obj, how) { return; }
-        let Some(face) = SpellFace::of(obj, registry, how.face()) else { return };
-        if face.past_the_limit(state, player) { return; }
+        let obj = state.objects.get(id).ok_or("there is no such card")?;
+        if !castable_from_there(state, player, obj, how) { return Err("it can't be cast from there this way"); }
+        let face = SpellFace::of(obj, registry, how.face()).ok_or("it has no such face as a spell")?;
+        if face.past_the_limit(state, player) { return Err("the player may cast no more such spells this turn"); }
         // An instant, a spell with flash, or one that may be cast as though
         // it had flash (CR 601.3b).
         let instant_speed = || face.chars.types.is_instant()
             || face.has_flash(state)
             || state.can_cast_as_though_flash(&face.as_spell(state), player);
-        if !self.sorcery_speed && (self.sorcery_only || !instant_speed()) { return; }
+        if !self.sorcery_speed && (self.sorcery_only || !instant_speed()) {
+            return Err("it can't be cast at this time");
+        }
         let bans = self.bans.get_or_init(|| cast_restrictions(state, player, registry));
-        if bans.iter().any(|b| b.forbids(face.chars.types)) { return; }
+        if bans.iter().any(|b| b.forbids(face.chars.types)) {
+            return Err("something the player controls forbids casting it");
+        }
+        Ok(face)
+    }
+
+    /// Add every cast of `id` this way that `player` may make now.
+    pub(super) fn offer(&self, id: ObjectId, how: CastModifier, out: &mut Vec<Action>) {
+        let &CastWindow { state, registry, player, .. } = self;
+        let Ok(face) = self.permits(id, how) else { return };
         // The card's own alternative cost keeps this window's timing and cast
         // limit. It never grants another zone or face, and does not need a
         // payable mana cost.

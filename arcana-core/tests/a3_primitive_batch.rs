@@ -45,7 +45,14 @@ fn pass_priority_until_step(
         if state.turn.turn_number == target_turn && state.turn.step == target_step {
             return state;
         }
-        state = step(state, Action::PassPriority, registry).0;
+        // Nobody attacks or blocks on the way.
+        let nothing = legal_actions(&state, registry).into_iter().find(|a| match a {
+            Action::PassPriority => true,
+            Action::DeclareAttackers { attackers } => attackers.is_empty(),
+            Action::DeclareBlockers { blockers } => blockers.is_empty(),
+            _ => false,
+        }).expect("a pass, or no attackers or blockers");
+        state = step(state, nothing, registry).0;
     }
     panic!(
         "never reached turn {target_turn} {target_step:?}; stuck at turn {} {:?}",

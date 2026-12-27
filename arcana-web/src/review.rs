@@ -22,7 +22,7 @@ use arcana_ai::plays::top_candidates;
 use arcana_ai::review::{self as rules, taps_attackers};
 use arcana_ai::search::PimcPolicy;
 use arcana_core::actions::Action;
-use arcana_core::engine::{new_game_first_player, step, EngineYield};
+use arcana_core::engine::{new_game_first_player, step, try_step, EngineYield};
 use arcana_core::record::Catchup;
 use arcana_core::legal_actions::is_mana_activation;
 use arcana_core::registry::CardRegistry;
@@ -168,7 +168,7 @@ pub fn replays(
         if *player != m.by || choices != m.legal || kind(a, &state, reg) != m.kind {
             return Err(CHANGED.into());
         }
-        (state, yld) = step(state, catchup.renumber(a), reg);
+        (state, yld) = try_step(&state, catchup.renumber(a), reg).map_err(|_| CHANGED)?;
     }
     if upto == game.actions.len() {
         let winner = match &yld {
@@ -543,7 +543,9 @@ mod tests {
         use arcana_ai::session::{Seat, Session, Turn};
         use arcana_core::actions::{ChoiceKind, ChoiceResponse};
         let reg = catalog();
-        let deck: Vec<CardId> = [("Plains", 24), ("Soul Warden", 18), ("Soul's Attendant", 18)].iter()
+        // The Temples scry, which is a choice too: its number moves with each
+        // answer the old file lacks.
+        let deck: Vec<CardId> = [("Plains", 12), ("Temple of Enlightenment", 12), ("Soul Warden", 18), ("Soul's Attendant", 18)].iter()
             .flat_map(|(name, n)| vec![reg.card_id_by_name(name).unwrap(); *n]).collect();
         let mut s = Session::new(vec![deck.clone(), deck], reg, vec![Seat::Human, Seat::Human], 4);
         let mut random = RandomStatePolicy::new(4);
@@ -559,18 +561,19 @@ mod tests {
         let (summary, new) = crate::savedgame::capture(s.record(), reg, 0, seats.to_vec());
         assert!(replays(&summary, &new, reg, new.actions.len()).is_ok());
 
-        let (mut old, mut gone) = (new.clone(), 0);
+        let (mut old, mut gone, mut later) = (new.clone(), 0, 0);
         (old.actions, old.moves) = (Vec::new(), Vec::new());
         for (a, m) in new.actions.iter().zip(&new.moves) {
             let mut a = a.clone();
             if let Action::SubmitResolutionChoice { id, response } = &mut a {
                 if matches!(response, ChoiceResponse::NextTrigger { .. }) { gone += 1; continue; }
                 *id -= gone;
+                later += usize::from(gone > 0);
             }
             old.actions.push(a);
             old.moves.push(m.clone());
         }
-        assert!(gone > 3, "only {gone} orders were asked for");
+        assert!(gone > 3 && later > 0, "only {gone} orders were asked for, and {later} choices after them");
         let mut json = serde_json::to_value(&old).unwrap();
         json.as_object_mut().unwrap().remove("asks_order").expect("a new file says it asks");
         let old: SavedGame = serde_json::from_value(json).unwrap();
@@ -582,7 +585,10 @@ mod tests {
         assert!(r.points.iter().all(|p| old.moves[p.mv].by == 0 && old.moves[p.mv].legal > 1));
         for upto in [all / 3, all - 1] {
             let mut core = GameCore::play_on(reg, &summary, &old, upto, 99).unwrap();
-            assert_eq!(core.snapshot().view.turn, old.positions[old.moves[upto].at].turn);
+            let made = &core.session.record().actions;
+            assert!(made.len() > upto && made[..] == new.actions[..made.len()], "{} moves made of the first {upto}", made.len());
+            assert_eq!(core.session.state().turn.turn_number, old.positions[old.moves[upto].at].turn);
+            core.snapshot();
         }
 
         let claims = SavedGame { asks_order: true, ..old };

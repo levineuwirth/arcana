@@ -41,12 +41,12 @@ use arcana_core::actions::Action;
 use arcana_core::catalog::{card_info, CardInfo};
 use arcana_core::deck::parse_deck_text;
 use arcana_core::combat::{
-    attacker_options, blocker_options, damage_targets, legal_block_declaration,
-    lethal_assignment, match_damage,
+    attacker_options, blocker_options, damage_targets, lethal_assignment,
     AttackerDeclaration, BlockerDeclaration, DamageAssignment,
     DefendingEntity,
 };
 use arcana_core::effects::KeywordAbility;
+use arcana_core::legal_actions::Illegal;
 use arcana_core::objects::ObjectId;
 use arcana_core::record::Catchup;
 use arcana_core::state::GameState;
@@ -176,9 +176,9 @@ pub struct CombatPrompt {
     pub damage: Vec<DamageGroup>,
 }
 
-/// The human's incremental combat declaration, sent back to `/combat`. The set
-/// of picks is matched against the engine's enumeration; an empty set means
-/// "declare no attackers / no blockers" (which is always legal).
+/// The human's incremental combat declaration, sent back to `/combat`. The
+/// engine checks it against the rules; an empty set means "declare no
+/// attackers / no blockers".
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(tag = "kind", rename_all = "lowercase")]
 pub enum CombatSubmission {
@@ -186,6 +186,20 @@ pub enum CombatSubmission {
     Blockers { blockers: Vec<BlockerDeclaration> },
     /// Per attacker: its (blocker, amount) distribution.
     Damage { distributions: Vec<DamageAssignment> },
+}
+
+impl From<CombatSubmission> for Action {
+    fn from(sub: CombatSubmission) -> Action {
+        match sub {
+            CombatSubmission::Attackers { mut attackers } => {
+                // In id order, as the engine lists them, not in click order.
+                attackers.sort_by_key(|d| d.attacker);
+                Action::DeclareAttackers { attackers }
+            }
+            CombatSubmission::Blockers { blockers } => Action::DeclareBlockers { blockers },
+            CombatSubmission::Damage { distributions } => Action::AssignCombatDamage { distributions },
+        }
+    }
 }
 
 /// The JSON payload `/state`, `/action`, and `/combat` return: the human's view
@@ -548,11 +562,11 @@ pub enum ApplyError {
     NoPendingDecision,
     /// The index was outside the current legal-action list.
     OutOfRange { index: usize, len: usize },
-    /// A submitted combat declaration didn't match any legal declaration (an
-    /// illegal set, or one beyond the engine's enumeration cap). The frontend
-    /// should re-prompt with the current options. `reason` explains WHY when we
-    /// can (e.g. a creature that must attack was omitted), else a generic note.
-    IllegalCombat { reason: Option<String> },
+    /// The engine refused an action, and says why.
+    Illegal(Illegal),
+    /// A submitted combat declaration isn't legal. The frontend should
+    /// re-prompt with the current options. `reason` says why.
+    IllegalCombat { reason: String },
     /// Auto-tap was asked to play a card that can't be cast/played this turn even
     /// tapping out (it shouldn't have been clickable).
     NotPlayable { id: ObjectId },
@@ -578,10 +592,8 @@ impl fmt::Display for ApplyError {
             ApplyError::OutOfRange { index, len } => {
                 write!(f, "action index {index} out of range (0..{len})")
             }
-            ApplyError::IllegalCombat { reason } => match reason {
-                Some(r) => write!(f, "{r}"),
-                None => write!(f, "that combat declaration is not legal — pick again"),
-            },
+            ApplyError::Illegal(why) => write!(f, "that move is not legal: {why}"),
+            ApplyError::IllegalCombat { reason } => write!(f, "{reason}"),
             ApplyError::NotPlayable { id } => {
                 write!(f, "card {id} can't be played this turn")
             }
@@ -1087,55 +1099,16 @@ fn panic_text(p: &(dyn std::any::Any + Send)) -> String {
         .unwrap_or_else(|| "unknown panic".to_string())
 }
 
-/// Explain why an attacker declaration was rejected, when we can. The common,
-/// confusing case (CR 508.1a): a creature that MUST attack if able (Reckless
-/// Brute / Goad / …) was left out — so "Declare no attackers" / a partial set is
-/// illegal. Names those creatures; `None` when the cause is something else (the
-/// caller then falls back to the generic "not legal" note).
-/// The action `sub` stands for, if `seat` may take it now. An attack or a
-/// block is checked against the rules, which also refuses one sent outside
-/// its step; the legal list is complete only up to 1,024 declarations, and
-/// past that it lacks most of what a player can build (roadmap A1.5gi). A
-/// damage assignment is matched against the list.
-fn combat_action(
-    state: &GameState, legal: &[Action], seat: PlayerId, sub: &CombatSubmission,
-) -> Option<Action> {
-    match sub {
-        CombatSubmission::Attackers { attackers } =>
-            arcana_core::legal_actions::legal_attack_declaration(state, seat, attackers),
-        CombatSubmission::Blockers { blockers } => legal_block_declaration(state, seat, blockers),
-        CombatSubmission::Damage { distributions } => match_damage(legal, distributions),
-    }
-}
-
 /// What a player who is asked to order their triggered abilities can say
 /// instead of picking them one by one ([`Session::leave_order`]). The snapshot
 /// lists it after the legal actions.
 pub const ANY_ORDER: &str = "Any order";
 
-/// Can `seat`, whose decision holds `legal`, put exactly `ids` on the bottom
-/// for its mulligans: as many cards as it owes, each once, all from its hand?
-/// The list names one such choice and not the others.
-fn may_bottom(state: &GameState, legal: &[Action], seat: PlayerId, ids: &[ObjectId]) -> bool {
-    let mut seen = std::collections::HashSet::new();
-    bottom_prompt(legal) == Some(ids.len()) && ids.iter().all(|id| seen.insert(*id)
-        && state.objects.get(*id).is_some_and(|o| o.zone == arcana_core::zones::Zone::Hand(seat)))
-}
-
-/// Can `seat`, whose decision holds `legal`, make the move `a`? The list is
-/// complete but for the moves a player puts together, which are held to the
-/// checks they were held to when they were made: an attack and a block
-/// ([`combat_action`]), and the cards put on the bottom ([`may_bottom`]).
-fn may_make(state: &GameState, legal: &[Action], seat: PlayerId, a: &Action) -> bool {
-    legal.contains(a) || match a {
-        Action::DeclareAttackers { attackers } =>
-            arcana_core::legal_actions::legal_attack_declaration(state, seat, attackers).is_some(),
-        Action::DeclareBlockers { blockers } => legal_block_declaration(state, seat, blockers).is_some(),
-        Action::BottomCards(ids) => may_bottom(state, legal, seat, ids),
-        _ => false,
-    }
-}
-
+/// Explain why an attacker declaration was rejected, when we can. The common,
+/// confusing case (CR 508.1a): a creature that MUST attack if able (Reckless
+/// Brute / Goad / …) was left out — so "Declare no attackers" / a partial set is
+/// illegal. Names those creatures; `None` when the cause is something else (the
+/// caller then falls back to the generic "not legal" note).
 fn illegal_attack_reason(
     state: &GameState, registry: &CardRegistry, seat: PlayerId, attackers: &[AttackerDeclaration],
 ) -> Option<String> {
@@ -1368,12 +1341,10 @@ impl GameCore {
     /// current state. Used to reconstruct in-progress networked matches after a
     /// server restart.
     ///
-    /// Another build may have written the transcript, and the engine applies
-    /// what it is given without asking whether it is legal. So each move is
-    /// asked of the position it is made in, and the first that cannot be made
-    /// there ends the attempt with the reason, which names no card. A game
-    /// that goes otherwise and stays legal to the last move is not noticed.
-    /// `asks_order` is the transcript's
+    /// Another build may have written the transcript, so the first move that
+    /// is not legal in the position it is made in ends the attempt. The error
+    /// names no card. A game that goes otherwise and stays legal to the last
+    /// move is not noticed. `asks_order` is the transcript's
     /// ([`GameRecord::asks_order`](arcana_core::record::GameRecord::asks_order)).
     pub fn resume_two_human(
         reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>,
@@ -1385,18 +1356,17 @@ impl GameCore {
         for (made, a) in actions.iter().enumerate() {
             let n = made + 1;
             while let Some(first) = catchup.missing(core.session.state()) {
-                contain(&format!("before move {n} of {all}, made again"), || { core.session.apply(first); Ok(()) })
-                    .map_err(|_| format!("the rules engine failed before move {n} of {all}"))?;
+                contain(&format!("before move {n} of {all}, made again"), || Ok(core.session.try_apply(&first)))
+                    .map_err(|_| format!("the rules engine failed before move {n} of {all}"))?
+                    .map_err(|_| format!("the order before move {n} of {all} is not legal in this version"))?;
             }
             let a = &catchup.renumber(a);
-            let Some((seat, legal)) = core.session.pending() else {
+            if core.session.pending().is_none() {
                 return Err(format!("the game is over after move {made} of {all}"));
-            };
-            if !may_make(core.session.state(), legal, seat, a) {
-                return Err(format!("move {n} of {all} is not legal in this version"));
             }
-            contain(&format!("move {n} of {all}, made again"), || { core.session.apply(a.clone()); Ok(()) })
-                .map_err(|_| format!("the rules engine failed at move {n} of {all}"))?;
+            contain(&format!("move {n} of {all}, made again"), || Ok(core.session.try_apply(a)))
+                .map_err(|_| format!("the rules engine failed at move {n} of {all}"))?
+                .map_err(|_| format!("move {n} of {all} is not legal in this version"))?;
         }
         core.events_seen = Self::fresh_event_cursor(&core.session); // don't replay logs
         core.told = Default::default();
@@ -1830,7 +1800,7 @@ impl GameCore {
             .get(index)
             .cloned()
             .ok_or(ApplyError::OutOfRange { index, len: self.legal.len() })?;
-        self.apply_to_session(action);
+        self.apply_to_session(action).map_err(ApplyError::Illegal)?;
         Ok(self.snapshot_for(seat))
     }
 
@@ -1839,9 +1809,9 @@ impl GameCore {
     /// [`snapshot_for`](Self::snapshot_for) caches the new one. If that
     /// snapshot never completes (a bot's reply panics and is contained), a
     /// repeated request finds no pending decision instead of indexing the
-    /// old list into the new position. An action the engine panics on
-    /// leaves session and cache as they were, so it can be answered again.
-    fn apply_to_session(&mut self, action: Action) {
+    /// old list into the new position. An action the engine refuses or panics
+    /// on leaves session and cache as they were, so it can be answered again.
+    fn apply_to_session(&mut self, action: Action) -> Result<(), Illegal> {
         // Declarations are public, and so is how many cards go to the bottom.
         // Which cards they are is not (CR 103.5, 402.3).
         let line = match &action {
@@ -1851,7 +1821,7 @@ impl GameCore {
                 cards.len(), if cards.len() == 1 { "" } else { "s" })),
             _ => self.line_for_the_other(&action),
         };
-        self.session.apply(action);
+        self.session.try_apply(&action)?;
         if let (Some(line), Some(by)) = (line, self.awaiting) {
             for (seat, told) in self.told.iter_mut().enumerate() {
                 if seat != by as usize { told.push(line.clone()); }
@@ -1859,6 +1829,7 @@ impl GameCore {
         }
         self.legal = Vec::new();
         self.awaiting = None;
+        Ok(())
     }
 
     /// What the other player's log says of `action`, about to be made by the
@@ -1881,13 +1852,10 @@ impl GameCore {
         Ok(())
     }
 
-    /// Apply an incremental combat declaration built by the frontend. An
-    /// attack or a block is checked against the rules by the engine's own
-    /// checkers ([`arcana_core::legal_actions::legal_attack_declaration`],
-    /// [`legal_block_declaration`]), which also refuse one sent outside its
-    /// step: the cached list is complete only up to 1,024 declarations, and
-    /// a player may build any legal one. A damage assignment is matched
-    /// against the list. Returns [`ApplyError::IllegalCombat`] if the set
+    /// Apply an incremental combat declaration built by the frontend. The
+    /// engine checks it against the rules, not the cached list, which is
+    /// complete only up to 1,024 declarations; it also refuses one sent
+    /// outside its step. Returns [`ApplyError::IllegalCombat`] if the set
     /// isn't a legal declaration, so the frontend can re-prompt.
     pub fn apply_combat(&mut self, sub: CombatSubmission) -> Result<StateResponse, ApplyError> {
         self.apply_combat_for(HUMAN, sub)
@@ -1897,17 +1865,17 @@ impl GameCore {
     /// (validated against the pending decision).
     pub fn apply_combat_for(&mut self, seat: PlayerId, sub: CombatSubmission) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
-        let Some(action) = combat_action(self.session.state(), &self.legal, seat, &sub) else {
-            // Try to explain WHY (e.g. a must-attack creature was omitted)
-            // instead of a bare "not legal".
-            let reason = match &sub {
+        if let Err(why) = self.apply_to_session(sub.clone().into()) {
+            // Name the creature that must attack and was left out.
+            let named = match &sub {
                 CombatSubmission::Attackers { attackers } =>
                     illegal_attack_reason(self.session.state(), self.reg, seat, attackers),
                 _ => None,
             };
-            return Err(ApplyError::IllegalCombat { reason });
-        };
-        self.apply_to_session(action);
+            return Err(ApplyError::IllegalCombat {
+                reason: named.unwrap_or_else(|| format!("that is not legal: {why} — pick again")),
+            });
+        }
         Ok(self.snapshot_for(seat))
     }
 
@@ -1961,7 +1929,9 @@ impl GameCore {
             && action_targets(&found[0].1).is_empty() && chosen_x(&found[0].1).is_none();
         if !nothing_to_choose { return self.offer(seat, found); }
         for (taps, play, _) in found {
-            for action in taps.into_iter().chain([play]) { self.apply_to_session(action); }
+            for action in taps.into_iter().chain([play]) {
+                self.apply_to_session(action).expect("the ways to play it are legal");
+            }
         }
         Some(self.snapshot_for(seat))
     }
@@ -2014,10 +1984,9 @@ impl GameCore {
     }
 
     /// Apply a London-mulligan bottoming: put the chosen `ids` on the bottom of
-    /// the human's library (the rest is their opening hand). Validated against the
-    /// owed count and the human's hand — `apply_bottom_cards` panics on a bad
-    /// submission, so a malformed request is rejected as [`ApplyError::IllegalBottom`]
-    /// rather than reaching the engine.
+    /// the human's library (the rest is their opening hand). The engine refuses a
+    /// number that isn't owed and a card that isn't in the hand, which comes
+    /// back as [`ApplyError::IllegalBottom`].
     pub fn bottom_cards(&mut self, ids: Vec<ObjectId>) -> Result<StateResponse, ApplyError> {
         self.bottom_cards_for(HUMAN, ids)
     }
@@ -2026,10 +1995,7 @@ impl GameCore {
     pub fn bottom_cards_for(&mut self, seat: PlayerId, ids: Vec<ObjectId>) -> Result<StateResponse, ApplyError> {
         self.ensure_turn(seat)?;
         let owed = bottom_prompt(&self.legal).ok_or(ApplyError::NoPendingDecision)?;
-        if !may_bottom(self.session.state(), &self.legal, seat, &ids) {
-            return Err(ApplyError::IllegalBottom { owed });
-        }
-        self.apply_to_session(Action::BottomCards(ids));
+        self.apply_to_session(Action::BottomCards(ids)).map_err(|_| ApplyError::IllegalBottom { owed })?;
         Ok(self.snapshot_for(seat))
     }
 
@@ -2174,6 +2140,7 @@ mod tests {
     /// attackers are still being declared is refused.
     #[test]
     fn the_host_accepts_an_attack_the_capped_list_lacks() {
+        use arcana_core::legal_actions::check_action;
         use arcana_core::combat::{CombatPhase, CombatState};
         use arcana_core::objects::{Characteristics, GameObject};
         use arcana_core::types::{PtValue, TypeLine};
@@ -2201,17 +2168,16 @@ mod tests {
         let two = CombatSubmission::Attackers { attackers: vec![at(able[3]), at(able[8])] };
         assert!(!legal.contains(&Action::DeclareAttackers { attackers: vec![at(able[3]), at(able[8])] }),
             "the list lacks the pair");
-        assert_eq!(combat_action(&s, &legal, 0, &two),
-            Some(Action::DeclareAttackers { attackers: vec![at(able[3]), at(able[8])] }));
+        assert_eq!(check_action(&s, &two.into(), &reg), Ok(()));
         let tapped_twice = CombatSubmission::Attackers { attackers: vec![at(able[3]), at(able[3])] };
-        assert_eq!(combat_action(&s, &legal, 0, &tapped_twice), None);
-        assert_eq!(combat_action(&s, &legal, 1, &CombatSubmission::Blockers { blockers: vec![] }), None,
+        assert!(check_action(&s, &tapped_twice.into(), &reg).is_err());
+        assert!(check_action(&s, &CombatSubmission::Blockers { blockers: vec![] }.into(), &reg).is_err(),
             "no block while attackers are being declared");
     }
 
     /// A damage prompt tells the client what each blocker is owed, pumps and
     /// damage already marked included, and a division to start from; a
-    /// division made from it is matched whatever its order.
+    /// division made from it is legal whatever its order.
     #[test]
     fn a_damage_prompt_carries_lethal_amounts_and_a_suggestion() {
         use arcana_core::combat::PendingDamagePass;
@@ -2246,9 +2212,10 @@ mod tests {
             attacker: atk, power: 6, trample: true,
             targets: vec![a, b], lethal: vec![5, 2], auto: vec![4, 2],
         }]);
-        let pick = |distribution| match_damage(&legal, &[DamageAssignment { attacker: atk, distribution }]);
-        assert!(pick(vec![(b, 6)]).is_some() && pick(vec![(b, 5), (a, 1)]).is_some());
-        assert!(pick(vec![(a, 1), (b, 2)]).is_none(), "nothing tramples past a blocker that lives");
+        let may = |distribution| arcana_core::legal_actions::check_action(&s, &CombatSubmission::Damage {
+            distributions: vec![DamageAssignment { attacker: atk, distribution }] }.into(), &reg).is_ok();
+        assert!(may(vec![(b, 6)]) && may(vec![(b, 5), (a, 1)]) && may(vec![(b, 6), (a, 0)]));
+        assert!(!may(vec![(a, 1), (b, 2)]), "nothing tramples past a blocker that lives");
     }
 
     /// End-to-end combat: play a real game and, whenever a combat prompt is
@@ -2625,39 +2592,80 @@ mod tests {
         assert!(err.err().unwrap().contains("formatted exploded"));
     }
 
+    /// Two people with decks of free instants whose effect panics.
+    fn trapped_core() -> GameCore {
+        use arcana_core::registry::{CardDefinition, SpellAbilityDef};
+        fn trap(_: &GameState, _: &arcana_core::stack::StackEntry, _: &CardRegistry) -> Vec<arcana_core::effects::Effect> {
+            panic!("the trap went off")
+        }
+        let mut reg = CardRegistry::new();
+        let name = reg.interner_mut().intern("Trap");
+        let card = reg.register(CardDefinition::new(name, arcana_core::objects::Characteristics {
+            name,
+            types: arcana_core::types::TypeLine(arcana_core::types::TypeLine::INSTANT),
+            mana_cost: Some(arcana_core::mana::ManaCost::parse("{0}").unwrap()),
+            ..Default::default()
+        }).with_spell_ability(SpellAbilityDef {
+            text: "Panic.".into(), target_requirements: Vec::new(), modal: None, effect: trap,
+        }));
+        let reg: &'static CardRegistry = Box::leak(Box::new(reg));
+        let session = Session::new(vec![vec![card; 40]; 2], reg, vec![Seat::Human, Seat::Human], 7);
+        bare_core(reg, session)
+    }
+
     /// What `contain`'s promise rests on: after a contained panic in the
     /// player's own action the game is where it was, the transcript does not
-    /// hold the action, and the same request can be answered again.
+    /// hold the action, and the same request can be answered again. An
+    /// action the engine refuses leaves the game alone in the same way, and
+    /// the player is told why.
     #[test]
-    fn a_contained_panic_in_an_action_leaves_the_game_as_it_was() {
-        let reg = leaked_catalog();
-        let mut core = two_human_core(reg, 7);
-        core.snapshot_for(0);
-        let seat = core.awaiting_seat().expect("someone is to act");
-        let before = core.snapshot_for(seat);
-        let recorded = core.record().actions.len();
-        let objects = core.session.state().objects.iter().count();
-        let offered = core.legal.clone();
-        assert!(!offered.is_empty() && objects > 0);
+    fn a_failed_action_leaves_the_game_as_it_was() {
+        let mut core = trapped_core();
+        let answer = |core: &mut GameCore, wanted: fn(&Action) -> bool| {
+            core.snapshot_for(0);
+            let seat = core.awaiting_seat().expect("someone is to act");
+            let i = core.legal.iter().position(wanted).expect("it is offered");
+            contain("test", || core.apply_index_for(seat, i).map(|_| ()).map_err(|e| e.to_string()))
+        };
+        for _ in 0..2 { answer(&mut core, |a| matches!(a, Action::MulliganKeep)).unwrap(); }
+        // The caster passes on their own spell by themselves (auto-pass).
+        answer(&mut core, |a| matches!(a, Action::CastSpell { .. })).unwrap();
 
-        // An action the engine panics on, reached the way a real one is: by
-        // its index in the cached list. No resolution choice is pending.
-        core.legal.push(Action::SubmitResolutionChoice {
-            id: 0, response: arcana_core::actions::ChoiceResponse::PayOrDecline { pay: true },
+        let same = |core: &mut GameCore, doing: fn(&mut GameCore, PlayerId) -> String| {
+            core.snapshot_for(0);
+            let seat = core.awaiting_seat().expect("someone is to act");
+            let (choices, legal) = (core.snapshot_for(seat).view.legal.len(), core.legal.clone());
+            let recorded = core.record().actions.len();
+            let objects = core.session.state().objects.iter().count();
+            let said = doing(core, seat);
+            assert_eq!(core.record().actions.len(), recorded, "nothing was recorded");
+            assert_eq!(core.legal, legal, "the decision is still the cached one");
+            assert_eq!(core.session.state().objects.iter().count(), objects, "the game is still there");
+            assert_eq!(core.snapshot_for(seat).view.legal.len(), choices, "with the same choices");
+            said
+        };
+        // An action no list holds, reached the way a real one is: by its
+        // index in the cached list. No choice is pending.
+        let said = same(&mut core, |core, seat| {
+            core.legal.push(Action::SubmitResolutionChoice {
+                id: 0, response: arcana_core::actions::ChoiceResponse::PayOrDecline { pay: true },
+            });
+            let bad = core.legal.len() - 1;
+            let reply = core.apply_index_for(seat, bad).map(|_| ()).map_err(|e| e.to_string());
+            core.legal.pop();
+            reply.unwrap_err()
         });
-        let bad = core.legal.len() - 1;
-        let reply = contain("test", || core.apply_index_for(seat, bad).map_err(|e| format!("{e:?}")));
-        let msg = reply.err().expect("the panic was contained");
-        assert!(msg.contains("internal engine error"), "got: {msg}");
-        core.legal.pop();
-
-        assert_eq!(core.record().actions.len(), recorded, "nothing was recorded");
-        assert_eq!(core.legal, offered, "the decision is still the cached one");
-        assert_eq!(core.session.state().objects.iter().count(), objects, "the game is still there");
-        let after = core.snapshot_for(seat);
-        assert_eq!(after.view.legal.len(), before.view.legal.len(), "with the same choices");
-        core.apply_index_for(seat, 0).expect("and it goes on");
-        assert_eq!(core.record().actions.len(), recorded + 1);
+        assert_eq!(said, "that move is not legal: nothing asks for this now");
+        // The other player's pass lets the trap resolve.
+        let said = same(&mut core, |core, seat| {
+            let pass = core.legal.iter().position(|a| a.is_pass()).unwrap();
+            contain("test", || core.apply_index_for(seat, pass).map(|_| ()).map_err(|e| e.to_string())).unwrap_err()
+        });
+        assert!(said.contains("internal engine error"), "got: {said}");
+        // And the game goes on: another trap is cast in answer.
+        let recorded = core.record().actions.len();
+        answer(&mut core, |a| matches!(a, Action::CastSpell { .. })).unwrap();
+        assert!(matches!(core.record().actions[recorded..], [Action::CastSpell { .. }, ..]));
     }
 
     /// A bot that plays at random until `armed`, then panics when asked.
@@ -3548,37 +3556,60 @@ mod tests {
         watchers_until(&mut core, asks);
     }
 
-    /// A match from before the engine asked for the order of triggers is
-    /// taken up again with the order it had. One that says it was asked, and
-    /// has no answer, is not.
-    #[test]
-    fn a_match_from_before_triggers_were_ordered_is_resumed() {
+    /// A match (seed 42) of creatures that watch creatures enter and lands
+    /// that scry, both with the deck given back, in which every order was
+    /// answered with the first option, the engine's own order from before it
+    /// asked. With it, its moves as a build that did not ask would have
+    /// written them: without those answers, and with the later choices
+    /// numbered as if they had not been.
+    pub(crate) fn a_match_and_its_older_transcript(reg: &'static CardRegistry) -> (GameCore, Vec<CardId>, Vec<Action>) {
         use arcana_core::actions::ChoiceResponse;
-        let reg = leaked_catalog();
-        let mut core = GameCore::new_two_human(reg, 5, watchers(reg), watchers(reg), 0);
-        for _ in 0..3 { // the first option each time, which was the engine's order
-            let (seat, _) = watchers_until(&mut core, |s| s.view.legal.iter().any(|l| l.label.contains(" entered")));
+        let deck: Vec<CardId> = [("Plains", 12), ("Temple of Enlightenment", 12), ("Soul Warden", 18), ("Soul's Attendant", 18)].iter()
+            .flat_map(|(name, n)| vec![reg.card_id_by_name(name).unwrap(); *n]).collect();
+        let mut core = GameCore::new_two_human(reg, 42, deck.clone(), deck.clone(), 0);
+        let asks = |s: &StateResponse| s.view.legal.iter().any(|l| l.label.contains(" entered"));
+        for _ in 0..6 {
+            let (seat, _) = watchers_until(&mut core, asks);
             core.apply_index_for(seat, 0).unwrap();
         }
-        let new = core.record().actions.clone();
-        let (mut old, mut gone) = (Vec::new(), 0);
-        for a in &new {
+        // The last move is one the older build would have too.
+        let (seat, _) = watchers_until(&mut core, |s| !asks(s));
+        core.apply_index_for(seat, 0).unwrap();
+        core.snapshot_for(0);
+        let (mut old, mut gone, mut later) = (Vec::new(), 0, 0);
+        for a in &core.record().actions {
             let mut a = a.clone();
             if let Action::SubmitResolutionChoice { id, response } = &mut a {
                 if matches!(response, ChoiceResponse::NextTrigger { .. }) { gone += 1; continue; }
                 *id -= gone;
+                later += usize::from(gone > 0);
             }
             old.push(a);
         }
-        assert!(gone >= 3);
-        let resume = |moves: &[Action], asks| GameCore::resume_two_human(reg, 5, watchers(reg), watchers(reg), 0, moves, asks);
-        // The last answer comes back as a question if nothing was done after it.
+        assert!(gone >= 6 && later > 0, "{gone} orders and {later} choices after them: the match does not test this");
+        (core, deck, old)
+    }
+
+    /// A match from before the engine asked for the order of triggers is
+    /// taken up again with the order it had, its later choices answered as
+    /// they were. One that says it was asked, and has no answer, is not.
+    #[test]
+    fn a_match_from_before_triggers_were_ordered_is_resumed() {
+        let reg = leaked_catalog();
+        let (core, deck, old) = a_match_and_its_older_transcript(reg);
+        let new = core.record().actions.clone();
+        let resume = |moves: &[Action], asks| GameCore::resume_two_human(reg, 42, deck.clone(), deck.clone(), 0, moves, asks);
         let mut back = resume(&old, false).unwrap();
-        let made = back.record().actions.len();
-        assert!(made + 1 >= new.len() && back.record().actions[..] == new[..made], "{made} of {}", new.len());
+        assert!(back.record().actions == new, "{} moves of {}", back.record().actions.len(), new.len());
         assert!(back.record().asks_order && back.awaiting_seat().is_none());
         back.snapshot_for(0);
-        assert!(resume(&old, true).is_err());
+        let why = resume(&old, true).err().expect("it lacks the answers");
+        assert!(why.ends_with("is not legal in this version"), "{why}");
+        // A move that is not legal is still refused, by its number in the file.
+        let mut off = old.clone();
+        let last = off.len();
+        off.push(Action::SubmitResolutionChoice { id: 0, response: arcana_core::actions::ChoiceResponse::NextTrigger { pick: 9 } });
+        assert_eq!(resume(&off, false).err(), Some(format!("move {} of {} is not legal in this version", last + 1, last + 1)));
     }
 
     /// The moves a player puts together are not all in the list: an attack
@@ -3607,15 +3638,16 @@ mod tests {
         s.enter_declare_attackers();
         let attack = |attacker| Action::DeclareAttackers {
             attackers: vec![AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) }] };
-        // No list at all: only the rules can say yes.
-        assert!(may_make(&s, &[], 0, &attack(atk)));
-        assert!(!may_make(&s, &[], 0, &attack(def)), "not the attacker's own creature");
-        assert!(!may_make(&s, &[], 0, &Action::PassPriority), "any other move has to be listed");
+        let may = |s: &GameState, a: &Action| arcana_core::legal_actions::check_action(s, a, &CardRegistry::new()).is_ok();
+        assert!(may(&s, &attack(atk)));
+        assert!(!may(&s, &attack(def)), "not the attacker's own creature");
+        assert!(!may(&s, &Action::PassPriority), "the attack comes first");
         s.apply_declared_attackers(vec![AttackerDeclaration { attacker: atk, defending: DefendingEntity::Player(1) }]);
         s.enter_declare_blockers();
+        s.priority.give_to(1);
         let block = |blocker| Action::DeclareBlockers { blockers: vec![BlockerDeclaration { blocker, blocking: atk }] };
-        assert!(may_make(&s, &[], 1, &block(def)));
-        assert!(!may_make(&s, &[], 1, &block(atk)));
+        assert!(may(&s, &block(def)));
+        assert!(!may(&s, &block(atk)));
 
         // Seat 0 takes a mulligan, keeps, and puts its last card on the
         // bottom; the list names its first.

@@ -9,7 +9,7 @@
 //! the OTHER player and "win" (a `FlatMonteCarloPolicy` learned to concede
 //! instantly for a free win). The decider is now always the priority holder, so
 //! conceding eliminates the conceder. Seed 7 on a mirror `sample_deck`
-//! deterministically reaches such an in-combat decision at action 13.
+//! deterministically reaches such an in-combat decision at action 11.
 
 use arcana_core::actions::Action;
 use arcana_core::engine::{new_game, step, EngineYield};
@@ -23,7 +23,6 @@ fn concede_when_decider_is_not_priority_holder_loses() {
         Action::MulliganKeep, Action::MulliganKeep,
         Action::PassPriority, Action::PassPriority, Action::PassPriority,
         Action::PassPriority, Action::PassPriority, Action::PassPriority,
-        Action::PassPriority, Action::PassPriority,
         Action::DeclareAttackers { attackers: vec![] },
         Action::PassPriority, Action::PassPriority,
     ];

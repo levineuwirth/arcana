@@ -22,7 +22,8 @@
 //! recorded into a [`GameRecord`] for replay.
 
 use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse, DecisionContext};
-use arcana_core::engine::{new_game_first_player, step, EngineYield};
+use arcana_core::engine::{new_game_first_player, try_step, EngineYield};
+use arcana_core::legal_actions::Illegal;
 use arcana_core::record::{Catchup, GameRecord};
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::render_action;
@@ -672,9 +673,10 @@ impl<'a> Session<'a> {
     }
 
     /// Apply the human's chosen `action` (from the most recent `AwaitingHuman`).
-    /// Call `advance` afterward to continue. Panics if no decision is pending.
-    /// If the engine panics on the action, the session is left as it was
-    /// before the call: same position, same pending decision, same transcript.
+    /// Call `advance` afterward to continue. Panics if no decision is pending
+    /// or the action is not legal. If the engine panics on the action, the
+    /// session is left as it was before the call: same position, same pending
+    /// decision, same transcript.
     pub fn apply(&mut self, action: Action) {
         assert!(matches!(self.yld, EngineYield::PendingDecision { .. }),
             "Session::apply called with no pending decision");
@@ -682,17 +684,23 @@ impl<'a> Session<'a> {
     }
 
     fn apply_internal(&mut self, action: Action) {
-        // `step` takes the state by value and can panic part-way through an
-        // action (an engine invariant, a card script, an off-list action).
-        // It is given a copy, and the action is recorded only once it has
-        // been applied, so a host that contains the panic still holds the
-        // position and the transcript from before the action.
+        if let Err(why) = self.try_apply(&action) { panic!("illegal action: {why}: {action:?}"); }
+    }
+
+    /// [`apply`](Self::apply) for an action that may not be legal, such as
+    /// one a player put together or one from a transcript another build wrote.
+    /// If it isn't, says why and changes nothing.
+    pub fn try_apply(&mut self, action: &Action) -> Result<(), Illegal> {
+        // The engine is given a copy of the state and can panic part-way
+        // through an action (an engine invariant, a card script). The action
+        // is recorded only once it has been applied, so a host that contains
+        // the panic still holds the position and the transcript from before.
         let before: Vec<arcana_core::objects::ObjectId> =
             self.state.stack.iter().map(|e| e.id).collect();
-        let (s, y) = step(self.state.clone(), action.clone(), self.registry);
+        let (s, y) = try_step(&self.state, action.clone(), self.registry)?;
         self.state = s;
         self.yld = y;
-        self.record.actions.push(action);
+        self.record.actions.push(action.clone());
         for e in &self.state.stack {
             if before.contains(&e.id) { continue; }
             let triggered = match &e.kind {
@@ -708,6 +716,7 @@ impl<'a> Session<'a> {
                 card: arcana_core::view::object_view(&self.state, self.registry, e.source),
             });
         }
+        Ok(())
     }
 
     /// Rebuild game state by replaying a recorded action transcript — the FULL
@@ -718,9 +727,9 @@ impl<'a> Session<'a> {
     /// the transcript ends or the game ends (a well-formed transcript keeps one
     /// decision pending between actions). `asks_order` is the transcript's
     /// ([`GameRecord::asks_order`]); an older one gets the answers it lacks
-    /// ([`Catchup`]). It does not ask whether a move is
-    /// legal: for a transcript another build may have written, check each move
-    /// against [`pending`](Self::pending) and [`apply`](Self::apply) it.
+    /// ([`Catchup`]). Panics on a move that is not legal: for a transcript
+    /// another build may have written, make each move with
+    /// [`try_apply`](Self::try_apply).
     pub fn replay(&mut self, actions: &[Action], asks_order: bool) {
         let mut catchup = Catchup::new(asks_order);
         for a in actions {

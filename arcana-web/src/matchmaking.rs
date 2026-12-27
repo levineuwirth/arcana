@@ -1425,6 +1425,49 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    /// A match whose file was written before the engine asked for the order of
+    /// triggered abilities (CR 603.3b) is restored where it stood and goes
+    /// on, and from then on its file has the answers it lacked. The same
+    /// moves in a file that says they were asked for are not.
+    #[test]
+    fn a_match_file_from_before_triggers_were_ordered_is_restored() {
+        let reg = leaked_catalog();
+        let dir = state_dir("unordered");
+        let (mut core, cards, old) = crate::tests::a_match_and_its_older_transcript(reg);
+        let file = transcript("OLDT", serde_json::json!(deck_names(reg, &cards)), serde_json::json!(old));
+        let mut claims: serde_json::Value = serde_json::from_str(&file).unwrap();
+        assert!(claims.get("asks_order").is_none(), "an older file has no such field");
+        claims["asks_order"] = true.into();
+        claims["code"] = "ASKS".into();
+        std::fs::write(dir.join("OLDT.json"), &file).unwrap();
+        std::fs::write(dir.join("ASKS.json"), claims.to_string()).unwrap();
+
+        let mut m = Matches::new(reg, 1, Some(dir.clone()));
+        assert!(m.info("ASKS").is_none(), "it lacks the answers it says it has");
+        assert_eq!(m.info("OLDT").map(|i| i.status), Some(MatchStatus::Active));
+        let tokens = ["tok0", "tok1"];
+        let labels = |s: StateResponse| s.view.legal.into_iter().map(|l| l.label).collect::<Vec<_>>();
+        let [here, there] = [0, 1].map(|p| (labels(core.snapshot_for(p)), labels(m.snapshot("OLDT", p, tokens[p as usize]).unwrap())));
+        assert_eq!(here.0, here.1, "the same position, for the host");
+        assert_eq!(there.0, there.1, "and for the guest");
+        let new = core.record().actions.clone();
+        assert!(new.len() > old.len());
+
+        let seat = u8::from(here.0.is_empty());
+        m.action("OLDT", seat, tokens[seat as usize], 0).unwrap();
+        // A match thread replies before it writes, so wait for the write.
+        let written = (0..500).find_map(|_| {
+            std::thread::sleep(Duration::from_millis(10));
+            let pm: PersistedMatch = serde_json::from_str(&std::fs::read_to_string(dir.join("OLDT.json")).ok()?).ok()?;
+            pm.asks_order.then_some(pm)
+        }).expect("the match is written again");
+        assert!(written.actions.len() > new.len() && written.actions[..new.len()] == new[..], "with the answers it lacked");
+        drop(m);
+        let mut m = Matches::new(reg, 2, Some(dir.clone()));
+        m.snapshot("OLDT", 0, "tok0").expect("and is restored from that");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// A match whose recorded moves this engine does not allow is not taken
     /// up again: the engine would apply them all the same, and the players
     /// would go on in another game. The server says which match, at which

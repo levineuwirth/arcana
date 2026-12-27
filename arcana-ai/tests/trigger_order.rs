@@ -96,6 +96,33 @@ fn an_older_recording_replays_as_it_was_played() {
     assert!(answers > 20 && later > 5, "{answers} orders and {later} choices after them: the games do not test this");
 }
 
+/// An order that names an ability past the last one waiting is refused, and
+/// the game is as it was: the same question, which can still be answered.
+#[test]
+fn a_pick_past_the_end_is_refused_and_changes_nothing() {
+    let reg = arcana_cards::build_catalog();
+    let mut s = session(&reg, 1);
+    let mut random = RandomStatePolicy::new(1);
+    while waiting(&s).is_none() {
+        let Turn::AwaitingHuman { player, legal, .. } = s.advance() else { panic!("no order was asked for") };
+        if waiting(&s).is_none() { let a = random.choose(s.state(), &reg, player, &legal); s.apply(a); }
+    }
+    let open = s.state().pending_choice.clone().expect("it is asked");
+    let ChoiceKind::NextTrigger { options } = &open.kind else { unreachable!() };
+    let pick = |pick| Action::SubmitResolutionChoice { id: open.id, response: ChoiceResponse::NextTrigger { pick } };
+    let now = |s: &Session| (format!("{:?}", s.state()), s.record().actions.clone(), format!("{:?}", s.pending()));
+    let before = now(&s);
+    for past in [options.len(), usize::MAX] {
+        let why = s.try_apply(&pick(past)).expect_err("there is no such ability");
+        assert_eq!(why.to_string(), "no such ability is waiting");
+        assert!(now(&s) == before, "a refused pick changed the game");
+    }
+    let made = s.record().len();
+    s.try_apply(&pick(options.len() - 1)).expect("the last one can be picked");
+    assert_eq!(s.record().len(), made + 1);
+    assert!(now(&s) != before);
+}
+
 /// "Any order" answers for the abilities that wait now, and not for those
 /// that trigger later.
 #[test]

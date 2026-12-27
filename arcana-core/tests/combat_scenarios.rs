@@ -10,7 +10,7 @@ use arcana_core::combat::{
     AttackerDeclaration, BlockerDeclaration, CombatPhase, DamageAssignment,
     DefendingEntity, PendingDamagePass,
 };
-use arcana_core::engine::{advance_phase, step, EngineYield};
+use arcana_core::engine::{advance_phase, step, try_step, EngineYield};
 use arcana_core::turn::{Phase, Step};
 use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::CardRegistry;
@@ -155,13 +155,13 @@ fn banding_blocker_yields_distribute_damage_to_defender() {
         BlockerDeclaration { blocker: b1, blocking: atk },
         BlockerDeclaration { blocker: b2, blocking: atk },
     ]);
-    advance_phase(&mut s, &reg);
+    s.priority.give_to(0);
+
+    // Both pass, and the decision of the damage step is player 1's.
+    let (s, _) = step(s, Action::PassPriority, &reg);
+    let (s, yld) = step(s, Action::PassPriority, &reg);
     assert_eq!(s.combat.as_ref().unwrap().pending_damage_assignment,
         Some(PendingDamagePass::Regular));
-
-    // Observe the pending decision (PassPriority is a no-op while a
-    // distribution is pending) — it must be routed to player 1.
-    let (s, yld) = step(s, Action::PassPriority, &reg);
     match yld {
         EngineYield::PendingDecision {
             context: DecisionContext::DistributeDamage { .. }, player, ..
@@ -180,9 +180,8 @@ fn banding_blocker_yields_distribute_damage_to_defender() {
     assert_eq!(s.objects.get(b2).unwrap().damage_marked, 2);
 }
 
-/// Submitting an illegal distribution leaves the engine pending so
-/// the agent can retry. Verifies C2's `is_legal_damage_assignment`
-/// guards the C3 pipeline.
+/// An illegal division of the damage is refused with the reason, and the
+/// decision is still there to be made.
 #[test]
 fn assign_combat_damage_rejects_illegal_and_stays_pending() {
     let reg = CardRegistry::new();
@@ -204,18 +203,16 @@ fn assign_combat_damage_rejects_illegal_and_stays_pending() {
     advance_phase(&mut s, &reg);
 
     // Illegal: 4 of the attacker's 5 damage.
-    let (s, _) = step(s, Action::AssignCombatDamage {
+    let four = Action::AssignCombatDamage {
         distributions: vec![DamageAssignment {
             attacker: atk,
             distribution: vec![(b1, 1), (b2, 3)],
         }],
-    }, &reg);
-
+    };
+    assert_eq!(try_step(&s, four, &reg).err().map(|why| why.to_string()).as_deref(),
+        Some("an attacker can't divide its damage this way"));
     assert_eq!(s.combat.as_ref().unwrap().pending_damage_assignment,
-        Some(PendingDamagePass::Regular),
-        "illegal submission leaves pending flag intact");
-    assert_eq!(s.objects.get(b1).unwrap().damage_marked, 0,
-        "no damage dealt on rejected submission");
+        Some(PendingDamagePass::Regular));
 }
 
 /// CR 702.19b end-to-end: a trample attacker with a single blocker
