@@ -237,7 +237,7 @@ impl TargetRequirement {
         // CR 702.21a — Ward: target legality is NOT affected. Ward is a
         // triggered ability that fires on being targeted; the caster
         // pays or the spell is countered when the Ward trigger
-        // resolves. Synthesized as [`engine::WARD_TRIGGER_ID`] from
+        // resolves. Synthesized as [`engine::WARD_TRIGGER_ID_BASE`] from
         // [`GameEvent::BecomesTarget`] events emitted by
         // [`engine::apply_cast_spell`] and
         // [`engine::apply_activate_ability`].

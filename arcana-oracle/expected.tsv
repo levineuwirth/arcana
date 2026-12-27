@@ -65,8 +65,7 @@ scenarios/cards/aggressive-mammoth.yaml	applies-to-creatures-entering-later-and-
 scenarios/cards/aggressive-mammoth.yaml	cast-and-grants-trample-to-other-creatures-you-control	fail	untriaged	step 3 expect: elemental lacks trample
 scenarios/cards/aggressive-mammoth.yaml	losing-abilities-stops-granting-trample	fail	untriaged	step 3 expect: mammoth has trample
 scenarios/cards/aggressive-mammoth.yaml	other-creature-you-control-tramples-over-blocker	fail	untriaged	step 3 expect: bob has 20 life, not 17
-scenarios/cards/agility.yaml	cumulative-flanking-shrinks-larger-blocker-by-two-so-attacker-survives	fail	untriaged	step 2 expect: 1 on the stack, not 2
-scenarios/cards/agility.yaml	cumulative-flanking-triggers-twice-and-kills-two-toughness-blocker	fail	untriaged	step 3 expect: 1 on the stack, not 2
+scenarios/cards/agility.yaml	cumulative-flanking-triggers-twice-and-kills-two-toughness-blocker	partial	adapter	object.has
 scenarios/cards/agoraphobia.yaml	only-aura-controller-can-activate-return-ability	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "agora", targets: None, pay: None, x: None })
 scenarios/cards/agoraphobia.yaml	return-ability-works-only-on-battlefield	fail	untriaged	step 7 activate: refused a legal move: Activate(Play { card: "agora_hand", targets: None, pay: None, x: None })
 scenarios/cards/agoraphobia.yaml	returning-before-combat-damage-assigned-removes-debuff	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "agora", targets: None, pay: None, x: None })
@@ -427,7 +426,7 @@ scenarios/cards/cauldron-haze.yaml	returned-creature-is-new-object-without-persi
 scenarios/cards/cauldron-of-souls.yaml	returned-creature-is-new-object-without-persist	partial	adapter	object.has, object.lacks
 scenarios/cards/cautery-sliver.yaml	first-ability-targets-any-creature-or-player	unsupported	adapter	activate.from
 scenarios/cards/cautery-sliver.yaml	second-ability-targets-sliver-player-or-planeswalker-not-non-sliver	unsupported	adapter	activate.from
-scenarios/cards/cavalry-master.yaml	adds-only-one-instance-to-creature-with-multiple-flanking	fail	untriaged	step 3 expect: 1 on the stack, not 3
+scenarios/cards/cavalry-master.yaml	adds-only-one-instance-to-creature-with-multiple-flanking	fail	untriaged	step 3 expect: 2 on the stack, not 3
 scenarios/cards/cavalry-master.yaml	grants-second-instance-to-creature-given-flanking-by-another-effect	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/cards/cavern-stomper.yaml	reducing-blockers-power-after-block-does-not-unblock-stomper	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub", "stomper")])
 scenarios/cards/celestial-armor.yaml	hexproof-in-response-makes-opponents-spell-fail	unsupported	adapter	cast.kicked
@@ -3155,7 +3154,6 @@ scenarios/core/flanking.yaml	granting-flanking-to-blocker-before-blockers-preven
 scenarios/core/flanking.yaml	granting-flanking-to-blocker-in-response-does-not-stop-trigger-and-debuff-lasts-until-eot	partial	adapter	object.has, object.lacks
 scenarios/core/flanking.yaml	losing-flanking-before-blockers-and-removing-attacker-after-trigger	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
 scenarios/core/flanking.yaml	multiple-instances-via-cavalry-master-trigger-separately	fail	untriaged	step 2 expect: 1 on the stack, not 2
-scenarios/core/flanking.yaml	multiple-instances-via-jabaris-banner-trigger-separately	fail	untriaged	step 4 expect: 1 on the stack, not 2
 scenarios/core/flashback.yaml	bounced-flashback-spell-is-exiled-instead-of-returning-to-hand	unsupported	adapter	cast.using
 scenarios/core/flashback.yaml	cannot-flash-back-from-opponents-graveyard	unsupported	adapter	cast.using
 scenarios/core/flashback.yaml	countered-flashback-spell-is-exiled	unsupported	adapter	cast.using

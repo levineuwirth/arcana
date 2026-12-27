@@ -4,11 +4,9 @@
 //! Deathtouch and Ward {2}.
 //!
 //! "Other Spiders you control have deathtouch and ward {2}." — WIRED as two
-//!  ETB-installed `ContinuousEffect::filtered_keyword` grants (Spiders you
-//!  control gain Deathtouch, and Spiders you control gain Ward {2}), both
-//!  lasting while Shelob is on the battlefield (glorious_anthem precedent). The
-//!  filter matches all your Spiders; the "OTHER" self-inclusion is the
-//!  documented minor fidelity gap (Shelob already has both keywords anyway).
+//!  ETB-installed `ContinuousEffect::filtered_keyword` grants (other Spiders
+//!  you control gain Deathtouch, and gain Ward {2}), both lasting while Shelob
+//!  is on the battlefield (glorious_anthem precedent).
 //! "Whenever another creature dealt damage this turn by a Spider you controlled
 //!  dies, create a token that's a copy of that creature, except it's a Food
 //!  artifact ... and it loses all other card types." — the damaged-by-a-Spider
@@ -72,8 +70,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Install "Spiders you control have deathtouch" and "Spiders you control have
-/// ward {2}" anchored to Shelob, lasting while it remains on the battlefield.
+/// Install "Other Spiders you control have deathtouch" and "Other Spiders you
+/// control have ward {2}" anchored to Shelob, lasting while it remains on the
+/// battlefield.
 fn install_spider_anthems(
     _state: &GameState,
     trig: &PendingTrigger,
@@ -82,7 +81,8 @@ fn install_spider_anthems(
     let spider = reg.interner().lookup("Spider").unwrap_or_default();
     let filter = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::You)
-        .with_subtype_sym(spider);
+        .with_subtype_sym(spider)
+        .excluding_source();
     vec![
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::filtered_keyword(

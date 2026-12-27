@@ -221,6 +221,11 @@ pub struct StackEntry {
     /// [`crate::registry::ActivationContext::sacrificed`].
     #[serde(default)]
     pub cost_sacrificed: Vec<ObjectId>,
+    /// For a ward ability: the cost it asks for. It is fixed as the ability
+    /// goes on the stack, which does not depend on its source from then on
+    /// (CR 113.7a).
+    #[serde(default)]
+    pub ward_cost: Option<crate::mana::ManaCost>,
 }
 
 fn default_cast_from_zone() -> crate::zones::Zone { crate::zones::Zone::Stack }
@@ -266,6 +271,7 @@ impl StackEntry {
             cast_from_zone: crate::zones::Zone::Stack,
             affected: None,
             cost_sacrificed: Vec::new(),
+            ward_cost: None,
         }
     }
 
@@ -308,6 +314,7 @@ impl StackEntry {
             cast_from_zone: crate::zones::Zone::Stack,
             affected: None,
             cost_sacrificed: Vec::new(),
+            ward_cost: None,
         }
     }
 
@@ -381,6 +388,7 @@ impl StackEntry {
             cast_from_zone: crate::zones::Zone::Stack,
             affected: None,
             cost_sacrificed: Vec::new(),
+            ward_cost: None,
         }
     }
 

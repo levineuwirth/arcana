@@ -2381,6 +2381,7 @@ fn push_trigger_stack_entry(
     );
     entry.target_requirements = requirements;
     entry.affected = pt.affected;
+    entry.ward_cost = ward_cost(state, pt.source, pt.trigger_id);
     // Delayed triggers carry their effect fn (no registry def exists
     // for trigger_id 0) — snapshot it onto the entry for resolution.
     if let Some(f) = pt.effect_override {
@@ -2779,20 +2780,19 @@ fn collect_pending_triggers(
                         //    registered [`crate::triggers::TriggeredAbilityDef`], so we
                         //    synthesize a PendingTrigger here for any battlefield object
                         //    with Ward whose id matches this `BecomesTarget` event and
-                        //    whose controller is opposed to the event's caster. Dispatch
-                        //    at resolution time uses the [`WARD_TRIGGER_ID`] sentinel.
+                        //    whose controller is opposed to the event's caster, one
+                        //    for each ward it has.
                         if let crate::events::GameEvent::BecomesTarget { target, controller: caster, .. } = event {
                             if let Some(ward_obj) = state.objects.get(*target) {
                                 if ward_obj.zone.is_battlefield()
                                     && ward_obj.controller != *caster
                                 {
-                                    let has_ward = state.effective_keywords(*target).iter()
-                                        .any(|kw| matches!(kw,
-                                            crate::effects::KeywordAbility::Ward(_)));
-                                    if has_ward {
+                                    let kws = state.effective_keywords(*target);
+                                    for cost in ward_costs(&kws) {
+                                        let n = ward_costs(&kws).position(|c| c == cost).unwrap_or(0) as u32 + 1;
                                         pending.push(crate::triggers::PendingTrigger {
                                             source: *target,
-                                            trigger_id: WARD_TRIGGER_ID,
+                                            trigger_id: WARD_TRIGGER_ID_BASE - n.min(WARD_MAX),
                                             controller: ward_obj.controller,
                                             trigger_event: event.clone(),
                                             targets: crate::targets::TargetSelection::new(),
@@ -2933,7 +2933,8 @@ fn collect_pending_triggers(
                                         }
                                     }
                                 }
-                                if kws.contains(&KA::BattleCry) {
+                                // CR 702.91b: each instance triggers separately.
+                                for _ in kws.iter().filter(|k| matches!(k, KA::BattleCry)) {
                                     synth(a, BATTLE_CRY_TRIGGER_ID, &mut pending);
                                 }
                                 if kws.contains(&KA::Mentor) {
@@ -3015,10 +3016,11 @@ fn collect_pending_triggers(
                                     let blk_kw = state.effective_keywords(*blocker);
                                     let blocker_has_flanking =
                                         blk_kw.iter().any(|k| matches!(k, KA::Flanking));
-                                    if atk_kw.iter().any(|k| matches!(k, KA::Flanking))
-                                        && !blocker_has_flanking
-                                    {
-                                        push(*attacker, FLANKING_TRIGGER_ID, &mut pending);
+                                    // CR 702.25b: each instance triggers separately.
+                                    if !blocker_has_flanking {
+                                        for _ in atk_kw.iter().filter(|k| matches!(k, KA::Flanking)) {
+                                            push(*attacker, FLANKING_TRIGGER_ID, &mut pending);
+                                        }
                                     }
                                     if blk_kw.iter().any(|k| matches!(k, KA::Bushido(_))) {
                                         push(*blocker, BUSHIDO_TRIGGER_ID, &mut pending);
@@ -4200,11 +4202,11 @@ fn resolution_effects(
                 return (f)(state, &pt, registry);
             }
             // Ward (CR 702.21a) is a keyword-born trigger; its stack
-            // entry carries the [`WARD_TRIGGER_ID`] sentinel and no
+            // entry carries an id in the ward band and its cost, and no
             // per-card [`TriggeredAbilityDef`] exists. Dispatch to
             // the built-in handler.
-            if *trigger_id == WARD_TRIGGER_ID {
-                return ward_trigger_resolve(state, entry.source, trigger_event);
+            if is_ward_trigger(*trigger_id) {
+                return ward_trigger_resolve(entry, trigger_event);
             }
             // Pass 3.2 — keyword-born death triggers carry one of the
             // Undying/Persist/Afterlife sentinels (the gate was
@@ -4259,29 +4261,46 @@ fn resolution_effects(
     }
 }
 
-/// Resolution effect list for a synthesized Ward trigger. Reads the
-/// Ward cost from the source's effective keywords (layers-aware, so
-/// granted-Ward is honored) and returns a single
-/// [`Effect::WardPrompt`] keyed to the targeting spell/ability's
-/// stack entry. Returns an empty list if the source no longer has
-/// Ward (e.g. granted via a temporary layer that expired between
-/// trigger-announcement and resolution).
+/// The costs of the ward abilities among `keywords`, in their order.
+fn ward_costs(
+    keywords: &[crate::effects::KeywordAbility],
+) -> impl Iterator<Item = &crate::mana::ManaCost> {
+    keywords.iter().filter_map(|k| match k {
+        crate::effects::KeywordAbility::Ward(cost) => Some(cost),
+        _ => None,
+    })
+}
+
+/// Is `tid` in the ward band?
+fn is_ward_trigger(tid: crate::types::TriggerId) -> bool {
+    (WARD_TRIGGER_ID_BASE - WARD_MAX..WARD_TRIGGER_ID_BASE).contains(&tid)
+}
+
+/// The cost that the ward ability `tid` of `source` asks for, by the wards
+/// `source` has, granted ones included, or had as it left the battlefield.
+/// `None` if `tid` is another ability's or that ward is gone.
+pub(crate) fn ward_cost(
+    state: &GameState, source: ObjectId, tid: crate::types::TriggerId,
+) -> Option<crate::mana::ManaCost> {
+    if !is_ward_trigger(tid) { return None; }
+    let nth = (WARD_TRIGGER_ID_BASE - tid) as usize - 1;
+    match state.last_known_characteristics(source) {
+        Some(left) => ward_costs(&left.keywords).nth(nth).cloned(),
+        None => ward_costs(&state.effective_keywords(source)).nth(nth).cloned(),
+    }
+}
+
+/// Resolution effect list for a synthesized Ward trigger: a single
+/// [`Effect::WardPrompt`] for the cost the ability went on the stack with,
+/// keyed to the targeting spell/ability's stack entry.
 fn ward_trigger_resolve(
-    state: &GameState,
-    source: ObjectId,
+    entry: &crate::stack::StackEntry,
     trigger_event: &crate::events::GameEvent,
 ) -> Vec<crate::effects::Effect> {
-    use crate::effects::KeywordAbility;
     let crate::events::GameEvent::BecomesTarget {
         source: target_entry, controller: caster, ..
     } = trigger_event else { return Vec::new(); };
-    // Re-read Ward cost at resolution time (layers may have changed).
-    let cost = state.effective_keywords(source).into_iter()
-        .find_map(|kw| match kw {
-            KeywordAbility::Ward(c) => Some(c),
-            _ => None,
-        });
-    let Some(cost) = cost else { return Vec::new(); };
+    let Some(cost) = entry.ward_cost.clone() else { return Vec::new(); };
     vec![crate::effects::Effect::WardPrompt {
         caster: *caster,
         cost,
@@ -4534,15 +4553,12 @@ fn combat_static_trigger_resolve(
     let eot = crate::layers::Duration::EndOfTurn;
 
     if trigger_id == FLANKING_TRIGGER_ID {
-        let crate::events::GameEvent::CreatureBlocks { blocker, attacker } =
+        let crate::events::GameEvent::CreatureBlocks { blocker, .. } =
             trigger_event else { return Vec::new(); };
-        // One −1/−1 per flanking instance on the attacker (CR 702.25b).
-        let n = state.effective_keywords(*attacker).iter()
-            .filter(|k| matches!(k, KA::Flanking)).count();
-        return (0..n).map(|_| Effect::Pump {
+        return vec![Effect::Pump {
             target: *blocker, power: -1, toughness: -1,
             duration: eot, keywords: vec![],
-        }).collect();
+        }];
     }
     if trigger_id == RAMPAGE_TRIGGER_ID {
         let crate::events::GameEvent::CreatureBlocked { blockers, .. } =
@@ -4847,15 +4863,18 @@ pub const MAX_HAND_SIZE: u32 = 7;
 /// loops from a state-machine bug.
 const MAX_SETTLE_ITERATIONS: u32 = 64;
 
-/// Sentinel [`crate::types::TriggerId`] used for the synthesized Ward
-/// trigger (CR 702.21a). Ward lives on an object's
+/// Band of [`crate::types::TriggerId`]s used for the synthesized Ward
+/// triggers (CR 702.21a), one for each ward. Ward lives on an object's
 /// [`crate::objects::Characteristics::keywords`] list rather than as
 /// a per-card [`crate::triggers::TriggeredAbilityDef`], so the
 /// collector fabricates [`crate::triggers::PendingTrigger`] entries
-/// with this id and [`resolution_effects`] dispatches on the sentinel
-/// to the built-in Ward handler. `u32::MAX` chosen so real card
-/// trigger ids (assigned from 1 upward per card) never collide.
-pub(crate) const WARD_TRIGGER_ID: crate::types::TriggerId = u32::MAX;
+/// with these ids and [`resolution_effects`] dispatches on the band
+/// to the built-in Ward handler. The `n`th ward of a permanent, counted
+/// from 1, is `BASE - n`; one whose cost is an earlier ward's has that
+/// one's id, since nothing tells the two apart ([`crate::trigger_order`]).
+/// Real card trigger ids (assigned from 1 upward per card) never collide.
+pub(crate) const WARD_MAX: u32 = 64;
+pub(crate) const WARD_TRIGGER_ID_BASE: crate::types::TriggerId = u32::MAX - 400;
 
 // Pass 3.2 — keyword-born *death* triggers, synthesized on `Dies`
 // like Ward is on `BecomesTarget`. The undying/persist intervening-if
@@ -4864,8 +4883,8 @@ pub(crate) const WARD_TRIGGER_ID: crate::types::TriggerId = u32::MAX;
 // already-decided effect to resolution (LKI is dropped after the
 // collecting sweep). Afterlife N is encoded as
 // `AFTERLIFE_TRIGGER_ID_BASE - N` (N clamped to [1, AFTERLIFE_MAX]);
-// the resolver decodes N back out. All sit just below
-// `WARD_TRIGGER_ID`, far above any per-card id (assigned from 1 up).
+// the resolver decodes N back out. All sit near `u32::MAX`, far above
+// any per-card id (assigned from 1 up).
 pub(crate) const UNDYING_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 1;
 pub(crate) const PERSIST_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 2;
 pub(crate) const AFTERLIFE_MAX: u32 = 64;
@@ -6190,7 +6209,7 @@ mod resolution_choice_framework_tests {
     // =========================================================================
     // Ward — CR 702.21a, Phase 2-B.
     //
-    // Ward fires as a synthesized triggered ability ([`WARD_TRIGGER_ID`])
+    // Ward fires as a synthesized triggered ability ([`WARD_TRIGGER_ID_BASE`])
     // collected from [`GameEvent::BecomesTarget`] events that
     // [`apply_cast_spell`] and [`apply_activate_ability`] emit after
     // their target-bearing stack entry lands. The Ward trigger sits on
@@ -6358,6 +6377,36 @@ mod resolution_choice_framework_tests {
         assert!(s.pending_choice.is_none());
         assert!(s.pending_resolution.is_none());
         assert!(s.stack_is_empty());
+    }
+
+    /// A creature may leave between the moment its wards trigger and the
+    /// moment they are put on the stack: they ask for what it last had.
+    #[test]
+    fn wards_of_a_creature_that_left_keep_their_costs() {
+        use crate::effects::{Effect, KeywordAbility};
+        use crate::mana::ManaCost;
+        let mut s = GameState::new(2, 0);
+        let mut registry = CardRegistry::new();
+        let card = register_noop_target_instant(&mut registry);
+        let costs = ["{1}", "{3}"].map(|c| ManaCost::parse(c).unwrap());
+        let victim = pay_cost_creature(&mut s, 1, costs[0].clone());
+        s.objects.get_mut(victim).unwrap().characteristics.keywords
+            .push(KeywordAbility::Ward(costs[1].clone()));
+        let spell = put_target_spell_on_stack(&mut s, 0, card, victim);
+        let start = s.event_log.len();
+        s.emit(crate::events::GameEvent::BecomesTarget {
+            target: victim, source: spell, controller: 0,
+        });
+        let events = s.event_log[start..].to_vec();
+        let wards = collect_pending_triggers(&mut s, &registry, start, &events);
+        s.pending_trigger_queue.extend(wards);
+        Effect::DestroyPermanent { target: victim }.execute(&mut s);
+        assert!(s.objects.get(victim).is_none());
+        while !s.pending_trigger_queue.is_empty() {
+            drain_one_queued_trigger(&mut s, &registry);
+        }
+        let asks: Vec<ManaCost> = s.stack.iter().filter_map(|e| e.ward_cost.clone()).collect();
+        assert_eq!(asks, costs);
     }
 
     #[test]
