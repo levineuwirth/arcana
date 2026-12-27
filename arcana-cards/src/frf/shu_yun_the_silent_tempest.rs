@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Shu Yun, the Silent Tempest — `{2}{U}` 3/2 Legendary Human Monk.
-//! Prowess (decomposed to a triggered +1/+1) plus: "Whenever you cast a
+//! Prowess (`KeywordAbility::Prowess`) plus: "Whenever you cast a
 //! noncreature spell, you may pay {R/W}{R/W}. If you do, target creature
 //! gains double strike until end of turn."
 
@@ -36,23 +36,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(ObjectFilter::new().without_types(TypeLine::CREATURE.into())),
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: prowess_pump,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -68,15 +57,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn prowess_pump(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
-}
 
 fn maybe_double_strike(
     _state: &GameState,

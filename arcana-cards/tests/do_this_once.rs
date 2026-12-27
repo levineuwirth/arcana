@@ -12,12 +12,13 @@ use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::layers::Duration;
 use arcana_core::legal_actions::legal_actions;
-use arcana_core::objects::ObjectId;
+use arcana_core::mana::ManaUnit;
+use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{GrantedTrigger, TriggerFrequency, TriggeredAbilityDef, GRANTED_TRIGGER_ID_BASE};
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CounterKind, PlayerId};
+use arcana_core::types::{CounterKind, ManaColor, PlayerId};
 use arcana_core::zones::Zone;
 
 const ASK: [&str; 10] = [
@@ -111,7 +112,7 @@ fn happen(mut s: GameState, name: &str, id: ObjectId) -> GameState {
 /// asked, in order.
 fn resolve(mut s: GameState, say: &[bool]) -> (GameState, Vec<PlayerId>) {
     let mut asked = Vec::new();
-    s = step(s, Action::PassPriority, catalog()).0;
+    if s.pending_choice.is_none() { s = step(s, Action::PassPriority, catalog()).0; }
     for _ in 0..60 {
         let Some(choice) = s.pending_choice.clone() else {
             if s.stack.is_empty() {
@@ -223,6 +224,31 @@ fn a_tokens_own_ability_is_counted_too() {
         let asked;
         (s, asked) = resolve(s, say);
         assert_eq!((asked.len(), counters(&s, bear)), (say.len(), now));
+    }
+}
+
+/// Donal, Herald of Wings copies the spell, whose copy becomes a token, and
+/// only a nonlegendary creature spell with flying.
+#[test]
+fn donal_copies_the_creature_spell() {
+    let here = |s: &GameState, name: &str| {
+        let mut tokens: Vec<_> = s.objects.objects_in_zone(Zone::Battlefield)
+            .filter(|o| catalog().interner().resolve(o.characteristics.name) == Some(name))
+            .map(|o| (o.controller, o.is_token)).collect();
+        tokens.sort_unstable();
+        tokens
+    };
+    for (say, want) in [(false, &[(0, false)][..]), (true, &[(0, false), (0, true)][..])] {
+        let (s, _) = table("Donal, Herald of Wings");
+        let (s, asked) = resolve(cast(s, "Ornithopter"), &[say]);
+        assert_eq!((asked.len(), here(&s, "Ornithopter").as_slice()), (1, want));
+    }
+    for other in ["Memnite", "Linvala, Keeper of Silence"] {
+        let (mut s, _) = table("Donal, Herald of Wings");
+        for _ in 0..4 { s.player_mut(0).mana_pool.add(ManaUnit::plain(ManaColor::White, NULL_OBJECT_ID)); }
+        let (s, asked) = resolve(cast(s, other), &[]);
+        assert!(asked.is_empty(), "{other}");
+        assert_eq!(here(&s, other), [(0, false)]);
     }
 }
 

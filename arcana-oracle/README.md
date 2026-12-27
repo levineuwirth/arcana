@@ -102,7 +102,7 @@ before. The message prints the lines to add, remove or replace.
 - A scenario with `step: start` begins with the opening hands drawn and the
   chooser asked who goes first. The engine lists one set of cards for the
   bottom of a library after a mulligan and takes any legal one, so a set is
-  refused when the engine panics on it.
+  refused when the engine's check says so.
 - A scenario that starts in another step (`upkeep`, `draw`,
   `beginning_of_combat`, `end`) starts with priority there: what triggers as
   the step begins has not triggered. `pregame` is after the mulligans, with

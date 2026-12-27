@@ -7,7 +7,7 @@ use arcana_core::actions::{Action, AdditionalCostPayment, CastFace, CastModifier
 use arcana_core::effects::Effect;
 use arcana_core::engine::step;
 use arcana_core::layers::{ContinuousEffect, Duration};
-use arcana_core::legal_actions::{casts_without_paying, legal_actions};
+use arcana_core::legal_actions::{casts_without_paying, check_action, legal_actions};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry, CastRestriction, FreeCastCondition};
@@ -157,8 +157,8 @@ fn another_spell_counts_at_cast_even_when_countered_and_history_survives_turns()
         s = step(s, action, &r).0;
         assert_eq!(s.player(p).spells_cast_this_game, 1);
         assert!(free(&s, &r, once).is_empty(), "cast, not resolution, spends the permission");
-        let checked = step(s.clone(), expired_offer, &r).0;
-        assert_eq!(checked.stack.len(), 1, "application refuses an expired alternative cost");
+        assert_eq!(check_action(&s, &expired_offer, &r).unwrap_err().to_string(),
+            "it can't be cast without paying its mana cost", "the offer has expired");
         s.priority.give_to(1-p);
         assert!(!free(&s, &r, opponents_once).is_empty(), "history belongs to the caster");
         let entry = s.stack.pop().unwrap();
@@ -377,15 +377,14 @@ fn a_hand_permission_does_not_grant_other_cards_zones_or_faces() {
             assert!(free(&s, &r, id).is_empty());
             let mut forged = template.clone();
             if let Action::CastSpell { object_id, .. } = &mut forged { *object_id = id; }
-            let checked = step(s.clone(), forged, &r).0;
-            assert!(checked.stack_is_empty(), "application also refuses this permission for {id}");
+            assert!(check_action(&s, &forged, &r).is_err(), "nor does the check permit it for {id}");
         }
         let mut forged = template.clone();
         if let Action::CastSpell { object_id, cast_modifier, .. } = &mut forged {
             *object_id = giant;
             *cast_modifier = CastModifier::WithoutPayingManaCost { face: CastFace::Adventure };
         }
-        assert!(step(s.clone(), forged, &r).0.stack_is_empty());
+        assert!(check_action(&s, &forged, &r).is_err());
         assert!(casts_without_paying(&s, &r, p, once).is_empty(), "Queller helper stays exile-only");
         let exiled = add(&mut s, &r, p, "Grizzly Bears", Zone::Exile);
         let exiled_once = add(&mut s, &r, p, ONCE, Zone::Exile);
