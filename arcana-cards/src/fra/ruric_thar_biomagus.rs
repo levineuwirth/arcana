@@ -6,12 +6,11 @@
 //! Whenever Ruric Thar becomes the target of a spell or ability an opponent controls, draw a card."
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -37,27 +36,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(6)),
-        // First prowess instance uses the engine's Prowess keyword; the second
-        // instance is wired as a SpellCast trigger below because `prowess_targets`
-        // checks `has_keyword` (boolean) once per permanent.
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess],
+        // Two instances: the engine puts one trigger on the stack for each
+        // (CR 702.108b).
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Prowess, KeywordAbility::Prowess],
         ..Default::default()
     };
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(ObjectFilter::new().without_types(TypeLine::CREATURE.into())),
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: second_prowess_pump,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfBecomesTarget {
@@ -70,20 +56,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn second_prowess_pump(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
 }
 
 fn draw_on_targeted(

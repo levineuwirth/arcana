@@ -9,19 +9,18 @@
 //!   As this land enters, you may pay 3 life. If you don't, it enters tapped.
 //!   {T}: Add {R}.
 //!
-//! Prowess is not a usable KeywordAbility variant, so it is wired as a SpellCast trigger
-//! (noncreature spell cast by you -> +1/+1 EOT on self) rather than a keyword.
+//! Prowess is `KeywordAbility::Prowess`; the engine puts the trigger on the stack (CR 702.108a).
 //! GAP: the back land's "pay 3 life or enter tapped" ETB choice and its "{T}: Add {R}" mana
 //! ability are not modeled (land MDFC back-face activations are engine debt).
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -45,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Prowess],
         ..Default::default()
     };
 
@@ -76,21 +75,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_mdfc_back(back)
-            // Prowess: whenever you cast a noncreature spell, +1/+1 EOT on this creature.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(
-                        ObjectFilter::new().without_types(TypeLine::CREATURE.into()),
-                    ),
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: None,
-                effect: prowess_pump,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             // ETB: return target instant or sorcery card from your graveyard to your hand.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -104,15 +88,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn prowess_pump(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
-}
 
 fn etb_return(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
