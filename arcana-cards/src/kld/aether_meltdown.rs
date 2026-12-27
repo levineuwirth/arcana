@@ -6,21 +6,23 @@
 //!
 //! Flash buff (debuff) Aura. The Aura itself has Flash. ETB grants the
 //! controller two energy counters (`Effect::GainEnergy`) and installs
-//! `attached_pt(-4, 0)`. "Enchant creature or Vehicle" widened to any
-//! creature (no Vehicle disjunction filter; Vehicles are artifacts that
-//! become creatures).
+//! `attached_pt(-4, 0)`.
+
+use std::sync::OnceLock;
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, SmallString, StringInterner, SubtypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,9 +40,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        // NOTE: "enchant creature or Vehicle" widened to any creature.
         CardDefinition::new(name, chars)
-            .with_enchant(TargetFilter::Creature)
+            .with_enchant(TargetFilter::Permanent(ObjectFilter {
+                custom: Some(is_creature_or_vehicle),
+                ..ObjectFilter::permanent()
+            }))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -51,6 +55,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// The handle of "Vehicle". Every interner gives the rules' subtypes the same
+/// handles (`arcana_core::types::ARTIFACT_TYPES`), so a filter function, which
+/// has no registry, can name one.
+fn vehicle() -> SmallString {
+    static VEHICLE: OnceLock<SmallString> = OnceLock::new();
+    *VEHICLE.get_or_init(|| {
+        StringInterner::new().lookup("Vehicle").expect("Vehicle is a listed artifact type")
+    })
+}
+
+fn is_creature_or_vehicle(permanent: &GameObject, state: &GameState) -> bool {
+    state
+        .characteristics_view(permanent.id)
+        .is_some_and(|c| c.types.is_creature() || c.subtypes.contains(vehicle()))
 }
 
 fn etb_meltdown(

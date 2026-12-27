@@ -968,6 +968,15 @@ pub struct Characteristics {
     /// the field's width is paid on each of them (see the br cost probe).
     #[serde(skip)]
     pub static_abilities: Option<std::sync::Arc<Vec<crate::layers::StaticAbilityDef>>>,
+    /// The enchant ability of an Aura (CR 702.5a): what it can be attached
+    /// to, and so what it stays on (CR 704.5m). Set at register time from
+    /// `CardDefinition::with_enchant`, on every face that is an Aura, so that
+    /// the check needs no registry; a copy carries it with the rest of the
+    /// copiable values. `None` for what is no Aura, and for an Aura face
+    /// registered without one, which may then be attached to any permanent.
+    /// Skipped by serde and one thin pointer, for the reasons above.
+    #[serde(skip)]
+    pub enchant: Option<std::sync::Arc<crate::targets::TargetRequirement>>,
 }
 
 impl Characteristics {
@@ -1139,6 +1148,7 @@ mod tests {
             cant_be_countered: false,
             cast_timing: None,
             static_abilities: None,
+            enchant: None,
         }
     }
 

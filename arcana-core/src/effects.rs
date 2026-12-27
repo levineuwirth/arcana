@@ -3593,6 +3593,7 @@ impl TokenDefinition {
             cant_be_countered: false,
             cast_timing: None,
             static_abilities: (!statics.is_empty()).then(|| statics.into()),
+            enchant: None,
         }
     }
 }
@@ -4540,10 +4541,11 @@ fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
     { return; }
     // CR 701.3b: attaching a permanent to what it is already on does nothing.
     if state.objects.get(attacher).unwrap().attached_to == Some(target) { return; }
-    // CR 702.16e — Protection prevents being enchanted/equipped by
-    // qualifying sources. Once Protection quality matching lands, it
-    // will gate this step; the detector is wired in `Protection` task.
-    if state.is_protected_from_attachment(target, attacher) {
+    // CR 701.3b: an Aura that can't enchant the target doesn't move, and
+    // nothing moves onto what is protected from it (CR 702.16c, 702.16d).
+    if state.is_protected_from_attachment(target, attacher)
+        || !crate::sba::enchant_ability_allows(state, attacher, target)
+    {
         return;
     }
     // Detach from prior target, if any.

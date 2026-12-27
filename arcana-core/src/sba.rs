@@ -60,6 +60,7 @@ use crate::layers::CharsView;
 use crate::objects::{Characteristics, GameObject, ObjectId};
 use crate::replacement::DeathKind;
 use crate::state::{GameResult, GameState};
+use crate::targets::TargetChoice;
 use crate::types::*;
 use crate::zones::Zone;
 
@@ -105,11 +106,13 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
     let mut iterations = 0;
     loop {
         let mut fired = false;
-        let off = coming_off(state);
+        // All the actions of a check happen at once (CR 704.3), so what is
+        // attached to the wrong thing is picked before any of them is done.
+        let (off, falling) = (coming_off(state), falling_off(state));
         // Order within a pass is canonical and deterministic; the
         // loop ensures simultaneity-of-outcome.
         for rule in Rule::ORDER {
-            fired |= rule.apply(state, &off);
+            fired |= rule.apply(state, &off, &falling);
             // An SBA that yields an agent choice (Legend rule) pushes
             // `pending_choice` and returns. Bail out so the engine can
             // yield — the choice handler will re-enter SBAs on resume.
@@ -175,8 +178,9 @@ impl Rule {
     }
 
     /// Do what it says to everything it applies to; `off` is what has to
-    /// come off as this pass began. Did it apply to anything?
-    fn apply(self, state: &mut GameState, off: &[(ObjectId, ObjectId)]) -> bool {
+    /// come off and `falling` the Auras to put into a graveyard, as this
+    /// pass began. Did it apply to anything?
+    fn apply(self, state: &mut GameState, off: &[(ObjectId, ObjectId)], falling: &[ObjectId]) -> bool {
         match self {
             Rule::LeavesCombat => remove_noncreatures_from_combat(state),
             Rule::CreatureDies => check_creature_graveyard(state),
@@ -185,7 +189,7 @@ impl Rule {
             Rule::Legends => apply_legend_rule(state),
             Rule::CeasesToExist => check_token_ceases_to_exist(state),
             Rule::ComesOff => unattach(state, off),
-            Rule::AuraFallsOff => check_aura_illegal(state),
+            Rule::AuraFallsOff => put_fallen_auras_into_graveyards(state, falling),
             Rule::SagaEnds => check_saga_sacrifice(state),
             Rule::BattleDefeated => check_battle_defeat(state),
             Rule::PlayerLoses => check_player_losses(state),
@@ -559,7 +563,7 @@ fn check_token_ceases_to_exist(state: &mut GameState) -> bool {
 /// What `obj` has to come off, if anything: it is on the battlefield and
 /// attached to something that has left, or that it can't be attached to. It
 /// stays on the battlefield, unattached (CR 704.5n, 704.5p). An Aura goes to
-/// the graveyard instead ([`check_aura_illegal`]).
+/// the graveyard instead ([`aura_falls_off`]).
 ///
 /// Whether the host is a legal one is asked of a Fortification, which goes on
 /// a land, and of an Equipment, which goes on a creature. Equipment is told
@@ -624,37 +628,39 @@ fn is_legal_fortification_target(state: &GameState, target: ObjectId) -> bool {
 // 704.5m — Aura attached to an illegal object or unattached
 // =============================================================================
 
-/// CR 704.5m — an Aura is put into its owner's graveyard if it's
-/// attached to an illegal object or player, or isn't attached to any
-/// object or player. Detection rides on the [`Characteristics::is_aura`]
-/// flag (synthesized by [`crate::registry::CardRegistry::register`]
-/// from the printed subtypes), which lets this SBA stay
-/// registry-free.
+/// CR 303.4c, 704.5m — an Aura is put into its owner's graveyard if it is
+/// attached to something it can't enchant, or to nothing. Detection rides on
+/// the [`Characteristics::is_aura`] flag and on [`Characteristics::enchant`],
+/// both set by [`crate::registry::CardRegistry::register`], which lets this
+/// check stay registry-free.
 ///
-/// Legality here is conservative: an attached Aura is legal iff its
-/// host object is still on the battlefield. Target-type filters
-/// ("enchant creature" vs "enchant land") compose on top once an
-/// Aura seed card forces the machinery — for Phase 2 no card
-/// distinguishes them in a test.
+/// Its host is legal while it is on the battlefield, has no protection from
+/// the Aura, and is what the enchant ability asks for.
 fn aura_falls_off(state: &GameState, obj: &GameObject) -> bool {
     obj.characteristics.is_aura && obj.zone.is_battlefield() && !is_legal_aura_state(state, obj)
 }
 
-fn check_aura_illegal(state: &mut GameState) -> bool {
-    let to_move: Vec<ObjectId> = state.objects.iter()
-        .filter(|o| aura_falls_off(state, o))
-        .map(|o| o.id)
-        .collect();
-    if to_move.is_empty() { return false; }
-    for id in to_move {
-        if state.objects.get(id).is_none() { continue; }
+/// Every Aura to put into a graveyard.
+fn falling_off(state: &GameState) -> Vec<ObjectId> {
+    state.objects.iter().filter(|o| aura_falls_off(state, o)).map(|o| o.id).collect()
+}
+
+/// Put what [`falling_off`] found when this check began into the graveyard.
+/// An Aura that a creature dying in this check makes legal goes all the same,
+/// and one that it makes illegal goes in the next (CR 704.3).
+fn put_fallen_auras_into_graveyards(state: &mut GameState, falling: &[ObjectId]) -> bool {
+    let mut any = false;
+    for &id in falling {
+        // It may have left the battlefield itself since.
+        if !state.objects.get(id).is_some_and(|o| o.zone.is_battlefield()) { continue; }
         // Through the death replacements as a non-destruction move: the
         // replacement's own condition decides whether it applies to an
         // Aura (A1.5bk).
         state.put_into_graveyard_dying(
             id, crate::replacement::DeathKind::Other, MoveCause::StateBasedAction);
+        any = true;
     }
-    true
+    any
 }
 
 fn is_legal_aura_state(
@@ -664,6 +670,19 @@ fn is_legal_aura_state(
     let Some(target) = aura.attached_to else { return false; };
     state.objects.get(target).is_some_and(|t| t.zone.is_battlefield())
         && !state.is_protected_from_attachment(target, aura.id)
+        && enchant_ability_allows(state, aura.id, target)
+}
+
+/// Does the enchant ability of `aura`, if it has one, let it enchant `host`
+/// (CR 303.4c, 702.5a)? "You" is the controller of the Aura (CR 109.5,
+/// 303.4e). It asks what `host` is now, through the layers. That it can't be
+/// a target, by hexproof or shroud, is no matter: an enchant ability targets
+/// only as the Aura is cast.
+pub(crate) fn enchant_ability_allows(state: &GameState, aura: ObjectId, host: ObjectId) -> bool {
+    let Some(a) = state.objects.get(aura) else { return false; };
+    let Some(enchant) = a.characteristics.enchant.as_deref() else { return true; };
+    enchant.controller.is_none_or(|c| state.objects.get(host).is_some_and(|h| c.matches(h.controller, a.controller)))
+        && enchant.filter.matches(&TargetChoice::Object(host), state, aura, a.controller)
 }
 
 // =============================================================================
@@ -1411,8 +1430,8 @@ mod tests {
     #[test]
     fn aura_whose_host_left_goes_to_graveyard() {
         // Create an Aura attached to a creature that dies. The creature's
-        // move to graveyard clears the Aura's attached_to; the SBA catches
-        // the unattached Aura in the same pass.
+        // move to graveyard clears the Aura's attached_to; the next check
+        // catches the unattached Aura (CR 704.3).
         let mut s = GameState::new(2, 0);
         let creature = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
         let aura = put_aura(&mut s, 0, Zone::Battlefield);

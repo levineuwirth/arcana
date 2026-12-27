@@ -779,6 +779,10 @@ impl CardDefinition {
     /// "enchant creature you control" is `TargetFilter::Permanent` with
     /// `ObjectFilter::creature().controlled_by(ControllerConstraint::You)`,
     /// where `TargetFilter::Creature` would take anyone's (A1.5kq).
+    ///
+    /// The filter is asked again for as long as the Aura is attached (CR
+    /// 704.5m), through [`Characteristics::enchant`]. One stricter than the
+    /// printed words takes the Aura off what it may stay on.
     pub fn with_enchant(mut self, filter: crate::targets::TargetFilter) -> Self {
         self.spell_ability = Some(SpellAbilityDef {
             text: "Enchant".into(),
@@ -1768,6 +1772,19 @@ impl CardRegistry {
         if let Some(other) = definition.alternate_face.as_mut() {
             flag(&mut other.face_mut().characteristics);
         }
+        // CR 702.5a — the enchant ability goes onto the sheet of each face
+        // that is an Aura, where the check of CR 704.5m reads it.
+        let enchant = |c: &mut Characteristics, spell: &Option<SpellAbilityDef>| {
+            if c.is_aura {
+                c.enchant = spell.as_ref().and_then(|s| s.target_requirements.first())
+                    .map(|r| std::sync::Arc::new(r.clone()));
+            }
+        };
+        enchant(&mut definition.base_characteristics, &definition.spell_ability);
+        if let Some(other) = definition.alternate_face.as_mut() {
+            let face = other.face_mut();
+            enchant(&mut face.characteristics, &face.spell_ability);
+        }
         // CR 715.2d — a face that is a Saga gets its final chapter number.
         if let Some(saga) = self.interner.lookup("Saga") {
             if definition.base_characteristics.subtypes.contains(saga) {
@@ -1936,6 +1953,7 @@ fn combine_split_characteristics(
         // A split card's halves are instants and sorceries; statics added
         // through `with_static` reach this block from the builder itself.
         static_abilities: None,
+        enchant: None,
     }
 }
 
