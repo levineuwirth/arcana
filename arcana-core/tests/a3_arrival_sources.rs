@@ -14,6 +14,7 @@ use arcana_core::events::{GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::stack::StackEntryKind;
 use arcana_core::state::GameState;
@@ -111,13 +112,17 @@ fn act(s: GameState, r: &CardRegistry, pick: impl Fn(&Action) -> bool) -> GameSt
     step(s, a, r).0
 }
 
-/// Life `p` gains once everything that has happened is answered.
+/// Life `p` gains once everything that has happened is answered, in the
+/// engine's own order.
 fn gained(s: GameState, r: &CardRegistry, p: PlayerId) -> i32 {
     let before = s.player(p).life;
     let mut s = act(s, r, Action::is_pass);
     for _ in 0..60 {
         if s.stack_is_empty() && s.pending_trigger_queue.is_empty() { break; }
-        s = act(s, r, Action::is_pass);
+        s = match Catchup::new(false).missing(&s) {
+            Some(first) => step(s, first, r).0,
+            None => act(s, r, Action::is_pass),
+        };
     }
     assert!(s.stack_is_empty() && s.pending_trigger_queue.is_empty(), "unsettled stack");
     s.player(p).life - before

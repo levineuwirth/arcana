@@ -815,6 +815,7 @@ fn progress_pick(legal: &[Action], rng: &mut ChaCha8Rng) -> usize {
 fn heuristic_pick(state: &GameState, registry: &CardRegistry, decider: PlayerId,
                   legal: &[Action], rng: &mut ChaCha8Rng) -> usize {
     use arcana_core::actions::Action as A;
+    if orders_triggers(state) { return 0; }
     // Tier 1: keep a mulligan hand.
     if let Some(i) = legal.iter().position(|a| matches!(a, A::MulliganKeep)) {
         return i;
@@ -859,6 +860,14 @@ fn heuristic_pick(state: &GameState, registry: &CardRegistry, decider: PlayerId,
     legal.iter().position(|a| !matches!(a, A::Concede)).unwrap_or(0)
 }
 
+/// Is a player being asked to order their triggered abilities (CR 603.3b)? A
+/// rollout takes the first option, the engine's own order, and does not count
+/// it among its steps: a search weighs the orders where the question is really
+/// asked, and its rollouts look as far ahead as they did.
+fn orders_triggers(state: &GameState) -> bool {
+    matches!(state.pending_choice.as_ref().map(|c| &c.kind), Some(arcana_core::actions::ChoiceKind::NextTrigger { .. }))
+}
+
 /// Is the rollout being asked for mana now (CR 605.3a;
 /// [`pending_choice_asks_mana`], A1.5cd's window)? Then a mana ability pays
 /// for the answer, whoever's turn it is.
@@ -880,8 +889,9 @@ fn play_out(mut state: GameState, mut yld: EngineYield, registry: &CardRegistry,
             EngineYield::PendingDecision { player, legal_actions, .. } => {
                 if steps >= step_cap || legal_actions.is_empty() { break; }
                 let i = heuristic_pick(&state, registry, player, &legal_actions, rng);
+                steps += u32::from(!orders_triggers(&state));
                 let (s, y) = step(state, legal_actions[i].clone(), registry);
-                state = s; yld = y; steps += 1;
+                state = s; yld = y;
                 arcana_core::diag::rollout_step(&state);
             }
         }
@@ -2753,6 +2763,43 @@ mod tests {
             }
         }
         assert!(subsets >= 2, "a subset is drawn only below the legal list's length");
+    }
+
+    /// Asked to order triggers (CR 603.3b), a rollout takes the engine's own
+    /// order and goes as far past the question as it would have gone without
+    /// it, and a search weighs every option.
+    #[test]
+    fn a_rollout_passes_over_the_order_of_triggers() {
+        let reg = arcana_cards::build_catalog();
+        let mut s = GameState::new(2, 0);
+        let mut put = |name: &str, zone| {
+            let card = reg.card_id_by_name(name).unwrap();
+            let id = s.allocate_object_id();
+            s.objects.insert(arcana_core::objects::GameObject::new(
+                id, 0, zone, card, reg.get(card).unwrap().base_characteristics.clone()));
+            id
+        };
+        for name in ["Soul Warden", "Impact Tremors", "Forest", "Forest", "Forest"] { put(name, Zone::Battlefield); }
+        let bears = put("Grizzly Bears", Zone::Hand(0));
+        s.turn.phase = arcana_core::turn::Phase::PreCombatMain;
+        s.turn.step = arcana_core::turn::Step::Main;
+        s.priority.give_to(0);
+        s.player_mut(0).mana_pool.add_mana(arcana_core::types::ManaColor::Green, 2, 0);
+        let cast = arcana_core::legal_actions::legal_actions(&s, &reg).into_iter()
+            .find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == bears)).unwrap();
+        let mut y;
+        (s, y) = step(s, cast, &reg);
+        while !orders_triggers(&s) { (s, y) = step(s, Action::PassPriority, &reg); }
+        let EngineYield::PendingDecision { legal_actions, .. } = &y else { panic!("the game goes on") };
+        assert_eq!(top_candidates(&s, &reg, 0, legal_actions).iter().filter(|c| !c.plan[0].is_concede()).count(), 2);
+
+        let (answered, next) = step(s.clone(), legal_actions[0].clone(), &reg);
+        assert!(!orders_triggers(&answered) && answered.stack.len() == 2);
+        for cap in [1, 2, 5, 20] {
+            let end = |s: &GameState, y: &EngineYield| {
+                play_out(s.clone(), y.clone(), &reg, cap, &mut ChaCha8Rng::seed_from_u64(5)).event_log };
+            assert_eq!(end(&s, &y), end(&answered, &next), "{cap} steps");
+        }
     }
 
     /// A recorded random match round-trips through JSON, replays to the same

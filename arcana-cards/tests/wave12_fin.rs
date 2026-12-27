@@ -32,6 +32,7 @@ use arcana_core::events::GameEvent;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaUnit;
 use arcana_core::objects::{GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::CardRegistry;
 use arcana_core::stack::{ModeChoice, StackEntry};
 use arcana_core::state::GameState;
@@ -121,6 +122,8 @@ fn cast_and_resolve(mut s: GameState, reg: &CardRegistry, card_obj: ObjectId) ->
         |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == card_obj),
         "cast spell",
     );
+    // Queen Brahne's prowess and her Wizard's ability: in the order offered.
+    while let Some(first) = Catchup::new(false).missing(&s) { s = engine::step(s, first, reg).0; }
     pass_until_stack_empty(s, reg)
 }
 
