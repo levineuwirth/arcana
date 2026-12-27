@@ -2719,13 +2719,14 @@ fn collect_pending_triggers(
                         // an earlier one does not. Attachment grants are captured above.
                         let grants: Vec<(crate::targets::ObjectFilter,
                                          crate::triggers::TriggeredAbilityDef,
-                                         ObjectId, u64)> =
+                                         ObjectId, u64, Option<PlayerId>)> =
                             state.continuous_effects.iter()
                                 .filter(|e| e.is_live(state))
                                 .filter_map(|e| match &e.kind {
                                     crate::layers::ContinuousEffectKind::
                                         FilteredGrantTriggeredAbility { filter, ability } =>
-                                            Some((filter.clone(), (**ability).clone(), e.source, e.timestamp)),
+                                            Some((filter.clone(), (**ability).clone(), e.source, e.timestamp,
+                                                state.effect_controller(e))),
                                     _ => None,
                                 })
                                 .collect();
@@ -2734,15 +2735,15 @@ fn collect_pending_triggers(
                                 .objects_in_zone(Zone::Battlefield)
                                 .map(|o| (o.id, o.controller))
                                 .collect();
-                            for (filter, ability, grant_src, grant_ts) in &grants {
-                                let Some(src) = state.objects.get(*grant_src) else { continue; };
+                            for (filter, ability, grant_src, grant_ts, grant_ctrl) in &grants {
+                                let Some(grant_ctrl) = *grant_ctrl else { continue; };
                                 let limited = ability.frequency.limits_triggering();
                                 for &(oid, octrl) in &bf {
                                     if limited && batch_fired.contains(&(oid, ability.id)) {
                                         continue;
                                     }
                                     if !state.objects.get(oid).is_some_and(|o|
-                                        filter.matches_base_with_source(o, state, *grant_src, src.controller))
+                                        filter.matches_base_with_source(o, state, *grant_src, grant_ctrl))
                                     { continue; }
                                     if state.ability_loss_timestamp(oid)
                                         .is_some_and(|lost| lost > *grant_ts) { continue; }

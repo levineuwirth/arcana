@@ -137,6 +137,20 @@ pub enum Duration {
     Instant,
 }
 
+impl Duration {
+    /// Does an effect of this duration last only while its source stays on
+    /// the battlefield? Such an effect is a static ability's, in whatever
+    /// way it was installed, and is its source's controller's at every
+    /// moment; any other is the effect of a spell or ability that has
+    /// resolved ([`GameState::effect_controller`]).
+    pub fn follows_source(self) -> bool {
+        matches!(self,
+            Duration::WhileSourceOnBattlefield
+            | Duration::WhileSourceShowsFace(_)
+            | Duration::WhileControllerTurn)
+    }
+}
+
 // =============================================================================
 // ContinuousEffect
 // =============================================================================
@@ -2237,7 +2251,7 @@ impl ContinuousEffectKind {
             } => Layer::L6Ability,
             _ => Layer::L7cPTModifying,
         };
-        self.applies_to_in_layer(object_id, source, &obj.characteristics, state, layer)
+        self.applies_to_in_layer(object_id, source, None, &obj.characteristics, state, layer)
     }
 
     /// Which objects [`Self::applies_to_in_layer`] can answer `true` for,
@@ -2324,8 +2338,11 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// `kept` is the effect's own controller where it keeps one
+    /// ([`EffectList::kept_controller`]); without it the source's controller
+    /// is asked.
     fn applies_to_in_layer(
-        &self, object_id: ObjectId, source: ObjectId,
+        &self, object_id: ObjectId, source: ObjectId, kept: Option<PlayerId>,
         chars: &Characteristics, state: &GameState,
         effect_layer: Layer,
     ) -> bool {
@@ -2386,9 +2403,10 @@ impl ContinuousEffectKind {
             | Self::FilteredAddSubtypes { filter, .. }
             | Self::FilteredGrantKeyword { filter, .. } => {
                 // Battlefield-only, in-flight filter from
-                // the source controller's perspective.
-                let Some(src_ctrl) = state.objects.get(source)
-                    .map(|s| s.controller) else { return false; };
+                // the effect's controller's perspective.
+                let Some(src_ctrl) = kept
+                    .or_else(|| state.objects.get(source).map(|s| s.controller))
+                    else { return false; };
                 state.objects.get(object_id).is_some_and(|o|
                     o.zone.is_battlefield()
                         && filter.matches_in_layer(o, chars, state, source, src_ctrl))
@@ -2678,11 +2696,13 @@ impl ContinuousEffectKind {
     /// of `object_id`). `source` is the installer (the permanent
     /// that produced the effect) — needed by variants whose value is
     /// computed relative to the source, such as
-    /// [`Self::AttachedCreatureGetsPtDynamic`].
+    /// [`Self::AttachedCreatureGetsPtDynamic`]. `kept` is the effect's own
+    /// controller where it keeps one ([`EffectList::kept_controller`]).
     pub fn apply(
         &self,
         object_id: ObjectId,
         source: ObjectId,
+        kept: Option<PlayerId>,
         chars: &mut Characteristics,
         state: &GameState,
     ) {
@@ -2796,8 +2816,9 @@ impl ContinuousEffectKind {
             Self::FilteredPumpPerMatch {
                 count_filter, per_power, per_toughness, ..
             } => {
-                let who = state.objects.get(source)
-                    .map(|s| s.controller).unwrap_or(0);
+                let who = kept
+                    .or_else(|| state.objects.get(source).map(|s| s.controller))
+                    .unwrap_or(0);
                 // Layer 1–6 count — recursion-proof at Layer 7c while seeing
                 // animated lands, crewed Vehicles, and subtype grants (A1.5cm).
                 let n = state.count_matching_pre_pt(count_filter, source, who) as i32;
@@ -2938,9 +2959,14 @@ pub use crate::triggers::DelayedTrigger;
 /// list alone. Reads see a slice; every write goes through [`Self::modify`]
 /// (or a method built on it), which derives the rest again, so the derived
 /// data never describes another list. A clone shares the derived data.
+///
+/// Beside the effects it keeps the controller of each one a resolving
+/// spell or ability created ([`GameState::effect_controller`]), by the
+/// effect's timestamp, which no two of those share.
 #[derive(Clone, Default)]
 pub struct EffectList {
     effects: Vec<ContinuousEffect>,
+    kept: Vec<(u64, PlayerId)>,
     prepared: std::sync::Arc<Prepared>,
 }
 
@@ -3141,12 +3167,31 @@ impl EffectList {
         self.modify(|v| v.push(effect));
     }
 
+    /// Add `effect` as `controller`'s: the effect of a spell or ability
+    /// that player controlled as it resolved.
+    pub(crate) fn push_for(&mut self, effect: ContinuousEffect, controller: PlayerId) {
+        self.kept.push((effect.timestamp, controller));
+        self.push(effect);
+    }
+
+    /// The controller kept for `effect`, if it was added with one.
+    #[inline]
+    pub(crate) fn kept_controller(&self, effect: &ContinuousEffect) -> Option<PlayerId> {
+        if self.kept.is_empty() || effect.printed.is_some() { return None; }
+        self.kept.iter().find(|(t, _)| *t == effect.timestamp).map(|&(_, who)| who)
+    }
+
     /// Keep only the effects `keep` accepts. Removing none leaves the list
     /// as it was, so its derived data (and version) stay.
     pub fn retain(&mut self, keep: impl FnMut(&ContinuousEffect) -> bool) {
         let len = self.effects.len();
         let g = Rederive { list: self, unless_len: Some(len) };
         g.list.effects.retain(keep);
+        if !g.list.kept.is_empty() && g.list.effects.len() != len {
+            let effects = &g.list.effects;
+            g.list.kept.retain(|(t, _)|
+                effects.iter().any(|e| e.printed.is_none() && e.timestamp == *t));
+        }
     }
 
     /// The effects of the `li`th layer in application order, in the order
@@ -3329,8 +3374,36 @@ impl GameState {
         }
         effect.timestamp = self.next_timestamp();
         let changes_control = effect.layer == Layer::L2Control;
-        self.continuous_effects.push(effect);
+        // The effect of a resolving spell or ability is that spell's or
+        // ability's controller's from here on (A1.5lz). An emblem's effect
+        // is a static ability's: the emblem stays where it is, and is
+        // asked.
+        let from_emblem = self.objects.get(effect.source).is_some_and(|o| o.zone.is_command());
+        match self.currently_resolving_controller {
+            Some(who) if effect.printed.is_none()
+                && !effect.duration.follows_source() && !from_emblem =>
+                self.continuous_effects.push_for(effect, who),
+            _ => self.continuous_effects.push(effect),
+        }
         if changes_control { self.refresh_control(); }
+    }
+
+    /// The player whose effect `effect` is: "you" in its text, and the
+    /// player its filters are read for.
+    ///
+    /// A static ability's effect is its source's controller's at every
+    /// moment (CR 611.3a), and so is any effect that lasts only while its
+    /// source is on the battlefield, and an emblem's (CR 114.4). The effect
+    /// of a spell or ability that
+    /// has resolved is the player's who controlled that spell or ability as
+    /// it resolved: the spell has since left the stack as a new object (CR
+    /// 400.7), and the permanent whose ability it was may have left or
+    /// changed hands, so the source cannot be asked (A1.5lz). An effect
+    /// added outside any resolution, as tests add them, falls back to its
+    /// source's controller.
+    pub fn effect_controller(&self, effect: &ContinuousEffect) -> Option<PlayerId> {
+        self.continuous_effects.kept_controller(effect)
+            .or_else(|| self.objects.get(effect.source).map(|s| s.controller))
     }
 
     /// Is a live "loses all abilities" effect aimed at `id`
@@ -3962,7 +4035,7 @@ impl GameState {
                 // installed (CR 604.3). No list effect sets the base power
                 // of a card there, so the order within the layer is moot.
                 for part in pt_cda_off_battlefield(obj) {
-                    part.kind.apply(object_id, object_id, &mut chars, self);
+                    part.kind.apply(object_id, object_id, None, &mut chars, self);
                 }
             }
             for e in self.continuous_effects.layer(li) {
@@ -3978,6 +4051,7 @@ impl GameState {
                         continue;
                     }
                 }
+                let kept = self.continuous_effects.kept_controller(e);
                 // Applicability observes earlier layers AND earlier timestamps
                 // in this layer; gathering only applicable effects up front
                 // would miss a keyword granted by an earlier effect.
@@ -3993,16 +4067,17 @@ impl GameState {
                             Some((_, applied)) => *applied,
                             None => {
                                 let applied = e.kind.applies_to_in_layer(
-                                    object_id, e.source, &chars, self, e.layer);
+                                    object_id, e.source, None, &chars, self, e.layer);
                                 group_applies.push((key, applied));
                                 applied
                             }
                         }
                     }
-                    _ => e.kind.applies_to_in_layer(object_id, e.source, &chars, self, e.layer),
+                    _ => e.kind.applies_to_in_layer(
+                        object_id, e.source, kept, &chars, self, e.layer),
                 };
                 if applies {
-                    e.kind.apply(object_id, e.source, &mut chars, self);
+                    e.kind.apply(object_id, e.source, kept, &mut chars, self);
                 }
             }
         }
@@ -4123,8 +4198,7 @@ impl GameState {
                         .and_then(|s| s.attached_to) == Some(object_id),
             ContinuousEffectKind::FilteredCantAttack { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4150,8 +4224,7 @@ impl GameState {
                 *target == object_id && e.is_live(self),
             ContinuousEffectKind::FilteredMustAttack { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4176,8 +4249,7 @@ impl GameState {
                         .and_then(|s| s.attached_to) == Some(object_id),
             ContinuousEffectKind::FilteredDontUntap { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4192,8 +4264,7 @@ impl GameState {
         self.continuous_effects.iter().any(|e| match &e.kind {
             ContinuousEffectKind::FilteredUntapInOthersUntapStep { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .filter(|&ctrl| ctrl != self.active_player())
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
@@ -4212,8 +4283,8 @@ impl GameState {
         self.continuous_effects.iter().filter_map(|e| match &e.kind {
             ContinuousEffectKind::UntapCap { filter, max }
                 if e.is_live(self) =>
-                    self.objects.get(e.source).map(|s|
-                        (filter.clone(), *max, e.source, s.controller)),
+                    self.effect_controller(e).map(|ctrl|
+                        (filter.clone(), *max, e.source, ctrl)),
             _ => None,
         }).collect()
     }
@@ -4231,7 +4302,7 @@ impl GameState {
         for e in &self.continuous_effects {
             let ContinuousEffectKind::MaxHandSize { modifier } = &e.kind else { continue };
             if !e.is_live(self) { continue; }
-            let Some(ctrl) = self.objects.get(e.source).map(|s| s.controller) else { continue };
+            let Some(ctrl) = self.effect_controller(e) else { continue };
             if ctrl != player { continue; }
             match modifier {
                 MaxHandSizeMod::NoMaximum => no_max = true,
@@ -4267,7 +4338,7 @@ impl GameState {
             {
                 let holder = match granted {
                     Some(p) => Some(*p),
-                    None => self.objects.get(e.source).map(|s| s.controller),
+                    None => self.effect_controller(e),
                 };
                 holder == Some(player) && spell_filter.matches_base_with_source(spell, self, e.source, player)
             }
@@ -4300,10 +4371,7 @@ impl GameState {
             ContinuousEffectKind::SpellCastLimit { spell_filter, player, max }
                 if e.is_live(self) =>
             {
-                let src_ctrl = match self.objects.get(e.source) {
-                    Some(s) => s.controller,
-                    None => return false,
-                };
+                let Some(src_ctrl) = self.effect_controller(e) else { return false };
                 player.matches(caster, src_ctrl)
                     && spell_filter.matches_base_with_source(spell, self, e.source, caster)
                     && crate::script::spells_cast_this_turn_with_source(
@@ -4321,7 +4389,7 @@ impl GameState {
         self.continuous_effects.iter().any(|e| matches!(
             e.kind, ContinuousEffectKind::PlayFromTopOfLibrary)
             && e.is_live(self)
-            && self.objects.get(e.source).is_some_and(|s| s.controller == player))
+            && self.effect_controller(e) == Some(player))
     }
 
     /// Net generic-cost delta for casting a spell whose CAST-FACE
@@ -4344,8 +4412,7 @@ impl GameState {
             ContinuousEffectKind::SpellCostModifier {
                 spell_filter, caster: who, generic_delta,
             } if e.is_live(self) => {
-                let src_ctrl = self.objects.get(e.source)
-                    .map(|s| s.controller)?;
+                let src_ctrl = self.effect_controller(e)?;
                 (who.matches(caster, src_ctrl)
                     && spell_filter.matches_base_with_source(&probe, self, e.source, src_ctrl))
                     .then_some(*generic_delta)
@@ -4364,8 +4431,7 @@ impl GameState {
             ContinuousEffectKind::AbilityCostModifier {
                 source_filter, generic_delta,
             } if e.is_live(self) => {
-                let src_ctrl = self.objects.get(e.source)
-                    .map(|s| s.controller)?;
+                let src_ctrl = self.effect_controller(e)?;
                 let m = self.objects.get(ability_source).is_some_and(|o|
                     source_filter.matches_base_with_source(o, self, e.source, src_ctrl));
                 m.then_some(*generic_delta)
@@ -4382,8 +4448,7 @@ impl GameState {
         self.continuous_effects.iter().filter_map(|e| match &e.kind {
             ContinuousEffectKind::AttackTax { generic }
                 if e.is_live(self)
-                    && self.objects.get(e.source)
-                        .is_some_and(|s| s.controller == defender) =>
+                    && self.effect_controller(e) == Some(defender) =>
                 Some(*generic),
             _ => None,
         }).sum()
@@ -4436,12 +4501,12 @@ impl GameState {
             ContinuousEffectKind::FilteredGrantsActivated { filter, ability } => {
                 let obj = self.objects.get(object_id)?;
                 if !obj.zone.is_battlefield() { return None; }
-                let src = self.objects.get(e.source)?;
+                let src_ctrl = self.effect_controller(e)?;
                 // Two of the filter's own conditions, asked first because
                 // they need no characteristics. The full match below asks
                 // them again, so these can only save work.
                 if filter.controller.as_ref()
-                    .is_some_and(|c| !c.matches(obj.controller, src.controller))
+                    .is_some_and(|c| !c.matches(obj.controller, src_ctrl))
                     || (filter.any_counter && !obj.has_any_counter())
                 {
                     return None;
@@ -4459,7 +4524,7 @@ impl GameState {
                 let chars = computed
                     .get_or_insert_with(|| self.compute_characteristics(object_id))
                     .as_ref()?;
-                filter.matches_in_layer(obj, chars, self, e.source, src.controller)
+                filter.matches_in_layer(obj, chars, self, e.source, src_ctrl)
                     .then_some(&**ability)
             }
             _ => None,
@@ -4481,8 +4546,7 @@ impl GameState {
                         .and_then(|s| s.attached_to) == Some(object_id),
             ContinuousEffectKind::FilteredCantBlock { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4590,7 +4654,9 @@ impl GameState {
                     continue;
                 }
             }
-            if !e.kind.applies_to_in_layer(target, e.source, &chars, self, e.layer) {
+            if !e.kind.applies_to_in_layer(
+                target, e.source, self.continuous_effects.kept_controller(e), &chars, self, e.layer)
+            {
                 continue;
             }
             match &e.kind {
@@ -4637,7 +4703,7 @@ impl GameState {
                             _ => None,
                         })
                         .collect();
-                    e.kind.apply(target, e.source, &mut chars, self);
+                    e.kind.apply(target, e.source, self.continuous_effects.kept_controller(e), &mut chars, self);
                     let after: Vec<crate::effects::ProtectionQuality> = chars.keywords.iter()
                         .filter_map(|kw| match kw {
                             KeywordAbility::Protection(q) => Some(q.clone()),
@@ -4654,7 +4720,7 @@ impl GameState {
                 }
                 _ => {}
             }
-            e.kind.apply(target, e.source, &mut chars, self);
+            e.kind.apply(target, e.source, self.continuous_effects.kept_controller(e), &mut chars, self);
         }
         active.iter().any(|(q, eff_source, exemption)| {
             q.matches_source_with_spell_flag(&src_chars, false)

@@ -836,8 +836,7 @@ impl GameState {
                 filter, max,
             } = &e.kind else { continue; };
             if !e.is_live(self) { continue; }
-            let Some(src_ctrl) = self.objects.get(e.source)
-                .map(|s| s.controller) else { continue; };
+            let Some(src_ctrl) = self.effect_controller(e) else { continue; };
             let matches = self.objects.get(attacker).is_some_and(|o|
                 filter.matches_base_with_source(o, self, e.source, src_ctrl));
             if matches {
