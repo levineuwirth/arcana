@@ -322,16 +322,20 @@ fn ahn_crop_crasher_exerted_stops_a_blocker() {
 
 /// Hammerhand: "When this Aura enters, target creature can't block this
 /// turn. Enchanted creature gets +1/+1 and has haste." The Aura is put on my
-/// creature and its trigger is aimed at theirs.
+/// creature and its trigger is aimed at theirs. The file has a second enters
+/// trigger, for what the Aura grants, so I am asked which goes on the stack
+/// first (CR 603.3b); either order ends the same.
 #[test]
 fn hammerhand_enchants_one_creature_and_stops_another() {
     let (mut s, mine, victim) = board();
     let aura = put(&mut s, 0, Zone::Hand(0), "Hammerhand");
     pay_for(&mut s, "{R}");
     let mut s = cast(s, aura, &[TargetChoice::Object(mine)]);
-    for _ in 0..4 {
+    for _ in 0..8 {
         s = match s.pending_choice.as_ref().map(|c| &c.kind) {
             Some(ChoiceKind::ChooseTargets { .. }) => aim(s, victim),
+            Some(ChoiceKind::NextTrigger { .. }) => act(s, "the first trigger", |a| matches!(a,
+                Action::SubmitResolutionChoice { response: ChoiceResponse::NextTrigger { pick: 0 }, .. })),
             Some(other) => panic!("asked {other:?}"),
             None if s.stack.is_empty() => break,
             None => resolve(act(s, "a pass", |a| a.is_pass())),
