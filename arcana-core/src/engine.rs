@@ -2513,18 +2513,18 @@ fn prompt_trigger_targets(
 
 /// Collect the triggers `events` fire, APNAP-sorted, in read-only segments
 /// (A1.5bx, D45). It computes the same list, and leaves the same state, as
-/// the per-event scan of every source at `a2.3-engine` did.
+/// the per-event scan of every source at `a2.3-engine` did, but for prowess:
+/// that scan pumped the creature as it went, and here prowess is a trigger
+/// in the list like any other (A1.5dv).
 ///
 /// Each segment holds a memo scope borrowed from `state`, so nothing in it
 /// can write the state, and characteristics computed in it are reused until
-/// it ends. A segment ends before each of the collection's three writes,
+/// it ends. A segment ends before each of the collection's two writes,
 /// which run at their original points, and a fresh one starts after:
 /// - a delayed trigger matches the event (W1):
 ///   `take_matching_delayed_triggers` runs, removing one-shots there;
 /// - an upkeep begins (W2): until-next-upkeep effects expire after the
-///   event's registered and delayed matching, before fading and vanishing;
-/// - a noncreature cast pumps prowess creatures (W3), at the event's end,
-///   in the same target order, so with the same timestamps.
+///   event's registered and delayed matching, before fading and vanishing.
 ///
 /// Two scans are hoisted, exactly:
 /// - sources that can fire neither a registered nor a granted trigger are
@@ -2579,15 +2579,12 @@ fn collect_pending_triggers(
         Keywords,
         /// The fading and vanishing tick, after an upkeep's expiry.
         Fading,
-        /// The prowess pump.
-        Prowess,
     }
     /// A write a segment stops for.
     enum Write {
         /// The delayed triggers this event matched, in match order.
         Delayed(Vec<usize>),
         Upkeep,
-        Prowess(Vec<ObjectId>),
     }
     let (mut i, mut phase) = (0usize, Phase::Matching);
     while i < events.len() {
@@ -3076,13 +3073,27 @@ fn collect_pending_triggers(
                             }
                         }
 
+                        // Prowess (CR 702.108a): a noncreature spell cast by the
+                        // controller; each instance triggers separately (702.108b).
+                        for (src, ctrl) in prowess_triggers(state, event) {
+                            pending.push(crate::triggers::PendingTrigger {
+                                source: src, trigger_id: PROWESS_TRIGGER_ID,
+                                controller: ctrl, trigger_event: event.clone(),
+                                targets: crate::targets::TargetSelection::new(),
+                                effect_override: None,
+                                intervening_if: None,
+                                affected: None,
+                            });
+                        }
+
                         if let crate::events::GameEvent::StepBegins {
                             step: crate::turn::Step::Upkeep
                         } = event {
                             phase = Phase::Fading;
                             break Some(Write::Upkeep);
                         }
-                        phase = Phase::Prowess;
+                        i += 1;
+                        phase = Phase::Matching;
                     }
                     Phase::Fading => {
                         // Fading/Vanishing upkeep tick — active player's
@@ -3106,13 +3117,8 @@ fn collect_pending_triggers(
                                 affected: None,
                             });
                         }
-                        phase = Phase::Prowess;
-                    }
-                    Phase::Prowess => {
-                        let pumped = prowess_targets(state, event);
                         i += 1;
                         phase = Phase::Matching;
-                        if !pumped.is_empty() { break Some(Write::Prowess(pumped)); }
                     }
                 }
             }
@@ -3129,7 +3135,6 @@ fn collect_pending_triggers(
                 let ap = state.active_player();
                 state.expire_until_next_upkeep_effects(ap);
             }
-            Some(Write::Prowess(pumped)) => pump_prowess(state, pumped),
         }
     }
 
@@ -3138,9 +3143,13 @@ fn collect_pending_triggers(
     pending
 }
 
-/// The creatures a noncreature `SpellCast` pumps by prowess, in battlefield
+/// The prowess triggers of a noncreature `SpellCast` (CR 702.108a): each
+/// permanent the caster controls with prowess, with its controller, once for
+/// each instance it has, printed or granted (702.108b), in battlefield
 /// order; empty for any other event.
-fn prowess_targets(state: &GameState, event: &crate::events::GameEvent) -> Vec<ObjectId> {
+fn prowess_triggers(
+    state: &GameState, event: &crate::events::GameEvent,
+) -> Vec<(ObjectId, PlayerId)> {
     use crate::effects::KeywordAbility;
     let crate::events::GameEvent::SpellCast {
         object_id: cast_id, controller: caster, ..
@@ -3148,34 +3157,14 @@ fn prowess_targets(state: &GameState, event: &crate::events::GameEvent) -> Vec<O
     let is_creature_cast = state.objects.get(*cast_id)
         .is_some_and(|o| o.is_creature());
     if is_creature_cast { return Vec::new(); }
-    state.objects
-        .objects_in_zone(Zone::Battlefield)
-        .filter(|o| o.controller == *caster
-            && state.has_keyword(o.id, &KeywordAbility::Prowess))
-        .map(|o| o.id)
-        .collect()
-}
-
-/// Prowess (CR 702.108a): +1/+1 until end of turn for each of `ids`, in
-/// order, so with increasing timestamps.
-fn pump_prowess(state: &mut GameState, ids: Vec<ObjectId>) {
-    for id in ids {
-        state.add_continuous_effect(
-            crate::layers::ContinuousEffect::pump(
-                /*source=*/ id, id,
-                1, 1, crate::layers::Duration::EndOfTurn));
+    let mut out = Vec::new();
+    for o in state.objects.objects_in_zone(Zone::Battlefield) {
+        if o.controller != *caster { continue; }
+        let n = state.effective_keywords(o.id).iter()
+            .filter(|k| matches!(k, KeywordAbility::Prowess)).count();
+        out.extend(std::iter::repeat_n((o.id, o.controller), n));
     }
-}
-
-/// CR 702.108 — Prowess: "Whenever you cast a noncreature spell, this
-/// creature gets +1/+1 until end of turn." Phase 1 applies the pump
-/// directly (bypasses the stack) because the trigger has no agent
-/// choice. Runs once per SpellCast event.
-/// A cast's prowess pumps on their own, as trigger collection applies them.
-#[cfg(test)]
-fn apply_prowess_on_cast(state: &mut GameState, event: &crate::events::GameEvent) {
-    let ids = prowess_targets(state, event);
-    pump_prowess(state, ids);
+    out
 }
 
 // =============================================================================
@@ -4299,12 +4288,12 @@ pub(crate) fn is_combat_static_trigger(tid: crate::types::TriggerId) -> bool {
             || x == BUSHIDO_TRIGGER_ID)
 }
 
-/// Is `tid` one of the Pass 3.6 long-tail sentinels (Evolve, or the
-/// Fading/Vanishing upkeep tick)?
+/// Is `tid` one of the Pass 3.6 long-tail sentinels (Evolve, the
+/// Fading/Vanishing upkeep tick, the entry choices, or prowess)?
 pub(crate) fn is_misc_trigger(tid: crate::types::TriggerId) -> bool {
     tid == EVOLVE_TRIGGER_ID || tid == FADEVANISH_TRIGGER_ID
         || tid == DEVOUR_TRIGGER_ID || tid == AMPLIFY_TRIGGER_ID
-        || tid == UNLEASH_TRIGGER_ID
+        || tid == UNLEASH_TRIGGER_ID || tid == PROWESS_TRIGGER_ID
 }
 
 /// Resolution effects for a synthesized Undying / Persist / Afterlife
@@ -4560,6 +4549,17 @@ fn misc_trigger_resolve(
     use crate::effects::{Effect, KeywordAbility as KA};
     use crate::types::CounterKind;
 
+    if trigger_id == PROWESS_TRIGGER_ID {
+        // "This creature gets +1/+1": nothing once it has left the
+        // battlefield; having lost prowess since does not matter.
+        if !state.objects.get(source).is_some_and(|o| o.zone.is_battlefield()) {
+            return Vec::new();
+        }
+        return vec![Effect::Pump {
+            target: source, power: 1, toughness: 1,
+            duration: crate::layers::Duration::EndOfTurn, keywords: vec![],
+        }];
+    }
     if trigger_id == EVOLVE_TRIGGER_ID {
         if state.objects.get(source).is_none() { return Vec::new(); }
         return vec![Effect::AddCounters {
@@ -4882,6 +4882,9 @@ pub(crate) const AMPLIFY_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 123;
 // Pass 4.1e — Unleash posts a real "enter with a +1/+1 counter?"
 // choice at ETB (the can't-block static lives in blocker_eligible).
 pub(crate) const UNLEASH_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 124;
+// Prowess (CR 702.108a): one trigger for each instance on a noncreature
+// cast by the controller; it resolves as +1/+1 until end of turn (A1.5dv).
+pub(crate) const PROWESS_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 125;
 
 /// Are players still choosing who goes first or their opening hands?
 fn before_the_first_turn(state: &GameState) -> bool {
@@ -6964,91 +6967,65 @@ mod prowess_tests {
         id
     }
 
-    #[test]
-    fn prowess_pumps_when_controller_casts_noncreature_spell() {
+    /// A creature with `instances` of prowess under player 0, and the
+    /// prowess triggers of a spell of `types` cast by `caster`.
+    fn prowess_for(instances: usize, types: u16, caster: PlayerId)
+        -> (GameState, ObjectId, Vec<(ObjectId, PlayerId)>)
+    {
         let mut s = GameState::new(2, 0);
         let c = put_creature(&mut s, 0, 2, 2);
-        s.objects.get_mut(c).unwrap().characteristics.keywords
-            .push(KeywordAbility::Prowess);
-
-        // Fire a SpellCast event for a noncreature spell controlled by 0.
+        for _ in 0..instances {
+            s.objects.get_mut(c).unwrap().characteristics.keywords
+                .push(KeywordAbility::Prowess);
+        }
         let spell_id = s.allocate_object_id();
-        let instant_chars = Characteristics {
-            mana_cost: Some(ManaCost::parse("{R}").unwrap()),
-            colors: ColorSet::red(),
-            types: TypeLine::INSTANT.into(),
-            ..Default::default()
-        };
         s.objects.insert(GameObject::new(
-            spell_id, 0, Zone::Stack, 1, instant_chars));
-
+            spell_id, caster, Zone::Stack, 1, Characteristics {
+                types: types.into(), ..Default::default()
+            }));
         let event = GameEvent::SpellCast {
-            object_id: spell_id,
-            card_id: 1,
-            controller: 0,
+            object_id: spell_id, card_id: 1, controller: caster,
             targets: crate::targets::TargetSelection::new(),
             mana_spent: 0,
         };
-        apply_prowess_on_cast(&mut s, &event);
+        let got = prowess_triggers(&s, &event);
+        (s, c, got)
+    }
 
-        assert_eq!(s.computed_power(c), Some(3));
-        assert_eq!(s.computed_toughness(c), Some(3));
+    #[test]
+    fn prowess_triggers_when_controller_casts_noncreature_spell() {
+        let (s, c, got) = prowess_for(1, TypeLine::INSTANT, 0);
+        assert_eq!(got, vec![(c, 0)]);
+        // Nothing is pumped until the trigger resolves.
+        assert_eq!(s.computed_power(c), Some(2));
+        let out = misc_trigger_resolve(&s, c, PROWESS_TRIGGER_ID);
+        assert!(matches!(out.as_slice(), [crate::effects::Effect::Pump {
+            target, power: 1, toughness: 1, .. }] if *target == c), "{out:?}");
+    }
+
+    #[test]
+    fn each_instance_of_prowess_triggers() {
+        let (_, c, got) = prowess_for(2, TypeLine::INSTANT, 0);
+        assert_eq!(got, vec![(c, 0), (c, 0)]);
     }
 
     #[test]
     fn prowess_does_not_fire_on_creature_spell() {
-        let mut s = GameState::new(2, 0);
-        let c = put_creature(&mut s, 0, 2, 2);
-        s.objects.get_mut(c).unwrap().characteristics.keywords
-            .push(KeywordAbility::Prowess);
-
-        let spell_id = s.allocate_object_id();
-        let creature_chars = Characteristics {
-            mana_cost: Some(ManaCost::parse("{G}").unwrap()),
-            colors: ColorSet::green(),
-            types: TypeLine::CREATURE.into(),
-            power: Some(PtValue::Fixed(1)),
-            toughness: Some(PtValue::Fixed(1)),
-            ..Default::default()
-        };
-        s.objects.insert(GameObject::new(
-            spell_id, 0, Zone::Stack, 1, creature_chars));
-
-        let event = GameEvent::SpellCast {
-            object_id: spell_id,
-            card_id: 1,
-            controller: 0,
-            targets: crate::targets::TargetSelection::new(),
-            mana_spent: 0,
-        };
-        apply_prowess_on_cast(&mut s, &event);
-
-        assert_eq!(s.computed_power(c), Some(2));
+        let (_, _, got) = prowess_for(1, TypeLine::CREATURE, 0);
+        assert!(got.is_empty(), "{got:?}");
     }
 
     #[test]
     fn prowess_does_not_fire_for_opponents_cast() {
-        let mut s = GameState::new(2, 0);
-        let c = put_creature(&mut s, 0, 2, 2);
-        s.objects.get_mut(c).unwrap().characteristics.keywords
-            .push(KeywordAbility::Prowess);
+        let (_, _, got) = prowess_for(1, TypeLine::INSTANT, 1);
+        assert!(got.is_empty(), "{got:?}");
+    }
 
-        let spell_id = s.allocate_object_id();
-        s.objects.insert(GameObject::new(
-            spell_id, 1, Zone::Stack, 1, Characteristics {
-                types: TypeLine::INSTANT.into(), ..Default::default()
-            }));
-
-        let event = GameEvent::SpellCast {
-            object_id: spell_id, card_id: 1,
-            controller: 1,  // opponent
-            targets: crate::targets::TargetSelection::new(),
-            mana_spent: 0,
-        };
-        apply_prowess_on_cast(&mut s, &event);
-
-        // Untouched.
-        assert_eq!(s.computed_power(c), Some(2));
+    #[test]
+    fn a_prowess_trigger_does_nothing_once_its_creature_has_left() {
+        let (mut s, c, _) = prowess_for(1, TypeLine::INSTANT, 0);
+        s.objects.get_mut(c).unwrap().zone = Zone::Graveyard(0);
+        assert!(misc_trigger_resolve(&s, c, PROWESS_TRIGGER_ID).is_empty());
     }
 }
 
@@ -13337,23 +13314,25 @@ mod tests {
     }
 
     #[test]
-    fn exact_collection_sees_a_prowess_pump_within_the_batch() {
-        // The 2/2 evolver with prowess is read at the first entry (as 2/2),
-        // pumped to 3/3 by the cast, and must be read again at the second:
-        // a 3/3 entering does not evolve a 3/3.
+    fn exact_collection_leaves_prowess_for_the_stack() {
+        // The 2/2 evolver with prowess is not pumped by the cast between the
+        // two entries: its prowess is a trigger of the batch (A1.5dv), so
+        // the 3/3 entering still evolves a 2/2.
         use crate::effects::KeywordAbility::{Evolve, Prowess};
         let mut registry = crate::registry::CardRegistry::new();
         let ev = register_kw_pt(&mut registry, vec![Evolve, Prowess], 2, 2);
         let small = register_kw_pt(&mut registry, vec![], 1, 1);
         let big = register_kw_pt(&mut registry, vec![], 3, 3);
         let mut state = GameState::new(2, 0);
-        deploy(&mut state, &registry, ev);
+        let evolver = deploy(&mut state, &registry, ev);
         let a = deploy(&mut state, &registry, small);
         let b = deploy(&mut state, &registry, big);
         let batch = [etb_event(a), noncreature_cast_event(&state), etb_event(b)];
         let got = collect(&state, &registry, &batch);
-        assert!(!got.iter().any(|&(_, t)| t == EVOLVE_TRIGGER_ID),
-            "the pumped 3/3 evolver does not evolve for a 3/3: {got:?}");
+        assert_eq!(got.iter().filter(|&&(s, t)| s == evolver && t == EVOLVE_TRIGGER_ID).count(), 1,
+            "the 2/2 evolver evolves for the 3/3: {got:?}");
+        assert_eq!(got.iter().filter(|&&(s, t)| s == evolver && t == PROWESS_TRIGGER_ID).count(), 1,
+            "and its prowess is one trigger: {got:?}");
     }
 
     #[test]

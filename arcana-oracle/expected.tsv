@@ -447,9 +447,9 @@ scenarios/cards/brawl-bash-ogre.yaml	cannot-sacrifice-multiple-creatures	fail	un
 scenarios/cards/brawl-bash-ogre.yaml	damage-before-trigger-resolves-kills-ogre-without-forcing-sacrifice	unsupported	adapter	cast.mode
 scenarios/cards/brawl-bash-ogre.yaml	resolves-atomically-no-priority-between-sacrifice-and-pump	unsupported	adapter	cast.mode
 scenarios/cards/brazen-scourge.yaml	losing-haste-prevents-attacking-same-turn	fail	untriaged	step 5 expect: scourge has haste
-scenarios/cards/bria-riptide-rogue.yaml	last-ability-resolves-before-triggering-spell	fail	untriaged	step 1 expect: 2 on the stack, not 4
-scenarios/cards/bria-riptide-rogue.yaml	last-ability-resolves-even-if-triggering-spell-is-countered	fail	untriaged	step 1 expect: 2 on the stack, not 4
-scenarios/cards/bria-riptide-rogue.yaml	removing-bria-does-not-affect-already-triggered-prowess	fail	untriaged	step 2 expect: 2 on the stack, not 4
+scenarios/cards/bria-riptide-rogue.yaml	last-ability-resolves-before-triggering-spell	fail	untriaged	step 1 expect: 3 on the stack, not 4
+scenarios/cards/bria-riptide-rogue.yaml	last-ability-resolves-even-if-triggering-spell-is-countered	fail	untriaged	step 1 expect: 3 on the stack, not 4
+scenarios/cards/bria-riptide-rogue.yaml	removing-bria-does-not-affect-already-triggered-prowess	fail	untriaged	step 0 expect: cub lacks prowess
 scenarios/cards/brigids-command.yaml	all-targets-illegal-does-nothing	unsupported	adapter	cast.mode
 scenarios/cards/brigids-command.yaml	mode-one-copies-only-printed-characteristics	unsupported	adapter	cast.mode
 scenarios/cards/brigids-command.yaml	one-target-illegal-still-resolves-and-does-as-much-as-possible	unsupported	adapter	cast.mode
@@ -774,7 +774,7 @@ scenarios/cards/cyclopean-mummy.yaml	dies-enters-graveyard-triggers-death-watche
 scenarios/cards/cyclops-superconductor.yaml	declining-energy-payment-creates-no-reflexive-trigger	unsupported	adapter	setup.player.counters
 scenarios/cards/cyclops-superconductor.yaml	reflexive-trigger-targets-chosen-on-payment-and-can-be-responded-to	unsupported	adapter	setup.player.counters
 scenarios/cards/cyclops-superconductor.yaml	reflexive-trigger-uses-last-known-power-when-shrunk-to-zero	unsupported	adapter	setup.player.counters
-scenarios/cards/cyclops-superconductor.yaml	reflexive-trigger-uses-last-known-power-with-prowess-and-pump	fail	untriaged	step 8 expect: 1 on the stack, not 2
+scenarios/cards/cyclops-superconductor.yaml	reflexive-trigger-uses-last-known-power-with-prowess-and-pump	fail	untriaged	step 18 expect: 0 on the stack, not 1
 scenarios/cards/cyclops-tyrant.yaml	continues-blocking-when-attackers-power-drops-to-2-or-less	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("tyrant", "cub")])
 scenarios/cards/cyclops-tyrant.yaml	shrinking-attacker-before-blockers-prevents-block	fail	untriaged	step 5 illegal: accepted an illegal move: Block([("tyrant", "vampire")])
 scenarios/cards/cynette-jelly-drover.yaml	damage-clears-at-cleanup-so-cynette-leaving-next-turn-spares-flyer	fail	untriaged	step 3 expect: skyhunter zone is graveyard, not battlefield; skyhunter power is Some(2), not 3; skyhunter toughness is Some(2), not 3; skyhunter damage is 0, no
@@ -791,7 +791,6 @@ scenarios/cards/dark-dweller-oracle.yaml	exiled-sorcery-follows-sorcery-timing	u
 scenarios/cards/dark-dweller-oracle.yaml	unplayed-card-remains-in-exile-after-turn-ends	unsupported	adapter	activate.sacrifice
 scenarios/cards/dark-favor.yaml	legal-target-enters-triggers-life-loss-and-pumps	fail	untriaged	step 3 expect: cub power is Some(2), not 5; cub toughness is Some(2), not 3
 scenarios/cards/dark-nourishment.yaml	illegal-target-player-on-resolution-gains-no-life	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: None, x: None })
-scenarios/cards/darksteel-citadel.yaml	cannot-be-cast-played-as-land-and-does-not-trigger-prowess	fail	untriaged	step 5 expect: 1 on the stack, not 2
 scenarios/cards/darksteel-colossus.yaml	countered-on-stack-shuffles-into-library	fail	untriaged	step 5 expect: colossus zone is graveyard, not library; alice's graveyard has 1 cards, not 0; alice's library has 0 cards, not 1; alice's library: colossus brea
 scenarios/cards/darksteel-colossus.yaml	discarded-from-hand-shuffles-into-library	fail	untriaged	step 2 expect: colossus zone is graveyard, not library; alice's graveyard has 1 cards, not 0; alice's library has 0 cards, not 1; alice's library: colossus brea
 scenarios/cards/darksteel-colossus.yaml	exile-and-bounce-are-not-replaced	partial	adapter	object.shown_to, object.visible_to
@@ -931,8 +930,6 @@ scenarios/cards/dragonmaster-outcast.yaml	outcast-killed-before-resolution-still
 scenarios/cards/dragonmaster-outcast.yaml	upkeep-with-six-lands-creates-dragon-token	unsupported	adapter	start in end
 scenarios/cards/drainpipe-vermin.yaml	declining-to-pay-discards-nothing	prompt	untriaged	step 5 pass: PickCards asked of bob
 scenarios/cards/drainpipe-vermin.yaml	may-pay-black-only-once-for-one-discard	fail	untriaged	step 10 expect: alice's mana is {"B": 3}, not B: 2
-scenarios/cards/drake-hatcher.yaml	has-vigilance-and-prowess	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
-scenarios/cards/drake-hatcher.yaml	remove-three-incubation-counters-creates-drake-token	partial	adapter	object.lacks
 scenarios/cards/dread-presence.yaml	mode-two-illegal-target-does-not-resolve-or-switch-mode	fail	untriaged	step 9 expect: alice has 19 life, not 20; alice's hand has 1 cards, not 0; alice's library has 0 cards, not 1; alice's library: top_card breaks top
 scenarios/cards/dreadful-apathy.yaml	aura-destroyed-in-response-still-exiles-last-enchanted-creature	fail	untriaged	step 7 expect: cub zone is battlefield, not exile
 scenarios/cards/dreadwing-scavenger.yaml	attack-discard-turns-on-threshold-before-combat-damage	fail	untriaged	step 3 expect: scavenger power is Some(2), not 3; scavenger toughness is Some(2), not 3; scavenger lacks deathtouch
@@ -1004,8 +1001,6 @@ scenarios/cards/elder-gargaroth.yaml	block-beast-token-cannot-block-same-combat-
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-attack-trigger-before-blockers	fail	untriaged	step 2 expect: unsummon zone is library, not hand
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-block-trigger-before-combat-damage	fail	untriaged	step 3 expect: alice_growth zone is library, not hand
 scenarios/cards/electrostatic-field.yaml	trigger-resolves-before-triggering-spell	unsupported	adapter	cast.mode
-scenarios/cards/elementalist-adept.yaml	flash-cast-on-opponents-turn-to-block	partial	adapter	object.has
-scenarios/cards/elementalist-adept.yaml	prowess-triggers-on-noncreature-spell	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
 scenarios/cards/elenda-the-dusk-rose.yaml	dies-simultaneously-with-another-creature	partial	untriaged	never asked for trigger_order
 scenarios/cards/elesh-norn-grand-cenobite.yaml	second-elesh-norn-sbas-occur-simultaneously	fail	untriaged	step 0 expect: hunter power is Some(5), not 3; hunter toughness is Some(3), not 1; elemental power is Some(5), not 3; elemental toughness is Some(4), not 2; tur
 scenarios/cards/eloise-nephalia-sleuth.yaml	sacrificing-clue-surveils-before-drawing	unsupported	adapter	setup.object.token_of
@@ -1417,7 +1412,6 @@ scenarios/cards/goblin-turncoat.yaml	activate-without-destruction-threat-sacrifi
 scenarios/cards/goblin-turncoat.yaml	regenerates-while-tapped-undamaged-and-outside-combat	unsupported	adapter	activate.sacrifice
 scenarios/cards/goblin-turncoat.yaml	shield-replaces-lethal-damage-and-only-next-destruction	unsupported	adapter	activate.sacrifice
 scenarios/cards/goblin-turncoat.yaml	unused-shield-expires-at-end-of-turn	unsupported	adapter	activate.sacrifice
-scenarios/cards/goblin-wizardry.yaml	tokens-have-goblin-wizard-token-name-and-both-subtypes	partial	adapter	object.has
 scenarios/cards/goblinslide.yaml	payment-decided-on-resolution-using-mana-gained-in-response	unsupported	adapter	activate.mana
 scenarios/cards/goldfury-strider.yaml	tap-artifact-and-creature-and-refuse-tapped-or-opponent	unsupported	adapter	activate.tap
 scenarios/cards/goldfury-strider.yaml	tap-summoning-sick-strider-and-sick-creature	unsupported	adapter	activate.tap
@@ -1515,7 +1509,6 @@ scenarios/cards/havengul-skaab.yaml	other-creature-dies-before-trigger-resolves-
 scenarios/cards/havoc-demon.yaml	affects-only-creatures-on-battlefield-at-resolution	unsupported	adapter	step 14 activate: which ability
 scenarios/cards/havoc-jester.yaml	triggered-ability-cannot-be-activated-to-sacrifice	unsupported	adapter	activate.sacrifice
 scenarios/cards/havoc-jester.yaml	triggers-for-self-and-simultaneous-sacrifices	unsupported	adapter	step 0 activate: which ability
-scenarios/cards/heartfire-immolator.yaml	prowess-triggers-on-noncreature-spell	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
 scenarios/cards/heartstabber-mosquito.yaml	kicked-destroys-target-creature	unsupported	adapter	cast.kicked
 scenarios/cards/heartstabber-mosquito.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/hedron-archive.yaml	colorless-mana-pays-generic-but-not-colored-costs	unsupported	adapter	step 0 activate: which ability
@@ -1894,7 +1887,6 @@ scenarios/cards/lifecrafters-gift.yaml	noncreature-permanent-with-counter-gets-n
 scenarios/cards/lightning-axe.yaml	discard-cost-keeps-mana-value-one	unsupported	adapter	choices.option
 scenarios/cards/lightning-axe.yaml	pay-five-keeps-mana-value-one	unsupported	adapter	choices.option
 scenarios/cards/lightning-serpent.yaml	put-onto-battlefield-by-effect-enters-with-x-zero	fail	untriaged	step 3 expect: serpent counters is {}, not +1/+0: 3; serpent power is Some(2), not 5
-scenarios/cards/lightshell-duo.yaml	prowess-triggers-on-noncreature-spell	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
 scenarios/cards/lightwielder-paladin.yaml	land-turned-black-can-be-targeted-and-exiled	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/lightwielder-paladin.yaml	rejects-swamp-and-exiles-red-permanent	fail	untriaged	step 1 pass_until: accepted targets ["swamp"] for paladin
 scenarios/cards/lightwielder-paladin.yaml	swamp-and-mountain-are-colorless-so-trigger-has-no-legal-target	prompt	untriaged	step 1 pass_until: ChooseTargets asked of alice
@@ -2153,9 +2145,9 @@ scenarios/cards/moment-of-valor.yaml	mode-one-targets-untapped-creature-and-gran
 scenarios/cards/monastery-flock.yaml	attacking-face-down-turned-face-up-after-ground-block-stays-blocked	unsupported	adapter	cast.using
 scenarios/cards/monastery-flock.yaml	attacking-face-down-turned-face-up-before-blockers-blocked-by-flying-and-reach	unsupported	adapter	cast.using
 scenarios/cards/monastery-flock.yaml	attacking-face-down-turned-face-up-before-blockers-keeps-attacking-with-flying	unsupported	adapter	cast.using
-scenarios/cards/monastery-mentor.yaml	created-monk-token-does-not-trigger-prowess-from-same-spell	fail	untriaged	step 3 expect: 1 on the stack, not 2
-scenarios/cards/monastery-mentor.yaml	order-prowess-above-token-resolves-prowess-first	fail	untriaged	step 1 expect: 2 on the stack, not 3; mentor power is Some(3), not 2; mentor toughness is Some(3), not 2
-scenarios/cards/monastery-mentor.yaml	order-token-above-prowess-resolves-token-first	fail	untriaged	step 1 expect: 2 on the stack, not 3; mentor power is Some(3), not 2; mentor toughness is Some(3), not 2
+scenarios/cards/monastery-mentor.yaml	created-monk-token-does-not-trigger-prowess-from-same-spell	fail	untriaged	step 3 expect: nothing fits monk_a: token: true, name: Monk Token, controller: alice; tokens without a label: []
+scenarios/cards/monastery-mentor.yaml	order-prowess-above-token-resolves-prowess-first	partial	untriaged	never asked for trigger_order
+scenarios/cards/monastery-mentor.yaml	order-token-above-prowess-resolves-token-first	fail	untriaged	step 4 expect: mentor power is Some(3), not 2; mentor toughness is Some(3), not 2; alice's tokens are {}, not {"Monk": 1}
 scenarios/cards/mortify.yaml	destroys-animated-noncreature-permanent	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/mortus-strider.yaml	stays-on-battlefield-if-reanimated-before-trigger-resolves	fail	untriaged	step 5 cast: refused a legal move: Cast(Play { card: "zombify", targets: Some(["strider"]), pay: None, x: None })
 scenarios/cards/mothdust-changeling.yaml	can-tap-another-summoning-sick-creature-to-grant-flying	unsupported	adapter	activate.tap
@@ -2408,7 +2400,7 @@ scenarios/cards/prime-speaker-zegana.yaml	leaves-before-trigger-resolves-uses-la
 scenarios/cards/prime-speaker-zegana.yaml	power-reduced-on-battlefield-updates-draw-count	fail	untriaged	step 6 expect: zegana zone is graveyard, not battlefield; alice's hand has 0 cards, not 1
 scenarios/cards/prime-speaker-zegana.yaml	x-is-calculated-only-once-on-entry	fail	untriaged	step 3 expect: zegana counters is {}, not +1/+1: 5; zegana power is Some(1), not 6; zegana toughness is Some(1), not 6
 scenarios/cards/primordial-hydra.yaml	enters-with-x-counters-doubles-at-upkeep-and-gains-trample	fail	untriaged	step 2 expect: hydra zone is graveyard, not battlefield; hydra counters is {}, not +1/+1: 5; hydra power is Some(0), not 5; hydra toughness is Some(0), not 5
-scenarios/cards/prismari-the-inspiration.yaml	storm-copies-are-not-cast-and-not-counted-by-later-storm	fail	untriaged	step 3 expect: 1 on the stack, not 3
+scenarios/cards/prismari-the-inspiration.yaml	storm-copies-are-not-cast-and-not-counted-by-later-storm	fail	untriaged	step 3 expect: 2 on the stack, not 3
 scenarios/cards/pristine-talisman.yaml	mana-ability-resolves-immediately-without-using-stack	fail	untriaged	step 1 expect: 1 on the stack, not 0; alice's mana is {}, not C: 1; alice has 20 life, not 21
 scenarios/cards/proctors-gaze.yaml	chosen-target-becomes-illegal-skips-search	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/proctors-gaze.yaml	zero-targets-chosen-still-searches-basic-land	partial	adapter	object.shown_to, object.visible_to
@@ -2453,7 +2445,7 @@ scenarios/cards/pyromancers-goggles.yaml	copies-red-instant-keeping-targets	fail
 scenarios/cards/pyromancers-goggles.yaml	copies-two-target-spell-changing-one-target	fail	untriaged	step 3 expect: cub_b controller is player 0, not bob
 scenarios/cards/pyromancers-goggles.yaml	copies-untargeted-red-sorcery	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/cards/pyromancers-goggles.yaml	copy-created-even-if-original-is-countered	fail	untriaged	step 2 expect: 1 on the stack, not 2
-scenarios/cards/pyromancers-goggles.yaml	copy-is-not-cast-no-cast-triggers	fail	untriaged	step 2 expect: 1 on the stack, not 3
+scenarios/cards/pyromancers-goggles.yaml	copy-is-not-cast-no-cast-triggers	fail	untriaged	step 2 expect: 2 on the stack, not 3
 scenarios/cards/pyromancers-goggles.yaml	copy-resolves-before-original-spell	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/cards/pyromancers-goggles.yaml	delayed-trigger-fires-after-goggles-is-destroyed	unsupported	adapter	cast.mode
 scenarios/cards/pyromancers-goggles.yaml	kicked-spell-copy-is-also-kicked	unsupported	adapter	cast.kicked
@@ -2793,8 +2785,6 @@ scenarios/cards/shepherd-of-the-cosmos.yaml	returned-aura-attaches-to-hexproof-a
 scenarios/cards/shepherd-of-the-cosmos.yaml	returned-aura-stays-in-graveyard-when-nothing-can-be-enchanted	fail	untriaged	step 11 expect: 1 on the stack, not 0
 scenarios/cards/shield-of-the-realm.yaml	multiple-blocking-sources-prevent-two-from-each-source	fail	untriaged	step 3 expect: elem zone is graveyard, not battlefield; elem damage is 0, not 2
 scenarios/cards/shield-of-the-realm.yaml	two-and-three-shields-prevent-four-and-six-damage	fail	untriaged	step 3 expect: turtle zone is graveyard, not battlefield; turtle damage is 0, not 1
-scenarios/cards/shipwreck-dowser.yaml	enters-returns-instant-from-graveyard	partial	adapter	object.has
-scenarios/cards/shipwreck-dowser.yaml	prowess-triggers-on-noncreature-not-creature-and-ends-at-eot	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
 scenarios/cards/shivan-emissary.yaml	kicked-destroys-nonblack-creature-refuses-black	unsupported	adapter	cast.kicked
 scenarios/cards/shivan-emissary.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/shivan-gorge.yaml	damage-is-colorless-not-prevented-by-sphere-of-law	unsupported	adapter	step 1 activate: which ability
@@ -4001,7 +3991,6 @@ scenarios/core/layers.yaml	multi-layer-effects-interleave-layer-by-layer	fail	ca
 scenarios/core/layers.yaml	resolved-spell-rules-part-does-not-lock-in	fail	card	GAP in fdn/joraga_invocation.rs: "must be blocked if able" is left out; the engine has no such requirement (CR 509.1c)
 scenarios/core/layers.yaml	separate-color-anthem-abilities-are-cumulative-on-multicolored-creature	fail	card	GAP in fdn/wilt_leaf_liege.rs: the two anthems are left out
 scenarios/core/lessons.yaml	lesson-instant-and-sorcery-follow-normal-timing-rules	unsupported	adapter	start in upkeep
-scenarios/core/lessons.yaml	lesson-spells-interact-normally-with-noncreature-spell-effects	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
 scenarios/core/lifegain-triggers.yaml	double-strike-lifelink-triggers-once-per-combat-damage-step	unsupported	adapter	step 0 activate: which ability
 scenarios/core/lifegain-triggers.yaml	for-each-lifegain-is-a-single-event	partial	engine	A1.5dy: the engine never asks for the order of simultaneous triggers (CR 603.3b)
 scenarios/core/lifegain-triggers.yaml	single-lifegain-event-triggers-once-regardless-of-amount	fail	card	GAP in fdn/apothecary_stomper.rs: the modal enters trigger does nothing
@@ -4120,14 +4109,7 @@ scenarios/core/proliferate.yaml	plus-and-minus-counters-removed-in-pairs-on-nonc
 scenarios/core/protection.yaml	as-enters-choose-color-refuses-multicolored-and-protects-from-chosen-color	fail	card	GAP in gpt/order_of_the_stars.rs: the chosen color and its protection are left out
 scenarios/core/protection.yaml	protection-from-instant-and-sorcery-spells-stops-spells-not-creature-abilities	fail	card	GAP in ody/devoted_caretaker.rs: the ability does nothing; the engine has no protection from a card type (CR 702.16b)
 scenarios/core/protection.yaml	tattoo-ward-stays-attached-with-protection-from-enchantments-and-blocks-other-auras	fail	card	GAP in ody/tattoo_ward.rs: the ability does nothing; the engine has no protection from a card type (CR 702.16b)
-scenarios/core/prowess.yaml	artifact-and-enchantment-spells-trigger-and-stack	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
 scenarios/core/prowess.yaml	copying-a-spell-does-not-trigger-prowess	unsupported	adapter	step 4 pass_until: label keep
-scenarios/core/prowess.yaml	instant-spell-triggers-prowess	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
-scenarios/core/prowess.yaml	prowess-noncreature-only-excludes-artifact-creature-and-land	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
-scenarios/core/prowess.yaml	prowess-resolves-before-the-triggering-spell	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
-scenarios/core/prowess.yaml	prowess-resolves-even-if-spell-is-countered	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
-scenarios/core/prowess.yaml	prowess-resolves-independently-if-triggering-spell-is-countered	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
-scenarios/core/prowess.yaml	prowess-stacks-above-and-resolves-before-triggering-spell	fail	engine	A1.5dv: prowess is applied off the stack, so its trigger is never put there
 scenarios/core/rally.yaml	ally-ability-affects-only-allies-controlled-at-resolution	fail	card	GAP in fdn/high_fae_trickster.rs: no flash for other spells
 scenarios/core/rally.yaml	ally-enters-with-unmodified-pt-before-counter-trigger-resolves	partial	card	GAP in wwk/bojuka_brigand.rs: the "may" is left out
 scenarios/core/random-card-selection.yaml	exalted-flamer-random-graveyard-return-filters-type-single-and-empty-noop	unsupported	adapter	start in end

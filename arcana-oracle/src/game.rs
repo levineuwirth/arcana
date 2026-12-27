@@ -109,6 +109,7 @@ fn keyword(name: &str) -> Option<KeywordAbility> {
         "flash" => K::Flash,
         "defender" => K::Defender,
         "shroud" => K::Shroud,
+        "prowess" => K::Prowess,
         _ => return None,
     })
 }

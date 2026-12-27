@@ -65,6 +65,13 @@
 //! channels — only plain-data [`StateResponse`]s and command messages cross
 //! threads. This keeps all game state on one thread (no locking races) and
 //! satisfies the framework's bounds without touching the engine crates.
+//! The catalog itself is read-only and `Sync`: what is asked of it alone (a
+//! search, an import, a deck's legality) is answered beside the game
+//! ([`ask_catalog`]).
+//!
+//! ## Who can reach what
+//! On a LAN bind (`HOST=0.0.0.0`) the routes under [`guard_local_only`] answer
+//! the host machine only; every other route answers anyone on the network.
 
 use std::net::{IpAddr, SocketAddr};
 use std::path::PathBuf;
@@ -72,8 +79,8 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use arcana_web::cardsearch::{CardSearch, Found};
-use arcana_core::deck::{check_legality, builtin_formats, FormatSpec, LegalityReport};
+use arcana_web::cardsearch::CardSearch;
+use arcana_core::deck::{check_legality, builtin_formats, FormatSpec};
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
@@ -83,7 +90,7 @@ use arcana_web::review::{Look, Reviewer, Whose};
 use arcana_web::savedgame::GameStore;
 use arcana_web::{
     deck_identity_view, personalities, resolve_import, CombatSubmission, DeckIdentity,
-    DeckIdentityView, GameCore, ImportedDeck, MatchConfig, Personality, PlayerProfile,
+    GameCore, MatchConfig, PlayerProfile,
     StateResponse, Suggestion,
 };
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
@@ -120,23 +127,7 @@ enum Command {
     Activate { source: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     SetAutoPass { level: AutoPass, stops: Option<Stops>, reply: oneshot::Sender<StateResponse> },
     PassUntil { target: PassUntil, reply: oneshot::Sender<StateResponse> },
-    AllCardNames { reply: oneshot::Sender<Vec<String>> },
     Bottom { ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
-    Search { query: CardSearch, reply: oneshot::Sender<Result<Found, String>> },
-    Import { text: String, reply: oneshot::Sender<ImportedDeck> },
-    Legality {
-        main: Vec<(CardId, u32)>,
-        sideboard: Vec<(CardId, u32)>,
-        spec: FormatSpec,
-        reply: oneshot::Sender<LegalityReport>,
-    },
-    SampleDeck { reply: oneshot::Sender<Vec<CardId>> },
-    DeckIdentity {
-        deck: Vec<CardId>,
-        name: Option<String>,
-        reply: oneshot::Sender<DeckIdentityView>,
-    },
-    Personalities { reply: oneshot::Sender<Vec<Personality>> },
     Suggest { deep: bool, reply: oneshot::Sender<Vec<Suggestion>> },
     /// Replace the solo game with a saved one, taken up before its move `upto`.
     PlayOn {
@@ -195,7 +186,15 @@ struct AppState {
     /// What each kept game says of its two decks, read once a file.
     rows: Arc<arcana_web::deckrecord::RowCache>,
     reg: &'static CardRegistry,
+    /// Leave to work on a question about the catalog, for [`ask_catalog`].
+    asking: Arc<tokio::sync::Semaphore>,
 }
+
+/// How many questions about the catalog are worked on at once. Anyone on the
+/// network can ask them, and one can read every card, so the rest wait their
+/// turn: they leave cores for the games, and threads for the saved games and
+/// the library, which are read on the same pool.
+const CATALOG_QUESTIONS_AT_ONCE: usize = 2;
 
 /// Card-art proxy with a persistent on-disk cache. The browser requests
 /// `/art?name=…` from us instead of hammering Scryfall's rate-limited API
@@ -685,16 +684,42 @@ fn time_seed() -> u64 {
         .unwrap_or(0)
 }
 
-/// Answer a question about the catalog on the game thread. A panic drops the
-/// reply (the route answers 500) and leaves the worker and its game running.
-fn answer<T>(what: &str, reply: oneshot::Sender<T>, f: impl FnOnce() -> T) {
-    if let Ok(found) = arcana_web::contain(what, || Ok(f())) {
-        let _ = reply.send(found);
-    }
+/// Answer a question about the catalog, off the async threads and off the solo
+/// game's: the catalog never changes, so no game is needed to read it, and one
+/// that is thinking keeps nobody waiting. A panic ends this answer alone, with
+/// a 500 that does not repeat what the panic said.
+async fn ask_catalog<T: Send + 'static>(
+    app: &AppState, what: &'static str, f: impl FnOnce(&CardRegistry) -> T + Send + 'static,
+) -> Result<T, Response> {
+    let failed = || (StatusCode::INTERNAL_SERVER_ERROR,
+        err(format!("the server could not answer this ({what})"))).into_response();
+    let leave = app.asking.clone().acquire_owned().await.map_err(|_| failed())?;
+    let reg = app.reg;
+    tokio::task::spawn_blocking(move || {
+        // Held by the work and not by the request: whoever asked may be gone
+        // before it is done. A panic gives it back too.
+        let _leave = leave;
+        f(reg)
+    }).await.map_err(|e| {
+        eprintln!("[arcana-web] {what}: {e}");
+        failed()
+    })
+}
+
+/// Every card's name, once each and in order.
+fn all_card_names(reg: &CardRegistry) -> Vec<String> {
+    let mut names: Vec<String> = reg.iter()
+        .filter_map(|(_, def)| reg.interner().resolve(def.name).map(|s| s.to_string()))
+        .filter(|s| !s.is_empty())
+        .collect();
+    names.sort();
+    names.dedup();
+    names
 }
 
 /// The SOLO game worker thread: owns the single local [`GameCore`] (vs the bot)
-/// and serves its commands sequentially. Networked matches do NOT go through
+/// and serves its commands sequentially. Questions about the catalog do not come
+/// here ([`ask_catalog`] answers them). Networked matches do NOT go through
 /// here — each runs on its own thread (see [`arcana_web::matchmaking`]) — so the
 /// solo bot's thinking can't block networked play and vice versa.
 fn run_worker(
@@ -710,9 +735,8 @@ fn run_worker(
     // Likewise the player's stops.
     let mut stops = Stops::default();
 
-    // Panic containment (W-3/C-3): every arm goes through `contain`, a catalog
-    // question by way of [`answer`], so an engine invariant panic answers one
-    // request with an error instead of killing this thread (which previously
+    // Panic containment (W-3/C-3): every arm goes through `contain`, so an
+    // engine invariant panic answers one request with an error instead of killing this thread (which previously
     // left EVERY solo endpoint on `worker_gone` 500s until a server restart).
     // Sound because `Session::apply` steps a CLONE — the pre-action state
     // survives a panic.
@@ -769,33 +793,11 @@ fn run_worker(
                     let _ = reply.send(s);
                 }
             }
-            Command::AllCardNames { reply } => answer(WHAT, reply, || {
-                let r = core.registry();
-                let mut names: Vec<String> = r.iter()
-                    .filter_map(|(_, def)| r.interner().resolve(def.name).map(|s| s.to_string()))
-                    .filter(|s| !s.is_empty())
-                    .collect();
-                names.sort();
-                names.dedup();
-                names
-            }),
             Command::Bottom { ids, reply } => {
                 let res = arcana_web::contain(WHAT,
                     || core.bottom_cards(ids).map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
-            Command::Search { query, reply } =>
-                answer(WHAT, reply, || arcana_web::cardsearch::find(core.registry(), &query)),
-            Command::Import { text, reply } =>
-                answer(WHAT, reply, || resolve_import(core.registry(), &text)),
-            Command::Legality { main, sideboard, spec, reply } =>
-                answer(WHAT, reply, || check_legality(&main, &sideboard, &spec, core.registry())),
-            Command::SampleDeck { reply } =>
-                answer(WHAT, reply, || arcana_ai::deckeval::sample_deck(reg, arcana_web::DECK_SEED)),
-            Command::DeckIdentity { deck, name, reply } =>
-                answer(WHAT, reply, || deck_identity_view(core.registry(), &deck, name)),
-            Command::Personalities { reply } =>
-                answer(WHAT, reply, || personalities(core.registry())),
             Command::Suggest { deep, reply } => {
                 let _ = reply.send(
                     arcana_web::contain(WHAT, || Ok(core.suggest(deep))).unwrap_or_default());
@@ -1130,13 +1132,9 @@ async fn post_import(State(app): State<AppState>, body: String) -> Response {
             return (StatusCode::BAD_REQUEST, err(format!("invalid /import body: {e}"))).into_response()
         }
     };
-    let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::Import { text: req.text, reply }).is_err() {
-        return worker_gone();
-    }
-    match rx.await {
-        Ok(deck) => Json(deck).into_response(),
-        Err(_) => worker_gone(),
+    match ask_catalog(&app, "a deck to import", move |reg| resolve_import(reg, &req.text)).await {
+        Ok(found) => Json(found).into_response(),
+        Err(e) => e,
     }
 }
 
@@ -1147,15 +1145,9 @@ async fn post_legality(State(app): State<AppState>, body: String) -> Response {
             return (StatusCode::BAD_REQUEST, err(format!("invalid /legality body: {e}"))).into_response()
         }
     };
-    let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::Legality {
-        main: req.main, sideboard: req.sideboard, spec: req.spec, reply,
-    }).is_err() {
-        return worker_gone();
-    }
-    match rx.await {
-        Ok(report) => Json(report).into_response(),
-        Err(_) => worker_gone(),
+    match ask_catalog(&app, "a deck's legality", move |reg| check_legality(&req.main, &req.sideboard, &req.spec, reg)).await {
+        Ok(found) => Json(found).into_response(),
+        Err(e) => e,
     }
 }
 
@@ -1648,15 +1640,9 @@ async fn post_art_warm_all(State(app): State<AppState>) -> Response {
     if app.art.warm.running.swap(true, Ordering::SeqCst) {
         return Json(app.art.warm_status()).into_response(); // already running
     }
-    // The registry lives on the game worker thread — ask it for every name.
-    let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::AllCardNames { reply }).is_err() {
-        app.art.warm.running.store(false, Ordering::SeqCst);
-        return worker_gone();
-    }
-    let names = match rx.await {
-        Ok(n) => n,
-        Err(_) => { app.art.warm.running.store(false, Ordering::SeqCst); return worker_gone(); }
+    let names = match ask_catalog(&app, "the card names", all_card_names).await {
+        Ok(names) => names,
+        Err(e) => { app.art.warm.running.store(false, Ordering::SeqCst); return e; }
     };
     app.art.warm.total.store(names.len(), Ordering::SeqCst);
     app.art.warm.done.store(0, Ordering::SeqCst);
@@ -1839,25 +1825,17 @@ async fn post_search(State(app): State<AppState>, body: String) -> Response {
     // (the catalog is some twenty thousand cards); the count is not.
     let mut query: CardSearch = serde_json::from_str(&body).unwrap_or_default();
     query.limit = Some(query.limit.unwrap_or(200).min(2000));
-    let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::Search { query, reply }).is_err() {
-        return worker_gone();
-    }
-    match rx.await {
+    match ask_catalog(&app, "a card search", move |reg| arcana_web::cardsearch::find(reg, &query)).await {
         Ok(Ok(found)) => Json(found).into_response(),
         Ok(Err(why)) => (StatusCode::BAD_REQUEST, err(why)).into_response(),
-        Err(_) => worker_gone(),
+        Err(e) => e,
     }
 }
 
 async fn get_sample_deck(State(app): State<AppState>) -> Response {
-    let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::SampleDeck { reply }).is_err() {
-        return worker_gone();
-    }
-    match rx.await {
-        Ok(ids) => Json(ids).into_response(),
-        Err(_) => worker_gone(),
+    match ask_catalog(&app, "the sample deck", |reg| arcana_ai::deckeval::sample_deck(reg, arcana_web::DECK_SEED)).await {
+        Ok(found) => Json(found).into_response(),
+        Err(e) => e,
     }
 }
 
@@ -1870,13 +1848,9 @@ async fn get_sample_deck(State(app): State<AppState>) -> Response {
 /// derived identity. The frontend renders them as gallery cards; selecting one
 /// fills the opponent seat of the posted `MatchConfig`.
 async fn get_personalities(State(app): State<AppState>) -> Response {
-    let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::Personalities { reply }).is_err() {
-        return worker_gone();
-    }
-    match rx.await {
-        Ok(roster) => Json(roster).into_response(),
-        Err(_) => worker_gone(),
+    match ask_catalog(&app, "the opponents", personalities).await {
+        Ok(found) => Json(found).into_response(),
+        Err(e) => e,
     }
 }
 
@@ -1889,13 +1863,9 @@ async fn post_deck_identity(State(app): State<AppState>, body: String) -> Respon
         name: Option<String>,
     }
     let req: Req = serde_json::from_str(&body).unwrap_or_default();
-    let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::DeckIdentity { deck: req.deck, name: req.name, reply }).is_err() {
-        return worker_gone();
-    }
-    match rx.await {
-        Ok(identity) => Json(identity).into_response(),
-        Err(_) => worker_gone(),
+    match ask_catalog(&app, "a deck's identity", move |reg| deck_identity_view(reg, &req.deck, req.name)).await {
+        Ok(found) => Json(found).into_response(),
+        Err(e) => e,
     }
 }
 
@@ -2067,6 +2037,7 @@ fn build_state(
         library: Arc::new(arcana_web::library::Library::new(library_dir)),
         rows: Arc::default(),
         reg,
+        asking: Arc::new(tokio::sync::Semaphore::new(CATALOG_QUESTIONS_AT_ONCE)),
     }
 }
 
@@ -2303,15 +2274,94 @@ mod http_tests {
         let named = body("\nenum Command {").lines()
             .filter(|l| l.strip_prefix("    ").is_some_and(|l| l.starts_with(|c: char| c.is_ascii_uppercase()))).count();
         assert_eq!(arms.len(), named, "one arm a command");
-        let bare: Vec<&str> = arms.iter().filter(|a| !a.contains("contain(") && !a.contains("answer("))
+        let bare: Vec<&str> = arms.iter().filter(|a| !a.contains("contain("))
             .map(|a| a.split([' ', '(']).next().unwrap()).collect();
         assert!(bare.is_empty(), "run outside contain: {bare:?}");
     }
 
+    /// Every question about the catalog alone, as anyone on the network asks it.
+    fn catalog_questions(deck: &[CardId]) -> [(&'static str, &'static str, String); 6] {
+        let main: Vec<(CardId, u32)> = deck.iter().map(|&id| (id, 1)).collect();
+        [
+            ("POST", "/search", "{}".into()),
+            ("POST", "/import", serde_json::json!({ "text": "4 Forest" }).to_string()),
+            ("POST", "/legality", serde_json::json!({ "main": main, "sideboard": [], "spec": builtin_formats()[0] }).to_string()),
+            ("GET", "/sample-deck", String::new()),
+            ("POST", "/deck-identity", serde_json::json!({ "deck": deck }).to_string()),
+            ("GET", "/personalities", String::new()),
+        ]
+    }
+
+    /// The solo game answers nobody here: its commands are taken in and never
+    /// read, as while the bot thinks. Every question about the catalog is
+    /// answered all the same.
+    #[tokio::test]
+    async fn catalog_questions_do_not_wait_for_the_solo_game() {
+        let mut s = server("busy", false);
+        let mut state = build_state(catalog(), s.dir.join("art"), None, None, None, Some(s.dir.join("library")));
+        let (tx, mut unread) = mpsc::unbounded_channel();
+        state.tx = tx;
+        s.app = router(state.clone());
+        let soon = Duration::from_secs(20);
+        for (method, uri, body) in catalog_questions(&good_deck()) {
+            let (status, said) = tokio::time::timeout(soon, send(&s, LAN_PEER, method, uri, body)).await
+                .unwrap_or_else(|_| panic!("{uri} waited for the solo game"));
+            assert_eq!(status, StatusCode::OK, "{uri}: {said}");
+            assert!(said.len() > 2, "{uri} said nothing: {said}");
+        }
+        // The seventh: what the art download asks, without the download.
+        let names = tokio::time::timeout(soon, ask_catalog(&state, "the card names", all_card_names)).await.unwrap().unwrap();
+        assert!(names.len() > 1000 && names.windows(2).all(|w| w[0] < w[1]), "{} names", names.len());
+        assert!(unread.try_recv().is_err(), "the solo game was asked");
+        // And the game itself does wait, so the test would have seen it.
+        let state = tokio::time::timeout(Duration::from_millis(200), send(&s, LOOPBACK, "GET", "/state", ""));
+        assert!(state.await.is_err(), "the solo game answered");
+    }
+
+    /// Only so many questions are worked on at once, however many are asked,
+    /// and one that panics gives its place back. Its panic is not repeated to
+    /// whoever asked.
+    #[tokio::test]
+    async fn catalog_questions_take_turns_and_a_panic_gives_its_turn_back() {
+        let s = server("turns", false);
+        let state = build_state(catalog(), s.dir.join("art"), None, None, None, Some(s.dir.join("library")));
+        for _ in 0..CATALOG_QUESTIONS_AT_ONCE + 1 {
+            let resp = ask_catalog(&state, "a test", |_| -> () { panic!("private to the host") }).await.unwrap_err();
+            assert_eq!(resp.status(), StatusCode::INTERNAL_SERVER_ERROR);
+            let said = axum::body::to_bytes(resp.into_body(), 1 << 16).await.unwrap();
+            assert!(!String::from_utf8_lossy(&said).contains("private"), "{said:?}");
+        }
+        let (now, most) = (Arc::new(AtomicUsize::new(0)), Arc::new(AtomicUsize::new(0)));
+        let asked: Vec<_> = (0..12).map(|_| {
+            let (state, now, most) = (state.clone(), now.clone(), most.clone());
+            tokio::spawn(async move {
+                ask_catalog(&state, "a test", move |_| {
+                    most.fetch_max(now.fetch_add(1, Ordering::SeqCst) + 1, Ordering::SeqCst);
+                    std::thread::sleep(Duration::from_millis(20));
+                    now.fetch_sub(1, Ordering::SeqCst);
+                }).await.is_ok()
+            })
+        }).collect();
+        for a in asked { assert!(a.await.unwrap()); }
+        assert_eq!(most.load(Ordering::SeqCst), CATALOG_QUESTIONS_AT_ONCE);
+    }
+
+    /// A LAN peer may ask about the catalog, and may not start the download of
+    /// every card's art, which asks for the names.
+    #[tokio::test]
+    async fn a_lan_peer_can_ask_about_the_catalog_and_not_download_it() {
+        let s = server("reach", false);
+        for (method, uri, body) in catalog_questions(&good_deck()) {
+            let (status, said) = send(&s, LAN_PEER, method, uri, body).await;
+            assert_eq!(status, StatusCode::OK, "{uri}: {said}");
+        }
+        let (status, said) = send(&s, LAN_PEER, "POST", "/art/warm-all", "").await;
+        assert_eq!(status, StatusCode::FORBIDDEN, "{said}");
+    }
+
     /// A card no catalog question can be asked about: its mana value
     /// overflows. Each question that reads it answers 500, and the solo game
-    /// is still there. Uncontained, the first one ended the game thread and
-    /// every solo route answered 500 until the server was restarted.
+    /// is still there, as is the next question.
     #[tokio::test]
     #[cfg_attr(not(debug_assertions), ignore = "the card panics only where overflow is checked")]
     async fn a_catalog_question_that_panics_leaves_the_solo_game_running() {
@@ -2343,6 +2393,7 @@ mod http_tests {
         ] {
             let (status, said) = send(&s, LAN_PEER, method, uri, body).await;
             assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR, "{uri}: {said}");
+            assert!(said.contains("could not answer") && !said.contains("overflow"), "{uri}: {said}");
             let (status, after) = send(&s, LOOPBACK, "GET", "/state", "").await;
             assert_eq!(status, StatusCode::OK, "after {uri}: {after}");
         }
@@ -2351,8 +2402,8 @@ mod http_tests {
     }
 
     /// A search that nests without end is refused, and the server is still
-    /// there. Reading it used to overflow the game thread's stack, which ends
-    /// the process: `contain` holds a panic, not that.
+    /// there. Reading it used to overflow its thread's stack, which ends the
+    /// process: a panic can be contained, that cannot.
     #[tokio::test]
     async fn a_search_that_nests_without_end_is_refused() {
         let s = server("nesting", false);
