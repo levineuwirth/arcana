@@ -16,7 +16,8 @@ use std::borrow::Cow;
 use std::cell::{LazyCell, OnceCell};
 
 use super::*;
-use crate::actions::{AdditionalCostPayment, CastFace, CastModifier, CostReductions};
+use crate::actions::{AdditionalCostPayment, CastFace, CastModifier, CostReductions, ManaPaymentPlan};
+use crate::collections::HashSet;
 use crate::effects::KeywordAbility;
 use crate::mana::{ManaCost, ManaCostComponent};
 use crate::objects::{Characteristics, GameObject};
@@ -350,20 +351,19 @@ pub(super) fn cast_variants(
                 let with_x = x_value.map_or(Cow::Borrowed(base), |x| Cow::Owned(base.with_x_expanded(x)));
                 for (cost, additional_costs) in &extra.totals(&with_x) {
                     let life = life_left_to_pay(state, player, additional_costs);
-                    let mut pay = |cost: &ManaCost, cost_reductions: &CostReductions| {
-                        for plan in enumerate_payment_plans(cost, pool, life, None, &ctx) {
-                            for targets in targets.iter() {
-                                out.push(Action::CastSpell {
-                                    object_id: id,
-                                    targets: targets.clone(),
-                                    modes: modes.clone(),
-                                    mana_payment: plan.clone(),
-                                    additional_costs: additional_costs.clone(),
-                                    x_value,
-                                    cast_modifier: how,
-                                    cost_reductions: cost_reductions.clone(),
-                                });
-                            }
+                    let plans = |cost: &ManaCost| enumerate_payment_plans(cost, pool, life, None, &ctx);
+                    let mut list = |plan: &ManaPaymentPlan, cost_reductions: &CostReductions| {
+                        for targets in targets.iter() {
+                            out.push(Action::CastSpell {
+                                object_id: id,
+                                targets: targets.clone(),
+                                modes: modes.clone(),
+                                mana_payment: plan.clone(),
+                                additional_costs: additional_costs.clone(),
+                                x_value,
+                                cast_modifier: how,
+                                cost_reductions: cost_reductions.clone(),
+                            });
                         }
                     };
                     let generic = generic_total(cost) as usize;
@@ -374,37 +374,54 @@ pub(super) fn cast_variants(
                             if let AdditionalCostPayment::ExileFromGraveyard(ids) = payment { taken.extend(ids); }
                         }
                         for cards in some_or_none(generic, |most| enumerate_delve_subsets(state, player, most, &taken)) {
-                            pay(&reduce_generic_cost(cost, cards.len() as u32),
-                                &CostReductions { delve_exiles: Some(cards), ..Default::default() });
+                            let plans = plans(&reduce_generic_cost(cost, cards.len() as u32));
+                            let exiled = CostReductions { delve_exiles: Some(cards), ..Default::default() };
+                            for plan in &plans { list(plan, &exiled); }
                         }
                         continue;
                     }
-                    pay(cost, &CostReductions::default());
+                    for plan in &plans(cost) { list(plan, &CostReductions::default()); }
                     if convoke && !improvise {
                         let most = total_pips(cost) as usize;
                         let owed = least_mana(cost);
-                        for creatures in some_or_none(most, |most| enumerate_convoke_subsets(state, player, most)) {
-                            // Too few to pay, whatever each pays for.
-                            if creatures.len() + pool.total() < owed { continue; }
-                            for assignment in enumerate_convoke_assignments(state, &creatures) {
-                                let Some(cost) = reduce_cost_by_convoke(cost, &assignment) else { continue };
+                        for creatures in enumerate_convoke_subsets(state, player, most) {
+                            // Listed above, or too few to pay, whatever each
+                            // pays for.
+                            if creatures.is_empty() || creatures.len() + pool.total() < owed { continue; }
+                            // Which symbol each pays changes nothing that
+                            // happens later, so what is spent beside them is
+                            // listed once.
+                            let mut spent = HashSet::default();
+                            for (assignment, cost) in enumerate_convoke_payments(state, &creatures, cost) {
                                 let taps = creatures.iter().zip(&assignment)
                                     .map(|(&creature, &payment)| crate::actions::ConvokeAssignment { creature, payment })
                                     .collect();
-                                pay(&cost, &CostReductions { convoke_taps: Some(taps), ..Default::default() });
+                                let tapped = CostReductions { convoke_taps: Some(taps), ..Default::default() };
+                                for plan in &plans(&cost) {
+                                    if spent.insert(what_it_spends(plan)) { list(plan, &tapped); }
+                                }
                             }
                         }
                     }
                     if improvise && !convoke {
-                        for artifacts in some_or_none(generic, |most| enumerate_improvise_subsets(state, player, most)) {
-                            pay(&reduce_generic_cost(cost, artifacts.len() as u32),
-                                &CostReductions { improvise_taps: Some(artifacts), ..Default::default() });
+                        for artifacts in enumerate_improvise_subsets(state, player, generic) {
+                            if artifacts.is_empty() { continue; }
+                            let plans = plans(&reduce_generic_cost(cost, artifacts.len() as u32));
+                            let tapped = CostReductions { improvise_taps: Some(artifacts), ..Default::default() };
+                            for plan in &plans { list(plan, &tapped); }
                         }
                     }
                 }
             }
         }
     }
+}
+
+/// What a payment takes from the player: the units of mana, and the life.
+fn what_it_spends(plan: &ManaPaymentPlan) -> (Vec<usize>, u32) {
+    let mut units: Vec<usize> = plan.assignments.iter().map(|a| a.pool_index).collect();
+    units.sort_unstable();
+    (units, plan.life_paid())
 }
 
 /// The subsets of at most `most`, or only the empty one when nothing can be

@@ -12280,14 +12280,10 @@ mod tests {
         s.turn.step = crate::turn::Step::Main;
 
         let actions = crate::legal_actions::legal_actions(&s, &registry);
+        // Tapping nothing is the normal cast, and is listed as that.
         let zero_convoke = actions.iter().find(|a| matches!(a,
-            Action::CastSpell {
-                object_id,
-                cost_reductions: crate::actions::CostReductions {
-                    convoke_taps: Some(v), ..
-                },
-                ..
-            } if *object_id == src && v.is_empty()))
+            Action::CastSpell { object_id, cost_reductions, .. }
+            if *object_id == src && *cost_reductions == Default::default()))
             .expect("zero-convoke cast must be among legal actions")
             .clone();
         let (s, _) = step(s, zero_convoke, &registry);
@@ -12496,9 +12492,9 @@ mod tests {
 
     #[test]
     fn legal_actions_enumerates_convoke_subsets() {
-        // Convoke spell {1}{U}, 2 untapped blue creatures, no mana.
-        // Expect multiple convoke actions covering different
-        // assignments (both generic, one generic + one U, both U).
+        // Convoke spell {1}{U}, 2 untapped blue creatures, {U} in the
+        // pool. Expect either creature with the mana and both creatures,
+        // each set once whichever of them pays for {U}.
         let mut registry = CardRegistry::new();
         let convoke_card = register_convoke_spell(
             &mut registry, "Convoke-1U", "{1}{U}");
@@ -12533,6 +12529,7 @@ mod tests {
             let obj = state_allocate_creature(&mut s, 0, card_id, &registry);
             let _ = obj;
         }
+        give_mana(&mut s, 0, "{U}");
         s.priority.give_to(0);
         s.turn.phase = crate::turn::Phase::PreCombatMain;
         s.turn.step = crate::turn::Step::Main;
@@ -12546,9 +12543,8 @@ mod tests {
                 },
                 ..
             } if *object_id == src && !v.is_empty())).collect();
-        assert!(convoke_non_empty.len() >= 2,
-            "multiple convoke actions must be enumerated (got {})",
-            convoke_non_empty.len());
+        assert_eq!(convoke_non_empty.len(), 3,
+            "one convoke action for each set of creatures: {convoke_non_empty:#?}");
     }
 
     fn state_allocate_creature(
@@ -12942,14 +12938,10 @@ mod tests {
         s.turn.phase = crate::turn::Phase::PreCombatMain;
         s.turn.step = crate::turn::Step::Main;
         let actions = crate::legal_actions::legal_actions(&s, &registry);
+        // Tapping nothing is the normal cast, and is listed as that.
         let zero = actions.iter().find(|a| matches!(a,
-            Action::CastSpell {
-                object_id,
-                cost_reductions: crate::actions::CostReductions {
-                    improvise_taps: Some(v), ..
-                },
-                ..
-            } if *object_id == src && v.is_empty()))
+            Action::CastSpell { object_id, cost_reductions, .. }
+            if *object_id == src && *cost_reductions == Default::default()))
             .expect("zero-improvise cast must be legal")
             .clone();
         let (s, _) = step(s, zero, &registry);

@@ -2476,107 +2476,60 @@ fn enumerate_convoke_subsets(
     )
 }
 
-/// Enumerate every payment assignment over `subset`. Each creature
-/// in the subset independently chooses one of its eligible payment
-/// options (Generic, or Color(c) for each of its colors). Returns
-/// the full Cartesian product — the caller filters by pip-coherence.
+/// The ways `creatures`, all of them tapped, can pay part of `cost`: what
+/// each pays for, and the cost that is left. Each creature pays for {1} or
+/// for one mana of a color it has (CR 702.51b), and never for more than the
+/// cost asks. One way is listed for each cost that can be left, the first in
+/// the order of [`crate::engine::convoke_eligible_payments`] by creature;
+/// which of the creatures pays for which symbol changes nothing that happens
+/// later.
 ///
-/// A multicolored creature contributes multiple options, which is
-/// the AI's real decision ("save the multicolor for flexibility vs.
-/// pay the colored pip with it"). Do NOT canonicalize here.
-fn enumerate_convoke_assignments(
+/// Creatures pay for generic and colored symbols only. A hybrid, Phyrexian,
+/// colorless or snow symbol is left for mana to pay.
+fn enumerate_convoke_payments(
     state: &GameState,
-    subset: &[ObjectId],
-) -> Vec<Vec<crate::actions::ConvokePayment>> {
-    use crate::actions::ConvokePayment;
-    let per_creature: Vec<Vec<ConvokePayment>> = subset.iter()
-        .map(|&id| {
-            state.characteristics_view(id)
-                .map(|c| crate::engine::convoke_eligible_payments(&c))
-                .unwrap_or_else(|| vec![ConvokePayment::Generic])
-        })
-        .collect();
-
-    let mut out: Vec<Vec<ConvokePayment>> = vec![Vec::new()];
-    for options in &per_creature {
-        let mut next = Vec::with_capacity(out.len() * options.len());
-        for partial in &out {
-            for opt in options {
-                let mut extended = partial.clone();
-                extended.push(*opt);
-                next.push(extended);
+    creatures: &[ObjectId],
+    cost: &crate::mana::ManaCost,
+) -> Vec<(Vec<crate::actions::ConvokePayment>, crate::mana::ManaCost)> {
+    let mut ways = vec![(Vec::new(), cost.clone())];
+    for &id in creatures {
+        let options = state.characteristics_view(id)
+            .map(|c| crate::engine::convoke_eligible_payments(&c))
+            .unwrap_or_else(|| vec![crate::actions::ConvokePayment::Generic]);
+        let mut next: Vec<(Vec<_>, crate::mana::ManaCost)> = Vec::new();
+        for (paid, left) in &ways {
+            for &payment in &options {
+                let Some(left) = less_one_symbol(left, payment) else { continue };
+                if next.iter().any(|(_, seen)| *seen == left) { continue; }
+                let mut paid = paid.clone();
+                paid.push(payment);
+                next.push((paid, left));
             }
         }
-        out = next;
+        ways = next;
     }
-    out
+    ways
 }
 
-/// Subtract a convoke assignment's payments from `cost`. Returns
-/// `None` if the assignment over-pays (pays more of some color than
-/// the cost has, or more generic than the cost has). Otherwise
-/// returns the post-convoke cost, which still needs mana-solving.
-///
-/// Phase 2 limit: only simple costs (Generic + Colored) are
-/// supported. Hybrid / Phyrexian / monohybrid costs return `None` —
-/// the convoke-hybrid case is flagged as a Phase 2-B follow-up.
-fn reduce_cost_by_convoke(
+/// `cost` without what one creature's `payment` covers, from the left.
+/// `None` when it asks for nothing of the kind.
+fn less_one_symbol(
     cost: &crate::mana::ManaCost,
-    assignment: &[crate::actions::ConvokePayment],
+    payment: crate::actions::ConvokePayment,
 ) -> Option<crate::mana::ManaCost> {
     use crate::actions::ConvokePayment;
-    use crate::mana::ManaCostComponent;
-
-    let mut generic_paid: u32 = 0;
-    let mut color_paid: crate::collections::HashMap<crate::types::ManaColor, u32> =
-        crate::collections::HashMap::default();
-    for p in assignment {
-        match p {
-            ConvokePayment::Generic => generic_paid += 1,
-            ConvokePayment::Color(c) => {
-                *color_paid.entry(*c).or_insert(0) += 1;
-            }
-        }
+    use crate::mana::ManaCostComponent as C;
+    let at = cost.components.iter().position(|c| match (c, payment) {
+        (C::Generic(n), ConvokePayment::Generic) => *n > 0,
+        (C::Colored(c), ConvokePayment::Color(paid)) => c.to_mana() == paid,
+        _ => false,
+    })?;
+    let mut left = cost.clone();
+    match &mut left.components[at] {
+        C::Generic(n) if *n > 1 => *n -= 1,
+        _ => { left.components.remove(at); }
     }
-
-    let mut out = cost.clone();
-    // Reduce generic first.
-    let mut remaining_generic = generic_paid;
-    out.components.retain_mut(|c| {
-        if remaining_generic == 0 { return true; }
-        if let ManaCostComponent::Generic(n) = c {
-            if *n <= remaining_generic {
-                remaining_generic -= *n;
-                false
-            } else {
-                *n -= remaining_generic;
-                remaining_generic = 0;
-                true
-            }
-        } else {
-            true
-        }
-    });
-    if remaining_generic > 0 { return None; }
-
-    // Reduce colored pips per color.
-    for (mana_color, count) in &color_paid {
-        let mut to_remove = *count;
-        let target_color = mana_color.as_color()?;
-        out.components.retain_mut(|c| {
-            if to_remove == 0 { return true; }
-            if let ManaCostComponent::Colored(cc) = c {
-                if *cc == target_color {
-                    to_remove -= 1;
-                    return false;
-                }
-            }
-            true
-        });
-        if to_remove > 0 { return None; }
-    }
-
-    Some(out)
+    Some(left)
 }
 
 /// Total non-X pip count in `cost`. Used as upper bound on convoke
