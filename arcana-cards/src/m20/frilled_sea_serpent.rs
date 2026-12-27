@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Frilled Sea Serpent — `{4}{U}{U}` 4/6 blue Serpent. "{5}{U}{U}: This
 //! creature can't be blocked this turn."
-//!
-//! GAP: "Can't be blocked this turn" is not expressible as an Effect variant.
-//! No Effect::CantBeBlocked or equivalent exists in the catalog.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -52,9 +50,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No Effect::CantBeBlocked variant — "can't be blocked" evasion not modeled.
-    Vec::new()
+    vec![Effect::CantBeBlocked {
+        target: ctx.source,
+        duration: Duration::EndOfTurn,
+    }]
 }

@@ -14,13 +14,11 @@
 //! {2}{R}: This creature deals 1 damage to any target. A creature dealt damage
 //! this way can't block this turn.
 //! The back-face {2}{R} damage activated ability is wired (face_gate Some(1)).
-//! GAP: "A creature dealt damage this way can't block this turn" rider not
-//!   expressible — no Effect that makes a creature dealt damage by this ability
-//!   unable to block (CantBeBlocked is evasion, not a block-prevention on the target).
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
@@ -124,7 +122,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             // Back face: {2}{R}: This creature deals 1 damage to any target (face 1).
-            // GAP: the "can't block this turn" rider on the damaged creature is omitted.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{R}: This creature deals 1 damage to any target. A creature dealt damage this way can't block this turn.".into(),
                 cost: ActivationCost {
@@ -167,7 +164,7 @@ fn front_shoot(
 }
 
 fn back_shoot(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -180,13 +177,23 @@ fn back_shoot(
             ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
         },
     };
-    // GAP: "A creature dealt damage this way can't block this turn" is omitted —
-    // no Effect makes the damaged creature unable to block.
-    vec![Effect::DealDamage {
+    // A creature dealt this damage can't block this turn.
+    let creature = match &dt {
+        DamageTarget::Object(id) if state.objects.get(*id).is_some_and(|o| o.is_creature()) => Some(*id),
+        _ => None,
+    };
+    let mut effects = vec![Effect::DealDamage {
+        source: ctx.source,
         target: dt,
         amount: 1,
-        source: ctx.source,
-    }]
+    }];
+    if let Some(id) = creature {
+        effects.push(Effect::ForbidBlocking {
+            target: id,
+            duration: Duration::EndOfTurn,
+        });
+    }
+    effects
 }
 
 fn iif_no_spells(state: &GameState, _source: ObjectId, _you: PlayerId, _reg: &CardRegistry) -> bool {

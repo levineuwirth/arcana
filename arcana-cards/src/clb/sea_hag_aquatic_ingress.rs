@@ -3,7 +3,6 @@
 //! Sea Hag // Aquatic Ingress — `{4}{U}` // `{2}{U}` blue Adventure creature.
 //! Creature: 3/5 Hag. When this creature enters, creatures opponents control get -4/-0 until end of turn.
 //! Adventure (Aquatic Ingress — Instant): Up to two target creatures each get +1/+0 until end of turn and can't be blocked this turn.
-//! GAP: "can't be blocked this turn" — unblockable effect not in catalog.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -46,10 +45,12 @@ fn etb_debuff(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec
 }
 
 fn aquatic_ingress_resolve(_state: &GameState, entry: &StackEntry, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "can't be blocked this turn" — unblockable not in catalog
-    entry.targets.targets.iter().filter_map(|t| {
+    let mut effects = Vec::new();
+    for t in &entry.targets.targets {
         if let TargetChoice::Object(id) = t {
-            Some(Effect::Pump { target: *id, power: 1, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![] })
-        } else { None }
-    }).collect()
+            effects.push(Effect::Pump { target: *id, power: 1, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![] });
+            effects.push(Effect::CantBeBlocked { target: *id, duration: Duration::EndOfTurn });
+        }
+    }
+    effects
 }

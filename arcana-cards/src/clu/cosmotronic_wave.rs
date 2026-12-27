@@ -2,11 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Cosmotronic Wave — `{3}{R}` sorcery. "Cosmotronic Wave deals 1 damage
 //! to each creature your opponents control. Creatures your opponents
-//! control can't block this turn." The can't-block clause has no catalog
-//! Effect, so only the damage is emitted.
+//! control can't block this turn." Each of those creatures is forbidden to
+//! block until end of turn.
+//! GAP: a creature that arrives later may block (CR 611.2c); a filtered
+//! effect installed by a spell dies with the spell (A1.5lz).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -36,18 +39,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "can't block this turn" has no catalog Effect variant.
-    let targets = script::ids_matching(
+    let theirs = script::ids_matching(
         state,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
         entry.controller,
     );
-    vec![Effect::ForEach {
-        targets,
+    let mut effects = vec![Effect::ForEach {
+        targets: theirs.clone(),
         effect: Box::new(Effect::DealDamage {
             source: entry.source,
             target: DamageTarget::Object(NULL_OBJECT_ID),
             amount: 1,
         }),
-    }]
+    }];
+    // "Creatures your opponents control can't block this turn."
+    // GAP: a creature that arrives later may block (CR 611.2c). A filtered
+    // effect would cover it, but one installed by a spell dies with the
+    // spell (A1.5lz).
+    effects.extend(theirs.into_iter().map(|id| Effect::ForbidBlocking {
+        target: id,
+        duration: Duration::EndOfTurn,
+    }));
+    effects
 }

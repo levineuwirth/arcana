@@ -5,12 +5,9 @@
 //! can't be blocked this turn. At the beginning of the next end step,
 //! return that creature to its owner's hand. If you do, each opponent
 //! loses 2 life."
-//!
-//! GAP: "can't be blocked this turn" — no Effect variant for making a
-//! creature unblockable. Emitting ReturnToHand at next end step and
-//! opponent life loss; the unblockable component is a GAP.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -70,8 +67,11 @@ fn on_attack(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "can't be blocked this turn" — no Effect variant for unblockable.
     let mut effects = vec![
+        Effect::CantBeBlocked {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
         // Return to hand at next end step
         Effect::DelayedAction {
             source: *id,

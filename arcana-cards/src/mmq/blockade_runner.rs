@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Blockade Runner — `{3}{U}` 2/2 blue Merfolk.
 //! "{U}: This creature can't be blocked this turn."
-//! GAP: "can't be blocked" — no Effect variant for granting unblockability; only
-//! ForbidAttacking/ForbidBlocking exist. No "GrantUnblockable" variant.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -51,9 +50,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn grant_unblockable(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked" — no Effect variant for granting unblockability this turn.
-    Vec::new()
+    vec![Effect::CantBeBlocked {
+        target: ctx.source,
+        duration: Duration::EndOfTurn,
+    }]
 }

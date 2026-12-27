@@ -3,10 +3,11 @@
 //! Shrouded Serpent — `{4}{U}{U}{U}` 4/4 Creature — Serpent.
 //! Whenever this creature attacks, defending player may pay {4}. If that player doesn't,
 //! this creature can't be blocked this turn.
-//! GAP: OptionalPayment polarity — "Z unless they pay" shape; "can't be blocked" not in catalog.
+//! "Z unless they pay" shape: an OptionalPayment whose unpaid branch is the evasion.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -55,11 +56,13 @@ fn on_attack(
         return Vec::new();
     };
     // "Z unless they pay" polarity: punishment in else_effect; then is no-op
-    // GAP: "can't be blocked" not in catalog
     vec![Effect::OptionalPayment {
         chooser: defending,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{4}").expect("valid cost")),
         then: Box::new(Effect::Sequence(vec![])), // paid → no effect
-        else_effect: Some(Box::new(Effect::Sequence(vec![]))), // GAP: can't be blocked
+        else_effect: Some(Box::new(Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        })),
     }]
 }

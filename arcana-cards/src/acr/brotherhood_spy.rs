@@ -5,7 +5,6 @@
 //! creature gets +1/+0 until end of turn. It can't be blocked this turn."
 //! "if you control a legendary Assassin" intervening-if wired via a legendary-supertype
 //! + Assassin-subtype filter on conditions::you_control_a.
-//! GAP: "can't be blocked" — unblockable effect not in catalog; emitting pump unconditionally.
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
@@ -80,14 +79,19 @@ fn iif_control_legendary_assassin(
 fn pump_self(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked" — unblockable effect not in catalog
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    vec![
+        Effect::Pump {
+            target: trig.source,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

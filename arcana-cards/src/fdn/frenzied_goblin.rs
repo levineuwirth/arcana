@@ -2,11 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Frenzied Goblin — `{R}` 1/1 red creature. "Whenever this creature attacks,
 //! you may pay {R}. If you do, target creature can't block this turn."
-//!
-//! GAP: effect — optional mana-payment rider ("you may pay {R}") before the
-//! ForbidAttacking; no Effect variant for conditional mana-pay gating. Emitting
-//! best-effort ForbidAttacking without the payment check.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -57,15 +54,16 @@ fn attack_forbid_block(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: effect — conditional "may pay {R}" gate before the effect; emitting unconditionally
-    let Some(target) = trig.targets.targets.first() else {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    vec![Effect::ForbidAttacking {
-        target: *id,
-        duration: Duration::EndOfTurn,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{R}").expect("valid cost")),
+        then: Box::new(Effect::ForbidBlocking {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        }),
+        else_effect: None,
     }]
 }

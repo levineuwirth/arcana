@@ -4,17 +4,18 @@
 //! attacks, you may sacrifice another creature. If you do, draw a card and this
 //! creature can't be blocked this turn."
 //!
-//! GAP: effect — "this creature can't be blocked this turn" (make self
-//! unblockable); ForbidAttacking affects blocking ability but targets the
-//! blocker not the attacker. Emitting Sacrifice + DrawCards; unblockable rider
-//! GAP'd.
+//! The sacrifice is offered when there is another creature to sacrifice
+//! (`Effect::May`); on yes the controller sacrifices, draws, and this creature
+//! can't be blocked this turn.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,17 +53,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn attack_sac_draw(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: effect — optional sacrifice gate + "can't be blocked" rider; emitting sac + draw
-    vec![
-        Effect::Sacrifice {
-            player: trig.controller,
-            filter: ObjectFilter::creature(),
-            count: 1,
-        },
-        Effect::DrawCards { player: trig.controller, count: 1 },
-    ]
+    // Offered only when there is another creature to sacrifice.
+    let mut another = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    another.not_object = Some(trig.source);
+    if script::count_matching(state, &another, trig.controller) == 0 {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::Sacrifice {
+                player: trig.controller,
+                filter: another,
+                count: 1,
+            },
+            Effect::DrawCards { player: trig.controller, count: 1 },
+            Effect::CantBeBlocked {
+                target: trig.source,
+                duration: Duration::EndOfTurn,
+            },
+        ])),
+        otherwise: None,
+    }]
 }

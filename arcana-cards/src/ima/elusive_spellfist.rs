@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Elusive Spellfist — `{1}{U}` 1/3 blue Human Monk. "Whenever you cast a noncreature
 //! spell, this creature gets +1/+0 until end of turn and can't be blocked this turn."
-//!
-//! GAP: effect — "can't be blocked this turn" is not an expressible Effect variant in
-//! the catalog. The Pump is emitted; the unblockable clause is omitted. The verify
-//! pipeline will flag the missing evasion grant.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -65,13 +61,17 @@ fn noncreature_pump(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // +1/+0 until end of turn. GAP: "can't be blocked this turn" omitted — no
-    // Effect variant for granting unblockable status.
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    vec![
+        Effect::Pump {
+            target: trig.source,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

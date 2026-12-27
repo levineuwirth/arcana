@@ -4,6 +4,7 @@
 //! can't block this turn. Destroy any of them that are Walls.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -44,8 +45,6 @@ fn resolve(
     entry: &StackEntry,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "Can't block this turn" is not modeled — GAP that and destroy Walls.
-    // GAP: "can't block this turn" rider not modeled.
     let walls = script::ids_matching(
         state,
         &script::subtype_filter(reg, "Wall"),
@@ -54,6 +53,10 @@ fn resolve(
     let mut effects: Vec<Effect> = Vec::new();
     for choice in &entry.targets.targets {
         if let TargetChoice::Object(id) = choice {
+            effects.push(Effect::ForbidBlocking {
+                target: *id,
+                duration: Duration::EndOfTurn,
+            });
             if walls.contains(id) {
                 effects.push(Effect::DestroyPermanent { target: *id });
             }

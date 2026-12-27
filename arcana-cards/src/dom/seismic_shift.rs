@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Seismic Shift — `{3}{R}` sorcery. "Destroy target land. Up to two
-//! target creatures can't block this turn." Can't-block-this-turn
-//! grant is not in catalog; emit only the land destroy.
+//! target creatures can't block this turn."
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -52,8 +52,18 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "can't block this turn" grant on up to two creatures not in catalog.
-    vec![Effect::DestroyPermanent { target: *id }]
+    let Some(TargetChoice::Object(land)) = entry.targets.targets.first() else {
+        return Vec::new();
+    };
+    let mut effects = vec![Effect::DestroyPermanent { target: *land }];
+    // The land is the first clause's one target; the creatures follow it.
+    for target in entry.targets.targets.iter().skip(1) {
+        if let TargetChoice::Object(id) = target {
+            effects.push(Effect::ForbidBlocking {
+                target: *id,
+                duration: Duration::EndOfTurn,
+            });
+        }
+    }
+    effects
 }

@@ -5,6 +5,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -44,18 +45,19 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't block this turn" rider not in catalog.
-    entry
-        .targets
-        .targets
-        .iter()
-        .filter_map(|t| match t {
-            TargetChoice::Object(id) => Some(Effect::DealDamage {
+    let mut effects = Vec::new();
+    for target in &entry.targets.targets {
+        if let TargetChoice::Object(id) = target {
+            effects.push(Effect::DealDamage {
                 source: entry.source,
                 target: DamageTarget::Object(*id),
                 amount: 1,
-            }),
-            _ => None,
-        })
-        .collect()
+            });
+            effects.push(Effect::ForbidBlocking {
+                target: *id,
+                duration: Duration::EndOfTurn,
+            });
+        }
+    }
+    effects
 }

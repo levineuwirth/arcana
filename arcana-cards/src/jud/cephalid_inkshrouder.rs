@@ -3,7 +3,7 @@
 //! Cephalid Inkshrouder — `{2}{U}` 2/1 Octopus.
 //! `Discard a card: This creature gains shroud until end of turn and can't be blocked this turn.`
 //! The "Discard a card" cost is modeled via the `discard_other` activation
-//! cost. GAP: no Effect for "can't be blocked this turn".
+//! cost.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -55,10 +55,15 @@ fn gain_shroud(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No Effect for "can't be blocked this turn".
-    vec![Effect::GrantKeyword {
-        target: ctx.source,
-        keyword: KeywordAbility::Shroud,
-        duration: Duration::EndOfTurn,
-    }]
+    vec![
+        Effect::GrantKeyword {
+            target: ctx.source,
+            keyword: KeywordAbility::Shroud,
+            duration: Duration::EndOfTurn,
+        },
+        Effect::CantBeBlocked {
+            target: ctx.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

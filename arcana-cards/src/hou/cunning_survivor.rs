@@ -3,7 +3,6 @@
 //! Cunning Survivor — `{1}{U}` 1/3 blue Human Warrior creature. "Whenever
 //! you cycle or discard a card, this creature gets +1/+0 until end of turn
 //! and can't be blocked this turn."
-//! GAP: "can't be blocked" effect is not in the Effect catalog.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -57,12 +56,17 @@ fn on_discard(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked this turn" effect not in catalog
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    vec![
+        Effect::Pump {
+            target: trig.source,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

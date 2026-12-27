@@ -3,7 +3,6 @@
 //! Vectis Agents — `{3}{U}{B}` 4/3 blue/black Artifact Creature — Human Rogue.
 //! "{U}{B}: This creature gets -2/-0 until end of turn and can't be blocked
 //! this turn."
-//! GAP: "can't be blocked this turn" effect not in Effect catalog.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -66,6 +65,9 @@ fn pump_and_unblockable(
             duration: Duration::EndOfTurn,
             keywords: vec![],
         },
-        // GAP: "can't be blocked this turn" not in Effect catalog
+        Effect::CantBeBlocked {
+            target: ctx.source,
+            duration: Duration::EndOfTurn,
+        },
     ]
 }

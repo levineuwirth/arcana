@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Agent of Horizons — `{2}{G}` 3/2 Human Rogue.
 //! `{2}{U}: This creature can't be blocked this turn.`
-//! GAP: No Effect variant for "can't be blocked this turn".
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -52,9 +52,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No Effect variant for "this creature can't be blocked this turn".
-    Vec::new()
+    vec![Effect::CantBeBlocked {
+        target: ctx.source,
+        duration: Duration::EndOfTurn,
+    }]
 }

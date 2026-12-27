@@ -3,9 +3,12 @@
 //! Ember Gale — `{3}{R}` sorcery. Creatures target player controls
 //! can't block this turn. Deals 1 damage to each white and/or blue
 //! creature that player controls.
+//! GAP: a creature that arrives later may block (CR 611.2c); a filtered
+//! effect installed by a spell dies with the spell (A1.5lz).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -43,7 +46,6 @@ fn resolve(
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Player(p) = target else { return Vec::new(); };
     let p = *p;
-    // GAP: "can't block this turn" rider — no catalog primitive.
     let white_ids = script::ids_matching(
         state,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_colors(ColorSet::white()),
@@ -54,7 +56,19 @@ fn resolve(
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_colors(ColorSet::blue()),
         p,
     );
-    let mut effects = Vec::new();
+    // "Creatures target player controls can't block this turn."
+    // GAP: a creature that arrives later may block (CR 611.2c). A filtered
+    // effect would cover it, but one installed by a spell dies with the
+    // spell (A1.5lz).
+    let theirs = script::ids_matching(
+        state,
+        &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+        p,
+    );
+    let mut effects: Vec<Effect> = theirs.into_iter().map(|id| Effect::ForbidBlocking {
+        target: id,
+        duration: Duration::EndOfTurn,
+    }).collect();
     let mut seen = Vec::new();
     for id in white_ids.into_iter().chain(blue_ids.into_iter()) {
         if seen.contains(&id) {

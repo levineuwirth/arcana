@@ -777,6 +777,60 @@ pub fn printed_keyword_reason(oracle: &str, source: &str) -> Option<String> {
     None
 }
 
+/// "Can't be blocked this turn" or "can't block this turn" printed and left
+/// out, or written with the effect for something else (A1.5ly). The engine
+/// has both: `Effect::CantBeBlocked` and `Effect::ForbidBlocking`.
+/// `Effect::ForbidAttacking` forbids the attack; "can't attack or block"
+/// takes it beside `ForbidBlocking`. Not counted: a sentence that names the
+/// other side ("can't be blocked by Walls", "except by", "can't block this
+/// creature"), which the engine has no form for, a restriction with no turn
+/// in it, which is a static ability, and an ability in quotation marks.
+pub fn block_this_turn_reason(oracle: &str, source: &str) -> Option<String> {
+    const TURN: [&str; 3] = ["this turn", "this combat", "until end of turn"];
+    let whole = oracle.to_lowercase().replace('’', "'");
+    let mut quoted = false;
+    let text: String = crate::classifier::strip_reminder_text(&whole).chars()
+        .filter(|c| {
+            if matches!(c, '"' | '“' | '”') { quoted = !quoted; }
+            !quoted
+        })
+        .collect();
+    // The turn follows the phrase, or the phrase ends a sentence that has
+    // named the turn ("Until end of turn, target creature can't block").
+    let says = |phrase: &str| text.split(['.', '\n']).any(|s| !s.contains("except by")
+        && s.match_indices(phrase).any(|(at, found)| {
+            let rest = s[at + found.len()..].trim_start();
+            TURN.iter().any(|t| rest.starts_with(t))
+                || (rest.is_empty() && TURN.iter().any(|t| s.contains(t)))
+        }));
+    let clean = strip_comments(source);
+    let has = |any: &[&str]| any.iter().any(|x| clean.contains(x));
+    let blocked = has(&["CantBeBlocked", "cant_be_blocked("]);
+    let block = has(&["Effect::ForbidBlocking", "cant_block(", "cant_attack_or_block("]);
+    let attack = has(&["Effect::ForbidAttacking", "cant_attack(", "cant_attack_or_block("]);
+    let wrong = if says("can't be blocked") && !blocked {
+        "the oracle says \"can't be blocked this turn\" and the card has no Effect::CantBeBlocked — \
+         use Effect::CantBeBlocked { target, duration: Duration::EndOfTurn }, on the target or on \
+         the source for \"this creature\""
+    } else if says("can't attack or block") && !(attack && block) {
+        "the oracle says \"can't attack or block this turn\" and the card does not forbid both — \
+         emit Effect::ForbidAttacking and Effect::ForbidBlocking on the same object"
+    } else if says("can't block") && !block {
+        "the oracle says \"can't block this turn\" and the card has no Effect::ForbidBlocking — use \
+         Effect::ForbidBlocking { target, duration: Duration::EndOfTurn }; Effect::ForbidAttacking \
+         forbids the attack, not the block"
+    } else if clean.contains("Effect::ForbidAttacking") && !whole.contains("can't attack") {
+        "the card has Effect::ForbidAttacking and the oracle never says \"can't attack\" — \
+         \"can't block\" is Effect::ForbidBlocking"
+    } else if clean.contains("Effect::CantBeBlocked") && !whole.contains("can't be blocked") {
+        "the card has Effect::CantBeBlocked and the oracle never says \"can't be blocked\" — \
+         \"can't block\" is Effect::ForbidBlocking"
+    } else {
+        return None;
+    };
+    Some(format!("layer-3 block-this-turn: {wrong}"))
+}
+
 /// "Do this only once each turn" counts what the player does, and "This
 /// ability triggers only once each turn" counts the triggers (CR 603.2h;
 /// A1.5ko): one used for the other, or an action the player is not asked about.
@@ -1319,6 +1373,56 @@ mod tests {
         assert!(reason(twice, one).is_some_and(|r| r.contains("2 time(s)")));
         assert!(reason("Sliver spells you cast have cascade.", "keywords: vec![],").is_none());
         assert!(reason("Flying", "keywords: vec![KeywordAbility::Flying],").is_none());
+    }
+
+    #[test]
+    fn a_block_restriction_for_the_turn_has_to_be_written() {
+        let reason = block_this_turn_reason;
+        let unblockable = "vec![Effect::CantBeBlocked { target: *id, duration: Duration::EndOfTurn }]";
+        let no_block = "vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]";
+        let no_attack = "vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]";
+        let tunneler = "{T}: Target creature with power 2 or less can't be blocked this turn.";
+        assert!(reason(tunneler, unblockable).is_none());
+        assert!(reason(tunneler, "// GAP: no Effect::CantBeBlocked\nVec::new()")
+            .is_some_and(|r| r.contains("Effect::CantBeBlocked {")));
+        assert!(reason(tunneler, no_block).is_some());
+        let sower = "{2}{R}: Target creature can’t block this turn.";
+        assert!(reason(sower, no_block).is_none());
+        assert!(reason(sower, no_attack).is_some_and(|r| r.contains("not the block")));
+        assert!(reason(sower, unblockable).is_some());
+        // The turn before the phrase, and "this combat".
+        assert!(reason("Until end of turn, target creature gains haste and can't block.", "Vec::new()").is_some());
+        assert!(reason("Whenever this creature attacks alone, it can't be blocked this combat.", unblockable).is_none());
+        // Both, for "can't attack or block".
+        let both = "{T}: Target creature can't attack or block this turn.";
+        assert!(reason(both, &format!("{no_attack} {no_block}")).is_none());
+        assert!(reason(both, no_attack).is_some_and(|r| r.contains("both")));
+        assert!(reason(both, no_block).is_some());
+        // A mass form written for each creature, or as a filtered effect.
+        let wave = "Creatures your opponents control can't block this turn.";
+        assert!(reason(wave, no_block).is_none());
+        assert!(reason(wave, "ContinuousEffect::filtered_cant_block(source, filter, Duration::EndOfTurn)").is_none());
+        // An effect the text never names.
+        assert!(reason("Target creature gets +2/+0 until end of turn.", no_attack)
+            .is_some_and(|r| r.contains("never says")));
+        assert!(reason("Target creature gets +2/+0 until end of turn.", unblockable).is_some());
+        assert!(reason("Target creature can't attack this turn.", no_attack).is_none());
+        // Not this effect: the other side named, a static ability, a condition,
+        // a quoted ability, reminder text.
+        for says in ["This creature can't be blocked by Walls this turn.",
+            "Target creature can't be blocked this turn except by creatures with flying.",
+            "{C}: Target creature can't block this creature this turn.",
+            "This creature can't be blocked.",
+            "Enchanted creature can't block.",
+            "This creature can't be blocked as long as defending player controls an Island.",
+            "Creature tokens you control gain \"This creature can't block this turn.\"",
+            "Skulk (This creature can't be blocked this turn by creatures with greater power.)"] {
+            assert!(reason(says, "Vec::new()").is_none(), "{says}");
+        }
+        // Cards in the catalog.
+        assert!(reason(tunneler, include_str!("../../arcana-cards/src/ddt/goblin_tunneler.rs")).is_none());
+        assert!(reason(sower, include_str!("../../arcana-cards/src/fdn/sower_of_chaos.rs")).is_none());
+        assert!(reason(wave, include_str!("../../arcana-cards/src/one/hazardous_blast.rs")).is_none());
     }
 
     #[test]

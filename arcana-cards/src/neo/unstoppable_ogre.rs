@@ -59,7 +59,7 @@ fn etb_forbid_block(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::ForbidAttacking {
+    vec![Effect::ForbidBlocking {
         target: *id,
         duration: Duration::EndOfTurn,
     }]
