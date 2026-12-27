@@ -12,9 +12,6 @@
 //! The death trigger fires on a nontoken creature you control dying
 //! (battlefield→graveyard). The token count is dynamic: two tokens if the
 //! dying creature had power 4+, else one.
-//!
-//! GAP: the token's "This token can't block." ability can't be attached
-//! via TokenDefinition; the bare 1/1 red Satyr is created.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -98,7 +95,6 @@ fn make_satyrs(
 
     let make = |subtypes: SubtypeSet| Effect::CreateToken {
         controller: trig.controller,
-        // GAP: token's "This token can't block." ability unattachable.
         token: TokenDefinition {
             name: satyr,
             colors: ColorSet::red(),
@@ -108,7 +104,12 @@ fn make_satyrs(
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     };
 
     let dying = trig.dying_object().unwrap_or(trig.source);

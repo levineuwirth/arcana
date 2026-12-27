@@ -3,16 +3,14 @@
 //! Synapse Necromage — `{2}{B}` 3/1 black creature (Fungus Wizard).
 //! "When this creature dies, create two 1/1 black Fungus creature
 //! tokens with 'This token can't block.'"
-//!
-//! GAP: "This token can't block" — granting a static restriction
-//! ability to a token is not in the TokenDefinition API. Tokens are
-//! created without the can't-block ability as best effort.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -69,9 +67,13 @@ fn on_dies(
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
-        // GAP: "can't block" restriction not expressible in TokenDefinition
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     let token2 = TokenDefinition {
         name: fungus_id,
         colors: ColorSet::black(),
@@ -85,7 +87,12 @@ fn on_dies(
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     vec![
         Effect::CreateToken { controller: trig.controller, token },
         Effect::CreateToken { controller: trig.controller, token: token2 },

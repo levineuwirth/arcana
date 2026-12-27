@@ -7,13 +7,14 @@
 //!  card from your graveyard to the battlefield."
 //!
 //! The Landfall recursion trigger is wired (a land you control entering
-//! returns this card from the graveyard to the battlefield). The two
-//! statics — "can't block" and the life-gated conditional haste — are
-//! continuous statics, not triggered/activated abilities, and are GAP'd.
+//! returns this card from the graveyard to the battlefield). "Can't block" is a
+//! printed static. The life-gated conditional haste is a continuous static,
+//! not a triggered/activated ability, and is GAP'd.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -23,7 +24,6 @@ use arcana_core::triggers::{
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
-// GAP: static — "This creature can't block" is a continuous static restriction.
 // GAP: static — "has haste as long as an opponent has 10 or less life" is a
 // life-gated continuous static.
 
@@ -47,8 +47,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {

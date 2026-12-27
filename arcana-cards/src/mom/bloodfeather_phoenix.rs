@@ -3,7 +3,7 @@
 //! Bloodfeather Phoenix — `{1}{R}` 2/2 Phoenix (R) with Flying.
 //!
 //! * Flying
-//! * This creature can't block. (Static combat restriction — GAP.)
+//! * This creature can't block.
 //! * Whenever an instant or sorcery spell you control deals damage to
 //!   an opponent or battle, you may pay {R}. If you do, return this
 //!   card from your graveyard to the battlefield. It gains haste until
@@ -12,9 +12,9 @@
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
@@ -39,12 +39,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
         keywords: vec![KeywordAbility::Flying],
-        // GAP: static "This creature can't block."
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
                 source_filter: ObjectFilter::new()

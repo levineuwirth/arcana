@@ -1,19 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Shambling Remains — `{1}{B}{R}` 4/3 Zombie Horror.
-//! This creature can't block. (static — GAP'd)
+//! This creature can't block.
 //! Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the
 //! battlefield. It gains haste. Exile it at the beginning of the next end
 //! step or if it would leave the battlefield. Unearth only as a sorcery.)
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -24,8 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(zombie);
     subtypes.0.insert(horror);
 
-    // GAP: static "This creature can't block" — a pure continuous static, not a
-    // triggered/activated ability and no static-emitting primitive in this shape.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{B}{R}").expect("valid cost")),
@@ -37,8 +37,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_activated_ability(ActivatedAbilityDef {
             text: "Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{B}{R}").expect("valid cost"),

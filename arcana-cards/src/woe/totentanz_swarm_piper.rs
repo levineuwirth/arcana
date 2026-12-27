@@ -4,14 +4,12 @@
 //!
 //! * Whenever Totentanz or another nontoken creature you control dies, create a
 //!   1/1 black Rat creature token with "This token can't block."
-//!   (The token's "can't block" static rider can't be attached to a
-//!   TokenDefinition; GAP'd — the 1/1 black Rat body is faithful.)
 //! * {1}{B}: Target attacking Rat you control gains deathtouch until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -97,8 +95,6 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
     let nm = reg.interner().lookup("Rat").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(nm);
-    // GAP: token's "This token can't block" static rider not expressible on a
-    // TokenDefinition.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -110,7 +106,12 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }
 

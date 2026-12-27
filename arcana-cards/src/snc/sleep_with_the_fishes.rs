@@ -8,12 +8,12 @@
 //!
 //! The ETB trigger taps the host (`source.attached_to`), creates the Fish
 //! token, and installs `attached_dont_untap`. The token's "can't be
-//! blocked" granted ability is not expressible on TokenDefinition — GAP.
+//! blocked" is its printed static.
 
 use arcana_core::effects::{Effect, TokenDefinition};
-use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -57,8 +57,6 @@ fn etb_install(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Fish token's "can't be blocked" granted ability not expressible
-    // on TokenDefinition.
     let fish = reg.interner().lookup("Fish").unwrap_or_default();
     let mut tok_sub = SubtypeSet::default();
     tok_sub.0.insert(fish);
@@ -77,7 +75,13 @@ fn etb_install(
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::CantBeBlocked,
+            Duration::WhileSourceOnBattlefield,
+        )]),
     });
     effects.push(Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_dont_untap(

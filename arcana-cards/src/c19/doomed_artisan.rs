@@ -8,8 +8,6 @@
 //!   artifact creature token with "This token's power and toughness are
 //!   each equal to the number of Sculptures you control."
 //!
-//! GAP: "Sculptures you control can't attack or block" is a board-wide
-//! static restriction with no triggered/activated form — omitted.
 //! GAP: the token's "*/* equal to the number of Sculptures you control"
 //! self-referential dynamic P/T cannot be expressed on a TokenDefinition
 //! (P/T must be a fixed PtValue). The token is minted as a colorless 0/0
@@ -17,11 +15,12 @@
 //! gap on the printed characteristic-defining ability.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -33,7 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Doomed Artisan");
     let human = reg.interner_mut().intern("Human");
     let artificer = reg.interner_mut().intern("Artificer");
-    let _sculpture = reg.interner_mut().intern("Sculpture");
+    let sculpture = reg.interner_mut().intern("Sculpture");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(artificer);
@@ -49,10 +48,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Sculptures you control can't attack or block" omitted.
+    // "Sculptures you control can't attack or block."
+    let sculptures = ObjectFilter::new()
+        .with_subtype_sym(sculpture)
+        .controlled_by(ControllerConstraint::You);
+    let idle = vec![
+        ContinuousEffect::filtered_cant_attack(NULL_OBJECT_ID, sculptures.clone(), Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::filtered_cant_block(NULL_OBJECT_ID, sculptures, Duration::WhileSourceOnBattlefield),
+    ];
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(idle).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::StepBegins {
                 step: Step::End,

@@ -2,17 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Dimir Infiltrator — `{U}{B}` 1/3 blue-black Spirit.
 //!
-//! This creature can't be blocked. — GAP: a pure continuous static with
-//! no trigger/activated hook to attach `Effect::CantBeBlocked` to in
-//! this card class.
+//! This creature can't be blocked.
 //! Transmute {1}{U}{B}. — GAP: Transmute is not an expressible keyword
 //! and there is no discard-from-hand alternative-search cost field.
-//!
-//! Emitted as faithful vanilla bones.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -34,5 +31,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(unblockable))
 }

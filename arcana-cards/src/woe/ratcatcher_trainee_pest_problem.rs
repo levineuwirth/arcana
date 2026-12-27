@@ -4,16 +4,17 @@
 //! "During your turn, this creature has first strike." (static — GAP)
 //! Adventure face "Pest Problem" (`{2}{R}` Instant):
 //! "Create two 1/1 black Rat creature tokens with 'This token can't block.'"
-//! GAP: "can't block" on token not expressible in TokenDefinition.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     CardDefinition, CardFace, CardRegistry, SpellAbilityDef,
 };
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -80,9 +81,13 @@ fn pest_problem(
             power: Some(PtValue::Fixed(1)),
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
-            // GAP: "can't block" ability not in TokenDefinition
             abilities: vec![],
         }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )])
     };
     vec![
         Effect::CreateToken { controller: entry.controller, token: make_rat() },

@@ -6,18 +6,16 @@
 //!   creature tokens with 'This token can't block.' Then if you control five
 //!   or more Rats, each Rat you control gets +2/+0 until end of turn."
 //!   "enters or attacks" decomposes into two triggers sharing one resolver.
-//!   GAP (partial): the Rat tokens' printed "This token can't block." inner
-//!   ability is not attached (TokenDefinition abilities surface for that is
-//!   not available here) — the bare 1/1 black Rats are minted faithfully.
+//!   The Rats have "This token can't block" as a printed static.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -82,7 +80,12 @@ fn make_rats_then_buff(state: &GameState, trig: &PendingTrigger, reg: &CardRegis
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
 
     let mut effects = vec![
         Effect::CreateToken { controller: trig.controller, token: rat_token.clone() },

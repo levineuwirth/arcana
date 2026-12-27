@@ -4,12 +4,12 @@
 //! Legendary Creature — Halfling Rogue. 1/1. Bilbo can't be blocked.
 //! Whenever Bilbo deals combat damage to a player, draw a card, then discard a card.
 //! Adventure (Burglar's Plot — Sorcery): Exchange control of two target nonland permanents that share a card type.
-//! GAP: "can't be blocked" — no KeywordAbility for unblockable (engine supports skulk, fear, intimidate, shadow, horsemanship).
 //! GAP: Burglar's Plot "exchange control" — ChangeControl swaps to you; exchange-mutual not in catalog.
 
 use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -37,7 +37,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: "can't be blocked" keyword not available
         keywords: vec![],
         ..Default::default()
     };
@@ -75,8 +74,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         characteristics: adv_chars,
         spell_ability: Some(adv_ability),
     };
+    // "Bilbo can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, main_chars)
+        CardDefinition::new(name, main_chars).with_static(unblockable)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {

@@ -3,19 +3,17 @@
 //! Pygmy Pyrosaur — `{1}{R}` 1/1 Creature — Lizard.
 //! "This creature can't block.
 //!  {R}: This creature gets +1/+0 until end of turn."
-//!
-//! The "can't block" static is GAP'd (no self-static can't-block in the demonstrated
-//! API; ForbidBlocking is a targeted, durational effect, not a permanent self-static).
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,10 +33,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't block." — not expressible as a self-static.
-
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{R}: This creature gets +1/+0 until end of turn.".into(),
                 cost: ActivationCost {

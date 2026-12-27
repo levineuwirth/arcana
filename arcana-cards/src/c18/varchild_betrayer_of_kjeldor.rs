@@ -8,20 +8,21 @@
 //!   (`trig.damage_amount()`), the controller is the damaged player
 //!   (`trig.damaged_player()`).
 //! * "Survivors your opponents control can't block, and they can't attack you
-//!   or planeswalkers you control." — GAP: a continuous static restriction on
-//!   other permanents; not a triggered/activated ability.
+//!   or planeswalkers you control." — the block half is a printed static. GAP:
+//!   no restriction says whom a creature can't attack, so they may attack you.
 //! * "When Varchild leaves the battlefield, gain control of all Survivors." —
 //!   a `SelfLeavesBattlefield` trigger; we enumerate every Survivor on the
 //!   battlefield and emit a `ChangeControl` per id (ForEach does not
 //!   substitute per-id for ChangeControl, so a Sequence over the ids is used).
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{TargetFilter, ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -32,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Varchild, Betrayer of Kjeldor");
     let human = reg.interner_mut().intern("Human");
     let knight = reg.interner_mut().intern("Knight");
-    let _survivor = reg.interner_mut().intern("Survivor");
+    let survivor = reg.interner_mut().intern("Survivor");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(knight);
@@ -49,12 +50,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Survivors your opponents control can't block, and they can't attack
-    // you or planeswalkers you control." — continuous static restriction on
-    // other permanents; not expressible as a triggered/activated ability.
-
+    // "Survivors your opponents control can't block". GAP: "and they can't
+    // attack you or planeswalkers you control" — no restriction says whom a
+    // creature can't attack.
+    let survivors = ObjectFilter::new()
+        .with_subtype_sym(survivor)
+        .controlled_by(ControllerConstraint::Opponent);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_cant_block(
+                NULL_OBJECT_ID,
+                survivors,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {

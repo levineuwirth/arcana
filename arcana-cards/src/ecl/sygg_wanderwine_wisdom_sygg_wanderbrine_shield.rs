@@ -19,8 +19,7 @@
 //!   At the beginning of your first main phase, you may pay {U}. If you do,
 //!   transform Sygg.
 //!
-//! GAP: Static "can't be blocked" characteristic is not modeled as a keyword;
-//!   CantBeBlocked is an Effect, not a static characteristic.
+//! "Sygg can't be blocked" is on both faces: one printed static for the permanent.
 //! The front "enters or transforms into" trigger grants the targeted creature
 //!   "whenever this deals combat damage to a player, draw a card" until end of
 //!   turn via `Effect::GrantTriggeredAbility` (Warrior's Lesson idiom). NOTE:
@@ -33,9 +32,11 @@
 //!   as a sorcery-speed activated ability (timing not separately enforced).
 
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{
+    Duration, ContinuousEffect, SelfModification, SourceCondition, StaticAbilityDef, push_static_ability,
+};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardFace, CardRegistry,
@@ -69,7 +70,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: static "can't be blocked" not expressible as a keyword; no keywords field set
         ..Default::default()
     };
 
@@ -81,26 +81,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     back_subtypes.0.insert(back_merfolk);
     back_subtypes.0.insert(back_rogue);
 
+    // "Sygg can't be blocked."
+    let back_static = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    let mut back_chars = Characteristics {
+        name: back_name,
+        colors: ColorSet::white(),
+        types: TypeLine::CREATURE.into(),
+        subtypes: back_subtypes,
+        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+        power: Some(PtValue::Fixed(2)),
+        toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![],
+        ..Default::default()
+    };
+    push_static_ability(&mut back_chars, StaticAbilityDef::new(back_static.clone()));
     let back = CardFace {
         name: back_name,
-        characteristics: Characteristics {
-            name: back_name,
-            colors: ColorSet::white(),
-            types: TypeLine::CREATURE.into(),
-            subtypes: back_subtypes,
-            supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
-            // GAP: static "can't be blocked" not expressible as a keyword
-            keywords: vec![],
-            ..Default::default()
-        },
+        characteristics: back_chars,
         spell_ability: None,
     };
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(back_static)
             // Front-face: "whenever this enters OR transforms into Sygg,
             // Wanderwine Wisdom, target creature gains 'whenever this creature
             // deals combat damage to a player, draw a card' until end of turn."

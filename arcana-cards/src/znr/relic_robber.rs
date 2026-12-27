@@ -9,8 +9,9 @@
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
@@ -75,9 +76,8 @@ fn damaged_player_creates_token(
     subtypes.0.insert(goblin);
     subtypes.0.insert(construct);
 
-    // The token's "This token can't block" static is a GAP (no token-level
-    // static-ability surface). The upkeep self-ping is wired as a token
-    // triggered ability below.
+    // "This token can't block" is the token's printed static. The upkeep self-ping
+    // is wired as a token triggered ability below.
     let token = TokenDefinition {
         name: reg.interner().lookup("Goblin Construct")
             .expect("Goblin Construct interned during register()"),
@@ -99,7 +99,12 @@ fn damaged_player_creates_token(
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
 
     vec![Effect::CreateToken { controller: p, token }]
 }

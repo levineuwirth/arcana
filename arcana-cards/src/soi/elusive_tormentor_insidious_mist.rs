@@ -14,7 +14,6 @@
 //! # GAPs
 //! - Front activated ability: `{1}, Discard a card` — the {1} mana part is modeled via
 //!   `ActivationCost.mana_cost`; the discard-a-card part maps to `discard_other`.
-//! - Back face "can't block" static ability: not modeled (no static-ability API in engine).
 //! - Back face trigger ("attacks and isn't blocked") uses `SelfAttacksUnblocked` as the
 //!   closest available TriggerCondition.
 //! - GAP: face-gating for triggered abilities not supported — the back-face unblocked trigger
@@ -22,8 +21,11 @@
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{
+    ContinuousEffect, Duration, SelfModification, SourceCondition, StaticAbilityDef, push_static_ability,
+};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardFace, CardRegistry,
@@ -57,30 +59,46 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // Back face: Insidious Mist — Elemental, hexproof, indestructible
-    // GAP: "can't block" static ability not modeled
     // GAP: P/T on back is 0/1 per oracle; using those values
     let back_name = reg.interner_mut().intern("Insidious Mist");
     let elemental_sub = reg.interner_mut().intern("Elemental");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(elemental_sub);
+    // "This creature can't block and can't be blocked."
+    let back_static = vec![
+        ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceShowsFace(1),
+        ),
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::CantBeBlocked,
+            Duration::WhileSourceShowsFace(1),
+        ),
+    ];
+    let mut back_chars = Characteristics {
+        name: back_name,
+        colors: ColorSet::blue(),
+        types: TypeLine::CREATURE.into(),
+        subtypes: back_subtypes,
+        power: Some(PtValue::Fixed(0)),
+        toughness: Some(PtValue::Fixed(1)),
+        keywords: vec![KeywordAbility::Hexproof, KeywordAbility::Indestructible],
+        ..Default::default()
+    };
+    push_static_ability(&mut back_chars, StaticAbilityDef::new(back_static.clone()));
     let back = CardFace {
         name: back_name,
-        characteristics: Characteristics {
-            name: back_name,
-            colors: ColorSet::blue(),
-            types: TypeLine::CREATURE.into(),
-            subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(0)),
-            toughness: Some(PtValue::Fixed(1)),
-            keywords: vec![KeywordAbility::Hexproof, KeywordAbility::Indestructible],
-            ..Default::default()
-        },
+        characteristics: back_chars,
         spell_ability: None,
     };
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(back_static)
             // Front face: {1}, Discard a card: Transform
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Discard a card: Transform this creature.".into(),

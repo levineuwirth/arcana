@@ -3079,6 +3079,15 @@ mod tests {
     /// in turn 45, the card goes at Mana Skimmer where it went at the player.
     /// It is re-recorded at 1449 decisions, won by the other seat. Putting
     /// that one card file back reproduces 1096 bit for bit.
+    /// Gobland's "Gobland can't block" was left out and is now a printed
+    /// static (A1.5mq). The game with plays is unchanged. In the other, seat 0
+    /// plays Gobland as its land at decision 1077, in turn 51: the game takes
+    /// the same actions through decision 1098, and at 1099, in turn 52's
+    /// upkeep, seat 1 passes where it tapped a Swamp for mana, its rollouts
+    /// now holding a Gobland that cannot block. It is re-recorded at 1218
+    /// decisions, won by seat 0. Putting that one card file back reproduces
+    /// 1449 bit for bit; Bothersome Quasit, swept with it and in the same
+    /// deck, changes nothing.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -3099,9 +3108,9 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1449, GameResult::Win(1)));
-        assert_eq!(every.2, 0xecf0_1b1a_b6e3_c38b, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0x28a3_6f3d_9f3a_1d9e, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1218, GameResult::Win(0)));
+        assert_eq!(every.2, 0x523c_d7d9_45a6_5b93, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0x3984_a8a1_4e2c_65d6, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and

@@ -5,10 +5,12 @@
 //! artifact creature token with toxic 1 and 'This token can't block.'"
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -59,8 +61,6 @@ fn make_mite(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     subtypes.0.insert(
         reg.interner().lookup("Phyrexian").expect("Phyrexian interned during register()"),
     );
-    // GAP: the token's "This token can't block" ability is not expressible
-    // on a minted TokenDefinition; the Mite is created with toxic 1 only.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -73,6 +73,11 @@ fn make_mite(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![KeywordAbility::Toxic(1)],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

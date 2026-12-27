@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Fear of Infinity — `{1}{U}{B}` 2/2 Enchantment Creature — Nightmare.
 //! Flying, lifelink.
-//! This creature can't block. (GAP: no permanent self "can't block" static in this
-//! card class — ForbidBlocking is a targeted, duration-bounded effect, not a static.)
+//! This creature can't block.
 //! Eerie — Whenever an enchantment you control enters and whenever you fully unlock a
 //! Room, you may return this card from your graveyard to your hand.
 //!   - enchantment-enters half: wired as a graveyard-zone ZoneChange trigger that
@@ -12,8 +11,9 @@
 //! ("you may" is modeled as an unconditional return — there is no may-choice wrapper.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -42,11 +42,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "This creature can't block" — static; not expressible for this card class.
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: "whenever you fully unlock a Room" half of the Eerie trigger — no Room-unlock
     //       trigger condition.
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {

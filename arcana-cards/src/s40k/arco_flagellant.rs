@@ -10,18 +10,19 @@
 //! Squad and Endurant are not usable `KeywordAbility` variants (not in the
 //! supported keyword surface), so the keyword line is empty and Squad is
 //! GAP'd. The "Endurant" ability is a plain "Pay 3 life: …" activated ability,
-//! which IS expressible (the keyword name is just flavor). The static
-//! "can't block" has no trigger/activation hook and is GAP'd.
+//! which IS expressible (the keyword name is just flavor). "Can't block" is a
+//! printed static.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -44,10 +45,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't block." — pure static restriction with no
-    // trigger/activation hook to apply an effect.
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_activated_ability(ActivatedAbilityDef {
             text: "Pay 3 life: This creature gains indestructible until end of turn.".into(),
             cost: ActivationCost {
                 life: 3,

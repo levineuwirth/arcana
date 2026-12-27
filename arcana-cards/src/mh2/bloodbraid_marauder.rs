@@ -3,19 +3,19 @@
 //! Bloodbraid Marauder — `{1}{R}` 3/1 Human Berserker.
 //!
 //! Oracle:
-//! * This creature can't block. (static restriction)
+//! * This creature can't block.
 //! * Delirium — This spell has cascade as long as there are four or more card
 //!   types among cards in your graveyard.
 //!
-//! "Can't block" is a pure static self-restriction continuous ability — not
-//! expressible as a triggered/activated ability (GAP). Delirium granting
-//! cascade is a cast-time conditional keyword gate (not a triggered/activated
-//! ability, and Delirium is not in the supported keyword surface) — GAP.
-//! Bones only.
+//! "Can't block" is a printed static. Delirium granting cascade is a cast-time
+//! conditional keyword gate (not a triggered/activated ability, and Delirium is
+//! not in the supported keyword surface) — GAP.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,9 +37,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "This creature can't block." — pure static self-restriction.
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: "Delirium — this spell has cascade as long as 4+ card types in your
     //   graveyard" — cast-time conditional cascade grant; Delirium not in the
     //   supported keyword surface.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(cant_block))
 }

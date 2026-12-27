@@ -7,14 +7,13 @@
 //! leaves the battlefield, return target card named Ozox, the Clattering
 //! King from your graveyard to your hand.'"
 //!
-//! GAP: the static "Ozox can't block" (and the token's matching "can't
-//! block" clause) is a pure continuous self-restriction with no
-//! triggered/activated hook. The dies trigger and the token's
-//! leaves-the-battlefield return trigger are wired.
+//! Both "can't block" lines are printed statics, Ozox's and the token's. The
+//! dies trigger and the token's leaves-the-battlefield return trigger are wired.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -48,9 +47,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // `jumblebones` is interned above; the token resolver recovers it
     // via reg.interner().lookup("Jumblebones").
     let _ = jumblebones;
-    // GAP: static "Ozox can't block." — no expressible hook.
+    // "Ozox can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,
@@ -82,7 +86,6 @@ fn dies_create_jumblebones(
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
-        // GAP: token clause "Jumblebones can't block" — static, no hook.
         abilities: vec![TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfLeavesBattlefield,
@@ -102,7 +105,12 @@ fn dies_create_jumblebones(
                 controller: Some(ControllerConstraint::You),
             }],
         }],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     vec![Effect::CreateToken { controller: trig.controller, token }]
 }
 

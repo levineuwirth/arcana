@@ -1318,7 +1318,7 @@ scenarios/cards/incursion-specialist.yaml	triggers-once-resolves-before-second-s
 scenarios/cards/incursion-specialist.yaml	triggers-when-first-spell-was-countered	fail	untriaged	step 4 expect: spec power is Some(3), not 1
 scenarios/cards/incursion-specialist.yaml	triggers-while-first-spell-is-still-on-stack	fail	untriaged	step 1 expect: 2 on the stack, not 1
 scenarios/cards/inescapable-brute.yaml	must-be-blocked-by-at-least-one-eligible-blocker	fail	untriaged	step 1 illegal: accepted an illegal move: Block([])
-scenarios/cards/inescapable-brute.yaml	no-blocker-required-when-no-creature-can-legally-block-it	fail	untriaged	step 5 illegal: accepted an illegal move: Block([("interloper", "brute")])
+scenarios/cards/inescapable-brute.yaml	no-blocker-required-when-no-creature-can-legally-block-it	partial	adapter	object.has, player.counters
 scenarios/cards/infernal-scarring.yaml	creatures-controller-when-it-dies-draws-not-auras-controller	fail	untriaged	step 6 expect: bob_draw_1 zone is library, not hand; bob's hand has 1 cards, not 2; bob's hand: bob_draw_1 breaks includes; alice's hand has 2 cards, not 1
 scenarios/cards/infernal-scarring.yaml	destroyed-simultaneously-with-enchanted-creature-still-draws	unsupported	adapter	activate.x
 scenarios/cards/ingenious-leonin.yaml	cannot-target-blocker-or-opponents-attacker	fail	untriaged	step 5 illegal: accepted an illegal move: Activate(Play { card: "leonin", targets: Some(["lions"]), pay: None, x: None })
@@ -2031,7 +2031,6 @@ scenarios/cards/ramos-dragon-engine.yaml	sacrificing-ramos-as-cast-cost-does-not
 scenarios/cards/ramos-dragon-engine.yaml	trigger-resolves-before-triggering-spell	fail	untriaged	step 4 expect: ramos counters is {}, not +1/+1: 1; ramos power is Some(4), not 5; ramos toughness is Some(4), not 5
 scenarios/cards/ramos-dragon-engine.yaml	trigger-uses-last-known-information-when-spell-is-countered	fail	untriaged	step 8 expect: ramos counters is {}, not +1/+1: 2; ramos power is Some(4), not 6; ramos toughness is Some(4), not 6
 scenarios/cards/rancor.yaml	returns-to-hand-when-enchanted-creature-dies	fail	untriaged	step 5 expect: 0 on the stack, not 1
-scenarios/cards/rat-out.yaml	cast-without-target-creates-rat-token	fail	untriaged	step 6 illegal: accepted an illegal move: Block([("rat", "cub")])
 scenarios/cards/raven-familiar.yaml	not-a-draw-does-not-trigger-draw-abilities	partial	untriaged	never asked for library_order, object.shown_to, object.visible_to
 scenarios/cards/ravenous-baboons.yaml	no-nonbasic-land-trigger-removed-from-stack	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/ravenous-bloodseeker.yaml	multiple-activations-stack-then-dies-at-zero-toughness	fail	untriaged	step 3 expect: c1 zone is hand, not graveyard; c2 zone is hand, not graveyard; c3 zone is hand, not graveyard; alice's hand has 3 cards, not 0
@@ -2051,7 +2050,7 @@ scenarios/cards/reassembling-skeleton.yaml	returns-from-graveyard-to-battlefield
 scenarios/cards/reckless-racer.yaml	crewing-vehicle-triggers-and-declining-discard-draws-nothing	unsupported	adapter	activate.tap
 scenarios/cards/reckless-racer.yaml	triggered-not-activated-attacking-triggers-rummage	partial	untriaged	refused for want of any activated ability
 scenarios/cards/recumbent-bliss.yaml	control-change-of-aura-moves-upkeep-trigger-to-new-controller	partial	untriaged	never asked for may
-scenarios/cards/redcap-gutter-dweller.yaml	enters-creates-two-rats-that-cannot-block-but-can-attack	fail	untriaged	step 9 illegal: accepted an illegal move: Block([("rat", "cub")])
+scenarios/cards/redcap-gutter-dweller.yaml	enters-creates-two-rats-that-cannot-block-but-can-attack	partial	untriaged	never asked for sacrifice
 scenarios/cards/redcap-gutter-dweller.yaml	exiled-card-permission-expires-at-end-of-turn	fail	untriaged	step 2 expect: bolt zone is library, not exile
 scenarios/cards/redcap-gutter-dweller.yaml	exiled-creature-requires-timing-and-cost	fail	untriaged	step 2 expect: exiled_cub zone is library, not exile
 scenarios/cards/redcap-gutter-dweller.yaml	exiled-land-blocked-after-land-played-from-hand	fail	untriaged	step 2 expect: exiled_forest zone is library, not exile
@@ -2700,8 +2699,6 @@ scenarios/cards/vampire-aristocrat.yaml	lethally-damaged-creature-destroyed-befo
 scenarios/cards/vampire-aristocrat.yaml	sacrificing-attacker-or-blocker-in-declare-blockers-deals-no-combat-damage	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "alice_aristocrat", targets: None, pay: None, x: None, sacrifice: ["elem"] })
 scenarios/cards/vampire-envoy.yaml	triggers-when-tapped-by-spell-attacking-or-cost-not-when-already-tapped	unsupported	adapter	activate.tap
 scenarios/cards/vampire-interloper.yaml	can-block-when-it-loses-abilities	fail	untriaged	step 3 expect: interloper has flying
-scenarios/cards/vampire-interloper.yaml	cannot-block-ground-or-flying-attackers	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("interloper", "cub")])
-scenarios/cards/vampire-soulcaller.yaml	cannot-block	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("soulcaller", "cub")])
 scenarios/cards/vampires-kiss.yaml	illegal-target-player-prevents-lifegain-and-blood-tokens	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: Some(["p1", "p2"]), x: None })
 scenarios/cards/vanguard-seraph.yaml	life-gained-before-seraph-enters-prevents-trigger	fail	untriaged	step 9 expect: 1 on the stack, not 0
 scenarios/cards/vanguards-shield.yaml	two-shields-stack-cumulatively-to-block-three-refuses-four	unsupported	adapter	block: one creature blocks several
@@ -2973,7 +2970,7 @@ scenarios/core/combat.yaml	aura-can-block-only-flyers-restricts-enchanted-creatu
 scenarios/core/combat.yaml	blocker-predicate-restriction-overrides-must-be-blocked-requirement	fail	card	GAP in nem/battlefield_percher.rs: a block restriction that depends on the attacker is left out; the engine's names no attacker (CR 509.1b)
 scenarios/core/combat.yaml	can-block-only-flyers-self-refuses-ground-and-allows-granted-flying	fail	card	GAP in nem/battlefield_percher.rs: a block restriction that depends on the attacker is left out; the engine's names no attacker (CR 509.1b)
 scenarios/core/combat.yaml	cant-block-power-less-checks-effective-power-and-post-block-shrink-keeps-block	fail	card	GAP in s8ed/sunweb.rs: a block restriction that depends on the attacker is left out; the engine's names no attacker (CR 509.1b)
-scenarios/core/combat.yaml	declaring-blockers-restrictions-and-requirements	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("interloper", "cub")])
+scenarios/core/combat.yaml	declaring-blockers-restrictions-and-requirements	fail	untriaged	step 6 illegal: accepted an illegal move: Block([])
 scenarios/core/combat.yaml	multi-block-luminous-guardian-stacks-and-expires-at-cleanup	unsupported	adapter	block: one creature blocks several
 scenarios/core/combat.yaml	multi-block-watcher-in-the-web-exact-capacity-eight-and-reach	unsupported	adapter	block: one creature blocks several
 scenarios/core/combat.yaml	spell-damage-during-combat-is-noncombat-while-combat-damage-is-not	fail	untriaged	step 4 expect: vampire damage is 2, not 0
@@ -3403,7 +3400,7 @@ scenarios/core/tokens.yaml	legendary-named-token-has-legendary-supertype-and-leg
 scenarios/core/tokens.yaml	token-dies-triggers-creature-death-but-not-nontoken-then-ceases-to-exist	prompt	untriaged	step 3 pass: ChooseTargets asked of alice
 scenarios/core/toxic.yaml	losing-toxic-before-combat-damage-gives-no-poison	partial	adapter	object.lacks, player.counters
 scenarios/core/toxic.yaml	multiple-instances-of-toxic-sum-to-total-toxic-value	partial	adapter	object.has, player.counters
-scenarios/core/toxic.yaml	phyrexian-mite-tokens-have-toxic-are-artifact-creatures-and-cannot-block	fail	untriaged	step 18 illegal: accepted an illegal move: Block([("mite", "cub")])
+scenarios/core/toxic.yaml	phyrexian-mite-tokens-have-toxic-are-artifact-creatures-and-cannot-block	partial	adapter	object.has, player.counters
 scenarios/core/toxic.yaml	toxic-combat-damage-causes-life-loss-and-independent-poison	partial	adapter	object.has, player.counters
 scenarios/core/toxic.yaml	toxic-damage-doubling-leaves-poison-count-unchanged	partial	adapter	player.counters
 scenarios/core/toxic.yaml	toxic-does-not-apply-to-creatures-planeswalkers-or-noncombat-damage	partial	adapter	object.has, player.counters
@@ -3642,7 +3639,6 @@ scenarios/templates/combat-and-spell-keywords-1.yaml	bloodthirst-n-scales-with-s
 scenarios/templates/combat-and-spell-keywords-1.yaml	ninjutsu-cost-reduction-does-not-reduce-colored-mana	fail	untriaged	step 4 activate: refused a legal move: Activate(Play { card: "master_hand", targets: None, pay: Some(["i1", "s1"]), x: None })
 scenarios/templates/combat-restrictions-1.yaml	cessation-removed-restores-attacking	fail	untriaged	step 2 expect: cessation zone is graveyard, not hand
 scenarios/templates/combat-restrictions-1.yaml	fear-must-be-blocked-by-at-least-one	fail	untriaged	step 1 illegal: accepted an illegal move: Block([])
-scenarios/templates/combat-restrictions-1.yaml	fear-unable-blockers-not-forced	fail	untriaged	step 2 illegal: accepted an illegal move: Block([("interloper", "fear")])
 scenarios/templates/combat-restrictions-1.yaml	hellkite-forces-attack-in-additional-combat	fail	untriaged	step 8 attack: refused a legal move: Attack([("hellkite", None), ("aurelia", None)])
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-abilities-lost-when-enchanted-creature-loses-all-abilities	fail	untriaged	step 5 expect: 1 on the stack, not 0
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-does-not-trigger-with-nine-cards	fail	untriaged	step 1 expect: 1 on the stack, not 0
@@ -4077,8 +4073,8 @@ scenarios/templates/player-mill-draw-life.yaml	ajanis-mantra-decline-gains-no-li
 scenarios/templates/poison-and-wither-1.yaml	aspirants-ascent-can-target-opponents-creature	partial	adapter	object.has
 scenarios/templates/poison-and-wither-1.yaml	aspirants-ascent-grants-pt-flying-and-toxic-until-end-of-turn	partial	adapter	object.has, object.lacks, player.counters
 scenarios/templates/poison-and-wither-1.yaml	aspirants-ascent-illegal-target-on-resolution-fizzles	partial	adapter	object.lacks
-scenarios/templates/poison-and-wither-1.yaml	basilica-shepherd-enters-creates-two-mite-tokens-with-toxic-and-cant-block	fail	untriaged	step 11 illegal: accepted an illegal move: Block([("mite_a", "cub")])
-scenarios/templates/poison-and-wither-1.yaml	crawling-chorus-dies-creates-one-mite-token-with-toxic-and-cant-block	fail	untriaged	step 10 illegal: accepted an illegal move: Block([("mite", "cub")])
+scenarios/templates/poison-and-wither-1.yaml	basilica-shepherd-enters-creates-two-mite-tokens-with-toxic-and-cant-block	partial	adapter	object.has, player.counters
+scenarios/templates/poison-and-wither-1.yaml	crawling-chorus-dies-creates-one-mite-token-with-toxic-and-cant-block	partial	adapter	object.has, player.counters
 scenarios/templates/poison-and-wither-1.yaml	infect-combat-damage-to-player-gives-poison-not-life-loss	partial	adapter	object.has, player.counters
 scenarios/templates/poison-and-wither-1.yaml	inkmoth-nexus-becomes-artifact-creature-with-flying-and-infect-until-eot	fail	untriaged	step 4 expect: nexus subtypes is [], not [Blinkmoth, Phyrexian]
 scenarios/templates/poison-and-wither-1.yaml	toxic-combat-damage-to-creature-gives-no-poison-or-minus-counters	partial	adapter	player.counters

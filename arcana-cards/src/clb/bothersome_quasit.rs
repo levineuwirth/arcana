@@ -4,15 +4,11 @@
 //! "Goaded creatures your opponents control can't block."
 //! "Whenever you cast a noncreature spell, goad target creature an
 //! opponent controls."
-//!
-//! GAP: "Goaded creatures your opponents control can't block." — a
-//! board-wide conditional static keyed on the goaded flag is not
-//! expressible here.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -40,8 +36,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Goaded creatures your opponents control can't block."
+    let goaded_theirs = ObjectFilter {
+        custom: Some(goaded),
+        ..ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)
+    };
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_cant_block(
+                NULL_OBJECT_ID,
+                goaded_theirs,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -62,6 +68,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
+}
+
+/// A creature some player has goaded.
+fn goaded(obj: &GameObject, state: &GameState) -> bool {
+    !state.goaders_of(obj.id).is_empty()
 }
 
 fn goad_target(

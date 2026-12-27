@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Hunted Phantasm — `{1}{U}{U}` 4/6 Creature — Spirit.
 //!
-//! * "This creature can't be blocked." — a pure static continuous
-//!   ability with no trigger/cost hook to install it from; GAP'd.
+//! * "This creature can't be blocked." — a printed static.
 //! * "When this creature enters, target opponent creates five 1/1 red
 //!   Goblin creature tokens." — ETB triggered ability.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -41,11 +41,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't be blocked" — no resolver hook
-    // for a printed static continuous ability on this card class.
-
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(unblockable)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

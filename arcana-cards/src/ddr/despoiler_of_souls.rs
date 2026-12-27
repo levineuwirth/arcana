@@ -1,10 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Despoiler of Souls — `{B}{B}` 3/1 Horror.
-//! "This creature can't block." — GAP (a permanent self-static "can't
-//! block" has no expressible attachment point in this card class — the
-//! catalog's ForbidBlocking is a targeted until-end-of-turn effect, not
-//! a continuous self-static, and there is no static-ability slot).
+//! "This creature can't block."
 //! "{B}{B}, Exile two other creature cards from your graveyard: Return
 //! this card from your graveyard to the battlefield." — the exile cost
 //! component is not an expressible ActivationCost field (no
@@ -12,13 +9,15 @@
 //! the exile cost is GAP-noted; the graveyard-activated return is wired.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,8 +37,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_activated_ability(ActivatedAbilityDef {
             // GAP: "Exile two other creature cards from your graveyard"
             // cost component is not an expressible ActivationCost field.
             text: "{B}{B}, Exile two other creature cards from your graveyard: Return this card from your graveyard to the battlefield.".into(),

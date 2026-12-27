@@ -8,13 +8,13 @@
 //!
 //! Back: Unimpeded Trespasser — Creature — Spirit (no mana cost).
 //! This creature can't be blocked.
-//! (Modeled via Effect::CantBeBlocked on the ZoneChange ETB trigger — GAP: static "can't be
-//! blocked" on back face only not auto-installed on transform; back-face-only triggered ability
-//! not modeled.)
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{
+    ContinuousEffect, Duration, SelfModification, SourceCondition, StaticAbilityDef, push_static_ability,
+};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
@@ -48,18 +48,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(spirit_sub2);
 
+    // "This creature can't be blocked."
+    let back_static = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceShowsFace(1),
+    )];
+    let mut back_chars = Characteristics {
+        name: back_name,
+        colors: ColorSet::blue(),
+        types: TypeLine::CREATURE.into(),
+        subtypes: back_subtypes,
+        power: Some(PtValue::Fixed(3)),
+        toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![],
+        ..Default::default()
+    };
+    push_static_ability(&mut back_chars, StaticAbilityDef::new(back_static.clone()));
     let back = CardFace {
         name: back_name,
-        characteristics: Characteristics {
-            name: back_name,
-            colors: ColorSet::blue(),
-            types: TypeLine::CREATURE.into(),
-            subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
-            keywords: vec![],
-            ..Default::default()
-        },
+        characteristics: back_chars,
         spell_ability: None,
     };
 
@@ -67,6 +76,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(back_static)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -80,8 +90,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
-        // GAP: back-face static "this creature can't be blocked" not auto-installed on transform.
-        // Closest approximation: back-face-only triggered ability not modeled.
     )
 }
 

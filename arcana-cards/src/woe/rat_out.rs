@@ -3,18 +3,17 @@
 //! Rat Out — `{B}` instant. "Up to one target creature gets -1/-1
 //! until end of turn. You create a 1/1 black Rat creature token with
 //! 'This token can't block.'"
-//!
-//! GAP: granting a token an inherent "can't block" rider isn't a
-//! catalog primitive; create a plain Rat token.
 
 use arcana_core::effects::{Effect, TokenDefinition};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    TargetChoice, TargetCount, TargetFilter, TargetRequirement, ObjectFilter,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -61,7 +60,12 @@ fn resolve(
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     let mut out = Vec::new();
     if let Some(TargetChoice::Object(id)) = entry.targets.targets.first() {
         out.push(Effect::Pump {
@@ -72,7 +76,6 @@ fn resolve(
             keywords: vec![],
         });
     }
-    // GAP: "can't block" rider on the token not modeled.
     out.push(Effect::CreateToken { controller: entry.controller, token });
     out
 }

@@ -9,18 +9,20 @@
 //! First strike is a base keyword. The "during your turn, tokens get
 //! +1/+0 and have first strike" line is a conditional continuous static
 //! with no triggered/activated shape, so it is GAP'd. The activated
-//! ability mints the Mite token (with Toxic 1); the token's own
-//! "can't block" static is not expressible on a `TokenDefinition`.
+//! ability mints the Mite token (with Toxic 1 and its printed "can't block"
+//! static).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::effects::TokenDefinition;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -75,8 +77,6 @@ fn make_mite(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) ->
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(mite);
-    // GAP: the token's printed "This token can't block." static is not
-    // expressible on a TokenDefinition; the Mite is created with Toxic 1 only.
     vec![Effect::CreateToken {
         controller: ctx.controller,
         token: TokenDefinition {
@@ -89,6 +89,11 @@ fn make_mite(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) ->
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![KeywordAbility::Toxic(1)],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

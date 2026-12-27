@@ -4,8 +4,7 @@
 //!
 //! Oracle:
 //! * Flying (keyword).
-//! * This creature can't block. (static — GAP'd; no permanent "can't block"
-//!   primitive in this shape — `ForbidBlocking` is a duration-bounded effect.)
+//! * This creature can't block.
 //! * Rejuvenation — When this creature dies, exile it. If you do, exile the
 //!   top card of your library. Until the end of your next turn, you may play
 //!   one of those cards.
@@ -18,10 +17,12 @@
 //! omitted.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -34,8 +35,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(skeleton);
 
-    // GAP: "This creature can't block." — a permanent static with no expressible
-    // primitive (ForbidBlocking is duration-bounded, not a permanent static).
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{R}{R}").expect("valid cost")),
@@ -48,8 +47,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfDies,
             intervening_if: None,
