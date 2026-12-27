@@ -15,6 +15,7 @@ use arcana_core::effects::KeywordAbility;
 use arcana_core::engine;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{AlternateFace, CardDefinition, CardRegistry};
 use arcana_core::stack::StackEntryKind;
 use arcana_core::state::GameState;
@@ -312,7 +313,9 @@ fn every_swept_card_cascades_once_for_each_instance() {
         let library = &mut s.player_mut(0).library_top_to_bottom;
         library.rotate_right(n);
         let spell = put_card(&mut s, 0, Zone::Hand(0), name);
-        let s = cast(s, spell);
+        let mut s = cast(s, spell);
+        // Several go on the stack in the engine's own order.
+        while let Some(first) = Catchup::new(false).missing(&s) { s = engine::step(s, first, catalog()).0; }
         let on_stack = s.stack_entries().iter().rev().find(|e| matches!(e.kind, StackEntryKind::Spell { .. }))
             .map(|e| e.source).expect("the spell is on the stack");
         let triggers = cascade_triggers(&s, on_stack);

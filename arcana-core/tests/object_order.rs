@@ -66,7 +66,8 @@ fn targets_are_listed_in_the_order_they_entered() {
 }
 
 /// Every Soul Warden watches the last one enter. CR 603.3b leaves the order
-/// of their abilities to their controller, who is not asked (A1.5dy).
+/// of their abilities to their controller, who is not asked, because nothing
+/// tells the Wardens apart.
 #[test]
 fn abilities_triggered_together_go_on_the_stack_in_id_order() {
     let mut reg = CardRegistry::new();
@@ -89,6 +90,9 @@ fn abilities_of_creatures_that_died_together_go_on_the_stack_in_id_order() {
     const N: usize = 7;
     let mut reg = CardRegistry::new();
     let watcher = arcana_cards::soc::zulaport_cutthroat::register(&mut reg);
+    // The Cutthroats' owner is not asked for the order: they are alike, and
+    // cannot tell which of them died.
+    reg.only_these_read_their_event(watcher, &[]);
     let wrath = arcana_cards::cmm::wrath_of_god::register(&mut reg);
     let mut s = GameState::new(2, 0);
     let watchers: Vec<ObjectId> = (0..N).map(|_| put(&mut s, &reg, watcher, 0, Zone::Battlefield)).collect();

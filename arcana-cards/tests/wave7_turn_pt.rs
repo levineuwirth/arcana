@@ -28,6 +28,7 @@ use arcana_core::events::MoveCause;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
+use arcana_core::record::Catchup;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -839,7 +840,9 @@ fn second_draw_ordinal_triggers_handle_multi_draw() {
         .find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == d3_hand))
         .expect("cast Draw Three");
     let (s, _) = engine::step(s, cast_d3, &reg);
-    let s = pass_both(s, &reg); // Draw Three resolves -> both triggers fire (Mantle asks target)
+    let s = pass_both(s, &reg); // Draw Three resolves -> both triggers fire
+    let first = Catchup::new(false).missing(&s).expect("asked for the order of the two");
+    let (s, _) = engine::step(s, first, &reg); // Mantle asks for its target as it goes on
     assert!(s.pending_choice.is_some(), "Mantle of Tides should prompt for target creature");
     let pick_bear = legal_actions(&s, &reg)
         .into_iter()

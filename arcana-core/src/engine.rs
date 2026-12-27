@@ -1234,6 +1234,15 @@ pub(crate) fn apply_resolution_choice(
             }
         }
 
+        // The picked ability goes to the front of the queue and on the stack,
+        // where its mode and targets are chosen before the next pick.
+        (ChoiceKind::NextTrigger { options }, _, ChoiceResponse::NextTrigger { pick }) => {
+            let next = state.pending_trigger_queue.remove(options[*pick].at[0])
+                .expect("a waiting trigger is in the queue");
+            state.pending_trigger_queue.push_front(next);
+            drain_one_queued_trigger(state, registry);
+        }
+
         // Modal triggers choose their clause at stack placement, then ask
         // only for that clause's targets. No priority window intervenes.
         (
@@ -2146,7 +2155,16 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
             // Drain the whole batch up to its first choice. Plain triggers
             // share this queue to retain APNAP order across a modal prompt;
             // a large untargeted batch must not consume the settle-loop cap.
+            // Before each one goes on, its controller picks which, if there is
+            // anything to choose (CR 603.3b). `settled` counts those at the
+            // front that are all alike, so a large batch is compared once.
+            let mut settled = 0;
             while !state.pending_trigger_queue.is_empty() {
+                if settled == 0 {
+                    if ask_next_trigger(state, registry) { return; }
+                    settled = crate::trigger_order::run(state);
+                }
+                settled -= 1;
                 if drain_one_queued_trigger(state, registry) {
                     return;
                 }
@@ -2416,6 +2434,19 @@ fn once_a_turn(entry: &crate::stack::StackEntry) -> Option<(ObjectId, crate::typ
 fn record_done(state: &mut GameState) {
     let done = state.pending_resolution.as_ref().and_then(|p| once_a_turn(&p.entry));
     state.done_this_turn.extend(done);
+}
+
+/// Ask the player whose triggered abilities are next which of them goes on the
+/// stack first (CR 603.3b), unless they have one or all are alike. True if
+/// they were asked.
+fn ask_next_trigger(state: &mut GameState, registry: &CardRegistry) -> bool {
+    if crate::trigger_order::run(state) < 2 { return false; }
+    let options = crate::trigger_order::choices(state, registry);
+    if options.len() < 2 { return false; }
+    let who = state.pending_trigger_queue[0].controller;
+    state.push_pending_choice(who, crate::actions::ChoiceContext::Other,
+        crate::actions::ChoiceKind::NextTrigger { options });
+    true
 }
 
 /// Put the next queued trigger on the stack in APNAP order. A modal

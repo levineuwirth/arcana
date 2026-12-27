@@ -21,10 +21,10 @@
 //! [`project`]ed state (own hand visible, opponents' hidden). Every action is
 //! recorded into a [`GameRecord`] for replay.
 
-use arcana_core::actions::{Action, DecisionContext};
+use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse, DecisionContext};
 use arcana_core::engine::{new_game_first_player, try_step, EngineYield};
 use arcana_core::legal_actions::Illegal;
-use arcana_core::record::GameRecord;
+use arcana_core::record::{Catchup, GameRecord};
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::render_action;
 use arcana_core::state::{GameResult, GameState};
@@ -289,6 +289,10 @@ pub struct Session<'a> {
     /// [`Self::advance`] surfaces it again as it was, whatever the settings
     /// say now: a poll, or a change of stops, never passes for the player.
     surfaced_at: Vec<Option<usize>>,
+    /// Per-seat: the batch of triggered abilities that human has left in the
+    /// engine's order from here on ([`Self::leave_order`]), named by where the
+    /// scan for the next batch starts.
+    order_left: Vec<Option<usize>>,
     /// Every ability put on the stack, in order, as it was when it arrived:
     /// whose, from what, and its text. A bot's ability often resolves before
     /// any human is asked anything; this is how a table can still show it.
@@ -314,6 +318,8 @@ fn is_notable(a: &Action) -> bool {
         Action::PassPriority => false,
         Action::DeclareAttackers { attackers } => !attackers.is_empty(),
         Action::DeclareBlockers { blockers } => !blockers.is_empty(),
+        // The abilities themselves show on the stack.
+        Action::SubmitResolutionChoice { response: ChoiceResponse::NextTrigger { .. }, .. } => false,
         _ => true,
     }
 }
@@ -374,7 +380,7 @@ impl<'a> Session<'a> {
         Self { state, yld, registry, seats, record, log: Vec::new(),
                auto_pass, pass_until, stops: vec![Stops::default(); n],
                shown_top: vec![None; n], shown_only: vec![false; n],
-               surfaced_at: vec![None; n], abilities: Vec::new() }
+               surfaced_at: vec![None; n], order_left: vec![None; n], abilities: Vec::new() }
     }
 
     /// Set how `seat`'s priority windows surface (default
@@ -434,6 +440,25 @@ impl<'a> Session<'a> {
         self.pass_until.get(seat as usize).copied().flatten().map(|a| a.target)
     }
 
+    /// Whether `seat` is being asked which of its triggered abilities goes on
+    /// the stack next (CR 603.3b) with perhaps more to ask after it, so that
+    /// [`leave_order`](Self::leave_order) can save a question.
+    pub fn may_leave_order(&self, seat: PlayerId) -> bool {
+        self.state.pending_choice.as_ref().is_some_and(|c| c.choosing_player == seat
+            && matches!(&c.kind, ChoiceKind::NextTrigger { options } if options.iter().map(|o| o.at.len()).sum::<usize>() > 2))
+    }
+
+    /// `seat` does not mind the order of these abilities: the engine's own
+    /// answers this question and the rest of them. Their modes and targets
+    /// are still asked, and so is the order of the next ones that trigger.
+    /// Nothing happens unless the question is open. Call
+    /// [`advance`](Self::advance) afterward.
+    pub fn leave_order(&mut self, seat: PlayerId) {
+        if self.may_leave_order(seat) {
+            self.order_left[seat as usize] = Some(self.state.trigger_event_cursor);
+        }
+    }
+
     /// The current (full, un-projected) game state — for spectator rendering.
     pub fn state(&self) -> &GameState { &self.state }
     /// Whose decision is pending and the actions the engine lists for it, or
@@ -469,6 +494,15 @@ impl<'a> Session<'a> {
                     (*player, legal_actions.clone(), context.clone())
                 }
             };
+
+            // The human does not mind the order of the rest of this batch.
+            if let Some(open) = self.state.pending_choice.as_ref().filter(|c| matches!(c.kind, ChoiceKind::NextTrigger { .. })) {
+                if self.order_left[player as usize] == Some(self.state.trigger_event_cursor) {
+                    let id = open.id;
+                    self.apply_internal(Action::SubmitResolutionChoice { id, response: ChoiceResponse::NextTrigger { pick: 0 } });
+                    continue;
+                }
+            }
 
             // The decision last surfaced to this human is still pending: surface
             // it again as it was.
@@ -689,17 +723,21 @@ impl<'a> Session<'a> {
     /// linear `step` sequence [`advance`](Self::advance) records (auto-passes and
     /// auto-resolutions included), so replay is a plain linear re-run, NOT
     /// advance-then-apply. Construct a fresh session with the SAME decks + seed,
-    /// then `replay(record.actions)` to resume a persisted game. Stops early if
+    /// then `replay(record.actions, …)` to resume a persisted game. Stops early if
     /// the transcript ends or the game ends (a well-formed transcript keeps one
-    /// decision pending between actions). Panics on a move that is not legal:
-    /// for a transcript another build may have written, make each move with
+    /// decision pending between actions). `asks_order` is the transcript's
+    /// ([`GameRecord::asks_order`]); an older one gets the answers it lacks
+    /// ([`Catchup`]). Panics on a move that is not legal: for a transcript
+    /// another build may have written, make each move with
     /// [`try_apply`](Self::try_apply).
-    pub fn replay(&mut self, actions: &[Action]) {
+    pub fn replay(&mut self, actions: &[Action], asks_order: bool) {
+        let mut catchup = Catchup::new(asks_order);
         for a in actions {
+            while let Some(first) = catchup.missing(&self.state) { self.apply_internal(first); }
             if !matches!(self.yld, EngineYield::PendingDecision { .. }) {
                 break;
             }
-            self.apply_internal(a.clone());
+            self.apply_internal(catchup.renumber(a));
         }
     }
 }
