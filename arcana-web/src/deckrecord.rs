@@ -143,7 +143,7 @@ fn colors_by_asking(reg: &CardRegistry, def: &CardDefinition) -> Mask {
         for (i, ab) in def.activated_abilities.iter().enumerate() {
             let ctx = ActivationContext {
                 source, controller: 0, ability_index: i, targets: Default::default(),
-                x_value: None, card_id: id, sacrificed: Vec::new(),
+                x_value: None, card_id: id, sacrificed: Vec::new(), exiled: Vec::new(),
             };
             for e in (ab.effect)(&state, &ctx, reg) {
                 if let arcana_core::effects::Effect::AddMana { mana, .. } = e {

@@ -423,7 +423,7 @@ fn lolth_s_emblem_watches_damage_to_an_opponent() {
     let emblem = def.activated_abilities.iter().enumerate().find_map(|(i, a)| {
         let ctx = arcana_core::registry::ActivationContext {
             source: lolth, controller: 0, ability_index: i, targets: TargetSelection::default(),
-            x_value: None, card_id: card, sacrificed: Vec::new(),
+            x_value: None, card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
         };
         (a.effect)(&s, &ctx, &reg).into_iter().find_map(|e| match e {
             Effect::CreateEmblem { emblem, .. } => Some(emblem),
@@ -600,7 +600,7 @@ fn holders(s: &mut GameState, reg: &CardRegistry, name: &str, me: ObjectId, targ
     for (i, a) in def.activated_abilities.iter().enumerate() {
         let ctx = arcana_core::registry::ActivationContext {
             source: me, controller: 0, ability_index: i, targets: targets.clone(),
-            x_value: None, card_id: card, sacrificed: Vec::new(),
+            x_value: None, card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
         };
         effects.extend((a.effect)(s, &ctx, reg));
     }

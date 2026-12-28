@@ -9,17 +9,13 @@
 //!   top card of your library. Until the end of your next turn, you may play
 //!   one of those cards.
 //!
-//! The dies trigger is modeled with `Effect::ImpulseExile { count: 1 }`, which
-//! exiles the top card of the library and grants play-permission. Fidelity
-//! gaps: ImpulseExile grants permission only until end of turn (oracle is
-//! "until end of your next turn"), the "exile Flameskull itself and you may
-//! also play it" half is not modeled, and the mutual-exclusion rider is
-//! omitted.
+//! GAP: Flameskull itself stays in the graveyard, so the top card is the only
+//! one of the two that can be played.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
+use arcana_core::objects::{Characteristics, PlayUntil, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
@@ -71,11 +67,10 @@ fn rejuvenation(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Exile the top card of your library; you may play it (impulse).
-    // GAP: "exile it [Flameskull]" half + "until end of your NEXT turn" window
-    // + mutual-exclusion rider not modeled.
-    vec![Effect::ImpulseExile {
+    // GAP: "exile it. If you do", and playing Flameskull instead.
+    vec![Effect::ExileTopMayPlay {
         player: trig.controller,
         count: 1,
+        until: PlayUntil::EndOfYourNextTurn,
     }]
 }

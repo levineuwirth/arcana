@@ -505,6 +505,7 @@ fn probe_activated_seeing(
             x_value: Some(3),
             card_id,
             sacrificed: Vec::new(),
+            exiled: Vec::new(),
         };
         let before = Snapshot::capture(&state);
         let effects = (ability.effect)(&state, &ctx, reg);
@@ -713,6 +714,7 @@ pub fn noop_mechanisms(reg: &CardRegistry, card_id: CardId) -> Vec<(&'static str
             source: src, controller: 0, ability_index: i, targets,
             x_value: Some(3), card_id,
             sacrificed: Vec::new(),
+            exiled: Vec::new(),
         };
         let before = Snapshot::capture(&state);
         let effects = (ability.effect)(&state, &ctx, reg);

@@ -235,7 +235,7 @@ fn play(reg: &CardRegistry, row: Row, you: PlayerId, at: Option<PlayerId>, t: &m
         Act(i) => {
             let a = &def.activated_abilities[i];
             let ctx = ActivationContext {
-                source: t.source, controller: you, ability_index: i, x_value: Some(2), sacrificed: vec![],
+                source: t.source, controller: you, ability_index: i, x_value: Some(2), sacrificed: vec![], exiled: vec![],
                 targets: choose(&a.target_requirements, t, you, at)?, card_id: t.s.objects.get(t.source).unwrap().card_id,
             };
             (a.effect)(&t.s, &ctx, reg)

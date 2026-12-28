@@ -221,6 +221,11 @@ pub struct StackEntry {
     /// [`crate::registry::ActivationContext::sacrificed`].
     #[serde(default)]
     pub cost_sacrificed: Vec<ObjectId>,
+    /// For an activated ability: the cards exiled from the graveyard to pay
+    /// its cost, by the ids they have in exile. Carried to
+    /// [`crate::registry::ActivationContext::exiled`].
+    #[serde(default)]
+    pub cost_exiled: Vec<ObjectId>,
     /// For a ward ability: the cost it asks for. It is fixed as the ability
     /// goes on the stack, which does not depend on its source from then on
     /// (CR 113.7a).
@@ -271,6 +276,7 @@ impl StackEntry {
             cast_from_zone: crate::zones::Zone::Stack,
             affected: None,
             cost_sacrificed: Vec::new(),
+            cost_exiled: Vec::new(),
             ward_cost: None,
         }
     }
@@ -314,6 +320,7 @@ impl StackEntry {
             cast_from_zone: crate::zones::Zone::Stack,
             affected: None,
             cost_sacrificed: Vec::new(),
+            cost_exiled: Vec::new(),
             ward_cost: None,
         }
     }
@@ -388,6 +395,7 @@ impl StackEntry {
             cast_from_zone: crate::zones::Zone::Stack,
             affected: None,
             cost_sacrificed: Vec::new(),
+            cost_exiled: Vec::new(),
             ward_cost: None,
         }
     }

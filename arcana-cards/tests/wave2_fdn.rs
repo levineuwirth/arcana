@@ -238,6 +238,7 @@ fn midnight_snack_skips_zero_life_loss_and_uses_turn_life_gained() {
         x_value: None,
         card_id: snack_cid,
         sacrificed: Vec::new(),
+        exiled: Vec::new(),
     };
 
     // Zero life gained this turn → no effect emitted (no silent no-op).

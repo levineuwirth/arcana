@@ -172,7 +172,7 @@ fn goads_of(name: &str) -> Vec<(PlayerId, Duration)> {
         for (i, a) in def.activated_abilities.iter().enumerate() {
             let ctx = ActivationContext {
                 source, controller: 0, ability_index: i, targets: targets.clone(),
-                x_value: Some(1), card_id: card(name), sacrificed: Vec::new(),
+                x_value: Some(1), card_id: card(name), sacrificed: Vec::new(), exiled: Vec::new(),
             };
             ask(&|| (a.effect)(&s, &ctx, reg));
         }
@@ -287,7 +287,7 @@ fn redemption_arc_exiles_the_creature_it_was_on() {
     assert_eq!(def.activated_abilities.len(), 1, "the exile is the Aura's own ability");
     let ctx = ActivationContext {
         source: arc, controller: 1, ability_index: 0, targets: TargetSelection::default(),
-        x_value: None, card_id: card("Redemption Arc"), sacrificed: Vec::new(),
+        x_value: None, card_id: card("Redemption Arc"), sacrificed: Vec::new(), exiled: Vec::new(),
     };
 
     let arc = destroyed_in_response(&mut s, arc, host);

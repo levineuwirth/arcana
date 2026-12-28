@@ -6,16 +6,12 @@
 //! * "Raid — When this creature enters, if you attacked this turn, exile the
 //!   top two cards of your library. Choose one of them. Until the end of your
 //!   next turn, you may play that card." — an ETB trigger gated by the Raid
-//!   intervening-if "if you attacked this turn". The exile-and-play body is
-//!   modeled with `ImpulseExile` over the top two cards (FIDELITY GAP: the
-//!   engine grants play-permission to both exiled cards through end of THIS
-//!   turn, where the oracle lets you play only the chosen one through end of
-//!   your NEXT turn).
+//!   intervening-if "if you attacked this turn".
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -65,8 +61,9 @@ fn raid_impulse(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
+    vec![Effect::ExileTopChooseOneToPlay {
         player: trig.controller,
         count: 2,
+        until: PlayUntil::EndOfYourNextTurn,
     }]
 }

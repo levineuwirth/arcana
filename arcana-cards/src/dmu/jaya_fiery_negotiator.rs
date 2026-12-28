@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Jaya, Fiery Negotiator — `{2}{R}{R}` Legendary Planeswalker — Jaya, starting loyalty 4.
 //! +1: Create a 1/1 red Monk creature token with prowess. IMPLEMENTED.
-//! −1: Exile top two, choose one, may play this turn. IMPLEMENTED via Effect::ImpulseExile
-//!     { count: 2 } (close approximation — may slightly overshoot by allowing both to be played).
+//! −1: Exile top two, choose one, may play this turn. IMPLEMENTED.
 //! −2: Choose target creature an opponent controls; delayed "whenever you attack this turn" combat
 //!     trigger dealing damage = attackers. GAP — delayed combat trigger not expressible.
 //! −8: You get an emblem with "Whenever you cast a red instant or sorcery spell, copy it twice."
@@ -11,7 +10,7 @@
 
 use arcana_core::effects::{Effect, EmblemDefinition, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -137,17 +136,16 @@ fn plus_one_monk(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry
     }]
 }
 
-/// `−1` — exile top two, play one this turn (ImpulseExile approximation; may slightly overshoot).
+/// `−1` — exile top two, choose one, play it this turn.
 fn minus_one_impulse(
     _state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // ImpulseExile allows playing exiled cards this turn. Close approximation to "choose one of
-    // them, you may play that card" — may overshoot by permitting more than one to be played.
-    vec![Effect::ImpulseExile {
+    vec![Effect::ExileTopChooseOneToPlay {
         player: ctx.controller,
         count: 2,
+        until: PlayUntil::EndOfTurn,
     }]
 }
 

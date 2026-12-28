@@ -138,7 +138,7 @@ fn after_every_ability(name: &str, named: Option<&str>, coward: bool) -> (GameSt
         let ctx = ActivationContext {
             source, controller: 0, ability_index: i,
             targets: targets(&a.target_requirements, named, mine, victim),
-            x_value: Some(1), card_id: card, sacrificed: Vec::new(),
+            x_value: Some(1), card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
         };
         effects.extend((a.effect)(&s, &ctx, r));
     }

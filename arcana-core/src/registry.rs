@@ -155,6 +155,10 @@ pub struct ActivationContext {
     /// and [`crate::script::mana_value_of`] ("the sacrificed creature's
     /// toughness"), and [`crate::script::was`] ("if it was a Human").
     pub sacrificed: Vec<ObjectId>,
+    /// The cards exiled from the graveyard to pay this activation's "exile
+    /// a [card] from your graveyard" cost, by the ids they have in exile, in
+    /// the order they were paid ("a copy of the exiled card").
+    pub exiled: Vec<ObjectId>,
 }
 
 // =============================================================================

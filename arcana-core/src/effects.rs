@@ -370,6 +370,11 @@ pub enum Effect {
     /// ("that creature's controller creates a token that's a copy of that
     /// creature", e.g. Bramble Sovereign).
     CopyPermanentFor { target: ObjectId, controller: PlayerId },
+    /// "Create a token that's a copy of [it], except it's an artifact in
+    /// addition to its other types": [`Self::CopyPermanent`] with `types` too,
+    /// which a copy of the token has as well (CR 707.9b). `target` can be a
+    /// card that isn't on the battlefield ("a copy of the exiled card").
+    CopyPermanentAs { target: ObjectId, types: crate::types::TypeLine },
 
     // --- cascade (CR 702.85) -----------------------------------------------
     /// Exile cards off the top of `controller`'s library until a
@@ -661,6 +666,12 @@ pub enum Effect {
         otherwise: Option<Box<Effect>>,
     },
 
+    /// "[It] gains your choice of vigilance, lifelink, or hexproof": `chooser`
+    /// picks one of `options` as this resolves (CR 608.2d), by the words given
+    /// with it, and only that one happens. The mode of a modal ability is
+    /// chosen as the ability goes on the stack, and is not this.
+    ChooseOne { chooser: PlayerId, options: Vec<(String, Effect)> },
+
     /// CR 700.4 — "choose a color". Posts a [`crate::actions::ChoiceKind::ChooseColor`]
     /// to `chooser` mid-resolution; the chosen color is consumed by
     /// `follow_up` (e.g. install protection from the chosen color). Must
@@ -764,8 +775,8 @@ pub enum Effect {
     /// "Exile the top `count` cards of your library. You may cast them this
     /// turn": spells only, no lands. "You may play them" is
     /// [`Self::ExileTopMayPlay`]. The cards that say so and still use this
-    /// one, and can't play a land they exile, ask for more: one of the cards,
-    /// for no cost, for as long as something lasts (A1.5nu).
+    /// one, and can't play a land they exile, ask for more: for no cost, for
+    /// as long as something lasts (A1.5nu).
     ImpulseExile { player: PlayerId, count: u32 },
     /// "Exile the top `count` cards of your library. Until [`until`], you may
     /// play them" (Dark-Dweller Oracle, Warehouse Thief), a land among them
@@ -774,6 +785,15 @@ pub enum Effect {
     ///
     /// [`until`]: crate::objects::PlayUntil
     ExileTopMayPlay { player: PlayerId, count: u32, until: PlayUntil },
+    /// "Exile the top `count` cards of your library. Choose one of them. You
+    /// may play that card this turn": the player chooses as this resolves
+    /// (CR 608.2d), and the others can't be played. Otherwise as
+    /// [`Self::ExileTopMayPlay`].
+    ExileTopChooseOneToPlay { player: PlayerId, count: u32, until: PlayUntil },
+    /// "Exile the top `count` cards of your library. You may play one of those
+    /// cards this turn": any of them, until one is played. Otherwise as
+    /// [`Self::ExileTopMayPlay`].
+    ExileTopMayPlayOneOf { player: PlayerId, count: u32, until: PlayUntil },
     /// Oblivion Ring / Banishing Light: "exile target [permanent]
     /// until [source] leaves the battlefield" (the modern one-ability
     /// templating, CR 603.6e). Moves `target` to exile and stamps the
@@ -1346,6 +1366,7 @@ impl Effect {
             Effect::ForEach { effect, .. } => effect.walk(f),
             Effect::ExileTopMayCast { otherwise, .. } => otherwise.walk(f),
             Effect::ChoosePlayerThen { then, .. } => then.walk(f),
+            Effect::ChooseOne { options, .. } => options.iter().for_each(|(_, e)| e.walk(f)),
             Effect::May { then, otherwise, .. } | Effect::Conditional { then, otherwise, .. } => {
                 then.walk(f);
                 if let Some(e) = otherwise { e.walk(f); }
@@ -1438,6 +1459,7 @@ impl Effect {
             | Effect::CopySpell { target, .. }
             | Effect::CopySpellFor { target, .. }
             | Effect::CopyPermanent { target, .. }
+            | Effect::CopyPermanentAs { target, .. }
             | Effect::CopyPermanentFor { target, .. }
             | Effect::AddCounters { target, .. }
             | Effect::RemoveCounters { target, .. }
@@ -1497,6 +1519,11 @@ impl Effect {
                     *o = Box::new(o.retargeted(id));
                 }
             }
+            Effect::ChooseOne { options, .. } => {
+                for (_, option) in options.iter_mut() {
+                    *option = option.retargeted(id);
+                }
+            }
             Effect::May { then, otherwise, .. } => {
                 *then = Box::new(then.retargeted(id));
                 if let Some(o) = otherwise {
@@ -1549,6 +1576,8 @@ impl Effect {
             | Effect::ChooseNFromZone { .. }
             | Effect::ImpulseExile { .. }
             | Effect::ExileTopMayPlay { .. }
+            | Effect::ExileTopChooseOneToPlay { .. }
+            | Effect::ExileTopMayPlayOneOf { .. }
             | Effect::ExileTopFaceDownLinked { .. }
             | Effect::ExileTopMayCast { .. }
             | Effect::Venture { .. }
@@ -1640,6 +1669,8 @@ impl Effect {
             | Effect::Discover { player, .. }
             | Effect::ImpulseExile { player, .. }
             | Effect::ExileTopMayPlay { player, .. }
+            | Effect::ExileTopChooseOneToPlay { player, .. }
+            | Effect::ExileTopMayPlayOneOf { player, .. }
             | Effect::ExileTopFaceDownLinked { player, .. }
             | Effect::Venture { player, .. }
             | Effect::ExtraTurn { player, .. }
@@ -1680,6 +1711,12 @@ impl Effect {
                     *o = Box::new(o.for_player(p));
                 }
             }
+            Effect::ChooseOne { chooser, options } => {
+                *chooser = p;
+                for (_, option) in options.iter_mut() {
+                    *option = option.for_player(p);
+                }
+            }
             Effect::May { player, then, otherwise } => {
                 *player = p;
                 *then = Box::new(then.for_player(p));
@@ -1718,6 +1755,7 @@ impl Effect {
             | Effect::Cascade { .. }
             | Effect::CopySpell { .. }
             | Effect::CopyPermanent { .. }
+            | Effect::CopyPermanentAs { .. }
             | Effect::AddCounters { .. }
             | Effect::RemoveCounters { .. }
             | Effect::BecomeRenowned { .. }
@@ -2229,10 +2267,13 @@ impl Effect {
                 // TODO(decision): copies may choose to enter tapped,
                 // token/nontoken, etc. For Phase 1 we produce a token
                 // copy with the same characteristics.
-                copy_permanent(state, *target, None);
+                copy_permanent(state, *target, None, Default::default());
+            }
+            Effect::CopyPermanentAs { target, types } => {
+                copy_permanent(state, *target, None, *types);
             }
             Effect::CopyPermanentFor { target, controller } => {
-                copy_permanent(state, *target, Some(*controller));
+                copy_permanent(state, *target, Some(*controller), Default::default());
             }
             Effect::Cascade { source, controller } => {
                 cascade_resolve(state, *source, *controller);
@@ -2608,6 +2649,22 @@ impl Effect {
                     crate::actions::ChoiceKind::YesNo { prompt: 0 },
                 );
             }
+            Effect::ChooseOne { chooser, options } => {
+                if !valid_player(state, *chooser) || options.is_empty() { return; }
+                let resolving = state.currently_resolving
+                    .expect("Effect::ChooseOne must execute inside a stack resolution");
+                let (words, effects): (Vec<_>, Vec<_>) = options.iter().cloned().unzip();
+                state.pending_choice_follow_up =
+                    Some(crate::actions::ChoiceFollowUp::ChosenEffect { options: effects });
+                state.push_pending_choice(
+                    *chooser,
+                    crate::actions::ChoiceContext::ResolvingStack(resolving),
+                    crate::actions::ChoiceKind::ChooseTriggerMode {
+                        source: resolving,
+                        modes: words.into_iter().enumerate().collect(),
+                    },
+                );
+            }
             Effect::ChooseColor { chooser, follow_up } => {
                 if !valid_player(state, *chooser) { return; }
                 let resolving = state.currently_resolving
@@ -2695,10 +2752,33 @@ impl Effect {
                 }
             }
             Effect::ImpulseExile { player, count } => {
-                impulse_exile(state, *player, *count, false, PlayUntil::EndOfTurn);
+                let ids = exile_top(state, *player, *count);
+                let leave = PlayFromExile::new(PlayUntil::EndOfTurn, state.turn.turn_number);
+                let_play_from_exile(state, &ids, PlayFromExile { lands: false, ..leave });
             }
             Effect::ExileTopMayPlay { player, count, until } => {
-                impulse_exile(state, *player, *count, true, *until);
+                let ids = exile_top(state, *player, *count);
+                let leave = PlayFromExile::new(*until, state.turn.turn_number);
+                let_play_from_exile(state, &ids, leave);
+            }
+            Effect::ExileTopMayPlayOneOf { player, count, until } => {
+                let ids = exile_top(state, *player, *count);
+                let leave = PlayFromExile::new(*until, state.turn.turn_number);
+                let_play_from_exile(state, &ids, PlayFromExile { one_of: ids.first().copied(), ..leave });
+            }
+            Effect::ExileTopChooseOneToPlay { player, count, until } => {
+                let ids = exile_top(state, *player, *count);
+                let leave = PlayFromExile::new(*until, state.turn.turn_number);
+                // One card is no choice.
+                if ids.len() < 2 { return let_play_from_exile(state, &ids, leave); }
+                let resolving = state.currently_resolving
+                    .expect("Effect::ExileTopChooseOneToPlay must execute inside a stack resolution");
+                state.pending_choice_follow_up = Some(crate::actions::ChoiceFollowUp::MayPlayFromExile { leave });
+                state.push_pending_choice(
+                    *player,
+                    crate::actions::ChoiceContext::ResolvingStack(resolving),
+                    crate::actions::ChoiceKind::PickCards { candidates: ids, min: 1, max: 1 },
+                );
             }
             Effect::Venture { player } => {
                 venture(state, *player);
@@ -3452,6 +3532,8 @@ pub enum DigDest {
     Battlefield,
     /// Put chosen cards onto the battlefield tapped under `player`'s control.
     BattlefieldTapped,
+    /// Exile the chosen cards. `player` may play them, for that long.
+    ExileToPlay(PlayUntil),
 }
 
 /// Replacement destination for a spell countered by [`Effect::CounterTo`].
@@ -5407,20 +5489,22 @@ fn choose_from_zone(
     );
 }
 
-/// Body of [`Effect::ImpulseExile`] and [`Effect::ExileTopMayPlay`]: move the
-/// top `count` library cards to exile, where their owner may play them.
-fn impulse_exile(state: &mut GameState, player: PlayerId, count: u32, lands: bool, until: PlayUntil) {
-    if !valid_player(state, player) || count == 0 { return; }
-    let since = state.turn.turn_number;
+/// Exile the top `count` cards of `player`'s library. Returns them as they
+/// are in exile, the top one first.
+fn exile_top(state: &mut GameState, player: PlayerId, count: u32) -> Vec<ObjectId> {
+    if !valid_player(state, player) { return Vec::new(); }
     let ids: Vec<ObjectId> = state.player(player)
         .library_top_to_bottom.iter().take(count as usize).copied().collect();
+    ids.into_iter()
+        .filter_map(|id| state.move_object_to_zone(id, Zone::Exile, MoveCause::SpellResolution))
+        .collect()
+}
+
+/// The owners of these exiled cards may play them.
+pub(crate) fn let_play_from_exile(state: &mut GameState, ids: &[ObjectId], leave: PlayFromExile) {
     for id in ids {
-        if let Some(new_id) = state.move_object_to_zone(
-            id, Zone::Exile, crate::events::MoveCause::SpellResolution)
-        {
-            if let Some(o) = state.objects.get_mut(new_id) {
-                o.play_from_exile = Some(PlayFromExile { lands, until, since });
-            }
+        if let Some(o) = state.objects.get_mut(*id).filter(|o| o.zone == Zone::Exile) {
+            o.play_from_exile = Some(leave);
         }
     }
 }
@@ -5508,8 +5592,15 @@ fn venture(state: &mut GameState, player: PlayerId) {
 /// A permanent that has left is copied as it last existed (CR 608.2h), so
 /// "when it dies, create a token that's a copy of it" makes one (A1.5ez). A
 /// token multiplier makes further copies, as it does of any token (CR 614.5).
-fn copy_permanent(state: &mut GameState, target: ObjectId, explicit_controller: Option<PlayerId>) {
-    let Some(src) = state.object_or_lki(target).cloned() else { return; };
+/// The token has the card types `also` in addition to those it copies.
+fn copy_permanent(
+    state: &mut GameState, target: ObjectId, explicit_controller: Option<PlayerId>, also: crate::types::TypeLine,
+) {
+    let Some(mut src) = state.object_or_lki(target).cloned() else { return; };
+    for face in [Some(&mut src.characteristics), src.default_face_characteristics.as_mut(), src.back_face_characteristics.as_mut()]
+        .into_iter().flatten() {
+        face.types.0 |= also.0;
+    }
     let controller = explicit_controller
         .or(state.currently_resolving_controller)
         .unwrap_or(src.controller);
