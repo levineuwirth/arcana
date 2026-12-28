@@ -5,8 +5,6 @@ scenarios	15800
 selected	10434
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrupt-decay.yaml	ward-unpaid-does-not-counter-and-ward-may-still-be-paid	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/cards/absolute-grace.yaml	grants-protection-from-black-to-both-players-creatures	fail	untriaged	step 6 block: refused a legal move: Block([("bob_cub", "alice_vampire_a")])
-scenarios/cards/absolute-law.yaml	grants-protection-from-red-to-both-players-creatures	fail	untriaged	step 6 block: refused a legal move: Block([("bob_cub", "alice_elemental_a")])
 scenarios/cards/absorb.yaml	targets-uncounterable-spell-and-still-gains-life	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/abundant-growth.yaml	basic-land-retains-intrinsic-ability-and-activates-independently	unsupported	adapter	activate.from
 scenarios/cards/abundant-growth.yaml	nonbasic-land-retains-mana-and-nonmana-abilities-independently	unsupported	adapter	activate.from
@@ -49,7 +47,6 @@ scenarios/cards/aetherflame-wall.yaml	blocks-both-shadow-and-nonshadow-creatures
 scenarios/cards/aetherflame-wall.yaml	gaining-shadow-prevents-blocking-any-creature	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("wall", "cutthroat")])
 scenarios/cards/aetherize.yaml	creature-removed-from-combat-is-not-returned	fail	untriaged	step 12 expect: cub zone is hand, not battlefield
 scenarios/cards/aetherling.yaml	exiled-by-another-spell-in-response-does-not-return	fail	untriaged	step 5 expect: aetherling zone is graveyard, not exile
-scenarios/cards/aetherling.yaml	exiled-by-own-ability-returns-at-next-end-step	fail	untriaged	step 6 expect: aetherling zone is exile, not battlefield
 scenarios/cards/aetherstorm-roc.yaml	attack-trigger-taps-blocker-before-declare-blockers	unsupported	adapter	setup.player.counters
 scenarios/cards/aetherstorm-roc.yaml	attack-trigger-zero-targets-resolves-while-illegal-target-fizzles	unsupported	adapter	setup.player.counters
 scenarios/cards/affectionate-indrik.yaml	cannot-target-own-creature	partial	untriaged	never asked for may
@@ -145,12 +142,10 @@ scenarios/cards/archmage-of-runes.yaml	reduces-generic-additional-cost-on-kicked
 scenarios/cards/archmage-of-runes.yaml	reduces-instant-and-draws	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "abrade", targets: Some(["cub"]), pay: None, x: None, modes: [1] })
 scenarios/cards/archmage-of-runes.yaml	reduces-sorcery-and-draws	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "fodder", targets: None, pay: None, x: None })
 scenarios/cards/archon-of-falling-stars.yaml	returned-aura-attaches-to-hexproof-and-obeys-enchant-restriction	unsupported	adapter	choices.illegal.attach
-scenarios/cards/archon-of-falling-stars.yaml	returned-aura-with-no-legal-object-remains-in-graveyard	fail	untriaged	step 7 expect: 1 on the stack, not 0
+scenarios/cards/archon-of-falling-stars.yaml	returned-aura-with-no-legal-object-remains-in-graveyard	partial	untriaged	never asked for may
 scenarios/cards/arctic-aven.yaml	multiple-lifelink-activations-are-not-cumulative	fail	untriaged	step 0 expect: aven power is Some(2), not 3; aven toughness is Some(1), not 2
 scenarios/cards/ardent-soldier.yaml	kicked-enters-with-counter-as-replacement	unsupported	adapter	cast.kicked
-scenarios/cards/argent-sphinx.yaml	activated-during-end-step-returns-at-following-turns-end-step	fail	untriaged	step 8 expect: sphinx zone is exile, not battlefield
-scenarios/cards/argent-sphinx.yaml	returns-at-end-step-even-after-dropping-below-three-artifacts	fail	untriaged	step 11 expect: sphinx zone is exile, not battlefield
-scenarios/cards/argent-sphinx.yaml	stolen-sphinx-returns-under-activators-control-indefinitely	fail	untriaged	step 9 expect: sphinx zone is exile, not battlefield; sphinx controller is player 1, not alice
+scenarios/cards/argent-sphinx.yaml	stolen-sphinx-returns-under-activators-control-indefinitely	fail	untriaged	step 9 expect: sphinx controller is player 1, not alice
 scenarios/cards/argothian-enchantress.yaml	enchantment-entering-without-being-cast-does-not-trigger	unsupported	adapter	cast.kicked
 scenarios/cards/argothian-enchantress.yaml	trigger-resolves-before-enchantment-spell	fail	untriaged	step 7 expect: 1 on the stack, not 0; enchantress power is Some(0), not 1; enchantress toughness is Some(1), not 2
 scenarios/cards/arlinn-voice-of-the-pack.yaml	wolf-and-werewolf-receives-only-one-counter	fail	untriaged	step 2 expect: mascot counters is {}, not +1/+1: 1; mascot power is Some(2), not 3; mascot toughness is Some(1), not 2
@@ -919,8 +914,6 @@ scenarios/cards/flashfreeze.yaml	uncounterable-green-spell-still-resolves	fail	u
 scenarios/cards/fleeting-flight.yaml	does-not-prevent-noncombat-damage	fail	untriaged	step 6 expect: lions zone is battlefield, not graveyard
 scenarios/cards/fleshbag-marauder.yaml	both-players-sacrifice-simultaneously	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/cards/flickering-ward.yaml	bounce-and-recast-resets-linked-chosen-color	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["cub"]), pay: Some(["m1"]), x: None })
-scenarios/cards/flickerwisp.yaml	exiled-card-returns-after-flickerwisp-leaves	fail	untriaged	step 15 expect: cub zone is exile, not battlefield
-scenarios/cards/flickerwisp.yaml	exiled-card-returns-when-flickerwisp-dies-before-enters-trigger-resolves	fail	untriaged	step 16 expect: cub zone is exile, not battlefield
 scenarios/cards/flight-deck-coordinator.yaml	does-not-trigger-with-fewer-than-two-tapped-creatures-or-tapping-during-end-step	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/cards/floodbringer.yaml	can-return-the-targeted-land-as-cost	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "floodbringer", targets: Some(["plains"]), pay: Some(["i1", "i2"]), x: None })
 scenarios/cards/floodbringer.yaml	can-tap-for-mana-and-return-the-targeted-land	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "floodbringer", targets: Some(["plains"]), pay: Some(["i1", "plains"]), x: None })
@@ -977,9 +970,6 @@ scenarios/cards/fynn-the-fangbearer.yaml	opponents-deathtouch-creature-does-not-
 scenarios/cards/fynn-the-fangbearer.yaml	tenth-poison-counter-loses-game-after-fynn-leaves	unsupported	adapter	setup.player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	triggers-once-per-deathtouch-creature-not-by-damage-amount	partial	adapter	player.counters
 scenarios/cards/gadwick-the-wizened.yaml	cast-normally-draws-x-and-does-not-trigger-own-cast-ability	fail	untriaged	step 7 expect: alice's hand has 0 cards, not 2; alice's hand: draw_1 breaks includes; alice's hand: draw_2 breaks includes
-scenarios/cards/galepowder-mage.yaml	exiled-card-returns-even-after-mage-leaves-battlefield	fail	untriaged	step 10 expect: cub zone is exile, not battlefield
-scenarios/cards/galepowder-mage.yaml	mandatory-exiles-own-creature-when-only-other-creature	fail	untriaged	step 5 expect: cub zone is exile, not battlefield
-scenarios/cards/galepowder-mage.yaml	targets-opponents-creature-and-returns-under-owners-control	fail	untriaged	step 9 expect: vampire zone is exile, not battlefield
 scenarios/cards/gallia-of-the-endless-dance.yaml	attackers-leaving-before-resolution-still-offers-discard	fail	untriaged	step 1 expect: 0 on the stack, not 1
 scenarios/cards/gallia-of-the-endless-dance.yaml	cannot-discard-multiple-cards-to-draw-more	fail	untriaged	step 1 expect: 0 on the stack, not 1
 scenarios/cards/gallia-of-the-endless-dance.yaml	empty-hand-cannot-discard-and-one-card-hand-can	fail	untriaged	step 1 expect: 0 on the stack, not 1
@@ -1027,16 +1017,12 @@ scenarios/cards/ghalta-primal-hunger.yaml	negative-power-subtracts-from-total-po
 scenarios/cards/ghalta-primal-hunger.yaml	opponents-creatures-do-not-reduce-cost	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "ghalta", targets: None, pay: None, x: None })
 scenarios/cards/ghalta-primal-hunger.yaml	total-cost-locked-in-before-mana-abilities	unsupported	adapter	cast.pay by description
 scenarios/cards/ghen-arcanum-weaver.yaml	returned-aura-bypasses-hexproof-and-obeys-enchant-restriction	unsupported	adapter	choices.illegal.attach
-scenarios/cards/ghen-arcanum-weaver.yaml	returned-aura-with-no-legal-object-remains-in-graveyard	fail	untriaged	step 9 expect: 1 on the stack, not 0
 scenarios/cards/ghirapur-guide.yaml	shrinking-blocker-after-block-does-not-undo-block	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub", "elemental")])
 scenarios/cards/ghitu-chronicler.yaml	kicked-returns-instant-from-graveyard-and-rejects-creature	unsupported	adapter	cast.kicked
 scenarios/cards/ghitu-chronicler.yaml	kicked-returns-sorcery-and-rejects-opponents-graveyard	unsupported	adapter	cast.kicked
 scenarios/cards/ghitu-chronicler.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/ghitu-firebreathing.yaml	recasting-aura-on-another-creature-still-pumps-original-creature	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "firebreathing", targets: None, pay: Some(["m1"]), x: None })
 scenarios/cards/ghitu-firebreathing.yaml	returning-aura-with-pump-on-stack-still-pumps-last-enchanted-creature	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "firebreathing", targets: None, pay: Some(["m1"]), x: None })
-scenarios/cards/ghost-council-of-orzhova.yaml	exile-and-return-strips-attachments-counters-effects-and-returns-untapped	fail	untriaged	step 9 expect: council zone is exile, not battlefield; 0 on the stack, not 1
-scenarios/cards/ghost-council-of-orzhova.yaml	exiled-before-end-step-returns-same-turn	fail	untriaged	step 7 expect: council zone is exile, not battlefield; 0 on the stack, not 1
-scenarios/cards/ghost-council-of-orzhova.yaml	exiled-during-end-step-waits-until-next-turns-end-step	fail	untriaged	step 11 expect: council zone is exile, not battlefield; 0 on the stack, not 1
 scenarios/cards/ghost-quarter.yaml	indestructible-land-still-lets-controller-search	fail	untriaged	step 5 expect: target_forest lacks indestructible
 scenarios/cards/ghostly-wings.yaml	multiple-activations-discard-multiple-cards-only-first-has-effect	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
 scenarios/cards/ghostly-wings.yaml	only-auras-controller-can-activate-and-aura-goes-to-owners-graveyard	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
@@ -1060,7 +1046,6 @@ scenarios/cards/glimmerdust-nap.yaml	targets-only-tapped-creature-and-keeps-it-t
 scenarios/cards/glimmerpoint-stag.yaml	enters-during-end-step-returns-at-following-turns-end-step	fail	card	GAP in fdn/high_fae_trickster.rs: no flash for other spells
 scenarios/cards/glimmerpoint-stag.yaml	exiled-aura-returns-choosing-shroud-creature-without-targeting	unsupported	adapter	choices.illegal.attach
 scenarios/cards/glimmerpoint-stag.yaml	exiled-token-ceases-to-exist-and-does-not-return	partial	adapter	player.exile
-scenarios/cards/glimmerpoint-stag.yaml	returns-at-end-step-even-if-stag-leaves-battlefield	fail	untriaged	step 10 expect: cub zone is exile, not battlefield
 scenarios/cards/glint-sleeve-siphoner.yaml	triggers-on-entering-and-each-time-it-attacks	fail	untriaged	step 23 expect: alice has 20 life, not 19; upkeep_draw zone is library, not hand
 scenarios/cards/glissa-the-traitor.yaml	artifact-and-opponent-creature-die-simultaneously	partial	untriaged	never asked for may
 scenarios/cards/glissa-the-traitor.yaml	own-artifact-creature-controlled-by-opponent-dies	partial	untriaged	never asked for may
@@ -1446,7 +1431,6 @@ scenarios/cards/leonin-vanguard.yaml	does-not-trigger-with-two-creatures	fail	un
 scenarios/cards/lesser-masticore.yaml	cannot-skip-discard-on-cast-but-persist-return-discards-nothing	fail	untriaged	step 2 expect: card_a zone is hand, not graveyard
 scenarios/cards/lesser-masticore.yaml	plus-counters-cancel-minus-counter-allowing-persist-again	fail	untriaged	step 10 expect: masticore counters is {MinusOneMinusOne: 1}, not +1/+1: 1; masticore power is Some(1), not 3; masticore toughness is Some(1), not 3
 scenarios/cards/ley-druid.yaml	cannot-activate-while-paying-to-cast-a-spell	unsupported	adapter	cast.pay by description
-scenarios/cards/liberate.yaml	returned-creature-misses-this-turns-beginning-of-end-step-trigger	fail	untriaged	step 7 expect: ball zone is exile, not battlefield
 scenarios/cards/library-of-alexandria.yaml	activate-two-libraries-in-response-to-each-other	fail	untriaged	step 6 illegal: accepted an illegal move: Activate(Play { card: "lib_c", targets: None, pay: None, x: None })
 scenarios/cards/library-of-alexandria.yaml	hand-size-drops-below-seven-before-resolution-still-draws	fail	untriaged	step 3 illegal: accepted an illegal move: Activate(Play { card: "lib_b", targets: None, pay: None, x: None })
 scenarios/cards/lifecrafters-gift.yaml	noncreature-permanent-with-counter-gets-no-counter-crewed-vehicle-does	unsupported	adapter	activate.tap
@@ -1764,7 +1748,6 @@ scenarios/cards/obliterating-bolt.yaml	exiles-planeswalker-dealt-lethal-damage	f
 scenarios/cards/oboro-envoy.yaml	returning-opponents-owned-land-does-not-add-to-your-hand	fail	untriaged	step 4 expect: bob_island zone is battlefield, not hand; confiscate zone is battlefield, not graveyard; bob's hand has 0 cards, not 1; bob's hand: bob_island br
 scenarios/cards/oboro-envoy.yaml	x-includes-returned-land-and-expires-at-end-of-turn	fail	untriaged	step 1 expect: ret_island zone is battlefield, not hand; alice's hand has 1 cards, not 2; alice's hand: ret_island breaks includes
 scenarios/cards/obzedats-aid.yaml	aura-chooses-what-to-enchant-on-resolution-ignoring-hexproof	unsupported	adapter	choices.illegal.attach
-scenarios/cards/obzedats-aid.yaml	aura-stays-in-graveyard-when-nothing-legal-to-enchant	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/offering-to-asha.yaml	gains-life-against-uncounterable-spell	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/ogre-slumlord.yaml	all-rats-you-control-have-deathtouch-while-slumlord-is-on-battlefield	fail	untriaged	step 0 expect: burglar lacks deathtouch
 scenarios/cards/ohran-frostfang.yaml	snow-is-a-supertype-recognized-by-snow-effects	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "tender", targets: Some(["cub"]), pay: None, x: None })
@@ -2045,9 +2028,7 @@ scenarios/cards/rubble-reading.yaml	no-scry-when-target-land-leaves-before-resol
 scenarios/cards/rubble-reading.yaml	still-scries-when-target-land-is-indestructible	fail	untriaged	step 4 expect: target_plains zone is graveyard, not battlefield; target_plains lacks indestructible
 scenarios/cards/ruby-daring-tracker.yaml	haste-and-mana-ability-adds-red-or-green	unsupported	adapter	activate.mana
 scenarios/cards/ruby-daring-tracker.yaml	mana-ability-adds-green	unsupported	adapter	activate.mana
-scenarios/cards/ruin-ghost.yaml	returned-land-enters-untapped-or-applies-enters-tapped-and-etb-trigger	fail	untriaged	step 3 expect: tapped_plains zone is exile, not battlefield
-scenarios/cards/ruin-ghost.yaml	returned-land-is-new-object-dropping-counters-aura-tapped-and-targeting	fail	untriaged	step 8 expect: barrens zone is exile, not battlefield
-scenarios/cards/ruin-ghost.yaml	stolen-land-returns-under-your-control-not-owners	fail	untriaged	step 6 expect: bob_mtn zone is exile, not battlefield; bob_mtn controller is player 1, not alice
+scenarios/cards/ruin-ghost.yaml	stolen-land-returns-under-your-control-not-owners	fail	untriaged	step 6 expect: bob_mtn controller is player 1, not alice
 scenarios/cards/ruinous-rampage.yaml	x-artifacts-have-x-zero-on-battlefield-and-are-exiled	fail	untriaged	step 3 expect: wall zone is graveyard, not battlefield; wall counters is {}, not +1/+1: 4; wall power is Some(0), not 4; wall toughness is Some(0), not 4
 scenarios/cards/rummaging-goblin.yaml	cannot-activate-with-empty-hand	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "goblin", targets: None, pay: None, x: None })
 scenarios/cards/rummaging-goblin.yaml	discard-is-paid-as-cost-before-draw-resolves	fail	untriaged	step 1 expect: goblin tapped is false, not true; fodder zone is hand, not graveyard
@@ -2187,7 +2168,7 @@ scenarios/cards/shrieking-drake.yaml	returns-untargetable-creature-without-targe
 scenarios/cards/sigardas-imprisonment.yaml	changing-control-of-aura-transfers-activation-permission	fail	untriaged	step 6 activate: refused a legal move: Activate(Play { card: "imprisonment", targets: None, pay: Some(["bp1", "bp2", "bp3", "bp4", "bp5"]), x: None })
 scenarios/cards/sigardas-imprisonment.yaml	only-auras-controller-may-activate-exile-ability	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "imprisonment", targets: None, pay: Some(["p1", "p2", "p3", "p4", "p5"]), x: None })
 scenarios/cards/sigardian-priest.yaml	human-with-other-creature-types-cannot-be-targeted	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "priest", targets: Some(["arch"]), pay: None, x: None })
-scenarios/cards/silent-sentinel.yaml	aura-with-no-legal-object-stays-in-graveyard-without-entering	fail	untriaged	step 4 expect: 1 on the stack, not 0
+scenarios/cards/silent-sentinel.yaml	aura-with-no-legal-object-stays-in-graveyard-without-entering	partial	untriaged	never asked for may
 scenarios/cards/silent-sentinel.yaml	returns-aura-attaching-without-targeting-bypasses-hexproof	unsupported	adapter	choices.illegal.attach
 scenarios/cards/silhana-starfletcher.yaml	chosen-color-links-to-mana-ability-and-rejects-unchosen-colors	fail	untriaged	step 9 expect: 1 on the stack, not 0; alice's mana is {}, not R: 1
 scenarios/cards/silhana-starfletcher.yaml	two-starfletchers-track-independently-and-reentering-resets-choice	fail	untriaged	step 8 expect: alice's mana is {}, not U: 1, B: 1
@@ -2542,7 +2523,6 @@ scenarios/cards/tricksters-elk.yaml	keeps-abilities-gained-after-attachment	unsu
 scenarios/cards/tricksters-elk.yaml	marked-damage-becomes-lethal-on-attaching-or-unattaching	unsupported	adapter	cast.using
 scenarios/cards/triumphant-reckoning.yaml	returning-aura-bypasses-hexproof-and-obeys-enchant-restriction	unsupported	adapter	choices.illegal.attach
 scenarios/cards/triumphant-reckoning.yaml	returning-aura-cannot-attach-to-simultaneously-returning-permanent	unsupported	adapter	choices.illegal.attach
-scenarios/cards/triumphant-reckoning.yaml	returning-aura-with-only-simultaneous-creature-remains-in-graveyard	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/trollhide.yaml	destroy-resolving-before-shield-destroys-enchanted-creature	unsupported	adapter	activate.from
 scenarios/cards/trollhide.yaml	shield-created-and-persists-after-trollhide-leaves	unsupported	adapter	activate.from
 scenarios/cards/trollhide.yaml	shield-created-before-destruction-in-response-and-during-declare-blockers	unsupported	adapter	activate.from
@@ -3950,7 +3930,6 @@ scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-excludes-oppo
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-gives-each-creature-separate-one-damage-shield	fail	untriaged	step 5 expect: cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1; cub_b zone is graveyard, not battlefield; cub_b damage is 0, not 1
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-locks-in-creatures-at-resolution	fail	untriaged	step 7 expect: cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-prevents-combat-damage	fail	untriaged	step 5 expect: lions zone is graveyard, not battlefield; cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1
-scenarios/templates/protection-1.yaml	apostle-protection-from-black-prevents-black-combat-damage-and-ability-targeting	fail	untriaged	step 8 block: refused a legal move: Block([("apostle", "vampire")])
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-ends-when-destroyed	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["cub"]), pay: Some(["m1"]), x: None })
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-flash-counters-chosen-color-spell-not-unchosen	fail	untriaged	step 6 expect: 2 on the stack, not 1
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-white-stays-attached-and-removes-other-white-aura	fail	untriaged	step 3 expect: pacifism zone is battlefield, not graveyard; 1 on the stack, not 0

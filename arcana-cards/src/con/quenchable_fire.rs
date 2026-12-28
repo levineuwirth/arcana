@@ -60,10 +60,12 @@ fn resolve(
         },
     };
     // The delayed "additional 3 unless {U} is paid" rider, scheduled
-    // for the next upkeep. The scheduled slots carry the target: for a
-    // player target, `controller` is that player; for a planeswalker
-    // target, `source` is the planeswalker's id (its controller is
-    // looked up when the trigger fires).
+    // for the next upkeep. The delayed ability is this spell's
+    // (CR 603.7d). For a planeswalker target, `affected` is the
+    // planeswalker (its controller is looked up when the trigger fires).
+    // GAP: for a player target the `controller` slot carries that player,
+    // so the delayed ability is theirs and not the caster's: a delayed
+    // effect has no slot for a player it is about.
     // GAP (narrow): printed timing is "YOUR next upkeep" and the {U}
     // payment may be made "before that step" — modeled as a pay-{U}
     // choice posted when the next upkeep (whoever's) begins.
@@ -74,8 +76,9 @@ fn resolve(
             when: DelayedWhen::NextUpkeep,
             effect: delayed_burn_player,
         },
-        DamageTarget::Object(id) => Effect::ScheduleDelayedEffect {
-            source: id,
+        DamageTarget::Object(id) => Effect::ScheduleDelayedEffectOn {
+            source: entry.source,
+            affected: id,
             controller: entry.controller,
             when: DelayedWhen::NextUpkeep,
             effect: delayed_burn_object,
@@ -112,24 +115,21 @@ fn delayed_burn_player(
 }
 
 /// Delayed rider, planeswalker target: its current controller may pay
-/// {U}; otherwise 3 more damage. `pt.source` is the planeswalker —
-/// no-op if it has left the battlefield.
+/// {U}; otherwise 3 more damage from the spell. `pt.affected` is the
+/// planeswalker — no-op if it has left the battlefield.
 fn delayed_burn_object(
     state: &GameState,
     pt: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(obj) = state.objects.get(pt.source) else { return Vec::new(); };
+    let Some(obj) = pt.affected.and_then(|id| state.objects.get(id)) else { return Vec::new(); };
     vec![Effect::OptionalPayment {
         chooser: obj.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{U}").expect("valid cost")),
         then: Box::new(Effect::Sequence(Vec::new())),
         else_effect: Some(Box::new(Effect::DealDamage {
-            // GAP (narrow): the original spell's id isn't carried by the
-            // scheduler (the planeswalker occupies the `source` slot), so
-            // damage attribution falls back to the planeswalker itself.
             source: pt.source,
-            target: DamageTarget::Object(pt.source),
+            target: DamageTarget::Object(obj.id),
             amount: 3,
         })),
     }]

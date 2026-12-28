@@ -674,6 +674,27 @@ fn put_fallen_auras_into_graveyards(state: &mut GameState, falling: &[ObjectId])
     any
 }
 
+/// CR 303.4g: is there an object or a player that `aura` could enchant if it
+/// entered the battlefield under `controller`'s control? What its enchant
+/// ability asks for decides, wherever that is (a creature on the
+/// battlefield, a card in a graveyard), and protection from the Aura rules
+/// an object out. True for an Aura whose enchant ability is not recorded:
+/// nothing says it has nowhere to go.
+///
+/// Which of them it then enchants is its controller's choice (CR 303.4f),
+/// which the engine does not offer yet: the Aura enters attached to
+/// nothing and is put into its owner's graveyard (CR 704.5m).
+pub(crate) fn has_something_to_enchant(state: &GameState, aura: &GameObject, controller: PlayerId) -> bool {
+    let Some(enchant) = aura.characteristics.enchant.as_deref() else { return true; };
+    let can_enchant = |host: &GameObject| host.id != aura.id
+        && enchant.controller.is_none_or(|c| c.matches(host.controller, controller))
+        && enchant.filter.matches(&TargetChoice::Object(host.id), state, aura.id, controller)
+        && !state.is_protected_from_attachment(host.id, aura.id);
+    state.objects.iter().any(can_enchant)
+        || (0..state.num_players() as PlayerId)
+            .any(|p| enchant.filter.matches(&TargetChoice::Player(p), state, aura.id, controller))
+}
+
 /// Does the enchant ability of `aura`, if it has one, let it enchant `host`
 /// (CR 303.4c, 702.5a)? "You" is the controller of the Aura (CR 109.5,
 /// 303.4e). It asks what `host` is now, through the layers. That it can't be
@@ -1322,6 +1343,42 @@ mod tests {
         obj.controller = owner;
         s.objects.insert(obj);
         id
+    }
+
+    /// CR 303.4g: an Aura that would enter the battlefield from anywhere but
+    /// the stack, with nothing it could enchant, stays where it is.
+    #[test]
+    fn an_aura_with_nothing_to_enchant_does_not_enter() {
+        use crate::effects::Effect;
+        use crate::targets::{TargetCount, TargetFilter, TargetRequirement};
+        let enchant_creature = || Some(std::sync::Arc::new(TargetRequirement {
+            filter: TargetFilter::Creature, count: TargetCount::Exactly(1), controller: None,
+        }));
+        for zone in [Zone::Graveyard(0), Zone::Exile] {
+            let back = |s: &mut GameState, aura| match zone {
+                Zone::Exile => Effect::ReturnFromExileToBattlefield { target: aura }.execute(s),
+                _ => Effect::ReturnFromGraveyardToBattlefield { target: aura }.execute(s),
+            };
+            // No creature: it stays, the same object.
+            let mut s = GameState::new(2, 0);
+            let aura = put_aura(&mut s, 0, zone);
+            s.objects.get_mut(aura).unwrap().characteristics.enchant = enchant_creature();
+            back(&mut s, aura);
+            assert_eq!(s.objects.get(aura).map(|o| o.zone), Some(zone), "it stays in {zone:?}");
+            assert_eq!(s.zone_count(Zone::Battlefield), 0);
+
+            // A creature it could enchant, another player's too: it enters.
+            put_creature(&mut s, 1, Zone::Battlefield, 2, 2);
+            back(&mut s, aura);
+            assert!(s.objects.get(aura).is_none(), "it left {zone:?}");
+            assert_eq!(s.zone_count(Zone::Battlefield), 2);
+
+            // An Aura with no enchant ability on record enters as before.
+            let mut s = GameState::new(2, 0);
+            let aura = put_aura(&mut s, 0, zone);
+            back(&mut s, aura);
+            assert_eq!(s.zone_count(Zone::Battlefield), 1);
+        }
     }
 
     #[test]
