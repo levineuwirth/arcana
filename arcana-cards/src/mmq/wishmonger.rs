@@ -4,8 +4,8 @@
 //! "{2}: Target creature gains protection from the color of its controller's choice until end of turn.
 //! Any player may activate this ability."
 //!
-//! GAP: Protection is not in the KeywordAbility set. Also "any player may activate" is not
-//! expressible in ActivatedAbilityDef.
+//! The protection is left out: see the note at the effect. GAP: "Any player
+//! may activate this ability" is not expressible in ActivatedAbilityDef.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -59,6 +59,11 @@ fn grant_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Protection keyword not in KeywordAbility set; color choice not expressible.
+    // GAP: "gains protection from the color of its controller's choice until
+    // end of turn" — the color is chosen as this resolves.
+    // `Effect::ChooseColor` can give the chosen color's protection only to
+    // the creature an Aura is attached to
+    // (`AttachProtectionFromChosenColor`); nothing gives it to a target until
+    // end of turn.
     Vec::new()
 }

@@ -3,9 +3,8 @@
 //! Armored Guardian — `{3}{W}{U}` 2/5 Cat Soldier.
 //!
 //! * `{1}{W}{W}: Target creature you control gains protection from the
-//!   color of your choice until end of turn.` — GAP: granting Protection
-//!   from a chosen color is not in the demonstrated effect surface
-//!   (`ProtectionQuality` / a protection-granting `Effect` is not listed).
+//!   color of your choice until end of turn.` — left out: see the note at
+//!   the effect.
 //! * `{1}{U}{U}: This creature gains shroud until end of turn.` —
 //!   expressed via `Effect::GrantKeyword` targeting this creature.
 
@@ -86,9 +85,11 @@ fn grant_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: granting "protection from the color of your choice" is not in the
-    // demonstrated effect/keyword surface (no protection-granting Effect, and
-    // KeywordAbility::Protection / ProtectionQuality are not listed as usable).
+    // GAP: "gains protection from the color of your choice until end of turn"
+    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
+    // the chosen color's protection only to the creature an Aura is attached
+    // to (`AttachProtectionFromChosenColor`); nothing gives it to a target
+    // until end of turn.
     Vec::new()
 }
 

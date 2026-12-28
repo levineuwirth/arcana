@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Goblin Piledriver — `{1}{R}` 1/2 Goblin Warrior.
-//! "Protection from blue." (not a usable KeywordAbility — GAP'd)
+//! "Protection from blue."
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn for each
 //! other attacking Goblin."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -16,7 +16,7 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,9 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: "Protection from blue" — Protection is not a usable KeywordAbility
-        // variant for this card class.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Blue))],
         ..Default::default()
     };
 

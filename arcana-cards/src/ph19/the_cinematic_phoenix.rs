@@ -8,13 +8,12 @@
 //!  your graveyard to the battlefield. If you tapped six legendary creatures this
 //!  way, you win the game."
 //!
-//! GAP: Protection (from red) is not an available KeywordAbility variant; the
-//! protection portion of the keyword line is omitted (Flying + Haste emitted).
+//! Flying, haste and protection from red are keywords.
 //! GAP: "If you tapped six legendary creatures this way, you win the game" — the
 //! conditional win and the legendary-creature cost discrimination are not
 //! expressible; only the graveyard self-return is implemented for ability #2.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -25,7 +24,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,7 +42,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Haste],
+        keywords: vec![
+            KeywordAbility::Flying, KeywordAbility::Haste,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        ],
         ..Default::default()
     };
 

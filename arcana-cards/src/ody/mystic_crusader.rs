@@ -5,17 +5,17 @@
 //! seven or more cards in your graveyard, this creature gets +1/+1 and
 //! has flying.
 //!
-//! GAP: Protection (from black, from red) is not in the supported
-//! KeywordAbility surface — emit `keywords: vec![]`.
+//! Protection from black and from red are keywords.
 //! GAP: Threshold static — "as long as there are seven or more cards in
 //! your graveyard, ~ gets +1/+1 and has flying" is a conditional static
 //! continuous ability with no trigger/cost. Not expressible as a
 //! triggered/activated ability; omitted.
 
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mystic Crusader");
@@ -35,7 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        ],
         ..Default::default()
     };
 

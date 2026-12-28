@@ -6,9 +6,7 @@
 //!  choice until end of turn."
 //!
 //! First strike is a base keyword. The activated ability's discard cost is
-//! modeled, but its EFFECT is GAP'd: "gains protection from the color of your
-//! choice" needs a choose-a-color + grant-protection effect that isn't in the
-//! usable Effect surface.
+//! modeled. The protection is left out: see the note at the effect.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -65,7 +63,10 @@ fn gain_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice until end of turn" —
-    // no choose-a-color + grant-protection effect in the usable Effect surface.
+    // GAP: "gains protection from the color of your choice until end of turn"
+    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
+    // the chosen color's protection only to the creature an Aura is attached
+    // to (`AttachProtectionFromChosenColor`); nothing gives it to the source
+    // until end of turn.
     Vec::new()
 }

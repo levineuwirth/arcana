@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Masked Gorgon — `{4}{B}` 5/5 Gorgon.
-//! Green creatures and white creatures have protection from Gorgons. (static — GAP)
+//! Green creatures and white creatures have protection from Gorgons.
 //! Threshold — This creature has protection from green and from white as
-//! long as there are seven or more cards in your graveyard. (static / Threshold — GAP)
+//! long as there are seven or more cards in your graveyard.
+//! Neither line is written: see the notes in `register`.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -16,11 +17,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(gorgon);
 
-    // GAP: "Green and white creatures have protection from Gorgons" — a
-    // continuous static granting protection to other permanents.
-    // GAP: Threshold static "~ has protection from green and white while you
-    // have 7+ cards in graveyard" — Threshold is not a supported keyword and
-    // protection is not an expressible effect; no triggered/activated ability.
+    // GAP: "Green creatures and white creatures have protection from Gorgons."
+    // — not written. `ProtectionQuality::CreatureType` and a filtered keyword
+    // grant exist, so the engine may be able to do this line.
+    // GAP: "Threshold — This creature has protection from green and from white
+    // as long as there are seven or more cards in your graveyard." —
+    // `SourceCondition` has no graveyard-size condition. The protection itself
+    // is `ProtectionQuality::Color`.
 
     let chars = Characteristics {
         name,

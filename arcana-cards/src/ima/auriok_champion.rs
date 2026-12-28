@@ -4,10 +4,10 @@
 //! "Protection from black and from red.
 //!  Whenever another creature enters, you may gain 1 life."
 //!
-//! Protection is not a supported KeywordAbility variant; the protection
-//! line is GAP'd. The enters-trigger life gain is wired.
+//! Protection from black and from red are keywords. The enters-trigger life
+//! gain is wired.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -16,7 +16,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,8 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: keyword "Protection from black and from red" — Protection is not a supported KeywordAbility variant.
-        keywords: vec![],
+        keywords: vec![
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        ],
         ..Default::default()
     };
 

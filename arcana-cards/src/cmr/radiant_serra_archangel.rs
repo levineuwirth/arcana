@@ -30,10 +30,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Tap another untapped creature you control with flying: Radiant gains
-    // protection from the color of your choice until end of turn" — the effect
-    // (gain protection from a chosen color) is not expressible (no protection
-    // effect, no color-choice mechanism), so the whole activated ability is
-    // omitted.
+    // GAP: "Tap another untapped creature you control with flying: Radiant
+    // gains protection from the color of your choice until end of turn" — the
+    // color is chosen as this resolves. `Effect::ChooseColor` can give the
+    // chosen color's protection only to the creature an Aura is attached to
+    // (`AttachProtectionFromChosenColor`); nothing gives it to the source
+    // until end of turn. The whole ability is left out, so that nobody pays
+    // for nothing.
     reg.register(CardDefinition::new(name, chars))
 }

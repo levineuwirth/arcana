@@ -1,11 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Cerulean Drake — `{1}{U}` 1/1 Drake with Flying.
-//! "Protection from red" (Protection is not an available KeywordAbility — GAP)
-//! "Sacrifice this creature: Counter target spell that targets you." (the "that
-//! targets you" spell restriction is not expressible — partial)
+//! "Protection from red"
+//! "Sacrifice this creature: Counter target spell that targets you."
+//! GAP: "that targets you" — no spell filter reads a spell's targets, so the
+//! ability can counter any spell.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -14,7 +15,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cerulean Drake");
@@ -30,8 +31,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: Protection from red is not an available KeywordAbility variant.
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![
+            KeywordAbility::Flying,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        ],
         ..Default::default()
     };
 

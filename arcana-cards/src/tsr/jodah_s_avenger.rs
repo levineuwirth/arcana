@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Jodah's Avenger — `{5}{U}` 4/4 blue Shapeshifter.
 //! `{0}: Until end of turn, this creature gets -1/-1 and gains your choice of double strike, protection from red, vigilance, or shadow.`
-//! GAP: "protection from red" not in keyword list; "your choice of keywords" not modeled.
+//! GAP: "your choice of" — an activated ability can't ask its controller to pick
+//! one of four keywords, so double strike is always the one given.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -55,8 +56,9 @@ fn avenger_effect(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "your choice of double strike / protection from red / vigilance / shadow" — choice mechanic + protection not modeled
-    // Emitting -1/-1 + double strike as best effort
+    // GAP: "your choice of double strike, protection from red, vigilance, or
+    // shadow" — an activated ability's effect fn has no choose-one-keyword
+    // prompt. All four keywords exist; -1/-1 and double strike are given.
     vec![Effect::Pump {
         target: ctx.source,
         power: -1,

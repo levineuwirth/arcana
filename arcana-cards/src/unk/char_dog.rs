@@ -6,11 +6,11 @@
 //!  to you.
 //!  {G}, {T}, Sacrifice this creature: You gain 3 life."
 //!
-//! Protection is not a supported keyword → GAP'd. The ETB trigger deals 4 to a
+//! Protection from red is a keyword. The ETB trigger deals 4 to a
 //! chosen any-target and 2 to you. The activated ability ({G}, {T}, sacrifice)
 //! gains you 3 life.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -23,7 +23,7 @@ use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: Protection from red — not a supported keyword.
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))],
         ..Default::default()
     };
 

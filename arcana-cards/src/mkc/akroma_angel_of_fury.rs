@@ -1,13 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Akroma, Angel of Fury — `{5}{R}{R}{R}` 6/6 Legendary Angel.
-//! Flying, trample (protection from white/blue is GAP — Protection is
-//! not an expressible KeywordAbility). Can't be countered (GAP — static,
-//! not a triggered/activated ability). `{R}`: Akroma gets +1/+0 until
-//! end of turn. Morph cost is GAP (Morph is not in the usable keyword
-//! surface for this card class).
+//! This spell can't be countered. Flying, trample, protection from white
+//! and from blue. `{R}`: Akroma gets +1/+0 until end of turn.
+//! Morph {3}{R}{R}{R} is left out: see the note in `register`.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -16,7 +14,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Akroma, Angel of Fury");
@@ -33,14 +31,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(6)),
-        // Protection and Morph are not in the usable keyword surface.
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Trample],
+        keywords: vec![
+            KeywordAbility::Flying, KeywordAbility::Trample,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Blue)),
+        ],
+        cant_be_countered: true,
         ..Default::default()
     };
 
-    // GAP: "This spell can't be countered" — a static cast-time
-    // characteristic, not a triggered/activated ability.
-    // GAP: Morph {3}{R}{R}{R} — Morph is not an available keyword.
+    // GAP: "Morph {3}{R}{R}{R}" — `KeywordAbility::Morph` is declared, but the
+    // engine has no way to cast a card face down or turn it face up.
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {

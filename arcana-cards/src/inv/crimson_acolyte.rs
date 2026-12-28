@@ -3,14 +3,12 @@
 //! Crimson Acolyte — `{1}{W}` 1/1 Human Cleric.
 //!
 //! Oracle text:
-//! * "Protection from red" — Protection is not in the supported keyword
-//!   surface, so `keywords` is empty and the static is GAP'd below.
+//! * "Protection from red" — a keyword.
 //! * "{W}: Target creature gains protection from red until end of turn." — an
-//!   activated ability; granting protection is not expressible via
-//!   `GrantKeyword` (no Protection variant), so the effect is GAP'd while the
-//!   activated ability (cost + target) is still emitted.
+//!   activated ability that grants the keyword with `Effect::GrantKeyword`.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -18,8 +16,8 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Crimson Acolyte");
@@ -37,11 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))],
         ..Default::default()
     };
-
-    // GAP: static "Protection from red" — Protection keyword not supported.
 
     reg.register(
         CardDefinition::new(name, chars)
@@ -64,10 +60,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn grant_protection(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "gains protection from red until end of turn" — no Protection
-    // KeywordAbility variant, so protection cannot be granted via GrantKeyword.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::GrantKeyword {
+        target: *id,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        duration: Duration::EndOfTurn,
+    }]
 }
