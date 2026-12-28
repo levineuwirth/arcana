@@ -5,9 +5,9 @@
 //! `{1}: Target spell or permanent becomes white until end of turn.`
 //!
 //! Ability 1 grants protection from white with `Effect::GrantKeyword`.
-//! Ability 2 is expressed via `Effect::SetColor` on a permanent target
-//! (the "spell" half of "target spell or permanent" is not expressible
-//! as a single combined TargetFilter — narrowed to permanent).
+//! Ability 2 is expressed via `Effect::SetColor` on a permanent target.
+//! GAP: "target spell or permanent" — no single TargetFilter takes a spell or
+//! a permanent, so the second ability can't target a spell.
 
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;

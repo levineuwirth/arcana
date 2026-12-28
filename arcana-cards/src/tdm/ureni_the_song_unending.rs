@@ -10,7 +10,9 @@
 //!   control, where X is the number of lands you control." →
 //!   `DealDamageDivided`; `TargetCount::Any` over opponent creatures /
 //!   planeswalkers, with the total computed from the land count at
-//!   resolution. (Even-split division is the documented fidelity gap.)
+//!   resolution.
+//!   GAP: "divided as you choose" — the damage is split evenly; the
+//!   controller is not asked for a division.
 
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::events::DamageTarget;

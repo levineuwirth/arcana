@@ -156,7 +156,8 @@ fn blue_ability(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry
         duration: Duration::EndOfTurn,
     }];
     if let Some(TargetChoice::Player(p)) = ctx.targets.targets.first() {
-        // "may draw a card" simplified to an unconditional draw for the opponent.
+        // GAP: "Target opponent may draw a card" — the opponent is not asked
+        // and always draws.
         out.push(Effect::DrawCards { player: *p, count: 1 });
     }
     out

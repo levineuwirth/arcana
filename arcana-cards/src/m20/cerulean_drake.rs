@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Cerulean Drake — `{1}{U}` 1/1 Drake with Flying.
 //! "Protection from red"
-//! "Sacrifice this creature: Counter target spell that targets you." (the "that
-//! targets you" spell restriction is not expressible — partial)
+//! "Sacrifice this creature: Counter target spell that targets you."
+//! GAP: "that targets you" — no spell filter reads a spell's targets, so the
+//! ability can counter any spell.
 
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;

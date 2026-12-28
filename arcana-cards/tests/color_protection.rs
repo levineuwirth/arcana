@@ -372,3 +372,17 @@ fn two_of_them_change_while_attacking() {
     assert!(attacked, "never got to attack");
     assert_eq!(shape(&s), (true, 3), "attacking");
 }
+
+#[test]
+fn crusading_knight_counts_the_swamps_of_its_opponents() {
+    let (mut s, mine) = board();
+    let knight = put(&mut s, 0, Zone::Battlefield, "Crusading Knight");
+    let size = |s: &GameState, id| (script::power_of(s, id), script::toughness_of(s, id));
+    assert_eq!(size(&s, knight), (2, 2));
+    put(&mut s, 0, Zone::Battlefield, "Swamp");
+    assert_eq!(size(&s, knight), (2, 2), "my own Swamp is not counted");
+    put(&mut s, 1, Zone::Battlefield, "Swamp");
+    put(&mut s, 1, Zone::Battlefield, "Swamp");
+    put(&mut s, 1, Zone::Battlefield, "Forest");
+    assert_eq!([size(&s, knight), size(&s, mine)], [(4, 4), (2, 2)]);
+}

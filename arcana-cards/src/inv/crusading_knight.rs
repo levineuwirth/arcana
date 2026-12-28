@@ -6,21 +6,22 @@
 //! * Protection from black
 //! * This creature gets +1/+1 for each Swamp your opponents control.
 //!
-//! Protection from black is a keyword. The other line is left out:
-//! * "+1/+1 for each Swamp your opponents control" is a static continuous
-//!   self-pump with a dynamic board count — no expressible static primitive in
-//!   this card class.
+//! Protection from black is a keyword. The pump is a printed static
+//! `filtered_pump_per_match` on itself, counting your opponents' Swamps.
 
 use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Crusading Knight");
     let human = reg.interner_mut().intern("Human");
     let knight = reg.interner_mut().intern("Knight");
+    let swamp = reg.interner_mut().intern("Swamp");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(knight);
@@ -37,5 +38,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "This creature gets +1/+1 for each Swamp your opponents control."
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump_per_match(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            ObjectFilter::permanent()
+                .with_subtype_sym(swamp)
+                .controlled_by(ControllerConstraint::Opponent),
+            1,
+            1,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }
