@@ -10077,7 +10077,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::usg::opal_gargoyle::register(reg); n += 1;
     crate::usg::hidden_herd::register(reg); n += 1;
     crate::usg::hidden_guerrillas::register(reg); n += 1;
-    crate::usg::opal_titan::register(reg); n += 1;
+    readers.push(crate::usg::opal_titan::register(reg)); n += 1;
     readers.push(crate::usg::planar_void::register(reg)); n += 1;
     crate::usg::opal_caryatid::register(reg); n += 1;
     crate::usg::crosswinds::register(reg); n += 1;

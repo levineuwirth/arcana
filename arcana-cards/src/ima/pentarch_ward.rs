@@ -57,6 +57,10 @@ fn etb_draw(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
+    // GAP: "As this Aura enters, choose a color." — the color is asked for by
+    // an enters trigger. Printed, the choice is part of entering (CR 614.12):
+    // here the Aura is on the battlefield with no color until the trigger
+    // resolves, and players can respond to it.
     vec![
         Effect::DrawCards { player: trig.controller, count: 1 },
         Effect::ChooseColor {
