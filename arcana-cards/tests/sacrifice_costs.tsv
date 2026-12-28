@@ -152,6 +152,7 @@ Facevaulter	0	a Goblin
 Fain, the Broker	0	a creature
 Fain, the Broker	1	an artifact
 Faith Healer	0	an enchantment
+Ezrim, Agency Chief	0	an artifact
 Falkenrath Aristocrat	0	a creature
 Falkenrath Forebear	0	two Blood tokens
 Falkenrath Pit Fighter	0	a Vampire
@@ -591,7 +592,6 @@ Zuran Orb	0	a land
 # Elesh Norn	three other creatures	left out: no effect exiles a permanent and returns it transformed
 # Emrakul's Evangel	this creature and any number of other non-Eldrazi creatures	a number chosen as the cost is paid, or all of them
 # Excogitator Sphinx	a Clue	left out for its effect: seek, which won't be written
-# Ezrim, Agency Chief	an artifact	left out for its effect: a keyword chosen as it resolves
 # Fallen Ideal	a creature	granted by the Aura; its filter is read in the test of granted costs
 # Greater Gargadon	an artifact, creature, or land	left out: suspend
 # Grim Hireling	X Treasures	a number chosen as the cost is paid, or all of them

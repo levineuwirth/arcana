@@ -661,6 +661,12 @@ pub enum Effect {
         otherwise: Option<Box<Effect>>,
     },
 
+    /// "[It] gains your choice of vigilance, lifelink, or hexproof": `chooser`
+    /// picks one of `options` as this resolves (CR 608.2d), by the words given
+    /// with it, and only that one happens. The mode of a modal ability is
+    /// chosen as the ability goes on the stack, and is not this.
+    ChooseOne { chooser: PlayerId, options: Vec<(String, Effect)> },
+
     /// CR 700.4 — "choose a color". Posts a [`crate::actions::ChoiceKind::ChooseColor`]
     /// to `chooser` mid-resolution; the chosen color is consumed by
     /// `follow_up` (e.g. install protection from the chosen color). Must
@@ -1355,6 +1361,7 @@ impl Effect {
             Effect::ForEach { effect, .. } => effect.walk(f),
             Effect::ExileTopMayCast { otherwise, .. } => otherwise.walk(f),
             Effect::ChoosePlayerThen { then, .. } => then.walk(f),
+            Effect::ChooseOne { options, .. } => options.iter().for_each(|(_, e)| e.walk(f)),
             Effect::May { then, otherwise, .. } | Effect::Conditional { then, otherwise, .. } => {
                 then.walk(f);
                 if let Some(e) = otherwise { e.walk(f); }
@@ -1504,6 +1511,11 @@ impl Effect {
                 *then = Box::new(then.retargeted(id));
                 if let Some(o) = otherwise {
                     *o = Box::new(o.retargeted(id));
+                }
+            }
+            Effect::ChooseOne { options, .. } => {
+                for (_, option) in options.iter_mut() {
+                    *option = option.retargeted(id);
                 }
             }
             Effect::May { then, otherwise, .. } => {
@@ -1691,6 +1703,12 @@ impl Effect {
                 *then = Box::new(then.for_player(p));
                 if let Some(o) = otherwise {
                     *o = Box::new(o.for_player(p));
+                }
+            }
+            Effect::ChooseOne { chooser, options } => {
+                *chooser = p;
+                for (_, option) in options.iter_mut() {
+                    *option = option.for_player(p);
                 }
             }
             Effect::May { player, then, otherwise } => {
@@ -2619,6 +2637,22 @@ impl Effect {
                     *player,
                     context,
                     crate::actions::ChoiceKind::YesNo { prompt: 0 },
+                );
+            }
+            Effect::ChooseOne { chooser, options } => {
+                if !valid_player(state, *chooser) || options.is_empty() { return; }
+                let resolving = state.currently_resolving
+                    .expect("Effect::ChooseOne must execute inside a stack resolution");
+                let (words, effects): (Vec<_>, Vec<_>) = options.iter().cloned().unzip();
+                state.pending_choice_follow_up =
+                    Some(crate::actions::ChoiceFollowUp::ChosenEffect { options: effects });
+                state.push_pending_choice(
+                    *chooser,
+                    crate::actions::ChoiceContext::ResolvingStack(resolving),
+                    crate::actions::ChoiceKind::ChooseTriggerMode {
+                        source: resolving,
+                        modes: words.into_iter().enumerate().collect(),
+                    },
                 );
             }
             Effect::ChooseColor { chooser, follow_up } => {

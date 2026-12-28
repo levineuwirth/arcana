@@ -625,6 +625,7 @@ pub enum ChoiceKind {
     /// Choose exactly one available mode as a trigger goes on the stack,
     /// before choosing that mode's targets (CR 603.3c, 700.2b).
     /// `source` names the stack entry; indices retain printed clause order.
+    /// Also asked as something resolves, by [`crate::effects::Effect::ChooseOne`].
     ChooseTriggerMode {
         source: ObjectId,
         modes: Vec<(usize, String)>,
@@ -1045,6 +1046,9 @@ pub enum ChoiceFollowUp {
         then: crate::effects::Effect,
         otherwise: Option<crate::effects::Effect>,
     },
+    /// Pair with [`ChoiceKind::ChooseTriggerMode`] pushed by
+    /// [`crate::effects::Effect::ChooseOne`]: execute the option chosen.
+    ChosenEffect { options: Vec<crate::effects::Effect> },
     /// Pair with a [`ChoiceKind::YesNo`] response from an Explore
     /// (CR 701.40) on the "may put the revealed nonland card into
     /// the graveyard" decision. `yes` → move `card` to

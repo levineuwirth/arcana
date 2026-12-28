@@ -1262,6 +1262,20 @@ pub(crate) fn apply_resolution_choice(
             drain_one_queued_trigger(state, registry);
         }
 
+        // "Gains your choice of …" (Effect::ChooseOne, CR 608.2d): only the
+        // option chosen happens.
+        (
+            ChoiceKind::ChooseTriggerMode { .. },
+            _,
+            ChoiceResponse::ChooseTriggerMode { mode },
+        ) if matches!(state.pending_choice_follow_up,
+            Some(crate::actions::ChoiceFollowUp::ChosenEffect { .. })) =>
+        {
+            let Some(crate::actions::ChoiceFollowUp::ChosenEffect { mut options }) =
+                state.pending_choice_follow_up.take() else { unreachable!() };
+            execute_optional_branch(state, options.swap_remove(*mode));
+        }
+
         // Modal triggers choose their clause at stack placement, then ask
         // only for that clause's targets. No priority window intervenes.
         (
@@ -1875,6 +1889,11 @@ fn apply_choice_follow_up_to(
             unreachable!(
                 "apply_choice_follow_up: MayBranch should be consumed \
                  at the ChoiceKind::YesNo dispatch arm");
+        }
+        ChoiceFollowUp::ChosenEffect { .. } => {
+            panic!(
+                "apply_choice_follow_up: ChosenEffect should be consumed \
+                 at the ChoiceKind::ChooseTriggerMode dispatch arm");
         }
         ChoiceFollowUp::ExploreMayMill { .. } => {
             // Paired with ChoiceKind::YesNo for Explore's mill

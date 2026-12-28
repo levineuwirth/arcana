@@ -34,9 +34,9 @@ const LIST: &str = include_str!("sacrifice_costs.tsv");
 
 /// Their cost can be charged, but their effect isn't written, so the ability is
 /// left out: nobody pays for nothing. The generator's `NO_EFFECT` lists them too.
-const NO_EFFECT: [&str; 13] = [
-    "Bill the Pony", "Dark Supplicant", "Excogitator Sphinx", "Ezrim, Agency Chief", "Koma and Toski, Compleated",
-    "Maraleaf Rider", "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Strax, Sontaran Nurse",
+const NO_EFFECT: [&str; 12] = [
+    "Bill the Pony", "Dark Supplicant", "Excogitator Sphinx", "Koma and Toski, Compleated", "Maraleaf Rider",
+    "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Strax, Sontaran Nurse",
     "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
 ];
 
@@ -1216,5 +1216,29 @@ fn a_library_is_milled_to_a_land_and_the_land_too() {
             assert_eq!((names(&after, Zone::Graveyard(1)), library(&after, 1).first()), (gone, next), "{by}");
             assert_eq!((names(&after, Zone::Hand(1)), library(&after, 0)), (vec![], mine.clone()), "{by}");
         }
+    }
+}
+
+/// "Your choice of vigilance, lifelink, or hexproof": asked as the ability
+/// resolves, one of the three, for the turn.
+#[test]
+fn ezrim_gains_the_chosen_keyword() {
+    let r = registry();
+    let mut s = table();
+    let ids = put_all(&mut s, &["Ezrim, Agency Chief", "Ornithopter"]);
+    let s = step(s.clone(), activation(&s, ids[0], 0, &[ids[1]], None), r).0;
+    assert!(s.pending_choice.is_none() && !there(&s, ids[1]), "nothing is chosen yet");
+    let s = go_on(s, |s| s.pending_choice.is_some());
+    assert_eq!(s.pending_choice.as_ref().unwrap().choosing_player, 0);
+    assert_eq!(arcana_core::view::decision_prompt(&s, r, 0).as_deref(), Some("Choose one for Ezrim, Agency Chief"));
+    let answers: Vec<_> = legal_actions(&s, r).into_iter().filter(|a| matches!(a, Action::SubmitResolutionChoice { .. })).collect();
+    let keywords = [KeywordAbility::Vigilance, KeywordAbility::Lifelink, KeywordAbility::Hexproof];
+    assert_eq!(answers.iter().map(|a| arcana_core::render::describe_action(a, &s, r)).collect::<Vec<_>>(), ["Vigilance", "Lifelink", "Hexproof"]);
+    for (a, gained) in answers.into_iter().zip(&keywords) {
+        let after = step(s.clone(), a, r).0;
+        let has = |s: &GameState| keywords.iter().filter(|k| s.has_keyword(ids[0], k)).cloned().collect::<Vec<_>>();
+        assert!(after.pending_choice.is_none() && after.stack_is_empty());
+        assert_eq!(has(&after), [gained.clone()]);
+        assert_eq!(has(&next_main(after)), [], "until end of turn");
     }
 }

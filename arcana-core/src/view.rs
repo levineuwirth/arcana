@@ -507,7 +507,10 @@ pub fn decision_prompt(
         }
         ChoiceKind::PickPlayer { .. } => Some("Choose a player".to_string()),
         ChoiceKind::ChooseTriggerMode { source, .. } => {
-            let who = state.find_stack_entry(*source).and_then(|e| name_of(e.source));
+            // What is resolving has left the stack.
+            let entry = state.find_stack_entry(*source)
+                .or(state.pending_resolution.as_ref().map(|p| &p.entry).filter(|e| e.id == *source));
+            let who = entry.and_then(|e| name_of(e.source));
             Some(who.map_or_else(|| "Choose one".to_string(), |n| format!("Choose one for {n}")))
         }
         ChoiceKind::NextTrigger { .. } => Some(
