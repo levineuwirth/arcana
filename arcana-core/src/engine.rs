@@ -369,6 +369,7 @@ pub(crate) fn apply_cast_spell(
 ) {
     use crate::actions::{AdditionalCostPayment, CastFace};
     let obj = state.objects.get(object_id).expect("a legal cast is of a card");
+    let leave = obj.play_from_exile.filter(|_| cast_modifier == crate::actions::CastModifier::ImpulsePlay);
     // Only the face being cast is read from here on (CR 709.3a, 712.8c,
     // 716.3a).
     let face = SpellFace::of(obj, registry, cast_modifier.face()).expect("a legal cast is of a face it has");
@@ -489,6 +490,7 @@ pub(crate) fn apply_cast_spell(
     }
     let entry_id = state.announce_spell_on_stack(
         object_id, controller, targets, modes, x_value, target_requirements);
+    use_play_from_exile(state, leave);
 
     // Stamp the entry with the cast modifier so leave-the-stack paths
     // (resolve / counter / fizzle) can route Flashback casts to exile.
@@ -810,6 +812,8 @@ fn apply_play_land(
     entry.clauses = Some(state.objects.get(object_id)
         .and_then(|o| registry.get(o.card_id))
         .map(|d| d.enters_with.clone()).unwrap_or_default());
+    let leave = state.objects.get(object_id).and_then(|o| o.play_from_exile);
+    use_play_from_exile(state, leave);
     state.enter_battlefield(entry);
     state.priority.record_action();
 }
@@ -5339,6 +5343,14 @@ fn begin_step(state: &mut GameState, new_phase: bool) {
         end_plays_from_exile(state, |o, p| o.owner == active && p.ends_before(step));
     }
     state.emit(GameEvent::StepBegins { step });
+}
+
+/// A card is played with the `leave` it had in exile. If that was for one of
+/// several cards, the others can't be played any more.
+fn use_play_from_exile(state: &mut GameState, leave: Option<crate::objects::PlayFromExile>) {
+    if let Some(group) = leave.and_then(|p| p.one_of) {
+        end_plays_from_exile(state, |_, p| p.one_of == Some(group));
+    }
 }
 
 /// Take back the leave to play the exiled cards for which `over` holds. The

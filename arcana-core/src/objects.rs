@@ -387,9 +387,19 @@ pub struct PlayFromExile {
     pub until: PlayUntil,
     /// The number of the turn it was given in.
     pub since: u32,
+    /// "You may play one of those cards": the cards with the same mark share
+    /// one play, and playing one ends the leave for the others. The mark is
+    /// the first of them, which no other group has.
+    #[serde(default)]
+    pub one_of: Option<ObjectId>,
 }
 
 impl PlayFromExile {
+    /// "You may play that card", said in turn number `since`.
+    pub fn new(until: PlayUntil, since: u32) -> Self {
+        PlayFromExile { lands: true, until, since, one_of: None }
+    }
+
     /// Does it end with turn number `turn`? `own` says that turn is the
     /// owner's.
     pub fn ends_with(self, turn: u32, own: bool) -> bool {

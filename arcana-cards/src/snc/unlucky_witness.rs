@@ -6,7 +6,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -52,13 +52,9 @@ fn dies_impulse_two(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "Exile the top two cards; you may play one of them" — impulse
-    // exile with play permission. (FIDELITY GAP: the printed text caps
-    // play to ONE of the two and the window is "until your next end
-    // step"; ImpulseExile grants play permission on all exiled cards
-    // until end of turn.)
-    vec![Effect::ImpulseExile {
+    vec![Effect::ExileTopMayPlayOneOf {
         player: trig.controller,
         count: 2,
+        until: PlayUntil::YourNextEndStep,
     }]
 }

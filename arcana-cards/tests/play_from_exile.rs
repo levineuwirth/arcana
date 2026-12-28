@@ -29,7 +29,7 @@ const END: PlayUntil = PlayUntil::YourNextEndStep;
 /// The cards of the sweep: how many cards each exiles, and until when they
 /// may be played. Waltz of Rage does it from a delayed trigger, and is played
 /// below.
-const PLAYS: [(&str, u32, PlayUntil); 57] = [
+const PLAYS: [(&str, u32, PlayUntil); 58] = [
     ("A-Ardent Dustspeaker", 2, TURN), ("Abbot of Keral Keep", 1, TURN), ("Act on Impulse", 3, TURN),
     ("Aerial Caravan", 1, TURN), ("Annie Flash, the Veteran", 2, TURN),
     ("Araña, Heart of the Spider", 1, TURN), ("Ardent Dustspeaker", 2, TURN),
@@ -50,7 +50,7 @@ const PLAYS: [(&str, u32, PlayUntil); 57] = [
     ("Kulrath Zealot", 1, NEXT), ("Prosper, Tome-Bound", 1, NEXT), ("Reckless Impulse", 2, NEXT),
     ("Sizzling Changeling", 1, NEXT), ("Stella Lee, Wild Card", 1, NEXT), ("The Legend of Roku", 3, NEXT),
     ("Wrenn's Resolve", 2, NEXT), ("Elkin Bottle", 1, UPKEEP), ("Dragonhawk, Fate's Tempest", 1, END),
-    ("Yasmin Khan", 1, END),
+    ("Yasmin Khan", 1, END), ("Flameskull", 1, NEXT),
 ];
 
 /// "Choose one of them. You may play that card." Feldon asks for as many as
@@ -429,5 +429,33 @@ fn fireglass_mentor_exiles_two_cards_and_one_is_played() {
             assert_eq!(offered(&s), [chosen]);
             assert_eq!(offered(&next_main(&next_main(&s))), [""; 0]);
         }
+    }
+}
+
+/// "You may play one of those cards": either, and then not the other, whether
+/// the one is a land or a spell. Another Witness's cards are another matter.
+#[test]
+fn unlucky_witness_lets_one_of_two_cards_be_played() {
+    let mut s = table(&["Forest", "Grizzly Bears", "Island", "Shock"]);
+    let witnesses = [(); 2].map(|_| add(&mut s, "Unlucky Witness", Zone::Battlefield));
+    let mut dies = |s: GameState, i: usize| {
+        let mut s = s;
+        Effect::DestroyPermanent { target: witnesses[i] }.execute(&mut s);
+        go_on(go_on(s, |s| !s.stack_is_empty()), |s| s.stack_is_empty())
+    };
+    let first = dies(s, 0);
+    let both = ["Forest", "Grizzly Bears"];
+    assert_eq!((names(&first, Zone::Exile), offered(&first)), (both.to_vec(), both.to_vec()));
+    assert_eq!(played_in(&first, 2), [(0, Step::Main)]);
+    for (name, a) in plays(&first) {
+        let after = resolve(first.clone(), a);
+        assert!(names(&after, Zone::Battlefield).contains(&name));
+        assert_eq!((names(&after, Zone::Exile).len(), offered(&after)), (1, vec![]), "after {name}");
+    }
+    let second = dies(first, 1);
+    assert_eq!(offered(&second), ["Forest", "Grizzly Bears", "Island", "Shock"]);
+    for (played, left) in [("Grizzly Bears", ["Island", "Shock"]), ("Shock", both)] {
+        let (_, a) = plays(&second).into_iter().find(|(name, _)| *name == played).unwrap();
+        assert_eq!(offered(&resolve(second.clone(), a)), left, "after {played}");
     }
 }

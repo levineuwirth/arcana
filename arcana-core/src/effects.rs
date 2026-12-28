@@ -779,6 +779,10 @@ pub enum Effect {
     /// (CR 608.2d), and the others can't be played. Otherwise as
     /// [`Self::ExileTopMayPlay`].
     ExileTopChooseOneToPlay { player: PlayerId, count: u32, until: PlayUntil },
+    /// "Exile the top `count` cards of your library. You may play one of those
+    /// cards this turn": any of them, until one is played. Otherwise as
+    /// [`Self::ExileTopMayPlay`].
+    ExileTopMayPlayOneOf { player: PlayerId, count: u32, until: PlayUntil },
     /// Oblivion Ring / Banishing Light: "exile target [permanent]
     /// until [source] leaves the battlefield" (the modern one-ability
     /// templating, CR 603.6e). Moves `target` to exile and stamps the
@@ -1555,6 +1559,7 @@ impl Effect {
             | Effect::ImpulseExile { .. }
             | Effect::ExileTopMayPlay { .. }
             | Effect::ExileTopChooseOneToPlay { .. }
+            | Effect::ExileTopMayPlayOneOf { .. }
             | Effect::ExileTopFaceDownLinked { .. }
             | Effect::ExileTopMayCast { .. }
             | Effect::Venture { .. }
@@ -1647,6 +1652,7 @@ impl Effect {
             | Effect::ImpulseExile { player, .. }
             | Effect::ExileTopMayPlay { player, .. }
             | Effect::ExileTopChooseOneToPlay { player, .. }
+            | Effect::ExileTopMayPlayOneOf { player, .. }
             | Effect::ExileTopFaceDownLinked { player, .. }
             | Effect::Venture { player, .. }
             | Effect::ExtraTurn { player, .. }
@@ -2703,17 +2709,22 @@ impl Effect {
             }
             Effect::ImpulseExile { player, count } => {
                 let ids = exile_top(state, *player, *count);
-                let since = state.turn.turn_number;
-                let_play_from_exile(state, &ids, PlayFromExile { lands: false, until: PlayUntil::EndOfTurn, since });
+                let leave = PlayFromExile::new(PlayUntil::EndOfTurn, state.turn.turn_number);
+                let_play_from_exile(state, &ids, PlayFromExile { lands: false, ..leave });
             }
             Effect::ExileTopMayPlay { player, count, until } => {
                 let ids = exile_top(state, *player, *count);
-                let since = state.turn.turn_number;
-                let_play_from_exile(state, &ids, PlayFromExile { lands: true, until: *until, since });
+                let leave = PlayFromExile::new(*until, state.turn.turn_number);
+                let_play_from_exile(state, &ids, leave);
+            }
+            Effect::ExileTopMayPlayOneOf { player, count, until } => {
+                let ids = exile_top(state, *player, *count);
+                let leave = PlayFromExile::new(*until, state.turn.turn_number);
+                let_play_from_exile(state, &ids, PlayFromExile { one_of: ids.first().copied(), ..leave });
             }
             Effect::ExileTopChooseOneToPlay { player, count, until } => {
                 let ids = exile_top(state, *player, *count);
-                let leave = PlayFromExile { lands: true, until: *until, since: state.turn.turn_number };
+                let leave = PlayFromExile::new(*until, state.turn.turn_number);
                 // One card is no choice.
                 if ids.len() < 2 { return let_play_from_exile(state, &ids, leave); }
                 let resolving = state.currently_resolving
