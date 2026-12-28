@@ -7,8 +7,9 @@
 //!
 //! Artifact-animation Aura. ETB installs `attached_set_pt(5,5)` plus the added
 //! Creature type via `attached_types(CREATURE)` (additive — the artifact keeps
-//! its other types). A host-dies trigger (`AttachedCreatureDoes { SelfDies }`)
-//! returns the dying card to its owner's hand.
+//! its other types). A host trigger (`AttachedCreatureDoes` wrapping
+//! `SelfPutIntoGraveyardFromBattlefield`) returns the card to its owner's
+//! hand: the engine finds it in the graveyard.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -53,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::AttachedCreatureDoes {
-                    condition: Box::new(TriggerCondition::SelfDies),
+                    condition: Box::new(TriggerCondition::SelfPutIntoGraveyardFromBattlefield),
                 },
                 intervening_if: None,
                 effect: return_host,

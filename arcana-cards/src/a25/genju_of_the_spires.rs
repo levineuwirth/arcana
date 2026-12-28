@@ -12,10 +12,10 @@
 //! creature until end of turn (SetBasePT 6/1, AddType CREATURE — it stays a
 //! land, SetColor red, and an EndOfTurn Spirit-subtype continuous effect).
 //!
-//! GAP: the "When enchanted Mountain is put into a graveyard, you may return
-//! this card from your graveyard to your hand" trigger returns the Aura
-//! itself from a graveyard — a self-recursion payoff with no expressible
-//! attached/host-trigger builder.
+//! The return is an `AttachedCreatureDoes` trigger wrapping
+//! `SelfPutIntoGraveyardFromBattlefield` (a land does not die), with the
+//! choice as `Effect::May`. The engine finds this card in the graveyard it
+//! went to after its land.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -62,6 +62,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::SelfPutIntoGraveyardFromBattlefield),
+                },
+                intervening_if: None,
+                effect: return_from_your_graveyard,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
@@ -71,8 +82,6 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the "when enchanted Mountain is put into a graveyard, return this
-    // card from your graveyard to your hand" trigger (Aura self-recursion).
     let ability = ActivatedAbilityDef {
         text: "{2}: Enchanted Mountain becomes a 6/1 red Spirit creature until end of turn. It's still a land.".into(),
         cost: ActivationCost {
@@ -133,4 +142,24 @@ fn animate_host(
         });
     }
     effects
+}
+
+/// "When enchanted Mountain is put into a graveyard, you may return this card
+/// from your graveyard to your hand." By then this Aura has followed its land;
+/// `trig.source` is the id it had on the battlefield, and the engine finds the
+/// card in the graveyard. A Genju its controller does not own is in another
+/// player's graveyard, and stays.
+fn return_from_your_graveyard(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _: &CardRegistry,
+) -> Vec<Effect> {
+    if state.object_or_lki(trig.source).is_some_and(|aura| aura.owner != trig.controller) {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardToHand { target: trig.source }),
+        otherwise: None,
+    }]
 }

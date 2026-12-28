@@ -6,10 +6,8 @@
 //!  card."
 //!
 //! Flash buff + keyword Aura: ETB-installs `attached_pt` (+3/+2) and
-//! `attached_keyword` (Reach). The "when this Aura is put into a graveyard
-//! from the battlefield, draw a card" payoff fires when the Aura itself
-//! leaves — GAP'd (a payoff keyed on the Aura's own zone change is not
-//! expressible here).
+//! `attached_keyword` (Reach). The draw is a
+//! `SelfPutIntoGraveyardFromBattlefield` trigger.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -49,6 +47,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
+                intervening_if: None,
+                effect: draw_a_card,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
@@ -58,8 +65,6 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "when this Aura is put into a graveyard from the battlefield,
-    // draw a card" — payoff keyed on the Aura's own leave is not expressible.
     vec![
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_pt(
@@ -77,4 +82,9 @@ fn etb_install(
             ),
         },
     ]
+}
+
+/// "When this Aura is put into a graveyard from the battlefield, draw a card."
+fn draw_a_card(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

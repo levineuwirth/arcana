@@ -188,7 +188,6 @@ scenarios/cards/atzocan-archer.yaml	can-target-own-other-creature-and-cannot-tar
 scenarios/cards/atzocan-archer.yaml	must-choose-target-on-stack-and-may-decline-on-resolution	fail	untriaged	step 8 expect: archer zone is graveyard, not battlefield; terror damage is 1, not 0
 scenarios/cards/atzocan-seer.yaml	sacrifice-ability-works-after-tapping-for-mana	unsupported	adapter	activate.mana
 scenarios/cards/atzocan-seer.yaml	sacrifice-ability-works-while-summoning-sick	unsupported	adapter	activate.mana
-scenarios/cards/audacity.yaml	put-into-graveyard-from-battlefield-draws-card	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/augur-of-bolas.yaml	fewer-than-three-cards-looks-at-remaining-without-losing	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/augur-of-bolas.yaml	reveals-chosen-instant-only-not-other-two-cards-or-order	fail	untriaged	step 6 expect: alice's library: untouched breaks top; alice's library: cub breaks bottom
 scenarios/cards/aurelia-the-warleader.yaml	aurelia-destroyed-before-resolution-still-untaps-and-adds-combat	fail	untriaged	step 8 attack: refused a legal move: Attack([("cub", None)])
@@ -686,7 +685,6 @@ scenarios/cards/demolition-field.yaml	indestructible-land-not-destroyed-both-sti
 scenarios/cards/demon-of-catastrophes.yaml	cannot-cast-without-creature-to-sacrifice	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "demon", targets: None, pay: None, x: None })
 scenarios/cards/demon-of-catastrophes.yaml	must-sacrifice-exactly-one-creature	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "demon", targets: None, pay: None, x: None })
 scenarios/cards/demon-of-catastrophes.yaml	sacrificed-creature-gone-before-opponent-can-respond	fail	untriaged	step 1 expect: lions zone is battlefield, not graveyard
-scenarios/cards/demonic-ruckus.yaml	put-into-graveyard-from-battlefield-triggers-draw	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/demonspine-whip.yaml	bonus-goes-to-creature-equipped-at-resolution	unsupported	adapter	activate.x
 scenarios/cards/demonspine-whip.yaml	bonus-stays-when-whip-moves-or-leaves	unsupported	adapter	activate.x
 scenarios/cards/deranged-hermit.yaml	multiple-hermits-stack-bonuses-cumulatively	fail	untriaged	step 0 expect: sq_a power is Some(1), not 2; sq_a toughness is Some(1), not 2
@@ -772,8 +770,6 @@ scenarios/cards/dryad-sophisticate.yaml	nonbasic-land-with-basic-land-type-makes
 scenarios/cards/dundoolin-weaver.yaml	does-not-trigger-with-fewer-than-three-creatures	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/dune-diviner.yaml	single-desert-cannot-pay-both-mana-and-tap-cost	unsupported	adapter	activate.tap
 scenarios/cards/dune-diviner.yaml	two-deserts-pay-mana-and-tap-cost-separately	unsupported	adapter	activate.tap
-scenarios/cards/dunes-of-the-dead.yaml	sacrificed-for-activation-cost-creates-zombie-before-ability-resolves	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/cards/dunes-of-the-dead.yaml	second-ability-cannot-be-activated-to-sacrifice-itself	fail	untriaged	step 6 expect: 0 on the stack, not 1
 scenarios/cards/duress.yaml	can-choose-planeswalker-or-enchantment	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/duress.yaml	cannot-choose-creature-card	fail	untriaged	step 1 pass_until: accepted choose ["cub"]
 scenarios/cards/duress.yaml	cannot-choose-land-card	fail	untriaged	step 1 pass_until: accepted choose ["plains"]
@@ -1595,7 +1591,6 @@ scenarios/cards/mana-breach.yaml	caster-chooses-which-land-to-return	fail	untria
 scenarios/cards/mana-breach.yaml	trigger-controlled-by-mana-breach-controller-apnap-order	partial	untriaged	never asked for return
 scenarios/cards/manticore-of-the-gauntlet.yaml	removed-from-stack-when-no-legal-opponent-or-planeswalker	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/manticore-of-the-gauntlet.yaml	second-target-illegal-still-puts-counter	fail	untriaged	step 2 pass: refused targets ["cub", "ajani"] for manticore
-scenarios/cards/mantle-of-the-wolf.yaml	put-into-graveyard-from-battlefield-creates-two-wolves	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/marauding-blight-priest.yaml	one-event-one-loss-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; bob has 20 life, not 19
 scenarios/cards/marauding-blight-priest.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/marauding-blight-priest.yaml	prevented-life-gain-does-not-trigger	fail	untriaged	step 6 expect: 1 on the stack, not 0; alice has 21 life, not 20
@@ -2027,14 +2022,12 @@ scenarios/cards/ramos-dragon-engine.yaml	monocolored-and-multicolored-spells-add
 scenarios/cards/ramos-dragon-engine.yaml	sacrificing-ramos-as-cast-cost-does-not-trigger	fail	untriaged	step 1 expect: ramos zone is battlefield, not graveyard; 2 on the stack, not 1
 scenarios/cards/ramos-dragon-engine.yaml	trigger-resolves-before-triggering-spell	fail	untriaged	step 4 expect: ramos counters is {}, not +1/+1: 1; ramos power is Some(4), not 5; ramos toughness is Some(4), not 5
 scenarios/cards/ramos-dragon-engine.yaml	trigger-uses-last-known-information-when-spell-is-countered	fail	untriaged	step 8 expect: ramos counters is {}, not +1/+1: 2; ramos power is Some(4), not 6; ramos toughness is Some(4), not 6
-scenarios/cards/rancor.yaml	returns-to-hand-when-enchanted-creature-dies	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/raven-familiar.yaml	not-a-draw-does-not-trigger-draw-abilities	partial	untriaged	never asked for library_order, object.shown_to, object.visible_to
 scenarios/cards/ravenous-baboons.yaml	no-nonbasic-land-trigger-removed-from-stack	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/ravenous-bloodseeker.yaml	multiple-activations-stack-then-dies-at-zero-toughness	fail	untriaged	step 3 expect: c1 zone is hand, not graveyard; c2 zone is hand, not graveyard; c3 zone is hand, not graveyard; alice's hand has 3 cards, not 0
 scenarios/cards/ravenous-skirge.yaml	attacks-twice-in-one-turn-gets-bonus-each-time	fail	untriaged	step 6 attack: refused a legal move: Attack([("skirge", None)])
 scenarios/cards/razzle-dazzler.yaml	second-spell-after-being-blocked-does-not-unblock	fail	card	GAP in otj/razzle_dazzler.rs: the trigger answers the first spell of a turn, not the second, so the creature can't be blocked a spell early
 scenarios/cards/razzle-dazzler.yaml	two-spells-including-razzle-dazzler-means-next-spell-is-third	fail	untriaged	step 8 expect: 2 on the stack, not 1
-scenarios/cards/reach-for-the-sky.yaml	put-into-graveyard-from-battlefield-draws-card	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/read-the-bones.yaml	countered-spell-causes-no-life-loss	partial	adapter	object.shown_to
 scenarios/cards/reaper-king.yaml	all-five-colors-even-when-cast-with-ten-colorless-mana	fail	untriaged	step 4 expect: king power is Some(6), not 8; king toughness is Some(6), not 8
 scenarios/cards/reaper-king.yaml	mana-value-is-ten-even-when-cast-for-five-colors	fail	untriaged	step 8 expect: bob has 20 life, not 10
@@ -3634,7 +3627,6 @@ scenarios/templates/combat-and-spell-keywords-1.yaml	bloodlord-triggers-without-
 scenarios/templates/combat-and-spell-keywords-1.yaml	bloodthirst-n-enters-with-one-counter-after-opponent-dealt-damage	partial	adapter	object.has
 scenarios/templates/combat-and-spell-keywords-1.yaml	bloodthirst-n-scales-with-slot-value	partial	adapter	object.has
 scenarios/templates/combat-and-spell-keywords-1.yaml	ninjutsu-cost-reduction-does-not-reduce-colored-mana	fail	untriaged	step 4 activate: refused a legal move: Activate(Play { card: "master_hand", targets: None, pay: Some(["i1", "s1"]), x: None })
-scenarios/templates/combat-restrictions-1.yaml	cessation-removed-restores-attacking	fail	untriaged	step 2 expect: cessation zone is graveyard, not hand
 scenarios/templates/combat-restrictions-1.yaml	fear-must-be-blocked-by-at-least-one	fail	untriaged	step 1 illegal: accepted an illegal move: Block([])
 scenarios/templates/combat-restrictions-1.yaml	hellkite-forces-attack-in-additional-combat	fail	untriaged	step 8 attack: refused a legal move: Attack([("hellkite", None), ("aurelia", None)])
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-abilities-lost-when-enchanted-creature-loses-all-abilities	fail	untriaged	step 5 expect: 1 on the stack, not 0
@@ -3986,10 +3978,10 @@ scenarios/templates/library-search-2.yaml	balustrade-spy-stops-at-nonbasic-land-
 scenarios/templates/library-search-2.yaml	flagstones-cannot-find-nonland	partial	untriaged	never asked for search, object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	flagstones-cannot-find-other-basic-land-type	partial	untriaged	never asked for search, object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	flagstones-cannot-find-white-producing-nonplains-land	partial	untriaged	never asked for search, object.shown_to, object.visible_to
-scenarios/templates/library-search-2.yaml	flagstones-finds-basic-plains-tapped-and-refuses-two	fail	untriaged	step 1 expect: 0 on the stack, not 1
-scenarios/templates/library-search-2.yaml	flagstones-finds-nonbasic-plains-tapped	fail	untriaged	step 2 expect: plateau zone is library, not battlefield; plateau tapped is false, not true; alice's battlefield has 1 cards, not 2; alice's library has 1 cards,
-scenarios/templates/library-search-2.yaml	flagstones-may-decline-search	partial	untriaged	never asked for may, object.shown_to, object.visible_to
-scenarios/templates/library-search-2.yaml	flagstones-may-fail-to-find	partial	untriaged	never asked for search, object.shown_to, object.visible_to
+scenarios/templates/library-search-2.yaml	flagstones-finds-basic-plains-tapped-and-refuses-two	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/library-search-2.yaml	flagstones-finds-nonbasic-plains-tapped	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/library-search-2.yaml	flagstones-may-decline-search	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/library-search-2.yaml	flagstones-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	howling-wolf-cannot-find-differently-named-card	partial	untriaged	never asked for search, object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	howling-wolf-finds-three-and-reveals-to-hand	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	howling-wolf-may-decline-or-find-zero	partial	adapter	object.shown_to, object.visible_to
@@ -4316,8 +4308,6 @@ scenarios/templates/suspend-grant-and-snow-1.yaml	suspend-target-restrictions-an
 scenarios/templates/suspend-grant-and-snow-1.yaml	tundra-fumarole-adds-persistent-colorless-mana-per-snow-spent	fail	untriaged	step 3 expect: alice's mana is {}, not C: 2
 scenarios/templates/suspend-grant-and-snow-1.yaml	tundra-fumarole-copy-adds-no-mana-while-original-counts-all-three-snow	fail	untriaged	step 11 expect: alice's mana is {}, not C: 3
 scenarios/templates/suspend-grant-and-snow-1.yaml	tundra-fumarole-target-restrictions-and-planeswalker-target	fail	untriaged	step 6 expect: alice's mana is {}, not C: 1
-scenarios/templates/triggers-1.yaml	halo-destroyed-on-battlefield-triggers	fail	untriaged	step 4 expect: 0 on the stack, not 1
-scenarios/templates/triggers-1.yaml	halo-enchanted-creature-dies-triggers	fail	untriaged	step 4 expect: 0 on the stack, not 1
 scenarios/templates/triggers-2.yaml	counters-put-on-self-multiple-at-once-triggers-once	fail	untriaged	step 6 expect: baloth counters is {}, not +1/+1: 2; baloth power is Some(4), not 6; baloth toughness is Some(4), not 6; 0 on the stack, not 1
 scenarios/templates/triggers-2.yaml	counters-put-on-self-triggers-when-entering-with-counter	fail	untriaged	step 9 expect: duelist tapped is false, not true
 scenarios/templates/triggers-3.yaml	any-artifact-dies-artifact-token-and-artifact-creature-trigger	unsupported	adapter	activate.mana

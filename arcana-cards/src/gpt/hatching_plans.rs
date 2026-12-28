@@ -4,8 +4,8 @@
 //! "When this enchantment is put into a graveyard from the battlefield,
 //! draw three cards."
 //!
-//! "Put into a graveyard from the battlefield" is exactly the dies
-//! event (CR 700.4), so this is a `SelfDies` trigger.
+//! A `SelfPutIntoGraveyardFromBattlefield` trigger. The engine announces a
+//! death for creatures and planeswalkers only, so `SelfDies` never fired.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -30,7 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SelfDies,
+            trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
             intervening_if: None,
             effect: hatch_three,
             trigger_zones: vec![Zone::Battlefield],

@@ -7,9 +7,7 @@
 //! The +2/+0 is an `attached_pt` install and trample is an `attached_keyword`
 //! install — both expressible.
 //!
-//! GAP: "when this Aura is put into a graveyard from the battlefield, draw a
-//! card" — a payoff that fires when the Aura itself leaves the battlefield is
-//! not expressible with the shown API.
+//! The draw is a `SelfPutIntoGraveyardFromBattlefield` trigger.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -48,12 +46,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
+                intervening_if: None,
+                effect: draw_a_card,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
 
 fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "when this Aura leaves the battlefield, draw a card" not expressible.
     vec![
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_pt(
@@ -71,4 +77,9 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> V
             ),
         },
     ]
+}
+
+/// "When this Aura is put into a graveyard from the battlefield, draw a card."
+fn draw_a_card(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }
