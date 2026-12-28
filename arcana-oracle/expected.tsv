@@ -1464,9 +1464,6 @@ scenarios/cards/lilianas-caress.yaml	cleanup-step-multi-discard-triggers-once-pe
 scenarios/cards/lilianas-devotee.yaml	cannot-pay-more-than-once-for-extra-tokens	fail	untriaged	step 12 expect: zombie power is Some(2), not 3
 scenarios/cards/lilianas-devotee.yaml	creature-died-before-devotee-entered-still-triggers-and-pumps-token	fail	untriaged	step 10 expect: zombie power is Some(2), not 3
 scenarios/cards/lilianas-devotee.yaml	no-creature-died-before-end-step-does-not-trigger-even-if-one-dies-during-end-step	fail	untriaged	step 1 expect: 1 on the stack, not 0
-scenarios/cards/linvala-the-preserver.yaml	conditions-false-on-resolution-do-nothing	fail	untriaged	step 14 expect: alice has 23 life, not 18
-scenarios/cards/linvala-the-preserver.yaml	neither-condition-true-at-entry-does-not-trigger	fail	untriaged	step 3 expect: 2 on the stack, not 0
-scenarios/cards/linvala-the-preserver.yaml	only-met-condition-triggers	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/livonya-silone.yaml	legendary-landwalk-requires-defending-player-legendary-land	fail	untriaged	step 8 illegal: accepted an illegal move: Block([("turtle", "livonya")])
 scenarios/cards/llanowar-loamspeaker.yaml	animating-tapped-land-leaves-it-tapped	fail	untriaged	step 3 expect: forest_tapped subtypes is [Forest], not [Elemental, Forest]
 scenarios/cards/loam-dryad.yaml	can-tap-summoning-sick-creature-to-pay-cost	unsupported	adapter	activate.tap
