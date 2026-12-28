@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Mundungu — `{1}{U}{B}` 1/1 blue/black Human Wizard. "{T}: Counter target
 //! spell unless its controller pays {1} and 1 life."
-//!
-//! GAP: no "counter a spell unless its controller pays" Effect variant.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -58,6 +56,9 @@ fn counter_unless_pay(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no "counter a spell unless its controller pays {1} and 1 life" Effect variant.
+    // GAP: "Counter target spell unless its controller pays {1} and 1 life."
+    // `CounterUnlessPays` takes a `ManaCost` alone and `OptionalPaymentKind` one
+    // kind of cost at a time; asking twice would let the {1} be spent and the life
+    // refused. The ability does nothing.
     Vec::new()
 }

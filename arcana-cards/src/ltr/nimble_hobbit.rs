@@ -3,8 +3,6 @@
 //! Nimble Hobbit — `{1}{W}` 1/3 white Halfling Peasant. "Whenever this creature attacks,
 //! you may sacrifice a Food or pay {2}{W}. When you do, tap target creature an opponent
 //! controls."
-//! GAP: "may sacrifice Food or pay mana" optional cost choice not in engine;
-//! emitting tap of target creature as effect (sans optional cost).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -58,7 +56,10 @@ fn on_attacks(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: optional "sacrifice Food or pay {2}{W}" cost not expressible
+    // GAP: "you may sacrifice a Food or pay {2}{W}. When you do, tap target
+    // creature": the target is taken as the Hobbit attacks and nothing is paid. No
+    // `Effect` puts a reflexive trigger on the stack to take the target after the
+    // payment (CR 603.12), and no `OptionalPaymentKind` offers one cost or another.
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![Effect::Tap { target: *id }]

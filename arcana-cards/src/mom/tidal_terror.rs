@@ -56,8 +56,9 @@ fn attack_unblockable(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may tap two other untapped creatures you control; if you do,
-    // this can't be blocked" — the optional tap-N-creatures cost during
-    // resolution (gating the unblockable rider) is not expressible.
+    // GAP: "you may tap two other untapped creatures you control. If you do, this
+    // creature can't be blocked this turn." No `PickAction` or
+    // `OptionalPaymentKind` taps chosen creatures as an ability resolves; the
+    // ability does nothing.
     Vec::new()
 }

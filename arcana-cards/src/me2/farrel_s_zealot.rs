@@ -60,8 +60,10 @@ fn zealot_damage(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "if you do, this creature assigns no combat damage this turn" —
-    // conditional combat damage suppression not in catalog
+    // GAP: "you may … If you do, this creature assigns no combat damage this
+    // turn." No `Effect` or continuous effect stops a creature assigning combat
+    // damage. The 3 damage is dealt without asking; once that effect is there,
+    // `Effect::May` holds the two together.
     vec![Effect::DealDamage {
         target: DamageTarget::Object(*id),
         amount: 3,

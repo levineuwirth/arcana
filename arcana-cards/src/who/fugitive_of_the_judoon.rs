@@ -8,16 +8,7 @@
 //! III — You may exile a Human you control and an artifact you control. If you do, search your
 //!       library for a Doctor card, put it onto the battlefield, then shuffle.
 //!
-//! # GAPs
-//! - Chapter I: The 1/1 Human token has ward {2}. The engine wires ward on tokens via
-//!   `keywords: vec![KeywordAbility::Ward(...)]`. The 4/4 Alien Rhino token has unusual subtypes
-//!   "Alien" and "Rhino" which are valid to intern.
-//! - Chapter III: "You may exile a Human you control and an artifact you control. If you do,"
-//!   is a conditional optional-sacrifice gate — not expressible via OptionalPaymentKind.
-//!   Best-effort: search for a Doctor card unconditionally.
-//!   GAP: "you may exile a Human and artifact you control" cost gate not modeled.
-//! - "Search for a Doctor card" — "Doctor" is a creature subtype; TutorToBattlefield with
-//!   a subtype filter.
+//! A Doctor card is found by its creature subtype.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -164,8 +155,10 @@ fn chapter_iii(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may exile a Human you control and an artifact you control. If you do," gate
-    // not expressible — searching library unconditionally.
+    // GAP: "You may exile a Human you control and an artifact you control. If you
+    // do": the search happens without asking and exiles nothing. `Effect::May` over
+    // two `ChooseNFromZone` picks would let a lone artifact Human be taken as the
+    // Human, leaving no artifact; no `Effect` picks two permanents by two filters.
     let doctor_filter = script::subtype_filter(reg, "Doctor");
     vec![Effect::TutorToBattlefield {
         player: trig.controller,

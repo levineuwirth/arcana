@@ -7,11 +7,6 @@
 //! as an until-end-of-turn `GrantTriggeredAbility` (attacks-unblocked
 //! trigger) on the chosen creature whose effect gains life equal to
 //! that creature's power.
-//!
-//! GAP: "If you do, it assigns no combat damage this turn" — there is
-//! no assigns-no-combat-damage effect; the life gain is wired without
-//! the damage-forfeit rider (and the "you may" is resolved as always
-//! taken).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -103,9 +98,10 @@ fn gain_life_equal_power(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "If you do, it assigns no combat damage this turn" — no
-    // assigns-no-combat-damage effect; the optional life gain is taken
-    // unconditionally.
+    // GAP: "you may … If you do, it assigns no combat damage this turn." No
+    // `Effect` or continuous effect stops a creature assigning combat damage. The
+    // life is gained without asking, since for now it costs nothing; once that
+    // effect is there, `Effect::May` holds the two together.
     let amount = script::power_of(state, trig.source).max(0) as u32;
     vec![Effect::GainLife { player: trig.controller, amount }]
 }

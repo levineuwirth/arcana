@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Scuzzback Scrounger — `{1}{R}` 3/2 red Goblin Warrior. "At the beginning of
 //! your first main phase, you may blight 1. If you do, create a Treasure token."
-//!
-//! GAP: "blight 1" mechanic (put a -1/-1 counter on a creature you control as
-//! an optional action) is not expressible — no Effect::Blight or OptionalPayment
-//! for counter-placement.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
@@ -16,7 +12,7 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::turn::Step;
+use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -41,8 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::StepBegins {
-                    step: Step::Main,
+                trigger_condition: TriggerCondition::PhaseBegins {
+                    phase: Phase::PreCombatMain,
                     whose: ControllerConstraint::You,
                 },
                 intervening_if: None,
@@ -59,8 +55,9 @@ fn blight_for_treasure(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "blight 1" (optional -1/-1 counter on creature you control) not expressible.
-    // Creating treasure unconditionally as best effort.
+    // GAP: "you may blight 1. If you do": the Treasure is made without asking. No
+    // `PickAction` puts a counter on a chosen creature, and `AddCounters` wants the
+    // creature named beforehand.
     vec![Effect::CreateCommodityToken {
         controller: trig.controller,
         kind: CommodityToken::Treasure,

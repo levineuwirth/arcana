@@ -4,8 +4,6 @@
 //! "Whenever this creature becomes blocked, you may have it deal damage
 //! equal to its power to target creature. If you do, this creature assigns
 //! no combat damage this turn."
-//! GAP: "if you do, assigns no combat damage" — removing combat damage
-//! assignment not available; power-equal DealDamage modeled as best-effort.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -64,7 +62,10 @@ fn blocked_damage(
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let power = script::power_of(state, trig.source).max(0) as u32;
-    // GAP: "this creature assigns no combat damage this turn" not modeled.
+    // GAP: "you may … If you do, this creature assigns no combat damage this
+    // turn." No `Effect` or continuous effect stops a creature assigning combat
+    // damage. The damage is dealt without asking; once that effect is there,
+    // `Effect::May` holds the two together.
     vec![Effect::DealDamage {
         target: DamageTarget::Object(*id),
         amount: power,
