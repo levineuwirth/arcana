@@ -5092,6 +5092,34 @@ mod tests {
         assert_eq!(goaded_choices(&s, atk, &[P1, pw, battle]), (vec![P1, pw, battle], false));
     }
 
+    /// "Enchanted creature is goaded": the Aura's controller is the goader
+    /// for as long as it is attached.
+    #[test]
+    fn an_aura_that_goads_makes_its_controller_the_goader() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let aura = permanent_of(&mut s, 2, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attached_goad(
+            aura, Duration::WhileSourceOnBattlefield));
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], true), "not attached");
+
+        s.objects.get_mut(aura).unwrap().attached_to = Some(atk);
+        s.objects.get_mut(atk).unwrap().attachments.push(aura);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1], false));
+
+        // On its controller's own creature there is no goader to avoid,
+        // and it still has to attack.
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let aura = permanent_of(&mut s, 0, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attached_goad(
+            aura, Duration::WhileSourceOnBattlefield));
+        s.objects.get_mut(aura).unwrap().attached_to = Some(atk);
+        s.objects.get_mut(atk).unwrap().attachments.push(aura);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], false));
+    }
+
     /// CR 508.1d: no one has to pay a cost to attack, whatever it would
     /// obey. With the only other player taxed, the creature attacks the
     /// goader for nothing, or the other player if its controller pays.
