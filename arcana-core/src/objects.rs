@@ -570,6 +570,16 @@ pub struct GameObject {
     /// Cleared by [`Self::reset_on_zone_change`]: a fresh re-id'd
     /// object spent no mana until a cast says otherwise.
     pub colors_paid: ColorSet,
+    /// This spell was kicked (CR 702.33d). Written when the spell is cast,
+    /// beside [`crate::stack::StackEntry::kicked`], so that the fact
+    /// outlives the stack entry: a spell that is countered leaves its
+    /// object behind as last known information under its stack id, and
+    /// "when you cast this spell, if it was kicked" still reads it there.
+    /// Read it with [`crate::state::GameState::spell_was_kicked`]. Cleared
+    /// by [`Self::reset_on_zone_change`]: what the spell became is a new
+    /// object, and resolution reads the stack entry.
+    #[serde(default)]
+    pub kicked: bool,
     /// CR 613.7 — this permanent's timestamp, from the shared clock
     /// ([`crate::state::GameState::next_timestamp`]). Given when it enters
     /// the battlefield (613.7d) and again each time an Aura or Equipment
@@ -619,6 +629,7 @@ impl GameObject {
             is_spell_copy: false,
             commodity: None,
             colors_paid: ColorSet::new(),
+            kicked: false,
             timestamp: 0,
             intrinsic_activated_abilities: Vec::new(),
             granted_triggered_abilities: Vec::new(),
@@ -862,6 +873,8 @@ impl GameObject {
         // so the spent-colors record must not survive the re-id. The
         // cast path re-stamps this in `finalize_resolved_spell`.
         self.colors_paid = ColorSet::new();
+        // Kicked is a fact about one spell (CR 702.33d).
+        self.kicked = false;
         // Control-changing effects applied to the old object only.
         self.base_controller = None;
         // A new object has no timestamp until it enters the battlefield.

@@ -121,7 +121,7 @@ fn same_look(state: &GameState, who: PlayerId, a: ObjectId, b: ObjectId) -> bool
         damage_marked, has_deathtouch_damage, status, madness_pending, linked_exile_source, exiled_with,
         exerted_by, is_commander, visible_face, default_face_characteristics, back_face_characteristics,
         is_token, is_spell_copy, commodity, adventure_exile_pending, impulse_play_pending,
-        intrinsic_activated_abilities, granted_triggered_abilities, colors_paid,
+        intrinsic_activated_abilities, granted_triggered_abilities, colors_paid, kicked,
     } = x;
     let has = |c: &CounterMap, d: &CounterMap| c.iter().all(|(k, n)| d.get(k).copied().unwrap_or(0) == *n);
     let sheet = |a: &Option<Characteristics>, b: &Option<Characteristics>| match (a, b) {
@@ -132,8 +132,8 @@ fn same_look(state: &GameState, who: PlayerId, a: ObjectId, b: ObjectId) -> bool
     (owner, controller, base_controller, zone, card_id) == (&y.owner, &y.controller, &y.base_controller, &y.zone, &y.card_id)
         && (is_token, is_spell_copy, commodity, is_commander, visible_face)
             == (&y.is_token, &y.is_spell_copy, &y.commodity, &y.is_commander, &y.visible_face)
-        && (damage_marked, has_deathtouch_damage, status, exerted_by, colors_paid)
-            == (&y.damage_marked, &y.has_deathtouch_damage, &y.status, &y.exerted_by, &y.colors_paid)
+        && (damage_marked, has_deathtouch_damage, status, exerted_by, colors_paid, kicked)
+            == (&y.damage_marked, &y.has_deathtouch_damage, &y.status, &y.exerted_by, &y.colors_paid, &y.kicked)
         && (attachments, attached_to, linked_exile_source, exiled_with)
             == (&y.attachments, &y.attached_to, &y.linked_exile_source, &y.exiled_with)
         && (madness_pending, adventure_exile_pending, impulse_play_pending)
