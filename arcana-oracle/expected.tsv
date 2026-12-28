@@ -45,8 +45,6 @@ scenarios/cards/aether-gale.yaml	requires-six-different-nonland-permanent-target
 scenarios/cards/aether-helix.yaml	cannot-cast-without-permanent-on-battlefield	unsupported	adapter	activate.mana
 scenarios/cards/aether-meltdown.yaml	illegal-creature-target-on-resolution-gives-no-energy	partial	adapter	player.counters
 scenarios/cards/aether-meltdown.yaml	illegal-vehicle-target-on-resolution-gives-no-energy	partial	adapter	player.counters
-scenarios/cards/aether-membrane.yaml	does-not-return-blocked-creature-that-left-battlefield	fail	untriaged	step 9 expect: 0 on the stack, not 1
-scenarios/cards/aether-membrane.yaml	returns-blocked-creature-even-if-membrane-dies	fail	untriaged	step 8 expect: 0 on the stack, not 1
 scenarios/cards/aetherflame-wall.yaml	blocks-both-shadow-and-nonshadow-creatures	fail	untriaged	step 2 block: refused a legal move: Block([("wall_a", "cutthroat"), ("wall_b", "cub")])
 scenarios/cards/aetherflame-wall.yaml	gaining-shadow-prevents-blocking-any-creature	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("wall", "cutthroat")])
 scenarios/cards/aetherize.yaml	creature-removed-from-combat-is-not-returned	fail	untriaged	step 12 expect: cub zone is hand, not battlefield
@@ -499,8 +497,6 @@ scenarios/cards/cliffhaven-vampire.yaml	single-lifegain-event-triggers-once-rega
 scenarios/cards/coastal-peak.yaml	not-basic-for-search-but-has-island-and-mountain-types	partial	untriaged	never asked for choose, object.shown_to, object.visible_to
 scenarios/cards/coastline-chimera.yaml	one-activation-allows-blocking-two-not-three	unsupported	adapter	block: one creature blocks several
 scenarios/cards/coastline-chimera.yaml	two-activations-allow-blocking-three-but-not-four	unsupported	adapter	block: one creature blocks several
-scenarios/cards/cockatrice.yaml	regenerating-twice-survives-damage-and-end-of-combat-trigger	fail	untriaged	step 11 expect: 0 on the stack, not 1
-scenarios/cards/cockatrice.yaml	single-regeneration-survives-damage-but-dies-at-end-of-combat	fail	untriaged	step 11 expect: 0 on the stack, not 1
 scenarios/cards/colossification.yaml	attaches-to-already-tapped-creature-and-grants-bonus	fail	untriaged	step 3 expect: cub power is Some(2), not 22; cub toughness is Some(2), not 22
 scenarios/cards/commander-raffi-musiker.yaml	mode-one-zero-targets-optional-when-graveyard-card-exists	prompt	adapter	game.rs:489 consumes empty targets on ChooseTriggerMode before UpTo(1) ChooseTargets
 scenarios/cards/compassionate-healer.yaml	tapping-to-pay-crew-cost-triggers-ability	unsupported	adapter	activate.tap
@@ -579,7 +575,6 @@ scenarios/cards/cruel-witness.yaml	surveil-keep-leaves-card-on-top-of-library	pa
 scenarios/cards/crumbling-ashes.yaml	losing-all-minus-counters-before-resolution-fizzles-trigger	fail	untriaged	step 9 expect: cub zone is graveyard, not battlefield
 scenarios/cards/crumbling-ashes.yaml	must-already-have-minus-counter-as-upkeep-begins	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/cards/crumbling-colossus.yaml	opponent-gains-control-before-end-of-combat-colossus-survives	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "confiscate", targets: Some(["colossus"]), pay: None, x: None })
-scenarios/cards/crumbling-colossus.yaml	sacrificed-at-end-of-combat-when-still-controlled	fail	untriaged	step 4 expect: 0 on the stack, not 1
 scenarios/cards/crush.yaml	target-becomes-creature-before-resolution-fizzles	unsupported	adapter	activate.tap
 scenarios/cards/cryptbreaker.yaml	tap-three-zombies-ignores-summoning-sickness-including-self	unsupported	adapter	activate.tap
 scenarios/cards/cryptic-caves.yaml	cannot-activate-with-four-lands	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "caves", targets: None, pay: None, x: None })
@@ -991,7 +986,6 @@ scenarios/cards/frontline-war-rager.yaml	fewer-than-two-tapped-does-not-trigger-
 scenarios/cards/frost-lynx.yaml	targets-already-tapped-creature-and-keeps-it-tapped-next-untap-step	fail	untriaged	step 7 expect: cub tapped is false, not true
 scenarios/cards/frost-trickster.yaml	already-tapped-creature-still-skips-next-untap	fail	untriaged	step 7 expect: cub tapped is false, not true
 scenarios/cards/frost-walker.yaml	activated-ability-targeting-walker-fizzles-after-sacrifice	prompt	untriaged	step 3 pass: PickCards asked of alice
-scenarios/cards/frostweb-spider.yaml	dies-to-three-power-flyer-before-end-of-combat-counter	fail	untriaged	step 4 expect: spider power is Some(2), not 1; spider toughness is Some(4), not 3; spider counters is {PlusOnePlusOne: 1}, not {}
 scenarios/cards/fumigate.yaml	destroyed-creature-exiled-instead-still-counts	fail	untriaged	step 5 expect: turtle zone is graveyard, not exile
 scenarios/cards/fumigate.yaml	destroyed-creature-shuffled-into-library-still-counts	fail	untriaged	step 2 expect: progenitus zone is graveyard, not library; bob's library: progenitus breaks includes; bob's graveyard: progenitus breaks excludes
 scenarios/cards/fumigate.yaml	indestructible-creature-not-destroyed-and-not-counted	fail	untriaged	step 2 expect: alice has 23 life, not 22
@@ -2785,9 +2779,7 @@ scenarios/cards/vryn-wingmare.yaml	taxes-both-players-noncreature-spells-not-cre
 scenarios/cards/wakeroot-elemental.yaml	targets-already-creature-land-untaps-overwrites-base-pt-and-keeps-modifiers	fail	untriaged	step 12 expect: sanctuary subtypes is [], without Elemental
 scenarios/cards/wakeroot-elemental.yaml	targets-already-untapped-land-and-grants-haste-permanently	fail	untriaged	step 3 expect: new_forest types is [Land], not [Creature, Land]; new_forest subtypes is [Forest], not [Elemental, Forest]
 scenarios/cards/wall-of-frost.yaml	control-change-tracks-new-controllers-next-untap-step	fail	untriaged	step 8 expect: cub tapped is false, not true
-scenarios/cards/wall-of-junk.yaml	blocks-and-survives-returns-to-hand-at-end-of-combat	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/cards/wall-of-junk.yaml	bounced-and-recast-before-end-of-combat-new-object-stays-on-battlefield	fail	untriaged	step 8 cast: refused a legal move: Cast(Play { card: "wall", targets: None, pay: Some(["p1", "p2"]), x: None })
-scenarios/cards/wall-of-junk.yaml	dies-before-end-of-combat-stays-in-graveyard	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/wall-of-limbs.yaml	one-counter-per-life-gain-event-regardless-of-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; wall counters is {}, not +1/+1: 1; wall power is Some(0), not 1; wall toughness is Some(3), not 4
 scenarios/cards/wall-of-roots.yaml	activating-mana-ability-beforehand-kills-wall-before-sacrifice	fail	untriaged	step 1 expect: wall zone is battlefield, not graveyard
 scenarios/cards/wall-of-roots.yaml	mana-ability-to-zero-toughness-then-sacrifice-for-activation-cost	unsupported	adapter	activate.pay by description
@@ -2827,8 +2819,6 @@ scenarios/cards/whisper-blood-liturgist.yaml	whisper-can-sacrifice-itself-as-one
 scenarios/cards/whitemane-lion.yaml	choice-made-on-resolution-after-responses	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/whitemane-lion.yaml	may-return-self-when-controlling-another-creature	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/whitemane-lion.yaml	returns-untargetable-creature-without-targeting	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
-scenarios/cards/wicker-warcrawler.yaml	attack-deals-six-before-counter-at-end-of-combat	fail	untriaged	step 3 expect: warcrawler power is Some(5), not 6; warcrawler toughness is Some(5), not 6; warcrawler counters is {MinusOneMinusOne: 1}, not {}
-scenarios/cards/wicker-warcrawler.yaml	block-deals-six-before-counter-at-end-of-combat-kills-it	fail	untriaged	step 4 expect: warcrawler power is Some(5), not 6; warcrawler toughness is Some(5), not 6; warcrawler counters is {MinusOneMinusOne: 1}, not {}
 scenarios/cards/wildborn-preserver.yaml	cannot-pay-more-x-than-available-mana	unsupported	adapter	choices.illegal.pay_cost of this shape
 scenarios/cards/wildborn-preserver.yaml	non-human-enters-triggers-and-declining-pays-nothing	partial	untriaged	never asked for pay_cost
 scenarios/cards/wildborn-preserver.yaml	non-human-token-enters-triggers	partial	untriaged	never asked for pay_cost
@@ -3040,7 +3030,6 @@ scenarios/core/cycling.yaml	landcycling-finds-nonbasic-land-with-matching-subtyp
 scenarios/core/delayed-triggers.yaml	becomes-blocked-triggers-once-for-multiple-blockers	partial	untriaged	never asked for may
 scenarios/core/delayed-triggers.yaml	end-of-combat-clockwork-loses-counter-even-when-damage-prevented	fail	untriaged	step 0 expect: avian power is Some(0), not 4
 scenarios/core/delayed-triggers.yaml	end-of-combat-tracked-target-left-or-reentered-does-nothing	fail	card	GAP in fdn/high_fae_trickster.rs: no flash for other spells
-scenarios/core/delayed-triggers.yaml	end-of-combat-trigger-fires-after-combat-damage-and-sbas	fail	card	GAP in shm/wicker_warcrawler.rs: the counter is put on at once, not at end of combat
 scenarios/core/delayed-triggers.yaml	end-of-combat-trigger-resolves-after-source-dies-and-triggers-per-blocker	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/core/delayed-triggers.yaml	flash-cleanup-aura-cast-as-sorcery-creates-no-sacrifice-trigger	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "armor", targets: Some(["vampire"]), pay: Some(["f1", "f2"]), x: None })
 scenarios/core/delayed-triggers.yaml	flash-cleanup-aura-cast-in-response-grants-cleanup-priority-and-second-cleanup	fail	card	GAP in vma/armor_of_thorns.rs: the flash line and its cleanup sacrifice are left out
@@ -3630,23 +3619,12 @@ scenarios/templates/combat-restrictions-1.yaml	nerd-rage-abilities-lost-when-enc
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-does-not-trigger-with-nine-cards	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-grants-both-abilities-to-enchanted-creature	fail	untriaged	step 3 expect: cub power is Some(2), not 12; cub toughness is Some(2), not 12
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-on-opponents-creature-grants-abilities-to-its-controller	fail	untriaged	step 9 expect: bob_cub power is Some(2), not 12; bob_cub toughness is Some(2), not 12
-scenarios/templates/combat-triggers-1.yaml	cinder-wall-blocks-destroyed-at-end-of-combat	fail	untriaged	step 9 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	clockwork-beetle-attacks-removes-counter-at-end-of-combat	fail	untriaged	step 1 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	clockwork-beetle-blocks-removes-counter-at-end-of-combat	fail	untriaged	step 2 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	clockwork-beetle-triggers-again-in-subsequent-combat	fail	untriaged	step 2 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	crumbling-colossus-attacks-planeswalker-triggers	fail	untriaged	step 8 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	crumbling-colossus-attacks-sacrificed-at-end-of-combat	fail	untriaged	step 8 expect: 0 on the stack, not 1
 scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-black-and-multicolor-black-does-not-trigger	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-colorless-creature-triggers	fail	untriaged	step 6 expect: gazer zone is battlefield, not graveyard; golem zone is graveyard, not battlefield; golem damage is 0, not 2
 scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-nonblack-creature-destroys-it-at-end-of-combat	fail	untriaged	step 6 expect: turtle zone is graveyard, not battlefield
 scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-two-nonblack-creatures-triggers-twice	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/templates/combat-triggers-1.yaml	deathgazer-blocks-black-creature-does-not-trigger	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/templates/combat-triggers-1.yaml	deathgazer-blocks-nonblack-creature-destroys-it-at-end-of-combat	fail	untriaged	step 5 expect: turtle zone is graveyard, not battlefield
-scenarios/templates/combat-triggers-1.yaml	fog-elemental-attacks-sacrificed-at-end-of-combat	fail	untriaged	step 8 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	fog-elemental-becoming-blocked-does-not-trigger-again	fail	untriaged	step 10 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	fog-elemental-blocks-sacrificed-at-end-of-combat	fail	untriaged	step 9 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	kaijin-blocks-creature-returns-it-at-end-of-combat	fail	untriaged	step 9 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	kaijin-blocks-creature-returns-it-even-if-kaijin-dies	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/templates/combat-triggers-1.yaml	ohran-viper-attacker-deals-combat-damage-to-creature	fail	untriaged	step 10 expect: 0 on the stack, not 1
 scenarios/templates/combat-triggers-1.yaml	ohran-viper-blocker-deals-combat-damage-to-creature	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/templates/combat-triggers-1.yaml	ohran-viper-combat-damage-to-player-does-not-trigger-line-1	partial	untriaged	never asked for may
@@ -3766,25 +3744,14 @@ scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-cast-outside-main-ph
 scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-cast-via-other-flash-effect-not-sacrificed	unsupported	adapter	cast.with
 scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-cast-with-nonempty-stack-sacrificed-at-cleanup	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "armor", targets: Some(["cub"]), pay: Some(["f2", "f3"]), x: None })
 scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-control-change-new-controller-sacrifices	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "armor", targets: Some(["cub"]), pay: Some(["f1", "f2"]), x: None })
-scenarios/templates/delayed-triggers-combat-1.yaml	clockwork-beetle-attacks-removes-one-counter-at-end-of-combat	fail	untriaged	step 1 expect: 0 on the stack, not 1
-scenarios/templates/delayed-triggers-combat-1.yaml	clockwork-beetle-blocks-last-counter-removed-dies	fail	untriaged	step 2 expect: 0 on the stack, not 1
-scenarios/templates/delayed-triggers-combat-1.yaml	clockwork-beetle-does-not-remove-other-counter-kind	fail	untriaged	step 6 expect: 0 on the stack, not 1
 scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-blocked-by-black-creature-does-not-trigger	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-blocked-by-nonblack-destroys-at-end-of-combat	fail	untriaged	step 5 expect: turtle zone is graveyard, not battlefield
 scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-blocks-nonblack-and-dies-still-destroys-at-end-of-combat	fail	untriaged	step 5 expect: elemental zone is graveyard, not battlefield
 scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-indestructible-blocker-survives	fail	untriaged	step 8 expect: 0 on the stack, not 1
-scenarios/templates/delayed-triggers-combat-1.yaml	fog-elemental-attacks-sacrificed-at-end-of-combat	fail	untriaged	step 8 expect: 0 on the stack, not 1
-scenarios/templates/delayed-triggers-combat-1.yaml	fog-elemental-blocks-sacrificed-at-end-of-combat	fail	untriaged	step 9 expect: 0 on the stack, not 1
-scenarios/templates/delayed-triggers-combat-1.yaml	kaijin-blocked-creature-dies-before-end-of-combat-not-returned	fail	untriaged	step 10 expect: 0 on the stack, not 1
-scenarios/templates/delayed-triggers-combat-1.yaml	kaijin-blocks-returns-attacker-at-end-of-combat	fail	untriaged	step 9 expect: 0 on the stack, not 1
-scenarios/templates/delayed-triggers-combat-1.yaml	kaijin-returns-stolen-attacker-to-owners-hand	fail	untriaged	step 10 expect: 0 on the stack, not 1
 scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-blocked-by-two-creatures-damages-each	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-blocked-deals-one-damage-at-end-of-combat	fail	untriaged	step 5 expect: turtle damage is 1, not 0
 scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-blocks-dies-still-deals-damage-at-end-of-combat	fail	untriaged	step 5 expect: elemental damage is 1, not 0
 scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-is-source-of-delayed-damage	fail	untriaged	step 6 expect: wall zone is graveyard, not battlefield; wall damage is 0, not 5; alice has 26 life, not 25
-scenarios/templates/delayed-triggers-combat-1.yaml	wicker-warcrawler-attacks-gets-minus-counter-at-end-of-combat	fail	untriaged	step 4 expect: warcrawler counters is {MinusOneMinusOne: 1}, not {}; warcrawler power is Some(5), not 6; warcrawler toughness is Some(5), not 6
-scenarios/templates/delayed-triggers-combat-1.yaml	wicker-warcrawler-blocks-five-power-dies-at-end-of-combat	fail	untriaged	step 5 expect: warcrawler counters is {MinusOneMinusOne: 1}, not {}; warcrawler power is Some(5), not 6; warcrawler toughness is Some(5), not 6
-scenarios/templates/delayed-triggers-combat-1.yaml	wicker-warcrawler-minus-counter-cancels-plus-counter	fail	untriaged	step 4 expect: bob has 14 life, not 13; warcrawler counters is {}, not +1/+1: 1; warcrawler power is Some(6), not 7; warcrawler toughness is Some(6), not 7
 scenarios/templates/draw-discard-1.yaml	brutal-nightstalker-cannot-target-self	partial	untriaged	never asked for may
 scenarios/templates/draw-discard-1.yaml	brutal-nightstalker-may-no-opponent-keeps-hand	prompt	untriaged	step 5 pass: PickCards asked of bob
 scenarios/templates/draw-discard-1.yaml	brutal-nightstalker-may-yes-opponent-discards-one	partial	untriaged	never asked for may

@@ -34,7 +34,8 @@ use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
     block_this_turn_reason, cast_trigger_reason, control_aura_reason, control_for_the_turn_reason,
-    damage_recipient_reason, damage_source_reason, dynamic_literal_reason, graveyard_trigger_reason,
+    damage_recipient_reason, damage_source_reason, dynamic_literal_reason, end_of_combat_reason,
+    graveyard_trigger_reason,
     graveyard_whose_reason,
     once_each_turn_reason,
     permanent_card_reason, printed_keyword_reason, side_reason, single_graveyard_reason,
@@ -390,6 +391,7 @@ fn outcomes_batched<'a>(
             .or_else(|| static_block_reason(&row.name, &oracle, &src))
             .or_else(|| graveyard_trigger_reason(&row.name, &oracle, &src))
             .or_else(|| cast_trigger_reason(&row.name, &oracle, &src))
+            .or_else(|| end_of_combat_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -714,6 +716,11 @@ fn verify_one(
     // Layer 3r: "when you cast this spell" written as anything but the
     // spell's own cast from the stack (A1.5nl).
     if let Some(reason) = cast_trigger_reason(&row.name, oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3s: "at end of combat" scheduled for the end step or done at
+    // once, and "attacked or blocked this combat" not asked (A1.5ns).
+    if let Some(reason) = end_of_combat_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

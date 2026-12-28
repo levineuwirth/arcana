@@ -17,8 +17,9 @@
 //!   usable keyword surface — only Haste and Ward {2} are emitted. The front attack trigger's
 //!   "you may put an artifact creature card from your hand onto the battlefield tapped and
 //!   attacking" is wired via Effect::PutFromHandOntoBattlefieldTappedAttacking (face-gated to
-//!   the front face); its "If you do, convert Ultra Magnus at end of combat" rider stays a GAP
-//!   (no if-you-do linkage / end-of-combat-conditional-transform hook). The back Formidable
+//!   the front face); its "If you do, convert Ultra Magnus at end of combat" rider stays a GAP:
+//!   the effect does not say whether a card was put onto the battlefield (no if-you-do
+//!   linkage). The timing itself exists (`DelayedWhen::NextEndOfCombat`). The back Formidable
 //!   trigger remains a GAP: it grants indestructible to the dynamic set "attacking creatures
 //!   you control" and converts on a total-power threshold.
 
@@ -80,8 +81,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Front face: "Whenever Ultra Magnus attacks, you may put an
             // artifact creature card from your hand onto the battlefield
             // tapped and attacking." GAP: "If you do, convert Ultra
-            // Magnus at end of combat" — no if-you-do linkage or
-            // end-of-combat-conditional-transform hook.
+            // Magnus at end of combat" — no if-you-do linkage: the effect
+            // does not say whether a card was put onto the battlefield.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,

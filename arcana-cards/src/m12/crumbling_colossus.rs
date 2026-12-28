@@ -6,10 +6,8 @@
 //!
 //! Trample is a base keyword. The attack trigger schedules a one-shot
 //! self-sacrifice via `Effect::DelayedAction` (`DelayedAction::Sacrifice`).
-//! `DelayedWhen` has no "end of combat" window, so the closest documented
-//! sacrifice timing — `NextEndStep` — is used (a fidelity note: the
-//! creature is sacrificed at the next end step rather than at end of
-//! combat).
+//! The sacrifice is at the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -63,7 +61,7 @@ fn attacks_schedule_sacrifice(
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::Sacrifice,
     }]
 }

@@ -4,8 +4,7 @@
 //! "{X}, {T}: Target creature you control gets +X/+X until end of
 //! turn. Destroy it at the beginning of the next end step." An X-cost
 //! pump on a creature you control plus a delayed one-shot at the next
-//! end step (destroy modeled as the delayed Sacrifice action — the
-//! closest available `DelayedAction`; GAP noted).
+//! end step (`DelayedAction::Destroy`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::layers::Duration;
@@ -71,9 +70,7 @@ fn pump_then_doom(
         return Vec::new();
     };
     let x = ctx.x_value.unwrap_or(0) as i32;
-    // GAP: "Destroy it at the beginning of the next end step" —
-    // DelayedAction has no Destroy variant; modeled with the closest
-    // action, Sacrifice.
+    // "Destroy it at the beginning of the next end step."
     vec![
         Effect::Pump {
             target: *id,
@@ -86,7 +83,7 @@ fn pump_then_doom(
             source: *id,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::Destroy,
         },
     ]
 }

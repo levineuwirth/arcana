@@ -4,16 +4,11 @@
 //! "Whenever this creature attacks or blocks, put a -1/-1 counter on it
 //! at end of combat."
 //!
-//! GAP: trigger fires on BOTH attack and block; there is no single
-//! TriggerCondition combining both. Using SelfAttacks as the primary;
-//! a second TriggeredAbilityDef for SelfBlocks would be needed for full
-//! coverage. Emitting two separate triggered ability defs.
-//!
-//! Also GAP: "at end of combat" timing — TriggeredAbilityDef fires on
-//! the event but the counter lands immediately. Using EndCombat step
-//! trigger as closest approximation.
+//! Two triggers (SelfAttacks, SelfBlocks): no single TriggerCondition
+//! combines both. Each schedules the counter for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -46,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: on_attack_or_block,
+                effect: counter_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -55,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfBlocks,
                 intervening_if: None,
-                effect: on_attack_or_block,
+                effect: counter_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -63,10 +58,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_attack_or_block(
+/// "Put a -1/-1 counter on it at end of combat."
+fn counter_at_end_of_combat(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ScheduleDelayedEffect {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        effect: add_counter,
+    }]
+}
+
+/// The delayed ability, at end of combat: the creature it was made for gets the
+/// counter. One that has left the battlefield since is a new object and is
+/// not touched (CR 400.7).
+fn add_counter(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
     vec![Effect::AddCounters {
         target: trig.source,

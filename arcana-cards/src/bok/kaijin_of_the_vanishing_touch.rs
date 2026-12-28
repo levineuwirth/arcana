@@ -5,9 +5,9 @@
 //! * Defender.
 //! * Whenever this creature blocks a creature, return that creature to its
 //!   owner's hand at end of combat.
-//!     (Wired: a delayed `ReturnToHand` on the blocked creature. Timing
-//!      fidelity gap — the demonstrated `DelayedWhen` has no "end of combat",
-//!      so the nearest expressible window, the next end step, is used.)
+//!     (Wired: a delayed `ReturnToHand` on the blocked creature at the next
+//!      end of combat, `DelayedWhen::NextEndOfCombat`. GAP: the delayed
+//!      ability's source is the blocked creature, not this one.)
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -63,7 +63,7 @@ fn schedule_bounce(
     vec![Effect::DelayedAction {
         source: blocked,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,
     }]
 }

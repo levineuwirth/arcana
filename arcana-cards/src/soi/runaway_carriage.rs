@@ -6,10 +6,8 @@
 //! * "Trample" — keyword.
 //! * "When this creature attacks or blocks, sacrifice it at end of
 //!   combat." — modeled as two triggers (SelfAttacks + SelfBlocks),
-//!   each scheduling a delayed self-sacrifice. FIDELITY GAP: there is no
-//!   "end of combat" delayed-when; the closest demonstrated trigger
-//!   point is `DelayedWhen::NextEndStep` (the end step), so the sacrifice
-//!   fires a bit later than printed.
+//!   each scheduling the sacrifice for the next end of combat
+//!   (`DelayedWhen::NextEndOfCombat`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -71,7 +69,7 @@ fn schedule_self_sacrifice(
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::Sacrifice,
     }]
 }

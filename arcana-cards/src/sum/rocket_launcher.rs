@@ -79,13 +79,12 @@ fn ping_and_self_destruct(
     };
     vec![
         Effect::DealDamage { target: dmg_target, amount: 1, source: ctx.source },
-        // GAP fidelity: 'Destroy this artifact' modeled as a delayed
-        // sacrifice (DelayedAction has no Destroy variant).
+        // "Destroy this artifact at the beginning of the next end step."
         Effect::DelayedAction {
             source: ctx.source,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::Destroy,
         },
     ]
 }

@@ -5,8 +5,9 @@
 //! Front face (Kytheon):
 //! - At end of combat, if Kytheon and at least two other creatures attacked this combat,
 //!   exile Kytheon, then return him to the battlefield transformed (Gideon planeswalker).
-//!   GAP: "if Kytheon and at least two other creatures attacked this combat" — attack-count
-//!   condition not expressible; wiring on EndCombat step without the guard.
+//!   The intervening if reads the creatures declared as attackers this combat
+//!   (`conditions::source_attacked_this_combat`, `others_attacked_this_combat`).
+//!   GAP: Kytheon transforms in place; he is not exiled and returned.
 //! - {2}{W}: Kytheon gains indestructible until end of turn.
 //!   GAP: ActivatedAbilityDef not modeled for transform cards; omitting activated ability.
 //!
@@ -16,9 +17,10 @@
 //! goad: "attacks Gideon during its controller's next turn if able" names what is attacked,
 //! and no attack requirement does.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -26,7 +28,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -79,14 +81,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::EndCombat,
-                    whose: ControllerConstraint::You,
+                    whose: ControllerConstraint::Any,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_kytheon_and_two_others_attacked),
                 effect: transform_to_gideon,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            .with_trigger_face_gate(1, 0),
     )
 }
 
@@ -95,7 +98,18 @@ fn transform_to_gideon(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: should only fire if Kytheon + 2 others attacked this combat.
-    // Attack-count condition is not expressible with available TriggerCondition variants.
     vec![Effect::Transform { target: trig.source }]
+}
+
+/// "If Kytheon and at least two other creatures attacked this combat"
+/// (CR 603.4): asked as the end of combat step begins and again as the
+/// ability resolves.
+fn if_kytheon_and_two_others_attacked(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    conditions::source_attacked_this_combat(s, src)
+        && conditions::others_attacked_this_combat(s, src) >= 2
 }

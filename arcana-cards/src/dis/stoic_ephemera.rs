@@ -3,9 +3,8 @@
 //! Stoic Ephemera — `{2}{W}` 5/5 Spirit with Flying and Defender.
 //! "When this creature blocks, sacrifice it at end of combat."
 //!
-//! "At end of combat" is approximated with a NextEndStep delayed
-//! sacrifice (the demonstrated DelayedWhen has no end-of-combat
-//! variant) — a timing fidelity gap.
+//! The sacrifice is scheduled for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -50,11 +49,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn sac_at_end(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "at end of combat" approximated as the next end step.
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::Sacrifice,
     }]
 }

@@ -9,7 +9,6 @@
 //!              If Dorothea's Retribution would be put into a graveyard, exile it instead.
 //! GAP: Disturb (cast from graveyard transformed) is not modeled.
 //! GAP: Back face Aura ETB ("enchant creature") and grant-triggered-ability effect not modeled.
-//! GAP: "at end of combat" — modeled as NextEndStep (no EndOfCombat in DelayedWhen).
 //! GAP: "If Dorothea's Retribution would be put into a graveyard, exile it instead" (replacement effect) not modeled.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
@@ -62,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
-            // When Dorothea attacks, sacrifice it at end of combat (modeled as NextEndStep)
+            // When Dorothea attacks, sacrifice it at end of combat
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
@@ -72,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // When Dorothea blocks, sacrifice it at end of combat (modeled as NextEndStep)
+            // When Dorothea blocks, sacrifice it at end of combat
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfBlocks,
@@ -87,11 +86,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn sac_at_end_of_combat(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "at end of combat" modeled as NextEndStep (no EndOfCombat in DelayedWhen).
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::Sacrifice,
     }]
 }

@@ -73,7 +73,7 @@ fn give_flying_then_destroy(
             source: *id,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::Destroy,
         },
     ]
 }

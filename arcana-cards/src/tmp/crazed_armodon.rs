@@ -67,7 +67,7 @@ fn pump_and_schedule_destroy(
             source: ctx.source,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::Destroy,
         },
     ]
 }

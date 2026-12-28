@@ -5,18 +5,23 @@
 //! "Whenever this creature attacks or blocks, remove a +1/+1 counter from it at
 //! end of combat."
 //!
-//! The attack-or-blocks → delayed end-of-combat removal is GAP'd: there is no
-//! "attacks or blocks" trigger condition (only SelfAttacks / SelfBlocks /
-//! SelfBlocksOrBecomesBlocked), and no documented way to schedule a counter
-//! removal at end of combat.
+//! There is no "attacks or blocks" trigger condition, so this is two triggers
+//! (SelfAttacks, SelfBlocks), each scheduling the removal for the next end
+//! of combat (`DelayedWhen::NextEndOfCombat`).
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::state::GameState;
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Clockwork Beetle");
@@ -40,9 +45,53 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::PlusOnePlusOne,
                 count: 2,
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: remove_counter_at_end_of_combat,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfBlocks,
+                intervening_if: None,
+                effect: remove_counter_at_end_of_combat,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
-    // GAP: "Whenever this creature attacks or blocks, remove a +1/+1 counter
-    // from it at end of combat" — no "attacks or blocks" trigger condition and no
-    // documented way to schedule the at-end-of-combat counter removal.
+}
+
+/// "Remove a +1/+1 counter from it at end of combat."
+fn remove_counter_at_end_of_combat(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ScheduleDelayedEffect {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        effect: remove_counter,
+    }]
+}
+
+/// The delayed ability, at end of combat: the creature it was made for loses the
+/// counter. One that has left the battlefield since is a new object and is
+/// not touched (CR 400.7).
+fn remove_counter(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::RemoveCounters {
+        target: trig.source,
+        kind: CounterKind::PlusOnePlusOne,
+        count: 1,
+    }]
 }

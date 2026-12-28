@@ -4,9 +4,10 @@
 //! counters; at end of combat (if it attacked/blocked) removes one; `{X}, {T}:
 //! put up to X +1/+0 counters on it (max seven total), only during upkeep`.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -17,7 +18,7 @@ use arcana_core::triggers::{
 };
 use arcana_core::turn::Step;
 use arcana_core::targets::ControllerConstraint;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -49,10 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::EndCombat,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if "if this creature attacked or blocked this
-                // combat" — no expressible condition predicate for combat
-                // participation; fires unconditionally instead.
-                intervening_if: None,
+                intervening_if: Some(if_attacked_or_blocked_this_combat),
                 effect: remove_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -110,4 +108,15 @@ fn add_x_counters(
         kind,
         count: n,
     }]
+}
+
+/// "If this creature attacked or blocked this combat" (CR 603.4): asked as
+/// the end of combat step begins and again as the ability resolves.
+fn if_attacked_or_blocked_this_combat(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    conditions::source_attacked_or_blocked_this_combat(s, src)
 }

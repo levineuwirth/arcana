@@ -6,9 +6,10 @@
 //!
 //! Host-attacks trigger (`AttachedCreatureDoes { SelfAttacks }`) returns
 //! both the host (`trig.attacking_creature()`) and this Aura
-//! (`trig.source`) to their owners' hands. The "at end of combat" delay
-//! has no delayed-bounce form here, so the return resolves when the
-//! attacks trigger resolves rather than at end of combat.
+//! (`trig.source`) to their owners' hands. GAP: the return happens as the
+//! attacks trigger resolves, not at end of combat. The engine has the
+//! timing (`DelayedWhen::NextEndOfCombat`); what is missing is one delayed
+//! ability that returns two objects, the creature and this Aura.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -57,8 +58,8 @@ fn bounce_both(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "at end of combat" delay — returns immediately on the attacks
-    // trigger rather than being scheduled for end of combat.
+    // GAP: both return as the attacks trigger resolves. One delayed ability
+    // at end of combat would have to carry two objects (see the header).
     let mut effects = Vec::new();
     if let Some(host) = trig.attacking_creature() {
         effects.push(Effect::ReturnToHand { target: host });

@@ -267,16 +267,15 @@ pub enum Effect {
     // --- tokens / copies ---------------------------------------------------
     CreateToken { controller: PlayerId, token: TokenDefinition },
     /// Like [`Self::CreateToken`] but additionally schedules a
-    /// one-shot [`crate::triggers::DelayedTrigger`] that destroys the
+    /// one-shot [`crate::triggers::DelayedTrigger`] that sacrifices the
     /// newly-created token at the beginning of the next end step.
     /// Solves the "create N tokens, sacrifice them at end of turn"
     /// shape (Thatcher Revolt / Lithobraking / Goblin Sleigh-Ride),
     /// which a generated resolver can't express via plain
     /// [`Self::CreateToken`] + [`Self::DelayedAction`] because the
-    /// token id isn't visible to the resolver. Sacrifice is routed
-    /// through `DestroyPermanent` — token-faithful (the token ceases
-    /// on the SBA tick after it hits the graveyard) and consistent
-    /// with `DelayedAction::Sacrifice`.
+    /// token id isn't visible to the resolver. The sacrifice is
+    /// `DelayedAction::Sacrifice`'s: the creating player sacrifices the
+    /// token if they still control it (CR 701.21a).
     CreateTokenSacEot { controller: PlayerId, token: TokenDefinition },
     /// Like [`Self::CreateToken`] but the token enters TAPPED (without
     /// attacking, and without firing "becomes tapped" triggers). Token
@@ -1246,12 +1245,21 @@ impl DelayedWhen {
 /// generated resolver can emit it without fn pointers.
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum DelayedAction {
-    /// Sacrifice the source. Phase-1: routed through
-    /// [`Effect::DestroyPermanent`] — token-faithful (the dominant
-    /// "create … sacrifice at end of turn" case) but differs from a
-    /// true sacrifice for an indestructible nontoken; documented
-    /// simplification consistent with the engine's Phase-1 posture.
+    /// "Sacrifice it": the delayed ability's controller sacrifices the
+    /// source. A player can sacrifice only a permanent they control
+    /// (CR 701.21a), so nothing happens if it is another player's by then,
+    /// or has left the battlefield. For "its controller sacrifices it" use
+    /// [`Self::ItsControllerSacrifices`]; for "destroy it",
+    /// [`Self::Destroy`].
     Sacrifice,
+    /// "Its controller sacrifices it": whoever controls the source when
+    /// the delayed ability resolves sacrifices it (Basalt Golem, Celestial
+    /// Sword).
+    ItsControllerSacrifices,
+    /// "Destroy it": the source is destroyed, whoever controls it
+    /// (CR 701.8), so indestructible and regeneration apply as for any
+    /// destruction.
+    Destroy,
     /// Exile the source.
     Exile,
     /// Return the source to its owner's hand.
@@ -3073,6 +3081,8 @@ fn install_delayed_action(
     let condition = when.condition();
     let effect_fn: crate::triggers::EffectFn = match action {
         DelayedAction::Sacrifice => delayed_sacrifice,
+        DelayedAction::ItsControllerSacrifices => delayed_controller_sacrifices,
+        DelayedAction::Destroy => delayed_destroy,
         DelayedAction::Exile => delayed_exile,
         DelayedAction::ReturnToHand => delayed_return_hand,
         DelayedAction::ReturnFromExileToBattlefield =>
@@ -3104,10 +3114,22 @@ fn install_delayed_action(
 // acts on the firing trigger's `source` (set to the scheduled object
 // id). Bare fns so they fit [`crate::triggers::EffectFn`].
 fn delayed_sacrifice(
+    s: &GameState, pt: &crate::triggers::PendingTrigger,
+    _r: &crate::registry::CardRegistry,
+) -> Vec<Effect> {
+    crate::script::sacrifice_it(s, pt.affected.unwrap_or(pt.source), pt.controller)
+}
+fn delayed_controller_sacrifices(
     _s: &GameState, pt: &crate::triggers::PendingTrigger,
     _r: &crate::registry::CardRegistry,
 ) -> Vec<Effect> {
     vec![Effect::SacrificePermanent { target: pt.affected.unwrap_or(pt.source) }]
+}
+fn delayed_destroy(
+    _s: &GameState, pt: &crate::triggers::PendingTrigger,
+    _r: &crate::registry::CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::DestroyPermanent { target: pt.affected.unwrap_or(pt.source) }]
 }
 fn delayed_exile(
     _s: &GameState, pt: &crate::triggers::PendingTrigger,
@@ -3334,7 +3356,7 @@ pub enum PickAction {
     Sacrifice,
     /// Exile the picked cards.
     Exile,
-    /// Destroy the picked permanents (CR 701.7 — regeneration and
+    /// Destroy the picked permanents (CR 701.8 — regeneration and
     /// indestructible apply via the normal destruction path).
     Destroy,
 }
@@ -8937,6 +8959,42 @@ mod tests {
         let eff = (t.effect)(&s, &pt, &crate::registry::CardRegistry::new());
         assert!(matches!(eff.as_slice(),
             [Effect::ExilePermanent { target: 7 }]));
+    }
+
+    /// "Sacrifice it" is for the delayed ability's controller to do, and a
+    /// player can sacrifice only what they control (CR 701.21a): a creature
+    /// another player has by then stays. "Its controller sacrifices it" and
+    /// "destroy it" do not ask who has it.
+    #[test]
+    fn a_delayed_sacrifice_is_only_of_a_permanent_you_control() {
+        let reg = crate::registry::CardRegistry::new();
+        let stays = |action: DelayedAction, controller_then: PlayerId| {
+            let mut s = GameState::new(2, 0);
+            let it = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+            Effect::DelayedAction {
+                source: it, controller: 0,
+                when: DelayedWhen::NextEndOfCombat, action,
+            }.execute(&mut s);
+            s.objects.get_mut(it).unwrap().controller = controller_then;
+            let t = s.delayed_triggers[0].clone();
+            assert!(matches!(t.condition, crate::triggers::TriggerCondition::StepBegins {
+                step: crate::turn::Step::EndCombat, .. }));
+            let pt = crate::triggers::PendingTrigger {
+                source: t.source, trigger_id: 0, controller: t.controller,
+                trigger_event: GameEvent::StepBegins { step: crate::turn::Step::EndCombat },
+                targets: crate::targets::TargetSelection::new(),
+                effect_override: None,
+                intervening_if: None,
+                affected: t.affected,
+            };
+            for e in (t.effect)(&s, &pt, &reg) { e.execute(&mut s); }
+            s.objects.get(it).is_some_and(|o| o.zone.is_battlefield())
+        };
+        assert!(!stays(DelayedAction::Sacrifice, 0), "yours: sacrificed");
+        assert!(stays(DelayedAction::Sacrifice, 1), "another player's: you can't");
+        assert!(!stays(DelayedAction::ItsControllerSacrifices, 1), "its controller can");
+        assert!(!stays(DelayedAction::Destroy, 0));
+        assert!(!stays(DelayedAction::Destroy, 1), "destroyed whoever has it");
     }
 
     #[test]

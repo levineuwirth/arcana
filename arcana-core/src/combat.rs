@@ -94,6 +94,19 @@ pub struct CombatState {
     /// auto-injecting the forced block. Per-combat (reset by
     /// `CombatState::new`).
     pub must_block: Vec<(ObjectId, ObjectId)>,
+    /// Every creature declared as an attacker in this combat (CR 508.1),
+    /// in the order declared. Unlike [`Self::attackers`] it keeps a
+    /// creature that has since been removed from combat or has left the
+    /// battlefield: that creature still "attacked this combat". One put
+    /// onto the battlefield attacking is not here: it never attacked
+    /// (CR 508.4).
+    #[serde(default)]
+    pub declared_attackers: Vec<ObjectId>,
+    /// Every creature declared as a blocker in this combat (CR 509.1), kept
+    /// like [`Self::declared_attackers`]. One put onto the battlefield
+    /// blocking is not here: it never blocked (CR 509.4).
+    #[serde(default)]
+    pub declared_blockers: Vec<ObjectId>,
 }
 
 /// Which combat damage step: the first of two, or the only or second one.
@@ -114,6 +127,8 @@ impl CombatState {
             any_attacked: false,
             pending_damage_assignment: None,
             must_block: Vec::new(),
+            declared_attackers: Vec::new(),
+            declared_blockers: Vec::new(),
         }
     }
 
@@ -422,6 +437,9 @@ impl GameState {
     /// Remove `id` from combat, if it is attacking or blocking: it leaves
     /// the attackers and blockers and every attacker's blocker list, and an
     /// attacker it blocked stays blocked (CR 506.4, 701.25c).
+    ///
+    /// It still attacked or blocked this combat
+    /// ([`Self::attacked_this_combat`], [`Self::blocked_this_combat`]).
     pub fn remove_from_combat(&mut self, id: ObjectId) {
         if let Some(combat) = self.combat.as_mut() {
             combat.attackers.retain(|a| a.object_id != id);
@@ -430,6 +448,28 @@ impl GameState {
                 atk.blocked_by.retain(|b| *b != id);
             }
         }
+    }
+
+    /// Was `id` declared as an attacker in the combat that is going on?
+    /// "Attacked this combat" stays true after the creature is removed
+    /// from combat, and is false for one put onto the battlefield attacking
+    /// (CR 508.4) and for the new object a creature becomes when it leaves
+    /// the battlefield and comes back (CR 400.7). Outside a combat phase,
+    /// false.
+    pub fn attacked_this_combat(&self, id: ObjectId) -> bool {
+        self.combat.as_ref().is_some_and(|c| c.declared_attackers.contains(&id))
+    }
+
+    /// Was `id` declared as a blocker in the combat that is going on? See
+    /// [`Self::attacked_this_combat`].
+    pub fn blocked_this_combat(&self, id: ObjectId) -> bool {
+        self.combat.as_ref().is_some_and(|c| c.declared_blockers.contains(&id))
+    }
+
+    /// The creatures declared as attackers in the combat that is going on,
+    /// in the order declared, whatever has become of them since.
+    pub fn attackers_declared_this_combat(&self) -> &[ObjectId] {
+        self.combat.as_ref().map(|c| c.declared_attackers.as_slice()).unwrap_or(&[])
     }
 
     // --- Shared damage primitive ------------------------------------------
@@ -707,6 +747,7 @@ impl GameState {
         // Record.
         let combat = self.combat.as_mut().unwrap();
         combat.any_attacked |= !infos.is_empty();
+        combat.declared_attackers.extend(infos.iter().map(|a| a.object_id));
         combat.attackers = infos;
         combat.phase = CombatPhase::PostDeclareAttackers;
     }
@@ -989,6 +1030,11 @@ impl GameState {
 
         // Fold blockers into their attackers' blocked_by lists.
         let combat = self.combat.as_mut().unwrap();
+        for info in &blocker_infos {
+            if !combat.declared_blockers.contains(&info.object_id) {
+                combat.declared_blockers.push(info.object_id);
+            }
+        }
         combat.blockers = blocker_infos;
         for info in &combat.blockers {
             if let Some(atk) = combat.attackers.iter_mut()
@@ -1514,6 +1560,48 @@ mod tests {
         assert_eq!(combat.attackers.len(), 1);
         assert_eq!(combat.attackers[0].object_id, atk);
         assert_eq!(combat.attackers[0].defending_player, 1);
+    }
+
+    /// "Attacked this combat" and "blocked this combat" are about being
+    /// declared, and stay true of a creature removed from combat. A creature
+    /// put onto the battlefield attacking never attacked (CR 508.4), and
+    /// the next combat of the turn starts with nobody having done either.
+    #[test]
+    fn declared_attackers_and_blockers_are_kept_for_the_combat() {
+        let mut s = GameState::new(2, 0);
+        s.begin_combat();
+        let atk = put_creature(&mut s, 0, 3, 3);
+        let home = put_creature(&mut s, 0, 3, 3);
+        let blk = put_creature(&mut s, 1, 2, 2);
+        for id in [atk, home, blk] { ready(id, &mut s); }
+        s.apply_declared_attackers(vec![AttackerDeclaration {
+            attacker: atk,
+            defending: DefendingEntity::Player(1),
+        }]);
+        let entered = put_creature(&mut s, 0, 1, 1);
+        crate::effects::enter_tapped_attacking(&mut s, entered, 0);
+        s.enter_declare_blockers();
+        s.apply_declared_blockers(vec![BlockerDeclaration { blocker: blk, blocking: atk }]);
+
+        assert!(s.attacked_this_combat(atk) && !s.blocked_this_combat(atk));
+        assert!(s.blocked_this_combat(blk) && !s.attacked_this_combat(blk));
+        assert!(!s.attacked_this_combat(home) && !s.blocked_this_combat(home));
+        assert!(s.combat.as_ref().unwrap().is_attacker(entered), "it is attacking");
+        assert!(!s.attacked_this_combat(entered), "but was never declared");
+        assert_eq!(s.attackers_declared_this_combat(), [atk]);
+
+        s.remove_from_combat(atk);
+        s.remove_from_combat(blk);
+        assert!(!s.combat.as_ref().unwrap().is_attacker(atk), "out of combat");
+        assert!(s.attacked_this_combat(atk), "it still attacked");
+        assert!(s.blocked_this_combat(blk), "it still blocked");
+
+        // The turn's second combat.
+        s.end_combat();
+        assert!(!s.attacked_this_combat(atk), "no combat, nobody attacked in it");
+        s.begin_combat();
+        assert!(!s.attacked_this_combat(atk) && !s.blocked_this_combat(blk));
+        assert!(s.attackers_declared_this_combat().is_empty());
     }
 
     #[test]

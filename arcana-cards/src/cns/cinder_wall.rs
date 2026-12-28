@@ -6,13 +6,11 @@
 //! * Defender.
 //! * When this creature blocks, destroy it at end of combat.
 //!
-//! Defender is a base characteristic. The blocks trigger is emitted, but its
-//! effect is GAP'd: it must schedule the destroy for END OF COMBAT, and the
-//! available `DelayedWhen` windows are only `NextEndStep` / `NextUpkeep` /
-//! `ThisDies` (no end-of-combat). Destroying immediately would be materially
-//! wrong (it would die before assigning combat damage).
+//! Defender is a base characteristic. The blocks trigger schedules the
+//! destruction for the next end of combat (`DelayedWhen::NextEndOfCombat`,
+//! `DelayedAction::Destroy`).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -55,12 +53,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Destroy it at end of combat."
 fn destroy_at_end_of_combat(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "destroy it at end of combat" requires an end-of-combat delayed
-    // window, which is not among the available `DelayedWhen` values.
-    Vec::new()
+    vec![Effect::DelayedAction {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
+    }]
 }
