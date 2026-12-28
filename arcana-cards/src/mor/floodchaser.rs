@@ -6,8 +6,8 @@
 //!   can't attack unless defending player controls an Island. (GAP —
 //!   conditional attack restriction with no primitive.) {U}, Remove a
 //!   +1/+1 counter from this creature: Target land becomes an Island
-//!   until end of turn. (The land's land types are set, CR 305.7; GAP:
-//!   it keeps the abilities it was printed with.)
+//!   until end of turn. (The land's land types are set, and it
+//!   loses its printed abilities, CR 305.7.)
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
@@ -79,7 +79,6 @@ fn land_becomes_island(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes an Island": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };

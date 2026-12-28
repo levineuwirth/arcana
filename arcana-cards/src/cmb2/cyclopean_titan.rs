@@ -86,8 +86,7 @@ fn on_dies(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Two target lands become Swamps": each land's land types are set,
-    // with no end (CR 305.7). GAP: it keeps the abilities it was printed
-    // with.
+    // with no end (CR 305.7).
     let mut swamp = SubtypeSet::default();
     if let Some(sym) = reg.interner().lookup("Swamp") { swamp.0.insert(sym); }
     let mut effects: Vec<Effect> = trig.targets.targets.iter().filter_map(|t| match t {

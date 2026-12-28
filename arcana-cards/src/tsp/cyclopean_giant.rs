@@ -3,9 +3,8 @@
 //! Cyclopean Giant — `{2}{B}{B}` 4/2 black creature. "When this creature dies,
 //! target land becomes a Swamp. Exile this card."
 //!
-//! The land's land types are set to Swamp, with no end (CR 305.7); GAP: it
-//! keeps the abilities it was printed with. ExileFromGraveyard emitted for
-//! self.
+//! The land's land types are set to Swamp, with no end, and it loses its
+//! printed abilities (CR 305.7). ExileFromGraveyard emitted for self.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -66,8 +65,7 @@ fn dies_exile_self(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes a Swamp": each land's land types are set,
-    // with no end (CR 305.7). GAP: it keeps the abilities it was printed
-    // with.
+    // with no end (CR 305.7).
     let mut swamp = SubtypeSet::default();
     if let Some(sym) = reg.interner().lookup("Swamp") { swamp.0.insert(sym); }
     let mut effects: Vec<Effect> = trig.targets.targets.iter().filter_map(|t| match t {

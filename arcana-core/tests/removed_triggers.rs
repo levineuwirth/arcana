@@ -117,7 +117,7 @@ fn a_removed_ability_has_triggered_once() {
         let mut s = table(&r, 0, &[]);
         let id = add(&mut s, &r, 0, "Grizzly Bears", Zone::Battlefield);
         s.objects.get_mut(id).unwrap().granted_triggered_abilities
-            .push(GrantedTrigger { def: def.clone(), duration: Duration::WhileSourceOnBattlefield });
+            .push(GrantedTrigger { def: def.clone(), duration: Duration::WhileSourceOnBattlefield, printed: false });
         if alone {
             Effect::Tap { target: id }.execute(&mut s);
             s = step(s, Action::PassPriority, &r).0;

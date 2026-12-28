@@ -4,7 +4,7 @@
 //! "Enchant land. Enchanted land is a Mountain, Forest, and Plains."
 //!
 //! The land's land types are set to the three via attached_set_land_types.
-//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
+//! It loses its printed abilities (CR 305.7).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};

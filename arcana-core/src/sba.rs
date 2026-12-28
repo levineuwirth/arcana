@@ -693,11 +693,12 @@ fn enchant_ability_allows(state: &GameState, aura: &GameObject, host: ObjectId) 
 /// reached its final chapter number is sacrificed, unless it is the source of
 /// a chapter ability that has triggered but not yet left the stack. One that
 /// has turned into something else has no final chapter number, and one that
-/// has lost its abilities has no chapter ability.
+/// has lost its abilities, or its printed ones, has no chapter ability.
 fn saga_is_over(state: &GameState, obj: &GameObject) -> bool {
     let Some(last) = obj.characteristics.saga_final_chapter else { return false };
     obj.count_counters(CounterKind::Lore) >= last
         && !state.has_lost_all_abilities(obj.id)
+        && state.has_printed_abilities(obj.id)
         && !chapter_ability_waits(state, obj.id, last)
 }
 

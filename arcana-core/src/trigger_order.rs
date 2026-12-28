@@ -201,13 +201,14 @@ fn same_in_combat(state: &GameState, a: ObjectId, b: ObjectId) -> bool {
 fn same_sheet(a: &Characteristics, b: &Characteristics) -> bool {
     let Characteristics {
         name, mana_cost, colors, types, subtypes, supertypes, power, toughness, loyalty, abilities_text: _, keywords,
-        is_aura, is_fortification, saga_final_chapter, every_creature_type, cast_timing, cant_be_countered,
-        static_abilities, enchant,
+        is_aura, is_fortification, saga_final_chapter, every_creature_type, lost_printed_abilities, cast_timing,
+        cant_be_countered, static_abilities, enchant,
     } = a;
     (name, mana_cost, colors, types, subtypes, supertypes) == (&b.name, &b.mana_cost, &b.colors, &b.types, &b.subtypes, &b.supertypes)
         && (power, toughness, loyalty, keywords) == (&b.power, &b.toughness, &b.loyalty, &b.keywords)
-        && (is_aura, is_fortification, saga_final_chapter, every_creature_type, cast_timing, cant_be_countered)
-            == (&b.is_aura, &b.is_fortification, &b.saga_final_chapter, &b.every_creature_type, &b.cast_timing, &b.cant_be_countered)
+        && (is_aura, is_fortification, saga_final_chapter, every_creature_type, lost_printed_abilities)
+            == (&b.is_aura, &b.is_fortification, &b.saga_final_chapter, &b.every_creature_type, &b.lost_printed_abilities)
+        && (cast_timing, cant_be_countered) == (&b.cast_timing, &b.cant_be_countered)
         && match (static_abilities, &b.static_abilities) {
             (None, None) => true,
             (Some(a), Some(b)) => std::sync::Arc::ptr_eq(a, b) || format!("{a:?}") == format!("{b:?}"),

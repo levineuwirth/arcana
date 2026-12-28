@@ -951,6 +951,11 @@ pub struct Characteristics {
     /// it does not itself have.
     #[serde(default)]
     pub every_creature_type: bool,
+    /// Has an effect taken the object's printed abilities (CR 305.7: a land
+    /// whose land types are set)? Set by the layers, never on a card's own
+    /// characteristics; ask [`crate::state::GameState::has_printed_abilities`].
+    #[serde(default)]
+    pub lost_printed_abilities: bool,
     /// A static restriction on when other players may cast spells while
     /// this permanent is on the battlefield (CR 601.3e) — Teferi, Time
     /// Raveler. Read from game state by every cast path, so the effects
@@ -993,6 +998,13 @@ pub struct Characteristics {
 }
 
 impl Characteristics {
+    /// An effect takes the object's printed abilities: its keywords go, and
+    /// the mark tells those who read the others from its definition.
+    pub(crate) fn lose_printed_abilities(&mut self) {
+        self.keywords.clear();
+        self.lost_printed_abilities = true;
+    }
+
     pub fn is_permanent(&self) -> bool { self.types.is_permanent() }
     pub fn is_creature(&self)  -> bool { self.types.is_creature() }
     pub fn is_land(&self)      -> bool { self.types.is_land() }
@@ -1158,6 +1170,7 @@ mod tests {
             is_fortification: false,
             saga_final_chapter: None,
             every_creature_type: false,
+            lost_printed_abilities: false,
             cant_be_countered: false,
             cast_timing: None,
             static_abilities: None,

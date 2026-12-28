@@ -2633,6 +2633,16 @@ fn collect_pending_triggers(
         let write = crate::exact::with_memo(state, |state| {
             // This segment's evolvers, with their controllers, in battlefield order.
             let mut evolvers: Option<Vec<(ObjectId, PlayerId)>> = None;
+            // The same sources, those without their printed triggers visited
+            // as if they had no card (card_id 0). Mostly there are none.
+            let some_silent = state.may_take_printed_abilities().then(|| {
+                let mut sources = trigger_sources.clone();
+                for source in &mut sources {
+                    if !state.has_printed_abilities(source.0) { source.1 = 0; }
+                }
+                sources
+            });
+            let trigger_sources = some_silent.as_ref().unwrap_or(&trigger_sources);
             loop {
                 if i == events.len() { break None; }
                 let (offset, event) = (i, &events[i]);
@@ -2643,7 +2653,7 @@ fn collect_pending_triggers(
                             gone.push(*object_id);
                         }
                         let here_only = event.is_arrival_or_cast();
-                        for &(source, card_id, controller, visible_face) in &trigger_sources {
+                        for &(source, card_id, controller, visible_face) in trigger_sources {
                             if here_only && gone.contains(&source) { continue; }
                             // A token has no registry definition (card_id 0); its
                             // printed triggers are granted abilities, scanned below. A
@@ -2688,6 +2698,7 @@ fn collect_pending_triggers(
                             // dies" read only live objects and never fired (A1.5bg).
                             if let Some(obj) = state.object_or_lki(source) {
                                 for granted in &obj.granted_triggered_abilities {
+                                    if granted.printed && !state.has_printed_abilities(source) { continue; }
                                     let limited = granted.def.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, granted.def.id)) {
                                         continue;
@@ -5289,7 +5300,7 @@ fn begin_precombat_main(state: &mut GameState) {
     let sagas: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
         .filter(|o| o.controller == active && o.characteristics.saga_final_chapter.is_some())
         .map(|o| o.id)
-        .filter(|&id| !state.has_lost_all_abilities(id))
+        .filter(|&id| !state.has_lost_all_abilities(id) && state.has_printed_abilities(id))
         .collect();
     for id in sagas {
         state.place_counters(

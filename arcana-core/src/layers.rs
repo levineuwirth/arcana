@@ -31,10 +31,10 @@
 //! they were created), except that one that **depends** on another waits
 //! for it (CR 613.8). Three kinds of dependency are built: control effects
 //! (layer 2, `control.rs`); in layer 4 an effect on lands, Forests or other
-//! permanents of a type, which waits for what gives or takes that type; and
-//! in layer 6 the same for creatures "with flanking" or another keyword. An
-//! effect that ends another's ability in its own layer, as setting a land's
-//! type does (CR 305.7), is not among them.
+//! permanents of a type, which waits for what gives or takes that type, and
+//! a printed ability, which waits for what would end it by setting its
+//! land's type (CR 305.7); and in layer 6 the first of these for creatures
+//! "with flanking" or another keyword.
 //!
 //! # Scope
 //!
@@ -91,7 +91,7 @@ pub enum Layer {
 
 impl Layer {
     /// All layers in application order.
-    pub fn all_in_order() -> [Layer; 11] {
+    pub const fn all_in_order() -> [Layer; 11] {
         [
             Layer::L1Copy,
             Layer::L2Control,
@@ -611,8 +611,8 @@ impl ContinuousEffect {
     }
 
     /// Build a "TARGET land becomes a [land type]" effect with no "in
-    /// addition" (Layer 4, SETS): the land types it had are replaced
-    /// (CR 305.7).
+    /// addition" (Layer 4, SETS): the land types it had are replaced, and
+    /// it loses its printed abilities (CR 305.7).
     pub fn set_land_types(source: ObjectId, target: ObjectId,
                           subtypes: crate::types::SubtypeSet,
                           duration: Duration) -> Self {
@@ -1738,10 +1738,9 @@ pub enum ContinuousEffectKind {
     /// Layer 4 — "TARGET land becomes an Island" with no "in addition"
     /// (Tidal Warrior). SETS: the new land types replace the ones it had,
     /// and its other subtypes, card types and supertypes stay (CR 305.7).
-    /// The land has the mana ability of a basic land type it has now and
-    /// was not printed with
-    /// ([`crate::legal_actions::basic_land_type_abilities`]); that it
-    /// loses the abilities it was printed with is not modeled.
+    /// The land has the mana ability of each basic land type it has now
+    /// ([`crate::legal_actions::basic_land_type_abilities`]), and loses its
+    /// printed abilities ([`GameState::has_printed_abilities`]).
     SetLandTypesTarget { target: ObjectId, subtypes: crate::types::SubtypeSet },
     /// Layer 4 — "Enchanted land is an Island" (Spreading Seas): the
     /// attached sibling of [`Self::SetLandTypesTarget`].
@@ -2222,12 +2221,14 @@ impl ContinuousEffect {
     /// loss aimed at the source counts; a filtered loss
     /// ([`ContinuousEffectKind::FilteredLoseAllAbilities`]) does not
     /// suppress statics yet.
+    ///
+    /// The same goes for a source that has lost its printed abilities in
+    /// layer 4 ([`GameState::has_printed_abilities`]), unless the static
+    /// started in an earlier layer or earlier in that one.
     pub fn suppressed_by_ability_loss(&self, state: &GameState) -> bool {
-        match self.printed {
-            Some(tag) if tag.first_layer >= Layer::L6Ability =>
-                state.has_lost_all_abilities(self.source),
-            _ => false,
-        }
+        self.printed.is_some_and(|tag| state.continuous_effects.may_end_statics()
+            && (tag.first_layer >= Layer::L6Ability && state.has_lost_all_abilities(self.source)
+                || state.ended_in_layer_4(self, tag)))
     }
 
     /// Liveness by duration alone. The layer pipeline filters on this and
@@ -2550,6 +2551,13 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// Does it take the printed abilities of what it applies to, or can it
+    /// ([`GameState::has_printed_abilities`])? An effect that sets land types
+    /// does, if that is a land (CR 305.7).
+    pub(crate) fn takes_printed_abilities(&self) -> bool {
+        matches!(self, Self::SetLandTypesTarget { .. } | Self::AttachedCreatureSetLandTypes { .. })
+    }
+
     /// Can [`Self::apply`] change an object's keywords? `true` for the arms
     /// that write `keywords` and for `Custom`, whose function may write any
     /// field. Exhaustive, so a new kind must be classed here. With no such
@@ -2568,6 +2576,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantKeyword { .. }
             | Self::FilteredRemoveKeyword { .. }
             | Self::ConditionalSelf { modification: SelfModification::GrantKeyword(_), .. }
+            | Self::AttachedCreatureSetLandTypes { .. } | Self::SetLandTypesTarget { .. }
             | Self::Custom(_) => true,
             Self::ConditionalSelf { .. }
             | Self::PumpTarget { .. }
@@ -2586,9 +2595,9 @@ impl ContinuousEffectKind {
             | Self::SetColor { .. }
             | Self::AttachedCreatureGetsPt { .. }
             | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
-            | Self::AttachedCreatureSetLandTypes { .. } | Self::AttachedCreatureSetCardTypes { .. }
+            | Self::AttachedCreatureSetCardTypes { .. }
             | Self::AddSubtypesTarget { .. } | Self::SetCreatureTypesTarget { .. }
-            | Self::SetLandTypesTarget { .. } | Self::SetCardTypesTarget { .. }
+            | Self::SetCardTypesTarget { .. }
             | Self::AddSupertypesTarget { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
@@ -2859,6 +2868,7 @@ impl ContinuousEffectKind {
             Self::AttachedCreatureSetLandTypes { subtypes }
             | Self::SetLandTypesTarget { subtypes, .. } => {
                 chars.subtypes.set_land_types(subtypes);
+                if chars.types.is_land() { chars.lose_printed_abilities(); }
             }
             Self::AttachedCreatureSetCardTypes { types }
             | Self::SetCardTypesTarget { types, .. } => {
@@ -3022,6 +3032,10 @@ pub(crate) enum Reach {
     Any,
 }
 
+impl Reach {
+    fn may_be(self, id: ObjectId) -> bool { self == Reach::Any || self == Reach::Only(id) }
+}
+
 /// A keyword gained from an effect. An object has most keywords once
 /// however many effects grant them. Those of which each instance triggers
 /// separately are counted: ward (CR 702.21a), flanking (702.25b), battle cry
@@ -3077,10 +3091,23 @@ struct Step<'a> {
     effects: Vec<(u32, &'a ContinuousEffect)>,
     asks: Traits,
     changes: Traits,
+    /// The permanent this is a printed ability of, if the ability starts in
+    /// layer 4 and so ends when that permanent loses it there.
+    printed_on: Option<ObjectId>,
+    takes_abilities: bool,
 }
 
 impl<'a> Step<'a> {
+    fn of(i: u32, e: &'a ContinuousEffect) -> Self {
+        let mut step = Step { effects: Vec::new(), asks: Traits::default(), changes: Traits::default(),
+            printed_on: e.printed.filter(|tag| tag.first_layer == Layer::L4Type).map(|_| e.source),
+            takes_abilities: false };
+        step.add(i, e);
+        step
+    }
+
     fn add(&mut self, i: u32, e: &'a ContinuousEffect) {
+        self.takes_abilities |= e.kind.takes_printed_abilities();
         self.effects.push((i, e));
         self.asks = self.asks.with(e.kind.asks());
         self.changes = self.changes.with(e.kind.changes(e.layer));
@@ -3197,6 +3224,17 @@ struct Prepared {
     /// Is there an effect that can write keywords, live or not
     /// ([`ContinuousEffectKind::may_write_keywords`])?
     may_write_keywords: bool,
+    /// Is a permanent remembered that left without its printed abilities?
+    /// What took them may have gone with it. The list is told, and keeps
+    /// it from one derivation to the next.
+    left_without_abilities: bool,
+    /// Is there an effect that can take printed abilities, live or not
+    /// ([`ContinuousEffectKind::takes_printed_abilities`]), or has the list
+    /// been told of a permanent that left without its own?
+    may_take_printed_abilities: bool,
+    /// Can a printed static have ended with its source's abilities: the flag
+    /// above, or is there a "loses all abilities" effect aimed at an object?
+    may_end_statics: bool,
     /// The layers, as bits by place, in which an effect may wait for another
     /// ([`may_wait`]), live or not. Their order depends on the board.
     may_wait: u16,
@@ -3316,7 +3354,7 @@ impl CacheReads {
 }
 
 impl Prepared {
-    fn of(effects: &[ContinuousEffect]) -> Self {
+    fn of(effects: &[ContinuousEffect], left_without_abilities: bool) -> Self {
         let n = u32::try_from(effects.len()).expect("EffectList: more effects than u32 indices");
         let mut by_layer = Vec::with_capacity(effects.len());
         let mut starts = [0u32; 12];
@@ -3330,31 +3368,46 @@ impl Prepared {
             by_layer[from..].sort_by_key(|&i| effects[i as usize].timestamp);
         }
         starts[11] = by_layer.len() as u32;
+        let in_layer = |li: usize| &by_layer[starts[li] as usize..starts[li + 1] as usize];
         let may_wait = |li: usize, layer: Layer| matches!(layer, Layer::L4Type | Layer::L6Ability) && {
-            let here = &by_layer[starts[li] as usize..starts[li + 1] as usize];
+            let here = in_layer(li);
             may_wait(&here.iter().map(|&i| &effects[i as usize]).collect::<Vec<_>>(), layer)
         };
+        let in_layer_4 = || in_layer(L4).iter().map(|&i| &effects[i as usize]);
+        let takes_abilities = in_layer_4().any(|e| e.kind.takes_printed_abilities());
+        // A printed ability of layer 4 waits for what would end it, and so
+        // even for what came before it.
+        let may_end = |layer: Layer| takes_abilities && layer == Layer::L4Type
+            && in_layer_4().any(|e| e.printed.is_some_and(|tag| tag.first_layer == layer));
         let may_wait = Layer::all_in_order().iter().enumerate()
-            .filter(|(li, &layer)| may_wait(*li, layer)).fold(0, |bits, (li, _)| bits | 1 << li);
-        let ability_loss = (0..n)
+            .filter(|(li, &layer)| may_end(layer) || may_wait(*li, layer)).fold(0, |bits, (li, _)| bits | 1 << li);
+        let ability_loss: Vec<u32> = (0..n)
             .filter(|&i| matches!(effects[i as usize].kind,
                 ContinuousEffectKind::LoseAllAbilities { .. }))
             .collect();
+        let may_take_printed_abilities = takes_abilities || left_without_abilities;
         Prepared {
             by_layer,
             starts,
+            may_end_statics: may_take_printed_abilities || !ability_loss.is_empty(),
             ability_loss,
             may_change_types: effects.iter()
                 .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type)),
             may_add_subtypes: effects.iter()
                 .any(|e| e.layer == Layer::L1Copy || e.kind.may_add_subtypes()),
             may_write_keywords: effects.iter().any(|e| e.kind.may_write_keywords()),
+            left_without_abilities,
+            may_take_printed_abilities,
             may_wait,
             version: crate::char_cache::tick(),
             reads: effects.iter().fold(CacheReads::default(), |r, e| r.or(CacheReads::of(&e.kind))),
         }
     }
 }
+
+/// The place of layer 4 among all of them ([`Layer::all_in_order`]).
+const L4: usize = 3;
+const _: () = assert!(matches!(Layer::all_in_order()[L4], Layer::L4Type));
 
 /// Derives an [`EffectList`]'s data again when dropped, so the derived data
 /// follows the list even when a change unwinds part way. With
@@ -3368,7 +3421,8 @@ struct Rederive<'a> {
 impl Drop for Rederive<'_> {
     fn drop(&mut self) {
         if self.unless_len == Some(self.list.effects.len()) { return; }
-        self.list.prepared = std::sync::Arc::new(Prepared::of(&self.list.effects));
+        self.list.prepared = std::sync::Arc::new(Prepared::of(
+            &self.list.effects, self.list.prepared.left_without_abilities));
     }
 }
 
@@ -3440,6 +3494,20 @@ impl EffectList {
     fn may_add_subtypes(&self) -> bool { self.prepared.may_add_subtypes }
 
     fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
+
+    #[inline]
+    fn may_take_printed_abilities(&self) -> bool { self.prepared.may_take_printed_abilities }
+
+    #[inline]
+    fn may_end_statics(&self) -> bool { self.prepared.may_end_statics }
+
+    /// Is a permanent remembered that left without its printed abilities?
+    pub(crate) fn left_without_abilities(&self) -> bool { self.prepared.left_without_abilities }
+
+    pub(crate) fn set_left_without_abilities(&mut self, left: bool) {
+        if self.left_without_abilities() == left { return; }
+        self.prepared = std::sync::Arc::new(Prepared::of(&self.effects, left));
+    }
 
     fn may_wait(&self, li: usize) -> bool { self.prepared.may_wait & 1 << li != 0 }
 
@@ -3647,13 +3715,103 @@ impl GameState {
         }).max()
     }
 
-    /// Every object a live "loses all abilities" effect is aimed at.
+    /// Does `id` still have its printed abilities: those of its card, or of
+    /// its token's definition? A land whose land types an effect sets has
+    /// lost them (CR 305.7). What another effect granted it is not among
+    /// them and stays. A permanent that has left is asked as it last was
+    /// (CR 603.10).
+    ///
+    /// Everything that reads a printed ability asks this. "Loses all
+    /// abilities" takes them too, but is asked apart
+    /// ([`Self::has_lost_all_abilities`]), and not everywhere.
+    #[inline]
+    pub fn has_printed_abilities(&self, id: ObjectId) -> bool {
+        !self.may_take_printed_abilities() || !self.lost_printed_abilities(id)
+    }
+
+    /// Can anything have lost its printed abilities? If not, all have them.
+    #[inline]
+    pub(crate) fn may_take_printed_abilities(&self) -> bool {
+        self.continuous_effects.may_take_printed_abilities()
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn lost_printed_abilities(&self, id: ObjectId) -> bool {
+        if !self.objects.get(id).is_some_and(|o| o.zone.is_battlefield()) {
+            return self.last_known_characteristics(id).is_some_and(|c| c.lost_printed_abilities);
+        }
+        self.may_take_abilities_of(id) && self.characteristics_view(id).is_some_and(|c| c.lost_printed_abilities)
+    }
+
+    /// Is one of the effects that take printed abilities aimed at `id`?
+    fn may_take_abilities_of(&self, id: ObjectId) -> bool {
+        self.continuous_effects.layer(L4).any(|e| e.kind.takes_printed_abilities()
+            && e.kind.reach(e.source, self).may_be(id))
+    }
+
+    /// Has the printed static that `e` is a part of ended in layer 4, since
+    /// its source lost its printed abilities there? One that started before
+    /// goes on (CR 613.6): in an earlier layer, or in this one if it did not
+    /// wait for what ended it ([`Self::order_by_dependency`]).
+    #[inline]
+    fn ended_in_layer_4(&self, e: &ContinuousEffect, tag: PrintedStatic) -> bool {
+        self.may_take_printed_abilities() && tag.first_layer >= Layer::L4Type && self.ended(e, tag)
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn ended(&self, e: &ContinuousEffect, tag: PrintedStatic) -> bool {
+        if !self.may_take_abilities_of(e.source) { return false; }
+        if tag.first_layer > Layer::L4Type {
+            return self.compute_characteristics_through(e.source, Layer::L4Type)
+                .is_some_and(|c| c.lost_printed_abilities);
+        }
+        let started = |&i: &u32| {
+            let other = &self.continuous_effects[i as usize];
+            other.source == e.source && other.printed.is_some_and(|t| t.index == tag.index)
+        };
+        !crate::char_cache::order(self, L4, || self.order_by_dependency(L4)).iter().any(started)
+    }
+
+    /// Is `e`, about to apply in `layer`, a printed static whose source has
+    /// lost it ([`ContinuousEffect::suppressed_by_ability_loss`])? `without`
+    /// is [`Self::sources_without_abilities`], gathered the first time it is
+    /// needed. Layer 4 itself is not asked: its order has left out what ends
+    /// there ([`Self::order_by_dependency`]).
+    #[inline]
+    fn is_suppressed(&self, e: &ContinuousEffect, layer: Layer, without: &mut Option<Vec<ObjectId>>) -> bool {
+        let Some(tag) = e.printed else { return false };
+        if !self.continuous_effects.may_end_statics() { return false; }
+        if tag.first_layer >= Layer::L6Ability {
+            return without.get_or_insert_with(|| self.sources_without_abilities()).contains(&e.source);
+        }
+        layer > Layer::L4Type && self.ended_in_layer_4(e, tag)
+    }
+
+    /// The sources whose printed statics that start in layer 6 or later are
+    /// gone: every object a live "loses all abilities" effect is aimed at,
+    /// and those that lost their printed abilities in layer 4.
     fn sources_without_abilities(&self) -> Vec<ObjectId> {
-        self.continuous_effects.ability_loss().filter_map(|e| match e.kind {
+        let mut without: Vec<ObjectId> = self.continuous_effects.ability_loss().filter_map(|e| match e.kind {
             ContinuousEffectKind::LoseAllAbilities { target }
                 if e.duration_is_live(self) => Some(target),
             _ => None,
-        }).collect()
+        }).collect();
+        if self.may_take_printed_abilities() { self.add_ended_sources(&mut without); }
+        without
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn add_ended_sources(&self, without: &mut Vec<ObjectId>) {
+        for e in &self.continuous_effects {
+            if e.printed.is_some_and(|tag| tag.first_layer >= Layer::L6Ability && !without.contains(&e.source)
+                && self.ended_in_layer_4(e, tag))
+            {
+                without.push(e.source);
+            }
+        }
     }
 
     /// Install the printed static abilities of the permanent `id`
@@ -4240,17 +4398,20 @@ impl GameState {
     /// order they apply: by timestamp, but an ability waits for any that
     /// would change what it applies to (CR 613.8a), on whatever permanent
     /// that is. So the order is the board's, and the same for each of them.
-    /// What one ability does is one step, whatever effects it is made of.
+    /// What one ability does is one step, whatever effects it is made of. In
+    /// layer 4 a printed ability also waits for any effect that would end it
+    /// by taking its permanent's abilities, and is left out once it has ended.
     fn order_by_dependency(&self, li: usize) -> std::sync::Arc<[u32]> {
         let list = &self.continuous_effects;
         // Each ability by its effects, where the first of them stands.
         let mut waiting: Vec<Step> = Vec::new();
-        for (i, e) in list.by_timestamp(li).iter().map(|&i| (i, &list[i as usize])).filter(|(_, e)| e.is_live(self)) {
-            let at = waiting.iter().position(|step| step.effects[0].1.of_one_ability(e)).unwrap_or_else(|| {
-                waiting.push(Step { effects: Vec::new(), asks: Traits::default(), changes: Traits::default() });
-                waiting.len() - 1
-            });
-            waiting[at].add(i, e);
+        // Whether an ability has ended in layer 4 is what this finds out.
+        let live = |e: &ContinuousEffect| if li == L4 { e.duration_is_live(self) } else { e.is_live(self) };
+        for (i, e) in list.by_timestamp(li).iter().map(|&i| (i, &list[i as usize])).filter(|(_, e)| live(e)) {
+            match waiting.iter_mut().find(|step| step.effects[0].1.of_one_ability(e)) {
+                Some(step) => step.add(i, e),
+                None => waiting.push(Step::of(i, e)),
+            }
         }
         // The permanents on which one of them can change what another asks:
         // no other says anything about what waits for what.
@@ -4258,25 +4419,37 @@ impl GameState {
             .filter(|(b, step)| waiting.iter().enumerate().any(|(a, s)| a != *b && s.asks.meet(step.changes)))
             .flat_map(|(_, step)| step.effects.iter().map(|(_, e)| e.kind.reach(e.source, self)))
             .collect();
+        // And those whose own ability one of them can end.
+        let taken: Vec<Reach> = waiting.iter().filter(|step| step.takes_abilities)
+            .flat_map(|step| step.effects.iter().map(|(_, e)| e.kind.reach(e.source, self)))
+            .collect();
+        let may_end = |id: ObjectId| waiting.iter().any(|step| step.printed_on == Some(id))
+            && taken.iter().any(|r| r.may_be(id));
         let before = Layer::all_in_order()[li - 1];
         let mut board: Vec<InFlight> = self.objects.objects_in_zone(crate::zones::Zone::Battlefield)
-            .filter(|o| reached.iter().any(|&r| r == Reach::Any || r == Reach::Only(o.id)))
+            .filter(|o| reached.iter().any(|r| r.may_be(o.id)) || may_end(o.id))
             .filter_map(|o| self.in_flight_through(o.id, before)).collect();
         let run = |step: &Step, object: &mut InFlight| for (_, e) in &step.effects { self.apply_to(e, object); };
         let mut order = Vec::new();
         while !waiting.is_empty() {
             let next = next_by_dependency(waiting.len(), |a, b| {
                 let (asks, changes) = (&waiting[a], &waiting[b]);
-                a != b && asks.asks.meet(changes.changes) && board.iter().any(|object| {
-                    if !changes.effects.iter().any(|(_, e)| self.applies_now(e, object).0) { return false; }
+                let meets = asks.asks.meet(changes.changes);
+                a != b && (meets || changes.takes_abilities && asks.printed_on.is_some()) && board.iter().any(|object| {
+                    let ends = changes.takes_abilities && asks.printed_on == Some(object.id);
+                    if !(meets || ends) || !changes.effects.iter().any(|(_, e)| self.applies_now(e, object).0) { return false; }
                     let mut after = object.clone();
                     run(changes, &mut after);
-                    asks.effects.iter().any(|(_, e)| self.applies_now(e, &after).0 != self.applies_now(e, object).0)
+                    ends && after.chars.lost_printed_abilities
+                        || asks.effects.iter().any(|(_, e)| self.applies_now(e, &after).0 != self.applies_now(e, object).0)
                 })
             });
             let step = waiting.remove(next);
             for object in &mut board { run(&step, object); }
             order.extend(step.effects.iter().map(|(i, _)| *i));
+            if step.takes_abilities {
+                waiting.retain(|s| !board.iter().any(|o| s.printed_on == Some(o.id) && o.chars.lost_printed_abilities));
+            }
         }
         order.into()
     }
@@ -4304,10 +4477,8 @@ impl GameState {
             chars.every_creature_type = true;
         }
 
-        // Sources whose printed statics are suppressed (A1.5br), gathered
-        // the first time a printed static is about to be applied, so a
-        // board with none in force pays nothing for the question.
-        let mut lost_abilities: Option<Vec<ObjectId>> = None;
+        // Sources whose printed statics are suppressed (A1.5br).
+        let mut without_abilities: Option<Vec<ObjectId>> = None;
         let mut object = InFlight { id: object_id, chars, groups: Vec::new() };
         let mut _layer7_guard: Option<Layer7Guard> = None;
 
@@ -4350,18 +4521,7 @@ impl GameState {
             let by_timestamp = self.continuous_effects.by_timestamp(li);
             for &i in waited.as_deref().unwrap_or(by_timestamp) {
                 let e = &self.continuous_effects[i as usize];
-                if !e.duration_is_live(self) { continue; }
-                // A printed static whose source has lost its abilities is
-                // suppressed, as in `ContinuousEffect::is_live`.
-                if let Some(tag) = e.printed {
-                    if tag.first_layer >= Layer::L6Ability
-                        && lost_abilities
-                            .get_or_insert_with(|| self.sources_without_abilities())
-                            .contains(&e.source)
-                    {
-                        continue;
-                    }
-                }
+                if !e.duration_is_live(self) || self.is_suppressed(e, layer, &mut without_abilities) { continue; }
                 self.apply_to(e, &mut object);
             }
         }
@@ -4649,12 +4809,15 @@ impl GameState {
     /// a sorcery, because a permanent another player controls says so
     /// (Teferi, Time Raveler)? See
     /// [`crate::objects::CastTimingRestriction`].
+    #[inline]
     pub fn casts_restricted_to_sorcery_timing(&self, player: crate::types::PlayerId) -> bool {
         use crate::objects::CastTimingRestriction;
-        self.objects.any_in_zone(crate::zones::Zone::Battlefield, |obj|
-            obj.controller != player
-                && obj.characteristics.cast_timing
-                    == Some(CastTimingRestriction::OpponentsSorceryTiming))
+        let says_so = |obj: &crate::objects::GameObject| obj.controller != player
+            && obj.characteristics.cast_timing == Some(CastTimingRestriction::OpponentsSorceryTiming);
+        self.objects.any_in_zone(crate::zones::Zone::Battlefield, says_so)
+            && (!self.may_take_printed_abilities()
+                || self.objects.any_in_zone(crate::zones::Zone::Battlefield, |obj|
+                    says_so(obj) && self.has_printed_abilities(obj.id)))
     }
 
     pub fn spell_cast_limit_reached(
@@ -4940,19 +5103,10 @@ impl GameState {
                 )),
                 _ => None,
             }).collect();
-        let mut lost_abilities: Option<Vec<ObjectId>> = None;
+        let mut without_abilities: Option<Vec<ObjectId>> = None;
         for e in self.continuous_effects.layer(l6_idx) {
-            if !e.duration_is_live(self) {
+            if !e.duration_is_live(self) || self.is_suppressed(e, e.layer, &mut without_abilities) {
                 continue;
-            }
-            if let Some(tag) = e.printed {
-                if tag.first_layer >= Layer::L6Ability
-                    && lost_abilities
-                        .get_or_insert_with(|| self.sources_without_abilities())
-                        .contains(&e.source)
-                {
-                    continue;
-                }
             }
             if !e.kind.applies_to_in_layer(
                 target, e.source, self.continuous_effects.kept_controller(e), &chars, self, e.layer)
