@@ -6,9 +6,8 @@
 //! control gain protection from black until end of turn.'"
 //!
 //! Flash is wired. The Threshold ability is a static that conditionally
-//! GRANTS an ETB-trigger which itself grants protection from black — and
-//! protection is not in the usable Effect/KeywordAbility surface — so the
-//! whole Threshold clause is GAP'd.
+//! GRANTS an ETB-trigger, and nothing gates a trigger on graveyard size, so
+//! the whole Threshold clause is GAP'd.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -18,10 +17,9 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 // GAP: "Threshold — As long as there are seven or more cards in your
 // graveyard, this creature has 'When this creature enters, creatures you
-// control gain protection from black until end of turn.'" — a static
-// graveyard-gated grant of a conditional ETB trigger whose payoff is
-// "gain protection from black", which has no expressible Effect; the
-// whole clause is omitted.
+// control gain protection from black until end of turn.'" — no static
+// grants a triggered ability while its controller's graveyard holds seven
+// cards. The payoff itself is a filtered keyword grant the engine has.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Teroh's Vanguard");

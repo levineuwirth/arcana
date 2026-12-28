@@ -4,13 +4,12 @@
 //! "Protection from red."
 //! "{T}: This creature deals 1 damage to each creature without flying."
 //!
-//! "Protection from red" is not part of the usable keyword surface, so it
-//! is omitted from `keywords` and GAP'd. The tap activation deals 1 damage
+//! "Protection from red" is a keyword. The tap activation deals 1 damage
 //! to each creature without flying, enumerated via
 //! `script::ids_matching` over a flying-excluding filter and applied with
 //! `Effect::ForEach`.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -21,7 +20,7 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Subterranean Spirit");
@@ -31,7 +30,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(elemental);
     subtypes.0.insert(spirit);
 
-    // GAP: "Protection from red" — Protection is not in the usable keyword surface.
 
     let chars = Characteristics {
         name,
@@ -41,6 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))],
         ..Default::default()
     };
 

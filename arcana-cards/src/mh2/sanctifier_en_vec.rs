@@ -8,10 +8,8 @@
 //! be put into a graveyard, exile it instead."
 //!
 //! Decomposition:
-//! * Keyword line: Protection from black and from red. `Protection` is NOT in
-//!   the usable `KeywordAbility` surface for this card class, so `keywords` is
-//!   empty.
-//!   // GAP: static keyword — Protection from black and from red.
+//! * Keyword line: Protection from black and from red — two
+//!   `KeywordAbility::Protection` entries.
 //! * Trigger 1 — `When this creature enters, exile all cards that are black
 //!   or red from all graveyards.` This is a zone-wide, color-filtered mass
 //!   exile from every graveyard; the demonstrated effect surface only offers
@@ -23,7 +21,7 @@
 //!   expressible with the demonstrated API.
 //!   // GAP: replacement — black/red cards put into a graveyard are exiled instead.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -31,7 +29,7 @@ use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -50,8 +48,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Protection from black and from red — not in the usable keyword surface.
-        keywords: vec![],
+        keywords: vec![
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        ],
         ..Default::default()
     };
 

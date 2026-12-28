@@ -4,13 +4,12 @@
 //!
 //! Oracle:
 //! * Flying.
-//! * Protection from white — GAP: Protection is not on the supported
-//!   keyword surface for this card class.
+//! * Protection from white.
 //! * When this creature enters, each opponent loses life equal to the
 //!   number of Vampires you control. You gain life equal to the life lost
 //!   this way.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -20,7 +19,7 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![
+            KeywordAbility::Flying,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        ],
         ..Default::default()
     };
 

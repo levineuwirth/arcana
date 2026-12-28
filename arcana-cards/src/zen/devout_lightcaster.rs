@@ -2,14 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Devout Lightcaster — `{W}{W}{W}` 2/2 Kor Cleric.
 //!
-//! * Protection from black. GAP: Protection is not an available KeywordAbility
-//!   variant.
+//! * Protection from black.
 //! * When this creature enters, exile target black permanent.
 //!
-//! The ETB ability is fully wired (targets a black permanent and exiles it);
-//! Protection from black is the only gap.
+//! The ETB ability targets a black permanent and exiles it.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -20,7 +18,7 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Protection from black not modeled.
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))],
         ..Default::default()
     };
 

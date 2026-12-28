@@ -6,15 +6,14 @@
 //! +1/+1 until end of turn.)
 //!
 //! Decomposition:
-//! - Keyword line: Bushido 1 → `KeywordAbility::Bushido(1)`.
-//!   GAP: Protection from black — the `Protection` keyword is not in the usable
-//!   keyword surface (only the parametrized Bushido is), so it is omitted.
+//! - Keyword line: Bushido 1 → `KeywordAbility::Bushido(1)`, and protection
+//!   from black.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Hand of Honor");
@@ -32,8 +31,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Protection from black not in usable KeywordAbility surface.
-        keywords: vec![KeywordAbility::Bushido(1)],
+        keywords: vec![
+            KeywordAbility::Bushido(1),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        ],
         ..Default::default()
     };
 

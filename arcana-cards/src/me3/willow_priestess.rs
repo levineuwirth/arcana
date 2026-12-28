@@ -6,7 +6,8 @@
 //! "{2}{G}: Target green creature gains protection from black until end of
 //!  turn."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -16,9 +17,9 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Willow Priestess");
@@ -88,11 +89,15 @@ fn put_faerie_from_hand(
 
 fn grant_protection_black(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "gains protection from black until end of turn" — Protection is not
-    // a grantable KeywordAbility for this shape (Effect::GrantKeyword only
-    // grants the whitelisted evergreen unit keywords). The effect is GAP'd.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::GrantKeyword {
+        target: *id,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        duration: Duration::EndOfTurn,
+    }]
 }

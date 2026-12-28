@@ -8,10 +8,10 @@
 //!
 //! The combat-damage trigger fires, but there is no accessor for the creature
 //! THIS creature dealt damage to (only `damaged_player()`), so the destroy
-//! body is GAP'd. The discard-activated grant gives flying (protection is not
-//! an expressible keyword, so that part is GAP'd).
+//! body is GAP'd. The discard-activated grant gives flying and protection from
+//! green and from white.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -24,7 +24,7 @@ use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -90,10 +90,16 @@ fn grant_flying(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: protection from green and from white is not an expressible keyword; only flying is granted.
-    vec![Effect::GrantKeyword {
+    [
+        KeywordAbility::Flying,
+        KeywordAbility::Protection(ProtectionQuality::Color(Color::Green)),
+        KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+    ]
+    .into_iter()
+    .map(|keyword| Effect::GrantKeyword {
         target: ctx.source,
-        keyword: KeywordAbility::Flying,
+        keyword,
         duration: Duration::EndOfTurn,
-    }]
+    })
+    .collect()
 }

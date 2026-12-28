@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Bog Elemental — `{3}{B}{B}` 5/4 Elemental.
 //!
-//! * Protection from white — Protection is not a usable `KeywordAbility`
-//!   variant, so it is GAP'd.
+//! * Protection from white — a keyword.
 //! * "At the beginning of your upkeep, sacrifice this creature unless you
 //!   sacrifice a land." — wired via Effect::OptionalPayment { Sacrifice(Land)
 //!   → avoid penalty; else_effect = destroy this creature }. No self-sacrifice
@@ -12,7 +11,7 @@
 //!   me4/phantasmal_forces).
 
 use arcana_core::actions::{OptionalPaymentKind, SacrificeFilter};
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -22,7 +21,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,7 +30,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elemental);
 
-    // GAP: "Protection from white" — Protection is not a usable keyword.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{B}{B}").expect("valid cost")),
@@ -40,6 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(4)),
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::White))],
         ..Default::default()
     };
 

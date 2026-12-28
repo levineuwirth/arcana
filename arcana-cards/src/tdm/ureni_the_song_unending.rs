@@ -4,8 +4,7 @@
 //! Spirit Dragon.
 //!
 //! Oracle:
-//! * Flying. (protection from white and from black — Protection is NOT
-//!   in the usable KeywordAbility surface; GAP that half of the line.)
+//! * Flying, protection from white and from black.
 //! * "When Ureni enters, it deals X damage divided as you choose among
 //!   any number of target creatures and/or planeswalkers your opponents
 //!   control, where X is the number of lands you control." →
@@ -13,8 +12,7 @@
 //!   planeswalkers, with the total computed from the land count at
 //!   resolution. (Even-split division is the documented fidelity gap.)
 
-use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -28,11 +26,9 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
-// GAP keyword: "protection from white and from black" — Protection is
-//             not in the usable KeywordAbility surface.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ureni, the Song Unending");
@@ -51,7 +47,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(10)),
         toughness: Some(PtValue::Fixed(10)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![
+            KeywordAbility::Flying,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        ],
         ..Default::default()
     };
 

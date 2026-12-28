@@ -1,14 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Woodlot Crawler — `{U}{B}` 2/1 Insect with Forestwalk.
-//! "Protection from green" is GAP'd (Protection is not in the usable
-//! keyword surface).
+//! "Protection from green" is a keyword too.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Woodlot Crawler");
@@ -24,9 +23,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Landwalk(forest)],
+        keywords: vec![
+            KeywordAbility::Landwalk(forest),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Green)),
+        ],
         ..Default::default()
     };
-    // GAP: "Protection from green" — Protection is not an available keyword.
     reg.register(CardDefinition::new(name, chars))
 }

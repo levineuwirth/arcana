@@ -3,11 +3,9 @@
 //! Shifting Ceratops — `{2}{G}{G}` 5/4 green Dinosaur.
 //!
 //! Oracle:
-//! * "This spell can't be countered." — a cast-time static; no expressible
-//!   uncounterable primitive. GAP'd.
-//! * "Protection from blue" — the `Protection` keyword has no
-//!   `KeywordAbility` variant and there is no protection-from-color
-//!   primitive. GAP'd.
+//! * "This spell can't be countered." — the `cant_be_countered`
+//!   characteristic.
+//! * "Protection from blue" — a keyword.
 //! * "{G}: This creature gains your choice of reach, trample, or haste
 //!   until end of turn." — an activated ability whose cost ({G}) is
 //!   expressible, but whose effect (a player choice between three
@@ -16,7 +14,7 @@
 //!   effect body is GAP'd (granting any single fixed keyword would be
 //!   unfaithful to "your choice of").
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -24,7 +22,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shifting Ceratops");
@@ -40,13 +38,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: keyword — "Protection from blue" (no Protection KeywordAbility
-        // variant; protection-from-color is not expressible).
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Blue))],
+        cant_be_countered: true,
         ..Default::default()
     };
 
-    // GAP: static — "This spell can't be countered" (no uncounterable hook).
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {

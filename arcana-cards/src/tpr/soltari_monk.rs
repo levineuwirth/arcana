@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Soltari Monk — `{W}{W}` 2/1 white Soltari Monk Cleric.
 //!
-//! Protection from black. (GAP — see below.)
+//! Protection from black.
 //! Shadow.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Soltari Monk");
@@ -29,9 +29,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: "Protection from black" — Protection is not in the usable
-        // keyword surface for this card class.
-        keywords: vec![KeywordAbility::Shadow],
+        keywords: vec![
+            KeywordAbility::Shadow,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        ],
         ..Default::default()
     };
 
