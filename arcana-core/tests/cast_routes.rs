@@ -43,7 +43,7 @@ const INSTANT: u16 = TypeLine::INSTANT;
 const SORCERY: u16 = TypeLine::SORCERY;
 const CREATURE: u16 = TypeLine::CREATURE;
 /// What the impulse way gives a card in exile.
-const MAY_PLAY: Option<PlayFromExile> = Some(PlayFromExile { lands: true, until: PlayUntil::EndOfTurn, since: 0 });
+const MAY_PLAY: Option<PlayFromExile> = Some(PlayFromExile { lands: true, until: PlayUntil::EndOfTurn, since: 0, one_of: None });
 /// What the other face costs: more than any pool here holds.
 const DEAR: &str = "{9}{9}";
 

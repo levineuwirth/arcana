@@ -115,7 +115,7 @@ fn a_modal_card_is_cast_from_impulse_exile() {
     let r = registry();
     let mut s = table(&r, 0, Phase::PreCombatMain, Step::Main);
     let slag = add(&mut s, &r, 0, SLAGSTORM, Zone::Exile);
-    s.objects.get_mut(slag).unwrap().play_from_exile = Some(PlayFromExile { lands: false, until: PlayUntil::EndOfTurn, since: 0 });
+    s.objects.get_mut(slag).unwrap().play_from_exile = Some(PlayFromExile { lands: false, until: PlayUntil::EndOfTurn, since: 0, one_of: None });
     s.player_mut(0).mana_pool.add_mana(ManaColor::Red, 3, 0);
     each_mode_casts(&s, &r, slag, CastModifier::ImpulsePlay);
 }
