@@ -25,7 +25,7 @@ const ANOTHER: &[&str] = &[
     "Ayli, Eternal Pilgrim", "Baron Bertram Graywater", "Barrage Tyrant", "Black Oak of Odunos",
     "Bloated Processor", "Body Dropper", "Bogardan Dragonheart", "Boneyard Desecrator",
     "Bontu the Glorified", "Broadside Bombardiers", "Butcher of the Horde", "Catapult Fodder",
-    "Chained Brute", "Chronomancer", "Commissar Severina Raine", "Corpse Blockade",
+    "Chained Brute", "Chronomancer", "Cleaver Skaab", "Commissar Severina Raine", "Corpse Blockade",
     "Demon of Fate's Design", "Denethor, Ruling Steward", "Dina, Soul Steeper",
     "Diversion Specialist", "Dreadmalkin", "Eater of Hope", "Ecstatic Awakener",
     "Elder Arthur Maxson", "Elite Headhunter", "Ellie, Vengeful Hunter", "Erebos, Bleak-Hearted",
@@ -58,12 +58,13 @@ const PLAIN: &[&str] = &[
     "A-Cauldron Familiar", "A-Sprouting Goblin", "A-Uurg, Spawn of Turg",
     "Aboshan, Cephalid Emperor", "Airdrop Condor", "Alquist Proft, Master Sleuth",
     "Altar Golem", "Ambush Commander", "Apothecary White", "Arachnus Spinner", "Arcbound Ravager",
-    "Ashnod's Altar", "Asmoranomardicadaistinaculdacar", "Atog", "Auratog", "Baloth Prime",
-    "Banquet Guests", "Baylen, the Haymaker", "Belisarius Cawl", "Benthicore", "Bill the Pony",
+    "Ashnod's Altar", "Asmoranomardicadaistinaculdacar", "Atog", "Audacious Reshapers",
+    "Auratog", "Baloth Prime",
+    "Banquet Guests", "Baylen, the Haymaker", "Belisarius Cawl", "Benthicore",
     "Biolume Egg", "Birchlore Rangers", "Bjorna, Nightfall Alchemist", "Black Carriage",
     "Blighted Shaman", "Blood Aspirant", "Bloodboil Sorcerer", "Bloodsoaked Altar", "Bog Glider",
     "Bog Naughty", "Boiling Rock Rioter", "Bosco, Just a Bear", "Bramblesnap",
-    "Breya's Apprentice", "Breya, Etherium Shaper", "Brine Shaman", "Brood Butcher",
+    "Breya, Etherium Shaper", "Brine Shaman", "Brood Butcher",
     "Cabal Patriarch", "Captivating Vampire", "Caregiver", "Carnage Altar", "Carrion Feeder",
     "Cateran Overlord", "Cauldron Familiar", "Cephalid Scout", "Chittering Witch",
     "Citanul Stalwart", "Claws of Gix", "Clickslither", "Cloudgoat Ranger", "Coffin Puppets",
@@ -72,7 +73,7 @@ const PLAIN: &[&str] = &[
     "Dimir House Guard", "Dreamwinder", "Drowner of Hope", "Dust Bowl", "Dutiful Griffin",
     "Earthquake Dragon", "Ebon Praetor", "Eladamri, Korvecdal", "Eldrazi Ravager",
     "Elvish Farmer", "Elvish Reclaimer", "Ertai, the Corrupted", "Evendo Brushrazer",
-    "Excogitator Sphinx", "Extricator of Sin", "Extruder", "Ezrim, Agency Chief",
+    "Extricator of Sin", "Extruder",
     "Fain, the Broker", "Faith Healer", "Falkenrath Aristocrat", "Falkenrath Forebear",
     "Falkenrath Pit Fighter", "Fallen Angel", "Farid, Enterprising Salvager",
     "Feasting Troll King", "Fiend of the Shadows", "Flamewright", "Flesh-Eater Imp",
@@ -98,12 +99,12 @@ const PLAIN: &[&str] = &[
     "Meria, Scholar of Antiquity", "Metalwork Colossus", "Miren, the Moaning Well",
     "Mothdust Changeling", "Mycologist", "Nemata, Grove Guardian", "Nemata, Primeval Warden",
     "Nim Shambler", "Olivia, Opulent Outlaw", "Orcish Vandal", "Osgir, the Reconstructor",
-    "Oyaminartok, Polar Werebear", "Pallid Mycoderm", "Pashalik Mons", "Pentavus",
+    "Pallid Mycoderm", "Pashalik Mons", "Pentavus",
     "Pep, Raucous Raider", "Peregrin Took", "Persistent Petitioners", "Phantatog",
     "Phyrexia's Core", "Phyrexian Altar", "Phyrexian Plaguelord", "Phyrexian Tower",
     "Phyrexian Vault", "Pia Nalaar", "Pia and Kiran Nalaar", "Piper of the Swarm",
     "Portcullis Vine", "Professional Face-Breaker", "Prosperity Tycoon", "Psychotrope Thallid",
-    "Purple Pentapus", "Quina, Qu Gourmet", "Quintorius, Loremaster", "Ragost, Deft Gastronaut",
+    "Purple Pentapus", "Quina, Qu Gourmet", "Ragost, Deft Gastronaut",
     "Rat King, Pale Piper", "Rat King, Verminister", "Rath's Edge", "Ravenous Demon",
     "Ravenous Intruder", "Ravenous Squirrel", "Redrock Sentinel", "Rhys the Exiled",
     "Ripchain Razorkin", "Root-Kin Ally", "Rune-Brand Juggler", "Rust Monster", "Ruthless Knave",
@@ -117,12 +118,13 @@ const PLAIN: &[&str] = &[
     "Skirk Prospector", "Skirsdag Cultist", "Skull Catapult", "Skystrike Officer", "Slag Strider",
     "Slimefoot and Squee", "Sling-Gang Lieutenant", "Sophia, Dogged Detective",
     "Spawn-Gang Commander", "Spitting Spider", "Springleaf Drum", "Sprouting Goblin",
-    "Squirrel Wrangler", "Stormwatch Eagle", "Strax, Sontaran Nurse", "Sunstone",
-    "Sweettooth Witch", "Tawnos, Solemn Survivor", "Templar Knight", "Tempting Witch",
+    "Squirrel Wrangler", "Stormwatch Eagle", "Sunstone",
+    "Sweettooth Witch", "Templar Knight", "Tempting Witch",
     "Teysa, Orzhov Scion", "Thalia's Geistcaller", "Thallid Devourer", "Thallid Germinator",
     "Thaumatog", "The Archimandrite", "The Big Idea", "The Cabbage Merchant",
     "The Caffeinated Runner", "The Cinematic Phoenix", "The Cookout Creator", "The Crafter",
-    "The Massive Zatcatl", "Thermopod", "Thopter Foundry", "Throne of Geth", "Tomb Tyrant",
+    "The Massive Zatcatl", "Thelonite Druid", "Thermopod", "Thopter Foundry",
+    "Thoughtpicker Witch", "Throne of Geth", "Tomb Tyrant",
     "Towering Titan", "Toxrill, the Corrosive", "Tradewind Rider", "Transmogrant Altar",
     "Trap Digger", "Trenching Steed", "Troubled Healer", "Turntimber Sower", "Uktabi Kong",
     "Uktabi Wildcats", "Unshakable Tail", "Utopia Mycon", "Uurg, Spawn of Turg", "Valleymaker",
@@ -288,7 +290,9 @@ fn a_card_pays_with_itself_unless_it_says_another() {
     // 222 since A1.5md: Rune-Brand Juggler asks for a suspected creature, which
     // it is not here, and Viscerid Drone's two costs, a creature "and a Swamp",
     // are left out; 244 since Koma and Toski's ability is, for its effect.
-    assert_eq!((paid, kept), (222, 244), "both seats, every cost the card's own type could pay");
+    // 224 and 246 since A1.5mo: Breya's Apprentice's is left out, and Thelonite
+    // Druid, Thoughtpicker Witch and Cleaver Skaab have theirs.
+    assert_eq!((paid, kept), (224, 246), "both seats, every cost the card's own type could pay");
     not_offered.sort(); not_offered.dedup();
     assert_eq!(not_offered, NOT_OFFERED);
 }

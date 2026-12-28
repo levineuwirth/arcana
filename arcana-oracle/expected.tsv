@@ -2112,8 +2112,6 @@ scenarios/cards/scaretiller.yaml	both-modes-work-on-opponents-turn	prompt	untria
 scenarios/cards/scaretiller.yaml	neither-mode-counts-as-playing-a-land	unsupported	adapter	activate.tap
 scenarios/cards/scaretiller.yaml	tapped-for-crew-resolves-before-activated-ability	unsupported	adapter	activate.tap
 scenarios/cards/scaretiller.yaml	triggered-not-activated-attacking-taps-and-triggers	partial	untriaged	never asked for mode, refused for want of any activated ability
-scenarios/cards/scavenger-grounds.yaml	sacrificing-another-desert-exiles-it-while-source-stays	fail	untriaged	step 3 expect: grounds_b zone is graveyard, not exile; a_cub zone is graveyard, not exile; b_lions zone is graveyard, not exile; alice's graveyard has 2 cards,
-scenarios/cards/scavenger-grounds.yaml	sacrificing-itself-exiles-scavenger-grounds-with-all-graveyards	fail	untriaged	step 3 expect: grounds zone is graveyard, not exile; a_cub zone is graveyard, not exile; b_lions zone is graveyard, not exile; alice's graveyard has 2 cards, no
 scenarios/cards/scavenging-ooze.yaml	target-leaves-graveyard-before-resolution	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "skeleton", targets: None, pay: None, x: None })
 scenarios/cards/schema-thief.yaml	copies-artifact-token-original-characteristics	unsupported	adapter	activate.mana
 scenarios/cards/schema-thief.yaml	copies-token-copy-preserving-copy-exceptions	fail	untriaged	step 6 expect: nothing fits bob_copy: token: true, name: Juggernaut, controller: bob; tokens without a label: []
@@ -3152,7 +3150,6 @@ scenarios/core/kicker.yaml	copying-kicked-spell-on-stack-produces-kicked-copy-wh
 scenarios/core/kicker.yaml	kicked-spell-uses-its-kicked-text	unsupported	adapter	cast.kicked
 scenarios/core/kicker.yaml	kicker-paid-only-once	unsupported	adapter	cast.kicked
 scenarios/core/land-subtypes.yaml	common-land-with-basic-land-type-is-not-basic	partial	untriaged	never asked for may
-scenarios/core/land-subtypes.yaml	desert-can-sacrifice-itself-for-sacrifice-a-desert-cost	fail	untriaged	step 4 expect: grounds zone is graveyard, not exile; cub zone is graveyard, not exile; lions zone is graveyard, not exile; alice's graveyard has 2 cards, not 0;
 scenarios/core/land-subtypes.yaml	effect-putting-common-land-onto-battlefield-tapped-overrides-type-count	fail	untriaged	step 7 expect: cabin_gy tapped is false, not true; 1 on the stack, not 0
 scenarios/core/landwalk.yaml	artifact-landwalk-requires-artifact-land-not-nonland-artifact	fail	card	GAP in mh2/vectis_gloves.rs: the landwalk is left out; the engine has landwalk by land subtype only (CR 702.14c)
 scenarios/core/landwalk.yaml	legendary-landwalk-requires-legendary-land-not-nonland-legendary	fail	untriaged	step 8 illegal: accepted an illegal move: Block([("lions", "ayumi")])

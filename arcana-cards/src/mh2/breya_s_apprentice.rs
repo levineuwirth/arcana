@@ -7,18 +7,14 @@
 //! • Exile the top card of your library; until the end of your next turn you may
 //!   play it.
 //! • Target creature gets +2/+0 until end of turn.
-//! GAP: the activated ability is modal ("Choose one —"); modal dispatch /
-//! per-mode targets are not available for activated abilities.
+//! GAP: the ability is left out, so that nobody pays for nothing. The first mode
+//! needs a card that can be played from exile until the end of the next turn.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -53,24 +49,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{T}, Sacrifice an artifact: Choose one — Exile the top card of your library, until the end of your next turn you may play it; or Target creature gets +2/+0 until end of turn.".into(),
-                cost: ActivationCost {
-                    tap: true,
-                    sacrifice_other: Some(ObjectFilter {
-                        types: Some(TypeLine::ARTIFACT.into()),
-                        ..ObjectFilter::default()
-                    }),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: modal_choose_one,
             }),
     )
 }
@@ -92,15 +70,4 @@ fn etb_make_thopter(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistr
             abilities: vec![],
         },
     }]
-}
-
-fn modal_choose_one(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: modal "Choose one —" on an ACTIVATED ability is not expressible (no
-    // mode dispatch / per-mode targets for activated abilities; modal is
-    // spell-ability only).
-    Vec::new()
 }

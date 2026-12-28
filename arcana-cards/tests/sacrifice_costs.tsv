@@ -22,6 +22,7 @@ Ashnod's Altar	0	a creature
 Asmoranomardicadaistinaculdacar	0	two Foods
 Atog	0	an artifact
 Atogatog	0	an Atog creature
+Audacious Reshapers	0	an artifact
 Auratog	0	an enchantment
 Ayara, First of Locthwain	0	another black creature
 Ayara, Widow of the Realm	0	another creature or artifact
@@ -34,7 +35,6 @@ Barrage Ogre	0	an artifact
 Barrage Tyrant	0	another colorless creature
 Barrin, Master Wizard	0	a permanent
 Bartolomé del Presidio	0	another creature or artifact
-Bill the Pony	0	a Food
 Biolume Egg	0	two Islands
 Bjorna, Nightfall Alchemist	0	an artifact
 Black Carriage	0	a creature
@@ -61,7 +61,6 @@ Boneyard Desecrator	0	another creature
 Bontu the Glorified	0	another creature
 Bosco, Just a Bear	0	a Food
 Bound by Moonsilver	0	another permanent
-Breya's Apprentice	0	an artifact
 Breya, Etherium Shaper	0	two artifacts
 Brine Shaman	0	a creature
 Brine Shaman	1	a creature
@@ -85,6 +84,7 @@ Chittering Witch	0	a creature
 Chronomancer	0	another artifact
 Cirith Ungol Patrol	0	another creature
 Claws of Gix	0	a permanent
+Cleaver Skaab	0	another Zombie
 Clickslither	0	a Goblin
 Coastal Hornclaw	0	a land
 Coffin Puppets	0	two lands
@@ -142,10 +142,8 @@ Erebos, Bleak-Hearted	0	another creature
 Ertai, the Corrupted	0	a creature or enchantment
 Evendo Brushrazer	0	a land
 Evereth, Viceroy of Plunder	0	another creature or artifact
-Excogitator Sphinx	0	a Clue
 Extricator of Sin	0	a non-Eldrazi creature
 Extruder	0	an artifact
-Ezrim, Agency Chief	0	an artifact
 Facevaulter	0	a Goblin
 Fain, the Broker	0	a creature
 Fain, the Broker	1	an artifact
@@ -156,6 +154,8 @@ Falkenrath Pit Fighter	0	a Vampire
 Falkenrath Torturer	0	a creature
 Fallen Angel	0	a creature
 Farid, Enterprising Salvager	0	an artifact
+Farid, Enterprising Salvager	1	an artifact
+Farid, Enterprising Salvager	2	an artifact
 Fault Riders	0	a land
 Feasting Troll King	0	three Foods
 Fell Shepherd	0	another creature
@@ -183,6 +183,10 @@ Ghost Council of Orzhova	0	a creature
 Ghoulcaller Gisa	0	another creature
 Gibbering Barricade	0	a creature
 Gilded Goose	1	a Food
+Gilded Goose	2	a Food
+Gilded Goose	3	a Food
+Gilded Goose	4	a Food
+Gilded Goose	5	a Food
 Glimmer Bairn	0	a token
 Gluttonous Troll	0	another nonland permanent
 Glóin, Dwarf Emissary	0	a Treasure
@@ -328,7 +332,6 @@ Orcish Vandal	0	an artifact
 Osgir, the Reconstructor	0	an artifact
 Oswald Fiddlebender	0	an artifact
 Oxidda Daredevil	0	an artifact
-Oyaminartok, Polar Werebear	0	a Food
 Pallid Mycoderm	1	a Saproling
 Pashalik Mons	0	a Goblin
 Penregon Strongbull	0	an artifact
@@ -373,7 +376,6 @@ Psychotrope Thallid	1	a Saproling
 Qarsi High Priest	0	another creature
 Quagmire Druid	0	a creature
 Quina, Qu Gourmet	0	a Frog
-Quintorius, Loremaster	0	a Spirit
 Ragamuffyn	0	a creature or land
 Ragost, Deft Gastronaut	0	a Food
 Rakdos, the Muscle	0	another creature
@@ -472,14 +474,12 @@ Starved Rusalka	0	a creature
 Stone-Giant of High Pass	0	an artifact
 Stormclaw Rager	0	another creature or artifact
 Stormwatch Eagle	0	a land
-Strax, Sontaran Nurse	0	an artifact
 Stronghold Assassin	0	a creature
 Sunstone	0	a snow land
 Sweettooth Witch	0	a Food
 Sylvan Safekeeper	0	a land
 Syndicate Trafficker	0	an artifact
 Tar Pitcher	0	a Goblin
-Tawnos, Solemn Survivor	1	two artifact tokens
 Technodrome	0	another artifact
 Tel-Jilad Lifebreather	0	a Forest
 Tempestra, Dame of Games	0	an artifact
@@ -496,11 +496,13 @@ The Caffeinated Runner	0	a Food
 The Crafter	0	an artifact
 The Gold Saucer	2	two artifacts
 The Multifaceted Phyrexian	0	another creature
+Thelonite Druid	0	a creature
 Thelonite Monk	0	a green creature
 Thermal Navigator	0	an artifact
 Thermopod	1	a creature
 Thopter Foundry	0	a nontoken artifact
 Thopter Squadron	1	another Thopter
+Thoughtpicker Witch	0	a creature
 Thraxodemon	0	another creature or artifact
 Threefold Thunderhulk	0	another artifact
 Throne of Geth	0	an artifact
@@ -569,14 +571,14 @@ Zopandrel, Hunger Dominus	0	two other creatures
 Zuran Orb	0	a land
 # Not in the table, and why. The first word is the card, then the printed words.
 # Angel's Herald	a green creature, a white creature, and a blue creature	permanents of two descriptions in one cost
-# Audacious Reshapers	an artifact	left out for its effect: the number of cards revealed is not kept
 # Baba Lysaga, Night Witch	up to three permanents	a number chosen as the cost is paid
 # Behemoth's Herald	a red creature, a green creature, and a white creature	permanents of two descriptions in one cost
+# Bill the Pony	a Food	left out for its effect: assigning combat damage equal to toughness
 # Bloodfire Infusion	enchanted creature	the ability is granted to the enchanted creature, which sacrifices itself
+# Breya's Apprentice	an artifact	left out for its effect: a card that can be played from exile until the end of the next turn
 # Cartel Aristocrat	another creature	left out for its effect: protection from a color chosen as it resolves
 # Champion of Stray Souls	X other creatures	a number chosen as the cost is paid, or all of them
 # Chatterfang, Squirrel General	X Squirrels	a number chosen as the cost is paid, or all of them
-# Cleaver Skaab	another Zombie	left out for its effect: copies of a creature that has left the battlefield
 # Consecrated by Blood	two other creatures	granted by the Aura; its filter is read in the test of granted costs
 # Dark Supplicant	three Clerics	left out for its effect: a search of three zones for a card by its name
 # Dark-Dweller Oracle	a creature	left out for its effect: still to be written
@@ -584,6 +586,8 @@ Zuran Orb	0	a land
 # Dragon's Herald	a black creature, a red creature, and a green creature	permanents of two descriptions in one cost
 # Elesh Norn	three other creatures	left out: no effect exiles a permanent and returns it transformed
 # Emrakul's Evangel	this creature and any number of other non-Eldrazi creatures	a number chosen as the cost is paid, or all of them
+# Excogitator Sphinx	a Clue	left out for its effect: seek, which won't be written
+# Ezrim, Agency Chief	an artifact	left out for its effect: a keyword chosen as it resolves
 # Fallen Ideal	a creature	granted by the Aura; its filter is read in the test of granted costs
 # Greater Gargadon	an artifact, creature, or land	left out: suspend
 # Grim Hireling	X Treasures	a number chosen as the cost is paid, or all of them
@@ -595,16 +599,18 @@ Zuran Orb	0	a land
 # Lunarch Mantle	a permanent	granted by the Aura; its filter is read in the test of granted costs
 # Maraleaf Rider	a Food	left out for its effect: a creature that has to block this one
 # Ob Nixilis of the Black Oath	a creature	an emblem's activated ability
+# Oyaminartok, Polar Werebear	a Food	left out for its effect: a spellbook, which won't be written
 # Pygmy Giant	a creature	left out for its effect: a number in a text box
+# Quintorius, Loremaster	a Spirit	left out for its effect: casting a card exiled with this one
 # Scrap Welder	an artifact with mana value X	a mana value of X
 # Sidisi, Regent of the Mire	a creature you control with mana value X other than Sidisi	a mana value of X
 # Sloppity Bilepiper	a creature	left out for its effect: cascade for the next spell
 # Sphinx's Herald	a white creature, a blue creature, and a black creature	permanents of two descriptions in one cost
+# Strax, Sontaran Nurse	an artifact	left out for its effect: a player chosen at random
+# Tawnos, Solemn Survivor	two artifact tokens	left out for its effect: a copy of the card exiled to pay for it
 # The Ever-Changing 'Dane	another creature	left out for its effect: a copy of a creature that has left the battlefield
 # The Good Time Sleuth	a Blood	left out: turning a permanent face up
 # The Karst, Enchanted	another creature	left out for its effect: a search for cards that differ from each other
-# Thelonite Druid	a creature	left out for its effect: still to be written
-# Thoughtpicker Witch	a creature	left out for its effect: looking at the top cards of a library and exiling one
 # Toggo, Goblin Weaponsmith	Rock	the token sacrifices itself
 # Tomb of Urami	all lands you control	a number chosen as the cost is paid, or all of them
 # Undercity Informer	a creature	left out for its effect: revealing until a land and putting it into the graveyard

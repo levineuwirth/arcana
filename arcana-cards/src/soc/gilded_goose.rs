@@ -8,12 +8,9 @@
 //! Flying is a base keyword (Food is a commodity-token type, not a keyword).
 //! The ETB trigger and the {1}{G}, {T} ability each create a Food token via
 //! CreateCommodityToken (which wires the printed Food activation).
-//! GAP (mana effect): "{T}, Sacrifice a Food: Add one mana of any color" — the
-//! tap + sacrifice-a-Food cost is wired, but Effect::AddMana needs a fixed
-//! color and "any color" production is not expressible.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
-use arcana_core::mana::ManaCost;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
@@ -21,10 +18,11 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,7 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(bird);
 
-    let food_filter = script::subtype_filter(reg, "Food");
+    let food = script::subtype_filter(reg, "Food");
 
     let chars = Characteristics {
         name,
@@ -73,21 +71,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: make_food_activated,
             })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{T}, Sacrifice a Food: Add one mana of any color.".into(),
-                cost: ActivationCost {
-                    tap: true,
-                    sacrifice_other: Some(food_filter),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: add_any_color_mana,
-            }),
+            .with_activated_ability(food_mana(food.clone(), "{T}, Sacrifice a Food: Add {W}.", |_, ctx, _| add(ctx, ManaColor::White)))
+            .with_activated_ability(food_mana(food.clone(), "{T}, Sacrifice a Food: Add {U}.", |_, ctx, _| add(ctx, ManaColor::Blue)))
+            .with_activated_ability(food_mana(food.clone(), "{T}, Sacrifice a Food: Add {B}.", |_, ctx, _| add(ctx, ManaColor::Black)))
+            .with_activated_ability(food_mana(food.clone(), "{T}, Sacrifice a Food: Add {R}.", |_, ctx, _| add(ctx, ManaColor::Red)))
+            .with_activated_ability(food_mana(food, "{T}, Sacrifice a Food: Add {G}.", |_, ctx, _| add(ctx, ManaColor::Green))),
     )
 }
 
@@ -115,11 +103,25 @@ fn make_food_activated(
     }]
 }
 
-fn add_any_color_mana(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "add one mana of any color" — Effect::AddMana needs a fixed color.
-    Vec::new()
+/// One ability for each color it can make, as Phyrexian Altar has.
+fn food_mana(
+    food: ObjectFilter,
+    text: &str,
+    effect: fn(&GameState, &ActivationContext, &CardRegistry) -> Vec<Effect>,
+) -> ActivatedAbilityDef {
+    ActivatedAbilityDef {
+        text: text.into(),
+        cost: ActivationCost { tap: true, sacrifice_other: Some(food), ..ActivationCost::default() },
+        target_requirements: Vec::new(),
+        is_mana_ability: true,
+        is_loyalty_ability: false,
+        activation_zone: ActivationZone::Battlefield,
+        is_instant_speed: false,
+        face_gate: None,
+        effect,
+    }
+}
+
+fn add(ctx: &ActivationContext, color: ManaColor) -> Vec<Effect> {
+    vec![Effect::AddMana { player: ctx.controller, mana: vec![ManaUnit::plain(color, ctx.source)] }]
 }

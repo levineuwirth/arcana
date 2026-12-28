@@ -3,10 +3,8 @@
 //! Brine Shaman — `{1}{B}` 1/1 Human Cleric Shaman.
 //!
 //! * `{T}, Sacrifice a creature: Target creature gets +2/+2 until end of
-//!   turn.` — tap + sacrifice-another-creature cost, pump payload.
-//! * `{1}{U}{U}, Sacrifice a creature: Counter target creature spell.` —
-//!   cost expressible; GAP the effect (no countering Effect in the
-//!   demonstrated catalog).
+//!   turn.`
+//! * `{1}{U}{U}, Sacrifice a creature: Counter target creature spell.`
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -108,10 +106,9 @@ fn pump_target(
 
 fn counter_target_creature_spell(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: countering a spell is not in the demonstrated effect catalog
-    // (no Effect::Counter listed among usable variants).
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new() };
+    vec![Effect::Counter { target: *id }]
 }
