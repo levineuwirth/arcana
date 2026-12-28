@@ -315,6 +315,21 @@ pub enum Effect {
         token: TokenDefinition,
         supertypes: crate::types::SupertypeSet,
     },
+    /// "Create a token that's (tapped and) attacking. Sacrifice that token
+    /// at end of combat" (Gemini Engine, Kavaron Harrier, Mordor
+    /// Trebuchet). The token enters attacking as for
+    /// [`Self::CreateTokenTappedAttacking`], tapped or not as printed, and
+    /// a one-shot delayed trigger at the beginning of the next end of
+    /// combat step has the ability's controller sacrifice it
+    /// ([`DelayedAction::Sacrifice`]). `source` is the creating ability's
+    /// source and stays the delayed trigger's (CR 603.7e); the token is
+    /// what it acts on.
+    CreateTokenAttackingSacEoc {
+        source: ObjectId,
+        controller: PlayerId,
+        token: TokenDefinition,
+        tapped: bool,
+    },
     /// Move `target` (from hand / library / graveyard — wherever it
     /// is) onto the battlefield TAPPED AND ATTACKING under
     /// `controller` (Winota, Arni Metalbrow, Hans Eriksson, Yore-
@@ -892,6 +907,22 @@ pub enum Effect {
         when: DelayedWhen,
         effect: crate::triggers::EffectFn,
     },
+    /// [`Self::ScheduleDelayedEffect`] for a delayed ability that acts on
+    /// another object: "this creature deals 1 damage to that creature at
+    /// end of combat" (Sawtooth Ogre), "gain control of that creature at
+    /// end of combat" (Tolarian Entrancer). `source` is the source of the
+    /// ability that makes the delayed one and stays its source (CR
+    /// 603.7e); `affected` is "that creature", which `effect` reads from
+    /// [`crate::triggers::PendingTrigger::affected`]. The object is
+    /// tracked by id: one that has left the battlefield by then is a new
+    /// object, and `effect` has to find it gone (CR 400.7).
+    ScheduleDelayedEffectOn {
+        source: ObjectId,
+        affected: ObjectId,
+        controller: PlayerId,
+        when: DelayedWhen,
+        effect: crate::triggers::EffectFn,
+    },
     /// Install an arbitrary [`crate::replacement::ReplacementEffect`]
     /// (Boon Reflection's life doubling, Kismet's opponents-enter-
     /// tapped, Hardened Scales-class counter modifiers) — the
@@ -1069,7 +1100,11 @@ pub enum Effect {
     /// blink/flicker and dies-on-target rider family: "exile target
     /// creature, return it at the beginning of the next end step",
     /// "when that creature dies, …". Registers a [`DelayedTrigger`]
-    /// internally; `source` is the object the delayed action acts on.
+    /// internally; `source` is the object the delayed action acts on,
+    /// which makes it the delayed trigger's source as well. That is right
+    /// when a permanent schedules something for itself ("sacrifice it at
+    /// end of combat"); for another object write
+    /// [`Self::DelayedActionOn`].
     /// (Does not cover "create a token, sacrifice it at end of turn"
     /// — the token id isn't available to the resolver; that stays a
     /// documented GAP.)
@@ -1079,10 +1114,13 @@ pub enum Effect {
         when: DelayedWhen,
         action: DelayedAction,
     },
-    /// Engine-produced only: a [`Self::DelayedAction`] whose action falls
-    /// on `affected`, the object a resolving ability found its moved card
-    /// became (CR 400.7e), while `source` stays that ability's source
-    /// (CR 603.7e; A1.5bh, A1.5az). Card code writes `DelayedAction`.
+    /// A [`Self::DelayedAction`] whose action falls on `affected` while
+    /// `source` stays the source of the ability that made it (CR 603.7e):
+    /// "whenever this creature blocks a creature, return that creature to
+    /// its owner's hand at end of combat" is the blocker's delayed ability,
+    /// controlled by the blocker's controller, about the attacker. The
+    /// engine also produces it, for the object a resolving ability found
+    /// its moved card became (CR 400.7e; A1.5bh, A1.5az).
     DelayedActionOn {
         source: ObjectId,
         affected: ObjectId,
@@ -1332,7 +1370,8 @@ impl Effect {
             | Effect::CreateTokenTapped { token, .. }
             | Effect::CreateTokenAndAttach { token, .. }
             | Effect::CreateTokenTappedAttacking { token, .. }
-            | Effect::CreateTokenTappedAttackingExileEoc { token, .. } => Some(token),
+            | Effect::CreateTokenTappedAttackingExileEoc { token, .. }
+            | Effect::CreateTokenAttackingSacEoc { token, .. } => Some(token),
             _ => None,
         }
     }
@@ -1491,6 +1530,7 @@ impl Effect {
             | Effect::CreateTokenAndAttach { .. }
             | Effect::CreateTokenTappedAttacking { .. }
             | Effect::CreateTokenTappedAttackingExileEoc { .. }
+            | Effect::CreateTokenAttackingSacEoc { .. }
             | Effect::CreateCommodityToken { .. }
             | Effect::Cascade { .. }
             | Effect::Proliferate
@@ -1524,6 +1564,7 @@ impl Effect {
             | Effect::PutFromHandOntoBattlefield { .. }
             | Effect::PutFromHandOntoBattlefieldTappedAttacking { .. }
             | Effect::ScheduleDelayedEffect { .. }
+            | Effect::ScheduleDelayedEffectOn { .. }
             | Effect::InstallReplacementEffect { .. }
             | Effect::ScheduleFloatingTrigger { .. }
             | Effect::ChoosePlayerThen { .. }
@@ -1671,6 +1712,7 @@ impl Effect {
             | Effect::CreateTokenAndAttach { .. }
             | Effect::CreateTokenTappedAttacking { .. }
             | Effect::CreateTokenTappedAttackingExileEoc { .. }
+            | Effect::CreateTokenAttackingSacEoc { .. }
             | Effect::CreateCommodityToken { .. }
             | Effect::Cascade { .. }
             | Effect::CopySpell { .. }
@@ -1712,6 +1754,7 @@ impl Effect {
             | Effect::AdditionalCombatPhase
             | Effect::CreateEmblem { .. }
             | Effect::ScheduleDelayedEffect { .. }
+            | Effect::ScheduleDelayedEffectOn { .. }
             | Effect::InstallReplacementEffect { .. }
             | Effect::ScheduleFloatingTrigger { .. }
             | Effect::ChoosePlayerThen { .. }
@@ -2135,6 +2178,14 @@ impl Effect {
                     install_delayed_action(
                         state, *source, Some(new_id), *controller,
                         DelayedWhen::NextEndOfCombat, DelayedAction::Exile);
+                }
+            }
+            Effect::CreateTokenAttackingSacEoc { source, controller, token, tapped } => {
+                for new_id in create_token(state, *controller, token) {
+                    enter_attacking(state, new_id, *controller, *tapped);
+                    install_delayed_action(
+                        state, *source, Some(new_id), *controller,
+                        DelayedWhen::NextEndOfCombat, DelayedAction::Sacrifice);
                 }
             }
             Effect::PutOntoBattlefieldTappedAttacking { target, controller } => {
@@ -2754,6 +2805,14 @@ impl Effect {
                 use crate::triggers::DelayedTrigger;
                 state.register_delayed_trigger(DelayedTrigger::one_shot(
                     *source, *controller, when.condition(), *effect));
+            }
+            Effect::ScheduleDelayedEffectOn { source, affected, controller, when, effect } => {
+                if !valid_player(state, *controller) { return; }
+                use crate::triggers::DelayedTrigger;
+                let mut trig = DelayedTrigger::one_shot(
+                    *source, *controller, when.condition(), *effect);
+                trig.affected = Some(*affected);
+                state.register_delayed_trigger(trig);
             }
             Effect::ChoosePlayerThen { chooser, opponents_only, then } => {
                 if !valid_player(state, *chooser) { return; }
@@ -4219,7 +4278,13 @@ fn discard_cards(
 /// attacking (these riders fire on attack triggers), falling back to
 /// the lowest-id opponent.
 pub(crate) fn enter_tapped_attacking(state: &mut GameState, id: ObjectId, controller: PlayerId) {
-    state.objects.tap(id);
+    enter_attacking(state, id, controller, true);
+}
+
+/// [`enter_tapped_attacking`], tapped or not: "a token that's attacking"
+/// is untapped unless the effect says "tapped and attacking".
+pub(crate) fn enter_attacking(state: &mut GameState, id: ObjectId, controller: PlayerId, tapped: bool) {
+    if tapped { state.objects.tap(id); }
     let defending_player = state.combat.as_ref().and_then(|c| {
         c.attackers.iter()
             .filter(|a| state.objects.get(a.object_id)
@@ -9063,6 +9128,49 @@ mod tests {
         assert!(!stays(DelayedAction::ItsControllerSacrifices, 1), "its controller can");
         assert!(!stays(DelayedAction::Destroy, 0));
         assert!(!stays(DelayedAction::Destroy, 1), "destroyed whoever has it");
+    }
+
+    /// A delayed ability about another object keeps the source and the
+    /// controller of the ability that made it (CR 603.7e), in the canned
+    /// form and in the arbitrary one, and hands its effect the object.
+    #[test]
+    fn a_delayed_ability_about_another_object_keeps_its_source() {
+        fn tap_it(
+            _s: &GameState, pt: &crate::triggers::PendingTrigger,
+            _r: &crate::registry::CardRegistry,
+        ) -> Vec<Effect> {
+            pt.affected.map(|target| Effect::Tap { target }).into_iter().collect()
+        }
+        let reg = crate::registry::CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        let maker = put_creature(&mut s, 1, Zone::Battlefield, 0, 3);
+        let other = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        Effect::DelayedActionOn {
+            source: maker, affected: other, controller: 1,
+            when: DelayedWhen::NextEndOfCombat, action: DelayedAction::ReturnToHand,
+        }.execute(&mut s);
+        Effect::ScheduleDelayedEffectOn {
+            source: maker, affected: other, controller: 1,
+            when: DelayedWhen::NextEndOfCombat, effect: tap_it,
+        }.execute(&mut s);
+        assert_eq!(s.delayed_triggers.len(), 2);
+        for t in &s.delayed_triggers {
+            assert_eq!((t.source, t.controller, t.affected), (maker, 1, Some(other)),
+                "the maker's, its controller's, about the other creature");
+            assert!(matches!(t.condition, crate::triggers::TriggerCondition::StepBegins {
+                step: crate::turn::Step::EndCombat, .. }));
+        }
+        let t = s.delayed_triggers[1].clone();
+        let pt = crate::triggers::PendingTrigger {
+            source: t.source, trigger_id: 0, controller: t.controller,
+            trigger_event: GameEvent::StepBegins { step: crate::turn::Step::EndCombat },
+            targets: crate::targets::TargetSelection::new(),
+            effect_override: None,
+            intervening_if: None,
+            affected: t.affected,
+        };
+        let due = (t.effect)(&s, &pt, &reg);
+        assert!(matches!(due[..], [Effect::Tap { target }] if target == other), "{due:?}");
     }
 
     #[test]

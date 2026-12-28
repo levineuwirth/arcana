@@ -3,10 +3,13 @@
 //! Lowland Basilisk — `{2}{G}` 1/3 green Basilisk.
 //! "Whenever this creature deals damage to a creature, destroy that creature at end
 //! of combat."
-//! GAP: "destroy at end of combat" delayed trigger — DelayedWhen has no EndOfCombat
-//! variant; using DestroyPermanent immediately as closest approximation.
+//!
+//! The destruction is scheduled for the next end of combat as this
+//! creature's own delayed ability about the creature it damaged
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -52,12 +55,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Destroy that creature at end of combat": this creature's delayed ability
+/// about the creature it dealt the damage to (`Effect::DelayedActionOn`).
 fn destroy_damaged_creature(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "at end of combat" timing not modeled; DestroyPermanent fires immediately.
-    let Some(id) = trig.other_combatant() else { return Vec::new(); };
-    vec![Effect::DestroyPermanent { target: id }]
+    let GameEvent::DamageDealt { target: DamageTarget::Object(creature), .. } = &trig.trigger_event
+    else {
+        return Vec::new();
+    };
+    vec![Effect::DelayedActionOn {
+        source: trig.source,
+        affected: *creature,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
+    }]
 }

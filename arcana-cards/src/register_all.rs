@@ -3157,7 +3157,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::ice::krovikan_elementalist::register(reg); n += 1;
     crate::ice::wall_of_shields::register(reg); n += 1;
     crate::ice::wall_of_pine_needles::register(reg); n += 1;
-    crate::ice::goblin_sappers::register(reg); n += 1;
+    readers.push(crate::ice::goblin_sappers::register(reg)); n += 1;
     crate::ice::kjeldoran_knight::register(reg); n += 1;
     crate::ice::norritt::register(reg); n += 1;
     crate::ice::pyknite::register(reg); n += 1;
@@ -5816,7 +5816,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::mir::serene_heart::register(reg); n += 1;
     crate::mir::superior_numbers::register(reg); n += 1;
     crate::mir::kukemssa_pirates::register(reg); n += 1;
-    crate::mir::rock_basilisk::register(reg); n += 1;
+    readers.push(crate::mir::rock_basilisk::register(reg)); n += 1;
     crate::mir::merfolk_seer::register(reg); n += 1;
     crate::mir::nettletooth_djinn::register(reg); n += 1;
     crate::mir::sand_golem::register(reg); n += 1;
@@ -9008,7 +9008,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::ody::lithatog::register(reg); n += 1;
     crate::ody::childhood_horror::register(reg); n += 1;
     crate::ody::chainflinger::register(reg); n += 1;
-    crate::ody::stone_tongue_basilisk::register(reg); n += 1;
+    readers.push(crate::ody::stone_tongue_basilisk::register(reg)); n += 1;
     crate::ody::mystic_penitent::register(reg); n += 1;
     crate::ody::dreamwinder::register(reg); n += 1;
     crate::ody::diligent_farmhand::register(reg); n += 1;
@@ -9699,7 +9699,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hml::beast_walkers::register(reg); n += 1;
     crate::hml::veldrane_of_sengir::register(reg); n += 1;
     crate::hml::abbey_matron::register(reg); n += 1;
-    crate::hml::dwarven_sea_clan::register(reg); n += 1;
+    readers.push(crate::hml::dwarven_sea_clan::register(reg)); n += 1;
     crate::hml::dwarven_pony::register(reg); n += 1;
     crate::hml::joven::register(reg); n += 1;
     crate::hml::sea_troll::register(reg); n += 1;
@@ -10851,7 +10851,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::wth::tolarian_serpent::register(reg); n += 1;
     readers.push(crate::wth::bone_dancer::register(reg)); n += 1;
     readers.push(crate::wth::sawtooth_ogre::register(reg)); n += 1;
-    crate::wth::tolarian_entrancer::register(reg); n += 1;
+    readers.push(crate::wth::tolarian_entrancer::register(reg)); n += 1;
     crate::wth::goblin_vandal::register(reg); n += 1;
     crate::wth::zombie_scavengers::register(reg); n += 1;
     crate::wth::barrow_ghoul::register(reg); n += 1;
@@ -20316,7 +20316,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::c15::noble_quarry::register(reg); n += 1;
     crate::c15::plaxmanta::register(reg); n += 1;
     crate::c15::ghostblade_eidolon::register(reg); n += 1;
-    crate::c15::ohran_viper::register(reg); n += 1;
+    readers.push(crate::c15::ohran_viper::register(reg)); n += 1;
     crate::c15::patagia_viper::register(reg); n += 1;
     crate::c15::treasury_thrull::register(reg); n += 1;
     // --- c14 ---

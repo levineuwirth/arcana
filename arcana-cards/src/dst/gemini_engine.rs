@@ -6,22 +6,18 @@
 //! equal to this creature's power and its toughness is equal to this
 //! creature's toughness. Sacrifice the token at end of combat."
 //!
-//! The Twin enters attacking via Effect::CreateTokenTappedAttacking
-//! (note: that variant also taps it; Gemini Engine's token is attacking
-//! but untapped on the real card — minor over-tap).
-//!
-//! GAP: token power/toughness equal to this creature's power/toughness
-//! — TokenDefinition requires fixed PtValue; dynamic P/T not supported.
-//! GAP: "sacrifice the token at end of combat" — CreateTokenSacEot fuses
-//! creation+sac but can't express the attacking rider, and the new
-//! token's id isn't visible to card code for a separate delayed sac;
-//! chose the attacking half (with SacEot the token never attacked at
-//! all, a pure no-op) so the sac-at-end-of-combat half is now the GAP.
+//! The Twin is created attacking and untapped, with the power and toughness
+//! this creature has as the ability resolves, and the ability's controller
+//! sacrifices it at the next end of combat
+//! (`Effect::CreateTokenAttackingSacEoc`).
+//! Unverified: that the Twin's power and toughness are set as it is created
+//! and do not follow this creature's afterwards (no ruling on disk).
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -60,11 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_attacks(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: token P/T equal to this creature's P/T — dynamic P/T in
-    // TokenDefinition not supported. Using fixed 3/4.
-    // GAP: sacrifice at end of combat — dropped in favor of the
-    // attacking rider (see module doc).
+fn on_attacks(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let twin = reg
         .interner()
         .lookup("Twin")
@@ -80,10 +72,15 @@ fn on_attacks(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
         colors: ColorSet::colorless(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,
-        power: Some(PtValue::Fixed(3)),
-        toughness: Some(PtValue::Fixed(4)),
+        power: Some(PtValue::Fixed(script::power_of(state, trig.source))),
+        toughness: Some(PtValue::Fixed(script::toughness_of(state, trig.source))),
         keywords: vec![],
         abilities: vec![],
     };
-    vec![Effect::CreateTokenTappedAttacking { controller: trig.controller, token }]
+    vec![Effect::CreateTokenAttackingSacEoc {
+        source: trig.source,
+        controller: trig.controller,
+        token,
+        tapped: false,
+    }]
 }

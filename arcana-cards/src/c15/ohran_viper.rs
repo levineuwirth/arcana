@@ -2,12 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Ohran Viper — `{1}{G}{G}` Snow 1/3 Snake.
 //! "Whenever this creature deals combat damage to a creature, destroy
-//!  that creature at end of combat." (GAP — no accessor for the
-//!  creature dealt combat damage.)
+//!  that creature at end of combat."
 //! "Whenever this creature deals combat damage to a player, you may
 //!  draw a card."
+//!
+//! The destruction is scheduled for the next end of combat as this
+//! creature's own delayed ability about the creature it damaged
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -68,15 +72,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Destroy that creature at end of combat": this creature's delayed ability
+/// about the creature it dealt the damage to (`Effect::DelayedActionOn`).
 fn damage_to_creature(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "destroy that creature at end of combat" — no accessor for the
-    // creature this source dealt combat damage to (only damaged_player exists),
-    // and no delayed-destroy-of-another-object DelayedAction.
-    Vec::new()
+    let GameEvent::DamageDealt { target: DamageTarget::Object(creature), .. } = &trig.trigger_event
+    else {
+        return Vec::new();
+    };
+    vec![Effect::DelayedActionOn {
+        source: trig.source,
+        affected: *creature,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
+    }]
 }
 
 fn damage_to_player(

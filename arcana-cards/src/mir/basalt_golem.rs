@@ -6,17 +6,22 @@
 //! "Whenever this creature becomes blocked by a creature, that
 //! creature's controller sacrifices it at end of combat. If the player
 //! does, they create a 0/2 colorless Wall artifact creature token with
-//! defender." — the blocker's sacrifice by whoever controls it is scheduled
-//! for the next end of combat (`DelayedWhen::NextEndOfCombat`,
-//! `DelayedAction::ItsControllerSacrifices`); the conditional
-//! "if the player does, create a Wall" cannot be tied to the
-//! sacrifice resolving → GAP'd.
+//! defender." — each blocker's sacrifice by whoever controls it is
+//! scheduled for the next end of combat as this creature's delayed ability
+//! (`Effect::DelayedActionOn`, `DelayedAction::ItsControllerSacrifices`).
+//! GAP: "if the player does, they create a Wall" — nothing ties an effect
+//! to a sacrifice having happened.
+//! GAP: blocked by several such creatures, this is one trigger that makes a
+//! delayed ability for each, where the rules give one trigger for each
+//! (CR 509.3d, A1.5kk).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -53,27 +58,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "That creature's controller sacrifices it at end of combat": this creature's
+/// delayed ability, controlled by its controller, one for each blocker.
 fn blocker_sacrificed(
     state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "If the player does, they create a 0/2 Wall token" — the
-    // Wall creation is conditioned on the delayed sacrifice resolving,
-    // which cannot be chained, so only the scheduled sacrifice of the
-    // blocker is expressed. GAP: the delayed ability's source is the
-    // blocker and its controller the blocker's, not this creature and its
-    // controller.
-    let Some(blocker) = trig.other_combatant() else {
-        return Vec::new();
-    };
-    let Some(controller) = state.objects.get(blocker).map(|o| o.controller) else {
-        return Vec::new();
-    };
-    vec![Effect::DelayedAction {
-        source: blocker,
-        controller,
-        when: DelayedWhen::NextEndOfCombat,
-        action: DelayedAction::ItsControllerSacrifices,
-    }]
+    // GAP: "If the player does, they create a 0/2 Wall token" — nothing
+    // ties an effect to the delayed sacrifice having happened.
+    script::other_combatants(state, trig, &ObjectFilter::creature())
+        .into_iter()
+        .map(|creature| Effect::DelayedActionOn {
+            source: trig.source,
+            affected: creature,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            action: DelayedAction::ItsControllerSacrifices,
+        })
+        .collect()
 }

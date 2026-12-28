@@ -544,7 +544,9 @@ pub fn token_definitions(reg: &CardRegistry, card_id: CardId) -> TokensSeen {
                 match e {
                     Effect::ScheduleDelayedEffect { source, controller, effect, .. }
                     | Effect::ScheduleFloatingTrigger { source, controller, effect, .. } =>
-                        later.push((*source, *controller, *effect)),
+                        later.push((*source, None, *controller, *effect)),
+                    Effect::ScheduleDelayedEffectOn { source, affected, controller, effect, .. } =>
+                        later.push((*source, Some(*affected), *controller, *effect)),
                     _ => {}
                 }
             });
@@ -553,9 +555,9 @@ pub fn token_definitions(reg: &CardRegistry, card_id: CardId) -> TokensSeen {
         unwalked += shown.saturating_sub(found.len() - before);
         // What is scheduled for later is a function; run it once, as if it
         // had come due at once.
-        for (source, controller, effect) in later {
+        for (source, affected, controller, effect) in later {
             let pt = crate::triggers::PendingTrigger {
-                effect_override: None, intervening_if: None, affected: None,
+                effect_override: None, intervening_if: None, affected,
                 source, trigger_id: 0, controller,
                 trigger_event: crate::events::GameEvent::EntersBattlefield {
                     object_id: source, from_zone: Zone::Stack, was_cast: true,

@@ -5,10 +5,11 @@
 //! 2/2 colorless Robot artifact creature token that's tapped and attacking.
 //! Sacrifice that token at end of combat."
 //!
-//! GAP: effect — "pay {2} as an optional cost" (may-pay clause) not
-//! expressible. Using CreateTokenSacEot as closest approximation and
-//! ignoring the optional mana payment.
+//! "You may pay {2}. If you do" is `Effect::OptionalPayment`; the token is
+//! created tapped and attacking and the ability's controller sacrifices it
+//! at the next end of combat (`Effect::CreateTokenAttackingSacEoc`).
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -71,6 +72,15 @@ fn create_robot_token(
         keywords: vec![],
         abilities: vec![],
     };
-    // GAP: optional mana payment not expressible; always create token
-    vec![Effect::CreateTokenSacEot { controller: trig.controller, token }]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}").expect("valid cost")),
+        then: Box::new(Effect::CreateTokenAttackingSacEoc {
+            source: trig.source,
+            controller: trig.controller,
+            token,
+            tapped: true,
+        }),
+        else_effect: None,
+    }]
 }

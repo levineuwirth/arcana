@@ -4,10 +4,14 @@
 //! "{T}: Choose target attacking or blocking creature whose controller controls an Island.
 //! This creature deals 2 damage to that creature at end of combat. Activate only before
 //! the end of combat step."
-//! GAP: "attacking or blocking" + "controller controls an Island" TargetFilter constraint
-//! not expressible; "activate only before the end of combat step" timing window not enforced.
-//! GAP (narrow): "at end of combat" timing approximated as the next end STEP
-//! (DelayedWhen has no end-of-combat slot); same turn, slightly later.
+//! The damage is this creature's own delayed ability at the next end of
+//! combat, about the chosen creature and dealt by this creature
+//! (`Effect::ScheduleDelayedEffectOn`; CR 603.7e).
+//! GAP: "activate only before the end of combat step". The engine has no
+//! such window and keeps an ability with another timing restriction at
+//! sorcery timing (A1.5v), when no creature is attacking or blocking, so the
+//! target is any creature. "Whose controller controls an Island" is not
+//! asked either.
 
 use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::events::DamageTarget;
@@ -17,6 +21,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::PendingTrigger;
@@ -42,8 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}: Choose target attacking or blocking creature whose controller controls an Island. This creature deals 2 damage to that creature at end of combat.".into(),
                 cost: ActivationCost::tap_only(),
-                // GAP: "attacking or blocking creature whose controller controls an Island"
-                // not expressible; using target_creature() as approximation.
+                // GAP: any creature (see the header): at sorcery timing nothing is
+                // attacking or blocking.
                 target_requirements: vec![TargetRequirement::target_creature()],
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -60,35 +65,32 @@ fn delayed_damage_at_eoc(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP (narrow): "at end of combat" approximated as the next end
-    // step (DelayedWhen has no end-of-combat slot). The chosen creature
-    // rides the `source` slot; the delayed fn no-ops if it left play.
-    vec![Effect::ScheduleDelayedEffect {
-        source: *id,
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: ctx.source,
+        affected: *id,
         controller: ctx.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         effect: delayed_two_damage,
     }]
 }
 
-/// "This creature deals 2 damage to that creature at end of combat."
-/// `pt.source` is the chosen creature.
-/// GAP (narrow): the Sea Clan's own id isn't carried by the scheduler
-/// (the chosen creature occupies the `source` slot), so damage
-/// attribution falls back to the damaged creature itself.
+/// The delayed ability, at end of combat: "this creature deals 2 damage to
+/// that creature". A creature that has left the battlefield since is a new
+/// object and is dealt nothing (CR 400.7).
 fn delayed_two_damage(
     state: &GameState,
-    pt: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    if state.objects.get(pt.source).is_none() {
+    let Some(creature) = trig.affected.filter(|id| script::still_on_battlefield(state, *id)) else {
         return Vec::new();
-    }
+    };
     vec![Effect::DealDamage {
-        source: pt.source,
-        target: DamageTarget::Object(pt.source),
+        source: trig.source,
+        target: DamageTarget::Object(creature),
         amount: 2,
     }]
 }

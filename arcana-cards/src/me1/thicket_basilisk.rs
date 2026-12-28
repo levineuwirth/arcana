@@ -3,15 +3,25 @@
 //! Thicket Basilisk — `{3}{G}{G}` 2/4 green Creature — Basilisk.
 //! "Whenever this creature blocks or becomes blocked by a non-Wall creature,
 //! destroy that creature at end of combat."
-//! GAP: "destroy at end of combat" — DelayedWhen::EndOfCombat not available;
-//! using DestroyPermanent immediately as best effort; also "non-Wall" subtype
-//! exclusion filter not available.
+//!
+//! The trigger is `SelfBlocksOrBecomesBlockedBy` a non-Wall creature.
+//! It schedules the destruction for the next end of combat as this
+//! creature's own delayed ability about the other creature
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
+//! GAP: blocked by several such creatures, this is one trigger that makes a
+//! delayed ability for each, where the rules give one trigger for each
+//! (CR 509.3d, A1.5kk).
+//! GAP: the kind of creature is read again as the trigger resolves, so one
+//! that changed kind in between is left out; the rules read it as blockers
+//! are declared (CR 509.3f).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -34,11 +44,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(4)),
         ..Default::default()
     };
+    let _wall = reg.interner_mut().intern("Wall");
+    let by = non_wall(reg);
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfBlocksOrBecomesBlocked,
+                trigger_condition: TriggerCondition::SelfBlocksOrBecomesBlockedBy { filter: by },
                 intervening_if: None,
                 effect: blocks_destroy_combatant,
                 trigger_zones: vec![Zone::Battlefield],
@@ -48,13 +60,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Destroy that creature at end of combat": this creature's delayed ability,
+/// one for each creature on the other side that the trigger is about.
 fn blocks_destroy_combatant(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(other) = trig.other_combatant() else { return Vec::new(); };
-    // GAP: "non-Wall" exclusion and "at end of combat" delay not modeled;
-    // destroying immediately as approximation
-    vec![Effect::DestroyPermanent { target: other }]
+    script::other_combatants(state, trig, &non_wall(reg))
+        .into_iter()
+        .map(|creature| Effect::DelayedActionOn {
+            source: trig.source,
+            affected: creature,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            action: DelayedAction::Destroy,
+        })
+        .collect()
+}
+
+/// "A non-Wall creature."
+fn non_wall(reg: &CardRegistry) -> ObjectFilter {
+    let wall = reg.interner().lookup("Wall").expect("Wall interned during register()");
+    ObjectFilter::creature().without_subtype_sym(wall)
 }

@@ -4,15 +4,21 @@
 //! "Whenever this creature blocks or becomes blocked by a creature,
 //! destroy that creature at end of combat."
 //!
-//! The destruction is scheduled for the next end of combat
-//! (`DelayedWhen::NextEndOfCombat`, `DelayedAction::Destroy`). GAP: the
-//! delayed ability's source is the other creature, not this one.
+//! The trigger is `SelfBlocksOrBecomesBlocked`.
+//! It schedules the destruction for the next end of combat as this
+//! creature's own delayed ability about the other creature
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
+//! GAP: blocked by several such creatures, this is one trigger that makes a
+//! delayed ability for each, where the rules give one trigger for each
+//! (CR 509.3d, A1.5kk).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,18 +56,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Destroy that creature at end of combat": this creature's delayed ability,
+/// one for each creature on the other side that the trigger is about.
 fn destroy_other_combatant(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(id) = trig.other_combatant() else {
-        return Vec::new();
-    };
-    vec![Effect::DelayedAction {
-        source: id,
-        controller: trig.controller,
-        when: DelayedWhen::NextEndOfCombat,
-        action: DelayedAction::Destroy,
-    }]
+    script::other_combatants(state, trig, &ObjectFilter::creature())
+        .into_iter()
+        .map(|creature| Effect::DelayedActionOn {
+            source: trig.source,
+            affected: creature,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            action: DelayedAction::Destroy,
+        })
+        .collect()
 }
