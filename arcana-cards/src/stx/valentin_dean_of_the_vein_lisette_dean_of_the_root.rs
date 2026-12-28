@@ -29,6 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.insert(warlock);
 
     let chars = Characteristics {
+        name,
         mana_cost: Some(ManaCost::parse("{B}").expect("valid cost")),
         colors: ColorSet::black(),
         types: TypeLine::CREATURE.into(),
@@ -47,6 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     back_subtypes.insert(druid);
 
     let back_chars = Characteristics {
+        name: back_name,
         mana_cost: Some(ManaCost::parse("{2}{G}{G}").expect("valid cost")),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),

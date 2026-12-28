@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Every registered card face has its printed mana cost, colors, power,
+//! Every registered card face has its name and its printed mana cost, colors, power,
 //! toughness, loyalty, defense and type line (A1.5fh, A1.5fr).
 //!
 //! `printed_faces.tsv` is written by `arcana-gen/scripts/printed_faces.py`.
@@ -149,6 +149,8 @@ fn every_card_face_is_registered_as_printed() {
             faces.push((name(f.name), &f.characteristics, 0));
         }
         for (face, c, defense) in faces {
+            // The name a permanent has is the one on its sheet (A1.5nw).
+            if name(c.name) != face { wrong.insert(format!("{face}: its sheet is named {:?}", name(c.name))); }
             let Some(printings) = printed.get(&(name(card.name), face)) else {
                 // Arena's rebalanced cards are not in the Scryfall file.
                 if !name(card.name).starts_with("A-") { unlisted.insert(face); }
@@ -532,4 +534,27 @@ fn a_computed_star_reads_types_as_they_are_now() {
         check(&s, both, "a land itself");
     }
     assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+/// The legend rule goes by name (CR 704.5j), and these eight had none on
+/// either face, so any two of them were the same legend (A1.5nw).
+#[test]
+fn legends_of_different_cards_stay_together() {
+    let mut reg = CardRegistry::new();
+    arcana_cards::register_all::register_all(&mut reg);
+    let gods_and_deans = [
+        "Esika, God of the Tree", "Kolvori, God of Kinship", "Reidane, God of the Worthy", "Jadzi, Oracle of Arcavios",
+        "Plargg, Dean of Chaos", "Shaile, Dean of Radiance", "Uvilda, Dean of Perfection", "Valentin, Dean of the Vein",
+    ];
+    let mut s = GameState::new(2, 7);
+    s.turn.phase = Phase::PreCombatMain;
+    s.turn.step = Step::Main;
+    s.priority.give_to(0);
+    for card in gods_and_deans { put(&mut s, &reg, (0, Zone::Battlefield, card)); }
+    let mut s = engine::step(s, Action::PassPriority, &reg).0;
+    assert!(s.pending_choice.is_none(), "{:?}", s.pending_choice);
+    // A second Esika is the same legend.
+    put(&mut s, &reg, (0, Zone::Battlefield, gods_and_deans[0]));
+    let s = engine::step(s, Action::PassPriority, &reg).0;
+    assert!(s.pending_choice.is_some());
 }
