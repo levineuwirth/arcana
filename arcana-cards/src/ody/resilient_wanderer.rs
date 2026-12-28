@@ -5,10 +5,11 @@
 //!  Discard a card: This creature gains protection from the color of your
 //!  choice until end of turn."
 //!
-//! First strike is a base keyword. The activated ability's discard cost is
-//! modeled. The protection is left out: see the note at the effect.
+//! First strike is a keyword. The color is asked for as the ability resolves.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -58,15 +59,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_protection(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice until end of turn"
-    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
-    // the chosen color's protection only to the creature an Aura is attached
-    // to (`AttachProtectionFromChosenColor`); nothing gives it to the source
-    // until end of turn.
-    Vec::new()
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn gain_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: ctx.source,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

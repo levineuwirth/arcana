@@ -4,11 +4,14 @@
 //! "Whenever Jareth blocks, it gets +7/+7 until end of turn. {W}: Jareth gains
 //! protection from the color of your choice until end of turn."
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry,
+};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -36,12 +39,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "{W}: Jareth gains protection from the color of your choice until
-    // end of turn." — the color is chosen as this resolves.
-    // `Effect::ChooseColor` can give the chosen color's protection only to
-    // the creature an Aura is attached to
-    // (`AttachProtectionFromChosenColor`); nothing gives it to the source
-    // until end of turn.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -52,8 +49,33 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{W}: Jareth gains protection from the color of your choice until end of turn.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{W}").expect("valid cost"),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: gain_protection,
             }),
     )
+}
+
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn gain_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: ctx.source,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }
 
 fn blocks_pump(
