@@ -3,24 +3,25 @@
 //! Bloodthirsty Blade — `{2}` artifact — Equipment.
 //! "Equipped creature gets +2/+0 and is goaded. {1}: Attach this Equipment
 //! to target creature an opponent controls. Activate only as a sorcery."
-//! The +2/+0 static is installed as a layer-7c `attached_pt` continuous
-//! effect via an ETB trigger. There is NO printed `Equip {N}` line — the
-//! card's bespoke "{1}: Attach … to target creature an opponent controls"
-//! activation is not the canonical Equip shape (`with_equip` targets a
-//! creature YOU control), so it is a documented gap, as is the continuous
-//! "is goaded" static.
+//!
+//! The +2/+0 and the goad are one static ability: `attached_pt` and
+//! `attached_goad`, whose goading player is this Equipment's controller for
+//! as long as it is attached (CR 701.15b), so the creature it is put on
+//! attacks someone other than the Blade's owner when it can. There is no
+//! printed `Equip {N}` line; the "{1}: Attach …" ability is its own
+//! activated ability, aimed at a creature an opponent controls.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
+    CardDefinition, CardRegistry,
 };
+use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Bloodthirsty Blade");
@@ -35,40 +36,43 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
-    // GAP: '{1}: Attach this Equipment to target creature an opponent
-    // controls. Activate only as a sorcery.' — with_equip is the only
-    // attachment path and it targets a creature YOU control; the
-    // opponent-targeting attach activation is not expressible here.
+    // Not equip: there is no printed `Equip` line, and this goes on a
+    // creature an opponent controls, at sorcery speed.
+    // "Equipped creature gets +2/+0 and is goaded."
+    let attached = vec![
+        ContinuousEffect::attached_pt(NULL_OBJECT_ID, 2, 0, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_goad(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(
-            TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_attached_pump,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+        CardDefinition::new(name, chars).with_static(attached).with_activated_ability(ActivatedAbilityDef {
+            text: "{1}: Attach this Equipment to target creature an opponent controls. Activate only as a sorcery.".into(),
+            cost: ActivationCost {
+                mana_cost: ManaCost::parse("{1}").expect("valid cost"),
+                ..Default::default()
             },
-        ),
+            target_requirements: vec![TargetRequirement {
+                filter: TargetFilter::Creature,
+                count: TargetCount::Exactly(1),
+                controller: Some(ControllerConstraint::Opponent),
+            }],
+            is_mana_ability: false,
+            is_loyalty_ability: false,
+            activation_zone: ActivationZone::Battlefield,
+            is_instant_speed: false,
+            face_gate: None,
+            effect: attach_to_theirs,
+        }),
     )
 }
 
-/// ETB trigger: install the layer-7c "attached creature gets +2/+0"
-/// continuous effect anchored to this Equipment.
-fn etb_install_attached_pump(
+/// "{1}: Attach this Equipment to target creature an opponent controls."
+fn attach_to_theirs(
     _state: &GameState,
-    trig: &PendingTrigger,
+    ctx: &ActivationContext,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'equipped creature is goaded' — attached_pt covers P/T only;
-    // a continuous attached-goad static is not expressible.
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_pt(
-            trig.source,
-            2,
-            0,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
+    let Some(target) = ctx.targets.targets.first().and_then(|t| t.object_id()) else {
+        return Vec::new();
+    };
+    vec![Effect::Attach { equipment_or_aura: ctx.source, target }]
 }

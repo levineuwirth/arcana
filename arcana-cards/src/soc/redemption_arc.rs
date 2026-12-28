@@ -4,25 +4,23 @@
 //! "Enchant creature. Enchanted creature has indestructible and is goaded.
 //!  {1}{W}: Exile enchanted creature."
 //!
-//! ETB grants indestructible (`attached_keyword`) and installs a host
-//! activated ability "{1}{W}: Exile enchanted creature". The "is goaded"
-//! clause has no demonstrated keyword/effect — GAP'd.
+//! Indestructible and the goad are one static ability: `attached_keyword`
+//! and `attached_goad`, whose goading player is this Aura's controller for
+//! as long as it is attached (CR 701.15b). "{1}{W}: Exile enchanted
+//! creature" is the Aura's own activated ability, so its controller is the
+//! one who can activate it.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Redemption Arc");
@@ -37,62 +35,41 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature has indestructible and is goaded."
+    let attached = vec![
+        ContinuousEffect::attached_keyword(NULL_OBJECT_ID, KeywordAbility::Indestructible, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_goad(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(attached)
             .with_enchant(TargetFilter::Creature)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{1}{W}: Exile enchanted creature.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{1}{W}").expect("valid cost"),
+                    ..Default::default()
+                },
                 target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: exile_host,
             }),
     )
 }
 
-fn etb_install(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "and is goaded" has no demonstrated keyword/effect.
-    vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_keyword(
-                trig.source,
-                KeywordAbility::Indestructible,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_activated(
-                trig.source,
-                ActivatedAbilityDef {
-                    text: "{1}{W}: Exile enchanted creature.".into(),
-                    cost: ActivationCost {
-                        mana_cost: ManaCost::parse("{1}{W}").expect("valid cost"),
-                        ..Default::default()
-                    },
-                    target_requirements: Vec::new(),
-                    is_mana_ability: false,
-                    is_loyalty_ability: false,
-                    activation_zone: ActivationZone::Battlefield,
-                    is_instant_speed: true,
-                    face_gate: None,
-                    effect: exile_host,
-                },
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
-}
-
+/// "{1}{W}: Exile enchanted creature." The Aura's own ability: its
+/// controller activates it, not the creature's.
 fn exile_host(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ExilePermanent { target: ctx.source }]
+    let Some(host) = state.objects.get(ctx.source).and_then(|o| o.attached_to) else {
+        return Vec::new();
+    };
+    vec![Effect::ExilePermanent { target: host }]
 }
