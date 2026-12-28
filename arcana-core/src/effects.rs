@@ -2648,6 +2648,7 @@ impl Effect {
                         crate::triggers::GrantedTrigger {
                             def: (**ability).clone(),
                             duration: *duration,
+                            printed: false,
                         });
                 }
             }
@@ -3588,6 +3589,7 @@ impl TokenDefinition {
             is_fortification: false,
             // Tokens are never Sagas.
             saga_final_chapter: None,
+            lost_printed_abilities: false,
             every_creature_type: self.keywords.contains(
                 &KeywordAbility::Changeling),
             // Tokens aren't cast, so "can't be countered" never applies.
@@ -4292,6 +4294,7 @@ fn mint_one_token(
                     crate::triggers::GrantedTrigger {
                         def,
                         duration: crate::layers::Duration::WhileSourceOnBattlefield,
+                        printed: true,
                     });
             }
         }
@@ -4688,6 +4691,7 @@ fn create_emblem(
                     crate::triggers::GrantedTrigger {
                         def,
                         duration: crate::layers::Duration::Permanent,
+                        printed: true,
                     });
             }
         }

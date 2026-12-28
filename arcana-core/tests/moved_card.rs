@@ -236,6 +236,7 @@ fn a_looped_return_over_the_dying_card_finds_it() {
             target_requirements: Vec::new(),
         },
         duration: arcana_core::layers::Duration::EndOfTurn,
+        printed: false,
     });
     let b = add(&mut s, &reg, 0, bolt, Zone::Hand(0));
     let s = cast_at(s, &reg, b, g);

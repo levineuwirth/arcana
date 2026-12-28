@@ -201,6 +201,10 @@ fn object_filter_mut(requirement: &mut crate::targets::TargetRequirement) -> Opt
 pub struct GrantedTrigger {
     pub def: TriggeredAbilityDef,
     pub duration: crate::layers::Duration,
+    /// Is it the object's own, from its token's or emblem's definition,
+    /// rather than granted by an effect? Then it goes with the object's
+    /// printed abilities ([`crate::state::GameState::has_printed_abilities`]).
+    pub printed: bool,
 }
 
 /// Trigger ids for granted abilities start here, keeping them clear of

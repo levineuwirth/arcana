@@ -551,7 +551,7 @@ impl GameState {
     /// Is replacement effect `e` inactive right now — either because it is
     /// face-gated and its source is showing another face (CR 712), or because
     /// it is a printed static replacement whose source has lost all abilities
-    /// (CR 613.6) or transformed away from the face that defined it?
+    /// (CR 613.6), or its printed ones, or transformed away from the face that defined it?
     #[inline]
     pub(crate) fn is_replacement_suppressed(&self, e: &ReplacementEffect) -> bool {
         if let ReplacementDuration::WhileSourceShowsFace(face) = e.duration {
@@ -564,7 +564,7 @@ impl GameState {
             }
         }
         if let Some(&(_, installed_face, _, _)) = self.printed_replacement_tags.get(&e.id) {
-            if self.has_lost_all_abilities(e.source) {
+            if self.has_lost_all_abilities(e.source) || !self.has_printed_abilities(e.source) {
                 return true;
             }
             if e.duration == ReplacementDuration::WhileSourceOnBattlefield

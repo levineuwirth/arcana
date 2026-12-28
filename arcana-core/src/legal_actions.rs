@@ -81,10 +81,14 @@ use crate::zones::Zone;
 fn cast_restrictions(
     state: &GameState, player: PlayerId, registry: &CardRegistry,
 ) -> Vec<crate::registry::CastRestriction> {
-    state.objects.objects_in_zone(Zone::Battlefield)
-        .filter(|obj| obj.controller == player)
-        .filter_map(|obj| registry.get(obj.card_id)?.cant_cast)
-        .collect()
+    let permanents = state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|obj| obj.controller == player);
+    if state.may_take_printed_abilities() {
+        return permanents.filter(|obj| state.has_printed_abilities(obj.id))
+            .filter_map(|obj| registry.get(obj.card_id)?.cant_cast)
+            .collect();
+    }
+    permanents.filter_map(|obj| registry.get(obj.card_id)?.cant_cast).collect()
 }
 
 /// Enumerate every legal [`Action`] for the current priority-holder.
@@ -2972,13 +2976,16 @@ fn count_mana_abilities(
     obj: &crate::objects::GameObject,
     registry: &CardRegistry,
 ) -> usize {
-    let reg_n = registry.get(obj.card_id).map_or(0, |d|
-        d.activated_abilities.iter().filter(|a| a.is_mana_ability).count());
-    let intr_n = obj.intrinsic_activated_abilities.iter()
-        .filter(|a| a.is_mana_ability).count();
+    let mut printed_n = 0;
+    if state.has_printed_abilities(obj.id) {
+        printed_n += registry.get(obj.card_id).map_or(0, |d|
+            d.activated_abilities.iter().filter(|a| a.is_mana_ability).count());
+        printed_n += obj.intrinsic_activated_abilities.iter()
+            .filter(|a| a.is_mana_ability).count();
+    }
     let granted_n = state.granted_activated_for(obj.id).iter()
         .filter(|a| a.is_mana_ability).count();
-    reg_n + intr_n + granted_n + basic_land_type_abilities(state, registry, obj).len()
+    printed_n + granted_n + basic_land_type_abilities(state, registry, obj).len()
 }
 
 /// Does `player` control an UNTAPPED flexible mana source (≥2 mana
@@ -3002,9 +3009,10 @@ fn has_nonmana_activated_ability(
     obj: &crate::objects::GameObject,
     registry: &CardRegistry,
 ) -> bool {
-    registry.get(obj.card_id).is_some_and(|d|
+    (registry.get(obj.card_id).is_some_and(|d|
         d.activated_abilities.iter().any(|a| !a.is_mana_ability))
-        || obj.intrinsic_activated_abilities.iter().any(|a| !a.is_mana_ability)
+        || obj.intrinsic_activated_abilities.iter().any(|a| !a.is_mana_ability))
+        && state.has_printed_abilities(obj.id)
         || state.granted_activated_for(obj.id).iter().any(|a| !a.is_mana_ability)
 }
 
@@ -3444,7 +3452,9 @@ static BASIC_LAND_TYPE_ABILITIES: std::sync::LazyLock<[(&str, crate::registry::A
 /// the rules' order. A land's printed basic land types are left out: its
 /// card already prints their abilities (a Swamp's `{T}: Add {B}`, a
 /// shock land's two), so a Swamp that Urborg, Tomb of Yawgmoth makes a
-/// Swamp again does not gain a second one. Read from the computed
+/// Swamp again does not gain a second one. A land that has lost its
+/// printed abilities has them by its types alone, printed or not (CR
+/// 305.7). Read from the computed
 /// subtypes, so a land has these while an effect gives it the type and
 /// not after. Empty off the battlefield, for a permanent that is not a
 /// land now, for one aimed at by a "loses all abilities" effect, and,
@@ -3471,7 +3481,7 @@ pub(crate) fn basic_land_type_abilities(
     let interner = registry.interner();
     BASIC_LAND_TYPE_ABILITIES.iter().filter_map(|(name, ability)| {
         let ty = interner.lookup(name)?;
-        (chars.subtypes.contains(ty) && !obj.characteristics.subtypes.contains(ty))
+        (chars.subtypes.contains(ty) && (!obj.characteristics.subtypes.contains(ty) || chars.lost_printed_abilities))
             .then_some(ability)
     }).collect()
 }
@@ -3620,7 +3630,17 @@ fn ability_is_activatable(
             return false;
         }
     }
-    true
+    // Its card's or token's own abilities come first in the index, and they
+    // may have been taken from it (CR 305.7).
+    !state.may_take_printed_abilities()
+        || ability_index >= printed_ability_count(obj, reg)
+        || state.has_printed_abilities(obj.id)
+}
+
+/// The abilities `obj` has by its card's or token's definition: the first in
+/// the flat ability index, whether it still has them or not.
+fn printed_ability_count(obj: &crate::objects::GameObject, registry: &CardRegistry) -> usize {
+    registry.get(obj.card_id).map_or(0, |d| d.activated_abilities.len()) + obj.intrinsic_activated_abilities.len()
 }
 
 fn build_additional_costs(
@@ -7034,5 +7054,30 @@ mod tests {
             assert!(!playable_cards(&s, 0, &reg).contains(&spell),
                 "a Red-only source can't pay {{W}} — spell not playable");
         }
+    }
+
+    /// A1.5iw: a land that has lost its printed abilities (CR 305.7) is no
+    /// flexible source by them, and has no ability to look for a payment for.
+    #[test]
+    fn a_land_without_its_text_is_no_flexible_source() {
+        use crate::registry::{ActivatedAbilityDef, CardDefinition};
+        let mut reg = CardRegistry::new();
+        let [white, blue, ..] = &*BASIC_LAND_TYPE_ABILITIES;
+        let other = ActivatedAbilityDef { is_mana_ability: false, ..white.1.clone() };
+        let land = Characteristics { types: TypeLine::LAND.into(), ..Default::default() };
+        let card = reg.register(CardDefinition::new(reg.interner().lookup("Plains").unwrap(), land.clone())
+            .with_activated_ability(white.1.clone()).with_activated_ability(blue.1.clone())
+            .with_activated_ability(other));
+        let mut s = GameState::new(2, 0);
+        let id = state_put_with_card(&mut s, 0, Zone::Battlefield, land, card);
+        let has = |s: &GameState| {
+            let obj = s.objects.get(id).unwrap();
+            (count_mana_abilities(s, obj, &reg), has_nonmana_activated_ability(s, obj, &reg))
+        };
+        assert_eq!(has(&s), (2, true));
+        let island = SubtypeSet([reg.interner().lookup("Island").unwrap()].into_iter().collect());
+        s.add_continuous_effect(crate::layers::ContinuousEffect::set_land_types(
+            id, id, island, crate::layers::Duration::EndOfTurn));
+        assert_eq!(has(&s), (1, false), "the Island's {{T}}: Add {{U}}");
     }
 }
