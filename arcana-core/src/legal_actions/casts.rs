@@ -215,7 +215,7 @@ fn castable_from_there(
         CastModifier::Flashback => obj.zone == Zone::Graveyard(player),
         CastModifier::Madness => from_exile(obj.madness_pending),
         CastModifier::AdventureCreature => from_exile(obj.adventure_exile_pending),
-        CastModifier::ImpulsePlay => from_exile(obj.impulse_play_pending),
+        CastModifier::ImpulsePlay => from_exile(obj.play_from_exile.is_some()),
         CastModifier::TopOfLibrary =>
             state.player(player).library_top_to_bottom.first() == Some(&obj.id)
                 && state.can_play_from_top_of_library(player),

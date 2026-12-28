@@ -362,6 +362,39 @@ impl ObjectArena {
 // GameObject
 // =============================================================================
 
+/// How long a card may be played from exile.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum PlayUntil {
+    /// "You may play that card this turn."
+    EndOfTurn,
+    /// "Until the end of your next turn, you may play that card."
+    EndOfYourNextTurn,
+}
+
+/// Leave for a card's owner to play it from exile. It is played by the usual
+/// rules: at a time its type allows, for its costs, and a land for one of the
+/// turn's land plays.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct PlayFromExile {
+    /// "Play" is to cast it, or to play it as a land (CR 601.1a); "cast" is
+    /// not to play a land.
+    pub lands: bool,
+    pub until: PlayUntil,
+    /// The number of the turn it was given in.
+    pub since: u32,
+}
+
+impl PlayFromExile {
+    /// Does it end with turn number `turn`? `own` says that turn is the
+    /// owner's.
+    pub fn ends_with(self, turn: u32, own: bool) -> bool {
+        match self.until {
+            PlayUntil::EndOfTurn => true,
+            PlayUntil::EndOfYourNextTurn => own && turn > self.since,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GameObject {
     pub id: ObjectId,
@@ -522,16 +555,14 @@ pub struct GameObject {
     /// battlefield creature is an ordinary object with no adventure
     /// residue.
     pub adventure_exile_pending: bool,
-    /// CR 601.3e — impulse-play marker. Set on a card that
-    /// [`crate::effects::Effect::ImpulseExile`] sent to [`Zone::Exile`]
-    /// ("exile the top N cards of your library; you may play them until
-    /// end of turn"). While flagged, [`crate::legal_actions`] emits a
-    /// [`crate::actions::CastModifier::ImpulsePlay`] cast path for the
-    /// object at its printed cost (a pure zone override, like
-    /// [`Self::adventure_exile_pending`]). Cleared at end of turn by
-    /// `cleanup_step` (the permission lapses; the card stays in exile)
-    /// and dropped on re-id so a card that IS played leaves clean.
-    pub impulse_play_pending: bool,
+    /// Its owner may play it from [`Zone::Exile`], where an effect put it
+    /// ([`crate::effects::Effect::ExileTopMayPlay`],
+    /// [`crate::effects::Effect::ImpulseExile`]). It is cast as
+    /// [`crate::actions::CastModifier::ImpulsePlay`] at its own cost, like
+    /// [`Self::adventure_exile_pending`], or played as a land. `cleanup_step`
+    /// ends it, and the card stays in exile. Dropped on re-id, so a card that
+    /// is played leaves clean.
+    pub play_from_exile: Option<PlayFromExile>,
     /// Per-object activated abilities populated at object-creation time
     /// when the card isn't a registry-resident definition. Used by the
     /// token-mint path for commodity tokens (Treasure / Clue / Food /
@@ -621,7 +652,7 @@ impl GameObject {
             exerted_by: 0,
             is_commander: false,
             adventure_exile_pending: false,
-            impulse_play_pending: false,
+            play_from_exile: None,
             visible_face: 0,
             default_face_characteristics: None,
             back_face_characteristics: None,
@@ -862,9 +893,9 @@ impl GameObject {
         // keeps the post-exile object from carrying stale adventure
         // residue into the battlefield.
         self.adventure_exile_pending = false;
-        // Impulse-play permission is likewise zone-local: dropping it on
-        // re-id keeps a played card from carrying the marker onward.
-        self.impulse_play_pending = false;
+        // Leave to play it from exile is likewise zone-local: dropping it on
+        // re-id keeps a played card from carrying it onward.
+        self.play_from_exile = None;
         // Granted triggered abilities are zone-local — a creature that
         // changes zones sheds runtime grants (CR 603.2e / 611.2g).
         self.granted_triggered_abilities.clear();

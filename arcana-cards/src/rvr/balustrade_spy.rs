@@ -4,11 +4,6 @@
 //! "When this creature enters, target player reveals cards from the top
 //! of their library until they reveal a land card, then puts those
 //! cards into their graveyard."
-//!
-//! Modeled with RevealUntil (reveal until a land, rest to graveyard).
-//! Fidelity gap: RevealDest has no Graveyard variant, so the revealed
-//! land itself goes to hand rather than the graveyard; the nonland
-//! cards above it are milled correctly.
 
 use arcana_core::effects::{DigRest, Effect, KeywordAbility, RevealDest};
 use arcana_core::mana::ManaCost;
@@ -65,7 +60,7 @@ fn mill_until_land(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
     vec![Effect::RevealUntil {
         player: *p,
         filter: ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
-        found_dest: RevealDest::Hand,
+        found_dest: RevealDest::Graveyard,
         rest: DigRest::Graveyard,
         max_reveal: None,
     }]

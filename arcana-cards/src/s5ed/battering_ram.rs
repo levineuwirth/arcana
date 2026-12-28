@@ -5,8 +5,18 @@
 //! until end of combat.
 //! Whenever this creature becomes blocked by a Wall, destroy that Wall at
 //! end of combat.
+//!
+//! The Wall's destruction is scheduled for the next end of combat as this
+//! creature's own delayed ability about each Wall blocking it
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
+//! GAP: blocked by several such creatures, this is one trigger that makes a
+//! delayed ability for each, where the rules give one trigger for each
+//! (CR 509.3d, A1.5kk).
+//! GAP: the kind of creature is read again as the trigger resolves, so one
+//! that changed kind in between is left out; the rules read it as blockers
+//! are declared (CR 509.3f).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -83,16 +93,21 @@ fn gain_banding(
     }]
 }
 
+/// "Destroy that Wall at end of combat": this creature's delayed ability, one
+/// for each Wall blocking it.
 fn destroy_blocking_wall(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "at end of combat" timing is not expressible (DelayedAction has no
-    // end-of-combat window nor a Destroy action); the Wall is destroyed
-    // immediately on resolution.
-    let Some(id) = trig.other_combatant() else {
-        return Vec::new();
-    };
-    vec![Effect::DestroyPermanent { target: id }]
+    script::other_combatants(state, trig, &script::subtype_filter(reg, "Wall"))
+        .into_iter()
+        .map(|creature| Effect::DelayedActionOn {
+            source: trig.source,
+            affected: creature,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            action: DelayedAction::Destroy,
+        })
+        .collect()
 }

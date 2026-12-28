@@ -6,8 +6,13 @@
 //! at end of combat."
 //! "Threshold — As long as there are seven or more cards in your graveyard, all
 //! creatures able to block this creature do so."
+//!
+//! The destruction is scheduled for the next end of combat as this
+//! creature's own delayed ability about the creature it damaged
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -58,14 +63,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // activated ability — not expressible with the demonstrated API.
 }
 
+/// "Destroy that creature at end of combat": this creature's delayed ability
+/// about the creature it dealt the damage to (`Effect::DelayedActionOn`).
 fn destroy_damaged_creature(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no PendingTrigger accessor exposes the damaged CREATURE's ObjectId for a
-    // DamageDealt trigger (only damaged_player), and there is no "at end of combat"
-    // DelayedWhen window — so "destroy that creature at end of combat" cannot be
-    // expressed.
-    Vec::new()
+    let GameEvent::DamageDealt { target: DamageTarget::Object(creature), .. } = &trig.trigger_event
+    else {
+        return Vec::new();
+    };
+    vec![Effect::DelayedActionOn {
+        source: trig.source,
+        affected: *creature,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
+    }]
 }

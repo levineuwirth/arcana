@@ -3,10 +3,9 @@
 //! Defiant Vanguard — `{2}{W}` 2/2 Human Rebel.
 //!
 //! * When this creature blocks, at end of combat, destroy it and all
-//!   creatures it blocked this turn. (GAP: no end-of-combat delayed
-//!   scheduling — `DelayedWhen` has no EndOfCombat — and `DelayedAction`
-//!   only acts on the source itself, so the "destroy all creatures it
-//!   blocked" enumeration is unexpressible.)
+//!   creatures it blocked this turn. (GAP, not written: the engine knows
+//!   who blocks whom only while both are in the combat; it keeps no record
+//!   of "the creatures it blocked this turn".)
 //! * {5}, {T}: Search your library for a Rebel permanent card with mana
 //!   value 4 or less, put it onto the battlefield, then shuffle.
 
@@ -75,8 +74,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn block_destroy(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     // GAP: "at end of combat, destroy it and all creatures it blocked
-    // this turn" — no EndOfCombat delayed-when, and DelayedAction only
-    // acts on the source, so the multi-target destruction is unexpressible.
+    // this turn" — no record of the creatures a creature blocked this turn
+    // (see the header).
     Vec::new()
 }
 

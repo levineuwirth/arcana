@@ -82,14 +82,13 @@ pub enum CastModifier {
     /// battlefield; the re-id on the zone change drops the flag so
     /// the battlefield object is a clean creature.
     AdventureCreature,
-    /// CR 601.3e — play a card from impulse-exile ("you may play it
-    /// until end of turn"). Source must be in exile with
-    /// `impulse_play_pending=true` and belong to the caster. Mana cost
+    /// Cast a card from exile that an effect lets its owner play
+    /// ([`crate::objects::GameObject::play_from_exile`]). Mana cost
     /// and spell shape are the card's normal characteristics — a pure
     /// zone override exactly like [`Self::AdventureCreature`]: the spell
     /// leaves the stack to its normal destination, and the re-id on the
-    /// zone change drops the flag. (Playing impulse-exiled *lands* is a
-    /// documented partial — only nonland spells are enumerated.)
+    /// zone change drops the leave to play it. A land there is played with
+    /// [`Action::PlayLand`].
     ImpulsePlay,
     /// CR 712.4 — cast the back face of a modal double-faced card
     /// (MDFC) from hand. Both faces are first-class; this modifier
@@ -938,6 +937,10 @@ pub enum ChoiceFollowUp {
     /// overwrites). Mirrors [`Self::AttachProtectionFromChosenColor`] but
     /// targets an arbitrary permanent rather than the choice's source.
     SetColorOfChosen { target: ObjectId, duration: crate::layers::Duration },
+    /// Consume a [`ChoiceResponse::ChooseColor`]: "[target] gains protection
+    /// from the color of your choice until end of turn" (Cartel Aristocrat).
+    /// The color is chosen as the ability resolves (CR 608.2d).
+    GrantProtectionFromChosenColor { target: ObjectId, duration: crate::layers::Duration },
     /// Sacrifice each picked permanent (move to owner's graveyard,
     /// emit [`crate::events::GameEvent::Sacrifice`]).
     Sacrifice { player: PlayerId },

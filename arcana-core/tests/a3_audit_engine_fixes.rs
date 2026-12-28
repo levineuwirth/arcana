@@ -16,7 +16,7 @@ use arcana_core::engine::step;
 use arcana_core::events::MoveCause;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{GameObject, ObjectId};
+use arcana_core::objects::{GameObject, ObjectId, PlayFromExile, PlayUntil};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::turn::{Phase, Step};
@@ -115,7 +115,7 @@ fn a_modal_card_is_cast_from_impulse_exile() {
     let r = registry();
     let mut s = table(&r, 0, Phase::PreCombatMain, Step::Main);
     let slag = add(&mut s, &r, 0, SLAGSTORM, Zone::Exile);
-    s.objects.get_mut(slag).unwrap().impulse_play_pending = true;
+    s.objects.get_mut(slag).unwrap().play_from_exile = Some(PlayFromExile { lands: false, until: PlayUntil::EndOfTurn, since: 0 });
     s.player_mut(0).mana_pool.add_mana(ManaColor::Red, 3, 0);
     each_mode_casts(&s, &r, slag, CastModifier::ImpulsePlay);
 }

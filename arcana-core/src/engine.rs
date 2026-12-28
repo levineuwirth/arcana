@@ -1040,9 +1040,15 @@ pub(crate) fn apply_resolution_choice(
                             crate::types::ColorSet::from(*color),
                             duration));
                 }
-                other => panic!("apply_resolution_choice: ChooseColor follow-up \
-                                 must be AttachProtectionFromChosenColor or \
-                                 SetColorOfChosen, got {other:?}"),
+                crate::actions::ChoiceFollowUp::GrantProtectionFromChosenColor { target, duration } => {
+                    state.add_continuous_effect(
+                        crate::layers::ContinuousEffect::grant_keyword(
+                            target, target,
+                            crate::effects::KeywordAbility::Protection(
+                                crate::effects::ProtectionQuality::Color(*color)),
+                            duration));
+                }
+                other => panic!("apply_resolution_choice: {other:?} doesn't use a color"),
             }
         }
 
@@ -1873,12 +1879,13 @@ fn apply_choice_follow_up_to(
                 "apply_choice_follow_up: AttachProtectionFromChosenColor \
                  should be consumed at the ChoiceKind::ChooseColor dispatch arm");
         }
-        ChoiceFollowUp::SetColorOfChosen { .. } => {
+        other @ (ChoiceFollowUp::SetColorOfChosen { .. }
+            | ChoiceFollowUp::GrantProtectionFromChosenColor { .. }) => {
             // Paired with ChoiceKind::ChooseColor (not PickCards); its
             // dispatch lives inline at the ChooseColor arm in
             // apply_resolution_choice.
             panic!(
-                "apply_choice_follow_up: SetColorOfChosen should be \
+                "apply_choice_follow_up: {other:?} should be \
                  consumed at the ChoiceKind::ChooseColor dispatch arm");
         }
     }
@@ -3514,16 +3521,17 @@ fn cleanup_step(state: &mut GameState) {
     state.expire_end_of_turn_effects();
     state.expire_end_of_turn_replacements();
 
-    // CR 601.3e — impulse-play permission lapses at end of turn. The
-    // cards stay in exile; they just stop being playable.
-    let impulse_ids: Vec<ObjectId> = state.objects
+    // Leave to play a card from exile ends with this turn, or with the
+    // owner's next. The cards stay in exile.
+    let (turn, active) = (state.turn.turn_number, state.active_player());
+    let ended: Vec<ObjectId> = state.objects
         .objects_in_zone(Zone::Exile)
-        .filter(|o| o.impulse_play_pending)
+        .filter(|o| o.play_from_exile.is_some_and(|p| p.ends_with(turn, o.owner == active)))
         .map(|o| o.id)
         .collect();
-    for id in impulse_ids {
+    for id in ended {
         if let Some(o) = state.objects.get_mut(id) {
-            o.impulse_play_pending = false;
+            o.play_from_exile = None;
         }
     }
 

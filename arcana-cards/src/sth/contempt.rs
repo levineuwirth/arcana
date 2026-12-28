@@ -4,17 +4,16 @@
 //! "Enchant creature. When enchanted creature attacks, return it and this
 //! Aura to their owners' hands at end of combat."
 //!
-//! Host-attacks trigger (`AttachedCreatureDoes { SelfAttacks }`) returns
-//! both the host (`trig.attacking_creature()`) and this Aura
-//! (`trig.source`) to their owners' hands. GAP: the return happens as the
-//! attacks trigger resolves, not at end of combat. The engine has the
-//! timing (`DelayedWhen::NextEndOfCombat`); what is missing is one delayed
-//! ability that returns two objects, the creature and this Aura.
+//! Host-attacks trigger (`AttachedCreatureDoes { SelfAttacks }`) schedules
+//! one delayed ability of this Aura's for the next end of combat
+//! (`Effect::ScheduleDelayedEffectOn`), which returns the creature that
+//! attacked and this Aura, each only if it is still the object it was.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
@@ -56,14 +55,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn bounce_both(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: both return as the attacks trigger resolves. One delayed ability
-    // at end of combat would have to carry two objects (see the header).
-    let mut effects = Vec::new();
-    if let Some(host) = trig.attacking_creature() {
-        effects.push(Effect::ReturnToHand { target: host });
-    }
-    effects.push(Effect::ReturnToHand { target: trig.source });
-    effects
+    let Some(host) = trig.attacking_creature() else {
+        return Vec::new();
+    };
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: trig.source,
+        affected: host,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        effect: return_both,
+    }]
+}
+
+/// The delayed ability, at end of combat: "return it and this Aura to their
+/// owners' hands". Either one that has left the battlefield since is a new
+/// object and stays where it is (CR 400.7).
+fn return_both(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    trig.affected
+        .into_iter()
+        .chain([trig.source])
+        .filter(|id| script::still_on_battlefield(state, *id))
+        .map(|target| Effect::ReturnToHand { target })
+        .collect()
 }

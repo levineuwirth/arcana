@@ -5,8 +5,8 @@
 //! of turn. Return that creature to its owner's hand at end of combat."
 //!
 //! The return is a delayed `ReturnToHand` at the next end of combat
-//! (`DelayedWhen::NextEndOfCombat`). GAP: the delayed ability's source is the
-//! target creature, not this one.
+//! (`DelayedWhen::NextEndOfCombat`), as this creature's delayed ability about
+//! the target creature (`Effect::DelayedActionOn`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -78,8 +78,9 @@ fn attack_pump_trample(
             duration: Duration::EndOfTurn,
             keywords: vec![KeywordAbility::Trample],
         },
-        Effect::DelayedAction {
-            source: *id,
+        Effect::DelayedActionOn {
+            source: trig.source,
+            affected: *id,
             controller: trig.controller,
             when: DelayedWhen::NextEndOfCombat,
             action: DelayedAction::ReturnToHand,

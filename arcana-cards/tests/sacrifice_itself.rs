@@ -24,7 +24,7 @@ const ANOTHER: &[&str] = &[
     "Aron, Benalia's Ruin", "Ayara, First of Locthwain", "Ayara, Widow of the Realm",
     "Ayli, Eternal Pilgrim", "Baron Bertram Graywater", "Barrage Tyrant", "Black Oak of Odunos",
     "Bloated Processor", "Body Dropper", "Bogardan Dragonheart", "Boneyard Desecrator",
-    "Bontu the Glorified", "Broadside Bombardiers", "Butcher of the Horde", "Catapult Fodder",
+    "Bontu the Glorified", "Broadside Bombardiers", "Butcher of the Horde", "Cartel Aristocrat", "Catapult Fodder",
     "Chained Brute", "Chronomancer", "Cleaver Skaab", "Commissar Severina Raine", "Corpse Blockade",
     "Demon of Fate's Design", "Denethor, Ruling Steward", "Dina, Soul Steeper",
     "Diversion Specialist", "Dreadmalkin", "Eater of Hope", "Ecstatic Awakener",
@@ -64,11 +64,11 @@ const PLAIN: &[&str] = &[
     "Biolume Egg", "Birchlore Rangers", "Bjorna, Nightfall Alchemist", "Black Carriage",
     "Blighted Shaman", "Blood Aspirant", "Bloodboil Sorcerer", "Bloodsoaked Altar", "Bog Glider",
     "Bog Naughty", "Boiling Rock Rioter", "Bosco, Just a Bear", "Bramblesnap",
-    "Breya, Etherium Shaper", "Brine Shaman", "Brood Butcher",
+    "Breya's Apprentice", "Breya, Etherium Shaper", "Brine Shaman", "Brood Butcher",
     "Cabal Patriarch", "Captivating Vampire", "Caregiver", "Carnage Altar", "Carrion Feeder",
     "Cateran Overlord", "Cauldron Familiar", "Cephalid Scout", "Chittering Witch",
     "Citanul Stalwart", "Claws of Gix", "Clickslither", "Cloudgoat Ranger", "Coffin Puppets",
-    "Crackleburr", "Crookclaw Elder", "Cryptbreaker", "Deathless Ancient", "Deathless Behemoth",
+    "Crackleburr", "Crookclaw Elder", "Cryptbreaker", "Dark-Dweller Oracle", "Deathless Ancient", "Deathless Behemoth",
     "Deathspore Thallid", "Defiant Salvager", "Devouring Strossus", "Devouring Swarm",
     "Dimir House Guard", "Dreamwinder", "Drowner of Hope", "Dust Bowl", "Dutiful Griffin",
     "Earthquake Dragon", "Ebon Praetor", "Eladamri, Korvecdal", "Eldrazi Ravager",
@@ -116,7 +116,7 @@ const PLAIN: &[&str] = &[
     "Shimmer Dragon", "Siege-Gang Commander", "Siege-Gang Lieutenant",
     "Silvar, Devourer of the Free", "Skeletal Kathari", "Skeletal Vampire", "Skirk Fire Marshal",
     "Skirk Prospector", "Skirsdag Cultist", "Skull Catapult", "Skystrike Officer", "Slag Strider",
-    "Slimefoot and Squee", "Sling-Gang Lieutenant", "Sophia, Dogged Detective",
+    "Slimefoot and Squee", "Sling-Gang Lieutenant", "Sloppity Bilepiper", "Sophia, Dogged Detective",
     "Spawn-Gang Commander", "Spitting Spider", "Springleaf Drum", "Sprouting Goblin",
     "Squirrel Wrangler", "Stormwatch Eagle", "Sunstone",
     "Sweettooth Witch", "Templar Knight", "Tempting Witch",
@@ -127,10 +127,10 @@ const PLAIN: &[&str] = &[
     "Thoughtpicker Witch", "Throne of Geth", "Tomb Tyrant",
     "Towering Titan", "Toxrill, the Corrosive", "Tradewind Rider", "Transmogrant Altar",
     "Trap Digger", "Trenching Steed", "Troubled Healer", "Turntimber Sower", "Uktabi Kong",
-    "Uktabi Wildcats", "Unshakable Tail", "Utopia Mycon", "Uurg, Spawn of Turg", "Valleymaker",
+    "Uktabi Wildcats", "Undercity Informer", "Unshakable Tail", "Utopia Mycon", "Uurg, Spawn of Turg", "Valleymaker",
     "Vampiric Rites", "Veko, Death's Doorkeeper", "Vish Kal, Blood Arbiter",
     "Vitaspore Thallid", "Vodalian Hexcatcher", "Vodalian War Machine", "Voidmage Prodigy",
-    "Wake of Vultures", "Wall of Mulch", "Warden of the Inner Sky", "Whirler Rogue",
+    "Wake of Vultures", "Wall of Mulch", "Warden of the Inner Sky", "Warehouse Thief", "Whirler Rogue",
     "Wick, the Whorled Mind", "Wicked Wolf", "Witch's Cauldron", "Witch's Oven", "World Breaker",
     "Zada's Commando", "Zombie Trailblazer", "Zuran Orb",
 ];
@@ -290,9 +290,11 @@ fn a_card_pays_with_itself_unless_it_says_another() {
     // 222 since A1.5md: Rune-Brand Juggler asks for a suspected creature, which
     // it is not here, and Viscerid Drone's two costs, a creature "and a Swamp",
     // are left out; 244 since Koma and Toski's ability is, for its effect.
-    // 224 and 246 since A1.5mo: Breya's Apprentice's is left out, and Thelonite
-    // Druid, Thoughtpicker Witch and Cleaver Skaab have theirs.
-    assert_eq!((paid, kept), (224, 246), "both seats, every cost the card's own type could pay");
+    // 236 and 248 since A1.5mo: Thelonite Druid, Thoughtpicker Witch, Cleaver
+    // Skaab, Dark-Dweller Oracle, Sloppity Bilepiper, Undercity Informer,
+    // Warehouse Thief and Cartel Aristocrat have theirs, and Breya's Apprentice
+    // one for each of its two modes.
+    assert_eq!((paid, kept), (236, 248), "both seats, every cost the card's own type could pay");
     not_offered.sort(); not_offered.dedup();
     assert_eq!(not_offered, NOT_OFFERED);
 }

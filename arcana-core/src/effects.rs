@@ -37,7 +37,7 @@
 
 use crate::events::{DamageTarget, GameEvent, MoveCause};
 use crate::layers::Duration;
-use crate::objects::{Characteristics, GameObject, ObjectId};
+use crate::objects::{Characteristics, GameObject, ObjectId, PlayFromExile, PlayUntil};
 use crate::state::GameState;
 use crate::targets::{CmcCondition, ObjectFilter};
 use crate::types::*;
@@ -314,6 +314,21 @@ pub enum Effect {
         controller: PlayerId,
         token: TokenDefinition,
         supertypes: crate::types::SupertypeSet,
+    },
+    /// "Create a token that's (tapped and) attacking. Sacrifice that token
+    /// at end of combat" (Gemini Engine, Kavaron Harrier, Mordor
+    /// Trebuchet). The token enters attacking as for
+    /// [`Self::CreateTokenTappedAttacking`], tapped or not as printed, and
+    /// a one-shot delayed trigger at the beginning of the next end of
+    /// combat step has the ability's controller sacrifice it
+    /// ([`DelayedAction::Sacrifice`]). `source` is the creating ability's
+    /// source and stays the delayed trigger's (CR 603.7e); the token is
+    /// what it acts on.
+    CreateTokenAttackingSacEoc {
+        source: ObjectId,
+        controller: PlayerId,
+        token: TokenDefinition,
+        tapped: bool,
     },
     /// Move `target` (from hand / library / graveyard — wherever it
     /// is) onto the battlefield TAPPED AND ATTACKING under
@@ -746,16 +761,18 @@ pub enum Effect {
         action: PickAction,
     },
 
-    /// CR 601.3e — impulse draw: "exile the top `count` cards of
-    /// `player`'s library. Until end of turn, you may play them." Moves
-    /// the top `count` cards to exile and flags each
-    /// `impulse_play_pending`, which opens the
-    /// [`crate::actions::CastModifier::ImpulsePlay`] enumeration in
-    /// `legal_actions` for nonland spells; `cleanup_step` clears the
-    /// flags at end of turn (the cards stay in exile). Playing exiled
-    /// *lands* is a documented partial — only nonland spells are
-    /// currently enumerated.
+    /// "Exile the top `count` cards of your library. You may cast them this
+    /// turn": spells only, no lands. "You may play them" is
+    /// [`Self::ExileTopMayPlay`]. Many cards that say so still use this one,
+    /// and can't play a land they exile (A1.5nu).
     ImpulseExile { player: PlayerId, count: u32 },
+    /// "Exile the top `count` cards of your library. Until [`until`], you may
+    /// play them" (Dark-Dweller Oracle, Warehouse Thief), a land among them
+    /// too. `player` is whose library it is and who may play them
+    /// ([`crate::objects::GameObject::play_from_exile`]).
+    ///
+    /// [`until`]: crate::objects::PlayUntil
+    ExileTopMayPlay { player: PlayerId, count: u32, until: PlayUntil },
     /// Oblivion Ring / Banishing Light: "exile target [permanent]
     /// until [source] leaves the battlefield" (the modern one-ability
     /// templating, CR 603.6e). Moves `target` to exile and stamps the
@@ -886,6 +903,22 @@ pub enum Effect {
     /// snapshot, so the fn runs even if `source` has left play.
     ScheduleDelayedEffect {
         source: ObjectId,
+        controller: PlayerId,
+        when: DelayedWhen,
+        effect: crate::triggers::EffectFn,
+    },
+    /// [`Self::ScheduleDelayedEffect`] for a delayed ability that acts on
+    /// another object: "this creature deals 1 damage to that creature at
+    /// end of combat" (Sawtooth Ogre), "gain control of that creature at
+    /// end of combat" (Tolarian Entrancer). `source` is the source of the
+    /// ability that makes the delayed one and stays its source (CR
+    /// 603.7e); `affected` is "that creature", which `effect` reads from
+    /// [`crate::triggers::PendingTrigger::affected`]. The object is
+    /// tracked by id: one that has left the battlefield by then is a new
+    /// object, and `effect` has to find it gone (CR 400.7).
+    ScheduleDelayedEffectOn {
+        source: ObjectId,
+        affected: ObjectId,
         controller: PlayerId,
         when: DelayedWhen,
         effect: crate::triggers::EffectFn,
@@ -1067,7 +1100,11 @@ pub enum Effect {
     /// blink/flicker and dies-on-target rider family: "exile target
     /// creature, return it at the beginning of the next end step",
     /// "when that creature dies, …". Registers a [`DelayedTrigger`]
-    /// internally; `source` is the object the delayed action acts on.
+    /// internally; `source` is the object the delayed action acts on,
+    /// which makes it the delayed trigger's source as well. That is right
+    /// when a permanent schedules something for itself ("sacrifice it at
+    /// end of combat"); for another object write
+    /// [`Self::DelayedActionOn`].
     /// (Does not cover "create a token, sacrifice it at end of turn"
     /// — the token id isn't available to the resolver; that stays a
     /// documented GAP.)
@@ -1077,10 +1114,13 @@ pub enum Effect {
         when: DelayedWhen,
         action: DelayedAction,
     },
-    /// Engine-produced only: a [`Self::DelayedAction`] whose action falls
-    /// on `affected`, the object a resolving ability found its moved card
-    /// became (CR 400.7e), while `source` stays that ability's source
-    /// (CR 603.7e; A1.5bh, A1.5az). Card code writes `DelayedAction`.
+    /// A [`Self::DelayedAction`] whose action falls on `affected` while
+    /// `source` stays the source of the ability that made it (CR 603.7e):
+    /// "whenever this creature blocks a creature, return that creature to
+    /// its owner's hand at end of combat" is the blocker's delayed ability,
+    /// controlled by the blocker's controller, about the attacker. The
+    /// engine also produces it, for the object a resolving ability found
+    /// its moved card became (CR 400.7e; A1.5bh, A1.5az).
     DelayedActionOn {
         source: ObjectId,
         affected: ObjectId,
@@ -1185,6 +1225,9 @@ pub enum NextCastRider {
     Copy,
     /// "copy it twice".
     CopyTwice,
+    /// "has cascade" (Sloppity Bilepiper): as it is cast, its cascade ability
+    /// triggers (CR 702.85a), once for each such effect (CR 702.85c).
+    Cascade,
 }
 
 /// How long a [`Effect::ScheduleFloatingTrigger`] window stays open.
@@ -1327,7 +1370,8 @@ impl Effect {
             | Effect::CreateTokenTapped { token, .. }
             | Effect::CreateTokenAndAttach { token, .. }
             | Effect::CreateTokenTappedAttacking { token, .. }
-            | Effect::CreateTokenTappedAttackingExileEoc { token, .. } => Some(token),
+            | Effect::CreateTokenTappedAttackingExileEoc { token, .. }
+            | Effect::CreateTokenAttackingSacEoc { token, .. } => Some(token),
             _ => None,
         }
     }
@@ -1486,6 +1530,7 @@ impl Effect {
             | Effect::CreateTokenAndAttach { .. }
             | Effect::CreateTokenTappedAttacking { .. }
             | Effect::CreateTokenTappedAttackingExileEoc { .. }
+            | Effect::CreateTokenAttackingSacEoc { .. }
             | Effect::CreateCommodityToken { .. }
             | Effect::Cascade { .. }
             | Effect::Proliferate
@@ -1502,6 +1547,7 @@ impl Effect {
             | Effect::ChooseAnyNumberFromZone { .. }
             | Effect::ChooseNFromZone { .. }
             | Effect::ImpulseExile { .. }
+            | Effect::ExileTopMayPlay { .. }
             | Effect::ExileTopFaceDownLinked { .. }
             | Effect::ExileTopMayCast { .. }
             | Effect::Venture { .. }
@@ -1518,6 +1564,7 @@ impl Effect {
             | Effect::PutFromHandOntoBattlefield { .. }
             | Effect::PutFromHandOntoBattlefieldTappedAttacking { .. }
             | Effect::ScheduleDelayedEffect { .. }
+            | Effect::ScheduleDelayedEffectOn { .. }
             | Effect::InstallReplacementEffect { .. }
             | Effect::ScheduleFloatingTrigger { .. }
             | Effect::ChoosePlayerThen { .. }
@@ -1591,6 +1638,7 @@ impl Effect {
             | Effect::Explore { player, .. }
             | Effect::Discover { player, .. }
             | Effect::ImpulseExile { player, .. }
+            | Effect::ExileTopMayPlay { player, .. }
             | Effect::ExileTopFaceDownLinked { player, .. }
             | Effect::Venture { player, .. }
             | Effect::ExtraTurn { player, .. }
@@ -1664,6 +1712,7 @@ impl Effect {
             | Effect::CreateTokenAndAttach { .. }
             | Effect::CreateTokenTappedAttacking { .. }
             | Effect::CreateTokenTappedAttackingExileEoc { .. }
+            | Effect::CreateTokenAttackingSacEoc { .. }
             | Effect::CreateCommodityToken { .. }
             | Effect::Cascade { .. }
             | Effect::CopySpell { .. }
@@ -1705,6 +1754,7 @@ impl Effect {
             | Effect::AdditionalCombatPhase
             | Effect::CreateEmblem { .. }
             | Effect::ScheduleDelayedEffect { .. }
+            | Effect::ScheduleDelayedEffectOn { .. }
             | Effect::InstallReplacementEffect { .. }
             | Effect::ScheduleFloatingTrigger { .. }
             | Effect::ChoosePlayerThen { .. }
@@ -2128,6 +2178,14 @@ impl Effect {
                     install_delayed_action(
                         state, *source, Some(new_id), *controller,
                         DelayedWhen::NextEndOfCombat, DelayedAction::Exile);
+                }
+            }
+            Effect::CreateTokenAttackingSacEoc { source, controller, token, tapped } => {
+                for new_id in create_token(state, *controller, token) {
+                    enter_attacking(state, new_id, *controller, *tapped);
+                    install_delayed_action(
+                        state, *source, Some(new_id), *controller,
+                        DelayedWhen::NextEndOfCombat, DelayedAction::Sacrifice);
                 }
             }
             Effect::PutOntoBattlefieldTappedAttacking { target, controller } => {
@@ -2636,7 +2694,10 @@ impl Effect {
                 }
             }
             Effect::ImpulseExile { player, count } => {
-                impulse_exile(state, *player, *count);
+                impulse_exile(state, *player, *count, false, PlayUntil::EndOfTurn);
+            }
+            Effect::ExileTopMayPlay { player, count, until } => {
+                impulse_exile(state, *player, *count, true, *until);
             }
             Effect::Venture { player } => {
                 venture(state, *player);
@@ -2744,6 +2805,14 @@ impl Effect {
                 use crate::triggers::DelayedTrigger;
                 state.register_delayed_trigger(DelayedTrigger::one_shot(
                     *source, *controller, when.condition(), *effect));
+            }
+            Effect::ScheduleDelayedEffectOn { source, affected, controller, when, effect } => {
+                if !valid_player(state, *controller) { return; }
+                use crate::triggers::DelayedTrigger;
+                let mut trig = DelayedTrigger::one_shot(
+                    *source, *controller, when.condition(), *effect);
+                trig.affected = Some(*affected);
+                state.register_delayed_trigger(trig);
             }
             Effect::ChoosePlayerThen { chooser, opponents_only, then } => {
                 if !valid_player(state, *chooser) { return; }
@@ -2925,6 +2994,7 @@ impl Effect {
                         next_cast_enters_with_counter,
                     NextCastRider::Copy => next_cast_copy,
                     NextCastRider::CopyTwice => next_cast_copy_twice,
+                    NextCastRider::Cascade => next_cast_cascade,
                 };
                 // source = NULL: the rider isn't tied to a permanent;
                 // the cast spell's id arrives in the firing event.
@@ -3017,6 +3087,15 @@ fn next_cast_copy_twice(
         Effect::CopySpell { target: *object_id },
         Effect::CopySpell { target: *object_id },
     ]
+}
+
+fn next_cast_cascade(
+    _s: &GameState, pt: &crate::triggers::PendingTrigger,
+    _r: &crate::registry::CardRegistry,
+) -> Vec<Effect> {
+    let crate::events::GameEvent::SpellCast { object_id, controller, .. } =
+        &pt.trigger_event else { return Vec::new(); };
+    vec![Effect::Cascade { source: *object_id, controller: *controller }]
 }
 
 // Per-cast callbacks for [`Effect::EachCastThisTurn`]. Delayed
@@ -3412,6 +3491,9 @@ pub enum RevealDest {
     /// "…put it onto the battlefield." (e.g. land/creature ramp such as
     /// Oath of Druids, Bloodbond March).
     Battlefield,
+    /// "…then puts those cards into their graveyard" (Undercity Informer),
+    /// with [`DigRest::Graveyard`] for the rest.
+    Graveyard,
 }
 
 /// One row of an [`Effect::RollDie`] outcome table (CR 706). When the
@@ -4196,7 +4278,13 @@ fn discard_cards(
 /// attacking (these riders fire on attack triggers), falling back to
 /// the lowest-id opponent.
 pub(crate) fn enter_tapped_attacking(state: &mut GameState, id: ObjectId, controller: PlayerId) {
-    state.objects.tap(id);
+    enter_attacking(state, id, controller, true);
+}
+
+/// [`enter_tapped_attacking`], tapped or not: "a token that's attacking"
+/// is untapped unless the effect says "tapped and attacking".
+pub(crate) fn enter_attacking(state: &mut GameState, id: ObjectId, controller: PlayerId, tapped: bool) {
+    if tapped { state.objects.tap(id); }
     let defending_player = state.combat.as_ref().and_then(|c| {
         c.attackers.iter()
             .filter(|a| state.objects.get(a.object_id)
@@ -5121,6 +5209,10 @@ fn reveal_until(
                 state.enter_battlefield(crate::entry::BattlefieldEntry::new(
                     hit, player, MoveCause::SpellResolution));
             }
+            RevealDest::Graveyard => {
+                state.move_object_to_zone(
+                    hit, Zone::Graveyard(owner), crate::events::MoveCause::SpellResolution);
+            }
         }
     }
     // The revealed non-matches (and, on a miss, the entire revealed
@@ -5322,10 +5414,11 @@ fn choose_from_zone(
     );
 }
 
-/// Body of [`Effect::ImpulseExile`]: move the top `count` library cards
-/// to exile and flag each for impulse-play.
-fn impulse_exile(state: &mut GameState, player: PlayerId, count: u32) {
+/// Body of [`Effect::ImpulseExile`] and [`Effect::ExileTopMayPlay`]: move the
+/// top `count` library cards to exile, where their owner may play them.
+fn impulse_exile(state: &mut GameState, player: PlayerId, count: u32, lands: bool, until: PlayUntil) {
     if !valid_player(state, player) || count == 0 { return; }
+    let since = state.turn.turn_number;
     let ids: Vec<ObjectId> = state.player(player)
         .library_top_to_bottom.iter().take(count as usize).copied().collect();
     for id in ids {
@@ -5333,7 +5426,7 @@ fn impulse_exile(state: &mut GameState, player: PlayerId, count: u32) {
             id, Zone::Exile, crate::events::MoveCause::SpellResolution)
         {
             if let Some(o) = state.objects.get_mut(new_id) {
-                o.impulse_play_pending = true;
+                o.play_from_exile = Some(PlayFromExile { lands, until, since });
             }
         }
     }
@@ -6363,10 +6456,41 @@ mod tests {
 
         // Top two are in exile and impulse-flagged; the third stays.
         let flagged: Vec<_> = s.objects.iter()
-            .filter(|o| o.zone == Zone::Exile && o.impulse_play_pending)
+            .filter(|o| o.zone == Zone::Exile && o.play_from_exile.is_some())
             .map(|o| o.id).collect();
         assert_eq!(flagged.len(), 2, "top two exiled + flagged");
         assert_eq!(s.player(0).library_top_to_bottom.len(), 1, "one card left");
+    }
+
+    /// "You may play it" is to play a land too (CR 601.1a), "you may cast it"
+    /// is not, and the check says what the list does.
+    #[test]
+    fn a_land_is_played_from_exile_when_the_words_say_play() {
+        use crate::actions::Action;
+        use crate::legal_actions::{check_action, legal_actions};
+        let reg = crate::registry::CardRegistry::new();
+        for (effect, playable) in [
+            (Effect::ImpulseExile { player: 0, count: 1 }, false),
+            (Effect::ExileTopMayPlay { player: 0, count: 1, until: PlayUntil::EndOfTurn }, true),
+        ] {
+            let mut s = GameState::new(2, 0);
+            s.turn.phase = crate::turn::Phase::PreCombatMain;
+            s.turn.step = crate::turn::Step::Main;
+            s.priority.give_to(0);
+            let id = s.allocate_object_id();
+            let chars = Characteristics { types: TypeLine::LAND.into(), ..Default::default() };
+            s.objects.insert(GameObject::new(id, 0, Zone::Library(0), 3, chars));
+            s.player_mut(0).library_top_to_bottom.push(id);
+            effect.execute(&mut s);
+            let land = s.objects.objects_in_zone(Zone::Exile).next().unwrap().id;
+            let play = Action::PlayLand { object_id: land, mdfc_back: false };
+            assert_eq!(legal_actions(&s, &reg).contains(&play), playable, "{effect:?}");
+            assert_eq!(check_action(&s, &play, &reg).is_ok(), playable, "{effect:?}");
+            // Its owner's to play, and nobody else's.
+            s.turn.active_player = 1;
+            s.priority.give_to(1);
+            assert!(!legal_actions(&s, &reg).contains(&play) && check_action(&s, &play, &reg).is_err());
+        }
     }
 
     #[test]
@@ -9004,6 +9128,49 @@ mod tests {
         assert!(!stays(DelayedAction::ItsControllerSacrifices, 1), "its controller can");
         assert!(!stays(DelayedAction::Destroy, 0));
         assert!(!stays(DelayedAction::Destroy, 1), "destroyed whoever has it");
+    }
+
+    /// A delayed ability about another object keeps the source and the
+    /// controller of the ability that made it (CR 603.7e), in the canned
+    /// form and in the arbitrary one, and hands its effect the object.
+    #[test]
+    fn a_delayed_ability_about_another_object_keeps_its_source() {
+        fn tap_it(
+            _s: &GameState, pt: &crate::triggers::PendingTrigger,
+            _r: &crate::registry::CardRegistry,
+        ) -> Vec<Effect> {
+            pt.affected.map(|target| Effect::Tap { target }).into_iter().collect()
+        }
+        let reg = crate::registry::CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        let maker = put_creature(&mut s, 1, Zone::Battlefield, 0, 3);
+        let other = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        Effect::DelayedActionOn {
+            source: maker, affected: other, controller: 1,
+            when: DelayedWhen::NextEndOfCombat, action: DelayedAction::ReturnToHand,
+        }.execute(&mut s);
+        Effect::ScheduleDelayedEffectOn {
+            source: maker, affected: other, controller: 1,
+            when: DelayedWhen::NextEndOfCombat, effect: tap_it,
+        }.execute(&mut s);
+        assert_eq!(s.delayed_triggers.len(), 2);
+        for t in &s.delayed_triggers {
+            assert_eq!((t.source, t.controller, t.affected), (maker, 1, Some(other)),
+                "the maker's, its controller's, about the other creature");
+            assert!(matches!(t.condition, crate::triggers::TriggerCondition::StepBegins {
+                step: crate::turn::Step::EndCombat, .. }));
+        }
+        let t = s.delayed_triggers[1].clone();
+        let pt = crate::triggers::PendingTrigger {
+            source: t.source, trigger_id: 0, controller: t.controller,
+            trigger_event: GameEvent::StepBegins { step: crate::turn::Step::EndCombat },
+            targets: crate::targets::TargetSelection::new(),
+            effect_override: None,
+            intervening_if: None,
+            affected: t.affected,
+        };
+        let due = (t.effect)(&s, &pt, &reg);
+        assert!(matches!(due[..], [Effect::Tap { target }] if target == other), "{due:?}");
     }
 
     #[test]

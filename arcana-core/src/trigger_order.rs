@@ -120,7 +120,7 @@ fn same_look(state: &GameState, who: PlayerId, a: ObjectId, b: ObjectId) -> bool
         owner, controller, base_controller, zone, card_id, characteristics, counters, attachments, attached_to,
         damage_marked, has_deathtouch_damage, status, madness_pending, linked_exile_source, exiled_with,
         exerted_by, is_commander, visible_face, default_face_characteristics, back_face_characteristics,
-        is_token, is_spell_copy, commodity, adventure_exile_pending, impulse_play_pending,
+        is_token, is_spell_copy, commodity, adventure_exile_pending, play_from_exile,
         intrinsic_activated_abilities, granted_triggered_abilities, colors_paid, kicked,
     } = x;
     let has = |c: &CounterMap, d: &CounterMap| c.iter().all(|(k, n)| d.get(k).copied().unwrap_or(0) == *n);
@@ -136,8 +136,8 @@ fn same_look(state: &GameState, who: PlayerId, a: ObjectId, b: ObjectId) -> bool
             == (&y.damage_marked, &y.has_deathtouch_damage, &y.status, &y.exerted_by, &y.colors_paid, &y.kicked)
         && (attachments, attached_to, linked_exile_source, exiled_with)
             == (&y.attachments, &y.attached_to, &y.linked_exile_source, &y.exiled_with)
-        && (madness_pending, adventure_exile_pending, impulse_play_pending)
-            == (&y.madness_pending, &y.adventure_exile_pending, &y.impulse_play_pending)
+        && (madness_pending, adventure_exile_pending, play_from_exile)
+            == (&y.madness_pending, &y.adventure_exile_pending, &y.play_from_exile)
         && has(counters, &y.counters) && has(&y.counters, counters)
         && intrinsic_activated_abilities.len() == y.intrinsic_activated_abilities.len()
         && granted_triggered_abilities.is_empty() && y.granted_triggered_abilities.is_empty()
