@@ -1,20 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Bloodsoaked Champion — `{B}` 2/1 Human Warrior.
-//! "This creature can't block." — static (GAP: no can't-block static here).
+//! "This creature can't block."
 //! "Raid — {1}{B}: Return this card from your graveyard to the battlefield.
 //!  Activate only if you attacked this turn." — graveyard-activated; the
 //!  return-to-battlefield is wired, but the "only if you attacked this turn"
 //!  Raid timing restriction has no permitted condition helper (GAP).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,9 +40,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "This creature can't block" static is not expressible here.
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Raid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.".into(),
                 cost: ActivationCost {

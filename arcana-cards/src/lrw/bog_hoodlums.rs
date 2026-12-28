@@ -5,25 +5,22 @@
 //! "When this creature enters, clash with an opponent. If you win, put a
 //! +1/+1 counter on this creature."
 //!
-//! Clash is not in the usable keyword surface and is unmodeled. The
-//! "can't block" static is a continuous self-restriction with no
-//! trigger/cost and is GAP'd. The ETB body needs the clash result to gate
-//! the counter, which is not expressible, so it is GAP'd.
+//! Clash is not in the usable keyword surface and is unmodeled. The ETB body
+//! needs the clash result to gate the counter, which is not expressible, so it
+//! is GAP'd.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
-
-// GAP: "This creature can't block." — a static continuous self-restriction
-// with no trigger/cost; not expressible in the MultiAbilityCreature
-// surface.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Bog Hoodlums");
@@ -45,8 +42,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,

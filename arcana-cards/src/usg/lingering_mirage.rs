@@ -6,7 +6,7 @@
 //! Land-type Aura. ETB installs attached_set_land_types(Island) on the
 //! enchanted land. Cycling {2} is the engine-synthesized cycling ability.
 //! The builder replaces its other land types.
-//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
+//! It loses its printed abilities (CR 305.7).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};

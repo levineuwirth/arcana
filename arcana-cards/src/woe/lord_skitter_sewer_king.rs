@@ -8,8 +8,9 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::TokenDefinition;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -102,9 +103,6 @@ fn make_rat(
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);
-    // GAP: the token's "This token can't block." is a static ability that
-    // can't be expressed in TokenDefinition (abilities are triggered only);
-    // the rest of the token is created faithfully.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -116,6 +114,11 @@ fn make_rat(
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

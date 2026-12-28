@@ -21,12 +21,13 @@
 //!   `{ "kind":"blockers", "blockers":[…] }`, the incremental combat builder's
 //!   declaration; checked against the rules. Illegal set → 400.
 //! * `POST /autotap`→ body `{ "object_id": N }`, MTGA-style "click to play":
-//!   auto-tap mana for hand card N and cast/play it (or float mana and surface
-//!   the cast variants if a choice remains). Not playable → 400.
-//! * `POST /play`   → body `{ "plan": [Action, …] }`, a suggested play from
-//!   `/suggest` (its mana abilities, then its cast): each action is applied by
-//!   its index in the legal list of the moment. A stale plan → 400, and
-//!   nothing is applied.
+//!   auto-tap mana for hand card N and cast/play it, or answer with the ways
+//!   to if a choice remains. With `keep` (permanents to leave untapped) or
+//!   `with` (exactly what to tap or exile for convoke, improvise or delve) it
+//!   only answers with the ways. Not playable → 400.
+//! * `POST /play`   → body `{ "plan": [Action, …] }`, a play from `/suggest`
+//!   or a way from `/autotap` (its mana abilities, then its cast), checked
+//!   against the rules. A stale plan → 400, and nothing is applied.
 //! * `POST /bottom` → body `{ "ids": [N, …] }`, the London-mulligan bottoming:
 //!   put the chosen cards on the bottom of the library. Malformed → 400.
 //! * `POST /search` → body `{ q, colors, lands, limit }`, the deckbuilder's card
@@ -37,6 +38,8 @@
 //! * `GET  /formats`→ built-in `[FormatSpec]` for the legality selector.
 //! * `POST /import` → body `{ "text": "<deck list>" }`, parse Arena/MTGO format →
 //!   resolved `ImportedDeck` (main/sideboard CardInfos + unresolved names).
+//! * `POST /export` → body `{ name, main, sideboard }`, cards as `[name, count]` → `{ text }`, the deck as a
+//!   list `/import` reads back the same. The pages write no deck text of their own.
 //! * `POST /legality`→ body `{ main, sideboard, spec }` → `LegalityReport`.
 //! * `GET  /sample-deck` → the baseline sample deck as `[CardId]` (opponent picker).
 //! * `GET  /library` → the deck library's page; `GET /library/store` → its
@@ -80,7 +83,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use arcana_web::cardsearch::CardSearch;
-use arcana_core::deck::{check_legality, builtin_formats, FormatSpec};
+use arcana_core::deck::{check_legality, builtin_formats, deck_text, FormatSpec};
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
@@ -90,7 +93,7 @@ use arcana_web::review::{Look, Reviewer, Whose};
 use arcana_web::savedgame::GameStore;
 use arcana_web::{
     deck_identity_view, personalities, resolve_import, CombatSubmission, DeckIdentity,
-    GameCore, MatchConfig, PlayerProfile,
+    GameCore, MatchConfig, PayWish, PlayerProfile,
     StateResponse, Suggestion,
 };
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
@@ -122,7 +125,7 @@ enum Command {
     State(oneshot::Sender<StateResponse>),
     Action { index: usize, reply: oneshot::Sender<Result<StateResponse, String>> },
     Combat { sub: CombatSubmission, reply: oneshot::Sender<Result<StateResponse, String>> },
-    AutoTap { target: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
+    AutoTap { target: ObjectId, wish: Option<PayWish>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Play { plan: Vec<arcana_core::actions::Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Activate { source: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     SetAutoPass { level: AutoPass, stops: Option<Stops>, reply: oneshot::Sender<StateResponse> },
@@ -188,6 +191,95 @@ struct AppState {
     reg: &'static CardRegistry,
     /// Leave to work on a question about the catalog, for [`ask_catalog`].
     asking: Arc<tokio::sync::Semaphore>,
+    /// The sockets each seat of a duel has open, held to [`SEAT_SOCKETS`].
+    sockets: Arc<PerSeat>,
+    /// The suggestions each seat of a duel is waiting for, held to
+    /// [`SEAT_SUGGESTIONS`].
+    suggesting: Arc<PerSeat>,
+    /// Leave to work out a duel's suggestions, [`SUGGESTIONS_AT_ONCE`] of them.
+    thinking: Arc<tokio::sync::Semaphore>,
+    /// How often a duel's socket asks its client whether it is still there:
+    /// [`SOCKET_KEEPALIVE`], or less in a test.
+    socket_keepalive: std::time::Duration,
+}
+
+/// How often a duel's socket pings its client and marks the seat seen. A
+/// client that has sent nothing between two of these, not even the answer to
+/// the ping, is gone without having said so (its network dropped): the socket
+/// is closed, which gives back its place among the seat's [`SEAT_SOCKETS`]
+/// and lets the seat go stale. Twenty seconds is a third of the default
+/// `MATCH_TIMEOUT_SECS`, so a seat with a live socket is never near it.
+const SOCKET_KEEPALIVE: std::time::Duration = std::time::Duration::from_secs(20);
+
+/// The most sockets one seat of a duel has open at once. Each is a task that
+/// asks the match for the seat's view whenever the match changes. A player
+/// needs one; four leaves room for a second tab and for a socket being
+/// replaced while the old one closes.
+const SEAT_SOCKETS: usize = 4;
+
+/// The most a socket's client may send in one message. The client sends
+/// nothing but the protocol's own control frames (125 bytes at most), and
+/// what it does send is read and dropped; without this a message of 64 MiB
+/// would be buffered first.
+const SOCKET_MESSAGE_BYTES: usize = 1024;
+
+/// The most suggestions one seat of a duel may be waiting for at once. The
+/// play screen asks for one per decision, and the game cannot move on until
+/// the match's thread has answered it, so two is one more than a page needs;
+/// a third is refused, and the other seat's move waits behind two at most.
+const SEAT_SUGGESTIONS: usize = 2;
+
+/// How many duels have their suggestions worked out at once; the rest wait
+/// their turn. Each is a search that keeps a core busy, a `deep` one for
+/// about four times as long. Two of them leave cores for the games being
+/// played and for the solo game, as [`CATALOG_QUESTIONS_AT_ONCE`] does.
+const SUGGESTIONS_AT_ONCE: usize = 2;
+
+/// The largest body `/lobby/*` and `/m/*` read. The longest a page sends is a
+/// lobby's: a deck of [`arcana_web::MAX_DECK_SIZE`] card ids and three short
+/// names, under 5 KiB. This leaves room for more than ten times that, where
+/// the default would read 2 MiB.
+const DUEL_BODY_BYTES: usize = 64 * 1024;
+
+/// A count per seat of a duel, with a most.
+#[derive(Default)]
+struct PerSeat(std::sync::Mutex<std::collections::HashMap<(String, PlayerId), usize>>);
+
+/// One of a seat's [`PerSeat`] places, given back when dropped.
+struct SeatPlace {
+    of: Arc<PerSeat>,
+    seat: (String, PlayerId),
+}
+
+impl PerSeat {
+    /// A place for the seat, unless it already has `most`.
+    fn take(self: &Arc<Self>, code: &str, seat: PlayerId, most: usize) -> Option<SeatPlace> {
+        let key = (code.to_string(), seat);
+        let mut held = self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let n = held.entry(key.clone()).or_insert(0);
+        if *n >= most {
+            return None;
+        }
+        *n += 1;
+        Some(SeatPlace { of: self.clone(), seat: key })
+    }
+}
+
+impl Drop for SeatPlace {
+    fn drop(&mut self) {
+        let mut held = self.of.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some(n) = held.get_mut(&self.seat) {
+            *n -= 1;
+            if *n == 0 {
+                held.remove(&self.seat);
+            }
+        }
+    }
+}
+
+/// A sound request that a limit was in the way of: 429, with the reason.
+fn too_many(msg: impl Into<String>) -> Response {
+    (StatusCode::TOO_MANY_REQUESTS, err(msg)).into_response()
 }
 
 /// How many questions about the catalog are worked on at once. Anyone on the
@@ -570,6 +662,17 @@ struct AutoTapRequest {
     /// answer only offers the ways and nothing is tapped or played.
     #[serde(default)]
     keep: Option<Vec<ObjectId>>,
+    /// Exactly what to tap or exile to help pay for a card. This too only
+    /// asks for the ways.
+    #[serde(default)]
+    with: Option<Vec<ObjectId>>,
+}
+
+impl AutoTapRequest {
+    fn wish(self) -> Option<PayWish> {
+        (self.keep.is_some() || self.with.is_some())
+            .then(|| PayWish { keep: self.keep.unwrap_or_default(), with: self.with })
+    }
 }
 
 /// `POST /play` and `/m/play` body: a suggested play's actions, in order.
@@ -603,6 +706,19 @@ struct LegalityRequest {
     #[serde(default)]
     sideboard: Vec<(CardId, u32)>,
     spec: FormatSpec,
+}
+
+/// `POST /export` body: a deck to write as text, its cards as `[name, count]`.
+/// By name and not by id: a deck a browser has kept since an earlier build
+/// has that build's ids, and the names it was kept with.
+#[derive(Debug, Deserialize)]
+struct ExportRequest {
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    main: Vec<(String, u32)>,
+    #[serde(default)]
+    sideboard: Vec<(String, u32)>,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -758,10 +874,10 @@ fn run_worker(
                     || core.apply_combat(sub).map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
-            Command::AutoTap { target, keep, reply } => {
-                let res = arcana_web::contain(WHAT, || match &keep {
+            Command::AutoTap { target, wish, reply } => {
+                let res = arcana_web::contain(WHAT, || match &wish {
                     None => core.auto_tap_and_cast(target),
-                    Some(keep) => core.ways_to_cast_keeping(arcana_web::HUMAN, target, keep),
+                    Some(wish) => core.ways_to_cast_paying(arcana_web::HUMAN, target, wish),
                 }.map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
@@ -1138,6 +1254,20 @@ async fn post_import(State(app): State<AppState>, body: String) -> Response {
     }
 }
 
+/// `POST /export`: a deck as text, written by [`deck_text`] and by nothing
+/// else, so that what a page exports is what `/import` reads. It reads
+/// nothing of the catalog.
+async fn post_export(body: String) -> Response {
+    let req: ExportRequest = match serde_json::from_str(&body) {
+        Ok(r) => r,
+        Err(e) => {
+            return (StatusCode::BAD_REQUEST, err(format!("invalid /export body: {e}"))).into_response()
+        }
+    };
+    fn named(part: &[(String, u32)]) -> Vec<(&str, u32)> { part.iter().map(|(n, c)| (n.as_str(), *c)).collect() }
+    Json(serde_json::json!({ "text": deck_text(&req.name, &named(&req.main), &named(&req.sideboard)) })).into_response()
+}
+
 async fn post_legality(State(app): State<AppState>, body: String) -> Response {
     let req: LegalityRequest = match serde_json::from_str(&body) {
         Ok(r) => r,
@@ -1231,31 +1361,41 @@ fn match_read_response(app: &AppState, code: &str, res: Result<StateResponse, St
     }
 }
 
-async fn lobby_create(State(app): State<AppState>, body: String) -> Response {
+/// A refused seat: 429 when a limit was in the way, 400 otherwise.
+fn refused(r: arcana_web::matchmaking::Refusal) -> Response {
+    if r.limit { too_many(r.why) } else { (StatusCode::BAD_REQUEST, err(r.why)).into_response() }
+}
+
+async fn lobby_create(
+    State(app): State<AppState>, ConnectInfo(peer): ConnectInfo<SocketAddr>, body: String,
+) -> Response {
     let req: CreateMatchRequest = match serde_json::from_str(&body) {
         Ok(r) => r,
         Err(e) => return (StatusCode::BAD_REQUEST, err(format!("invalid /lobby/create body: {e}"))).into_response(),
     };
-    let res = lock_matches(&app.matches).create(req.profile, req.identity, req.deck);
+    let res = lock_matches(&app.matches).create_from(Some(peer.ip()), req.profile, req.identity, req.deck);
     match res {
         Ok(cred) => Json(cred).into_response(),
-        Err(msg) => (StatusCode::BAD_REQUEST, err(msg)).into_response(),
+        Err(r) => refused(r),
     }
 }
 
-async fn lobby_join(State(app): State<AppState>, body: String) -> Response {
+async fn lobby_join(
+    State(app): State<AppState>, ConnectInfo(peer): ConnectInfo<SocketAddr>, body: String,
+) -> Response {
     let req: JoinMatchRequest = match serde_json::from_str(&body) {
         Ok(r) => r,
         Err(e) => return (StatusCode::BAD_REQUEST, err(format!("invalid /lobby/join body: {e}"))).into_response(),
     };
-    let res = lock_matches(&app.matches).join(&req.code, req.profile, req.identity, req.deck);
+    let res = lock_matches(&app.matches)
+        .join_from(Some(peer.ip()), &req.code, req.profile, req.identity, req.deck);
     match res {
         Ok(cred) => {
             // Tell the host's waiting socket (if any) the game has started.
             let _ = app.changes.send(req.code);
             Json(cred).into_response()
         }
-        Err(msg) => (StatusCode::BAD_REQUEST, err(msg)).into_response(),
+        Err(r) => refused(r),
     }
 }
 
@@ -1303,7 +1443,7 @@ async fn match_autotap(State(app): State<AppState>, Query(at): Query<MatchRef>, 
         Err(e) => return (StatusCode::BAD_REQUEST, err(format!("invalid /m/autotap body: {e}"))).into_response(),
     };
     let sender = match route_match(&app, &at) { Ok(s) => s, Err(r) => return r };
-    match_play_response(&app, &at.code, sender.auto_tap(at.seat, req.object_id, req.keep).await)
+    match_play_response(&app, &at.code, sender.auto_tap(at.seat, req.object_id, req.wish()).await)
 }
 
 async fn match_play(State(app): State<AppState>, Query(at): Query<MatchRef>, body: String) -> Response {
@@ -1364,10 +1504,23 @@ async fn match_pass_until(State(app): State<AppState>, Query(at): Query<MatchRef
     match_play_response(&app, &at.code, sender.pass_until(at.seat, target).await)
 }
 
+/// `GET /m/suggest`: the seat's ranked lines, worked out on its match's
+/// thread. A seat waits for [`SEAT_SUGGESTIONS`] at most and is refused past
+/// that; [`SUGGESTIONS_AT_ONCE`] matches work on theirs at a time, and the
+/// rest wait their turn here, before anything is asked of their thread.
 async fn match_suggest(State(app): State<AppState>, Query(q): Query<MatchSuggestQuery>) -> Response {
     let at = MatchRef { code: q.code, seat: q.seat, token: q.token };
     let sender = match route_match(&app, &at) { Ok(s) => s, Err(_) => return Json(Vec::<Suggestion>::new()).into_response() };
-    Json(sender.suggest(at.seat, q.deep).await).into_response()
+    let Some(place) = app.suggesting.take(&at.code, at.seat, SEAT_SUGGESTIONS) else {
+        return too_many(format!(
+            "this seat is already waiting for {SEAT_SUGGESTIONS} suggestions, the most allowed; ask again when one is back"));
+    };
+    let Ok(turn) = app.thinking.clone().acquire_owned().await else {
+        return (StatusCode::INTERNAL_SERVER_ERROR, err("the server could not answer this (suggestions)")).into_response();
+    };
+    // Both go with the question and come back when it is answered, whether or
+    // not whoever asked is still there.
+    Json(sender.suggest(at.seat, q.deep, (place, turn)).await).into_response()
 }
 
 async fn match_leave(State(app): State<AppState>, Query(at): Query<MatchRef>) -> Response {
@@ -1402,10 +1555,25 @@ async fn match_alive(State(app): State<AppState>, Query(at): Query<MatchRef>) ->
 /// when the match is gone it pushes `{"ended":true,"reason":…}` and closes. The
 /// client still submits ACTIONS over the REST `/m/*` routes — this socket is
 /// push-only, replacing the poll loop.
+///
+/// A seat has [`SEAT_SOCKETS`] of these at most; one more is refused before
+/// it is opened. A request that is not the seat's is not counted against it:
+/// its socket is told why and closed at once, as before.
 async fn match_ws(
     ws: WebSocketUpgrade, State(app): State<AppState>, Query(at): Query<MatchRef>,
 ) -> Response {
-    ws.on_upgrade(move |socket| match_ws_loop(socket, app, at))
+    let seated = lock_matches(&app.matches).route(&at.code, at.seat, &at.token).is_ok();
+    let place = match seated.then(|| app.sockets.take(&at.code, at.seat, SEAT_SOCKETS)) {
+        Some(None) => return too_many(format!(
+            "this seat already has {SEAT_SOCKETS} sockets open, the most allowed; close one to open another")),
+        Some(place) => place,
+        None => None,
+    };
+    ws.max_message_size(SOCKET_MESSAGE_BYTES).max_frame_size(SOCKET_MESSAGE_BYTES)
+        .on_upgrade(move |socket| async move {
+            let _place = place;
+            match_ws_loop(socket, app, at).await
+        })
 }
 
 async fn match_ws_loop(mut socket: WebSocket, app: AppState, at: MatchRef) {
@@ -1414,14 +1582,34 @@ async fn match_ws_loop(mut socket: WebSocket, app: AppState, at: MatchRef) {
     if !push_match_state(&mut socket, &app, &at).await {
         return;
     }
-    // Keepalive: while this socket is open, mark the seat alive so the reaper
-    // (which times out silent seats) doesn't drop a connected-but-quiet client
-    // between game actions. Stops when the socket closes → the seat goes stale.
-    let mut keepalive = tokio::time::interval(std::time::Duration::from_secs(20));
+    // Keepalive: while this socket is open and its client answers, mark the
+    // seat alive so the reaper (which times out silent seats) doesn't drop a
+    // connected-but-quiet client between game actions. Stops when the socket
+    // closes → the seat goes stale.
+    //
+    // Each tick pings the client. A browser answers a ping by itself, so a
+    // client from which nothing has come since the tick before, a pong or
+    // any other frame, is not there any more, though its connection never
+    // closed: the socket is closed for it. The first tick is at once and
+    // has no tick before it.
+    let mut keepalive = tokio::time::interval(app.socket_keepalive);
+    let mut heard = true;
     loop {
         tokio::select! {
             _ = keepalive.tick() => {
-                lock_matches(&app.matches).touch(&at.code, at.seat);
+                if !heard {
+                    return;
+                }
+                // A match that went without a word to its sockets (finished,
+                // then cleared for a new lobby) is not waited on for ever.
+                if !lock_matches(&app.matches).touch(&at.code, at.seat) {
+                    let _ = push_match_state(&mut socket, &app, &at).await;
+                    return;
+                }
+                heard = false;
+                if socket.send(Message::Ping(Default::default())).await.is_err() {
+                    return;
+                }
             }
             changed = sub.recv() => match changed {
                 Ok(code) if code == at.code => {
@@ -1436,7 +1624,8 @@ async fn match_ws_loop(mut socket: WebSocket, app: AppState, at: MatchRef) {
             incoming = socket.recv() => match incoming {
                 Some(Ok(Message::Close(_))) | None => return,
                 Some(Err(_)) => return,
-                Some(Ok(_)) => {}                            // client frames ignored
+                // Client frames are ignored, but each says the client is there.
+                Some(Ok(_)) => heard = true,
             },
         }
     }
@@ -1530,7 +1719,7 @@ async fn post_autotap(State(app): State<AppState>, body: String) -> Response {
         }
     };
     let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::AutoTap { target: req.object_id, keep: req.keep, reply }).is_err() {
+    if app.tx.send(Command::AutoTap { target: req.object_id, wish: req.wish(), reply }).is_err() {
         return worker_gone();
     }
     match rx.await {
@@ -2038,6 +2227,10 @@ fn build_state(
         rows: Arc::default(),
         reg,
         asking: Arc::new(tokio::sync::Semaphore::new(CATALOG_QUESTIONS_AT_ONCE)),
+        sockets: Arc::default(),
+        suggesting: Arc::default(),
+        thinking: Arc::new(tokio::sync::Semaphore::new(SUGGESTIONS_AT_ONCE)),
+        socket_keepalive: SOCKET_KEEPALIVE,
     }
 }
 
@@ -2072,33 +2265,9 @@ fn router(state: AppState) -> Router {
         .route("/lobby/unrestored", get(lobby_unrestored))
         .layer(middleware::from_fn(guard_local_only));
 
-    Router::new()
-        .route("/", get(hub))
-        .route("/duel", get(index))
-        .route("/decks", get(decks))
-        .route("/games", get(games_page))
-        .route("/library", get(library_moved))
-        .route("/analysis", get(analysis_page))
-        .route("/records", get(records_moved))
-        .route("/deck", get(deckbuilder))
-        .route("/theme.css", get(theme_css))
-        .route("/app.js", get(app_js))
-        .route("/assets/{*path}", get(asset))
-        .route("/formats", get(get_formats))
-        .route("/import", post(post_import))
-        .route("/legality", post(post_legality))
-        .route("/sample-deck", get(get_sample_deck))
-        .route("/deck-identity", post(post_deck_identity))
-        .route("/personalities", get(get_personalities))
-        .route("/glossary", get(get_glossary))
-        .route("/search", post(post_search))
-        // Networked-match lobby + per-seat play (open on a LAN — that's the point).
-        // Per-profile deck-store sync (Phase 2.2) — open on the LAN like the
-        // lobby: the unguessable profile id is the capability. The body limit
-        // is the store's own cap, so an oversized store is refused with 413
-        // before it is buffered (axum's default would refuse at 2 MiB).
-        .route("/decks/store", get(get_deck_store).put(put_deck_store)
-            .layer(DefaultBodyLimit::max(arcana_web::deckstore::MAX_STORE_BYTES)))
+    // Networked-match lobby + per-seat play (open on a LAN — that's the point),
+    // with a body limit of their own.
+    let duel = Router::new()
         .route("/lobby/create", post(lobby_create))
         .route("/lobby/join", post(lobby_join))
         .route("/lobby/info", get(lobby_info))
@@ -2115,6 +2284,35 @@ fn router(state: AppState) -> Router {
         .route("/m/leave", post(match_leave))
         .route("/m/alive", get(match_alive))
         .route("/m/ws", get(match_ws))
+        .layer(DefaultBodyLimit::max(DUEL_BODY_BYTES));
+
+    Router::new()
+        .route("/", get(hub))
+        .route("/duel", get(index))
+        .route("/decks", get(decks))
+        .route("/games", get(games_page))
+        .route("/library", get(library_moved))
+        .route("/analysis", get(analysis_page))
+        .route("/records", get(records_moved))
+        .route("/deck", get(deckbuilder))
+        .route("/theme.css", get(theme_css))
+        .route("/app.js", get(app_js))
+        .route("/assets/{*path}", get(asset))
+        .route("/formats", get(get_formats))
+        .route("/import", post(post_import))
+        .route("/export", post(post_export))
+        .route("/legality", post(post_legality))
+        .route("/sample-deck", get(get_sample_deck))
+        .route("/deck-identity", post(post_deck_identity))
+        .route("/personalities", get(get_personalities))
+        .route("/glossary", get(get_glossary))
+        .route("/search", post(post_search))
+        // Per-profile deck-store sync (Phase 2.2) — open on the LAN like the
+        // lobby: the unguessable profile id is the capability. The body limit
+        // is the store's own cap, so an oversized store is refused with 413
+        // before it is buffered (axum's default would refuse at 2 MiB).
+        .route("/decks/store", get(get_deck_store).put(put_deck_store)
+            .layer(DefaultBodyLimit::max(arcana_web::deckstore::MAX_STORE_BYTES)))
         .route("/art", get(get_art))
         .route("/art/warm", post(post_art_warm))
         .route("/art/warm-status", get(get_art_warm_status))
@@ -2123,6 +2321,7 @@ fn router(state: AppState) -> Router {
         // a LAN opponent's board renders.
         .route("/art/warm-all",
             post(post_art_warm_all).route_layer(middleware::from_fn(guard_local_only)))
+        .merge(duel)
         .merge(solo)
         .with_state(state)
 }
@@ -2866,6 +3065,9 @@ mod http_tests {
                 let offered: Value = serde_json::from_str(&body).unwrap();
                 assert_eq!(offered["ways"].as_array().map(Vec::len), Some(1), "{body}");
                 assert!(holds(&offered, 0, id), "the land was offered, not played");
+                // `with` reaches the game too: nothing helps to pay for a land.
+                let (status, body) = send(&s, LOOPBACK, "POST", "/autotap", format!(r#"{{"object_id":{id},"with":[]}}"#)).await;
+                assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
                 let (status, body) = send(&s, LOOPBACK, "POST", "/autotap", format!(r#"{{"object_id":{id}}}"#)).await;
                 assert_eq!(status, StatusCode::OK, "{body}");
                 let played: Value = serde_json::from_str(&body).unwrap();
@@ -2901,6 +3103,8 @@ mod http_tests {
                     let offered: Value = serde_json::from_str(&body).unwrap();
                     assert_eq!(offered["ways"].as_array().map(Vec::len), Some(1), "{body}");
                     assert!(holds(&offered, seat, id), "seat {seat}: the land was offered, not played");
+                    let (status, body) = send(&s, peer, "POST", &uri, format!(r#"{{"object_id":{id},"with":[]}}"#)).await;
+                    assert_eq!(status, StatusCode::BAD_REQUEST, "seat {seat}: {body}");
                     asked = true;
                     break 'game;
                 }
@@ -3245,5 +3449,327 @@ mod http_tests {
             assert!(!body.contains("not a match") && !body.contains("TRNW.json"), "a player is not told more: {body}");
         }
         assert!(matches.join("TRNW.json").exists());
+    }
+    /// What a page exports, `/import` reads back: the same name, main deck
+    /// and sideboard, for a deck of every card there is.
+    #[tokio::test]
+    async fn an_exported_deck_imports_with_its_name_and_both_parts() {
+        let s = server("export", false);
+        // Every card by its own name, once each, a few copies apiece.
+        let cards: Vec<(String, u32)> = all_card_names(catalog()).into_iter()
+            .zip((1..=4).cycle()).collect();
+        assert!(cards.len() > 1000, "{} cards", cards.len());
+        let (main, side) = cards.split_at(cards.len() / 2);
+        for (name, main, side) in [("Every Card — a list (v2)", main, side), ("Main only", main, &[][..]),
+                                   ("", &[][..], side)] {
+            let asked = serde_json::json!({ "name": name, "main": main, "sideboard": side }).to_string();
+            let (status, body) = send(&s, LAN_PEER, "POST", "/export", asked).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            let text = serde_json::from_str::<serde_json::Value>(&body).unwrap()["text"].as_str().unwrap().to_string();
+            let (status, body) = send(&s, LAN_PEER, "POST", "/import", serde_json::json!({ "text": text }).to_string()).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            let back: serde_json::Value = serde_json::from_str(&body).unwrap();
+            let part = |key: &str| -> Vec<(String, u32)> { back[key].as_array().unwrap().iter()
+                .map(|e| (e["info"]["name"].as_str().unwrap().to_string(), e["count"].as_u64().unwrap() as u32)).collect() };
+            assert_eq!(back["name"], name);
+            assert_eq!(back["unresolved"], serde_json::json!([]), "names that did not come back");
+            assert_eq!(back["skipped"], serde_json::json!([]), "lines that did not come back");
+            assert!(part("main") == main, "{name}: the main deck came back changed");
+            assert!(part("sideboard") == side, "{name}: the sideboard came back changed");
+        }
+        let (status, body) = send(&s, LAN_PEER, "POST", "/export", "{").await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+    }
+
+    // ---- what a guest on the network is held to (the `/lobby/*` and `/m/*` routes) ----
+
+    /// A server and its state, with a duel on it: the two seats' queries.
+    async fn duel(tag: &str) -> (Server, AppState, [String; 2]) {
+        let dir = std::env::temp_dir().join(format!("arcana-web-http-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let state = build_state(catalog(), dir.join("art"), None, None, None, Some(dir.join("library")));
+        let s = Server { app: router(state.clone()), dir };
+        let (_, body) = send(&s, LOOPBACK, "POST", "/lobby/create", lobby_body(good_deck(), None)).await;
+        let host: serde_json::Value = serde_json::from_str(&body).unwrap();
+        let code = host["code"].as_str().unwrap().to_string();
+        let (status, body) = send(&s, LAN_PEER, "POST", "/lobby/join", lobby_body(good_deck(), Some(&code))).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let guest: serde_json::Value = serde_json::from_str(&body).unwrap();
+        let at = |seat: u8, who: &serde_json::Value|
+            format!("?code={code}&seat={seat}&token={}", who["token"].as_str().unwrap());
+        let seats = [at(0, &host), at(1, &guest)];
+        (s, state, seats)
+    }
+
+    /// The lobby and a seat's routes read [`DUEL_BODY_BYTES`] and no more.
+    #[tokio::test]
+    async fn a_duel_route_reads_a_body_up_to_its_limit() {
+        let (s, _, [host, _]) = duel("duel-body").await;
+        for uri in ["/lobby/create".to_string(), "/lobby/join".to_string(), format!("/m/action{host}"),
+                    format!("/m/play{host}"), format!("/m/combat{host}")] {
+            let (status, body) = send(&s, LAN_PEER, "POST", &uri, " ".repeat(DUEL_BODY_BYTES + 1)).await;
+            assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE, "{uri}: {body}");
+            // At the limit it is read, and refused for what it says.
+            let (status, body) = send(&s, LAN_PEER, "POST", &uri, " ".repeat(DUEL_BODY_BYTES)).await;
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{uri}: {body}");
+            assert!(body.contains("invalid /"), "{uri}: {body}");
+        }
+        // The longest body a page sends is well inside it.
+        let longest = serde_json::json!({
+            "deck": vec![CardId::MAX; arcana_web::MAX_DECK_SIZE],
+            "profile": { "name": "é".repeat(arcana_web::matchmaking::MAX_NAME_CHARS) },
+            "identity": { "name": "é".repeat(80), "archetype": "é".repeat(80), "colors": 31, "portrait": CardId::MAX },
+        }).to_string();
+        assert!(longest.len() * 8 < DUEL_BODY_BYTES, "{} bytes", longest.len());
+    }
+
+    /// An address on the network opens [`MAX_MATCHES_PER_ADDRESS`] lobbies
+    /// and is refused the next, with 429; the host machine is not counted.
+    ///
+    /// [`MAX_MATCHES_PER_ADDRESS`]: arcana_web::matchmaking::MAX_MATCHES_PER_ADDRESS
+    #[tokio::test]
+    async fn a_guest_is_refused_a_lobby_past_its_share() {
+        use arcana_web::matchmaking::MAX_MATCHES_PER_ADDRESS;
+        let s = server("lobby-share", false);
+        let mut first = None;
+        for _ in 0..MAX_MATCHES_PER_ADDRESS {
+            let (status, body) = send(&s, LAN_PEER, "POST", "/lobby/create", lobby_body(good_deck(), None)).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            first.get_or_insert(serde_json::from_str::<serde_json::Value>(&body).unwrap());
+        }
+        let (status, body) = send(&s, LAN_PEER, "POST", "/lobby/create", lobby_body(good_deck(), None)).await;
+        assert_eq!(status, StatusCode::TOO_MANY_REQUESTS, "{body}");
+        assert!(body.contains("this address already has a seat in 4 matches"), "{body}");
+        // The host machine opens as many as it likes, and the guest may not join them.
+        let mut hosted = String::new();
+        for _ in 0..MAX_MATCHES_PER_ADDRESS + 1 {
+            let (status, body) = send(&s, LOOPBACK, "POST", "/lobby/create", lobby_body(good_deck(), None)).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            hosted = serde_json::from_str::<serde_json::Value>(&body).unwrap()["code"].as_str().unwrap().to_string();
+        }
+        let (status, body) = send(&s, LAN_PEER, "POST", "/lobby/join", lobby_body(good_deck(), Some(&hosted))).await;
+        assert_eq!(status, StatusCode::TOO_MANY_REQUESTS, "{body}");
+        // Leaving one makes room.
+        let first = first.unwrap();
+        let leave = format!("/m/leave?code={}&seat=0&token={}", first["code"].as_str().unwrap(), first["token"].as_str().unwrap());
+        let (status, body) = send(&s, LAN_PEER, "POST", &leave, "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let (status, body) = send(&s, LAN_PEER, "POST", "/lobby/join", lobby_body(good_deck(), Some(&hosted))).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+    }
+
+    /// A name too long to keep is refused with what is wrong with it.
+    #[tokio::test]
+    async fn a_lobby_refuses_a_name_too_long_to_keep() {
+        let s = server("lobby-names", false);
+        let body = serde_json::json!({ "deck": good_deck(), "profile": { "name": "n".repeat(81) } }).to_string();
+        let (status, said) = send(&s, LAN_PEER, "POST", "/lobby/create", body).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{said}");
+        assert!(said.contains("a player's name may have at most 80 characters; got 81"), "{said}");
+    }
+
+    /// A seat waits for [`SEAT_SUGGESTIONS`] suggestions and is refused one
+    /// more; the other seat is not held to what it asked.
+    #[tokio::test]
+    async fn a_seat_is_refused_a_suggestion_past_its_share() {
+        let (s, state, [host, guest]) = duel("suggest-seat").await;
+        let code = host[6..10].to_string();
+        let waiting: Vec<_> = (0..SEAT_SUGGESTIONS)
+            .map(|_| state.suggesting.take(&code, 0, SEAT_SUGGESTIONS).expect("a place")).collect();
+        for deep in ["", "&deep=true"] {
+            let (status, body) = send(&s, LOOPBACK, "GET", &format!("/m/suggest{host}{deep}"), "").await;
+            assert_eq!(status, StatusCode::TOO_MANY_REQUESTS, "{body}");
+            assert!(body.contains("this seat is already waiting for 2 suggestions"), "{body}");
+        }
+        let (status, body) = send(&s, LAN_PEER, "GET", &format!("/m/suggest{guest}"), "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        drop(waiting);
+        let (status, body) = send(&s, LOOPBACK, "GET", &format!("/m/suggest{host}&deep=true"), "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        // Answered, the places are given back: the seat can ask as often again.
+        for _ in 0..SEAT_SUGGESTIONS + 1 {
+            let (status, body) = send(&s, LOOPBACK, "GET", &format!("/m/suggest{host}"), "").await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+        }
+        assert!(state.suggesting.0.lock().unwrap().is_empty(), "no place is still taken");
+    }
+
+    /// [`SUGGESTIONS_AT_ONCE`] duels have suggestions worked out at a time:
+    /// one more waits its turn, and is answered when a turn comes free.
+    #[tokio::test]
+    async fn suggestions_take_turns_across_duels() {
+        use std::time::Duration;
+        let (s, state, [host, _]) = duel("suggest-turns").await;
+        let busy = state.thinking.clone().acquire_many_owned(SUGGESTIONS_AT_ONCE as u32).await.unwrap();
+        let uri = format!("/m/suggest{host}&deep=true");
+        let asked = tokio::spawn({
+            let (app, uri) = (s.app.clone(), uri.clone());
+            async move {
+                let mut req = axum::http::Request::builder().uri(uri).body(Body::empty()).unwrap();
+                req.extensions_mut().insert(ConnectInfo(SocketAddr::from((LOOPBACK, 40000))));
+                app.oneshot(req).await.unwrap().status()
+            }
+        });
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        assert!(!asked.is_finished(), "answered while every turn was taken");
+        assert_eq!(state.thinking.available_permits(), 0);
+        drop(busy);
+        let status = tokio::time::timeout(Duration::from_secs(120), asked).await.expect("answered once a turn was free").unwrap();
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(state.thinking.available_permits(), SUGGESTIONS_AT_ONCE, "the turn was given back");
+    }
+
+    /// Ask the server at `addr` for a socket on a seat: the connection, and
+    /// what was answered up to the end of the headers.
+    async fn ask_socket(addr: SocketAddr, at: &str) -> (tokio::net::TcpStream, String) {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let mut tcp = tokio::net::TcpStream::connect(addr).await.unwrap();
+        tcp.write_all(format!(
+            "GET /m/ws{at} HTTP/1.1\r\nHost: arcana\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\
+             Sec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n").as_bytes()).await.unwrap();
+        let mut head = Vec::new();
+        while !head.ends_with(b"\r\n\r\n") {
+            head.push(tcp.read_u8().await.expect("an answer"));
+        }
+        (tcp, String::from_utf8_lossy(&head).into_owned())
+    }
+
+    /// A text message of `len` bytes, as a client frames it.
+    fn client_frame(len: u16) -> Vec<u8> {
+        let mut frame = vec![0x81, 0x80 | 126];
+        frame.extend(len.to_be_bytes());
+        frame.extend([0u8; 4]); // the mask: zeros leave the payload as it is
+        frame.extend(std::iter::repeat_n(b'x', len as usize));
+        frame
+    }
+
+    /// A seat opens [`SEAT_SOCKETS`] sockets and is refused the next, with
+    /// 429, until one is closed; and a socket whose client sends more than
+    /// [`SOCKET_MESSAGE_BYTES`] in a message is closed.
+    #[tokio::test]
+    async fn a_seat_is_refused_a_socket_past_its_share() {
+        use std::time::Duration;
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let (_s, state, [host, guest]) = duel("sockets").await;
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn({
+            let app = router(state.clone());
+            async move { axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await.unwrap() }
+        });
+        let mut open = Vec::new();
+        for _ in 0..SEAT_SOCKETS {
+            let (tcp, head) = ask_socket(addr, &host).await;
+            assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+            open.push(tcp);
+        }
+        let refused = || async {
+            let (mut tcp, head) = ask_socket(addr, &host).await;
+            if !head.starts_with("HTTP/1.1 429") { return Err(head); }
+            let len = head.lines().find_map(|l| l.strip_prefix("content-length: ")).expect("a length").parse().unwrap();
+            let mut body = vec![0u8; len];
+            tcp.read_exact(&mut body).await.unwrap();
+            Ok(String::from_utf8_lossy(&body).into_owned())
+        };
+        let said = refused().await.expect("a fifth socket is refused");
+        assert!(said.contains("this seat already has 4 sockets open, the most allowed"), "{said}");
+        // The other seat has its own, and a request that is not the seat's takes none of them.
+        let (_theirs, head) = ask_socket(addr, &guest).await;
+        assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+        let (_wrong, head) = ask_socket(addr, &format!("{}x", host)).await;
+        assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+        // A message within the limit is read and the socket stays open...
+        open[0].write_all(&client_frame(SOCKET_MESSAGE_BYTES as u16)).await.unwrap();
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        refused().await.expect("all four are still open");
+        // ...and one past it closes the socket, which gives its place back.
+        let mut big = open.remove(0);
+        big.write_all(&client_frame(SOCKET_MESSAGE_BYTES as u16 + 1)).await.unwrap();
+        let mut rest = Vec::new();
+        tokio::time::timeout(Duration::from_secs(10), big.read_to_end(&mut rest)).await
+            .expect("the server closes a socket that sent too much").ok();
+        let mut reopened = None;
+        for _ in 0..50 {
+            let (tcp, head) = ask_socket(addr, &host).await;
+            if head.starts_with("HTTP/1.1 101") { reopened = Some(tcp); break; }
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+        assert!(reopened.is_some(), "a closed socket gave its place back");
+        refused().await.expect("and the seat is at its share again");
+        assert_eq!(state.sockets.0.lock().unwrap().values().sum::<usize>(), SEAT_SOCKETS + 1, "four of the host's and the guest's one");
+    }
+
+    /// A raw client on an open socket that reads what the server sends and,
+    /// while `answers` is set, answers each ping as a browser does. It ends
+    /// when the server closes the connection.
+    fn raw_client(mut tcp: tokio::net::TcpStream, answers: Arc<std::sync::atomic::AtomicBool>) -> tokio::task::JoinHandle<()> {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        tokio::spawn(async move {
+            loop {
+                let mut head = [0u8; 2];
+                if tcp.read_exact(&mut head).await.is_err() { return; }
+                let len = match head[1] & 0x7f {
+                    126 => match tcp.read_u16().await { Ok(n) => n as u64, Err(_) => return },
+                    127 => match tcp.read_u64().await { Ok(n) => n, Err(_) => return },
+                    n => n as u64,
+                };
+                let mut payload = vec![0u8; len as usize];
+                if tcp.read_exact(&mut payload).await.is_err() { return; }
+                let ping = head[0] & 0x0f == 0x9;
+                if ping && answers.load(std::sync::atomic::Ordering::SeqCst) {
+                    // A pong with the ping's payload, masked with zeros.
+                    let mut pong = vec![0x8a, 0x80 | payload.len() as u8, 0, 0, 0, 0];
+                    pong.extend(&payload);
+                    if tcp.write_all(&pong).await.is_err() { return; }
+                }
+            }
+        })
+    }
+
+    /// A socket whose client is gone without closing it (its network
+    /// dropped) is closed at the keepalive after the one it did not answer:
+    /// its place comes back and its seat goes stale. One that answers stays.
+    #[tokio::test]
+    async fn a_socket_whose_client_stopped_answering_is_closed() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        use std::time::Duration;
+        let (_s, state, [host, guest]) = duel("half-open").await;
+        let code = host[6..10].to_string();
+        let period = Duration::from_millis(150);
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn({
+            let app = router(AppState { socket_keepalive: period, ..state.clone() });
+            async move { axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await.unwrap() }
+        });
+        let open = |seat: PlayerId| state.sockets.0.lock().unwrap().get(&(code.clone(), seat)).copied().unwrap_or(0);
+        let mut clients = Vec::new();
+        for at in [&host, &guest] {
+            let (tcp, head) = ask_socket(addr, at).await;
+            assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+            let answers = Arc::new(AtomicBool::new(true));
+            clients.push((raw_client(tcp, answers.clone()), answers));
+        }
+        // A second socket on the host's seat, whose client never answers.
+        let (silent, head) = ask_socket(addr, &host).await;
+        assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+        assert_eq!((open(0), open(1)), (2, 1));
+
+        // Many keepalives on: the silent one is closed and its place is back;
+        // the two that answer are open, and both seats have been seen.
+        tokio::time::sleep(period * 8).await;
+        assert_eq!((open(0), open(1)), (1, 1), "the socket that never answered was closed, the others were not");
+        assert!(clients.iter().all(|(task, _)| !task.is_finished()), "a client that answers keeps its socket");
+        assert!(lock_matches(&state.matches).reap_stale(period * 4).is_empty(), "both seats are seen");
+
+        // The guest's client stops answering, its connection still open: the
+        // socket is closed, and nothing speaks for the seat any more.
+        clients[1].1.store(false, Ordering::SeqCst);
+        tokio::time::timeout(period * 20, &mut clients[1].0).await.expect("the server closed the guest's socket").unwrap();
+        assert_eq!((open(0), open(1)), (1, 0), "the guest's place came back");
+        tokio::time::sleep(period * 8).await;
+        assert!(!clients[0].0.is_finished(), "the host's socket is still open");
+        assert_eq!(lock_matches(&state.matches).reap_stale(period * 4), vec![code.clone()], "the guest's seat went stale");
+        drop(silent);
     }
 }

@@ -40,6 +40,18 @@ pub struct TriggerTargets {
     /// 1-based, as printed.
     pub mode: Option<usize>,
     pub targets: Vec<String>,
+    /// Which of the card's abilities, by its line of text.
+    pub line: Option<u64>,
+}
+
+/// One entry of `trigger_order`, and of what a `trigger_targets` entry says
+/// about which ability it is for.
+#[derive(Clone, Debug)]
+pub struct Waiting {
+    pub trigger: String,
+    pub line: Option<u64>,
+    /// What it triggered on.
+    pub on: Option<String>,
 }
 
 /// A card for the bottom of a library: a label, or a card of this name.
@@ -88,8 +100,7 @@ fn check_one(k: &str, v: &Value) -> Result<(), String> {
         // One list for each mulligan, and nothing for a mulligan of which an
         // `illegal` says nothing.
         "bottom" => v.as_sequence().is_some_and(|a| a.iter().all(|r| r.is_null() || picks(r).is_some())),
-        // Arcana never asks, so the answer is never read.
-        "trigger_order" => true,
+        "trigger_order" => v.as_sequence().is_some_and(|a| a.iter().all(|e| waiting(e).is_some())),
         _ => unreachable!("KNOWN is matched above"),
     };
     if ok { Ok(()) } else { Err(format!("{k} of this shape")) }
@@ -116,10 +127,22 @@ fn picks(v: &Value) -> Option<Vec<Pick>> {
     }).collect()
 }
 
+/// A label, or a mapping. `from`, the card that gave it the ability, is not
+/// read.
+fn waiting(e: &Value) -> Option<Waiting> {
+    if let Some(l) = e.as_str() { return Some(Waiting { trigger: l.into(), line: None, on: None }); }
+    let m = e.as_mapping()?;
+    Some(Waiting {
+        trigger: m.get("trigger")?.as_str()?.to_string(),
+        line: m.get("line").and_then(Value::as_u64),
+        on: m.get("for").and_then(Value::as_str).map(str::to_string),
+    })
+}
+
 fn trigger(e: &Value) -> Option<TriggerTargets> {
     let m = e.as_mapping()?;
-    // `line` tells a card's abilities apart. Arcana does not keep it, and
-    // entries for one source are taken in order.
+    // Arcana does not keep lines. An order of the card's abilities says which
+    // is which, and otherwise entries for one source are taken in order.
     if m.keys().any(|k| !matches!(k.as_str(), Some("trigger" | "line" | "mode" | "targets"))) {
         return None;
     }
@@ -127,6 +150,7 @@ fn trigger(e: &Value) -> Option<TriggerTargets> {
         trigger: m.get("trigger")?.as_str()?.to_string(),
         mode: match m.get("mode") { None => None, Some(n) => Some(n.as_u64()? as usize) },
         targets: match m.get("targets") { None => Vec::new(), Some(t) => labels(t)? },
+        line: m.get("line").and_then(Value::as_u64),
     })
 }
 
@@ -301,6 +325,21 @@ impl Answers {
             .filter(|(k, _)| !k.as_str().is_some_and(|k| used.iter().any(|u| u == k))).collect();
         self.drop_given("damage");
         if !rest.is_empty() { self.given.push(("damage".into(), Value::Mapping(rest))); }
+    }
+
+    /// The abilities still to be put on the stack, the last one first.
+    pub fn trigger_order(&self) -> Vec<Waiting> {
+        self.get("trigger_order").and_then(Value::as_sequence)
+            .map(|a| a.iter().filter_map(waiting).collect()).unwrap_or_default()
+    }
+
+    /// The order was followed as far as its first `left` entries, or, with
+    /// none left, is done with.
+    pub fn use_trigger_order(&mut self, left: usize) {
+        let Some(Value::Sequence(mut a)) = self.get("trigger_order").cloned() else { return };
+        a.truncate(left);
+        self.drop_given("trigger_order");
+        if !a.is_empty() { self.given.push(("trigger_order".into(), Value::Sequence(a))); }
     }
 
     pub fn trigger_targets(&self) -> Vec<TriggerTargets> {

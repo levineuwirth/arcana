@@ -8,16 +8,16 @@
 //!   SelfAttacks) sharing the same effect; "up to one target creature" is
 //!   TargetCount::UpTo(1). Fully expressible.
 //! * "Creatures your opponents control with -1/-1 counters on them can't
-//!   block." — a static board-wide restriction with no expressible primitive.
-//!   GAP'd.
+//!   block." — a printed static over those creatures.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement, ControllerConstraint,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -42,10 +42,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Creatures your opponents control with -1/-1 counters on them
-    // can't block."
+    // "Creatures your opponents control with -1/-1 counters on them can't block."
+    let withered = ObjectFilter {
+        has_counter: Some(CounterKind::MinusOneMinusOne),
+        ..ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)
+    };
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_cant_block(
+                NULL_OBJECT_ID,
+                withered,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

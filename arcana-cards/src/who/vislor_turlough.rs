@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Vislor Turlough — `{3}{B}` Legendary 2/5 Rogue.
 //! ETB: you may have an opponent gain control of it; if you do it's goaded
-//! while they control it (GAP — opponent-gains-control + ongoing goad linkage).
+//! while they control it (GAP — no goad lasts for as long as one player
+//! controls the creature).
 //! End step: draw a card, then lose life equal to cards in your hand.
 //! Doctor's companion (deck-construction; GAP).
 
@@ -35,14 +36,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: "Doctor's companion" / "Deal with the Black Guardian" / "Goad" name
-        // line are not usable KeywordAbility variants.
+        // GAP: "Doctor's companion" is not a usable KeywordAbility variant.
         ..Default::default()
     };
 
-    // GAP: ETB "you may have an opponent gain control of it; if you do, it's goaded
-    // for as long as they control it" — opponent-gains-control with an ongoing
-    // duration-linked goad is not expressible.
+    // GAP: ETB "you may have an opponent gain control of it; if you do, it's
+    // goaded for as long as they control it" — a goad ends at the goader's
+    // next turn, never, or with an attachment; none ends when a named player
+    // stops controlling the creature. The whole ability is left out.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {

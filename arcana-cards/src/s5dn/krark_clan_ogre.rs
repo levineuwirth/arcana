@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{R}, Sacrifice an artifact: Target creature can't block this turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}").unwrap(),
-                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
+                    sacrifice_other: Some(ObjectFilter::new().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],
@@ -55,6 +55,11 @@ fn cant_block(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new() };
-    vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ForbidBlocking {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }

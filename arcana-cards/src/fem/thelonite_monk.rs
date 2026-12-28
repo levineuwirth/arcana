@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Thelonite Monk — `{2}{G}{G}` 1/2 Insect Monk Cleric.
 //! `{T}, Sacrifice a green creature: Target land becomes a Forest.`
-//! The land's land types are set, with no end (CR 305.7). GAP: it keeps
-//! the abilities it was printed with.
+//! The land's land types are set, with no end, and it loses its printed
+//! abilities (CR 305.7).
 
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
@@ -70,7 +70,6 @@ fn become_forest(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes a Forest": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };

@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Oliphaunt — `{5}{R}` 6/4 Elephant.
-//! Trample. Mountaincycling {1} (modeled as generic Cycling {1}).
+//! Trample. Mountaincycling {1}.
 //! "Whenever this creature attacks, another target creature you control gets
 //! +2/+0 and gains trample until end of turn."
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -23,6 +23,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Oliphaunt");
+    let mountain = reg.interner_mut().intern("Mountain");
     let elephant = reg.interner_mut().intern("Elephant");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elephant);
@@ -37,7 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![
             KeywordAbility::Trample,
-            KeywordAbility::Cycling(ManaCost::parse("{1}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{1}").expect("valid cost"),
+                CyclingFor::Subtype(mountain),
+            ),
         ],
         ..Default::default()
     };

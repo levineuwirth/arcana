@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Jennika, Bad Apple Big Sister — `{4}{W}` Legendary 3/3 Mutant Ninja Turtle.
 //! When Jennika enters, create a 2/2 red Mutant creature token.
-//! Plainscycling {2} (a typecycling variant; modeled as generic Cycling
-//! {2} per engine convention — the type-search rider is not separately
-//! modeled).
+//! Plainscycling {2}.
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -19,6 +17,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Jennika, Bad Apple Big Sister");
+    let plains = reg.interner_mut().intern("Plains");
     let mutant = reg.interner_mut().intern("Mutant");
     let ninja = reg.interner_mut().intern("Ninja");
     let turtle = reg.interner_mut().intern("Turtle");
@@ -36,7 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost"))],
+        keywords: vec![KeywordAbility::typecycling(
+            ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(plains),
+        )],
         ..Default::default()
     };
 

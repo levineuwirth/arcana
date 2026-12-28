@@ -3,12 +3,11 @@
 //! Boros Battleshaper — `{5}{R}{W}` 5/5 red/white Minotaur Soldier.
 //! "At the beginning of each combat, up to one target creature attacks or blocks this combat
 //! if able and up to one target creature can't attack or block this combat."
-//! GAP: "attacks or blocks if able" forced-attack/block constraint not modeled;
-//! two-target modal pattern with one target getting Goad and one getting ForbidAttacking
-//! partially modeled — using Goad for the forced-attack target and ForbidAttacking for the second.
+//! The first target has to attack this turn if able (`must_attack`); GAP: "blocks
+//! this combat if able" has no effect to install. The second can't attack or block.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -71,16 +70,26 @@ fn combat_effect(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "attacks or blocks if able" forced-attack/block not modeled; using Goad as partial stand-in
+    // GAP: "blocks this combat if able" — no effect makes a creature block
+    // if able without naming the attacker; only the attack half is here, and
+    // for the turn where the card says this combat.
+    // Each clause is "up to one", so either may be empty.
+    let targets = &trig.targets.targets;
+    let lens = &trig.targets.clause_lengths;
+    let split = if lens.len() == 2 { lens[0] as usize } else { 1 };
+    let (first, second) = targets.split_at(split.min(targets.len()));
     let mut effects = Vec::new();
-    if let Some(first) = trig.targets.targets.first() {
-        if let TargetChoice::Object(id) = first {
-            effects.push(Effect::Goad { target: *id, goader: trig.controller, duration: Duration::EndOfTurn });
+    for target in first {
+        if let TargetChoice::Object(id) = target {
+            effects.push(Effect::InstallContinuousEffect {
+                effect: ContinuousEffect::must_attack(trig.source, *id, Duration::EndOfTurn),
+            });
         }
     }
-    if let Some(second) = trig.targets.targets.get(1) {
-        if let TargetChoice::Object(id) = second {
+    for target in second {
+        if let TargetChoice::Object(id) = target {
             effects.push(Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn });
+            effects.push(Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn });
         }
     }
     effects

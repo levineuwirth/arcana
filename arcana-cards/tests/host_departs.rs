@@ -305,7 +305,10 @@ fn an_exiled_aura_does_not_return() {
 #[test]
 fn an_aura_returns_the_dead_card() {
     let mut reg = registry();
-    let s = enchanted(&reg, "Guardian Zendikon");
+    let mut s = enchanted(&reg, "Guardian Zendikon");
+    // "Enchant land": the host is a land that is a creature.
+    let host = on_battlefield(&s, &reg, VANILLA);
+    s.objects.get_mut(host).unwrap().characteristics.types = TypeLine(TypeLine::LAND | TypeLine::CREATURE);
     let s = resolve(s, &mut reg, "Kill", destroy_host);
     assert_eq!(zone(&s, &reg, VANILLA), Zone::Hand(1));
     assert_eq!(zone(&s, &reg, "Guardian Zendikon"), Zone::Graveyard(0));
@@ -322,19 +325,21 @@ fn an_aura_returns_the_dead_card() {
 #[test]
 fn an_aura_reads_the_dead_creatures_size() {
     // (Aura, player 0's life, player 1's life, player 0's tokens) for a 3/2
-    // with two +1/+1 counters.
-    for (aura, mine, theirs, soldiers) in [
-        ("Death Watch", 24, 15, 0),
-        ("Dying Wish", 25, 15, 0),
-        ("Banewasp Affliction", 20, 16, 0),
-        ("Fruit of the First Tree", 24, 20, 0),
-        ("Murder Investigation", 20, 20, 5),
+    // with two +1/+1 counters. Two of them say "enchant creature you
+    // control": there player 0 controls player 1's creature.
+    for (aura, yours, mine, theirs, soldiers) in [
+        ("Death Watch", false, 24, 15, 0),
+        ("Dying Wish", true, 25, 15, 0),
+        ("Banewasp Affliction", false, 20, 16, 0),
+        ("Fruit of the First Tree", false, 24, 20, 0),
+        ("Murder Investigation", true, 20, 20, 5),
     ] {
         let mut reg = registry();
         let mut s = enchanted(&reg, aura);
         for _ in 0..8 { put(&mut s, &reg, 0, Zone::Library(0), VANILLA); }
         let host = on_battlefield(&s, &reg, VANILLA);
         s.objects.get_mut(host).unwrap().counters.insert(CounterKind::PlusOnePlusOne, 2);
+        if yours { s.objects.get_mut(host).unwrap().controller = 0; }
         let s = resolve(s, &mut reg, "Kill", destroy_host);
         assert_eq!((s.player(0).life, s.player(1).life, tokens(&s, 0)), (mine, theirs, soldiers), "{aura}");
     }

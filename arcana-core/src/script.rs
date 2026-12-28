@@ -324,6 +324,19 @@ pub fn opponents(state: &GameState, you: PlayerId) -> Vec<PlayerId> {
     (0..state.num_players()).filter(|&p| p != you).collect()
 }
 
+/// "Sacrifice it", said by an ability `player` controls about the permanent
+/// `target`: the sacrifice, or nothing when `player` does not control
+/// `target` as the ability resolves or it has left the battlefield. A
+/// player can sacrifice only a permanent they control (CR 701.21a), so a
+/// creature another player has taken stays where it is.
+pub fn sacrifice_it(
+    state: &GameState, target: ObjectId, player: PlayerId,
+) -> Vec<crate::effects::Effect> {
+    let mine = state.objects.get(target)
+        .is_some_and(|o| o.zone.is_battlefield() && o.controller == player);
+    if mine { vec![crate::effects::Effect::SacrificePermanent { target }] } else { Vec::new() }
+}
+
 /// `player`'s life total (`0` for an invalid player).
 pub fn life(state: &GameState, player: PlayerId) -> i32 {
     if !valid(state, player) {
@@ -551,6 +564,16 @@ pub fn cards_discarded_this_turn(
     this_turn_events(state).iter()
         .filter(|ev| matches!(ev,
             crate::events::GameEvent::Discarded { player: p, .. } if *p == player))
+        .count() as u32
+}
+
+/// Number of cards `player` has cycled this turn: "if you cycled two or more
+/// cards this turn".
+pub fn cards_cycled_this_turn(state: &GameState, player: PlayerId) -> u32 {
+    if !valid(state, player) { return 0; }
+    this_turn_events(state).iter()
+        .filter(|ev| matches!(ev,
+            crate::events::GameEvent::Cycled { player: p, .. } if *p == player))
         .count() as u32
 }
 

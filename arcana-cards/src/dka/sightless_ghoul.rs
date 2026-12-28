@@ -5,22 +5,15 @@
 //!  Undying (When this creature dies, if it had no +1/+1 counters on it, return
 //!  it to the battlefield under its owner's control with a +1/+1 counter on it.)"
 //!
-//! Undying is a base keyword. The "This creature can't block" self-restriction
-//! is installed via a `SelfEntersBattlefield` trigger that adds a
-//! `ContinuousEffect::cant_block` targeting this creature with
-//! `Duration::WhileSourceOnBattlefield`.
+//! Undying is a base keyword. "This creature can't block" is a printed static.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Sightless Ghoul");
@@ -42,32 +35,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cant_block,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+        CardDefinition::new(name, chars).with_static(cant_block),
     )
-}
-
-/// ETB: install "this creature can't block", anchored to this creature and
-/// lasting until it leaves the battlefield.
-fn install_cant_block(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::cant_block(
-            trig.source,
-            trig.source,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }

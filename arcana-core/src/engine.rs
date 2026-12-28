@@ -508,6 +508,11 @@ pub(crate) fn apply_cast_spell(
         // without mana and are tracked separately, correctly excluded).
         entry.mana_spent = mana_payment.assignments.len() as u32;
     }
+    // The spell's object keeps the same fact for a reader that comes after
+    // the entry is gone (`GameState::spell_was_kicked`).
+    if let Some(obj) = state.objects.get_mut(entry_id) {
+        obj.kicked = elected_kicker;
+    }
 
     // 4. Emit SpellCast (CR 601.2e) — triggers pick this up.
     state.emit_spell_cast(entry_id);
@@ -618,7 +623,7 @@ fn activate_ability_as(
     // that happens when a cost like sacrifice-self or discard-self
     // moves the card before the ability resolves (CR 400.7).
     let (card_id, is_mana_ability, is_loyalty_ability, tap, sacrifice,
-         discard_random, once_per_turn, effect_fn) = {
+         discard_random, cycling, once_per_turn, effect_fn) = {
         let obj = state.objects.get(source).expect("a legal activation has a source");
         // Flat index covers registry-backed abilities first, then the
         // object's intrinsic abilities (commodity tokens). Snapshot the
@@ -635,6 +640,7 @@ fn activate_ability_as(
             ability.cost.tap,
             ability.cost.sacrifice,
             ability.cost.discard_random,
+            ability.cost.cycling.is_some(),
             ability.cost.once_per_turn,
             ability.effect,
         )
@@ -677,6 +683,9 @@ fn activate_ability_as(
     // AdditionalCostPayment. legal_actions already gated on hand size.
     if discard_random > 0 {
         state.discard_at_random(controller, discard_random);
+    }
+    if cycling {
+        state.emit(GameEvent::Cycled { player: controller, object_id: source });
     }
 
     if is_mana_ability {
@@ -1232,6 +1241,15 @@ pub(crate) fn apply_resolution_choice(
                 crate::effects::cascade_shuffle_to_bottom(
                     state, pc.controller, all);
             }
+        }
+
+        // The picked ability goes to the front of the queue and on the stack,
+        // where its mode and targets are chosen before the next pick.
+        (ChoiceKind::NextTrigger { options }, _, ChoiceResponse::NextTrigger { pick }) => {
+            let next = state.pending_trigger_queue.remove(options[*pick].at[0])
+                .expect("a waiting trigger is in the queue");
+            state.pending_trigger_queue.push_front(next);
+            drain_one_queued_trigger(state, registry);
         }
 
         // Modal triggers choose their clause at stack placement, then ask
@@ -2146,7 +2164,16 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
             // Drain the whole batch up to its first choice. Plain triggers
             // share this queue to retain APNAP order across a modal prompt;
             // a large untargeted batch must not consume the settle-loop cap.
+            // Before each one goes on, its controller picks which, if there is
+            // anything to choose (CR 603.3b). `settled` counts those at the
+            // front that are all alike, so a large batch is compared once.
+            let mut settled = 0;
             while !state.pending_trigger_queue.is_empty() {
+                if settled == 0 {
+                    if ask_next_trigger(state, registry) { return; }
+                    settled = crate::trigger_order::run(state);
+                }
+                settled -= 1;
                 if drain_one_queued_trigger(state, registry) {
                     return;
                 }
@@ -2359,6 +2386,7 @@ fn push_trigger_stack_entry(
     );
     entry.target_requirements = requirements;
     entry.affected = pt.affected;
+    entry.ward_cost = ward_cost(state, pt.source, pt.trigger_id);
     // Delayed triggers carry their effect fn (no registry def exists
     // for trigger_id 0) — snapshot it onto the entry for resolution.
     if let Some(f) = pt.effect_override {
@@ -2416,6 +2444,19 @@ fn once_a_turn(entry: &crate::stack::StackEntry) -> Option<(ObjectId, crate::typ
 fn record_done(state: &mut GameState) {
     let done = state.pending_resolution.as_ref().and_then(|p| once_a_turn(&p.entry));
     state.done_this_turn.extend(done);
+}
+
+/// Ask the player whose triggered abilities are next which of them goes on the
+/// stack first (CR 603.3b), unless they have one or all are alike. True if
+/// they were asked.
+fn ask_next_trigger(state: &mut GameState, registry: &CardRegistry) -> bool {
+    if crate::trigger_order::run(state) < 2 { return false; }
+    let options = crate::trigger_order::choices(state, registry);
+    if options.len() < 2 { return false; }
+    let who = state.pending_trigger_queue[0].controller;
+    state.push_pending_choice(who, crate::actions::ChoiceContext::Other,
+        crate::actions::ChoiceKind::NextTrigger { options });
+    true
 }
 
 /// Put the next queued trigger on the stack in APNAP order. A modal
@@ -2592,6 +2633,16 @@ fn collect_pending_triggers(
         let write = crate::exact::with_memo(state, |state| {
             // This segment's evolvers, with their controllers, in battlefield order.
             let mut evolvers: Option<Vec<(ObjectId, PlayerId)>> = None;
+            // The same sources, those without their printed triggers visited
+            // as if they had no card (card_id 0). Mostly there are none.
+            let some_silent = state.may_take_printed_abilities().then(|| {
+                let mut sources = trigger_sources.clone();
+                for source in &mut sources {
+                    if !state.has_printed_abilities(source.0) { source.1 = 0; }
+                }
+                sources
+            });
+            let trigger_sources = some_silent.as_ref().unwrap_or(&trigger_sources);
             loop {
                 if i == events.len() { break None; }
                 let (offset, event) = (i, &events[i]);
@@ -2602,7 +2653,7 @@ fn collect_pending_triggers(
                             gone.push(*object_id);
                         }
                         let here_only = event.is_arrival_or_cast();
-                        for &(source, card_id, controller, visible_face) in &trigger_sources {
+                        for &(source, card_id, controller, visible_face) in trigger_sources {
                             if here_only && gone.contains(&source) { continue; }
                             // A token has no registry definition (card_id 0); its
                             // printed triggers are granted abilities, scanned below. A
@@ -2647,6 +2698,7 @@ fn collect_pending_triggers(
                             // dies" read only live objects and never fired (A1.5bg).
                             if let Some(obj) = state.object_or_lki(source) {
                                 for granted in &obj.granted_triggered_abilities {
+                                    if granted.printed && !state.has_printed_abilities(source) { continue; }
                                     let limited = granted.def.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, granted.def.id)) {
                                         continue;
@@ -2688,13 +2740,14 @@ fn collect_pending_triggers(
                         // an earlier one does not. Attachment grants are captured above.
                         let grants: Vec<(crate::targets::ObjectFilter,
                                          crate::triggers::TriggeredAbilityDef,
-                                         ObjectId, u64)> =
+                                         ObjectId, u64, Option<PlayerId>)> =
                             state.continuous_effects.iter()
                                 .filter(|e| e.is_live(state))
                                 .filter_map(|e| match &e.kind {
                                     crate::layers::ContinuousEffectKind::
                                         FilteredGrantTriggeredAbility { filter, ability } =>
-                                            Some((filter.clone(), (**ability).clone(), e.source, e.timestamp)),
+                                            Some((filter.clone(), (**ability).clone(), e.source, e.timestamp,
+                                                state.effect_controller(e))),
                                     _ => None,
                                 })
                                 .collect();
@@ -2703,15 +2756,15 @@ fn collect_pending_triggers(
                                 .objects_in_zone(Zone::Battlefield)
                                 .map(|o| (o.id, o.controller))
                                 .collect();
-                            for (filter, ability, grant_src, grant_ts) in &grants {
-                                let Some(src) = state.objects.get(*grant_src) else { continue; };
+                            for (filter, ability, grant_src, grant_ts, grant_ctrl) in &grants {
+                                let Some(grant_ctrl) = *grant_ctrl else { continue; };
                                 let limited = ability.frequency.limits_triggering();
                                 for &(oid, octrl) in &bf {
                                     if limited && batch_fired.contains(&(oid, ability.id)) {
                                         continue;
                                     }
                                     if !state.objects.get(oid).is_some_and(|o|
-                                        filter.matches_base_with_source(o, state, *grant_src, src.controller))
+                                        filter.matches_base_with_source(o, state, *grant_src, grant_ctrl))
                                     { continue; }
                                     if state.ability_loss_timestamp(oid)
                                         .is_some_and(|lost| lost > *grant_ts) { continue; }
@@ -2743,20 +2796,19 @@ fn collect_pending_triggers(
                         //    registered [`crate::triggers::TriggeredAbilityDef`], so we
                         //    synthesize a PendingTrigger here for any battlefield object
                         //    with Ward whose id matches this `BecomesTarget` event and
-                        //    whose controller is opposed to the event's caster. Dispatch
-                        //    at resolution time uses the [`WARD_TRIGGER_ID`] sentinel.
+                        //    whose controller is opposed to the event's caster, one
+                        //    for each ward it has.
                         if let crate::events::GameEvent::BecomesTarget { target, controller: caster, .. } = event {
                             if let Some(ward_obj) = state.objects.get(*target) {
                                 if ward_obj.zone.is_battlefield()
                                     && ward_obj.controller != *caster
                                 {
-                                    let has_ward = state.effective_keywords(*target).iter()
-                                        .any(|kw| matches!(kw,
-                                            crate::effects::KeywordAbility::Ward(_)));
-                                    if has_ward {
+                                    let kws = state.effective_keywords(*target);
+                                    for cost in ward_costs(&kws) {
+                                        let n = ward_costs(&kws).position(|c| c == cost).unwrap_or(0) as u32 + 1;
                                         pending.push(crate::triggers::PendingTrigger {
                                             source: *target,
-                                            trigger_id: WARD_TRIGGER_ID,
+                                            trigger_id: WARD_TRIGGER_ID_BASE - n.min(WARD_MAX),
                                             controller: ward_obj.controller,
                                             trigger_event: event.clone(),
                                             targets: crate::targets::TargetSelection::new(),
@@ -2897,7 +2949,8 @@ fn collect_pending_triggers(
                                         }
                                     }
                                 }
-                                if kws.contains(&KA::BattleCry) {
+                                // CR 702.91b: each instance triggers separately.
+                                for _ in kws.iter().filter(|k| matches!(k, KA::BattleCry)) {
                                     synth(a, BATTLE_CRY_TRIGGER_ID, &mut pending);
                                 }
                                 if kws.contains(&KA::Mentor) {
@@ -2979,10 +3032,11 @@ fn collect_pending_triggers(
                                     let blk_kw = state.effective_keywords(*blocker);
                                     let blocker_has_flanking =
                                         blk_kw.iter().any(|k| matches!(k, KA::Flanking));
-                                    if atk_kw.iter().any(|k| matches!(k, KA::Flanking))
-                                        && !blocker_has_flanking
-                                    {
-                                        push(*attacker, FLANKING_TRIGGER_ID, &mut pending);
+                                    // CR 702.25b: each instance triggers separately.
+                                    if !blocker_has_flanking {
+                                        for _ in atk_kw.iter().filter(|k| matches!(k, KA::Flanking)) {
+                                            push(*attacker, FLANKING_TRIGGER_ID, &mut pending);
+                                        }
                                     }
                                     if blk_kw.iter().any(|k| matches!(k, KA::Bushido(_))) {
                                         push(*blocker, BUSHIDO_TRIGGER_ID, &mut pending);
@@ -3650,6 +3704,9 @@ fn mask_illegal_targets(
 /// the host the same way. An Aura also finds itself, in the graveyard only,
 /// where it went along with its host or because it had none (CR 400.7;
 /// A1.5dp): Guardian Zendikon returns the land, Angelic Destiny itself.
+/// The host's own move to a graveyard counts as its leaving, for the Auras
+/// on an artifact or a land, which does not die (A1.5mm): Genju of the
+/// Spires returns itself.
 /// An ability that triggers on any other card moving there finds that card
 /// too (A1.5ed): Athreos returns the creature that died, Planar Void exiles
 /// the card that arrived. Nothing else follows the card. Source attribution, last-known
@@ -3668,7 +3725,8 @@ fn follow_moved_source(
     if let Some(moved) = first_public_destination(state, entry.source, trigger_event) {
         links.push((entry.source, moved));
     } else if let GameEvent::Dies { object_id: host }
-        | GameEvent::LeavesBattlefield { object_id: host, .. } = trigger_event
+        | GameEvent::LeavesBattlefield { object_id: host, .. }
+        | GameEvent::ZoneChange { object_id: host, from: crate::zones::Zone::Battlefield, .. } = trigger_event
     {
         let aura = state.lki(entry.source);
         if aura.is_some_and(|a| a.attached_to == Some(*host))
@@ -4164,11 +4222,11 @@ fn resolution_effects(
                 return (f)(state, &pt, registry);
             }
             // Ward (CR 702.21a) is a keyword-born trigger; its stack
-            // entry carries the [`WARD_TRIGGER_ID`] sentinel and no
+            // entry carries an id in the ward band and its cost, and no
             // per-card [`TriggeredAbilityDef`] exists. Dispatch to
             // the built-in handler.
-            if *trigger_id == WARD_TRIGGER_ID {
-                return ward_trigger_resolve(state, entry.source, trigger_event);
+            if is_ward_trigger(*trigger_id) {
+                return ward_trigger_resolve(entry, trigger_event);
             }
             // Pass 3.2 — keyword-born death triggers carry one of the
             // Undying/Persist/Afterlife sentinels (the gate was
@@ -4223,29 +4281,46 @@ fn resolution_effects(
     }
 }
 
-/// Resolution effect list for a synthesized Ward trigger. Reads the
-/// Ward cost from the source's effective keywords (layers-aware, so
-/// granted-Ward is honored) and returns a single
-/// [`Effect::WardPrompt`] keyed to the targeting spell/ability's
-/// stack entry. Returns an empty list if the source no longer has
-/// Ward (e.g. granted via a temporary layer that expired between
-/// trigger-announcement and resolution).
+/// The costs of the ward abilities among `keywords`, in their order.
+fn ward_costs(
+    keywords: &[crate::effects::KeywordAbility],
+) -> impl Iterator<Item = &crate::mana::ManaCost> {
+    keywords.iter().filter_map(|k| match k {
+        crate::effects::KeywordAbility::Ward(cost) => Some(cost),
+        _ => None,
+    })
+}
+
+/// Is `tid` in the ward band?
+fn is_ward_trigger(tid: crate::types::TriggerId) -> bool {
+    (WARD_TRIGGER_ID_BASE - WARD_MAX..WARD_TRIGGER_ID_BASE).contains(&tid)
+}
+
+/// The cost that the ward ability `tid` of `source` asks for, by the wards
+/// `source` has, granted ones included, or had as it left the battlefield.
+/// `None` if `tid` is another ability's or that ward is gone.
+pub(crate) fn ward_cost(
+    state: &GameState, source: ObjectId, tid: crate::types::TriggerId,
+) -> Option<crate::mana::ManaCost> {
+    if !is_ward_trigger(tid) { return None; }
+    let nth = (WARD_TRIGGER_ID_BASE - tid) as usize - 1;
+    match state.last_known_characteristics(source) {
+        Some(left) => ward_costs(&left.keywords).nth(nth).cloned(),
+        None => ward_costs(&state.effective_keywords(source)).nth(nth).cloned(),
+    }
+}
+
+/// Resolution effect list for a synthesized Ward trigger: a single
+/// [`Effect::WardPrompt`] for the cost the ability went on the stack with,
+/// keyed to the targeting spell/ability's stack entry.
 fn ward_trigger_resolve(
-    state: &GameState,
-    source: ObjectId,
+    entry: &crate::stack::StackEntry,
     trigger_event: &crate::events::GameEvent,
 ) -> Vec<crate::effects::Effect> {
-    use crate::effects::KeywordAbility;
     let crate::events::GameEvent::BecomesTarget {
         source: target_entry, controller: caster, ..
     } = trigger_event else { return Vec::new(); };
-    // Re-read Ward cost at resolution time (layers may have changed).
-    let cost = state.effective_keywords(source).into_iter()
-        .find_map(|kw| match kw {
-            KeywordAbility::Ward(c) => Some(c),
-            _ => None,
-        });
-    let Some(cost) = cost else { return Vec::new(); };
+    let Some(cost) = entry.ward_cost.clone() else { return Vec::new(); };
     vec![crate::effects::Effect::WardPrompt {
         caster: *caster,
         cost,
@@ -4498,15 +4573,12 @@ fn combat_static_trigger_resolve(
     let eot = crate::layers::Duration::EndOfTurn;
 
     if trigger_id == FLANKING_TRIGGER_ID {
-        let crate::events::GameEvent::CreatureBlocks { blocker, attacker } =
+        let crate::events::GameEvent::CreatureBlocks { blocker, .. } =
             trigger_event else { return Vec::new(); };
-        // One −1/−1 per flanking instance on the attacker (CR 702.25b).
-        let n = state.effective_keywords(*attacker).iter()
-            .filter(|k| matches!(k, KA::Flanking)).count();
-        return (0..n).map(|_| Effect::Pump {
+        return vec![Effect::Pump {
             target: *blocker, power: -1, toughness: -1,
             duration: eot, keywords: vec![],
-        }).collect();
+        }];
     }
     if trigger_id == RAMPAGE_TRIGGER_ID {
         let crate::events::GameEvent::CreatureBlocked { blockers, .. } =
@@ -4811,15 +4883,18 @@ pub const MAX_HAND_SIZE: u32 = 7;
 /// loops from a state-machine bug.
 const MAX_SETTLE_ITERATIONS: u32 = 64;
 
-/// Sentinel [`crate::types::TriggerId`] used for the synthesized Ward
-/// trigger (CR 702.21a). Ward lives on an object's
+/// Band of [`crate::types::TriggerId`]s used for the synthesized Ward
+/// triggers (CR 702.21a), one for each ward. Ward lives on an object's
 /// [`crate::objects::Characteristics::keywords`] list rather than as
 /// a per-card [`crate::triggers::TriggeredAbilityDef`], so the
 /// collector fabricates [`crate::triggers::PendingTrigger`] entries
-/// with this id and [`resolution_effects`] dispatches on the sentinel
-/// to the built-in Ward handler. `u32::MAX` chosen so real card
-/// trigger ids (assigned from 1 upward per card) never collide.
-pub(crate) const WARD_TRIGGER_ID: crate::types::TriggerId = u32::MAX;
+/// with these ids and [`resolution_effects`] dispatches on the band
+/// to the built-in Ward handler. The `n`th ward of a permanent, counted
+/// from 1, is `BASE - n`; one whose cost is an earlier ward's has that
+/// one's id, since nothing tells the two apart ([`crate::trigger_order`]).
+/// Real card trigger ids (assigned from 1 upward per card) never collide.
+pub(crate) const WARD_MAX: u32 = 64;
+pub(crate) const WARD_TRIGGER_ID_BASE: crate::types::TriggerId = u32::MAX - 400;
 
 // Pass 3.2 — keyword-born *death* triggers, synthesized on `Dies`
 // like Ward is on `BecomesTarget`. The undying/persist intervening-if
@@ -4828,8 +4903,8 @@ pub(crate) const WARD_TRIGGER_ID: crate::types::TriggerId = u32::MAX;
 // already-decided effect to resolution (LKI is dropped after the
 // collecting sweep). Afterlife N is encoded as
 // `AFTERLIFE_TRIGGER_ID_BASE - N` (N clamped to [1, AFTERLIFE_MAX]);
-// the resolver decodes N back out. All sit just below
-// `WARD_TRIGGER_ID`, far above any per-card id (assigned from 1 up).
+// the resolver decodes N back out. All sit near `u32::MAX`, far above
+// any per-card id (assigned from 1 up).
 pub(crate) const UNDYING_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 1;
 pub(crate) const PERSIST_TRIGGER_ID: crate::types::TriggerId = u32::MAX - 2;
 pub(crate) const AFTERLIFE_MAX: u32 = 64;
@@ -5225,7 +5300,7 @@ fn begin_precombat_main(state: &mut GameState) {
     let sagas: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
         .filter(|o| o.controller == active && o.characteristics.saga_final_chapter.is_some())
         .map(|o| o.id)
-        .filter(|&id| !state.has_lost_all_abilities(id))
+        .filter(|&id| !state.has_lost_all_abilities(id) && state.has_printed_abilities(id))
         .collect();
     for id in sagas {
         state.place_counters(
@@ -6154,7 +6229,7 @@ mod resolution_choice_framework_tests {
     // =========================================================================
     // Ward — CR 702.21a, Phase 2-B.
     //
-    // Ward fires as a synthesized triggered ability ([`WARD_TRIGGER_ID`])
+    // Ward fires as a synthesized triggered ability ([`WARD_TRIGGER_ID_BASE`])
     // collected from [`GameEvent::BecomesTarget`] events that
     // [`apply_cast_spell`] and [`apply_activate_ability`] emit after
     // their target-bearing stack entry lands. The Ward trigger sits on
@@ -6322,6 +6397,36 @@ mod resolution_choice_framework_tests {
         assert!(s.pending_choice.is_none());
         assert!(s.pending_resolution.is_none());
         assert!(s.stack_is_empty());
+    }
+
+    /// A creature may leave between the moment its wards trigger and the
+    /// moment they are put on the stack: they ask for what it last had.
+    #[test]
+    fn wards_of_a_creature_that_left_keep_their_costs() {
+        use crate::effects::{Effect, KeywordAbility};
+        use crate::mana::ManaCost;
+        let mut s = GameState::new(2, 0);
+        let mut registry = CardRegistry::new();
+        let card = register_noop_target_instant(&mut registry);
+        let costs = ["{1}", "{3}"].map(|c| ManaCost::parse(c).unwrap());
+        let victim = pay_cost_creature(&mut s, 1, costs[0].clone());
+        s.objects.get_mut(victim).unwrap().characteristics.keywords
+            .push(KeywordAbility::Ward(costs[1].clone()));
+        let spell = put_target_spell_on_stack(&mut s, 0, card, victim);
+        let start = s.event_log.len();
+        s.emit(crate::events::GameEvent::BecomesTarget {
+            target: victim, source: spell, controller: 0,
+        });
+        let events = s.event_log[start..].to_vec();
+        let wards = collect_pending_triggers(&mut s, &registry, start, &events);
+        s.pending_trigger_queue.extend(wards);
+        Effect::DestroyPermanent { target: victim }.execute(&mut s);
+        assert!(s.objects.get(victim).is_none());
+        while !s.pending_trigger_queue.is_empty() {
+            drain_one_queued_trigger(&mut s, &registry);
+        }
+        let asks: Vec<ManaCost> = s.stack.iter().filter_map(|e| e.ward_cost.clone()).collect();
+        assert_eq!(asks, costs);
     }
 
     #[test]
@@ -12280,14 +12385,10 @@ mod tests {
         s.turn.step = crate::turn::Step::Main;
 
         let actions = crate::legal_actions::legal_actions(&s, &registry);
+        // Tapping nothing is the normal cast, and is listed as that.
         let zero_convoke = actions.iter().find(|a| matches!(a,
-            Action::CastSpell {
-                object_id,
-                cost_reductions: crate::actions::CostReductions {
-                    convoke_taps: Some(v), ..
-                },
-                ..
-            } if *object_id == src && v.is_empty()))
+            Action::CastSpell { object_id, cost_reductions, .. }
+            if *object_id == src && *cost_reductions == Default::default()))
             .expect("zero-convoke cast must be among legal actions")
             .clone();
         let (s, _) = step(s, zero_convoke, &registry);
@@ -12496,9 +12597,9 @@ mod tests {
 
     #[test]
     fn legal_actions_enumerates_convoke_subsets() {
-        // Convoke spell {1}{U}, 2 untapped blue creatures, no mana.
-        // Expect multiple convoke actions covering different
-        // assignments (both generic, one generic + one U, both U).
+        // Convoke spell {1}{U}, 2 untapped blue creatures, {U} in the
+        // pool. Expect either creature with the mana and both creatures,
+        // each set once whichever of them pays for {U}.
         let mut registry = CardRegistry::new();
         let convoke_card = register_convoke_spell(
             &mut registry, "Convoke-1U", "{1}{U}");
@@ -12533,6 +12634,7 @@ mod tests {
             let obj = state_allocate_creature(&mut s, 0, card_id, &registry);
             let _ = obj;
         }
+        give_mana(&mut s, 0, "{U}");
         s.priority.give_to(0);
         s.turn.phase = crate::turn::Phase::PreCombatMain;
         s.turn.step = crate::turn::Step::Main;
@@ -12546,9 +12648,8 @@ mod tests {
                 },
                 ..
             } if *object_id == src && !v.is_empty())).collect();
-        assert!(convoke_non_empty.len() >= 2,
-            "multiple convoke actions must be enumerated (got {})",
-            convoke_non_empty.len());
+        assert_eq!(convoke_non_empty.len(), 3,
+            "one convoke action for each set of creatures: {convoke_non_empty:#?}");
     }
 
     fn state_allocate_creature(
@@ -12942,14 +13043,10 @@ mod tests {
         s.turn.phase = crate::turn::Phase::PreCombatMain;
         s.turn.step = crate::turn::Step::Main;
         let actions = crate::legal_actions::legal_actions(&s, &registry);
+        // Tapping nothing is the normal cast, and is listed as that.
         let zero = actions.iter().find(|a| matches!(a,
-            Action::CastSpell {
-                object_id,
-                cost_reductions: crate::actions::CostReductions {
-                    improvise_taps: Some(v), ..
-                },
-                ..
-            } if *object_id == src && v.is_empty()))
+            Action::CastSpell { object_id, cost_reductions, .. }
+            if *object_id == src && *cost_reductions == Default::default()))
             .expect("zero-improvise cast must be legal")
             .clone();
         let (s, _) = step(s, zero, &registry);

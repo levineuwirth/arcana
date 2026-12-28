@@ -3,22 +3,16 @@
 //! Nightshade Stinger — `{B}` 1/1 Faerie Rogue with Flying.
 //! "This creature can't block."
 //!
-//! Decomposed as: a keyword line (Flying) plus an ETB trigger applying a
-//! permanent "can't block" continuous effect to itself (the static
-//! "~ can't block" expressed as a self-targeted ForbidBlocking that lasts
-//! while it's on the battlefield).
+//! Decomposed as: a keyword line (Flying) plus a printed static for "This
+//! creature can't block".
 
-use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::effects::{KeywordAbility};
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nightshade Stinger");
@@ -40,22 +34,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: cant_block,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(cant_block),
     )
-}
-
-fn cant_block(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::ForbidBlocking {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }

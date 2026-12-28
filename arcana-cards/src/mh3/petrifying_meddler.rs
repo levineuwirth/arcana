@@ -6,15 +6,15 @@
 //! stun counter on it."
 //! "Reach"
 //!
-//! There is no "when you cast this spell" trigger condition in the
-//! demonstrated catalog; the cast trigger is approximated with
-//! SelfEntersBattlefield (the effect — tap + stun counter — resolves
-//! when the creature enters rather than on cast), a timing fidelity gap.
+//! The cast trigger works from the stack (`script::is_own_cast`): it
+//! resolves before the creature does, and a countered Meddler still taps
+//! and stuns.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -46,10 +46,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
+            trigger_condition: TriggerCondition::Custom(script::is_own_cast),
             intervening_if: None,
             effect: tap_and_stun,
-            trigger_zones: vec![Zone::Battlefield],
+            trigger_zones: vec![Zone::Stack],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Creature,

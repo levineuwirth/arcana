@@ -3,9 +3,9 @@
 //! Trespassing Souleater — `{3}` 2/2 Artifact Creature — Phyrexian Construct. Colorless.
 //! `{U/P}: This creature can't be blocked this turn.`
 //! GAP: "{U/P}" hybrid Phyrexian mana cost — using {U} as cost approximation (can't
-//! express "pay 2 life instead" in ActivationCost). GAP: "can't be blocked" effect not
-//! in catalog.
+//! express "pay 2 life instead" in ActivationCost).
 
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -55,9 +55,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked this turn" — no unblockable-this-turn Effect variant
-    Vec::new()
+    vec![Effect::CantBeBlocked {
+        target: ctx.source,
+        duration: Duration::EndOfTurn,
+    }]
 }

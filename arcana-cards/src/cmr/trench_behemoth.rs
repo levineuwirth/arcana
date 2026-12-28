@@ -6,10 +6,10 @@
 //!  activation cost field).
 //! Landfall — "Whenever a land you control enters, target creature an
 //!  opponent controls attacks during its controller's next combat phase
-//!  if able." Modeled with Goad (forces attack) as the closest primitive.
+//!  if able." A `must_attack` until your next turn; see the GAP below.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     to: Zone::Battlefield,
                 },
                 intervening_if: None,
-                effect: landfall_goad,
+                effect: landfall_lure,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
@@ -72,19 +72,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn landfall_goad(
+fn landfall_lure(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // FIDELITY GAP: "attacks during its controller's next combat phase if
-    // able" approximated with Goad (forces the creature to attack), which
-    // additionally prevents it from attacking the goader.
-    vec![Effect::Goad {
-        target: *id,
-        goader: trig.controller,
-        duration: Duration::EndOfTurn,
+    // GAP: "during its controller's next combat phase" — no duration ends
+    // with one combat phase of a named player. The requirement lasts until
+    // your next turn, which holds that phase; if its controller gets more
+    // than one combat phase before then, it has to attack in each. Not goad:
+    // the creature may attack you.
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::must_attack(
+            trig.source,
+            *id,
+            Duration::UntilYourNextTurn(trig.controller),
+        ),
     }]
 }

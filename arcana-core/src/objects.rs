@@ -570,6 +570,16 @@ pub struct GameObject {
     /// Cleared by [`Self::reset_on_zone_change`]: a fresh re-id'd
     /// object spent no mana until a cast says otherwise.
     pub colors_paid: ColorSet,
+    /// This spell was kicked (CR 702.33d). Written when the spell is cast,
+    /// beside [`crate::stack::StackEntry::kicked`], so that the fact
+    /// outlives the stack entry: a spell that is countered leaves its
+    /// object behind as last known information under its stack id, and
+    /// "when you cast this spell, if it was kicked" still reads it there.
+    /// Read it with [`crate::state::GameState::spell_was_kicked`]. Cleared
+    /// by [`Self::reset_on_zone_change`]: what the spell became is a new
+    /// object, and resolution reads the stack entry.
+    #[serde(default)]
+    pub kicked: bool,
     /// CR 613.7 — this permanent's timestamp, from the shared clock
     /// ([`crate::state::GameState::next_timestamp`]). Given when it enters
     /// the battlefield (613.7d) and again each time an Aura or Equipment
@@ -619,6 +629,7 @@ impl GameObject {
             is_spell_copy: false,
             commodity: None,
             colors_paid: ColorSet::new(),
+            kicked: false,
             timestamp: 0,
             intrinsic_activated_abilities: Vec::new(),
             granted_triggered_abilities: Vec::new(),
@@ -862,6 +873,8 @@ impl GameObject {
         // so the spent-colors record must not survive the re-id. The
         // cast path re-stamps this in `finalize_resolved_spell`.
         self.colors_paid = ColorSet::new();
+        // Kicked is a fact about one spell (CR 702.33d).
+        self.kicked = false;
         // Control-changing effects applied to the old object only.
         self.base_controller = None;
         // A new object has no timestamp until it enters the battlefield.
@@ -938,6 +951,11 @@ pub struct Characteristics {
     /// it does not itself have.
     #[serde(default)]
     pub every_creature_type: bool,
+    /// Has an effect taken the object's printed abilities (CR 305.7: a land
+    /// whose land types are set)? Set by the layers, never on a card's own
+    /// characteristics; ask [`crate::state::GameState::has_printed_abilities`].
+    #[serde(default)]
+    pub lost_printed_abilities: bool,
     /// A static restriction on when other players may cast spells while
     /// this permanent is on the battlefield (CR 601.3e) — Teferi, Time
     /// Raveler. Read from game state by every cast path, so the effects
@@ -968,9 +986,25 @@ pub struct Characteristics {
     /// the field's width is paid on each of them (see the br cost probe).
     #[serde(skip)]
     pub static_abilities: Option<std::sync::Arc<Vec<crate::layers::StaticAbilityDef>>>,
+    /// The enchant ability of an Aura (CR 702.5a): what it can be attached
+    /// to, and so what it stays on (CR 704.5m). Set at register time from
+    /// `CardDefinition::with_enchant`, on every face that is an Aura, so that
+    /// the check needs no registry; a copy carries it with the rest of the
+    /// copiable values. `None` for what is no Aura, and for an Aura face
+    /// registered without one, which may then be attached to any permanent.
+    /// Skipped by serde and one thin pointer, for the reasons above.
+    #[serde(skip)]
+    pub enchant: Option<std::sync::Arc<crate::targets::TargetRequirement>>,
 }
 
 impl Characteristics {
+    /// An effect takes the object's printed abilities: its keywords go, and
+    /// the mark tells those who read the others from its definition.
+    pub(crate) fn lose_printed_abilities(&mut self) {
+        self.keywords.clear();
+        self.lost_printed_abilities = true;
+    }
+
     pub fn is_permanent(&self) -> bool { self.types.is_permanent() }
     pub fn is_creature(&self)  -> bool { self.types.is_creature() }
     pub fn is_land(&self)      -> bool { self.types.is_land() }
@@ -1136,9 +1170,11 @@ mod tests {
             is_fortification: false,
             saga_final_chapter: None,
             every_creature_type: false,
+            lost_printed_abilities: false,
             cant_be_countered: false,
             cast_timing: None,
             static_abilities: None,
+            enchant: None,
         }
     }
 

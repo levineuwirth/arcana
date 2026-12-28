@@ -6,9 +6,7 @@
 //! step."
 //! One tap activation: a +1/+0 + Flying pump on a targeted creature
 //! you control, plus a delayed one-shot at the next end step.
-//! GAP fidelity: the delayed action is a SACRIFICE (DelayedAction has
-//! no Destroy variant) — same controller, same timing, but
-//! regeneration/indestructible interactions differ from a destroy.
+//! The delayed action is `DelayedAction::Destroy`.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -64,9 +62,7 @@ fn launch_mogg(
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP fidelity: 'destroy that creature at the beginning of the
-    // next end step' modeled as a delayed SACRIFICE (no Destroy
-    // DelayedAction variant).
+    // "Destroy that creature at the beginning of the next end step."
     vec![
         Effect::Pump {
             target: *id,
@@ -79,7 +75,7 @@ fn launch_mogg(
             source: *id,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::Destroy,
         },
     ]
 }

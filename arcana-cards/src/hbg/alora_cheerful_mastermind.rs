@@ -7,11 +7,10 @@
 //!
 //! GAP: trigger — "whenever you attack" maps to CreatureAttacks with self-
 //! controlled filter; using that.
-//! GAP: effect — "return that creature at next end step then create Soldier" is
-//! a delayed conditional; emitting ForbidAttacking + ReturnToHand + CreateToken
-//! immediately as best-effort.
+//! GAP: effect — "if you do, create a Soldier" is a delayed conditional; the
+//! return to hand waits for the next end step, the token is made at once.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -88,12 +87,15 @@ fn attack_unblockable_bounce_soldier(
         keywords: vec![],
         abilities: vec![],
     };
-    // GAP: effect — "can't be blocked" (unblockable until turn) has no direct Effect variant;
-    // using ForbidAttacking as closest available
-    // GAP: effect — return at next end step then create token (conditional delayed)
+    // GAP: effect — the Soldier is made at once, not "if you do" when the creature returns.
     vec![
-        Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn },
-        Effect::ReturnToHand { target: *id },
+        Effect::CantBeBlocked { target: *id, duration: Duration::EndOfTurn },
+        Effect::DelayedAction {
+            source: *id,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndStep,
+            action: DelayedAction::ReturnToHand,
+        },
         Effect::CreateToken { controller: trig.controller, token },
     ]
 }

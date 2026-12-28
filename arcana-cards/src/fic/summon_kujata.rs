@@ -8,12 +8,12 @@
 //!      to each opponent.
 //! GAP: Sagas that are also creatures (Enchantment Creature — Saga) have
 //! combined treatment; using single-type Enchantment as base.
-//! GAP: Chapter II "can't block" not in Effect catalog.
 //! GAP: Chapter III "deal damage equal to discarded card's mana value" not
 //! computable (no access to discarded card's CMC).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
@@ -126,11 +126,19 @@ fn chapter_i_lightning(
 
 fn chapter_ii_ice(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't block this turn" not in Effect catalog
-    Vec::new()
+    let mut effects = Vec::new();
+    for target in &trig.targets.targets {
+        if let TargetChoice::Object(id) = target {
+            effects.push(Effect::ForbidBlocking {
+                target: *id,
+                duration: Duration::EndOfTurn,
+            });
+        }
+    }
+    effects
 }
 
 fn chapter_iii_fire(

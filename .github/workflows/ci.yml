@@ -41,6 +41,7 @@ jobs:
         run: |
           python3 arcana-gen/scripts/land_cards.py --self-test
           python3 arcana-gen/scripts/verify_catalog.py --self-test
+          python3 arcana-gen/scripts/gen_register_all.py --check
       # The test-only dependencies turn on features of serde, zerocopy and
       # rustix. This proves that the crates compile without them.
       - name: Check without test-only features

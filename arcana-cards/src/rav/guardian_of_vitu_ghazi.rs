@@ -1,10 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Guardian of Vitu-Ghazi — `{6}{G}{W}` 4/7 Elemental with Vigilance.
-//!
-//! * "Convoke" — GAP: Convoke is not in the KeywordAbility surface and the
-//!   tap-creatures-to-pay cast cost is not expressible.
-//! * Vigilance — keyword line.
+//! Guardian of Vitu-Ghazi — `{6}{G}{W}` 4/7 Elemental with Convoke and
+//! Vigilance.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -25,7 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(7)),
-        keywords: vec![KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Vigilance],
         ..Default::default()
     };
     reg.register(CardDefinition::new(name, chars))

@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Furnace Host Charger — `{5}{R}` 5/5 Phyrexian Giant with Haste.
-//! Mountaincycling {2} (a typecycling variant — emitted as generic Cycling
-//! with its printed cost per engine convention).
+//! Mountaincycling {2}.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -12,6 +11,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Furnace Host Charger");
+    let mountain = reg.interner_mut().intern("Mountain");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let giant = reg.interner_mut().intern("Giant");
     let mut subtypes = SubtypeSet::default();
@@ -28,7 +28,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(5)),
         keywords: vec![
             KeywordAbility::Haste,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(mountain),
+            ),
         ],
         ..Default::default()
     };

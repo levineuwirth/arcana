@@ -3,8 +3,8 @@
 //! Intimidator Initiate — `{R}` 1/1 red Goblin Shaman.
 //! "Whenever a player casts a red spell, you may pay {1}. If you do, target
 //! creature can't block this turn."
-//! GAP: "you may pay {1}" optional cost not in engine effect catalog.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -62,9 +62,16 @@ fn on_cast(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {1}" optional cost not in engine effect catalog.
-    // Best-effort: always apply the can't-block effect.
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::ForbidBlocking {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        }),
+        else_effect: None,
+    }]
 }

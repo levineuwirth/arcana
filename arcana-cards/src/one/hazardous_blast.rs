@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Hazardous Blast — `{3}{R}` sorcery. Deals 1 damage to each creature
 //! your opponents control. Creatures your opponents control can't block
-//! this turn (filtered can't-block static until end of turn).
+//! this turn: a filtered restriction until end of turn, so it also holds
+//! a creature that arrives later (CR 611.2c).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -54,6 +55,8 @@ fn resolve(
         })
         .collect();
     // "Creatures your opponents control can't block this turn."
+    // A rule for the turn, not a change to the creatures there: it also
+    // holds one that arrives later (CR 611.2c).
     effects.push(Effect::InstallContinuousEffect {
         effect: ContinuousEffect::filtered_cant_block(
             entry.source,

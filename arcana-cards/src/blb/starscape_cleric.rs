@@ -2,15 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Starscape Cleric — `{1}{B}` 2/1 Bat Cleric with Flying.
 //! "Whenever you gain life, each opponent loses 1 life."
-//! Offspring {2}{B} (additional-cost — GAP) and "can't block" (static — GAP).
+//! Offspring {2}{B} (additional-cost — GAP) and "This creature can't block."
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -25,7 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(bat);
     subtypes.0.insert(cleric);
     // GAP: Offspring {2}{B} (an optional additional cast cost spawning a token
-    // copy) is not expressible. GAP: static "This creature can't block".
+    // copy) is not expressible.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{B}").expect("valid cost")),
@@ -37,8 +38,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::LifeGained {
                 player: ControllerConstraint::You,

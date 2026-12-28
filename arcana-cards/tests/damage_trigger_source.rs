@@ -22,6 +22,7 @@ use arcana_core::engine;
 use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
+use arcana_core::record::Catchup;
 use arcana_core::registry::CardRegistry;
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -336,7 +337,32 @@ fn home(reg: &CardRegistry, name: &str) -> Zone {
 /// runs on them.
 const NEEDS_MORE: &[(&str, &str)] = &[
     ("Vengeful Pharaoh", "targets an attacking creature"),
+    ("The Rani", "watches a goaded creature"),
 ];
+
+/// "Whenever a goaded creature deals combat damage to one of your
+/// opponents, investigate." The table above has no goaded creature, so The
+/// Rani is in [`NEEDS_MORE`]; here one is goaded (CR 701.15b), by either
+/// player.
+#[test]
+fn the_rani_watches_a_goaded_creature_s_damage_to_an_opponent() {
+    use arcana_core::layers::{ContinuousEffect, Duration};
+    let reg = registry();
+    for goader in [0u8, 1] {
+        let mut s = table();
+        let rani = put(&mut s, &reg, 0, "The Rani");
+        let dealer = plain(&mut s, 1, Zone::Battlefield, TypeLine::CREATURE);
+        assert!(!woke(&reg, &s, rani, dealer, DamageTarget::Player(1)),
+            "a creature that isn't goaded doesn't wake her");
+
+        s.add_continuous_effect(ContinuousEffect::goad(
+            dealer, dealer, goader, Duration::UntilYourNextTurn(goader)));
+        assert!(woke(&reg, &s, rani, dealer, DamageTarget::Player(1)),
+            "goaded by player {goader}, its damage to her opponent does");
+        assert!(!woke(&reg, &s, rani, dealer, DamageTarget::Player(0)),
+            "goaded by player {goader}, its damage to her controller doesn't");
+    }
+}
 
 /// The registry's own list: every card whose damage triggers all name the
 /// damaged player answers that player's damage, from some source, and
@@ -784,6 +810,9 @@ fn vincent_at_seven_power_hits_each_other_opponent() {
         let vincent = put(&mut s, &reg, 0, "Vincent, Vengeful Atoner");
         s.objects.get_mut(vincent).unwrap().add_counters(CounterKind::PlusOnePlusOne, counters);
         let s = connect(s, &reg, vincent);
+        // Its controller chooses the order: here the counter trigger first.
+        let first = Catchup::new(false).missing(&s).expect("two different abilities");
+        let (s, _) = engine::step(s, first, &reg);
         let stacked = s.stack.iter().filter(|e| e.source == vincent).count();
         assert_eq!(stacked, 2, "the counter trigger and Chaos");
         let life = [0u8, 1, 2].map(|p| script::life(&s, p));

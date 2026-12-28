@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Deserter's Disciple — `{1}{R}` 2/2 Creature — Human Rebel Ally.
 //! `{T}: Another target creature you control with power 2 or less can't be blocked this turn.`
-//! GAP: "can't be blocked" — no Effect::CantBeBlocked variant.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,7 +13,8 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -65,9 +66,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn cant_be_blocked(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: No Effect::CantBeBlocked variant in the engine catalog
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::CantBeBlocked {
+        target: *id,
+        duration: Duration::EndOfTurn,
+    }]
 }

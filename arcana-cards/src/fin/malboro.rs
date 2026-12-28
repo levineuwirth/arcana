@@ -3,9 +3,9 @@
 //! Malboro — `{4}{B}{B}` 4/4 Plant Horror.
 //! Bad Breath — When this creature enters, each opponent discards a card,
 //! loses 2 life, and exiles the top three cards of their library.
-//! Swampcycling {2} (typecycling → generic Cycling with its printed cost).
+//! Swampcycling {2}.
 
-use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -19,6 +19,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Malboro");
+    let swamp = reg.interner_mut().intern("Swamp");
     let plant = reg.interner_mut().intern("Plant");
     let horror = reg.interner_mut().intern("Horror");
     let mut subtypes = SubtypeSet::default();
@@ -32,8 +33,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(swamp),
         )],
         ..Default::default()
     };

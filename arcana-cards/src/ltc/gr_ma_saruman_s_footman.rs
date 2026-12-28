@@ -3,8 +3,7 @@
 //! Gríma, Saruman's Footman — `{2}{U}{B}` 1/4 Legendary Creature — Human
 //! Advisor (blue/black).
 //!
-//! * "Gríma can't be blocked." — modeled as a SelfEnters trigger applying
-//!   CantBeBlocked to itself for as long as it is on the battlefield.
+//! * "Gríma can't be blocked." — a printed static.
 //! * "Whenever Gríma deals combat damage to a player, that player exiles
 //!   cards from the top of their library until they exile an instant or
 //!   sorcery card. You may cast that card without paying its mana cost. ..."
@@ -12,17 +11,11 @@
 //!   free" primitive (RevealUntil moves cards within that player's own zones;
 //!   it cannot grant the controller a free cast). GAP'd.
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Gríma, Saruman's Footman");
@@ -45,22 +38,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Gríma can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: combat-damage "exile from their library, you may cast for free"
     // has no expressible primitive.
-    reg.register(CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-        id: 1,
-        trigger_condition: TriggerCondition::SelfEntersBattlefield,
-        intervening_if: None,
-        effect: cant_be_blocked,
-        trigger_zones: vec![Zone::Battlefield],
-        frequency: TriggerFrequency::EachTime,
-        target_requirements: Vec::new(),
-    }))
-}
-
-fn cant_be_blocked(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
+    reg.register(CardDefinition::new(name, chars).with_static(unblockable))
 }

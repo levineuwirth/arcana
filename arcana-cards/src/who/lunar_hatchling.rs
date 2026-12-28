@@ -2,11 +2,10 @@
 // SPDX-License-Identifier: MIT
 //! Lunar Hatchling — `{4}{G}{U}` 6/6 Creature — Alien Beast.
 //! Flying, trample.
-//! Basic landcycling {2} (modeled as generic Cycling {2} — the type-search
-//! variant is not separately modeled).
+//! Basic landcycling {2}.
 //! Escape—{4}{G}{U}, ... (GAP — Escape is not in the usable keyword surface).
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -34,7 +33,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![
             KeywordAbility::Flying,
             KeywordAbility::Trample,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::BASIC_LAND,
+            ),
         ],
         ..Default::default()
     };

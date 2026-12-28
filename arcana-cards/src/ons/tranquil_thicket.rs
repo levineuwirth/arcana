@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Tranquil Thicket — Onslaught common cycling land. "Tranquil
 //! Thicket enters the battlefield tapped. {T}: Add {G}. Cycling
-//! {2}." Seed touchstone for CR 702.29 Cycling: a card with an
+//! {G}." Seed touchstone for CR 702.29 Cycling: a card with an
 //! activated ability that lives in *hand* alongside one that lives
 //! on the battlefield — the machinery has to route each activation
 //! to the right pipeline based on the source's current zone.
@@ -21,46 +21,29 @@
 //!   object. The cycling ability's resolution reads the ability
 //!   definition via the stack-entry-snapshotted `card_id`, so the
 //!   re-id is transparent to the draw effect.
-//!
-//! # Deliberate simplification
-//!
-//! The "enters the battlefield tapped" clause is not modeled yet —
-//! the ETB-tapped mechanic lands as part of a later seed. For the
-//! cycling-seed scope, a Thicket that enters untapped still cycles
-//! and still taps for green, which is all the integration tests
-//! exercise.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, ManaColor, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, ManaColor, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tranquil Thicket");
-    let forest = reg.interner_mut().intern("Forest");
-    let mut subtypes = SubtypeSet::default();
-    // Tranquil Thicket doesn't have the Forest subtype in its oracle
-    // text (it's a non-basic land without a basic-land subtype). The
-    // name "Forest" here is a leftover interner cue for grouping;
-    // keeping the subtypes empty to match the printed card.
-    let _ = forest;
-    subtypes.0.clear();
-
     let chars = Characteristics {
         name,
         mana_cost: None,
         colors: ColorSet::new(),
         types: TypeLine::LAND.into(),
-        subtypes,
         ..Default::default()
     };
     reg.register(
         CardDefinition::new(name, chars)
+            .with_enters_with(EntersWithSpec::Tapped)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}: Add {G}.".into(),
                 cost: ActivationCost::tap_only(),
@@ -73,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: add_green_mana,
             })
-            .with_cycling(ManaCost::parse("{2}").expect("valid cycling cost")),
+            .with_cycling(ManaCost::parse("{G}").expect("valid cycling cost")),
     )
 }
 

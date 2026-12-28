@@ -476,7 +476,10 @@ pub fn damage_source_reason(name: &str, oracle: &str, source: &str) -> Option<St
     if !clean.contains("TriggerCondition::DamageDealt") {
         return None;
     }
-    let says_this = clean.contains("ObjectFilter::this_object()");
+    // In a "this creature can't block" static it says nothing of a trigger.
+    let says_this = clean.chars().filter(|c| !c.is_whitespace()).collect::<String>()
+        .replace("filtered_cant_block(NULL_OBJECT_ID,ObjectFilter::this_object()", "")
+        .contains("ObjectFilter::this_object()");
     // An ability the card grants or puts on a token ("gains 'whenever this
     // creature deals combat damage to a player, …'") is kept on the object
     // that has it, which is what `this_object()` means there. So is "that
@@ -773,6 +776,403 @@ pub fn printed_keyword_reason(oracle: &str, source: &str) -> Option<String> {
              .with_triggered_ability(arcana_core::keywords::cascade_trigger_def(<id>)) once for \
              each instance"
         ));
+    }
+    None
+}
+
+/// "Can't be blocked this turn" or "can't block this turn" printed and left
+/// out, or written with the effect for something else (A1.5ly). The engine
+/// has both: `Effect::CantBeBlocked` and `Effect::ForbidBlocking`.
+/// `Effect::ForbidAttacking` forbids the attack; "can't attack or block"
+/// takes it beside `ForbidBlocking`. Not counted: a sentence that names the
+/// other side ("can't be blocked by Walls", "except by", "can't block this
+/// creature"), which the engine has no form for, a restriction with no turn
+/// in it, which is a static ability, and an ability in quotation marks.
+pub fn block_this_turn_reason(oracle: &str, source: &str) -> Option<String> {
+    const TURN: [&str; 3] = ["this turn", "this combat", "until end of turn"];
+    let whole = oracle.to_lowercase().replace('’', "'");
+    let mut quoted = false;
+    let text: String = crate::classifier::strip_reminder_text(&whole).chars()
+        .filter(|c| {
+            if matches!(c, '"' | '“' | '”') { quoted = !quoted; }
+            !quoted
+        })
+        .collect();
+    // The turn follows the phrase, or the phrase ends a sentence that has
+    // named the turn ("Until end of turn, target creature can't block").
+    let says = |phrase: &str| text.split(['.', '\n']).any(|s| !s.contains("except by")
+        && s.match_indices(phrase).any(|(at, found)| {
+            let rest = s[at + found.len()..].trim_start();
+            TURN.iter().any(|t| rest.starts_with(t))
+                || (rest.is_empty() && TURN.iter().any(|t| s.contains(t)))
+        }));
+    let clean = strip_comments(source);
+    let has = |any: &[&str]| any.iter().any(|x| clean.contains(x));
+    let blocked = has(&["CantBeBlocked", "cant_be_blocked("]);
+    let block = has(&["Effect::ForbidBlocking", "cant_block(", "cant_attack_or_block("]);
+    let attack = has(&["Effect::ForbidAttacking", "cant_attack(", "cant_attack_or_block("]);
+    let wrong = if says("can't be blocked") && !blocked {
+        "the oracle says \"can't be blocked this turn\" and the card has no Effect::CantBeBlocked — \
+         use Effect::CantBeBlocked { target, duration: Duration::EndOfTurn }, on the target or on \
+         the source for \"this creature\""
+    } else if says("can't attack or block") && !(attack && block) {
+        "the oracle says \"can't attack or block this turn\" and the card does not forbid both — \
+         emit Effect::ForbidAttacking and Effect::ForbidBlocking on the same object"
+    } else if says("can't block") && !block {
+        "the oracle says \"can't block this turn\" and the card has no Effect::ForbidBlocking — use \
+         Effect::ForbidBlocking { target, duration: Duration::EndOfTurn }; Effect::ForbidAttacking \
+         forbids the attack, not the block"
+    } else if clean.contains("Effect::ForbidAttacking") && !whole.contains("can't attack") {
+        "the card has Effect::ForbidAttacking and the oracle never says \"can't attack\" — \
+         \"can't block\" is Effect::ForbidBlocking"
+    } else if clean.contains("Effect::CantBeBlocked") && !whole.contains("can't be blocked") {
+        "the card has Effect::CantBeBlocked and the oracle never says \"can't be blocked\" — \
+         \"can't block\" is Effect::ForbidBlocking"
+    } else {
+        return None;
+    };
+    Some(format!("layer-3 block-this-turn: {wrong}"))
+}
+
+/// "This creature can't block", "can't be blocked", "can't attack" or "can't
+/// attack or block" printed as a static ability, on the card, on what it is attached
+/// to, on a group or on a token it makes, and left out or built outside the
+/// printed static (A1.5mq; "can't attack" alone, A1.5nk). A printed static is on from every way in, can't
+/// be countered, and goes when the permanent loses its abilities; an enters
+/// trigger that installs the restriction is none of those. Read: a sentence
+/// that is the subject and the restriction and nothing more, or with one of
+/// four things the check passes over: an ability word in front ("Wraith
+/// Form — "), ", and its activated abilities can't be activated" behind (with
+/// or without "unless they're mana abilities"), " and has" a keyword or a
+/// quoted ability behind, and a third thing the creature can't do ("can't
+/// attack, block, or crew Vehicles", "or transform"). Not read: a turn, a
+/// condition, a target, the other side named ("can't block it", "by Walls"),
+/// a level, a quoted ability nothing is created with, and a subject that is
+/// "it" (Planeswalkerificate's "It can't block and has …").
+pub fn static_block_reason(name: &str, oracle: &str, source: &str) -> Option<String> {
+    const NOT_PLAIN: [&str; 17] = ["this turn", "this combat", "until", "as long as", "unless",
+        "during", "when", " if ", "except", ":", "•", "—", "target", " may ", "instead", "would",
+        "for each"];
+    #[derive(PartialEq)]
+    enum On { Itself, Attached, Group, Token }
+    let whole = oracle.to_lowercase().replace('’', "'");
+    let text = crate::classifier::strip_reminder_text(&whole);
+    if text.contains("level up") || text.contains("level ") { return None; }
+    // (subject, can't be blocked, can't block, can't attack) of a sentence
+    // that says only that.
+    let read = |sentence: &str| -> Option<(String, bool, bool, bool)> {
+        let said = sentence.trim().trim_end_matches(['.', ',']).trim();
+        // An ability word names the ability and changes nothing. A chapter
+        // number is not one.
+        let said = match said.split_once(" — ") {
+            Some((word, rest)) if !["i", "ii", "iii", "iv", "v", "vi"].contains(&word)
+                && word.split(' ').count() <= 4
+                && word.chars().all(|c| c.is_alphabetic() || c == ' ' || c == '\'') => rest,
+            _ => said,
+        };
+        // Printed in the same sentence, and not this check's: the Arrest
+        // tail (cut first: one form has an "unless" of its own), a keyword,
+        // a quoted ability (the quotation is cut away).
+        let said = [", and its activated abilities can't be activated unless they're mana abilities",
+            ", and its activated abilities can't be activated"]
+            .iter().find_map(|tail| said.strip_suffix(tail)).unwrap_or(said);
+        let s = format!(" {said} ");
+        if NOT_PLAIN.iter().any(|w| s.contains(w)) { return None; }
+        let (subject, rest) = s.trim().split_once("can't ")?;
+        let rest = match rest.split_once(" and has") {
+            Some((rest, what)) if what.trim().split(' ').count() <= 2 => rest,
+            _ => rest,
+        };
+        let (blocked, block, attack) = match rest {
+            "be blocked" => (true, false, false),
+            "block" => (false, true, false),
+            "block and can't be blocked" => (true, true, false),
+            "attack or block" | "attack, block, or crew vehicles" | "attack, block, or transform" => (false, true, true),
+            "attack" => (false, false, true),
+            _ => return None,
+        };
+        Some((subject.trim().trim_end_matches(" and").to_string(), blocked, block, attack))
+    };
+    let whose = |subject: &str| -> Option<On> {
+        const NOT_A_GROUP: [&str; 9] = ["it", "they", "that", "those", "the", "then", "you", "each", "its"];
+        let first = subject.split(' ').next().unwrap_or("");
+        if ["enchanted creature", "equipped creature", "enchanted permanent", "enchanted artifact"].iter().any(|a| subject.starts_with(a)) {
+            Some(On::Attached)
+        } else if is_the_card_itself(subject, name) {
+            Some(On::Itself)
+        } else if !NOT_A_GROUP.contains(&first) && (subject.contains("creatures")
+            || ["you control", "your opponents control"].iter().any(|c| subject.ends_with(c)))
+        {
+            Some(On::Group)
+        } else {
+            None
+        }
+    };
+    // What is printed: the sentences outside quotation marks, and the quoted
+    // abilities of tokens the card creates.
+    let mut printed: Vec<(String, On, bool, bool, bool)> = Vec::new();
+    for line in text.lines() {
+        let mut outside = String::new();
+        for (i, part) in line.split(['"', '“', '”']).enumerate() {
+            if i % 2 == 0 {
+                outside.push_str(part);
+                continue;
+            }
+            let before = outside.rsplit('.').next().unwrap_or("");
+            if !(before.contains("create") && before.contains("token")) { continue; }
+            for sentence in part.split('.') {
+                if let Some((subject, blocked, block, false)) = read(sentence) {
+                    if subject == "this token" || subject == "this creature" {
+                        let said = sentence.trim().trim_end_matches(',').to_string();
+                        printed.push((said, On::Token, blocked, block, false));
+                    }
+                }
+            }
+        }
+        for sentence in outside.split('.') {
+            if let Some((subject, blocked, block, attack)) = read(sentence) {
+                if let Some(on) = whose(&subject) {
+                    printed.push((sentence.trim().to_string(), on, blocked, block, attack));
+                }
+            }
+        }
+    }
+    let squeezed: String = strip_comments(source).chars().filter(|c| !c.is_whitespace()).collect();
+    let has = |any: &[&str]| any.iter().any(|x| squeezed.contains(x));
+    let on_token = squeezed.matches("}.with_static(").count();
+    let on_card = squeezed.matches(".with_static(").count() > on_token || has(&["push_static_ability("]);
+    const LASTS: &str = "Duration::WhileSourceOnBattlefield";
+    for (sentence, on, blocked, block, attack) in printed {
+        // Each part: the builders that write it, and the one to use.
+        let mut parts: Vec<(Vec<&str>, String)> = Vec::new();
+        match on {
+            On::Token => {
+                // A card that never makes the token has left the whole ability out.
+                if !squeezed.contains("TokenDefinition") { continue; }
+                let cant_block = format!("filtered_cant_block(NULL_OBJECT_ID, ObjectFilter::this_object(), {LASTS})");
+                let unblockable = format!(
+                    "conditional_self(NULL_OBJECT_ID, SourceCondition::Always, SelfModification::CantBeBlocked, {LASTS})");
+                let missing = if block && !has(&["filtered_cant_block("]) {
+                    Some(cant_block)
+                } else if blocked && !has(&["SelfModification::CantBeBlocked"]) {
+                    Some(unblockable)
+                } else if on_token == 0 {
+                    Some(if block { cant_block } else { unblockable })
+                } else {
+                    None
+                };
+                if let Some(form) = missing {
+                    return Some(format!(
+                        "layer-3 static-block: the oracle creates a token with \"{sentence}\" and the \
+                         token is made without it — end the definition with `TokenDefinition {{ … }}\
+                         .with_static(vec![ContinuousEffect::{form}])`"
+                    ));
+                }
+                continue;
+            }
+            On::Attached => {
+                if blocked { parts.push((vec!["attached_cant_be_blocked("], format!("attached_cant_be_blocked(NULL_OBJECT_ID, {LASTS})"))); }
+                if block { parts.push((vec!["attached_cant_block("], format!("attached_cant_block(NULL_OBJECT_ID, {LASTS})"))); }
+                if attack { parts.push((vec!["attached_cant_attack("], format!("attached_cant_attack(NULL_OBJECT_ID, {LASTS})"))); }
+            }
+            On::Itself => {
+                let both = "SelfModification::CantAttackOrBlock";
+                if blocked {
+                    parts.push((vec!["SelfModification::CantBeBlocked"], format!(
+                        "conditional_self(NULL_OBJECT_ID, SourceCondition::Always, SelfModification::CantBeBlocked, {LASTS})")));
+                }
+                if block {
+                    parts.push((if attack { vec!["filtered_cant_block(", both] } else { vec!["filtered_cant_block("] },
+                        format!("filtered_cant_block(NULL_OBJECT_ID, ObjectFilter::this_object(), {LASTS})")));
+                }
+                if attack {
+                    parts.push((if block { vec!["filtered_cant_attack(", both] } else { vec!["filtered_cant_attack("] },
+                        format!("filtered_cant_attack(NULL_OBJECT_ID, ObjectFilter::this_object(), {LASTS})")));
+                }
+            }
+            On::Group => {
+                if blocked {
+                    parts.push((vec!["filtered_max_blockers(", "filtered_cant_be_blocked("],
+                        format!("filtered_max_blockers(NULL_OBJECT_ID, <ObjectFilter>, 0, {LASTS})")));
+                }
+                if block { parts.push((vec!["filtered_cant_block("], format!("filtered_cant_block(NULL_OBJECT_ID, <ObjectFilter>, {LASTS})"))); }
+                if attack { parts.push((vec!["filtered_cant_attack("], format!("filtered_cant_attack(NULL_OBJECT_ID, <ObjectFilter>, {LASTS})"))); }
+            }
+        }
+        if let Some((_, form)) = parts.iter().find(|(any, _)| !has(any)) {
+            return Some(format!(
+                "layer-3 static-block: the oracle prints \"{sentence}\" as a static ability and the \
+                 card leaves it out — chain `.with_static(vec![ContinuousEffect::{form}])` on the \
+                 CardDefinition, every part of the sentence in the one call; it is never a GAP"
+            ));
+        }
+        if !on_card {
+            return Some(format!(
+                "layer-3 static-block: the oracle prints \"{sentence}\" as a static ability and the \
+                 card builds it outside `.with_static` — chain `.with_static(vec![…])` on the \
+                 CardDefinition; an enters trigger that installs it can be countered and stays \
+                 when the permanent loses its abilities"
+            ));
+        }
+    }
+    None
+}
+
+/// "When this is put into a graveyard from the battlefield" on a card that is
+/// not a creature (A1.5mm). The engine announces a death for creatures and
+/// planeswalkers only, so `TriggerCondition::SelfDies` never fires on an
+/// artifact, an enchantment or a land, and `SelfLeavesBattlefield` also fires
+/// on exile and on a return to hand. The sentence is
+/// `TriggerCondition::SelfPutIntoGraveyardFromBattlefield`, about the card
+/// itself or, wrapped, about the artifact or land an Aura is on. Fails a card
+/// that prints it and writes something else, and a card that is not a creature
+/// and has `SelfDies` as its own condition. A token's ability, one granted to
+/// a creature and "when enchanted creature dies" are not read.
+pub fn graveyard_trigger_reason(name: &str, oracle: &str, source: &str) -> Option<String> {
+    const NEW: &str = "TriggerCondition::SelfPutIntoGraveyardFromBattlefield";
+    const DIES: &str = "trigger_condition: TriggerCondition::SelfDies";
+    let clean = strip_comments(source);
+    let name = name.to_lowercase();
+    let short = name.split(',').next().unwrap_or(&name).to_string();
+    let fail = |what: String| Some(format!("layer-3 graveyard-trigger: {what}"));
+    // Whether a `SelfDies` at `at` is the card's own ability: the definition
+    // it sits in is handed straight to `.with_triggered_ability(`.
+    let own_dies = |at: usize| clean[..at].rfind("TriggeredAbilityDef {")
+        .is_some_and(|def| clean[..def].trim_end().ends_with(".with_triggered_ability("));
+    let dies_itself = clean.match_indices(DIES).any(|(at, _)| own_dies(at));
+
+    for line in oracle.lines() {
+        // What an ability in quotes says is another object's.
+        let line: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ").to_lowercase();
+        for sentence in line.split(". ") {
+            let Some(at) = sentence.find(" is put into a graveyard") else { continue };
+            let subject = sentence[..at].trim_start_matches("whenever ").trim_start_matches("when ");
+            let subject = subject.trim_end_matches(" enters or").trim_end_matches(" enters the battlefield or");
+            let this_one = subject.strip_prefix("this ").is_some_and(|kind| !kind.contains(' '));
+            let host = ["enchanted ", "equipped ", "fortified "].iter()
+                .find_map(|p| subject.strip_prefix(p))
+                .filter(|kind| !kind.contains(' ') && *kind != "creature");
+            let from_battlefield = sentence[at..].starts_with(" is put into a graveyard from the battlefield");
+            if (this_one || subject == name || subject == short) && from_battlefield {
+                if clean.contains(&format!("trigger_condition: {NEW}")) { continue; }
+                let has = if dies_itself {
+                    "writes it as `TriggerCondition::SelfDies`, which fires for a creature or planeswalker only"
+                } else if clean.contains("trigger_condition: TriggerCondition::SelfLeavesBattlefield") {
+                    "writes it as `TriggerCondition::SelfLeavesBattlefield`, which also fires on exile and on a return to hand"
+                } else {
+                    "has no trigger with that condition"
+                };
+                return fail(format!("the oracle prints \"{}\" and the card {has} — use \
+                    `trigger_condition: {NEW}`, and for \"return it to its owner's hand\" \
+                    `Effect::ReturnFromGraveyardToHand {{ target: trig.source }}`", sentence.trim()));
+            }
+            if let Some(kind) = host {
+                if clean.contains(&format!("Box::new({NEW})")) { continue; }
+                return fail(format!("the oracle prints \"{}\" and an {kind} does not die — wrap \
+                    `TriggerCondition::AttachedCreatureDoes {{ condition: Box::new({NEW}) }}`", sentence.trim()));
+            }
+        }
+    }
+
+    // A card of its own types: the `types:` of a `Characteristics`, not of a
+    // token it makes.
+    let dies_announced = clean.match_indices("types:").any(|(at, _)| {
+        let of_card = clean[..at].rfind("Characteristics {") > clean[..at].rfind("TokenDefinition {");
+        let value = clean[at..].split(",\n").next().unwrap_or("");
+        of_card && (value.contains("TypeLine::CREATURE") || value.contains("TypeLine::PLANESWALKER"))
+    });
+    if dies_itself && !dies_announced {
+        return fail(format!("the card is not a creature and has `{DIES}` as its own condition, \
+            which never fires: the engine announces a death for creatures and planeswalkers only — \
+            use `trigger_condition: {NEW}`"));
+    }
+    None
+}
+
+/// "When you cast this spell" (A1.5nl) is the spell's own casting, seen from
+/// the stack: `TriggerCondition::Custom(script::is_own_cast)` with
+/// `trigger_zones: vec![Zone::Stack]`. `TriggerCondition::SpellCast` also
+/// fires for the next spell the player casts while this one is on the stack,
+/// and an enters trigger misses a countered spell and fires for a permanent
+/// that was not cast. Fails a card that prints the sentence about itself and
+/// has no such trigger. Reminder text (cascade, storm) and an ability in
+/// quotes are not read.
+pub fn cast_trigger_reason(name: &str, oracle: &str, source: &str) -> Option<String> {
+    const OWN: &str = "TriggerCondition::Custom(script::is_own_cast)";
+    let clean = strip_comments(source);
+    let name = name.to_lowercase();
+    let short = name.split(',').next().unwrap_or(&name).to_string();
+    for line in oracle.lines() {
+        // What an ability in quotes says is another object's.
+        let line: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ").to_lowercase();
+        // Reminder text is in parentheses.
+        let mut depth = 0usize;
+        let plain: String = line.chars().filter(|c| {
+            match c { '(' => depth += 1, ')' => depth = depth.saturating_sub(1), _ => return depth == 0 }
+            false
+        }).collect();
+        for sentence in plain.split(". ") {
+            // An ability word may come first: "The Last Centurion — When you cast …".
+            let sentence = sentence.rsplit(" — ").next().unwrap_or(sentence).trim();
+            let Some(what) = sentence.strip_prefix("when you cast ") else { continue };
+            if !["this spell", name.as_str(), short.as_str()].iter().any(|own| what.starts_with(own)) { continue; }
+            if clean.contains(OWN) && clean.contains("Zone::Stack") { continue; }
+            let has = if clean.contains("TriggerCondition::SpellCast {") {
+                "writes `TriggerCondition::SpellCast`, which also fires for the next spell its controller casts"
+            } else {
+                "has no trigger for its own cast"
+            };
+            return Some(format!("layer-3 cast-trigger: the oracle prints \"{sentence}\" and the card {has} — use \
+                `trigger_condition: {OWN}` with `trigger_zones: vec![Zone::Stack]`; an enters trigger \
+                misses a countered spell and fires for a permanent that was not cast"));
+        }
+    }
+    None
+}
+
+/// "At end of combat" (A1.5ns) is the beginning of the end of combat step
+/// (CR 511.2). A sentence that does something "at end of combat" after
+/// another event ("When this creature attacks or blocks, sacrifice it at end
+/// of combat") is a delayed ability with `DelayedWhen::NextEndOfCombat`, or
+/// the token effect that carries one; the next end step is a main phase too
+/// late, and the trigger's own resolution is before combat damage. "If this
+/// creature attacked or blocked this combat" is the engine's record of that
+/// combat, not of the turn. Reminder text (myriad, decayed) and an ability
+/// in quotes are not read.
+pub fn end_of_combat_reason(oracle: &str, source: &str) -> Option<String> {
+    const WHEN: &str = "DelayedWhen::NextEndOfCombat";
+    const TOKEN: &str = "Effect::CreateTokenTappedAttackingExileEoc";
+    const FOUGHT: &str = "conditions::source_attacked_or_blocked_this_combat";
+    let clean = strip_comments(source);
+    for line in oracle.lines() {
+        // What an ability in quotes says is another object's.
+        let line: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ").to_lowercase();
+        // Reminder text is in parentheses.
+        let mut depth = 0usize;
+        let plain: String = line.chars().filter(|c| {
+            match c { '(' => depth += 1, ')' => depth = depth.saturating_sub(1), _ => return depth == 0 }
+            false
+        }).collect();
+        for sentence in plain.split(". ") {
+            // An ability word may come first: "Raid — At end of combat on your turn, …".
+            let sentence = sentence.rsplit(" — ").next().unwrap_or(sentence).trim();
+            if sentence.contains("attacked or blocked this combat") && !clean.contains(FOUGHT) {
+                return Some(format!("layer-3 end-of-combat: the oracle prints \"{sentence}\" and the card does not \
+                    ask whether it attacked or blocked this combat — set `intervening_if: Some(my_condition)` \
+                    with `{FOUGHT}(s, src)`; `source_attacked_this_turn` also counts an earlier combat"));
+            }
+            // "At end of combat, …" is a trigger of its own, not a delayed ability.
+            if !sentence.contains("at end of combat") || sentence.starts_with("at end of combat") { continue; }
+            if clean.contains(WHEN) || clean.contains(TOKEN) { continue; }
+            let has = if clean.contains("DelayedWhen::NextEndStep") {
+                "schedules it for the next end step, a main phase too late"
+            } else {
+                "has no delayed ability for the end of combat"
+            };
+            return Some(format!("layer-3 end-of-combat: the oracle prints \"{sentence}\" and the card {has} — use \
+                `when: {WHEN}` in `Effect::DelayedAction` or `Effect::ScheduleDelayedEffect` (or `{TOKEN}` for a \
+                token that is exiled then); doing it as the attack or block trigger resolves is before combat damage"));
+        }
     }
     None
 }
@@ -1534,6 +1934,407 @@ mod tests {
         let granted = "Enchanted creature has \"Sacrifice a creature: This creature gets +2/+1 until end of turn.\"";
         assert!(reason(granted, "attached_pt(").is_some());
         assert!(reason(granted, &other(creature)).is_none());
+    }
+
+    #[test]
+    fn a_block_restriction_for_the_turn_has_to_be_written() {
+        let reason = block_this_turn_reason;
+        let unblockable = "vec![Effect::CantBeBlocked { target: *id, duration: Duration::EndOfTurn }]";
+        let no_block = "vec![Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn }]";
+        let no_attack = "vec![Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn }]";
+        let tunneler = "{T}: Target creature with power 2 or less can't be blocked this turn.";
+        assert!(reason(tunneler, unblockable).is_none());
+        assert!(reason(tunneler, "// GAP: no Effect::CantBeBlocked\nVec::new()")
+            .is_some_and(|r| r.contains("Effect::CantBeBlocked {")));
+        assert!(reason(tunneler, no_block).is_some());
+        let sower = "{2}{R}: Target creature can’t block this turn.";
+        assert!(reason(sower, no_block).is_none());
+        assert!(reason(sower, no_attack).is_some_and(|r| r.contains("not the block")));
+        assert!(reason(sower, unblockable).is_some());
+        // The turn before the phrase, and "this combat".
+        assert!(reason("Until end of turn, target creature gains haste and can't block.", "Vec::new()").is_some());
+        assert!(reason("Whenever this creature attacks alone, it can't be blocked this combat.", unblockable).is_none());
+        // Both, for "can't attack or block".
+        let both = "{T}: Target creature can't attack or block this turn.";
+        assert!(reason(both, &format!("{no_attack} {no_block}")).is_none());
+        assert!(reason(both, no_attack).is_some_and(|r| r.contains("both")));
+        assert!(reason(both, no_block).is_some());
+        // A mass form written for each creature, or as a filtered effect.
+        let wave = "Creatures your opponents control can't block this turn.";
+        assert!(reason(wave, no_block).is_none());
+        assert!(reason(wave, "ContinuousEffect::filtered_cant_block(source, filter, Duration::EndOfTurn)").is_none());
+        // An effect the text never names.
+        assert!(reason("Target creature gets +2/+0 until end of turn.", no_attack)
+            .is_some_and(|r| r.contains("never says")));
+        assert!(reason("Target creature gets +2/+0 until end of turn.", unblockable).is_some());
+        assert!(reason("Target creature can't attack this turn.", no_attack).is_none());
+        // Not this effect: the other side named, a static ability, a condition,
+        // a quoted ability, reminder text.
+        for says in ["This creature can't be blocked by Walls this turn.",
+            "Target creature can't be blocked this turn except by creatures with flying.",
+            "{C}: Target creature can't block this creature this turn.",
+            "This creature can't be blocked.",
+            "Enchanted creature can't block.",
+            "This creature can't be blocked as long as defending player controls an Island.",
+            "Creature tokens you control gain \"This creature can't block this turn.\"",
+            "Skulk (This creature can't be blocked this turn by creatures with greater power.)"] {
+            assert!(reason(says, "Vec::new()").is_none(), "{says}");
+        }
+        // Cards in the catalog.
+        assert!(reason(tunneler, include_str!("../../arcana-cards/src/ddt/goblin_tunneler.rs")).is_none());
+        assert!(reason(sower, include_str!("../../arcana-cards/src/fdn/sower_of_chaos.rs")).is_none());
+        assert!(reason(wave, include_str!("../../arcana-cards/src/one/hazardous_blast.rs")).is_none());
+    }
+
+    #[test]
+    fn a_static_block_restriction_has_to_be_printed_on_the_card() {
+        const W: &str = "Duration::WhileSourceOnBattlefield";
+        let reason = |oracle: &str, source: &str| static_block_reason("Vampire Interloper", oracle, source);
+        let card = |parts: &str| format!("reg.register(CardDefinition::new(name, chars).with_static(vec![{parts}]))");
+        let cant_block = format!("ContinuousEffect::filtered_cant_block(\n    NULL_OBJECT_ID,\n    ObjectFilter::this_object(), {W})");
+        let unblockable = format!("ContinuousEffect::conditional_self(NULL_OBJECT_ID, SourceCondition::Always, SelfModification::CantBeBlocked, {W})");
+        // On the card itself.
+        let interloper = "Flying\nThis creature can’t block.";
+        assert!(reason(interloper, &card(&cant_block)).is_none());
+        assert!(reason(interloper, "// GAP: no static filtered_cant_block( .with_static(\nreg.register(CardDefinition::new(name, chars))")
+            .is_some_and(|r| r.contains("leaves it out") && r.contains("ObjectFilter::this_object()")));
+        assert!(reason(interloper, &card(&unblockable)).is_some());
+        assert!(reason("Vampire Interloper can't block.", "CardDefinition::new(name, chars)").is_some());
+        let infiltrator = "This creature can't be blocked.";
+        assert!(reason(infiltrator, &card(&unblockable)).is_none());
+        assert!(reason(infiltrator, &card(&cant_block)).is_some_and(|r| r.contains("SelfModification::CantBeBlocked")));
+        let mist = "Hexproof, indestructible\nThis creature can't block and can't be blocked.";
+        assert!(reason(mist, &card(&format!("{cant_block}, {unblockable}"))).is_none());
+        assert!(reason(mist, &card(&cant_block)).is_some());
+        assert!(reason(mist, &card(&unblockable)).is_some());
+        // Installed by an enters trigger: built, and not a printed static.
+        let installed = format!("effect: |_, trig, _| vec![Effect::InstallContinuousEffect {{ effect: {unblockable} }}]");
+        let installed_form = || installed.clone();
+        assert!(reason(infiltrator, &installed).is_some_and(|r| r.contains("outside `.with_static`")));
+        // On what it is attached to.
+        let attached = |b: &str| card(&format!("ContinuousEffect::{b}(NULL_OBJECT_ID, {W})"));
+        assert!(reason("Enchant creature\nEnchanted creature can't be blocked.", &attached("attached_cant_be_blocked")).is_none());
+        assert!(reason("Enchant creature\nEnchanted creature can't be blocked.", &attached("attached_cant_block")).is_some());
+        let carapace = "Equipped creature gets +2/+2 and can't block.\nEquip {3}";
+        assert!(reason(carapace, &attached("attached_cant_block")).is_none());
+        assert!(reason(carapace, &attached("attached_pt")).is_some_and(|r| r.contains("attached_cant_block(")));
+        let pacifism = "Enchant creature\nEnchanted creature can't attack or block.";
+        assert!(reason(pacifism, &format!("{} {}", attached("attached_cant_attack"), attached("attached_cant_block"))).is_none());
+        assert!(reason(pacifism, &attached("attached_cant_attack")).is_some());
+        // With the Arrest tail, a keyword, or an ability word in front: read all the same.
+        let pair = format!("{} {}", attached("attached_cant_attack"), attached("attached_cant_block"));
+        let arrest = "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated.";
+        assert!(reason(arrest, &pair).is_none());
+        assert!(reason(arrest, "CardDefinition::new(name, chars)").is_some_and(|r| r.contains("attached_cant_block(")));
+        assert!(reason(arrest, "effect: |_, trig, _| vec![Effect::InstallContinuousEffect { effect: ContinuousEffect::attached_cant_attack(trig.source, W) }, \
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::attached_cant_block(trig.source, W) }]")
+            .is_some_and(|r| r.contains("outside `.with_static`")));
+        let cocoon = "Enchant artifact\nEnchanted artifact can't attack or block, and its activated abilities can't be activated.";
+        assert!(reason(cocoon, &pair).is_none());
+        assert!(reason(cocoon, &attached("attached_cant_block")).is_some());
+        let shackles = "Enchant creature\nEnchanted creature can't block, and its activated abilities can't be activated.\n{S}: Enchanted creature gains defender until end of turn.";
+        assert!(reason(shackles, &attached("attached_cant_block")).is_none());
+        assert!(reason(shackles, "CardDefinition::new(name, chars)").is_some());
+        let fetters = "Enchant permanent\nWhen this Aura enters, you gain 4 life.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.";
+        assert!(reason(fetters, &pair).is_none());
+        assert!(reason(fetters, &attached("attached_cant_attack")).is_some());
+        let revoke = "Enchant creature\nEnchanted creature can't attack, block, or crew Vehicles.";
+        assert!(reason(revoke, &pair).is_none());
+        assert!(reason(revoke, "CardDefinition::new(name, chars)").is_some_and(|r| r.contains("attached_cant_")));
+        let moonsilver = "Enchant creature\nEnchanted creature can't attack, block, or transform.";
+        assert!(reason(moonsilver, &pair).is_none());
+        assert!(reason(moonsilver, &attached("attached_cant_block")).is_some());
+        let bubble = "Enchant creature\nEnchanted creature can't be blocked and has shroud.";
+        assert!(reason(bubble, &attached("attached_cant_be_blocked")).is_none());
+        assert!(reason(bubble, &attached("attached_keyword")).is_some_and(|r| r.contains("attached_cant_be_blocked(")));
+        let granted = "Enchant creature\nEnchanted creature can't block and has \"{T}: This creature deals 1 damage to any target.\"";
+        assert!(reason(granted, &attached("attached_cant_block")).is_none());
+        assert!(reason(granted, "CardDefinition::new(name, chars)").is_some());
+        let wraith = "Wraith Form — This creature can't be blocked.\nWhenever this creature deals combat damage to a player, draw a card.";
+        assert!(reason(wraith, &card(&unblockable)).is_none());
+        assert!(reason(wraith, &installed_form()).is_some_and(|r| r.contains("outside `.with_static`")));
+        // "Can't attack" alone, on what it is attached to.
+        let worship = "Enchant creature\nEnchanted creature can't attack.\n{2}{W}: Return this Aura to its owner's hand.";
+        assert!(reason(worship, &attached("attached_cant_attack")).is_none());
+        assert!(reason(worship, &attached("attached_cant_block")).is_some_and(|r| r.contains("attached_cant_attack(")));
+        assert!(reason(worship, "effect: |_, trig, _| vec![Effect::InstallContinuousEffect { effect: ContinuousEffect::attached_cant_attack(trig.source, W) }]")
+            .is_some_and(|r| r.contains("outside `.with_static`")));
+        let cagemail = "Enchant creature\nEnchanted creature gets +2/+2 and can't attack.";
+        assert!(reason(cagemail, &attached("attached_cant_attack")).is_none());
+        assert!(reason(cagemail, &attached("attached_pt")).is_some());
+        // On the card itself: the builder that stops both is not this sentence.
+        let cant_attack = format!("ContinuousEffect::filtered_cant_attack(NULL_OBJECT_ID, ObjectFilter::this_object(), {W})");
+        assert!(reason("This creature can't attack.", &card(&cant_attack)).is_none());
+        assert!(reason("This creature can't attack.", &card(&cant_block)).is_some_and(|r| r.contains("filtered_cant_attack(")));
+        assert!(reason("This creature can't attack.",
+            &card("ContinuousEffect::conditional_self(NULL_OBJECT_ID, SourceCondition::Always, SelfModification::CantAttackOrBlock, W)")).is_some());
+        // On a group.
+        let moat = "Creatures without flying can't attack.";
+        let group = |b: &str| card(&format!("ContinuousEffect::{b}(NULL_OBJECT_ID, filter, {W})"));
+        assert!(reason("Untapped creatures can't block.", &group("filtered_cant_block")).is_none());
+        assert!(reason(moat, &group("filtered_cant_attack")).is_none());
+        assert!(reason(moat, &group("filtered_cant_block")).is_some_and(|r| r.contains("filtered_cant_attack(")));
+        assert!(reason(moat, "effect: |_, trig, _| vec![Effect::InstallContinuousEffect { effect: ContinuousEffect::filtered_cant_attack(trig.source, f, W) }]")
+            .is_some_and(|r| r.contains("outside `.with_static`")));
+        assert!(reason("Untapped creatures can't block.", "CardDefinition::new(name, chars)").is_some());
+        let knight = "Creatures your opponents control with counters on them can't attack or block.";
+        assert!(reason(knight, &format!("{} {}", group("filtered_cant_attack"), group("filtered_cant_block"))).is_none());
+        assert!(reason(knight, &group("filtered_cant_block")).is_some_and(|r| r.contains("filtered_cant_attack(")));
+        assert!(reason("Sculptures you control can't attack or block.", &group("filtered_cant_block")).is_some());
+        // On a token: the static is on the definition, and one on the card does not count for it.
+        let vermin = "When this creature enters, create a 1/1 black Rat creature token with \"This token can't block.\"";
+        let token = format!("Effect::CreateToken {{ controller: p, token: TokenDefinition {{ name, abilities: vec![] }}\n    .with_static(vec![{cant_block}]) }}");
+        assert!(reason(vermin, &token).is_none());
+        assert!(reason(vermin, "Effect::CreateToken { controller: p, token: TokenDefinition { name, abilities: vec![] } }")
+            .is_some_and(|r| r.contains("made without it")));
+        assert!(reason(vermin, &format!("TokenDefinition {{ name }} {}", card(&cant_block))).is_some());
+        // "Can't be blocked" on a token, and a quotation that ends in a comma.
+        let pets = "Create two 1/1 blue Fish creature tokens with \"This token can't be blocked.\" Then for each kind of counter among creatures you control, put a counter of that kind on either of those tokens.";
+        let fish = format!("TokenDefinition {{ name, abilities: vec![] }}.with_static(vec![{unblockable}])");
+        assert!(reason(pets, &fish).is_none());
+        assert!(reason(pets, &token).is_some_and(|r| r.contains("SelfModification::CantBeBlocked")));
+        let colony = "When this creature dies, create X 1/1 black Rat creature tokens with \"This token can't block,\" where X is the amount of damage dealt to it this turn.";
+        assert!(reason(colony, &token).is_none());
+        assert!(reason(colony, "TokenDefinition { name, abilities: vec![] }").is_some_and(|r| r.contains("\"this token can't block\"")));
+        // A card that never makes the token has left out more than this.
+        assert!(reason(vermin, "// GAP: no way to make the Rat\nCardDefinition::new(name, chars)").is_none());
+        // Both, each wanted where it is printed.
+        let ozox = format!("This creature can't block.\n{vermin}");
+        assert!(reason(&ozox, &format!("{token} {}", card(&cant_block))).is_none());
+        assert!(reason(&ozox, &token).is_some_and(|r| r.contains("outside `.with_static`")));
+        // Not this: a turn, a condition, the other side, a target, a quoted
+        // ability that is granted, reminder text, a level.
+        for says in ["This creature can't block this turn.",
+            "{T}: Target creature can't be blocked this turn.",
+            "This creature can't be blocked as long as defending player controls an Island.",
+            "This creature can't block unless you control another creature.",
+            "This creature can't be blocked by Walls.",
+            "Creatures with power less than this creature's power can't block it.",
+            "This creature can't be blocked except by creatures with flying.",
+            "Whenever this creature attacks, it gets +1/+0. It can't be blocked.",
+            "Creatures you control have \"This creature can't block.\"",
+            "Skulk (This creature can't be blocked.)",
+            "III — Creatures can't block.",
+            "Threshold — This creature can't be blocked as long as seven or more cards are in your graveyard.",
+            "Enchanted creature can't block and has first strike and trample as long as it's red.",
+            "It can't block and has \"0: Draw a card.\"",
+            "This creature can't attack alone.",
+            "Creatures with power 2 or less can't attack you.",
+            "This creature can't attack unless defending player controls an Island.",
+            "Enchanted creature is a Turtle with base power and toughness 0/1. It can't attack and loses all abilities.",
+            "Target creature can't attack this turn.",
+            "Level up {1}\nLEVEL 3+\nThis creature can't be blocked."] {
+            assert!(reason(says, "CardDefinition::new(name, chars)").is_none(), "{says}");
+        }
+        // Cards in the catalog.
+        let catalog = |name: &str, oracle: &str, source: &str| static_block_reason(name, oracle, source);
+        assert!(catalog("Vampire Interloper", interloper, include_str!("../../arcana-cards/src/fdn/vampire_interloper.rs")).is_none());
+        assert!(catalog("Voracious Vermin", vermin, include_str!("../../arcana-cards/src/woe/voracious_vermin.rs")).is_none());
+        assert!(catalog("Copper Carapace", carapace, include_str!("../../arcana-cards/src/mm2/copper_carapace.rs")).is_none());
+        assert!(catalog("Kulrath Knight", knight, include_str!("../../arcana-cards/src/ecc/kulrath_knight.rs")).is_none());
+        assert!(catalog("Arrest", arrest, include_str!("../../arcana-cards/src/mm2/arrest.rs")).is_none());
+        assert!(catalog("Stasis Cocoon", cocoon, include_str!("../../arcana-cards/src/s5dn/stasis_cocoon.rs")).is_none());
+        assert!(catalog("Gelid Shackles", shackles, include_str!("../../arcana-cards/src/csp/gelid_shackles.rs")).is_none());
+        assert!(catalog("Protective Bubble", bubble, include_str!("../../arcana-cards/src/lrw/protective_bubble.rs")).is_none());
+        assert!(catalog("Canoptek Wraith", wraith, include_str!("../../arcana-cards/src/s40k/canoptek_wraith.rs")).is_none());
+        assert!(catalog("Faith's Fetters", fetters, include_str!("../../arcana-cards/src/rvr/faith_s_fetters.rs")).is_none());
+        assert!(catalog("Revoke Privileges", revoke, include_str!("../../arcana-cards/src/kld/revoke_privileges.rs")).is_none());
+        assert!(catalog("Cagemail", cagemail, include_str!("../../arcana-cards/src/jud/cagemail.rs")).is_none());
+        assert!(catalog("Moat", moat, include_str!("../../arcana-cards/src/me1/moat.rs")).is_none());
+    }
+
+    /// "When you cast this spell" is the spell's own cast, from the stack.
+    #[test]
+    fn a_cast_trigger_is_the_spells_own_cast_from_the_stack() {
+        const OWN: &str = "TriggerCondition::Custom(script::is_own_cast)";
+        let card = |condition: &str, zone: &str| format!(
+            "reg.register(CardDefinition::new(name, chars)\n            .with_triggered_ability(TriggeredAbilityDef {{\n                \
+             id: 1,\n                trigger_condition: {condition},\n                effect: f,\n                \
+             trigger_zones: vec![Zone::{zone}],\n            }}))");
+        let draws = "When you cast this spell, draw two cards.\nFlying";
+        assert!(cast_trigger_reason("Nulldrifter", draws, &card(OWN, "Stack")).is_none());
+        assert!(cast_trigger_reason("Nulldrifter", draws, &card("TriggerCondition::SelfEntersBattlefield", "Battlefield"))
+            .is_some_and(|r| r.starts_with("layer-3 cast-trigger:") && r.contains("has no trigger for its own cast")));
+        assert!(cast_trigger_reason("Nulldrifter", draws, "reg.register(CardDefinition::new(name, chars))").is_some());
+        // "Whenever you cast a spell", from the stack, also answers the next spell.
+        let watcher = card("TriggerCondition::SpellCast {\n                    filter: None,\n                    caster: ControllerConstraint::You,\n                }", "Stack");
+        assert!(cast_trigger_reason("Wretched Gryff", "Emerge {5}{U}\nWhen you cast this spell, draw a card.\nFlying", &watcher)
+            .is_some_and(|r| r.contains("TriggerCondition::SpellCast")));
+        // The condition in a comment does not count.
+        assert!(cast_trigger_reason("Nulldrifter", draws, &format!("// {OWN} from Zone::Stack\n{}",
+            card("TriggerCondition::SelfEntersBattlefield", "Battlefield"))).is_some());
+        // By name, with a comma in it, after an ability word, and with a rider.
+        for (name, oracle) in [
+            ("Taught by Surrak", "Enchant creature\nWhen you cast Taught by Surrak, draw a card."),
+            ("Emrakul, the Aeons Torn", "When you cast Emrakul, take an extra turn after this one."),
+            ("Rory Williams", "The Last Centurion — When you cast this spell from anywhere other than exile, exile it with three time counters on it."),
+            ("Titans' Vanguard", "When you cast this spell and whenever this creature attacks, put a +1/+1 counter on each colorless creature you control."),
+            ("Scourge of the Skyclaves", "Kicker {4}{B}\nWhen you cast this spell, if it was kicked, each player loses half their life, rounded up."),
+        ] {
+            assert!(cast_trigger_reason(name, oracle, &card(OWN, "Stack")).is_none(), "{name}");
+            assert!(cast_trigger_reason(name, oracle, &card("TriggerCondition::SelfAttacks", "Battlefield")).is_some(), "{name}");
+        }
+        // Not the card's own sentence: reminder text, an ability it grants, another spell.
+        let enters = card("TriggerCondition::SelfEntersBattlefield", "Battlefield");
+        for oracle in [
+            "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less.)",
+            "Storm (When you cast this spell, copy it for each spell cast before it this turn.)",
+            "When this creature enters, target opponent reveals their hand. That card perpetually gains \"When you cast this spell, each opponent draws a card and gains 3 life.\"",
+            "Whenever you cast a spell, draw a card.",
+            "When you cast your next spell this turn, copy it.",
+        ] {
+            assert!(cast_trigger_reason("Wingbright Thief", oracle, &enters).is_none(), "{oracle}");
+        }
+        // The catalog's own files.
+        assert!(cast_trigger_reason("Nulldrifter", draws,
+            include_str!("../../arcana-cards/src/mh3/nulldrifter.rs")).is_none());
+        assert!(cast_trigger_reason("Ruin Processor",
+            "When you cast this spell, you may put a card an opponent owns from exile into that player's graveyard. If you do, you gain 5 life.",
+            include_str!("../../arcana-cards/src/bfz/ruin_processor.rs")).is_some());
+    }
+
+    /// "At end of combat" is a delayed ability for the end of combat step, and
+    /// "attacked or blocked this combat" asks about this combat.
+    #[test]
+    fn at_end_of_combat_is_scheduled_for_the_end_of_combat() {
+        let reason = end_of_combat_reason;
+        let card = |when: &str| format!(
+            "fn f(_s: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {{\n    \
+             vec![Effect::DelayedAction {{\n        source: trig.source,\n        controller: trig.controller,\n        \
+             when: DelayedWhen::{when},\n        action: DelayedAction::Sacrifice,\n    }}]\n}}");
+        let fog = "Flying\nWhen this creature attacks or blocks, sacrifice it at end of combat.";
+        assert!(reason(fog, &card("NextEndOfCombat")).is_none());
+        assert!(reason(fog, &card("NextEndStep"))
+            .is_some_and(|r| r.starts_with("layer-3 end-of-combat:") && r.contains("next end step")));
+        assert!(reason(fog, "vec![Effect::SacrificePermanent { target: trig.source }]")
+            .is_some_and(|r| r.contains("has no delayed ability for the end of combat")));
+        // The timing named in a comment only is not the card's.
+        assert!(reason(fog, &format!("// DelayedWhen::NextEndOfCombat\n{}", card("NextEndStep"))).is_some());
+        // The token that is exiled then carries its own delayed ability.
+        let geist = "Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying \
+            that's tapped and attacking. Exile that token at end of combat.";
+        assert!(reason(geist, "vec![Effect::CreateTokenTappedAttackingExileEoc { source, controller, token, supertypes }]").is_none());
+        assert!(reason(geist, "vec![Effect::CreateTokenTappedAttacking { controller, token }]").is_some());
+        // An "at end of combat" trigger is not a delayed ability; its "if" is about this combat.
+        let beast = "At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.";
+        let trigger = |iff: &str| format!("trigger_condition: TriggerCondition::StepBegins {{ step: Step::EndCombat, \
+            whose: ControllerConstraint::Any }},\n intervening_if: {iff},");
+        assert!(reason(beast, &format!("{}\nfn fought(s: &GameState, src: ObjectId, _y: PlayerId, _r: &CardRegistry) -> bool {{ \
+            conditions::source_attacked_or_blocked_this_combat(s, src) }}", trigger("Some(fought)"))).is_none());
+        assert!(reason(beast, &trigger("None")).is_some_and(|r| r.contains("this combat")));
+        assert!(reason(beast, &format!("{}\nfn fought(s: &GameState, src: ObjectId, _y: PlayerId, _r: &CardRegistry) -> bool {{ \
+            conditions::source_attacked_this_turn(s, src) }}", trigger("Some(fought)"))).is_some());
+        assert!(reason("Raid — At end of combat on your turn, if you attacked this turn, create a Treasure token.",
+            &trigger("Some(raided)")).is_none());
+        // Reminder text, an ability in quotes, and a duration are not this.
+        for says in [
+            "Myriad (Whenever this creature attacks, you may create a token copy. Exile the tokens at end of combat.)",
+            "Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)",
+            "Enchanted creature has \"Whenever this creature attacks, create a 4/4 white Spirit creature token with \
+             flying that's tapped and attacking. Sacrifice that token at end of combat.\"",
+            "Target creature gets +3/+3 until end of combat.",
+        ] {
+            assert!(reason(says, "CardDefinition::new(name, chars)").is_none(), "{says}");
+        }
+        // The catalog's own files.
+        assert!(reason(fog, include_str!("../../arcana-cards/src/s10e/fog_elemental.rs")).is_none());
+        assert!(reason(beast, include_str!("../../arcana-cards/src/me1/clockwork_beast.rs")).is_none());
+        assert!(reason("When enchanted creature attacks, return it and this Aura to their owners' hands at end of combat.",
+            include_str!("../../arcana-cards/src/sth/contempt.rs")).is_some());
+    }
+
+    /// "Put into a graveyard from the battlefield" has its own condition, and
+    /// `SelfDies` on a card that is not a creature never fires.
+    #[test]
+    fn a_graveyard_trigger_has_to_use_its_own_condition() {
+        const NEW: &str = "TriggerCondition::SelfPutIntoGraveyardFromBattlefield";
+        let card = |types: &str, condition: &str| format!(
+            "let chars = Characteristics {{\n        name,\n        types: {types},\n        ..Default::default()\n    }};\n\
+             reg.register(CardDefinition::new(name, chars)\n            .with_triggered_ability(TriggeredAbilityDef {{\n                \
+             id: 1,\n                trigger_condition: {condition},\n                effect: f,\n            }}))");
+        let artifact = |condition: &str| card("TypeLine::ARTIFACT.into()", condition);
+        let reason = |name: &str, oracle: &str, source: &str| graveyard_trigger_reason(name, oracle, source);
+
+        // The card itself.
+        let well = "When this artifact enters or is put into a graveyard from the battlefield, draw a card.";
+        assert!(reason("Ichor Wellspring", well, &artifact(NEW)).is_none());
+        assert!(reason("Ichor Wellspring", well, &artifact("TriggerCondition::SelfDies"))
+            .is_some_and(|r| r.contains("writes it as `TriggerCondition::SelfDies`")));
+        assert!(reason("Ichor Wellspring", well, &artifact("TriggerCondition::SelfEntersBattlefield"))
+            .is_some_and(|r| r.contains("has no trigger with that condition")));
+        let chill = "Enchant creature\nWhen this Aura is put into a graveyard from the battlefield, you may pay {1}. If you do, scry 1, then draw a card.";
+        assert!(reason("Bitter Chill", chill, &artifact("TriggerCondition::SelfLeavesBattlefield"))
+            .is_some_and(|r| r.contains("also fires on exile")));
+        let flagstones = "{T}: Add {W}.\nWhen Flagstones of Trokair is put into a graveyard from the battlefield, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.";
+        assert!(reason("Flagstones of Trokair", flagstones, &card("TypeLine::LAND.into()", "TriggerCondition::SelfDies")).is_some());
+        assert!(reason("Flagstones of Trokair", flagstones, &card("TypeLine::LAND.into()", NEW)).is_none());
+        let eye = "{T}: Add {C}.\nWhen Gods' Eye is put into a graveyard from the battlefield, create a 1/1 colorless Spirit creature token.";
+        assert!(reason("Gods' Eye, Gate to the Reikai", eye, &card("TypeLine::LAND.into()", "TriggerCondition::SelfDies")).is_some());
+        // A comment that names the condition is not the condition.
+        assert!(reason("Ichor Wellspring", well, &format!("// trigger_condition: {NEW}\n{}", artifact("TriggerCondition::SelfDies"))).is_some());
+
+        // The artifact or land an Aura is on.
+        let harvest = "Enchant artifact\nWhen enchanted artifact is put into a graveyard, you gain 6 life.";
+        let hosted = |inner: &str| artifact(&format!("TriggerCondition::AttachedCreatureDoes {{ condition: Box::new({inner}) }}"));
+        assert!(reason("Viridian Harvest", harvest, &hosted(NEW)).is_none());
+        assert!(reason("Viridian Harvest", harvest, &hosted("TriggerCondition::SelfDies"))
+            .is_some_and(|r| r.contains("an artifact does not die")));
+        // "When enchanted creature dies" is a death.
+        assert!(reason("Dying Wish", "Enchant creature you control\nWhen enchanted creature dies, target player loses X life.",
+            &hosted("TriggerCondition::SelfDies")).is_none());
+
+        // `SelfDies` on a card that is not a creature, whatever it prints.
+        let warship = "When this Vehicle dies, create a Clue token.\nCrew 2";
+        assert!(reason("Fire Nation Warship", warship, &artifact("TriggerCondition::SelfDies"))
+            .is_some_and(|r| r.contains("is not a creature")));
+        assert!(reason("Fire Nation Warship", warship, &artifact(NEW)).is_none());
+        for types in ["TypeLine::CREATURE.into()", "TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)", "TypeLine::PLANESWALKER.into()"] {
+            assert!(reason("Doomed Traveler", "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+                &card(types, "TriggerCondition::SelfDies")).is_none(), "{types}");
+        }
+        // A token's types do not make the card a creature.
+        let token = "TokenDefinition {\n        types: TypeLine::CREATURE.into(),\n    };\n";
+        assert!(reason("Fire Nation Warship", warship, &format!("{}{token}", artifact("TriggerCondition::SelfDies"))).is_some());
+
+        // Not the card's own ability: a token's, and one granted for the turn.
+        let garruk = "let chars = Characteristics {\n        types: TypeLine::PLANESWALKER.into(),\n    };\n\
+            TokenDefinition {\n        types: TypeLine::CREATURE.into(),\n        abilities: vec![TriggeredAbilityDef {\n            id: 1,\n            trigger_condition: TriggerCondition::SelfDies,\n        }],\n    }";
+        assert!(reason("Garruk, Cursed Huntsman", "0: Create two 2/2 black and green Wolf creature tokens with \"When this token dies, put a loyalty counter on each Garruk you control.\"", garruk).is_none());
+        let showstopper = "let chars = Characteristics {\n        types: TypeLine::INSTANT.into(),\n    };\n\
+            let ability = TriggeredAbilityDef {\n        id: GRANTED_TRIGGER_ID_BASE + 1,\n        trigger_condition: TriggerCondition::SelfDies,\n    };";
+        assert!(reason("Showstopper", "Until end of turn, creatures you control gain \"When this creature dies, it deals 2 damage to target creature an opponent controls.\"", showstopper).is_none());
+
+        // Not read: an ability in quotes, a wider subject, another graveyard.
+        let none = artifact("TriggerCondition::SelfEntersBattlefield");
+        for oracle in [
+            "It gains \"When this permanent is put into a graveyard from the battlefield, exile it and you gain 2 life.\"",
+            "Whenever this artifact or another nontoken artifact you control is put into a graveyard from the battlefield, create a tapped Powerstone token.",
+            "Whenever an artifact is put into a graveyard from the battlefield, you may draw a card.",
+            "When this creature is put into your graveyard from the battlefield, you may return it to your hand.",
+            "When this creature leaves the battlefield, sacrifice a land.",
+        ] {
+            assert!(reason("Test Card", oracle, &none).is_none(), "{oracle}");
+        }
+
+        // Cards in the catalog.
+        assert!(reason("Ichor Wellspring", well, include_str!("../../arcana-cards/src/c21/ichor_wellspring.rs")).is_none());
+        assert!(reason("Flagstones of Trokair", flagstones, include_str!("../../arcana-cards/src/tsr/flagstones_of_trokair.rs")).is_none());
+        assert!(reason("Viridian Harvest", harvest, include_str!("../../arcana-cards/src/nph/viridian_harvest.rs")).is_none());
+        assert!(reason("Bitter Chill", chill, include_str!("../../arcana-cards/src/woe/bitter_chill.rs")).is_none());
+        let rancor = "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.";
+        assert!(reason("Rancor", rancor, include_str!("../../arcana-cards/src/s2x2/rancor.rs")).is_none());
+    }
+
+    /// `this_object()` in a "can't block" static does not clear a damage
+    /// trigger that is open to any source.
+    #[test]
+    fn a_cant_block_static_does_not_name_the_damage_source() {
+        let oracle = "This creature can't block.\nWhenever this creature deals combat damage to a player, draw a card.";
+        let open = "TriggerCondition::DamageDealt { source_filter: ObjectFilter::creature(), combat_only: true }";
+        let stat = "ContinuousEffect::filtered_cant_block(\n    NULL_OBJECT_ID,\n    ObjectFilter::this_object(), W)";
+        assert!(damage_source_reason("Thief", oracle, &format!("{open} {stat}")).is_some());
+        let own = "TriggerCondition::DamageDealt { source_filter: ObjectFilter::this_object(), combat_only: true }";
+        assert!(damage_source_reason("Thief", oracle, &format!("{own} {stat}")).is_none());
     }
 
     #[test]

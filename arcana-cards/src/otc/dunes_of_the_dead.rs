@@ -3,8 +3,8 @@
 //! Dunes of the Dead — nonbasic land — Desert (Hour of Devastation,
 //! 2017). "{T}: Add {C}." and "When this land is put into a graveyard
 //! from the battlefield, create a 2/2 black Zombie creature token."
-//! The dies trigger (battlefield → graveyard is exactly
-//! `TriggerCondition::SelfDies`) mints the Zombie token.
+//! The trigger (`TriggerCondition::SelfPutIntoGraveyardFromBattlefield`: a
+//! land does not die) mints the Zombie token.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaUnit;
@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: make_zombie,
                 trigger_zones: vec![Zone::Battlefield],

@@ -5,16 +5,8 @@
 //!  Forestcycling {2}, plainscycling {2} ({2}, Discard this card: Search
 //!  your library for a Forest or Plains card, reveal it, put it into your
 //!  hand, then shuffle.)"
-//!
-//! Reach is a base keyword. The landcycling abilities are modeled with the
-//! generic `Cycling` keyword at their printed {2} cost (per the engine
-//! convention that typecycling/landcycling variants emit generic Cycling;
-//! the type-search variant is not separately modeled, so the synthesized
-//! ability draws a card rather than tutoring a basic land type).
-//! GAP: the land-type search payoff of forestcycling/plainscycling is
-//! approximated by generic Cycling {2}.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -22,6 +14,8 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Pale Recluse");
+    let forest = reg.interner_mut().intern("Forest");
+    let plains = reg.interner_mut().intern("Plains");
     let spider = reg.interner_mut().intern("Spider");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spider);
@@ -36,7 +30,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(5)),
         keywords: vec![
             KeywordAbility::Reach,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(forest),
+            ),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(plains),
+            ),
         ],
         ..Default::default()
     };

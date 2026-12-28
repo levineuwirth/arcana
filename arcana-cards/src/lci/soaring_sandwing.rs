@@ -2,14 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Soaring Sandwing — `{4}{W}{W}` 3/5 Dinosaur.
 //! "Flying. When this creature enters, you gain 3 life. Plainscycling {2}."
-//!
-//! Keyword line: Flying plus Plainscycling {2}. Per the typecycling rule
-//! the type-search cycling variant maps to the generic Cycling keyword
-//! with its printed cost — KeywordAbility::Cycling({2}) — and the engine
-//! synthesizes the discard-to-draw ability (the Plains-search refinement
-//! is the documented partial). The ETB gains 3 life.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -22,6 +16,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Soaring Sandwing");
+    let plains = reg.interner_mut().intern("Plains");
     let dinosaur = reg.interner_mut().intern("Dinosaur");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dinosaur);
@@ -36,7 +31,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(5)),
         keywords: vec![
             KeywordAbility::Flying,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(plains),
+            ),
         ],
         ..Default::default()
     };

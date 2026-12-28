@@ -5,15 +5,15 @@
 //!  gets -1/-1 until end of turn. {R}: Enchanted creature can't block this
 //!  turn."
 //!
-//! The static restriction is an ETB-installed `attached_cant_attack`. The two
-//! granted host activated abilities are ETB-installed `attached_activated`
+//! The static restriction is a printed static (`attached_cant_attack`). The
+//! two granted host activated abilities are ETB-installed `attached_activated`
 //! effects whose costs and effects run against the HOST: {B} pumps it -1/-1
 //! until end of turn, {R} forbids it from blocking this turn.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -39,8 +39,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack."
+    let cant_attack = vec![ContinuousEffect::attached_cant_attack(
+        NULL_OBJECT_ID,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(cant_attack)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -60,12 +66,6 @@ fn etb_install(
     _: &CardRegistry,
 ) -> Vec<Effect> {
     vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_activated(
                 trig.source,

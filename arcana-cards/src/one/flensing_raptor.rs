@@ -4,13 +4,9 @@
 //! "When this creature enters, another target creature you control with toxic
 //! gets +1/+1 and gains flying until end of turn."
 //!
-//! Flying and Toxic 1 are retained. The ETB pumps a target creature you control
-//! +1/+1 and grants flying until end of turn (a single Pump carrying the
-//! keyword). The "with toxic" restriction on the target is not expressible (no
-//! documented keyword predicate on ObjectFilter) and is GAP'd; the target is
-//! constrained to a creature you control.
+//! A single Pump gives the target +1/+1 and flying until end of turn.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -54,12 +50,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: etb_pump_and_fly,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: "with toxic" restriction on the target is not expressible
-            // (no documented keyword predicate on ObjectFilter); constrained to
-            // a creature you control.
             target_requirements: vec![TargetRequirement {
                 filter: TargetFilter::Permanent(
                     ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                        .with_keyword_kind(KeywordKind::Toxic)
                         .excluding_source(),
                 ),
                 count: TargetCount::Exactly(1),

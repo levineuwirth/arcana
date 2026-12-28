@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Siege Wurm — `{5}{G}{G}` 5/5 Wurm with Trample (and Convoke).
+//! Siege Wurm — `{5}{G}{G}` 5/5 Wurm with Convoke and Trample.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -21,8 +21,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: "Convoke" is not in the usable KeywordAbility surface.
-        keywords: vec![KeywordAbility::Trample],
+        keywords: vec![KeywordAbility::Convoke, KeywordAbility::Trample],
         ..Default::default()
     };
     reg.register(CardDefinition::new(name, chars))

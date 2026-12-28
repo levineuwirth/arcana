@@ -3,10 +3,9 @@
 //! Orchard Strider — `{4}{G}{G}` 6/4 Treefolk.
 //!
 //! "When this creature enters, create two Food tokens."
-//! "Basic landcycling {1}{G}" — modeled as generic Cycling with the
-//! printed cost (the type-search variant is not separately modeled).
+//! "Basic landcycling {1}{G}"
 
-use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::effects::{CommodityToken, CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -31,9 +30,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(4)),
-        // Basic landcycling {1}{G} → generic Cycling with the printed cost.
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{1}{G}").expect("valid cost"),
+            CyclingFor::BASIC_LAND,
         )],
         ..Default::default()
     };

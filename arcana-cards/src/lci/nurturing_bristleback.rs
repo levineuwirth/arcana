@@ -4,12 +4,9 @@
 //! "When this creature enters, create a 3/3 green Dinosaur creature token.
 //! Forestcycling {2}."
 //!
-//! The ETB creates a 3/3 green Dinosaur token. Forestcycling is a typecycling
-//! variant — per convention it is emitted as the generic Cycling keyword with
-//! its printed {2} cost (the engine synthesizes the discard-to-draw activation;
-//! the Forest-search variant is not separately modeled).
+//! The ETB creates a 3/3 green Dinosaur token.
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -22,6 +19,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nurturing Bristleback");
+    let forest = reg.interner_mut().intern("Forest");
     let dinosaur = reg.interner_mut().intern("Dinosaur");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dinosaur);
@@ -34,8 +32,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(forest),
         )],
         ..Default::default()
     };

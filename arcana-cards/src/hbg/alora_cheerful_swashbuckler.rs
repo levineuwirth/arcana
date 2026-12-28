@@ -5,10 +5,9 @@
 //! can't be blocked this turn. At the beginning of the next end step,
 //! return that creature to its owner's hand. If you do, create a Treasure
 //! token."
-//!
-//! GAP: "can't be blocked this turn" — no Effect variant for unblockable.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, TokenDefinition};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -67,7 +66,6 @@ fn on_attack(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "can't be blocked this turn" — no Effect variant for unblockable.
     let treasure = reg.interner().lookup("Treasure")
         .expect("Treasure interned during register()");
     let mut subtypes = SubtypeSet::default();
@@ -83,6 +81,10 @@ fn on_attack(
         abilities: vec![],
     };
     vec![
+        Effect::CantBeBlocked {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
         Effect::DelayedAction {
             source: *id,
             controller: trig.controller,

@@ -70,11 +70,9 @@ fn strip_set_annotation(name: &str) -> String {
         let tail = &name[idx + 2..];
         if let Some(close) = tail.find(')') {
             let code = &tail[..close];
-            let after = tail[close + 1..].trim();
             let code_ok = !code.is_empty() && code.len() <= 6
                 && code.chars().all(|c| c.is_ascii_alphanumeric());
-            let after_ok = after.is_empty() || after.chars().all(|c| c.is_ascii_digit());
-            if code_ok && after_ok {
+            if code_ok {
                 return name[..idx].trim().to_string();
             }
         }
@@ -83,11 +81,12 @@ fn strip_set_annotation(name: &str) -> String {
 }
 
 /// Parse a "<count> <name>" line (also "4x Name"). Returns `None` for non-card
-/// lines (headers, blanks).
-fn parse_card_line(line: &str) -> Option<(u32, String)> {
+/// lines (headers, blanks). The name is as written, set annotation and all:
+/// [`resolve_written`] decides whether its last parentheses are a set code.
+fn parse_card_line(line: &str) -> Option<(u32, &str)> {
     let (count_str, rest) = line.split_once(char::is_whitespace)?;
     let count: u32 = count_str.trim_end_matches('x').parse().ok()?;
-    let name = strip_set_annotation(rest.trim());
+    let name = rest.trim();
     if name.is_empty() { None } else { Some((count, name)) }
 }
 
@@ -101,6 +100,19 @@ fn resolve_name(reg: &CardRegistry, name: &str) -> Option<CardId> {
         return reg.card_id_by_name(front.trim()).or_else(|| reg.card_id_by_name(back.trim()));
     }
     None
+}
+
+/// Resolve a name as a list wrote it. A card's own name can end in
+/// parentheses that look like a set code ("Hazmat Suit (Used)"), so the name
+/// is looked up whole first, and its set annotation is stripped only when
+/// that finds nothing. The name returned beside the id is the one to report
+/// when there is no id: the stripped one.
+fn resolve_written(reg: &CardRegistry, written: &str) -> (Option<CardId>, String) {
+    if let Some(id) = resolve_name(reg, written) {
+        return (Some(id), written.to_string());
+    }
+    let name = strip_set_annotation(written);
+    (resolve_name(reg, &name), name)
 }
 
 #[derive(Clone, Copy)]
@@ -162,12 +174,13 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
             Some(rest) => (rest, true),
             None => (line, false),
         };
-        let Some((count, name)) = parse_card_line(card_line) else {
+        let Some((count, written)) = parse_card_line(card_line) else {
             d.skipped.push(line.to_string());
             continue;
         };
         let section = if marked { Section::Sideboard } else { section };
-        match (resolve_name(reg, &name), section) {
+        let (id, name) = resolve_written(reg, written);
+        match (id, section) {
             (Some(id), Section::Sideboard) => add_entry(&mut d.sideboard, id, count),
             (Some(id), Section::Companion) => add_entry(&mut companions, id, count),
             (Some(id), Section::Main | Section::About) => add_entry(&mut d.main, id, count),
@@ -205,23 +218,40 @@ fn card_name<'a>(reg: &'a CardRegistry, id: CardId) -> &'a str {
 
 /// Serialize a deck to the Arena list format (the `About`/`Deck`/`Sideboard`
 /// text that imports cleanly back into Arena/MTGO and [`parse_deck_text`]).
+/// See [`deck_text`], which writes it.
 pub fn format_deck_text(
     name: &str, main: &[(CardId, u32)], sideboard: &[(CardId, u32)], reg: &CardRegistry,
 ) -> String {
+    let named = |part: &[(CardId, u32)]| -> Vec<(&str, u32)> {
+        part.iter().map(|(id, count)| (card_name(reg, *id), *count)).collect()
+    };
+    deck_text(name, &named(main), &named(sideboard))
+}
+
+/// A deck as text, its cards given by name: the one writer of deck text.
+/// [`format_deck_text`] is this for cards given by id, and the web pages ask
+/// the server for it and write none of their own. What it writes,
+/// [`parse_deck_text`] reads back with the same name, main deck and
+/// sideboard, for every name it can read. A name takes one line, so a line
+/// break in one is written as a space, and a deck with no name has no
+/// `About` section.
+pub fn deck_text(name: &str, main: &[(&str, u32)], sideboard: &[(&str, u32)]) -> String {
+    let one_line = |text: &str| text.replace(['\r', '\n'], " ").trim().to_string();
     let mut s = String::new();
+    let name = one_line(name);
     if !name.is_empty() {
         s.push_str("About\nName ");
-        s.push_str(name);
+        s.push_str(&name);
         s.push_str("\n\n");
     }
     s.push_str("Deck\n");
-    for (id, count) in main {
-        s.push_str(&format!("{count} {}\n", card_name(reg, *id)));
+    for (card, count) in main {
+        s.push_str(&format!("{count} {}\n", one_line(card)));
     }
     if !sideboard.is_empty() {
         s.push_str("\nSideboard\n");
-        for (id, count) in sideboard {
-            s.push_str(&format!("{count} {}\n", card_name(reg, *id)));
+        for (card, count) in sideboard {
+            s.push_str(&format!("{count} {}\n", one_line(card)));
         }
     }
     s
@@ -377,6 +407,49 @@ mod tests {
         assert_eq!(d.missing_main(), 0);
     }
 
+    /// A collector number is not always digits: a promo's has a letter, others
+    /// a star or a set code, a few no digit at all. Such a line kept its
+    /// annotation as part of the card's name, and the card was reported missing.
+    #[test]
+    fn a_collector_number_that_is_not_all_digits_is_stripped() {
+        for line in ["Opt", "Opt (M21)", "Opt (M21) 59", "Opt (PXLN) 65p", "Opt (PXLN) 65★", "Opt (PLST) XLN-65", "Opt (XXX) A65",
+            "Opt (4ED) 107†", "Opt (SLD) SCTLR", "Opt (M21) 59 *F*"] {
+            assert_eq!(strip_set_annotation(line), "Opt", "{line}");
+        }
+        // The control: what the parentheses hold is not a set code, so it is the name's.
+        for name in ["B.F.M. (Big Furry Monster)", "Erase (Not the Urza's Legacy One)", "Fear (split card) // Loathing"] {
+            assert_eq!(strip_set_annotation(name), name);
+        }
+        let r = reg();
+        let d = parse_deck_text("4 Lightning Bolt (PM10) 146p\n20 Mountain\n", &r);
+        assert_eq!((total(&d.main), d.unresolved), (24, vec![]));
+    }
+
+    /// A card's own name can end in parentheses that pass for a set code.
+    /// "Hazmat Suit (Used)" lost its "(Used)" and was reported as a card the
+    /// catalog lacks.
+    #[test]
+    fn a_name_that_ends_like_a_set_code_is_looked_up_whole_first() {
+        let mut r = reg();
+        let n = r.interner_mut().intern("Hazmat Suit (Used)");
+        r.register(CardDefinition::new(n, Characteristics { types: TypeLine::ARTIFACT.into(), ..Default::default() }));
+        let suit = r.card_id_by_name("Hazmat Suit (Used)").unwrap();
+        for line in ["1 Hazmat Suit (Used)", "1 Hazmat Suit (Used) (UST) 57"] {
+            let d = parse_deck_text(&format!("20 Mountain\n{line}\nSB: {line}\n"), &r);
+            assert_eq!(d.unresolved, vec![], "{line}");
+            assert!(d.main.contains(&(suit, 1)), "{line}: {:?}", d.main);
+            assert_eq!(d.sideboard, vec![(suit, 1)], "{line}");
+        }
+        // A set annotation is still stripped from a name that is not a card's.
+        let bolt = r.card_id_by_name("Lightning Bolt").unwrap();
+        let d = parse_deck_text("4 Lightning Bolt (M21) 59\nSB: 2 Lightning Bolt (M21)\n", &r);
+        assert_eq!((d.main, d.sideboard, d.unresolved), (vec![(bolt, 4)], vec![(bolt, 2)], vec![]));
+        // And a card the catalog lacks is still reported without it.
+        let d = parse_deck_text("4 Opt (M21) 59\nSB: 1 Opt (PXLN) 65p\n", &r);
+        assert_eq!(d.unresolved, vec![("Opt".to_string(), 5)]);
+        assert_eq!(d.unresolved_sideboard, vec![("Opt".to_string(), 1)]);
+    }
+
     /// A name the catalog lacks is told apart by where it stood: only the
     /// maindeck copies leave the deck short.
     #[test]
@@ -482,6 +555,31 @@ mod tests {
         let d2 = parse_deck_text(&out, &r);
         assert_eq!(d2.name, "Burn");
         assert_eq!(d2.main, d.main);
+    }
+
+    /// What is exported imports again with the same name, main deck and
+    /// sideboard, whatever the name and whichever parts are empty.
+    #[test]
+    fn an_exported_deck_imports_as_it_was() {
+        let r = reg();
+        let bolt = r.card_id_by_name("Lightning Bolt").unwrap();
+        let mtn = r.card_id_by_name("Mountain").unwrap();
+        let main = vec![(bolt, 4), (mtn, 20)];
+        let side = vec![(mtn, 2), (bolt, 1)];
+        for name in ["Burn", "", "Deck", "Sideboard", "Name", "4 Mountain", "SB: sligh  (v2) — 100%"] {
+            for (main, side) in [(&main, &side), (&main, &vec![]), (&vec![], &side), (&vec![], &vec![])] {
+                let text = format_deck_text(name, main, side, &r);
+                let back = parse_deck_text(&text, &r);
+                assert_eq!((back.name.as_str(), &back.main, &back.sideboard), (name, main, side), "{text}");
+                assert!(back.unresolved.is_empty() && back.skipped.is_empty(), "{text}");
+                assert_eq!(text, format_deck_text(&back.name, &back.main, &back.sideboard, &r));
+            }
+        }
+        // A name takes one line and is read without the spaces around it.
+        let text = format_deck_text("  Red\r\nDeck Wins ", &main, &side, &r);
+        let back = parse_deck_text(&text, &r);
+        assert_eq!((back.name.as_str(), back.main, back.sideboard), ("Red  Deck Wins", main, side));
+        assert_eq!(format_deck_text(" \n ", &[], &[], &r), "Deck\n");
     }
 
     #[test]

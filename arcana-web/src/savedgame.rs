@@ -96,6 +96,11 @@ pub struct SavedGame {
     pub decks: Vec<Vec<String>>,
     pub seed: u64,
     pub actions: Vec<Action>,
+    /// Were the players asked to order their triggered abilities? Absent in a
+    /// game from before they were, which is replayed without
+    /// ([`GameRecord::asks_order`](arcana_core::record::GameRecord::asks_order)).
+    #[serde(default)]
+    pub asks_order: bool,
     /// Every distinct look a card had; positions refer to them by index.
     pub cards: Vec<CardView>,
     pub positions: Vec<Position>,
@@ -411,6 +416,7 @@ pub fn capture(
         decks: record.decks.iter().map(|d| d.iter().map(name).collect()).collect(),
         seed: record.seed,
         actions: record.actions.clone(),
+        asks_order: record.asks_order,
         cards: album.cards, positions: album.positions, moves, end,
     };
     (summary, game)
@@ -775,7 +781,7 @@ mod tests {
     fn the_store_lists_loads_and_deletes_only_its_own_games() {
         let dir = scratch("store");
         let store = GameStore::new(Some(dir.0.clone()));
-        let game = SavedGame { decks: vec![], seed: 1, actions: vec![], cards: vec![], positions: vec![], moves: vec![], end: 0 };
+        let game = SavedGame { decks: vec![], seed: 1, actions: vec![], asks_order: true, cards: vec![], positions: vec![], moves: vec![], end: 0 };
         let summary = |id: &str, format| Summary {
             format, id: id.into(), ended_at: 1, commit: "x".into(), seats: vec![], first: 0, winner: None,
             reason: "other".into(), turns: 1, incomplete: None };

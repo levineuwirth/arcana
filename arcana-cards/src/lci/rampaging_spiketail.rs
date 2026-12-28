@@ -3,11 +3,9 @@
 //! Rampaging Spiketail — `{4}{B}{B}` 5/6 Dinosaur.
 //! "When this creature enters, target creature you control gets +2/+0 and gains
 //!  indestructible until end of turn."
-//! "Swampcycling {2}" (a typecycling variant; emitted as generic Cycling {2} —
-//!  the engine synthesizes the discard-to-draw, the Swamp-search specialization
-//!  is not separately modeled).
+//! "Swampcycling {2}"
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -25,6 +23,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rampaging Spiketail");
+    let swamp = reg.interner_mut().intern("Swamp");
     let dinosaur = reg.interner_mut().intern("Dinosaur");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dinosaur);
@@ -37,8 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(6)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(swamp),
         )],
         ..Default::default()
     };

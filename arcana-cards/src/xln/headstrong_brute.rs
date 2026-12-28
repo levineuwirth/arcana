@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Headstrong Brute — `{2}{R}` 3/3 Orc Pirate.
-//! "This creature can't block." and "has menace as long as you control
-//! another Pirate" are both pure static continuous abilities with no
-//! trigger word and no cost; neither is expressible as a
-//! triggered/activated ability, so both are GAP and only the bones are
-//! emitted.
+//! "This creature can't block." is a printed static. "Has menace as long as you
+//! control another Pirate" is a conditional static continuous ability and is a
+//! GAP.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,8 +31,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "This creature can't block." — static continuous ability.
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: "This creature has menace as long as you control another
     // Pirate." — conditional static continuous ability.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(cant_block))
 }

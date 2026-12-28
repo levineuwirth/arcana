@@ -6,16 +6,17 @@
 //!  Nidhogg is put into a graveyard from the battlefield, return it to its
 //!  owner's hand."
 //!
-//! The animation grant is a bundle of ETB-installed continuous effects:
-//! `attached_set_pt(4,2)` + `attached_set_colors(black)` + `attached_set_creature_types
-//! (Dragon)` + `attached_keyword(Flying)` + `attached_keyword(Deathtouch)`.
-//! "Is goaded" has no goad primitive and is GAP'd. A `SelfDies` trigger on the
-//! Aura itself returns this card to its owner's hand.
+//! One static ability: `attached_set_pt(4,2)` + `attached_set_colors(black)` +
+//! `attached_set_creature_types(Dragon)` + `attached_keyword(Flying)` +
+//! `attached_keyword(Deathtouch)` + `attached_goad`, whose goading player is
+//! this Aura's controller for as long as it is attached (CR 701.15b). A
+//! `SelfPutIntoGraveyardFromBattlefield` trigger returns this card to its
+//! owner's hand.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -28,7 +29,9 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eye of Nidhogg");
     let aura = reg.interner_mut().intern("Aura");
-    let _dragon = reg.interner_mut().intern("Dragon");
+    let dragon = reg.interner_mut().intern("Dragon");
+    let mut dragon_set = SubtypeSet::default();
+    dragon_set.0.insert(dragon);
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(aura);
     let chars = Characteristics {
@@ -40,23 +43,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         ..Default::default()
     };
+    // "Enchanted creature is a black Dragon with base power and toughness
+    // 4/2, has flying and deathtouch, and is goaded."
+    let attached = vec![
+        ContinuousEffect::attached_set_pt(NULL_OBJECT_ID, 4, 2, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_set_colors(NULL_OBJECT_ID, ColorSet::black(), Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_set_creature_types(NULL_OBJECT_ID, dragon_set, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_keyword(NULL_OBJECT_ID, KeywordAbility::Flying, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_keyword(NULL_OBJECT_ID, KeywordAbility::Deathtouch, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_goad(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(attached)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
-            .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
-                effect: on_self_dies,
+                effect: return_to_owner,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -64,60 +69,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_install(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let mut dragon_set = SubtypeSet::default();
-    if let Some(d) = reg.interner().lookup("Dragon") {
-        dragon_set.0.insert(d);
-    }
-    // GAP: "is goaded" — no goad primitive expressible here.
-    vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_set_pt(
-                trig.source,
-                4,
-                2,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_set_colors(
-                trig.source,
-                ColorSet::black(),
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_set_creature_types(
-                trig.source,
-                dragon_set,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_keyword(
-                trig.source,
-                KeywordAbility::Flying,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_keyword(
-                trig.source,
-                KeywordAbility::Deathtouch,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
-}
-
-fn on_self_dies(
+fn return_to_owner(
     _state: &GameState,
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnToHand { target: trig.source }]
+    // The id it had on the battlefield: the engine finds the card in the
+    // graveyard, and nothing returns once it has left.
+    vec![Effect::ReturnFromGraveyardToHand { target: trig.source }]
 }

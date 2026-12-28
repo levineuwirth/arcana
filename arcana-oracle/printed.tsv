@@ -1,0 +1,211 @@
+# Where a card prints its abilities and modes, for scenarios that name one by
+# its place; see README.md. Card, what, numbers.
+# abilities: for each activated ability of the card file, in the file's order,
+#   the line of the card's text it is printed on (across faces, from 1).
+# missing: lines that print an activated ability the card file does not have.
+# modes: for each mode of the card file, in the file's order, its place among
+#   the card's bullets (from 1).
+Abrade	modes	1 2
+Abuna Acolyte	abilities	1 2
+Access Tunnel	abilities	1 2
+Aetherling	abilities	1 2 3 4
+Ajani, Caller of the Pride	abilities	1 2 3
+Ajani, Inspiring Leader	abilities	1 2 3
+Ancient Ziggurat	abilities	1 1 1 1 1
+Arcanis the Omnipotent	abilities	1 2
+Armored Guardian	abilities	1 2
+Atzocan Seer	abilities	1 2
+Ayli, Eternal Pilgrim	abilities	2 3
+Azorius Guildgate	abilities	2 2
+Azorius Locket	abilities	1 1 2
+Bant Panorama	abilities	1 2
+Barrenton Medic	abilities	1 2
+Baylen, the Haymaker	abilities	1 1 1 1 1 2 3
+Blighted Steppe	abilities	1 2
+Blinkmoth Nexus	abilities	1 2 3
+Blood Aspirant	abilities	2
+Blossoming Sands	abilities	3 3
+Boldwyr Intimidator	abilities	2 3
+Boros Charm	modes	1 2 3
+Boros Guildgate	abilities	2 2
+Bounty Hunter	abilities	1 2
+Brigid's Command	modes	1 2 3 4
+Bumi Bash	modes	1 2
+Bushwhack	modes	1 2
+Castle Ardenvale	abilities	2 3
+Castle Vantress	abilities	2 3
+Chandra, Flameshaper	abilities	1 2 3
+Chartooth Cougar	abilities	1 2
+Choked Estuary	abilities	2 2
+Chromatic Sphere	abilities	1 1 1 1 1
+Chromatic Star	abilities	1 1 1 1 1
+Chronomancer	abilities	2
+Chronomancer	missing	3
+Cinder Marsh	abilities	1 2 2
+Cinderhaze Wretch	abilities	1 2
+Citanul Stalwart	abilities	1 1 1 1 1
+City of Brass	abilities	2 2 2 2 2
+Clan Guildmage	abilities	1 2
+Contested Cliffs	abilities	1 2
+Corrupted Crossroads	abilities	1 2 2 2 2 2
+Cranial Plating	abilities	3 2
+Crawling Barrens	abilities	1 2
+Crosis's Catacombs	abilities	2 2 2
+Crossroads Village	abilities	2 2 2 2 2
+Crumbling Necropolis	abilities	2 2 2
+Cryptbreaker	abilities	1 2
+Cryptic Caves	abilities	1 2
+Cryptic Command	modes	1 2 3 4
+Cultivator's Caravan	abilities	1 1 1 1 1 2
+Curator of Mysteries	abilities	3
+Deathrite Shaman	abilities	1 2 3
+Demolition Field	abilities	1 2
+Demonspine Whip	abilities	2
+Demonspine Whip	missing	1
+Devoted Druid	abilities	1 2
+Dimir Guildgate	abilities	2 2
+Distorting Lens	abilities	1 1 1 1 1
+Dr. Madison Li	abilities	2 3 4
+Drill Too Deep	modes	1 2
+Dubious Delicacy	abilities	3 4
+Dunes of the Dead	abilities	1
+Elspeth, Knight-Errant	abilities	1 2 3
+Elvish Aberration	abilities	1 2
+Escape Tunnel	abilities	1 2
+Eternal Dragon	abilities	2 3
+Ezuri, Renegade Leader	abilities	1 2
+Firdoch Core	abilities	2 2 2 2 2 3
+Foreboding Ruins	abilities	2 2
+Fortified Village	abilities	2 2
+Game Trail	abilities	2 2
+Garruk Wildspeaker	abilities	1 2 3
+Garruk, Cursed Huntsman	abilities	1 2 3
+Gateway Shade	abilities	1 2
+Geier Reach Sanitarium	abilities	1 2
+Ghost Quarter	abilities	1 2
+Giantfall	modes	1 2
+Gilded Lotus	abilities	1 1 1 1 1
+Gingerbrute	abilities	2 3
+Goblin Surprise	modes	1 2
+Golgari Guildgate	abilities	2 2
+Grove of the Guardian	abilities	1 2
+Gruul Guildgate	abilities	2 2
+Haunted Fengraf	abilities	1 2
+Heart Warden	abilities	1 2
+Hedron Archive	abilities	1 2
+Holdout Settlement	abilities	1 2 2 2 2 2
+House Guildmage	abilities	1 2
+Huatli, Dinosaur Knight	abilities	1 2 3
+Ifnir Deadlands	abilities	1 2 3 3
+Immersturm Predator	abilities	3
+Inkmoth Nexus	abilities	1 2
+Ioreth of the Healing House	abilities	1 2
+Iroh's Demonstration	modes	1 2
+Izzet Charm	modes	1 2 3
+Izzet Guildgate	abilities	2 2
+Jace Beleren	abilities	1 2 3
+Jace, the Mind Sculptor	abilities	1 2 3 4
+Jhessian Balmgiver	abilities	1 2
+Jiwari, the Earth Aflame	abilities	1 2
+Kaito, Cunning Infiltrator	abilities	2 3 4
+Karplusan Forest	abilities	1 2 2
+Kellan, Planar Trailblazer	abilities	1 2
+Kels, Fight Fixer	abilities	3
+Kolaghan's Command	modes	4 1 3 2
+Kumena, Tyrant of Orazca	abilities	1 2 3
+Library of Alexandria	abilities	1 2
+Liliana, Dreadhorde General	abilities	2 3 4
+Liquimetal Torque	abilities	1 2
+Llanowar Loamspeaker	abilities	1 1 1 1 1 2
+Loam Dryad	abilities	1 1 1 1 1
+Luminous Guardian	abilities	1
+Luminous Guardian	missing	2
+Magus of the Library	abilities	1 2
+Make It So	modes	1 2
+Mazemind Tome	abilities	1 2
+Mindless Automaton	abilities	2 3
+Mirage Mesa	abilities	2 2 2 2 2
+Mistveil Plains	abilities	1 3
+Moment of Valor	modes	1 2
+Mox Opal	abilities	1 1 1 1 1
+Murasa Rootgrazer	abilities	2 3
+Murmuring Bosk	abilities	1 3 3
+Necroblossom Snarl	abilities	2 2
+Obsessive Stitcher	abilities	1 2
+Orzhov Guildgate	abilities	2 2
+Pentavus	abilities	2 3
+Perfected Theory	modes	1 2
+Persistent Petitioners	abilities	1 2
+Phyrexia's Core	abilities	1 2
+Piper of the Swarm	abilities	2 3
+Port Town	abilities	2 2
+Priest of Fell Rites	abilities	1
+Priest of Fell Rites	missing	2
+Quirion Elves	abilities	2
+Quirion Elves	missing	3
+Rakdos Guildgate	abilities	2 2
+Ral, Caller of Storms	abilities	1 2 3
+Ral, Crackling Wit	abilities	2 3 4
+Ramunap Ruins	abilities	1 2 3
+Resistance Is Futile	modes	1 2
+Resolute Rider	abilities	1 2
+Rishadan Port	abilities	1 2
+Rix Maadi, Dungeon Palace	abilities	1 2
+Rogue's Passage	abilities	1 2
+Ruinous Rampage	modes	1 2
+Ruthless Knave	abilities	1 2
+Sarkhan Vol	abilities	1 2 3
+Scavenger Grounds	abilities	1 2
+Scourge of Kher Ridges	abilities	2 3
+Sea Gate Wreckage	abilities	1 2
+Seeker's Folly	modes	1 2
+Selesnya Guildgate	abilities	2 2
+Shivan Gorge	abilities	1 2
+Simic Guildgate	abilities	2 2
+Skeletal Vampire	abilities	3 4
+Skithiryx, the Blight Dragon	abilities	3 4
+Slagstorm	modes	1 2
+Slaughter-Priest of Mogis	abilities	2
+Soulstone Sanctuary	abilities	1 2
+Springleaf Drum	abilities	1 1 1 1 1
+Squirrel Wrangler	abilities	1 2
+Steel Hellkite	abilities	2
+Steel Hellkite	missing	3
+Stensia Bloodhall	abilities	1 2
+Sunhome Guildmage	abilities	1 2
+Sunhome, Fortress of the Legion	abilities	1 2
+Sunscape Master	abilities	1 2
+Suplex	modes	1 2
+Survivors' Encampment	abilities	1
+Survivors' Encampment	missing	2
+Tainted Field	abilities	1 2 2
+Tectonic Edge	abilities	1 2
+Temple of Deceit	abilities	3 3
+Temple of Enlightenment	abilities	3 3
+Temple of Epiphany	abilities	3 3
+Temple of Malady	abilities	3 3
+Temple of Malice	abilities	3 3
+Temple of Mystery	abilities	3 3
+Temple of Plenty	abilities	3 3
+Terrain Generator	abilities	1 2
+Test of Courage	modes	1 2
+Test of Loyalty	modes	1 2
+Test of Priorities	modes	1 2
+Thornwood Falls	abilities	3 3
+Tranquil Cove	abilities	3 3
+Tranquil Thicket	abilities	2 3
+Treetop Village	abilities	2 3
+Twisted Abomination	abilities	1 2
+Tymaret, the Murder King	abilities	1 2
+Uncharted Haven	abilities	2 2 2 2 2
+Unraveling Mummy	abilities	1 2
+Valorous Stance	modes	1 2
+Vault of the Archangel	abilities	1 2
+Veloheart Bike	abilities	2 2 2 2 2 3
+Vivien Reid	abilities	1 2 3
+Vivien of the Arkbow	abilities	1 2 3
+Vivien, Nature's Avenger	abilities	1 2 3
+Voyager Glidecar	abilities	2 3
+Walking Ballista	abilities	2 3
+Wastewood Verge	abilities	1 2
+Water Servant	abilities	1 2

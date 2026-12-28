@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Fire of Orthanc — `{3}{R}` sorcery. "Destroy target artifact or land.
-//! Creatures without flying can't block this turn." The rider is a
-//! filtered can't-block static (keyword-exclusion filter, layer-aware)
-//! until end of turn.
+//! Creatures without flying can't block this turn." The second sentence
+//! is a filtered restriction until end of turn, so it also holds a
+//! creature that arrives later, and frees one that gains flying (CR
+//! 611.2c).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -51,6 +52,8 @@ fn resolve(
     vec![
         Effect::DestroyPermanent { target: *id },
         // "Creatures without flying can't block this turn."
+        // A rule for the turn, not a change to the creatures there: it also
+        // holds one that arrives later (CR 611.2c).
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::filtered_cant_block(
                 entry.source,

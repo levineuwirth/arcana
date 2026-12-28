@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Martyr's Soul — `{2}{W}` 3/2 Spirit Soldier.
 //!
-//! * GAP (keyword): Convoke is not a usable `KeywordAbility` variant.
+//! * Convoke.
 //! * ETB with intervening-if: "if you control no tapped lands, put two +1/+1
 //!   counters on it" — modeled with `you_control_at_most(tapped lands, 0)`.
 
 use arcana_core::conditions;
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,6 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

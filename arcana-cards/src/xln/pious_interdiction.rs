@@ -4,13 +4,13 @@
 //! "Enchant creature. When this Aura enters, you gain 2 life. Enchanted
 //!  creature can't attack or block."
 //!
-//! ETB gains the controller 2 life and installs the Pacifism pair
-//! (attached_cant_attack + attached_cant_block) on the enchanted creature.
+//! ETB gains the controller 2 life. The Pacifism pair (attached_cant_attack +
+//! attached_cant_block) on the enchanted creature is a printed static.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -33,8 +33,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack or block."
+    let restriction = vec![
+        ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(restriction)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -57,18 +63,6 @@ fn etb_install(
         Effect::GainLife {
             player: trig.controller,
             amount: 2,
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
         },
     ]
 }

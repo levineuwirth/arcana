@@ -34,7 +34,7 @@
 
 use serde::{Serialize, Deserialize};
 
-use crate::effects::KeywordAbility;
+use crate::effects::{KeywordAbility, KeywordKind};
 use crate::objects::{GameObject, ObjectId};
 use crate::state::GameState;
 use crate::types::*;
@@ -237,7 +237,7 @@ impl TargetRequirement {
         // CR 702.21a — Ward: target legality is NOT affected. Ward is a
         // triggered ability that fires on being targeted; the caster
         // pays or the spell is countered when the Ward trigger
-        // resolves. Synthesized as [`engine::WARD_TRIGGER_ID`] from
+        // resolves. Synthesized as [`engine::WARD_TRIGGER_ID_BASE`] from
         // [`GameEvent::BecomesTarget`] events emitted by
         // [`engine::apply_cast_spell`] and
         // [`engine::apply_activate_ability`].
@@ -818,7 +818,8 @@ pub struct ObjectFilter {
     /// checked via [`GameState::has_keyword`], so Layer-6 grants
     /// ("target creature gains flying") and removals ("loses all
     /// abilities") are respected. Payload keywords (`Ward`,
-    /// `Landwalk`) match by full equality including the payload.
+    /// `Landwalk`) match by full equality including the payload; to ask for
+    /// one whatever its payload, use [`Self::keyword_kind`].
     pub keywords: Option<Vec<KeywordAbility>>,
     /// At least one keyword here must be on the object (OR). Use for
     /// "creature with deathtouch, hexproof, reach, or trample" — where
@@ -828,6 +829,9 @@ pub struct ObjectFilter {
     /// No keyword here may be on the object. "creature without flying"
     /// = `not_keywords: Some(vec![KeywordAbility::Flying])`.
     pub not_keywords: Option<Vec<KeywordAbility>>,
+    /// A keyword of this kind must be on the object, whatever its number or
+    /// cost: "creature with toxic". Layer-aware, as [`Self::keywords`] is.
+    pub keyword_kind: Option<KeywordKind>,
     /// Combat-state constraint ("target attacking creature", "each
     /// blocking creature", "creature attacking you"). Read from
     /// [`GameState::combat`]; outside combat nothing is attacking or
@@ -886,7 +890,7 @@ impl ObjectFilter {
             exclude_source: _, permanent_card: _, only_source,
             types, types_any, not_types, colors, not_colors, tapped,
             subtypes, subtypes_any, not_subtypes, supertypes, not_supertypes,
-            keywords, keywords_any, not_keywords, combat_status, controller,
+            keywords, keywords_any, not_keywords, keyword_kind, combat_status, controller,
             cmc_condition, power_condition, toughness_condition, pt_compare,
             is_double_faced, name, not_name, not_object, is_token, has_counter,
             any_counter, is_commander, custom,
@@ -896,6 +900,7 @@ impl ObjectFilter {
             && subtypes.is_none() && subtypes_any.is_none() && not_subtypes.is_none()
             && supertypes.is_none() && not_supertypes.is_none()
             && keywords.is_none() && keywords_any.is_none() && not_keywords.is_none()
+            && keyword_kind.is_none()
             && combat_status.is_none() && controller.is_none()
             && cmc_condition.is_none() && power_condition.is_none()
             && toughness_condition.is_none() && pt_compare.is_none()
@@ -1094,6 +1099,22 @@ impl ObjectFilter {
     pub fn without_keyword(mut self, kw: KeywordAbility) -> Self {
         self.not_keywords.get_or_insert_with(Vec::new).push(kw);
         self
+    }
+    /// Builder: require a keyword whatever its number or cost. "Creature
+    /// with toxic" = `creature().with_keyword_kind(KeywordKind::Toxic)`.
+    pub fn with_keyword_kind(mut self, kind: KeywordKind) -> Self {
+        self.keyword_kind = Some(kind);
+        self
+    }
+    /// What the filter asks that an effect of layer 4 or 6 can change.
+    pub(crate) fn asks(&self) -> crate::layers::Traits {
+        crate::layers::Traits {
+            types: [self.types, self.types_any, self.not_types].iter().flatten().fold(0, |all, t| all | t.0),
+            subtypes: self.subtypes.is_some() || self.subtypes_any.is_some() || self.not_subtypes.is_some(),
+            supertypes: self.supertypes.is_some() || self.not_supertypes.is_some(),
+            keywords: self.keywords.is_some() || self.keywords_any.is_some()
+                || self.not_keywords.is_some() || self.keyword_kind.is_some(),
+        }
     }
     /// Builder: only attacking creatures ("target attacking creature").
     pub fn attacking_only(mut self) -> Self {
@@ -1358,14 +1379,21 @@ impl ObjectFilter {
         // registered there (grants and removals respected); base
         // characteristics otherwise (e.g. a hypothetical object not
         // yet in the state's object table). ---
-        if self.keywords.is_some() || self.keywords_any.is_some() || self.not_keywords.is_some() {
+        if self.keywords.is_some() || self.keywords_any.is_some() || self.not_keywords.is_some()
+            || self.keyword_kind.is_some()
+        {
+            let computed = !base_only && state.objects.get(obj.id).is_some();
             let has = |kw: &KeywordAbility| -> bool {
-                if !base_only && state.objects.get(obj.id).is_some() {
-                    state.has_keyword(obj.id, kw)
-                } else {
-                    chars.keywords.contains(kw)
-                }
+                if computed { state.has_keyword(obj.id, kw) } else { chars.keywords.contains(kw) }
             };
+            if let Some(kind) = self.keyword_kind {
+                let has = if computed {
+                    state.has_keyword_kind(obj.id, kind)
+                } else {
+                    chars.keywords.iter().any(|k| kind.includes(k))
+                };
+                if !has { return false; }
+            }
             if let Some(kws) = &self.keywords {
                 if !kws.iter().all(&has) {
                     return false;
@@ -2315,6 +2343,49 @@ mod tests {
         // Empty disjunction matches nothing (consistent with subtypes_any).
         let empty = ObjectFilter::creature().with_keywords_any(vec![]);
         assert!(!empty.matches(s.objects.get(trampler).unwrap(), &s, 0));
+    }
+
+    /// A1.5nb: "with toxic" is any toxic. Granted ones count and lost ones
+    /// don't, and a creature that has left is known by what it last had.
+    #[test]
+    fn object_filter_keyword_kind_ignores_the_value() {
+        use crate::effects::{KeywordAbility, KeywordKind};
+        use crate::layers::{ContinuousEffect, Duration};
+        let cost = |c: &str| crate::mana::ManaCost::parse(c).unwrap();
+        let kinds = [
+            (KeywordKind::Toxic, [KeywordAbility::Toxic(1), KeywordAbility::Toxic(3)]),
+            (KeywordKind::Modular, [KeywordAbility::Modular(1), KeywordAbility::Modular(6)]),
+            (KeywordKind::Cycling, [KeywordAbility::Cycling(cost("{2}")),
+                KeywordAbility::typecycling(cost("{U}"), crate::effects::CyclingFor::BASIC_LAND)]),
+            (KeywordKind::Flashback, [KeywordAbility::Flashback(cost("{2}{U}")), KeywordAbility::Flashback(cost("{1}{B}"))]),
+        ];
+        for (kind, own) in &kinds {
+            let f = ObjectFilter::creature().with_keyword_kind(*kind);
+            assert!(!f.is_unconstrained());
+            for (_, keywords) in &kinds {
+                for keyword in keywords {
+                    let mut s = GameState::new(2, 0);
+                    let printed = put_creature(&mut s, 0, 0, Zone::Battlefield, 1, 1);
+                    s.objects.get_mut(printed).unwrap().characteristics.keywords.push(keyword.clone());
+                    let granted = put_creature(&mut s, 0, 0, Zone::Battlefield, 1, 1);
+                    let matches = |s: &GameState, id| f.matches(s.objects.get(id).unwrap(), s, 0);
+                    let expected = own.contains(keyword);
+                    assert_eq!(matches(&s, printed), expected, "{kind:?}: {keyword:?}");
+                    assert!(!matches(&s, granted), "{kind:?}");
+
+                    let turn = Duration::EndOfTurn;
+                    s.add_continuous_effect(ContinuousEffect::grant_keyword(0, granted, keyword.clone(), turn));
+                    assert_eq!(matches(&s, granted), expected, "{kind:?}: granted {keyword:?}");
+                    s.add_continuous_effect(ContinuousEffect::lose_all_abilities(0, printed, turn));
+                    assert!(!matches(&s, printed), "{kind:?}: lost {keyword:?}");
+
+                    s.move_object_to_zone(granted, Zone::Graveyard(0), crate::events::MoveCause::StateBasedAction);
+                    assert!(s.objects.get(granted).is_none());
+                    assert_eq!(f.matches_or_last_known(granted, &s, crate::objects::NULL_OBJECT_ID, 0),
+                        Some(expected), "{kind:?}: {keyword:?}, as it left");
+                }
+            }
+        }
     }
 
     #[test]

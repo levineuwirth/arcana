@@ -7,7 +7,7 @@
 //!  get +1/+0 until end of turn."
 
 use arcana_core::effects::{Effect, TokenDefinition};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -69,8 +69,6 @@ fn make_satyr(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     let satyr = reg.interner().lookup("Satyr").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(satyr);
-    // GAP: the token's "This token can't block." ability can't be attached via
-    // TokenDefinition; the bare 1/1 red Satyr is created.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -82,7 +80,12 @@ fn make_satyr(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }
 

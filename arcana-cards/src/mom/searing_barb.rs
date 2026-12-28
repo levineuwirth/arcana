@@ -1,11 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Searing Barb — `{2}{R}` sorcery. Deals 2 damage to any target. If it's
-//! a creature, it can't block this turn. Incubate 1. (Can't-block rider
-//! and incubate/transform tokens not modeled.)
+//! a creature, it can't block this turn. Incubate 1. (Incubate and its
+//! transforming token are not modeled.)
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -34,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    _state: &GameState,
+    state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -47,10 +48,22 @@ fn resolve(
             ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
         },
     };
-    // GAP: "can't block this turn" rider; "Incubate 1" Phyrexian transforming token not modeled.
-    vec![Effect::DealDamage {
+    // A creature dealt this damage can't block this turn.
+    let creature = match &dt {
+        DamageTarget::Object(id) if state.objects.get(*id).is_some_and(|o| o.is_creature()) => Some(*id),
+        _ => None,
+    };
+    // GAP: "Incubate 1" Phyrexian transforming token not modeled.
+    let mut effects = vec![Effect::DealDamage {
         source: entry.source,
         target: dt,
         amount: 2,
-    }]
+    }];
+    if let Some(id) = creature {
+        effects.push(Effect::ForbidBlocking {
+            target: id,
+            duration: Duration::EndOfTurn,
+        });
+    }
+    effects
 }

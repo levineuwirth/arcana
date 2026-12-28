@@ -6,9 +6,6 @@
 //!  When this creature enters, create X 1/1 red Elemental creature tokens with
 //!  'Whenever this token becomes tapped, it deals 1 damage to target player.'"
 //!
-//! Convoke is a cost-reduction/payment keyword with no expressible
-//! `KeywordAbility` variant — GAP.
-//!
 //! The ETB trigger creates a NUMBER of tokens equal to the X paid for the
 //! spell. A triggered-ability effect fn has no accessor for the spell's chosen
 //! X value (PendingTrigger exposes no x_value), and there is no `script::`
@@ -16,12 +13,11 @@
 //! dynamic-amount rule (never hardcode a literal where the text scales) the
 //! whole ETB effect is GAP'd.
 
-// GAP (keyword): Convoke — alternative-cost payment not expressible.
 // GAP (trigger): "create X 1/1 red Elemental tokens with a becomes-tapped
 // ability" — X comes from the spell's chosen X value, which a trigger effect fn
 // cannot read (no x_value accessor on PendingTrigger / no script:: helper).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -48,6 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

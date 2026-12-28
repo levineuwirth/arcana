@@ -57,13 +57,12 @@ fn bounce_blocked_creature(
     let Some(blocked) = trig.other_combatant() else {
         return Vec::new();
     };
-    // GAP (timing fidelity): "at end of combat" — the nearest delayed
-    // window is the next end step, used here (return-to-hand still happens
-    // this turn).
+    // GAP: the delayed ability's source is the blocked creature, not this
+    // one.
     vec![Effect::DelayedAction {
         source: blocked,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,
     }]
 }

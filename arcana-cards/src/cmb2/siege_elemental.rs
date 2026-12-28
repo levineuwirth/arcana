@@ -4,18 +4,18 @@
 //! "Untapped creatures can't block."
 //! "Tapped creatures can block."
 //!
-//! Only Trample is expressible; both block-restriction lines are static
-//! continuous abilities with no triggered/activated decomposition.
+//! "Untapped creatures can't block" is a printed static. "Tapped creatures can
+//! block" lifts a rule and has no form here, so a tapped creature still can't.
 
-// GAP: "Untapped creatures can't block." — static combat-restriction
-//      continuous ability, not expressible as a triggered/activated ability.
-// GAP: "Tapped creatures can block." — static combat-permission
-//      continuous ability, not expressible as a triggered/activated ability.
+// GAP: "Tapped creatures can block." — a permission against the rule that a
+//      tapped creature can't block; the engine has no such permission.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,5 +34,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Trample],
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    // "Untapped creatures can't block."
+    let untapped = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature().untapped_only(),
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(untapped))
 }

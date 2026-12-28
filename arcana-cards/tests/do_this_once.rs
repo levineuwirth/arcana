@@ -218,7 +218,7 @@ fn a_tokens_own_ability_is_counted_too() {
     let paragon = catalog().get(catalog().card_id_by_name("Nykthos Paragon").unwrap()).unwrap();
     let def = TriggeredAbilityDef { id: GRANTED_TRIGGER_ID_BASE + 1, ..paragon.triggered_abilities[0].clone() };
     s.objects.get_mut(bear).unwrap().granted_triggered_abilities
-        .push(GrantedTrigger { def, duration: Duration::WhileSourceOnBattlefield });
+        .push(GrantedTrigger { def, duration: Duration::WhileSourceOnBattlefield, printed: true });
     for (say, now) in [(&[false][..], 0), (&[true][..], 1), (&[][..], 1)] {
         s.gain_life(0, 1);
         let asked;

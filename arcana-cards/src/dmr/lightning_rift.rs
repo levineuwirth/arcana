@@ -3,11 +3,6 @@
 //! Lightning Rift — `{1}{R}` enchantment.
 //! "Whenever a player cycles a card, you may pay {1}. If you do, this
 //! enchantment deals 2 damage to any target."
-//!
-//! GAP: trigger — there is no "a player cycles a card" condition;
-//! wired on `CardDiscarded { Any }` (cycling discards the card, so the
-//! engine-synthesized cycling activation fires it; over-fires on
-//! ordinary discards).
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -16,11 +11,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectOrPlayer, TargetChoice, TargetRequirement,
-};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    a_player_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -37,9 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CardDiscarded {
-                player: ControllerConstraint::Any,
-            },
+            trigger_condition: TriggerCondition::Custom(a_player_cycled),
             intervening_if: None,
             effect: pay_to_bolt,
             trigger_zones: vec![Zone::Battlefield],

@@ -6,23 +6,17 @@
 //! You may cast this card from your graveyard as long as you control a
 //! Zombie.
 //!
-//! "Can't block" is wired as a self-applied ForbidBlocking that lasts
-//! while this creature is on the battlefield (the static-via-ETB idiom).
+//! "This creature can't block" is a printed static.
 //! The "cast from your graveyard while you control a Zombie" permission
 //! is a pure static casting-permission with no expressible primitive —
 //! GAP'd.
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Gravecrawler");
@@ -41,28 +35,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: forbid_self_blocking,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(cant_block),
     )
     // GAP: "You may cast this card from your graveyard as long as you control
     //       a Zombie" — pure static casting permission, no expressible primitive.
-}
-
-fn forbid_self_blocking(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::ForbidBlocking {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }

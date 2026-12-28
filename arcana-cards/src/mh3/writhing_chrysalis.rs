@@ -8,8 +8,8 @@
 //!   color set only, not the keyword line.
 //! * "When you cast this spell, create two 0/1 colorless Eldrazi Spawn
 //!   creature tokens with 'Sacrifice this token: Add {C}.'" → a
-//!   `SpellCast` trigger (filtered to this card's name, firing from the
-//!   Stack) creating two Eldrazi Spawn tokens. GAP: the token's
+//!   cast trigger from the stack (`script::is_own_cast`) creating two
+//!   Eldrazi Spawn tokens. GAP: the token's
 //!   "Sacrifice this token: Add {C}" activated ability can't be put on a
 //!   `TokenDefinition` (its `abilities` field is triggered-only); the
 //!   bare 0/1 token is minted.
@@ -24,7 +24,6 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -44,8 +43,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(eldrazi);
     subtypes.0.insert(drone);
 
-    let self_name = reg.interner().lookup("Writhing Chrysalis");
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{R}{G}").expect("valid cost")),
@@ -62,13 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(ObjectFilter {
-                        name: self_name,
-                        ..ObjectFilter::default()
-                    }),
-                    caster: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: cast_make_spawn,
                 trigger_zones: vec![Zone::Stack],

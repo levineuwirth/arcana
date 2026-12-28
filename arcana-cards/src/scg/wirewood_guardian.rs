@@ -1,12 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Wirewood Guardian — `{5}{G}{G}` 6/6 Elf Mutant with Cycling `{2}` (forestcycling).
-//! A massive elf mutant of the Wirewood forest; can be cycled to search for a Forest.
-//!
-//! # Rules references
-//! * CR 702.29 — Cycling (forestcycling maps to generic Cycling with printed cost)
+//! Wirewood Guardian — `{5}{G}{G}` 6/6 Elf Mutant.
+//! Forestcycling {2}.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -14,6 +11,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Wirewood Guardian");
+    let forest = reg.interner_mut().intern("Forest");
     let elf = reg.interner_mut().intern("Elf");
     let mutant = reg.interner_mut().intern("Mutant");
     let mut subtypes = SubtypeSet::default();
@@ -28,8 +26,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(6)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(forest),
         )],
         ..Default::default()
     };

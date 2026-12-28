@@ -4,6 +4,13 @@
 //! target opponent exiles the top four cards of their library, then you may
 //! put any number of land cards that player owns from exile onto the
 //! battlefield under your control."
+//!
+//! GAP: no effect puts chosen land cards a player owns from exile onto the
+//! battlefield under another player's control (A1.5nr). Until there is one
+//! this file is an approximation, wrong three ways: the trigger is on
+//! entering the battlefield and not on the cast (`script::is_own_cast` from
+//! the stack is the right condition), the four cards are milled and not
+//! exiled, and no land is taken.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;

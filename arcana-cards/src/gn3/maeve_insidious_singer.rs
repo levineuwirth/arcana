@@ -3,11 +3,14 @@
 //! Maeve, Insidious Singer — `{2}{U}{U}` 3/4 Legendary Creature — Siren.
 //! `{2}{U}: Goad target creature. Whenever that creature attacks one of your opponents
 //!  this turn, you draw a card.`
-//! NOTE: The "whenever that creature attacks one of your opponents this turn" rider requires
-//! a delayed/conditional trigger tied to a specific goaded creature — not expressible in the
-//! current trigger model. Emitting the Goad effect; the draw-card-when-it-attacks rider is a GAP.
+//! The goad lasts until your next turn (CR 701.15a). The rider is a floating trigger on
+//! the goaded creature for the rest of this turn (`ScheduleFloatingTrigger`): each time it
+//! attacks a player other than you, you draw a card.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, FloatingUntil};
+use arcana_core::events::GameEvent;
+use arcana_core::combat::DefendingEntity;
+use arcana_core::triggers::{PendingTrigger, TriggerCondition};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -65,11 +68,35 @@ fn goad_creature(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "whenever that creature attacks one of your opponents this turn, draw a card" rider
-    //      requires a delayed per-object trigger — not modeled in the current engine
-    vec![Effect::Goad {
-        target: *id,
-        goader: ctx.controller,
-        duration: Duration::EndOfTurn,
-    }]
+    vec![
+        Effect::Goad {
+            target: *id,
+            goader: ctx.controller,
+            duration: Duration::UntilYourNextTurn(ctx.controller),
+        },
+        // "Whenever that creature attacks one of your opponents this turn":
+        // watched from the creature, for the player who activated this.
+        Effect::ScheduleFloatingTrigger {
+            source: *id,
+            controller: ctx.controller,
+            condition: TriggerCondition::SelfAttacks,
+            effect: draw_if_it_attacks_an_opponent,
+            until: FloatingUntil::EndOfTurn,
+        },
+    ]
+}
+
+/// "… attacks one of your opponents … you draw a card": a player other than
+/// you, not a planeswalker or a battle.
+fn draw_if_it_attacks_an_opponent(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    match &trig.trigger_event {
+        GameEvent::CreatureAttacks { defending: DefendingEntity::Player(p), .. }
+            if *p != trig.controller =>
+            vec![Effect::DrawCards { player: trig.controller, count: 1 }],
+        _ => Vec::new(),
+    }
 }

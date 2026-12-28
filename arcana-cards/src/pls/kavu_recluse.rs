@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Kavu Recluse — `{2}{R}` 2/2 Kavu.
 //! `{T}: Target land becomes a Forest until end of turn.`
-//! The land's land types are set (CR 305.7). GAP: it keeps the abilities
-//! it was printed with.
+//! The land's land types are set, and it loses its printed abilities (CR
+//! 305.7).
 
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
@@ -62,7 +62,6 @@ fn become_forest_eot(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes a Forest": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };

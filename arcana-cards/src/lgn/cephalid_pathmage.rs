@@ -1,14 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Cephalid Pathmage — `{2}{U}` 1/2 Octopus Wizard.
-//! "This creature can't be blocked." (GAP — a pure self static has no
-//! trigger/activation slot in this shape.)
+//! "This creature can't be blocked."
 //! "{T}, Sacrifice this creature: Target creature can't be blocked this turn."
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -36,8 +35,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(unblockable).with_activated_ability(ActivatedAbilityDef {
             text: "{T}, Sacrifice this creature: Target creature can't be blocked this turn.".into(),
             cost: ActivationCost {
                 tap: true,

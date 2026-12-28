@@ -63,13 +63,12 @@ fn destroy_other_at_end_of_combat(
     let Some(other) = trig.other_combatant() else {
         return Vec::new();
     };
-    // GAP: "destroy that creature at end of combat" — DelayedWhen has
-    // no EndCombat variant; schedule at the next end step (NextEndStep)
-    // as the closest available timing.
+    // "Destroy that creature at end of combat." GAP: the delayed ability's
+    // source is the other creature, not this one.
     vec![Effect::DelayedAction {
         source: other,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
-        action: DelayedAction::Sacrifice,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
     }]
 }

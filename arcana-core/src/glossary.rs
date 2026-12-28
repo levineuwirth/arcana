@@ -87,6 +87,7 @@ pub fn keyword_glossary() -> Vec<(&'static str, &'static str)> {
         ("Improvise", "You may tap artifacts to help pay its generic cost."),
         ("Delve", "You may exile cards from your graveyard, each paying {1} of its cost."),
         ("Cycling", "Pay the cycling cost and discard it to draw a card."),
+        ("Typecycling", "Pay the cost and discard it to search your library for a card of the named type, reveal it and put it into your hand."),
         ("Flashback", "You may cast it from your graveyard for its flashback cost, then it's exiled."),
         ("Madness", "If discarded, you may cast it for its madness cost instead of putting it in the graveyard."),
         ("Kicker", "You may pay an additional cost as you cast it for a bonus effect."),

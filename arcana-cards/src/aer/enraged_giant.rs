@@ -1,9 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Enraged Giant — `{5}{R}` 4/4 Giant with Trample and Haste.
-//!
-//! Improvise is a cast-cost-reduction mechanic outside the usable keyword
-//! surface, so it's GAP'd; Trample and Haste are emitted as keywords.
+//! Enraged Giant — `{5}{R}` 4/4 Giant with Improvise, Trample and Haste.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -25,10 +22,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Trample, KeywordAbility::Haste],
+        keywords: vec![KeywordAbility::Improvise, KeywordAbility::Trample, KeywordAbility::Haste],
         ..Default::default()
     };
 
-    // GAP: Improvise (cast-cost reduction via tapping artifacts) — not modeled.
     reg.register(CardDefinition::new(name, chars))
 }

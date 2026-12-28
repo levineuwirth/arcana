@@ -5,14 +5,11 @@
 //! "Slivercycling {3} ({3}, Discard this card: Search your library for
 //!  a Sliver card, reveal it, put it into your hand, then shuffle.)"
 //!
-//! Slivercycling is a typecycling variant — per convention it is emitted
-//! as the generic Cycling keyword with its printed {3} cost (the engine
-//! synthesizes the discard-to-draw activation; the search-for-Sliver
-//! type variant is not separately modeled). GAP: the static granting
-//! "each Sliver card in each player's hand has slivercycling {3}" is a
-//! continuous hand-affecting ability with no engine surface.
+//! GAP: the static granting "each Sliver card in each player's hand has
+//! slivercycling {3}" is a continuous hand-affecting ability with no engine
+//! surface.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,8 +32,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{3}").expect("valid cost"),
+            CyclingFor::Subtype(sliver),
         )],
         ..Default::default()
     };

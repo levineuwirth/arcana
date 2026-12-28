@@ -672,6 +672,16 @@ impl GameState {
         self.objects.get(id).or_else(|| self.lki(id))
     }
 
+    /// Was the spell with stack id `spell` kicked (CR 702.33d)? Answered
+    /// from the record made when it was cast, so it does not change when
+    /// the spell is countered or resolves: the spell's object is then read
+    /// as last known information, which is kept while anything that
+    /// triggered beside it is still waiting. False for an id that was
+    /// never a kicked spell.
+    pub fn spell_was_kicked(&self, spell: ObjectId) -> bool {
+        self.object_or_lki(spell).is_some_and(|o| o.kicked)
+    }
+
     /// What `attachment` is attached to, or was when either of the two left
     /// the battlefield in this sweep (A1.5dp). An Equipment has come off a
     /// departed host by the time triggers are looked for, so that host is
@@ -709,7 +719,17 @@ impl GameState {
             if !self.departed_characteristics.is_empty() {
                 let lki = &self.lki;
                 self.departed_characteristics.retain(|id, _| lki.contains_key(id));
+                if self.continuous_effects.left_without_abilities() { self.forget_lost_abilities(); }
             }
+        }
+    }
+
+    /// If no permanent is remembered any longer that left without its
+    /// printed abilities, say so to the effect list.
+    #[cold]
+    fn forget_lost_abilities(&mut self) {
+        if !self.departed_characteristics.values().any(|c| c.lost_printed_abilities) {
+            self.continuous_effects.set_left_without_abilities(false);
         }
     }
 
@@ -744,6 +764,7 @@ impl GameState {
             None => self.compute_characteristics(id),
         };
         if let Some(chars) = chars {
+            if chars.lost_printed_abilities { self.continuous_effects.set_left_without_abilities(true); }
             self.departed_characteristics.insert(id, chars);
         }
     }
@@ -1358,16 +1379,17 @@ impl GameState {
     /// attacks" now? The ability is its card's
     /// ([`crate::registry::CardDefinition::exert_as_attacks`]), and a
     /// permanent has it only while it has its abilities: not while face
-    /// down (CR 708.2), and not under a "loses all abilities" effect
-    /// aimed at it (CR 613.1f). A filtered loss is not read here, as it
-    /// is not for printed statics; no registered card installs one.
+    /// down (CR 708.2), not once it has lost its printed abilities, and not
+    /// under a "loses all abilities" effect aimed at it (CR 613.1f). A
+    /// filtered loss is not read here, as it is not for printed statics; no
+    /// registered card installs one.
     pub fn has_exert_as_it_attacks(
         &self, id: ObjectId, registry: &crate::registry::CardRegistry,
     ) -> bool {
         self.objects.get(id).is_some_and(|o| {
             !o.status.face_down
                 && registry.get(o.card_id).is_some_and(|d| d.exert_as_attacks)
-        }) && !self.has_lost_all_abilities(id)
+        }) && !self.has_lost_all_abilities(id) && self.has_printed_abilities(id)
     }
 
     /// Ask about the next attacker that may be exerted, if one is left.
@@ -2152,6 +2174,37 @@ mod tests {
         assert_eq!(grave.visible_face, 0);
         assert!(grave.default_face_characteristics.is_none(),
             "no snapshot ever installed on a front-face cast");
+    }
+
+    // --- printed abilities (A1.5iw) ------------------------------------------
+
+    /// The list's flag is up while something may have lost its printed
+    /// abilities: while an effect can take them, and while a permanent is
+    /// remembered that left without them.
+    #[test]
+    fn the_flag_for_printed_abilities_goes_down_again() {
+        use crate::layers::{ContinuousEffect, Duration};
+        use crate::objects::{Characteristics, GameObject};
+        let mut s = GameState::new(2, 0);
+        let [one, two] = [(); 2].map(|_| {
+            let id = s.allocate_object_id();
+            let types = crate::types::TypeLine::LAND.into();
+            s.objects.insert(GameObject::new(id, 0, Zone::Battlefield, 1, Characteristics { types, ..Default::default() }));
+            id
+        });
+        assert!(!s.may_take_printed_abilities() && s.has_printed_abilities(one));
+        s.add_continuous_effect(ContinuousEffect::set_land_types(one, one, Default::default(), Duration::WhileSourceOnBattlefield));
+        assert!(s.may_take_printed_abilities() && !s.has_printed_abilities(one) && s.has_printed_abilities(two));
+
+        let new_id = s.move_object_to_zone(one, Zone::Graveyard(0), crate::events::MoveCause::StateBasedAction).unwrap();
+        assert!(s.continuous_effects.is_empty(), "the effect has gone with it");
+        assert!(s.may_take_printed_abilities() && !s.has_printed_abilities(one));
+        assert!(s.has_printed_abilities(new_id) && s.has_printed_abilities(two), "the card in the graveyard has its own");
+
+        s.retire_lki();
+        assert!(!s.has_printed_abilities(one), "still remembered");
+        s.release_held_lki();
+        assert!(!s.may_take_printed_abilities(), "forgotten");
     }
 
     // --- staged departures (A1.5bp) ------------------------------------------

@@ -3,13 +3,8 @@
 //! Saber-Tooth Moose-Lion — `{4}{G}{G}` 7/7 Elk Cat with Reach.
 //!
 //! "Reach. Forestcycling {2}."
-//!
-//! Reach is a base keyword. Forestcycling is a typecycling variant —
-//! per convention the generic Cycling with its printed cost is emitted;
-//! the engine synthesizes the discard-to-draw activation. The
-//! type-search ("Forest card") variant is not separately modeled.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -17,6 +12,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Saber-Tooth Moose-Lion");
+    let forest = reg.interner_mut().intern("Forest");
     let elk = reg.interner_mut().intern("Elk");
     let cat = reg.interner_mut().intern("Cat");
     let mut subtypes = SubtypeSet::default();
@@ -33,7 +29,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(7)),
         keywords: vec![
             KeywordAbility::Reach,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(forest),
+            ),
         ],
         ..Default::default()
     };

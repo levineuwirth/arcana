@@ -6,19 +6,19 @@
 //! * This creature can't block.
 //! * {B}, Pay 1 life: Return this creature to its owner's hand.
 //!
-//! "Can't block" is a static restriction with no expressible hook (no ETB
-//! trigger to hang a forbid-block effect on, and no permanent self-static for
-//! it) — GAP'd. The activated bounce ({B} + pay 1 life → return this creature
-//! to hand) is fully expressible.
+//! "Can't block" is a printed static. The activated bounce ({B} + pay 1 life →
+//! return this creature to hand) is fully expressible.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,10 +38,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't block."
-
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_activated_ability(ActivatedAbilityDef {
             text: "{B}, Pay 1 life: Return this creature to its owner's hand.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{B}").expect("valid cost"),

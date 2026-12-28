@@ -2,14 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Root-Kin Ally — `{4}{G}{G}` 3/3 Elemental Warrior.
 //!
-//! * GAP: Convoke is not in the usable keyword surface — emitted as no
-//!   keyword.
+//! * Convoke.
 //! * "Tap two untapped creatures you control: This creature gets +2/+2
 //!   until end of turn." — an activated ability whose cost is tapping
 //!   two other untapped creatures you control (`tap_other` +
 //!   `tap_other_count: 2`); the effect pumps this creature.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -37,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

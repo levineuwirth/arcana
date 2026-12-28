@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Ferropede — `{3}` 1/1 colorless Artifact Creature — Insect.
 //!
-//! * "This creature can't be blocked." — modeled as the sanctioned self
-//!   static: an ETB trigger applies `Effect::CantBeBlocked` on this creature
-//!   with `Duration::WhileSourceOnBattlefield`.
+//! * "This creature can't be blocked." — a printed static.
 //! * "Whenever this creature deals combat damage to a player, you may remove
 //!   a counter from target permanent." — the trigger is registered targeting
 //!   a permanent, but the payoff is GAP'd: `Effect::RemoveCounters` requires a
@@ -12,9 +10,9 @@
 //!   ANY kind they choose; there is no remove-a-chosen-counter effect.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -43,17 +41,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_make_unblockable,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(unblockable)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -72,17 +69,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn etb_make_unblockable(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn gap_remove_a_counter(

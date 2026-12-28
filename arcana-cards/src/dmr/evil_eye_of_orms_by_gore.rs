@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Evil Eye of Orms-by-Gore — `{4}{B}` 3/6 Eye.
-//! Both abilities are static and not expressible:
-//!   GAP: "Non-Eye creatures you control can't attack" — global attack
-//!        restriction static.
+//! "Non-Eye creatures you control can't attack" is a printed static.
 //!   GAP: "This creature can't be blocked except by Walls" — conditional
 //!        unblockable static (Effect::CantBeBlocked is unconditional only).
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ObjectFilter, ControllerConstraint};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -29,5 +29,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "Non-Eye creatures you control can't attack."
+    let restriction = vec![ContinuousEffect::filtered_cant_attack(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature().controlled_by(ControllerConstraint::You).without_subtype_sym(eye),
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(restriction))
 }

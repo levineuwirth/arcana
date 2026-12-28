@@ -8,10 +8,6 @@
 //! * {X}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X
 //!   until end of turn.
 //!
-//! Decomposition: only the Flying keyword is expressible.
-//!
-//! GAP: Delve (cast-time cost reduction by exiling graveyard cards) is not in
-//!      the supported keyword surface — omitted.
 //! GAP: the "{X}, {T}, Exile X cards from your graveyard: target creature gets
 //!      -X/-X" activated ability is not expressible. The generic-{X} mana
 //!      cost itself now fans out, but the linked additional cost "Exile X
@@ -40,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Delve, KeywordAbility::Flying],
         ..Default::default()
     };
 

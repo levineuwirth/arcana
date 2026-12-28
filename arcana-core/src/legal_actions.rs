@@ -53,8 +53,10 @@
 
 mod casts;
 mod check;
+mod pay_with;
 use casts::{CastWindow, cast_variants, mode_choices};
 pub(crate) use casts::{SpellFace, kicker};
+pub use casts::{casts_helped_by, helpers_to_cast};
 pub(crate) use check::{check_answer, check_attack, check_block};
 pub use check::{Illegal, check_action};
 
@@ -79,10 +81,14 @@ use crate::zones::Zone;
 fn cast_restrictions(
     state: &GameState, player: PlayerId, registry: &CardRegistry,
 ) -> Vec<crate::registry::CastRestriction> {
-    state.objects.objects_in_zone(Zone::Battlefield)
-        .filter(|obj| obj.controller == player)
-        .filter_map(|obj| registry.get(obj.card_id)?.cant_cast)
-        .collect()
+    let permanents = state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(|obj| obj.controller == player);
+    if state.may_take_printed_abilities() {
+        return permanents.filter(|obj| state.has_printed_abilities(obj.id))
+            .filter_map(|obj| registry.get(obj.card_id)?.cant_cast)
+            .collect();
+    }
+    permanents.filter_map(|obj| registry.get(obj.card_id)?.cant_cast).collect()
 }
 
 /// Enumerate every legal [`Action`] for the current priority-holder.
@@ -318,7 +324,7 @@ pub fn casts_without_paying(
     let mut out = Vec::new();
     for face in resolution_cast_faces(state, registry, player, object) {
         cast_variants(state, registry, player, face,
-            CastModifier::WithoutPayingManaCost { face: face.face }, &mut out);
+            CastModifier::WithoutPayingManaCost { face: face.face }, None, &mut out);
     }
     out
 }
@@ -359,7 +365,7 @@ pub fn can_cast_without_paying(
         .filter(|f| has_castable_mode(state, player, f))
         .flat_map(|f| f.extra_costs(state, registry, player, &f.keywords(state))
             .totals(&crate::mana::ManaCost::default()))
-        .map(|(cost, _)| total_pips(&cost))
+        .map(|(cost, _)| pay_with::total_pips(&cost))
         .min();
     min_pips.is_some_and(|need| avail.total() >= need as usize)
 }
@@ -415,7 +421,8 @@ pub(crate) fn cast_cost_delta(
 const MAX_ADDITIONAL_COST_VARIANTS: usize = 256;
 
 /// Equivalence key for a battlefield permanent when deduplicating
-/// mandatory spell sacrifice costs (`SpellAdditionalCost::Sacrifice`).
+/// mandatory spell sacrifice costs (`SpellAdditionalCost::Sacrifice`) and
+/// what is tapped for convoke or improvise.
 /// Collapses identical permanents (e.g. 24 untapped Treasure tokens) while
 /// keeping permanents distinct whenever tapping, summoning sickness,
 /// counters, damage, attachments, owner, token/commodity identity, P/T, or
@@ -797,7 +804,7 @@ pub fn casts_during_resolution(
     let mut out = Vec::new();
     for face in resolution_cast_faces(state, registry, player, object) {
         cast_variants(state, registry, player, face,
-            CastModifier::DuringResolution { face: face.face }, &mut out);
+            CastModifier::DuringResolution { face: face.face }, None, &mut out);
     }
     out
 }
@@ -1029,6 +1036,11 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
                     id,
                     response: ChoiceResponse::ChooseTriggerMode { mode: *mode },
                 });
+            }
+        }
+        ChoiceKind::NextTrigger { options } => {
+            for pick in 0..options.len() {
+                out.push(Action::SubmitResolutionChoice { id, response: ChoiceResponse::NextTrigger { pick } });
             }
         }
         ChoiceKind::ChooseColor => {
@@ -1388,19 +1400,44 @@ fn attack_slots(state: &GameState, active: PlayerId) -> AttackSlots {
         found.extra_defenders.extend(battles.into_iter().map(DefendingEntity::Battle));
     }
 
-    // Each attacker's legal defenders: opponent players NOT goading it
-    // (CR 701.38a — Goad only restricts the choose-the-player branch) + every
-    // planeswalker/battle defender.
+    // Each attacker's legal defenders: every opponent, planeswalker and
+    // battle, less what goad rules out for it.
     found.slots = eligible_ids.iter().filter_map(|&atk| {
-        let goaders = state.goaders_of(atk);
         let mut defs: Vec<DefendingEntity> = found.opponents.iter()
-            .filter(|opp| !goaders.contains(opp))
             .map(|&opp| DefendingEntity::Player(opp))
             .collect();
         defs.extend(found.extra_defenders.iter().copied());
+        keep_goad_defenders(state, &state.goaders_of(atk), &mut defs);
         if defs.is_empty() { None } else { Some((atk, defs)) }
     }).collect();
     found
+}
+
+/// CR 701.15b: a goaded creature "attacks a player other than" each player
+/// who goaded it "if able". That is one requirement to a goader (701.15c),
+/// obeyed by attacking any other player and by nothing else: a planeswalker
+/// or a battle is not a player. A declaration has to obey as many
+/// requirements as can be obeyed, and nobody has to pay a cost to obey more
+/// (508.1d). So of the defenders that cost nothing to attack, the ones that
+/// obey the most set the mark, and every defender short of it goes. With one
+/// goader that leaves the other players; with no other player, or each of
+/// them taxed, the goader and every planeswalker and battle; with every
+/// opponent a goader, all of the opponents.
+///
+/// "Attacks each combat if able", the other half, is
+/// [`GameState::must_attack`]. The mark is set a creature at a time, where
+/// the rule counts over the whole declaration: a creature can't fall short
+/// of its own mark because another, by paying, went past its own.
+fn keep_goad_defenders(state: &GameState, goaders: &[PlayerId], defs: &mut Vec<DefendingEntity>) {
+    if goaders.is_empty() { return; }
+    let obeyed = |d: &DefendingEntity| match d {
+        DefendingEntity::Player(p) => goaders.iter().filter(|g| *g != p).count(),
+        _ => 0,
+    };
+    let mark = defs.iter()
+        .filter(|&&d| defender_tax(state, d) == 0)
+        .map(obeyed).max();
+    if let Some(mark) = mark { defs.retain(|d| obeyed(d) >= mark); }
 }
 
 /// The attack tax of one defender (Ghostly Prison, Propaganda): owed for
@@ -1528,7 +1565,7 @@ fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<A
     }
 
     // CR 508.1a — must-attack enforcement. A creature with a "must attack if
-    // able" requirement (Goad, Juggernaut-style self, board-wide) that is ABLE
+    // able" requirement (goad, Juggernaut-style self, board-wide) that is ABLE
     // (it's a slot → has ≥1 legal defender) must be declared as an attacker.
     // Filter to declarations satisfying every such requirement; if NONE are
     // affordable (e.g. attack tax can't be paid), fall back to the unfiltered
@@ -2209,10 +2246,6 @@ fn enumerate_mode_combinations(
 /// delve-subset enumeration exploding as `C(n,k)` and as the number
 /// of distinct *multisets* of equivalence classes.
 ///
-/// Intended for cost-modifier enumeration (delve today, convoke /
-/// improvise when they land — each will project to a different key
-/// while reusing this shape).
-///
 /// Emits the empty subset first, then extends greedily through the
 /// groups. Enumeration order is stable given stable iteration over
 /// `candidates`.
@@ -2220,13 +2253,19 @@ pub(crate) fn enumerate_equivalence_subsets<T, K, F>(
     candidates: &[T],
     max_size: usize,
     cap: usize,
-    mut key: F,
+    key: F,
 ) -> Vec<Vec<T>>
 where
     T: Copy,
     K: std::hash::Hash + Eq,
     F: FnMut(&T) -> K,
 {
+    enumerate_groups(&group_alike(candidates, key), max_size, cap)
+}
+
+/// `candidates` in groups with the same key, in the order of each group's
+/// first.
+fn group_alike<T: Copy, K: std::hash::Hash + Eq>(candidates: &[T], mut key: impl FnMut(&T) -> K) -> Vec<Vec<T>> {
     let mut groups: Vec<Vec<T>> = Vec::new();
     let mut index: crate::collections::HashMap<K, usize> =
         crate::collections::HashMap::default();
@@ -2240,13 +2279,12 @@ where
             }
         }
     }
-
-    enumerate_groups(&groups, max_size, cap)
+    groups
 }
 
-/// `cap` bounds the number of subsets emitted. Mana-reduction callers
-/// (delve / convoke / improvise) pass `usize::MAX` and are naturally
-/// bounded by `max_size` (the cost's generic pips); the combat blocker
+/// `cap` bounds the number of subsets emitted. What helps to pay for a spell
+/// (delve / convoke / improvise) is counted before and passes `usize::MAX`
+/// (see `pay_with`); the combat blocker
 /// enumerator passes [`MAX_COMBAT_ENUM`] because its `max_size` is the
 /// eligible-blocker count and the subset space is otherwise 2^k.
 ///
@@ -2328,7 +2366,7 @@ fn enumerate_groups_recursive<T: Copy>(
 
 /// Equivalence key for a graveyard object from the perspective of
 /// cost-modifier dedup. Two objects with the same key are
-/// interchangeable for delve / convoke / improvise purposes.
+/// interchangeable for delve purposes.
 ///
 /// Uses `(card_id, effective keywords)` — card_id covers the common
 /// case, effective_keywords covers layer-granted variations (the
@@ -2347,285 +2385,6 @@ fn object_equivalence_key(
     // implementation detail, but dedup must be position-stable.
     kws.sort_by_key(|k| format!("{k:?}"));
     (card_id, kws)
-}
-
-/// Return a copy of `cost` with its generic component reduced by
-/// `by`. Drains Generic pips left-to-right, consuming whole pips
-/// first, then partially consuming one if needed. Colored, hybrid,
-/// Phyrexian, X, Colorless, and Snow components are untouched —
-/// delve / convoke / improvise cannot reduce non-generic pips.
-///
-/// If `by` exceeds the total generic, the result has zero generic.
-/// Caller is responsible for bounding `by`; this helper clamps
-/// silently (the bound check lives in [`enumerate_delve_subsets`]).
-fn reduce_generic_cost(cost: &crate::mana::ManaCost, by: u32) -> crate::mana::ManaCost {
-    let mut out = cost.clone();
-    let mut remaining = by;
-    out.components.retain_mut(|c| {
-        if remaining == 0 { return true; }
-        if let crate::mana::ManaCostComponent::Generic(n) = c {
-            if *n <= remaining {
-                remaining -= *n;
-                false
-            } else {
-                *n -= remaining;
-                remaining = 0;
-                true
-            }
-        } else {
-            true
-        }
-    });
-    out
-}
-
-/// Sum of `Generic(n)` components in `cost`. Used as the upper bound
-/// on delve exile count (CR 702.66a: each exiled card pays for `{1}`
-/// generic; you cannot delve colored pips).
-fn generic_total(cost: &crate::mana::ManaCost) -> u32 {
-    cost.components.iter().filter_map(|c| match c {
-        crate::mana::ManaCostComponent::Generic(n) => Some(*n),
-        _ => None,
-    }).sum()
-}
-
-/// Enumerate delve-exile subsets for a given caster's graveyard.
-///
-/// Bounded by `max_generic` (the spell's generic mana requirement —
-/// delve can only reduce generic, never colored). Always includes the
-/// empty subset (zero-delve cast). Applies characteristic-equivalence
-/// dedup so N copies of the same card produce N+1 distinct counts
-/// rather than 2^N subsets.
-///
-/// Returns `Vec::new()` if the graveyard is empty; the single-empty-
-/// subset case (`vec![vec![]]`) means "delve is legal with zero
-/// exiles only," useful when the spell has zero generic cost.
-fn enumerate_delve_subsets(
-    state: &GameState,
-    player: PlayerId,
-    max_generic: usize,
-    excluded: &[ObjectId],
-) -> Vec<Vec<ObjectId>> {
-    let candidates: Vec<ObjectId> =
-        sorted_ids_in_zone(state, Zone::Graveyard(player))
-            .into_iter()
-            .filter(|id| !excluded.contains(id))
-            .collect();
-    enumerate_equivalence_subsets(
-        &candidates, max_generic, usize::MAX,
-        |&id| object_equivalence_key(state, id),
-    )
-}
-
-// ----- Convoke (CR 702.51) enumeration helpers -----------------------
-
-/// Candidate creatures for convoke: the caster's untapped creature
-/// permanents. Sorted by object id for stable enumeration.
-fn convoke_candidate_creatures(
-    state: &GameState,
-    player: PlayerId,
-) -> Vec<ObjectId> {
-    state.objects.ids_in_zone_sorted(Zone::Battlefield)
-        .into_iter()
-        .filter(|&id| {
-            state.objects.get(id).is_some_and(|obj|
-                obj.controller == player
-                && !obj.is_tapped())
-            && state.is_creature_now(id)
-        })
-        .collect()
-}
-
-/// Equivalence key for a battlefield creature from the perspective
-/// of convoke dedup. Two creatures with the same key are
-/// interchangeable for tap-as-cost: they offer the same payment
-/// options and leave equivalent game state when tapped.
-///
-/// Key = (card_id, colors, sorted effective keywords). Does NOT
-/// include counters or attachments — two creatures that differ only
-/// in counters/attachments still collapse in this key, which
-/// over-dedups in edge cases. **Phase 2 limitation**: when a counter-
-/// or aura-mattering card lands, extend this key.
-fn convoke_creature_key(
-    state: &GameState,
-    id: ObjectId,
-) -> (crate::types::CardId, Vec<crate::types::Color>, Vec<crate::effects::KeywordAbility>) {
-    let card_id = state.objects.get(id).map(|o| o.card_id).unwrap_or(0);
-    let mut colors: Vec<crate::types::Color> = state.characteristics_view(id)
-        .map(|c| c.colors.iter().collect())
-        .unwrap_or_default();
-    colors.sort_by_key(|c| format!("{c:?}"));
-    let mut kws = state.effective_keywords(id);
-    kws.sort_by_key(|k| format!("{k:?}"));
-    (card_id, colors, kws)
-}
-
-/// Enumerate creature subsets for convoke, bounded by `max_pips`
-/// (total pips in the spell's cost — convoke can never tap more
-/// creatures than there are pips). Uses characteristic-equivalence
-/// dedup, so identical creatures collapse to a per-count axis.
-fn enumerate_convoke_subsets(
-    state: &GameState,
-    player: PlayerId,
-    max_pips: usize,
-) -> Vec<Vec<ObjectId>> {
-    let candidates = convoke_candidate_creatures(state, player);
-    enumerate_equivalence_subsets(
-        &candidates, max_pips, usize::MAX,
-        |&id| convoke_creature_key(state, id),
-    )
-}
-
-/// Enumerate every payment assignment over `subset`. Each creature
-/// in the subset independently chooses one of its eligible payment
-/// options (Generic, or Color(c) for each of its colors). Returns
-/// the full Cartesian product — the caller filters by pip-coherence.
-///
-/// A multicolored creature contributes multiple options, which is
-/// the AI's real decision ("save the multicolor for flexibility vs.
-/// pay the colored pip with it"). Do NOT canonicalize here.
-fn enumerate_convoke_assignments(
-    state: &GameState,
-    subset: &[ObjectId],
-) -> Vec<Vec<crate::actions::ConvokePayment>> {
-    use crate::actions::ConvokePayment;
-    let per_creature: Vec<Vec<ConvokePayment>> = subset.iter()
-        .map(|&id| {
-            state.characteristics_view(id)
-                .map(|c| crate::engine::convoke_eligible_payments(&c))
-                .unwrap_or_else(|| vec![ConvokePayment::Generic])
-        })
-        .collect();
-
-    let mut out: Vec<Vec<ConvokePayment>> = vec![Vec::new()];
-    for options in &per_creature {
-        let mut next = Vec::with_capacity(out.len() * options.len());
-        for partial in &out {
-            for opt in options {
-                let mut extended = partial.clone();
-                extended.push(*opt);
-                next.push(extended);
-            }
-        }
-        out = next;
-    }
-    out
-}
-
-/// Subtract a convoke assignment's payments from `cost`. Returns
-/// `None` if the assignment over-pays (pays more of some color than
-/// the cost has, or more generic than the cost has). Otherwise
-/// returns the post-convoke cost, which still needs mana-solving.
-///
-/// Phase 2 limit: only simple costs (Generic + Colored) are
-/// supported. Hybrid / Phyrexian / monohybrid costs return `None` —
-/// the convoke-hybrid case is flagged as a Phase 2-B follow-up.
-fn reduce_cost_by_convoke(
-    cost: &crate::mana::ManaCost,
-    assignment: &[crate::actions::ConvokePayment],
-) -> Option<crate::mana::ManaCost> {
-    use crate::actions::ConvokePayment;
-    use crate::mana::ManaCostComponent;
-
-    let mut generic_paid: u32 = 0;
-    let mut color_paid: crate::collections::HashMap<crate::types::ManaColor, u32> =
-        crate::collections::HashMap::default();
-    for p in assignment {
-        match p {
-            ConvokePayment::Generic => generic_paid += 1,
-            ConvokePayment::Color(c) => {
-                *color_paid.entry(*c).or_insert(0) += 1;
-            }
-        }
-    }
-
-    let mut out = cost.clone();
-    // Reduce generic first.
-    let mut remaining_generic = generic_paid;
-    out.components.retain_mut(|c| {
-        if remaining_generic == 0 { return true; }
-        if let ManaCostComponent::Generic(n) = c {
-            if *n <= remaining_generic {
-                remaining_generic -= *n;
-                false
-            } else {
-                *n -= remaining_generic;
-                remaining_generic = 0;
-                true
-            }
-        } else {
-            true
-        }
-    });
-    if remaining_generic > 0 { return None; }
-
-    // Reduce colored pips per color.
-    for (mana_color, count) in &color_paid {
-        let mut to_remove = *count;
-        let target_color = mana_color.as_color()?;
-        out.components.retain_mut(|c| {
-            if to_remove == 0 { return true; }
-            if let ManaCostComponent::Colored(cc) = c {
-                if *cc == target_color {
-                    to_remove -= 1;
-                    return false;
-                }
-            }
-            true
-        });
-        if to_remove > 0 { return None; }
-    }
-
-    Some(out)
-}
-
-/// Total non-X pip count in `cost`. Used as upper bound on convoke
-/// subset size.
-fn total_pips(cost: &crate::mana::ManaCost) -> u32 {
-    cost.components.iter().map(|c| match c {
-        crate::mana::ManaCostComponent::Generic(n) => *n,
-        crate::mana::ManaCostComponent::Colored(_) => 1,
-        // Other variants don't cleanly accept convoke; conservative
-        // bound as 1-per-component.
-        _ => 1,
-    }).sum()
-}
-
-// ----- Improvise (CR 702.126) enumeration helpers ---------------------
-
-/// Candidate artifacts for improvise: the caster's untapped artifact
-/// permanents (artifact creatures qualify — artifact-ness is what
-/// matters, not creature-ness). Sorted by object id.
-fn improvise_candidate_artifacts(
-    state: &GameState,
-    player: PlayerId,
-) -> Vec<ObjectId> {
-    state.objects.ids_in_zone_sorted(Zone::Battlefield)
-        .into_iter()
-        .filter(|&id| {
-            state.objects.get(id).is_some_and(|obj|
-                obj.controller == player
-                && !obj.is_tapped()
-                && state.types_now(obj).is_artifact())
-        })
-        .collect()
-}
-
-/// Enumerate improvise artifact subsets for a caster, bounded by
-/// `max_generic` (improvise can only reduce generic pips, same
-/// constraint as delve). Uses the same `object_equivalence_key`
-/// dedup as delve — artifacts with same (card_id, effective
-/// keywords) collapse to per-count axis.
-fn enumerate_improvise_subsets(
-    state: &GameState,
-    player: PlayerId,
-    max_generic: usize,
-) -> Vec<Vec<ObjectId>> {
-    let candidates = improvise_candidate_artifacts(state, player);
-    enumerate_equivalence_subsets(
-        &candidates, max_generic, usize::MAX,
-        |&id| object_equivalence_key(state, id),
-    )
 }
 
 /// Emit one [`Action::ActivateAbility`] per (permanent, ability,
@@ -2888,7 +2647,8 @@ fn activation_mana_cost(
     if ability.is_mana_ability { return ability.cost.mana_cost.clone(); }
     let own_reduction = ability.cost.cost_reduction
         .map_or(0, |f| f(state, source, player, registry) as i32);
-    ability.cost.mana_cost.with_generic_delta(state.ability_cost_delta(source) - own_reduction)
+    let delta = state.ability_cost_delta(source, ability.cost.cycling.is_some());
+    ability.cost.mana_cost.with_generic_delta(delta - own_reduction)
 }
 
 /// Candidate graveyard cards the activator can exile to pay an
@@ -3216,13 +2976,16 @@ fn count_mana_abilities(
     obj: &crate::objects::GameObject,
     registry: &CardRegistry,
 ) -> usize {
-    let reg_n = registry.get(obj.card_id).map_or(0, |d|
-        d.activated_abilities.iter().filter(|a| a.is_mana_ability).count());
-    let intr_n = obj.intrinsic_activated_abilities.iter()
-        .filter(|a| a.is_mana_ability).count();
+    let mut printed_n = 0;
+    if state.has_printed_abilities(obj.id) {
+        printed_n += registry.get(obj.card_id).map_or(0, |d|
+            d.activated_abilities.iter().filter(|a| a.is_mana_ability).count());
+        printed_n += obj.intrinsic_activated_abilities.iter()
+            .filter(|a| a.is_mana_ability).count();
+    }
     let granted_n = state.granted_activated_for(obj.id).iter()
         .filter(|a| a.is_mana_ability).count();
-    reg_n + intr_n + granted_n + basic_land_type_abilities(state, registry, obj).len()
+    printed_n + granted_n + basic_land_type_abilities(state, registry, obj).len()
 }
 
 /// Does `player` control an UNTAPPED flexible mana source (≥2 mana
@@ -3246,9 +3009,10 @@ fn has_nonmana_activated_ability(
     obj: &crate::objects::GameObject,
     registry: &CardRegistry,
 ) -> bool {
-    registry.get(obj.card_id).is_some_and(|d|
+    (registry.get(obj.card_id).is_some_and(|d|
         d.activated_abilities.iter().any(|a| !a.is_mana_ability))
-        || obj.intrinsic_activated_abilities.iter().any(|a| !a.is_mana_ability)
+        || obj.intrinsic_activated_abilities.iter().any(|a| !a.is_mana_ability))
+        && state.has_printed_abilities(obj.id)
         || state.granted_activated_for(obj.id).iter().any(|a| !a.is_mana_ability)
 }
 
@@ -3608,12 +3372,15 @@ pub fn auto_tap_for_keys<K: PartialEq>(
 /// cheapest first. Empty if no play is ever legal. It plans on a clone and
 /// changes nothing.
 ///
+/// `plays` picks the plays out of the legal list of a moment, or finds legal
+/// ones it leaves out ([`casts_helped_by`]).
+///
 /// `may_tap` says which mana abilities the walk may use: a person keeping a
 /// land untapped leaves its abilities out, and the walk pays with the rest
 /// or finds fewer ways.
 pub fn auto_tap_ways<K: PartialEq>(
     state: &GameState, registry: &CardRegistry, player: PlayerId,
-    cost: Option<&crate::mana::ManaCost>, is_play: impl Fn(&Action) -> bool,
+    cost: Option<&crate::mana::ManaCost>, plays: impl Fn(&GameState, &[Action]) -> Vec<Action>,
     may_tap: impl Fn(&Action) -> bool,
     key_of: impl Fn(&GameState, &Action) -> K,
 ) -> Vec<(Vec<Action>, Action, K)> {
@@ -3626,9 +3393,9 @@ pub fn auto_tap_ways<K: PartialEq>(
 
     for _ in 0..guard {
         let legal = legal_actions(&sim, registry);
-        for a in legal.iter().filter(|a| is_play(a)) {
-            let key = key_of(&sim, a);
-            if !ways.iter().any(|(_, _, k)| *k == key) { ways.push((seq.clone(), a.clone(), key)); }
+        for a in plays(&sim, &legal) {
+            let key = key_of(&sim, &a);
+            if !ways.iter().any(|(_, _, k)| *k == key) { ways.push((seq.clone(), a, key)); }
         }
         let candidates: Vec<Action> = legal.into_iter()
             .filter(|a| is_mana_activation(&sim, a, registry) && may_tap(a)).collect();
@@ -3685,7 +3452,9 @@ static BASIC_LAND_TYPE_ABILITIES: std::sync::LazyLock<[(&str, crate::registry::A
 /// the rules' order. A land's printed basic land types are left out: its
 /// card already prints their abilities (a Swamp's `{T}: Add {B}`, a
 /// shock land's two), so a Swamp that Urborg, Tomb of Yawgmoth makes a
-/// Swamp again does not gain a second one. Read from the computed
+/// Swamp again does not gain a second one. A land that has lost its
+/// printed abilities has them by its types alone, printed or not (CR
+/// 305.7). Read from the computed
 /// subtypes, so a land has these while an effect gives it the type and
 /// not after. Empty off the battlefield, for a permanent that is not a
 /// land now, for one aimed at by a "loses all abilities" effect, and,
@@ -3712,7 +3481,7 @@ pub(crate) fn basic_land_type_abilities(
     let interner = registry.interner();
     BASIC_LAND_TYPE_ABILITIES.iter().filter_map(|(name, ability)| {
         let ty = interner.lookup(name)?;
-        (chars.subtypes.contains(ty) && !obj.characteristics.subtypes.contains(ty))
+        (chars.subtypes.contains(ty) && (!obj.characteristics.subtypes.contains(ty) || chars.lost_printed_abilities))
             .then_some(ability)
     }).collect()
 }
@@ -3861,7 +3630,17 @@ fn ability_is_activatable(
             return false;
         }
     }
-    true
+    // Its card's or token's own abilities come first in the index, and they
+    // may have been taken from it (CR 305.7).
+    !state.may_take_printed_abilities()
+        || ability_index >= printed_ability_count(obj, reg)
+        || state.has_printed_abilities(obj.id)
+}
+
+/// The abilities `obj` has by its card's or token's definition: the first in
+/// the flat ability index, whether it still has them or not.
+fn printed_ability_count(obj: &crate::objects::GameObject, registry: &CardRegistry) -> usize {
+    registry.get(obj.card_id).map_or(0, |d| d.activated_abilities.len()) + obj.intrinsic_activated_abilities.len()
 }
 
 fn build_additional_costs(
@@ -4976,7 +4755,7 @@ mod tests {
             &s, &[a, b], &[DefendingEntity::Player(1)], "taxed out of a must-attack");
 
         // Three players; player 1 has goaded a creature, which then must
-        // attack and may not attack player 1.
+        // attack, and attack player 2 (CR 701.15b).
         let mut s = declaring_attackers(3);
         let a = ready_creature(&mut s, 0);
         let b = ready_creature(&mut s, 0);
@@ -5114,8 +4893,8 @@ mod tests {
     #[test]
     fn goaded_creature_must_attack_if_able() {
         use crate::layers::{ContinuousEffect, Duration};
-        // CR 701.38a — Goad both forbids attacking the goader AND requires the
-        // creature to attack if able. 3 players so a non-goader defender exists.
+        // CR 701.15b — a goaded creature attacks if able, and attacks a player
+        // other than the goader if able. Player 2 is one, so player 1 is out.
         let mut s = GameState::new(3, 0);
         s.combat = Some(CombatState {
             phase: CombatPhase::DeclareAttackers, ..CombatState::new() });
@@ -5220,6 +4999,175 @@ mod tests {
                 if attackers.len() == 1
                 && attackers[0].attacker == atk
                 && matches!(attackers[0].defending, DefendingEntity::Player(2)))));
+    }
+
+    /// Where `atk` may attack, and whether it may stay home, by the listed
+    /// declarations; the checker has to agree with the list.
+    fn goaded_choices(
+        s: &GameState, atk: ObjectId, defenders: &[DefendingEntity],
+    ) -> (Vec<DefendingEntity>, bool) {
+        assert_the_checker_agrees_with_the_list(s, &[atk], defenders, "goaded");
+        let mut at = Vec::new();
+        let mut home = false;
+        for a in legal_actions(s, &CardRegistry::new()) {
+            let Action::DeclareAttackers { attackers } = a else { continue };
+            match attackers.iter().find(|d| d.attacker == atk) {
+                Some(d) => at.push(d.defending),
+                None => home = true,
+            }
+        }
+        (at, home)
+    }
+
+    fn goad_by(s: &mut GameState, atk: ObjectId, goader: PlayerId) {
+        use crate::layers::{ContinuousEffect, Duration};
+        s.add_continuous_effect(ContinuousEffect::goad(
+            atk, atk, goader, Duration::UntilYourNextTurn(goader)));
+    }
+
+    fn permanent_of(s: &mut GameState, owner: PlayerId, types: u16) -> ObjectId {
+        put(s, owner, Zone::Battlefield, Characteristics {
+            types: types.into(), loyalty: Some(3), ..Default::default() })
+    }
+
+    fn taxes_attackers(s: &mut GameState, owner: PlayerId, generic: u32) {
+        use crate::layers::{ContinuousEffect, Duration};
+        let prison = permanent_of(s, owner, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attack_tax(
+            prison, generic, Duration::WhileSourceOnBattlefield));
+    }
+
+    const P1: DefendingEntity = DefendingEntity::Player(1);
+    const P2: DefendingEntity = DefendingEntity::Player(2);
+    const P3: DefendingEntity = DefendingEntity::Player(3);
+
+    /// CR 701.15b: "attacks a player other than [the goader] if able". With
+    /// two players there is no such player, so that requirement can't be
+    /// obeyed and the other still can: the creature attacks the goader.
+    #[test]
+    fn a_goaded_creature_attacks_the_goader_when_there_is_no_one_else() {
+        let mut s = declaring_attackers(2);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        assert_eq!(goaded_choices(&s, atk, &[P1]), (vec![P1], false));
+    }
+
+    /// CR 701.15c and 508.1d: each goading player adds a requirement, and
+    /// the declaration obeys as many as it can. A player who hasn't goaded
+    /// the creature obeys them all.
+    #[test]
+    fn a_creature_goaded_by_two_players_attacks_a_third() {
+        let mut s = declaring_attackers(4);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2, P3]), (vec![P3], false));
+    }
+
+    /// Goaded by every opponent, it attacks any of them: each obeys all the
+    /// requirements but that player's own. A planeswalker obeys none of the
+    /// "a player other than" ones, so it is not a choice here.
+    #[test]
+    fn a_creature_goaded_by_every_opponent_attacks_any_of_them() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let pw = DefendingEntity::Planeswalker(permanent_of(&mut s, 2, TypeLine::PLANESWALKER));
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2, pw]), (vec![P1, P2], false));
+    }
+
+    /// CR 701.15d: a player goading the creature again adds no requirement.
+    /// Counted twice, player 1's would outweigh player 2's and leave only
+    /// player 2 to attack.
+    #[test]
+    fn goading_twice_is_one_requirement() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 2);
+        assert_eq!(s.goaders_of(atk), vec![1, 2]);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], false));
+    }
+
+    /// Attacking a planeswalker or a battle is not attacking a player, so
+    /// while a player other than the goader can be attacked neither is a
+    /// choice. With no such player they are as good as the goader.
+    #[test]
+    fn a_goaded_creature_attacks_a_planeswalker_or_battle_only_for_want_of_a_player() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let theirs = DefendingEntity::Planeswalker(permanent_of(&mut s, 1, TypeLine::PLANESWALKER));
+        let other = DefendingEntity::Planeswalker(permanent_of(&mut s, 2, TypeLine::PLANESWALKER));
+        let battle = DefendingEntity::Battle(permanent_of(&mut s, 2, TypeLine::BATTLE));
+        goad_by(&mut s, atk, 1);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2, theirs, other, battle]), (vec![P2], false));
+
+        let mut s = declaring_attackers(2);
+        let atk = ready_creature(&mut s, 0);
+        let pw = DefendingEntity::Planeswalker(permanent_of(&mut s, 1, TypeLine::PLANESWALKER));
+        let battle = DefendingEntity::Battle(permanent_of(&mut s, 1, TypeLine::BATTLE));
+        goad_by(&mut s, atk, 1);
+        assert_eq!(goaded_choices(&s, atk, &[P1, pw, battle]), (vec![P1, pw, battle], false));
+    }
+
+    /// "Enchanted creature is goaded": the Aura's controller is the goader
+    /// for as long as it is attached.
+    #[test]
+    fn an_aura_that_goads_makes_its_controller_the_goader() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let aura = permanent_of(&mut s, 2, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attached_goad(
+            aura, Duration::WhileSourceOnBattlefield));
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], true), "not attached");
+
+        s.objects.get_mut(aura).unwrap().attached_to = Some(atk);
+        s.objects.get_mut(atk).unwrap().attachments.push(aura);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1], false));
+
+        // On its controller's own creature there is no goader to avoid,
+        // and it still has to attack.
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let aura = permanent_of(&mut s, 0, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attached_goad(
+            aura, Duration::WhileSourceOnBattlefield));
+        s.objects.get_mut(aura).unwrap().attached_to = Some(atk);
+        s.objects.get_mut(atk).unwrap().attachments.push(aura);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], false));
+    }
+
+    /// CR 508.1d: no one has to pay a cost to attack, whatever it would
+    /// obey. With the only other player taxed, the creature attacks the
+    /// goader for nothing, or the other player if its controller pays.
+    #[test]
+    fn a_goaded_creature_need_not_pay_to_attack_another_player() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        taxes_attackers(&mut s, 2, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1], false));
+        add_mana(&mut s, 0, ManaColor::Red, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], false));
+
+        // The goader is the one who taxes: the other player is free and
+        // obeys more, so paying to attack the goader is not a choice.
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        taxes_attackers(&mut s, 1, 2);
+        add_mana(&mut s, 0, ManaColor::Red, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P2], false));
+
+        // Everyone taxes and nothing floats: it can't attack, and stays home.
+        let mut s = declaring_attackers(2);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        taxes_attackers(&mut s, 1, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1]), (vec![], true));
     }
 
     #[test]
@@ -7106,5 +7054,30 @@ mod tests {
             assert!(!playable_cards(&s, 0, &reg).contains(&spell),
                 "a Red-only source can't pay {{W}} — spell not playable");
         }
+    }
+
+    /// A1.5iw: a land that has lost its printed abilities (CR 305.7) is no
+    /// flexible source by them, and has no ability to look for a payment for.
+    #[test]
+    fn a_land_without_its_text_is_no_flexible_source() {
+        use crate::registry::{ActivatedAbilityDef, CardDefinition};
+        let mut reg = CardRegistry::new();
+        let [white, blue, ..] = &*BASIC_LAND_TYPE_ABILITIES;
+        let other = ActivatedAbilityDef { is_mana_ability: false, ..white.1.clone() };
+        let land = Characteristics { types: TypeLine::LAND.into(), ..Default::default() };
+        let card = reg.register(CardDefinition::new(reg.interner().lookup("Plains").unwrap(), land.clone())
+            .with_activated_ability(white.1.clone()).with_activated_ability(blue.1.clone())
+            .with_activated_ability(other));
+        let mut s = GameState::new(2, 0);
+        let id = state_put_with_card(&mut s, 0, Zone::Battlefield, land, card);
+        let has = |s: &GameState| {
+            let obj = s.objects.get(id).unwrap();
+            (count_mana_abilities(s, obj, &reg), has_nonmana_activated_ability(s, obj, &reg))
+        };
+        assert_eq!(has(&s), (2, true));
+        let island = SubtypeSet([reg.interner().lookup("Island").unwrap()].into_iter().collect());
+        s.add_continuous_effect(crate::layers::ContinuousEffect::set_land_types(
+            id, id, island, crate::layers::Duration::EndOfTurn));
+        assert_eq!(has(&s), (1, false), "the Island's {{T}}: Add {{U}}");
     }
 }

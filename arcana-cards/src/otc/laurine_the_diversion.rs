@@ -74,6 +74,6 @@ fn goad_target(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry)
     vec![Effect::Goad {
         target: *id,
         goader: ctx.controller,
-        duration: Duration::EndOfTurn,
+        duration: Duration::UntilYourNextTurn(ctx.controller),
     }]
 }

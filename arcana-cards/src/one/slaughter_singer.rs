@@ -5,14 +5,10 @@
 //! * Toxic 2 (keyword).
 //! * "Whenever another creature you control with toxic attacks, it gets
 //!   +1/+1 until end of turn." A `CreatureAttacks` trigger filtered to
-//!   creatures you control; the effect pumps the attacking creature
-//!   (read via `trig.attacking_creature()`), excluding this creature.
-//!   FIDELITY GAP: the `with_keyword` filter on the parametrized Toxic
-//!   keyword can only pin a specific N, so the "with toxic" qualifier is
-//!   left off the filter and checked only implicitly — every attacking
-//!   creature you control (other than this one) is pumped.
+//!   other creatures you control with toxic; the effect pumps the
+//!   attacking creature (read via `trig.attacking_creature()`).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -49,7 +45,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
+                filter: ObjectFilter::creature()
+                    .controlled_by(ControllerConstraint::You)
+                    .with_keyword_kind(KeywordKind::Toxic)
+                    .excluding_source(),
             },
             intervening_if: None,
             effect: pump_attacker,

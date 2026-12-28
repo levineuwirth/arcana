@@ -8,7 +8,8 @@
 //! Two abilities besides the fixed ETB boilerplate:
 //!  - a `StepBegins(End, You)` trigger that deals 2 damage to the
 //!    controller of the enchanted artifact (read via `source.attached_to`);
-//!  - an `AttachedCreatureDoes(SelfDies)` trigger that fires when the
+//!  - an `AttachedCreatureDoes(SelfPutIntoGraveyardFromBattlefield)` trigger that
+//!    fires when the
 //!    enchanted artifact is put into a graveyard, creating a 2/2 red
 //!    Gremlin token.
 
@@ -63,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::AttachedCreatureDoes {
-                    condition: Box::new(TriggerCondition::SelfDies),
+                    condition: Box::new(TriggerCondition::SelfPutIntoGraveyardFromBattlefield),
                 },
                 intervening_if: None,
                 effect: make_gremlin,

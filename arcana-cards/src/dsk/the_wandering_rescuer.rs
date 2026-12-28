@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! The Wandering Rescuer — `{3}{W}{W}` 3/4 Legendary Human Samurai Noble.
-//! Flash, Double strike. (Convoke is an alternative-cost casting keyword not in
-//! the usable KeywordAbility surface — GAP'd.)
+//! Flash, Convoke, Double strike.
 //! Static: "Other tapped creatures you control have hexproof." — a continuous
 //! static granting hexproof to a filtered set; not expressible with the
 //! demonstrated triggered/activated primitives — GAP'd.
@@ -23,7 +22,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(samurai);
     subtypes.0.insert(noble);
 
-    // GAP: Convoke — alternative-cost casting keyword, not in usable KeywordAbility surface.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}{W}").expect("valid cost")),
@@ -33,7 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Flash, KeywordAbility::DoubleStrike],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Convoke, KeywordAbility::DoubleStrike],
         ..Default::default()
     };
 

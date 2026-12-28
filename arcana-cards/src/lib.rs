@@ -1575,6 +1575,7 @@ mod behavioral_triage {
             T::CreatureAttacks{..} => "CreatureAttacks", T::Sacrificed{..} => "Sacrificed",
             T::AttachedCreatureDoes{..} => "AttachedCreatureDoes",
             T::SelfLeavesBattlefield => "SelfLeavesBattlefield",
+            T::SelfPutIntoGraveyardFromBattlefield => "SelfPutIntoGraveyardFromBattlefield",
             T::Custom(_) => "Custom",
             T::PrintedStatic(_) => "PrintedStatic",
         }

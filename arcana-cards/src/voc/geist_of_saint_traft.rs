@@ -5,9 +5,8 @@
 //! token with flying that's tapped and attacking. Exile that token at end of
 //! combat."
 //!
-//! Partial: the tapped-and-attacking Angel token is created faithfully via
-//! CreateTokenTappedAttacking, but there is no "exile at end of combat"
-//! delayed-action window, so the end-of-combat exile rider is GAP'd.
+//! The token is created tapped and attacking, and exiled at the next end of
+//! combat, by `Effect::CreateTokenTappedAttackingExileEoc`.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -61,10 +60,10 @@ fn make_angel_token(
     let angel = reg.interner().lookup("Angel").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(angel);
-    // GAP: "Exile that token at end of combat" — no end-of-combat delayed
-    // action; only the tapped-and-attacking token creation is expressed.
-    vec![Effect::CreateTokenTappedAttacking {
+    vec![Effect::CreateTokenTappedAttackingExileEoc {
+        source: trig.source,
         controller: trig.controller,
+        supertypes: SupertypeSet::default(),
         token: TokenDefinition {
             name: angel,
             colors: ColorSet::white(),

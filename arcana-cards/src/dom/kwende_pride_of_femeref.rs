@@ -2,15 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Kwende, Pride of Femeref — `{3}{W}` 2/2 Legendary Human Knight.
 //! Double strike. "Creatures you control with first strike have double
-//! strike."
-//!
-//! Double strike is a base keyword. The static keyword-granting anthem is not
-//! expressible as a triggered/activated ability — GAP.
+//! strike" is a static ability.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,6 +33,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "creatures you control with first strike have double strike" — no static keyword-grant primitive.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![ContinuousEffect::filtered_keyword(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature()
+            .controlled_by(ControllerConstraint::You)
+            .with_keyword(KeywordAbility::FirstStrike),
+        KeywordAbility::DoubleStrike,
+        Duration::WhileSourceOnBattlefield,
+    )]))
 }

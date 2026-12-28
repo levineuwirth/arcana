@@ -5,34 +5,37 @@
 //! Moves go through [`legal_actions`], as any other host's do: a move is
 //! legal if the engine lists it.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use arcana_core::actions::{
     Action, AdditionalCostPayment, CardDestination, CastModifier, ChoiceAction, ChoiceFollowUp,
-    ChoiceKind, ChoiceResponse, OptionalPaymentKind,
+    ChoiceKind, ChoiceResponse, OptionalPaymentKind, WaitingTrigger,
 };
 use arcana_core::combat::DefendingEntity;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine;
 use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
-use arcana_core::legal_actions::{auto_tap_for, check_action, is_mana_activation, legal_actions};
+use arcana_core::legal_actions::{auto_tap_for, auto_tap_ways, check_action, is_mana_activation, legal_actions};
 use arcana_core::mana::ManaCost;
 use arcana_core::priority::SpecialAction;
 use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::replacement::ReplacementDuration;
+use arcana_core::stack::{ModeChoice, StackEntryKind};
 use arcana_core::state::{GameResult, GameState};
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetSelection};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition};
 use arcana_core::turn::{Phase, Step as TurnStep};
-use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SupertypeSet, TypeLine};
+use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SupertypeSet, TriggerId, TypeLine};
 use arcana_core::zones::Zone;
 use serde_yaml_ng::{Mapping, Value};
 
 use crate::answers::{Answers, Pick, PICKS};
-use crate::expected::{NEVER_ASKED, NO_ABILITY};
+use crate::expected::{NEVER_ASKED, WANTING};
+use crate::printed::{self, Printed};
 use crate::scenario::{item_spec, starts, Act, Play, Script, Step, PLAYERS};
+use crate::tokens;
 
 /// Why a scenario stopped.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -61,6 +64,10 @@ pub struct Checked {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Declaring { Attackers, Blockers, Damage }
 
+/// How many sets of mana abilities [`Game::can_ever`] tries before it gives
+/// up: twelve lands with one ability each are 4,096.
+const WAYS_TRIED: usize = 4096;
+
 struct Game<'a> {
     state: GameState,
     registry: &'a CardRegistry,
@@ -69,6 +76,12 @@ struct Game<'a> {
     events_seen: usize,
     unchecked: BTreeSet<String>,
     answers: [Answers; 2],
+    /// The setup gives the opening hands, so nobody is asked about them.
+    hands_kept: bool,
+    /// Whose triggered abilities went on the stack in this step, and of what.
+    arrived: Vec<(PlayerId, ObjectId)>,
+    /// Which ability a line of a permanent's text is, where an order said.
+    lines: HashMap<(ObjectId, u64), TriggerId>,
 }
 
 /// Plays `script`. `Err` carries the index and name of the step it stopped at.
@@ -156,6 +169,22 @@ fn aims_at(selection: &TargetSelection, wanted: &Option<Vec<Vec<TargetChoice>>>)
     })
 }
 
+/// Do the first modes of a spell's text get as many targets as the scenario
+/// gives them? `modes` has each mode's number of "target"s and the labels it
+/// is given. Without this a target could pass for that of the next mode.
+fn shares(selection: &TargetSelection, modes: &[(usize, usize)]) -> bool {
+    if selection.clause_lengths.is_empty() {
+        return modes.iter().all(|(clauses, labels)| clauses == labels);
+    }
+    let mut lengths = selection.clause_lengths.iter().map(|&n| n as usize);
+    modes.iter().all(|&(clauses, labels)| lengths.by_ref().take(clauses).sum::<usize>() == labels)
+}
+
+/// The modes a cast chooses, in the card file's order.
+fn chosen_modes(modes: &[ModeChoice]) -> Vec<usize> {
+    modes.iter().flat_map(|m| m.mode_indices.iter().copied()).collect()
+}
+
 /// Can every target have a label of its own?
 fn pair_up(targets: &[TargetChoice], labels: Vec<&Vec<TargetChoice>>) -> bool {
     let Some((first, rest)) = targets.split_first() else { return true };
@@ -191,8 +220,26 @@ fn searches(effect: &Effect) -> bool {
     }
 }
 
+/// Does `effect` have `player` sacrifice something they pick?
+fn sacrifices(effect: &Effect, player: PlayerId) -> bool {
+    match effect {
+        Effect::Sacrifice { player: who, .. } => *who == player,
+        Effect::Sequence(all) => all.iter().any(|e| sacrifices(e, player)),
+        Effect::Conditional { then, .. } => sacrifices(then, player),
+        _ => false,
+    }
+}
+
 fn same_set(a: &[ObjectId], b: &[ObjectId]) -> bool {
     a.len() == b.len() && a.iter().all(|x| b.contains(x))
+}
+
+/// A mode a scenario chooses: its place among the card file's modes, its
+/// number of "target"s, and its place in the scenario's own list.
+struct Mode {
+    index: usize,
+    clauses: usize,
+    given: usize,
 }
 
 /// The two keys of an expectation that give a label to an object found by
@@ -251,16 +298,21 @@ impl<'a> Game<'a> {
         let active = turn["active"].as_str().and_then(player).unwrap_or(0);
         state.turn.active_player = active;
         state.turn.turn_number = 3;
-        state.turn.phase = if turn["step"].as_str() == Some("postcombat_main") {
-            Phase::PostCombatMain
-        } else {
-            Phase::PreCombatMain
+        // The step has begun, and what happens as it begins is over: nothing
+        // triggers on it, and the turn's draw is made.
+        (state.turn.phase, state.turn.step) = match turn["step"].as_str() {
+            Some("upkeep") => (Phase::Beginning, TurnStep::Upkeep),
+            Some("draw") => (Phase::Beginning, TurnStep::Draw),
+            Some("beginning_of_combat") => (Phase::Combat, TurnStep::BeginCombat),
+            Some("postcombat_main") => (Phase::PostCombatMain, TurnStep::Main),
+            Some("end") => (Phase::Ending, TurnStep::End),
+            _ => (Phase::PreCombatMain, TurnStep::Main),
         };
-        state.turn.step = TurnStep::Main;
+        if state.turn.step == TurnStep::BeginCombat { state.begin_combat(); }
         state.priority.give_to(active);
         let mut g = Game {
             state, registry, labels: HashMap::new(), events_seen: 0, unchecked: BTreeSet::new(),
-            answers: Default::default(),
+            answers: Default::default(), hands_kept: false, arrived: Vec::new(), lines: HashMap::new(),
         };
 
         let mut attached: Vec<(ObjectId, String)> = Vec::new();
@@ -292,6 +344,14 @@ impl<'a> Game<'a> {
         if starts(setup) {
             g.deal(turn["chooser"].as_str().and_then(player).unwrap_or(0));
             return Ok(g);
+        }
+        if turn["step"].as_str() == Some("pregame") {
+            // The hands are drawn and the mulligans over: `active` is about
+            // to begin the game's first turn (CR 103.8).
+            g.state.turn = GameState::new(2, 0).turn;
+            g.state.turn.active_player = active;
+            g.state.priority.begin_special_action(SpecialAction::MulliganDecision, active);
+            g.hands_kept = true;
         }
         let placed: Vec<_> = g.state.objects.objects_in_zone(Zone::Battlefield).map(|o| o.id).collect();
         for id in &placed { g.state.install_printed_replacements(*id); }
@@ -372,8 +432,10 @@ impl<'a> Game<'a> {
     fn place(&mut self, p: PlayerId, zone: &str, label: Option<&str>, spec: &Value,
              attached: &mut Vec<(ObjectId, String)>) -> Result
     {
-        let card = spec.as_str().or_else(|| spec["card"].as_str())
-            .ok_or_else(|| Unsupported("setup.object".into()))?;
+        let token = spec["token_of"].as_str()
+            .map(|maker| tokens::token_of(self.registry, maker, spec["token_name"].as_str()))
+            .transpose().map_err(|why| Unsupported(format!("token_of: {why}")))?;
+        let card = spec.as_str().or_else(|| spec["card"].as_str());
         let mut counters = Vec::new();
         for (k, n) in spec.get("counters").and_then(Value::as_mapping).into_iter().flatten() {
             let kind = k.as_str().and_then(|k| self.counter(k))
@@ -388,9 +450,18 @@ impl<'a> Game<'a> {
             _ => Zone::Battlefield,
         };
         for _ in 0..spec.get("count").and_then(Value::as_u64).unwrap_or(1) {
-            let id = self.put(card, p, to)?;
+            let id = match (&token, card) {
+                (Some(token), _) => tokens::put_as(token, &mut self.state, p as usize),
+                (None, Some(card)) => self.put(card, p, to)?,
+                (None, None) => return Err(Unsupported("setup.object".into())),
+            };
             if let Some(l) = label { self.labels.insert(l.to_string(), vec![id]); }
-            if to != Zone::Battlefield { continue; }
+            if to != Zone::Battlefield {
+                // A suspended card has its time counters in exile.
+                self.state.objects.get_mut(id).expect("just placed")
+                    .counters.extend(counters.iter().cloned());
+                continue;
+            }
             // Its printed replacement effects wait until the whole board is
             // down (`set_up`): a Doubling Season listed first would double the
             // loyalty of a planeswalker listed after it.
@@ -497,7 +568,10 @@ impl<'a> Game<'a> {
                 t.step, self.state.priority_player(), self.state.stack.len());
         }
         let state = std::mem::replace(&mut self.state, GameState::new(1, 0));
+        let before: HashSet<ObjectId> = state.stack.iter().map(|e| e.id).collect();
         self.state = engine::step(state, a, self.registry).0;
+        self.arrived.extend(self.state.stack.iter()
+            .filter(|e| e.is_triggered() && !before.contains(&e.id)).map(|e| (e.controller, e.source)));
         self.follow_labels();
     }
 
@@ -565,13 +639,25 @@ impl<'a> Game<'a> {
                 _ => self.pay_or_not(p, None, None),
             },
             ChoiceKind::YesNo { .. } => {
-                let to_search = matches!(&self.state.pending_choice_follow_up,
-                    Some(ChoiceFollowUp::MayBranch { then, .. }) if searches(then));
+                let me = p as PlayerId;
+                let (to_search, to_sacrifice) = match &self.state.pending_choice_follow_up {
+                    Some(ChoiceFollowUp::MayBranch { then, otherwise }) => (searches(then),
+                        sacrifices(then, me) && !otherwise.as_ref().is_some_and(|e| sacrifices(e, me))),
+                    _ => (false, false),
+                };
                 let a = &mut self.answers[p];
                 // What to find says yes to "you may search".
-                let Some(answer) = a.may().or_else(|| a.pay_cost())
-                    .or_else(|| (to_search && a.has("search")).then_some(true))
-                    else { return Ok(false) };
+                let said = a.may().or_else(|| a.pay_cost())
+                    .or_else(|| (to_search && a.has("search")).then_some(true));
+                // And what to sacrifice says yes to "you may sacrifice": the
+                // pick that follows takes the names. An empty list is a no.
+                let named = if to_sacrifice { a.labels("sacrifice") } else { None };
+                let answer = match (said, named) {
+                    (Some(answer), _) => answer,
+                    (None, Some(l)) if l.is_empty() => { a.use_labels("sacrifice", &[]); false }
+                    (None, Some(_)) => true,
+                    (None, None) => return Ok(false),
+                };
                 self.submit(ChoiceResponse::YesNo { answer });
                 Ok(true)
             }
@@ -599,6 +685,7 @@ impl<'a> Game<'a> {
                 self.submit(ChoiceResponse::ChooseColor { color });
                 Ok(true)
             }
+            ChoiceKind::NextTrigger { options } => self.next_trigger(p, &options),
             ChoiceKind::ChooseTargets { source } => self.choose_targets(p, source),
             ChoiceKind::ChooseTriggerMode { source, modes } => {
                 let offered = |m: usize| modes.iter().any(|(i, _)| i + 1 == m);
@@ -624,6 +711,73 @@ impl<'a> Game<'a> {
         }
     }
 
+    /// Puts a waiting triggered ability on the stack. A scenario lists them
+    /// from the top of the stack down, so its last entry goes first, and one
+    /// that says nothing of the order leaves it to the engine.
+    fn next_trigger(&mut self, p: usize, options: &[WaitingTrigger]) -> Result<bool> {
+        let order = self.answers[p].trigger_order();
+        let Some(next) = order.last() else {
+            self.submit(ChoiceResponse::NextTrigger { pick: 0 });
+            return Ok(true);
+        };
+        let at = |o: &WaitingTrigger| o.at.iter().map(|&i| &self.state.pending_trigger_queue[i]).collect::<Vec<_>>();
+        let mut fit: Vec<usize> = (0..options.len())
+            .filter(|&i| at(&options[i]).iter().any(|t| self.was(&next.trigger, t.source))).collect();
+        if fit.is_empty() {
+            // One that nothing tells apart from another card's, which is
+            // listed once under either.
+            let card = |id: ObjectId| self.state.object_or_lki(id).map(|o| o.card_id);
+            let named = self.labels.get(&next.trigger).and_then(|ids| card(*ids.last()?));
+            fit = (0..options.len()).filter(|&i| options[i].at.len() > 1 && card(options[i].source) == named).collect();
+        }
+        if let Some(on) = &next.on {
+            let of: Vec<usize> = fit.iter().copied().filter(|&i| at(&options[i]).iter()
+                .any(|t| t.trigger_event.subject().is_some_and(|s| self.was(on, s)))).collect();
+            if !of.is_empty() { fit = of; }
+        }
+        // The engine numbers a card's abilities as they are printed, so with
+        // every line of the card's that is waiting named, the lines in order
+        // are the numbers in order. One the engine makes from a keyword, as it
+        // does prowess, is not among them, and a card prints its keywords
+        // first.
+        let mut lines: Vec<u64> = order.iter().filter(|w| w.trigger == next.trigger).filter_map(|w| w.line).collect();
+        let mut ids: Vec<_> = fit.iter().map(|&i| {
+            let (source, id) = (options[i].source, options[i].trigger_id);
+            let numbered = self.state.object_or_lki(source).and_then(|o| self.registry.get(o.card_id))
+                .is_some_and(|d| d.triggered_abilities.iter().any(|a| a.id == id));
+            (numbered, id)
+        }).collect();
+        lines.sort_unstable();
+        lines.dedup();
+        ids.sort_unstable();
+        ids.dedup();
+        if let (Some(line), true) = (next.line, lines.len() == ids.len()) {
+            let known: Vec<_> = lines.into_iter().zip(ids.into_iter().map(|(_, id)| id)).collect();
+            let id = known.iter().find(|(l, _)| *l == line).expect("its own line is listed").1;
+            fit.retain(|&i| options[i].trigger_id == id);
+            if let Some(&i) = fit.first() {
+                let source = options[i].source;
+                self.lines.extend(known.into_iter().map(|(line, id)| ((source, line), id)));
+            }
+        }
+        let Some(&pick) = fit.first() else { return Err(Fail(format!("no waiting trigger is {next:?}"))) };
+        self.answers[p].use_trigger_order(order.len() - 1);
+        self.submit(ChoiceResponse::NextTrigger { pick });
+        Ok(true)
+    }
+
+    /// What is left of an order when the engine asked nothing more: abilities
+    /// between which there is no difference, or the last one. It holds if all
+    /// of them went on the stack.
+    fn finish_trigger_order(&mut self, p: usize) {
+        let mut arrived: Vec<ObjectId> = self.arrived.iter().filter(|(c, _)| *c as usize == p).map(|(_, s)| *s).collect();
+        let all = self.answers[p].trigger_order().iter().all(|w| {
+            let i = arrived.iter().position(|s| self.was(&w.trigger, *s));
+            i.map(|i| arrived.remove(i)).is_some()
+        });
+        if all { self.answers[p].use_trigger_order(0); }
+    }
+
     fn choose_who_starts(&mut self) -> Result<bool> {
         let p = self.state.priority_player() as usize;
         let Some(first) = self.answers[p].starting_player() else { return Ok(false) };
@@ -636,7 +790,8 @@ impl<'a> Game<'a> {
 
     fn keep_or_mulligan(&mut self) -> Result<bool> {
         let p = self.state.priority_player() as usize;
-        let Some(again) = self.answers[p].mulligan() else {
+        let asked = if self.hands_kept { Some(false) } else { self.answers[p].mulligan() };
+        let Some(again) = asked else {
             // Even a hand of no cards is asked about, and a player who has
             // kept must not be.
             return Err(Prompt(format!("a mulligan offered to {}", PLAYERS[p])));
@@ -792,26 +947,33 @@ impl<'a> Game<'a> {
 
     /// A cost offered during a resolution. Mana is tapped for if it is paid.
     /// `by` is the answer that implies paying when the scenario only names
-    /// the card it is paid with.
+    /// the card it is paid with. A scenario that says nothing is not
+    /// answered for, unless the cost cannot be paid: then there is one
+    /// answer, as for any other question `settle` meets with one.
     fn pay_or_not(&mut self, p: usize, cost: Option<ManaCost>, by: Option<&str>) -> Result<bool> {
         fn pays(a: &Action) -> bool {
             matches!(a, Action::SubmitResolutionChoice {
                 response: ChoiceResponse::PayOrDecline { pay: true }
                     | ChoiceResponse::OptionalCost { pay: true }, .. })
         }
-        let plan = |g: &Self| g.tap_plan(p as PlayerId, cost.as_ref(), &pays);
+        let plan = |g: &Self| g.tap_plan(p as PlayerId, cost.as_ref(), &[], &pays);
         if self.answers[p].refused_pay_cost() == Some(true) && plan(self).is_some() {
             return Err(Fail("accepted a cost that can't be paid".into()));
         }
         let a = &mut self.answers[p];
         let named = by.and_then(|k| Some((k, a.labels(k)?)));
-        let pay = match a.pay_cost().or_else(|| a.may()) {
-            Some(pay) => pay,
+        let said = match a.pay_cost().or_else(|| a.may()) {
+            Some(pay) => Some(pay),
             None => match named {
-                Some((_, l)) if !l.is_empty() => true,
-                Some((k, _)) => { a.use_labels(k, &[]); false }
-                None => return Ok(false),
+                Some((_, l)) if !l.is_empty() => Some(true),
+                Some((k, _)) => { a.use_labels(k, &[]); Some(false) }
+                None => None,
             },
+        };
+        let pay = match said {
+            Some(pay) => pay,
+            None if self.can_ever(&pays) == Some(false) => false,
+            None => return Ok(false),
         };
         if pay {
             for tap in plan(self).ok_or_else(|| Fail("refused a cost that can be paid".into()))? {
@@ -827,13 +989,50 @@ impl<'a> Game<'a> {
         Ok(true)
     }
 
+    /// Whether the player being asked can reach an answer `is_it` picks out,
+    /// by any use of the mana abilities the engine lists for them: every
+    /// source they could still tap, in every order, and not the lands alone.
+    /// The answer has to be listed, so the engine decides what pays, and
+    /// where it is wrong about a source (its Treasure makes colorless mana)
+    /// this is wrong with it. `None` if there are more ways than
+    /// [`WAYS_TRIED`], or if a mana ability asks a question of its own: then
+    /// nothing is known.
+    fn can_ever(&self, is_it: &dyn Fn(&Action) -> bool) -> Option<bool> {
+        let asked = self.state.pending_choice.as_ref()?.id;
+        // The mana abilities used so far, without their order: the same ones
+        // in another order leave the same mana.
+        let mut tried: HashSet<Vec<String>> = HashSet::new();
+        let mut to_try = vec![(self.state.clone(), Vec::new())];
+        while let Some((state, used)) = to_try.pop() {
+            if state.pending_choice.as_ref().map(|c| c.id) != Some(asked) { return None; }
+            let legal = legal_actions(&state, self.registry);
+            if legal.iter().any(is_it) { return Some(true); }
+            for a in legal {
+                if !is_mana_activation(&state, &a, self.registry) { continue; }
+                let mut used: Vec<String> = used.clone();
+                used.push(format!("{a:?}"));
+                used.sort_unstable();
+                if !tried.insert(used.clone()) { continue; }
+                if tried.len() > WAYS_TRIED { return None; }
+                to_try.push((engine::step(state.clone(), a, self.registry).0, used));
+            }
+        }
+        Some(false)
+    }
+
     /// The `trigger_targets` entry for the ability at this place on the stack.
     fn trigger_entry(&self, p: usize, on_stack: ObjectId)
         -> Option<(usize, crate::answers::TriggerTargets)>
     {
-        let source = self.state.find_stack_entry(on_stack)?.source;
+        let entry = self.state.find_stack_entry(on_stack)?;
+        let (source, id) = (entry.source, match &entry.kind {
+            StackEntryKind::TriggeredAbility { trigger_id, .. } => Some(*trigger_id),
+            _ => None,
+        });
+        // An order that named the card's lines said which ability each is.
+        let another = |line: Option<u64>| line.and_then(|l| self.lines.get(&(source, l))).is_some_and(|k| Some(*k) != id);
         self.answers[p].trigger_targets().into_iter().enumerate()
-            .find(|(_, t)| self.was(&t.trigger, source))
+            .find(|(_, t)| self.was(&t.trigger, source) && !another(t.line))
     }
 
     fn choose_targets(&mut self, p: usize, on_stack: ObjectId) -> Result<bool> {
@@ -1060,7 +1259,9 @@ impl<'a> Game<'a> {
     /// `false` if the engine refuses the move.
     fn step(&mut self, step: &Step) -> Result<bool> {
         self.answers = PLAYERS.map(|p| Answers::of(&step.choices, p));
+        self.arrived.clear();
         let done = self.take(&step.act)?;
+        for p in 0..PLAYERS.len() { self.finish_trigger_order(p); }
         self.unchecked.extend(self.answers.iter().flat_map(Answers::left)
             .map(|k| format!("{NEVER_ASKED}{k}")));
         Ok(done)
@@ -1099,30 +1300,49 @@ impl<'a> Game<'a> {
             }
             Act::Cast(play) => {
                 let id = self.id(&play.card)?;
-                let wanted = self.targets(&play.targets)?;
+                let mut wanted = self.targets(&play.targets)?;
+                let modes = self.which_modes(id, &play.modes, self.printed(id))?;
+                // The engine has the targets in the order of the card file's
+                // modes, the scenario in that of its own list.
+                if let (Some(modes), Some(all)) = (&modes, &mut wanted) {
+                    let mut left = std::mem::take(all).into_iter();
+                    let mut each: Vec<_> = play.modes.iter().map(|&(_, n)| left.by_ref().take(n).collect::<Vec<_>>()).collect();
+                    all.extend(modes.iter().flat_map(|m| std::mem::take(&mut each[m.given])));
+                }
+                let of_modes = modes.map(|modes| (
+                    modes.iter().map(|m| m.index).collect::<Vec<_>>(),
+                    modes.iter().map(|m| (m.clauses, play.modes[m.given].1)).collect::<Vec<_>>()));
                 let x = play.x;
                 let card = self.state.objects.get(id)
                     .ok_or_else(|| Unsupported("a cast of nothing".into()))?;
                 let cost = card.characteristics.mana_cost.clone();
                 let chosen = self.choose_play(play, cost, &|a| matches!(a,
-                    Action::CastSpell { object_id, targets, x_value, .. } if *object_id == id
+                    Action::CastSpell { object_id, targets, x_value, modes, .. } if *object_id == id
+                        && of_modes.as_ref().is_none_or(|(which, each)| chosen_modes(modes) == *which
+                            && (wanted.is_none() || shares(targets, each)))
                         && aims_at(targets, &wanted) && (x.is_none() || *x_value == x)))?;
                 self.act_if(chosen)
             }
             Act::Activate(play) => {
                 let id = self.id(&play.card)?;
                 let wanted = self.targets(&play.targets)?;
-                let o = self.state.objects.get(id)
-                    .ok_or_else(|| Unsupported("an activation of nothing".into()))?;
-                let abilities = o.intrinsic_activated_abilities.len() + self.registry.get(o.card_id)
-                    .map_or(0, |d| d.activated_abilities.len());
-                if abilities > 1 { return Err(Unsupported("which ability".into())); }
-                let none = abilities == 0 && !o.characteristics.types.is_land();
+                let which = self.which_ability(id, play.line, self.printed(id))?;
+                let sacrifice = play.sacrifice.as_ref().map(|s| self.ids(s)).transpose()?;
+                let itself = self.sacrifices_itself(id);
                 let chosen = self.choose_play(play, None, &|a| matches!(a,
-                    Action::ActivateAbility { source, targets, .. }
-                        if *source == id && aims_at(targets, &wanted)))?;
-                // Refused, but perhaps only because the card file lacks it.
-                if none && chosen.is_none() { self.unchecked.insert(NO_ABILITY.into()); }
+                    Action::ActivateAbility { source, ability_index, targets, additional_costs, .. }
+                        if *source == id && which.as_ref().is_none_or(|w| w.contains(ability_index))
+                            && aims_at(targets, &wanted)
+                            && sacrifice.as_ref().is_none_or(|named| {
+                                let mut all: Vec<_> = additional_costs.iter().filter_map(|c| match c {
+                                    AdditionalCostPayment::Sacrifice(i) => Some(*i),
+                                    _ => None,
+                                }).collect();
+                                same_set(named, &all) || itself.contains(ability_index) && {
+                                    all.retain(|i| *i != id);
+                                    same_set(named, &all)
+                                }
+                            })))?;
                 self.act_if(chosen)
             }
             Act::Attack(with) => return self.attack(with),
@@ -1139,6 +1359,75 @@ impl<'a> Game<'a> {
         };
         if done { self.settle()?; }
         Ok(done)
+    }
+
+    /// The `printed.tsv` row of the card this object is.
+    fn printed(&self, id: ObjectId) -> Option<&'static Printed> {
+        let card = self.registry.get(self.state.objects.get(id)?.card_id)?;
+        printed::of(self.registry.interner().resolve(card.name)?)
+    }
+
+    /// The abilities of an object, by their place in the engine's list, whose
+    /// cost says "sacrifice this". A scenario leaves that one unnamed, and
+    /// names the source where it is chosen for "sacrifice a creature".
+    fn sacrifices_itself(&self, id: ObjectId) -> Vec<usize> {
+        let Some(o) = self.state.objects.get(id) else { return Vec::new() };
+        self.registry.get(o.card_id).into_iter().flat_map(|d| &d.activated_abilities)
+            .chain(&o.intrinsic_activated_abilities)
+            .enumerate().filter(|(_, a)| a.cost.sacrifice).map(|(i, _)| i).collect()
+    }
+
+    /// The abilities `line` of the card's text can mean, by their place in
+    /// the engine's list: every one that is printed there. No ability if the
+    /// line prints none, or if the card file lacks it, which is noted since
+    /// the refusal to come may then be a gap in the file. `None` where there
+    /// is only one to mean.
+    fn which_ability(&mut self, id: ObjectId, line: Option<usize>, row: Option<&Printed>)
+        -> Result<Option<Vec<usize>>>
+    {
+        let o = self.state.objects.get(id)
+            .ok_or_else(|| Unsupported("an activation of nothing".into()))?;
+        let of_the_card = self.registry.get(o.card_id).map_or(0, |d| d.activated_abilities.len());
+        let all = of_the_card + o.intrinsic_activated_abilities.len();
+        if let (Some(row), Some(line)) = (row, line) {
+            if row.abilities.len() != of_the_card {
+                return Err(Unsupported("which ability: printed.tsv does not fit the card file".into()));
+            }
+            if row.missing.contains(&line) {
+                self.unchecked.insert(format!("{WANTING}the ability on line {line}"));
+            }
+            return Ok(Some((0..of_the_card).filter(|&i| row.abilities[i] == line).collect()));
+        }
+        if all > 1 { return Err(Unsupported("which ability".into())); }
+        if all == 0 && !o.characteristics.types.is_land() {
+            self.unchecked.insert(format!("{WANTING}any activated ability"));
+        }
+        Ok(None)
+    }
+
+    /// The modes of the card file that the scenario's `modes` are, in the
+    /// file's order; `None` where it names none. A mode named twice is there
+    /// twice, and the engine offers no such cast.
+    fn which_modes(&mut self, id: ObjectId, modes: &[(usize, usize)], row: Option<&Printed>)
+        -> Result<Option<Vec<Mode>>>
+    {
+        if modes.is_empty() { return Ok(None); }
+        let o = self.state.objects.get(id).ok_or_else(|| Unsupported("a cast of nothing".into()))?;
+        let modal = self.registry.get(o.card_id)
+            .and_then(|d| d.spell_ability.as_ref()?.modal.as_ref());
+        let row = row.map_or(&[][..], |r| &r.modes);
+        let clauses = modal.map_or(&[][..], |m| &m.clauses);
+        if row.is_empty() || row.len() != clauses.len() {
+            return Err(Unsupported("which mode: printed.tsv does not have the card file's modes".into()));
+        }
+        let mut out = Vec::new();
+        for (given, &(bullet, _)) in modes.iter().enumerate() {
+            let index = row.iter().position(|&b| b == bullet)
+                .ok_or_else(|| Unsupported(format!("which mode: no bullet {bullet}")))?;
+            out.push(Mode { index, clauses: clauses[index].target_requirements.len(), given });
+        }
+        out.sort_by_key(|m| m.index);
+        Ok(Some(out))
     }
 
     fn act_if(&mut self, a: Option<Action>) -> bool {
@@ -1187,7 +1476,11 @@ impl<'a> Game<'a> {
             g.answers[p as usize].labels(k)
                 .map(|l| l.iter().filter_map(|l| g.id(l).ok()).collect())
         };
-        let (sacrifice, discard) = (named(self, "sacrifice"), named(self, "discard"));
+        // What an activation names in its own `sacrifice` is compared by
+        // `is_it`; the step's choice is then for something that resolves.
+        let own = play.sacrifice.is_some();
+        let sacrifice = if own { None } else { named(self, "sacrifice") };
+        let discard = named(self, "discard");
         let paid_by = |paid: &[ObjectId], with: &Option<Vec<ObjectId>>|
             with.as_ref().is_none_or(|w| paid.iter().all(|i| w.contains(i)));
         let wanted = |a: &Action| is_it(a) && {
@@ -1214,11 +1507,36 @@ impl<'a> Game<'a> {
             aims.dedup();
             if aims.len() > 1 { return Err(Prompt("targets left out".into())); }
         }
+        // One printed ability can be several in the engine, one to a color,
+        // and here the scenario has not said which.
+        let mut abilities: Vec<usize> = found.iter().filter_map(|a| match a {
+            Action::ActivateAbility { ability_index, .. } => Some(*ability_index),
+            _ => None,
+        }).collect();
+        abilities.sort_unstable();
+        abilities.dedup();
+        if abilities.len() > 1 {
+            return Err(Unsupported(format!("which ability: line {} is {} of them",
+                play.line.unwrap_or(0), abilities.len())));
+        }
+        // A modal spell is cast with modes the scenario names, or not at all.
+        if play.modes.is_empty() && found.iter()
+            .any(|a| matches!(a, Action::CastSpell { modes, .. } if !chosen_modes(modes).is_empty()))
+        {
+            return Err(Unsupported("which mode: none is named".into()));
+        }
+        // Nor is a sacrifice chosen for it.
+        if matches!(found.first(), Some(Action::ActivateAbility { .. })) && !own && sacrifice.is_none() {
+            let first = cost_cards(&found[0]).0;
+            if found.iter().any(|a| !same_set(&cost_cards(a).0, &first)) {
+                return Err(Unsupported("which sacrifice: none is named".into()));
+            }
+        }
         let Some(chosen) = found.into_iter().next() else { return Ok(None) };
 
         let paid = cost_cards(&chosen);
         for (k, paid, other) in [("sacrifice", paid.0, false), ("discard", paid.1, true)] {
-            if paid.is_empty() { continue; }
+            if paid.is_empty() || (own && k == "sacrifice") { continue; }
             if let Some(no) = self.answers[p as usize].refused_labels(k) {
                 let no_ids: Vec<_> = no.iter().filter_map(|l| self.id(l).ok()).collect();
                 let refused = |a: &Action| is_it(a) && {
@@ -1254,7 +1572,11 @@ impl<'a> Game<'a> {
                 None => Vec::new(),
             });
         }
-        let Some(taps) = self.tap_plan(p, cost, is_it) else { return Ok(Vec::new()) };
+        // What is activated or sacrificed is not tapped for that cost while
+        // anything else can pay it.
+        let mut keep = self.ids(play.sacrifice.as_deref().unwrap_or_default())?;
+        keep.push(self.id(&play.card)?);
+        let Some(taps) = self.tap_plan(p, cost, &keep, is_it) else { return Ok(Vec::new()) };
         for a in taps {
             if is_it(&a) { break; }
             self.act(a);
@@ -1265,8 +1587,10 @@ impl<'a> Game<'a> {
     /// The taps for a play whose payment the scenario leaves open, from lands
     /// alone if they are enough (`docs/SCENARIOS.md`: "the adapter may use
     /// available lands"). The planner itself would as soon tap a creature that
-    /// a later step needs.
-    fn tap_plan(&self, p: PlayerId, cost: Option<&ManaCost>, is_it: &dyn Fn(&Action) -> bool)
+    /// a later step needs. Nor does it know that a land with "{4}, {T}: …"
+    /// must not be tapped for the four: what is in `keep` pays only if the
+    /// play cannot be made without it.
+    fn tap_plan(&self, p: PlayerId, cost: Option<&ManaCost>, keep: &[ObjectId], is_it: &dyn Fn(&Action) -> bool)
         -> Option<Vec<Action>>
     {
         let mut lands_only = self.state.clone();
@@ -1274,7 +1598,17 @@ impl<'a> Game<'a> {
             .filter(|o| o.zone.is_battlefield() && !o.characteristics.types.is_land())
             .map(|o| o.id).collect();
         for id in others { lands_only.objects.tap(id); }
-        auto_tap_for(&lands_only, self.registry, p, cost, is_it)
+        let sparing = |state: &GameState| -> Option<Vec<Action>> {
+            let spared = |a: &Action| matches!(a, Action::ActivateAbility { source, .. } if keep.contains(source));
+            if !self.legal().iter().any(|a| spared(a) && is_mana_activation(&self.state, a, self.registry)) {
+                return None;
+            }
+            let ways = auto_tap_ways(state, self.registry, p, cost,
+                |_, legal| legal.iter().filter(|a| is_it(a)).cloned().collect(), |a| !spared(a), |_, _| ());
+            ways.into_iter().next().map(|(mut taps, play, ())| { taps.push(play); taps })
+        };
+        sparing(&lands_only).or_else(|| sparing(&self.state))
+            .or_else(|| auto_tap_for(&lands_only, self.registry, p, cost, is_it))
             .or_else(|| auto_tap_for(&self.state, self.registry, p, cost, is_it))
     }
 
@@ -1501,6 +1835,11 @@ impl<'a> Game<'a> {
                 // A name the suite gives as a reference into card text it
                 // does not ship cannot be read here.
                 ("name", Some(_)) if w.as_str().is_some_and(|n| n.starts_with(LOCAL)) => unread.push(k.to_string()),
+                // An emblem has no name (CR 114.3). The suite calls one after
+                // its maker ("Vivien Reid Emblem"), and Arcana keeps the
+                // maker of none.
+                ("name", Some(o)) if o.zone == Zone::Command
+                    && w.as_str().is_some_and(|n| n.ends_with(" Emblem")) => unread.push(k.to_string()),
                 ("name", Some(o)) => {
                     let name = now.map_or(o.characteristics.name, |c| c.name);
                     let name = self.registry.interner().resolve(name).unwrap_or("?");
@@ -1728,6 +2067,313 @@ mod tests {
         assert_eq!(hands, [0, 0]);
         let (_, stop) = from_the_start(&registry, &format!("{{mulligans: 8, bottom: [{bottom}]}}"), bob);
         assert_eq!(stop, Err(Fail("refused MulliganAgain of alice".into())));
+    }
+
+    /// `line` picks the ability printed there, in whatever order the card
+    /// file has them: Cranial Plating's has "Equip {1}", the last line, first.
+    #[test]
+    fn a_line_names_the_ability_printed_there() {
+        let registry = registry();
+        let plating = |line: usize, swamps: usize| {
+            let (game, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    battlefield: [{{plating: Cranial Plating}}, {{cub: Bear Cub}}, \
+                 {{card: Swamp, count: {swamps}}}]\n  bob: {{}}\nsteps:\n  \
+                 - activate: {{card: plating, line: {line}, targets: [cub]}}\n  \
+                 - expect: {{stack: [{{ability: plating}}]}}\n  - pass_until: stack_empty\n  \
+                 - expect: {{plating: {{attached_to: cub}}}}\n"));
+            let lands = game.state.objects.iter().filter(|o| o.is_tapped()).count();
+            (stop, lands)
+        };
+        assert_eq!(plating(3, 2), (Ok(()), 1), "Equip {{1}}");
+        assert_eq!(plating(2, 2), (Ok(()), 2), "{{B}}{{B}}: Attach");
+        assert_eq!(plating(2, 1).0, Err(Fail("refused".into())), "one Swamp does not pay {{B}}{{B}}");
+        assert_eq!(plating(1, 2).0, Err(Fail("refused".into())), "a static ability is not activated");
+    }
+
+    /// Distorting Lens has one printed ability and five in the engine, one
+    /// to a color. The scenario does not say which, so none is taken.
+    #[test]
+    fn a_line_that_is_several_abilities_is_not_guessed() {
+        let registry = registry();
+        let (_, stop) = played(&registry, "setup:\n  alice:\n    battlefield: [{lens: Distorting Lens}, {cub: Bear Cub}]\n  \
+            bob: {}\nsteps:\n  - activate: {card: lens, line: 1, targets: [cub]}\n");
+        assert_eq!(stop, Err(Unsupported("which ability: line 1 is 5 of them".into())));
+    }
+
+    /// An ability that the card prints and its file lacks cannot be
+    /// activated, and the refusal says so; a line with no activated ability
+    /// is refused without more. A row that does not fit the file says nothing.
+    #[test]
+    fn a_line_without_an_ability_is_refused() {
+        let registry = registry();
+        let (mut game, _) = played(&registry,
+            "setup:\n  alice:\n    battlefield: [{passage: Rogue's Passage}]\n  bob: {}\nsteps: []\n");
+        let id = game.id("passage").unwrap();
+        let row = Printed { abilities: vec![1, 2], missing: vec![4], modes: vec![] };
+        let mut which = |line: usize, row: &Printed| {
+            let which = game.which_ability(id, Some(line), Some(row));
+            (which, std::mem::take(&mut game.unchecked).into_iter().collect::<Vec<_>>())
+        };
+        assert_eq!(which(2, &row), (Ok(Some(vec![1])), vec![]));
+        assert_eq!(which(3, &row), (Ok(Some(vec![])), vec![]));
+        assert_eq!(which(4, &row), (Ok(Some(vec![])), vec!["refused for want of the ability on line 4".to_string()]));
+        let old = Printed { abilities: vec![1], ..row };
+        assert!(matches!(which(1, &old).0, Err(Unsupported(_))));
+    }
+
+    /// Rogue's Passage makes mana and has a "{4}, {T}: …": it is not tapped
+    /// for the four while four other lands are there, and with three it
+    /// cannot be activated at all.
+    #[test]
+    fn what_is_activated_does_not_pay_for_itself() {
+        let registry = registry();
+        for (plains, held) in [(4, Ok(())), (3, Err(Fail("refused".into())))] {
+            let (_, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    battlefield: [{{passage: Rogue's Passage}}, {{cub: Bear Cub}}, \
+                 {{card: Plains, count: {plains}}}]\n  bob: {{}}\nsteps:\n  \
+                 - activate: {{card: passage, line: 2, targets: [cub]}}\n"));
+            assert_eq!(stop, held, "{plains} Plains");
+        }
+    }
+
+    /// A scenario that starts in a step has priority there. What begins with
+    /// the step has happened: Verdant Force, which makes a Saproling at the
+    /// beginning of each upkeep, makes none for the upkeep it starts in and
+    /// one for the next.
+    #[test]
+    fn a_scenario_can_begin_in_a_step() {
+        let registry = registry();
+        let run = |step: &str, then: &str| played(&registry, &format!(
+            "setup:\n  turn: {{active: alice, step: {step}}}\n  alice:\n    hand: [{{bolt: Lightning Bolt}}]\n    \
+             battlefield: [{{force: Verdant Force}}, {{cub: Bear Cub}}, Mountain]\n  bob: {{}}\nsteps:\n{then}"));
+        use TurnStep as T;
+        for (step, at) in [("upkeep", T::Upkeep), ("draw", T::Draw), ("precombat_main", T::Main),
+            ("beginning_of_combat", T::BeginCombat), ("postcombat_main", T::Main), ("end", T::End)]
+        {
+            let (game, stop) = run(step, "  - cast: {card: bolt, targets: [bob]}\n  - pass_until: stack_empty\n  \
+                - expect: {priority: alice, stack: [], bob: {life: 17}, alice: {hand: {count: 0}, battlefield: {tokens: []}}}\n");
+            assert_eq!(stop, Ok(()), "{step}");
+            assert!(game.state.turn.is_valid() && game.state.turn.step == at, "{step}");
+        }
+        let next = "  - pass_until: upkeep\n  - expect: {priority: bob, stack: [{trigger: force}]}\n";
+        for step in ["upkeep", "end"] { assert_eq!(run(step, next).1, Ok(()), "{step}"); }
+        let (_, stop) = run("beginning_of_combat", "  - attack: [cub]\n  - pass_until: combat_damage\n  - expect: {bob: {life: 18}}\n");
+        assert_eq!(stop, Ok(()));
+    }
+
+    /// A card outside the battlefield has the counters the setup gives it.
+    #[test]
+    fn a_card_in_exile_has_its_counters() {
+        let registry = registry();
+        let (_, stop) = played(&registry,
+            "setup:\n  alice:\n    exile: [{cub: {card: Bear Cub, counters: {time: 2}}}]\n  bob: {}\nsteps:\n  \
+             - expect: {cub: {zone: exile, counters: {time: 2}}}\n");
+        assert_eq!(stop, Ok(()));
+    }
+
+    /// `pregame`: the hands are as given, and the game's first turn begins.
+    /// The player who takes it does not draw (CR 103.8a).
+    #[test]
+    fn a_scenario_can_begin_with_the_hands_kept() {
+        let registry = registry();
+        let (game, stop) = played(&registry,
+            "setup:\n  turn: {active: bob, step: pregame}\n  alice: {hand: [{a: Bear Cub}]}\n  bob: {hand: [{b: Bear Cub}]}\n\
+             steps:\n  - pass_until: upkeep\n  - expect: {priority: bob, bob: {hand: {count: 1}}}\n  \
+             - pass_until: precombat_main\n  - expect: {priority: bob, bob: {hand: {count: 1}}}\n  \
+             - pass_until: precombat_main\n  - expect: {priority: alice, alice: {hand: {count: 2, includes: [a]}}}\n");
+        assert_eq!(stop, Ok(()));
+        assert_eq!(game.state.turn.turn_number, 2);
+    }
+
+    /// Kolaghan's Command has its modes in another order in its card file:
+    /// `mode` counts the printed bullets, and each mode takes its own list of
+    /// targets, whichever comes first.
+    #[test]
+    fn a_mode_is_named_by_its_bullet() {
+        let registry = registry();
+        let command = |cast: &str, then: &str| {
+            let (game, stop) = played(&registry, &format!(
+                "setup:\n  alice:\n    battlefield: [Swamp, Mountain, Mountain]\n    hand: [{{command: Kolaghan's Command}}]\n    \
+                 graveyard: [{{dead: Bear Cub}}]\n  bob:\n    battlefield: [{{axe: Bearded Axe}}, {{cub: Bear Cub}}]\n    \
+                 hand: [Plains]\nsteps:\n  - cast: {{card: command, {cast}}}\n  - pass_until: stack_empty\n  - expect: {then}\n"));
+            drop(game);
+            stop
+        };
+        // Return a creature card; two damage. In the file: the other way.
+        let then = "{dead: {zone: hand}, cub: {zone: graveyard}, axe: {zone: battlefield}, bob: {hand: {count: 1}}}";
+        assert_eq!(command("mode: [1, 4], targets: [[dead], [cub]]", then), Ok(()));
+        assert_eq!(command("mode: [4, 1], targets: [[cub], [dead]]", then), Ok(()));
+        // Discard; destroy an artifact.
+        let then = "{axe: {zone: graveyard}, cub: {zone: battlefield}, dead: {zone: graveyard}, bob: {hand: {count: 0}}}";
+        assert_eq!(command("mode: [2, 3], targets: [[bob], [axe]]", then), Ok(()));
+        let refused = Err(Fail("refused".into()));
+        for cast in ["mode: [3, 4], targets: [[cub], [axe]]", "mode: [3, 4], targets: [[], [axe, cub]]",
+            "mode: [4, 4], targets: [[bob], [cub]]", "mode: [4], targets: [[bob]]", "mode: [1, 2, 4], targets: [[dead], [bob], [cub]]"]
+        {
+            assert_eq!(command(cast, "{}"), refused, "{cast}");
+        }
+        for (cast, why) in [("targets: [cub]", None), ("mode: 5, targets: [cub]", Some("which mode: no bullet 5"))] {
+            let stop = command(cast, "{}");
+            assert!(match why {
+                Some(why) => stop == Err(Unsupported(why.into())),
+                None => stop != Ok(()),
+            }, "{cast}: {stop:?}");
+        }
+    }
+
+    /// An emblem is found where it is, and what the suite calls it is
+    /// reported as unread: it has no name (CR 114.3).
+    #[test]
+    fn an_emblem_is_found_without_its_name() {
+        let registry = registry();
+        let (game, stop) = played(&registry,
+            "setup:\n  alice:\n    battlefield: [{vivien: {card: Vivien Reid, counters: {loyalty: 8}}}, {cub: Bear Cub}]\n  bob: {}\nsteps:\n  \
+             - activate: {card: vivien, line: 3}\n  - pass_until: stack_empty\n  \
+             - expect: {bind: {emblem: {zone: command, name: Vivien Reid Emblem, owner: alice}}, cub: {power: 4}}\n");
+        assert_eq!(stop, Ok(()));
+        assert_eq!(game.unchecked.into_iter().collect::<Vec<_>>(), ["bind.name"]);
+    }
+
+    /// A modal spell cast without saying how is not given a mode.
+    #[test]
+    fn a_mode_left_out_is_not_guessed() {
+        let registry = registry();
+        let (_, stop) = played(&registry, "setup:\n  alice:\n    battlefield: [{card: Mountain, count: 3}]\n    \
+            hand: [{storm: Slagstorm}]\n  bob: {}\nsteps:\n  - cast: {card: storm}\n");
+        assert_eq!(stop, Err(Unsupported("which mode: none is named".into())));
+    }
+
+    /// A setup can have a token on the battlefield: named by its maker, in
+    /// the state it is given, and with the abilities it has.
+    #[test]
+    fn a_setup_can_have_tokens() {
+        let registry = registry();
+        let (game, stop) = played(&registry,
+            "setup:\n  alice:\n    battlefield:\n      - food: {token_of: Midnight Snack}\n      - {token_of: Dragon Fodder, count: 2}\n      \
+               - goblin: {token_of: Dragon Fodder, tapped: true, counters: {+1/+1: 1}}\n      - {card: Forest, count: 2}\n  \
+             bob: {}\nsteps:\n  - expect:\n      goblin: {token: true, name: Goblin Token, tapped: true, power: 2, types: [Creature]}\n      \
+             alice: {battlefield: {tokens: [{name: Goblin Token, count: 3}, {name: Food Token}]}}\n  \
+             - activate: {card: food, line: 1}\n  - pass_until: stack_empty\n  \
+             - expect: {alice: {life: 23, battlefield: {tokens: [{name: Goblin Token, count: 3}]}}}\n");
+        assert_eq!((stop, game.unchecked), (Ok(()), BTreeSet::new()));
+        let doc: Value = serde_yaml_ng::from_str(
+            "setup: {alice: {battlefield: [{token_of: Cat Collector}]}, bob: {}}\nsteps: []\n").unwrap();
+        let script = crate::scenario::script(&doc).expect("a scenario this crate reads");
+        assert_eq!(Game::set_up(&script.setup, &registry).err(),
+            Some(Unsupported("token_of: Cat Collector makes 2 kinds".into())));
+    }
+
+    /// `sacrifice` is all that pays "Sacrifice a creature", the source itself
+    /// if it is named, and nothing else will do.
+    #[test]
+    fn an_activation_sacrifices_what_is_named() {
+        let registry = registry();
+        let imp = |sacrifice: &str, then: &str| played(&registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{imp: Flesh-Eater Imp}}, {{a: Bear Cub}}, {{b: Bear Cub}}, {{land: Forest}}]\n  \
+             bob:\n    battlefield: [{{c: Bear Cub}}]\nsteps:\n  - activate: {{card: imp, line: 3{sacrifice}}}\n  - expect: {then}\n")).1;
+        assert_eq!(imp(", sacrifice: [b]", "{a: {zone: battlefield}, b: {zone: graveyard}}"), Ok(()));
+        assert_eq!(imp(", sacrifice: [imp]", "{a: {zone: battlefield}, imp: {zone: graveyard}}"), Ok(()));
+        for no in ["[land]", "[c]", "[a, b]", "[]"] {
+            assert_eq!(imp(&format!(", sacrifice: {no}"), "{}"), Err(Fail("refused".into())), "{no}");
+        }
+        assert_eq!(imp("", "{}"), Err(Unsupported("which sacrifice: none is named".into())));
+    }
+
+    /// "Sacrifice this" is not named, and is not missed.
+    #[test]
+    fn sacrifice_this_is_not_named() {
+        let registry = registry();
+        let (_, stop) = played(&registry,
+            "setup:\n  alice:\n    battlefield: [{food: {token_of: Midnight Snack}}, {forest: Forest}, Forest]\n  bob: {}\nsteps:\n  \
+             - illegal: {activate: {card: food, line: 1, sacrifice: [forest]}}\n  - activate: {card: food, line: 1, sacrifice: []}\n  \
+             - expect: {alice: {battlefield: {tokens: []}}}\n");
+        assert_eq!(stop, Ok(()));
+    }
+
+    /// Flamewake Phoenix in Alice's graveyard asks her for {R} at the
+    /// beginning of combat, beside `sources` on her battlefield. The scenario
+    /// says nothing of the cost.
+    fn phoenix<'a>(registry: &'a CardRegistry, sources: &str) -> (Game<'a>, Result) {
+        played(registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{vampire: Highborn Vampire}}{sources}]\n    \
+             graveyard: [{{phoenix: Flamewake Phoenix}}]\n  bob: {{}}\nsteps:\n  \
+             - pass_until: beginning_of_combat\n  - expect: {{stack: [{{trigger: phoenix}}]}}\n  \
+             - pass_until: stack_empty\n  - expect: {{phoenix: {{zone: graveyard}}}}\n"))
+    }
+
+    /// A cost the player has no way to pay has one answer, and the scenario
+    /// need not give it: nothing of Alice's makes red mana, whether she has
+    /// no mana ability, a Plains, a creature that taps for green, or a Signet
+    /// with nothing to pay its {1}. Nothing is tapped for it.
+    #[test]
+    fn a_cost_nobody_can_pay_is_declined() {
+        let registry = registry();
+        for sources in ["", ", Plains", ", Plains, Forest, Llanowar Elves", ", Boros Signet"] {
+            let (game, stop) = phoenix(&registry, sources);
+            assert_eq!(stop, Ok(()), "{sources}");
+            assert!(game.state.objects.iter().all(|o| !o.status.tapped), "{sources}: something is tapped");
+        }
+    }
+
+    /// A cost the player could pay is theirs to decide, so a scenario that
+    /// says nothing stops there. The red mana may come from a land, a
+    /// creature, an artifact to sacrifice, one of a land's two colors, or a
+    /// Signet that the Plains pays for: the engine's mana abilities are
+    /// tried, not the lands.
+    #[test]
+    fn a_cost_somebody_can_pay_is_still_asked() {
+        let registry = registry();
+        for sources in [", Mountain", ", Plains, Iron Myr", ", Lotus Petal",
+                        ", Plains, Battlefield Forge", ", Plains, Boros Signet"] {
+            let (game, stop) = phoenix(&registry, sources);
+            assert_eq!(stop, Err(Prompt("OptionalCost asked of alice".into())), "{sources}");
+            assert!(game.state.objects.iter().all(|o| !o.status.tapped), "{sources}: something is tapped");
+        }
+    }
+
+    /// "You may sacrifice another creature or artifact" is one question and
+    /// then a pick: Comet Crawler, a 2/3, gets +2/+0 for it. `sacrifice` answers
+    /// both, an empty list says no, and what the pick does not offer is
+    /// refused there. Without it the scenario has not said.
+    #[test]
+    fn what_to_sacrifice_says_yes_to_you_may_sacrifice() {
+        let registry = registry();
+        let crawler = |choices: &str, then: &str| played(&registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{crawler: Comet Crawler}}, {{a: Bear Cub}}, {{b: Bear Cub}}]\n  \
+             bob:\n    battlefield: [{{c: Bear Cub}}]\nsteps:\n  - attack: [crawler]\n  \
+             - pass_until: stack_empty{choices}\n  - expect: {then}\n")).1;
+        let alice = |answer: &str| format!("\n    choices: {{alice: {{{answer}}}}}");
+        assert_eq!(crawler(&alice("sacrifice: [b]"),
+            "{a: {zone: battlefield}, b: {zone: graveyard}, crawler: {power: 4}}"), Ok(()));
+        assert_eq!(crawler(&alice("sacrifice: []"),
+            "{a: {zone: battlefield}, b: {zone: battlefield}, crawler: {power: 2}}"), Ok(()));
+        assert_eq!(crawler(&alice("sacrifice: [c]"), "{}"), Err(Fail("refused sacrifice [\"c\"]".into())));
+        assert_eq!(crawler("", "{}"), Err(Prompt("YesNo asked of alice".into())));
+    }
+
+    /// The same for a cost that is not optional. Bob's Stab is countered by
+    /// Cackling Prowler's ward {2} when one Swamp is left to him, and with
+    /// two left he is asked.
+    #[test]
+    fn ward_nobody_can_pay_is_not_asked_about() {
+        let registry = registry();
+        let stab = |left: usize| played(&registry, &format!(
+            "setup:\n  alice:\n    battlefield: [{{prowler: Cackling Prowler}}]\n  bob:\n    \
+             battlefield: [{{first: Swamp}}, {{card: Swamp, count: {left}}}]\n    hand: [{{stab: Stab}}]\n\
+             steps:\n  - pass: alice\n  - cast: {{card: stab, targets: [prowler], pay: [first]}}\n  \
+             - pass_until: stack_empty\n  \
+             - expect: {{stab: {{zone: graveyard}}, prowler: {{zone: battlefield, power: 4, toughness: 3}}}}\n")).1;
+        assert_eq!(stab(1), Ok(()));
+        assert_eq!(stab(2), Err(Prompt("PayOrDecline asked of bob".into())));
+    }
+
+    /// Past [`WAYS_TRIED`] nothing is known, and the scenario has to say.
+    #[test]
+    fn too_many_ways_to_try_are_not_guessed() {
+        let registry = registry();
+        assert_eq!(phoenix(&registry, ", {card: Plains, count: 12}").1, Ok(()));
+        assert_eq!(phoenix(&registry, ", {card: Plains, count: 13}").1,
+            Err(Prompt("OptionalCost asked of alice".into())));
     }
 
     const GOBLIN: &str = "{token: true, name: Goblin Token, controller: alice}";

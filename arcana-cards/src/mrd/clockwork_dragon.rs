@@ -6,15 +6,15 @@
 //! * This creature enters with six +1/+1 counters on it.
 //! * Whenever this creature attacks or blocks, remove a +1/+1 counter
 //!   from it at end of combat. (No combined attacks-or-blocks trigger
-//!   variant exists, so this is modeled as two triggers — one per side;
-//!   the "remove a counter at end of combat" delayed action has no
-//!   expressible Effect/DelayedAction variant — effect GAP'd.)
+//!   variant exists, so this is two triggers, one per side, each
+//!   scheduling the removal for the next end of combat,
+//!   `DelayedWhen::NextEndOfCombat`.)
 //! * `{3}`: Put a +1/+1 counter on this creature.
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -56,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: remove_counter_end_of_combat,
+                effect: remove_counter_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -65,7 +65,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 3,
                 trigger_condition: TriggerCondition::SelfBlocks,
                 intervening_if: None,
-                effect: remove_counter_end_of_combat,
+                effect: remove_counter_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -87,15 +87,33 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn remove_counter_end_of_combat(
+/// "Remove a +1/+1 counter from it at end of combat."
+fn remove_counter_at_end_of_combat(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "remove a +1/+1 counter from it at end of combat" — a delayed
-    // counter-removal at end of combat is not expressible (no matching
-    // DelayedAction / Effect variant).
-    Vec::new()
+    vec![Effect::ScheduleDelayedEffect {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        effect: remove_counter,
+    }]
+}
+
+/// The delayed ability, at end of combat: the creature it was made for loses the
+/// counter. One that has left the battlefield since is a new object and is
+/// not touched (CR 400.7).
+fn remove_counter(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::RemoveCounters {
+        target: trig.source,
+        kind: CounterKind::PlusOnePlusOne,
+        count: 1,
+    }]
 }
 
 fn add_one_counter(

@@ -3,16 +3,16 @@
 //! Worldsoul Colossus — `{X}{G}{W}` 0/0 Creature — Elemental.
 //!
 //! Oracle:
-//! * Convoke (keyword) — NOT in the usable KeywordAbility surface; GAP.
+//! * Convoke (keyword); what it pays counts toward X.
 //! * "This creature enters with X +1/+1 counters on it." →
 //!   `EntersWithSpec::CountersFromX { kind: PlusOnePlusOne }`.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
-// GAP keyword: Convoke is not in the usable KeywordAbility surface.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Worldsoul Colossus");
@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(0)),
         toughness: Some(PtValue::Fixed(0)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

@@ -4,11 +4,11 @@
 //! Ingest (combat damage to a player → that player exiles the top card of
 //! their library) and "This creature can't be blocked."
 //!
-//! Devoid → the card is colorless. Ingest and the can't-be-blocked static are
-//! GAP'd (see notes below).
+//! Devoid → the card is colorless. Ingest is GAP'd (see the note below).
 
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -32,10 +32,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: Ingest ("deals combat damage to a player → that player exiles the
     // top card of their library") — there is no exile-top-of-library effect
     // targeting a player (Mill goes to graveyard, not exile).
-    // GAP: "This creature can't be blocked" is a pure can't-be-blocked static
-    // with no trigger/activation hook to attach CantBeBlocked to.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(unblockable))
 }

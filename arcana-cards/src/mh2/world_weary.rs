@@ -3,11 +3,9 @@
 //! World-Weary — `{3}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -4/-4. Basic landcycling {1}{B}."
 //!
-//! The -4/-4 is an ETB-installed `attached_pt`. Basic landcycling is the
-//! type-search variant of Cycling; per convention it is emitted as the generic
-//! `Cycling({1}{B})` keyword (the basic-land search is not separately modeled).
+//! The -4/-4 is an ETB-installed `attached_pt`.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -31,8 +29,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::black(),
         types: TypeLine::ENCHANTMENT.into(),
         subtypes,
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{1}{B}").expect("valid cost"),
+            CyclingFor::BASIC_LAND,
         )],
         ..Default::default()
     };

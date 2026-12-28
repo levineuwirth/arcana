@@ -4,13 +4,10 @@
 //! "When this creature attacks or blocks, put it on top of its
 //! owner's library at end of combat."
 //!
-//! Note: "attacks or blocks" requires two triggers; only one
-//! TriggeredAbilityDef is supported. Using SelfAttacks as primary;
-//! adding a GAP note for the blocks trigger.
-//! "at end of combat" — DelayedAction with NextEndStep is the closest
-//! available; no EndOfCombat DelayedWhen variant exists.
+//! Two triggers (SelfAttacks, SelfBlocks), each scheduling the move for the
+//! next end of combat (`DelayedWhen::NextEndOfCombat`).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -41,11 +38,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: "attacks or blocks" — only one trigger registered;
-                // SelfBlocks trigger not included.
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: on_attacks,
+                effect: top_at_end_of_combat,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfBlocks,
+                intervening_if: None,
+                effect: top_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -53,9 +57,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_attacks(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "at end of combat" — no EndOfCombat DelayedWhen variant;
-    // using PutOnTopOfLibrary directly (fires at end of step not
-    // end of combat).
+/// "Put it on top of its owner's library at end of combat."
+fn top_at_end_of_combat(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ScheduleDelayedEffect {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        effect: put_on_top,
+    }]
+}
+
+/// The delayed ability, at end of combat. One that has left the battlefield
+/// since is a new object and is not touched (CR 400.7).
+fn put_on_top(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
     vec![Effect::PutOnTopOfLibrary { target: trig.source }]
 }

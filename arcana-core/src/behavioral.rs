@@ -255,7 +255,8 @@ fn probe_triggered_seeing(
         // dead card there) and for graveyard-zone abilities (Lingering
         // Phantom: "when you cast …, return THIS from your graveyard").
         let from_graveyard = matches!(ability.trigger_condition,
-            crate::triggers::TriggerCondition::SelfDies)
+            crate::triggers::TriggerCondition::SelfDies
+            | crate::triggers::TriggerCondition::SelfPutIntoGraveyardFromBattlefield)
             || (ability.trigger_zones.iter().any(|z| matches!(z, Zone::Graveyard(_)))
                 && !ability.trigger_zones.iter().any(|z| matches!(z, Zone::Battlefield)));
         let src_zone = if from_graveyard { Zone::Graveyard(0) } else { Zone::Battlefield };
@@ -281,8 +282,9 @@ fn probe_triggered_seeing(
         // (Saga lore counter, transform, combat, death, cast, …) so it
         // fires faithfully; falls back to a generic ETB for execution
         // (panic-catching) when the condition can't be synthesized.
-        let synth = counter.or_else(||
-            synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy));
+        let synth = counter
+            .or_else(|| synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy))
+            .or_else(|| cycled_event(&ability.trigger_condition, &state, src));
         let event = synth.clone().unwrap_or(
             crate::events::GameEvent::EntersBattlefield {
                 object_id: src, from_zone: Zone::Stack, was_cast: true,
@@ -316,6 +318,16 @@ fn probe_triggered_seeing(
     out
 }
 
+/// The cycling of `source`, if that is what the condition function in `cond`
+/// asks for ([`crate::triggers::you_cycled`] and its like).
+fn cycled_event(
+    cond: &crate::triggers::TriggerCondition, state: &GameState, source: ObjectId,
+) -> Option<crate::events::GameEvent> {
+    let crate::triggers::TriggerCondition::Custom(asks) = cond else { return None };
+    let event = crate::events::GameEvent::Cycled { player: 0, object_id: source };
+    asks(&event, state, source).then_some(event)
+}
+
 /// Synthesize a [`crate::events::GameEvent`] that fires `cond` on
 /// `source`, so the trigger resolves faithfully in the probe. `None`
 /// when the condition can't be reproduced (Custom predicates, or filters
@@ -337,6 +349,10 @@ fn synth_event(
         TC::SelfEntersBattlefield | TC::SelfEntersBattlefieldUntapped =>
             GE::EntersBattlefield { object_id: source, from_zone: Zone::Stack, was_cast: true },
         TC::SelfDies => GE::Dies { object_id: source },
+        // The probe's source is already in the graveyard under its own id.
+        TC::SelfPutIntoGraveyardFromBattlefield => GE::ZoneChange {
+            object_id: source, from: Zone::Battlefield, to: Zone::Graveyard(controller),
+            new_id: source, cause: crate::events::MoveCause::StateBasedAction },
         TC::SelfLeavesBattlefield => GE::LeavesBattlefield {
             object_id: source, destination: Zone::Graveyard(controller) },
         TC::SelfAttacks => GE::CreatureAttacks {
@@ -629,7 +645,8 @@ pub fn noop_mechanisms(reg: &CardRegistry, card_id: CardId) -> Vec<(&'static str
             ..Default::default()
         };
         let from_graveyard = matches!(ability.trigger_condition,
-            crate::triggers::TriggerCondition::SelfDies)
+            crate::triggers::TriggerCondition::SelfDies
+            | crate::triggers::TriggerCondition::SelfPutIntoGraveyardFromBattlefield)
             || (ability.trigger_zones.iter().any(|z| matches!(z, Zone::Graveyard(_)))
                 && !ability.trigger_zones.iter().any(|z| matches!(z, Zone::Battlefield)));
         let src_zone = if from_graveyard { Zone::Graveyard(0) } else { Zone::Battlefield };
@@ -644,8 +661,9 @@ pub fn noop_mechanisms(reg: &CardRegistry, card_id: CardId) -> Vec<(&'static str
         let stack_spell = add_dummy_stack_spell(&mut state);
         let dummy = first_battlefield_creature(&state, 0);
         let targets = selection_for(&state, &ability.target_requirements, dummy, stack_spell);
-        let synth = counter.or_else(||
-            synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy));
+        let synth = counter
+            .or_else(|| synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy))
+            .or_else(|| cycled_event(&ability.trigger_condition, &state, src));
         let event = synth.clone().unwrap_or(crate::events::GameEvent::EntersBattlefield {
             object_id: src, from_zone: Zone::Stack, was_cast: true });
         let pt = crate::triggers::PendingTrigger {
@@ -961,7 +979,8 @@ fn make_tribal_creature(state: &mut GameState, owner: PlayerId, zone: Zone,
         toughness: Some(PtValue::Fixed(2)),
         keywords: vec![
             KA::Flying, KA::Shadow, KA::Horsemanship, KA::Defender,
-            KA::Deathtouch, KA::Reach, KA::Trample,
+            KA::Deathtouch, KA::Reach, KA::Trample, KA::Toxic(1), KA::Modular(1),
+            KA::Cycling(crate::mana::ManaCost::default()),
         ],
         ..Default::default()
     };

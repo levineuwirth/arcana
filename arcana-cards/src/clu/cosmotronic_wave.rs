@@ -2,11 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Cosmotronic Wave — `{3}{R}` sorcery. "Cosmotronic Wave deals 1 damage
 //! to each creature your opponents control. Creatures your opponents
-//! control can't block this turn." The can't-block clause has no catalog
-//! Effect, so only the damage is emitted.
+//! control can't block this turn." The second sentence is a filtered
+//! restriction until end of turn, so it also holds a creature that arrives
+//! later (CR 611.2c).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -36,18 +38,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "can't block this turn" has no catalog Effect variant.
-    let targets = script::ids_matching(
-        state,
-        &ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
-        entry.controller,
-    );
-    vec![Effect::ForEach {
-        targets,
-        effect: Box::new(Effect::DealDamage {
-            source: entry.source,
-            target: DamageTarget::Object(NULL_OBJECT_ID),
-            amount: 1,
-        }),
-    }]
+    let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
+    vec![
+        Effect::ForEach {
+            targets: script::ids_matching(state, &theirs, entry.controller),
+            effect: Box::new(Effect::DealDamage {
+                source: entry.source,
+                target: DamageTarget::Object(NULL_OBJECT_ID),
+                amount: 1,
+            }),
+        },
+        // "Creatures your opponents control can't block this turn."
+        // A rule for the turn, not a change to the creatures there: it also
+        // holds one that arrives later (CR 611.2c).
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::filtered_cant_block(entry.source, theirs, Duration::EndOfTurn),
+        },
+    ]
 }

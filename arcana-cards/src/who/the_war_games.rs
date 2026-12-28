@@ -6,8 +6,9 @@
 //! II, III — Put a +1/+1 counter on each Warrior creature.
 //! IV — You may exile a nontoken creature you control. When you do, exile all
 //!      Warriors.
-//! GAP: Chapter I "tokens goaded while Saga on BF" continuous goad not
-//! expressible. GAP: Chapter IV "exile all Warriors" conditional not
+//! GAP: Chapter I "The tokens are goaded for as long as this Saga remains
+//! on the battlefield" — the effect that creates them can't name them
+//! afterwards. They do enter tapped. GAP: Chapter IV "exile all Warriors" conditional not
 //! expressible cleanly.
 
 use arcana_core::effects::{Effect, TokenDefinition};
@@ -118,11 +119,12 @@ fn chapter_i(state: &GameState, _trig: &PendingTrigger, reg: &CardRegistry) -> V
                 abilities: vec![],
             }
         };
-        // GAP: tokens should enter tapped; CreateToken doesn't support that
-        // GAP: tokens should be goaded while Saga is on BF — not expressible
-        effects.push(Effect::CreateToken { controller: p, token: make_warrior() });
-        effects.push(Effect::CreateToken { controller: p, token: make_warrior() });
-        effects.push(Effect::CreateToken { controller: p, token: make_warrior() });
+        // GAP: "The tokens are goaded for as long as this Saga remains on
+        // the battlefield" — a created token's id isn't known to the effect
+        // that creates it, so nothing can goad it.
+        effects.push(Effect::CreateTokenTapped { controller: p, token: make_warrior() });
+        effects.push(Effect::CreateTokenTapped { controller: p, token: make_warrior() });
+        effects.push(Effect::CreateTokenTapped { controller: p, token: make_warrior() });
     }
     effects
 }

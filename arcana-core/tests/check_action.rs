@@ -13,7 +13,7 @@ use std::sync::OnceLock;
 use arcana_core::actions::{
     Action, AdditionalCostPayment as Paid, CardDestination, CastFace, CastModifier, ChoiceAction, ChoiceContext,
     ChoiceKind, ChoiceResponse, ConvokeAssignment, ConvokePayment, CostReductions, DeclineConsequence,
-    ManaAssignment, ManaPaymentPlan, OptionalPaymentKind,
+    ManaAssignment, ManaPaymentPlan, OptionalPaymentKind, WaitingTrigger,
 };
 use arcana_core::combat::{
     AttackerDeclaration, BlockerDeclaration, DamageAssignment, DefendingEntity, PendingDamagePass,
@@ -447,11 +447,18 @@ fn an_answer_is_one_that_can_be_chosen() {
     let counters = |distribution| ChoiceResponse::DistributeCounters { distribution };
     let two_cards = ChoiceKind::OrderCards { cards: vec![a, b], allowed: vec![Top] };
     let three_counters = ChoiceKind::DistributeCounters { among: vec![a, b], total: 3, kind: CounterKind::PlusOnePlusOne };
+    let two_waiting = ChoiceKind::NextTrigger {
+        options: [a, b].iter().enumerate().map(|(at, &source)| WaitingTrigger { source, trigger_id: 1, at: vec![at] }).collect(),
+    };
     for (kind, response, why) in [
         (ChoiceKind::PickPlayer { candidates: vec![1] }, ChoiceResponse::PickPlayer { picked: 0 }, "a player who can't be picked"),
         (ChoiceKind::PickPlayer { candidates: vec![1] }, ChoiceResponse::PickPlayer { picked: 1 }, ""),
         (ChoiceKind::ChooseTriggerMode { source: a, modes: vec![(1, "one".into())] },
             ChoiceResponse::ChooseTriggerMode { mode: 0 }, "a mode that can't be chosen"),
+        (two_waiting.clone(), ChoiceResponse::NextTrigger { pick: 2 }, "no such ability is waiting"),
+        (two_waiting.clone(), ChoiceResponse::NextTrigger { pick: usize::MAX }, "no such ability is waiting"),
+        (two_waiting.clone(), ChoiceResponse::ChooseTriggerMode { mode: 1 }, "it answers another kind of choice"),
+        (two_waiting, ChoiceResponse::NextTrigger { pick: 1 }, ""),
         (ChoiceKind::PayOrDecline { cost: cost.clone(), on_decline: skip.clone() },
             ChoiceResponse::PayOrDecline { pay: true }, "the player can't pay"),
         (ChoiceKind::PayOrDecline { cost, on_decline: skip }, ChoiceResponse::PayOrDecline { pay: false }, ""),

@@ -70,15 +70,50 @@ before. The message prints the lines to add, remove or replace.
 - Permanents are placed on the battlefield and do not enter it, so nothing
   that triggers on entering happens. Static abilities that a card installs
   through such a trigger are installed all the same.
+- A token in a setup (`token_of: Dragon Fodder`) is the one its maker's card
+  file makes, faults and all: some files make a Food that cannot be eaten.
+  `tokens.rs` runs the maker's abilities in a scratch game to get it. A maker
+  that makes none there, or several kinds without a `token_name`, leaves the
+  scenario unsupported.
 - An answer in a scenario's `choices` that the engine never asks for makes
-  the scenario `partial`. That can be an engine fault: Arcana does not ask in
-  what order triggers go on the stack.
+  the scenario `partial`. That can be an engine fault.
+- `trigger_order` lists abilities with the last one put on the stack first,
+  as the stack is read. Arcana asks for one at a time, does not ask about
+  alike ones, and with no order given takes its own. An order it had no
+  question for counts as used if every ability it names went on the stack.
 - `targets` follow the card's words in order, but the targets of one
   "target" ("two target creatures") have no order (601.2c, 115.3): any
   order names the same set.
+- `activate` names an ability by the `line` of the card that prints it. The
+  registry has no lines, so `printed.tsv` has them for each card with several
+  activated abilities, and for one whose only ability is not the one asked
+  for. Without a row the scenario is `which ability`. When a card file gains
+  or loses an ability, or a new card needs a row, count the lines of its
+  Oracle text, across faces, and write the line of each ability in the file's
+  order; list a printed ability that the file lacks under `missing`.
+- `cast` names a mode by its place among the card's bullets. `printed.tsv` has
+  that too, under `modes`: Kolaghan's Command has its four in another order in
+  its card file. A modal spell without a row, or cast without a `mode`, is
+  `which mode`.
+- `activate.sacrifice` is all that pays the cost, the source too when it is
+  what a "sacrifice a creature" takes; "sacrifice this" is not named. If the
+  scenario names nothing and there is a choice, it is `which sacrifice`.
+- One printed ability can be several in the engine, one to a color. If more
+  than one of them could be meant, the scenario stays `which ability`.
 - The engine does not say what a pick is for, so a `sacrifice` answer fits
   any pick that offers those cards.
+- "You may sacrifice a creature" is asked as yes or no and then as a pick.
+  `sacrifice` answers both: names say yes, and an empty list says no.
+- A cost the scenario says nothing of ("you may pay {R}", ward) is declined
+  when the player has no way to pay it, and is `prompt` when they have. No
+  way means that no use of the mana abilities the engine lists for them, from
+  any permanent and in any order, gets the payment listed. Past 4,096 sets of
+  them nothing is known and it is `prompt`.
 - A scenario with `step: start` begins with the opening hands drawn and the
   chooser asked who goes first. The engine lists one set of cards for the
   bottom of a library after a mulligan and takes any legal one, so a set is
   refused when the engine's check says so.
+- A scenario that starts in another step (`upkeep`, `draw`,
+  `beginning_of_combat`, `end`) starts with priority there: what triggers as
+  the step begins has not triggered. `pregame` is after the mulligans, with
+  the hands as given. Steps inside a combat stay unsupported.

@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Stoic Champion — `{W}{W}` 2/2 white Human Soldier.
 //! "Whenever a player cycles a card, this creature gets +2/+2 until end of turn."
-//!
-//! GAP: no "player cycles a card" trigger condition in the catalog. Using CardDiscarded
-//! as the closest approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -12,9 +9,8 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    a_player_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -41,10 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: no "cycle" trigger; using CardDiscarded as closest approximation.
-                trigger_condition: TriggerCondition::CardDiscarded {
-                    player: ControllerConstraint::Any,
-                },
+                trigger_condition: TriggerCondition::Custom(a_player_cycled),
                 intervening_if: None,
                 effect: on_cycle,
                 trigger_zones: vec![Zone::Battlefield],

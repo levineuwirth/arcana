@@ -1,17 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Auntie's Snitch — `{2}{B}` 3/1 Goblin Rogue. This creature can't block
-//! (self continuous static → GAP). Prowl {1}{B} (alternative-cost keyword,
-//! not expressible → GAP). Whenever a Goblin or Rogue you control deals
+//! Auntie's Snitch — `{2}{B}` 3/1 Goblin Rogue. This creature can't block.
+//! Prowl {1}{B} (alternative-cost keyword, not expressible → GAP). Whenever a
+//! Goblin or Rogue you control deals
 //! combat damage to a player, if this card is in your graveyard, you may
 //! return this card to your hand.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, TargetFilter, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -38,16 +39,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "This creature can't block" — a continuous self-static,
-    // not a trigger/activated ability.
-
     // Source: a Goblin or Rogue you control (subtype OR).
     let source_filter = arcana_core::targets::ObjectFilter::new()
         .with_subtypes_any(vec![goblin, rogue])
         .controlled_by(ControllerConstraint::You);
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(cant_block)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {

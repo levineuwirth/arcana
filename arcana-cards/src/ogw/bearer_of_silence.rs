@@ -4,20 +4,22 @@
 //!
 //! Devoid (the card is colorless).
 //! "When you cast this spell, you may pay {1}{C}. If you do, target opponent
-//!  sacrifices a creature." — a cast trigger with an optional payment; there is
-//!  no matching trigger condition for "when you cast this spell" (GAP).
+//!  sacrifices a creature." — a cast trigger from the stack
+//!  (`script::is_own_cast`) with an optional payment when it resolves.
 //! Flying — wired as a base keyword.
-//! "This creature can't block." — WIRED as an ETB-installed self-restriction
-//!  `ContinuousEffect::cant_block(source, source, …)`, lasting while Bearer of
-//!  Silence is on the battlefield (the self-restriction idiom: target =
-//!  trig.source).
+//! "This creature can't block." — a printed static.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -42,36 +44,50 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "When you cast this spell, you may pay {1}{C}. If you do, target
-    //      opponent sacrifices a creature." — a cast trigger with an optional
-    //      payment; no matching trigger condition for "when you cast this spell".
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            // "This creature can't block." installed on ETB as a self-restriction.
+            .with_static(cant_block)
+            // "When you cast this spell, you may pay {1}{C}. If you do, target
+            // opponent sacrifices a creature."
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
-                effect: install_cant_block,
-                trigger_zones: vec![Zone::Battlefield],
+                effect: may_pay_for_a_sacrifice,
+                trigger_zones: vec![Zone::Stack],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }
 
-/// Install "this creature can't block" anchored to Bearer of Silence itself,
-/// lasting while it remains on the battlefield.
-fn install_cant_block(
+/// "You may pay {1}{C}. If you do, target opponent sacrifices a creature."
+fn may_pay_for_a_sacrifice(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::cant_block(
-            trig.source,
-            trig.source,
-            Duration::WhileSourceOnBattlefield,
-        ),
+    let Some(TargetChoice::Player(opponent)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}{C}").expect("valid cost")),
+        then: Box::new(Effect::Sacrifice {
+            player: *opponent,
+            filter: ObjectFilter::creature(),
+            count: 1,
+        }),
+        else_effect: None,
     }]
 }

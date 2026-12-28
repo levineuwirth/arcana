@@ -4,8 +4,8 @@
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, create a 1/1 colorless Construct artifact creature
 //! token." The either-event trigger is modeled as TWO triggered
-//! abilities — SelfEntersBattlefield and SelfDies — sharing one token
-//! effect.
+//! abilities — SelfEntersBattlefield and
+//! SelfPutIntoGraveyardFromBattlefield — sharing one token effect.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: make_construct,
                 trigger_zones: vec![Zone::Battlefield],

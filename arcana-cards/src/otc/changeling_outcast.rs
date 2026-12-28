@@ -4,21 +4,16 @@
 //! "Changeling (this card is every creature type.)
 //!  This creature can't block and can't be blocked."
 //!
-//! The "can't block / can't be blocked" static is modeled as an ETB trigger
-//! installing both restrictions on itself for as long as it's on the
-//! battlefield (Duration::WhileSourceOnBattlefield).
+//! "This creature can't block and can't be blocked" is one printed static of
+//! two parts.
 
-use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::effects::{KeywordAbility};
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Changeling Outcast");
@@ -38,29 +33,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block and can't be blocked."
+    let evasive = vec![
+        ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        ),
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::CantBeBlocked,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ];
     reg.register(
-        CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_evasion,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+        CardDefinition::new(name, chars).with_static(evasive),
     )
-}
-
-fn install_evasion(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![
-        Effect::CantBeBlocked {
-            target: trig.source,
-            duration: Duration::WhileSourceOnBattlefield,
-        },
-        Effect::ForbidBlocking {
-            target: trig.source,
-            duration: Duration::WhileSourceOnBattlefield,
-        },
-    ]
 }

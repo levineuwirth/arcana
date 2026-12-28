@@ -81,7 +81,7 @@ fn goad_their_creatures(
         effect: Box::new(Effect::Goad {
             target: NULL_OBJECT_ID,
             goader: trig.controller,
-            duration: Duration::EndOfTurn,
+            duration: Duration::UntilYourNextTurn(trig.controller),
         }),
     }]
 }

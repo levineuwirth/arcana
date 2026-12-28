@@ -6,13 +6,13 @@
 //!
 //! The ETB scry 2 runs in the fixed enters-battlefield trigger. The
 //! can't-attack / can't-block restriction is the Pacifism pair of
-//! `attached_cant_*` installs. "Its activated abilities can't be
-//! activated" has no attached-grant builder, so that clause is GAP'd.
+//! `attached_cant_*` parts, a printed static. "Its activated abilities can't
+//! be activated" has no attached-grant builder, so that clause is GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -35,8 +35,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack or block, and its activated abilities
+    // can't be activated."
+    let restriction = vec![
+        ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(restriction)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -61,18 +68,6 @@ fn etb_install(
         Effect::Scry {
             player: trig.controller,
             count: 2,
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
         },
     ]
 }

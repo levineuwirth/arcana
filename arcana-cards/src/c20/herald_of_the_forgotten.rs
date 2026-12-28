@@ -8,21 +8,10 @@
 //!   target permanent cards with cycling abilities from your graveyard
 //!   to the battlefield.
 //!
-//! Implemented: Flying keyword + the ETB reanimation trigger. The trigger
-//! takes "any number of" target cards in the controller's graveyard
-//! (`TargetCount::Any`) and returns each chosen card to the battlefield
-//! (`ReturnFromGraveyardToBattlefield`, one per chosen target, wrapped in
-//! a `Sequence`).
-//!
-//! GAPs (target-filter refinements that aren't expressible, so the
-//! requirement targets any graveyard card):
-//! * "if you cast it" — cast-vs-otherwise-entering intervening-if is not
-//!   an available condition predicate.
-//! * "permanent cards with cycling abilities" — `ObjectFilter` cannot
-//!   express "has a cycling ability", so the cycling restriction (and the
-//!   permanent-card narrowing) is dropped.
+//! It takes "any number of" target cards (`TargetCount::Any`) and returns each
+//! chosen card to the battlefield.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -31,7 +20,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -56,24 +45,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: intervening-if — "if you cast it" (cast-vs-entered gate) is not
-    // an available condition predicate; the trigger fires on any entry.
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
                 intervening_if: None,
                 effect: etb_reanimate_targets,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    // GAP: cannot filter "permanent card with a cycling
-                    // ability" — any graveyard card is targetable.
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::permanent(),
+                        filter: ObjectFilter::permanent()
+                            .with_keyword_kind(KeywordKind::Cycling),
                     },
                     count: TargetCount::Any,
                     controller: Some(ControllerConstraint::You),

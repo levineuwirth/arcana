@@ -11,11 +11,12 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::TokenDefinition;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -68,8 +69,6 @@ fn make_mercenary_token(
     let merc = reg.interner().lookup("Mercenary").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(merc);
-    // GAP: the token's printed "This creature can't block" static is not
-    // expressible — the token is minted without that restriction.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -81,6 +80,11 @@ fn make_mercenary_token(
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

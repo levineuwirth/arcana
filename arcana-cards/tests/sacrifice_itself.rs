@@ -35,7 +35,7 @@ const ANOTHER: &[&str] = &[
     "Izoni, Thousand-Eyed", "Jarad, Golgari Lich Lord", "Jerren, Corrupted Bishop",
     "June, Bounty Hunter", "Junkyard Genius", "Kalitas, Traitor of Ghet",
     "Keskit, the Flesh Sculptor", "Kheru Bloodsucker", "Knight of the Last Breath",
-    "Koma and Toski, Compleated", "Koma, Cosmos Serpent", "Kumena, Tyrant of Orazca",
+    "Koma, Cosmos Serpent", "Kumena, Tyrant of Orazca",
     "Lord of the Forsaken", "Metalhead", "Mold Folk", "Mondrak, Glory Dominus",
     "Nita, Forum Conciliator", "Nyxborn Behemoth", "Old Flitterfang", "Phyrexian Warhorse",
     "Pious Evangel", "Popular Egotist", "Prossh, Skyraider of Kher", "Rakdos, the Muscle",
@@ -287,8 +287,8 @@ fn a_card_pays_with_itself_unless_it_says_another() {
     // artifact creature, which Slobad is not, so its cost was never counted.
     // 222 since A1.5md: Rune-Brand Juggler asks for a suspected creature, which
     // it is not here, and Viscerid Drone's two costs, a creature "and a Swamp",
-    // are left out.
-    assert_eq!((paid, kept), (222, 246), "both seats, every cost the card's own type could pay");
+    // are left out; 244 since Koma and Toski's ability is, for its effect.
+    assert_eq!((paid, kept), (222, 244), "both seats, every cost the card's own type could pay");
     not_offered.sort(); not_offered.dedup();
     assert_eq!(not_offered, NOT_OFFERED);
 }

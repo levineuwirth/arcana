@@ -267,16 +267,15 @@ pub enum Effect {
     // --- tokens / copies ---------------------------------------------------
     CreateToken { controller: PlayerId, token: TokenDefinition },
     /// Like [`Self::CreateToken`] but additionally schedules a
-    /// one-shot [`crate::triggers::DelayedTrigger`] that destroys the
+    /// one-shot [`crate::triggers::DelayedTrigger`] that sacrifices the
     /// newly-created token at the beginning of the next end step.
     /// Solves the "create N tokens, sacrifice them at end of turn"
     /// shape (Thatcher Revolt / Lithobraking / Goblin Sleigh-Ride),
     /// which a generated resolver can't express via plain
     /// [`Self::CreateToken`] + [`Self::DelayedAction`] because the
-    /// token id isn't visible to the resolver. Sacrifice is routed
-    /// through `DestroyPermanent` — token-faithful (the token ceases
-    /// on the SBA tick after it hits the graveyard) and consistent
-    /// with `DelayedAction::Sacrifice`.
+    /// token id isn't visible to the resolver. The sacrifice is
+    /// `DelayedAction::Sacrifice`'s: the creating player sacrifices the
+    /// token if they still control it (CR 701.21a).
     CreateTokenSacEot { controller: PlayerId, token: TokenDefinition },
     /// Like [`Self::CreateToken`] but the token enters TAPPED (without
     /// attacking, and without firing "becomes tapped" triggers). Token
@@ -586,8 +585,9 @@ pub enum Effect {
     /// CR 702.21a — Ward trigger resolution: push a
     /// [`crate::actions::ChoiceKind::PayOrDecline`] to `caster`. On
     /// decline, `counter_target` (the targeting spell/ability's stack
-    /// entry id) is countered. Emitted by the synthesized Ward trigger
-    /// handler ([`crate::engine::WARD_TRIGGER_ID`] dispatch).
+    /// entry id) is countered. If that has left the stack, there is nothing
+    /// to counter and nothing is asked. Emitted by the synthesized Ward
+    /// trigger handler ([`crate::engine::WARD_TRIGGER_ID_BASE`] dispatch).
     WardPrompt {
         caster: PlayerId,
         cost: crate::mana::ManaCost,
@@ -999,12 +999,11 @@ pub enum Effect {
 
     // --- combat-like -------------------------------------------------------
     Fight { a: ObjectId, b: ObjectId },
-    /// CR 701.38 — Goad `target`. Until `duration` expires, the
-    /// creature must attack each combat if able and must attack a
-    /// player other than `goader` if able. Phase 1 honors the
-    /// "can't attack goader" restriction in the legal-action
-    /// enumerator; the "must attack if able" requirement is a
-    /// TODO(agent-hint) until the decision layer surfaces it.
+    /// CR 701.15 — Goad `target`. Until `duration` expires, the creature
+    /// attacks each combat if able and attacks a player other than
+    /// `goader` if able; the legal-action enumerator and the declaration
+    /// checker hold it to both. "Goad" lasts until the goader's next turn
+    /// (701.15a): `Duration::UntilYourNextTurn(goader)`.
     Goad { target: ObjectId, goader: PlayerId, duration: Duration },
     /// Pacifism-style restriction: `target` can't attack until
     /// `duration` expires.
@@ -1246,12 +1245,21 @@ impl DelayedWhen {
 /// generated resolver can emit it without fn pointers.
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum DelayedAction {
-    /// Sacrifice the source. Phase-1: routed through
-    /// [`Effect::DestroyPermanent`] — token-faithful (the dominant
-    /// "create … sacrifice at end of turn" case) but differs from a
-    /// true sacrifice for an indestructible nontoken; documented
-    /// simplification consistent with the engine's Phase-1 posture.
+    /// "Sacrifice it": the delayed ability's controller sacrifices the
+    /// source. A player can sacrifice only a permanent they control
+    /// (CR 701.21a), so nothing happens if it is another player's by then,
+    /// or has left the battlefield. For "its controller sacrifices it" use
+    /// [`Self::ItsControllerSacrifices`]; for "destroy it",
+    /// [`Self::Destroy`].
     Sacrifice,
+    /// "Its controller sacrifices it": whoever controls the source when
+    /// the delayed ability resolves sacrifices it (Basalt Golem, Celestial
+    /// Sword).
+    ItsControllerSacrifices,
+    /// "Destroy it": the source is destroyed, whoever controls it
+    /// (CR 701.8), so indestructible and regeneration apply as for any
+    /// destruction.
+    Destroy,
     /// Exile the source.
     Exile,
     /// Return the source to its owner's hand.
@@ -2445,6 +2453,7 @@ impl Effect {
             }
             Effect::WardPrompt { caster, cost, counter_target } => {
                 if !valid_player(state, *caster) { return; }
+                if !state.stack.iter().any(|e| e.id == *counter_target) { return; }
                 // Resolution of a Ward trigger. Push a PayOrDecline on
                 // the targeting spell's controller; a decline routes
                 // to CounterStackEntry on the original source.
@@ -2647,6 +2656,7 @@ impl Effect {
                         crate::triggers::GrantedTrigger {
                             def: (**ability).clone(),
                             duration: *duration,
+                            printed: false,
                         });
                 }
             }
@@ -3072,6 +3082,8 @@ fn install_delayed_action(
     let condition = when.condition();
     let effect_fn: crate::triggers::EffectFn = match action {
         DelayedAction::Sacrifice => delayed_sacrifice,
+        DelayedAction::ItsControllerSacrifices => delayed_controller_sacrifices,
+        DelayedAction::Destroy => delayed_destroy,
         DelayedAction::Exile => delayed_exile,
         DelayedAction::ReturnToHand => delayed_return_hand,
         DelayedAction::ReturnFromExileToBattlefield =>
@@ -3103,10 +3115,22 @@ fn install_delayed_action(
 // acts on the firing trigger's `source` (set to the scheduled object
 // id). Bare fns so they fit [`crate::triggers::EffectFn`].
 fn delayed_sacrifice(
+    s: &GameState, pt: &crate::triggers::PendingTrigger,
+    _r: &crate::registry::CardRegistry,
+) -> Vec<Effect> {
+    crate::script::sacrifice_it(s, pt.affected.unwrap_or(pt.source), pt.controller)
+}
+fn delayed_controller_sacrifices(
     _s: &GameState, pt: &crate::triggers::PendingTrigger,
     _r: &crate::registry::CardRegistry,
 ) -> Vec<Effect> {
     vec![Effect::SacrificePermanent { target: pt.affected.unwrap_or(pt.source) }]
+}
+fn delayed_destroy(
+    _s: &GameState, pt: &crate::triggers::PendingTrigger,
+    _r: &crate::registry::CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::DestroyPermanent { target: pt.affected.unwrap_or(pt.source) }]
 }
 fn delayed_exile(
     _s: &GameState, pt: &crate::triggers::PendingTrigger,
@@ -3333,7 +3357,7 @@ pub enum PickAction {
     Sacrifice,
     /// Exile the picked cards.
     Exile,
-    /// Destroy the picked permanents (CR 701.7 — regeneration and
+    /// Destroy the picked permanents (CR 701.8 — regeneration and
     /// indestructible apply via the normal destruction path).
     Destroy,
 }
@@ -3587,12 +3611,14 @@ impl TokenDefinition {
             is_fortification: false,
             // Tokens are never Sagas.
             saga_final_chapter: None,
+            lost_printed_abilities: false,
             every_creature_type: self.keywords.contains(
                 &KeywordAbility::Changeling),
             // Tokens aren't cast, so "can't be countered" never applies.
             cant_be_countered: false,
             cast_timing: None,
             static_abilities: (!statics.is_empty()).then(|| statics.into()),
+            enchant: None,
         }
     }
 }
@@ -3846,7 +3872,15 @@ pub enum KeywordAbility {
     // Returning / frequent
     Convoke, Delve, Improvise, Prowess, Affinity(SubtypeFilter),
     Equip(crate::mana::ManaCost), Enchant(EnchantFilter),
-    Cycling(crate::mana::ManaCost), Flashback(crate::mana::ManaCost),
+    /// CR 702.29a — Cycling. The payload is the mana in the cost. A cost of
+    /// another kind (Street Wraith pays 2 life) leaves it empty, and the card
+    /// file writes the ability, marked in
+    /// [`crate::registry::ActivationCost::cycling`].
+    Cycling(crate::mana::ManaCost),
+    /// CR 702.29e — Typecycling: "Plainscycling {2}", "Basic landcycling
+    /// {1}". Built with [`Self::typecycling`]; boxed to keep the enum small.
+    Typecycling(Box<Typecycling>),
+    Flashback(crate::mana::ManaCost),
     Kicker(crate::mana::ManaCost), Madness(crate::mana::ManaCost),
     Morph(crate::mana::ManaCost), Manifest,
     // Set-specific (extensible)
@@ -3867,6 +3901,74 @@ pub enum KeywordAbility {
     /// [`crate::keywords::cascade_trigger_def`].
     Cascade,
     Custom { name: String, implementation: KeywordImpl },
+}
+
+/// A keyword whatever its number or cost, as a card asks for it: "with
+/// toxic", "with a cycling ability". [`KeywordAbility`] compares both.
+///
+/// Only keywords that the cards printing them carry are here. Most cards with
+/// kicker, foretell or madness don't, and a filter for one would miss them
+/// without a word. `Cycling` includes typecycling (CR 702.29f).
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
+pub enum KeywordKind { Toxic, Modular, Cycling, Flashback }
+
+impl KeywordKind {
+    /// Is `keyword` of this kind?
+    pub fn includes(self, keyword: &KeywordAbility) -> bool {
+        match self {
+            Self::Toxic => matches!(keyword, KeywordAbility::Toxic(_)),
+            Self::Modular => matches!(keyword, KeywordAbility::Modular(_)),
+            Self::Cycling => matches!(keyword,
+                KeywordAbility::Cycling(_) | KeywordAbility::Typecycling(_)),
+            Self::Flashback => matches!(keyword, KeywordAbility::Flashback(_)),
+        }
+    }
+}
+
+impl KeywordAbility {
+    /// "[Type]cycling [cost]" (CR 702.29e).
+    pub fn typecycling(cost: crate::mana::ManaCost, find: CyclingFor) -> Self {
+        Self::Typecycling(Box::new(Typecycling { cost, find }))
+    }
+}
+
+/// The cost of a typecycling ability, and what it searches for.
+#[derive(Clone, Debug, Hash, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Typecycling {
+    pub cost: crate::mana::ManaCost,
+    pub find: CyclingFor,
+}
+
+/// What a typecycling ability searches for: a subtype, or card types with
+/// any supertypes (CR 702.29e).
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum CyclingFor {
+    /// "Plainscycling", "Slivercycling": any card with the subtype, by its
+    /// interned name.
+    Subtype(SmallString),
+    /// "Basic landcycling", "Artifact landcycling": a card with every one of
+    /// these.
+    Types { supertypes: crate::types::SupertypeSet, types: crate::types::TypeLine },
+}
+
+impl CyclingFor {
+    pub const BASIC_LAND: Self = Self::Types {
+        supertypes: crate::types::SupertypeSet(crate::types::SupertypeSet::BASIC),
+        types: crate::types::TypeLine(crate::types::TypeLine::LAND),
+    };
+    pub const ARTIFACT_LAND: Self = Self::Types {
+        supertypes: crate::types::SupertypeSet(0),
+        types: crate::types::TypeLine(crate::types::TypeLine::ARTIFACT | crate::types::TypeLine::LAND),
+    };
+
+    /// The cards it finds.
+    pub fn filter(self) -> ObjectFilter {
+        match self {
+            Self::Subtype(subtype) => ObjectFilter::new().with_subtype_sym(subtype),
+            Self::Types { supertypes, types } =>
+                ObjectFilter::new().with_types(types).with_supertypes(supertypes),
+        }
+    }
 }
 
 /// Placeholder for keyword implementation details. Filled in once the
@@ -4214,6 +4316,7 @@ fn mint_one_token(
                     crate::triggers::GrantedTrigger {
                         def,
                         duration: crate::layers::Duration::WhileSourceOnBattlefield,
+                        printed: true,
                     });
             }
         }
@@ -4535,15 +4638,14 @@ fn install_regenerate_shield(state: &mut GameState, target: ObjectId) {
 }
 
 fn attach(state: &mut GameState, attacher: ObjectId, target: ObjectId) {
-    if state.objects.get(attacher).is_none()
-        || state.objects.get(target).is_none()
-    { return; }
-    // CR 701.3b: attaching a permanent to what it is already on does nothing.
-    if state.objects.get(attacher).unwrap().attached_to == Some(target) { return; }
-    // CR 702.16e — Protection prevents being enchanted/equipped by
-    // qualifying sources. Once Protection quality matching lands, it
-    // will gate this step; the detector is wired in `Protection` task.
-    if state.is_protected_from_attachment(target, attacher) {
+    let Some(attachment) = state.objects.get(attacher) else { return; };
+    // CR 701.3b: attaching a permanent to what it is already on does nothing,
+    // and it doesn't move onto what it can't be attached to. Nothing goes on
+    // what has protection from it (CR 702.16c, 702.16d).
+    if attachment.attached_to == Some(target)
+        || !crate::sba::can_be_attached(state, attachment, target)
+        || state.is_protected_from_attachment(target, attacher)
+    {
         return;
     }
     // Detach from prior target, if any.
@@ -4611,6 +4713,7 @@ fn create_emblem(
                     crate::triggers::GrantedTrigger {
                         def,
                         duration: crate::layers::Duration::Permanent,
+                        printed: true,
                     });
             }
         }
@@ -4653,6 +4756,9 @@ fn copy_spell_on_stack(
         src_obj.characteristics.clone());
     copy_obj.owner = copy_controller;
     copy_obj.is_spell_copy = true;
+    // A copy of a kicked spell is kicked (CR 707.10); its entry is cloned
+    // from the original's below.
+    copy_obj.kicked = src_obj.kicked;
     state.objects.insert(copy_obj);
     let mut copy = entry;
     copy.id = new_id;
@@ -8857,6 +8963,42 @@ mod tests {
         let eff = (t.effect)(&s, &pt, &crate::registry::CardRegistry::new());
         assert!(matches!(eff.as_slice(),
             [Effect::ExilePermanent { target: 7 }]));
+    }
+
+    /// "Sacrifice it" is for the delayed ability's controller to do, and a
+    /// player can sacrifice only what they control (CR 701.21a): a creature
+    /// another player has by then stays. "Its controller sacrifices it" and
+    /// "destroy it" do not ask who has it.
+    #[test]
+    fn a_delayed_sacrifice_is_only_of_a_permanent_you_control() {
+        let reg = crate::registry::CardRegistry::new();
+        let stays = |action: DelayedAction, controller_then: PlayerId| {
+            let mut s = GameState::new(2, 0);
+            let it = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+            Effect::DelayedAction {
+                source: it, controller: 0,
+                when: DelayedWhen::NextEndOfCombat, action,
+            }.execute(&mut s);
+            s.objects.get_mut(it).unwrap().controller = controller_then;
+            let t = s.delayed_triggers[0].clone();
+            assert!(matches!(t.condition, crate::triggers::TriggerCondition::StepBegins {
+                step: crate::turn::Step::EndCombat, .. }));
+            let pt = crate::triggers::PendingTrigger {
+                source: t.source, trigger_id: 0, controller: t.controller,
+                trigger_event: GameEvent::StepBegins { step: crate::turn::Step::EndCombat },
+                targets: crate::targets::TargetSelection::new(),
+                effect_override: None,
+                intervening_if: None,
+                affected: t.affected,
+            };
+            for e in (t.effect)(&s, &pt, &reg) { e.execute(&mut s); }
+            s.objects.get(it).is_some_and(|o| o.zone.is_battlefield())
+        };
+        assert!(!stays(DelayedAction::Sacrifice, 0), "yours: sacrificed");
+        assert!(stays(DelayedAction::Sacrifice, 1), "another player's: you can't");
+        assert!(!stays(DelayedAction::ItsControllerSacrifices, 1), "its controller can");
+        assert!(!stays(DelayedAction::Destroy, 0));
+        assert!(!stays(DelayedAction::Destroy, 1), "destroyed whoever has it");
     }
 
     #[test]

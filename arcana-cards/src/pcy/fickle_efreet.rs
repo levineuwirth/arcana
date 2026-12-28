@@ -5,14 +5,10 @@
 //! combat. If you lose the flip, an opponent gains control of this
 //! creature."
 //!
-//! GAP: trigger — "attacks or blocks" has no single TriggerCondition
-//! variant. We model only the `SelfAttacks` arm; the `SelfBlocks` arm
-//! requires a second TriggeredAbilityDef which is beyond the one-trigger
-//! shape. The "at end of combat" scheduling is also not captured (the
-//! FlipCoin fires at trigger resolution rather than delayed to end of
-//! combat).
+//! Two triggers (SelfAttacks, SelfBlocks), each scheduling the coin flip for
+//! the next end of combat (`DelayedWhen::NextEndOfCombat`).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -43,10 +39,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — only SelfAttacks; "or blocks" arm omitted (no combined variant).
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: attacks_flip_coin,
+                effect: flip_at_end_of_combat,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfBlocks,
+                intervening_if: None,
+                effect: flip_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -54,12 +58,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn attacks_flip_coin(
+/// "Flip a coin at end of combat."
+fn flip_at_end_of_combat(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ScheduleDelayedEffect {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        effect: flip_coin,
+    }]
+}
+
+/// The delayed ability: on a lost flip, an opponent gains control of this
+/// creature.
+fn flip_coin(
     state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // On a loss, an opponent gains control of this creature.
     let opponents = script::opponents(state, trig.controller);
     let opponent = match opponents.first() {
         Some(p) => *p,

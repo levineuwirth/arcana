@@ -1,12 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Conclave Phalanx — `{4}{W}` 2/4 Human Soldier.
-//! Convoke (a cast-time cost-reduction mechanic — not a modeled
-//! KeywordAbility variant, GAP'd).
+//! Convoke.
 //! "When this creature enters, you gain 1 life for each creature you
 //! control."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -35,8 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: Convoke — cast-time cost reduction, not a modeled keyword.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: MIT
 //! Kavu Primarch — `{3}{G}` 3/3 Kavu. Kicker {4}, Convoke.
 //! "If this creature was kicked, it enters with four +1/+1 counters on it."
-//! Kicker and Convoke are not in the usable KeywordAbility surface, and the
+//! Kicker is not in the usable KeywordAbility surface, and the
 //! kicked-enters-with-counters replacement is GAP'd.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -17,7 +18,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(kavu);
 
     // GAP: Kicker {4} — not a usable KeywordAbility variant.
-    // GAP: Convoke — not a usable KeywordAbility variant.
     // GAP: "If this creature was kicked, it enters with four +1/+1 counters on
     // it." — a kicker-gated enters-with-counters replacement, not expressible.
     let chars = Characteristics {
@@ -28,6 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

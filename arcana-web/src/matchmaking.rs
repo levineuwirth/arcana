@@ -20,6 +20,7 @@
 //! its thread and never crosses a thread boundary.
 
 use std::collections::{BTreeMap, HashMap};
+use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -34,7 +35,7 @@ use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
 
 use crate::{
-    contain, CombatSubmission, DeckIdentity, GameCore, PlayerProfile, StateResponse, Suggestion,
+    contain, CombatSubmission, DeckIdentity, GameCore, PayWish, PlayerProfile, StateResponse, Suggestion,
 };
 
 /// Code alphabet: uppercase, no visually-ambiguous glyphs (O/0, I/1/L).
@@ -74,6 +75,10 @@ struct SeatSlot {
     profile: PlayerProfile,
     identity: DeckIdentity,
     deck: Vec<CardId>,
+    /// The address the seat was taken from, for [`MAX_MATCHES_PER_ADDRESS`].
+    /// `None` for the host machine itself, and for a seat restored from disk:
+    /// a transcript does not keep it.
+    from: Option<IpAddr>,
 }
 
 impl SeatSlot {
@@ -84,6 +89,7 @@ impl SeatSlot {
             profile: PlayerProfile { name: String::new() },
             identity: DeckIdentity::default(),
             deck: Vec::new(),
+            from: None,
         }
     }
 }
@@ -156,6 +162,11 @@ struct PersistedMatch {
     /// The filled seats, in seat order: the host's alone while it is a lobby.
     seats: Vec<PersistedSeat>,
     actions: Vec<Action>,
+    /// Were the players asked to order their triggered abilities? Absent in a
+    /// transcript from before they were, which is replayed without
+    /// ([`GameRecord::asks_order`](arcana_core::record::GameRecord::asks_order)).
+    #[serde(default)]
+    asks_order: bool,
     /// Each seat's level, indexed by seat. Absent in transcripts written
     /// before it was persisted; a single level in those written while it was
     /// one per match, when it applied to both seats.
@@ -252,13 +263,15 @@ enum MatchCmd {
     State { seat: PlayerId, reply: oneshot::Sender<Result<StateResponse, String>> },
     Action { seat: PlayerId, index: usize, reply: oneshot::Sender<Result<StateResponse, String>> },
     Combat { seat: PlayerId, sub: CombatSubmission, reply: oneshot::Sender<Result<StateResponse, String>> },
-    AutoTap { seat: PlayerId, target: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
+    AutoTap { seat: PlayerId, target: ObjectId, wish: Option<PayWish>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Play { seat: PlayerId, plan: Vec<Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Activate { seat: PlayerId, source: ObjectId, keep: Option<Vec<ObjectId>>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Bottom { seat: PlayerId, ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
     SetAutoPass { seat: PlayerId, level: arcana_ai::session::AutoPass, stops: Option<Stops>, reply: oneshot::Sender<Result<StateResponse, String>> },
     PassUntil { seat: PlayerId, target: arcana_ai::session::PassUntil, reply: oneshot::Sender<Result<StateResponse, String>> },
-    Suggest { seat: PlayerId, deep: bool, reply: oneshot::Sender<Vec<Suggestion>> },
+    /// `held` is the asker's leave to have this worked out; it is given back
+    /// when the work is done, whether or not the asker is still there.
+    Suggest { seat: PlayerId, deep: bool, held: Box<dyn Send>, reply: oneshot::Sender<Vec<Suggestion>> },
 }
 
 /// Drives ONE match's [`GameCore`] on its own thread. Exits when the sender is
@@ -291,10 +304,10 @@ fn run_match(
                 let _ = reply.send(contain(&what,
                     || core.apply_combat_for(seat, sub).map_err(|e| e.to_string())));
             }
-            MatchCmd::AutoTap { seat, target, keep, reply } => {
-                let _ = reply.send(contain(&what, || match &keep {
+            MatchCmd::AutoTap { seat, target, wish, reply } => {
+                let _ = reply.send(contain(&what, || match &wish {
                     None => core.auto_tap_and_cast_for(seat, target),
-                    Some(keep) => core.ways_to_cast_keeping(seat, target, keep),
+                    Some(wish) => core.ways_to_cast_paying(seat, target, wish),
                 }.map_err(|e| e.to_string())));
             }
             MatchCmd::Play { seat, plan, reply } => {
@@ -324,15 +337,17 @@ fn run_match(
                 let _ = reply.send(contain(&what,
                     || Ok(core.pass_until_for(seat, target))));
             }
-            MatchCmd::Suggest { seat, deep, reply } => {
+            MatchCmd::Suggest { seat, deep, held, reply } => {
                 let _ = reply.send(
                     contain(&what, || Ok(core.suggest_for(seat, deep))).unwrap_or_default());
+                drop(held);
             }
         }
         if mutating {
             if let Some((path, meta)) = persist.as_ref() {
                 let mut pm = meta.clone();
                 pm.actions = core.record().actions.clone();
+                pm.asks_order = core.record().asks_order;
                 pm.auto_pass = [0, 1].map(|seat| core.auto_pass_for(seat).into());
                 pm.stops = [0, 1].map(|seat| core.stops_for(seat).code());
                 write_transcript(path, &pm, &what);
@@ -369,8 +384,8 @@ impl MatchSender {
     pub async fn combat(&self, seat: PlayerId, sub: CombatSubmission) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::Combat { seat, sub, reply }).await
     }
-    pub async fn auto_tap(&self, seat: PlayerId, target: ObjectId, keep: Option<Vec<ObjectId>>) -> Result<StateResponse, String> {
-        self.ask(|reply| MatchCmd::AutoTap { seat, target, keep, reply }).await
+    pub async fn auto_tap(&self, seat: PlayerId, target: ObjectId, wish: Option<PayWish>) -> Result<StateResponse, String> {
+        self.ask(|reply| MatchCmd::AutoTap { seat, target, wish, reply }).await
     }
     pub async fn play(&self, seat: PlayerId, plan: Vec<Action>) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::Play { seat, plan, reply }).await
@@ -391,9 +406,12 @@ impl MatchSender {
     ) -> Result<StateResponse, String> {
         self.ask(|reply| MatchCmd::PassUntil { seat, target, reply }).await
     }
-    pub async fn suggest(&self, seat: PlayerId, deep: bool) -> Vec<Suggestion> {
+    /// `held` is kept until the suggestions are worked out and dropped then,
+    /// even if nobody waits for the answer: the server's limits on this work
+    /// ride in it.
+    pub async fn suggest(&self, seat: PlayerId, deep: bool, held: impl Send + 'static) -> Vec<Suggestion> {
         let (reply, rx) = oneshot::channel();
-        if self.0.send(MatchCmd::Suggest { seat, deep, reply }).is_err() {
+        if self.0.send(MatchCmd::Suggest { seat, deep, held: Box::new(held), reply }).is_err() {
             return Vec::new();
         }
         rx.await.unwrap_or_default()
@@ -406,7 +424,7 @@ struct NetMatch {
     code: String,
     status: MatchStatus,
     seed: u64,
-    /// Monotonic creation order — recency key for [`Matches::prune`] (no clock).
+    /// Monotonic creation order — recency key for [`Matches::make_room`] (no clock).
     seq: u64,
     seats: [SeatSlot; 2],
     /// Command channel to this match's game thread. `None` until a guest joins
@@ -447,9 +465,54 @@ pub struct SeatInfo {
     pub identity: DeckIdentity,
 }
 
-/// Cap on retained matches before idle lobbies get evicted (a local-tool
-/// backstop against the registry growing without bound).
-const MAX_MATCHES: usize = 64;
+/// The most matches and lobbies kept at once. Each started match is a thread
+/// and a game in memory, and a file when matches are kept on disk. A new
+/// lobby past this takes the place of the oldest lobby nobody has joined; when
+/// every place is a game being played, it is refused. Sixty-four is far more
+/// tables than a server on a home network seats, and few enough threads and
+/// games for a small machine.
+pub const MAX_MATCHES: usize = 64;
+
+/// The most matches and lobbies one address on the network may have a seat in
+/// at once, so that one guest cannot take all [`MAX_MATCHES`] places. Four
+/// leaves room for a few tabs, or a few players behind one address. The
+/// machine the server runs on is not counted: whoever is at it runs the
+/// server.
+pub const MAX_MATCHES_PER_ADDRESS: usize = 4;
+
+/// The most characters in a player's name, a deck's name or its archetype.
+/// They are kept in memory, written to the match's file after every move and
+/// sent to anyone who asks about the lobby. The pages give no name this long.
+pub const MAX_NAME_CHARS: usize = 80;
+
+/// Why [`Matches::create_from`] or [`Matches::join_from`] said no.
+#[derive(Debug)]
+pub struct Refusal {
+    /// The request was sound and a limit was in its way: asking again later
+    /// can succeed.
+    pub limit: bool,
+    pub why: String,
+}
+
+impl Refusal {
+    fn limit(why: String) -> Self { Self { limit: true, why } }
+}
+
+impl From<String> for Refusal {
+    fn from(why: String) -> Self { Self { limit: false, why } }
+}
+
+/// The names a seat brings are within [`MAX_NAME_CHARS`].
+fn check_names(profile: &PlayerProfile, identity: &DeckIdentity) -> Result<(), String> {
+    for (what, text) in [("a player's name", &profile.name), ("a deck's name", &identity.name),
+                         ("a deck's archetype", &identity.archetype)] {
+        let n = text.chars().count();
+        if n > MAX_NAME_CHARS {
+            return Err(format!("{what} may have at most {MAX_NAME_CHARS} characters; got {n}"));
+        }
+    }
+    Ok(())
+}
 
 /// The registry of networked matches. One per server, owned by the game worker.
 pub struct Matches {
@@ -461,7 +524,7 @@ pub struct Matches {
     /// Draw each game's seed from the operating system. See
     /// [`Self::with_secret_seeds`].
     secret_seeds: bool,
-    /// Monotonic match-creation counter (recency for [`prune`](Self::prune)).
+    /// Monotonic match-creation counter (recency for [`make_room`](Self::make_room)).
     next_seq: u64,
     /// When set, open lobbies and Active matches are persisted here (one
     /// `<code>.json` transcript each) and reloaded on startup, so a restart
@@ -527,7 +590,7 @@ impl Matches {
         }).collect();
         Some((path, PersistedMatch {
             code: code.to_string(), commit: env!("ARCANA_COMMIT").to_string(),
-            seed, first, seats: pseats, actions: Vec::new(),
+            seed, first, seats: pseats, actions: Vec::new(), asks_order: true,
             auto_pass: Default::default(),
             stops: Default::default(),
         }))
@@ -541,13 +604,14 @@ impl Matches {
     }
 
     /// Spawn a match's game thread. `actions` empty → a fresh game; non-empty →
-    /// resume by replaying the transcript. `auto_pass` is each seat's level,
+    /// resume by replaying the transcript, in which `asks_order` says whether
+    /// the players were asked to order their triggers. `auto_pass` is each seat's level,
     /// `stops` each seat's stops.
     /// The `GameCore` (`!Send` via bots, though two-human has none) is BUILT
     /// INSIDE the thread from `Send` inputs.
     fn spawn_match(
         reg: &'static CardRegistry, seed: u64, deck0: Vec<CardId>, deck1: Vec<CardId>, first: PlayerId,
-        actions: Vec<Action>, auto_pass: [AutoPass; 2], stops: [Stops; 2], code: &str,
+        actions: Vec<Action>, asks_order: bool, auto_pass: [AutoPass; 2], stops: [Stops; 2], code: &str,
         persist: Option<PersistWriter>,
     ) -> Result<mpsc::UnboundedSender<MatchCmd>, String> {
         let (tx, rx) = mpsc::unbounded_channel::<MatchCmd>();
@@ -564,7 +628,7 @@ impl Matches {
                     let mut core = if actions.is_empty() {
                         GameCore::new_two_human(reg, seed, deck0, deck1, first)
                     } else {
-                        GameCore::resume_two_human(reg, seed, deck0, deck1, first, &actions)?
+                        GameCore::resume_two_human(reg, seed, deck0, deck1, first, &actions, asks_order)?
                     };
                     for (seat, level) in (0..).zip(auto_pass) {
                         core.set_auto_pass_for(seat, level);
@@ -639,6 +703,7 @@ impl Matches {
             profile: PlayerProfile { name: ps.name.clone() },
             identity: ps.identity.clone(),
             deck: deck.clone(),
+            from: None,
         };
         let (status, seats, tx) = match (pm.seats.as_slice(), decks.as_slice()) {
             ([host], [d]) => (MatchStatus::Lobby, [seat_of((host, d)), SeatSlot::empty()], None),
@@ -649,7 +714,7 @@ impl Matches {
                 if first > 1 { return Err(format!("it says seat {first} went first, of two")); }
                 let persist = self.persist_writer(&pm.code, pm.seed, Some(first), &seats);
                 let tx = Self::spawn_match(
-                    self.reg, pm.seed, deck0, deck1, first, pm.actions, pm.auto_pass.map(AutoPass::from),
+                    self.reg, pm.seed, deck0, deck1, first, pm.actions, pm.asks_order, pm.auto_pass.map(AutoPass::from),
                     pm.stops.each_ref().map(|c| stops_of(c)), &pm.code, persist)?;
                 (MatchStatus::Active, seats, Some(tx))
             }
@@ -671,11 +736,12 @@ impl Matches {
         Ok(())
     }
 
-    /// Reclaim space: drop finished (`Over`) matches outright, and if still over
-    /// [`MAX_MATCHES`] evict the oldest never-joined lobbies. Active games are
-    /// never evicted. Called before opening a new match. Deterministic (recency
-    /// by creation `seq`, no wall clock).
-    fn prune(&mut self) {
+    /// Make room for one more lobby: drop finished (`Over`) matches outright,
+    /// then, while [`MAX_MATCHES`] places are taken, the oldest lobby nobody
+    /// has joined. A game being played is never dropped: when every place is
+    /// one, there is no room and the answer is `false`. Called before opening
+    /// a new match. Deterministic (recency by creation `seq`, no wall clock).
+    fn make_room(&mut self) -> bool {
         let over: Vec<String> = self.by_code.iter()
             .filter(|(_, m)| m.status == MatchStatus::Over)
             .map(|(c, _)| c.clone())
@@ -684,21 +750,38 @@ impl Matches {
         for code in &over {
             self.del_persist(code);
         }
-        if self.by_code.len() <= MAX_MATCHES {
-            return;
-        }
         let mut lobbies: Vec<(u64, String)> = self.by_code.iter()
             .filter(|(_, m)| m.status == MatchStatus::Lobby)
             .map(|(c, m)| (m.seq, c.clone()))
             .collect();
         lobbies.sort_by_key(|(seq, _)| *seq);
-        let mut excess = self.by_code.len().saturating_sub(MAX_MATCHES);
-        for (_, code) in lobbies {
-            if excess == 0 { break; }
+        let mut oldest = lobbies.into_iter();
+        while self.by_code.len() >= MAX_MATCHES {
+            let Some((_, code)) = oldest.next() else { return false };
             self.by_code.remove(&code);
             self.del_persist(&code);
-            excess -= 1;
         }
+        true
+    }
+
+    /// How many matches and lobbies still going, other than `but`, `from` has
+    /// a seat in. An address on this machine is not counted.
+    fn held_by(&self, from: Option<IpAddr>, but: Option<&str>) -> usize {
+        let Some(addr) = from.filter(|a| !a.is_loopback()) else { return 0 };
+        self.by_code.values()
+            .filter(|m| m.status != MatchStatus::Over && Some(m.code.as_str()) != but)
+            .filter(|m| m.seats.iter().any(|s| s.filled && s.from == Some(addr)))
+            .count()
+    }
+
+    /// `from` may take a seat in one more match, or why not.
+    fn check_address(&self, from: Option<IpAddr>, but: Option<&str>) -> Result<(), Refusal> {
+        if self.held_by(from, but) >= MAX_MATCHES_PER_ADDRESS {
+            return Err(Refusal::limit(format!(
+                "this address already has a seat in {MAX_MATCHES_PER_ADDRESS} matches, the most allowed; \
+                 leave one, or let it finish, to open another")));
+        }
+        Ok(())
     }
 
     /// Leave (or cancel) a match: the requesting seat must own its token. The
@@ -767,15 +850,28 @@ impl Matches {
     pub fn create(
         &mut self, profile: PlayerProfile, identity: DeckIdentity, deck: Vec<CardId>,
     ) -> Result<SeatCredentials, String> {
+        self.create_from(None, profile, identity, deck).map_err(|r| r.why)
+    }
+
+    /// [`Self::create`] for a host at the address `from`, held to
+    /// [`MAX_MATCHES_PER_ADDRESS`].
+    pub fn create_from(
+        &mut self, from: Option<IpAddr>, profile: PlayerProfile, identity: DeckIdentity, deck: Vec<CardId>,
+    ) -> Result<SeatCredentials, Refusal> {
         crate::validate_deck(self.reg, &deck)?;
-        self.prune();
+        check_names(&profile, &identity)?;
+        self.check_address(from, None)?;
+        if !self.make_room() {
+            return Err(Refusal::limit(format!(
+                "the server is full: all {MAX_MATCHES} of its matches are being played; try again when one ends")));
+        }
         let code = self.fresh_code();
         let token = self.token();
         let seed = self.game_seed();
         let seq = self.next_seq;
         self.next_seq += 1;
         let host = SeatSlot {
-            filled: true, token: token.clone(), profile, identity, deck,
+            filled: true, token: token.clone(), profile, identity, deck, from,
         };
         self.by_code.insert(code.clone(), NetMatch {
             code: code.clone(),
@@ -800,18 +896,30 @@ impl Matches {
     pub fn join(
         &mut self, code: &str, profile: PlayerProfile, identity: DeckIdentity, deck: Vec<CardId>,
     ) -> Result<SeatCredentials, String> {
+        self.join_from(None, code, profile, identity, deck).map_err(|r| r.why)
+    }
+
+    /// [`Self::join`] for a guest at the address `from`, held to
+    /// [`MAX_MATCHES_PER_ADDRESS`]. A lobby the same address opened is not
+    /// counted twice.
+    pub fn join_from(
+        &mut self, from: Option<IpAddr>, code: &str, profile: PlayerProfile, identity: DeckIdentity,
+        deck: Vec<CardId>,
+    ) -> Result<SeatCredentials, Refusal> {
         crate::validate_deck(self.reg, &deck)?;
+        check_names(&profile, &identity)?;
         let token = self.token();
-        if !self.by_code.contains_key(code) { return Err(self.absent(code)); }
+        if !self.by_code.contains_key(code) { return Err(self.absent(code).into()); }
+        self.check_address(from, Some(code))?;
         let m = self.by_code.get_mut(code).unwrap();
         if m.status != MatchStatus::Lobby {
-            return Err("that match has already started".to_string());
+            return Err("that match has already started".to_string().into());
         }
         if m.seats[1].filled {
-            return Err("that match is full".to_string());
+            return Err("that match is full".to_string().into());
         }
         m.seats[1] = SeatSlot {
-            filled: true, token: token.clone(), profile, identity, deck,
+            filled: true, token: token.clone(), profile, identity, deck, from,
         };
         // Gather (immutable) then spawn the game thread — a fresh two-human game.
         let (reg, seed) = (self.reg, self.by_code[code].seed);
@@ -821,14 +929,14 @@ impl Matches {
         let persist = self.persist_writer(code, seed, Some(first), &m_ref.seats);
         let kickoff = persist.clone();
         let tx = match Self::spawn_match(
-            reg, seed, deck0, deck1, first, Vec::new(), [AutoPass::default(); 2], [Stops::default(); 2],
+            reg, seed, deck0, deck1, first, Vec::new(), true, [AutoPass::default(); 2], [Stops::default(); 2],
             code, persist) {
             Ok(tx) => tx,
             Err(e) => {
                 // Roll the lobby back so the guest can retry (spawn failure is
                 // an OS-resource condition, not a game error).
                 self.by_code.get_mut(code).unwrap().seats[1] = SeatSlot::empty();
-                return Err(e);
+                return Err(e.into());
             }
         };
         // The match's transcript replaces the lobby's now, not at the first
@@ -887,13 +995,14 @@ impl Matches {
 
     /// Keepalive: mark `seat` alive (the open WebSocket calls this on a timer so a
     /// connected-but-quiet client isn't reaped between game actions). Unauthenticated
-    /// — the socket was already token-checked on connect.
-    pub fn touch(&mut self, code: &str, seat: PlayerId) {
-        if let Some(m) = self.by_code.get_mut(code) {
-            if let Some(t) = m.last_seen.get_mut(seat as usize) {
-                *t = Instant::now();
-            }
+    /// — the socket was already token-checked on connect. `false` when the
+    /// match is no longer there, so the socket has nothing left to wait for.
+    pub fn touch(&mut self, code: &str, seat: PlayerId) -> bool {
+        let Some(m) = self.by_code.get_mut(code) else { return false };
+        if let Some(t) = m.last_seen.get_mut(seat as usize) {
+            *t = Instant::now();
         }
+        true
     }
 
     /// Drop every Active match with a filled seat that hasn't been seen within
@@ -918,7 +1027,7 @@ impl Matches {
     }
 
     /// Mark a match finished (handlers call this when a pushed view shows
-    /// game_over) so [`prune`](Self::prune) can reclaim it.
+    /// game_over) so [`make_room`](Self::make_room) can reclaim it.
     pub fn mark_over(&mut self, code: &str) {
         if let Some(m) = self.by_code.get_mut(code) {
             m.status = MatchStatus::Over;
@@ -1089,6 +1198,7 @@ mod tests {
                     identity: DeckIdentity::default(), deck: deck_names(reg, &deck(reg)) },
             ],
             actions: Vec::new(),
+            asks_order: true,
             auto_pass: Default::default(),
             stops: Default::default(),
         };
@@ -1417,6 +1527,49 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    /// A match whose file was written before the engine asked for the order of
+    /// triggered abilities (CR 603.3b) is restored where it stood and goes
+    /// on, and from then on its file has the answers it lacked. The same
+    /// moves in a file that says they were asked for are not.
+    #[test]
+    fn a_match_file_from_before_triggers_were_ordered_is_restored() {
+        let reg = leaked_catalog();
+        let dir = state_dir("unordered");
+        let (mut core, cards, old) = crate::tests::a_match_and_its_older_transcript(reg);
+        let file = transcript("OLDT", serde_json::json!(deck_names(reg, &cards)), serde_json::json!(old));
+        let mut claims: serde_json::Value = serde_json::from_str(&file).unwrap();
+        assert!(claims.get("asks_order").is_none(), "an older file has no such field");
+        claims["asks_order"] = true.into();
+        claims["code"] = "ASKS".into();
+        std::fs::write(dir.join("OLDT.json"), &file).unwrap();
+        std::fs::write(dir.join("ASKS.json"), claims.to_string()).unwrap();
+
+        let mut m = Matches::new(reg, 1, Some(dir.clone()));
+        assert!(m.info("ASKS").is_none(), "it lacks the answers it says it has");
+        assert_eq!(m.info("OLDT").map(|i| i.status), Some(MatchStatus::Active));
+        let tokens = ["tok0", "tok1"];
+        let labels = |s: StateResponse| s.view.legal.into_iter().map(|l| l.label).collect::<Vec<_>>();
+        let [here, there] = [0, 1].map(|p| (labels(core.snapshot_for(p)), labels(m.snapshot("OLDT", p, tokens[p as usize]).unwrap())));
+        assert_eq!(here.0, here.1, "the same position, for the host");
+        assert_eq!(there.0, there.1, "and for the guest");
+        let new = core.record().actions.clone();
+        assert!(new.len() > old.len());
+
+        let seat = u8::from(here.0.is_empty());
+        m.action("OLDT", seat, tokens[seat as usize], 0).unwrap();
+        // A match thread replies before it writes, so wait for the write.
+        let written = (0..500).find_map(|_| {
+            std::thread::sleep(Duration::from_millis(10));
+            let pm: PersistedMatch = serde_json::from_str(&std::fs::read_to_string(dir.join("OLDT.json")).ok()?).ok()?;
+            pm.asks_order.then_some(pm)
+        }).expect("the match is written again");
+        assert!(written.actions.len() > new.len() && written.actions[..new.len()] == new[..], "with the answers it lacked");
+        drop(m);
+        let mut m = Matches::new(reg, 2, Some(dir.clone()));
+        m.snapshot("OLDT", 0, "tok0").expect("and is restored from that");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// A match whose recorded moves this engine does not allow is not taken
     /// up again: the engine would apply them all the same, and the players
     /// would go on in another game. The server says which match, at which
@@ -1615,16 +1768,111 @@ mod tests {
         assert!(m.info(&host.code).is_none(), "cancelled match is gone");
     }
 
-    /// The registry is bounded: spamming never-joined lobbies prunes the oldest.
+    /// The registry is bounded: past [`MAX_MATCHES`], a new lobby takes the
+    /// place of the oldest one nobody joined.
     #[test]
     fn idle_lobbies_are_pruned_to_a_bound() {
         let reg = leaked_catalog();
         let mut m = Matches::new(reg, 2, None);
         let d = deck(reg);
+        let first = m.create(profile("A"), DeckIdentity::default(), d.clone()).unwrap();
+        let mut last = first.clone();
         for _ in 0..200 {
-            m.create(profile("A"), DeckIdentity::default(), d.clone()).unwrap();
+            last = m.create(profile("A"), DeckIdentity::default(), d.clone()).unwrap();
         }
-        assert!(m.by_code.len() <= MAX_MATCHES + 1,
-            "idle lobbies pruned to a bound, got {}", m.by_code.len());
+        assert_eq!(m.by_code.len(), MAX_MATCHES, "idle lobbies pruned to the bound");
+        assert!(m.info(&first.code).is_none(), "the oldest lobby gave way");
+        assert!(m.info(&last.code).is_some(), "the newest is there");
+    }
+
+    /// When every place is a game being played there is no room for a lobby,
+    /// and none of the games is dropped to make some.
+    #[test]
+    fn a_full_server_refuses_a_lobby_and_drops_no_game() {
+        let reg = leaked_catalog();
+        let mut m = Matches::new(reg, 3, None);
+        let d = deck(reg);
+        let mut playing = Vec::new();
+        for _ in 0..MAX_MATCHES {
+            let host = m.create(profile("H"), DeckIdentity::default(), d.clone()).unwrap();
+            m.join(&host.code, profile("G"), DeckIdentity::default(), d.clone()).unwrap();
+            playing.push(host);
+        }
+        let refused = m.create_from(None, profile("Late"), DeckIdentity::default(), d.clone()).unwrap_err();
+        assert!(refused.limit && refused.why.contains("the server is full"), "{refused:?}");
+        assert_eq!(m.by_code.len(), MAX_MATCHES);
+        for host in &playing {
+            assert!(m.snapshot(&host.code, 0, &host.token).is_ok(), "match {} is still being played", host.code);
+        }
+        // A place opens when a game ends, by a player leaving or by its last move.
+        m.leave(&playing[0].code, 0, &playing[0].token).unwrap();
+        let late = m.create(profile("Late"), DeckIdentity::default(), d.clone()).unwrap();
+        m.join(&late.code, profile("G"), DeckIdentity::default(), d.clone()).unwrap();
+        assert!(m.create(profile("Later"), DeckIdentity::default(), d.clone()).is_err());
+        m.mark_over(&playing[1].code);
+        m.create(profile("Later"), DeckIdentity::default(), d).unwrap();
+        assert_eq!(m.by_code.len(), MAX_MATCHES);
+    }
+
+    /// One address on the network holds seats in [`MAX_MATCHES_PER_ADDRESS`]
+    /// matches and no more, by hosting or by joining; another address, and
+    /// the machine itself, are not held to what it took.
+    #[test]
+    fn one_address_holds_a_few_matches_and_no_more() {
+        let reg = leaked_catalog();
+        let mut m = Matches::new(reg, 4, None);
+        let d = deck(reg);
+        let guest: Option<IpAddr> = Some([192, 168, 1, 20].into());
+        let other: Option<IpAddr> = Some([192, 168, 1, 21].into());
+        let local: Option<IpAddr> = Some([127, 0, 0, 1].into());
+        let create = |m: &mut Matches, from| m.create_from(from, profile("P"), DeckIdentity::default(), d.clone());
+        let mut held = Vec::new();
+        for _ in 0..MAX_MATCHES_PER_ADDRESS {
+            held.push(create(&mut m, guest).unwrap());
+        }
+        let refused = create(&mut m, guest).unwrap_err();
+        assert!(refused.limit && refused.why.contains("this address already has a seat in 4 matches"), "{refused:?}");
+        // Nor a seat in someone else's lobby; its own lobby it may join.
+        let theirs = create(&mut m, other).unwrap();
+        let refused = m.join_from(guest, &theirs.code, profile("P"), DeckIdentity::default(), d.clone()).unwrap_err();
+        assert!(refused.limit, "{refused:?}");
+        assert_eq!(m.info(&theirs.code).unwrap().status, MatchStatus::Lobby, "the refused join left the lobby open");
+        m.join_from(guest, &held[0].code, profile("P"), DeckIdentity::default(), d.clone()).unwrap();
+        // The machine the server runs on is not counted.
+        for _ in 0..MAX_MATCHES_PER_ADDRESS + 1 {
+            create(&mut m, local).unwrap();
+        }
+        // A match left, or one that ended, gives its place back.
+        m.leave(&held[1].code, 0, &held[1].token).unwrap();
+        m.join_from(guest, &theirs.code, profile("P"), DeckIdentity::default(), d.clone()).unwrap();
+        assert!(create(&mut m, guest).is_err());
+        m.mark_over(&held[0].code);
+        create(&mut m, guest).unwrap();
+    }
+
+    /// A name longer than [`MAX_NAME_CHARS`] is refused, at create and at
+    /// join, and one of exactly that many characters is kept whole.
+    #[test]
+    fn names_are_held_to_a_length() {
+        let reg = leaked_catalog();
+        let mut m = Matches::new(reg, 5, None);
+        let d = deck(reg);
+        let long = "é".repeat(MAX_NAME_CHARS + 1);
+        let fits = "é".repeat(MAX_NAME_CHARS);
+        let named = |name: &str, archetype: &str| DeckIdentity {
+            name: name.to_string(), archetype: archetype.to_string(), ..DeckIdentity::default()
+        };
+        let host = m.create(profile(&fits), named(&fits, &fits), d.clone()).unwrap();
+        assert_eq!(m.info(&host.code).unwrap().seats[0].name, fits);
+        for (who, identity, what) in [
+            (long.as_str(), named("d", "aggro"), "a player's name"),
+            ("p", named(&long, "aggro"), "a deck's name"),
+            ("p", named("d", &long), "a deck's archetype"),
+        ] {
+            let want = format!("{what} may have at most 80 characters; got 81");
+            assert_eq!(m.create(profile(who), identity.clone(), d.clone()).unwrap_err(), want);
+            assert_eq!(m.join(&host.code, profile(who), identity, d.clone()).unwrap_err(), want);
+        }
+        assert_eq!(m.info(&host.code).unwrap().status, MatchStatus::Lobby);
     }
 }

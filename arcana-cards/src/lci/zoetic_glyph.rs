@@ -6,9 +6,8 @@
 //!  Aura is put into a graveyard from the battlefield, discover 3."
 //!
 //! ETB installs the animation: `attached_set_pt(5/4)` +
-//! `attached_types(CREATURE)` + `attached_subtypes(Golem)`. The
-//! self-leaves "discover 3" trigger is GAP'd — a payoff that fires when
-//! the Aura itself is put into a graveyard is not expressible here.
+//! `attached_types(CREATURE)` + `attached_subtypes(Golem)`. "Discover 3" is a
+//! `SelfPutIntoGraveyardFromBattlefield` trigger.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -51,10 +50,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
+                intervening_if: None,
+                effect: discover_three,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
-    // GAP: "When this Aura is put into a graveyard from the battlefield,
-    // discover 3" — self-leaves payoff not expressible.
 }
 
 fn etb_animate(
@@ -89,4 +95,9 @@ fn etb_animate(
             ),
         },
     ]
+}
+
+/// "When this Aura is put into a graveyard from the battlefield, discover 3."
+fn discover_three(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Discover { player: trig.controller, mana_value: 3 }]
 }

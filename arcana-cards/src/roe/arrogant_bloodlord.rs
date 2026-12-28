@@ -4,8 +4,8 @@
 //! "Whenever this creature blocks or becomes blocked by a creature with power 1 or less,
 //! destroy this creature at end of combat."
 //! Trigger wired with `SelfBlocksOrBecomesBlockedBy` + a max-power-1 creature filter.
-//! GAP: the delayed end-of-combat destroy is approximated with DelayedAction
-//! (NextEndStep is closest available).
+//! The destruction is scheduled for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`, `DelayedAction::Destroy`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
@@ -60,11 +60,10 @@ fn blocked_schedule_destroy(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: should be "at end of combat" but NextEndStep is the closest available when.
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
-        action: DelayedAction::Sacrifice,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
     }]
 }

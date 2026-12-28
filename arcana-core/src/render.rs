@@ -93,6 +93,96 @@ pub fn describe_event(
     })
 }
 
+/// What to call each of the waiting triggered abilities a player may put on
+/// the stack next. The engine has no text for a triggered ability, so it is
+/// its source's name, which of its abilities it is when two of them wait
+/// ("prowess", "ward {2}", or "ability 2" in printed order), and what set it
+/// off. No two labels are the same.
+fn waiting_trigger_labels(
+    state: &GameState, registry: &CardRegistry, options: &[crate::actions::WaitingTrigger],
+) -> Vec<String> {
+    let who = state.pending_choice.as_ref().map_or(0, |pc| pc.choosing_player);
+    let named = |id: ObjectId| state.object_or_lki(id).filter(|o| !o.status.face_down)
+        .and_then(|o| registry.interner().resolve(o.characteristics.name)).filter(|n| !n.is_empty());
+    let mut labels: Vec<String> = options.iter().map(|o| {
+        let mut s = named(o.source).unwrap_or("An ability").to_string();
+        if options.iter().any(|p| p.source == o.source && p.trigger_id != o.trigger_id) {
+            let printed = state.object_or_lki(o.source).and_then(|x| registry.get(x.card_id))
+                .and_then(|def| def.triggered_abilities.iter().position(|a| a.id == o.trigger_id));
+            if let Some(n) = printed {
+                let _ = write!(s, ", ability {}", n + 1);
+            } else if o.trigger_id == crate::engine::PROWESS_TRIGGER_ID {
+                s += ", prowess";
+            } else if let Some(cost) = crate::engine::ward_cost(state, o.source, o.trigger_id) {
+                let _ = write!(s, ", ward {cost}");
+            }
+        }
+        if let Some(why) = state.pending_trigger_queue.get(o.at[0]).and_then(|t| what_happened(&t.trigger_event, &named, who)) {
+            let _ = write!(s, ": {why}");
+        }
+        if o.at.len() > 1 { let _ = write!(s, " ({} waiting)", o.at.len()); }
+        s
+    }).collect();
+    // Two permanents that share a name and saw the same thing: say how they
+    // differ, and number them if that does not tell them apart either.
+    let shared = |labels: &[String]| labels.iter().map(|l| labels.iter().filter(|m| *m == l).count() > 1).collect::<Vec<_>>();
+    for (i, twice) in shared(&labels).into_iter().enumerate() {
+        let Some(o) = state.objects.get(options[i].source).filter(|o| twice && o.zone == Zone::Battlefield) else { continue };
+        let mut now = render_object_brief(state, registry, o.id);
+        if o.is_tapped() { now += ", tapped"; }
+        if o.status.summoning_sick && state.is_creature_now(o.id) { now += ", summoning sick"; }
+        labels[i] = labels[i].replacen(named(o.id).unwrap_or(""), &now, 1);
+    }
+    let twice = shared(&labels);
+    let before = labels.clone();
+    for i in (0..labels.len()).filter(|&i| twice[i]) {
+        let nth = before[..i].iter().filter(|l| **l == before[i]).count() + 1;
+        let _ = write!(labels[i], ", #{nth}");
+    }
+    labels
+}
+
+/// The event that set off a waiting ability, in a few words. `None` for one
+/// that says nothing a player would look for. Cards are called what they were
+/// called when it happened.
+fn what_happened<'a>(
+    event: &crate::events::GameEvent, named: &dyn Fn(ObjectId) -> Option<&'a str>, who: PlayerId,
+) -> Option<String> {
+    use crate::events::{DamageTarget, GameEvent::*};
+    let card = |id: &ObjectId| named(*id).unwrap_or("a card");
+    let player = |p: &PlayerId| if *p == who { "you" } else { "the opponent" };
+    Some(match event {
+        ZoneChange { object_id, from: Zone::Battlefield, to: Zone::Graveyard(_), .. } | Dies { object_id } =>
+            format!("{} died", card(object_id)),
+        ZoneChange { object_id, from: Zone::Battlefield, .. } | LeavesBattlefield { object_id, .. } =>
+            format!("{} left", card(object_id)),
+        ZoneChange { new_id, to: Zone::Battlefield, .. } => format!("{} entered", card(new_id)),
+        EntersBattlefield { object_id, .. } | TokenCreated { object_id, .. } => format!("{} entered", card(object_id)),
+        SpellCast { object_id, .. } => format!("{} was cast", card(object_id)),
+        BecomesTarget { target, .. } => format!("{} became a target", card(target)),
+        DamageDealt { source, target, amount, .. } => format!("{} dealt {amount} to {}", card(source), match target {
+            DamageTarget::Object(id) => card(id),
+            DamageTarget::Player(p) => player(p),
+        }),
+        LifeGained { player: p, amount } => format!("{} gained {amount} life", player(p)),
+        LifeLost { player: p, amount } => format!("{} lost {amount} life", player(p)),
+        DrawCard { player: p, .. } => format!("{} drew a card", player(p)),
+        Discarded { player: p, .. } => format!("{} discarded a card", player(p)),
+        Cycled { player: p, .. } => format!("{} cycled a card", player(p)),
+        Milled { player: p, .. } => format!("{} milled a card", player(p)),
+        Sacrifice { player: p, object_id } => format!("{} sacrificed {}", player(p), card(object_id)),
+        CreatureAttacks { attacker, .. } => format!("{} attacked", card(attacker)),
+        CreatureBlocks { blocker, attacker } => format!("{} blocked {}", card(blocker), card(attacker)),
+        CreatureBlocked { attacker, .. } => format!("{} was blocked", card(attacker)),
+        CreatureNotBlocked { attacker } => format!("{} wasn't blocked", card(attacker)),
+        Tapped { object_id } => format!("{} was tapped", card(object_id)),
+        Untapped { object_id } => format!("{} was untapped", card(object_id)),
+        CounterAdded { object_id, .. } => format!("{} got a counter", card(object_id)),
+        Scry { player: p, .. } => format!("{} scried", player(p)),
+        _ => return None,
+    })
+}
+
 /// The printed text of `source`'s activated ability `index`, trimmed to a
 /// readable length (so an action label is self-describing rather than
 /// "[ability N]"). `None` if the source/def/ability isn't found.
@@ -345,6 +435,11 @@ fn render_choice_response(r: &ChoiceResponse, state: &GameState, registry: &Card
                     modes.iter().find(|(i, _)| i == mode).map(|(_, text)| text.clone()),
                 _ => None,
             }).unwrap_or_else(|| format!("Choose mode {}", mode + 1)),
+        ChoiceResponse::NextTrigger { pick } => match state.pending_choice.as_ref().map(|pc| &pc.kind) {
+            Some(crate::actions::ChoiceKind::NextTrigger { options }) if *pick < options.len() =>
+                waiting_trigger_labels(state, registry, options).swap_remove(*pick),
+            _ => format!("Ability {}", pick + 1),
+        },
         ChoiceResponse::ChooseColor { color } => format!("Choose {color:?}"),
         ChoiceResponse::Exert { exert } => {
             let name = state.pending_choice.as_ref().and_then(|pc| match &pc.kind {

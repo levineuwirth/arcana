@@ -3,11 +3,9 @@
 //! Rocksteady, Crash Courser — `{4}{G}{G}` 7/7 legendary Rhino Mutant.
 //! "Rocksteady can't be blocked by more than one creature." (static — GAP)
 //! "Boars you control can't be blocked by more than one creature." (static — GAP)
-//! "Forestcycling {2}" → modeled as the generic Cycling {2} keyword (the
-//!  engine synthesizes "{2}, discard this card: draw a card"; the
-//!  type-search variant is not separately modeled).
+//! "Forestcycling {2}"
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -17,6 +15,7 @@ use arcana_core::types::{
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rocksteady, Crash Courser");
+    let forest = reg.interner_mut().intern("Forest");
     let rhino = reg.interner_mut().intern("Rhino");
     let mutant = reg.interner_mut().intern("Mutant");
     let mut subtypes = SubtypeSet::default();
@@ -36,8 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(7)),
         toughness: Some(PtValue::Fixed(7)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(forest),
         )],
         ..Default::default()
     };

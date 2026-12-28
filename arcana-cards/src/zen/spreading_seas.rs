@@ -8,7 +8,7 @@
 //! On ETB the controller draws a card. The land-type change is an
 //! attached_set_land_types(Island) install resolved from the interner at
 //! effect time, which replaces the land's land types with Island.
-//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
+//! It loses its printed abilities (CR 305.7).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};

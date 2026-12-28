@@ -62,7 +62,7 @@ fn adv_resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> V
     entry.targets.targets.iter()
         .filter_map(|t| {
             if let TargetChoice::Object(id) = t {
-                Some(Effect::ForbidAttacking { target: *id, duration: Duration::EndOfTurn })
+                Some(Effect::ForbidBlocking { target: *id, duration: Duration::EndOfTurn })
             } else {
                 None
             }

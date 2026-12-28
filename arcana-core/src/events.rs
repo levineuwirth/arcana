@@ -55,6 +55,9 @@ pub enum GameEvent {
     Exiled { object_id: ObjectId, from: Zone },
     DrawCard { player: PlayerId, object_id: ObjectId },
     Discarded { player: PlayerId, object_id: ObjectId },
+    /// CR 702.29c — `player` cycled a card: discarded it to pay the cost of a
+    /// cycling ability. Follows its [`Self::Discarded`], with the same id.
+    Cycled { player: PlayerId, object_id: ObjectId },
     /// Library → graveyard (not cast or discarded).
     Milled { player: PlayerId, object_id: ObjectId },
 
@@ -300,6 +303,7 @@ impl GameEvent {
             | Exiled { .. }
             | DrawCard { .. }
             | Discarded { .. }
+            | Cycled { .. }
             | Milled { .. } => ZoneTransition,
 
             SpellCast { .. }
@@ -357,6 +361,61 @@ impl GameEvent {
         }
     }
 
+    /// Every object the event is about, in a fixed order. An id nested deeper
+    /// (a spell's targets, a declaration, the cause of a move) is not among
+    /// them.
+    pub(crate) fn objects_mut(&mut self) -> Vec<&mut ObjectId> {
+        use GameEvent::*;
+        match self {
+            ZoneChange { object_id, new_id, .. } => vec![object_id, new_id],
+            EntersBattlefield { object_id, .. }
+            | LeavesBattlefield { object_id, .. }
+            | Dies { object_id }
+            | PutIntoGraveyard { object_id, .. }
+            | Exiled { object_id, .. }
+            | DrawCard { object_id, .. }
+            | Discarded { object_id, .. }
+            | Cycled { object_id, .. }
+            | Milled { object_id, .. }
+            | SpellCast { object_id, .. }
+            | SpellResolved { object_id }
+            | AbilityResolved { object_id }
+            | SpellCountered { object_id }
+            | Tapped { object_id }
+            | Untapped { object_id }
+            | Exerted { object_id, .. }
+            | Transformed { object_id }
+            | Specialized { object_id }
+            | CounterAdded { object_id, .. }
+            | CounterRemoved { object_id, .. }
+            | ControlChanged { object_id, .. }
+            | TokenCreated { object_id, .. }
+            | Sacrifice { object_id, .. }
+            | Explore { object_id } => vec![object_id],
+            AbilityActivated { source, .. }
+            | AbilityTriggered { source, .. }
+            | TriggerRemoved { source, .. } => vec![source],
+            BecomesTarget { target, source, .. } => vec![target, source],
+            DamageDealt { source, target: DamageTarget::Object(target), .. } => vec![source, target],
+            DamageDealt { source, target: DamageTarget::Player(_), .. } => vec![source],
+            CreatureAttacks { attacker, .. } | CreatureNotBlocked { attacker } => vec![attacker],
+            CreatureBlocks { blocker, attacker } => vec![blocker, attacker],
+            CreatureBlocked { attacker, blockers } => std::iter::once(attacker).chain(blockers).collect(),
+            AttachedTo { equipment_or_aura, target } => vec![equipment_or_aura, target],
+            Detached { equipment_or_aura, from } => vec![equipment_or_aura, from],
+            CopyCreated { object_id, copying } => vec![object_id, copying],
+            LifeGained { .. } | LifeLost { .. } | LifeSet { .. }
+            | AttacksDeclared { .. } | BlocksDeclared { .. }
+            | TurnBegins { .. } | PhaseBegins { .. }
+            | StepBegins { .. } | TurnEnds { .. }
+            | PlayerLoses { .. } | PlayerWins { .. }
+            | ManaAdded { .. } | SearchedLibrary { .. }
+            | Scry { .. } | Surveil { .. }
+            | CoinFlipped { .. } | DieRolled { .. }
+            | LibraryShuffled { .. } => vec![],
+        }
+    }
+
     /// The primary "subject" object of this event — usually the object a
     /// `SelfX` trigger would check against. Events without a single subject
     /// (e.g. `PhaseBegins`, `AttacksDeclared`) return `None`.
@@ -376,6 +435,7 @@ impl GameEvent {
             | Exiled { object_id, .. }
             | DrawCard { object_id, .. }
             | Discarded { object_id, .. }
+            | Cycled { object_id, .. }
             | Milled { object_id, .. }
             | SpellCast { object_id, .. }
             | SpellResolved { object_id }
@@ -433,6 +493,7 @@ impl GameEvent {
         Some(match self {
             DrawCard { player, .. }
             | Discarded { player, .. }
+            | Cycled { player, .. }
             | Milled { player, .. }
             | LifeGained { player, .. }
             | LifeLost { player, .. }

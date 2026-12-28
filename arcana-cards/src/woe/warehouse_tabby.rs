@@ -4,14 +4,11 @@
 //! "Whenever an enchantment you control is put into a graveyard from the battlefield,
 //!  create a 1/1 black Rat creature token with 'This token can't block.'
 //!  {1}{B}: This creature gains deathtouch until end of turn."
-//!
-//! The Rat token's "can't block" rider is GAP'd (token abilities are not expressible);
-//! the token is minted with the correct bones.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -81,8 +78,6 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);
-    // GAP: token rider "This token can't block." is not expressible (token abilities
-    // are unavailable); the token is otherwise faithful.
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
@@ -94,7 +89,12 @@ fn make_rat(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Ve
             toughness: Some(PtValue::Fixed(1)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }
 

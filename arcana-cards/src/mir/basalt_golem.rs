@@ -6,8 +6,9 @@
 //! "Whenever this creature becomes blocked by a creature, that
 //! creature's controller sacrifices it at end of combat. If the player
 //! does, they create a 0/2 colorless Wall artifact creature token with
-//! defender." — the delayed sacrifice of the blocker is scheduled
-//! (NextEndStep, a fidelity gap vs. "end of combat"); the conditional
+//! defender." — the blocker's sacrifice by whoever controls it is scheduled
+//! for the next end of combat (`DelayedWhen::NextEndOfCombat`,
+//! `DelayedAction::ItsControllerSacrifices`); the conditional
 //! "if the player does, create a Wall" cannot be tied to the
 //! sacrifice resolving → GAP'd.
 
@@ -60,8 +61,9 @@ fn blocker_sacrificed(
     // GAP: "If the player does, they create a 0/2 Wall token" — the
     // Wall creation is conditioned on the delayed sacrifice resolving,
     // which cannot be chained, so only the scheduled sacrifice of the
-    // blocker is expressed (at the next end step, a fidelity gap vs.
-    // "at end of combat").
+    // blocker is expressed. GAP: the delayed ability's source is the
+    // blocker and its controller the blocker's, not this creature and its
+    // controller.
     let Some(blocker) = trig.other_combatant() else {
         return Vec::new();
     };
@@ -71,7 +73,7 @@ fn blocker_sacrificed(
     vec![Effect::DelayedAction {
         source: blocker,
         controller,
-        when: DelayedWhen::NextEndStep,
-        action: DelayedAction::Sacrifice,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::ItsControllerSacrifices,
     }]
 }

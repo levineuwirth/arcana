@@ -11,10 +11,10 @@ use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -39,21 +39,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Restrict the cast trigger to this card by name so only casting THIS spell fires it.
-    let name_filter = ObjectFilter { name: Some(name), ..ObjectFilter::default() };
-
     reg.register(
         CardDefinition::new(name, chars)
             // GAP: opening-hand reveal + first-upkeep dig is not modeled.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(name_filter),
-                    caster: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: exile_colored_permanent,
-                trigger_zones: vec![Zone::Battlefield, Zone::Stack],
+                trigger_zones: vec![Zone::Stack],
                 frequency: TriggerFrequency::EachTime,
                 // GAP: target restriction "that's one or more colors" not expressible
                 // (no colored/has-any-color predicate); allows any permanent target.

@@ -4,12 +4,8 @@
 //! "When this creature enters, exile the top card of your library. Until the end
 //! of your next turn, you may play that card."
 //! Basic landcycling {1}{R}.
-//!
-//! Cycling: the landcycling/typecycling variants map to the generic Cycling
-//! keyword with the printed cost {1}{R} (the basic-land search variant is not
-//! separately modeled).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,8 +32,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{1}{R}").expect("valid cost"),
+            CyclingFor::BASIC_LAND,
         )],
         ..Default::default()
     };

@@ -6,7 +6,7 @@
 //! Enchant land via `with_enchant(TargetFilter::Permanent(land))`. The
 //! "is a Swamp" grant is an ETB-installed `attached_set_land_types` continuous
 //! effect that replaces the host's land types with Swamp.
-//! GAP: the land keeps the abilities it was printed with (CR 305.7 takes them).
+//! It loses its printed abilities (CR 305.7).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};

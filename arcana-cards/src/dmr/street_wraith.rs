@@ -2,16 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Street Wraith — `{3}{B}{B}` 3/4 Wraith. Swampwalk.
 //! "Cycling—Pay 2 life. (Pay 2 life, Discard this card: Draw a card.)"
-//! The Cycling keyword variant only carries a MANA cost; this card's
-//! cycling cost is a life payment, so it is modeled directly as a
-//! hand-activated ability (Pay 2 life, discard self: draw a card).
+//! The keyword carries only the mana in a cycling cost, and this one has none:
+//! the ability is written here and marked as the cycling ability it is.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    CardDefinition, CardRegistry, CyclingAbility,
 };
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
@@ -30,7 +29,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Landwalk(swamp)],
+        keywords: vec![
+            KeywordAbility::Landwalk(swamp),
+            KeywordAbility::Cycling(ManaCost::default()),
+        ],
         ..Default::default()
     };
     reg.register(
@@ -39,6 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             cost: ActivationCost {
                 life: 2,
                 discard_self: true,
+                cycling: Some(CyclingAbility::Draw),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

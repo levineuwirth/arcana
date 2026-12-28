@@ -505,6 +505,8 @@ pub fn decision_prompt(
             let who = state.find_stack_entry(*source).and_then(|e| name_of(e.source));
             Some(who.map_or_else(|| "Choose one".to_string(), |n| format!("Choose one for {n}")))
         }
+        ChoiceKind::NextTrigger { .. } => Some(
+            "Choose which ability goes on the stack next. The last one on resolves first.".to_string()),
         ChoiceKind::ChooseColor => Some("Choose a color".to_string()),
         ChoiceKind::Exert { attacker } => Some(format!(
             "Exert {}? It won't untap during your next untap step.",

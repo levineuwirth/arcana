@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Cavalry Master — `{2}{W}{W}` 3/3 Human Knight with Flanking.
 //! "Other creatures you control with flanking have flanking" is a static
-//! ability-granting effect (GAP'd).
+//! ability: each gets one more flanking, which triggers on its own.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -30,7 +32,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Other creatures you control with flanking have flanking" — a
-    // static keyword-granting continuous effect with no trigger/activation.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![ContinuousEffect::filtered_keyword(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature()
+            .controlled_by(ControllerConstraint::You)
+            .with_keyword(KeywordAbility::Flanking)
+            .excluding_source(),
+        KeywordAbility::Flanking,
+        Duration::WhileSourceOnBattlefield,
+    )]))
 }

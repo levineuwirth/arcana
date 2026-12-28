@@ -220,6 +220,12 @@ pub struct CardDefinition {
     /// trigger event and is not checked again on resolution. Wire via
     /// [`Self::with_trigger_time_condition`].
     pub trigger_time_conditions: Vec<crate::types::TriggerId>,
+    /// Can a triggered ability of this card tell what set it off, other than
+    /// by the targets chosen for it? If not, two of its triggers from
+    /// different events are the same to the player who orders them (CR
+    /// 603.3b), who is not asked about them. `true` until the catalog says
+    /// otherwise ([`CardRegistry::only_these_read_their_event`]).
+    pub reads_trigger_event: bool,
     /// "Choose one" clauses for registered triggers, keyed by ability id.
     /// Modes are chosen at stack placement, before their own targets.
     pub trigger_modes: Vec<(crate::types::TriggerId, Vec<crate::triggers::TriggerMode>)>,
@@ -419,6 +425,7 @@ impl CardDefinition {
             dynamic_x: Vec::new(),
             trigger_targets: Vec::new(),
             trigger_time_conditions: Vec::new(),
+            reads_trigger_event: true,
             trigger_modes: Vec::new(),
             mode_effects: None,
             trigger_face_gates: Vec::new(),
@@ -640,18 +647,10 @@ impl CardDefinition {
         self
     }
 
-    /// CR 702.29 — Cycling. Adds [`KeywordAbility::Cycling(cost)`] to
-    /// the card's base characteristics (if not already present) and
-    /// appends the canonical cycling activated ability: activate from
-    /// hand, pay the cycling cost, discard this card, draw a card.
-    ///
-    /// The keyword copy is load-bearing: future "when you cycle a
-    /// card, …" triggers and Astral Slide-style opponents-respond
-    /// cards both look up the presence of the Cycling keyword via
-    /// [`crate::state::GameState::has_keyword`]. A card that hand-
-    /// rolled the cycling ability without setting the keyword would
-    /// be invisible to those cross-card queries, so the helper
-    /// encapsulates the pair.
+    /// CR 702.29a — Cycling. Adds [`KeywordAbility::Cycling(cost)`] to
+    /// the card's base characteristics (if not already present). A card
+    /// that wrote the ability by hand without the keyword would not be a
+    /// card "with cycling" ([`crate::effects::KeywordKind::Cycling`]).
     pub fn with_cycling(mut self, cost: crate::mana::ManaCost) -> Self {
         use crate::effects::KeywordAbility;
         let already_has = self.base_characteristics.keywords.iter().any(|kw|
@@ -772,6 +771,10 @@ impl CardDefinition {
     /// "enchant creature you control" is `TargetFilter::Permanent` with
     /// `ObjectFilter::creature().controlled_by(ControllerConstraint::You)`,
     /// where `TargetFilter::Creature` would take anyone's (A1.5kq).
+    ///
+    /// The filter is asked again for as long as the Aura is attached (CR
+    /// 704.5m), through [`Characteristics::enchant`]. One stricter than the
+    /// printed words takes the Aura off what it may stay on.
     pub fn with_enchant(mut self, filter: crate::targets::TargetFilter) -> Self {
         self.spell_ability = Some(SpellAbilityDef {
             text: "Enchant".into(),
@@ -913,14 +916,16 @@ fn synthesize_keyword_abilities(def: &mut CardDefinition) {
     };
     // Collect first — we mutate `def.activated_abilities` below and
     // can't hold a borrow of `def.base_characteristics.keywords`.
-    let cycling: Option<crate::mana::ManaCost> =
-        def.base_characteristics.keywords.iter().find_map(|kw| match kw {
-            KA::Cycling(c) => Some(c.clone()),
+    // A card can have two typecycling abilities (Igneous Pouncer).
+    let cycling: Vec<(crate::mana::ManaCost, CyclingAbility)> =
+        def.base_characteristics.keywords.iter().filter_map(|kw| match kw {
+            KA::Cycling(cost) => Some((cost.clone(), CyclingAbility::Draw)),
+            KA::Typecycling(t) => Some((t.cost.clone(), CyclingAbility::Find(t.find))),
             _ => None,
-        });
-    if let Some(cost) = cycling {
-        if !has_effect(def, cycling_draw_one) {
-            def.activated_abilities.push(cycling_ability(cost));
+        }).collect();
+    for (cost, does) in cycling {
+        if !def.activated_abilities.iter().any(|a| a.cost.cycling == Some(does)) {
+            def.activated_abilities.push(cycling_ability(cost, does));
         }
     }
     let scavenge: Option<crate::mana::ManaCost> =
@@ -935,20 +940,29 @@ fn synthesize_keyword_abilities(def: &mut CardDefinition) {
     }
 }
 
-/// Build the canonical Cycling activated ability (CR 702.29a):
-/// "[cost], Discard this card: Draw a card." Activatable only from
-/// hand, at instant speed. Synthesized from the
-/// [`crate::effects::KeywordAbility::Cycling`] keyword by
-/// [`CardRegistry::register`]; the only per-printing variation is the
-/// cycling cost.
-pub(crate) fn cycling_ability(cost: crate::mana::ManaCost)
+/// Build the canonical cycling activated ability: "[cost], Discard this card:
+/// Draw a card" (CR 702.29a), or the search of typecycling (CR 702.29e).
+/// Activatable only from hand, at instant speed. Synthesized from the
+/// [`crate::effects::KeywordAbility::Cycling`] and `Typecycling` keywords by
+/// [`CardRegistry::register`].
+pub(crate) fn cycling_ability(cost: crate::mana::ManaCost, does: CyclingAbility)
     -> ActivatedAbilityDef
 {
+    let (text, effect): (_, ActivatedEffectFn) = match does {
+        CyclingAbility::Draw =>
+            (format!("Cycling {cost}: Discard this card: Draw a card."), cycling_draw_one),
+        CyclingAbility::Find(_) => (
+            format!("Typecycling {cost}: Discard this card: Search your library for a card of \
+                     that type, reveal it, and put it into your hand. Then shuffle."),
+            cycling_search,
+        ),
+    };
     ActivatedAbilityDef {
-        text: format!("Cycling {cost}: Discard this card: Draw a card."),
+        text,
         cost: ActivationCost {
             mana_cost: cost,
             discard_self: true,
+            cycling: Some(does),
             ..ActivationCost::default()
         },
         target_requirements: Vec::new(),
@@ -957,7 +971,7 @@ pub(crate) fn cycling_ability(cost: crate::mana::ManaCost)
         activation_zone: ActivationZone::Hand,
         is_instant_speed: true,
         face_gate: None,
-        effect: cycling_draw_one,
+        effect,
     }
 }
 
@@ -1031,6 +1045,23 @@ fn cycling_draw_one(
     vec![crate::effects::Effect::DrawCards {
         player: ctx.controller,
         count: 1,
+    }]
+}
+
+/// Canonical typecycling effect (CR 702.29e). The search asks for a card with
+/// a quality, so it may find nothing (CR 701.23b). Which of the card's
+/// abilities this is says what to look for.
+fn cycling_search(
+    _state: &GameState,
+    ctx: &ActivationContext,
+    reg: &CardRegistry,
+) -> Vec<crate::effects::Effect> {
+    let ability = reg.get(ctx.card_id).and_then(|d| d.activated_abilities.get(ctx.ability_index));
+    let Some(CyclingAbility::Find(find)) = ability.and_then(|a| a.cost.cycling) else {
+        return Vec::new();
+    };
+    vec![crate::effects::Effect::TutorToHand {
+        player: ctx.controller, filter: find.filter(), reveal: true,
     }]
 }
 
@@ -1507,6 +1538,13 @@ pub struct ActivationCost {
     /// source id; the shared cost-payment path then moves the card
     /// to its owner's graveyard and emits `Discarded`.
     pub discard_self: bool,
+    /// This is a cycling ability, and what it does (CR 702.29a, 702.29e).
+    /// Paying the cost is cycling the card ([`crate::events::GameEvent::Cycled`]),
+    /// and effects that change the cost of cycling ask for it. Set on the
+    /// abilities made from [`crate::effects::KeywordAbility::Cycling`] and
+    /// `Typecycling`; a card file sets it only on a cycling ability it has to
+    /// write itself. Goes with [`Self::discard_self`].
+    pub cycling: Option<CyclingAbility>,
     /// CR 702.41a (Scavenge) — exile the ability's source from the
     /// graveyard as part of the cost. Legal-action enumeration emits
     /// [`crate::actions::AdditionalCostPayment::ExileFromGraveyard`]
@@ -1656,6 +1694,16 @@ pub struct ActivationCost {
     pub cost_reduction: Option<ActivationCostReductionFn>,
 }
 
+/// What a cycling ability does once the card is discarded.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CyclingAbility {
+    /// "Draw a card."
+    Draw,
+    /// "Search your library for a [type] card, reveal it, and put it into
+    /// your hand. Then shuffle."
+    Find(crate::effects::CyclingFor),
+}
+
 impl ActivationCost {
     /// "{T}: …" — the bare tap cost common to basic lands' mana
     /// abilities.
@@ -1761,6 +1809,19 @@ impl CardRegistry {
         if let Some(other) = definition.alternate_face.as_mut() {
             flag(&mut other.face_mut().characteristics);
         }
+        // CR 702.5a — the enchant ability goes onto the sheet of each face
+        // that is an Aura, where the check of CR 704.5m reads it.
+        let enchant = |c: &mut Characteristics, spell: &Option<SpellAbilityDef>| {
+            if c.is_aura {
+                c.enchant = spell.as_ref().and_then(|s| s.target_requirements.first())
+                    .map(|r| std::sync::Arc::new(r.clone()));
+            }
+        };
+        enchant(&mut definition.base_characteristics, &definition.spell_ability);
+        if let Some(other) = definition.alternate_face.as_mut() {
+            let face = other.face_mut();
+            enchant(&mut face.characteristics, &face.spell_ability);
+        }
         // CR 715.2d — a face that is a Saga gets its final chapter number.
         if let Some(saga) = self.interner.lookup("Saga") {
             if definition.base_characteristics.subtypes.contains(saga) {
@@ -1794,6 +1855,23 @@ impl CardRegistry {
         synthesize_keyword_abilities(&mut definition);
         self.definitions.insert(id, definition);
         id
+    }
+
+    /// The id the next card registered will get.
+    pub fn next_id(&self) -> CardId { self.next_card_id }
+
+    /// Of the cards registered since `first`, only `readers` have a triggered
+    /// ability that can tell what set it off
+    /// ([`CardDefinition::reads_trigger_event`]). They are given in the order
+    /// they were registered. The catalog's generated registration says so,
+    /// from a scan of the card files.
+    pub fn only_these_read_their_event(&mut self, first: CardId, readers: &[CardId]) {
+        debug_assert!(readers.is_sorted());
+        for id in first..self.next_card_id {
+            if let Some(def) = self.definitions.get_mut(&id) {
+                def.reads_trigger_event = readers.binary_search(&id).is_ok();
+            }
+        }
     }
 
     /// Does this registry know about `card_id`? `CardId::0` (the
@@ -1907,11 +1985,13 @@ fn combine_split_characteristics(
         saga_final_chapter: None,
         every_creature_type: left.every_creature_type
             || right.every_creature_type,
+        lost_printed_abilities: false,
         cant_be_countered: left.cant_be_countered || right.cant_be_countered,
         cast_timing: left.cast_timing.or(right.cast_timing),
         // A split card's halves are instants and sorceries; statics added
         // through `with_static` reach this block from the builder itself.
         static_abilities: None,
+        enchant: None,
     }
 }
 

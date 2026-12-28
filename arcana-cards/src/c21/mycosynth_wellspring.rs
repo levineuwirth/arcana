@@ -7,8 +7,8 @@
 //!
 //! The "enters or is put into a graveyard from the battlefield" double
 //! trigger is modeled as TWO triggered abilities (SelfEntersBattlefield +
-//! SelfDies) sharing one effect. GAP: the "you may" choice — modeled as
-//! mandatory.
+//! SelfPutIntoGraveyardFromBattlefield) sharing one effect, which asks
+//! first (`Effect::May`).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: tutor_basic_land,
                 trigger_zones: vec![Zone::Battlefield],
@@ -59,13 +59,17 @@ fn tutor_basic_land(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may search" — the optional choice is not expressible;
-    // modeled as mandatory.
-    vec![Effect::TutorToHand {
+    // "You may search": the player is asked first, and one who declines does
+    // not search or shuffle.
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC)),
-        reveal: true,
+        then: Box::new(Effect::TutorToHand {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_supertypes(SupertypeSet::new().with(SupertypeSet::BASIC)),
+            reveal: true,
+        }),
+        otherwise: None,
     }]
 }

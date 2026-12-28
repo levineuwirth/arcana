@@ -8,9 +8,10 @@
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry, EntersWithSpec,
@@ -21,7 +22,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -50,14 +51,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 4 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                // GAP (intervening-if): "if this creature attacked or blocked
-                // this combat" has no conditions:: helper, so it's omitted and
-                // the removal fires each end of combat — a documented over-fire.
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::EndCombat,
                     whose: ControllerConstraint::Any,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_attacked_or_blocked_this_combat),
                 effect: end_combat_remove_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -114,4 +112,15 @@ fn add_up_to_x_counters(
         return Vec::new();
     }
     vec![Effect::AddCounters { target: ctx.source, kind, count: n }]
+}
+
+/// "If this creature attacked or blocked this combat" (CR 603.4): asked as
+/// the end of combat step begins and again as the ability resolves.
+fn if_attacked_or_blocked_this_combat(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    conditions::source_attacked_or_blocked_this_combat(s, src)
 }

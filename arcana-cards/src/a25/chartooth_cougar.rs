@@ -5,11 +5,9 @@
 //! Oracle:
 //! * "{R}: This creature gets +1/+0 until end of turn." → a mana-only
 //!   activated pump targeting itself.
-//! * "Mountaincycling {2}" — a typecycling/landcycling variant; per the
-//!   cycling convention, emit the generic `KeywordAbility::Cycling` with
-//!   the printed `{2}` cost.
+//! * "Mountaincycling {2}"
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -22,6 +20,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Chartooth Cougar");
+    let mountain = reg.interner_mut().intern("Mountain");
     let cat = reg.interner_mut().intern("Cat");
     let beast = reg.interner_mut().intern("Beast");
     let mut subtypes = SubtypeSet::default();
@@ -36,8 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(mountain),
         )],
         ..Default::default()
     };

@@ -1,19 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Razorlash Transmogrant — `{2}` 3/1 Artifact Creature — Zombie.
-//! This creature can't block. (static — GAP, no permanent can't-block static.)
+//! This creature can't block.
 //! {4}{B}{B}: Return this card from your graveyard to the battlefield with a
 //! +1/+1 counter on it. (The "{4} less if an opponent controls four or more
 //! nonbasic lands" cost reduction is GAP'd — no dynamic cost reduction.)
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,10 +35,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "This creature can't block." No permanent can't-block
-    // static primitive (ForbidBlocking is a one-shot duration effect).
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(cant_block).with_activated_ability(ActivatedAbilityDef {
             text: "{4}{B}{B}: Return this card from your graveyard to the battlefield with a +1/+1 counter on it."
                 .into(),
             cost: ActivationCost {

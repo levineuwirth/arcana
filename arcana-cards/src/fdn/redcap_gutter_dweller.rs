@@ -4,11 +4,12 @@
 //! ETB: create two 1/1 black Rat tokens. Upkeep sacrifice-payoff (GAP).
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -66,8 +67,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn make_rats(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: token rider "This token can't block." is not expressible as a
-    // token ability; the two 1/1 black Rats are otherwise faithful.
     let rat = reg.interner().lookup("Rat").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(rat);
@@ -80,7 +79,12 @@ fn make_rats(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![],
         abilities: vec![],
-    };
+    }
+    .with_static(vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )]);
     vec![
         Effect::CreateToken { controller: trig.controller, token: token.clone() },
         Effect::CreateToken { controller: trig.controller, token },

@@ -23,7 +23,9 @@
 // of the seeded game's deck and the seeded game's own page,
 // in dark, light and cappuccino, at
 // 390x844, 1000x800 and 1440x900, it requires:
-//   - no uncaught exception;
+//   - no uncaught exception, while the page loads and is measured or during
+//     any of the checks below that drive it: each is listed against the check
+//     it was raised under;
 //   - no failed request for /assets/, /theme.css or /app.js, and no
 //     @font-face that failed to load;
 //   - (the saved game's page is measured once its review is up, at a choice
@@ -68,12 +70,16 @@
 //     the share it was given;
 //   - in the deckbuilder, once (dark, 1000 px): the cards found are reached,
 //     moved between and added from the keyboard, and read by name and count;
+//     a card added or taken out changes its own tile's count and words and
+//     leaves every tile the element it was;
 //   - in the library, once (dark, 1000 px): only the lists that can be played
 //     are shown until the rest are asked for; a list opens to its cards;
 //     "Play against" and the hub's "Choose from the library" set the two
 //     sides on the hub, each kept while the other is chosen;
 //   - on My Decks, once (dark, 1000 px): importing a list with missing cards
 //     says which, apart for the sideboard, and keeps nothing until told to;
+//   - on My Decks, once (dark, 1000 px): a deck's export is its name, main
+//     deck and sideboard, and imports again as them;
 //   - on the saved game, once (dark, 1000 px): its review counts the choices
 //     checked, draws one curve with the place in the game marked on it, and
 //     shows a choice's options with the move made among them; the other
@@ -251,9 +257,25 @@ class Cdp {
   }
   async eval(expression) {
     const r = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
-    if (r.exceptionDetails) throw new Error("evaluate: " + r.exceptionDetails.text);
+    if (r.exceptionDetails) throw new Error("evaluate: " + thrown(r.exceptionDetails));
     return r.result.value;
   }
+  /** Collect what the page throws and nothing catches, from now until
+   *  `stop()`. `take()` gives those raised since it was last asked, so each
+   *  is reported once, against whatever was being checked when it was raised. */
+  uncaught() {
+    const raised = [];
+    const listener = (msg) => { if (msg.method === "Runtime.exceptionThrown") raised.push(thrown(msg.params.exceptionDetails)); };
+    this.listeners.push(listener);
+    return { take: () => raised.splice(0), stop: () => { this.listeners.splice(this.listeners.indexOf(listener), 1); } };
+  }
+}
+
+/** An exception as the page raised it, on one line: its own message where it
+ *  has one, since the protocol's text for it is often no more than "Uncaught". */
+function thrown(details) {
+  const said = (details.exception && (details.exception.description || details.exception.value)) || details.text;
+  return String(said).split("\n")[0];
 }
 
 // An 8-bit RGB or RGBA PNG, as Chrome captures one, to raw pixels.
@@ -1297,13 +1319,30 @@ async function tileKeys(cdp, base, fail) {
   await press(cdp, "ArrowDown");
   const moved = await cdp.eval(at);
   if (moved.i !== 1 + moved.across || moved.stops !== 1) fail(`right and down from the first of ${moved.across} across reached ${JSON.stringify(moved)}`);
+  // A card added changes its own tile and no other: every tile is the element it was.
+  const tiles = `[...document.querySelectorAll("#results .ac-card")]`;
+  const badge = `(() => { const b = document.activeElement.querySelector(".ac-count"); return b ? b.textContent : null; })()`;
+  await cdp.eval(`(() => { window.__tiles = ${tiles}; window.__words = window.__tiles.map((t) => t.getAttribute("aria-label")); })()`);
   await press(cdp, "Enter");
   await press(cdp, " ");
   const added = await cdp.eval(at);
   if (added.has !== 2 || added.id !== moved.id) fail(`Enter and the space bar on ${moved.name} left ${JSON.stringify(added)}`);
+  const kept = await cdp.eval(`(() => { const now = ${tiles};
+    return { same: now.length === window.__tiles.length && now.every((t, i) => t === window.__tiles[i]),
+      reworded: now.filter((t, i) => t.getAttribute("aria-label") !== window.__words[i]).length, badge: ${badge},
+      badges: document.querySelectorAll("#results .ac-count").length }; })()`);
+  if (!kept.same || kept.reworded !== 1 || kept.badge !== "2" || kept.badges !== 1) fail(`adding a card twice left the cards found ${JSON.stringify(kept)}`);
   const { nodes } = await cdp.send("Accessibility.getFullAXTree");
   const read = nodes.filter((n) => n.role && n.role.value === "button" && n.name && n.name.value.startsWith(added.name + ", "));
   if (read.length !== 1 || !read[0].name.value.endsWith("2 in the deck")) fail(`a screen reader is told ${JSON.stringify(read.map((n) => n.name.value))} of ${added.name}`);
+  // Taken out again in the deck list, the tile says so, and is still the one the keyboard is on.
+  const out = await cdp.eval(`(() => { const minus = () => document.querySelector("#decklist .row button");
+    minus().click(); const one = ${badge}; minus().click();
+    const now = ${tiles}, e = document.activeElement;
+    return { one, none: ${badge}, words: e.getAttribute("aria-label"), same: now.every((t, i) => t === window.__tiles[i]), at: now.indexOf(e), total: mapTotal(main) }; })()`);
+  if (out.one !== "1" || out.none !== null || !out.words.endsWith("0 in the deck") || !out.same || out.at !== added.i || out.total !== 0) {
+    fail(`taking ${added.name} out again left ${JSON.stringify(out)}`);
+  }
   await press(cdp, "Tab");
   const left = await cdp.eval(at);
   if (left.i >= 0) fail(`Tab out of the results stayed on ${JSON.stringify(left)}`);
@@ -1774,6 +1813,38 @@ async function importCheck(cdp, fail) {
       || !seen.report.includes("from the sideboard: 2 Nor This One")) fail(`an import with missing cards shows ${JSON.stringify(seen)}`);
 }
 
+/** My Decks' export is the deck's name, main deck and sideboard, and imports again as them. */
+async function exportCheck(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    const until = async (ok) => { for (let n = 0; n < 50 && !ok(); n++) await new Promise((r) => setTimeout(r, 100)); };
+    const cards = (await Arcana.Api.import("4 Shock\\n20 Mountain\\n\\nSideboard\\n3 Lightning Bolt")), name = "Export — a list (v2)";
+    const id = Arcana.Decks.create(name, cards.main, cards.sideboard);
+    await refresh();
+    const row = () => document.querySelector('.lists.yours > li[data-id="' + id + '"]');
+    if (!row().querySelector(".detail")) row().querySelector(".name button").click();
+    const out = { file: null, text: null };
+    const made = URL.createObjectURL, click = HTMLAnchorElement.prototype.click;
+    let blob = null;
+    URL.createObjectURL = (b) => { blob = b; return "blob:check"; };
+    HTMLAnchorElement.prototype.click = function () { out.file = this.download; };
+    try {
+      [...row().querySelectorAll(".does button")].find((b) => b.textContent === "Export").click();
+      await until(() => out.file != null);
+    } finally { URL.createObjectURL = made; HTMLAnchorElement.prototype.click = click; }
+    if (blob) {
+      out.text = await blob.text();
+      const back = await Arcana.Api.import(out.text);
+      const part = (entries) => entries.map((e) => e.count + " " + e.info.name).join(", ");
+      out.back = [back.name, part(back.main), part(back.sideboard), back.unresolved.length + back.skipped.length];
+    }
+    Arcana.Decks.remove(id); await refresh();
+    return out;
+  })()`);
+  if (String(seen.back) !== "Export — a list (v2),4 Shock, 20 Mountain,3 Lightning Bolt,0" || !/\.txt$/.test(seen.file || "")) {
+    fail(`an exported deck is ${JSON.stringify([seen.file, seen.text])} and imports as ${JSON.stringify(seen.back)}`);
+  }
+}
+
 async function seed(cdp, base) {
   const loaded = cdp.once("Page.loadEventFired", 60000);
   await cdp.send("Page.navigate", { url: base + "/decks" });
@@ -1791,15 +1862,12 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 800 });
   const { identifier } = await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
     source: `try { localStorage.setItem("arcana.theme", ${JSON.stringify(theme)}); } catch (e) {}` });
-  const exceptions = [];
+  const uncaught = cdp.uncaught();
   const requests = new Map();
   const failedAssets = [];
   const firstParty = (url) => url.startsWith(base) && /\/(assets\/|theme\.css|app\.js)/.test(url);
   const listener = (msg) => {
-    if (msg.method === "Runtime.exceptionThrown") {
-      const d = msg.params.exceptionDetails;
-      exceptions.push((d.exception && d.exception.description) || d.text);
-    } else if (msg.method === "Network.requestWillBeSent") {
+    if (msg.method === "Network.requestWillBeSent") {
       requests.set(msg.params.requestId, msg.params.request.url);
     } else if (msg.method === "Network.responseReceived") {
       const { url, status } = msg.params.response;
@@ -1853,10 +1921,16 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     if (measured < 5) fail(`only ${measured} text boxes measured`);
     if (pageName === "play") await lethalState(cdp, fail);
     await topBar(cdp, path, fail);
-    // A behavior check that throws (a page left broken) fails its case, not the run.
-    const guard = async (what, run) => { try { await run(); } catch (e) { fail(`${what}: ${e.message.split("\n")[0]}`); } };
+    for (const e of uncaught.take()) fail("exception: " + e);
+    // A behavior check that throws (a page left broken) fails its case, not the
+    // run, and so does one during which the page threw: the checks below drive
+    // the page after the exceptions above were listed, and what it raised then
+    // was collected and never read.
+    const guard = async (what, run) => {
+      try { await run(); } catch (e) { fail(`${what}: ${e.message.split("\n")[0]}`); }
+      for (const e of uncaught.take()) fail(`${what}: exception: ${e}`);
+    };
     if (theme === "dark" && w === 1000) await guard("dialog check", () => dialogCheck(cdp, fail));
-    for (const e of exceptions) fail("exception: " + e.split("\n")[0]);
     for (const a of failedAssets) fail("request failed: " + a);
     if (shots) {
       const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
@@ -1886,6 +1960,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     if (pageName === "decks" && theme === "dark" && w === 1000) {
       if (seededLibrary) await guard("decks", () => decksCheck(cdp, fail));
       await guard("import", () => importCheck(cdp, fail));
+      await guard("export", () => exportCheck(cdp, fail));
       await guard("a full store", () => fullStore(cdp, fail));
     }
     // Only against the one game this script played.
@@ -1894,6 +1969,9 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     // Only against the library this script seeded.
     if (pageName === "library" && theme === "dark" && w === 1000 && seededLibrary) await guard("library", () => libraryCheck(cdp, fail));
   } finally {
+    // Raised after the last check was read, or under the screenshots.
+    for (const e of uncaught.take()) fail("exception: " + e);
+    uncaught.stop();
     cdp.listeners.splice(cdp.listeners.indexOf(listener), 1);
     await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
   }
@@ -1928,6 +2006,9 @@ async function main() {
     }
     if (server) {
       const fail = (what) => failures.push("saved game: " + what);
+      // These checks open their own pages, outside any case: what a page
+      // throws during one fails that one.
+      const uncaught = cdp.uncaught();
       await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1000, height: 800, deviceScaleFactor: 1, mobile: false });
       const loaded = cdp.once("Page.loadEventFired", 60000);
       await cdp.send("Page.navigate", { url: base + pages[pages.length - 1][1] });
@@ -1949,12 +2030,16 @@ async function main() {
         if (kept.state !== "ready" || !kept.say || kept.button) fail(`on a second visit, the other seat's review: ${JSON.stringify(kept)}`);
         await gameViewer(cdp, fail);
       } catch (e) { fail(e.message.split("\n")[0]); }
+      for (const e of uncaught.take()) fail("exception: " + e);
       for (const [what, run] of [["a duel remembered", stageForgetsDuel], ["the hub's game", hubResumes], ["a duel's socket", duelSocket], ["a duel's log", duelLog], ["a hidden tab", hiddenTab], ["opening the play screen", openingTells]]) {
         const said = (text) => failures.push(what + ": " + text);
         try { await run(cdp, base, said); } catch (e) { said(e.message.split("\n")[0]); }
+        for (const e of uncaught.take()) said("exception: " + e);
       }
       const full = (what) => failures.push("full screen: " + what);
       try { await fullScreen(cdp, base, full); } catch (e) { full(e.message.split("\n")[0]); }
+      for (const e of uncaught.take()) full("exception: " + e);
+      uncaught.stop();
     }
     for (const n of notes) console.log("note: " + n);
     if (failures.length) {

@@ -130,7 +130,7 @@ fn chapter_i(_s: &GameState, _t: &PendingTrigger, _r: &CardRegistry) -> Vec<Effe
 fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Goad { target: *id, goader: trig.controller, duration: Duration::EndOfTurn }]
+    vec![Effect::Goad { target: *id, goader: trig.controller, duration: Duration::UntilYourNextTurn(trig.controller) }]
 }
 
 fn chapter_iii(state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

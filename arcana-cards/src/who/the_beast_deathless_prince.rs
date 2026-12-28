@@ -2,18 +2,20 @@
 // SPDX-License-Identifier: MIT
 //! The Beast, Deathless Prince — `{2}{B}{R}` 6/6 Legendary Creature — Demon.
 //! When you cast this spell, gain control of target creature until end of turn,
-//! untap it, it gains menace and haste (GAP: no "when you cast this spell"
-//! trigger condition).
+//! untap it, it gains menace and haste: a cast trigger from the stack
+//! (`script::is_own_cast`).
 //! The Beast enters tapped with six stun counters on it.
 //! Whenever a creature deals combat damage to its owner, untap The Beast and
 //! draw a card.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -26,11 +28,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let demon = reg.interner_mut().intern("Demon");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(demon);
-
-    // GAP: "When you cast this spell, gain control of target creature until end
-    // of turn. Untap it. It gains menace and haste until end of turn." — there
-    // is no "when you cast this spell" (cast-self) trigger condition; SpellCast
-    // fires on OTHER spells, so it can't faithfully model this clause.
 
     let chars = Characteristics {
         name,
@@ -72,6 +69,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // "When you cast this spell, gain control of target creature until end of turn."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 3,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: take_for_the_turn,
+                trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Creature,
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }
@@ -99,5 +110,28 @@ fn untap_self_and_draw(
     vec![
         Effect::Untap { target: trig.source },
         Effect::DrawCards { player: trig.controller, count: 1 },
+    ]
+}
+
+/// "Gain control of target creature until end of turn. Untap it. It gains
+/// menace and haste until end of turn."
+fn take_for_the_turn(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    let until_end_of_turn = |keyword| Effect::GrantKeyword {
+        target: *id,
+        keyword,
+        duration: Duration::EndOfTurn,
+    };
+    vec![
+        Effect::ChangeControlEot { target: *id, new_controller: trig.controller },
+        Effect::Untap { target: *id },
+        until_end_of_turn(KeywordAbility::Menace),
+        until_end_of_turn(KeywordAbility::Haste),
     ]
 }

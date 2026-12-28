@@ -6,10 +6,11 @@
 //! "At the beginning of each end step, if you cycled two or more cards this
 //! turn, return this card from your graveyard to your hand."
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, KeywordKind};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -18,7 +19,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,16 +47,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: etb_return_spell,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // GAP: "with a cycling ability" sub-filter is not expressible;
-                // restricting to instant-or-sorcery cards in your graveyard.
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
                         filter: ObjectFilter::new()
                             .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
+                            .with_keyword_kind(KeywordKind::Cycling)
                             .controlled_by(ControllerConstraint::You),
                     },
-                    count: TargetCount::UpTo(1),
+                    count: TargetCount::Exactly(1),
                     controller: None,
                 }],
             })
@@ -65,9 +65,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if "if you cycled two or more cards this turn"
-                // — no cards-cycled-this-turn predicate; firing unconditionally.
-                intervening_if: None,
+                intervening_if: Some(cycled_two_or_more_cards_this_turn),
                 effect: return_self_from_graveyard,
                 trigger_zones: vec![Zone::Graveyard(0)],
                 frequency: TriggerFrequency::EachTime,
@@ -83,7 +81,20 @@ fn etb_return_spell(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToHand { target: *id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardToHand { target: *id }),
+        otherwise: None,
+    }]
+}
+
+fn cycled_two_or_more_cards_this_turn(
+    s: &GameState,
+    _source: ObjectId,
+    you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    script::cards_cycled_this_turn(s, you) >= 2
 }
 
 fn return_self_from_graveyard(

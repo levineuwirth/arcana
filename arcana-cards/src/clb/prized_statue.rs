@@ -4,7 +4,7 @@
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, create a Treasure token."
 //! The or-trigger is modeled as TWO triggered abilities — an ETB
-//! trigger and a dies trigger — each minting one Treasure.
+//! trigger and a graveyard trigger — each minting one Treasure.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: make_treasure,
                 trigger_zones: vec![Zone::Battlefield],

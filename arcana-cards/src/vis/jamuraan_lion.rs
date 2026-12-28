@@ -57,10 +57,8 @@ fn forbid_blocking(
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ForbidAttacking {
+    vec![Effect::ForbidBlocking {
         target: *id,
         duration: Duration::EndOfTurn,
     }]
-    // GAP: ForbidAttacking prevents attacking; "can't block" is not the same as
-    // "can't attack". No ForbidBlocking Effect variant exists.
 }

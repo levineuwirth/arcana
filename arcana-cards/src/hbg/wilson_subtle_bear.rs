@@ -6,16 +6,15 @@
 //! control perpetually gains 'This creature can't be blocked.'
 //! Activate only as a sorcery."
 //!
-//! The static "can't be blocked" is wired as a self-targeting
-//! permanent CantBeBlocked via an ETB trigger. The graveyard
+//! "Wilson can't be blocked" is a printed static. The graveyard
 //! activation exiles Wilson and grants the target permanent
 //! can't-be-blocked; "perpetually" is modeled with Duration::Permanent
 //! (the closest expressible duration).
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -25,11 +24,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Wilson, Subtle Bear");
@@ -56,18 +51,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Wilson can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            // Static "Wilson can't be blocked" — self-target, permanent.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: make_self_unblockable,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(unblockable)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{G}{U}, Exile Wilson from your graveyard: Target creature you control perpetually gains \"This creature can't be blocked.\" Activate only as a sorcery.".into(),
                 cost: ActivationCost {
@@ -90,17 +83,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: grant_unblockable,
             }),
     )
-}
-
-fn make_self_unblockable(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn grant_unblockable(

@@ -77,6 +77,6 @@ fn goad_opponent_creature(
     vec![Effect::Goad {
         target: *id,
         goader: trig.controller,
-        duration: Duration::EndOfTurn,
+        duration: Duration::UntilYourNextTurn(trig.controller),
     }]
 }

@@ -6,9 +6,8 @@
 //! card."
 
 use arcana_core::effects::Effect;
-use arcana_core::events::GameEvent;
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -94,9 +93,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(
-                    self_put_into_graveyard_from_battlefield,
-                ),
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: draw_on_graveyard,
                 trigger_zones: vec![Zone::Battlefield],
@@ -159,20 +156,6 @@ fn add_green(
         player: ctx.controller,
         mana: vec![ManaUnit::plain(ManaColor::Green, ctx.source)],
     }]
-}
-
-fn self_put_into_graveyard_from_battlefield(
-    event: &GameEvent,
-    _state: &GameState,
-    source: ObjectId,
-) -> bool {
-    matches!(
-        event,
-        GameEvent::LeavesBattlefield {
-            object_id,
-            destination: Zone::Graveyard(_),
-        } if *object_id == source
-    )
 }
 
 fn draw_on_graveyard(

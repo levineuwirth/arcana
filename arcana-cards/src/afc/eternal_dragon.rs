@@ -5,14 +5,12 @@
 //! "{3}{W}{W}: Return this card from your graveyard to your hand. Activate only
 //! during your upkeep."
 //! "Plainscycling {2} ({2}, Discard this card: Search your library for a Plains
-//! card, ...)" — emitted as generic Cycling {2}.
+//! card, ...)"
 //!
 //! GAP: the graveyard return's "Activate only during your upkeep" timing
 //! restriction is not expressible — the ability is unrestricted-timing.
-//! GAP: Plainscycling's basic-land/type search fidelity (generic Cycling draws
-//! a card instead of searching for a Plains).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -24,6 +22,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eternal Dragon");
+    let plains = reg.interner_mut().intern("Plains");
     let dragon = reg.interner_mut().intern("Dragon");
     let spirit = reg.interner_mut().intern("Spirit");
     let mut subtypes = SubtypeSet::default();
@@ -40,7 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(5)),
         keywords: vec![
             KeywordAbility::Flying,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(plains),
+            ),
         ],
         ..Default::default()
     };

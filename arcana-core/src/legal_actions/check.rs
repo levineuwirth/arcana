@@ -580,7 +580,16 @@ pub(crate) fn check_answer(
             check_offered_cast(state, registry, chooser, CastPermission::FreeInResolution, *object, cast.as_deref()),
         (ChoiceKind::CastDuringResolution { object }, R::CastDuringResolution { cast }) =>
             check_offered_cast(state, registry, chooser, CastPermission::PaidInResolution, *object, cast.as_deref()),
-        _ => ensure(false, "it answers another kind of choice"),
+        (ChoiceKind::NextTrigger { options }, R::NextTrigger { pick }) =>
+            ensure(*pick < options.len(), "no such ability is waiting"),
+        // Every kind is named, so a new one does not compile until it has its
+        // case above.
+        (ChoiceKind::OrderCards { .. } | ChoiceKind::PickCards { .. } | ChoiceKind::DistributeCounters { .. }
+        | ChoiceKind::DistributeDamage { .. } | ChoiceKind::PayOrDecline { .. } | ChoiceKind::OptionalCost { .. }
+        | ChoiceKind::YesNo { .. } | ChoiceKind::PickPlayer { .. } | ChoiceKind::ChooseTargets { .. }
+        | ChoiceKind::ChooseTriggerMode { .. } | ChoiceKind::NextTrigger { .. } | ChoiceKind::ChooseColor
+        | ChoiceKind::CastWithoutPaying { .. } | ChoiceKind::CastDuringResolution { .. } | ChoiceKind::Exert { .. }, _) =>
+            ensure(false, "it answers another kind of choice"),
     }
 }
 

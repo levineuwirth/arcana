@@ -5,10 +5,9 @@
 //! It connives. Then choose another attacking creature with lesser power.
 //! That creature gains double strike until end of turn."
 //! GAP: keyword — Connive mechanic not in supported keyword set.
-//! GAP: effect — "can't be blocked this turn" restriction not in catalog;
-//! "connive" not expressible; "choose another attacking creature with lesser
-//! power" targeting logic not expressible. Emitting GrantKeyword double strike
-//! on target as best-effort.
+//! GAP: effect — "connive" not expressible; "choose another attacking creature
+//! with lesser power" not expressible. Emitting GrantKeyword double strike on
+//! the target as best-effort.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -70,13 +69,19 @@ fn on_attacks(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked" restriction, connive, and second-attacker
-    // double-strike not expressible; emitting double strike grant on target.
+    // GAP: connive and the second attacker's double strike are not expressible;
+    // emitting the double strike on the target.
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::GrantKeyword {
-        target: *id,
-        keyword: KeywordAbility::DoubleStrike,
-        duration: Duration::EndOfTurn,
-    }]
+    vec![
+        Effect::CantBeBlocked {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
+        Effect::GrantKeyword {
+            target: *id,
+            keyword: KeywordAbility::DoubleStrike,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

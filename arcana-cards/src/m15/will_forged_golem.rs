@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Will-Forged Golem — `{6}` 4/4 Artifact Creature — Golem with Convoke.
-//! Convoke is not expressible with the current demonstrated KeywordAbility API;
-//! the verify pipeline should flag this for manual wiring.
 //!
 //! # Rules references
 //!
@@ -10,6 +8,7 @@
 //!   creature you tap while casting this spell pays for {1} or one mana of
 //!   that creature's color.
 
+use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -28,7 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Convoke],
         ..Default::default()
     };
 

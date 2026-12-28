@@ -9,9 +9,8 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    you_cycled, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -39,12 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: no "cycle a card" trigger condition; CardDiscarded is the
-            // closest (cycling discards as part of its cost) but over-fires
-            // on ordinary discards.
-            trigger_condition: TriggerCondition::CardDiscarded {
-                player: ControllerConstraint::You,
-            },
+            trigger_condition: TriggerCondition::Custom(you_cycled),
             intervening_if: None,
             effect: gain_one_life,
             trigger_zones: vec![Zone::Battlefield],

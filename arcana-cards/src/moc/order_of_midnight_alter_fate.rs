@@ -3,11 +3,11 @@
 //! Order of Midnight // Alter Fate — `{1}{B}` // `{1}{B}` black Adventure creature.
 //! Creature: 2/2 Human Knight. Flying. "This creature can't block."
 //! Adventure (Alter Fate — Sorcery): Return target creature card from your graveyard to your hand.
-//! GAP: "this creature can't block" — no KeywordAbility for can't-block.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -63,8 +63,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         characteristics: adv_chars,
         spell_ability: Some(adv_ability),
     };
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, main_chars)
+        CardDefinition::new(name, main_chars).with_static(cant_block)
             .with_adventure(adventure),
     )
 }

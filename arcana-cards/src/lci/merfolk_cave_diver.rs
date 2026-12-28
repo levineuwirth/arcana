@@ -3,7 +3,6 @@
 //! Merfolk Cave-Diver — `{2}{U}` 2/4 Merfolk Scout.
 //! "Whenever a creature you control explores, this creature gets +1/+0 until end of turn and can't be blocked this turn."
 //! GAP: "whenever a creature you control explores" — no TriggerCondition::Explore; using ZoneChange as best effort.
-//! GAP: "can't be blocked this turn" — no Effect for unblockable.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -60,12 +59,17 @@ fn on_explore(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked this turn" not modeled
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    vec![
+        Effect::Pump {
+            target: trig.source,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

@@ -3,10 +3,9 @@
 //! Rabaroo Troop — `{3}{W}{W}` 3/5 white Rabbit Kangaroo.
 //! "Landfall — Whenever a land you control enters, this creature gains flying
 //! until end of turn and you gain 1 life."
-//! "Plainscycling {2}" — a typecycling variant; modeled as generic Cycling
-//! with its printed cost per the keyword convention.
+//! "Plainscycling {2}"
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -21,6 +20,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rabaroo Troop");
+    let plains = reg.interner_mut().intern("Plains");
     let rabbit = reg.interner_mut().intern("Rabbit");
     let kangaroo = reg.interner_mut().intern("Kangaroo");
     let mut subtypes = SubtypeSet::default();
@@ -35,8 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Cycling(
+        keywords: vec![KeywordAbility::typecycling(
             ManaCost::parse("{2}").expect("valid cost"),
+            CyclingFor::Subtype(plains),
         )],
         ..Default::default()
     };

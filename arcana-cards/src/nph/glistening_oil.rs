@@ -7,8 +7,9 @@
 //!
 //! Three abilities: (1) ETB installs `attached_keyword(Infect)`; (2) the
 //! controller's-upkeep trigger places a -1/-1 counter on the enchanted
-//! creature (the host, read via `source.attached_to`); (3) a SelfDies trigger
-//! returns the Aura from the graveyard to its owner's hand.
+//! creature (the host, read via `source.attached_to`); (3) a
+//! `SelfPutIntoGraveyardFromBattlefield` trigger returns the Aura from the
+//! graveyard to its owner's hand.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -63,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: return_to_hand,
                 trigger_zones: vec![Zone::Battlefield],
@@ -107,8 +108,7 @@ fn return_to_hand(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(dead) = trig.dying_object() else {
-        return Vec::new();
-    };
-    vec![Effect::ReturnFromGraveyardToHand { target: dead }]
+    // The id it had on the battlefield: the engine finds the card in the
+    // graveyard, and nothing returns once it has left.
+    vec![Effect::ReturnFromGraveyardToHand { target: trig.source }]
 }

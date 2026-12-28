@@ -81,7 +81,7 @@ fn pump_then_doom(
             source: *id,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::ItsControllerSacrifices,
         },
     ]
 }

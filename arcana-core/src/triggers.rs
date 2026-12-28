@@ -201,6 +201,10 @@ fn object_filter_mut(requirement: &mut crate::targets::TargetRequirement) -> Opt
 pub struct GrantedTrigger {
     pub def: TriggeredAbilityDef,
     pub duration: crate::layers::Duration,
+    /// Is it the object's own, from its token's or emblem's definition,
+    /// rather than granted by an effect? Then it goes with the object's
+    /// printed abilities ([`crate::state::GameState::has_printed_abilities`]).
+    pub printed: bool,
 }
 
 /// Trigger ids for granted abilities start here, keeping them clear of
@@ -399,8 +403,20 @@ pub enum TriggerCondition {
     /// or not based on how it entered and then resolves regardless of any
     /// later tap (e.g. the land being tapped for mana in response).
     SelfEntersBattlefieldUntapped,
-    /// "When ~ dies".
+    /// "When ~ dies": a creature or planeswalker put into a graveyard from
+    /// the battlefield. The engine announces a death for those two types
+    /// only, so on an artifact, enchantment or land this never matches; the
+    /// sentence such a card prints is
+    /// [`Self::SelfPutIntoGraveyardFromBattlefield`].
     SelfDies,
+    /// "When ~ is put into a graveyard from the battlefield", whatever the
+    /// permanent's types when it goes (A1.5mm): Ichor Wellspring, Flagstones
+    /// of Trokair, and the Auras that return to their owner's hand. Matches
+    /// the permanent's own move, so not a move to exile, a hand or a library,
+    /// and once for an artifact that was a creature when it died. The source
+    /// is found under its old id; an effect that returns or exiles
+    /// `trig.source` acts on the card in the graveyard, if it is still there.
+    SelfPutIntoGraveyardFromBattlefield,
     /// "When ~ leaves the battlefield" (broader than SelfDies — fires
     /// on a move to ANY zone: graveyard, exile, hand, library). Fires
     /// from LKI for the pre-move id. The canonical consumer is a
@@ -502,7 +518,9 @@ pub enum TriggerCondition {
     AttacksAlone { filter: ObjectFilter },
     /// "Whenever a creature enters the battlefield under your control".
     ZoneChange { filter: ObjectFilter, from: Option<Zone>, to: Zone },
-    /// "Whenever you cast a spell" (optionally filtered).
+    /// "Whenever you cast a spell" (optionally filtered). The filter asks
+    /// about the spell as it is on the stack, its keywords too: "a spell that
+    /// has convoke" is [`ObjectFilter::with_keyword`].
     SpellCast { filter: Option<ObjectFilter>, caster: ControllerConstraint },
     /// "Whenever you cast a spell from [zone]" (CR 601.2a) — flashback /
     /// foretell / impulse / escape / Disturb / commander payoffs. Reads the
@@ -572,6 +590,28 @@ pub enum TriggerCondition {
 /// [`crate::registry::CardDefinition::with_exert_as_it_attacks`].
 pub fn self_exerted(event: &GameEvent, _state: &GameState, source: ObjectId) -> bool {
     matches!(event, GameEvent::Exerted { object_id, .. } if *object_id == source)
+}
+
+/// "Whenever you cycle a card" (CR 702.29c), typecycling included. "Another
+/// card" is the same on a permanent, since the card cycled is in a hand. For
+/// "whenever you cycle or discard a card" use
+/// [`TriggerCondition::CardDiscarded`]: a card is cycled by discarding it, and
+/// the ability triggers once (CR 702.29d). For [`TriggerCondition::Custom`].
+pub fn you_cycled(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    matches!(event, GameEvent::Cycled { player, .. }
+        if state.object_or_lki(source).is_some_and(|o| o.controller == *player))
+}
+
+/// "Whenever a player cycles a card". See [`you_cycled`].
+pub fn a_player_cycled(event: &GameEvent, _state: &GameState, _source: ObjectId) -> bool {
+    matches!(event, GameEvent::Cycled { .. })
+}
+
+/// "When you cycle this card" (CR 702.29c). The card was in the hand, so the
+/// ability needs `trigger_zones: vec![Zone::Hand(0)]`; it triggers wherever
+/// the card went from there. For [`TriggerCondition::Custom`].
+pub fn self_cycled(event: &GameEvent, _state: &GameState, source: ObjectId) -> bool {
+    matches!(event, GameEvent::Cycled { object_id, .. } if *object_id == source)
 }
 
 /// "When this creature enters, if you cast it": matches the source's own entry
@@ -654,6 +694,11 @@ impl TriggerCondition {
 
             SelfDies => matches!(event,
                 GameEvent::Dies { object_id } if *object_id == source),
+
+            SelfPutIntoGraveyardFromBattlefield => matches!(event,
+                GameEvent::ZoneChange {
+                    object_id, from: Zone::Battlefield, to: Zone::Graveyard(_), ..
+                } if *object_id == source),
 
             SelfLeavesBattlefield => matches!(event,
                 GameEvent::LeavesBattlefield { object_id, .. } if *object_id == source),
@@ -1190,8 +1235,10 @@ impl PendingTrigger {
 /// Sort `triggers` in-place by APNAP order of their `controller` —
 /// active player's triggers first, then each subsequent opponent in
 /// turn order (CR 603.3b). Stable within a player's own triggers, so
-/// input order is preserved per-player; the engine lets the player
-/// choose that ordering explicitly as a follow-up decision.
+/// input order is preserved per-player; the player then chooses among
+/// them as they go on the stack ([`crate::trigger_order`], which also
+/// says why there is no second round for abilities that trigger on
+/// another ability triggering).
 pub fn sort_by_apnap(
     triggers: &mut [PendingTrigger],
     active_player: PlayerId,
@@ -1698,6 +1745,37 @@ mod tests {
         // Does NOT fire on a plain Dies-only consumer's event shape.
         let dies = GameEvent::Dies { object_id: 7 };
         assert!(!TriggerCondition::SelfLeavesBattlefield.matches(&dies, 7, 0, &s));
+    }
+
+    #[test]
+    fn self_put_into_graveyard_from_battlefield_matches_that_move_only() {
+        use crate::events::MoveCause;
+        let s = GameState::new(2, 0);
+        let cond = TriggerCondition::SelfPutIntoGraveyardFromBattlefield;
+        let moved = |from, to| GameEvent::ZoneChange {
+            object_id: 7, from, to, new_id: 9, cause: MoveCause::StateBasedAction,
+        };
+        for owner in 0..2 {
+            let ev = moved(Zone::Battlefield, Zone::Graveyard(owner));
+            assert!(cond.matches(&ev, 7, 0, &s));
+            assert!(!cond.matches(&ev, 8, 0, &s), "another permanent's move");
+            assert!(!cond.matches(&ev, 9, 0, &s), "the card it became watches nothing");
+        }
+        for to in [Zone::Exile, Zone::Hand(0), Zone::Library(0)] {
+            assert!(!cond.matches(&moved(Zone::Battlefield, to), 7, 0, &s), "{to:?}");
+        }
+        for from in [Zone::Hand(0), Zone::Library(0), Zone::Stack] {
+            assert!(!cond.matches(&moved(from, Zone::Graveyard(0)), 7, 0, &s), "{from:?}");
+        }
+        // The same move's other events: a death and a departure are announced
+        // beside it, and the ability triggers once.
+        assert!(!cond.matches(&GameEvent::Dies { object_id: 7 }, 7, 0, &s));
+        assert!(!cond.matches(&GameEvent::LeavesBattlefield {
+            object_id: 7, destination: Zone::Graveyard(0) }, 7, 0, &s));
+        assert!(!cond.matches(&GameEvent::PutIntoGraveyard { object_id: 7, from: Zone::Battlefield }, 7, 0, &s));
+        // On an Aura it is the enchanted permanent's move.
+        let host = TriggerCondition::AttachedCreatureDoes { condition: Box::new(cond) };
+        assert!(!host.matches(&moved(Zone::Battlefield, Zone::Graveyard(0)), 7, 0, &s), "attached to nothing");
     }
 
     #[test]

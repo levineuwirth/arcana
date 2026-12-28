@@ -7,12 +7,13 @@
 //! block.' The token is goaded for the rest of the game."
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, TargetFilter, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -75,10 +76,8 @@ fn damaged_player_makes_pirate(
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(pirate);
     // The 4/2 red Pirate token is minted under the damaged player's control.
-    // GAP: the token's printed "This token can't block." static and its
-    // "goaded for the rest of the game" rider are not expressible at creation
-    // time (the new token's id isn't available to chain a Goad effect, and a
-    // token-borne static can't be authored here).
+    // GAP: the token's "goaded for the rest of the game" rider is not expressible
+    // at creation time (the new token's id isn't available to chain a Goad effect).
     vec![Effect::CreateToken {
         controller: them,
         token: TokenDefinition {
@@ -90,6 +89,11 @@ fn damaged_player_makes_pirate(
             toughness: Some(PtValue::Fixed(2)),
             keywords: vec![],
             abilities: vec![],
-        },
+        }
+        .with_static(vec![ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        )]),
     }]
 }

@@ -155,16 +155,17 @@ fn show(file: &str, id: &str, l: &Line) -> String {
 /// The prefix of an unchecked answer, which may be the engine's fault.
 pub const NEVER_ASKED: &str = "never asked for ";
 
-/// What is unchecked when an activation is refused on a card with no
-/// activated ability, which may be right or may be a gap in its file.
-pub const NO_ABILITY: &str = "refused for want of any activated ability";
+/// The prefix of what is unchecked when a move is refused because the card
+/// file lacks what the scenario names, which may be right or may be a gap in
+/// the file.
+pub const WANTING: &str = "refused for want of ";
 
 /// What can be said of a result without looking into it: an unsupported
 /// scenario is this crate's doing, and so is an assertion it cannot check.
 fn line_for(r: &Ran) -> Line {
     let ours = match r.outcome {
         Outcome::Unsupported => true,
-        Outcome::Partial => !r.detail.contains(NEVER_ASKED) && !r.detail.contains(NO_ABILITY),
+        Outcome::Partial => !r.detail.contains(NEVER_ASKED) && !r.detail.contains(WANTING),
         _ => false,
     };
     let mut reason = r.detail.clone();

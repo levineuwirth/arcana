@@ -54,12 +54,18 @@ fn scry_pump(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: scry trigger condition not in catalog; "can't be blocked" effect not in catalog
-    vec![Effect::Pump {
-        target: trig.source,
-        power: 1,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    // GAP: scry trigger condition not in catalog
+    vec![
+        Effect::Pump {
+            target: trig.source,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

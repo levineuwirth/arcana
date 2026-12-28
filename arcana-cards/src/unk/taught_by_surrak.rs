@@ -5,9 +5,8 @@
 //!  Surrak, draw a card. Enchanted creature gets +2/+2 and gains haste."
 //!
 //! The +2/+2 (attached_pt) and haste (attached_keyword) are installed on
-//! ETB and follow `source.attached_to`. The "when you cast, draw a card"
-//! cast trigger is approximated on the ETB trigger (an Aura is cast then
-//! resolves to the battlefield in one step), so the draw still happens.
+//! ETB and follow `source.attached_to`. The draw is a cast trigger from the
+//! stack (`script::is_own_cast`).
 //! The Commander-zone enchant nuance is approximated by a Creature target.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -15,6 +14,7 @@ use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
@@ -48,6 +48,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // "When you cast Taught by Surrak, draw a card."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: draw_on_cast,
+                trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
@@ -58,10 +68,6 @@ fn etb_install(
     _: &CardRegistry,
 ) -> Vec<Effect> {
     vec![
-        Effect::DrawCards {
-            player: trig.controller,
-            count: 1,
-        },
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_pt(
                 trig.source,
@@ -78,4 +84,9 @@ fn etb_install(
             ),
         },
     ]
+}
+
+/// "When you cast Taught by Surrak, draw a card."
+fn draw_on_cast(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

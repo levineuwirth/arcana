@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Herald of Anguish — `{5}{B}{B}` 5/5 Demon with Flying.
 //!
-//! * Improvise — not an expressible KeywordAbility variant; GAP.
+//! * Improvise.
 //! * Flying.
 //! * At the beginning of your end step, each opponent discards a card.
 //! * {1}{B}, Sacrifice an artifact: Target creature gets -2/-2 until end of turn.
@@ -39,11 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Improvise, KeywordAbility::Flying],
         ..Default::default()
     };
 
-    // GAP: Improvise is not an expressible KeywordAbility variant.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {

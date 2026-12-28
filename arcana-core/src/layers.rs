@@ -28,10 +28,13 @@
 //! ```
 //!
 //! Within each layer, effects are sorted by **timestamp** (the order
-//! they were created). A full implementation also solves a
-//! **dependency** graph per CR 613.8 — effects that change whether
-//! *another* effect applies at all. Phase 1 sorts by (layer,
-//! timestamp) only and stubs dependency handling.
+//! they were created), except that one that **depends** on another waits
+//! for it (CR 613.8). Three kinds of dependency are built: control effects
+//! (layer 2, `control.rs`); in layer 4 an effect on lands, Forests or other
+//! permanents of a type, which waits for what gives or takes that type, and
+//! a printed ability, which waits for what would end it by setting its
+//! land's type (CR 305.7); and in layer 6 the first of these for creatures
+//! "with flanking" or another keyword.
 //!
 //! # Scope
 //!
@@ -59,7 +62,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::effects::KeywordAbility;
+use crate::effects::{KeywordAbility, KeywordKind};
 use crate::objects::{Characteristics, ObjectId};
 use crate::state::GameState;
 use crate::types::*;
@@ -88,7 +91,7 @@ pub enum Layer {
 
 impl Layer {
     /// All layers in application order.
-    pub fn all_in_order() -> [Layer; 11] {
+    pub const fn all_in_order() -> [Layer; 11] {
         [
             Layer::L1Copy,
             Layer::L2Control,
@@ -137,6 +140,20 @@ pub enum Duration {
     Instant,
 }
 
+impl Duration {
+    /// Does an effect of this duration last only while its source stays on
+    /// the battlefield? Such an effect is a static ability's, in whatever
+    /// way it was installed, and is its source's controller's at every
+    /// moment; any other is the effect of a spell or ability that has
+    /// resolved ([`GameState::effect_controller`]).
+    pub fn follows_source(self) -> bool {
+        matches!(self,
+            Duration::WhileSourceOnBattlefield
+            | Duration::WhileSourceShowsFace(_)
+            | Duration::WhileControllerTurn)
+    }
+}
+
 // =============================================================================
 // ContinuousEffect
 // =============================================================================
@@ -154,7 +171,13 @@ pub struct ContinuousEffect {
     /// a layer, lower timestamps apply first.
     pub timestamp: u64,
     pub duration: Duration,
-    pub dependency: Option<DependencyInfo>,
+    /// The spell or ability that made this effect as it resolved, by its
+    /// entry on the stack ([`GameState::currently_resolving`]). The effects
+    /// of one apply together within a layer: "becomes a Forest land" is two,
+    /// one for the card type and one for the land type, and nothing goes
+    /// between them. `None` for an effect made otherwise, which stands
+    /// alone, and for a printed static, whose tag says it.
+    pub made_by: Option<ObjectId>,
     /// `Some` for an effect of a printed static ability, installed by the
     /// engine as its source entered the battlefield (A1.5br). `None` for
     /// every effect a spell or ability created.
@@ -296,7 +319,7 @@ impl ContinuousEffect {
             | SelfModification::DontUntap
             | SelfModification::GrantKeyword(_) => Layer::L6Ability,
         };
-        Self { source, layer, timestamp: 0, duration, dependency: None, printed: None,
+        Self { source, layer, timestamp: 0, duration, made_by: None, printed: None,
             kind: ContinuousEffectKind::ConditionalSelf { condition, modification } }
     }
 
@@ -308,7 +331,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0, // overwritten by `add_continuous_effect`
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::PumpTarget { target, power, toughness },
         }
     }
@@ -321,7 +344,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AnthemForController {
                 controller, power, toughness,
             },
@@ -336,7 +359,7 @@ impl ContinuousEffect {
             layer: Layer::L7bPTSetting,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetPt { target, power, toughness },
         }
     }
@@ -350,7 +373,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::GrantKeywordTarget { target, keyword },
         }
     }
@@ -370,13 +393,15 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::GrantKeywordToController { controller, keyword },
         }
     }
 
-    /// Build a "target is goaded by `goader`" effect (CR 701.38). Lives
-    /// at Layer 6 alongside ability-granting effects.
+    /// Build a "target is goaded by `goader`" effect (CR 701.15). Lives
+    /// at Layer 6 alongside ability-granting effects. A spell or ability
+    /// that goads does so until its controller's next turn (701.15a):
+    /// [`Duration::UntilYourNextTurn`] of `goader`.
     pub fn goad(source: ObjectId, target: ObjectId, goader: PlayerId,
                 duration: Duration) -> Self {
         Self {
@@ -384,7 +409,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::Goaded { target, goader },
         }
     }
@@ -401,7 +426,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGetsPt { power, toughness },
         }
     }
@@ -422,7 +447,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGetsPtDynamic { compute },
         }
     }
@@ -439,7 +464,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGetsPtPerMatch {
                 filter, per_power, per_toughness },
         }
@@ -457,7 +482,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGainsKeyword { keyword },
         }
     }
@@ -478,7 +503,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGainsProtection {
                 quality,
                 exemption,
@@ -497,7 +522,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::RemoveKeywordTarget { target, keyword },
         }
     }
@@ -512,7 +537,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureLosesKeyword { keyword },
         }
     }
@@ -531,7 +556,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureAddSubtypes { subtypes },
         }
     }
@@ -547,7 +572,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AddSubtypesTarget { target, subtypes },
         }
     }
@@ -563,7 +588,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetCreatureTypesTarget { target, subtypes },
         }
     }
@@ -580,14 +605,14 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetCreatureTypes { subtypes },
         }
     }
 
     /// Build a "TARGET land becomes a [land type]" effect with no "in
-    /// addition" (Layer 4, SETS): the land types it had are replaced
-    /// (CR 305.7).
+    /// addition" (Layer 4, SETS): the land types it had are replaced, and
+    /// it loses its printed abilities (CR 305.7).
     pub fn set_land_types(source: ObjectId, target: ObjectId,
                           subtypes: crate::types::SubtypeSet,
                           duration: Duration) -> Self {
@@ -596,7 +621,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetLandTypesTarget { target, subtypes },
         }
     }
@@ -612,7 +637,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetLandTypes { subtypes },
         }
     }
@@ -629,7 +654,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetCardTypesTarget { target, types },
         }
     }
@@ -645,7 +670,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetCardTypes { types },
         }
     }
@@ -661,7 +686,7 @@ impl ContinuousEffect {
             layer: Layer::L5Color,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetColors { colors },
         }
     }
@@ -676,7 +701,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AddSupertypesTarget { target, supertypes },
         }
     }
@@ -691,7 +716,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureAddTypes { types },
         }
     }
@@ -705,7 +730,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureEveryCreatureType,
         }
     }
@@ -721,7 +746,7 @@ impl ContinuousEffect {
             layer: Layer::L5Color,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureAddColors { colors },
         }
     }
@@ -737,8 +762,25 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureCantAttack,
+        }
+    }
+
+    /// Build an "enchanted/equipped creature is goaded" marker (CR
+    /// 701.15b: the Impetus Auras, Bloodthirsty Blade). Follows
+    /// `source.attached_to`; the goading player is `source`'s controller,
+    /// whoever that is now, and not the creature's. It lasts while the
+    /// Aura or Equipment is attached, not until anyone's next turn: pair
+    /// with [`Duration::WhileSourceOnBattlefield`].
+    pub fn attached_goad(source: ObjectId, duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L6Ability,
+            timestamp: 0,
+            duration,
+            made_by: None, printed: None,
+            kind: ContinuousEffectKind::AttachedCreatureGoaded,
         }
     }
 
@@ -750,7 +792,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureCantBlock,
         }
     }
@@ -767,7 +809,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGrantsActivated { ability },
         }
     }
@@ -787,7 +829,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredGrantsActivated {
                 filter, ability: Box::new(ability),
             },
@@ -802,7 +844,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureDontUntap,
         }
     }
@@ -816,7 +858,7 @@ impl ContinuousEffect {
             layer: Layer::L2Control,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedControl,
         }
     }
@@ -829,7 +871,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureCantBeBlocked,
         }
     }
@@ -844,7 +886,7 @@ impl ContinuousEffect {
             layer: Layer::L7bPTSetting,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetsPt { power, toughness },
         }
     }
@@ -861,7 +903,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredPump { filter, power, toughness },
         }
     }
@@ -889,7 +931,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredPumpDynamic { filter, compute },
         }
     }
@@ -913,7 +955,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredPumpPerMatch {
                 filter, count_filter, per_power, per_toughness },
         }
@@ -940,7 +982,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromCda { compute },
         }
     }
@@ -962,7 +1004,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromMatch { count_filter },
         }
     }
@@ -987,7 +1029,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromMatchAsym {
                 count_filter, count_is_power, other_fixed },
         }
@@ -1010,7 +1052,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromSum { base, terms },
         }
     }
@@ -1026,7 +1068,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredGrantKeyword { filter, keyword },
         }
     }
@@ -1040,7 +1082,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredCantAttack { filter },
         }
     }
@@ -1054,7 +1096,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredCantBlock { filter },
         }
     }
@@ -1075,7 +1117,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredGrantTriggeredAbility {
                 filter, ability: Box::new(ability),
             },
@@ -1097,7 +1139,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGrantsTriggered {
                 ability: Box::new(ability),
             },
@@ -1113,7 +1155,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::DontUntapTarget { target },
         }
     }
@@ -1128,7 +1170,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredDontUntap { filter },
         }
     }
@@ -1144,7 +1186,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredUntapInOthersUntapStep { filter },
         }
     }
@@ -1160,7 +1202,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::UntapCap { filter, max },
         }
     }
@@ -1177,15 +1219,27 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SpellCostModifier {
                 spell_filter, caster, generic_delta,
             },
         }
     }
 
-    /// Build an activated-ability cost modifier (Training Grounds).
+    /// "Activated abilities of [filter] permanents cost {N} more/less to
+    /// activate" (Training Grounds).
     pub fn ability_cost_modifier(source: ObjectId,
+                                 source_filter: crate::targets::ObjectFilter,
+                                 generic_delta: i32,
+                                 duration: Duration) -> Self {
+        Self::ability_cost_modifier_for(
+            source, AbilityScope::Permanents, source_filter, generic_delta, duration)
+    }
+
+    /// [`Self::ability_cost_modifier`] for abilities other than those of
+    /// permanents: "abilities you activate", "cycling abilities you activate".
+    pub fn ability_cost_modifier_for(source: ObjectId,
+                                 scope: AbilityScope,
                                  source_filter: crate::targets::ObjectFilter,
                                  generic_delta: i32,
                                  duration: Duration) -> Self {
@@ -1194,9 +1248,9 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AbilityCostModifier {
-                source_filter, generic_delta,
+                scope, source_filter, generic_delta,
             },
         }
     }
@@ -1212,7 +1266,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredMaxBlockers { filter, max },
         }
     }
@@ -1228,7 +1282,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::MaxHandSize { modifier },
         }
     }
@@ -1245,7 +1299,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CastAsThoughFlash { spell_filter, player: None },
         }
     }
@@ -1262,7 +1316,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CastAsThoughFlash { spell_filter, player: Some(player) },
         }
     }
@@ -1281,7 +1335,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SpellCastLimit { spell_filter, player, max },
         }
     }
@@ -1294,7 +1348,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::PlayFromTopOfLibrary,
         }
     }
@@ -1311,7 +1365,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredRemoveKeyword { filter, keyword },
         }
     }
@@ -1325,7 +1379,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttackTax { generic },
         }
     }
@@ -1338,7 +1392,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CantAttack { target },
         }
     }
@@ -1349,7 +1403,7 @@ impl ContinuousEffect {
                        duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::MustAttack { target },
         }
     }
@@ -1360,7 +1414,7 @@ impl ContinuousEffect {
                                 duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredMustAttack { filter },
         }
     }
@@ -1376,7 +1430,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CantBeBlocked { target },
         }
     }
@@ -1387,7 +1441,7 @@ impl ContinuousEffect {
                       duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CantBlock { target },
         }
     }
@@ -1397,7 +1451,7 @@ impl ContinuousEffect {
                               duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::LoseAllAbilities { target },
         }
     }
@@ -1413,7 +1467,7 @@ impl ContinuousEffect {
                                    duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredLoseAllAbilities { filter },
         }
     }
@@ -1428,7 +1482,7 @@ impl ContinuousEffect {
                                 duration: Duration) -> Self {
         Self {
             source, layer: Layer::L7bPTSetting, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredSetBasePt { filter, power, toughness },
         }
     }
@@ -1438,7 +1492,7 @@ impl ContinuousEffect {
                     types: crate::types::TypeLine, duration: Duration) -> Self {
         Self {
             source, layer: Layer::L4Type, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AddType { target, types },
         }
     }
@@ -1452,7 +1506,7 @@ impl ContinuousEffect {
                              duration: Duration) -> Self {
         Self {
             source, layer: Layer::L4Type, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredAddType { filter, types },
         }
     }
@@ -1465,7 +1519,7 @@ impl ContinuousEffect {
                                  duration: Duration) -> Self {
         Self {
             source, layer: Layer::L4Type, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredAddSubtypes { filter, subtypes },
         }
     }
@@ -1475,7 +1529,7 @@ impl ContinuousEffect {
                      colors: crate::types::ColorSet, duration: Duration) -> Self {
         Self {
             source, layer: Layer::L5Color, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetColor { target, colors },
         }
     }
@@ -1525,6 +1579,19 @@ pub enum StarTerm {
     CountersOnSource { kind: CounterKind, each: i32 },
 }
 
+/// Whose activated abilities a cost change reaches, before its filter.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AbilityScope {
+    /// "Activated abilities of creatures you control": of permanents, so not
+    /// the cycling of a creature card in a hand (CR 109.2).
+    Permanents,
+    /// "Abilities you activate", "activated abilities": wherever they are.
+    AnyZone,
+    /// "Cycling abilities you activate" (Fluctuator), typecycling included
+    /// (CR 702.29f).
+    Cycling,
+}
+
 // TODO(serialize): `Custom` carries a bare fn pointer.
 #[derive(Clone, Debug)]
 pub enum ContinuousEffectKind {
@@ -1543,7 +1610,7 @@ pub enum ContinuousEffectKind {
     /// level statics like "Creatures you control have menace"). The
     /// keyword analogue of [`Self::AnthemForController`].
     GrantKeywordToController { controller: PlayerId, keyword: KeywordAbility },
-    /// CR 701.38 — Goad. "That creature attacks each combat if able
+    /// CR 701.15 — Goad. "That creature attacks each combat if able
     /// and attacks a player other than `goader` if able." Doesn't
     /// modify characteristics; consumed by the legal-action enumerator.
     Goaded { target: ObjectId, goader: PlayerId },
@@ -1671,10 +1738,9 @@ pub enum ContinuousEffectKind {
     /// Layer 4 — "TARGET land becomes an Island" with no "in addition"
     /// (Tidal Warrior). SETS: the new land types replace the ones it had,
     /// and its other subtypes, card types and supertypes stay (CR 305.7).
-    /// The land has the mana ability of a basic land type it has now and
-    /// was not printed with
-    /// ([`crate::legal_actions::basic_land_type_abilities`]); that it
-    /// loses the abilities it was printed with is not modeled.
+    /// The land has the mana ability of each basic land type it has now
+    /// ([`crate::legal_actions::basic_land_type_abilities`]), and loses its
+    /// printed abilities ([`GameState::has_printed_abilities`]).
     SetLandTypesTarget { target: ObjectId, subtypes: crate::types::SubtypeSet },
     /// Layer 4 — "Enchanted land is an Island" (Spreading Seas): the
     /// attached sibling of [`Self::SetLandTypesTarget`].
@@ -1723,6 +1789,12 @@ pub enum ContinuousEffectKind {
     /// [`Self::CantAttack`], whose `target` is fixed at install time);
     /// consumed by [`GameState::cant_attack`]. Inert while unattached.
     AttachedCreatureCantAttack,
+    /// MARKER — "Enchanted/equipped creature is goaded" (CR 701.15b; the
+    /// Impetus Auras, Bloodthirsty Blade). Dynamic sibling of
+    /// [`Self::Goaded`]: follows `source.attached_to`, and the goading
+    /// player is `source`'s controller. Read by
+    /// [`GameState::goaders_of`]. Inert while unattached.
+    AttachedCreatureGoaded,
     /// MARKER — "Enchanted/equipped creature can't block" (Pacifism's
     /// block half, Pillory of the Sleepless). Dynamic sibling of
     /// [`Self::CantBlock`]; follows `source.attached_to`; consumed by
@@ -1945,9 +2017,10 @@ pub enum ContinuousEffectKind {
     /// Marker — ACTIVATED-ABILITY cost modifier: "activated abilities
     /// of [filter] permanents [you control] cost {N} less to
     /// activate" (Training Grounds, Heartstone class). The filter
-    /// matches the ability's SOURCE permanent. Consumed by
+    /// matches the ability's SOURCE. Consumed by
     /// [`GameState::ability_cost_delta`].
     AbilityCostModifier {
+        scope: AbilityScope,
         source_filter: crate::targets::ObjectFilter,
         generic_delta: i32,
     },
@@ -2121,6 +2194,16 @@ pub enum MaxHandSizeMod {
 }
 
 impl ContinuousEffect {
+    /// Do the two come from one ability: one printed static, or one spell or
+    /// ability that resolved?
+    fn of_one_ability(&self, other: &Self) -> bool {
+        match (self.printed, other.printed) {
+            (Some(a), Some(b)) => self.source == other.source && a.index == b.index,
+            (None, None) => self.made_by.is_some() && self.made_by == other.made_by,
+            _ => false,
+        }
+    }
+
     /// Is this effect currently LIVE? `WhileSourceShowsFace` dims
     /// while the source shows a different face (and while off the
     /// battlefield); every other duration is live until removed by
@@ -2138,12 +2221,14 @@ impl ContinuousEffect {
     /// loss aimed at the source counts; a filtered loss
     /// ([`ContinuousEffectKind::FilteredLoseAllAbilities`]) does not
     /// suppress statics yet.
+    ///
+    /// The same goes for a source that has lost its printed abilities in
+    /// layer 4 ([`GameState::has_printed_abilities`]), unless the static
+    /// started in an earlier layer or earlier in that one.
     pub fn suppressed_by_ability_loss(&self, state: &GameState) -> bool {
-        match self.printed {
-            Some(tag) if tag.first_layer >= Layer::L6Ability =>
-                state.has_lost_all_abilities(self.source),
-            _ => false,
-        }
+        self.printed.is_some_and(|tag| state.continuous_effects.may_end_statics()
+            && (tag.first_layer >= Layer::L6Ability && state.has_lost_all_abilities(self.source)
+                || state.ended_in_layer_4(self, tag)))
     }
 
     /// Liveness by duration alone. The layer pipeline filters on this and
@@ -2186,7 +2271,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -2237,7 +2322,7 @@ impl ContinuousEffectKind {
             } => Layer::L6Ability,
             _ => Layer::L7cPTModifying,
         };
-        self.applies_to_in_layer(object_id, source, &obj.characteristics, state, layer)
+        self.applies_to_in_layer(object_id, source, None, &obj.characteristics, state, layer)
     }
 
     /// Which objects [`Self::applies_to_in_layer`] can answer `true` for,
@@ -2299,7 +2384,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -2324,8 +2409,11 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// `kept` is the effect's own controller where it keeps one
+    /// ([`EffectList::kept_controller`]); without it the source's controller
+    /// is asked.
     fn applies_to_in_layer(
-        &self, object_id: ObjectId, source: ObjectId,
+        &self, object_id: ObjectId, source: ObjectId, kept: Option<PlayerId>,
         chars: &Characteristics, state: &GameState,
         effect_layer: Layer,
     ) -> bool {
@@ -2386,9 +2474,10 @@ impl ContinuousEffectKind {
             | Self::FilteredAddSubtypes { filter, .. }
             | Self::FilteredGrantKeyword { filter, .. } => {
                 // Battlefield-only, in-flight filter from
-                // the source controller's perspective.
-                let Some(src_ctrl) = state.objects.get(source)
-                    .map(|s| s.controller) else { return false; };
+                // the effect's controller's perspective.
+                let Some(src_ctrl) = kept
+                    .or_else(|| state.objects.get(source).map(|s| s.controller))
+                    else { return false; };
                 state.objects.get(object_id).is_some_and(|o|
                     o.zone.is_battlefield()
                         && filter.matches_in_layer(o, chars, state, source, src_ctrl))
@@ -2398,7 +2487,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -2424,6 +2513,51 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// What an effect of layer 4 or 6 asks of an object before it applies.
+    /// One that doesn't apply in the layers, as a restriction doesn't, asks
+    /// when all of them are done.
+    fn asks(&self) -> Traits {
+        match self {
+            Self::FilteredAddType { filter, .. }
+            | Self::FilteredAddSubtypes { filter, .. }
+            | Self::FilteredGrantKeyword { filter, .. }
+            | Self::FilteredRemoveKeyword { filter, .. }
+            | Self::FilteredLoseAllAbilities { filter } => filter.asks(),
+            _ => Traits::default(),
+        }
+    }
+
+    /// What an effect of layer 4 or 6 can change of an object. A kind that
+    /// layer 4 doesn't know is taken to change every type.
+    fn changes(&self, layer: Layer) -> Traits {
+        let none = Traits::default();
+        if layer == Layer::L6Ability { return Traits { keywords: self.may_write_keywords(), ..none }; }
+        match self {
+            Self::AddType { types, .. }
+            | Self::FilteredAddType { types, .. }
+            | Self::AttachedCreatureAddTypes { types } => Traits { types: types.0, ..none },
+            Self::AddSubtypesTarget { .. }
+            | Self::AttachedCreatureAddSubtypes { .. }
+            | Self::FilteredAddSubtypes { .. }
+            | Self::SetCreatureTypesTarget { .. }
+            | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureEveryCreatureType
+            | Self::SetLandTypesTarget { .. }
+            | Self::AttachedCreatureSetLandTypes { .. }
+            | Self::ConditionalSelf { modification: SelfModification::AddSubtypes(_), .. } =>
+                Traits { subtypes: true, ..none },
+            Self::AddSupertypesTarget { .. } => Traits { supertypes: true, ..none },
+            _ => Traits { types: u16::MAX, subtypes: true, supertypes: true, keywords: false },
+        }
+    }
+
+    /// Does it take the printed abilities of what it applies to, or can it
+    /// ([`GameState::has_printed_abilities`])? An effect that sets land types
+    /// does, if that is a land (CR 305.7).
+    pub(crate) fn takes_printed_abilities(&self) -> bool {
+        matches!(self, Self::SetLandTypesTarget { .. } | Self::AttachedCreatureSetLandTypes { .. })
+    }
+
     /// Can [`Self::apply`] change an object's keywords? `true` for the arms
     /// that write `keywords` and for `Custom`, whose function may write any
     /// field. Exhaustive, so a new kind must be classed here. With no such
@@ -2442,6 +2576,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantKeyword { .. }
             | Self::FilteredRemoveKeyword { .. }
             | Self::ConditionalSelf { modification: SelfModification::GrantKeyword(_), .. }
+            | Self::AttachedCreatureSetLandTypes { .. } | Self::SetLandTypesTarget { .. }
             | Self::Custom(_) => true,
             Self::ConditionalSelf { .. }
             | Self::PumpTarget { .. }
@@ -2460,14 +2595,14 @@ impl ContinuousEffectKind {
             | Self::SetColor { .. }
             | Self::AttachedCreatureGetsPt { .. }
             | Self::AttachedCreatureAddSubtypes { .. } | Self::AttachedCreatureSetCreatureTypes { .. }
-            | Self::AttachedCreatureSetLandTypes { .. } | Self::AttachedCreatureSetCardTypes { .. }
+            | Self::AttachedCreatureSetCardTypes { .. }
             | Self::AddSubtypesTarget { .. } | Self::SetCreatureTypesTarget { .. }
-            | Self::SetLandTypesTarget { .. } | Self::SetCardTypesTarget { .. }
+            | Self::SetCardTypesTarget { .. }
             | Self::AddSupertypesTarget { .. }
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
             | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
@@ -2550,7 +2685,7 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureEveryCreatureType
             | Self::AttachedCreatureAddColors { .. }
             | Self::AttachedCreatureSetColors { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
@@ -2614,7 +2749,7 @@ impl ContinuousEffectKind {
             | Self::AnthemForController { .. }
             | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureAddTypes { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBeBlocked
             | Self::AttachedControl
             | Self::ControlTarget { .. }
@@ -2678,11 +2813,13 @@ impl ContinuousEffectKind {
     /// of `object_id`). `source` is the installer (the permanent
     /// that produced the effect) — needed by variants whose value is
     /// computed relative to the source, such as
-    /// [`Self::AttachedCreatureGetsPtDynamic`].
+    /// [`Self::AttachedCreatureGetsPtDynamic`]. `kept` is the effect's own
+    /// controller where it keeps one ([`EffectList::kept_controller`]).
     pub fn apply(
         &self,
         object_id: ObjectId,
         source: ObjectId,
+        kept: Option<PlayerId>,
         chars: &mut Characteristics,
         state: &GameState,
     ) {
@@ -2731,6 +2868,7 @@ impl ContinuousEffectKind {
             Self::AttachedCreatureSetLandTypes { subtypes }
             | Self::SetLandTypesTarget { subtypes, .. } => {
                 chars.subtypes.set_land_types(subtypes);
+                if chars.types.is_land() { chars.lose_printed_abilities(); }
             }
             Self::AttachedCreatureSetCardTypes { types }
             | Self::SetCardTypesTarget { types, .. } => {
@@ -2796,8 +2934,9 @@ impl ContinuousEffectKind {
             Self::FilteredPumpPerMatch {
                 count_filter, per_power, per_toughness, ..
             } => {
-                let who = state.objects.get(source)
-                    .map(|s| s.controller).unwrap_or(0);
+                let who = kept
+                    .or_else(|| state.objects.get(source).map(|s| s.controller))
+                    .unwrap_or(0);
                 // Layer 1–6 count — recursion-proof at Layer 7c while seeing
                 // animated lands, crewed Vehicles, and subtype grants (A1.5cm).
                 let n = state.count_matching_pre_pt(count_filter, source, who) as i32;
@@ -2810,7 +2949,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -2893,13 +3032,135 @@ pub(crate) enum Reach {
     Any,
 }
 
+impl Reach {
+    fn may_be(self, id: ObjectId) -> bool { self == Reach::Any || self == Reach::Only(id) }
+}
+
 /// A keyword gained from an effect. An object has most keywords once
-/// however many effects grant them; prowess is counted, because each
-/// instance triggers separately (CR 702.108b).
+/// however many effects grant them. Those of which each instance triggers
+/// separately are counted: ward (CR 702.21a), flanking (702.25b), battle cry
+/// (702.91b) and prowess (702.108b); and so is toxic, whose values are added
+/// up (702.164b). No registered card grants another keyword that would be.
 fn gain_keyword(chars: &mut Characteristics, keyword: &KeywordAbility) {
-    if matches!(keyword, KeywordAbility::Prowess) || !chars.keywords.contains(keyword) {
+    use KeywordAbility as K;
+    let counted = matches!(keyword, K::Ward(_) | K::Flanking | K::BattleCry | K::Prowess | K::Toxic(_));
+    if counted || !chars.keywords.contains(keyword) {
         chars.keywords.push(keyword.clone());
     }
+}
+
+/// What of an object an effect asks, or can change: its card types (as
+/// [`TypeLine`] bits), subtypes, supertypes and keywords.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Traits {
+    pub types: u16,
+    pub subtypes: bool,
+    pub supertypes: bool,
+    pub keywords: bool,
+}
+
+impl Traits {
+    fn with(self, o: Self) -> Self {
+        Traits { types: self.types | o.types, subtypes: self.subtypes | o.subtypes,
+            supertypes: self.supertypes | o.supertypes, keywords: self.keywords | o.keywords }
+    }
+
+    fn meet(self, o: Self) -> bool {
+        self.types & o.types != 0 || self.subtypes && o.subtypes
+            || self.supertypes && o.supertypes || self.keywords && o.keywords
+    }
+}
+
+/// Can one of these effects, all of `layer` and in timestamp order, change
+/// what another ability asked before it? If not, that order stands on every
+/// board: whatever an ability could wait for has come first.
+fn may_wait(here: &[&ContinuousEffect], layer: Layer) -> bool {
+    let mut later = Traits::default();
+    here.iter().enumerate().rev().any(|(i, a)| {
+        let asks = a.kind.asks();
+        let waits = asks.meet(later) && here[i + 1..].iter()
+            .any(|b| asks.meet(b.kind.changes(layer)) && !a.of_one_ability(b));
+        later = later.with(a.kind.changes(layer));
+        waits
+    })
+}
+
+/// One ability's effects of a layer, by their places in the list. They apply
+/// as one step.
+struct Step<'a> {
+    effects: Vec<(u32, &'a ContinuousEffect)>,
+    asks: Traits,
+    changes: Traits,
+    /// The permanent this is a printed ability of, if the ability starts in
+    /// layer 4 and so ends when that permanent loses it there.
+    printed_on: Option<ObjectId>,
+    takes_abilities: bool,
+}
+
+impl<'a> Step<'a> {
+    fn of(i: u32, e: &'a ContinuousEffect) -> Self {
+        let mut step = Step { effects: Vec::new(), asks: Traits::default(), changes: Traits::default(),
+            printed_on: e.printed.filter(|tag| tag.first_layer == Layer::L4Type).map(|_| e.source),
+            takes_abilities: false };
+        step.add(i, e);
+        step
+    }
+
+    fn add(&mut self, i: u32, e: &'a ContinuousEffect) {
+        self.takes_abilities |= e.kind.takes_printed_abilities();
+        self.effects.push((i, e));
+        self.asks = self.asks.with(e.kind.asks());
+        self.changes = self.changes.with(e.kind.changes(e.layer));
+    }
+}
+
+/// Where one comes from an effect by going to what it waits for, and on.
+#[derive(PartialEq)]
+enum Waits {
+    /// Nowhere: it waits for nothing.
+    ForNothing,
+    /// To one that waits for nothing and so goes first.
+    ForAnother,
+    /// Round and round.
+    InLoops,
+}
+
+/// Of `n` effects in timestamp order, the one that applies next (CR 613.8b):
+/// the first that waits for nothing, or only for effects that wait for it in
+/// turn. `depends_on(a, b)` says whether `a` waits for `b` as things are now;
+/// ask again after each effect (CR 613.8c).
+pub(crate) fn next_by_dependency(n: usize, depends_on: impl Fn(usize, usize) -> bool) -> usize {
+    // Marks what `a` waits for, directly or not, until one waits for nothing.
+    fn follow(a: usize, reached: &mut [bool], depends_on: &impl Fn(usize, usize) -> bool) -> Waits {
+        let mut waits = Waits::ForNothing;
+        for b in 0..reached.len() {
+            if (reached[b] && waits != Waits::ForNothing) || !depends_on(a, b) { continue; }
+            waits = Waits::InLoops;
+            if !std::mem::replace(&mut reached[b], true) && follow(b, reached, depends_on) != Waits::InLoops {
+                return Waits::ForAnother;
+            }
+        }
+        waits
+    }
+    let from = |i: usize| {
+        let mut reached = vec![false; n];
+        (follow(i, &mut reached, &depends_on), reached)
+    };
+    (0..n).find(|&i| match from(i) {
+        (Waits::ForNothing, _) => true,
+        (Waits::ForAnother, _) => false,
+        (Waits::InLoops, reached) => (0..n).all(|b| !reached[b] || from(b).1[i]),
+    }).expect("a dependency that never ends is a loop")
+}
+
+/// An object part way through the layers.
+#[derive(Clone)]
+struct InFlight {
+    id: ObjectId,
+    chars: Characteristics,
+    /// The printed statics of several parts that have come to it, by source
+    /// and place there, and whether each applied (CR 613.6).
+    groups: Vec<((ObjectId, u16), bool)>,
 }
 
 /// Add a P/T delta to fixed-value characteristics. Leaves
@@ -2911,11 +3172,6 @@ fn add_to_pt(chars: &mut Characteristics, p: i32, t: i32) {
     if t != 0 {
         if let Some(PtValue::Fixed(n)) = chars.toughness.as_mut() { *n += t; }
     }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DependencyInfo {
-    pub depends_on: Vec<ObjectId>,
 }
 
 // =============================================================================
@@ -2936,9 +3192,14 @@ pub use crate::triggers::DelayedTrigger;
 /// list alone. Reads see a slice; every write goes through [`Self::modify`]
 /// (or a method built on it), which derives the rest again, so the derived
 /// data never describes another list. A clone shares the derived data.
+///
+/// Beside the effects it keeps the controller of each one a resolving
+/// spell or ability created ([`GameState::effect_controller`]), by the
+/// effect's timestamp, which no two of those share.
 #[derive(Clone, Default)]
 pub struct EffectList {
     effects: Vec<ContinuousEffect>,
+    kept: Vec<(u64, PlayerId)>,
     prepared: std::sync::Arc<Prepared>,
 }
 
@@ -2963,6 +3224,20 @@ struct Prepared {
     /// Is there an effect that can write keywords, live or not
     /// ([`ContinuousEffectKind::may_write_keywords`])?
     may_write_keywords: bool,
+    /// Is a permanent remembered that left without its printed abilities?
+    /// What took them may have gone with it. The list is told, and keeps
+    /// it from one derivation to the next.
+    left_without_abilities: bool,
+    /// Is there an effect that can take printed abilities, live or not
+    /// ([`ContinuousEffectKind::takes_printed_abilities`]), or has the list
+    /// been told of a permanent that left without its own?
+    may_take_printed_abilities: bool,
+    /// Can a printed static have ended with its source's abilities: the flag
+    /// above, or is there a "loses all abilities" effect aimed at an object?
+    may_end_statics: bool,
+    /// The layers, as bits by place, in which an effect may wait for another
+    /// ([`may_wait`]), live or not. Their order depends on the board.
+    may_wait: u16,
     /// A version no other list shares unless cloned from this one
     /// ([`crate::char_cache::tick`]); zero for the empty default.
     version: u64,
@@ -3060,7 +3335,7 @@ impl CacheReads {
             | K::AddSubtypesTarget { .. } | K::SetCreatureTypesTarget { .. }
             | K::SetLandTypesTarget { .. } | K::SetCardTypesTarget { .. } | K::AddSupertypesTarget { .. }
             | K::AttachedCreatureAddTypes { .. } | K::AttachedCreatureEveryCreatureType
-            | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureSetColors { .. } | K::AttachedCreatureCantAttack
+            | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureSetColors { .. } | K::AttachedCreatureCantAttack | K::AttachedCreatureGoaded
             | K::AttachedCreatureCantBlock | K::AttachedCreatureGrantsActivated { .. }
             | K::AttachedCreatureDontUntap | K::AttachedCreatureCantBeBlocked
             | K::AttachedControl | K::ControlTarget { .. }
@@ -3079,7 +3354,7 @@ impl CacheReads {
 }
 
 impl Prepared {
-    fn of(effects: &[ContinuousEffect]) -> Self {
+    fn of(effects: &[ContinuousEffect], left_without_abilities: bool) -> Self {
         let n = u32::try_from(effects.len()).expect("EffectList: more effects than u32 indices");
         let mut by_layer = Vec::with_capacity(effects.len());
         let mut starts = [0u32; 12];
@@ -3093,24 +3368,46 @@ impl Prepared {
             by_layer[from..].sort_by_key(|&i| effects[i as usize].timestamp);
         }
         starts[11] = by_layer.len() as u32;
-        let ability_loss = (0..n)
+        let in_layer = |li: usize| &by_layer[starts[li] as usize..starts[li + 1] as usize];
+        let may_wait = |li: usize, layer: Layer| matches!(layer, Layer::L4Type | Layer::L6Ability) && {
+            let here = in_layer(li);
+            may_wait(&here.iter().map(|&i| &effects[i as usize]).collect::<Vec<_>>(), layer)
+        };
+        let in_layer_4 = || in_layer(L4).iter().map(|&i| &effects[i as usize]);
+        let takes_abilities = in_layer_4().any(|e| e.kind.takes_printed_abilities());
+        // A printed ability of layer 4 waits for what would end it, and so
+        // even for what came before it.
+        let may_end = |layer: Layer| takes_abilities && layer == Layer::L4Type
+            && in_layer_4().any(|e| e.printed.is_some_and(|tag| tag.first_layer == layer));
+        let may_wait = Layer::all_in_order().iter().enumerate()
+            .filter(|(li, &layer)| may_end(layer) || may_wait(*li, layer)).fold(0, |bits, (li, _)| bits | 1 << li);
+        let ability_loss: Vec<u32> = (0..n)
             .filter(|&i| matches!(effects[i as usize].kind,
                 ContinuousEffectKind::LoseAllAbilities { .. }))
             .collect();
+        let may_take_printed_abilities = takes_abilities || left_without_abilities;
         Prepared {
             by_layer,
             starts,
+            may_end_statics: may_take_printed_abilities || !ability_loss.is_empty(),
             ability_loss,
             may_change_types: effects.iter()
                 .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type)),
             may_add_subtypes: effects.iter()
                 .any(|e| e.layer == Layer::L1Copy || e.kind.may_add_subtypes()),
             may_write_keywords: effects.iter().any(|e| e.kind.may_write_keywords()),
+            left_without_abilities,
+            may_take_printed_abilities,
+            may_wait,
             version: crate::char_cache::tick(),
             reads: effects.iter().fold(CacheReads::default(), |r, e| r.or(CacheReads::of(&e.kind))),
         }
     }
 }
+
+/// The place of layer 4 among all of them ([`Layer::all_in_order`]).
+const L4: usize = 3;
+const _: () = assert!(matches!(Layer::all_in_order()[L4], Layer::L4Type));
 
 /// Derives an [`EffectList`]'s data again when dropped, so the derived data
 /// follows the list even when a change unwinds part way. With
@@ -3124,7 +3421,8 @@ struct Rederive<'a> {
 impl Drop for Rederive<'_> {
     fn drop(&mut self) {
         if self.unless_len == Some(self.list.effects.len()) { return; }
-        self.list.prepared = std::sync::Arc::new(Prepared::of(&self.list.effects));
+        self.list.prepared = std::sync::Arc::new(Prepared::of(
+            &self.list.effects, self.list.prepared.left_without_abilities));
     }
 }
 
@@ -3139,20 +3437,43 @@ impl EffectList {
         self.modify(|v| v.push(effect));
     }
 
+    /// Add `effect` as `controller`'s: the effect of a spell or ability
+    /// that player controlled as it resolved.
+    pub(crate) fn push_for(&mut self, effect: ContinuousEffect, controller: PlayerId) {
+        self.kept.push((effect.timestamp, controller));
+        self.push(effect);
+    }
+
+    /// The controller kept for `effect`, if it was added with one.
+    #[inline]
+    pub(crate) fn kept_controller(&self, effect: &ContinuousEffect) -> Option<PlayerId> {
+        if self.kept.is_empty() || effect.printed.is_some() { return None; }
+        self.kept.iter().find(|(t, _)| *t == effect.timestamp).map(|&(_, who)| who)
+    }
+
     /// Keep only the effects `keep` accepts. Removing none leaves the list
     /// as it was, so its derived data (and version) stay.
     pub fn retain(&mut self, keep: impl FnMut(&ContinuousEffect) -> bool) {
         let len = self.effects.len();
         let g = Rederive { list: self, unless_len: Some(len) };
         g.list.effects.retain(keep);
+        if !g.list.kept.is_empty() && g.list.effects.len() != len {
+            let effects = &g.list.effects;
+            g.list.kept.retain(|(t, _)|
+                effects.iter().any(|e| e.printed.is_none() && e.timestamp == *t));
+        }
     }
 
-    /// The effects of the `li`th layer in application order, in the order
-    /// the pipeline applies them, live or not; empty for layer 7d.
-    fn layer(&self, li: usize) -> impl Iterator<Item = &ContinuousEffect> + '_ {
+    /// The places in the list of the `li`th layer's effects, by timestamp,
+    /// live or not; empty for layer 7d.
+    fn by_timestamp(&self, li: usize) -> &[u32] {
         let p = &*self.prepared;
-        p.by_layer[p.starts[li] as usize..p.starts[li + 1] as usize]
-            .iter().map(move |&i| &self.effects[i as usize])
+        &p.by_layer[p.starts[li] as usize..p.starts[li + 1] as usize]
+    }
+
+    /// The effects of the `li`th layer by timestamp, live or not.
+    fn layer(&self, li: usize) -> impl Iterator<Item = &ContinuousEffect> + '_ {
+        self.by_timestamp(li).iter().map(move |&i| &self.effects[i as usize])
     }
 
     /// The control-changing effects (layer 2), live or not, in timestamp
@@ -3173,6 +3494,22 @@ impl EffectList {
     fn may_add_subtypes(&self) -> bool { self.prepared.may_add_subtypes }
 
     fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
+
+    #[inline]
+    fn may_take_printed_abilities(&self) -> bool { self.prepared.may_take_printed_abilities }
+
+    #[inline]
+    fn may_end_statics(&self) -> bool { self.prepared.may_end_statics }
+
+    /// Is a permanent remembered that left without its printed abilities?
+    pub(crate) fn left_without_abilities(&self) -> bool { self.prepared.left_without_abilities }
+
+    pub(crate) fn set_left_without_abilities(&mut self, left: bool) {
+        if self.left_without_abilities() == left { return; }
+        self.prepared = std::sync::Arc::new(Prepared::of(&self.effects, left));
+    }
+
+    fn may_wait(&self, li: usize) -> bool { self.prepared.may_wait & 1 << li != 0 }
 
     /// Is any Layer 1 (copy) or Layer 5 (color) effect present?
     fn may_change_colors(&self) -> bool {
@@ -3326,9 +3663,38 @@ impl GameState {
             return;
         }
         effect.timestamp = self.next_timestamp();
+        effect.made_by = self.currently_resolving.filter(|_| effect.printed.is_none());
         let changes_control = effect.layer == Layer::L2Control;
-        self.continuous_effects.push(effect);
+        // The effect of a resolving spell or ability is that spell's or
+        // ability's controller's from here on (A1.5lz). An emblem's effect
+        // is a static ability's: the emblem stays where it is, and is
+        // asked.
+        let from_emblem = self.objects.get(effect.source).is_some_and(|o| o.zone.is_command());
+        match self.currently_resolving_controller {
+            Some(who) if effect.printed.is_none()
+                && !effect.duration.follows_source() && !from_emblem =>
+                self.continuous_effects.push_for(effect, who),
+            _ => self.continuous_effects.push(effect),
+        }
         if changes_control { self.refresh_control(); }
+    }
+
+    /// The player whose effect `effect` is: "you" in its text, and the
+    /// player its filters are read for.
+    ///
+    /// A static ability's effect is its source's controller's at every
+    /// moment (CR 611.3a), and so is any effect that lasts only while its
+    /// source is on the battlefield, and an emblem's (CR 114.4). The effect
+    /// of a spell or ability that
+    /// has resolved is the player's who controlled that spell or ability as
+    /// it resolved: the spell has since left the stack as a new object (CR
+    /// 400.7), and the permanent whose ability it was may have left or
+    /// changed hands, so the source cannot be asked (A1.5lz). An effect
+    /// added outside any resolution, as tests add them, falls back to its
+    /// source's controller.
+    pub fn effect_controller(&self, effect: &ContinuousEffect) -> Option<PlayerId> {
+        self.continuous_effects.kept_controller(effect)
+            .or_else(|| self.objects.get(effect.source).map(|s| s.controller))
     }
 
     /// Is a live "loses all abilities" effect aimed at `id`
@@ -3349,13 +3715,103 @@ impl GameState {
         }).max()
     }
 
-    /// Every object a live "loses all abilities" effect is aimed at.
+    /// Does `id` still have its printed abilities: those of its card, or of
+    /// its token's definition? A land whose land types an effect sets has
+    /// lost them (CR 305.7). What another effect granted it is not among
+    /// them and stays. A permanent that has left is asked as it last was
+    /// (CR 603.10).
+    ///
+    /// Everything that reads a printed ability asks this. "Loses all
+    /// abilities" takes them too, but is asked apart
+    /// ([`Self::has_lost_all_abilities`]), and not everywhere.
+    #[inline]
+    pub fn has_printed_abilities(&self, id: ObjectId) -> bool {
+        !self.may_take_printed_abilities() || !self.lost_printed_abilities(id)
+    }
+
+    /// Can anything have lost its printed abilities? If not, all have them.
+    #[inline]
+    pub(crate) fn may_take_printed_abilities(&self) -> bool {
+        self.continuous_effects.may_take_printed_abilities()
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn lost_printed_abilities(&self, id: ObjectId) -> bool {
+        if !self.objects.get(id).is_some_and(|o| o.zone.is_battlefield()) {
+            return self.last_known_characteristics(id).is_some_and(|c| c.lost_printed_abilities);
+        }
+        self.may_take_abilities_of(id) && self.characteristics_view(id).is_some_and(|c| c.lost_printed_abilities)
+    }
+
+    /// Is one of the effects that take printed abilities aimed at `id`?
+    fn may_take_abilities_of(&self, id: ObjectId) -> bool {
+        self.continuous_effects.layer(L4).any(|e| e.kind.takes_printed_abilities()
+            && e.kind.reach(e.source, self).may_be(id))
+    }
+
+    /// Has the printed static that `e` is a part of ended in layer 4, since
+    /// its source lost its printed abilities there? One that started before
+    /// goes on (CR 613.6): in an earlier layer, or in this one if it did not
+    /// wait for what ended it ([`Self::order_by_dependency`]).
+    #[inline]
+    fn ended_in_layer_4(&self, e: &ContinuousEffect, tag: PrintedStatic) -> bool {
+        self.may_take_printed_abilities() && tag.first_layer >= Layer::L4Type && self.ended(e, tag)
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn ended(&self, e: &ContinuousEffect, tag: PrintedStatic) -> bool {
+        if !self.may_take_abilities_of(e.source) { return false; }
+        if tag.first_layer > Layer::L4Type {
+            return self.compute_characteristics_through(e.source, Layer::L4Type)
+                .is_some_and(|c| c.lost_printed_abilities);
+        }
+        let started = |&i: &u32| {
+            let other = &self.continuous_effects[i as usize];
+            other.source == e.source && other.printed.is_some_and(|t| t.index == tag.index)
+        };
+        !crate::char_cache::order(self, L4, || self.order_by_dependency(L4)).iter().any(started)
+    }
+
+    /// Is `e`, about to apply in `layer`, a printed static whose source has
+    /// lost it ([`ContinuousEffect::suppressed_by_ability_loss`])? `without`
+    /// is [`Self::sources_without_abilities`], gathered the first time it is
+    /// needed. Layer 4 itself is not asked: its order has left out what ends
+    /// there ([`Self::order_by_dependency`]).
+    #[inline]
+    fn is_suppressed(&self, e: &ContinuousEffect, layer: Layer, without: &mut Option<Vec<ObjectId>>) -> bool {
+        let Some(tag) = e.printed else { return false };
+        if !self.continuous_effects.may_end_statics() { return false; }
+        if tag.first_layer >= Layer::L6Ability {
+            return without.get_or_insert_with(|| self.sources_without_abilities()).contains(&e.source);
+        }
+        layer > Layer::L4Type && self.ended_in_layer_4(e, tag)
+    }
+
+    /// The sources whose printed statics that start in layer 6 or later are
+    /// gone: every object a live "loses all abilities" effect is aimed at,
+    /// and those that lost their printed abilities in layer 4.
     fn sources_without_abilities(&self) -> Vec<ObjectId> {
-        self.continuous_effects.ability_loss().filter_map(|e| match e.kind {
+        let mut without: Vec<ObjectId> = self.continuous_effects.ability_loss().filter_map(|e| match e.kind {
             ContinuousEffectKind::LoseAllAbilities { target }
                 if e.duration_is_live(self) => Some(target),
             _ => None,
-        }).collect()
+        }).collect();
+        if self.may_take_printed_abilities() { self.add_ended_sources(&mut without); }
+        without
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn add_ended_sources(&self, without: &mut Vec<ObjectId>) {
+        for e in &self.continuous_effects {
+            if e.printed.is_some_and(|tag| tag.first_layer >= Layer::L6Ability && !without.contains(&e.source)
+                && self.ended_in_layer_4(e, tag))
+            {
+                without.push(e.source);
+            }
+        }
     }
 
     /// Install the printed static abilities of the permanent `id`
@@ -3853,7 +4309,8 @@ impl GameState {
         let checks_colors = filter.colors.is_some() || filter.not_colors.is_some();
         let checks_keywords = filter.keywords.is_some()
             || filter.keywords_any.is_some()
-            || filter.not_keywords.is_some();
+            || filter.not_keywords.is_some()
+            || filter.keyword_kind.is_some();
 
         let raw_needed: Option<Layer> = if checks_keywords && self.continuous_effects.may_write_keywords() {
             Some(Layer::L6Ability)
@@ -3906,12 +4363,108 @@ impl GameState {
             .map(|o| o.id)
     }
 
+    /// Does `e` apply to the object as it is so far? CR 613.6: a static
+    /// whose effect spans layers applies, in each later layer, to the objects
+    /// it applied to in its first. The later parts do not ask their filter
+    /// again, which the earlier part may have changed: `object.groups` has
+    /// what the first part found. If this is the first, its group comes back
+    /// too, to be added there. A marker part is not applied here, so it fixes
+    /// no set.
+    #[inline]
+    fn applies_now(&self, e: &ContinuousEffect, object: &InFlight) -> (bool, Option<(ObjectId, u16)>) {
+        let group = e.printed.filter(|tag| tag.grouped && !e.kind.is_marker())
+            .map(|tag| (e.source, tag.index));
+        if let Some((_, applied)) = object.groups.iter().find(|(g, _)| Some(*g) == group) {
+            return (*applied, None);
+        }
+        let kept = self.continuous_effects.kept_controller(e);
+        (e.kind.applies_to_in_layer(object.id, e.source, kept, &object.chars, self, e.layer), group)
+    }
+
+    /// Apply `e` to the object if it applies. That is asked of the
+    /// object after earlier layers and after what came before in this one: an
+    /// effect may have given it the keyword the next one asks for.
+    #[inline]
+    fn apply_to(&self, e: &ContinuousEffect, object: &mut InFlight) {
+        let (applies, asked) = self.applies_now(e, object);
+        object.groups.extend(asked.map(|group| (group, applies)));
+        if applies {
+            let kept = self.continuous_effects.kept_controller(e);
+            e.kind.apply(object.id, e.source, kept, &mut object.chars, self);
+        }
+    }
+
+    /// The places in the list of the live effects of the `li`th layer, in the
+    /// order they apply: by timestamp, but an ability waits for any that
+    /// would change what it applies to (CR 613.8a), on whatever permanent
+    /// that is. So the order is the board's, and the same for each of them.
+    /// What one ability does is one step, whatever effects it is made of. In
+    /// layer 4 a printed ability also waits for any effect that would end it
+    /// by taking its permanent's abilities, and is left out once it has ended.
+    fn order_by_dependency(&self, li: usize) -> std::sync::Arc<[u32]> {
+        let list = &self.continuous_effects;
+        // Each ability by its effects, where the first of them stands.
+        let mut waiting: Vec<Step> = Vec::new();
+        // Whether an ability has ended in layer 4 is what this finds out.
+        let live = |e: &ContinuousEffect| if li == L4 { e.duration_is_live(self) } else { e.is_live(self) };
+        for (i, e) in list.by_timestamp(li).iter().map(|&i| (i, &list[i as usize])).filter(|(_, e)| live(e)) {
+            match waiting.iter_mut().find(|step| step.effects[0].1.of_one_ability(e)) {
+                Some(step) => step.add(i, e),
+                None => waiting.push(Step::of(i, e)),
+            }
+        }
+        // The permanents on which one of them can change what another asks:
+        // no other says anything about what waits for what.
+        let reached: Vec<Reach> = waiting.iter().enumerate()
+            .filter(|(b, step)| waiting.iter().enumerate().any(|(a, s)| a != *b && s.asks.meet(step.changes)))
+            .flat_map(|(_, step)| step.effects.iter().map(|(_, e)| e.kind.reach(e.source, self)))
+            .collect();
+        // And those whose own ability one of them can end.
+        let taken: Vec<Reach> = waiting.iter().filter(|step| step.takes_abilities)
+            .flat_map(|step| step.effects.iter().map(|(_, e)| e.kind.reach(e.source, self)))
+            .collect();
+        let may_end = |id: ObjectId| waiting.iter().any(|step| step.printed_on == Some(id))
+            && taken.iter().any(|r| r.may_be(id));
+        let before = Layer::all_in_order()[li - 1];
+        let mut board: Vec<InFlight> = self.objects.objects_in_zone(crate::zones::Zone::Battlefield)
+            .filter(|o| reached.iter().any(|r| r.may_be(o.id)) || may_end(o.id))
+            .filter_map(|o| self.in_flight_through(o.id, before)).collect();
+        let run = |step: &Step, object: &mut InFlight| for (_, e) in &step.effects { self.apply_to(e, object); };
+        let mut order = Vec::new();
+        while !waiting.is_empty() {
+            let next = next_by_dependency(waiting.len(), |a, b| {
+                let (asks, changes) = (&waiting[a], &waiting[b]);
+                let meets = asks.asks.meet(changes.changes);
+                a != b && (meets || changes.takes_abilities && asks.printed_on.is_some()) && board.iter().any(|object| {
+                    let ends = changes.takes_abilities && asks.printed_on == Some(object.id);
+                    if !(meets || ends) || !changes.effects.iter().any(|(_, e)| self.applies_now(e, object).0) { return false; }
+                    let mut after = object.clone();
+                    run(changes, &mut after);
+                    ends && after.chars.lost_printed_abilities
+                        || asks.effects.iter().any(|(_, e)| self.applies_now(e, &after).0 != self.applies_now(e, object).0)
+                })
+            });
+            let step = waiting.remove(next);
+            for object in &mut board { run(&step, object); }
+            order.extend(step.effects.iter().map(|(i, _)| *i));
+            if step.takes_abilities {
+                waiting.retain(|s| !board.iter().any(|o| s.printed_on == Some(o.id) && o.chars.lost_printed_abilities));
+            }
+        }
+        order.into()
+    }
+
     /// Run the partitioned CR 613 pipeline up through `max_layer` (inclusive).
     fn compute_characteristics_through(
         &self,
         object_id: ObjectId,
         max_layer: Layer,
     ) -> Option<Characteristics> {
+        self.in_flight_through(object_id, max_layer).map(|object| object.chars)
+    }
+
+    /// The object as it is after `max_layer`.
+    fn in_flight_through(&self, object_id: ObjectId, max_layer: Layer) -> Option<InFlight> {
         crate::exact::count(|n| n.pipelines += 1);
         let obj = self.objects.get(object_id)?;
         crate::diag::char_call(self.continuous_effects.len());
@@ -3924,17 +4477,18 @@ impl GameState {
             chars.every_creature_type = true;
         }
 
-        // Sources whose printed statics are suppressed (A1.5br), gathered
-        // the first time a printed static is about to be applied, so a
-        // board with none in force pays nothing for the question.
-        let mut lost_abilities: Option<Vec<ObjectId>> = None;
-        let mut group_applies: Vec<((ObjectId, u16), bool)> = Vec::new();
+        // Sources whose printed statics are suppressed (A1.5br).
+        let mut without_abilities: Option<Vec<ObjectId>> = None;
+        let mut object = InFlight { id: object_id, chars, groups: Vec::new() };
         let mut _layer7_guard: Option<Layer7Guard> = None;
 
         // The effects of each layer in the order the pipeline applies them
         // (timestamp order, ties in list order) come from the list
         // ([`EffectList`]), derived once per change to it rather than per
-        // object; liveness is asked here. `duration_is_live` reads the
+        // object, or from the board where one may wait for another
+        // ([`Self::order_by_dependency`]). No effect with a filter reaches
+        // an object off the battlefield, so the timestamps do for it.
+        // Liveness is asked here. `duration_is_live` reads the
         // object table and the active player, never `chars`, so asking it
         // as each layer comes answers as asking it of all effects first.
         for (li, &layer) in Layer::all_in_order().iter().enumerate() {
@@ -3951,7 +4505,7 @@ impl GameState {
                 let plus = obj.count_counters(CounterKind::PlusOnePlusOne) as i32;
                 let minus = obj.count_counters(CounterKind::MinusOneMinusOne) as i32;
                 let delta = plus - minus;
-                add_to_pt(&mut chars, delta, delta);
+                add_to_pt(&mut object.chars, delta, delta);
                 continue;
             }
             if layer == Layer::L7aPTCharacteristicDefining {
@@ -3959,52 +4513,20 @@ impl GameState {
                 // installed (CR 604.3). No list effect sets the base power
                 // of a card there, so the order within the layer is moot.
                 for part in pt_cda_off_battlefield(obj) {
-                    part.kind.apply(object_id, object_id, &mut chars, self);
+                    part.kind.apply(object_id, object_id, None, &mut object.chars, self);
                 }
             }
-            for e in self.continuous_effects.layer(li) {
-                if !e.duration_is_live(self) { continue; }
-                // A printed static whose source has lost its abilities is
-                // suppressed, as in `ContinuousEffect::is_live`.
-                if let Some(tag) = e.printed {
-                    if tag.first_layer >= Layer::L6Ability
-                        && lost_abilities
-                            .get_or_insert_with(|| self.sources_without_abilities())
-                            .contains(&e.source)
-                    {
-                        continue;
-                    }
-                }
-                // Applicability observes earlier layers AND earlier timestamps
-                // in this layer; gathering only applicable effects up front
-                // would miss a keyword granted by an earlier effect.
-                let applies = match e.printed {
-                    // CR 613.6: a static whose effect spans layers applies,
-                    // in each later layer, to the objects it applied to in
-                    // its first. The later parts do not ask their filter
-                    // again, which the earlier part may have changed. A
-                    // marker part is not applied here, so it fixes no set.
-                    Some(tag) if tag.grouped && !e.kind.is_marker() => {
-                        let key = (e.source, tag.index);
-                        match group_applies.iter().find(|(k, _)| *k == key) {
-                            Some((_, applied)) => *applied,
-                            None => {
-                                let applied = e.kind.applies_to_in_layer(
-                                    object_id, e.source, &chars, self, e.layer);
-                                group_applies.push((key, applied));
-                                applied
-                            }
-                        }
-                    }
-                    _ => e.kind.applies_to_in_layer(object_id, e.source, &chars, self, e.layer),
-                };
-                if applies {
-                    e.kind.apply(object_id, e.source, &mut chars, self);
-                }
+            let waited = (self.continuous_effects.may_wait(li) && obj.zone.is_battlefield())
+                .then(|| crate::char_cache::order(self, li, || self.order_by_dependency(li)));
+            let by_timestamp = self.continuous_effects.by_timestamp(li);
+            for &i in waited.as_deref().unwrap_or(by_timestamp) {
+                let e = &self.continuous_effects[i as usize];
+                if !e.duration_is_live(self) || self.is_suppressed(e, layer, &mut without_abilities) { continue; }
+                self.apply_to(e, &mut object);
             }
         }
 
-        Some(chars)
+        Some(object)
     }
 
     // --- Replaced stubs: computed P/T / lethal damage ---------------------
@@ -4060,11 +4582,21 @@ impl GameState {
 
     /// Does `object_id` have the given keyword (base or granted)?
     pub fn has_keyword(&self, object_id: ObjectId, kw: &KeywordAbility) -> bool {
+        self.any_keyword(object_id, |k| k == kw)
+    }
+
+    /// Does `object_id` have a keyword of this kind (base or granted),
+    /// whatever its number or cost?
+    pub fn has_keyword_kind(&self, object_id: ObjectId, kind: KeywordKind) -> bool {
+        self.any_keyword(object_id, |k| kind.includes(k))
+    }
+
+    fn any_keyword(&self, object_id: ObjectId, is: impl Fn(&KeywordAbility) -> bool) -> bool {
         if let Some(k) = self.printed_keywords_if_final(object_id) {
-            return k.contains(kw);
+            return k.iter().any(is);
         }
         self.characteristics_view_through_l6(object_id)
-            .is_some_and(|c| c.keywords.contains(kw))
+            .is_some_and(|c| c.keywords.iter().any(is))
     }
 
     /// The keyword shortcut (D42): with no effect in the list that can write
@@ -4082,18 +4614,27 @@ impl GameState {
             .unwrap_or(&[]))
     }
 
-    /// Is `object_id` goaded? Returns the first goading player if so
-    /// (CR 701.38a — a creature can be goaded by multiple players; the
-    /// aggregate restriction is "can't attack any of them", handled by
-    /// [`Self::goaders_of`]).
+    /// The players who have goaded `object_id`, each once and in seat
+    /// order; empty when it isn't goaded. A creature can be goaded by
+    /// several players (CR 701.15c), and a player goading it again adds
+    /// nothing (701.15d). An Aura or Equipment that says its creature "is
+    /// goaded" makes its own controller one of them while it is attached.
     pub fn goaders_of(&self, object_id: ObjectId) -> Vec<PlayerId> {
-        self.continuous_effects.iter()
+        let mut goaders: Vec<PlayerId> = self.continuous_effects.iter()
             .filter_map(|e| match &e.kind {
                 ContinuousEffectKind::Goaded { target, goader }
                     if *target == object_id => Some(*goader),
+                ContinuousEffectKind::AttachedCreatureGoaded
+                    if e.is_live(self)
+                        && self.objects.get(e.source)
+                            .and_then(|s| s.attached_to) == Some(object_id) =>
+                    self.effect_controller(e),
                 _ => None,
             })
-            .collect()
+            .collect();
+        goaders.sort_unstable();
+        goaders.dedup();
+        goaders
     }
 
     /// Does `object_id` have an active "can't attack" restriction?
@@ -4110,8 +4651,7 @@ impl GameState {
                         .and_then(|s| s.attached_to) == Some(object_id),
             ContinuousEffectKind::FilteredCantAttack { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4123,7 +4663,7 @@ impl GameState {
     /// CR 508.1a — does `object_id` have a "must attack if able" requirement?
     /// Sources: [`ContinuousEffectKind::MustAttack`] (self, Juggernaut-style),
     /// [`ContinuousEffectKind::FilteredMustAttack`] (board-wide), and Goad
-    /// (CR 701.38a — a goaded creature attacks if able). Consumed by the
+    /// (CR 701.15b — a goaded creature attacks if able). Consumed by the
     /// attacker enumerator. Whether the requirement can actually be met is the
     /// enumerator's concern ("able" = has a legal defender).
     pub fn must_attack(&self, object_id: ObjectId) -> bool {
@@ -4137,8 +4677,7 @@ impl GameState {
                 *target == object_id && e.is_live(self),
             ContinuousEffectKind::FilteredMustAttack { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4163,8 +4702,7 @@ impl GameState {
                         .and_then(|s| s.attached_to) == Some(object_id),
             ContinuousEffectKind::FilteredDontUntap { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4179,8 +4717,7 @@ impl GameState {
         self.continuous_effects.iter().any(|e| match &e.kind {
             ContinuousEffectKind::FilteredUntapInOthersUntapStep { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .filter(|&ctrl| ctrl != self.active_player())
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
@@ -4199,8 +4736,8 @@ impl GameState {
         self.continuous_effects.iter().filter_map(|e| match &e.kind {
             ContinuousEffectKind::UntapCap { filter, max }
                 if e.is_live(self) =>
-                    self.objects.get(e.source).map(|s|
-                        (filter.clone(), *max, e.source, s.controller)),
+                    self.effect_controller(e).map(|ctrl|
+                        (filter.clone(), *max, e.source, ctrl)),
             _ => None,
         }).collect()
     }
@@ -4218,7 +4755,7 @@ impl GameState {
         for e in &self.continuous_effects {
             let ContinuousEffectKind::MaxHandSize { modifier } = &e.kind else { continue };
             if !e.is_live(self) { continue; }
-            let Some(ctrl) = self.objects.get(e.source).map(|s| s.controller) else { continue };
+            let Some(ctrl) = self.effect_controller(e) else { continue };
             if ctrl != player { continue; }
             match modifier {
                 MaxHandSizeMod::NoMaximum => no_max = true,
@@ -4254,7 +4791,7 @@ impl GameState {
             {
                 let holder = match granted {
                     Some(p) => Some(*p),
-                    None => self.objects.get(e.source).map(|s| s.controller),
+                    None => self.effect_controller(e),
                 };
                 holder == Some(player) && spell_filter.matches_base_with_source(spell, self, e.source, player)
             }
@@ -4272,12 +4809,15 @@ impl GameState {
     /// a sorcery, because a permanent another player controls says so
     /// (Teferi, Time Raveler)? See
     /// [`crate::objects::CastTimingRestriction`].
+    #[inline]
     pub fn casts_restricted_to_sorcery_timing(&self, player: crate::types::PlayerId) -> bool {
         use crate::objects::CastTimingRestriction;
-        self.objects.any_in_zone(crate::zones::Zone::Battlefield, |obj|
-            obj.controller != player
-                && obj.characteristics.cast_timing
-                    == Some(CastTimingRestriction::OpponentsSorceryTiming))
+        let says_so = |obj: &crate::objects::GameObject| obj.controller != player
+            && obj.characteristics.cast_timing == Some(CastTimingRestriction::OpponentsSorceryTiming);
+        self.objects.any_in_zone(crate::zones::Zone::Battlefield, says_so)
+            && (!self.may_take_printed_abilities()
+                || self.objects.any_in_zone(crate::zones::Zone::Battlefield, |obj|
+                    says_so(obj) && self.has_printed_abilities(obj.id)))
     }
 
     pub fn spell_cast_limit_reached(
@@ -4287,10 +4827,7 @@ impl GameState {
             ContinuousEffectKind::SpellCastLimit { spell_filter, player, max }
                 if e.is_live(self) =>
             {
-                let src_ctrl = match self.objects.get(e.source) {
-                    Some(s) => s.controller,
-                    None => return false,
-                };
+                let Some(src_ctrl) = self.effect_controller(e) else { return false };
                 player.matches(caster, src_ctrl)
                     && spell_filter.matches_base_with_source(spell, self, e.source, caster)
                     && crate::script::spells_cast_this_turn_with_source(
@@ -4308,7 +4845,7 @@ impl GameState {
         self.continuous_effects.iter().any(|e| matches!(
             e.kind, ContinuousEffectKind::PlayFromTopOfLibrary)
             && e.is_live(self)
-            && self.objects.get(e.source).is_some_and(|s| s.controller == player))
+            && self.effect_controller(e) == Some(player))
     }
 
     /// Net generic-cost delta for casting a spell whose CAST-FACE
@@ -4331,8 +4868,7 @@ impl GameState {
             ContinuousEffectKind::SpellCostModifier {
                 spell_filter, caster: who, generic_delta,
             } if e.is_live(self) => {
-                let src_ctrl = self.objects.get(e.source)
-                    .map(|s| s.controller)?;
+                let src_ctrl = self.effect_controller(e)?;
                 (who.matches(caster, src_ctrl)
                     && spell_filter.matches_base_with_source(&probe, self, e.source, src_ctrl))
                     .then_some(*generic_delta)
@@ -4342,19 +4878,25 @@ impl GameState {
     }
 
     /// Net generic-cost delta for activating an ability of
-    /// `ability_source` (Training Grounds class).
+    /// `ability_source` (Training Grounds class). `cycling` says that it is
+    /// a cycling ability.
     pub fn ability_cost_delta(
         &self,
         ability_source: ObjectId,
+        cycling: bool,
     ) -> i32 {
         self.continuous_effects.iter().filter_map(|e| match &e.kind {
             ContinuousEffectKind::AbilityCostModifier {
-                source_filter, generic_delta,
+                scope, source_filter, generic_delta,
             } if e.is_live(self) => {
-                let src_ctrl = self.objects.get(e.source)
-                    .map(|s| s.controller)?;
+                let src_ctrl = self.effect_controller(e)?;
                 let m = self.objects.get(ability_source).is_some_and(|o|
-                    source_filter.matches_base_with_source(o, self, e.source, src_ctrl));
+                    match scope {
+                        AbilityScope::Permanents => o.zone.is_battlefield(),
+                        AbilityScope::AnyZone => true,
+                        AbilityScope::Cycling => cycling,
+                    }
+                    && source_filter.matches_base_with_source(o, self, e.source, src_ctrl));
                 m.then_some(*generic_delta)
             }
             _ => None,
@@ -4369,8 +4911,7 @@ impl GameState {
         self.continuous_effects.iter().filter_map(|e| match &e.kind {
             ContinuousEffectKind::AttackTax { generic }
                 if e.is_live(self)
-                    && self.objects.get(e.source)
-                        .is_some_and(|s| s.controller == defender) =>
+                    && self.effect_controller(e) == Some(defender) =>
                 Some(*generic),
             _ => None,
         }).sum()
@@ -4423,12 +4964,12 @@ impl GameState {
             ContinuousEffectKind::FilteredGrantsActivated { filter, ability } => {
                 let obj = self.objects.get(object_id)?;
                 if !obj.zone.is_battlefield() { return None; }
-                let src = self.objects.get(e.source)?;
+                let src_ctrl = self.effect_controller(e)?;
                 // Two of the filter's own conditions, asked first because
                 // they need no characteristics. The full match below asks
                 // them again, so these can only save work.
                 if filter.controller.as_ref()
-                    .is_some_and(|c| !c.matches(obj.controller, src.controller))
+                    .is_some_and(|c| !c.matches(obj.controller, src_ctrl))
                     || (filter.any_counter && !obj.has_any_counter())
                 {
                     return None;
@@ -4446,7 +4987,7 @@ impl GameState {
                 let chars = computed
                     .get_or_insert_with(|| self.compute_characteristics(object_id))
                     .as_ref()?;
-                filter.matches_in_layer(obj, chars, self, e.source, src.controller)
+                filter.matches_in_layer(obj, chars, self, e.source, src_ctrl)
                     .then_some(&**ability)
             }
             _ => None,
@@ -4468,8 +5009,7 @@ impl GameState {
                         .and_then(|s| s.attached_to) == Some(object_id),
             ContinuousEffectKind::FilteredCantBlock { filter } => {
                 e.is_live(self)
-                    && self.objects.get(e.source)
-                        .map(|s| s.controller)
+                    && self.effect_controller(e)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
                             filter.matches_with_source(o, self, e.source, ctrl))
@@ -4563,21 +5103,14 @@ impl GameState {
                 )),
                 _ => None,
             }).collect();
-        let mut lost_abilities: Option<Vec<ObjectId>> = None;
+        let mut without_abilities: Option<Vec<ObjectId>> = None;
         for e in self.continuous_effects.layer(l6_idx) {
-            if !e.duration_is_live(self) {
+            if !e.duration_is_live(self) || self.is_suppressed(e, e.layer, &mut without_abilities) {
                 continue;
             }
-            if let Some(tag) = e.printed {
-                if tag.first_layer >= Layer::L6Ability
-                    && lost_abilities
-                        .get_or_insert_with(|| self.sources_without_abilities())
-                        .contains(&e.source)
-                {
-                    continue;
-                }
-            }
-            if !e.kind.applies_to_in_layer(target, e.source, &chars, self, e.layer) {
+            if !e.kind.applies_to_in_layer(
+                target, e.source, self.continuous_effects.kept_controller(e), &chars, self, e.layer)
+            {
                 continue;
             }
             match &e.kind {
@@ -4624,7 +5157,7 @@ impl GameState {
                             _ => None,
                         })
                         .collect();
-                    e.kind.apply(target, e.source, &mut chars, self);
+                    e.kind.apply(target, e.source, self.continuous_effects.kept_controller(e), &mut chars, self);
                     let after: Vec<crate::effects::ProtectionQuality> = chars.keywords.iter()
                         .filter_map(|kw| match kw {
                             KeywordAbility::Protection(q) => Some(q.clone()),
@@ -4641,7 +5174,7 @@ impl GameState {
                 }
                 _ => {}
             }
-            e.kind.apply(target, e.source, &mut chars, self);
+            e.kind.apply(target, e.source, self.continuous_effects.kept_controller(e), &mut chars, self);
         }
         active.iter().any(|(q, eff_source, exemption)| {
             q.matches_source_with_spell_flag(&src_chars, false)
@@ -4703,6 +5236,7 @@ mod tests {
     use crate::effects::Effect;
     use crate::mana::ManaCost;
     use crate::objects::{Characteristics, GameObject};
+    use crate::targets::ObjectFilter;
     use crate::zones::Zone;
 
     fn creature_chars(p: i32, t: i32) -> Characteristics {
@@ -4897,6 +5431,43 @@ mod tests {
         assert!(s.cant_block(creature), "enchanted creature can't block");
         // The Aura itself is unaffected.
         assert!(!s.cant_attack(aura));
+    }
+
+    /// "Enchanted creature is goaded" (CR 701.15b): goaded by the Aura's
+    /// controller while it is attached, whoever controls the creature.
+    #[test]
+    fn attached_goad_follows_the_host_and_the_auras_controller() {
+        let mut s = GameState::new(3, 0);
+        let creature = put_creature(&mut s, 0, 2, 2);
+        let aura = s.allocate_object_id();
+        s.objects.insert(GameObject::new(
+            aura, 1, Zone::Battlefield, 1, Characteristics {
+                types: TypeLine::ENCHANTMENT.into(), ..Default::default() }));
+        s.add_continuous_effect(
+            ContinuousEffect::attached_goad(aura, Duration::WhileSourceOnBattlefield));
+
+        // Unattached: inert.
+        assert!(s.goaders_of(creature).is_empty());
+        assert!(!s.must_attack(creature));
+
+        s.objects.get_mut(aura).unwrap().attached_to = Some(creature);
+        s.objects.get_mut(creature).unwrap().attachments.push(aura);
+        assert_eq!(s.goaders_of(creature), vec![1], "goaded by the Aura's controller");
+        assert!(s.must_attack(creature));
+        assert!(s.goaders_of(aura).is_empty(), "the Aura itself isn't");
+
+        // The Aura changes hands: its new controller is the goader.
+        s.objects.get_mut(aura).unwrap().controller = 2;
+        assert_eq!(s.goaders_of(creature), vec![2]);
+
+        // A spell's goad by the same player adds nothing (701.15d); by
+        // another it adds a goader (701.15c).
+        s.add_continuous_effect(ContinuousEffect::goad(
+            creature, creature, 2, Duration::UntilYourNextTurn(2)));
+        assert_eq!(s.goaders_of(creature), vec![2]);
+        s.add_continuous_effect(ContinuousEffect::goad(
+            creature, creature, 1, Duration::UntilYourNextTurn(1)));
+        assert_eq!(s.goaders_of(creature), vec![1, 2]);
     }
 
     #[test]
@@ -5251,6 +5822,30 @@ mod tests {
         assert!(!s.has_keyword(their_flyer, &KeywordAbility::Vigilance));
     }
 
+    /// "Creatures with toxic get +1/+1", and a count of them, follow a
+    /// toxic that comes and goes (A1.5nb).
+    #[test]
+    fn a_filter_on_a_keyword_kind_follows_the_keyword() {
+        let mut s = GameState::new(2, 0);
+        let source = put_creature(&mut s, 0, 0, 0);
+        let (one, other) = (put_creature(&mut s, 0, 2, 2), put_creature(&mut s, 0, 2, 2));
+        let filter = crate::targets::ObjectFilter::creature().with_keyword_kind(KeywordKind::Toxic);
+        s.add_continuous_effect(ContinuousEffect::filtered_pump(
+            source, filter.clone(), 1, 1, Duration::WhileSourceOnBattlefield));
+        let now = |s: &GameState| (s.computed_power(one), s.computed_power(other),
+            s.count_matching_pre_pt(&filter, source, 0));
+        assert_eq!(now(&s), (Some(2), Some(2), 0));
+        s.objects.get_mut(one).unwrap().characteristics.keywords.push(KeywordAbility::Toxic(1));
+        assert_eq!(now(&s), (Some(3), Some(2), 1));
+        s.add_continuous_effect(ContinuousEffect::grant_keyword(
+            source, other, KeywordAbility::Toxic(4), Duration::EndOfTurn));
+        assert_eq!(now(&s), (Some(3), Some(3), 2));
+        s.add_continuous_effect(ContinuousEffect::lose_all_abilities(source, one, Duration::Permanent));
+        assert_eq!(now(&s), (Some(2), Some(3), 1));
+        s.continuous_effects.retain(|e| e.duration != Duration::EndOfTurn);
+        assert_eq!(now(&s), (Some(2), Some(2), 0));
+    }
+
     #[test]
     fn filtered_lose_abilities_and_set_base_pt() {
         use crate::targets::{ControllerConstraint, ObjectFilter};
@@ -5331,7 +5926,7 @@ mod tests {
             chill,
             ObjectFilter::creature().controlled_by(ControllerConstraint::You),
             -2, Duration::WhileSourceOnBattlefield));
-        assert_eq!(s.ability_cost_delta(dork), -2);
+        assert_eq!(s.ability_cost_delta(dork, false), -2);
     }
 
     #[test]
@@ -5784,7 +6379,7 @@ mod tests {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration: Duration::WhileSourceShowsFace(1),
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AnthemForController {
                 controller: 0, power: 1, toughness: 1 },
         });
@@ -6443,7 +7038,7 @@ mod tests {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration: Duration::Permanent,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::Custom(grow),
         });
         assert_eq!(s.computed_power(c), Some(4));
@@ -6559,6 +7154,107 @@ mod tests {
         assert!(s.continuous_effects.may_change_types());
         s.continuous_effects.modify(|v| v.clear());
         assert!(!s.continuous_effects.may_change_types());
+    }
+
+    /// The keywords of a flanking creature under these layer 6 effects of
+    /// one player's, added in this order.
+    fn keywords_under(effects: &[(bool, ObjectFilter, KeywordAbility)]) -> Vec<KeywordAbility> {
+        let mut s = GameState::new(2, 0);
+        let source = put_creature(&mut s, 0, 1, 1);
+        let c = put_creature(&mut s, 0, 2, 2);
+        s.objects.get_mut(c).unwrap().characteristics.keywords.push(KeywordAbility::Flanking);
+        for (gives, filter, keyword) in effects {
+            let build = if *gives { ContinuousEffect::filtered_keyword }
+                else { ContinuousEffect::filtered_remove_keyword };
+            s.add_continuous_effect(build(source, filter.clone(), keyword.clone(), Duration::Permanent));
+        }
+        s.effective_keywords(c)
+    }
+
+    #[test]
+    fn a_layer_6_effect_waits_for_what_it_depends_on() {
+        use KeywordAbility::{Flanking, Flying, Reach};
+        let with = |k| ObjectFilter::creature().with_keyword(k);
+        let gives_flying = (true, with(Flanking), Flying);
+        let gives_reach = (true, with(Flying), Reach);
+        // Reach waits for flying, and flying for the loss of flanking.
+        let takes_flanking = (false, ObjectFilter::creature(), Flanking);
+        for order in [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]] {
+            let effects = order.map(|i| [&gives_flying, &gives_reach, &takes_flanking][i].clone());
+            assert_eq!(keywords_under(&effects), [], "{order:?}");
+        }
+    }
+
+    /// What waits for what is asked again after each effect (CR 613.8c): the
+    /// loss waits for reach only once the creature flies.
+    #[test]
+    fn a_layer_6_dependency_can_start_part_way() {
+        use KeywordAbility::{Flanking, Flying, Reach};
+        let with = |k| ObjectFilter::creature().with_keyword(k);
+        let gives_flying = (true, with(Flanking), Flying);
+        let takes_flanking = (false, with(Reach), Flanking);
+        let gives_reach = (true, with(Flying), Reach);
+        assert_eq!(keywords_under(&[gives_flying.clone(), takes_flanking.clone(), gives_reach.clone()]),
+            [Flying, Reach]);
+        // First of all, it waits for nothing and finds nothing.
+        assert_eq!(keywords_under(&[takes_flanking, gives_flying, gives_reach]),
+            [Flanking, Flying, Reach]);
+    }
+
+    #[test]
+    fn a_layer_6_effect_waits_only_for_what_changes_its_answer() {
+        use KeywordAbility::{Flanking, Flying, Reach, Vigilance};
+        let creature = ObjectFilter::creature;
+        // "Without" asks for a keyword too.
+        let gives_reach = (true, creature().without_keyword(Flying), Reach);
+        assert_eq!(keywords_under(&[gives_reach, (true, creature(), Flying)]), [Flanking, Flying]);
+        // The last one would take the flanking the first asks for, but not
+        // from this creature. So the first doesn't wait, and the second
+        // takes the flying it gave.
+        assert_eq!(keywords_under(&[
+            (true, creature().with_keyword(Flanking), Flying),
+            (false, creature(), Flying),
+            (false, creature().with_keyword(Vigilance), Flanking),
+        ]), [Flanking]);
+    }
+
+    /// A spell gives first strike and takes double strike, as two effects.
+    /// "Creatures with first strike have double strike" came before it and
+    /// waits for all it does, not for the first half (CR 613.8b).
+    #[test]
+    fn the_effects_of_one_spell_apply_together() {
+        use KeywordAbility::{DoubleStrike, FirstStrike};
+        let double_after = |spells: [ObjectId; 2]| {
+            let mut s = GameState::new(2, 0);
+            let c = put_creature(&mut s, 0, 2, 2);
+            let striking = ObjectFilter::creature().with_keyword(FirstStrike);
+            s.add_continuous_effect(ContinuousEffect::filtered_keyword(c, striking, DoubleStrike, Duration::Permanent));
+            for (spell, effect) in spells.into_iter().zip([
+                ContinuousEffect::grant_keyword(c, c, FirstStrike, Duration::EndOfTurn),
+                ContinuousEffect::remove_keyword(c, c, DoubleStrike, Duration::EndOfTurn),
+            ]) {
+                s.currently_resolving = Some(spell);
+                Effect::InstallContinuousEffect { effect }.execute(&mut s);
+            }
+            s.currently_resolving = None;
+            s.effective_keywords(c).contains(&DoubleStrike)
+        };
+        assert!(double_after([90, 90]));
+        assert!(!double_after([90, 91]), "two spells are two steps");
+    }
+
+    #[test]
+    fn layer_6_effects_that_wait_for_each_other_go_by_timestamp() {
+        use KeywordAbility::{Flanking, Flying, Reach, Vigilance};
+        let without = |k| ObjectFilter::creature().without_keyword(k);
+        let flying = (true, without(Reach), Flying);
+        let reach = (true, without(Flying), Reach);
+        assert_eq!(keywords_under(&[flying.clone(), reach.clone()]), [Flanking, Flying]);
+        assert_eq!(keywords_under(&[reach.clone(), flying]), [Flanking, Reach]);
+        // Three in a ring: each waits for the next.
+        let flying = (true, without(Vigilance), Flying);
+        let vigilance = (true, without(Reach), Vigilance);
+        assert_eq!(keywords_under(&[flying, reach, vigilance]), [Flanking, Flying, Vigilance]);
     }
 
     #[test]
@@ -6711,7 +7407,7 @@ mod tests {
         // A layer-1 `Custom` can add one: the shortcut steps aside.
         s.add_continuous_effect(ContinuousEffect {
             source: 0, layer: Layer::L1Copy, timestamp: 0, duration: Duration::Permanent,
-            dependency: None, printed: None, kind: ContinuousEffectKind::Custom(give_flying),
+            made_by: None, printed: None, kind: ContinuousEffectKind::Custom(give_flying),
         });
         let (k, n) = both(&s);
         assert_eq!((k.contains(&Flying), n), (true, 0));

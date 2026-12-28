@@ -7,11 +7,13 @@
 //!  Powerstone token."
 //! Unearth {8}.
 //!
-//! Trample is a base keyword. The "when you cast this spell" half of the
-//! shared trigger has no cast-this-spell trigger condition (GAP); the
-//! "whenever this creature attacks" half is wired. Unearth is not in the
-//! usable keyword surface (GAP). The Powerstone "tapped" rider is a
-//! fidelity gap in CreateCommodityToken.
+//! Trample is a base keyword. GAP: the "when you cast this spell" half of
+//! the shared trigger is not written. The engine can trigger on the cast
+//! (`script::is_own_cast` from the stack); what is missing is the tapped
+//! Powerstone: `CreateCommodityToken` has no tapped form (A1.5no). The
+//! "whenever this creature attacks" half is wired and makes the Powerstone
+//! untapped, the same gap. Unearth is not in the usable keyword surface
+//! (GAP).
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -37,9 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // GAP: Unearth {8} — graveyard-recursion keyword not in the usable
     // keyword surface for this card class.
     // GAP: "When you cast this spell, destroy up to one target nonland
-    // permanent. Its controller creates a tapped Powerstone token." — no
-    // cast-this-spell trigger condition; the attacks half below covers the
-    // same effect on attack.
+    // permanent. Its controller creates a tapped Powerstone token." — not
+    // written until the Powerstone can be made tapped (A1.5no); the attacks
+    // half below does the same on attack, with the Powerstone untapped.
 
     let chars = Characteristics {
         name,

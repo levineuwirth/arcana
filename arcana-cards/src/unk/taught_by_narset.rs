@@ -5,16 +5,17 @@
 //!  Enchanted creature has prowess and ward {2}."
 //!
 //! Partial: the Ward {2} grant is the canonical `attached_keyword`
-//! install. GAP'd: Prowess (not in the usable keyword surface), the
-//! cast trigger "when you cast ~, draw a card" (a cast trigger, not a
-//! host Self* condition), and the Commander-enchantment cast-from-command-
-//! zone wording (no engine support — approximated as enchant creature).
+//! install. The draw is a cast trigger from the stack
+//! (`script::is_own_cast`). GAP'd: Prowess (not in the usable keyword
+//! surface) and the Commander-enchantment cast-from-command-zone wording
+//! (no engine support — approximated as enchant creature).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
@@ -49,6 +50,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // "When you cast Taught by Narset, draw a card."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: draw_on_cast,
+                trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
@@ -58,8 +69,7 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Prowess (not in usable keyword surface) and the cast-trigger
-    // card draw ("when you cast ~, draw a card") are not expressible here.
+    // GAP: Prowess (not in usable keyword surface).
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_keyword(
             trig.source,
@@ -67,4 +77,9 @@ fn etb_install(
             Duration::WhileSourceOnBattlefield,
         ),
     }]
+}
+
+/// "When you cast Taught by Narset, draw a card."
+fn draw_on_cast(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

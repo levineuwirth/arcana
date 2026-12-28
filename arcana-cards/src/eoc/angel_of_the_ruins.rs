@@ -5,11 +5,9 @@
 //! * Flying
 //! * When this enters, exile up to two target artifacts and/or
 //!   enchantments.
-//! * Plainscycling {2} — modeled as generic Cycling {2} (the engine
-//!   synthesizes the discard-to-draw ability; the basic-land search
-//!   variant is not separately modeled).
+//! * Plainscycling {2}
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CyclingFor, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -25,6 +23,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Angel of the Ruins");
+    let plains = reg.interner_mut().intern("Plains");
     let angel = reg.interner_mut().intern("Angel");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(angel);
@@ -39,7 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(7)),
         keywords: vec![
             KeywordAbility::Flying,
-            KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{2}").expect("valid cost"),
+                CyclingFor::Subtype(plains),
+            ),
         ],
         ..Default::default()
     };

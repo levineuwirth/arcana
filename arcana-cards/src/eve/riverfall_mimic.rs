@@ -4,9 +4,6 @@
 //! "Whenever you cast a spell that's both blue and red, this creature has
 //! base power and toughness 3/3 until end of turn and can't be blocked this
 //! turn."
-//!
-//! GAP: "can't be blocked this turn" — no Effect variant for granting
-//! unblockable. Emitting SetBasePT only.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -61,11 +58,16 @@ fn on_blue_red_spell(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "can't be blocked this turn" — unblockable effect not expressible.
-    vec![Effect::SetBasePT {
-        target: trig.source,
-        power: 3,
-        toughness: 3,
-        duration: Duration::EndOfTurn,
-    }]
+    vec![
+        Effect::SetBasePT {
+            target: trig.source,
+            power: 3,
+            toughness: 3,
+            duration: Duration::EndOfTurn,
+        },
+        Effect::CantBeBlocked {
+            target: trig.source,
+            duration: Duration::EndOfTurn,
+        },
+    ]
 }

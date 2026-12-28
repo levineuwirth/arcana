@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Topiary Panther — `{4}{G}{G}` 6/5 Plant Cat with Trample.
-//! "Basic landcycling {1}{G}" — modeled as generic Cycling {1}{G}
-//! (the basic-land-search variant is not separately modeled).
+//! Basic landcycling {1}{G}.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{CyclingFor, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -28,7 +27,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(5)),
         keywords: vec![
             KeywordAbility::Trample,
-            KeywordAbility::Cycling(ManaCost::parse("{1}{G}").expect("valid cost")),
+            KeywordAbility::typecycling(
+                ManaCost::parse("{1}{G}").expect("valid cost"),
+                CyclingFor::BASIC_LAND,
+            ),
         ],
         ..Default::default()
     };

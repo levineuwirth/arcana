@@ -16,7 +16,9 @@ use std::borrow::Cow;
 use std::cell::{LazyCell, OnceCell};
 
 use super::*;
-use crate::actions::{AdditionalCostPayment, CastFace, CastModifier, CostReductions};
+use super::pay_with::PaysWith;
+use crate::actions::{AdditionalCostPayment, CastFace, CastModifier, CostReductions, ManaPaymentPlan};
+use crate::collections::HashSet;
 use crate::effects::KeywordAbility;
 use crate::mana::{ManaCost, ManaCostComponent};
 use crate::objects::{Characteristics, GameObject};
@@ -270,6 +272,12 @@ impl<'a> CastWindow<'a> {
 
     /// Add every cast of `id` this way that `player` may make now.
     pub(super) fn offer(&self, id: ObjectId, how: CastModifier, out: &mut Vec<Action>) {
+        self.offer_with(id, how, None, out);
+    }
+
+    /// The same, on which exactly the cards in `named` are tapped or exiled
+    /// to help pay.
+    fn offer_with(&self, id: ObjectId, how: CastModifier, named: Option<&[ObjectId]>, out: &mut Vec<Action>) {
         let &CastWindow { state, registry, player, .. } = self;
         let Ok(face) = self.permits(id, how) else { return };
         // The card's own alternative cost keeps this window's timing and cast
@@ -279,10 +287,49 @@ impl<'a> CastWindow<'a> {
             && crate::engine::hand_free_cast_permitted(state, registry, player, id, face.face)
         {
             cast_variants(state, registry, player, face,
-                CastModifier::WithoutPayingManaCost { face: face.face }, out);
+                CastModifier::WithoutPayingManaCost { face: face.face }, named, out);
         }
-        cast_variants(state, registry, player, face, how, out);
+        cast_variants(state, registry, player, face, how, named, out);
     }
+}
+
+/// The ways a priority window lets a card be cast from where it is.
+const WINDOW_WAYS: [CastModifier; 9] = [
+    CastModifier::None, CastModifier::TopOfLibrary, CastModifier::Flashback, CastModifier::Madness,
+    CastModifier::MdfcBack, CastModifier::SplitRight, CastModifier::Adventure, CastModifier::AdventureCreature,
+    CastModifier::ImpulsePlay,
+];
+
+/// The permanents and cards the player with priority could tap or exile to
+/// help pay for `id`, whichever way they may cast it now, by id. It has to be
+/// one of those casts that convoke, improvise or delve applies to.
+pub fn helpers_to_cast(state: &GameState, registry: &CardRegistry, id: ObjectId) -> Vec<ObjectId> {
+    let player = state.priority_player();
+    let window = CastWindow::new(state, registry, player);
+    let mut helpers: Vec<ObjectId> = WINDOW_WAYS.into_iter()
+        .filter_map(|how| PaysWith::of(&window.permits(id, how).ok()?.keywords(state)))
+        .flat_map(|with| with.helpers(state, player, id))
+        .collect();
+    helpers.sort_unstable();
+    helpers.dedup();
+    helpers
+}
+
+/// Every cast of `id` the player with priority may make now on which exactly
+/// `cards` are tapped or exiled to help pay. [`legal_actions`] doesn't list
+/// every set of them, and a person may name any (A8.1, audit L3-4). With no
+/// cards these are the casts paid for with mana alone.
+pub fn casts_helped_by(
+    state: &GameState, registry: &CardRegistry, id: ObjectId, cards: &[ObjectId],
+) -> Vec<Action> {
+    crate::exact::with_memo(state, |state| {
+        let window = CastWindow::new(state, registry, state.priority_player());
+        let mut out = Vec::new();
+        for how in WINDOW_WAYS { window.offer_with(id, how, Some(cards), &mut out); }
+        // Whether it is the time to cast anything at all is the check's.
+        out.retain(|a| check_action(state, a, registry).is_ok());
+        out
+    })
 }
 
 /// Every cast of `face` this way: for each cost the way has, each choice of
@@ -293,13 +340,15 @@ impl<'a> CastWindow<'a> {
 /// the additional costs, plus increases and less reductions (CR 601.2f,
 /// 118.9d); delve, convoke and improvise then pay part of it (702.51b,
 /// 702.66b, 702.126b). They are not offered for a cast a resolving effect
-/// allows or one without paying the mana cost.
+/// allows or one without paying the mana cost. With `named`, only casts on
+/// which exactly those cards are tapped or exiled.
 pub(super) fn cast_variants(
     state: &GameState,
     registry: &CardRegistry,
     player: PlayerId,
     face: SpellFace<'_>,
     how: CastModifier,
+    named: Option<&[ObjectId]>,
     out: &mut Vec<Action>,
 ) {
     let id = face.obj.id;
@@ -309,31 +358,25 @@ pub(super) fn cast_variants(
     let extra = face.extra_costs(state, registry, player, &keywords);
     if extra.mandatory.is_empty() { return; }
     let free = matches!(how, CastModifier::WithoutPayingManaCost { .. });
-    let pays_with_others = !free && !matches!(how, CastModifier::DuringResolution { .. });
-    let has = |k: KeywordAbility| pays_with_others && keywords.contains(&k);
-    let delve = has(KeywordAbility::Delve);
-    let convoke = has(KeywordAbility::Convoke) && !delve;
-    let improvise = has(KeywordAbility::Improvise) && !delve;
+    let help = (!free && !matches!(how, CastModifier::DuringResolution { .. }))
+        .then(|| PaysWith::of(&keywords)).flatten();
     let ctx = SpendContext::for_spell(face.chars.types, face.chars.colors);
     let pool = &state.player(player).mana_pool;
     let mode_choices = mode_choices(face.ability);
-    // All that can pay for the total, X included, a mana each.
-    let payers = LazyCell::new(|| pool.total() + if delve {
-        state.objects.ids_in_zone_sorted(Zone::Graveyard(player)).len()
-    } else if convoke && !improvise {
-        convoke_candidate_creatures(state, player).len()
-    } else if improvise && !convoke {
-        improvise_candidate_artifacts(state, player).len()
-    } else {
-        0
-    });
+    // All that may help to pay, and all that can pay for the total, X
+    // included, a mana each.
+    let helpers = help.map(|h| h.helpers(state, player, id)).unwrap_or_default();
+    if named.is_some_and(|cards| !cards.iter().all(|c| helpers.contains(c))) { return; }
+    let payers = pool.total() + named.map_or(helpers.len(), <[ObjectId]>::len);
+    // Read once: which are alike doesn't depend on what the cast costs.
+    let kinds = LazyCell::new(|| help.map(|h| h.kinds(state, registry, &helpers)).unwrap_or_default());
 
     for base in costs.iter() {
         // X is chosen before the total is known (601.2b, 601.2f), so it goes
         // as far as the total can be paid, by whatever pays it. Without
         // paying the mana cost, or a cost with X in it, X is 0 (107.3b).
         let x_values: Vec<Option<u32>> = if base.x_count() > 0 {
-            (0..).take_while(|&x| extra.least_mana(&base.with_x_expanded(x)) <= *payers).map(Some).collect()
+            (0..).take_while(|&x| extra.least_mana(&base.with_x_expanded(x)) <= payers).map(Some).collect()
         } else if free && face.chars.mana_cost.as_ref().is_some_and(|c| c.x_count() > 0) {
             vec![Some(0)]
         } else {
@@ -350,55 +393,53 @@ pub(super) fn cast_variants(
                 let with_x = x_value.map_or(Cow::Borrowed(base), |x| Cow::Owned(base.with_x_expanded(x)));
                 for (cost, additional_costs) in &extra.totals(&with_x) {
                     let life = life_left_to_pay(state, player, additional_costs);
-                    let mut pay = |cost: &ManaCost, cost_reductions: &CostReductions| {
-                        for plan in enumerate_payment_plans(cost, pool, life, None, &ctx) {
-                            for targets in targets.iter() {
-                                out.push(Action::CastSpell {
-                                    object_id: id,
-                                    targets: targets.clone(),
-                                    modes: modes.clone(),
-                                    mana_payment: plan.clone(),
-                                    additional_costs: additional_costs.clone(),
-                                    x_value,
-                                    cast_modifier: how,
-                                    cost_reductions: cost_reductions.clone(),
-                                });
-                            }
+                    let plans = |cost: &ManaCost| enumerate_payment_plans(cost, pool, life, None, &ctx);
+                    let mut list = |plan: &ManaPaymentPlan, cost_reductions: &CostReductions| {
+                        for targets in targets.iter() {
+                            out.push(Action::CastSpell {
+                                object_id: id,
+                                targets: targets.clone(),
+                                modes: modes.clone(),
+                                mana_payment: plan.clone(),
+                                additional_costs: additional_costs.clone(),
+                                x_value,
+                                cast_modifier: how,
+                                cost_reductions: cost_reductions.clone(),
+                            });
                         }
                     };
-                    let generic = generic_total(cost) as usize;
-                    if delve {
-                        // Neither the spell nor what another cost exiles.
-                        let mut taken = vec![id];
-                        for payment in additional_costs {
-                            if let AdditionalCostPayment::ExileFromGraveyard(ids) = payment { taken.extend(ids); }
-                        }
-                        for cards in some_or_none(generic, |most| enumerate_delve_subsets(state, player, most, &taken)) {
-                            pay(&reduce_generic_cost(cost, cards.len() as u32),
-                                &CostReductions { delve_exiles: Some(cards), ..Default::default() });
-                        }
+                    let Some(help) = help else {
+                        for plan in &plans(cost) { list(plan, &CostReductions::default()); }
                         continue;
-                    }
-                    pay(cost, &CostReductions::default());
-                    if convoke && !improvise {
-                        let most = total_pips(cost) as usize;
-                        let owed = least_mana(cost);
-                        for creatures in some_or_none(most, |most| enumerate_convoke_subsets(state, player, most)) {
-                            // Too few to pay, whatever each pays for.
-                            if creatures.len() + pool.total() < owed { continue; }
-                            for assignment in enumerate_convoke_assignments(state, &creatures) {
-                                let Some(cost) = reduce_cost_by_convoke(cost, &assignment) else { continue };
-                                let taps = creatures.iter().zip(&assignment)
-                                    .map(|(&creature, &payment)| crate::actions::ConvokeAssignment { creature, payment })
-                                    .collect();
-                                pay(&cost, &CostReductions { convoke_taps: Some(taps), ..Default::default() });
-                            }
+                    };
+                    let owed = least_mana(cost);
+                    // What another cost exiles can't be exiled for this one.
+                    let taken: Vec<ObjectId> = additional_costs.iter().filter_map(|payment| match payment {
+                        AdditionalCostPayment::ExileFromGraveyard(ids) => Some(ids),
+                        _ => None,
+                    }).flatten().copied().collect();
+                    // Too few to pay, whatever each pays for.
+                    let too_few = |cards: usize| cards + pool.total() < owed;
+                    let pays = |left: &ManaCost| least_mana(left) <= pool.total() && !plans(left).is_empty();
+                    let sets = match named {
+                        Some(cards) if cards.len() > help.most(cost) || cards.iter().any(|c| taken.contains(c)) => Vec::new(),
+                        Some(cards) => vec![cards.to_vec()],
+                        None if taken.is_empty() => help.sets(&kinds, cost, pays),
+                        None => {
+                            let others: Vec<_> = helpers.iter().copied().filter(|c| !taken.contains(c)).collect();
+                            help.sets(&help.kinds(state, registry, &others), cost, pays)
                         }
-                    }
-                    if improvise && !convoke {
-                        for artifacts in some_or_none(generic, |most| enumerate_improvise_subsets(state, player, most)) {
-                            pay(&reduce_generic_cost(cost, artifacts.len() as u32),
-                                &CostReductions { improvise_taps: Some(artifacts), ..Default::default() });
+                    };
+                    for cards in &sets {
+                        if too_few(cards.len()) { continue; }
+                        // Which symbol each pays for changes nothing that
+                        // happens later, so what is spent beside them is
+                        // listed once.
+                        let mut spent = HashSet::default();
+                        for (reductions, cost) in help.payments(state, cards, cost) {
+                            for plan in &plans(&cost) {
+                                if cards.is_empty() || spent.insert(what_it_spends(plan)) { list(plan, &reductions); }
+                            }
                         }
                     }
                 }
@@ -407,10 +448,11 @@ pub(super) fn cast_variants(
     }
 }
 
-/// The subsets of at most `most`, or only the empty one when nothing can be
-/// reduced.
-fn some_or_none(most: usize, subsets: impl FnOnce(usize) -> Vec<Vec<ObjectId>>) -> Vec<Vec<ObjectId>> {
-    if most > 0 { subsets(most) } else { vec![Vec::new()] }
+/// What a payment takes from the player: the units of mana, and the life.
+fn what_it_spends(plan: &ManaPaymentPlan) -> (Vec<usize>, u32) {
+    let mut units: Vec<usize> = plan.assignments.iter().map(|a| a.pool_index).collect();
+    units.sort_unstable();
+    (units, plan.life_paid())
 }
 
 /// The choices of modes for a spell ability; one, of none, when it is not

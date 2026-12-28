@@ -88,7 +88,6 @@ fn land_becomes_swamp(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes a Swamp": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
