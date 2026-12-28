@@ -851,6 +851,12 @@ pub(crate) fn apply_resolution_choice(
             ChoiceContext::EnteringBattlefield { object_id },
             ChoiceResponse::PickCards { picked },
         ) => state.answer_entry_reveal(*object_id, picked),
+        // The "choose a color" clause of an entering permanent.
+        (
+            ChoiceKind::ChooseColor,
+            ChoiceContext::EnteringBattlefield { object_id },
+            ChoiceResponse::ChooseColor { color },
+        ) => state.answer_entry_color(*object_id, *color),
         // --- OrderCards (Scry, Surveil, Fateseal) --------------------
         (
             ChoiceKind::OrderCards { cards, .. },
@@ -1046,13 +1052,12 @@ pub(crate) fn apply_resolution_choice(
                             crate::types::ColorSet::from(*color),
                             duration));
                 }
-                crate::actions::ChoiceFollowUp::GrantProtectionFromChosenColor { target, duration } => {
-                    state.add_continuous_effect(
-                        crate::layers::ContinuousEffect::grant_keyword(
-                            target, target,
-                            crate::effects::KeywordAbility::Protection(
-                                crate::effects::ProtectionQuality::Color(*color)),
-                            duration));
+                crate::actions::ChoiceFollowUp::GrantProtectionFromChosenColor { target, duration } =>
+                    grant_protection_from_color(state, target, *color, duration),
+                crate::actions::ChoiceFollowUp::GrantProtectionFromChosenColorToEach { targets, duration } => {
+                    for target in targets {
+                        grant_protection_from_color(state, target, *color, duration);
+                    }
                 }
                 other => panic!("apply_resolution_choice: {other:?} doesn't use a color"),
             }
@@ -1913,7 +1918,8 @@ fn apply_choice_follow_up_to(
                  should be consumed at the ChoiceKind::ChooseColor dispatch arm");
         }
         other @ (ChoiceFollowUp::SetColorOfChosen { .. }
-            | ChoiceFollowUp::GrantProtectionFromChosenColor { .. }) => {
+            | ChoiceFollowUp::GrantProtectionFromChosenColor { .. }
+            | ChoiceFollowUp::GrantProtectionFromChosenColorToEach { .. }) => {
             // Paired with ChoiceKind::ChooseColor (not PickCards); its
             // dispatch lives inline at the ChooseColor arm in
             // apply_resolution_choice.
@@ -1922,6 +1928,19 @@ fn apply_choice_follow_up_to(
                  consumed at the ChoiceKind::ChooseColor dispatch arm");
         }
     }
+}
+
+/// `target` gains protection from `color` for `duration`.
+fn grant_protection_from_color(
+    state: &mut GameState,
+    target: ObjectId,
+    color: crate::types::Color,
+    duration: crate::layers::Duration,
+) {
+    state.add_continuous_effect(crate::layers::ContinuousEffect::grant_keyword(
+        target, target,
+        crate::effects::KeywordAbility::Protection(crate::effects::ProtectionQuality::Color(color)),
+        duration));
 }
 
 /// The answer to a [`SpecialAction`] that has no action of its own. A choice
