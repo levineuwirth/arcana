@@ -272,7 +272,7 @@ fn declining_deals_two_and_leaves_the_card_in_exile() {
         assert_eq!(loyalty(&s, chandra), 5);
         let card = s.objects.get(opt).expect("the card is where it was");
         assert_eq!(card.zone, Zone::Exile);
-        assert!(!card.status.face_down && !card.impulse_play_pending, "face up, no permission");
+        assert!(!card.status.face_down && card.play_from_exile.is_none(), "face up, no permission");
         // Priority, an empty stack, a blue mana floating: nothing casts it.
         assert_eq!(s.priority_player(), you);
         assert_eq!(s.player(you).mana_pool.total(), 1);

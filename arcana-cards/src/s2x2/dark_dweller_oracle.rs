@@ -3,12 +3,15 @@
 //! Dark-Dweller Oracle — `{1}{R}` 2/2 red Goblin Shaman.
 //! "{1}, Sacrifice a creature: Exile the top card of your library. You may play that
 //! card this turn."
-//! GAP: the ability is left out, so that nobody pays for nothing. Its effect is
-//! still to be written: `ImpulseExile` fits, though it does not let a land be played.
 
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::objects::{Characteristics, PlayUntil};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry,
+};
+use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -28,5 +31,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+            text: "{1}, Sacrifice a creature: Exile the top card of your library. You may play that card this turn.".into(),
+            cost: ActivationCost {
+                mana_cost: ManaCost::parse("{1}").expect("valid cost"),
+                sacrifice_other: Some(ObjectFilter::creature()),
+                ..ActivationCost::default()
+            },
+            target_requirements: Vec::new(),
+            is_mana_ability: false,
+            is_loyalty_ability: false,
+            activation_zone: ActivationZone::Battlefield,
+            is_instant_speed: true,
+            face_gate: None,
+            effect: exile_top_may_play,
+        }),
+    )
+}
+
+fn exile_top_may_play(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ExileTopMayPlay { player: ctx.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

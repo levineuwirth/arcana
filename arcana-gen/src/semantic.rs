@@ -1274,12 +1274,10 @@ fn sacrifice_filter_fits(words: &str, filter: &str) -> bool {
 /// Registered cards that print a sacrifice which can be charged, for an effect
 /// that isn't written. Their ability is left out: nobody pays for nothing
 /// (A1.5mo). Once such a card has a sacrifice, it is checked like any other's.
-const NO_EFFECT: [&str; 19] = [
-    "Bill the Pony", "Breya's Apprentice", "Cartel Aristocrat", "Dark Supplicant", "Dark-Dweller Oracle",
-    "Excogitator Sphinx", "Ezrim, Agency Chief", "Koma and Toski, Compleated", "Maraleaf Rider",
-    "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Sloppity Bilepiper",
-    "Strax, Sontaran Nurse", "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
-    "Undercity Informer", "Warehouse Thief",
+const NO_EFFECT: [&str; 13] = [
+    "Bill the Pony", "Dark Supplicant", "Excogitator Sphinx", "Ezrim, Agency Chief", "Koma and Toski, Compleated",
+    "Maraleaf Rider", "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Strax, Sontaran Nurse",
+    "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
 ];
 
 /// "Sacrifice a creature: …" left out, paid with the source alone, or paid
@@ -1924,15 +1922,14 @@ mod tests {
             assert!(reason(says, &there).is_some_and(|r| r.contains("GAP")), "{there}");
         }
         // A card listed as left out for its effect, until it has the ability.
-        let informer = "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until they \
-            reveal a land card, then puts those cards into their graveyard.";
-        let bare = "let name = reg.interner_mut().intern(\"Undercity Informer\"); reg.register(CardDefinition::new(name, chars))";
-        assert!(reason(informer, bare).is_none());
-        assert!(reason(informer, &bare.replace("Undercity Informer", "Viscera Seer")).is_some());
+        let rider = "{2}, Sacrifice a Food: Target creature blocks this creature this turn if able.";
+        let bare = "let name = reg.interner_mut().intern(\"Maraleaf Rider\"); reg.register(CardDefinition::new(name, chars))";
+        assert!(reason(rider, bare).is_none());
+        assert!(reason(rider, &bare.replace("Maraleaf Rider", "Viscera Seer")).is_some());
         // Its other abilities may be there, the sacrifice may not, charged or not.
-        assert!(reason(informer, &format!("{bare} ActivatedAbilityDef {{ {} }}", cost(""))).is_none());
-        assert!(reason(informer, &format!("{bare} ActivatedAbilityDef {{ {} }}", cost("sacrifice: true,"))).is_some());
-        assert!(reason(informer, &format!("{bare} ActivatedAbilityDef {{ text: \"{informer}\".into(), {} }}", cost(""))).is_some());
+        assert!(reason(rider, &format!("{bare} ActivatedAbilityDef {{ {} }}", cost(""))).is_none());
+        assert!(reason(rider, &format!("{bare} ActivatedAbilityDef {{ {} }}", cost("sacrifice: true,"))).is_some());
+        assert!(reason(rider, &format!("{bare} ActivatedAbilityDef {{ text: \"{rider}\".into(), {} }}", cost(""))).is_some());
         // The source's own sacrifice, an effect, a granted cost and a reminder.
         assert!(reason("{T}, Sacrifice this artifact: Draw a card.", &cost("sacrifice: true,")).is_none());
         assert!(reason("When this creature enters, sacrifice a land.", "Effect::Sacrifice { .. }").is_none());

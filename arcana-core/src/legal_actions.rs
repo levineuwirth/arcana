@@ -1922,8 +1922,11 @@ fn legal_priority_actions(
     // counting the same single land drop as any other land play.
     // Only one of the two faces can be chosen per play — the agent
     // picks which face the drop goes to.
+    let exile = sorted_ids_in_zone(state, Zone::Exile);
     if can_play_land_now(state, player) {
-        for id in sorted_ids_in_zone(state, Zone::Hand(player)).into_iter().chain(top_lib_land) {
+        let from_exile = exile.iter().copied()
+            .filter(|&id| state.objects.get(id).is_some_and(|o| land_from_exile(o, player)));
+        for id in sorted_ids_in_zone(state, Zone::Hand(player)).into_iter().chain(top_lib_land).chain(from_exile) {
             let obj = state.objects.get(id).unwrap();
             for mdfc_back in [false, true] {
                 if is_land_face(obj, registry, mdfc_back) {
@@ -1947,7 +1950,6 @@ fn legal_priority_actions(
     for id in sorted_ids_in_zone(state, Zone::Graveyard(player)) {
         casts.offer(id, CastModifier::Flashback, &mut actions);
     }
-    let exile = sorted_ids_in_zone(state, Zone::Exile);
     for (cards, how) in [
         (&exile, CastModifier::Madness),
         (&hand, CastModifier::MdfcBack),
@@ -3688,6 +3690,11 @@ fn is_land_face(obj: &crate::objects::GameObject, registry: &CardRegistry, back:
     registry.get(obj.card_id)
         .and_then(|def| def.alternate_face.as_ref()?.as_mdfc())
         .is_some_and(|f| f.characteristics.types.is_land())
+}
+
+/// May `player` play this card from exile as a land, if it has such a face?
+fn land_from_exile(obj: &crate::objects::GameObject, player: PlayerId) -> bool {
+    obj.zone == Zone::Exile && obj.owner == player && obj.play_from_exile.is_some_and(|p| p.lands)
 }
 
 fn can_play_land_now(state: &GameState, player: PlayerId) -> bool {
