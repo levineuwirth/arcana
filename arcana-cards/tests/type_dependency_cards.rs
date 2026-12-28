@@ -75,10 +75,15 @@ impl Game {
         self.act(name, |a| matches!(a, Action::PlayLand { object_id, .. } if *object_id == card));
     }
 
+    fn crew(&mut self, vehicle: ObjectId) {
+        self.act("crewing", |a| matches!(a, Action::ActivateAbility { source, .. } if *source == vehicle));
+        self.resolve();
+    }
+
     fn is(&self, id: ObjectId) -> Is {
         let c = self.s.characteristics_view(id).unwrap();
         let has = |n: &&str| catalog().interner().lookup(n).is_some_and(|n| c.subtypes.0.contains(&n));
-        (c.types.is_land(), c.types.is_creature(), ["Forest", "Swamp", "Bear"].into_iter().filter(has).collect(),
+        (c.types.is_land(), c.types.is_creature(), ["Forest", "Swamp", "Ooze", "Bear"].into_iter().filter(has).collect(),
             self.s.computed_power(id).zip(self.s.computed_toughness(id)))
     }
 }
@@ -91,6 +96,40 @@ fn object(t: &TargetChoice) -> Option<ObjectId> {
 }
 
 const SONG: &str = "Song of the Dryads";
+
+/// "Creatures you control have base power and toughness 6/6 and are Oozes":
+/// so is a Vehicle while it is crewed, its size with its type.
+#[test]
+fn a_crewed_vehicle_is_an_ooze_under_march_of_the_world_ooze() {
+    for march_first in [true, false] {
+        let mut g = Game::new();
+        let (copter, bear) = (g.put(0, Zone::Battlefield, "Smuggler's Copter"), g.put(0, Zone::Battlefield, "Grizzly Bears"));
+        let theirs = g.put(1, Zone::Battlefield, "Grizzly Bears");
+        if march_first { g.cast(0, "March of the World Ooze", None); }
+        g.crew(copter);
+        if !march_first { g.cast(0, "March of the World Ooze", None); }
+        assert_eq!(g.is(copter), (false, true, vec!["Ooze"], Some((6, 6))), "March first: {march_first}");
+        assert_eq!(g.is(bear), (false, true, vec!["Ooze", "Bear"], Some((6, 6))));
+        assert_eq!(g.is(theirs), (false, true, vec!["Bear"], Some((2, 2))));
+        g.s.expire_end_of_turn_effects();
+        assert_eq!(g.is(copter).2, [""; 0], "no creature, no Ooze");
+    }
+}
+
+/// "Whenever an opponent casts a spell, if it's not their turn, you create a
+/// 3/3 green Elephant creature token." It is an Ooze as well.
+#[test]
+fn march_of_the_world_ooze_makes_an_elephant_off_turn() {
+    let mut g = Game::new();
+    let bear = g.put(0, Zone::Battlefield, "Grizzly Bears");
+    g.cast(0, "March of the World Ooze", None);
+    let tokens = |g: &Game| g.s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token)
+        .map(|o| (o.controller, g.is(o.id))).collect::<Vec<_>>();
+    g.cast(0, "Giant Growth", Some(bear));
+    assert_eq!(tokens(&g), [], "not for your own spell");
+    g.cast(1, "Giant Growth", Some(bear));
+    assert_eq!(tokens(&g), [(0, (false, true, vec!["Ooze"], Some((6, 6))))]);
+}
 
 /// "All lands are 2/2 creatures": so is an artifact that Song of the Dryads
 /// has made a land.
