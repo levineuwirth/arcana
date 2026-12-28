@@ -1106,10 +1106,15 @@ impl ObjectFilter {
         self.keyword_kind = Some(kind);
         self
     }
-    /// Does the filter ask for any keyword, or for the lack of one?
-    pub(crate) fn asks_for_keywords(&self) -> bool {
-        self.keywords.is_some() || self.keywords_any.is_some()
-            || self.not_keywords.is_some() || self.keyword_kind.is_some()
+    /// What the filter asks that an effect of layer 4 or 6 can change.
+    pub(crate) fn asks(&self) -> crate::layers::Traits {
+        crate::layers::Traits {
+            types: [self.types, self.types_any, self.not_types].iter().flatten().fold(0, |all, t| all | t.0),
+            subtypes: self.subtypes.is_some() || self.subtypes_any.is_some() || self.not_subtypes.is_some(),
+            supertypes: self.supertypes.is_some() || self.not_supertypes.is_some(),
+            keywords: self.keywords.is_some() || self.keywords_any.is_some()
+                || self.not_keywords.is_some() || self.keyword_kind.is_some(),
+        }
     }
     /// Builder: only attacking creatures ("target attacking creature").
     pub fn attacking_only(mut self) -> Self {

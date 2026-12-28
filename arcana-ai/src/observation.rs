@@ -1684,7 +1684,7 @@ mod tests {
             layer: Layer::L4Type,
             timestamp: 0,
             duration: Duration::EndOfTurn,
-            dependency: None,
+            made_by: None,
             printed: None,
             kind: ContinuousEffectKind::AddType {
                 target: 1,

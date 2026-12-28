@@ -93,7 +93,7 @@ impl GameState {
             layer: Layer::L2Control,
             timestamp: 0,
             duration,
-            dependency: None,
+            made_by: None,
             printed: None,
             kind: ContinuousEffectKind::ControlTarget { target, player },
         });
