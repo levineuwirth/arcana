@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Jeering Homunculus — `{1}{U}` 0/4 blue Homunculus.
 //! "When this creature enters, you may goad target creature."
-//! GAP: "you may goad" — optional without cost not expressible; emitting
-//! unconditional Goad as approximation.
+//! The goad is offered as the trigger resolves (`Effect::May`).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -59,10 +58,13 @@ fn etb_goad(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "you may goad" — optional without cost emitted unconditionally.
-    vec![Effect::Goad {
-        target: *id,
-        goader: trig.controller,
-        duration: Duration::EndOfTurn,
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Goad {
+            target: *id,
+            goader: trig.controller,
+            duration: Duration::UntilYourNextTurn(trig.controller),
+        }),
+        otherwise: None,
     }]
 }

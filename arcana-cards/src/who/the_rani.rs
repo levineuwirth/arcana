@@ -11,22 +11,21 @@
 //!   opponents, investigate.
 //!
 //! "Enters or attacks" decomposes into two triggers (SelfEntersBattlefield
-//! + SelfAttacks). Each should mint an Aura token attached to the target;
-//! the demonstrated TokenDefinition API cannot create an Aura token that
-//! carries a continuous +2/+2 + goad static (no attach/static fields on
-//! tokens), so the token itself is a GAP — but the salient game effect,
-//! GOADING the target creature permanently, IS wired via Effect::Goad.
-//! The "+2/+2" rider is GAP'd (no permanent pump primitive).
+//! + SelfAttacks). Each should mint an Aura token attached to the target. A
+//! token can carry the static (`TokenDefinition::with_static` with
+//! `attached_pt` + `attached_goad`), but no effect creates a token attached
+//! to a permanent, so the token itself is a GAP. What it does is wired on
+//! the target with no end: goaded by you (`Effect::Goad`) and +2/+2
+//! (`Effect::Pump`). Nothing can remove it, as removing the Aura would.
 //!
-//! The combat-damage trigger investigates (creates a Clue). The "goaded
-//! creature" source restriction can't be expressed as an ObjectFilter
-//! predicate, so it watches any creature dealing combat damage to an opponent
-//! — a documented over-fire GAP.
+//! The combat-damage trigger investigates (creates a Clue) when a goaded
+//! creature, whoever goaded it, deals combat damage to one of your
+//! opponents.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -93,8 +92,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    // GAP: cannot filter "goaded" creatures; watches any.
-                    source_filter: ObjectFilter::creature(),
+                    source_filter: ObjectFilter { custom: Some(goaded), ..ObjectFilter::creature() },
                     target_filter: TargetFilter::PlayerIs(arcana_core::targets::ControllerConstraint::Opponent),
                     combat_only: true,
                 },
@@ -107,20 +105,34 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Mark of the Rani: the printed effect attaches an Aura granting +2/+2 and
-/// goad. The Aura token itself is unrepresentable (TokenDefinition has no
-/// attach/static fields); the salient effect — goading the target — is
-/// wired. The +2/+2 is a GAP.
+/// A creature some player has goaded (CR 701.15b).
+fn goaded(obj: &GameObject, state: &GameState) -> bool {
+    !state.goaders_of(obj.id).is_empty()
+}
+
+/// Mark of the Rani: the printed effect attaches an Aura token that gives
+/// +2/+2 and goads. What the Aura does is put on the target directly.
 fn mark_of_the_rani(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: Aura token "Mark of the Rani" + its +2/+2 static are unmodeled.
-    vec![Effect::Goad {
-        target: *id,
-        goader: trig.controller,
-        duration: Duration::Permanent,
-    }]
+    // GAP: the Aura token "Mark of the Rani" — no effect creates a token
+    // attached to a permanent. Its "+2/+2 and is goaded" lasts as long as
+    // the creature does, and can't be removed as an Aura could.
+    vec![
+        Effect::Goad {
+            target: *id,
+            goader: trig.controller,
+            duration: Duration::Permanent,
+        },
+        Effect::Pump {
+            target: *id,
+            power: 2,
+            toughness: 2,
+            duration: Duration::Permanent,
+            keywords: Vec::new(),
+        },
+    ]
 }
 
 fn investigate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

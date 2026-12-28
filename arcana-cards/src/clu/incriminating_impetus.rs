@@ -5,14 +5,15 @@
 //!  (It has menace and can't block.) Enchanted creature gets +2/+2 and is
 //!  goaded."
 //!
-//! Buff Aura. The ETB install grants +2/+2 and approximates the "suspect"
-//! state with attached menace + can't-block markers. Goad has no
-//! representable form, so that clause is GAP'd.
+//! The enters trigger suspects the enchanted creature (`Effect::Suspect`).
+//! The +2/+2 and the goad are one static ability: `attached_pt` and
+//! `attached_goad`, whose goading player is this Aura's controller for as
+//! long as it is attached (CR 701.15b).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -35,14 +36,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature gets +2/+2 and is goaded."
+    let attached = vec![
+        ContinuousEffect::attached_pt(NULL_OBJECT_ID, 2, 2, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_goad(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(attached)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: etb_install,
+                effect: etb_suspect,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -50,30 +57,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "is goaded" has no representable form. The "suspect" state is
-    // approximated by attached menace + can't-block markers.
-    vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_pt(
-                trig.source,
-                2,
-                2,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_keyword(
-                trig.source,
-                KeywordAbility::Menace,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
+/// "When this Aura enters, suspect enchanted creature." Suspected stays
+/// with the creature after the Aura has gone (CR 701.60).
+/// If the Aura has left before this resolves, the creature it was on is
+/// still suspected (CR 608.2h).
+fn etb_suspect(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(host) = state.object_or_lki(trig.source).and_then(|o| o.attached_to) else {
+        return Vec::new();
+    };
+    vec![Effect::Suspect { target: host }]
 }

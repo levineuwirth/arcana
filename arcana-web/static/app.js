@@ -513,6 +513,14 @@
     search: (query) => call("POST", "/search", query),
     formats: () => call("GET", "/formats"),
     import: (text) => call("POST", "/import", { text }),
+    // A deck as the text `import` reads back with the same name and cards.
+    // Every page's export is this: the server is the one writer of deck text.
+    // `main` and `side` are entries `{ count, info }`, as the deck store keeps;
+    // a card goes by the name it was kept with.
+    exportText: async (name, main, side) => {
+      const pairs = (entries) => (entries || []).map((e) => [e.info ? e.info.name : String(e.id), e.count]);
+      return (await call("POST", "/export", { name: name || "", main: pairs(main), sideboard: pairs(side) })).text;
+    },
     legality: (body) => call("POST", "/legality", body),
     sampleDeck: () => call("GET", "/sample-deck"),
     // The deck library: its lists (group, q, colors, all, offset, limit), one

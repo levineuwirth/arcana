@@ -75,7 +75,7 @@ fn goad_and_grow(
             effects.push(Effect::Goad {
                 target: *id,
                 goader: trig.controller,
-                duration: Duration::EndOfTurn,
+                duration: Duration::UntilYourNextTurn(trig.controller),
             });
         }
     }

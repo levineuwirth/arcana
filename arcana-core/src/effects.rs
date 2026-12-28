@@ -999,12 +999,11 @@ pub enum Effect {
 
     // --- combat-like -------------------------------------------------------
     Fight { a: ObjectId, b: ObjectId },
-    /// CR 701.38 — Goad `target`. Until `duration` expires, the
-    /// creature must attack each combat if able and must attack a
-    /// player other than `goader` if able. Phase 1 honors the
-    /// "can't attack goader" restriction in the legal-action
-    /// enumerator; the "must attack if able" requirement is a
-    /// TODO(agent-hint) until the decision layer surfaces it.
+    /// CR 701.15 — Goad `target`. Until `duration` expires, the creature
+    /// attacks each combat if able and attacks a player other than
+    /// `goader` if able; the legal-action enumerator and the declaration
+    /// checker hold it to both. "Goad" lasts until the goader's next turn
+    /// (701.15a): `Duration::UntilYourNextTurn(goader)`.
     Goad { target: ObjectId, goader: PlayerId, duration: Duration },
     /// Pacifism-style restriction: `target` can't attack until
     /// `duration` expires.

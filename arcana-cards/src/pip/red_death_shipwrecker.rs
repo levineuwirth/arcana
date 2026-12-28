@@ -69,7 +69,7 @@ fn goad_draw_mana(
         Effect::Goad {
             target: *id,
             goader: ctx.controller,
-            duration: Duration::EndOfTurn,
+            duration: Duration::UntilYourNextTurn(ctx.controller),
         },
         Effect::DrawCards { player: that_player, count: 1 },
         Effect::AddMana {

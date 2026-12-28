@@ -6,13 +6,14 @@
 //!     the battlefield. (GAP: "as long as Saga remains" duration not modeled;
 //!     emitting permanent ChangeControl.)
 //! II — Until your next turn, creatures your opponents control attack each
-//!      combat if able. (GAP: forced-attack effect not in Effect API;
-//!      emitting Goad on all opponent creatures as approximation.)
+//!      combat if able. (`filtered_must_attack` until your next turn: it
+//!      changes no characteristics, so a creature an opponent gets later
+//!      has to attack too, CR 611.2c. Not goad: they may attack you.)
 //! III — Each tapped creature deals damage to itself equal to its power.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
@@ -67,11 +68,14 @@ fn chapter_i(_s: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Ef
 }
 
 fn chapter_ii(state: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {
-    let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
-    let ids = script::ids_matching(state, &filter, trig.controller);
-    ids.into_iter()
-        .map(|id| Effect::Goad { target: id, goader: trig.controller, duration: Duration::EndOfTurn })
-        .collect()
+    let _ = state;
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::filtered_must_attack(
+            trig.source,
+            ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+            Duration::UntilYourNextTurn(trig.controller),
+        ),
+    }]
 }
 
 fn chapter_iii(state: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {

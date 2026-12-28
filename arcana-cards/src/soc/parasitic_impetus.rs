@@ -5,15 +5,16 @@
 //!  enchanted creature attacks, its controller loses 2 life and you gain 2
 //!  life."
 //!
-//! +2/+2 is an ETB-installed attached_pt. The host-attacks payoff is an
+//! The +2/+2 and the goad are one static ability: `attached_pt` and
+//! `attached_goad`, whose goading player is this Aura's controller for as
+//! long as it is attached (CR 701.15b). The host-attacks payoff is an
 //! `AttachedCreatureDoes { SelfAttacks }` trigger that drains the host's
-//! controller and gains the Aura's controller life. Goad is not in the
-//! usable keyword surface, so the "is goaded" clause is omitted.
+//! controller and gains the Aura's controller life.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -36,18 +37,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature gets +2/+2 and is goaded."
+    let attached = vec![
+        ContinuousEffect::attached_pt(NULL_OBJECT_ID, 2, 2, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_goad(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(attached)
             .with_enchant(TargetFilter::Creature)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_pump,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::AttachedCreatureDoes {
@@ -60,18 +58,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn etb_install_pump(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "is goaded" — Goad is not in the usable keyword surface.
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_pt(
-            trig.source,
-            2,
-            2,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }
 
 fn on_host_attacks(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {

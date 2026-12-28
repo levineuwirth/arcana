@@ -3,14 +3,16 @@
 //! Serene Sleuth — `{1}{W}` 2/2 Creature — Human Detective.
 //! When this creature enters, investigate (create a Clue token).
 //! At the beginning of combat on your turn, investigate for each goaded creature
-//! you control, then each creature you control is no longer goaded (GAP'd).
+//! you control. GAP: "then each creature you control is no longer goaded" — no
+//! effect ends a goad.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::script;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -34,7 +36,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // Investigate / Goad are mechanics, not static KeywordAbility variants.
         keywords: vec![],
         ..Default::default()
     };
@@ -74,13 +75,22 @@ fn etb_investigate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
 }
 
 fn combat_investigate(
-    _state: &GameState,
-    _trig: &PendingTrigger,
+    state: &GameState,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "investigate for each goaded creature you control, then each creature
-    // you control is no longer goaded" — no ObjectFilter predicate for the
-    // goaded state to count, and no goad-removal primitive; emitting nothing
-    // rather than a wrong fixed count.
-    Vec::new()
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    let goaded = script::ids_matching(state, &yours, trig.controller).into_iter()
+        .filter(|&id| !state.goaders_of(id).is_empty())
+        .count() as u32;
+    if goaded == 0 { return Vec::new(); }
+    // GAP: "Then each creature you control is no longer goaded" — no effect
+    // ends a goad (a spell's, or an Aura's while it stays attached), so
+    // those creatures stay goaded and are counted again at the next combat
+    // they are still goaded for.
+    vec![Effect::CreateCommodityToken {
+        controller: trig.controller,
+        kind: CommodityToken::Clue,
+        count: goaded,
+    }]
 }

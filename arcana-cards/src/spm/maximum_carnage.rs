@@ -3,7 +3,7 @@
 //! Maximum Carnage — `{4}{R}` Enchantment — Saga
 //!
 //! I — Until your next turn, each creature attacks each combat if able and attacks a player
-//!   other than you if able. (Goad on each creature until your next turn — CR 701.38's goad
+//!   other than you if able. (Goad on each creature until your next turn — CR 701.15's goad
 //!   text is exactly this clause, with the controller as goader.)
 //! II — Add {R}{R}{R}.
 //! III — This Saga deals 5 damage to each opponent.
@@ -90,7 +90,7 @@ fn chapter_i(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Goad every creature until your next turn — CR 701.38's goad text
+    // Goad every creature until your next turn — CR 701.15's goad text
     // ("attacks each combat if able and attacks a player other than you
     // if able") is exactly the printed clause.
     let filter = ObjectFilter::creature();

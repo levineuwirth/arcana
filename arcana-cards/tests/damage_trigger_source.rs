@@ -337,7 +337,32 @@ fn home(reg: &CardRegistry, name: &str) -> Zone {
 /// runs on them.
 const NEEDS_MORE: &[(&str, &str)] = &[
     ("Vengeful Pharaoh", "targets an attacking creature"),
+    ("The Rani", "watches a goaded creature"),
 ];
+
+/// "Whenever a goaded creature deals combat damage to one of your
+/// opponents, investigate." The table above has no goaded creature, so The
+/// Rani is in [`NEEDS_MORE`]; here one is goaded (CR 701.15b), by either
+/// player.
+#[test]
+fn the_rani_watches_a_goaded_creature_s_damage_to_an_opponent() {
+    use arcana_core::layers::{ContinuousEffect, Duration};
+    let reg = registry();
+    for goader in [0u8, 1] {
+        let mut s = table();
+        let rani = put(&mut s, &reg, 0, "The Rani");
+        let dealer = plain(&mut s, 1, Zone::Battlefield, TypeLine::CREATURE);
+        assert!(!woke(&reg, &s, rani, dealer, DamageTarget::Player(1)),
+            "a creature that isn't goaded doesn't wake her");
+
+        s.add_continuous_effect(ContinuousEffect::goad(
+            dealer, dealer, goader, Duration::UntilYourNextTurn(goader)));
+        assert!(woke(&reg, &s, rani, dealer, DamageTarget::Player(1)),
+            "goaded by player {goader}, its damage to her opponent does");
+        assert!(!woke(&reg, &s, rani, dealer, DamageTarget::Player(0)),
+            "goaded by player {goader}, its damage to her controller doesn't");
+    }
+}
 
 /// The registry's own list: every card whose damage triggers all name the
 /// damaged player answers that player's damage, from some source, and

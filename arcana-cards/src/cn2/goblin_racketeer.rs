@@ -62,9 +62,13 @@ fn attacks_goad(
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    vec![Effect::Goad {
-        target: *id,
-        goader: trig.controller,
-        duration: Duration::UntilYourNextTurn(trig.controller),
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Goad {
+            target: *id,
+            goader: trig.controller,
+            duration: Duration::UntilYourNextTurn(trig.controller),
+        }),
+        otherwise: None,
     }]
 }

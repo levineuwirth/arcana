@@ -2,15 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! The Kami Knight — `{2}{W}` 3/3 Legendary Creature — Spirit Warrior (W).
 //!
-//! Both printed abilities are pure static continuous abilities with no
-//! trigger word and no cost, and neither is expressible with the demonstrated
-//! API, so both are GAP'd. Goad is not an available `KeywordAbility` variant
-//! (it appears in the Scryfall keyword list only because of the second static
-//! line), so the keyword vec is empty.
+//! Both printed abilities are static abilities and neither is expressible,
+//! so both are GAP'd.
 //!
 //! * GAP: static — "Other creatures you control gain all bonuses conferred by
 //!   equipment attached to this creature."
-//! * GAP: static — "Creatures you control can't be goaded."
+//! * GAP: static — "Creatures you control can't be goaded." Nothing stops a
+//!   goad from applying: `Effect::Goad` and an attached goad
+//!   (`ContinuousEffect::attached_goad`) take effect on any creature, and
+//!   `GameState::goaders_of` has no exception to read.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;

@@ -98,7 +98,7 @@ Prowess / Regenerate / Manifest). **615 unit tests green.**
 | Bolster | 701.35 | ❌ | Counter on lowest-toughness creature |
 | Amass | 701.36 | ❌ | Zombie Army counter accumulation |
 | Explore | 701.37 | ❌ | Ixalan creature mechanic |
-| Goad | 701.38 | ✅ | `Effect::Goad`; defender-filter honored, must-attack TODO(agent hint) |
+| Goad | 701.15 | ✅ | `Effect::Goad`; attacks if able, and a player other than each goader if able (the goader when no one else can be attacked) |
 | Assemble | 701.39 | N/A | Un-set (Contraptions) |
 | Surveil | 701.40 | 🟠 | `Effect::Surveil` — Phase 1 all-to-graveyard; TODO per-card decision |
 | Adapt | 701.41 | ❌ | Per-card state transition |
@@ -224,7 +224,6 @@ yield framework lands:
 | Scry / Surveil reorder | keep-on-top / mill-all | agent picks per-card disposition |
 | Tutor choice | lowest id | agent picks |
 | Search in graveyard | lowest id | agent picks |
-| Goad "must attack if able" | hint only | requirement enforced at enumeration |
 | Protection color targeting | only `Everything` fully rejected | filter by source color |
 | Legend rule tiebreak | keep lowest id | agent picks |
 | London mulligan bottom picks | lowest ids | agent picks |

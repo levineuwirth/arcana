@@ -71,7 +71,7 @@ fn etb_tap_and_goad(
         Effect::Goad {
             target: *id,
             goader: trig.controller,
-            duration: Duration::EndOfTurn,
+            duration: Duration::UntilYourNextTurn(trig.controller),
         },
     ]
 }

@@ -1396,19 +1396,44 @@ fn attack_slots(state: &GameState, active: PlayerId) -> AttackSlots {
         found.extra_defenders.extend(battles.into_iter().map(DefendingEntity::Battle));
     }
 
-    // Each attacker's legal defenders: opponent players NOT goading it
-    // (CR 701.38a — Goad only restricts the choose-the-player branch) + every
-    // planeswalker/battle defender.
+    // Each attacker's legal defenders: every opponent, planeswalker and
+    // battle, less what goad rules out for it.
     found.slots = eligible_ids.iter().filter_map(|&atk| {
-        let goaders = state.goaders_of(atk);
         let mut defs: Vec<DefendingEntity> = found.opponents.iter()
-            .filter(|opp| !goaders.contains(opp))
             .map(|&opp| DefendingEntity::Player(opp))
             .collect();
         defs.extend(found.extra_defenders.iter().copied());
+        keep_goad_defenders(state, &state.goaders_of(atk), &mut defs);
         if defs.is_empty() { None } else { Some((atk, defs)) }
     }).collect();
     found
+}
+
+/// CR 701.15b: a goaded creature "attacks a player other than" each player
+/// who goaded it "if able". That is one requirement to a goader (701.15c),
+/// obeyed by attacking any other player and by nothing else: a planeswalker
+/// or a battle is not a player. A declaration has to obey as many
+/// requirements as can be obeyed, and nobody has to pay a cost to obey more
+/// (508.1d). So of the defenders that cost nothing to attack, the ones that
+/// obey the most set the mark, and every defender short of it goes. With one
+/// goader that leaves the other players; with no other player, or each of
+/// them taxed, the goader and every planeswalker and battle; with every
+/// opponent a goader, all of the opponents.
+///
+/// "Attacks each combat if able", the other half, is
+/// [`GameState::must_attack`]. The mark is set a creature at a time, where
+/// the rule counts over the whole declaration: a creature can't fall short
+/// of its own mark because another, by paying, went past its own.
+fn keep_goad_defenders(state: &GameState, goaders: &[PlayerId], defs: &mut Vec<DefendingEntity>) {
+    if goaders.is_empty() { return; }
+    let obeyed = |d: &DefendingEntity| match d {
+        DefendingEntity::Player(p) => goaders.iter().filter(|g| *g != p).count(),
+        _ => 0,
+    };
+    let mark = defs.iter()
+        .filter(|&&d| defender_tax(state, d) == 0)
+        .map(obeyed).max();
+    if let Some(mark) = mark { defs.retain(|d| obeyed(d) >= mark); }
 }
 
 /// The attack tax of one defender (Ghostly Prison, Propaganda): owed for
@@ -1536,7 +1561,7 @@ fn enumerate_attacker_declarations(state: &GameState, active: PlayerId) -> Vec<A
     }
 
     // CR 508.1a — must-attack enforcement. A creature with a "must attack if
-    // able" requirement (Goad, Juggernaut-style self, board-wide) that is ABLE
+    // able" requirement (goad, Juggernaut-style self, board-wide) that is ABLE
     // (it's a slot → has ≥1 legal defender) must be declared as an attacker.
     // Filter to declarations satisfying every such requirement; if NONE are
     // affordable (e.g. attack tax can't be paid), fall back to the unfiltered
@@ -4710,7 +4735,7 @@ mod tests {
             &s, &[a, b], &[DefendingEntity::Player(1)], "taxed out of a must-attack");
 
         // Three players; player 1 has goaded a creature, which then must
-        // attack and may not attack player 1.
+        // attack, and attack player 2 (CR 701.15b).
         let mut s = declaring_attackers(3);
         let a = ready_creature(&mut s, 0);
         let b = ready_creature(&mut s, 0);
@@ -4848,8 +4873,8 @@ mod tests {
     #[test]
     fn goaded_creature_must_attack_if_able() {
         use crate::layers::{ContinuousEffect, Duration};
-        // CR 701.38a — Goad both forbids attacking the goader AND requires the
-        // creature to attack if able. 3 players so a non-goader defender exists.
+        // CR 701.15b — a goaded creature attacks if able, and attacks a player
+        // other than the goader if able. Player 2 is one, so player 1 is out.
         let mut s = GameState::new(3, 0);
         s.combat = Some(CombatState {
             phase: CombatPhase::DeclareAttackers, ..CombatState::new() });
@@ -4954,6 +4979,175 @@ mod tests {
                 if attackers.len() == 1
                 && attackers[0].attacker == atk
                 && matches!(attackers[0].defending, DefendingEntity::Player(2)))));
+    }
+
+    /// Where `atk` may attack, and whether it may stay home, by the listed
+    /// declarations; the checker has to agree with the list.
+    fn goaded_choices(
+        s: &GameState, atk: ObjectId, defenders: &[DefendingEntity],
+    ) -> (Vec<DefendingEntity>, bool) {
+        assert_the_checker_agrees_with_the_list(s, &[atk], defenders, "goaded");
+        let mut at = Vec::new();
+        let mut home = false;
+        for a in legal_actions(s, &CardRegistry::new()) {
+            let Action::DeclareAttackers { attackers } = a else { continue };
+            match attackers.iter().find(|d| d.attacker == atk) {
+                Some(d) => at.push(d.defending),
+                None => home = true,
+            }
+        }
+        (at, home)
+    }
+
+    fn goad_by(s: &mut GameState, atk: ObjectId, goader: PlayerId) {
+        use crate::layers::{ContinuousEffect, Duration};
+        s.add_continuous_effect(ContinuousEffect::goad(
+            atk, atk, goader, Duration::UntilYourNextTurn(goader)));
+    }
+
+    fn permanent_of(s: &mut GameState, owner: PlayerId, types: u16) -> ObjectId {
+        put(s, owner, Zone::Battlefield, Characteristics {
+            types: types.into(), loyalty: Some(3), ..Default::default() })
+    }
+
+    fn taxes_attackers(s: &mut GameState, owner: PlayerId, generic: u32) {
+        use crate::layers::{ContinuousEffect, Duration};
+        let prison = permanent_of(s, owner, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attack_tax(
+            prison, generic, Duration::WhileSourceOnBattlefield));
+    }
+
+    const P1: DefendingEntity = DefendingEntity::Player(1);
+    const P2: DefendingEntity = DefendingEntity::Player(2);
+    const P3: DefendingEntity = DefendingEntity::Player(3);
+
+    /// CR 701.15b: "attacks a player other than [the goader] if able". With
+    /// two players there is no such player, so that requirement can't be
+    /// obeyed and the other still can: the creature attacks the goader.
+    #[test]
+    fn a_goaded_creature_attacks_the_goader_when_there_is_no_one_else() {
+        let mut s = declaring_attackers(2);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        assert_eq!(goaded_choices(&s, atk, &[P1]), (vec![P1], false));
+    }
+
+    /// CR 701.15c and 508.1d: each goading player adds a requirement, and
+    /// the declaration obeys as many as it can. A player who hasn't goaded
+    /// the creature obeys them all.
+    #[test]
+    fn a_creature_goaded_by_two_players_attacks_a_third() {
+        let mut s = declaring_attackers(4);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2, P3]), (vec![P3], false));
+    }
+
+    /// Goaded by every opponent, it attacks any of them: each obeys all the
+    /// requirements but that player's own. A planeswalker obeys none of the
+    /// "a player other than" ones, so it is not a choice here.
+    #[test]
+    fn a_creature_goaded_by_every_opponent_attacks_any_of_them() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let pw = DefendingEntity::Planeswalker(permanent_of(&mut s, 2, TypeLine::PLANESWALKER));
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2, pw]), (vec![P1, P2], false));
+    }
+
+    /// CR 701.15d: a player goading the creature again adds no requirement.
+    /// Counted twice, player 1's would outweigh player 2's and leave only
+    /// player 2 to attack.
+    #[test]
+    fn goading_twice_is_one_requirement() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 1);
+        goad_by(&mut s, atk, 2);
+        assert_eq!(s.goaders_of(atk), vec![1, 2]);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], false));
+    }
+
+    /// Attacking a planeswalker or a battle is not attacking a player, so
+    /// while a player other than the goader can be attacked neither is a
+    /// choice. With no such player they are as good as the goader.
+    #[test]
+    fn a_goaded_creature_attacks_a_planeswalker_or_battle_only_for_want_of_a_player() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let theirs = DefendingEntity::Planeswalker(permanent_of(&mut s, 1, TypeLine::PLANESWALKER));
+        let other = DefendingEntity::Planeswalker(permanent_of(&mut s, 2, TypeLine::PLANESWALKER));
+        let battle = DefendingEntity::Battle(permanent_of(&mut s, 2, TypeLine::BATTLE));
+        goad_by(&mut s, atk, 1);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2, theirs, other, battle]), (vec![P2], false));
+
+        let mut s = declaring_attackers(2);
+        let atk = ready_creature(&mut s, 0);
+        let pw = DefendingEntity::Planeswalker(permanent_of(&mut s, 1, TypeLine::PLANESWALKER));
+        let battle = DefendingEntity::Battle(permanent_of(&mut s, 1, TypeLine::BATTLE));
+        goad_by(&mut s, atk, 1);
+        assert_eq!(goaded_choices(&s, atk, &[P1, pw, battle]), (vec![P1, pw, battle], false));
+    }
+
+    /// "Enchanted creature is goaded": the Aura's controller is the goader
+    /// for as long as it is attached.
+    #[test]
+    fn an_aura_that_goads_makes_its_controller_the_goader() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let aura = permanent_of(&mut s, 2, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attached_goad(
+            aura, Duration::WhileSourceOnBattlefield));
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], true), "not attached");
+
+        s.objects.get_mut(aura).unwrap().attached_to = Some(atk);
+        s.objects.get_mut(atk).unwrap().attachments.push(aura);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1], false));
+
+        // On its controller's own creature there is no goader to avoid,
+        // and it still has to attack.
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        let aura = permanent_of(&mut s, 0, TypeLine::ENCHANTMENT);
+        s.add_continuous_effect(ContinuousEffect::attached_goad(
+            aura, Duration::WhileSourceOnBattlefield));
+        s.objects.get_mut(aura).unwrap().attached_to = Some(atk);
+        s.objects.get_mut(atk).unwrap().attachments.push(aura);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], false));
+    }
+
+    /// CR 508.1d: no one has to pay a cost to attack, whatever it would
+    /// obey. With the only other player taxed, the creature attacks the
+    /// goader for nothing, or the other player if its controller pays.
+    #[test]
+    fn a_goaded_creature_need_not_pay_to_attack_another_player() {
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        taxes_attackers(&mut s, 2, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1], false));
+        add_mana(&mut s, 0, ManaColor::Red, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P1, P2], false));
+
+        // The goader is the one who taxes: the other player is free and
+        // obeys more, so paying to attack the goader is not a choice.
+        let mut s = declaring_attackers(3);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        taxes_attackers(&mut s, 1, 2);
+        add_mana(&mut s, 0, ManaColor::Red, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1, P2]), (vec![P2], false));
+
+        // Everyone taxes and nothing floats: it can't attack, and stays home.
+        let mut s = declaring_attackers(2);
+        let atk = ready_creature(&mut s, 0);
+        goad_by(&mut s, atk, 1);
+        taxes_attackers(&mut s, 1, 2);
+        assert_eq!(goaded_choices(&s, atk, &[P1]), (vec![], true));
     }
 
     #[test]

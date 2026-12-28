@@ -218,23 +218,40 @@ fn card_name<'a>(reg: &'a CardRegistry, id: CardId) -> &'a str {
 
 /// Serialize a deck to the Arena list format (the `About`/`Deck`/`Sideboard`
 /// text that imports cleanly back into Arena/MTGO and [`parse_deck_text`]).
+/// See [`deck_text`], which writes it.
 pub fn format_deck_text(
     name: &str, main: &[(CardId, u32)], sideboard: &[(CardId, u32)], reg: &CardRegistry,
 ) -> String {
+    let named = |part: &[(CardId, u32)]| -> Vec<(&str, u32)> {
+        part.iter().map(|(id, count)| (card_name(reg, *id), *count)).collect()
+    };
+    deck_text(name, &named(main), &named(sideboard))
+}
+
+/// A deck as text, its cards given by name: the one writer of deck text.
+/// [`format_deck_text`] is this for cards given by id, and the web pages ask
+/// the server for it and write none of their own. What it writes,
+/// [`parse_deck_text`] reads back with the same name, main deck and
+/// sideboard, for every name it can read. A name takes one line, so a line
+/// break in one is written as a space, and a deck with no name has no
+/// `About` section.
+pub fn deck_text(name: &str, main: &[(&str, u32)], sideboard: &[(&str, u32)]) -> String {
+    let one_line = |text: &str| text.replace(['\r', '\n'], " ").trim().to_string();
     let mut s = String::new();
+    let name = one_line(name);
     if !name.is_empty() {
         s.push_str("About\nName ");
-        s.push_str(name);
+        s.push_str(&name);
         s.push_str("\n\n");
     }
     s.push_str("Deck\n");
-    for (id, count) in main {
-        s.push_str(&format!("{count} {}\n", card_name(reg, *id)));
+    for (card, count) in main {
+        s.push_str(&format!("{count} {}\n", one_line(card)));
     }
     if !sideboard.is_empty() {
         s.push_str("\nSideboard\n");
-        for (id, count) in sideboard {
-            s.push_str(&format!("{count} {}\n", card_name(reg, *id)));
+        for (card, count) in sideboard {
+            s.push_str(&format!("{count} {}\n", one_line(card)));
         }
     }
     s
@@ -538,6 +555,31 @@ mod tests {
         let d2 = parse_deck_text(&out, &r);
         assert_eq!(d2.name, "Burn");
         assert_eq!(d2.main, d.main);
+    }
+
+    /// What is exported imports again with the same name, main deck and
+    /// sideboard, whatever the name and whichever parts are empty.
+    #[test]
+    fn an_exported_deck_imports_as_it_was() {
+        let r = reg();
+        let bolt = r.card_id_by_name("Lightning Bolt").unwrap();
+        let mtn = r.card_id_by_name("Mountain").unwrap();
+        let main = vec![(bolt, 4), (mtn, 20)];
+        let side = vec![(mtn, 2), (bolt, 1)];
+        for name in ["Burn", "", "Deck", "Sideboard", "Name", "4 Mountain", "SB: sligh  (v2) — 100%"] {
+            for (main, side) in [(&main, &side), (&main, &vec![]), (&vec![], &side), (&vec![], &vec![])] {
+                let text = format_deck_text(name, main, side, &r);
+                let back = parse_deck_text(&text, &r);
+                assert_eq!((back.name.as_str(), &back.main, &back.sideboard), (name, main, side), "{text}");
+                assert!(back.unresolved.is_empty() && back.skipped.is_empty(), "{text}");
+                assert_eq!(text, format_deck_text(&back.name, &back.main, &back.sideboard, &r));
+            }
+        }
+        // A name takes one line and is read without the spaces around it.
+        let text = format_deck_text("  Red\r\nDeck Wins ", &main, &side, &r);
+        let back = parse_deck_text(&text, &r);
+        assert_eq!((back.name.as_str(), back.main, back.sideboard), ("Red  Deck Wins", main, side));
+        assert_eq!(format_deck_text(" \n ", &[], &[], &r), "Deck\n");
     }
 
     #[test]

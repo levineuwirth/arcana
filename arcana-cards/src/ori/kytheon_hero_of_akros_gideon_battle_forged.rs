@@ -12,8 +12,10 @@
 //!   GAP: ActivatedAbilityDef not modeled for transform cards; omitting activated ability.
 //!
 //! Back face (Gideon, Battle-Forged): Legendary Planeswalker — Gideon, loyalty 3.
-//! GAP: back-face-only planeswalker loyalty abilities (+2 goad, +1 indestructible+untap, 0 creature)
-//! not modeled (back-face triggered abilities not auto-installed on transform).
+//! GAP: back-face-only planeswalker loyalty abilities (+2, +1 indestructible+untap, 0 creature)
+//! not modeled (back-face triggered abilities not auto-installed on transform). The +2 is not
+//! goad: "attacks Gideon during its controller's next turn if able" names what is attacked,
+//! and no attack requirement does.
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;

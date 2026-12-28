@@ -398,8 +398,10 @@ impl ContinuousEffect {
         }
     }
 
-    /// Build a "target is goaded by `goader`" effect (CR 701.38). Lives
-    /// at Layer 6 alongside ability-granting effects.
+    /// Build a "target is goaded by `goader`" effect (CR 701.15). Lives
+    /// at Layer 6 alongside ability-granting effects. A spell or ability
+    /// that goads does so until its controller's next turn (701.15a):
+    /// [`Duration::UntilYourNextTurn`] of `goader`.
     pub fn goad(source: ObjectId, target: ObjectId, goader: PlayerId,
                 duration: Duration) -> Self {
         Self {
@@ -762,6 +764,23 @@ impl ContinuousEffect {
             duration,
             made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureCantAttack,
+        }
+    }
+
+    /// Build an "enchanted/equipped creature is goaded" marker (CR
+    /// 701.15b: the Impetus Auras, Bloodthirsty Blade). Follows
+    /// `source.attached_to`; the goading player is `source`'s controller,
+    /// whoever that is now, and not the creature's. It lasts while the
+    /// Aura or Equipment is attached, not until anyone's next turn: pair
+    /// with [`Duration::WhileSourceOnBattlefield`].
+    pub fn attached_goad(source: ObjectId, duration: Duration) -> Self {
+        Self {
+            source,
+            layer: Layer::L6Ability,
+            timestamp: 0,
+            duration,
+            made_by: None, printed: None,
+            kind: ContinuousEffectKind::AttachedCreatureGoaded,
         }
     }
 
@@ -1591,7 +1610,7 @@ pub enum ContinuousEffectKind {
     /// level statics like "Creatures you control have menace"). The
     /// keyword analogue of [`Self::AnthemForController`].
     GrantKeywordToController { controller: PlayerId, keyword: KeywordAbility },
-    /// CR 701.38 — Goad. "That creature attacks each combat if able
+    /// CR 701.15 — Goad. "That creature attacks each combat if able
     /// and attacks a player other than `goader` if able." Doesn't
     /// modify characteristics; consumed by the legal-action enumerator.
     Goaded { target: ObjectId, goader: PlayerId },
@@ -1771,6 +1790,12 @@ pub enum ContinuousEffectKind {
     /// [`Self::CantAttack`], whose `target` is fixed at install time);
     /// consumed by [`GameState::cant_attack`]. Inert while unattached.
     AttachedCreatureCantAttack,
+    /// MARKER — "Enchanted/equipped creature is goaded" (CR 701.15b; the
+    /// Impetus Auras, Bloodthirsty Blade). Dynamic sibling of
+    /// [`Self::Goaded`]: follows `source.attached_to`, and the goading
+    /// player is `source`'s controller. Read by
+    /// [`GameState::goaders_of`]. Inert while unattached.
+    AttachedCreatureGoaded,
     /// MARKER — "Enchanted/equipped creature can't block" (Pacifism's
     /// block half, Pillory of the Sleepless). Dynamic sibling of
     /// [`Self::CantBlock`]; follows `source.attached_to`; consumed by
@@ -2245,7 +2270,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -2358,7 +2383,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -2461,7 +2486,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -2568,7 +2593,7 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureAddTypes { .. }
             | Self::AttachedCreatureEveryCreatureType
             | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
@@ -2651,7 +2676,7 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureEveryCreatureType
             | Self::AttachedCreatureAddColors { .. }
             | Self::AttachedCreatureSetColors { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureGrantsActivated { .. }
             | Self::FilteredGrantsActivated { .. }
@@ -2715,7 +2740,7 @@ impl ContinuousEffectKind {
             | Self::AnthemForController { .. }
             | Self::AttachedCreatureAddColors { .. } | Self::AttachedCreatureSetColors { .. }
             | Self::AttachedCreatureAddTypes { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBeBlocked
             | Self::AttachedControl
             | Self::ControlTarget { .. }
@@ -2914,7 +2939,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
-            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureCantBeBlocked
@@ -3272,7 +3297,7 @@ impl CacheReads {
             | K::AddSubtypesTarget { .. } | K::SetCreatureTypesTarget { .. }
             | K::SetLandTypesTarget { .. } | K::SetCardTypesTarget { .. } | K::AddSupertypesTarget { .. }
             | K::AttachedCreatureAddTypes { .. } | K::AttachedCreatureEveryCreatureType
-            | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureSetColors { .. } | K::AttachedCreatureCantAttack
+            | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureSetColors { .. } | K::AttachedCreatureCantAttack | K::AttachedCreatureGoaded
             | K::AttachedCreatureCantBlock | K::AttachedCreatureGrantsActivated { .. }
             | K::AttachedCreatureDontUntap | K::AttachedCreatureCantBeBlocked
             | K::AttachedControl | K::ControlTarget { .. }
@@ -4429,18 +4454,27 @@ impl GameState {
             .unwrap_or(&[]))
     }
 
-    /// Is `object_id` goaded? Returns the first goading player if so
-    /// (CR 701.38a — a creature can be goaded by multiple players; the
-    /// aggregate restriction is "can't attack any of them", handled by
-    /// [`Self::goaders_of`]).
+    /// The players who have goaded `object_id`, each once and in seat
+    /// order; empty when it isn't goaded. A creature can be goaded by
+    /// several players (CR 701.15c), and a player goading it again adds
+    /// nothing (701.15d). An Aura or Equipment that says its creature "is
+    /// goaded" makes its own controller one of them while it is attached.
     pub fn goaders_of(&self, object_id: ObjectId) -> Vec<PlayerId> {
-        self.continuous_effects.iter()
+        let mut goaders: Vec<PlayerId> = self.continuous_effects.iter()
             .filter_map(|e| match &e.kind {
                 ContinuousEffectKind::Goaded { target, goader }
                     if *target == object_id => Some(*goader),
+                ContinuousEffectKind::AttachedCreatureGoaded
+                    if e.is_live(self)
+                        && self.objects.get(e.source)
+                            .and_then(|s| s.attached_to) == Some(object_id) =>
+                    self.effect_controller(e),
                 _ => None,
             })
-            .collect()
+            .collect();
+        goaders.sort_unstable();
+        goaders.dedup();
+        goaders
     }
 
     /// Does `object_id` have an active "can't attack" restriction?
@@ -4469,7 +4503,7 @@ impl GameState {
     /// CR 508.1a — does `object_id` have a "must attack if able" requirement?
     /// Sources: [`ContinuousEffectKind::MustAttack`] (self, Juggernaut-style),
     /// [`ContinuousEffectKind::FilteredMustAttack`] (board-wide), and Goad
-    /// (CR 701.38a — a goaded creature attacks if able). Consumed by the
+    /// (CR 701.15b — a goaded creature attacks if able). Consumed by the
     /// attacker enumerator. Whether the requirement can actually be met is the
     /// enumerator's concern ("able" = has a legal defender).
     pub fn must_attack(&self, object_id: ObjectId) -> bool {
@@ -5243,6 +5277,43 @@ mod tests {
         assert!(s.cant_block(creature), "enchanted creature can't block");
         // The Aura itself is unaffected.
         assert!(!s.cant_attack(aura));
+    }
+
+    /// "Enchanted creature is goaded" (CR 701.15b): goaded by the Aura's
+    /// controller while it is attached, whoever controls the creature.
+    #[test]
+    fn attached_goad_follows_the_host_and_the_auras_controller() {
+        let mut s = GameState::new(3, 0);
+        let creature = put_creature(&mut s, 0, 2, 2);
+        let aura = s.allocate_object_id();
+        s.objects.insert(GameObject::new(
+            aura, 1, Zone::Battlefield, 1, Characteristics {
+                types: TypeLine::ENCHANTMENT.into(), ..Default::default() }));
+        s.add_continuous_effect(
+            ContinuousEffect::attached_goad(aura, Duration::WhileSourceOnBattlefield));
+
+        // Unattached: inert.
+        assert!(s.goaders_of(creature).is_empty());
+        assert!(!s.must_attack(creature));
+
+        s.objects.get_mut(aura).unwrap().attached_to = Some(creature);
+        s.objects.get_mut(creature).unwrap().attachments.push(aura);
+        assert_eq!(s.goaders_of(creature), vec![1], "goaded by the Aura's controller");
+        assert!(s.must_attack(creature));
+        assert!(s.goaders_of(aura).is_empty(), "the Aura itself isn't");
+
+        // The Aura changes hands: its new controller is the goader.
+        s.objects.get_mut(aura).unwrap().controller = 2;
+        assert_eq!(s.goaders_of(creature), vec![2]);
+
+        // A spell's goad by the same player adds nothing (701.15d); by
+        // another it adds a goader (701.15c).
+        s.add_continuous_effect(ContinuousEffect::goad(
+            creature, creature, 2, Duration::UntilYourNextTurn(2)));
+        assert_eq!(s.goaders_of(creature), vec![2]);
+        s.add_continuous_effect(ContinuousEffect::goad(
+            creature, creature, 1, Duration::UntilYourNextTurn(1)));
+        assert_eq!(s.goaders_of(creature), vec![1, 2]);
     }
 
     #[test]
