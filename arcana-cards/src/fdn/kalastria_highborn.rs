@@ -37,7 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     // "This creature" is itself a Vampire, so one filter covers both halves.
-    let vampires = script::subtype_filter(reg, "Vampire").controlled_by(ControllerConstraint::You);
+    let vampires = script::subtype_filter(reg, "Vampire")
+        .with_types(TypeLine::CREATURE.into())
+        .controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
