@@ -1130,6 +1130,53 @@ pub fn cast_trigger_reason(name: &str, oracle: &str, source: &str) -> Option<Str
     None
 }
 
+/// "At end of combat" (A1.5ns) is the beginning of the end of combat step
+/// (CR 511.2). A sentence that does something "at end of combat" after
+/// another event ("When this creature attacks or blocks, sacrifice it at end
+/// of combat") is a delayed ability with `DelayedWhen::NextEndOfCombat`, or
+/// the token effect that carries one; the next end step is a main phase too
+/// late, and the trigger's own resolution is before combat damage. "If this
+/// creature attacked or blocked this combat" is the engine's record of that
+/// combat, not of the turn. Reminder text (myriad, decayed) and an ability
+/// in quotes are not read.
+pub fn end_of_combat_reason(oracle: &str, source: &str) -> Option<String> {
+    const WHEN: &str = "DelayedWhen::NextEndOfCombat";
+    const TOKEN: &str = "Effect::CreateTokenTappedAttackingExileEoc";
+    const FOUGHT: &str = "conditions::source_attacked_or_blocked_this_combat";
+    let clean = strip_comments(source);
+    for line in oracle.lines() {
+        // What an ability in quotes says is another object's.
+        let line: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ").to_lowercase();
+        // Reminder text is in parentheses.
+        let mut depth = 0usize;
+        let plain: String = line.chars().filter(|c| {
+            match c { '(' => depth += 1, ')' => depth = depth.saturating_sub(1), _ => return depth == 0 }
+            false
+        }).collect();
+        for sentence in plain.split(". ") {
+            // An ability word may come first: "Raid — At end of combat on your turn, …".
+            let sentence = sentence.rsplit(" — ").next().unwrap_or(sentence).trim();
+            if sentence.contains("attacked or blocked this combat") && !clean.contains(FOUGHT) {
+                return Some(format!("layer-3 end-of-combat: the oracle prints \"{sentence}\" and the card does not \
+                    ask whether it attacked or blocked this combat — set `intervening_if: Some(my_condition)` \
+                    with `{FOUGHT}(s, src)`; `source_attacked_this_turn` also counts an earlier combat"));
+            }
+            // "At end of combat, …" is a trigger of its own, not a delayed ability.
+            if !sentence.contains("at end of combat") || sentence.starts_with("at end of combat") { continue; }
+            if clean.contains(WHEN) || clean.contains(TOKEN) { continue; }
+            let has = if clean.contains("DelayedWhen::NextEndStep") {
+                "schedules it for the next end step, a main phase too late"
+            } else {
+                "has no delayed ability for the end of combat"
+            };
+            return Some(format!("layer-3 end-of-combat: the oracle prints \"{sentence}\" and the card {has} — use \
+                `when: {WHEN}` in `Effect::DelayedAction` or `Effect::ScheduleDelayedEffect` (or `{TOKEN}` for a \
+                token that is exiled then); doing it as the attack or block trigger resolves is before combat damage"));
+        }
+    }
+    None
+}
+
 /// "Do this only once each turn" counts what the player does, and "This
 /// ability triggers only once each turn" counts the triggers (CR 603.2h;
 /// A1.5ko): one used for the other, or an action the player is not asked about.
@@ -1929,6 +1976,56 @@ mod tests {
         assert!(cast_trigger_reason("Ruin Processor",
             "When you cast this spell, you may put a card an opponent owns from exile into that player's graveyard. If you do, you gain 5 life.",
             include_str!("../../arcana-cards/src/bfz/ruin_processor.rs")).is_some());
+    }
+
+    /// "At end of combat" is a delayed ability for the end of combat step, and
+    /// "attacked or blocked this combat" asks about this combat.
+    #[test]
+    fn at_end_of_combat_is_scheduled_for_the_end_of_combat() {
+        let reason = end_of_combat_reason;
+        let card = |when: &str| format!(
+            "fn f(_s: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {{\n    \
+             vec![Effect::DelayedAction {{\n        source: trig.source,\n        controller: trig.controller,\n        \
+             when: DelayedWhen::{when},\n        action: DelayedAction::Sacrifice,\n    }}]\n}}");
+        let fog = "Flying\nWhen this creature attacks or blocks, sacrifice it at end of combat.";
+        assert!(reason(fog, &card("NextEndOfCombat")).is_none());
+        assert!(reason(fog, &card("NextEndStep"))
+            .is_some_and(|r| r.starts_with("layer-3 end-of-combat:") && r.contains("next end step")));
+        assert!(reason(fog, "vec![Effect::SacrificePermanent { target: trig.source }]")
+            .is_some_and(|r| r.contains("has no delayed ability for the end of combat")));
+        // The timing named in a comment only is not the card's.
+        assert!(reason(fog, &format!("// DelayedWhen::NextEndOfCombat\n{}", card("NextEndStep"))).is_some());
+        // The token that is exiled then carries its own delayed ability.
+        let geist = "Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying \
+            that's tapped and attacking. Exile that token at end of combat.";
+        assert!(reason(geist, "vec![Effect::CreateTokenTappedAttackingExileEoc { source, controller, token, supertypes }]").is_none());
+        assert!(reason(geist, "vec![Effect::CreateTokenTappedAttacking { controller, token }]").is_some());
+        // An "at end of combat" trigger is not a delayed ability; its "if" is about this combat.
+        let beast = "At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.";
+        let trigger = |iff: &str| format!("trigger_condition: TriggerCondition::StepBegins {{ step: Step::EndCombat, \
+            whose: ControllerConstraint::Any }},\n intervening_if: {iff},");
+        assert!(reason(beast, &format!("{}\nfn fought(s: &GameState, src: ObjectId, _y: PlayerId, _r: &CardRegistry) -> bool {{ \
+            conditions::source_attacked_or_blocked_this_combat(s, src) }}", trigger("Some(fought)"))).is_none());
+        assert!(reason(beast, &trigger("None")).is_some_and(|r| r.contains("this combat")));
+        assert!(reason(beast, &format!("{}\nfn fought(s: &GameState, src: ObjectId, _y: PlayerId, _r: &CardRegistry) -> bool {{ \
+            conditions::source_attacked_this_turn(s, src) }}", trigger("Some(fought)"))).is_some());
+        assert!(reason("Raid — At end of combat on your turn, if you attacked this turn, create a Treasure token.",
+            &trigger("Some(raided)")).is_none());
+        // Reminder text, an ability in quotes, and a duration are not this.
+        for says in [
+            "Myriad (Whenever this creature attacks, you may create a token copy. Exile the tokens at end of combat.)",
+            "Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)",
+            "Enchanted creature has \"Whenever this creature attacks, create a 4/4 white Spirit creature token with \
+             flying that's tapped and attacking. Sacrifice that token at end of combat.\"",
+            "Target creature gets +3/+3 until end of combat.",
+        ] {
+            assert!(reason(says, "CardDefinition::new(name, chars)").is_none(), "{says}");
+        }
+        // The catalog's own files.
+        assert!(reason(fog, include_str!("../../arcana-cards/src/s10e/fog_elemental.rs")).is_none());
+        assert!(reason(beast, include_str!("../../arcana-cards/src/me1/clockwork_beast.rs")).is_none());
+        assert!(reason("When enchanted creature attacks, return it and this Aura to their owners' hands at end of combat.",
+            include_str!("../../arcana-cards/src/sth/contempt.rs")).is_some());
     }
 
     /// "Put into a graveyard from the battlefield" has its own condition, and
