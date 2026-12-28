@@ -357,6 +357,11 @@ TAGS = [
      r"\bcop(y|ies)\b.{0,60}\bexcept\b|\bexcept (the copy|it|the token) (isn'?t|is|has|enters)\b",
      [r"\bCopyExcept|\bcopy_except\b"],
      "a copy \"except\" something about it differs"),
+    ("enters-with-if",
+     r"\benters?[- ]with\b.{0,90}\bif\b|\bif\b.{0,60}\b(was|is) kicked\b.{0,60}\benters?\b|\bkicked\b.{0,80}\benters?[- ]with\b"
+     r"|\bkicker-gated\b|\bconditional enters?[- ]with\b|\bkicker-was-paid\b|\bunmodeled kicker state\b",
+     [r"\bCountersIf\w*\b|\bKickedCounters\b"],
+     "\"enters with ... if it was kicked\", or if some other condition holds"),
     ("modified", r"\bmodified\b", [r"\bis_modified\b|\bModified\b"], "\"modified\" creatures"),
     ("unlisted-keyword",
      NAMED_KEYWORD,
@@ -592,6 +597,9 @@ AREA = {
     # Read as landed at first; an audit of twenty ready cards found the
     # engine's piece was a neighbour of the one the note needed.
     "dynamic-amount", "attack-block-restriction", "replacement", "vehicle", "activation-restriction",
+    # A second twenty: each of these holds only for the cases of a closed
+    # list in the engine (SourceCondition, CastRestriction, the layer kinds).
+    "static-conditional", "cast-restriction", "type-or-color-change",
     # Last-known information covers some of these and not others.
     "reads-earlier-result",
 }

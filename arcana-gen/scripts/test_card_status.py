@@ -192,6 +192,7 @@ class List(unittest.TestCase):
             ('GAP: static "This creature must be blocked if able" — no Effect.', "must-be-blocked"),
             ('GAP: "it triggers an additional time" — not expressible.', "trigger-doubling"),
             ("GAP: no documented X accessor on PendingTrigger.", "variable-cost"),
+            ('GAP: "if this creature was kicked, it enters with two +1/+1 counters" — not expressible.', "enters-with-if"),
             ('GAP: "its activated abilities can\'t be activated" has no builder.', "cant-activate"),
         ]:
             self.assertIn((tag, cs.OPEN), cs.tag_notes([note], cs.all_tags(), engine), note)
