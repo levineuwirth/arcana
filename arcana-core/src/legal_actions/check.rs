@@ -204,7 +204,7 @@ fn check_land(
     let obj = state.objects.get(id).ok_or("there is no such card")?;
     let on_top = || state.can_play_from_top_of_library(player)
         && state.player(player).library_top_to_bottom.first() == Some(&id);
-    ensure(obj.zone == Zone::Hand(player) || on_top(), "it can't be played from there")?;
+    ensure(obj.zone == Zone::Hand(player) || on_top() || land_from_exile(obj, player), "it can't be played from there")?;
     ensure(is_land_face(obj, registry, mdfc_back), "it has no such face as a land")
 }
 

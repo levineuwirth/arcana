@@ -21,7 +21,7 @@ use arcana_core::engine::step;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::{casts_without_paying, legal_actions};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, GameObject, ObjectId};
+use arcana_core::objects::{Characteristics, GameObject, ObjectId, PlayFromExile, PlayUntil};
 use arcana_core::registry::{
     CardDefinition, CardFace, CardRegistry, CastRestriction, ModalSpec, ModeClause, SpellAbilityDef,
 };
@@ -42,6 +42,8 @@ const WAYS: [Way; 9] =
 const INSTANT: u16 = TypeLine::INSTANT;
 const SORCERY: u16 = TypeLine::SORCERY;
 const CREATURE: u16 = TypeLine::CREATURE;
+/// What the impulse way gives a card in exile.
+const MAY_PLAY: Option<PlayFromExile> = Some(PlayFromExile { lands: true, until: PlayUntil::EndOfTurn, since: 0 });
 /// What the other face costs: more than any pool here holds.
 const DEAR: &str = "{9}{9}";
 
@@ -168,7 +170,7 @@ fn table_with(way: Way, sp: &Spell, modal_front: bool, active: PlayerId, red: u3
     match way {
         Madness => obj.madness_pending = true,
         AdventureCreature => obj.adventure_exile_pending = true,
-        Impulse => obj.impulse_play_pending = true,
+        Impulse => obj.play_from_exile = MAY_PLAY,
         _ => {}
     }
     let mut t = Table { reg, s, id, way };
@@ -342,7 +344,7 @@ fn a_split_card_is_cast_as_a_half_from_anywhere() {
         let card = t.reg.register(CardDefinition::new(name, left).with_spell_ability(ability(false))
             .with_split_right(CardFace { name: right.name, characteristics: right, spell_ability: Some(ability(false)) }));
         t.id = put(&mut t.s, &t.reg, 0, card, way.zone());
-        t.s.objects.get_mut(t.id).unwrap().impulse_play_pending = way == Impulse;
+        t.s.objects.get_mut(t.id).unwrap().play_from_exile = MAY_PLAY.filter(|_| way == Impulse);
         let after = t.cast(|_| true);
         assert_eq!(after.objects.get(after.stack.iter().next().unwrap().source).unwrap().characteristics.name, name,
             "{way:?}: the left half alone is on the stack");
