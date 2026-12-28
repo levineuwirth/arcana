@@ -138,6 +138,39 @@ pub fn an_opponent_controls_a(state: &GameState, you: PlayerId, filter: &ObjectF
         .any(|o| o.controller != you && filter.matches(o, state, you))
 }
 
+/// "if an opponent controls more [filter] than you": some one opponent has
+/// more of them than `you` do, not the opponents together. The filter says
+/// what is counted, without a controller.
+pub fn an_opponent_controls_more(state: &GameState, you: PlayerId, filter: &ObjectFilter) -> bool {
+    let yours = count_you_control(state, you, filter);
+    crate::script::opponents(state, you).into_iter()
+        .any(|p| count_you_control(state, p, filter) > yours)
+}
+
+/// "if an opponent has more life than you".
+pub fn an_opponent_has_more_life(state: &GameState, you: PlayerId) -> bool {
+    crate::script::opponents(state, you).into_iter()
+        .any(|p| crate::script::life(state, p) > crate::script::life(state, you))
+}
+
+/// Coven — "if you control three or more creatures with different powers":
+/// three different powers among them, whatever else shares one.
+pub fn coven(state: &GameState, you: PlayerId) -> bool {
+    your_creature_powers(state, you).collect::<std::collections::BTreeSet<_>>().len() >= 3
+}
+
+/// Formidable — "if creatures you control have total power 8 or greater". A
+/// negative power counts against the total (CR 107.1b).
+pub fn formidable(state: &GameState, you: PlayerId) -> bool {
+    your_creature_powers(state, you).sum::<i32>() >= 8
+}
+
+fn your_creature_powers(state: &GameState, you: PlayerId) -> impl Iterator<Item = i32> + '_ {
+    state.objects.objects_in_zone(Zone::Battlefield)
+        .filter(move |o| o.controller == you && ObjectFilter::creature().matches(o, state, you))
+        .map(|o| crate::script::power_of(state, o.id))
+}
+
 /// "if a/an [filter] is on the battlefield" — battlefield-wide,
 /// regardless of controller (any controller constraint inside the
 /// filter still resolves against `you`). Pair with
@@ -198,9 +231,37 @@ pub fn an_opponent_lost_life_this_turn(state: &GameState, you: PlayerId) -> bool
         .any(|p| p != you && crate::script::life_lost_this_turn(state, p) >= 1)
 }
 
+/// "if an opponent lost N or more life this turn": some one opponent did.
+/// Life they gained does not make up for it.
+pub fn an_opponent_lost_life_at_least(state: &GameState, you: PlayerId, n: u32) -> bool {
+    crate::script::opponents(state, you).into_iter()
+        .any(|p| crate::script::life_lost_this_turn(state, p) >= n)
+}
+
 /// "if you gained life this turn".
 pub fn you_gained_life_this_turn(state: &GameState, you: PlayerId) -> bool {
     crate::script::life_gained_this_turn(state, you) >= 1
+}
+
+/// "if you gained N or more life this turn". Life lost does not count
+/// against it.
+pub fn you_gained_life_at_least(state: &GameState, you: PlayerId, n: u32) -> bool {
+    crate::script::life_gained_this_turn(state, you) >= n
+}
+
+/// "if N or more damage was dealt to [this permanent] this turn", or to it
+/// before it left.
+pub fn source_was_dealt_damage_at_least(state: &GameState, source: ObjectId, n: u32) -> bool {
+    crate::script::damage_dealt_to_this_turn(state, source) >= n
+}
+
+/// "if [this permanent] dealt damage to an opponent this turn", combat damage
+/// or not.
+pub fn source_damaged_an_opponent_this_turn(
+    state: &GameState, source: ObjectId, you: PlayerId,
+) -> bool {
+    crate::script::opponents(state, you).into_iter()
+        .any(|p| crate::script::dealt_damage_to_player_this_turn(state, source, p))
 }
 
 /// "if you've cast a/an [filter] spell this turn" — e.g. noncreature:
@@ -424,6 +485,11 @@ pub fn source_counters_at_least(
     state
         .object_or_lki(source)
         .is_some_and(|o| o.count_counters(kind) >= n)
+}
+
+/// "if [this creature] is renowned" (CR 702.112b), or was as it left.
+pub fn source_is_renowned(state: &GameState, source: ObjectId) -> bool {
+    state.object_or_lki(source).is_some_and(|o| o.status.renowned)
 }
 
 /// "if [this permanent] is tapped", or was as it left.
@@ -755,5 +821,66 @@ mod tests {
         });
         assert!(you_cast_matching_this_turn(&s, 0, &noncreature));
         assert!(!you_cast_matching_this_turn(&s, 1, &noncreature));
+    }
+
+    #[test]
+    fn comparisons_with_an_opponent() {
+        let mut s = GameState::new(3, 0);
+        let lands = ObjectFilter { types: Some(TypeLine::LAND.into()), ..Default::default() };
+        let land = || Characteristics { types: TypeLine::LAND.into(), ..Default::default() };
+        put(&mut s, 0, land());
+        put(&mut s, 1, land());
+        put(&mut s, 2, land());
+        assert!(!an_opponent_controls_more(&s, 0, &lands), "two opponents with one each");
+        put(&mut s, 2, land());
+        assert!(an_opponent_controls_more(&s, 0, &lands));
+        assert!(!an_opponent_controls_more(&s, 2, &lands));
+
+        assert!(!an_opponent_has_more_life(&s, 0));
+        s.player_mut(1).life += 1;
+        assert!(an_opponent_has_more_life(&s, 0));
+        assert!(!an_opponent_has_more_life(&s, 1));
+    }
+
+    #[test]
+    fn coven_and_formidable_read_your_creatures() {
+        let mut s = GameState::new(2, 0);
+        for p in [1, 3, 3] { put(&mut s, 0, creature(p, 3)); }
+        put(&mut s, 1, creature(5, 5));
+        assert!(!coven(&s, 0), "1, 3 and 3");
+        assert!(!formidable(&s, 0), "7");
+        put(&mut s, 0, creature(-1, 3));
+        assert!(coven(&s, 0));
+        put(&mut s, 0, creature(1, 1));
+        assert!(!formidable(&s, 0), "8, less one");
+        put(&mut s, 0, creature(1, 1));
+        assert!(formidable(&s, 0));
+    }
+
+    #[test]
+    fn damage_and_life_amounts_are_this_turns() {
+        use crate::events::{DamageTarget, GameEvent};
+        let mut s = GameState::new(2, 0);
+        let c = put(&mut s, 0, creature(3, 3));
+        let hit = |source, target, amount| GameEvent::DamageDealt { source, target, amount, is_combat: false };
+        for turn in 0..2 {
+            s.event_log.push(hit(c, DamageTarget::Player(0), 1));
+            assert!(!source_damaged_an_opponent_this_turn(&s, c, 0), "its controller is no opponent");
+            s.event_log.push(hit(c, DamageTarget::Player(1), 1));
+            assert!(source_damaged_an_opponent_this_turn(&s, c, 0));
+            s.event_log.push(hit(9999, DamageTarget::Object(c), 2));
+            assert!(!source_was_dealt_damage_at_least(&s, c, 4), "turn {turn}");
+            s.event_log.push(hit(9999, DamageTarget::Object(c), 2));
+            assert!(source_was_dealt_damage_at_least(&s, c, 4));
+            s.event_log.push(GameEvent::LifeLost { player: 1, amount: 2 });
+            assert!(!an_opponent_lost_life_at_least(&s, 0, 3));
+            s.event_log.push(GameEvent::LifeLost { player: 1, amount: 1 });
+            assert!(an_opponent_lost_life_at_least(&s, 0, 3));
+            assert!(!an_opponent_lost_life_at_least(&s, 1, 1));
+            s.event_log.push(GameEvent::LifeGained { player: 0, amount: 3 });
+            assert!(you_gained_life_at_least(&s, 0, 3));
+            assert!(!you_gained_life_at_least(&s, 0, 4));
+            s.turn_event_log_start = s.event_log.len();
+        }
     }
 }

@@ -705,6 +705,28 @@ pub fn life_gained_this_turn(state: &GameState, player: PlayerId) -> u32 {
         .sum()
 }
 
+/// Damage dealt to the permanent `id` this turn, by all sources, whether or
+/// not it is still marked on it ("if 4 or more damage was dealt to it this
+/// turn"). A permanent that left and came back is another one (CR 400.7).
+pub fn damage_dealt_to_this_turn(state: &GameState, id: ObjectId) -> u32 {
+    this_turn_events(state).iter()
+        .filter_map(|ev| match ev {
+            crate::events::GameEvent::DamageDealt {
+                target: crate::events::DamageTarget::Object(o), amount, ..
+            } if *o == id => Some(*amount),
+            _ => None,
+        })
+        .sum()
+}
+
+/// Did the permanent `source` deal damage to `player` this turn?
+pub fn dealt_damage_to_player_this_turn(state: &GameState, source: ObjectId, player: PlayerId) -> bool {
+    this_turn_events(state).iter().any(|ev| matches!(ev,
+        crate::events::GameEvent::DamageDealt {
+            source: s, target: crate::events::DamageTarget::Player(p), amount: 1.., ..
+        } if *s == source && *p == player))
+}
+
 /// Did `id` enter the battlefield this turn? Per-object timestamp
 /// check ("if ~ entered the battlefield this turn").
 pub fn entered_battlefield_this_turn(state: &GameState, id: ObjectId) -> bool {
