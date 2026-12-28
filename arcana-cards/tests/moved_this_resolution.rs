@@ -361,3 +361,38 @@ fn a_returned_creature_is_exiled_at_the_end_step() {
     let s = resolve(end_step_begins(s));
     assert_eq!(zone_of(&s, "Grizzly Bears"), Zone::Exile);
 }
+
+// ---- an Aura that returns --------------------------------------------------
+
+/// Glimmerpoint Stag exiles an Aura, and every creature is gone by the end
+/// step: the Aura has nothing to enchant and stays in exile (CR 303.4g).
+/// With a creature left it leaves exile.
+///
+/// What it then enchants is its controller's choice (CR 303.4f), which the
+/// engine does not offer: the Aura enters attached to nothing and is put
+/// into its owner's graveyard. Only that it left exile is asserted.
+#[test]
+fn a_returning_aura_with_nothing_to_enchant_stays_in_exile() {
+    for creature_left in [false, true] {
+        let mut s = board();
+        let bears = put(&mut s, 0, Zone::Battlefield, "Grizzly Bears");
+        let pacifism = put(&mut s, 1, Zone::Battlefield, "Pacifism");
+        s.objects.get_mut(pacifism).unwrap().attached_to = Some(bears);
+        s.objects.get_mut(bears).unwrap().attachments.push(pacifism);
+        let s = aimed(resolve(cast(s, "Glimmerpoint Stag", None).0), &[pacifism]);
+        let stag = named_in(&s, Zone::Battlefield, "Glimmerpoint Stag")[0];
+        let exiled = named_in(&s, Zone::Exile, "Pacifism");
+        assert_eq!(exiled.len(), 1);
+        assert_eq!(waiting(&s), vec![(stag, 0, Some(exiled[0]))]);
+
+        let s = murder(s, bears);
+        let s = if creature_left { s } else { murder(s, stag) };
+        let s = resolve(end_step_begins(s));
+        assert!(s.stack.is_empty() && waiting(&s).is_empty(), "the delayed return resolved");
+        if creature_left {
+            assert_ne!(zone_of(&s, "Pacifism"), Zone::Exile, "there is a creature to enchant");
+        } else {
+            assert_eq!(named_in(&s, Zone::Exile, "Pacifism"), exiled, "the same card, still in exile");
+        }
+    }
+}

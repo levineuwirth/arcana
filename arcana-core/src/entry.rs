@@ -193,6 +193,17 @@ impl GameState {
         if obj.zone == Zone::Battlefield {
             return None;
         }
+        // CR 303.4g: an Aura that would enter from anywhere but the stack,
+        // with no object or player it could enchant, stays where it is.
+        if obj.characteristics.is_aura
+            && obj.zone != Zone::Stack
+            && request.attached_to.is_none()
+            && !request.face_down
+            && !request.transformed
+            && !crate::sba::has_something_to_enchant(self, obj, request.controller)
+        {
+            return None;
+        }
         if request.clauses.is_none() {
             request.clauses = Some(
                 self.entry_specs
