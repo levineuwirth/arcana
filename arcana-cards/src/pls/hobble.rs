@@ -5,14 +5,14 @@
 //!  can't attack. Enchanted creature can't block if it's black."
 //!
 //! The ETB "draw a card" rides the fixed trigger; the unconditional "can't
-//! attack" installs `attached_cant_attack`. The "can't block if it's black"
-//! is a color-conditional restriction the unconditional attached_cant_block
-//! can't express — GAP that clause.
+//! attack" is a printed static (`attached_cant_attack`). The "can't block if
+//! it's black" is a color-conditional restriction the unconditional
+//! attached_cant_block can't express — GAP that clause.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -35,8 +35,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack."
+    let cant_attack = vec![ContinuousEffect::attached_cant_attack(
+        NULL_OBJECT_ID,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(cant_attack)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -64,11 +70,5 @@ fn etb_install(
             count: 1,
         });
     }
-    effects.push(Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_cant_attack(
-            trig.source,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    });
     effects
 }
