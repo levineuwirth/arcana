@@ -172,6 +172,17 @@ fn key(state: &GameState) -> Option<Key> {
 struct Store {
     key: Option<Key>,
     map: HashMap<ObjectId, Arc<Characteristics>>,
+    /// The order of a layer's effects, by the layer's place among all of
+    /// them, where it is not the timestamps' ([`order`]).
+    orders: Vec<(usize, Arc<[u32]>)>,
+}
+
+impl Store {
+    /// The results under `key`, dropping any under another.
+    fn under(&mut self, key: Key) -> &mut Store {
+        if self.key.as_ref() != Some(&key) { *self = Store { key: Some(key), ..Store::default() }; }
+        self
+    }
 }
 
 /// The cache a state carries. A clone starts empty; it prints as nothing.
@@ -237,11 +248,27 @@ fn lookup(state: &GameState, key: &Key, id: ObjectId) -> Option<Arc<Characterist
 
 fn store(state: &GameState, key: Key, id: ObjectId, chars: &Arc<Characteristics>) {
     let Ok(mut store) = state.char_cache.0.try_lock() else { return };
-    if store.key.as_ref() != Some(&key) {
-        store.key = Some(key);
-        store.map.clear();
+    store.under(key).map.insert(id, chars.clone());
+}
+
+/// The order in which the `li`th layer's effects apply on `state`: from the
+/// cache when its key matches, otherwise from `compute`. It reads what the
+/// characteristics read, of every permanent, and the key covers them all.
+pub(crate) fn order(state: &GameState, li: usize, compute: impl Fn() -> Arc<[u32]>) -> Arc<[u32]> {
+    let mode = mode();
+    let Some(key) = (mode != Mode::Off).then(|| key(state)).flatten() else { return compute() };
+    let kept = state.char_cache.0.try_lock().ok()
+        .filter(|store| store.key.as_ref() == Some(&key))
+        .and_then(|store| store.orders.iter().find(|(l, _)| *l == li).map(|(_, order)| order.clone()));
+    if let Some(order) = kept {
+        if mode == Mode::Verify { assert_eq!(order, compute(), "char_cache: stale order of layer {li}"); }
+        return order;
     }
-    store.map.insert(id, chars.clone());
+    let order = compute();
+    if let Ok(mut store) = state.char_cache.0.try_lock() {
+        store.under(key).orders.push((li, order.clone()));
+    }
+    order
 }
 
 /// Pops [`RUNNING`] when a pipeline returns or unwinds.

@@ -187,3 +187,4 @@ pub mod voyage_home;
 pub mod voyager_glidecar;
 pub mod voyager_quickwelder;
 pub mod webstrike_elite;
+pub mod march_of_the_world_ooze;
