@@ -38,6 +38,8 @@
 //! * `GET  /formats`→ built-in `[FormatSpec]` for the legality selector.
 //! * `POST /import` → body `{ "text": "<deck list>" }`, parse Arena/MTGO format →
 //!   resolved `ImportedDeck` (main/sideboard CardInfos + unresolved names).
+//! * `POST /export` → body `{ name, main, sideboard }`, cards as `[name, count]` → `{ text }`, the deck as a
+//!   list `/import` reads back the same. The pages write no deck text of their own.
 //! * `POST /legality`→ body `{ main, sideboard, spec }` → `LegalityReport`.
 //! * `GET  /sample-deck` → the baseline sample deck as `[CardId]` (opponent picker).
 //! * `GET  /library` → the deck library's page; `GET /library/store` → its
@@ -81,7 +83,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use arcana_web::cardsearch::CardSearch;
-use arcana_core::deck::{check_legality, builtin_formats, FormatSpec};
+use arcana_core::deck::{check_legality, builtin_formats, deck_text, FormatSpec};
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
@@ -695,6 +697,19 @@ struct LegalityRequest {
     spec: FormatSpec,
 }
 
+/// `POST /export` body: a deck to write as text, its cards as `[name, count]`.
+/// By name and not by id: a deck a browser has kept since an earlier build
+/// has that build's ids, and the names it was kept with.
+#[derive(Debug, Deserialize)]
+struct ExportRequest {
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    main: Vec<(String, u32)>,
+    #[serde(default)]
+    sideboard: Vec<(String, u32)>,
+}
+
 #[derive(Debug, Default, Deserialize)]
 struct NewRequest {
     seed: Option<u64>,
@@ -1226,6 +1241,20 @@ async fn post_import(State(app): State<AppState>, body: String) -> Response {
         Ok(found) => Json(found).into_response(),
         Err(e) => e,
     }
+}
+
+/// `POST /export`: a deck as text, written by [`deck_text`] and by nothing
+/// else, so that what a page exports is what `/import` reads. It reads
+/// nothing of the catalog.
+async fn post_export(body: String) -> Response {
+    let req: ExportRequest = match serde_json::from_str(&body) {
+        Ok(r) => r,
+        Err(e) => {
+            return (StatusCode::BAD_REQUEST, err(format!("invalid /export body: {e}"))).into_response()
+        }
+    };
+    fn named(part: &[(String, u32)]) -> Vec<(&str, u32)> { part.iter().map(|(n, c)| (n.as_str(), *c)).collect() }
+    Json(serde_json::json!({ "text": deck_text(&req.name, &named(&req.main), &named(&req.sideboard)) })).into_response()
 }
 
 async fn post_legality(State(app): State<AppState>, body: String) -> Response {
@@ -2243,6 +2272,7 @@ fn router(state: AppState) -> Router {
         .route("/assets/{*path}", get(asset))
         .route("/formats", get(get_formats))
         .route("/import", post(post_import))
+        .route("/export", post(post_export))
         .route("/legality", post(post_legality))
         .route("/sample-deck", get(get_sample_deck))
         .route("/deck-identity", post(post_deck_identity))
@@ -3392,6 +3422,41 @@ mod http_tests {
         }
         assert!(matches.join("TRNW.json").exists());
     }
+    /// What a page exports, `/import` reads back: the same name, main deck
+    /// and sideboard, for a deck of every card there is.
+    #[tokio::test]
+    async fn an_exported_deck_imports_with_its_name_and_both_parts() {
+        let s = server("export", false);
+        // Every card by its own name, once each, a few copies apiece. One is
+        // left out: the reader takes the "(Used)" of "Hazmat Suit (Used)" for
+        // a set code and looks for "Hazmat Suit". That is the reader's to
+        // mend (`parse_deck_text`), and this test is of the writer.
+        let cards: Vec<(String, u32)> = all_card_names(catalog()).into_iter()
+            .filter(|n| n != "Hazmat Suit (Used)")
+            .zip((1..=4).cycle()).collect();
+        assert!(cards.len() > 1000, "{} cards", cards.len());
+        let (main, side) = cards.split_at(cards.len() / 2);
+        for (name, main, side) in [("Every Card — a list (v2)", main, side), ("Main only", main, &[][..]),
+                                   ("", &[][..], side)] {
+            let asked = serde_json::json!({ "name": name, "main": main, "sideboard": side }).to_string();
+            let (status, body) = send(&s, LAN_PEER, "POST", "/export", asked).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            let text = serde_json::from_str::<serde_json::Value>(&body).unwrap()["text"].as_str().unwrap().to_string();
+            let (status, body) = send(&s, LAN_PEER, "POST", "/import", serde_json::json!({ "text": text }).to_string()).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            let back: serde_json::Value = serde_json::from_str(&body).unwrap();
+            let part = |key: &str| -> Vec<(String, u32)> { back[key].as_array().unwrap().iter()
+                .map(|e| (e["info"]["name"].as_str().unwrap().to_string(), e["count"].as_u64().unwrap() as u32)).collect() };
+            assert_eq!(back["name"], name);
+            assert_eq!(back["unresolved"], serde_json::json!([]), "names that did not come back");
+            assert_eq!(back["skipped"], serde_json::json!([]), "lines that did not come back");
+            assert!(part("main") == main, "{name}: the main deck came back changed");
+            assert!(part("sideboard") == side, "{name}: the sideboard came back changed");
+        }
+        let (status, body) = send(&s, LAN_PEER, "POST", "/export", "{").await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+    }
+
     // ---- what a guest on the network is held to (the `/lobby/*` and `/m/*` routes) ----
 
     /// A server and its state, with a duel on it: the two seats' queries.

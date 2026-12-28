@@ -380,12 +380,12 @@
     if (!(await A.Dialog.confirm(msg, { ok: "Delete", danger: true }))) return;
     A.Decks.remove(deck.id); identityCache.delete(deck.id); refresh();
   }
-  function doExport(deck) {
+  async function doExport(deck) {
     const c = A.Decks.content(deck.id);
-    const lines = [];
-    for (const e of c.main) lines.push(e.count + " " + (e.info ? e.info.name : e.id));
-    if (c.side && c.side.length) { lines.push("", "Sideboard"); for (const e of c.side) lines.push(e.count + " " + (e.info ? e.info.name : e.id)); }
-    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
+    let text;
+    try { text = await A.Api.exportText(deck.name, c.main, c.side); }
+    catch (e) { return A.Dialog.alert("The deck couldn't be exported: " + (e && e.message ? e.message : "try again") + "."); }
+    const blob = new Blob([text], { type: "text/plain" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = deck.name.replace(/[^\w.-]+/g, "_") + ".txt";
     a.click(); URL.revokeObjectURL(a.href);

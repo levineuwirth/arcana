@@ -518,20 +518,19 @@ function openIo(mode) {
   document.getElementById("iomsg").textContent = "";
   document.getElementById("ioreport").replaceChildren();
   const ta = document.getElementById("iotext");
-  ta.value = mode === "export" ? exportText() : "";
+  ta.value = "";
   ta.readOnly = false;
   io.dataset.mode = mode;
   io.hidden = false;
   ta.focus();
+  if (mode !== "export") return;
+  // The server writes the list, as it does for My Decks: what is exported
+  // here imports again with the same name, main deck and sideboard.
+  Arcana.Api.exportText(document.getElementById("deckname").value, sortedEntries(main), sortedEntries(side)).then(
+    (text) => { if (io.dataset.mode === "export" && !io.hidden) ta.value = text; },
+    (e) => { document.getElementById("iomsg").textContent = "The deck couldn't be exported: " + (e && e.message ? e.message : "try again") + "."; });
 }
 function closeIo() { document.getElementById("io").hidden = true; }
-function exportText() {
-  const name = document.getElementById("deckname").value.trim() || "Untitled";
-  let s = "About\nName " + name + "\n\nDeck\n";
-  for (const { info, count } of sortedEntries(main)) s += count + " " + info.name + "\n";
-  if (side.size) { s += "\nSideboard\n"; for (const { info, count } of sortedEntries(side)) s += count + " " + info.name + "\n"; }
-  return s;
-}
 async function ioAction() {
   const io = document.getElementById("io");
   const ta = document.getElementById("iotext");

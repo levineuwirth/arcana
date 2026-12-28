@@ -74,6 +74,8 @@
 //     sides on the hub, each kept while the other is chosen;
 //   - on My Decks, once (dark, 1000 px): importing a list with missing cards
 //     says which, apart for the sideboard, and keeps nothing until told to;
+//   - on My Decks, once (dark, 1000 px): a deck's export is its name, main
+//     deck and sideboard, and imports again as them;
 //   - on the saved game, once (dark, 1000 px): its review counts the choices
 //     checked, draws one curve with the place in the game marked on it, and
 //     shows a choice's options with the move made among them; the other
@@ -1774,6 +1776,38 @@ async function importCheck(cdp, fail) {
       || !seen.report.includes("from the sideboard: 2 Nor This One")) fail(`an import with missing cards shows ${JSON.stringify(seen)}`);
 }
 
+/** My Decks' export is the deck's name, main deck and sideboard, and imports again as them. */
+async function exportCheck(cdp, fail) {
+  const seen = await cdp.eval(`(async () => {
+    const until = async (ok) => { for (let n = 0; n < 50 && !ok(); n++) await new Promise((r) => setTimeout(r, 100)); };
+    const cards = (await Arcana.Api.import("4 Shock\\n20 Mountain\\n\\nSideboard\\n3 Lightning Bolt")), name = "Export — a list (v2)";
+    const id = Arcana.Decks.create(name, cards.main, cards.sideboard);
+    await refresh();
+    const row = () => document.querySelector('.lists.yours > li[data-id="' + id + '"]');
+    if (!row().querySelector(".detail")) row().querySelector(".name button").click();
+    const out = { file: null, text: null };
+    const made = URL.createObjectURL, click = HTMLAnchorElement.prototype.click;
+    let blob = null;
+    URL.createObjectURL = (b) => { blob = b; return "blob:check"; };
+    HTMLAnchorElement.prototype.click = function () { out.file = this.download; };
+    try {
+      [...row().querySelectorAll(".does button")].find((b) => b.textContent === "Export").click();
+      await until(() => out.file != null);
+    } finally { URL.createObjectURL = made; HTMLAnchorElement.prototype.click = click; }
+    if (blob) {
+      out.text = await blob.text();
+      const back = await Arcana.Api.import(out.text);
+      const part = (entries) => entries.map((e) => e.count + " " + e.info.name).join(", ");
+      out.back = [back.name, part(back.main), part(back.sideboard), back.unresolved.length + back.skipped.length];
+    }
+    Arcana.Decks.remove(id); await refresh();
+    return out;
+  })()`);
+  if (String(seen.back) !== "Export — a list (v2),4 Shock, 20 Mountain,3 Lightning Bolt,0" || !/\.txt$/.test(seen.file || "")) {
+    fail(`an exported deck is ${JSON.stringify([seen.file, seen.text])} and imports as ${JSON.stringify(seen.back)}`);
+  }
+}
+
 async function seed(cdp, base) {
   const loaded = cdp.once("Page.loadEventFired", 60000);
   await cdp.send("Page.navigate", { url: base + "/decks" });
@@ -1886,6 +1920,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     if (pageName === "decks" && theme === "dark" && w === 1000) {
       if (seededLibrary) await guard("decks", () => decksCheck(cdp, fail));
       await guard("import", () => importCheck(cdp, fail));
+      await guard("export", () => exportCheck(cdp, fail));
       await guard("a full store", () => fullStore(cdp, fail));
     }
     // Only against the one game this script played.
