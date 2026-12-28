@@ -834,10 +834,10 @@ pub fn block_this_turn_reason(oracle: &str, source: &str) -> Option<String> {
     Some(format!("layer-3 block-this-turn: {wrong}"))
 }
 
-/// "This creature can't block", "can't be blocked" or "can't attack or
-/// block" printed as a static ability, on the card, on what it is attached
+/// "This creature can't block", "can't be blocked", "can't attack" or "can't
+/// attack or block" printed as a static ability, on the card, on what it is attached
 /// to, on a group or on a token it makes, and left out or built outside the
-/// printed static (A1.5mq). A printed static is on from every way in, can't
+/// printed static (A1.5mq; "can't attack" alone, A1.5nk). A printed static is on from every way in, can't
 /// be countered, and goes when the permanent loses its abilities; an enters
 /// trigger that installs the restriction is none of those. Read: a sentence
 /// that is the subject and the restriction and nothing more, or with one of
@@ -888,6 +888,7 @@ pub fn static_block_reason(name: &str, oracle: &str, source: &str) -> Option<Str
             "block" => (false, true, false),
             "block and can't be blocked" => (true, true, false),
             "attack or block" | "attack, block, or crew vehicles" | "attack, block, or transform" => (false, true, true),
+            "attack" => (false, false, true),
             _ => return None,
         };
         Some((subject.trim().trim_end_matches(" and").to_string(), blocked, block, attack))
@@ -985,7 +986,7 @@ pub fn static_block_reason(name: &str, oracle: &str, source: &str) -> Option<Str
                         format!("filtered_cant_block(NULL_OBJECT_ID, ObjectFilter::this_object(), {LASTS})")));
                 }
                 if attack {
-                    parts.push((vec!["filtered_cant_attack(", both],
+                    parts.push((if block { vec!["filtered_cant_attack(", both] } else { vec!["filtered_cant_attack("] },
                         format!("filtered_cant_attack(NULL_OBJECT_ID, ObjectFilter::this_object(), {LASTS})")));
                 }
             }
@@ -1678,9 +1679,29 @@ mod tests {
         let wraith = "Wraith Form — This creature can't be blocked.\nWhenever this creature deals combat damage to a player, draw a card.";
         assert!(reason(wraith, &card(&unblockable)).is_none());
         assert!(reason(wraith, &installed_form()).is_some_and(|r| r.contains("outside `.with_static`")));
+        // "Can't attack" alone, on what it is attached to.
+        let worship = "Enchant creature\nEnchanted creature can't attack.\n{2}{W}: Return this Aura to its owner's hand.";
+        assert!(reason(worship, &attached("attached_cant_attack")).is_none());
+        assert!(reason(worship, &attached("attached_cant_block")).is_some_and(|r| r.contains("attached_cant_attack(")));
+        assert!(reason(worship, "effect: |_, trig, _| vec![Effect::InstallContinuousEffect { effect: ContinuousEffect::attached_cant_attack(trig.source, W) }]")
+            .is_some_and(|r| r.contains("outside `.with_static`")));
+        let cagemail = "Enchant creature\nEnchanted creature gets +2/+2 and can't attack.";
+        assert!(reason(cagemail, &attached("attached_cant_attack")).is_none());
+        assert!(reason(cagemail, &attached("attached_pt")).is_some());
+        // On the card itself: the builder that stops both is not this sentence.
+        let cant_attack = format!("ContinuousEffect::filtered_cant_attack(NULL_OBJECT_ID, ObjectFilter::this_object(), {W})");
+        assert!(reason("This creature can't attack.", &card(&cant_attack)).is_none());
+        assert!(reason("This creature can't attack.", &card(&cant_block)).is_some_and(|r| r.contains("filtered_cant_attack(")));
+        assert!(reason("This creature can't attack.",
+            &card("ContinuousEffect::conditional_self(NULL_OBJECT_ID, SourceCondition::Always, SelfModification::CantAttackOrBlock, W)")).is_some());
         // On a group.
+        let moat = "Creatures without flying can't attack.";
         let group = |b: &str| card(&format!("ContinuousEffect::{b}(NULL_OBJECT_ID, filter, {W})"));
         assert!(reason("Untapped creatures can't block.", &group("filtered_cant_block")).is_none());
+        assert!(reason(moat, &group("filtered_cant_attack")).is_none());
+        assert!(reason(moat, &group("filtered_cant_block")).is_some_and(|r| r.contains("filtered_cant_attack(")));
+        assert!(reason(moat, "effect: |_, trig, _| vec![Effect::InstallContinuousEffect { effect: ContinuousEffect::filtered_cant_attack(trig.source, f, W) }]")
+            .is_some_and(|r| r.contains("outside `.with_static`")));
         assert!(reason("Untapped creatures can't block.", "CardDefinition::new(name, chars)").is_some());
         let knight = "Creatures your opponents control with counters on them can't attack or block.";
         assert!(reason(knight, &format!("{} {}", group("filtered_cant_attack"), group("filtered_cant_block"))).is_none());
@@ -1723,6 +1744,11 @@ mod tests {
             "Threshold — This creature can't be blocked as long as seven or more cards are in your graveyard.",
             "Enchanted creature can't block and has first strike and trample as long as it's red.",
             "It can't block and has \"0: Draw a card.\"",
+            "This creature can't attack alone.",
+            "Creatures with power 2 or less can't attack you.",
+            "This creature can't attack unless defending player controls an Island.",
+            "Enchanted creature is a Turtle with base power and toughness 0/1. It can't attack and loses all abilities.",
+            "Target creature can't attack this turn.",
             "Level up {1}\nLEVEL 3+\nThis creature can't be blocked."] {
             assert!(reason(says, "CardDefinition::new(name, chars)").is_none(), "{says}");
         }
@@ -1739,6 +1765,8 @@ mod tests {
         assert!(catalog("Canoptek Wraith", wraith, include_str!("../../arcana-cards/src/s40k/canoptek_wraith.rs")).is_none());
         assert!(catalog("Faith's Fetters", fetters, include_str!("../../arcana-cards/src/rvr/faith_s_fetters.rs")).is_none());
         assert!(catalog("Revoke Privileges", revoke, include_str!("../../arcana-cards/src/kld/revoke_privileges.rs")).is_none());
+        assert!(catalog("Cagemail", cagemail, include_str!("../../arcana-cards/src/jud/cagemail.rs")).is_none());
+        assert!(catalog("Moat", moat, include_str!("../../arcana-cards/src/me1/moat.rs")).is_none());
     }
 
     /// `this_object()` in a "can't block" static does not clear a damage
