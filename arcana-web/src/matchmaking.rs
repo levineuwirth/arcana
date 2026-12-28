@@ -338,9 +338,10 @@ fn run_match(
                     || Ok(core.pass_until_for(seat, target))));
             }
             MatchCmd::Suggest { seat, deep, held, reply } => {
-                let _ = reply.send(
-                    contain(&what, || Ok(core.suggest_for(seat, deep))).unwrap_or_default());
+                let found = contain(&what, || Ok(core.suggest_for(seat, deep))).unwrap_or_default();
+                // Before the answer, so that whoever has it can ask again.
                 drop(held);
+                let _ = reply.send(found);
             }
         }
         if mutating {
