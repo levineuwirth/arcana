@@ -4607,6 +4607,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::dft::voyager_glidecar::register(reg); n += 1;
     crate::dft::voyager_quickwelder::register(reg); n += 1;
     crate::dft::webstrike_elite::register(reg); n += 1;
+    crate::dft::march_of_the_world_ooze::register(reg); n += 1;
     // --- s99 ---
     crate::s99::border_guard::register(reg); n += 1;
     crate::s99::gorilla_warrior::register(reg); n += 1;

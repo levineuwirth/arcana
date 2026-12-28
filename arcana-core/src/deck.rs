@@ -81,11 +81,12 @@ fn strip_set_annotation(name: &str) -> String {
 }
 
 /// Parse a "<count> <name>" line (also "4x Name"). Returns `None` for non-card
-/// lines (headers, blanks).
-fn parse_card_line(line: &str) -> Option<(u32, String)> {
+/// lines (headers, blanks). The name is as written, set annotation and all:
+/// [`resolve_written`] decides whether its last parentheses are a set code.
+fn parse_card_line(line: &str) -> Option<(u32, &str)> {
     let (count_str, rest) = line.split_once(char::is_whitespace)?;
     let count: u32 = count_str.trim_end_matches('x').parse().ok()?;
-    let name = strip_set_annotation(rest.trim());
+    let name = rest.trim();
     if name.is_empty() { None } else { Some((count, name)) }
 }
 
@@ -99,6 +100,19 @@ fn resolve_name(reg: &CardRegistry, name: &str) -> Option<CardId> {
         return reg.card_id_by_name(front.trim()).or_else(|| reg.card_id_by_name(back.trim()));
     }
     None
+}
+
+/// Resolve a name as a list wrote it. A card's own name can end in
+/// parentheses that look like a set code ("Hazmat Suit (Used)"), so the name
+/// is looked up whole first, and its set annotation is stripped only when
+/// that finds nothing. The name returned beside the id is the one to report
+/// when there is no id: the stripped one.
+fn resolve_written(reg: &CardRegistry, written: &str) -> (Option<CardId>, String) {
+    if let Some(id) = resolve_name(reg, written) {
+        return (Some(id), written.to_string());
+    }
+    let name = strip_set_annotation(written);
+    (resolve_name(reg, &name), name)
 }
 
 #[derive(Clone, Copy)]
@@ -160,12 +174,13 @@ pub fn parse_deck_text(text: &str, reg: &CardRegistry) -> ParsedDeck {
             Some(rest) => (rest, true),
             None => (line, false),
         };
-        let Some((count, name)) = parse_card_line(card_line) else {
+        let Some((count, written)) = parse_card_line(card_line) else {
             d.skipped.push(line.to_string());
             continue;
         };
         let section = if marked { Section::Sideboard } else { section };
-        match (resolve_name(reg, &name), section) {
+        let (id, name) = resolve_written(reg, written);
+        match (id, section) {
             (Some(id), Section::Sideboard) => add_entry(&mut d.sideboard, id, count),
             (Some(id), Section::Companion) => add_entry(&mut companions, id, count),
             (Some(id), Section::Main | Section::About) => add_entry(&mut d.main, id, count),
@@ -408,6 +423,31 @@ mod tests {
         let r = reg();
         let d = parse_deck_text("4 Lightning Bolt (PM10) 146p\n20 Mountain\n", &r);
         assert_eq!((total(&d.main), d.unresolved), (24, vec![]));
+    }
+
+    /// A card's own name can end in parentheses that pass for a set code.
+    /// "Hazmat Suit (Used)" lost its "(Used)" and was reported as a card the
+    /// catalog lacks.
+    #[test]
+    fn a_name_that_ends_like_a_set_code_is_looked_up_whole_first() {
+        let mut r = reg();
+        let n = r.interner_mut().intern("Hazmat Suit (Used)");
+        r.register(CardDefinition::new(n, Characteristics { types: TypeLine::ARTIFACT.into(), ..Default::default() }));
+        let suit = r.card_id_by_name("Hazmat Suit (Used)").unwrap();
+        for line in ["1 Hazmat Suit (Used)", "1 Hazmat Suit (Used) (UST) 57"] {
+            let d = parse_deck_text(&format!("20 Mountain\n{line}\nSB: {line}\n"), &r);
+            assert_eq!(d.unresolved, vec![], "{line}");
+            assert!(d.main.contains(&(suit, 1)), "{line}: {:?}", d.main);
+            assert_eq!(d.sideboard, vec![(suit, 1)], "{line}");
+        }
+        // A set annotation is still stripped from a name that is not a card's.
+        let bolt = r.card_id_by_name("Lightning Bolt").unwrap();
+        let d = parse_deck_text("4 Lightning Bolt (M21) 59\nSB: 2 Lightning Bolt (M21)\n", &r);
+        assert_eq!((d.main, d.sideboard, d.unresolved), (vec![(bolt, 4)], vec![(bolt, 2)], vec![]));
+        // And a card the catalog lacks is still reported without it.
+        let d = parse_deck_text("4 Opt (M21) 59\nSB: 1 Opt (PXLN) 65p\n", &r);
+        assert_eq!(d.unresolved, vec![("Opt".to_string(), 5)]);
+        assert_eq!(d.unresolved_sideboard, vec![("Opt".to_string(), 1)]);
     }
 
     /// A name the catalog lacks is told apart by where it stood: only the
