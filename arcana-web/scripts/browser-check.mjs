@@ -68,6 +68,8 @@
 //     the share it was given;
 //   - in the deckbuilder, once (dark, 1000 px): the cards found are reached,
 //     moved between and added from the keyboard, and read by name and count;
+//     a card added or taken out changes its own tile's count and words and
+//     leaves every tile the element it was;
 //   - in the library, once (dark, 1000 px): only the lists that can be played
 //     are shown until the rest are asked for; a list opens to its cards;
 //     "Play against" and the hub's "Choose from the library" set the two
@@ -1299,13 +1301,30 @@ async function tileKeys(cdp, base, fail) {
   await press(cdp, "ArrowDown");
   const moved = await cdp.eval(at);
   if (moved.i !== 1 + moved.across || moved.stops !== 1) fail(`right and down from the first of ${moved.across} across reached ${JSON.stringify(moved)}`);
+  // A card added changes its own tile and no other: every tile is the element it was.
+  const tiles = `[...document.querySelectorAll("#results .ac-card")]`;
+  const badge = `(() => { const b = document.activeElement.querySelector(".ac-count"); return b ? b.textContent : null; })()`;
+  await cdp.eval(`(() => { window.__tiles = ${tiles}; window.__words = window.__tiles.map((t) => t.getAttribute("aria-label")); })()`);
   await press(cdp, "Enter");
   await press(cdp, " ");
   const added = await cdp.eval(at);
   if (added.has !== 2 || added.id !== moved.id) fail(`Enter and the space bar on ${moved.name} left ${JSON.stringify(added)}`);
+  const kept = await cdp.eval(`(() => { const now = ${tiles};
+    return { same: now.length === window.__tiles.length && now.every((t, i) => t === window.__tiles[i]),
+      reworded: now.filter((t, i) => t.getAttribute("aria-label") !== window.__words[i]).length, badge: ${badge},
+      badges: document.querySelectorAll("#results .ac-count").length }; })()`);
+  if (!kept.same || kept.reworded !== 1 || kept.badge !== "2" || kept.badges !== 1) fail(`adding a card twice left the cards found ${JSON.stringify(kept)}`);
   const { nodes } = await cdp.send("Accessibility.getFullAXTree");
   const read = nodes.filter((n) => n.role && n.role.value === "button" && n.name && n.name.value.startsWith(added.name + ", "));
   if (read.length !== 1 || !read[0].name.value.endsWith("2 in the deck")) fail(`a screen reader is told ${JSON.stringify(read.map((n) => n.name.value))} of ${added.name}`);
+  // Taken out again in the deck list, the tile says so, and is still the one the keyboard is on.
+  const out = await cdp.eval(`(() => { const minus = () => document.querySelector("#decklist .row button");
+    minus().click(); const one = ${badge}; minus().click();
+    const now = ${tiles}, e = document.activeElement;
+    return { one, none: ${badge}, words: e.getAttribute("aria-label"), same: now.every((t, i) => t === window.__tiles[i]), at: now.indexOf(e), total: mapTotal(main) }; })()`);
+  if (out.one !== "1" || out.none !== null || !out.words.endsWith("0 in the deck") || !out.same || out.at !== added.i || out.total !== 0) {
+    fail(`taking ${added.name} out again left ${JSON.stringify(out)}`);
+  }
   await press(cdp, "Tab");
   const left = await cdp.eval(at);
   if (left.i >= 0) fail(`Tab out of the results stayed on ${JSON.stringify(left)}`);
