@@ -3488,6 +3488,8 @@ pub enum DigDest {
     Battlefield,
     /// Put chosen cards onto the battlefield tapped under `player`'s control.
     BattlefieldTapped,
+    /// Exile the chosen cards. `player` may play them, for that long.
+    ExileToPlay(PlayUntil),
 }
 
 /// Replacement destination for a spell countered by [`Effect::CounterTo`].

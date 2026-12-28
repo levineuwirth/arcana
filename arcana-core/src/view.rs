@@ -292,7 +292,8 @@ pub fn build_choice_view(
         (Some(ChoiceFollowUp::SearchPicks { groups, .. }), _) => {
             search_prompt(groups.first().map_or(&[], |(_, to)| to))
         }
-        (Some(ChoiceFollowUp::MoveToZone { destination: Zone::Exile, shuffle_library_owner: None, .. }),
+        (Some(ChoiceFollowUp::MoveToZone { destination: Zone::Exile, shuffle_library_owner: None, .. }
+            | ChoiceFollowUp::DigTopFinish { dest: crate::effects::DigDest::ExileToPlay(_), .. }),
             Zone::Library(_)) => "Choose a card to exile".to_string(),
         (Some(ChoiceFollowUp::MayPlayFromExile { .. }), _) => "Choose the card you may play".to_string(),
         (_, Zone::Library(_)) => "Search your library".to_string(),

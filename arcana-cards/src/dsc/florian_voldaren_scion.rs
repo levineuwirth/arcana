@@ -7,10 +7,9 @@
 //! lost this turn. Exile one of those cards and put the rest on the bottom of
 //! your library in a random order. You may play the exiled card this turn.
 
-use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{DigDest, DigRest, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -51,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 whose: ControllerConstraint::You,
             },
             intervening_if: None,
-            effect: impulse_x,
+            effect: exile_one_of_x,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
@@ -59,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn impulse_x(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+fn exile_one_of_x(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     // X = total life opponents lost this turn.
     let x: u32 = script::opponents(state, trig.controller)
         .into_iter()
@@ -68,8 +67,13 @@ fn impulse_x(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> V
     if x == 0 {
         return Vec::new();
     }
-    vec![Effect::ImpulseExile {
+    vec![Effect::DigTopNTo {
         player: trig.controller,
         count: x,
+        filter: None,
+        min: 1,
+        max: 1,
+        dest: DigDest::ExileToPlay(PlayUntil::EndOfTurn),
+        rest: DigRest::BottomRandom,
     }]
 }

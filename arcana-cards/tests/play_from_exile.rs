@@ -198,12 +198,12 @@ fn activate(s: GameState, card: ObjectId) -> GameState {
     resolve(s, a)
 }
 
-/// At "choose one of them", of every card in exile: what each choice leads to.
-fn each_choice(s: GameState) -> Vec<(&'static str, GameState)> {
+/// At "choose one of them", asked about `of` cards: what each choice leads to.
+fn each_choice(s: GameState, of: usize) -> Vec<(&'static str, GameState)> {
     let s = go_on(s, |s| s.pending_choice.is_some());
     let asked = s.pending_choice.as_ref().unwrap();
     let ChoiceKind::PickCards { candidates, min: 1, max: 1 } = &asked.kind else { panic!("asked {:?}", asked.kind) };
-    assert_eq!((asked.choosing_player, candidates.len()), (0, names(&s, Zone::Exile).len()));
+    assert_eq!((asked.choosing_player, candidates.len()), (0, of));
     let mut all: Vec<_> = legal_actions(&s, registry()).into_iter().filter_map(|a| {
         let Action::SubmitResolutionChoice { response: ChoiceResponse::PickCards { picked }, .. } = &a else { return None };
         let name = s.objects.get(picked[0]).unwrap().characteristics.name;
@@ -385,7 +385,7 @@ fn only_the_chosen_card_is_played() {
         let source = add(&mut s, card, Zone::Battlefield);
         add(&mut s, "Runeclaw Bear", Zone::Hand(0));
         let a = activation(&s, source, place);
-        let choices = each_choice(step(s, a));
+        let choices = each_choice(step(s, a), 2);
         assert_eq!(choices.iter().map(|(name, _)| *name).collect::<Vec<_>>(), ["Forest", "Shock"], "{card}");
         for (chosen, s) in choices {
             assert_eq!(names(&s, Zone::Exile), ["Forest", "Shock"], "{card}");
@@ -403,7 +403,7 @@ fn feldon_exiles_a_card_for_each_damage() {
         let feldon = add(&mut s, "Feldon, Ronom Excavator", Zone::Battlefield);
         s.deal_damage(feldon, DamageTarget::Object(feldon), damage, false);
         let s = go_on(s, |s| !s.stack_is_empty());
-        let choices = if damage == 1 { vec![("Forest", resolve(s, Action::PassPriority))] } else { each_choice(s) };
+        let choices = if damage == 1 { vec![("Forest", resolve(s, Action::PassPriority))] } else { each_choice(s, 3) };
         assert_eq!(choices.len(), damage as usize);
         for (chosen, s) in choices {
             assert_eq!(names(&s, Zone::Exile).len(), damage as usize);
@@ -423,7 +423,7 @@ fn fireglass_mentor_exiles_two_cards_and_one_is_played() {
             assert!(names(&next_main(&s), Zone::Exile).is_empty());
             continue;
         }
-        for (chosen, mut s) in each_choice(s) {
+        for (chosen, mut s) in each_choice(s, 2) {
             assert_eq!(s.turn.phase, Phase::PostCombatMain);
             fill(&mut s, 0);
             assert_eq!(offered(&s), [chosen]);
@@ -457,5 +457,32 @@ fn unlucky_witness_lets_one_of_two_cards_be_played() {
     for (played, left) in [("Grizzly Bears", ["Island", "Shock"]), ("Shock", both)] {
         let (_, a) = plays(&second).into_iter().find(|(name, _)| *name == played).unwrap();
         assert_eq!(offered(&resolve(second.clone(), a)), left, "after {played}");
+    }
+}
+
+/// X is the life opponents lost this turn. One of the cards is exiled and may
+/// be played; the others go to the bottom unplayed.
+#[test]
+fn florian_exiles_one_of_the_cards_he_looks_at() {
+    let top = ["Forest", "Grizzly Bears", "Island", "Shock"];
+    let mut s = table(&top);
+    add(&mut s, "Florian, Voldaren Scion", Zone::Battlefield);
+    let quiet = next_main(&s);
+    assert!(names(&quiet, Zone::Exile).is_empty(), "nobody lost life");
+    let library = s.player(0).library_top_to_bottom.clone();
+    Effect::LoseLife { player: 1, amount: 3 }.execute(&mut s);
+    let choices = each_choice(s, 3);
+    assert_eq!(choices.iter().map(|(name, _)| *name).collect::<Vec<_>>(), top[..3]);
+    for (chosen, mut s) in choices {
+        assert_eq!((s.turn.phase, names(&s, Zone::Exile)), (Phase::PostCombatMain, vec![chosen]));
+        let now = &s.player(0).library_top_to_bottom;
+        assert_eq!((now[0], now.len()), (library[3], library.len() - 1), "the fourth card is on top");
+        let mut bottom: Vec<_> = now[now.len() - 2..].iter()
+            .map(|id| registry().interner().resolve(s.objects.get(*id).unwrap().characteristics.name).unwrap()).collect();
+        bottom.sort_unstable();
+        assert_eq!(bottom, top[..3].iter().copied().filter(|name| *name != chosen).collect::<Vec<_>>());
+        fill(&mut s, 0);
+        assert_eq!(offered(&s), [chosen]);
+        assert_eq!(offered(&next_main(&next_main(&s))), [""; 0]);
     }
 }

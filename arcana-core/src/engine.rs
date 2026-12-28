@@ -1818,6 +1818,13 @@ fn apply_choice_follow_up_to(
                         state.enter_battlefield_batch(requests);
                     }
                 }
+                crate::effects::DigDest::ExileToPlay(until) => {
+                    let exiled: Vec<ObjectId> = chosen.iter()
+                        .filter_map(|id| state.move_object_to_zone(*id, Zone::Exile, MoveCause::SpellResolution))
+                        .collect();
+                    let leave = crate::objects::PlayFromExile::new(until, state.turn.turn_number);
+                    crate::effects::let_play_from_exile(state, &exiled, leave);
+                }
             }
             let rest_ids: Vec<ObjectId> = looked_at.iter()
                 .copied()
