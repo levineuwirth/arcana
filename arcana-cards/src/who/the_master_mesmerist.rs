@@ -104,7 +104,7 @@ fn skulk_and_goad(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegist
         Effect::Goad {
             target: *id,
             goader: ctx.controller,
-            duration: Duration::EndOfTurn,
+            duration: Duration::UntilYourNextTurn(ctx.controller),
         },
     ]
 }

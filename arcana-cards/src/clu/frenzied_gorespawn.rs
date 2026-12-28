@@ -84,7 +84,7 @@ fn etb_goad(
     vec![Effect::Goad {
         target: *id,
         goader: trig.controller,
-        duration: Duration::EndOfTurn,
+        duration: Duration::UntilYourNextTurn(trig.controller),
     }]
 }
 

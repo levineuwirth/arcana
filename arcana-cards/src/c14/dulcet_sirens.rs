@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Dulcet Sirens — `{2}{U}` 1/3 Siren.
 //! "{U}, {T}: Target creature attacks target opponent this turn if able."
-//!   (modeled with Goad — "must attack each combat, can't attack you";
-//!   the "attacks THAT specific opponent" steering is a fidelity GAP.)
+//!   The creature has to attack this turn if able (`must_attack`); whom
+//!   it attacks is left to its controller — GAP. Not goad: goad lasts
+//!   until the goader's next turn and steers away from the goader.
 //! "Morph {U}" — Morph is not an expressible KeywordAbility (GAP).
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -63,11 +64,10 @@ fn force_attack(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: "attacks target opponent" steering — Goad forces an attack but
-    // can't pin it to the chosen opponent (it just can't attack the goader).
-    vec![Effect::Goad {
-        target: *id,
-        goader: ctx.controller,
-        duration: Duration::EndOfTurn,
+    // GAP: "attacks target opponent" — no attack requirement names the
+    // player to be attacked, so the creature must attack this turn if able
+    // and its controller chooses whom. The second target is not read.
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::must_attack(ctx.source, *id, Duration::EndOfTurn),
     }]
 }

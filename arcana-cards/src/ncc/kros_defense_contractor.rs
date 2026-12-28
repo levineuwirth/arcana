@@ -6,7 +6,7 @@
 //! creature an opponent controls.
 //! Whenever you put one or more counters on a creature you don't
 //! control, tap that creature and goad it; it gains trample until your
-//! next turn. (Effect not modeled — see GAP.)
+//! next turn. (Not wired — see GAP: the event doesn't say who put them.)
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -43,7 +43,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: Goad is not in the usable keyword surface for this class.
         keywords: vec![],
         ..Default::default()
     };
@@ -74,9 +73,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // "Whenever you put one or more counters on a creature you don't
             // control, tap that creature and goad it; it gains trample
             // until your next turn."
-            // GAP: no PendingTrigger accessor exposes the object a counter was
-            // added to, so the tap/goad/trample payload cannot be applied —
-            // emit the trigger shape with an empty effect.
+            // GAP: "you put" — the counter-added event names the creature
+            // but not the player who put the counters, so this would also
+            // tap and goad an opponent's creature each time its own
+            // controller put a counter on it. The trigger is shaped and
+            // does nothing; see `goad_that_creature`.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CounterAdded {
@@ -116,7 +117,8 @@ fn goad_that_creature(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the affected creature ("that creature") cannot be read from the
-    // counter-added event — no accessor exposes the counter target.
+    // GAP: who put the counters is not in `GameEvent::CounterAdded`. With
+    // it, this is Tap + Goad (until your next turn) + trample until your
+    // next turn on the event's `object_id`.
     Vec::new()
 }

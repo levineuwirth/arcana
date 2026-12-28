@@ -9,7 +9,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -57,20 +57,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn end_step_goad(
     state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: filter "enchanted by an Aura you control" not in ObjectFilter;
-    // goading all opponent creatures as approximation.
-    let ids = script::ids_matching(
+    // "each creature your opponents control that's enchanted by an Aura you
+    // control", as the ability resolves.
+    let aura = reg.interner().lookup("Aura");
+    let yours = |id: ObjectId| state.objects.get(id).is_some_and(|a| a.controller == trig.controller)
+        && aura.is_some_and(|sub| state.has_subtype_now(id, sub));
+    let ids: Vec<ObjectId> = script::ids_matching(
         state,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
         trig.controller,
-    );
+    ).into_iter()
+        .filter(|id| state.objects.get(*id)
+            .is_some_and(|o| o.attachments.iter().any(|&a| yours(a))))
+        .collect();
     let goaded_count = ids.len() as u32;
     let mut effects: Vec<Effect> = ids.into_iter().map(|id| Effect::Goad {
         target: id,
         goader: trig.controller,
-        duration: Duration::EndOfTurn,
+        duration: Duration::UntilYourNextTurn(trig.controller),
     }).collect();
     if goaded_count > 0 {
         effects.push(Effect::AddCounters {

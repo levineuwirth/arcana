@@ -10,12 +10,11 @@
 //!    mana of any color to cast that spell."
 //!
 //! Decomposition: one triggered ability (a creature you control deals
-//! combat damage to a player). The "choose one" modal payload is NOT
-//! expressible on a triggered ability (modal dispatch exists only for
-//! spell abilities), so we implement the first mode (Goad a creature the
-//! damaged player controls) and GAP the modal selection + the second
-//! mode (impulse-exile from that player's library with any-color cast
-//! permission).
+//! combat damage to a player). A trigger can have modes
+//! (`with_trigger_modes`), but the second one has no effect to give it:
+//! nothing exiles the top card of another player's library with leave to
+//! cast it, spending mana as though it were any color. So only the first
+//! mode (goad a creature) is here, and it is not offered as a choice.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -53,11 +52,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: modal "choose one" is not expressible on a triggered
-            // ability (only spell abilities dispatch modes). Mode 1
-            // (Goad) is implemented below; mode 2 (exile top card of the
-            // damaged player's library + any-color cast permission) is
-            // GAP'd — the trigger always Goads instead of offering the
+            // GAP: mode 2 — "Exile the top card of that player's library.
+            // Until end of turn, you may cast that card and you may spend
+            // mana as though it were mana of any color" has no effect
+            // (`ImpulseExile` is the controller's own library, at its own
+            // colors). The trigger always goads instead of offering the
             // choice. With three or more players, any opponent's creature:
             // the filter can't name the damaged player.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -92,6 +91,6 @@ fn goad_target_creature(
     vec![Effect::Goad {
         target: *id,
         goader: trig.controller,
-        duration: Duration::EndOfTurn,
+        duration: Duration::UntilYourNextTurn(trig.controller),
     }]
 }

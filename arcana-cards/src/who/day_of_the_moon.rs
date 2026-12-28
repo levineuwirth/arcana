@@ -3,7 +3,9 @@
 //! Day of the Moon — `{2}{R}` red Enchantment — Saga.
 //! I, II, III — Choose a creature card name, then goad all creatures with a name chosen for this enchantment.
 //! GAP: "choose a creature card name" — named-card choice not in catalog.
-//! GAP: "goad all creatures with a name chosen for this enchantment" — goad-by-stored-name not in catalog.
+//! GAP: "goad all creatures with a name chosen for this enchantment" — with no name chosen
+//! and kept on the Saga there is nothing to goad by; the goad itself is `Effect::Goad`
+//! until your next turn on each such creature.
 //! Final-chapter sacrifice is automatic (engine SBA).
 
 use arcana_core::effects::Effect;
@@ -84,6 +86,7 @@ fn chapter_any(
     _trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "choose a creature card name, goad all creatures with that name" — named-card choice + goad-by-name not in catalog
+    // GAP: "choose a creature card name" — no choice of a card name is kept
+    // on a permanent, so there are no names to goad creatures by.
     Vec::new()
 }

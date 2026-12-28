@@ -41,8 +41,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet::default(),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Goad is a keyword listed in Scryfall but it's applied as an
-        // effect here, not a static keyword on the creature itself.
         ..Default::default()
     };
     reg.register(
@@ -82,7 +80,7 @@ fn end_step_goad(
             effects.push(Effect::Goad {
                 target: *id,
                 goader: trig.controller,
-                duration: Duration::EndOfTurn,
+                duration: Duration::UntilYourNextTurn(trig.controller),
             });
         }
     }
