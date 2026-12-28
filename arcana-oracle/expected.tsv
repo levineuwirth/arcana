@@ -70,7 +70,7 @@ scenarios/cards/agoraphobia.yaml	returning-in-combat-damage-step-is-after-damage
 scenarios/cards/ajanis-pridemate.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; pridemate counters is {}, not +1/+1: 1
 scenarios/cards/ajanis-pridemate.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/akroma-angel-of-fury.yaml	face-down-akroma-can-be-countered	unsupported	adapter	cast.using
-scenarios/cards/akroma-angel-of-fury.yaml	face-up-akroma-not-countered-and-counterspell-additional-effects-happen	fail	untriaged	step 5 expect: 0 on the stack, not 1
+scenarios/cards/akroma-angel-of-fury.yaml	face-up-akroma-not-countered-and-counterspell-additional-effects-happen	partial	adapter	object.face_down
 scenarios/cards/alesha-who-laughs-at-fate.yaml	only-creature-cards-small-enough	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/cards/alesha-who-laughs-at-fate.yaml	power-drops-before-it-resolves	fail	untriaged	step 6 expect: brazen zone is battlefield, not graveyard
 scenarios/cards/ambush-krotiq.yaml	no-other-creatures-on-entry-does-nothing	fail	untriaged	step 6 expect: krotiq zone is hand, not battlefield
@@ -1119,7 +1119,6 @@ scenarios/cards/gravelgill-duo.yaml	hybrid-blue-black-spell-triggers-both-fear-f
 scenarios/cards/gravelgill-duo.yaml	multicolored-blue-black-spell-triggers-both-pump-first	partial	adapter	object.has, object.lacks
 scenarios/cards/graven-lore.yaml	zero-snow-mana-skips-scry-and-draws-three	partial	adapter	object.shown_to
 scenarios/cards/gravewaker.yaml	battlefield-gravewaker-returns-other-gravewaker-tapped	fail	untriaged	step 3 expect: gravewaker_gy tapped is false, not true
-scenarios/cards/great-sable-stag.yaml	counterspell-legally-targets-fails-to-counter-and-does-other-effects	fail	untriaged	step 6 expect: 0 on the stack, not 1
 scenarios/cards/greater-stone-spirit.yaml	opponent-creature-gains-ability-only-opponent-can-activate	unsupported	adapter	activate.from
 scenarios/cards/greater-stone-spirit.yaml	own-creature-gains-ability-only-controller-can-activate	unsupported	adapter	activate.from
 scenarios/cards/greenside-watcher.yaml	ability-uses-stack-and-opponent-can-destroy-gate-in-response	unsupported	adapter	cast.pay by description
@@ -1649,7 +1648,6 @@ scenarios/cards/mirage-mesa.yaml	two-mirage-mesas-track-chosen-colors-independen
 scenarios/cards/mishras-groundbreaker.yaml	animation-lasts-across-turns-until-leaving-battlefield	fail	untriaged	step 5 expect: forest types is [Land], not [Artifact, Creature, Land]; forest power is None, not 3; forest toughness is None, not 3
 scenarios/cards/mist-syndicate-naga.yaml	copy-takes-copy-effects-into-account	fail	untriaged	step 4 expect: nothing fits copy_a: token: true, name: Mist-Syndicate Naga, controller: alice; tokens without a label: []
 scenarios/cards/mist-syndicate-naga.yaml	leaves-battlefield-before-trigger-resolves-uses-last-known-copiable-values	fail	untriaged	step 4 expect: nothing fits copy_a: token: true, name: Mist-Syndicate Naga, controller: alice; tokens without a label: []
-scenarios/cards/mistcutter-hydra.yaml	can-be-targeted-by-counterspell-whose-other-effects-still-happen	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/mistveil-plains.yaml	lands-including-plains-are-colorless-and-do-not-count-as-white	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "mistveil", targets: Some(["cub"]), pay: Some(["p1"]), x: None })
 scenarios/cards/mj-rising-star.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
 scenarios/cards/mj-rising-star.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
@@ -1828,9 +1826,9 @@ scenarios/cards/peer-through-depths.yaml	declining-to-reveal-puts-all-five-on-bo
 scenarios/cards/peer-through-depths.yaml	no-instant-or-sorcery-among-top-five-puts-all-on-bottom	fail	card	A1.5dt
 scenarios/cards/pentarch-paladin.yaml	chosen-color-restricts-activated-ability-to-permanents-of-that-color	fail	card	GAP in tsp/pentarch_paladin.rs: chosen-color ETB and activated ability omitted
 scenarios/cards/pentarch-paladin.yaml	two-paladins-track-independent-colors-and-recasting-resets-choice	fail	untriaged	step 12 activate: refused a legal move: Activate(Play { card: "pal_b", targets: Some(["cub"]), pay: Some(["p1", "p2"]), x: None })
-scenarios/cards/pentarch-ward.yaml	bouncing-and-recasting-resets-chosen-color	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["cub"]), pay: Some(["m1"]), x: None })
+scenarios/cards/pentarch-ward.yaml	bouncing-and-recasting-resets-chosen-color	prompt	untriaged	step 3 pass_until: ChooseColor asked of alice
 scenarios/cards/pentarch-ward.yaml	choosing-white-keeps-pentarch-ward-but-sheds-other-white-auras	fail	untriaged	step 3 expect: pacifism zone is battlefield, not graveyard
-scenarios/cards/pentarch-ward.yaml	chosen-color-grants-protection-from-that-color-only	fail	untriaged	step 7 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["elem"]), pay: Some(["m1"]), x: None })
+scenarios/cards/pentarch-ward.yaml	chosen-color-grants-protection-from-that-color-only	prompt	untriaged	step 4 pass_until: ChooseColor asked of alice
 scenarios/cards/perennial-behemoth.yaml	cannot-activate-cycling-or-other-abilities-of-graveyard-lands	fail	untriaged	step 3 play_land: refused a legal move: PlayLand("thicket")
 scenarios/cards/perennial-behemoth.yaml	respects-land-timing-and-one-land-per-turn-limit	fail	untriaged	step 13 play_land: refused a legal move: PlayLand("gy_forest")
 scenarios/cards/perforating-artist.yaml	lands-cannot-be-sacrificed	fail	untriaged	step 3 expect: bob has 17 life, not 14
@@ -3995,9 +3993,7 @@ scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-excludes-oppo
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-gives-each-creature-separate-one-damage-shield	fail	untriaged	step 5 expect: cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1; cub_b zone is graveyard, not battlefield; cub_b damage is 0, not 1
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-locks-in-creatures-at-resolution	fail	untriaged	step 7 expect: cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-prevents-combat-damage	fail	untriaged	step 5 expect: lions zone is graveyard, not battlefield; cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1
-scenarios/templates/protection-1.yaml	apostle-protection-from-black-functions-only-on-battlefield	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "stab", targets: Some(["apostle"]), pay: Some(["bs1"]), x: None })
-scenarios/templates/protection-1.yaml	apostle-protection-from-black-prevents-black-combat-damage-and-ability-targeting	fail	untriaged	step 2 pass: accepted targets ["apostle"] for archer
-scenarios/templates/protection-1.yaml	apostle-protection-from-black-stops-targeting-and-blocking	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "alice_stab", targets: Some(["apostle"]), pay: Some(["as1"]), x: None })
+scenarios/templates/protection-1.yaml	apostle-protection-from-black-prevents-black-combat-damage-and-ability-targeting	fail	untriaged	step 8 block: refused a legal move: Block([("apostle", "vampire")])
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-ends-when-destroyed	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["cub"]), pay: Some(["m1"]), x: None })
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-flash-counters-chosen-color-spell-not-unchosen	fail	untriaged	step 6 expect: 2 on the stack, not 1
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-white-stays-attached-and-removes-other-white-aura	fail	untriaged	step 3 expect: pacifism zone is battlefield, not graveyard; 1 on the stack, not 0
