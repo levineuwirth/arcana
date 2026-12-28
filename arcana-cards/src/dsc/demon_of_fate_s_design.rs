@@ -7,18 +7,17 @@
 //!   paying life equal to its mana value rather than its mana cost." —
 //!   alternative-cost casting permission; no primitive. GAP'd.
 //! * "{2}{B}, Sacrifice another enchantment: This creature gets +X/+0 until end
-//!   of turn, where X is the sacrificed enchantment's mana value." — the cost
-//!   (mana + sacrifice another enchantment) is faithful; X depends on the
-//!   sacrificed object's mana value, which the activated effect fn cannot read,
-//!   so the dynamic pump body is GAP'd.
+//!   of turn, where X is the sacrificed enchantment's mana value."
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
@@ -65,8 +64,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn pump_by_sacrificed_mv(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: X = sacrificed enchantment's mana value; the activation effect fn has
-    // no accessor for the object paid as the sacrifice_other cost.
-    Vec::new()
+fn pump_by_sacrificed_mv(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    vec![Effect::Pump {
+        target: ctx.source, power: x as i32, toughness: 0, duration: Duration::EndOfTurn, keywords: Vec::new(),
+    }]
 }

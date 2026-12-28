@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Destructive Digger — `{2}{R}` 3/2 Creature — Goblin.
 //! `{3}, {T}, Sacrifice an artifact or land: Draw a card.`
-//! NOTE: "Sacrifice an artifact or land" — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing another typed permanent is a GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,9 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::LAND))),
                     ..ActivationCost::default()
                 },
-                // GAP: "Sacrifice an artifact or land" — ActivationCost has no such field
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,

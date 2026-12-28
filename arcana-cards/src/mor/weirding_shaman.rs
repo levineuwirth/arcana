@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Weirding Shaman — `{1}{B}` 2/1 black Goblin Shaman. "{3}{B}, Sacrifice a
 //! Goblin: Create two 1/1 black Goblin Rogue creature tokens."
-//!
-//! GAP: "Sacrifice a Goblin" (non-self, specific subtype) activation cost not
-//! expressible via ActivationCost.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -14,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}{B}, Sacrifice a Goblin: Create two 1/1 black Goblin Rogue creature tokens.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -61,7 +59,6 @@ fn create_goblin_tokens(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice a Goblin" (non-self) cost not expressible.
     let goblin = reg.interner().lookup("Goblin").expect("Goblin interned during register()");
     let rogue = reg.interner().lookup("Rogue").expect("Rogue interned during register()");
     let make_token = || {

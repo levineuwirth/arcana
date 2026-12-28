@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Army Ants — `{1}{B}{R}` 1/1 Creature — Insect.
 //! `{T}, Sacrifice a land: Destroy target land.`
-//! NOTE: "Sacrifice a land" as cost — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing a land is a GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -39,9 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a land: Destroy target land.".into(),
                 cost: ActivationCost {
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
-                // GAP: "Sacrifice a land" — ActivationCost has no field for sacrificing a specific type
                 target_requirements: vec![
                     TargetRequirement {
                         filter: TargetFilter::Permanent(

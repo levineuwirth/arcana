@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Deranged Outcast — `{1}{G}` 2/1 Creature — Human Rogue.
 //! `{1}{G}, Sacrifice a Human: Put two +1/+1 counters on target creature.`
-//! GAP: ActivationCost has no field for "sacrifice a creature of a specific subtype";
-//! the sacrifice field only sacrifices self. Emitting with sacrifice: true as approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -41,8 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{G}, Sacrifice a Human: Put two +1/+1 counters on target creature.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{G}").unwrap(),
-                    // GAP: ActivationCost::sacrifice fields only support sacrifice-self;
-                    // "sacrifice a Human" (any Human you control) not expressible
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(human)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

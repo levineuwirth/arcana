@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Cabal Archon — `{2}{B}` 2/2 black Human Cleric.
 //! `{B}, Sacrifice a Cleric: Target player loses 2 life and you gain 2 life.`
-//! GAP: ActivationCost has no "sacrifice a Cleric" (sacrifice permanent matching filter) cost field.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{B}, Sacrifice a Cleric: Target player loses 2 life and you gain 2 life.".into(),
-                // GAP: no "sacrifice a creature of specific subtype" cost field; using mana + sacrifice self
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(cleric)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_player()],

@@ -44,10 +44,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{U}, {T}, Sacrifice another creature: Put a nonlegendary creature from your library onto the battlefield.".into(),
-                // GAP: cannot sacrifice "another" creature; approximated as mana+tap
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{U}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

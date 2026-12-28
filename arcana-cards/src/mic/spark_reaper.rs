@@ -11,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}, Sacrifice a creature or planeswalker: You gain 1 life and draw a card.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::PLANESWALKER))),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

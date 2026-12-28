@@ -4,19 +4,18 @@
 //! Cleric. "{2}, Sacrifice a creature: Lyzolda deals 2 damage to any target
 //! if the sacrificed creature was red. Draw a card if the sacrificed creature
 //! was black."
-//!
-//! GAP: "if the sacrificed creature was red/black" — color check on the
-//! sacrificed cost creature not accessible at resolution time.
 
 use arcana_core::effects::Effect;
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}, Sacrifice a creature: Deal 2 damage if red; draw if black.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::any_target()],
@@ -57,11 +56,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn blood_witch_sac(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: cannot check color of the sacrificed creature at resolution time.
-    Vec::new()
+fn blood_witch_sac(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let mut effects = Vec::new();
+    if script::was(state, paid, &ObjectFilter::new().with_colors(ColorSet::red()), ctx.controller) {
+        let target = match ctx.targets.targets.first() {
+            Some(TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => Some(DamageTarget::Object(*id)),
+            Some(TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => Some(DamageTarget::Player(*p)),
+            None => None,
+        };
+        effects.extend(target.map(|target| Effect::DealDamage { target, amount: 2, source: ctx.source }));
+    }
+    if script::was(state, paid, &ObjectFilter::new().with_colors(ColorSet::black()), ctx.controller) {
+        effects.push(Effect::DrawCards { player: ctx.controller, count: 1 });
+    }
+    effects
 }

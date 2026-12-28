@@ -7,7 +7,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -43,11 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}, Sacrifice another creature or token: Draw a card. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").expect("valid cost"),
-                    sacrifice_other: Some(ObjectFilter {
-                        exclude_source: true,
-                        types: Some(TypeLine::CREATURE.into()),
-                        ..ObjectFilter::default()
-                    }),
+                    sacrifice_other: Some(ObjectFilter { custom: Some(creature_or_token), ..ObjectFilter::permanent() }.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -83,4 +79,12 @@ fn draw_a_card(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry)
 
 fn gain_three_life(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::GainLife { player: ctx.controller, amount: 3 }]
+}
+
+/// "Creature or token", asked of the permanent as it is now.
+fn creature_or_token(object: &GameObject, state: &GameState) -> bool {
+    object.is_token
+        || state.compute_characteristics(object.id)
+            .map_or(object.characteristics.types, |c| c.types)
+            .is_creature()
 }

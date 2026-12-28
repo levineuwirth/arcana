@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Dockside Chef — `{B}` 1/2 black Enchantment Creature — Human Citizen.
 //! `{1}{B}, Sacrifice an artifact or creature: Draw a card.`
-//! GAP: ActivationCost has no "sacrifice an artifact or creature" cost field.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{B}, Sacrifice an artifact or creature: Draw a card.".into(),
-                // GAP: no "sacrifice an artifact or creature" cost field; using mana + sacrifice self
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

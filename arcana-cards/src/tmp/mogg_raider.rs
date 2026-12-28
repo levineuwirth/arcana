@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Mogg Raider — `{R}` 1/1 Creature — Goblin.
 //! `Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.`
-//! NOTE: "Sacrifice a Goblin" — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing another Goblin is a GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
-                // GAP: sacrifice = true sacrifices SELF, not another Goblin
                 target_requirements: vec![TargetRequirement::target_creature()],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

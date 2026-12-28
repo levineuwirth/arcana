@@ -2,13 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Thermal Navigator — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! "Sacrifice an artifact: This creature gains flying until end of turn."
-//!
-//! The cost is "Sacrifice an artifact" (not sacrifice self), which is not
-//! directly expressible with ActivationCost's `sacrifice: true` field
-//! (that sacrifices self). GAP: "sacrifice another artifact" cost —
-//! ActivationCost::sacrifice sacrifices self; no field for sacrificing
-//! another permanent. Using sacrifice: true (self-sacrifice) as the
-//! closest available cost.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -19,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,9 +34,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an artifact: This creature gains flying until end of turn.".into(),
-                // GAP: "sacrifice another artifact" cost — only self-sacrifice is modeled.
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

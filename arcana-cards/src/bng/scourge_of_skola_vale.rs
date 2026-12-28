@@ -6,11 +6,7 @@
 //! * Trample.
 //! * "This creature enters with two +1/+1 counters on it."
 //! * "{T}, Sacrifice another creature: Put a number of +1/+1 counters on
-//!   this creature equal to the sacrificed creature's toughness." — the
-//!   tap + sacrifice-another-creature cost is wired, but GAP: the count
-//!   equals the SACRIFICED creature's toughness, which is gone by
-//!   resolution (no accessor surfaces a cost-sacrificed object's
-//!   toughness), so the counter amount is not computable.
+//!   this creature equal to the sacrificed creature's toughness."
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
@@ -22,6 +18,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry, EntersWithSpec,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
@@ -69,12 +66,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn counters_from_sacrifice(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: counters equal to the COST-sacrificed creature's toughness —
-    // that object is gone by resolution and no accessor surfaces it.
-    Vec::new()
+fn counters_from_sacrifice(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::toughness_of(state, paid).max(0) as u32;
+    vec![Effect::AddCounters { target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: x }]
 }

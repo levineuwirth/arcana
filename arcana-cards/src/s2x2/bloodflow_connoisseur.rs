@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Bloodflow Connoisseur — `{2}{B}` 1/1 Creature — Vampire.
 //! Sacrifice a creature: Put a +1/+1 counter on this creature.
-//! GAP: ActivationCost::sacrifice is self-sacrifice only; "sacrifice a creature" (any) not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,8 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a creature: Put a +1/+1 counter on this creature.".into(),
                 cost: ActivationCost {
-                    // GAP: sacrifice any creature not expressible; using self-sacrifice as placeholder
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

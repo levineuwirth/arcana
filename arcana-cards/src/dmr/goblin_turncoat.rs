@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Goblin Turncoat — `{1}{B}` 2/1 Goblin Mercenary.
 //! `Sacrifice a Goblin: Regenerate this creature.`
-//! GAP: "Sacrifice a Goblin" cost — ActivationCost.sacrifice is "sacrifice any creature",
-//! not "sacrifice a Goblin" specifically.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,9 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Goblin: Regenerate this creature.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
-                    // GAP: should be "sacrifice a Goblin" but only "sacrifice any creature"
-                    // is available; using generic sacrifice
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Slagdrill Scrapper — `{R}` 1/2 red Artifact Creature — Robot Scout.
 //! "{2}, {T}, Sacrifice another artifact or land: Draw a card."
-//!
-//! GAP: "Sacrifice another artifact or land" — the ActivationCost sacrifice
-//! field sacrifices THIS creature, not another permanent of a chosen type.
-//! The sorcery-speed draw is modeled without the correct sacrifice target.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,6 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::LAND)).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -59,7 +57,5 @@ fn sac_other_draw(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: ActivationCost cannot sacrifice a specific OTHER permanent;
-    // the sacrifice cost is modeled as mana+tap only above.
     vec![Effect::DrawCards { player: ctx.controller, count: 1 }]
 }

@@ -3,11 +3,6 @@
 //! Necrosavant — `{3}{B}{B}{B}` 5/5 Zombie Giant.
 //! `{3}{B}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield.
 //! Activate only during your upkeep.`
-//! GAP: "Activate only during your upkeep" — timing restriction not expressible.
-//! GAP: Activating from graveyard requires ActivationZone::Graveyard (not in catalog;
-//! using Battlefield as fallback).
-//! Effect: "return this card from your graveyard to the battlefield" — no self-reanimate
-//! Effect variant (ReturnFromGraveyardToBattlefield needs a target id, not self).
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -16,6 +11,8 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
+use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::effects::Effect;
 
@@ -42,27 +39,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}{B}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield. Activate only during your upkeep.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{B}{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
+                    activation_condition: Some(|s, _src, you, _reg| s.turn.step == Step::Upkeep && s.active_player() == you),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: false,
+                activation_zone: ActivationZone::Graveyard,
+                is_instant_speed: true,
                 face_gate: None,
                 effect: self_reanimate,
             }),
     )
 }
 
-fn self_reanimate(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "return this card from your graveyard to the battlefield" — no self-reanimate
-    // Effect; ReturnFromGraveyardToBattlefield needs a target id, not self-reference.
-    // GAP: ActivationZone::Graveyard not in catalog; ability fires from battlefield.
-    Vec::new()
+fn self_reanimate(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

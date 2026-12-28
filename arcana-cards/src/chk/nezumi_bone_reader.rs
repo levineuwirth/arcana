@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Nezumi Bone-Reader — `{1}{B}` 1/1 black Rat Shaman.
 //! "{B}, Sacrifice a creature: Target player discards a card. Activate only as a sorcery."
-//! GAP: "Sacrifice a creature" (not self) — using sacrifice: true as approximation.
 
 use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,8 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{B}, Sacrifice a creature: Target player discards a card. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
-                    // GAP: "Sacrifice a creature" (not self) — self-sacrifice as approximation.
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_player()],

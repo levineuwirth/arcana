@@ -37,21 +37,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let apostle_name = reg.interner().lookup("Shadowborn Apostle");
-
     reg.register(
         CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
             text: "{B}, Sacrifice six creatures named Shadowborn Apostle: Search your library for a Demon creature card, put it onto the battlefield, then shuffle.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{B}").expect("valid cost"),
-                // GAP: cost requires sacrificing SIX named creatures; sacrifice_other
-                // has no count field and sacrifices a single matching permanent, so
-                // the six-count is under-modeled (one named-Apostle sacrifice).
-                sacrifice_other: Some(ObjectFilter {
-                    name: apostle_name,
-                    types: Some(TypeLine::CREATURE.into()),
-                    ..ObjectFilter::default()
-                }),
+                sacrifice_other: Some(ObjectFilter { name: Some(name), ..ObjectFilter::creature() }),
+                sacrifice_other_count: 6,
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

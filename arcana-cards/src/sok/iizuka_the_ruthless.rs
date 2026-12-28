@@ -42,11 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}{R}, Sacrifice a Samurai: Samurai creatures you control gain double strike until end of turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{R}").expect("valid cost"),
-                    sacrifice_other: Some(ObjectFilter {
-                        types: Some(TypeLine::CREATURE.into()),
-                        subtypes: Some(vec![samurai]),
-                        ..ObjectFilter::default()
-                    }),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(samurai)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

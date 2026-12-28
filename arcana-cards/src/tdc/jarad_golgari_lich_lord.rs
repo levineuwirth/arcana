@@ -11,9 +11,6 @@
 //! graveyard" is a self-buffing characteristic-defining static — not a
 //! triggered or activated ability and not expressible with the demonstrated
 //! effect surface.
-//! GAP (third ability): "Sacrifice a Swamp and a Forest" requires paying
-//! TWO distinct typed sacrifices as a cost; ActivationCost.sacrifice_other
-//! carries a single filter only, so the two-permanent cost is inexpressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -22,6 +19,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{
@@ -71,13 +69,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn each_opponent_loses_life(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: amount = power of the creature sacrificed as a cost. No documented
-    // accessor exposes the cost-sacrificed permanent's power to the resolver,
-    // so the dynamic life loss can't be computed.
-    Vec::new()
+fn each_opponent_loses_life(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    script::opponents(state, ctx.controller).into_iter()
+        .map(|player| Effect::LoseLife { player, amount: x })
+        .collect()
 }

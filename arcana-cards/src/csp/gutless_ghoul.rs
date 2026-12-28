@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Gutless Ghoul — `{2}{B}` 2/2 black Snow Creature — Zombie.
 //! `{1}, Sacrifice a creature: You gain 2 life.`
-//!
-//! GAP: ActivationCost.sacrifice sacrifices self. "Sacrifice a
-//! creature" (any creature, not self) is not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +34,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Sacrifice a creature: You gain 2 life.".into(),
-                // GAP: "sacrifice a creature" (any creature, not self).
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

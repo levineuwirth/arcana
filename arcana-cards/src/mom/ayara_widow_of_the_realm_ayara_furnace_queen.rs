@@ -5,9 +5,6 @@
 //! Front face: Legendary Creature — Elf Noble, 3/3, {1}{B}{B}
 //!   {T}, Sacrifice another creature or artifact: Ayara deals X damage to target opponent
 //!     or battle and you gain X life, where X is the sacrificed permanent's mana value.
-//!     GAP: sacrifice-other as activation cost — modeled via sacrifice_other on ActivationCost.
-//!     GAP: "X is the sacrificed permanent's mana value" — no accessor for sacrificed
-//!     permanent's CMC in activation context; modeled as 0 damage (GAP the scaling).
 //!     GAP: "target opponent or battle" — TargetFilter::AnyTarget is the closest;
 //!     battles not separately modeled.
 //!   {5}{R/P}: Transform Ayara. Activate only as a sorcery. ({R/P} can be paid with
@@ -32,6 +29,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardFace, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -95,7 +93,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_transform_back(back)
             // {T}, Sacrifice another creature or artifact: deal X damage / gain X life
-            // GAP: X = sacrificed permanent's mana value — no CMC accessor; emits 0 damage.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice another creature or artifact: Ayara deals X damage to target opponent or battle and you gain X life.".into(),
                 cost: ActivationCost {
@@ -186,26 +183,13 @@ fn back_reanimate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry
     ]
 }
 
-fn sacrifice_deal_damage(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: X = sacrificed permanent's mana value — no CMC accessor for sacrificed perm.
-    // Emitting 0 damage and 0 life gain as a best-effort stub.
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Player(p) = target else { return Vec::new(); };
-    // X = 0 (GAP: should be mana value of sacrificed permanent)
+fn sacrifice_deal_damage(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    let Some(player) = ctx.targets.targets.first().and_then(|t| t.player_id()) else { return Vec::new() };
     vec![
-        Effect::DealDamage {
-            target: DamageTarget::Player(*p),
-            amount: 0,
-            source: ctx.source,
-        },
-        Effect::GainLife {
-            player: ctx.controller,
-            amount: 0,
-        },
+        Effect::DealDamage { target: DamageTarget::Player(player), amount: x, source: ctx.source },
+        Effect::GainLife { player: ctx.controller, amount: x },
     ]
 }
 

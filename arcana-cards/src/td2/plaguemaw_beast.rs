@@ -11,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a creature: Proliferate.".into(),
                 cost: ActivationCost {
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
-                // GAP: ActivationCost cannot sacrifice a specific OTHER creature;
-                // the creature sacrifice cost is approximated via tap-only here.
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -56,6 +56,5 @@ fn tap_sac_proliferate(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "sacrifice a creature" cost not expressible (sacrifice another creature)
     vec![Effect::Proliferate]
 }

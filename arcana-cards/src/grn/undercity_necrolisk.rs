@@ -3,7 +3,6 @@
 //! Undercity Necrolisk — `{3}{B}` 3/3 Zombie Lizard.
 //! `{1}, Sacrifice another creature: Put a +1/+1 counter on this creature. It gains menace until end of turn.
 //! Activate only as a sorcery.`
-//! Note: "sacrifice another creature" ≠ sacrifice self; using default cost as approximation.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -14,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice another creature: Put a +1/+1 counter on this creature. It gains menace until end of turn. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    // GAP: no "sacrifice another creature" cost; only sacrifice self
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

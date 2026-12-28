@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Rootwater Alligator — `{3}{G}` 3/2 Crocodile.
 //! `Sacrifice a Forest: Regenerate this creature.`
-//! Note: "sacrifice a Forest" = sacrifice a specific subtype of land; using sacrifice: true as approx.
-//! GAP: ActivationCost sacrifice field means "sacrifice this creature", not "sacrifice a Forest".
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,10 +11,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rootwater Alligator");
+    let forest = reg.interner_mut().intern("Forest");
     let crocodile = reg.interner_mut().intern("Crocodile");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(crocodile);
@@ -35,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Forest: Regenerate this creature.".into(),
                 cost: ActivationCost {
-                    // GAP: "sacrifice a Forest" = sacrifice a specific land type; no such cost field
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(forest)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -54,6 +54,5 @@ fn regenerate_self(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: ActivationCost has no "sacrifice a Forest" field.
     vec![Effect::Regenerate { target: ctx.source }]
 }

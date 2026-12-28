@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Ravenous Baloth — `{2}{G}{G}` 4/4 green Beast. "Sacrifice a Beast: You gain
 //! 4 life."
-//!
-//! GAP: "Sacrifice a Beast" (non-self, specific subtype) activation cost not
-//! expressible via ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,7 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Beast: You gain 4 life.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(beast)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -55,7 +53,5 @@ fn gain_four_life(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice a Beast" (non-self) cost not expressible; sacrifice: true
-    // sacrifices the source.
     vec![Effect::GainLife { player: ctx.controller, amount: 4 }]
 }

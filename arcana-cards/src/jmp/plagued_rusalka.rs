@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Plagued Rusalka — `{B}` 1/1 Creature — Spirit.
 //! `{B}, Sacrifice a creature: Target creature gets -1/-1 until end of turn.`
-//! NOTE: "Sacrifice a creature" as cost — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing another creature is a GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,9 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{B}, Sacrifice a creature: Target creature gets -1/-1 until end of turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
-                // GAP: ActivationCost has no field for "sacrifice another creature"
                 target_requirements: vec![TargetRequirement::target_creature()],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

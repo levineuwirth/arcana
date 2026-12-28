@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Whisper, Blood Liturgist — `{3}{B}` 2/2 legendary black Human Cleric.
 //! "{T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield."
-//! GAP: "Sacrifice two creatures" — ActivationCost.sacrifice is a boolean (one creature);
-//! cannot specify N creatures. Approximated as tap-only.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -41,10 +39,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: "Sacrifice two creatures" — ActivationCost.sacrifice is a boolean;
-                // two-creature sacrifice not expressible. Approximated as tap-only.
                 text: "{T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield.".into(),
-                cost: ActivationCost::tap_only(),
+                cost: ActivationCost {
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other_count: 2,
+                    ..ActivationCost::default()
+                },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),

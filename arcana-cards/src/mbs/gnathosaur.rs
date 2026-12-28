@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Gnathosaur — `{4}{R}{R}` 5/4 red Dinosaur.
 //! "Sacrifice an artifact: This creature gains trample until end of turn."
-//! GAP: ActivationCost only supports sacrifice-self (sacrifice: true); sacrificing
-//! a chosen artifact (any artifact, not the source creature) is not expressible.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -14,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,12 +34,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an artifact: This creature gains trample until end of turn.".into(),
-                // GAP: "Sacrifice an artifact" means sacrifice any artifact you control,
-                // not self-sacrifice. ActivationCost::sacrifice is self-sacrifice only.
-                // Using sacrifice: true as best approximation; the engine will treat it
-                // as sacrifice-self which is incorrect for this card.
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

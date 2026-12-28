@@ -3,19 +3,12 @@
 //! Undercity Informer — `{2}{B}` 2/3 black Human Rogue.
 //! "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until
 //! they reveal a land card, then puts those cards into their graveyard."
-//!
-//! GAP: "Sacrifice a creature" (not self) not expressible in ActivationCost.
-//! "Mill until land" is not a discrete Effect variant (Mill mills a fixed count).
+//! GAP: the ability is left out, so that nobody pays for nothing. `RevealUntil`
+//! puts the card it finds into a hand or onto the battlefield, not a graveyard.
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,31 +28,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(3)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{1}").unwrap(),
-                    // GAP: "Sacrifice a creature" (non-self) not expressible.
-                    ..ActivationCost::default()
-                },
-                target_requirements: vec![TargetRequirement::target_player()],
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: mill_until_land,
-            }),
-    )
-}
-
-fn mill_until_land(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Mill until land" not a distinct Effect variant; returning Vec::new().
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

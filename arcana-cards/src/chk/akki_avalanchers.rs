@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Akki Avalanchers — `{R}` 1/1 red Goblin Warrior. "Sacrifice a land: This
 //! creature gets +2/+0 until end of turn. Activate only once each turn."
-//!
-//! GAP: "Sacrifice a land" activation cost (non-self) is not expressible via
-//! ActivationCost — sacrifice: true sacrifices the source.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -15,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,8 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a land: This creature gets +2/+0 until end of turn. Activate only once each turn.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
                     once_per_turn: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -59,8 +57,6 @@ fn pump_two_zero(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice a land" (non-self) cost not expressible; sacrifice: true
-    // sacrifices the source.
     vec![Effect::Pump {
         target: ctx.source,
         power: 2,

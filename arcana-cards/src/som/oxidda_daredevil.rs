@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Oxidda Daredevil — `{1}{R}` 2/1 Creature — Goblin Artificer.
 //! `Sacrifice an artifact: This creature gains haste until end of turn.`
-//! NOTE: "Sacrifice an artifact" — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing another artifact is a GAP.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -14,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,10 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an artifact: This creature gains haste until end of turn.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
-                // GAP: sacrifice = true sacrifices SELF, not another artifact
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,

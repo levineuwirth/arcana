@@ -5,18 +5,12 @@
 //! Create a 3/2 colorless Eldrazi Horror creature token for each creature
 //! sacrificed this way."
 //!
-//! GAP: "sacrifice this and any number of other non-Eldrazi creatures" —
-//! ActivationCost only supports self-sacrifice.
-//! GAP: "for each creature sacrificed" — count not trackable post-sacrifice.
+//! GAP: the ability is left out. "Any number of other non-Eldrazi creatures" is a
+//! number chosen as the cost is paid, and `ActivationCost` charges a fixed one.
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,32 +30,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{T}, Sacrifice this and others: Create 3/2 Eldrazi Horror tokens for each sacrificed.".into(),
-                // GAP: "sacrifice this and any number of others" (multi-non-self) not expressible.
-                cost: ActivationCost {
-                    tap: true,
-                    sacrifice: true,
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: create_eldrazi,
-            }),
-    )
-}
-
-fn create_eldrazi(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "for each creature sacrificed" — count not trackable.
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

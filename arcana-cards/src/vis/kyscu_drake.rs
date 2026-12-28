@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     sacrifice: true,
                     sacrifice_other: Some(ObjectFilter {
                         name: Some(spitting_drake),
-                        ..ObjectFilter::default()
+                        ..ObjectFilter::creature()
                     }),
                     ..ActivationCost::default()
                 },

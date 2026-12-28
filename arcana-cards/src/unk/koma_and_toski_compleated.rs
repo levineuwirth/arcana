@@ -14,19 +14,14 @@
 //! is wired and mints the token; the token's embedded "this creature deals
 //! combat damage → draw" ability has no self-referential DamageDealt source in
 //! this class (a broad source_filter would over-fire), so the token is minted
-//! vanilla with that ability GAP'd. The sacrifice activated ability's cost is
-//! wired (sacrifice another Serpent or Squirrel), but its modal "choose one"
-//! payload is not expressible on an activated ability — GAP'd.
+//! vanilla with that ability GAP'd. The activated ability is left out, so that
+//! nobody pays for nothing: an activated ability cannot be modal.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
 use arcana_core::turn::Step;
 use arcana_core::targets::ControllerConstraint;
@@ -58,10 +53,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Build the sacrifice-cost filter from already-interned symbols before the
-    // `reg.register` borrow (avoids a double mutable borrow of `reg`).
-    let sac_filter = ObjectFilter::creature().with_subtypes_any(vec![serpent, squirrel]);
-
     // GAP: "This spell can't be countered" — cast-time static, no primitive.
     reg.register(
         CardDefinition::new(name, chars)
@@ -76,24 +67,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "Sacrifice another Serpent or Squirrel: Choose one — \
-                       Target creature attacks this turn if able; its activated \
-                       abilities can't be activated this turn. / Koma and Toski, \
-                       Compleated gains indestructible until end of turn."
-                    .into(),
-                cost: ActivationCost {
-                    sacrifice_other: Some(sac_filter.excluding_source()),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: sac_choose_one,
             }),
     )
 }
@@ -124,10 +97,4 @@ fn make_coil(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
             abilities: vec![],
         },
     }]
-}
-
-fn sac_choose_one(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: modal "choose one" payload is not expressible on an activated
-    // ability (modal selection is spell-ability only).
-    Vec::new()
 }

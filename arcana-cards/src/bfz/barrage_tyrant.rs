@@ -5,20 +5,18 @@
 //!  damage equal to the sacrificed creature's power to any target."
 //!
 //! Devoid → the card is colorless despite the {R} pip.
-//! The cost (mana + sacrifice another colorless creature) and the any-
-//! target requirement are expressed; the damage amount is GAP'd — there
-//! is no accessor for the sacrificed creature's power at resolution, and
-//! the amount is dynamic so a literal would be a materially wrong card.
 
 use arcana_core::effects::Effect;
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -65,13 +63,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn barrage(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: damage = sacrificed creature's power. No accessor exposes the
-    // sacrificed-as-cost creature at resolution, so the dynamic amount is
-    // unexpressible (a literal would be materially wrong).
-    Vec::new()
+fn barrage(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    let target = match ctx.targets.targets.first() {
+        Some(TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => DamageTarget::Object(*id),
+        Some(TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => DamageTarget::Player(*p),
+        None => return Vec::new(),
+    };
+    vec![Effect::DealDamage { target, amount: x, source: ctx.source }]
 }

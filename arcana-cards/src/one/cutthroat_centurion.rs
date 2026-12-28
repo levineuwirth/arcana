@@ -3,9 +3,6 @@
 //! Cutthroat Centurion — `{2}{B}` 2/2 black Artifact Creature — Phyrexian
 //! Warrior. "Sacrifice another artifact or creature: This creature gets +2/+2
 //! until end of turn. Activate only once each turn."
-//!
-//! GAP: "Sacrifice another artifact or creature" (non-self) activation cost
-//! not expressible via ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -16,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,8 +38,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice another artifact or creature: This creature gets +2/+2 until end of turn. Activate only once each turn.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
                     once_per_turn: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -60,7 +58,6 @@ fn pump_two_two(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "sacrifice another artifact or creature" (non-self) not expressible.
     vec![Effect::Pump {
         target: ctx.source,
         power: 2,

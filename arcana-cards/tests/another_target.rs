@@ -192,7 +192,9 @@ fn play(r: &CardRegistry, name: &str, ability: &str, beside: bool) -> (Vec<Targe
     if let (Some(index), Some(a)) = (activated, paid) {
         g.pay_for(&a.cost.mana_cost);
         if a.cost.discard_other.is_some() { g.put(0, Zone::Hand(0), "Forest"); }
-        if a.cost.sacrifice_other.is_some() {
+        if a.text.contains("Sacrifice an artifact:") {
+            g.put(0, Zone::Battlefield, "Sol Ring");
+        } else if a.cost.sacrifice_other.is_some() {
             let id = g.put(0, Zone::Battlefield, "Grizzly Bears");
             let saproling = r.interner().lookup("Saproling").expect("a creature type");
             g.s.objects.get_mut(id).unwrap().characteristics.subtypes.0.insert(saproling);

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Sage of Lat-Nam — `{1}{U}` 1/2 blue Human Artificer.
 //! "{T}, Sacrifice an artifact: Draw a card."
-//! GAP: "Sacrifice an artifact (not self)" not in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice an artifact: Draw a card.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: "Sacrifice an artifact (not self)" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Elvish Skysweeper — `{G}` 1/1 green Elf Warrior.
 //! "{4}{G}, Sacrifice a creature: Destroy target creature with flying."
-//! GAP: "Sacrifice a creature" (not self) as activation cost not modeled.
 //! GAP: "with flying" filter on target creature not in ObjectFilter API.
 
 use arcana_core::effects::Effect;
@@ -39,8 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{4}{G}, Sacrifice a creature: Destroy target creature with flying.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{4}{G}").unwrap(),
-                    // GAP: "sacrifice a creature" (not self) not modeled
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

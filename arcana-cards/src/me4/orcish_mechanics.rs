@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Orcish Mechanics — `{2}{R}` 1/1 red Orc.
 //! "{T}, Sacrifice an artifact: This creature deals 2 damage to any target."
-//!
-//! GAP: ActivationCost cannot sacrifice a specific "artifact" type (not self).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,8 +34,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice an artifact: This creature deals 2 damage to any target.".into(),
-                // GAP: cannot sacrifice "an artifact" (another specific-type permanent)
-                cost: ActivationCost::tap_only(),
+                cost: ActivationCost {
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
+                    ..ActivationCost::default()
+                },
                 target_requirements: vec![TargetRequirement::any_target()],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

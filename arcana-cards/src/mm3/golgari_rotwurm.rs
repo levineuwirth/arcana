@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Golgari Rotwurm — `{3}{B}{G}` 5/4 Creature — Zombie Wurm.
 //! `{B}, Sacrifice a creature: Target player loses 1 life.`
-//! GAP: "Sacrifice a creature" (any creature, not self) — ActivationCost::sacrifice is self-only.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{B}, Sacrifice a creature: Target player loses 1 life.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
-                    // GAP: "sacrifice a creature" (any) not in ActivationCost fields
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_player()],

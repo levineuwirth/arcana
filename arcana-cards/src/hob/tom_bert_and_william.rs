@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Tom, Bert, and William — `{3}{B}{G}` 5/5 Legendary Troll.
 //! "{1}, Sacrifice another creature: Draw cards equal to the
-//! sacrificed creature's power, then discard a card." — the draw count
-//! is the power of the cost-sacrificed creature, which has no
-//! activation-context accessor → that draw is GAP'd; the discard is
-//! emitted.
+//! sacrificed creature's power, then discard a card."
 //! "When Tom, Bert, and William die, if they were a creature, return
 //! them to the battlefield. They're an artifact." — the return is
 //! emitted; the post-return "they're an artifact" type swap rides on a
@@ -18,6 +15,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -79,20 +77,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn sac_draw_discard(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Draw cards equal to the sacrificed creature's power" — the
-    // cost-sacrificed creature's power has no ActivationContext
-    // accessor, so the dynamic draw count is unobtainable. The "then
-    // discard a card" half is expressed.
-    vec![Effect::Discard {
-        player: ctx.controller,
-        count: 1,
-        choice: DiscardChoice::ControllerChooses,
-    }]
+fn sac_draw_discard(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    vec![
+        Effect::DrawCards { player: ctx.controller, count: x },
+        Effect::Discard { player: ctx.controller, count: 1, choice: DiscardChoice::ControllerChooses },
+    ]
 }
 
 fn return_self(

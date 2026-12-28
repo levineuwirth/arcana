@@ -3,8 +3,6 @@
 //! Magus of the Order — `{2}{G}{G}` 3/3 Human Wizard.
 //! `{G}, {T}, Sacrifice this creature and another green creature: Search your library for
 //! a green creature card, put it onto the battlefield, then shuffle.`
-//! GAP: "sacrifice this creature and another green creature" — ActivationCost.sacrifice
-//! only models a single sacrifice; multi-sacrifice not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -42,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     mana_cost: ManaCost::parse("{G}").unwrap(),
                     tap: true,
                     sacrifice: true,
-                    // GAP: "and another green creature" — only single sacrifice modeled
+                    sacrifice_other: Some(ObjectFilter::creature().with_colors(ColorSet::green()).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

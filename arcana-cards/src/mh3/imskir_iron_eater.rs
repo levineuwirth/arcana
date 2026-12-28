@@ -7,6 +7,7 @@
 //! artifact's mana value to any target.`
 
 use arcana_core::effects::Effect;
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -15,7 +16,9 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -96,11 +99,13 @@ fn etb_draw_lose(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) 
     ]
 }
 
-fn sac_for_damage(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: damage amount equals the SACRIFICED artifact's mana value; the
-    // already-paid sacrifice cost object's mana value isn't readable from the
-    // activation context, so the dynamic amount can't be computed here. The
-    // {3}{R} + Sacrifice-an-artifact cost and any-target are wired; the amount
-    // is the only unexpressible piece.
-    Vec::new()
+fn sac_for_damage(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    let target = match ctx.targets.targets.first() {
+        Some(TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => DamageTarget::Object(*id),
+        Some(TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => DamageTarget::Player(*p),
+        None => return Vec::new(),
+    };
+    vec![Effect::DealDamage { target, amount: x, source: ctx.source }]
 }

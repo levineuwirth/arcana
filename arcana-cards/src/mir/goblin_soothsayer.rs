@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Goblin Soothsayer — `{R}` 1/1 red Goblin Shaman.
 //! "{R}, {T}, Sacrifice a Goblin: Red creatures get +1/+1 until end of turn."
-//!
-//! GAP: ActivationCost cannot sacrifice a specific-type creature (not self).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -40,10 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{R}, {T}, Sacrifice a Goblin: Red creatures get +1/+1 until end of turn.".into(),
-                // GAP: cannot sacrifice "a Goblin" (specific-type other creature)
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -9,9 +9,15 @@
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry, EntersWithSpec,
+};
+use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -37,14 +43,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // GAP: damage-prevention replacement "prevent that damage, remove that
     // many +1/+1 counters, create that many Spirit tokens" — not expressible
     // as a triggered/activated ability.
-    // GAP: "Sacrifice eight Spirits: Return this from your graveyard" — the
-    // sacrifice_other cost has no count field, so eight-Spirits can't be
-    // expressed; the whole graveyard ability is omitted.
     reg.register(
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::PlusOnePlusOne,
                 count: 8,
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Sacrifice eight Spirits: Return this card from your graveyard to the battlefield.".into(),
+                cost: ActivationCost {
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(spirit)),
+                    sacrifice_other_count: 8,
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Graveyard,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: return_from_graveyard,
             }),
     )
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

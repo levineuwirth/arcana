@@ -3,9 +3,6 @@
 //! Dai Li Censor — `{1}{B}` 2/1 black Human Soldier Advisor.
 //! `{1}, Sacrifice another creature: This creature gets +2/+2 until
 //! end of turn. Activate only once each turn.`
-//!
-//! GAP: ActivationCost.sacrifice sacrifices self. "Sacrifice another
-//! creature" (not self) is not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -16,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,11 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Sacrifice another creature: This creature gets +2/+2 until end of turn. Activate only once each turn.".into(),
-                // GAP: "sacrifice another creature" — sacrifice: true sacrifices self.
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    sacrifice: true,
                     once_per_turn: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

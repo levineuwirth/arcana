@@ -19,16 +19,19 @@
 //!   step) and the Treasure is created; the "then if you control three or more Treasures,
 //!   transform" rider is GAP'd (the documented `Effect::Conditional` `Condition` variants are
 //!   not in scope, so the board-count gate + transform can't be authored faithfully).
-//! - Back-face activated ability ({1}{B}, Sac another creature/artifact: indestructible EOT +
-//!   tap) is not expressible with the documented triggered/transform/effect surface (no
-//!   activated-ability shape). Back face emitted as a 5/6 flying Legendary Dragon.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardFace, CardRegistry,
+};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -100,7 +103,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_trigger_face_gate(2, 0),
+            .with_trigger_face_gate(2, 0)
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{1}{B}, Sacrifice another creature or artifact: Yiazmat gains indestructible until end of turn. Tap it.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)).excluding_source()),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: Some(1),
+                effect: shield_and_tap,
+            }),
     )
 }
 
@@ -121,4 +139,13 @@ fn end_step_treasure(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegis
         kind: CommodityToken::Treasure,
         count: 1,
     }]
+}
+
+fn shield_and_tap(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::GrantKeyword {
+            target: ctx.source, keyword: KeywordAbility::Indestructible, duration: Duration::EndOfTurn,
+        },
+        Effect::Tap { target: ctx.source },
+    ]
 }

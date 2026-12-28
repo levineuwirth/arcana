@@ -3,8 +3,6 @@
 //! Deathmark Prelate — `{3}{B}` 2/3 black Human Cleric.
 //! "{2}{B}, {T}, Sacrifice a Zombie: Destroy target non-Zombie creature. It can't be regenerated.
 //! Activate only as a sorcery."
-//! GAP: "Sacrifice a Zombie" is a sacrifice-a-specific-subtype cost — the engine only models
-//! `sacrifice: true` which sacrifices self. Modeled as mana+tap+sacrifice; subtype GAP noted.
 //! GAP: "It can't be regenerated" — no Effect variant for this rider.
 
 use arcana_core::effects::Effect;
@@ -20,6 +18,7 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Deathmark Prelate");
+    let zombie = reg.interner_mut().intern("Zombie");
     let human = reg.interner_mut().intern("Human");
     let cleric = reg.interner_mut().intern("Cleric");
     let mut subtypes = SubtypeSet::default();
@@ -38,12 +37,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: cost requires "Sacrifice a Zombie" (not self) — engine can only model
-                // sacrifice-self. Approximating with mana+tap only; zombie sacrifice not modeled.
                 text: "{2}{B}, {T}, Sacrifice a Zombie: Destroy target non-Zombie creature. It can't be regenerated. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{B}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(zombie)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

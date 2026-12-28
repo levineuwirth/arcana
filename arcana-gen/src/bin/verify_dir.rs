@@ -38,8 +38,9 @@ use arcana_gen::semantic::{
     graveyard_trigger_reason,
     graveyard_whose_reason,
     once_each_turn_reason,
-    permanent_card_reason, printed_keyword_reason, side_reason, single_graveyard_reason,
-    static_block_reason, stub_reason_with_oracle, token_name_reason, type_mask_reason,
+    permanent_card_reason, printed_keyword_reason, sacrifice_cost_reason, side_reason,
+    single_graveyard_reason, static_block_reason, stub_reason_with_oracle, token_name_reason,
+    type_mask_reason,
 };
 use arcana_gen::structural::{render_harness, Expected};
 use arcana_gen::verify::{
@@ -392,6 +393,7 @@ fn outcomes_batched<'a>(
             .or_else(|| graveyard_trigger_reason(&row.name, &oracle, &src))
             .or_else(|| cast_trigger_reason(&row.name, &oracle, &src))
             .or_else(|| end_of_combat_reason(&oracle, &src))
+            .or_else(|| sacrifice_cost_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -721,6 +723,10 @@ fn verify_one(
     // Layer 3s: "at end of combat" scheduled for the end step or done at
     // once, and "attacked or blocked this combat" not asked (A1.5ns).
     if let Some(reason) = end_of_combat_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3t: a chosen sacrifice left out of a cost, or not the printed one (A1.5md).
+    if let Some(reason) = sacrifice_cost_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

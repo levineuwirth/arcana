@@ -3,9 +3,6 @@
 //! Krark-Clan Grunt — `{2}{R}` 2/2 red Goblin Warrior.
 //! `Sacrifice an artifact: This creature gets +1/+0 and gains first
 //! strike until end of turn.`
-//!
-//! GAP: ActivationCost.sacrifice sacrifices self. "Sacrifice an
-//! artifact" (not self) is not expressible.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -16,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,9 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an artifact: This creature gets +1/+0 and gains first strike until end of turn.".into(),
-                // GAP: "sacrifice an artifact" (not self).
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

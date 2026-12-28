@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Village Elder — `{G}` 1/1 Creature — Human Druid.
 //! `{G}, {T}, Sacrifice a Forest: Regenerate target creature.`
-//! NOTE: "Sacrifice a Forest" as cost — ActivationCost.sacrifice sacrifices SELF.
-//! Sacrificing a named-subtype land is a GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,11 +11,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Village Elder");
+    let forest = reg.interner_mut().intern("Forest");
     let human = reg.interner_mut().intern("Human");
     let druid = reg.interner_mut().intern("Druid");
     let mut subtypes = SubtypeSet::default();
@@ -40,9 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{G}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(forest)),
                     ..ActivationCost::default()
                 },
-                // GAP: ActivationCost has no "sacrifice a specific-subtype land" field
                 target_requirements: vec![TargetRequirement::target_creature()],
                 is_mana_ability: false,
                 is_loyalty_ability: false,

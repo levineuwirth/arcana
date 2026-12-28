@@ -4,18 +4,12 @@
 //! `Sacrifice another creature: This creature gains protection from
 //! the color of your choice until end of turn.`
 //!
-//! GAP: "protection from color of your choice" requires a
-//! ChosenColor effect variant that is not in the catalog.
-//! Protection is not a supported keyword in the engine.
+//! GAP: the ability is left out, so that nobody pays for nothing. No effect
+//! gives protection from a color chosen as it resolves.
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,31 +29,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "Sacrifice another creature: This creature gains protection from the color of your choice until end of turn.".into(),
-                cost: ActivationCost {
-                    sacrifice: true,
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: protection_from_color,
-            }),
-    )
-}
-
-fn protection_from_color(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: Protection keyword not supported; "color of your choice"
-    // requires a player-choice mechanism not in the Effect catalog.
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

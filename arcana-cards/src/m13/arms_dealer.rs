@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Arms Dealer — `{2}{R}` 1/1 red Goblin Rogue.
 //! `{1}{R}, Sacrifice a Goblin: This creature deals 4 damage to target creature.`
-//! GAP: ActivationCost has no "sacrifice a Goblin" cost field (only sacrifice self).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -13,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,10 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{R}, Sacrifice a Goblin: This creature deals 4 damage to target creature.".into(),
-                // GAP: no "sacrifice a Goblin" cost field; using mana + sacrifice self
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{R}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

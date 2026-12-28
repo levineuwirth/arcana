@@ -4,10 +4,7 @@
 //! Flying and Haste.
 //! "Sacrifice a creature: This creature gains indestructible until end
 //! of turn. If the sacrificed creature was a Human, put a +1/+1 counter
-//! on this creature." — sacrifice-another-creature cost granting itself
-//! indestructible. GAP: the "if the sacrificed creature was a Human"
-//! rider needs to read the type of the cost-sacrificed permanent, which
-//! has no accessor, so the conditional +1/+1 counter is omitted.
+//! on this creature."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -17,12 +14,16 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Falkenrath Aristocrat");
+    let _human = reg.interner_mut().intern("Human");
     let vampire = reg.interner_mut().intern("Vampire");
     let noble = reg.interner_mut().intern("Noble");
     let mut subtypes = SubtypeSet::default();
@@ -61,14 +62,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_indestructible(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::GrantKeyword {
-        target: ctx.source,
-        keyword: KeywordAbility::Indestructible,
-        duration: Duration::EndOfTurn,
-    }]
+fn gain_indestructible(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let mut effects = vec![Effect::GrantKeyword {
+        target: ctx.source, keyword: KeywordAbility::Indestructible, duration: Duration::EndOfTurn,
+    }];
+    let human = script::subtype_filter(reg, "Human");
+    if ctx.sacrificed.iter().any(|&paid| script::was(state, paid, &human, ctx.controller)) {
+        effects.push(Effect::AddCounters {
+            target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: 1,
+        });
+    }
+    effects
 }

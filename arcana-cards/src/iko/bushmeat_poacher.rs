@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Bushmeat Poacher — `{3}{B}` 2/4 black Human Soldier.
 //! "{1}, {T}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness. Draw a card."
-//!
-//! GAP: "Sacrifice another creature" (non-self) not expressible.
-//! "Gain life equal to sacrificed creature's toughness" — toughness of sacrificed creature
-//! not accessible (it's gone).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,7 +10,9 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
                     tap: true,
-                    // GAP: "Sacrifice another creature" (non-self) not expressible.
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -55,12 +53,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_life_draw(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gain life equal to sacrificed creature's toughness" — toughness of sacrificed creature
-    // not accessible. Emitting draw card only.
-    vec![Effect::DrawCards { player: ctx.controller, count: 1 }]
+fn gain_life_draw(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::toughness_of(state, paid).max(0) as u32;
+    vec![
+        Effect::GainLife { player: ctx.controller, amount: x },
+        Effect::DrawCards { player: ctx.controller, count: 1 },
+    ]
 }

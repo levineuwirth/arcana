@@ -37,8 +37,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let rat_filter = ObjectFilter::creature().with_subtype_sym(rat);
-
     // GAP: "All Rats have fear." is a static board-wide keyword grant,
     // not a triggered/activated ability.
     reg.register(
@@ -46,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "{T}, Sacrifice a Rat: Create X 1/1 black Rat creature tokens, where X is the number of Rats you control.".into(),
             cost: ActivationCost {
                 tap: true,
-                sacrifice_other: Some(rat_filter),
+                sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(rat)),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

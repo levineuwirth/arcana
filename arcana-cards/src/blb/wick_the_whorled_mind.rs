@@ -10,11 +10,10 @@
 //! no single-Snail selector, so it is GAP'd.
 //! "{U}{B}{R}, Sacrifice a Snail: Wick deals damage equal to the sacrificed
 //! creature's power to each opponent. Then draw cards equal to the sacrificed
-//! creature's power." — sacrifice_other cost wired; the effect's amount
-//! depends on the sacrificed creature's power, which the activation context
-//! does not expose, so the payload is GAP'd.
+//! creature's power."
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -118,14 +117,12 @@ fn rat_enters(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     }]
 }
 
-fn sacrificed_snail_payload(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: damage / draw amount equals "the sacrificed creature's power", but
-    // the activation context exposes no handle to the sacrificed-as-cost
-    // object, so its power cannot be read at resolution. Emitting a literal
-    // would be a materially wrong card, so the payload is omitted.
-    Vec::new()
+fn sacrificed_snail_payload(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    let mut effects: Vec<Effect> = script::opponents(state, ctx.controller).into_iter()
+        .map(|p| Effect::DealDamage { target: DamageTarget::Player(p), amount: x, source: ctx.source })
+        .collect();
+    effects.push(Effect::DrawCards { player: ctx.controller, count: x });
+    effects
 }
