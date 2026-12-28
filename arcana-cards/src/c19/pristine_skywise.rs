@@ -4,10 +4,7 @@
 //! "Whenever you cast a noncreature spell, untap this creature. It gains
 //!  protection from the color of your choice until end of turn."
 //!
-//! GAP: granting "protection from the color of your choice" is not expressible
-//! (Protection is not an available KeywordAbility variant and there is no
-//! grant-protection effect). The untap half is implemented; the protection half
-//! is omitted.
+//! The untap half is implemented. The protection is left out: see the note at the effect.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -56,6 +53,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn untap_self(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: protection from the color of your choice not expressible.
+    // GAP: "It gains protection from the color of your choice until end of
+    // turn." — the color is chosen as this resolves. `Effect::ChooseColor`
+    // can give the chosen color's protection only to the creature an Aura is
+    // attached to (`AttachProtectionFromChosenColor`); nothing gives it to
+    // the source until end of turn.
     vec![Effect::Untap { target: trig.source }]
 }

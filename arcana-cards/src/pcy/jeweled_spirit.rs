@@ -26,9 +26,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
-    // GAP (activated ability): "Sacrifice two lands: gains protection from
-    // artifacts or from the color of your choice until end of turn." — there is
-    // no grant-protection effect in the available catalog (Protection isn't in
-    // the usable KeywordAbility surface and no GrantKeyword arm covers it).
+    // GAP: "Sacrifice two lands: This creature gains protection from
+    // artifacts or from the color of your choice until end of turn." — the
+    // color is chosen as this resolves. `Effect::ChooseColor` can give the
+    // chosen color's protection only to the creature an Aura is attached to
+    // (`AttachProtectionFromChosenColor`); nothing gives it to the source
+    // until end of turn. `ProtectionQuality` has no artifact quality either.
     reg.register(CardDefinition::new(name, chars))
 }

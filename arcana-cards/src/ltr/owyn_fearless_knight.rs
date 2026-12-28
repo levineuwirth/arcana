@@ -11,13 +11,15 @@
 //!   (`ExilePermanent`). The "with greater power" restriction (relative to
 //!   this creature's power) is not expressible as a target filter — GAP'd
 //!   (the filter restricts to opponent-controlled creatures only). The
-//!   protection-granting follow-up clause is not expressible (no
-//!   protection-grant primitive) — GAP'd.
+//!   protection is one `Effect::GrantKeyword` for each color of the exiled
+//!   creature, on each legendary creature you control.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
@@ -72,14 +74,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_exile(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Legendary creatures you control gain protection from each of
-    // that creature's colors until end of turn." — protection grant not
-    // expressible.
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ExilePermanent { target: *id }]
+    // "Legendary creatures you control gain protection from each of that
+    // creature's colors until end of turn." Its colors are read before it
+    // is exiled.
+    let colors = state.compute_characteristics(*id).map(|c| c.colors).unwrap_or_default();
+    let legends = ObjectFilter::creature()
+        .with_supertypes(SupertypeSet(SupertypeSet::LEGENDARY))
+        .controlled_by(ControllerConstraint::You);
+    let mut effects = vec![Effect::ExilePermanent { target: *id }];
+    for creature in script::ids_matching(state, &legends, trig.controller) {
+        for color in colors.iter() {
+            effects.push(Effect::GrantKeyword {
+                target: creature,
+                keyword: KeywordAbility::Protection(ProtectionQuality::Color(color)),
+                duration: Duration::EndOfTurn,
+            });
+        }
+    }
+    effects
 }

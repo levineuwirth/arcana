@@ -19,23 +19,29 @@
 //! creature of that color block it, can a spell of that color target it, and
 //! does a source of that color deal damage to it. The answer must be no for
 //! the colors of the row and yes for the others.
+//!
+//! Five more cards have no fixed color: two Auras give the color chosen as
+//! they enter, and three read the colors of another object. They have a test
+//! each after the table, as have the lines these cards print beside the
+//! protection.
 
 use std::sync::OnceLock;
 
-use arcana_core::actions::Action;
+use arcana_core::actions::{Action, ChoiceResponse};
 use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::legal_actions::legal_actions;
-use arcana_core::objects::ObjectId;
+use arcana_core::mana::ManaUnit;
+use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{ActivationContext, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement, TargetSelection};
 use arcana_core::triggers::PendingTrigger;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{ColorSet, CounterKind, PlayerId};
+use arcana_core::types::{Color, ColorSet, CounterKind, ManaColor, PlayerId};
 use arcana_core::zones::Zone;
 
 const LIST: &str = include_str!("color_protection.tsv");
@@ -385,4 +391,133 @@ fn crusading_knight_counts_the_swamps_of_its_opponents() {
     put(&mut s, 1, Zone::Battlefield, "Swamp");
     put(&mut s, 1, Zone::Battlefield, "Forest");
     assert_eq!([size(&s, knight), size(&s, mine)], [(4, 4), (2, 2)]);
+}
+
+// ---------------------------------------------------------------------------
+// A color that is not printed: chosen as an Aura enters, or read from
+// another object
+// ---------------------------------------------------------------------------
+
+/// Player 0 casts `aura` on their Grizzly Bears, paying `white` white mana,
+/// and answers `word` when asked for a color. Returns the game, the Bears
+/// and the Aura.
+fn enchant_and_choose(aura: &str, white: usize, word: &'static str) -> (GameState, ObjectId, ObjectId) {
+    let (mut s, mine) = board();
+    for p in 0..2 {
+        for _ in 0..3 {
+            let id = put(&mut s, p, Zone::Library(p), "Forest");
+            s.player_mut(p).library_top_to_bottom.push(id);
+        }
+    }
+    let card = put(&mut s, 0, Zone::Hand(0), aura);
+    for _ in 0..white {
+        s.player_mut(0).mana_pool.add(ManaUnit::plain(ManaColor::White, NULL_OBJECT_ID));
+    }
+    let want = Color::all().into_iter().find(|c| color(word) == ColorSet::from(*c)).unwrap();
+    let mut answered = false;
+    for _ in 0..30 {
+        if answered && s.stack_size() == 0 && s.pending_choice.is_none() { break; }
+        let legal = legal_actions(&s, reg());
+        let action = legal.iter().find(|a| matches!(a, Action::SubmitResolutionChoice {
+                response: ChoiceResponse::ChooseColor { color }, .. } if *color == want))
+            .inspect(|_| answered = true)
+            .or_else(|| legal.iter().find(|a| matches!(a, Action::CastSpell { object_id, targets, .. }
+                if *object_id == card && targets.targets == vec![TargetChoice::Object(mine)])))
+            .or_else(|| legal.iter().find(|a| a.is_pass()))
+            .unwrap_or_else(|| panic!("{aura}: nothing to do; legal {legal:?}"))
+            .clone();
+        s = step(s, action, reg()).0;
+    }
+    assert!(answered, "{aura}: never asked for a color");
+    (s, mine, card)
+}
+
+#[test]
+fn an_aura_gives_the_color_chosen_as_it_enters_and_stays_on() {
+    for (aura, white) in [("Flickering Ward", 1), ("Pentarch Ward", 3)] {
+        // White is the Aura's own color: "This effect doesn't remove this Aura."
+        for word in ["white", "black"] {
+            let hand = if aura == "Pentarch Ward" { 1 } else { 0 };
+            let (mut s, mine, card) = enchant_and_choose(aura, white, word);
+            assert_eq!(kept_out(&mut s, mine), Ok(vec![word]), "{aura}, {word}");
+            // The permanent is a new object (CR 400.7), so look for it.
+            let _ = card;
+            let on: Vec<ObjectId> = s.objects.objects_in_zone(Zone::Battlefield)
+                .filter(|o| o.attached_to == Some(mine)).map(|o| o.id).collect();
+            assert_eq!(on.len(), 1, "{aura} stays on");
+            let card = on[0];
+            assert_eq!(script::hand_size(&s, 0), hand, "{aura}: cards drawn");
+            // It leaves, and the protection with it.
+            Effect::ReturnToHand { target: card }.execute(&mut s);
+            assert_eq!(kept_out(&mut s, mine), Ok(Vec::new()), "{aura} gone");
+        }
+    }
+}
+
+#[test]
+fn samite_elder_gives_the_colors_of_its_target_to_my_creatures() {
+    let (mut s, mine) = board();
+    let elder = put(&mut s, 0, Zone::Battlefield, "Samite Elder");
+    let theirs = put(&mut s, 1, Zone::Battlefield, "Grizzly Bears");
+    let model = bears(&mut s, 0, Zone::Battlefield, "blue");
+    s.objects.get_mut(model).unwrap().characteristics.colors = color("blue") | color("red");
+    for e in protection_ability(&s, elder, model) { e.execute(&mut s); }
+    for id in [elder, mine, model] {
+        assert_eq!(kept_out(&mut s, id), Ok(vec!["blue", "red"]));
+    }
+    assert_eq!(kept_out(&mut s, theirs), Ok(Vec::new()), "not the other player's");
+    s.expire_end_of_turn_effects();
+    assert_eq!(kept_out(&mut s, mine), Ok(Vec::new()), "after the turn");
+    // A colorless target gives nothing.
+    s.objects.get_mut(model).unwrap().characteristics.colors = ColorSet::default();
+    assert!(protection_ability(&s, elder, model).is_empty());
+}
+
+#[test]
+fn eowyn_gives_my_legends_the_colors_of_the_creature_she_exiles() {
+    let (mut s, mine) = board();
+    let eowyn = put(&mut s, 0, Zone::Battlefield, "Éowyn, Fearless Knight");
+    let tivadar = put(&mut s, 0, Zone::Battlefield, "Tivadar of Thorn");
+    let victim = bears(&mut s, 1, Zone::Battlefield, "black");
+    s.objects.get_mut(victim).unwrap().characteristics.colors = color("black") | color("green");
+    let def = reg().get(s.objects.get(eowyn).unwrap().card_id).unwrap();
+    let a = &def.triggered_abilities[0];
+    let mut targets = TargetSelection::default();
+    targets.targets.push(TargetChoice::Object(victim));
+    targets.clause_lengths.push(1);
+    let trigger = PendingTrigger {
+        source: eowyn, trigger_id: a.id, controller: 0,
+        trigger_event: GameEvent::TurnBegins { player: 0, turn_number: 1 },
+        targets, effect_override: None, intervening_if: None, affected: None,
+    };
+    for e in (a.effect)(&s, &trigger, reg()) { e.execute(&mut s); }
+    assert!(!s.objects.get(victim).is_some_and(|o| o.zone == Zone::Battlefield), "exiled");
+    assert_eq!(kept_out(&mut s, eowyn), Ok(vec!["black", "green"]));
+    // Tivadar prints protection from red.
+    assert_eq!(kept_out(&mut s, tivadar), Ok(vec!["black", "red", "green"]));
+    assert_eq!(kept_out(&mut s, mine), Ok(Vec::new()), "Grizzly Bears are no legend");
+    s.expire_end_of_turn_effects();
+    assert_eq!(kept_out(&mut s, eowyn), Ok(Vec::new()), "after the turn");
+}
+
+#[test]
+fn opal_titan_takes_the_colors_of_the_spell_that_woke_it() {
+    let (mut s, _) = board();
+    let titan = put(&mut s, 0, Zone::Battlefield, "Opal Titan");
+    let spell = bears(&mut s, 1, Zone::Stack, "blue");
+    s.objects.get_mut(spell).unwrap().characteristics.colors = color("blue") | color("black");
+    let def = reg().get(s.objects.get(titan).unwrap().card_id).unwrap();
+    let a = &def.triggered_abilities[0];
+    let trigger = PendingTrigger {
+        source: titan, trigger_id: a.id, controller: 0,
+        trigger_event: GameEvent::SpellCast {
+            object_id: spell, card_id: s.objects.get(spell).unwrap().card_id, controller: 1,
+            targets: TargetSelection::default(), mana_spent: 2,
+        },
+        targets: TargetSelection::default(),
+        effect_override: None, intervening_if: None, affected: None,
+    };
+    for e in (a.effect)(&s, &trigger, reg()) { e.execute(&mut s); }
+    assert!(s.compute_characteristics(titan).unwrap().types.is_creature());
+    assert_eq!(kept_out(&mut s, titan), Ok(vec!["blue", "black"]));
 }

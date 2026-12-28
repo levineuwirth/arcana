@@ -3,7 +3,7 @@
 //! Benevolent Bodyguard — `{W}` 1/1 white Human Cleric. "Sacrifice this creature:
 //! Target creature you control gains protection from the color of your choice until
 //! end of turn."
-//! GAP: Protection keyword (with color choice) is not in the KeywordAbility catalog.
+//! The protection is left out: see the note at the effect.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -64,6 +64,10 @@ fn grant_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Protection from chosen color is not in the KeywordAbility catalog.
+    // GAP: "gains protection from the color of your choice until end of turn"
+    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
+    // the chosen color's protection only to the creature an Aura is attached
+    // to (`AttachProtectionFromChosenColor`); nothing gives it to a target
+    // until end of turn.
     Vec::new()
 }

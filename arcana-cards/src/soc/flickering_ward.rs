@@ -5,11 +5,12 @@
 //!  creature has protection from the chosen color. {W}: Return this Aura
 //!  to its owner's hand."
 //!
-//! The Aura's own "{W}: return this Aura to its owner's hand" activated
-//! ability is wired. GAP: "choose a color" + "protection from the chosen
-//! color" — Protection is not in the usable keyword surface and there is
-//! no attached chosen-color protection builder.
+//! The color is asked for by `Effect::ChooseColor` on the ETB trigger, and
+//! the answer installs the protection on the enchanted creature while the
+//! Aura stays (`ChoiceFollowUp::AttachProtectionFromChosenColor`, which
+//! doesn't remove this Aura). The return-to-hand ability is wired.
 
+use arcana_core::actions::{ChoiceFollowUp, ChosenColorProtectionExemption};
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -20,7 +21,7 @@ use arcana_core::registry::{
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
-    TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -45,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: |_, _, _| Vec::new(),
+                effect: etb_choose_color,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -65,6 +66,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: return_self,
             }),
     )
+}
+
+fn etb_choose_color(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ChooseColor {
+        chooser: trig.controller,
+        follow_up: Box::new(ChoiceFollowUp::AttachProtectionFromChosenColor {
+            source: trig.source,
+            exemption: ChosenColorProtectionExemption::SourceAura,
+        }),
+    }]
 }
 
 fn return_self(

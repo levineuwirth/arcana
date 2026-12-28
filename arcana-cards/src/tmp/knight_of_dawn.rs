@@ -4,9 +4,8 @@
 //! "{W}{W}: This creature gains protection from the color of your choice until end
 //! of turn."
 //!
-//! First strike is expressible. The protection-granting activated ability is GAP'd:
-//! Protection is not in the permitted keyword surface, and there is no
-//! choose-a-color-then-grant-protection effect available.
+//! First strike is a keyword. The protection is left out: see the note at the
+//! effect.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -61,7 +60,10 @@ fn grant_protection_gap(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice" — Protection keyword is
-    // not in the permitted surface, and no choose-color-then-grant-protection effect.
+    // GAP: "gains protection from the color of your choice until end of turn"
+    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
+    // the chosen color's protection only to the creature an Aura is attached
+    // to (`AttachProtectionFromChosenColor`); nothing gives it to the source
+    // until end of turn.
     Vec::new()
 }

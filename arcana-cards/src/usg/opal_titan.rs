@@ -10,7 +10,8 @@
 //! afterwards, so the "if this permanent is an enchantment" check keeps
 //! it from waking twice.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::events::GameEvent;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
@@ -56,13 +57,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "…it becomes a 4/4 Giant creature with protection from each of that
 /// spell's colors."
 fn animate_titan(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "protection from each of that spell's colors" is not
-    // expressible (no protection grant and no accessor for the
-    // triggering spell's colors).
+    // "…protection from each of that spell's colors": the spell is on the
+    // stack below this trigger, or its last known colors are read.
+    let colors = match &trig.trigger_event {
+        GameEvent::SpellCast { object_id, .. } => state.compute_characteristics(*object_id)
+            .map(|c| c.colors)
+            .or_else(|| state.last_known_characteristics(*object_id).map(|c| c.colors)),
+        _ => None,
+    }.unwrap_or_default();
     // Its card types are set to creature and its creature types to
     // Giant: it is no enchantment afterwards (CR 205.1a).
     let mut kinds = SubtypeSet::default();
@@ -87,6 +93,13 @@ fn animate_titan(
             duration: Duration::WhileSourceOnBattlefield,
         },
     ]
+    .into_iter()
+    .chain(colors.iter().map(|color| Effect::GrantKeyword {
+        target: trig.source,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(color)),
+        duration: Duration::WhileSourceOnBattlefield,
+    }))
+    .collect()
 }
 
 /// "…if this permanent is an enchantment…"

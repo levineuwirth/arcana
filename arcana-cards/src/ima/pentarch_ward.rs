@@ -5,12 +5,13 @@
 //!  enters, draw a card. Enchanted creature has protection from the chosen
 //!  color."
 //!
-//! The ETB trigger draws a card (the "when this Aura enters, draw a card"
-//! clause).
-//! GAP: "choose a color" + "protection from the chosen color" — there is no
-//! chosen-color ProtectionQuality variant; the dynamic-color protection is
-//! not expressible.
+//! The ETB trigger draws a card, then asks for the color with
+//! `Effect::ChooseColor`; the answer installs the protection on the enchanted
+//! creature while the Aura stays
+//! (`ChoiceFollowUp::AttachProtectionFromChosenColor`, which doesn't remove
+//! this Aura).
 
+use arcana_core::actions::{ChoiceFollowUp, ChosenColorProtectionExemption};
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -56,11 +57,14 @@ fn etb_draw(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "choose a color" + "protection from the chosen color" — no
-    // chosen-color ProtectionQuality variant; dynamic-color protection
-    // not expressible.
-    vec![Effect::DrawCards {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![
+        Effect::DrawCards { player: trig.controller, count: 1 },
+        Effect::ChooseColor {
+            chooser: trig.controller,
+            follow_up: Box::new(ChoiceFollowUp::AttachProtectionFromChosenColor {
+                source: trig.source,
+                exemption: ChosenColorProtectionExemption::SourceAura,
+            }),
+        },
+    ]
 }
