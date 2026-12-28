@@ -1,15 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Storm Sculptor — `{3}{U}` 3/2 Merfolk Wizard.
-//! This creature can't be blocked. (Static; modeled as an ETB trigger
-//! applying CantBeBlocked to itself.)
+//! This creature can't be blocked. (A printed static.)
 //! When this creature enters, return a creature you control to its owner's
 //! hand. (Modeled as a targeted bounce of a creature you control.)
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -41,17 +40,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: make_unblockable,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(unblockable)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -68,13 +66,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn make_unblockable(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn bounce_creature_you_control(

@@ -6,15 +6,15 @@
 //!  Enchanted permanent can't attack or block, and its activated
 //!  abilities can't be activated unless they're mana abilities."
 //!
-//! On ETB the controller gains 4 life. The restriction is the Pacifism
-//! pair (attached_cant_attack + attached_cant_block). The "activated
-//! abilities can't be activated unless mana abilities" clause is a GAP
-//! (no attached ability-lock builder).
+//! On ETB the controller gains 4 life. The restriction is the Pacifism pair
+//! (attached_cant_attack + attached_cant_block), a printed static. The
+//! "activated abilities can't be activated unless mana abilities" clause is a
+//! GAP (no attached ability-lock builder).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
@@ -37,8 +37,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted permanent can't attack or block, and its activated abilities
+    // can't be activated unless they're mana abilities."
+    let restriction = vec![
+        ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(restriction)
             .with_enchant(TargetFilter::Permanent(ObjectFilter::permanent()))
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -63,18 +70,6 @@ fn etb_install(
         Effect::GainLife {
             player: trig.controller,
             amount: 4,
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
         },
     ]
 }

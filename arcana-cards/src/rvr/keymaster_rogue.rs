@@ -5,9 +5,9 @@
 //! When this creature enters, return a creature you control to its owner's hand.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -35,14 +35,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            // "This creature can't be blocked" — static, applied to self.
+            .with_static(unblockable)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
-                effect: etb_unblockable_and_bounce,
+                effect: etb_bounce,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -50,25 +57,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_unblockable_and_bounce(
+fn etb_bounce(
     state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // ETB: return a creature you control to its owner's hand.
-    // The static "can't be blocked" is folded in here as a self-targeting,
-    // while-on-battlefield CantBeBlocked (engine idiom for a creature's own
-    // unblockable static).
     let ids = script::ids_matching(
         state,
         &arcana_core::targets::ObjectFilter::creature()
             .controlled_by(ControllerConstraint::You),
         trig.controller,
     );
-    let mut out = vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }];
+    let mut out = Vec::new();
     // Return one creature you control (prefer one other than this; else self).
     if let Some(pick) = ids.iter().copied().find(|id| *id != trig.source).or_else(|| ids.first().copied()) {
         out.push(Effect::ReturnToHand { target: pick });

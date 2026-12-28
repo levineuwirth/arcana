@@ -3,7 +3,7 @@
 //! Suspicious Stowaway // Seafaring Werewolf (transforming DFC, layout "transform")
 //!
 //! Front face: Suspicious Stowaway — {1}{U} Creature — Human Rogue Werewolf, 1/1.
-//!   This creature can't be blocked. (static, own id, while on battlefield)
+//!   This creature can't be blocked. (a printed static, on both faces)
 //!   Whenever this creature deals combat damage to a player, draw a card, then discard a card.
 //!   Daybound (if a player casts no spells during their own turn, it becomes night next turn).
 //! Back face: Seafaring Werewolf — Creature — Werewolf, 2/1.
@@ -18,9 +18,11 @@
 
 use arcana_core::conditions;
 use arcana_core::effects::{DiscardChoice, Effect};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{
+    Duration, ContinuousEffect, SelfModification, SourceCondition, StaticAbilityDef, push_static_ability,
+};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, TargetFilter};
@@ -56,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let back_name = reg.interner_mut().intern("Seafaring Werewolf");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(werewolf);
-    let back = CardFace {
+    let mut back = CardFace {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
@@ -70,19 +72,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
+    // "This creature can't be blocked." Both faces print it.
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    push_static_ability(&mut back.characteristics, StaticAbilityDef::new(unblockable.clone()));
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(unblockable)
             .with_transform_back(back)
-            // Front "this creature can't be blocked" — static on its own id (ETB seeds it).
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: cant_be_blocked_self,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             // Front combat-damage trigger: draw a card, then discard a card.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -140,23 +141,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             // Face gating: 1/2/3 front-only, 4/5 back-only.
-            .with_trigger_face_gate(1, 0)
             .with_trigger_face_gate(2, 0)
             .with_trigger_face_gate(3, 0)
             .with_trigger_face_gate(4, 1)
             .with_trigger_face_gate(5, 1),
     )
-}
-
-fn cant_be_blocked_self(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn front_draw_discard(

@@ -12,10 +12,8 @@
 //! card in your graveyard has mayhem equal to its mana cost.
 //!
 //! # GAPs
-//! - "Norman Osborn can't be blocked" static ability: modeled as a triggered ability
-//!   that grants CantBeBlocked (no static layer for "can't be blocked" on entry).
-//!   Actually emitted as an ETB trigger granting CantBeBlocked with
-//!   Duration::WhileSourceOnBattlefield — best available approximation.
+//! - "Norman Osborn can't be blocked" is a printed static of the front face
+//!   (`WhileSourceShowsFace(0)`).
 //! - Connive: draw + discard modeled; the +1/+1 counter conditional on what was
 //!   discarded is not expressible (discard content not observable post-discard).
 //! - `{1}{U}{B}{R}`: Transform (sorcery speed) — activated ability not modeled
@@ -27,9 +25,9 @@
 //!   KeywordAbility enum — not emitted.
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
@@ -92,20 +90,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
+    // "Norman Osborn can't be blocked." The front face's.
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceShowsFace(0),
+    )];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(unblockable)
             .with_mdfc_back(back)
-            // Front face: "Norman Osborn can't be blocked" — static effect
-            // approximated as an ETB trigger granting CantBeBlocked
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_cant_be_blocked,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             // Front face: "Whenever Norman Osborn deals combat damage to a player, he connives"
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -123,17 +118,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         // GAP: {1}{U}{B}{R}: Transform Norman Osborn (sorcery speed) —
         // activated ability not modeled in MDFC shape.
     )
-}
-
-fn etb_cant_be_blocked(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn connive_trigger(

@@ -5,23 +5,17 @@
 //! in addition to its other types. Its toughness becomes its loyalty.
 //! It can't block and gains [loyalty abilities]."
 //!
-//! Expressible parts: add the Planeswalker type (`attached_types`) and
-//! `attached_cant_block`. GAP: "toughness becomes its loyalty" (no
-//! P/T→loyalty builder) and the granted loyalty abilities (no
+//! Expressible parts, as one printed static: add the Planeswalker type
+//! (`attached_types`) and `attached_cant_block`. GAP: "toughness becomes its
+//! loyalty" (no P/T→loyalty builder) and the granted loyalty abilities (no
 //! demonstrated form for granting loyalty abilities to a host).
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Planeswalkerificate");
@@ -36,44 +30,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_enchant(TargetFilter::Permanent(
-                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            ))
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
-    )
-}
-
-fn etb_install(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
+    // "Enchanted creature is a planeswalker in addition to its other types. [...] It
+    // can't block [...]"
+    let restriction = vec![
+        ContinuousEffect::attached_types(
+            NULL_OBJECT_ID,
+            TypeLine::PLANESWALKER.into(),
+            Duration::WhileSourceOnBattlefield,
+        ),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     // GAP: "toughness becomes its loyalty" (no P/T→loyalty builder) and
     // the granted +1 / −1 / −X loyalty abilities (no host-loyalty-grant
     // form). Only the type-add and can't-block are expressed.
-    vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_types(
-                trig.source,
-                TypeLine::PLANESWALKER.into(),
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_static(restriction)
+            .with_enchant(TargetFilter::Permanent(
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+            )),
+    )
 }

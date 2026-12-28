@@ -840,9 +840,15 @@ pub fn block_this_turn_reason(oracle: &str, source: &str) -> Option<String> {
 /// printed static (A1.5mq). A printed static is on from every way in, can't
 /// be countered, and goes when the permanent loses its abilities; an enters
 /// trigger that installs the restriction is none of those. Read: a sentence
-/// that is the subject and the restriction and nothing more. Not read: a
-/// turn, a condition, a target, the other side named ("can't block it",
-/// "by Walls"), a level, and a quoted ability nothing is created with.
+/// that is the subject and the restriction and nothing more, or with one of
+/// four things the check passes over: an ability word in front ("Wraith
+/// Form — "), ", and its activated abilities can't be activated" behind (with
+/// or without "unless they're mana abilities"), " and has" a keyword or a
+/// quoted ability behind, and a third thing the creature can't do ("can't
+/// attack, block, or crew Vehicles", "or transform"). Not read: a turn, a
+/// condition, a target, the other side named ("can't block it", "by Walls"),
+/// a level, a quoted ability nothing is created with, and a subject that is
+/// "it" (Planeswalkerificate's "It can't block and has …").
 pub fn static_block_reason(name: &str, oracle: &str, source: &str) -> Option<String> {
     const NOT_PLAIN: [&str; 17] = ["this turn", "this combat", "until", "as long as", "unless",
         "during", "when", " if ", "except", ":", "•", "—", "target", " may ", "instead", "would",
@@ -855,14 +861,33 @@ pub fn static_block_reason(name: &str, oracle: &str, source: &str) -> Option<Str
     // (subject, can't be blocked, can't block, can't attack) of a sentence
     // that says only that.
     let read = |sentence: &str| -> Option<(String, bool, bool, bool)> {
-        let s = format!(" {} ", sentence.trim().trim_end_matches(['.', ',']).trim());
+        let said = sentence.trim().trim_end_matches(['.', ',']).trim();
+        // An ability word names the ability and changes nothing. A chapter
+        // number is not one.
+        let said = match said.split_once(" — ") {
+            Some((word, rest)) if !["i", "ii", "iii", "iv", "v", "vi"].contains(&word)
+                && word.split(' ').count() <= 4
+                && word.chars().all(|c| c.is_alphabetic() || c == ' ' || c == '\'') => rest,
+            _ => said,
+        };
+        // Printed in the same sentence, and not this check's: the Arrest
+        // tail (cut first: one form has an "unless" of its own), a keyword,
+        // a quoted ability (the quotation is cut away).
+        let said = [", and its activated abilities can't be activated unless they're mana abilities",
+            ", and its activated abilities can't be activated"]
+            .iter().find_map(|tail| said.strip_suffix(tail)).unwrap_or(said);
+        let s = format!(" {said} ");
         if NOT_PLAIN.iter().any(|w| s.contains(w)) { return None; }
         let (subject, rest) = s.trim().split_once("can't ")?;
+        let rest = match rest.split_once(" and has") {
+            Some((rest, what)) if what.trim().split(' ').count() <= 2 => rest,
+            _ => rest,
+        };
         let (blocked, block, attack) = match rest {
             "be blocked" => (true, false, false),
             "block" => (false, true, false),
             "block and can't be blocked" => (true, true, false),
-            "attack or block" => (false, true, true),
+            "attack or block" | "attack, block, or crew vehicles" | "attack, block, or transform" => (false, true, true),
             _ => return None,
         };
         Some((subject.trim().trim_end_matches(" and").to_string(), blocked, block, attack))
@@ -870,7 +895,7 @@ pub fn static_block_reason(name: &str, oracle: &str, source: &str) -> Option<Str
     let whose = |subject: &str| -> Option<On> {
         const NOT_A_GROUP: [&str; 9] = ["it", "they", "that", "those", "the", "then", "you", "each", "its"];
         let first = subject.split(' ').next().unwrap_or("");
-        if ["enchanted creature", "equipped creature", "enchanted permanent"].iter().any(|a| subject.starts_with(a)) {
+        if ["enchanted creature", "equipped creature", "enchanted permanent", "enchanted artifact"].iter().any(|a| subject.starts_with(a)) {
             Some(On::Attached)
         } else if is_the_card_itself(subject, name) {
             Some(On::Itself)
@@ -1609,6 +1634,7 @@ mod tests {
         assert!(reason(mist, &card(&unblockable)).is_some());
         // Installed by an enters trigger: built, and not a printed static.
         let installed = format!("effect: |_, trig, _| vec![Effect::InstallContinuousEffect {{ effect: {unblockable} }}]");
+        let installed_form = || installed.clone();
         assert!(reason(infiltrator, &installed).is_some_and(|r| r.contains("outside `.with_static`")));
         // On what it is attached to.
         let attached = |b: &str| card(&format!("ContinuousEffect::{b}(NULL_OBJECT_ID, {W})"));
@@ -1620,6 +1646,38 @@ mod tests {
         let pacifism = "Enchant creature\nEnchanted creature can't attack or block.";
         assert!(reason(pacifism, &format!("{} {}", attached("attached_cant_attack"), attached("attached_cant_block"))).is_none());
         assert!(reason(pacifism, &attached("attached_cant_attack")).is_some());
+        // With the Arrest tail, a keyword, or an ability word in front: read all the same.
+        let pair = format!("{} {}", attached("attached_cant_attack"), attached("attached_cant_block"));
+        let arrest = "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated.";
+        assert!(reason(arrest, &pair).is_none());
+        assert!(reason(arrest, "CardDefinition::new(name, chars)").is_some_and(|r| r.contains("attached_cant_block(")));
+        assert!(reason(arrest, "effect: |_, trig, _| vec![Effect::InstallContinuousEffect { effect: ContinuousEffect::attached_cant_attack(trig.source, W) }, \
+            Effect::InstallContinuousEffect { effect: ContinuousEffect::attached_cant_block(trig.source, W) }]")
+            .is_some_and(|r| r.contains("outside `.with_static`")));
+        let cocoon = "Enchant artifact\nEnchanted artifact can't attack or block, and its activated abilities can't be activated.";
+        assert!(reason(cocoon, &pair).is_none());
+        assert!(reason(cocoon, &attached("attached_cant_block")).is_some());
+        let shackles = "Enchant creature\nEnchanted creature can't block, and its activated abilities can't be activated.\n{S}: Enchanted creature gains defender until end of turn.";
+        assert!(reason(shackles, &attached("attached_cant_block")).is_none());
+        assert!(reason(shackles, "CardDefinition::new(name, chars)").is_some());
+        let fetters = "Enchant permanent\nWhen this Aura enters, you gain 4 life.\nEnchanted permanent can't attack or block, and its activated abilities can't be activated unless they're mana abilities.";
+        assert!(reason(fetters, &pair).is_none());
+        assert!(reason(fetters, &attached("attached_cant_attack")).is_some());
+        let revoke = "Enchant creature\nEnchanted creature can't attack, block, or crew Vehicles.";
+        assert!(reason(revoke, &pair).is_none());
+        assert!(reason(revoke, "CardDefinition::new(name, chars)").is_some_and(|r| r.contains("attached_cant_")));
+        let moonsilver = "Enchant creature\nEnchanted creature can't attack, block, or transform.";
+        assert!(reason(moonsilver, &pair).is_none());
+        assert!(reason(moonsilver, &attached("attached_cant_block")).is_some());
+        let bubble = "Enchant creature\nEnchanted creature can't be blocked and has shroud.";
+        assert!(reason(bubble, &attached("attached_cant_be_blocked")).is_none());
+        assert!(reason(bubble, &attached("attached_keyword")).is_some_and(|r| r.contains("attached_cant_be_blocked(")));
+        let granted = "Enchant creature\nEnchanted creature can't block and has \"{T}: This creature deals 1 damage to any target.\"";
+        assert!(reason(granted, &attached("attached_cant_block")).is_none());
+        assert!(reason(granted, "CardDefinition::new(name, chars)").is_some());
+        let wraith = "Wraith Form — This creature can't be blocked.\nWhenever this creature deals combat damage to a player, draw a card.";
+        assert!(reason(wraith, &card(&unblockable)).is_none());
+        assert!(reason(wraith, &installed_form()).is_some_and(|r| r.contains("outside `.with_static`")));
         // On a group.
         let group = |b: &str| card(&format!("ContinuousEffect::{b}(NULL_OBJECT_ID, filter, {W})"));
         assert!(reason("Untapped creatures can't block.", &group("filtered_cant_block")).is_none());
@@ -1661,6 +1719,10 @@ mod tests {
             "Whenever this creature attacks, it gets +1/+0. It can't be blocked.",
             "Creatures you control have \"This creature can't block.\"",
             "Skulk (This creature can't be blocked.)",
+            "III — Creatures can't block.",
+            "Threshold — This creature can't be blocked as long as seven or more cards are in your graveyard.",
+            "Enchanted creature can't block and has first strike and trample as long as it's red.",
+            "It can't block and has \"0: Draw a card.\"",
             "Level up {1}\nLEVEL 3+\nThis creature can't be blocked."] {
             assert!(reason(says, "CardDefinition::new(name, chars)").is_none(), "{says}");
         }
@@ -1670,6 +1732,13 @@ mod tests {
         assert!(catalog("Voracious Vermin", vermin, include_str!("../../arcana-cards/src/woe/voracious_vermin.rs")).is_none());
         assert!(catalog("Copper Carapace", carapace, include_str!("../../arcana-cards/src/mm2/copper_carapace.rs")).is_none());
         assert!(catalog("Kulrath Knight", knight, include_str!("../../arcana-cards/src/ecc/kulrath_knight.rs")).is_none());
+        assert!(catalog("Arrest", arrest, include_str!("../../arcana-cards/src/mm2/arrest.rs")).is_none());
+        assert!(catalog("Stasis Cocoon", cocoon, include_str!("../../arcana-cards/src/s5dn/stasis_cocoon.rs")).is_none());
+        assert!(catalog("Gelid Shackles", shackles, include_str!("../../arcana-cards/src/csp/gelid_shackles.rs")).is_none());
+        assert!(catalog("Protective Bubble", bubble, include_str!("../../arcana-cards/src/lrw/protective_bubble.rs")).is_none());
+        assert!(catalog("Canoptek Wraith", wraith, include_str!("../../arcana-cards/src/s40k/canoptek_wraith.rs")).is_none());
+        assert!(catalog("Faith's Fetters", fetters, include_str!("../../arcana-cards/src/rvr/faith_s_fetters.rs")).is_none());
+        assert!(catalog("Revoke Privileges", revoke, include_str!("../../arcana-cards/src/kld/revoke_privileges.rs")).is_none());
     }
 
     /// `this_object()` in a "can't block" static does not clear a damage

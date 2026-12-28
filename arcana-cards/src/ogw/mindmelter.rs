@@ -6,28 +6,23 @@
 //! {3}{C}: Target opponent exiles a card from their hand. Activate only as a
 //! sorcery."
 //!
-//! Devoid sets the card colorless. "Can't be blocked" is wired as a
-//! self-targeted `Effect::CantBeBlocked` with `WhileSourceOnBattlefield`,
-//! installed by an ETB trigger (the canonical static-evasion idiom). The
+//! Devoid sets the card colorless. "This creature can't be blocked" is a
+//! printed static. The
 //! activated ability keeps its `{3}{C}` cost and opponent target, but its
 //! effect ("that opponent exiles a card from their hand") is GAP'd — there is
 //! no exile-a-card-from-hand primitive.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, TargetCount, TargetFilter, TargetRequirement};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mindmelter");
@@ -48,17 +43,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: install_cant_be_blocked,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(unblockable)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{C}: Target opponent exiles a card from their hand. \
                        Activate only as a sorcery."
@@ -81,17 +75,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: opponent_exiles_from_hand,
             }),
     )
-}
-
-fn install_cant_be_blocked(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn opponent_exiles_from_hand(

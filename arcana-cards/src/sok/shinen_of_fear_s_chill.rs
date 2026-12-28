@@ -6,26 +6,20 @@
 //! Channel — {1}{B}, Discard this card: Target creature can't block this
 //! turn.
 //!
-//! The "can't block" static is modeled as an ETB-applied
-//! `Effect::ForbidBlocking` on the creature itself for as long as it is on
-//! the battlefield. Channel is wired as a hand-activated ability whose cost
-//! discards this card.
+//! "This creature can't block" is a printed static. Channel is wired as a
+//! hand-activated ability whose cost discards this card.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::{TargetChoice, TargetRequirement, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shinen of Fear's Chill");
@@ -44,17 +38,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: cant_block_self,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(cant_block)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Channel — {1}{B}, Discard this card: Target creature can't block this turn.".into(),
                 cost: ActivationCost {
@@ -71,17 +63,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: channel_forbid_block,
             }),
     )
-}
-
-fn cant_block_self(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::ForbidBlocking {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn channel_forbid_block(

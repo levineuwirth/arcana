@@ -4,14 +4,15 @@
 //! "Enchant creature. Enchanted creature can't attack or block.
 //!  {2}{W}: Exile enchanted creature."
 //!
-//! ETB installs `attached_cant_attack` + `attached_cant_block` (Pacifism
-//! pattern) plus a host-granted "{2}{W}: Exile enchanted creature"
-//! activated ability whose cost/effect run against the host (`ctx.source`).
+//! `attached_cant_attack` + `attached_cant_block` (Pacifism pattern) are a
+//! printed static. The ETB installs a host-granted "{2}{W}: Exile enchanted
+//! creature" activated ability whose cost/effect run against the host
+//! (`ctx.source`).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -37,8 +38,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack or block."
+    let restriction = vec![
+        ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(restriction)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -58,18 +65,6 @@ fn etb_install(
     _: &CardRegistry,
 ) -> Vec<Effect> {
     vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_activated(
                 trig.source,

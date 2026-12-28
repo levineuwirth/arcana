@@ -8,12 +8,23 @@
 //! had no static for it. It has: a printed static (`with_static`), installed
 //! as the permanent enters by any route, and lost with the permanent's
 //! abilities. Each row says which restriction (`cb` can't block, `cbb` can't
-//! be blocked, `cb+cbb` both) and where it is printed:
+//! be blocked, `cb+cbb` both, `cab` can't attack or block) and where it is
+//! printed:
 //!
 //! - `self`: on the creature;
 //! - `back`, `front`: on one face of a two-faced card, `faces` on both;
-//! - `attached`: on the creature an Aura or Equipment is attached to;
+//! - `modal front`: on the front face of a modal double-faced card, which is
+//!   cast as one face or the other;
+//! - `attached`: on the creature an Aura or Equipment is attached to. The
+//!   fourth column is what the same sentence also gives that creature: a
+//!   change to power and toughness, `shroud`, the `planeswalker` type, or
+//!   `Spirit` as its only creature type;
 //! - `token`: on a token the card makes, named in the fourth column.
+//!
+//! Half of the rows are cards that installed the restriction from an enters
+//! trigger (part B of the sweep). The table puts each card on the battlefield
+//! with its printed statics and no trigger, so those rows fail on the old
+//! files.
 //!
 //! The table test reads from the game who can't be blocked, can't block and
 //! can't attack. It must be what the row says and nothing more. The tests
@@ -22,9 +33,9 @@
 
 use std::sync::OnceLock;
 
-use arcana_core::actions::Action;
+use arcana_core::actions::{Action, CastModifier};
 use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -32,12 +43,13 @@ use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::{ManaCost, ManaCostComponent as Pip, ManaUnit};
 use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{ActivationContext, CardRegistry};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement, TargetSelection};
 use arcana_core::triggers::PendingTrigger;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SubtypeSet};
+use arcana_core::types::{Color, CounterKind, ManaColor, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 const LIST: &str = include_str!("static_blocking.tsv");
@@ -93,6 +105,7 @@ fn printed(kind: &str) -> Held {
         "cb" => (false, true, false),
         "cbb" => (true, false, false),
         "cb+cbb" => (true, true, false),
+        "cab" => (false, true, true),
         other => panic!("no such restriction: {other}"),
     }
 }
@@ -128,10 +141,10 @@ fn rows(on: &[&str]) -> Vec<(&'static str, &'static str, &'static str, Option<&'
 
 #[test]
 fn the_list_is_whole() {
-    assert_eq!(LIST.lines().count(), 112);
+    assert_eq!(LIST.lines().count(), 221);
     let count = |on: &str| rows(&[on]).len();
-    assert_eq!([count("self"), count("token"), count("attached"), count("back"), count("front"), count("faces")],
-        [68, 32, 6, 4, 1, 1]);
+    assert_eq!([count("self"), count("token"), count("attached"), count("back"), count("front"), count("faces"),
+        count("modal front")], [118, 32, 63, 4, 1, 2, 1]);
 }
 
 #[test]
@@ -199,7 +212,7 @@ fn a_card_that_enters_transformed_has_the_back_face_static() {
 #[test]
 fn an_attached_static_follows_what_it_is_attached_to() {
     let mut wrong = Vec::new();
-    for (name, kind, _, _) in rows(&["attached"]) {
+    for (name, kind, _, also) in rows(&["attached"]) {
         let (mut s, mine, theirs) = board(0);
         let card = enter(&mut s, 0, name);
         let alone = [mine, theirs].map(|id| held(&s, id));
@@ -219,6 +232,24 @@ fn an_attached_static_follows_what_it_is_attached_to() {
         let got = [alone, on_theirs, on_mine];
         if got != [[FREE, FREE], [FREE, p], [p, FREE]] {
             wrong.push(format!("{name}: mine and theirs, unattached, on theirs, on mine {got:?}"));
+        }
+        // What the same sentence also gives the creature it is on, and no other.
+        let Some(also) = also else { continue; };
+        let has = |s: &GameState, id: ObjectId| {
+            let c = s.compute_characteristics(id).expect("on the battlefield");
+            match also {
+                "shroud" => c.keywords.contains(&KeywordAbility::Shroud),
+                "planeswalker" => c.types.0 & TypeLine::PLANESWALKER != 0,
+                "Spirit" => c.subtypes.0.iter().copied().collect::<Vec<_>>() == vec![sym("Spirit")],
+                pt => {
+                    let (p, t) = pt.split_once('/').unwrap_or_else(|| panic!("{name}: {pt}"));
+                    let (p, t): (i32, i32) = (p.parse().expect("power"), t.parse().expect("toughness"));
+                    (script::power_of(s, id), script::toughness_of(s, id)) == (2 + p, 2 + t)
+                }
+            }
+        };
+        if !has(&s, mine) || has(&s, theirs) {
+            wrong.push(format!("{name}: {also} on mine {}, on theirs {}", has(&s, mine), has(&s, theirs)));
         }
     }
     assert!(wrong.is_empty(), "{} wrong: {wrong:#?}", wrong.len());
@@ -449,6 +480,44 @@ fn varchild_holds_their_survivors_from_blocking() {
 }
 
 // ---------------------------------------------------------------------------
+/// Every creature, and one that comes later; none once the enchantment is gone.
+#[test]
+fn bedlam_holds_every_creature_from_blocking() {
+    for me in 0..2 {
+        let (mut s, mine, theirs) = board(me);
+        let bedlam = enter(&mut s, me, "Bedlam");
+        let later = put(&mut s, 1 - me, Zone::Battlefield, "Savannah Lions");
+        assert_eq!([mine, theirs, later].map(|id| held(&s, id)), [printed("cb"); 3], "seat {me}");
+        gone(&mut s, bedlam, &[mine, theirs, later]);
+    }
+}
+
+/// "White creatures and blue creatures can't block": one ability, two colors,
+/// whoever controls them. A green creature blocks.
+#[test]
+fn magistrates_veto_holds_white_and_blue_creatures() {
+    for me in 0..2 {
+        let (mut s, mine, theirs) = board(me);
+        let veto = enter(&mut s, me, "Magistrate's Veto");
+        let white = put(&mut s, me, Zone::Battlefield, "Savannah Lions");
+        let blue = put(&mut s, 1 - me, Zone::Battlefield, "Merfolk of the Pearl Trident");
+        assert_eq!([white, blue, mine, theirs].map(|id| held(&s, id)), [printed("cb"), printed("cb"), FREE, FREE], "seat {me}");
+        gone(&mut s, veto, &[white, blue, mine, theirs]);
+    }
+}
+
+/// "Black creatures can't attack or block", whoever controls them.
+#[test]
+fn light_of_day_holds_black_creatures() {
+    for me in 0..2 {
+        let (mut s, mine, theirs) = board(me);
+        let light = enter(&mut s, me, "Light of Day");
+        let black = [me, 1 - me].map(|p| put(&mut s, p, Zone::Battlefield, "Walking Corpse"));
+        assert_eq!([black[0], black[1], mine, theirs].map(|id| held(&s, id)), [printed("cab"), printed("cab"), FREE, FREE], "seat {me}");
+        gone(&mut s, light, &[black[0], black[1], mine, theirs]);
+    }
+}
+
 // Played through
 // ---------------------------------------------------------------------------
 
@@ -467,6 +536,8 @@ fn pay_for(s: &mut GameState, me: PlayerId, cost: &str) {
             Pip::Generic(n) => (ManaColor::Colorless, *n),
             Pip::Colored(Color::Black) => (ManaColor::Black, 1),
             Pip::Colored(Color::Blue) => (ManaColor::Blue, 1),
+            Pip::Colored(Color::White) => (ManaColor::White, 1),
+            Pip::Colored(Color::Red) => (ManaColor::Red, 1),
             other => panic!("not paid for here: {other:?}"),
         };
         for _ in 0..n { s.player_mut(me).mana_pool.add(ManaUnit::plain(color, NULL_OBJECT_ID)); }
@@ -482,14 +553,29 @@ fn resolve(mut s: GameState) -> GameState {
     panic!("the stack never emptied: {:?}", s.stack);
 }
 
-/// `me` casts `name` from hand at `at`, and it and what it triggers resolve.
-fn cast(mut s: GameState, me: PlayerId, name: &str, cost: &str, at: &[TargetChoice]) -> GameState {
+/// `me` casts `name` from hand at `at`: the spell is on the stack.
+fn cast_only(mut s: GameState, me: PlayerId, name: &str, cost: &str, at: &[TargetChoice]) -> GameState {
     let spell = put(&mut s, me, Zone::Hand(me), name);
     pay_for(&mut s, me, cost);
-    let s = resolve(act(s, "the spell", |a| matches!(a, Action::CastSpell { object_id, targets, .. }
-        if *object_id == spell && targets.targets == at)));
+    act(s, "the spell", |a| matches!(a, Action::CastSpell { object_id, targets, .. }
+        if *object_id == spell && targets.targets == at))
+}
+
+/// `me` casts `name` from hand at `at`, and it and what it triggers resolve.
+fn cast(s: GameState, me: PlayerId, name: &str, cost: &str, at: &[TargetChoice]) -> GameState {
+    let s = resolve(cast_only(s, me, name, cost, at));
     assert!(s.stack.is_empty() && s.pending_choice.is_none(), "{name} resolved");
     s
+}
+
+/// Players pass until the permanent `name` is on the battlefield: its spell
+/// has resolved and nothing after it has.
+fn until_entered(mut s: GameState, name: &str) -> GameState {
+    for _ in 0..4 {
+        if !named(&s, name).is_empty() { return s; }
+        s = act(s, "a pass", |a| a.is_pass());
+    }
+    panic!("{name} never entered: {:?}", s.stack);
 }
 
 fn named(s: &GameState, name: &str) -> Vec<ObjectId> {
@@ -595,4 +681,67 @@ fn an_aura_cast_on_a_creature_makes_it_unblockable() {
     assert_eq!(held(&s, mine), printed("cbb"));
     Effect::DestroyPermanent { target: tunnel }.execute(&mut s);
     assert_eq!(held(&s, mine), FREE);
+}
+
+/// Pious Interdiction prints an enters trigger of its own (gain 2 life), and
+/// the trigger stays. The restriction is not part of it: the creature is held
+/// while the trigger is still on the stack.
+#[test]
+fn an_aura_holds_its_creature_before_its_enters_trigger_resolves() {
+    let (s, mine, theirs) = board(0);
+    let s = until_entered(cast_only(s, 0, "Pious Interdiction", "{3}{W}", &[TargetChoice::Object(theirs)]), "Pious Interdiction");
+    assert_eq!(s.stack.len(), 1, "its enters trigger is on the stack");
+    assert_eq!(s.player(0).life, 20, "which has not resolved");
+    assert_eq!([mine, theirs].map(|id| held(&s, id)), [FREE, printed("cab")]);
+    let s = resolve(s);
+    assert_eq!(s.player(0).life, 22, "the trigger gains 2 life");
+    assert_eq!([mine, theirs].map(|id| held(&s, id)), [FREE, printed("cab")]);
+}
+
+/// Keymaster Rogue's enters trigger returns a creature and no longer makes
+/// the Rogue unblockable: it is, from the moment it is on the battlefield.
+#[test]
+fn keymaster_rogue_is_unblockable_before_its_enters_trigger_resolves() {
+    let (s, mine, _) = board(0);
+    let s = until_entered(cast_only(s, 0, "Keymaster Rogue", "{3}{U}", &[]), "Keymaster Rogue");
+    let rogue = named(&s, "Keymaster Rogue")[0];
+    assert_eq!(s.stack.len(), 1, "its enters trigger is on the stack");
+    assert_eq!(held(&s, rogue), printed("cbb"));
+    let s = resolve(s);
+    assert!(s.stack.is_empty() && s.pending_choice.is_none(), "the trigger resolved");
+    assert!(s.objects.get(mine).is_none_or(|o| !o.zone.is_battlefield()), "the trigger returned the other creature");
+    assert_eq!(s.objects.objects_in_zone(Zone::Hand(0)).count(), 1, "to its owner's hand");
+    assert_eq!(held(&s, rogue), printed("cbb"));
+}
+
+/// Norman Osborn prints the sentence and Green Goblin, the other face of the
+/// modal double-faced card, does not: cast as Green Goblin, the permanent
+/// never shows the face that has it.
+#[test]
+fn norman_osborn_is_unblockable_and_green_goblin_is_not() {
+    assert_eq!(rows(&["modal front"]).iter().map(|r| (r.0, r.1)).collect::<Vec<_>>(), vec![("Norman Osborn", "cbb")]);
+    let (s, _, _) = board(0);
+    let s = cast(s, 0, "Norman Osborn", "{1}{U}", &[]);
+    assert_eq!(held(&s, named(&s, "Norman Osborn")[0]), printed("cbb"));
+
+    let (mut s, _, _) = board(0);
+    let card = put(&mut s, 0, Zone::Hand(0), "Norman Osborn");
+    pay_for(&mut s, 0, "{1}{U}{B}{R}");
+    let s = resolve(act(s, "Green Goblin", |a| matches!(a,
+        Action::CastSpell { object_id, cast_modifier: CastModifier::MdfcBack, .. } if *object_id == card)));
+    assert!(named(&s, "Norman Osborn").is_empty());
+    assert_eq!(held(&s, named(&s, "Green Goblin")[0]), FREE);
+}
+
+/// Faith's Fetters' enters trigger gains 4 life and nothing more: the
+/// permanent is held while the trigger is on the stack.
+#[test]
+fn faiths_fetters_holds_its_permanent_and_its_trigger_gains_life() {
+    let (s, mine, theirs) = board(0);
+    let s = until_entered(cast_only(s, 0, "Faith's Fetters", "{3}{W}", &[TargetChoice::Object(theirs)]), "Faith's Fetters");
+    assert_eq!((s.stack.len(), s.player(0).life), (1, 20), "its enters trigger is on the stack");
+    assert_eq!([mine, theirs].map(|id| held(&s, id)), [FREE, printed("cab")]);
+    let s = resolve(s);
+    assert_eq!(s.player(0).life, 24);
+    assert_eq!([mine, theirs].map(|id| held(&s, id)), [FREE, printed("cab")]);
 }

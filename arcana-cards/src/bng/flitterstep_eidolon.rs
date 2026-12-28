@@ -1,26 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Flitterstep Eidolon — `{1}{U}` 1/1 Enchantment Creature — Spirit.
-//! "This creature can't be blocked." (modeled as a self-targeting
-//! continuous effect installed on entry).
+//! "This creature can't be blocked." (a printed static).
 //!
 //! GAP: "Bestow {5}{U}" — `Bestow` is not in the usable `KeywordAbility`
 //! surface; the alternate aura-cast mode is not modeled. Omitted.
-//! GAP: "Enchanted creature gets +1/+1 and can't be blocked." — the
-//! bestow/aura-attached static buff is only relevant in the (unmodeled)
-//! aura mode; not expressible. Omitted.
+//!
+//! "Enchanted creature gets +1/+1 and can't be blocked." — a second printed
+//! static (`attached_pt` + `attached_cant_be_blocked`), inert until the
+//! bestowed mode exists: it reads what this permanent is attached to.
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Flitterstep Eidolon");
@@ -39,29 +33,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    // "Enchanted creature gets +1/+1 and can't be blocked." Both parts follow the
+    // creature this is attached to, so they do nothing until Bestow is modeled.
+    let bestowed = vec![
+        ContinuousEffect::attached_pt(NULL_OBJECT_ID, 1, 1, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_be_blocked(
+            NULL_OBJECT_ID,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ];
     reg.register(
-        CardDefinition::new(name, chars)
-            // "This creature can't be blocked." — installed as a
-            // while-on-battlefield self-targeting continuous effect.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: make_unblockable,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+        CardDefinition::new(name, chars).with_static(unblockable).with_static(bestowed),
     )
-}
-
-fn make_unblockable(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
