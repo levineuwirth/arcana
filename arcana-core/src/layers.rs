@@ -29,11 +29,12 @@
 //!
 //! Within each layer, effects are sorted by **timestamp** (the order
 //! they were created), except that one that **depends** on another waits
-//! for it (CR 613.8). Two kinds of dependency are built: control effects
-//! (layer 2, `control.rs`), and in layer 6 an effect on creatures "with
-//! flanking" or another keyword, which waits for what gives or takes that
-//! keyword. Elsewhere, as in layer 4, dependent effects still go by
-//! timestamp.
+//! for it (CR 613.8). Three kinds of dependency are built: control effects
+//! (layer 2, `control.rs`); in layer 4 an effect on lands, Forests or other
+//! permanents of a type, which waits for what gives or takes that type; and
+//! in layer 6 the same for creatures "with flanking" or another keyword. An
+//! effect that ends another's ability in its own layer, as setting a land's
+//! type does (CR 305.7), is not among them.
 //!
 //! # Scope
 //!
@@ -2486,15 +2487,41 @@ impl ContinuousEffectKind {
         }
     }
 
-    /// Does the effect give or take abilities by a filter that asks for a
-    /// keyword? One that doesn't apply in the layers, as a restriction
-    /// doesn't, is asked when all of them are done.
-    fn asks_for_keywords(&self) -> bool {
+    /// What an effect of layer 4 or 6 asks of an object before it applies.
+    /// One that doesn't apply in the layers, as a restriction doesn't, asks
+    /// when all of them are done.
+    fn asks(&self) -> Traits {
         match self {
-            Self::FilteredGrantKeyword { filter, .. }
+            Self::FilteredAddType { filter, .. }
+            | Self::FilteredAddSubtypes { filter, .. }
+            | Self::FilteredGrantKeyword { filter, .. }
             | Self::FilteredRemoveKeyword { filter, .. }
-            | Self::FilteredLoseAllAbilities { filter } => filter.asks_for_keywords(),
-            _ => false,
+            | Self::FilteredLoseAllAbilities { filter } => filter.asks(),
+            _ => Traits::default(),
+        }
+    }
+
+    /// What an effect of layer 4 or 6 can change of an object. A kind that
+    /// layer 4 doesn't know is taken to change every type.
+    fn changes(&self, layer: Layer) -> Traits {
+        let none = Traits::default();
+        if layer == Layer::L6Ability { return Traits { keywords: self.may_write_keywords(), ..none }; }
+        match self {
+            Self::AddType { types, .. }
+            | Self::FilteredAddType { types, .. }
+            | Self::AttachedCreatureAddTypes { types } => Traits { types: types.0, ..none },
+            Self::AddSubtypesTarget { .. }
+            | Self::AttachedCreatureAddSubtypes { .. }
+            | Self::FilteredAddSubtypes { .. }
+            | Self::SetCreatureTypesTarget { .. }
+            | Self::AttachedCreatureSetCreatureTypes { .. }
+            | Self::AttachedCreatureEveryCreatureType
+            | Self::SetLandTypesTarget { .. }
+            | Self::AttachedCreatureSetLandTypes { .. }
+            | Self::ConditionalSelf { modification: SelfModification::AddSubtypes(_), .. } =>
+                Traits { subtypes: true, ..none },
+            Self::AddSupertypesTarget { .. } => Traits { supertypes: true, ..none },
+            _ => Traits { types: u16::MAX, subtypes: true, supertypes: true, keywords: false },
         }
     }
 
@@ -2983,17 +3010,67 @@ fn gain_keyword(chars: &mut Characteristics, keyword: &KeywordAbility) {
     }
 }
 
-/// Effects in timestamp order, those of one ability together, each ability
-/// where its first effect stands.
-fn by_ability<'a>(effects: impl Iterator<Item = &'a ContinuousEffect>) -> Vec<Vec<&'a ContinuousEffect>> {
-    let mut abilities: Vec<Vec<&ContinuousEffect>> = Vec::new();
-    for e in effects {
-        match abilities.iter_mut().find(|parts| parts[0].of_one_ability(e)) {
-            Some(parts) => parts.push(e),
-            None => abilities.push(vec![e]),
-        }
+/// What of an object an effect asks, or can change: its card types (as
+/// [`TypeLine`] bits), subtypes, supertypes and keywords.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Traits {
+    pub types: u16,
+    pub subtypes: bool,
+    pub supertypes: bool,
+    pub keywords: bool,
+}
+
+impl Traits {
+    fn with(self, o: Self) -> Self {
+        Traits { types: self.types | o.types, subtypes: self.subtypes | o.subtypes,
+            supertypes: self.supertypes | o.supertypes, keywords: self.keywords | o.keywords }
     }
-    abilities
+
+    fn meet(self, o: Self) -> bool {
+        self.types & o.types != 0 || self.subtypes && o.subtypes
+            || self.supertypes && o.supertypes || self.keywords && o.keywords
+    }
+}
+
+/// Can one of these effects, all of `layer` and in timestamp order, change
+/// what another ability asked before it? If not, that order stands on every
+/// board: whatever an ability could wait for has come first.
+fn may_wait(here: &[&ContinuousEffect], layer: Layer) -> bool {
+    let mut later = Traits::default();
+    here.iter().enumerate().rev().any(|(i, a)| {
+        let asks = a.kind.asks();
+        let waits = asks.meet(later) && here[i + 1..].iter()
+            .any(|b| asks.meet(b.kind.changes(layer)) && !a.of_one_ability(b));
+        later = later.with(a.kind.changes(layer));
+        waits
+    })
+}
+
+/// One ability's effects of a layer, by their places in the list. They apply
+/// as one step.
+struct Step<'a> {
+    effects: Vec<(u32, &'a ContinuousEffect)>,
+    asks: Traits,
+    changes: Traits,
+}
+
+impl<'a> Step<'a> {
+    fn add(&mut self, i: u32, e: &'a ContinuousEffect) {
+        self.effects.push((i, e));
+        self.asks = self.asks.with(e.kind.asks());
+        self.changes = self.changes.with(e.kind.changes(e.layer));
+    }
+}
+
+/// Where one comes from an effect by going to what it waits for, and on.
+#[derive(PartialEq)]
+enum Waits {
+    /// Nowhere: it waits for nothing.
+    ForNothing,
+    /// To one that waits for nothing and so goes first.
+    ForAnother,
+    /// Round and round.
+    InLoops,
 }
 
 /// Of `n` effects in timestamp order, the one that applies next (CR 613.8b):
@@ -3001,22 +3078,37 @@ fn by_ability<'a>(effects: impl Iterator<Item = &'a ContinuousEffect>) -> Vec<Ve
 /// turn. `depends_on(a, b)` says whether `a` waits for `b` as things are now;
 /// ask again after each effect (CR 613.8c).
 pub(crate) fn next_by_dependency(n: usize, depends_on: impl Fn(usize, usize) -> bool) -> usize {
-    // Everything `i` waits for, directly or not.
-    let waits_for = |i: usize| {
-        let mut reached = vec![false; n];
-        let mut open = vec![i];
-        while let Some(a) = open.pop() {
-            for b in 0..n {
-                if !reached[b] && depends_on(a, b) {
-                    reached[b] = true;
-                    open.push(b);
-                }
+    // Marks what `a` waits for, directly or not, until one waits for nothing.
+    fn follow(a: usize, reached: &mut [bool], depends_on: &impl Fn(usize, usize) -> bool) -> Waits {
+        let mut waits = Waits::ForNothing;
+        for b in 0..reached.len() {
+            if (reached[b] && waits != Waits::ForNothing) || !depends_on(a, b) { continue; }
+            waits = Waits::InLoops;
+            if !std::mem::replace(&mut reached[b], true) && follow(b, reached, depends_on) != Waits::InLoops {
+                return Waits::ForAnother;
             }
         }
-        reached
+        waits
+    }
+    let from = |i: usize| {
+        let mut reached = vec![false; n];
+        (follow(i, &mut reached, &depends_on), reached)
     };
-    (0..n).find(|&i| waits_for(i).iter().enumerate().all(|(b, &waits)| !waits || waits_for(b)[i]))
-        .expect("a dependency that never ends is a loop")
+    (0..n).find(|&i| match from(i) {
+        (Waits::ForNothing, _) => true,
+        (Waits::ForAnother, _) => false,
+        (Waits::InLoops, reached) => (0..n).all(|b| !reached[b] || from(b).1[i]),
+    }).expect("a dependency that never ends is a loop")
+}
+
+/// An object part way through the layers.
+#[derive(Clone)]
+struct InFlight {
+    id: ObjectId,
+    chars: Characteristics,
+    /// The printed statics of several parts that have come to it, by source
+    /// and place there, and whether each applied (CR 613.6).
+    groups: Vec<((ObjectId, u16), bool)>,
 }
 
 /// Add a P/T delta to fixed-value characteristics. Leaves
@@ -3080,10 +3172,9 @@ struct Prepared {
     /// Is there an effect that can write keywords, live or not
     /// ([`ContinuousEffectKind::may_write_keywords`])?
     may_write_keywords: bool,
-    /// Does an effect of layer 6, live or not, ask for a keyword
-    /// ([`ContinuousEffectKind::asks_for_keywords`])? Then the order in that
-    /// layer is not always the timestamps'.
-    asks_for_keywords: bool,
+    /// The layers, as bits by place, in which an effect may wait for another
+    /// ([`may_wait`]), live or not. Their order depends on the board.
+    may_wait: u16,
     /// A version no other list shares unless cloned from this one
     /// ([`crate::char_cache::tick`]); zero for the empty default.
     version: u64,
@@ -3214,6 +3305,12 @@ impl Prepared {
             by_layer[from..].sort_by_key(|&i| effects[i as usize].timestamp);
         }
         starts[11] = by_layer.len() as u32;
+        let may_wait = |li: usize, layer: Layer| matches!(layer, Layer::L4Type | Layer::L6Ability) && {
+            let here = &by_layer[starts[li] as usize..starts[li + 1] as usize];
+            may_wait(&here.iter().map(|&i| &effects[i as usize]).collect::<Vec<_>>(), layer)
+        };
+        let may_wait = Layer::all_in_order().iter().enumerate()
+            .filter(|(li, &layer)| may_wait(*li, layer)).fold(0, |bits, (li, _)| bits | 1 << li);
         let ability_loss = (0..n)
             .filter(|&i| matches!(effects[i as usize].kind,
                 ContinuousEffectKind::LoseAllAbilities { .. }))
@@ -3227,8 +3324,7 @@ impl Prepared {
             may_add_subtypes: effects.iter()
                 .any(|e| e.layer == Layer::L1Copy || e.kind.may_add_subtypes()),
             may_write_keywords: effects.iter().any(|e| e.kind.may_write_keywords()),
-            asks_for_keywords: effects.iter()
-                .any(|e| e.layer == Layer::L6Ability && e.kind.asks_for_keywords()),
+            may_wait,
             version: crate::char_cache::tick(),
             reads: effects.iter().fold(CacheReads::default(), |r, e| r.or(CacheReads::of(&e.kind))),
         }
@@ -3289,12 +3385,16 @@ impl EffectList {
         }
     }
 
-    /// The effects of the `li`th layer in application order, in the order
-    /// the pipeline applies them, live or not; empty for layer 7d.
-    fn layer(&self, li: usize) -> impl Iterator<Item = &ContinuousEffect> + '_ {
+    /// The places in the list of the `li`th layer's effects, by timestamp,
+    /// live or not; empty for layer 7d.
+    fn by_timestamp(&self, li: usize) -> &[u32] {
         let p = &*self.prepared;
-        p.by_layer[p.starts[li] as usize..p.starts[li + 1] as usize]
-            .iter().map(move |&i| &self.effects[i as usize])
+        &p.by_layer[p.starts[li] as usize..p.starts[li + 1] as usize]
+    }
+
+    /// The effects of the `li`th layer by timestamp, live or not.
+    fn layer(&self, li: usize) -> impl Iterator<Item = &ContinuousEffect> + '_ {
+        self.by_timestamp(li).iter().map(move |&i| &self.effects[i as usize])
     }
 
     /// The control-changing effects (layer 2), live or not, in timestamp
@@ -3316,7 +3416,7 @@ impl EffectList {
 
     fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
 
-    fn asks_for_keywords(&self) -> bool { self.prepared.asks_for_keywords }
+    fn may_wait(&self, li: usize) -> bool { self.prepared.may_wait & 1 << li != 0 }
 
     /// Is any Layer 1 (copy) or Layer 5 (color) effect present?
     fn may_change_colors(&self) -> bool {
@@ -4083,63 +4183,77 @@ impl GameState {
     /// Does `e` apply to the object as it is so far? CR 613.6: a static
     /// whose effect spans layers applies, in each later layer, to the objects
     /// it applied to in its first. The later parts do not ask their filter
-    /// again, which the earlier part may have changed: `groups` has what the
-    /// first part found. If this is the first, its group comes back too, to
-    /// be added there. A marker part is not applied here, so it fixes no set.
+    /// again, which the earlier part may have changed: `object.groups` has
+    /// what the first part found. If this is the first, its group comes back
+    /// too, to be added there. A marker part is not applied here, so it fixes
+    /// no set.
     #[inline]
-    fn applies_now(
-        &self, e: &ContinuousEffect, object_id: ObjectId, kept: Option<PlayerId>,
-        chars: &Characteristics, groups: &[((ObjectId, u16), bool)],
-    ) -> (bool, Option<(ObjectId, u16)>) {
+    fn applies_now(&self, e: &ContinuousEffect, object: &InFlight) -> (bool, Option<(ObjectId, u16)>) {
         let group = e.printed.filter(|tag| tag.grouped && !e.kind.is_marker())
             .map(|tag| (e.source, tag.index));
-        if let Some((_, applied)) = groups.iter().find(|(g, _)| Some(*g) == group) {
+        if let Some((_, applied)) = object.groups.iter().find(|(g, _)| Some(*g) == group) {
             return (*applied, None);
         }
-        (e.kind.applies_to_in_layer(object_id, e.source, kept, chars, self, e.layer), group)
+        let kept = self.continuous_effects.kept_controller(e);
+        (e.kind.applies_to_in_layer(object.id, e.source, kept, &object.chars, self, e.layer), group)
     }
 
-    /// The live effects of layer 6 (the `li`th) in the order they apply to
-    /// the object, which has `chars` before them: by timestamp, but one that
-    /// asks for a keyword waits for any that would change the answer (CR
-    /// 613.8a). What one ability does is one step, whatever effects it is
-    /// made of. The question is asked for this object alone. The rule asks it
-    /// of all of them at once, which differs only if an effect that takes
-    /// abilities from several creatures meets one on creatures "without" a
-    /// keyword; no registered card has such a one.
-    fn layer_6_by_dependency(
-        &self, li: usize, object_id: ObjectId, chars: &Characteristics,
-        groups: &[((ObjectId, u16), bool)],
-    ) -> Vec<&ContinuousEffect> {
-        let kept = |e: &ContinuousEffect| self.continuous_effects.kept_controller(e);
-        let mut waiting = by_ability(self.continuous_effects.layer(li).filter(|e| e.is_live(self)));
-        // Apply one ability; does it do anything to the object?
-        let run = |ability: &[&ContinuousEffect], chars: &mut Characteristics,
-                   groups: &mut Vec<((ObjectId, u16), bool)>| {
-            ability.iter().fold(false, |any, e| {
-                let (applies, asked) = self.applies_now(e, object_id, kept(e), chars, groups);
-                groups.extend(asked.map(|group| (group, applies)));
-                if applies { e.kind.apply(object_id, e.source, kept(e), chars, self); }
-                any || applies
-            })
-        };
-        let (mut chars, mut groups) = (chars.clone(), groups.to_vec());
+    /// Apply `e` to the object if it applies. That is asked of the
+    /// object after earlier layers and after what came before in this one: an
+    /// effect may have given it the keyword the next one asks for.
+    #[inline]
+    fn apply_to(&self, e: &ContinuousEffect, object: &mut InFlight) {
+        let (applies, asked) = self.applies_now(e, object);
+        object.groups.extend(asked.map(|group| (group, applies)));
+        if applies {
+            let kept = self.continuous_effects.kept_controller(e);
+            e.kind.apply(object.id, e.source, kept, &mut object.chars, self);
+        }
+    }
+
+    /// The places in the list of the live effects of the `li`th layer, in the
+    /// order they apply: by timestamp, but an ability waits for any that
+    /// would change what it applies to (CR 613.8a), on whatever permanent
+    /// that is. So the order is the board's, and the same for each of them.
+    /// What one ability does is one step, whatever effects it is made of.
+    fn order_by_dependency(&self, li: usize) -> std::sync::Arc<[u32]> {
+        let list = &self.continuous_effects;
+        // Each ability by its effects, where the first of them stands.
+        let mut waiting: Vec<Step> = Vec::new();
+        for (i, e) in list.by_timestamp(li).iter().map(|&i| (i, &list[i as usize])).filter(|(_, e)| e.is_live(self)) {
+            let at = waiting.iter().position(|step| step.effects[0].1.of_one_ability(e)).unwrap_or_else(|| {
+                waiting.push(Step { effects: Vec::new(), asks: Traits::default(), changes: Traits::default() });
+                waiting.len() - 1
+            });
+            waiting[at].add(i, e);
+        }
+        // The permanents on which one of them can change what another asks:
+        // no other says anything about what waits for what.
+        let reached: Vec<Reach> = waiting.iter().enumerate()
+            .filter(|(b, step)| waiting.iter().enumerate().any(|(a, s)| a != *b && s.asks.meet(step.changes)))
+            .flat_map(|(_, step)| step.effects.iter().map(|(_, e)| e.kind.reach(e.source, self)))
+            .collect();
+        let before = Layer::all_in_order()[li - 1];
+        let mut board: Vec<InFlight> = self.objects.objects_in_zone(crate::zones::Zone::Battlefield)
+            .filter(|o| reached.iter().any(|&r| r == Reach::Any || r == Reach::Only(o.id)))
+            .filter_map(|o| self.in_flight_through(o.id, before)).collect();
+        let run = |step: &Step, object: &mut InFlight| for (_, e) in &step.effects { self.apply_to(e, object); };
         let mut order = Vec::new();
         while !waiting.is_empty() {
             let next = next_by_dependency(waiting.len(), |a, b| {
-                let mut asks = waiting[a].iter().filter(|e| e.kind.asks_for_keywords()).peekable();
-                if a == b || asks.peek().is_none() { return false; }
-                let (mut after, mut then) = (chars.clone(), groups.clone());
-                run(&waiting[b], &mut after, &mut then) && asks.any(|e| {
-                    let applies = |chars| self.applies_now(e, object_id, kept(e), chars, &groups).0;
-                    applies(&after) != applies(&chars)
+                let (asks, changes) = (&waiting[a], &waiting[b]);
+                a != b && asks.asks.meet(changes.changes) && board.iter().any(|object| {
+                    if !changes.effects.iter().any(|(_, e)| self.applies_now(e, object).0) { return false; }
+                    let mut after = object.clone();
+                    run(changes, &mut after);
+                    asks.effects.iter().any(|(_, e)| self.applies_now(e, &after).0 != self.applies_now(e, object).0)
                 })
             });
-            let ability = waiting.remove(next);
-            run(&ability, &mut chars, &mut groups);
-            order.extend(ability);
+            let step = waiting.remove(next);
+            for object in &mut board { run(&step, object); }
+            order.extend(step.effects.iter().map(|(i, _)| *i));
         }
-        order
+        order.into()
     }
 
     /// Run the partitioned CR 613 pipeline up through `max_layer` (inclusive).
@@ -4148,6 +4262,11 @@ impl GameState {
         object_id: ObjectId,
         max_layer: Layer,
     ) -> Option<Characteristics> {
+        self.in_flight_through(object_id, max_layer).map(|object| object.chars)
+    }
+
+    /// The object as it is after `max_layer`.
+    fn in_flight_through(&self, object_id: ObjectId, max_layer: Layer) -> Option<InFlight> {
         crate::exact::count(|n| n.pipelines += 1);
         let obj = self.objects.get(object_id)?;
         crate::diag::char_call(self.continuous_effects.len());
@@ -4164,13 +4283,16 @@ impl GameState {
         // the first time a printed static is about to be applied, so a
         // board with none in force pays nothing for the question.
         let mut lost_abilities: Option<Vec<ObjectId>> = None;
-        let mut group_applies: Vec<((ObjectId, u16), bool)> = Vec::new();
+        let mut object = InFlight { id: object_id, chars, groups: Vec::new() };
         let mut _layer7_guard: Option<Layer7Guard> = None;
 
         // The effects of each layer in the order the pipeline applies them
         // (timestamp order, ties in list order) come from the list
         // ([`EffectList`]), derived once per change to it rather than per
-        // object; liveness is asked here. `duration_is_live` reads the
+        // object, or from the board where one may wait for another
+        // ([`Self::order_by_dependency`]). No effect with a filter reaches
+        // an object off the battlefield, so the timestamps do for it.
+        // Liveness is asked here. `duration_is_live` reads the
         // object table and the active player, never `chars`, so asking it
         // as each layer comes answers as asking it of all effects first.
         for (li, &layer) in Layer::all_in_order().iter().enumerate() {
@@ -4187,7 +4309,7 @@ impl GameState {
                 let plus = obj.count_counters(CounterKind::PlusOnePlusOne) as i32;
                 let minus = obj.count_counters(CounterKind::MinusOneMinusOne) as i32;
                 let delta = plus - minus;
-                add_to_pt(&mut chars, delta, delta);
+                add_to_pt(&mut object.chars, delta, delta);
                 continue;
             }
             if layer == Layer::L7aPTCharacteristicDefining {
@@ -4195,13 +4317,14 @@ impl GameState {
                 // installed (CR 604.3). No list effect sets the base power
                 // of a card there, so the order within the layer is moot.
                 for part in pt_cda_off_battlefield(obj) {
-                    part.kind.apply(object_id, object_id, None, &mut chars, self);
+                    part.kind.apply(object_id, object_id, None, &mut object.chars, self);
                 }
             }
-            let waiting = (layer == Layer::L6Ability && self.continuous_effects.asks_for_keywords())
-                .then(|| self.layer_6_by_dependency(li, object_id, &chars, &group_applies));
-            let by_timestamp = waiting.is_none().then(|| self.continuous_effects.layer(li));
-            for e in waiting.into_iter().flatten().chain(by_timestamp.into_iter().flatten()) {
+            let waited = (self.continuous_effects.may_wait(li) && obj.zone.is_battlefield())
+                .then(|| crate::char_cache::order(self, li, || self.order_by_dependency(li)));
+            let by_timestamp = self.continuous_effects.by_timestamp(li);
+            for &i in waited.as_deref().unwrap_or(by_timestamp) {
+                let e = &self.continuous_effects[i as usize];
                 if !e.duration_is_live(self) { continue; }
                 // A printed static whose source has lost its abilities is
                 // suppressed, as in `ContinuousEffect::is_live`.
@@ -4214,19 +4337,11 @@ impl GameState {
                         continue;
                     }
                 }
-                let kept = self.continuous_effects.kept_controller(e);
-                // Applicability observes earlier layers AND earlier timestamps
-                // in this layer; gathering only applicable effects up front
-                // would miss a keyword granted by an earlier effect.
-                let (applies, asked) = self.applies_now(e, object_id, kept, &chars, &group_applies);
-                group_applies.extend(asked.map(|group| (group, applies)));
-                if applies {
-                    e.kind.apply(object_id, e.source, kept, &mut chars, self);
-                }
+                self.apply_to(e, &mut object);
             }
         }
 
-        Some(chars)
+        Some(object)
     }
 
     // --- Replaced stubs: computed P/T / lethal damage ---------------------
