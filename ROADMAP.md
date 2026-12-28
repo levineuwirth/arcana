@@ -47,6 +47,10 @@ abilities (~160)**, then missing Effect variants (~64), Battle defeat-cast (28).
 Many GAP comments are stale (claim primitives that now exist) — a re-sweep is
 cheap yield.
 
+> **Which cards are not done, and which stale notes to sweep first:** run
+> `python3 arcana-gen/scripts/card_status.py summary`. See
+> [`docs/card-status.md`](docs/card-status.md).
+
 ### Engine
 
 47,460 lines, 28 modules. Complete: full turn structure, priority/APNAP, stack

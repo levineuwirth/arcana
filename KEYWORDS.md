@@ -7,6 +7,10 @@
 > Equip/Enchant/Crew statuses (aura-attach, equip, and crew wiring have
 > since landed), and the "deliberate simplifications" table, several of
 > whose items have since been converted to real player choices.
+>
+> For the cards a keyword still blocks, run
+> `python3 arcana-gen/scripts/card_status.py summary` and look for its
+> `kw-` tag. See [`docs/card-status.md`](docs/card-status.md).
 
 A living punch list of every Magic: The Gathering keyword ability (CR 702)
 and keyword action (CR 701), with implementation status. The goal is full
