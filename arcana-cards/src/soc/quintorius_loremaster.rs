@@ -9,14 +9,14 @@
 //! Quintorius. You may cast that card this turn without paying its mana cost.
 //! If that spell would be put into a graveyard, put it on the bottom of its
 //! owner's library instead.
+//! GAP: the ability is left out, so that nobody pays for nothing. No target is
+//! "exiled with" a permanent, and no effect lets a player cast one card without
+//! paying for the rest of the turn.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -50,8 +50,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let spirit_sac = arcana_core::script::subtype_filter(reg, "Spirit");
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -74,22 +72,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{1}{R}{W}, {T}, Sacrifice a Spirit: Choose target card exiled with Quintorius. You may cast that card this turn without paying its mana cost.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{1}{R}{W}").expect("valid cost"),
-                    tap: true,
-                    sacrifice_other: Some(spirit_sac),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: cast_exiled_card,
             }),
     )
 }
@@ -118,17 +100,4 @@ fn end_step_exile_and_token(
     };
     effects.push(Effect::CreateToken { controller: trig.controller, token });
     effects
-}
-
-fn cast_exiled_card(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Choose target card exiled with Quintorius. You may cast that card
-    // this turn without paying its mana cost. If that spell would be put into a
-    // graveyard, put it on the bottom of its owner's library instead." — there
-    // is no effect to cast a specific exiled card for free, nor to install the
-    // graveyard-replacement rider.
-    Vec::new()
 }

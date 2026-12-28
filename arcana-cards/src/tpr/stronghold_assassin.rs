@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a creature: Destroy target nonblack creature.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {

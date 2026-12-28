@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Bloodthrone Vampire — `{1}{B}` 1/1 Creature — Vampire.
 //! `Sacrifice a creature: This creature gets +2/+2 until end of turn.`
-//! NOTE: "Sacrifice a creature" as cost — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing another creature is a GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -14,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a creature: This creature gets +2/+2 until end of turn.".into(),
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
-                // GAP: sacrifice = true sacrifices SELF, not another creature
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,

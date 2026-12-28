@@ -3,7 +3,6 @@
 //! Grabby Giant // That's Mine — `{3}{R}` // `{1}{R}` red Adventure creature.
 //! Creature: 4/3 Giant. Reach. {2}{R}, Sacrifice an artifact or land: Draw a card.
 //! Adventure (That's Mine — Instant): Create a Treasure token.
-//! GAP: "{2}{R}, Sacrifice an artifact or land: Draw a card" — activated ability with sacrifice-specific-type cost not in ActivationCost (sacrifice field is generic permanent only).
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -14,6 +13,7 @@ use arcana_core::registry::{
 };
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -59,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}{R}, Sacrifice an artifact or land: Draw a card.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{R}").unwrap(),
-                    sacrifice: true, // GAP: sacrifice-artifact-or-land not modeled specifically
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::LAND))),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],

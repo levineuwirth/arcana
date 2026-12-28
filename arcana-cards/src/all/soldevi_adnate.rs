@@ -3,18 +3,18 @@
 //! Soldevi Adnate — `{1}{B}` 1/2 Creature — Human Cleric.
 //! `{T}, Sacrifice a black or artifact creature: Add an amount of {B} equal to the sacrificed
 //!  creature's mana value.`
-//! GAP: "sacrifice a black or artifact creature" — ActivationCost.sacrifice = true sacrifices SELF.
-//! GAP: Amount = sacrificed creature's mana value — not trackable after sacrifice.
 
 use arcana_core::effects::Effect;
-use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::mana::{ManaCost, ManaUnit};
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::ObjectFilter;
+use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Soldevi Adnate");
@@ -39,10 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a black or artifact creature: Add an amount of {B} equal to the sacrificed creature's mana value.".into(),
                 cost: ActivationCost {
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter { custom: Some(black_or_artifact), ..ObjectFilter::creature() }),
                     ..ActivationCost::default()
                 },
-                // GAP: "sacrifice another black or artifact creature" — no such ActivationCost field
-                // GAP: dynamic {B} = sacrificed creature's mana value — not trackable
                 target_requirements: Vec::new(),
                 is_mana_ability: true,
                 is_loyalty_ability: false,
@@ -54,11 +53,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_black(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: dynamic amount = sacrificed creature's mana value — not accessible
-    Vec::new()
+fn add_black(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    vec![Effect::AddMana {
+        player: ctx.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Black, ctx.source); x as usize],
+    }]
+}
+
+/// "A black or artifact creature", asked of the creature as it is now.
+fn black_or_artifact(object: &GameObject, state: &GameState) -> bool {
+    let (colors, types) = state.compute_characteristics(object.id)
+        .map_or((object.characteristics.colors, object.characteristics.types), |c| (c.colors, c.types));
+    colors.0 & ColorSet::black().0 != 0 || types.is_artifact()
 }

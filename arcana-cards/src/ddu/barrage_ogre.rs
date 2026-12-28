@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Barrage Ogre — `{3}{R}{R}` 3/3 red Ogre Warrior.
 //! "{T}, Sacrifice an artifact: This creature deals 2 damage to any target."
-//! GAP: Sacrifice an artifact (not self) as activation cost is not modeled in
-//! ActivationCost. Using tap-only cost as approximation.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,8 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice an artifact: This creature deals 2 damage to any target.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: "Sacrifice an artifact (not self)" as activation cost is not
-                    // expressible in ActivationCost. sacrifice: true sacrifices self.
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::any_target()],

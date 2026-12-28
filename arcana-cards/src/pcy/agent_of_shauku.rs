@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Agent of Shauku — `{1}{B}` 1/1 black Human Mercenary.
 //! "{1}{B}, Sacrifice a land: Target creature gets +2/+0 until end of turn."
-//! GAP: "Sacrifice a land" (not self) as cost not modeled.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -13,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,8 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{B}, Sacrifice a land: Target creature gets +2/+0 until end of turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{B}").unwrap(),
-                    // GAP: "sacrifice a land" not modeled
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

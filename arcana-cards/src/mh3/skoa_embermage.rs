@@ -36,8 +36,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let skoa_name = reg.interner_mut().intern("Skoa, Embermage");
     let mountain = reg.interner_mut().intern("Mountain");
     let discard_named = ObjectFilter { name: Some(skoa_name), ..ObjectFilter::default() };
-    let sac_mountains = ObjectFilter::permanent().with_subtype_sym(mountain);
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{R}{R}").expect("valid cost")),
@@ -64,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Grandeur — Discard another card named Skoa, Embermage, Sacrifice two Mountains: Skoa deals 4 damage to any target.".into(),
                 cost: ActivationCost {
                     discard_other: Some(discard_named),
-                    sacrifice_other: Some(sac_mountains.excluding_source()),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(mountain)),
                     sacrifice_other_count: 2,
                     ..ActivationCost::default()
                 },

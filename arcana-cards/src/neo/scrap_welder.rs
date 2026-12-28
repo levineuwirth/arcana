@@ -3,24 +3,13 @@
 //! Scrap Welder — `{2}{R}` 3/3 Goblin Artificer.
 //! `{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana
 //! value less than X from your graveyard to the battlefield. It gains haste until end of turn.`
-//! GAP: "sacrifice artifact with mana value X" — sacrifice cost doesn't specify CMC filter;
-//! GAP: "artifact card in graveyard with mana value less than X" — CMC comparison not
-//! available in TargetFilter.
+//! GAP: the ability is left out. The mana value X of the sacrificed artifact
+//! decides what can be targeted, and no `ActivationCost` binds X that way.
 
-use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Scrap Welder");
@@ -39,53 +28,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(3)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana value less than X from your graveyard to the battlefield. It gains haste until end of turn.".into(),
-                cost: ActivationCost {
-                    tap: true,
-                    sacrifice: true,
-                    // GAP: sacrifice cost should filter to artifact with specific CMC
-                    ..ActivationCost::default()
-                },
-                target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
-                        // GAP: "mana value less than X" CMC constraint not expressible
-                    },
-                    count: TargetCount::Exactly(1),
-                    controller: Some(ControllerConstraint::You),
-                }],
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: weld_artifact,
-            }),
-    )
-}
-
-fn weld_artifact(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else {
-        return Vec::new();
-    };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    let target_id = *id;
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: target_id },
-        Effect::GrantKeyword {
-            target: target_id,
-            keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
-        },
-    ]
+    reg.register(CardDefinition::new(name, chars))
 }

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Dreg Recycler — `{1}{B}` 2/2 black Phyrexian Beast.
 //! `{T}, Sacrifice an artifact or creature: Each opponent loses 1 life and you gain 1 life.`
-//! GAP: ActivationCost has no "sacrifice an artifact or creature" cost field.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +12,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice an artifact or creature: Each opponent loses 1 life and you gain 1 life.".into(),
-                // GAP: no "sacrifice artifact or creature" cost; using tap + sacrifice self
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

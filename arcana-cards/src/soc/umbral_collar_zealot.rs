@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Umbral Collar Zealot — `{1}{B}` 3/2 black Human Cleric.
 //! "Sacrifice another creature or artifact: Surveil 1."
-//! GAP: Sacrifice of "another creature or artifact" (not self) is not expressible
-//! in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice another creature or artifact: Surveil 1.".into(),
                 cost: ActivationCost {
-                    // GAP: "Sacrifice another creature or artifact" (not self) is not
-                    // expressible in ActivationCost. sacrifice: true sacrifices self.
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

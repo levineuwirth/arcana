@@ -4,17 +4,12 @@
 //! "{2}{R}, {T}, Sacrifice a black creature, a red creature, and a green
 //! creature: Search your library for a card named Hellkite Overlord, put it
 //! onto the battlefield, then shuffle."
-//! GAP: sacrificing multiple specifically-colored creatures as an activation
-//! cost and searching by card name are not expressible; emitting Vec::new().
+//! GAP: the ability is left out. Its three sacrifices have different descriptions,
+//! and `ActivationCost` charges one.
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,34 +29,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(1)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{2}{R}, {T}, Sacrifice a black creature, a red creature, and a green creature: Search your library for a card named Hellkite Overlord, put it onto the battlefield, then shuffle.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}{R}").unwrap(),
-                    tap: true,
-                    sacrifice: true,
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: search_hellkite_overlord,
-            }),
-    )
-}
-
-fn search_hellkite_overlord(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: tutor-by-specific-card-name is not expressible with TutorToBattlefield
-    // (name filter not supported); also the multi-colored-creature sacrifice cost
-    // is only partially modeled (sacrifice:true covers one creature generically).
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

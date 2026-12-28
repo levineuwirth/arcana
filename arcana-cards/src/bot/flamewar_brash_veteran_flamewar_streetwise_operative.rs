@@ -6,7 +6,7 @@
 //! Front face abilities:
 //!   More Than Meets the Eye {B}{R} (GAP: alternate cast cost mechanic not modeled.)
 //!   Sacrifice another artifact: Put a +1/+1 counter on Flamewar and convert it.
-//!     Activate only as a sorcery. (GAP: sacrifice-other cost in ActivationCost not supported.)
+//!     Activate only as a sorcery.
 //!   {1}, Discard your hand: Put all exiled cards you own with intel counters on them
 //!     into your hand. (GAP: "intel counter" named counter on exiled cards lookup not modeled.)
 //!
@@ -22,7 +22,6 @@
 //!     primitive; ImpulseExile is fixed-count, this-turn-only and counter-less. Rider omitted.)
 //!
 //! GAP: More Than Meets the Eye alternate cast mechanic not modeled.
-//! GAP: "Sacrifice another artifact" activation cost not modeled (sacrifice-other is GAP).
 //! GAP: Discard your entire hand as activation cost not modeled.
 //! GAP: Intel counters on exiled cards not modeled.
 //! GAP: Convert keyword (same as Transform) recognized but day/night specifics deferred.
@@ -31,13 +30,18 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardFace, CardRegistry,
+};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -57,7 +61,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         keywords: vec![],
         // GAP: More Than Meets the Eye {B}{R} alternate cast not modeled
-        // GAP: Sacrifice-other activation cost not modeled
         // GAP: "Discard your hand" activation cost not modeled
         ..Default::default()
     };
@@ -84,8 +87,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
-    // GAP: All activated abilities on front face involve unsupported costs
-    //   (sacrifice-other, discard-hand) — omitted entirely.
+    // GAP: the front face's "{1}, Discard your hand" ability is omitted: no
+    //   discard-hand cost.
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
@@ -105,7 +108,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_trigger_face_gate(1, 1), // back face only
+            .with_trigger_face_gate(1, 1) // back face only
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Sacrifice another artifact: Put a +1/+1 counter on Flamewar and convert it. Activate only as a sorcery.".into(),
+                cost: ActivationCost {
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into()).excluding_source()),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: false,
+                face_gate: Some(0),
+                effect: counter_and_convert,
+            }),
     )
 }
 
@@ -116,4 +133,11 @@ fn back_damage_convert(
 ) -> Vec<Effect> {
     // GAP: exile-that-many face down + intel counters + play-while-countered rider omitted.
     vec![Effect::Transform { target: trig.source }]
+}
+
+fn counter_and_convert(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::AddCounters { target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: 1 },
+        Effect::Transform { target: ctx.source },
+    ]
 }

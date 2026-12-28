@@ -3,9 +3,6 @@
 //! Stormclaw Rager — `{1}{B}{R}` 2/2 Creature — Ogre Warrior.
 //! `{1}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature
 //!  and draw a card. Activate only as a sorcery.`
-//! NOTE: "Sacrifice another creature or artifact" as a cost — ActivationCost.sacrifice
-//! only supports sacrificing SELF. Sacrificing another permanent is a GAP in ActivationCost.
-//! Using sacrifice:false but noting the GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,9 +38,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature and draw a card. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)).excluding_source()),
                     ..ActivationCost::default()
                 },
-                // GAP: ActivationCost has no field for "sacrifice another permanent" (only sacrifice_self)
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,

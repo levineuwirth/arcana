@@ -274,15 +274,15 @@ pub fn build_choice_view(
         .collect();
 
     // Pool = the searched zone, matching candidates first. A true search lets
-    // you look at the WHOLE zone (CR 701.19); but a "look at the top N" effect
-    // (DigTopN) only reveals the cards looked at — don't leak the rest of the
-    // library, so its pool stays the candidates alone.
+    // you look at the WHOLE zone (CR 701.23a), and one of a library ends by
+    // shuffling it. "Look at the top N" shows those cards and shuffles
+    // nothing: the rest of the library must not leak, so its pool stays the
+    // candidates alone.
     let cand: crate::collections::HashSet<ObjectId> = candidates.iter().copied().collect();
     let mut pool: Vec<CardView> = candidates.iter()
         .map(|&id| card_view(state, registry, id)).collect();
-    let look_at_whole_zone = !matches!(
-        state.pending_choice_follow_up.as_ref(),
-        Some(ChoiceFollowUp::DigTopFinish { .. }));
+    let look_at_whole_zone = !matches!(zone, Zone::Library(_))
+        || library_shuffled_by_pending_choice(state).is_some();
     if look_at_whole_zone {
         for o in state.objects.objects_in_zone(zone) {
             if !cand.contains(&o.id) { pool.push(card_view(state, registry, o.id)); }
@@ -292,6 +292,8 @@ pub fn build_choice_view(
         (Some(ChoiceFollowUp::SearchPicks { groups, .. }), _) => {
             search_prompt(groups.first().map_or(&[], |(_, to)| to))
         }
+        (Some(ChoiceFollowUp::MoveToZone { destination: Zone::Exile, shuffle_library_owner: None, .. }),
+            Zone::Library(_)) => "Choose a card to exile".to_string(),
         (_, Zone::Library(_)) => "Search your library".to_string(),
         (_, Zone::Graveyard(_)) => "Choose a card from the graveyard".to_string(),
         (_, Zone::Exile) => "Choose an exiled card".to_string(),
@@ -953,6 +955,9 @@ mod tests {
         let lib = seed_library(&mut s, 5);
         // Search finds the first two of the five library cards.
         let candidates = vec![lib[0], lib[1]];
+        s.pending_choice_follow_up = Some(crate::actions::ChoiceFollowUp::MoveToZone {
+            destination: Zone::Hand(0), reveal: false, shuffle_library_owner: Some(0),
+        });
         s.push_pending_choice(
             0, ChoiceContext::ResolvingStack(crate::objects::NULL_OBJECT_ID),
             ChoiceKind::PickCards { candidates: candidates.clone(), min: 0, max: 1 });
@@ -1023,6 +1028,34 @@ mod tests {
         let legal = crate::legal_actions::legal_actions(&s, &registry);
         let ch = view_state(&s, &registry, 0, &legal).choice.expect("dig picker");
         assert_eq!(ch.pool.len(), looked.len(), "dig pool must not leak the library");
+    }
+
+    /// "Look at the top two cards of target opponent's library, then exile one
+    /// of them" shows those two, from the top, and no other card of that library.
+    #[test]
+    fn a_look_at_the_top_of_a_library_shows_only_those_cards() {
+        use crate::effects::{Effect, PickAction};
+        use crate::targets::ObjectFilter;
+        let mut s = GameState::new(2, 0);
+        let mut lib = seed_library(&mut s, 6);
+        lib.reverse();
+        s.player_mut(0).library_top_to_bottom = lib.clone();
+        s.currently_resolving = Some(crate::objects::NULL_OBJECT_ID);
+        Effect::ChooseNFromZone {
+            chooser: 1, zone: Zone::Library(0),
+            filter: ObjectFilter {
+                custom: Some(|o, s| s.player(o.owner).library_top_to_bottom.iter().take(2).any(|id| *id == o.id)),
+                ..ObjectFilter::default()
+            },
+            min: 1, max: 1, action: PickAction::Exile,
+        }.execute(&mut s);
+        let registry = CardRegistry::new();
+        let legal = crate::legal_actions::legal_actions(&s, &registry);
+        assert!(view_state(&s, &registry, 0, &legal).choice.is_none(), "the library's owner isn't shown them");
+        let ch = view_state(&s, &registry, 1, &legal).choice.expect("a picker");
+        assert_eq!(ch.pool.iter().map(|c| c.id).collect::<Vec<_>>(), lib[..2]);
+        assert_eq!((ch.prompt.as_str(), ch.decline), ("Choose a card to exile", None));
+        assert_eq!(shown_by_pending_choice(&s, 1).len(), 2);
     }
 
     #[test]

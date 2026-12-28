@@ -3,9 +3,6 @@
 //! Dwarven Weaponsmith — `{1}{R}` 1/1 red Dwarf Artificer.
 //! `{T}, Sacrifice an artifact: Put a +1/+1 counter on target creature.
 //! Activate only during your upkeep.`
-//!
-//! GAP: ActivationCost.sacrifice sacrifices self. "Sacrifice an
-//! artifact" (not self) is not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,10 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice an artifact: Put a +1/+1 counter on target creature. Activate only during your upkeep.".into(),
-                // GAP: "sacrifice an artifact" not self — sacrifice: true sacrifices self.
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

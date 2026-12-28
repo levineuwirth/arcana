@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Penregon Strongbull — `{2}{R}` 2/3 Minotaur.
 //! `{1}, Sacrifice an artifact: This creature gets +1/+1 until end of turn and deals 1 damage to each opponent.`
-//! GAP: ActivationCost has no "sacrifice an artifact" (non-self specific type).
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -15,6 +14,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice an artifact: This creature gets +1/+1 until end of turn and deals 1 damage to each opponent.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    // GAP: no "sacrifice an artifact" cost field
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

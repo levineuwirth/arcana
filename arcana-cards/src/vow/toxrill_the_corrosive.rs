@@ -37,8 +37,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(slug);
     subtypes.0.insert(horror);
 
-    let slug_filter = ObjectFilter::creature().with_subtype_sym(slug);
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{5}{B}{B}").expect("valid cost")),
@@ -93,7 +91,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{U}{B}, Sacrifice a Slug: Draw a card.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{U}{B}").expect("valid cost"),
-                    sacrifice_other: Some(slug_filter),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(slug)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

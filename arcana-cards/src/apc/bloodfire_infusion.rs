@@ -8,12 +8,11 @@
 //! Host-activated grant: the enchanted creature gains "{R}, Sacrifice this
 //! creature: …" via an `attached_activated` whose cost includes
 //! `sacrifice: true` (the ability's source is the host, so sacrificing it
-//! sacrifices the enchanted creature). The damage payoff — "damage equal
-//! to the sacrificed creature's power to EACH creature" — has no
-//! expressible dynamic-power damage-to-each primitive here, so the effect
-//! is GAP'd (the cost is faithful).
+//! sacrifices the enchanted creature). So the host, not the Aura, is the
+//! source of the damage.
 
 use arcana_core::effects::Effect;
+use arcana_core::events::DamageTarget;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -21,6 +20,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
@@ -91,12 +91,10 @@ fn etb_install(
     }]
 }
 
-fn deal_power_to_each(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "deals damage equal to the sacrificed creature's power to each
-    // creature" — no dynamic-power damage-to-each primitive expressible here.
-    Vec::new()
+fn deal_power_to_each(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    // The host is the ability's source, and what the cost sacrificed.
+    let amount = script::power_of(state, ctx.source).max(0) as u32;
+    script::ids_matching(state, &ObjectFilter::creature(), ctx.controller).into_iter()
+        .map(|id| Effect::DealDamage { target: DamageTarget::Object(id), amount, source: ctx.source })
+        .collect()
 }

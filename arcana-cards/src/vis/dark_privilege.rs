@@ -5,17 +5,18 @@
 //!  Sacrifice a creature: Regenerate enchanted creature."
 //!
 //! The +1/+1 buff is an ETB-installed `attached_pt` continuous effect.
-//! The granted "Sacrifice a creature: Regenerate enchanted creature"
-//! host-activated ability has a non-mana sacrifice cost and a regenerate
-//! effect outside the demonstrated API surface — GAP'd.
+//! The regeneration is the Aura's own ability.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
+};
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -46,6 +47,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Sacrifice a creature: Regenerate enchanted creature.".into(),
+                cost: ActivationCost {
+                    sacrifice_other: Some(ObjectFilter::creature()),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: regenerate_enchanted,
             }),
     )
 }
@@ -55,8 +70,6 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice a creature: Regenerate enchanted creature" — non-mana
-    // sacrifice activation cost + regenerate effect not in the API surface.
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_pt(
             trig.source,
@@ -65,4 +78,12 @@ fn etb_install(
             Duration::WhileSourceOnBattlefield,
         ),
     }]
+}
+
+fn regenerate_enchanted(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    // An Aura that has left was attached to what it last enchanted (CR 608.2h).
+    state.object_or_lki(ctx.source).and_then(|aura| aura.attached_to)
+        .map(|target| Effect::Regenerate { target })
+        .into_iter()
+        .collect()
 }

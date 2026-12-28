@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Phyrexian Broodlings — `{1}{B}{B}` 2/2 black Phyrexian Minion.
 //! `{1}, Sacrifice a creature: Put a +1/+1 counter on this creature.`
-//! GAP: ActivationCost has no "sacrifice any creature" cost field (only sacrifice self).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,10 +35,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, Sacrifice a creature: Put a +1/+1 counter on this creature.".into(),
-                // GAP: no "sacrifice any creature" cost; using mana only
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

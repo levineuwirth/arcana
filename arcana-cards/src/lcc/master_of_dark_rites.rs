@@ -3,9 +3,6 @@
 //! Master of Dark Rites — `{B}` 1/1 black Vampire Cleric.
 //! "{T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to
 //! cast Vampire, Cleric, and/or Demon spells."
-//!
-//! GAP: ActivationCost cannot sacrifice another specific creature.
-//! "Spend only on Vampire/Cleric/Demon" restriction not modeled.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -15,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,8 +36,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to cast Vampire, Cleric, and/or Demon spells.".into(),
-                // GAP: cannot sacrifice another creature
-                cost: ActivationCost::tap_only(),
+                cost: ActivationCost {
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
+                    ..ActivationCost::default()
+                },
                 target_requirements: Vec::new(),
                 is_mana_ability: true,
                 is_loyalty_ability: false,

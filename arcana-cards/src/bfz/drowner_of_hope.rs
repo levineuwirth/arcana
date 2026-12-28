@@ -57,9 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice an Eldrazi Scion: Tap target creature.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(
-                        ObjectFilter::creature().with_subtype_sym(scion),
-                    ),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(eldrazi).with_subtype_sym(scion)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

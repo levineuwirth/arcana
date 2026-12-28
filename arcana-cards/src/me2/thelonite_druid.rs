@@ -3,16 +3,19 @@
 //! Thelonite Druid — `{2}{G}` 1/1 green Human Cleric Druid.
 //! "{1}{G}, {T}, Sacrifice a creature: Forests you control become 2/3
 //! creatures until end of turn. They're still lands."
-//! GAP: animating lands is not in the Effect catalog; emitting Vec::new().
+//! They are the Forests its controller has as it resolves (CR 611.2c).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,9 +42,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{G}, {T}, Sacrifice a creature: Forests you control become 2/3 creatures until end of turn. They're still lands.".into(),
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{1}{G}").unwrap(),
+                    mana_cost: ManaCost::parse("{1}{G}").expect("valid cost"),
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -50,16 +53,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: animate_forests,
+                effect: forests_become_creatures,
             }),
     )
 }
 
-fn animate_forests(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: animating lands ("become 2/3 creatures") is not in the Effect catalog.
-    Vec::new()
+fn forests_become_creatures(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let forests = script::subtype_filter(reg, "Forest").controlled_by(ControllerConstraint::You);
+    script::ids_matching(state, &forests, ctx.controller).into_iter().flat_map(|target| [
+        Effect::AddType { target, types: TypeLine::CREATURE.into(), duration: Duration::EndOfTurn },
+        Effect::SetBasePT { target, power: 2, toughness: 3, duration: Duration::EndOfTurn },
+    ]).collect()
 }

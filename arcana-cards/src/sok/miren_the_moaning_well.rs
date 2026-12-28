@@ -4,10 +4,6 @@
 //! "{T}: Add {C}." and "{3}, {T}, Sacrifice a creature: You gain life
 //! equal to the sacrificed creature's toughness."
 //! The sacrifice-a-creature cost is wired via `sacrifice_other`.
-//! GAP: the effect amount — "life equal to the sacrificed creature's
-//! toughness" — is not expressible: the resolver's
-//! `ActivationContext` exposes no handle to the permanent sacrificed
-//! as a cost, so its toughness cannot be read.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -16,6 +12,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, SupertypeSet, TypeLine};
@@ -73,14 +70,8 @@ fn add_colorless_mana(
     }]
 }
 
-fn gain_sacrificed_toughness(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "You gain life equal to the sacrificed creature's
-    // toughness" — the ActivationContext exposes no handle to the
-    // permanent sacrificed as a cost, so its toughness cannot be read
-    // at resolution.
-    Vec::new()
+fn gain_sacrificed_toughness(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::toughness_of(state, paid).max(0) as u32;
+    vec![Effect::GainLife { player: ctx.controller, amount: x }]
 }

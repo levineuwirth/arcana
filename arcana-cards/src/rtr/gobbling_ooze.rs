@@ -11,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,8 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{G}, Sacrifice another creature: Put a +1/+1 counter on this creature.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{G}").unwrap(),
-                    // GAP: "Sacrifice another creature" (not self) — sacrifice
-                    // field sacrifices self; no "sacrifice another" cost.
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

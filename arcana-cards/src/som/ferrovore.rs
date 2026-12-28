@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Ferrovore — `{2}{R}` 2/2 red Beast.
 //! `{R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn.`
-//! GAP: ActivationCost has no "sacrifice an artifact (not self)" cost field.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -13,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,9 +34,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn.".into(),
-                // GAP: no "sacrifice an artifact" cost field; using mana only
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{R}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

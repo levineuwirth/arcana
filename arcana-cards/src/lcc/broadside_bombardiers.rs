@@ -10,7 +10,7 @@
 //!   value to any target. (Activate only if this creature attacked
 //!   this turn and only once each turn.)
 
-use arcana_core::conditions;
+use arcana_core::{conditions, script};
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -84,30 +84,13 @@ fn boast_attacked(
     conditions::source_attacked_this_turn(s, src)
 }
 
-fn boast_damage(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else {
-        return Vec::new();
+fn boast_damage(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    let target = match ctx.targets.targets.first() {
+        Some(TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => DamageTarget::Object(*id),
+        Some(TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => DamageTarget::Player(*p),
+        None => return Vec::new(),
     };
-    let dt = match target {
-        TargetChoice::Object(id) => DamageTarget::Object(*id),
-        TargetChoice::Player(p) => DamageTarget::Player(*p),
-        TargetChoice::ObjectOrPlayer(o) => match o {
-            ObjectOrPlayer::Object(id) => DamageTarget::Object(*id),
-            ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
-        },
-        _ => return Vec::new(),
-    };
-    // Deals the printed floor of 2 damage.
-    // GAP: "plus the sacrificed permanent's mana value" — the cost-
-    // sacrificed permanent's mana value is not exposed on
-    // ActivationContext, so the dynamic bonus cannot be added.
-    vec![Effect::DealDamage {
-        source: ctx.source,
-        target: dt,
-        amount: 2,
-    }]
+    vec![Effect::DealDamage { target, amount: 2 + x, source: ctx.source }]
 }

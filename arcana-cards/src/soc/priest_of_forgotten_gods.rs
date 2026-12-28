@@ -4,9 +4,6 @@
 //! "{T}, Sacrifice two other creatures: Any number of target players each
 //! lose 2 life and sacrifice a creature of their choice. You add {B}{B} and
 //! draw a card."
-//! GAP: "sacrifice two other creatures" as cost not in ActivationCost (only
-//! one sacrifice supported); "target players each sacrifice a creature of
-//! their choice" not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -16,7 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +39,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature. You add {B}{B} and draw a card.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
+                    sacrifice_other_count: 2,
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
@@ -65,8 +63,6 @@ fn priest_effect(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "sacrifice two creatures" cost only partially modeled;
-    // "players sacrifice a creature" not expressible.
     vec![
         Effect::AddMana {
             player: ctx.controller,

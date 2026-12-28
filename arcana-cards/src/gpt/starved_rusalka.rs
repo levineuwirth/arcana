@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Starved Rusalka — `{G}` 1/1 green Spirit.
 //! "{G}, Sacrifice a creature: You gain 1 life."
-//! GAP: "Sacrifice a creature" (not self) is not an ActivationCost field;
-//! approximated as mana only.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,10 +32,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: "Sacrifice a creature" (not self) — approximated as {G} mana only.
                 text: "{G}, Sacrifice a creature: You gain 1 life.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{G}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

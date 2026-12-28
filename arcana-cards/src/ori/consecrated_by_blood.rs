@@ -5,17 +5,19 @@
 //!  'Sacrifice two other creatures: Regenerate this creature.'"
 //!
 //! The +2/+2 (attached_pt) and flying (attached_keyword) are installed.
-//! The granted regenerate ability with a "sacrifice two other creatures"
-//! activation cost is not expressible (no multi-sacrifice cost / regenerate
-//! effect in the demonstrated API) — GAP.
+//! The regenerate ability is granted to the enchanted creature, so "other"
+//! is other than that creature.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
+};
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -51,8 +53,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: granted "Sacrifice two other creatures: Regenerate this creature."
-    // (multi-sacrifice activation cost + regenerate effect) is not expressible.
+    let ability = ActivatedAbilityDef {
+        text: "Sacrifice two other creatures: Regenerate this creature.".into(),
+        cost: ActivationCost {
+            sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
+            sacrifice_other_count: 2,
+            ..ActivationCost::default()
+        },
+        target_requirements: Vec::new(),
+        is_mana_ability: false,
+        is_loyalty_ability: false,
+        activation_zone: ActivationZone::Battlefield,
+        is_instant_speed: true,
+        face_gate: None,
+        effect: regenerate_host,
+    };
     vec![
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_pt(
@@ -69,5 +84,14 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> V
                 Duration::WhileSourceOnBattlefield,
             ),
         },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::attached_activated(
+                trig.source, ability, Duration::WhileSourceOnBattlefield,
+            ),
+        },
     ]
+}
+
+fn regenerate_host(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Regenerate { target: ctx.source }]
 }

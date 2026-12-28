@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Hurler Cyclops — `{3}{R}{R}` 5/4 red Cyclops. "{1}, Sacrifice another
 //! creature: This creature deals 1 damage to any target."
-//!
-//! GAP: "Sacrifice another creature" (non-self) activation cost not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,6 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice another creature: This creature deals 1 damage to any target.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::any_target()],
@@ -56,7 +55,6 @@ fn deal_one_any_target(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice another creature" activation cost not expressible.
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let dt = match target {
         TargetChoice::Object(id) => DamageTarget::Object(*id),

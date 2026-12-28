@@ -171,8 +171,9 @@ fn a_sampled_world_does_not_depend_on_the_order_of_a_library_being_searched() {
 
 /// The other choices that show their player hidden cards, each on both
 /// samplers: a look at the top three of which one may be taken (all three
-/// are seen), a pick from a hand its owner revealed, and an explore's
-/// card, which its player may put into the graveyard.
+/// are seen), a pick from a hand its owner revealed, a look at the top of the
+/// other player's library, and an explore's card, which its player may put
+/// into the graveyard.
 #[test]
 fn a_sampled_world_keeps_what_a_dig_a_revealed_hand_and_an_explore_show() {
     let r = arcana_cards::build_catalog();
@@ -222,6 +223,22 @@ fn a_sampled_world_keeps_what_a_dig_a_revealed_hand_and_an_explore_show() {
         candidates: hand.iter().map(|h| h.0).collect(), min: 1, max: 1 });
     s.pending_choice_follow_up = Some(ChoiceFollowUp::Discard { player: 1 });
     kept(&s, &hand, "revealed hand");
+
+    // Player 1's three cards are on their library instead, and player 0 looks
+    // at the top two, to exile one.
+    let (mut s, _, hand) = board();
+    for (id, _) in hand { s.objects.remove(id); }
+    let [third, second, first] = [mountain, forest, opt].map(|c| (add(&mut s, &r, 1, c, Zone::Library(1)), c));
+    let theirs = [first, second];
+    s.push_pending_choice(0, ctx(), ChoiceKind::PickCards {
+        candidates: theirs.map(|(id, _)| id).to_vec(), min: 1, max: 1 });
+    s.pending_choice_follow_up = Some(ChoiceFollowUp::MoveToZone {
+        destination: Zone::Exile, reveal: false, shuffle_library_owner: None,
+    });
+    kept(&s, &theirs, "look at the other library");
+    let seen = project(&s, 0);
+    assert!(seen.is_anonymous(third.0), "the third card is not shown");
+    assert_eq!(seen.state.player(1).library_top_to_bottom, s.player(1).library_top_to_bottom, "it keeps its order");
 
     // An explore turned up a card that is not a land.
     let (mut s, top, _) = board();

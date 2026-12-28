@@ -34,9 +34,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(bird);
     subtypes.0.insert(wizard);
 
-    // "Sacrifice a Spirit" — chosen Spirit creature you control.
-    let sac_spirit = ObjectFilter::creature().with_subtype_sym(spirit);
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{U}{R}{W}").expect("valid cost")),
@@ -67,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Spirit: Add {R}.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(sac_spirit),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(spirit)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

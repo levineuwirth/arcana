@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Cleaver Skaab — `{3}{U}` 2/4 blue Zombie Horror. "{3}, {T}, Sacrifice another
 //! Zombie: Create two tokens that are copies of the sacrificed creature."
-//! GAP: "Sacrifice another Zombie" is not in ActivationCost. CopyPermanent targets
-//! a battlefield creature, but the sacrificed creature is already gone.
+//! It has left, so they copy it as it last existed there (CR 608.2h).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,9 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}, {T}, Sacrifice another Zombie: Create two tokens that are copies of the sacrificed creature.".into(),
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{3}").unwrap(),
+                    mana_cost: ManaCost::parse("{3}").expect("valid cost"),
                     tap: true,
-                    // GAP: "Sacrifice another Zombie (not self)" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::permanent().with_subtype_sym(zombie).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -48,17 +48,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: copy_zombie_tokens,
+                effect: copy_it_twice,
             }),
     )
 }
 
-fn copy_zombie_tokens(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: Creating tokens that are copies of the sacrificed creature (which is
-    // now in graveyard) is not expressible in the Effect catalog.
-    Vec::new()
+fn copy_it_twice(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    vec![Effect::CopyPermanent { target: paid }, Effect::CopyPermanent { target: paid }]
 }

@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Sanguine Praetor — `{6}{B}{B}` 7/5 Avatar Praetor.
 //! `{B}, Sacrifice a creature: Destroy each creature with the same mana value as the sacrificed creature.`
-//! GAP: "sacrifice a creature" (not self) as cost — using self-sacrifice as approximation.
-//! GAP: "destroy each creature with the same mana value as the sacrificed creature" — dynamic CMC-matching destroy not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +10,9 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{B}, Sacrifice a creature: Destroy each creature with the same mana value as the sacrificed creature.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").unwrap(),
-                    sacrifice: true, // GAP: should sacrifice another creature, not self
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -53,11 +53,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn destroy_same_cmc(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "destroy each creature with the same mana value as the sacrificed creature" — dynamic CMC-matching not expressible
-    Vec::new()
+fn destroy_same_cmc(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    script::ids_matching(state, &ObjectFilter::creature().with_exact_cmc(x), ctx.controller)
+        .into_iter()
+        .map(|target| Effect::DestroyPermanent { target })
+        .collect()
 }

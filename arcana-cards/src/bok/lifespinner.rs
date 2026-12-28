@@ -3,8 +3,6 @@
 //! Lifespinner — `{3}{G}` 3/3 Spirit.
 //! `{T}, Sacrifice three Spirits: Search your library for a legendary Spirit permanent card,
 //! put it onto the battlefield, then shuffle.`
-//! GAP: ActivationCost has no "sacrifice three Spirits" field (only sacrifice self);
-//! TutorToBattlefield filter for "legendary Spirit" requires legendary+Spirit filter.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -38,8 +36,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice three Spirits: Search your library for a legendary Spirit permanent card, put it onto the battlefield, then shuffle.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: no "sacrifice three Spirits" cost field; only sacrifice self
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(spirit)),
+                    sacrifice_other_count: 3,
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -58,8 +56,6 @@ fn tutor_legendary_spirit(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: ActivationCost has no "sacrifice three Spirits" field.
-    // Using TutorToBattlefield with creature filter + legendary supertype as best-effort.
     let filter = ObjectFilter::creature()
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY));
     vec![Effect::TutorToBattlefield {

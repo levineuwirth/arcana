@@ -3,9 +3,6 @@
 //! Disciple of Griselbrand — `{1}{B}` 1/1 Human Cleric.
 //! `{1}, Sacrifice a creature:` You gain life equal to the sacrificed
 //! creature's toughness.
-//! GAP: "gain life equal to the sacrificed creature's toughness" — the
-//! toughness of the sacrificed creature is not accessible at resolution
-//! (the creature is gone from the battlefield). Emitting Vec::new().
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,7 +11,9 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,8 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice a creature: You gain life equal to the sacrificed creature's toughness.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
-                    // GAP: "Sacrifice a creature" (any creature not self).
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -55,12 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_toughness_life(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gain life equal to the sacrificed creature's toughness" —
-    // the sacrificed creature's toughness is unavailable post-sacrifice.
-    Vec::new()
+fn gain_toughness_life(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::toughness_of(state, paid).max(0) as u32;
+    vec![Effect::GainLife { player: ctx.controller, amount: x }]
 }

@@ -21,6 +21,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
@@ -49,15 +50,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let human_filter =
-        arcana_core::targets::ObjectFilter::creature().with_subtypes_any(vec![human]);
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Human: Put a +1/+1 counter on Silvar. It gains indestructible until end of turn.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(human_filter),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(human)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -6,19 +6,21 @@
 //! is put into a graveyard from the battlefield, return it to its owner's
 //! hand."
 //!
-//! Flying is an ETB-installed attached keyword. GAP: the granted activated
-//! ability has a non-mana (sacrifice-a-creature) cost not expressible via
-//! ActivationCost. The return is a `SelfPutIntoGraveyardFromBattlefield`
-//! trigger: the engine finds the card in the graveyard, and nothing returns
-//! once it has left.
+//! Flying and the activated ability are granted to the enchanted creature by
+//! effects installed as the Aura enters. The return is a
+//! `SelfPutIntoGraveyardFromBattlefield` trigger: the engine finds the card in
+//! the graveyard, and nothing returns once it has left.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
+};
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -67,13 +69,36 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: granted "Sacrifice a creature: +2/+1 until EOT" (non-mana cost).
+    let ability = ActivatedAbilityDef {
+        text: "Sacrifice a creature: This creature gets +2/+1 until end of turn.".into(),
+        cost: ActivationCost {
+            sacrifice_other: Some(ObjectFilter::creature()),
+            ..ActivationCost::default()
+        },
+        target_requirements: Vec::new(),
+        is_mana_ability: false,
+        is_loyalty_ability: false,
+        activation_zone: ActivationZone::Battlefield,
+        is_instant_speed: true,
+        face_gate: None,
+        effect: pump_host,
+    };
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_keyword(
             trig.source,
             KeywordAbility::Flying,
             Duration::WhileSourceOnBattlefield,
         ),
+    }, Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::attached_activated(
+            trig.source, ability, Duration::WhileSourceOnBattlefield,
+        ),
+    }]
+}
+
+fn pump_host(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Pump {
+        target: ctx.source, power: 2, toughness: 1, duration: Duration::EndOfTurn, keywords: Vec::new(),
     }]
 }
 

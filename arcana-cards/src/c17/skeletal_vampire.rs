@@ -42,8 +42,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let bat = reg.interner_mut().intern("Bat");
-    let bat_filter = ObjectFilter::creature().with_subtype_sym(bat);
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -59,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}{B}{B}, Sacrifice a Bat: Create two 1/1 black Bat creature tokens with flying.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{B}{B}").expect("valid cost"),
-                    sacrifice_other: Some(bat_filter.clone()),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(bat)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -73,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Bat: Regenerate this creature.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(bat_filter.clone()),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(bat)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

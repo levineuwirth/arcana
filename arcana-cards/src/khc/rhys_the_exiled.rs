@@ -30,8 +30,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(elf);
     subtypes.0.insert(warrior);
 
-    let sac_elf = ObjectFilter::creature().with_subtype_sym(elf);
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{G}").expect("valid cost")),
@@ -59,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{B}, Sacrifice an Elf: Regenerate Rhys.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}").expect("valid cost"),
-                    sacrifice_other: Some(sac_elf),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(elf)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

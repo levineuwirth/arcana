@@ -3,8 +3,7 @@
 //! Faith Healer — `{1}{W}` 1/1 Creature — Human Cleric.
 //! Sacrifice an enchantment: You gain life equal to the sacrificed enchantment's mana value.
 //! "Sacrifice an enchantment" cost modeled via `sacrifice_other` (enchantment
-//! filter). GAP: "life equal to sacrificed enchantment's mana value" — can't
-//! read the mana value of a just-sacrificed permanent (effect is a no-op).
+//! filter).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +12,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -55,11 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_life_dynamic(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: amount equals sacrificed enchantment's mana value — no script helper for sacrificed permanent's CMC
-    Vec::new()
+fn gain_life_dynamic(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    vec![Effect::GainLife { player: ctx.controller, amount: x }]
 }

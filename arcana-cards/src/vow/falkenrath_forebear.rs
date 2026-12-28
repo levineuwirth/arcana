@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let blood_filter = ObjectFilter::permanent().with_subtype_sym(blood);
+    let blood_filter = ObjectFilter::permanent().with_subtype_sym(blood).tokens_only();
 
     // "This creature can't block."
     let cant_block = vec![ContinuousEffect::filtered_cant_block(

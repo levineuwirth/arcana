@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Goblin Clearcutter — `{3}{R}` 3/3 red Goblin.
 //! "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}."
-//! GAP: "sacrifice a Forest" (typed sacrifice not self) not in ActivationCost.
 //! GAP: "any combination of {R} and/or {G}" mana choice not in Effect.
 
 use arcana_core::effects::Effect;
@@ -13,10 +12,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Goblin Clearcutter");
+    let forest = reg.interner_mut().intern("Forest");
     let goblin = reg.interner_mut().intern("Goblin");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(goblin);
@@ -36,8 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a Forest: Add {R}{R}{R}.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: "sacrifice a Forest" not modeled
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(forest)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -25,6 +25,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shilgengar, Sire of Famine");
+    let _angel = reg.interner_mut().intern("Angel");
     let elder = reg.interner_mut().intern("Elder");
     let demon = reg.interner_mut().intern("Demon");
     let mut subtypes = SubtypeSet::default();
@@ -43,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
-    let blood_filter = script::subtype_filter(reg, "Blood");
+    let blood_filter = script::subtype_filter(reg, "Blood").tokens_only();
     reg.register(
         CardDefinition::new(name, chars)
             // Sacrifice another creature: Create a Blood token.
@@ -85,20 +86,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn make_blood(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "If you sacrificed an Angel this way, create Blood equal to its
-    // toughness instead" — the sacrificed permanent isn't readable in the
-    // effect fn (the engine pays the sacrifice_other cost automatically); a
-    // single Blood token is always created.
-    vec![Effect::CreateCommodityToken {
-        controller: ctx.controller,
-        kind: CommodityToken::Blood,
-        count: 1,
-    }]
+fn make_blood(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    // "Instead" covers every Angel, one of toughness 0 too.
+    let count = if script::was(state, paid, &script::subtype_filter(reg, "Angel"), ctx.controller) {
+        script::toughness_of(state, paid).max(0) as u32
+    } else {
+        1
+    };
+    vec![Effect::CreateCommodityToken { controller: ctx.controller, kind: CommodityToken::Blood, count }]
 }
 
 fn mass_reanimate(

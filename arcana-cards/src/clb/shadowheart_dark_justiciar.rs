@@ -7,12 +7,6 @@
 //! * {1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is
 //!   that creature's power.
 //! * Choose a Background. (GAP'd — Commander-variant keyword.)
-//!
-//! The activated ability's COST is faithful — `{1}{B}` + tap + sacrifice
-//! another creature (`sacrifice_other`). Its EFFECT is GAP'd: X equals
-//! the sacrificed creature's power, but by resolution the creature has
-//! left the battlefield and ActivationContext exposes no handle to it, so
-//! the dynamic draw count cannot be computed.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -21,6 +15,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
@@ -74,13 +69,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn draw_for_sacrificed_power(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Draw X cards, where X is that creature's power." The sacrificed
-    // creature is gone by resolution and ActivationContext exposes no
-    // handle to it, so X cannot be computed.
-    Vec::new()
+fn draw_for_sacrificed_power(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    vec![Effect::DrawCards { player: ctx.controller, count: x }]
 }

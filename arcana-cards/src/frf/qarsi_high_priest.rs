@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Qarsi High Priest — `{B}` 0/2 black Human Cleric. "{1}{B}, {T}, Sacrifice another
 //! creature: Manifest the top card of your library."
-//! GAP: "Sacrifice another creature (not self)" not in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{B}").unwrap(),
                     tap: true,
-                    // GAP: "Sacrifice another creature (not self)" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

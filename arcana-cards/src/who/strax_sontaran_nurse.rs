@@ -6,14 +6,13 @@
 //!  When you do, Strax fights another target creature that player controls."
 //! "Glory of Battle — Whenever Strax deals damage to a creature, put a +1/+1
 //!  counter on Strax."
+//! GAP: Grenades! is left out, so that nobody pays for nothing. No effect
+//! chooses a player at random.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetFilter,
@@ -47,25 +46,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "Grenades! — {2}, {T}, Sacrifice an artifact: Choose a player at random. When you do, Strax fights another target creature that player controls.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}").expect("valid cost"),
-                    tap: true,
-                    sacrifice_other: Some(ObjectFilter {
-                        types: Some(TypeLine::ARTIFACT.into()),
-                        ..ObjectFilter::default()
-                    }),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: grenades_effect,
-            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -80,19 +60,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn grenades_effect(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Choose a player at random. When you do, Strax fights another target
-    // creature that player controls." — random-player choice + reflexive fight
-    // with a player-restricted creature target are not expressible (no random-
-    // player primitive, no reflexive-trigger primitive). The cost (mana, tap,
-    // sacrifice an artifact) is paid; the effect body is unmodeled.
-    Vec::new()
 }
 
 fn glory_of_battle(

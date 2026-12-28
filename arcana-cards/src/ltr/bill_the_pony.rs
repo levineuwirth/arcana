@@ -4,19 +4,14 @@
 //! "When Bill the Pony enters, create two Food tokens."
 //! "Sacrifice a Food: Until end of turn, target creature you control assigns
 //! combat damage equal to its toughness rather than its power."
+//! GAP: the ability is left out, so that nobody pays for nothing. No effect has
+//! a creature assign its toughness.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::script;
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
-};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -28,7 +23,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let horse = reg.interner_mut().intern("Horse");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(horse);
-    let food_filter = script::subtype_filter(reg, "Food");
 
     let chars = Characteristics {
         name,
@@ -52,26 +46,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "Sacrifice a Food: Until end of turn, target creature you control assigns combat damage equal to its toughness rather than its power.".into(),
-                cost: ActivationCost {
-                    sacrifice_other: Some(food_filter),
-                    ..ActivationCost::default()
-                },
-                target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                    ),
-                    count: TargetCount::Exactly(1),
-                    controller: None,
-                }],
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: assign_toughness_damage,
             }),
     )
 }
@@ -86,14 +60,4 @@ fn make_two_food(
         kind: CommodityToken::Food,
         count: 2,
     }]
-}
-
-fn assign_toughness_damage(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "assigns combat damage equal to its toughness rather than its power"
-    // has no Effect variant for combat-damage assignment substitution.
-    Vec::new()
 }

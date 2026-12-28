@@ -3,8 +3,6 @@
 //! Mushroom Watchdogs — `{1}{G}` 2/2 green Dog.
 //! "Sacrifice a Food: Put a +1/+1 counter on this creature. It gains
 //! vigilance until end of turn. Activate only as a sorcery."
-//!
-//! GAP: "sacrifice a Food" (non-self) — ActivationCost::sacrifice sacrifices self.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -15,10 +13,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mushroom Watchdogs");
+    let food = reg.interner_mut().intern("Food");
     let dog = reg.interner_mut().intern("Dog");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dog);
@@ -36,9 +36,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Food: Put a +1/+1 counter on this creature. It gains vigilance until end of turn. Activate only as a sorcery.".into(),
-                // GAP: "sacrifice a Food" (non-self) not expressible.
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(food)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

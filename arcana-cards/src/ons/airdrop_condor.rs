@@ -3,18 +3,19 @@
 //! Airdrop Condor — `{4}{R}` 2/2 Bird.
 //! Flying.
 //! "{1}{R}, Sacrifice a Goblin creature: This creature deals damage equal to
-//! the sacrificed creature's power to any target." (The damage amount is
-//! GAP'd — the sacrificed creature's power is not available at resolution.)
+//! the sacrificed creature's power to any target."
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -60,14 +61,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn airdrop_damage(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: damage amount = the sacrificed creature's power. The sacrificed
-    // permanent (paid as the cost) is gone by resolution and the engine does
-    // not expose its power through ActivationContext, so the dynamic amount
-    // cannot be computed.
-    Vec::new()
+fn airdrop_damage(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    let target = match ctx.targets.targets.first() {
+        Some(TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => DamageTarget::Object(*id),
+        Some(TargetChoice::Player(p) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => DamageTarget::Player(*p),
+        None => return Vec::new(),
+    };
+    vec![Effect::DealDamage { target, amount: x, source: ctx.source }]
 }

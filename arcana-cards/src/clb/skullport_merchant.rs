@@ -6,7 +6,7 @@
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -16,7 +16,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine, seeded_subtype};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -51,13 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{B}, Sacrifice another creature or a Treasure: Draw a card.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),
-                    // GAP fidelity: "another creature or a Treasure" — ObjectFilter
-                    // can't OR a creature-type with a Treasure-subtype, so this
-                    // matches creatures OR artifacts (the Treasure is an artifact),
-                    // slightly broader than the printed cost.
-                    sacrifice_other: Some(ObjectFilter::new()
-                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
-                        .excluding_source()),
+                    sacrifice_other: Some(ObjectFilter { custom: Some(creature_or_treasure), ..ObjectFilter::permanent() }.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -89,4 +83,13 @@ fn draw_one(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     vec![Effect::DrawCards { player: ctx.controller, count: 1 }]
+}
+
+/// "Creature or a Treasure", asked of the permanent as it is now.
+fn creature_or_treasure(object: &GameObject, state: &GameState) -> bool {
+    let (types, is_treasure) = state.compute_characteristics(object.id).map_or(
+        (object.characteristics.types, false),
+        |c| (c.types, seeded_subtype("Treasure").is_some_and(|s| c.subtypes.contains(s))),
+    );
+    types.is_creature() || is_treasure
 }

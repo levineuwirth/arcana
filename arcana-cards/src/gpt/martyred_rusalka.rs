@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Martyred Rusalka — `{W}` 1/1 white Spirit.
 //! "{W}, Sacrifice a creature: Target creature can't attack this turn."
-//! GAP: "Sacrifice a creature (not self)" not in ActivationCost. No ForbidAttacking
-//! that targets another creature — ForbidAttacking takes a target id.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{W}, Sacrifice a creature: Target creature can't attack this turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{W}").unwrap(),
-                    // GAP: "Sacrifice a creature (not self)" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

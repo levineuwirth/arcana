@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Soldevi Sage — `{1}{U}` 1/1 blue Human Wizard.
 //! "{T}, Sacrifice two lands: Draw three cards, then discard one of them."
-//! GAP: "Sacrifice two lands" cost not modeled in ActivationCost (no sacrifice-type-filter
-//! field; only sacrifice: true exists for sacrificing self).
 
 use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::mana::ManaCost;
@@ -13,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,8 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice two lands: Draw three cards, then discard one of them.".into(),
                 cost: ActivationCost {
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
+                    sacrifice_other_count: 2,
                     ..ActivationCost::default()
-                    // GAP: sacrifice two lands cost not modeled
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,

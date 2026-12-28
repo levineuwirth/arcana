@@ -8,7 +8,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -19,7 +19,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine, seeded_subtype,
 };
 use arcana_core::zones::Zone;
 
@@ -61,13 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}, Sacrifice a modified creature: Return this card from your graveyard to the battlefield tapped.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}").expect("valid cost"),
-                    // GAP: "Sacrifice a modified creature" — "modified" filter
-                    // (Equipment/Auras/counters) not expressible; approximated
-                    // as sacrificing any creature you control.
-                    sacrifice_other: Some(ObjectFilter {
-                        types: Some(TypeLine::CREATURE.into()),
-                        ..ObjectFilter::default()
-                    }),
+                    sacrifice_other: Some(ObjectFilter { custom: Some(modified), ..ObjectFilter::creature() }),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -103,8 +97,22 @@ fn jenova_cells(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
 }
 
 fn the_reunion(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Return this card from your graveyard to the battlefield tapped" —
-    // no self-reanimate-tapped effect in the demonstrated API.
-    let _ = ctx.source;
-    Vec::new()
+    vec![Effect::ReturnFromGraveyardAs {
+        target: ctx.source,
+        controller: None,
+        tapped: true,
+        transformed: false,
+        counters: Vec::new(),
+        becomes: Vec::new(),
+    }]
+}
+
+/// Modified: with a counter on it, equipped, or enchanted by an Aura its
+/// controller controls (CR 700.9).
+fn modified(object: &GameObject, state: &GameState) -> bool {
+    object.counters.values().any(|&n| n > 0)
+        || object.attachments.iter().filter_map(|&id| state.objects.get(id)).any(|a| {
+            let has = |name| seeded_subtype(name).is_some_and(|s| a.characteristics.subtypes.contains(s));
+            has("Equipment") || (has("Aura") && a.controller == object.controller)
+        })
 }

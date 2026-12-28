@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Tel-Jilad Lifebreather — `{4}{G}` 3/2 green Troll Shaman.
 //! `{G}, {T}, Sacrifice a Forest: Regenerate target creature.`
-//! GAP: ActivationCost has no "sacrifice a Forest" cost field.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,11 +11,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tel-Jilad Lifebreather");
+    let forest = reg.interner_mut().intern("Forest");
     let troll = reg.interner_mut().intern("Troll");
     let shaman = reg.interner_mut().intern("Shaman");
     let mut subtypes = SubtypeSet::default();
@@ -36,10 +36,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{G}, {T}, Sacrifice a Forest: Regenerate target creature.".into(),
-                // GAP: no "sacrifice a land matching subtype" cost; using mana + tap
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{G}").unwrap(),
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(forest)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

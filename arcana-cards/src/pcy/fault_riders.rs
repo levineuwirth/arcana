@@ -3,11 +3,6 @@
 //! Fault Riders — `{2}{R}` 2/2 red Human Soldier.
 //! `Sacrifice a land: This creature gets +2/+0 and gains first strike
 //! until end of turn. Activate only once each turn.`
-//!
-//! Note: "sacrifice a land" specifically — ActivationCost.sacrifice
-//! sacrifices self. Using sacrifice: true as best effort (engine will
-//! sacrifice the source, not a land). GAP: sacrifice a different
-//! permanent (a land) is not supported as an activation cost.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -18,6 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,10 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a land: This creature gets +2/+0 and gains first strike until end of turn. Activate only once each turn.".into(),
-                // GAP: ActivationCost.sacrifice sacrifices self, not a land.
                 cost: ActivationCost {
-                    sacrifice: true,
                     once_per_turn: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

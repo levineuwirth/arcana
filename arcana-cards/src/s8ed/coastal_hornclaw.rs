@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Coastal Hornclaw — `{4}{U}` 3/3 blue Bird.
 //! `Sacrifice a land: This creature gains flying until end of turn.`
-//!
-//! GAP: ActivationCost.sacrifice sacrifices self. "Sacrifice a land"
-//! (a different permanent of type land) is not expressible.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -15,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,10 +34,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a land: This creature gains flying until end of turn.".into(),
-                // GAP: sacrifice a land (not self) — using sacrifice: true
-                // as best effort.
                 cost: ActivationCost {
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::LAND.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

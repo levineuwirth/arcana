@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Illuminor Szeras — `{2}{B}` 3/3 Legendary Artifact Creature — Necron.
 //! Secrets of the Soul — `{T}, Sacrifice another creature: Add {B} equal to the sacrificed creature's mana value.`
-//! GAP: ActivationCost::sacrifice is self-only; "sacrifice another creature" not expressible.
-//! GAP: "amount equal to sacrificed creature's mana value" — can't read mana value of just-sacrificed permanent.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,7 +32,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice another creature: Add {B} equal to the sacrificed creature's mana value.".into(),
-                cost: ActivationCost { tap: true, ..ActivationCost::default() },
+                cost: ActivationCost {
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
+                    ..ActivationCost::default()
+                },
                 target_requirements: Vec::new(),
                 is_mana_ability: true,
                 is_loyalty_ability: false,
@@ -44,8 +48,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn soul_harvest(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "add {B} equal to sacrificed creature's mana value" — can't read CMC of sacrificed permanent
-    // Approximating as 1 black mana
-    vec![Effect::AddMana { player: ctx.controller, mana: vec![ManaUnit::plain(ManaColor::Black, ctx.source)] }]
+fn soul_harvest(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    vec![Effect::AddMana {
+        player: ctx.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Black, ctx.source); x as usize],
+    }]
 }

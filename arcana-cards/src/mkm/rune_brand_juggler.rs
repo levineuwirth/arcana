@@ -5,17 +5,11 @@
 //! When this creature enters, suspect up to one target creature you control.
 //! {3}{B}{R}, Sacrifice a suspected creature: Target creature gets -5/-5
 //!   until end of turn.
-//!
-//! The ETB suspect is fully expressible (Effect::Suspect over an optional
-//! target). The activated ability's sacrifice cost restriction ("a suspected
-//! creature") is not expressible as an ObjectFilter predicate, so the cost
-//! sacrifices any creature you control and the "suspected" restriction is
-//! GAP'd; the -5/-5 payload is faithful.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -69,16 +63,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             })
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: the sacrifice cost requires a *suspected* creature;
-                // "suspected" is not an expressible ObjectFilter predicate, so
-                // the cost sacrifices any creature you control.
                 text: "{3}{B}{R}, Sacrifice a suspected creature: Target creature gets -5/-5 until end of turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{B}{R}").expect("valid cost"),
-                    sacrifice_other: Some(ObjectFilter {
-                        types: Some(TypeLine::CREATURE.into()),
-                        ..ObjectFilter::default()
-                    }),
+                    sacrifice_other: Some(ObjectFilter { custom: Some(suspected), ..ObjectFilter::creature() }),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],
@@ -116,4 +104,8 @@ fn minus_five(
         duration: Duration::EndOfTurn,
         keywords: vec![],
     }]
+}
+
+fn suspected(object: &GameObject, _state: &GameState) -> bool {
+    object.status.suspected
 }

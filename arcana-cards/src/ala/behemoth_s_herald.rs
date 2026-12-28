@@ -4,18 +4,12 @@
 //! red creature, a green creature, and a white creature: Search your library
 //! for a card named Godsire, put it onto the battlefield, then shuffle."
 //!
-//! GAP: "sacrifice a red creature, a green creature, and a white creature"
-//! multi-sacrifice additional costs not expressible. Also "search for a card
-//! named Godsire" requires name lookup.
+//! GAP: the ability is left out. Its three sacrifices have different descriptions,
+//! and `ActivationCost` charges one.
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,33 +29,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(1)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{2}{G}, {T}, Sacrifice a red, green, and white creature: Search for Godsire.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}{G}").unwrap(),
-                    tap: true,
-                    sacrifice: true,
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: find_godsire,
-            }),
-    )
-}
-
-fn find_godsire(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "sacrifice a red, green, and white creature" multi-sacrifice cost not
-    // expressible. Also "search for a card named Godsire" requires name lookup.
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

@@ -3,8 +3,6 @@
 //! Agency Coroner — `{4}{B}` 3/6 Ogre Cleric.
 //! `{2}{B}, Sacrifice another creature: Draw a card. If the sacrificed creature was
 //! suspected, draw two cards instead.`
-//! GAP: "if sacrificed creature was suspected" — no way to check suspected status of
-//! sacrificed creature at activation time; emitting draw 1 unconditionally.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,6 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}{B}, Sacrifice another creature: Draw a card. If the sacrificed creature was suspected, draw two cards instead.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -53,11 +52,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn draw_card(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "if sacrificed was suspected" not checkable; drawing 1 unconditionally
-    vec![Effect::DrawCards { player: ctx.controller, count: 1 }]
+fn draw_card(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let suspected = ctx.sacrificed.iter()
+        .any(|&paid| state.object_or_lki(paid).is_some_and(|o| o.status.suspected));
+    vec![Effect::DrawCards { player: ctx.controller, count: if suspected { 2 } else { 1 } }]
 }

@@ -4,14 +4,6 @@
 //! Front: Sacrifice a Human: Transform this creature. Activate only as a sorcery.
 //! Back: Flying, trample. At the beginning of your upkeep, sacrifice a Human. If you can't,
 //!       tap this creature and it deals 9 damage to you.
-//!
-//! GAP: "Sacrifice a Human" as an activation COST — ActivationCost.sacrifice_other supports
-//! a filter but the front-face activated ability requires sorcery speed AND a sacrifice cost.
-//! The sacrifice_other field is modeled on ActivationCost but "Sacrifice a Human" specifically
-//! requires a Human filter. Authored below with sacrifice_other.
-//! Back-face upkeep trigger "sacrifice a Human. If you can't, tap this creature and it deals 9
-//! damage to you" is wired via Effect::Conditional (ControlPermanentMatching a Human → sacrifice,
-//! otherwise tap + 9 damage to controller).
 
 use arcana_core::effects::{Condition, Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
@@ -70,9 +62,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
-    // Build human filter for sacrifice_other cost
-    let human_filter = ObjectFilter::creature().with_subtypes_any(vec![human_sub]);
-
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
@@ -80,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice a Human: Transform this creature. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(human_filter),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(human_sub)),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Orc General — `{2}{R}` 2/2 red Orc Warrior.
 //! `{T}, Sacrifice another Orc or Goblin: Other Orc creatures get +1/+1 until end of turn.`
-//! GAP: ActivationCost has no "sacrifice a permanent matching a subtype filter" field (only sacrifice self).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -14,6 +13,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::objects::NULL_OBJECT_ID;
 
@@ -21,7 +21,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Orc General");
     let orc = reg.interner_mut().intern("Orc");
     let warrior = reg.interner_mut().intern("Warrior");
-    let _goblin = reg.interner_mut().intern("Goblin");
+    let goblin = reg.interner_mut().intern("Goblin");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(orc);
     subtypes.0.insert(warrior);
@@ -39,10 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice another Orc or Goblin: Other Orc creatures get +1/+1 until end of turn.".into(),
-                // GAP: no "sacrifice permanent matching filter" cost; sacrifice: true sacrifices self
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtypes_any(vec![orc, goblin]).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

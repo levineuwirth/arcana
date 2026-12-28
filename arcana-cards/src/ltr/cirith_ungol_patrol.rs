@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Cirith Ungol Patrol — `{4}{B}` 4/5 black Orc Soldier.
 //! "{1}, {T}, Sacrifice another creature: Draw a card, then create a Food token."
-//!
-//! GAP: "sacrifice another creature" (non-self) cost — ActivationCost::sacrifice
-//! sacrifices self.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
@@ -14,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,11 +35,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, {T}, Sacrifice another creature: Draw a card, then create a Food token.".into(),
-                // GAP: "sacrifice another creature" (non-self) not expressible.
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").unwrap(),
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

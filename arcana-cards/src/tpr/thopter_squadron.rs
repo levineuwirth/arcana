@@ -26,7 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let thopter = reg.interner_mut().intern("Thopter");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(thopter);
-    let thopter_sac_filter = ObjectFilter::creature().with_subtype_sym(thopter);
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{5}").expect("valid cost")),
@@ -63,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice another Thopter: Put a +1/+1 counter on this creature. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").expect("valid cost"),
-                    sacrifice_other: Some(thopter_sac_filter.excluding_source()),
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(thopter).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

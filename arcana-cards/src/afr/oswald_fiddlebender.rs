@@ -4,9 +4,6 @@
 //! "Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library
 //! for an artifact card with mana value equal to 1 plus the sacrificed
 //! artifact's mana value, put it onto the battlefield, then shuffle."
-//!
-//! GAP: "sacrifice an artifact" (non-self) cost and "mana value = 1 + sacrificed
-//! artifact's mana value" filter — not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,6 +12,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
@@ -41,11 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{W}, {T}, Sacrifice an artifact: Search your library for an artifact with mana value = 1 + sacrificed's mana value. Activate only as a sorcery.".into(),
-                // GAP: "sacrifice an artifact" (non-self) not expressible.
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{W}").unwrap(),
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -59,15 +56,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn magical_tinkering(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "mana value = 1 + sacrificed artifact's mana value" not computable.
+fn magical_tinkering(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
     vec![Effect::TutorToBattlefield {
         player: ctx.controller,
-        filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
+        filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()).with_exact_cmc(x + 1),
         tapped: false,
     }]
 }

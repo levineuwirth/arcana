@@ -243,6 +243,34 @@ pub fn last_known_toughness(state: &GameState, id: ObjectId) -> Option<i32> {
     }
 }
 
+/// `id`'s mana value (CR 202.3): as it is now, or as it last existed on the
+/// battlefield if it has left (CR 608.2h), `0` for nothing. A copy counts
+/// with the mana cost it copied. Use for "the sacrificed artifact's mana
+/// value", with the id from [`crate::registry::ActivationContext::sacrificed`].
+pub fn mana_value_of(state: &GameState, id: ObjectId) -> u32 {
+    if let Some(o) = state.objects.get(id) {
+        return if o.zone == Zone::Battlefield {
+            state.compute_characteristics(id).map_or(0, |c| c.mana_value())
+        } else {
+            state.mana_value_of(o)
+        };
+    }
+    state.last_known_characteristics(id).map(|c| c.mana_value())
+        .or_else(|| state.object_or_lki(id).map(|o| state.mana_value_of(o)))
+        .unwrap_or(0)
+}
+
+/// Is `id` something `filter` describes, or was it as it last existed on the
+/// battlefield (CR 608.2h)? Use for "if the sacrificed creature was a Human"
+/// and "if the sacrificed creature was black", with the id from
+/// [`crate::registry::ActivationContext::sacrificed`]. `false` for nothing.
+/// `filter` must not compare the object with an ability's source
+/// ([`ObjectFilter::excluding_source`]).
+pub fn was(state: &GameState, id: ObjectId, filter: &ObjectFilter, you: PlayerId) -> bool {
+    filter.matches_or_last_known(id, state, crate::objects::NULL_OBJECT_ID, you)
+        .unwrap_or(false)
+}
+
 /// Number of cards in `player`'s hand (`0` for an invalid player).
 pub fn hand_size(state: &GameState, player: PlayerId) -> u32 {
     if !valid(state, player) {
@@ -1328,4 +1356,33 @@ mod tests {
             vec![cookie]);
     }
 
+    /// "The sacrificed creature's mana value" and "if it was red" ask about
+    /// the permanent as it last existed on the battlefield (CR 608.2h), with
+    /// the color and type an effect gave it.
+    #[test]
+    fn a_permanent_that_left_is_asked_about_as_it_was() {
+        use crate::layers::{ContinuousEffect, Duration};
+        use crate::mana::ManaCost;
+        let mut s = GameState::new(2, 0);
+        let id = put(&mut s, Zone::Battlefield, 0, Characteristics {
+            mana_cost: Some(ManaCost::parse("{2}{G}").unwrap()), ..creature_chars(2, 2) });
+        s.add_continuous_effect(ContinuousEffect::set_color(id, id, ColorSet::red(), Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::add_type(id, id, TypeLine::ARTIFACT.into(), Duration::EndOfTurn));
+        let asked = |s: &GameState| [
+            ObjectFilter::creature(),
+            ObjectFilter::creature().with_colors(ColorSet::red()),
+            ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into()),
+            ObjectFilter::creature().with_colors(ColorSet::green()),
+            ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+        ].map(|f| was(s, id, &f, 0));
+        let expected = [true, true, true, false, false];
+        assert_eq!((asked(&s), mana_value_of(&s, id)), (expected, 3));
+        s.move_object_to_zone(id, Zone::Graveyard(0), crate::events::MoveCause::Cost).unwrap();
+        assert!(s.objects.get(id).is_none(), "a card in the graveyard is another object");
+        assert_eq!((asked(&s), mana_value_of(&s, id)), (expected, 3));
+        // An empty cost leaves nothing to ask about.
+        let nothing = crate::objects::NULL_OBJECT_ID;
+        assert!(!was(&s, nothing, &ObjectFilter::creature(), 0));
+        assert_eq!(mana_value_of(&s, nothing), 0);
+    }
 }

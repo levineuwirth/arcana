@@ -3,18 +3,18 @@
 //! Red Priest of Yawgmoth — `{1}{R}` 1/2 red Artifact Creature — Phyrexian Cleric.
 //! "{T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed
 //! artifact's mana value."
-//! GAP: "Sacrifice an artifact (not self)" not in ActivationCost. "Mana value of
-//! the sacrificed artifact" is not accessible at effect resolution time.
 
 use arcana_core::effects::Effect;
-use arcana_core::mana::ManaCost;
+use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::ObjectFilter;
+use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Red Priest of Yawgmoth");
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed artifact's mana value.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    // GAP: "Sacrifice an artifact (not self)" not in ActivationCost
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -53,12 +53,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_red_per_mana_value(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: The mana value of the sacrificed artifact is not accessible.
-    // Cannot compute the amount of {R} to add dynamically.
-    Vec::new()
+fn add_red_per_mana_value(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::mana_value_of(state, paid);
+    vec![Effect::AddMana {
+        player: ctx.controller,
+        mana: vec![ManaUnit::plain(ManaColor::Red, ctx.source); x as usize],
+    }]
 }

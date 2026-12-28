@@ -11,10 +11,12 @@
 //!   as CopyPermanent (if a target was chosen) then Mill 2.
 //! Ability 2: "{1}{W}{U}{B}, {T}, Sacrifice two artifact tokens,
 //!   Exile an artifact or creature card from your graveyard: Create a
-//!   token that's a copy of the exiled card... Activate only as a
-//!   sorcery." — best-expressible cost (mana + tap + sacrifice two
-//!   artifact tokens, sorcery speed). The graveyard-exile cost and
-//!   the copy-the-exiled-card effect are not expressible; effect GAP'd.
+//!   token that's a copy of the exiled card, except it's an artifact in
+//!   addition to its other types. Activate only as a sorcery."
+//!
+//! GAP: ability 2 is left out, so that nobody pays for nothing. Its cost can
+//! be charged, but an effect isn't told which card was exiled to pay it, and
+//! no effect makes a copy that is an artifact as well.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -78,28 +80,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: true,
                 face_gate: None,
                 effect: copy_token_and_mill,
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{1}{W}{U}{B}, {T}, Sacrifice two artifact tokens, Exile an artifact or creature card from your graveyard: Create a token that's a copy of the exiled card, except it's an artifact in addition to its other types. Activate only as a sorcery.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{1}{W}{U}{B}").expect("valid cost"),
-                    tap: true,
-                    sacrifice_other: Some(
-                        ObjectFilter::new()
-                            .with_types(TypeLine::ARTIFACT.into())
-                            .tokens_only()
-                            .controlled_by(ControllerConstraint::You),
-                    ),
-                    sacrifice_other_count: 2,
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: false,
-                face_gate: None,
-                effect: copy_exiled_card,
             }),
     )
 }
@@ -119,19 +99,4 @@ fn copy_token_and_mill(
         count: 2,
     });
     effects
-}
-
-/// Ability 2 effect.
-fn copy_exiled_card(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Exile an artifact or creature card from your graveyard" is
-    // not an expressible ActivationCost field, and "create a token
-    // that's a copy of the exiled card (as an artifact)" requires a
-    // reference to the chosen exiled card that the engine cannot
-    // capture here. Cost models mana + tap + sacrifice two artifact
-    // tokens; the copy-the-exiled-card effect is GAP'd.
-    Vec::new()
 }

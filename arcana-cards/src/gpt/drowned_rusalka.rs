@@ -2,12 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Drowned Rusalka — `{U}` 1/1 blue Spirit. "{U}, Sacrifice a creature:
 //! Discard a card, then draw a card."
-//!
-//! GAP: "Sacrifice a creature" as part of the activation cost is not expressible
-//! via ActivationCost fields — sacrifice self is supported but not "sacrifice any
-//! creature". Emitting Vec::new().
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -15,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,6 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{U}, Sacrifice a creature: Discard a card, then draw a card.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{U}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::creature()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -53,9 +51,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn discard_then_draw(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Sacrifice a creature" activation cost (non-self) not expressible in ActivationCost.
-    Vec::new()
+    vec![
+        Effect::Discard { player: ctx.controller, count: 1, choice: DiscardChoice::ControllerChooses },
+        Effect::DrawCards { player: ctx.controller, count: 1 },
+    ]
 }

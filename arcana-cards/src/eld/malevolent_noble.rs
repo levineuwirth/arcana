@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Malevolent Noble — `{1}{B}` 2/2 black Human Noble.
 //! "{2}, Sacrifice an artifact or another creature: Put a +1/+1 counter on this creature."
-//! GAP: "Sacrifice an artifact or another creature" (specific types, not self) —
-//! not modeled in ActivationCost. Approximated as {2} mana only.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,11 +34,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: "Sacrifice an artifact or another creature" — specific-type sacrifice
-                // not in ActivationCost. Approximated as {2} only.
                 text: "{2}, Sacrifice an artifact or another creature: Put a +1/+1 counter on this creature.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").unwrap(),
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

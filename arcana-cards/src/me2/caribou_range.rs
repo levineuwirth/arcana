@@ -7,8 +7,7 @@
 //!
 //! Host-activated grant: an ETB-installed `attached_activated` continuous
 //! effect grants the enchanted land a `{W}{W}, {T}` ability creating a 0/1
-//! white Caribou. The Aura's own "Sacrifice a Caribou token: gain 1 life"
-//! ability is not expressible (sacrifice-a-token cost), so it is omitted.
+//! white Caribou. "Sacrifice a Caribou token" is the Aura's own ability.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -29,7 +28,7 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Caribou Range");
     let aura = reg.interner_mut().intern("Aura");
-    let _caribou = reg.interner_mut().intern("Caribou");
+    let caribou = reg.interner_mut().intern("Caribou");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(aura);
     let chars = Characteristics {
@@ -53,6 +52,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Sacrifice a Caribou token: You gain 1 life.".into(),
+                cost: ActivationCost {
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(caribou).tokens_only()),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: gain_one,
             }),
     )
 }
@@ -73,7 +86,6 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> V
         face_gate: None,
         effect: make_caribou,
     };
-    // GAP: Aura's own "Sacrifice a Caribou token: gain 1 life" (sacrifice-a-token cost)
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_activated(
             trig.source,
@@ -101,4 +113,8 @@ fn make_caribou(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry)
         abilities: vec![],
     };
     vec![Effect::CreateToken { controller: ctx.controller, token }]
+}
+
+fn gain_one(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::GainLife { player: ctx.controller, amount: 1 }]
 }

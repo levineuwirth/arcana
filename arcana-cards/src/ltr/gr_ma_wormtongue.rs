@@ -12,12 +12,15 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Gríma Wormtongue");
+    let _orc = reg.interner_mut().intern("Orc");
+    let _army = reg.interner_mut().intern("Army");
     let human = reg.interner_mut().intern("Human");
     let advisor = reg.interner_mut().intern("Advisor");
     let mut subtypes = SubtypeSet::default();
@@ -61,15 +64,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn drain_one(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "If the sacrificed creature was legendary, amass Orcs 2" — the
-    // identity/legendary-status of the creature sacrificed as part of the cost
-    // is not available to the resolver, so the conditional amass is omitted.
-    let Some(target) = ctx.targets.targets.first() else {
-        return Vec::new();
-    };
-    let TargetChoice::Player(p) = target else {
-        return Vec::new();
-    };
-    vec![Effect::LoseLife { player: *p, amount: 1 }]
+fn drain_one(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let mut effects = Vec::new();
+    if let Some(player) = ctx.targets.targets.first().and_then(|t| t.player_id()) {
+        effects.push(Effect::LoseLife { player, amount: 1 });
+    }
+    let legendary = ObjectFilter::new().with_supertypes(SupertypeSet(SupertypeSet::LEGENDARY));
+    if ctx.sacrificed.iter().any(|&paid| script::was(state, paid, &legendary, ctx.controller)) {
+        effects.push(Effect::Amass {
+            controller: ctx.controller,
+            count: 2,
+            army_subtype: reg.interner().lookup("Army").unwrap_or_default(),
+            race_subtype: reg.interner().lookup("Orc").unwrap_or_default(),
+        });
+    }
+    effects
 }

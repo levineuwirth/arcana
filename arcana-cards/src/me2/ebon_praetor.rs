@@ -13,6 +13,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -24,6 +25,8 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ebon Praetor");
+    let _plus = reg.interner_mut().intern("+1/+0");
+    let _thrull = reg.interner_mut().intern("Thrull");
     let avatar = reg.interner_mut().intern("Avatar");
     let praetor = reg.interner_mut().intern("Praetor");
     let _minus = reg.interner_mut().intern("-2/-2");
@@ -87,14 +90,14 @@ fn upkeep_minus(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
     vec![Effect::AddCounters { target: trig.source, kind, count: 1 }]
 }
 
-fn remove_minus(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
-    // "Remove a -2/-2 counter from this creature." GAP: the "only during your upkeep"
-    // timing window and the "if the sacrificed creature was a Thrull, put a +1/+0 counter"
-    // rider (the sacrificed permanent's identity isn't readable here) are not expressed.
-    let kind = reg
-        .interner()
-        .lookup("-2/-2")
-        .map(CounterKind::Named)
-        .unwrap_or(CounterKind::MinusOneMinusOne);
-    vec![Effect::RemoveCounters { target: ctx.source, kind, count: 1 }]
+fn remove_minus(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let named = |name: &str| reg.interner().lookup(name).map(CounterKind::Named);
+    let mut effects = vec![Effect::RemoveCounters {
+        target: ctx.source, kind: named("-2/-2").unwrap_or(CounterKind::MinusOneMinusOne), count: 1,
+    }];
+    let thrull = script::subtype_filter(reg, "Thrull");
+    if ctx.sacrificed.iter().any(|&paid| script::was(state, paid, &thrull, ctx.controller)) {
+        effects.extend(named("+1/+0").map(|kind| Effect::AddCounters { target: ctx.source, kind, count: 1 }));
+    }
+    effects
 }

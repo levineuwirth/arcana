@@ -8,11 +8,9 @@
 //! Menace is a base keyword (the Treasure entry on the keyword line is
 //! a mechanic marker, not a `KeywordAbility`). The activated ability
 //! costs {1}{B} + sacrifice another creature (`sacrifice_other`) and
-//! puts a +1/+1 counter on this creature. GAP: the conditional "if an
-//! outlaw was sacrificed this way, create a Treasure token" rider can't
-//! inspect which creature was sacrificed as the cost, so it is omitted.
+//! puts a +1/+1 counter on this creature.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -20,12 +18,17 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Boneyard Desecrator");
+    let _warlock = reg.interner_mut().intern("Warlock");
+    let _rogue = reg.interner_mut().intern("Rogue");
+    let _pirate = reg.interner_mut().intern("Pirate");
+    let _assassin = reg.interner_mut().intern("Assassin");
     let zombie = reg.interner_mut().intern("Zombie");
     let mercenary = reg.interner_mut().intern("Mercenary");
     let mut subtypes = SubtypeSet::default();
@@ -63,12 +66,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn add_counter(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "if an outlaw was sacrificed this way, create a Treasure
-    // token" — no accessor for the creature sacrificed as the cost.
-    vec![Effect::AddCounters {
-        target: ctx.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+fn add_counter(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let mut effects = vec![Effect::AddCounters {
+        target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: 1,
+    }];
+    // Outlaws are Assassins, Mercenaries, Pirates, Rogues and Warlocks.
+    let outlaw = ObjectFilter::new().with_subtypes_any(
+        ["Assassin", "Mercenary", "Pirate", "Rogue", "Warlock"].iter()
+            .filter_map(|name| reg.interner().lookup(name))
+            .collect(),
+    );
+    if ctx.sacrificed.iter().any(|&paid| script::was(state, paid, &outlaw, ctx.controller)) {
+        effects.push(Effect::CreateCommodityToken {
+            controller: ctx.controller, kind: CommodityToken::Treasure, count: 1,
+        });
+    }
+    effects
 }

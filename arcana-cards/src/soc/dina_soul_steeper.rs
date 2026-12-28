@@ -6,13 +6,10 @@
 //! * "Whenever you gain life, each opponent loses 1 life." — LifeGained (You)
 //!   trigger; one LoseLife(1) per opponent. Fully expressible.
 //! * "{1}, Sacrifice another creature: Dina gets +X/+0 until end of turn, where
-//!   X is the sacrificed creature's power." — the cost ({1} + sacrifice another
-//!   creature) is expressible, but X (the sacrificed creature's power) is not
-//!   available at resolution (the sacrificed permanent is gone and its power
-//!   isn't exposed via ActivationContext). The activated ability is registered;
-//!   the pump amount is GAP'd.
+//!   X is the sacrificed creature's power."
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -101,13 +98,10 @@ fn opponents_lose_one(
     }
 }
 
-fn pump_by_sacrificed_power(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "+X/+0 where X is the sacrificed creature's power" — the sacrificed
-    // permanent (paid as the cost) is gone by resolution and its power isn't
-    // exposed via ActivationContext, so the dynamic amount cannot be computed.
-    Vec::new()
+fn pump_by_sacrificed_power(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0);
+    vec![Effect::Pump {
+        target: ctx.source, power: x, toughness: 0, duration: Duration::EndOfTurn, keywords: Vec::new(),
+    }]
 }

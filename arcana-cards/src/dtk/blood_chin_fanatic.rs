@@ -3,8 +3,6 @@
 //! Blood-Chin Fanatic — `{1}{B}{B}` 3/3 black Orc Warrior.
 //! "{1}{B}, Sacrifice another Warrior creature: Target player loses X life
 //! and you gain X life, where X is the sacrificed creature's power."
-//! GAP: "X = sacrificed creature's power" cannot be computed at activation
-//! time since the creature is gone; emitting Vec::new().
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,8 +11,9 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{ObjectFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{B}, Sacrifice another Warrior creature: Target player loses X life and you gain X life, where X is the sacrificed creature's power.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{B}").unwrap(),
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::creature().with_subtype_sym(warrior).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_player()],
@@ -54,12 +53,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn drain_x(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: X = sacrificed creature's power — the sacrificed creature is already
-    // gone at resolve time and its power cannot be retrieved from GameState.
-    Vec::new()
+fn drain_x(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::power_of(state, paid).max(0) as u32;
+    let Some(player) = ctx.targets.targets.first().and_then(|t| t.player_id()) else { return Vec::new() };
+    vec![
+        Effect::LoseLife { player, amount: x },
+        Effect::GainLife { player: ctx.controller, amount: x },
+    ]
 }

@@ -5,13 +5,9 @@
 //! turn." "{2}{B}{G}, Sacrifice a nontoken creature: Create X 1/1 green
 //! Saproling creature tokens, where X is the sacrificed creature's toughness."
 //!
-//! Ability 1 is a targeted pump + Intimidate grant. Ability 2's cost (mana +
-//! sacrifice a chosen nontoken creature) is expressible, but its effect needs
-//! X = the SACRIFICED creature's toughness, which is gone by resolution and has
-//! no ActivationContext accessor — so the token-creation effect is GAP'd (a
-//! literal count where the text is dynamic would be materially wrong).
+//! X is the toughness the creature had as it left the battlefield.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -19,12 +15,14 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Korozda Guildmage");
+    let _saproling = reg.interner_mut().intern("Saproling");
     let elf = reg.interner_mut().intern("Elf");
     let shaman = reg.interner_mut().intern("Shaman");
     let mut subtypes = SubtypeSet::default();
@@ -92,14 +90,21 @@ fn pump_intimidate(
     }]
 }
 
-fn make_saprolings(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: X = the sacrificed creature's toughness. The sacrifice is paid as a
-    // cost, so the creature is gone by resolution and there is no
-    // ActivationContext accessor for it — the dynamic token count is
-    // uncomputable here, so the whole token-creation effect is GAP'd.
-    Vec::new()
+fn make_saprolings(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::toughness_of(state, paid).max(0) as u32;
+    let saproling = reg.interner().lookup("Saproling").expect("interned during register()");
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(saproling);
+    let token = TokenDefinition {
+        name: saproling,
+        colors: ColorSet::green(),
+        types: TypeLine::CREATURE.into(),
+        subtypes,
+        power: Some(PtValue::Fixed(1)),
+        toughness: Some(PtValue::Fixed(1)),
+        keywords: Vec::new(),
+        abilities: Vec::new(),
+    };
+    vec![Effect::CreateToken { controller: ctx.controller, token }; x as usize]
 }

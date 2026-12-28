@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Thraxodemon — `{1}{B}` 2/2 black Demon.
 //! `{3}, {T}, Sacrifice another creature or artifact: Draw a card.`
-//!
-//! GAP: ActivationCost.sacrifice sacrifices self. "Sacrifice another
-//! creature or artifact" is not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -14,6 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,11 +33,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}, {T}, Sacrifice another creature or artifact: Draw a card.".into(),
-                // GAP: "sacrifice another creature or artifact" not in ActivationCost.
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}").unwrap(),
                     tap: true,
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

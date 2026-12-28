@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Orcish Lumberjack — `{R}` 1/1 Creature — Orc.
 //! `{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.`
-//! NOTE: "Sacrifice a Forest" as cost — ActivationCost.sacrifice = true sacrifices SELF.
-//! Sacrificing a named-subtype land is a GAP. Emitting 3 R pips as best-effort.
+//! GAP: the choice of {R} and/or {G} is not modeled; three {R} are added.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -13,10 +12,12 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Orcish Lumberjack");
+    let forest = reg.interner_mut().intern("Forest");
     let orc = reg.interner_mut().intern("Orc");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(orc);
@@ -36,9 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.".into(),
                 cost: ActivationCost {
                     tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(forest)),
                     ..ActivationCost::default()
                 },
-                // GAP: "Sacrifice a Forest" — ActivationCost has no named-subtype land sacrifice field
                 // GAP: "any combination of {R} and/or {G}" — player choice of mana color not modeled
                 target_requirements: Vec::new(),
                 is_mana_ability: true,

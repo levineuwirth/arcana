@@ -17,6 +17,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -98,16 +99,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_life_for_sacrifice(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gain life equal to the sacrificed creature's toughness" — the
-    // sacrificed creature is the chosen activation cost; it has already left
-    // the battlefield by resolution, so its toughness is not recoverable from
-    // the resolver's `state`/`ctx`. No dynamic amount is expressible.
-    Vec::new()
+fn gain_life_for_sacrifice(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
+    let x = script::toughness_of(state, paid).max(0) as u32;
+    vec![Effect::GainLife { player: ctx.controller, amount: x }]
 }
 
 fn exile_target_nonland(

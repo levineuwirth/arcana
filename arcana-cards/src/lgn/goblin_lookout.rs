@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Goblin Lookout — `{1}{R}` 1/2 red Goblin.
 //! "{T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn."
-//!
-//! GAP: ActivationCost cannot sacrifice another specific-type creature.
-//! The pump-all-Goblins is expressible via ForEach.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -17,6 +14,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,8 +36,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn.".into(),
-                // GAP: cannot sacrifice specific-type other creature
-                cost: ActivationCost::tap_only(),
+                cost: ActivationCost {
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(goblin)),
+                    ..ActivationCost::default()
+                },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
@@ -56,7 +57,6 @@ fn pump_all_goblins(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: sacrifice-a-goblin cost not expressible
     let ids = script::ids_matching(state, &script::subtype_filter(reg, "Goblin"), ctx.controller);
     vec![Effect::ForEach {
         targets: ids,

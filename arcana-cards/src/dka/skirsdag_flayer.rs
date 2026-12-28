@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Skirsdag Flayer — `{1}{B}` 1/1 black Human Cleric.
 //! "{3}{B}, {T}, Sacrifice a Human: Destroy target creature."
-//! GAP: "Sacrifice a Human" (typed sacrifice, not self) not in ActivationCost.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,8 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{B}").unwrap(),
                     tap: true,
-                    // GAP: "sacrifice a Human" (typed) not modeled
-                    sacrifice: true,
+                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(human)),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],
