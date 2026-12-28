@@ -185,7 +185,8 @@ TAGS = [
      "an alternative cost to cast"),
     ("variable-cost",
      r"\b(tap|remove|sacrifice|discard|exile|pay|reveal) (x|any number of)\b|\bvariable[- ](x|count|cost|amount|number)"
-     r"|\bx[- ](cost|variable|scaled|bound)|\bX is (the|chosen)|\b(dynamic|variable)[- ]x\b|\{x\}",
+     r"|\bx[- ](cost|variable|scaled|bound)|\bX is (the|chosen)|\b(dynamic|variable)[- ]x\b|\{x\}"
+     r"|\bx[- ]?(value|accessor)\b|\bspell'?s x\b|\bcast[- ]time x\b|\benters with x\b",
      None,
      "a cost paid X times, or X read by the effect"),
     ("cost-sacrifice-discard-tap",
@@ -325,6 +326,38 @@ TAGS = [
      r"|\bRole tokens?\b|\bremove(d)? from the game\b|\bante\b|\bsubgame\b|\brestart the game\b|\bbanding\b",
      None,
      "effects with no engine form yet: remove from combat, end the turn, wishes, clash, exchanges, Roles"),
+    # -- single missing pieces, found by reading ready cards against the engine
+    ("must-be-blocked",
+     r"\bmust be blocked\b|\bable to block .{0,40}\bdo so\b|\blure\b",
+     [r"\bMustBeBlocked\b|\bmust_be_blocked\b"],
+     "\"must be blocked if able\" and lure"),
+    ("attack-or-block-tax",
+     r"\bcan'?t (attack|block)( or block)?\b.{0,60}\bunless\b.{0,40}\bpays?\b|\b(attack|block)[- ]tax\b|\bpayment-gated\b",
+     [r"\bBlockTax\b"],
+     "\"can't attack or block unless its controller pays\", beyond a fixed tax on attacking"),
+    ("trigger-doubling",
+     r"\btriggers? an additional time\b|\btrigger[- ]doubl|\bdoubl(e|es|ing) .{0,40}\btriggers?\b|\badditional time\b",
+     [r"\bTriggerDoubl|\badditional_triggers\b"],
+     "an ability that triggers an additional time"),
+    ("reads-earlier-result",
+     r"\bthis way\b|\bthe (discarded|exiled|sacrificed|milled|revealed|destroyed|returned|countered) (card|creature|permanent|spell)'?s?\b"
+     r"|\bthat (card|creature|permanent|spell)'s (mana value|power|toughness|colors?|types?|name)\b|\bremember(s|ed)?\b|\bhistorical\b"
+     r"|\b(life|damage) .{0,30}\bwhen it entered\b|\bearlier (ETB|trigger|effect)\b|\b(isn'?t|not) inspectable\b",
+     [r"\blast_known_characteristics\b"],
+     "an amount or a card that an earlier effect or trigger produced"),
+    ("crew-power",
+     r"\bcrews? .{0,40}\bas though\b|\b(saddle|crew)(/crew)?[- ]power\b|\bpower used (for|to) (crew|saddle)",
+     [r"\bcrew_power\b|\bCrewPower\b"],
+     "changing the power a creature crews or saddles with"),
+    ("cant-activate",
+     r"\bactivated abilities can'?t be activated\b|\bcan'?t activate\b|\babilities .{0,30}can'?t be activated\b",
+     [r"\bCantActivate\b|\bcant_activate\b"],
+     "stopping abilities from being activated"),
+    ("copy-with-exception",
+     r"\bcop(y|ies)\b.{0,60}\bexcept\b|\bexcept (the copy|it|the token) (isn'?t|is|has|enters)\b",
+     [r"\bCopyExcept|\bcopy_except\b"],
+     "a copy \"except\" something about it differs"),
+    ("modified", r"\bmodified\b", [r"\bis_modified\b|\bModified\b"], "\"modified\" creatures"),
     ("unlisted-keyword",
      NAMED_KEYWORD,
      None,
@@ -556,6 +589,11 @@ AREA = {
     "planeswalker", "back-face", "face-down", "saga-or-class", "aura-or-equipment", "name-a-card", "counterspell",
     "fight-or-bite", "exile-and-return", "split-or-adventure", "random", "alternative-cost", "trigger-event",
     "attack-or-block-trigger", "combat-damage-trigger", "each-instance-or-batch",
+    # Read as landed at first; an audit of twenty ready cards found the
+    # engine's piece was a neighbour of the one the note needed.
+    "dynamic-amount", "attack-block-restriction", "replacement", "vehicle", "activation-restriction",
+    # Last-known information covers some of these and not others.
+    "reads-earlier-result",
 }
 LANDED, OPEN, VARIES = "landed", "open", "varies"
 

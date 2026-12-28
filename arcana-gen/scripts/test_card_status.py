@@ -186,6 +186,16 @@ class List(unittest.TestCase):
         self.assertIn("target-filter", [t for t, _ in tags])
         self.assertNotIn(cs.LANDED, [state for t, state in tags if t == "target-filter"])
 
+    def test_a_single_missing_piece_keeps_a_card_from_ready(self):
+        engine = cs.Engine(self.repo / "arcana-core/src")
+        for note, tag in [
+            ('GAP: static "This creature must be blocked if able" — no Effect.', "must-be-blocked"),
+            ('GAP: "it triggers an additional time" — not expressible.', "trigger-doubling"),
+            ("GAP: no documented X accessor on PendingTrigger.", "variable-cost"),
+            ('GAP: "its activated abilities can\'t be activated" has no builder.', "cant-activate"),
+        ]:
+            self.assertIn((tag, cs.OPEN), cs.tag_notes([note], cs.all_tags(), engine), note)
+
     def test_a_note_no_tag_matches_is_unsorted(self):
         engine = cs.Engine(self.repo / "arcana-core/src")
         self.assertEqual(cs.tag_notes(["GAP: zzz."], cs.all_tags(), engine), [(cs.UNSORTED, cs.OPEN)])
