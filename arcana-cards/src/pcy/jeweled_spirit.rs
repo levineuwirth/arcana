@@ -27,10 +27,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     // GAP: "Sacrifice two lands: This creature gains protection from
-    // artifacts or from the color of your choice until end of turn." — the
-    // color is chosen as this resolves. `Effect::ChooseColor` can give the
-    // chosen color's protection only to the creature an Aura is attached to
-    // (`AttachProtectionFromChosenColor`); nothing gives it to the source
-    // until end of turn. `ProtectionQuality` has no artifact quality either.
+    // artifacts or from the color of your choice until end of turn." —
+    // `Effect::ChooseColor` offers the five colors, not artifacts, and
+    // `ProtectionQuality` has no artifact quality.
     reg.register(CardDefinition::new(name, chars))
 }

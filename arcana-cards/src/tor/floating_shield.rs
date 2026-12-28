@@ -13,10 +13,10 @@
 //! `attached_protection(Color(chosen), SourceAura)` on the enchanted creature
 //! (`Duration::WhileSourceOnBattlefield`) via
 //! `ChoiceFollowUp::AttachProtectionFromChosenColor`.
-//! GAP: the "Sacrifice this Aura: target creature gains protection from the
-//! chosen color until end of turn" activated ability — its quality is the
-//! runtime-chosen color and there is no temporary "protection from the chosen
-//! color" grant primitive, so that ability stays unmodeled.
+//! GAP: "Sacrifice this Aura: Target creature gains protection from the chosen
+//! color until end of turn." — the color is the one chosen as the Aura
+//! entered, and a permanent does not remember the color chosen for it. That
+//! ability is left out.
 
 use arcana_core::actions::{ChoiceFollowUp, ChosenColorProtectionExemption};
 use arcana_core::effects::Effect;
@@ -60,9 +60,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_grant(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Sacrifice this Aura: target creature gains protection from the
-    // chosen color until end of turn" activated ability — no temporary
-    // protection-from-chosen-color grant primitive.
+    // GAP: "Sacrifice this Aura: Target creature gains protection from the
+    // chosen color until end of turn." — a permanent does not remember the
+    // color chosen as it entered, so the ability is left out.
     vec![Effect::ChooseColor {
         chooser: trig.controller,
         follow_up: Box::new(ChoiceFollowUp::AttachProtectionFromChosenColor {

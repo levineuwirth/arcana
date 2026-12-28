@@ -34,9 +34,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // GAP: "As this creature enters, choose a color. This creature has
-    // protection from the chosen color." — the color is chosen as it enters.
-    // `Effect::ChooseColor` can give the chosen color's protection only to
-    // the creature an Aura is attached to
-    // (`AttachProtectionFromChosenColor`), not to the permanent that asked.
+    // protection from the chosen color." — the choice is part of entering
+    // (CR 614.12), and the engine has no as-enters choice. `Effect::ChooseColor`
+    // asks only while a spell or ability resolves.
     reg.register(CardDefinition::new(name, chars))
 }
