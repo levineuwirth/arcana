@@ -549,6 +549,47 @@ pub fn cards_cycled_this_turn(state: &GameState, player: PlayerId) -> u32 {
         .count() as u32
 }
 
+/// "That creature" for "whenever this creature blocks or becomes blocked by
+/// a [`filter`] creature": the attacker this creature blocked
+/// ([`GameEvent::CreatureBlocks`]), or each creature blocking it
+/// ([`GameEvent::CreatureBlocked`]), that matches `filter`. The ability
+/// triggers once for each such creature (CR 509.3d) and the engine puts one
+/// trigger on the stack for the whole declaration (A1.5kk), so its effect
+/// acts on every creature this returns. The filter is read as the ability
+/// resolves, where the rules read it as blockers are declared (CR 509.3f);
+/// pass `ObjectFilter::creature()` for "a creature".
+pub fn other_combatants(
+    state: &GameState,
+    trig: &crate::triggers::PendingTrigger,
+    filter: &ObjectFilter,
+) -> Vec<ObjectId> {
+    use crate::events::GameEvent;
+    let others = match &trig.trigger_event {
+        GameEvent::CreatureBlocks { attacker, .. } => vec![*attacker],
+        GameEvent::CreatureBlocked { blockers, .. } => blockers.clone(),
+        _ => Vec::new(),
+    };
+    others.into_iter()
+        .filter(|id| filter.matches_or_last_known(*id, state, trig.source, trig.controller).unwrap_or(false))
+        .collect()
+}
+
+/// Does `id` match `filter`, read as an ability of `source` reads it
+/// ("you control" is `source`'s controller)? For a
+/// [`crate::triggers::TriggerCondition::Custom`] that one filter cannot
+/// say, such as "a green or white creature".
+pub fn matches_filter(state: &GameState, id: ObjectId, filter: &ObjectFilter, source: ObjectId) -> bool {
+    let Some(controller) = state.object_or_lki(source).map(|o| o.controller) else { return false; };
+    filter.matches_or_last_known(id, state, source, controller).unwrap_or(false)
+}
+
+/// Is `id` still the permanent a delayed ability was made about? A
+/// permanent that left the battlefield is a new object wherever it went
+/// (CR 400.7), so "destroy that creature at end of combat" finds nothing.
+pub fn still_on_battlefield(state: &GameState, id: ObjectId) -> bool {
+    state.objects.get(id).is_some_and(|o| o.zone.is_battlefield())
+}
+
 /// Creatures currently blocking `attacker` (CR 509) — "each creature
 /// blocking it" sweeps (Battle-Scarred Goblin, Electryte, Gang of
 /// Elk). Empty outside combat or when unblocked. Declared order.
