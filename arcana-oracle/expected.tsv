@@ -2856,7 +2856,7 @@ scenarios/core/cascade.yaml	cascade-hit-mandatory-additional-cost-required-and-r
 scenarios/core/cascade.yaml	cascade-hit-x-spell-must-choose-zero	unsupported	adapter	choices.illegal.casts of this shape
 scenarios/core/cascade.yaml	cascade-must-exile-but-casting-is-optional-declined-goes-to-bottom	prompt	untriaged	step 3 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	cascade-no-hit-exiles-entire-library-and-does-not-lose	partial	adapter	object.shown_to, object.visible_to
-scenarios/core/cascade.yaml	cascade-resolves-even-if-original-spell-is-countered	fail	untriaged	step 9 expect: 0 on the stack, not 1
+scenarios/core/cascade.yaml	cascade-resolves-even-if-original-spell-is-countered	prompt	untriaged	step 8 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	cascade-skips-lands-and-equal-or-greater-mv-casts-strictly-lesser-above-original	prompt	untriaged	step 3 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	cascading-into-another-cascade-spell-chains-before-resolving	prompt	untriaged	step 2 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	dark-apostle-grants-cascade-to-next-noncreature-spell-only	fail	card	GAP in s40k/dark_apostle.rs: the cascade grant is missing
