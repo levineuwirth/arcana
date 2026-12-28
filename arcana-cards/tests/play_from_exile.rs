@@ -23,11 +23,13 @@ use arcana_core::zones::Zone;
 
 const TURN: PlayUntil = PlayUntil::EndOfTurn;
 const NEXT: PlayUntil = PlayUntil::EndOfYourNextTurn;
+const UPKEEP: PlayUntil = PlayUntil::YourNextUpkeep;
+const END: PlayUntil = PlayUntil::YourNextEndStep;
 
 /// The cards of the sweep: how many cards each exiles, and until when they
 /// may be played. Waltz of Rage does it from a delayed trigger, and is played
 /// below.
-const PLAYS: [(&str, u32, PlayUntil); 54] = [
+const PLAYS: [(&str, u32, PlayUntil); 57] = [
     ("A-Ardent Dustspeaker", 2, TURN), ("Abbot of Keral Keep", 1, TURN), ("Act on Impulse", 3, TURN),
     ("Aerial Caravan", 1, TURN), ("Annie Flash, the Veteran", 2, TURN),
     ("Araña, Heart of the Spider", 1, TURN), ("Ardent Dustspeaker", 2, TURN),
@@ -47,7 +49,8 @@ const PLAYS: [(&str, u32, PlayUntil); 54] = [
     ("Clockwork Percussionist", 1, NEXT), ("Equilibrium Adept", 1, NEXT), ("Gila Courser", 1, NEXT),
     ("Kulrath Zealot", 1, NEXT), ("Prosper, Tome-Bound", 1, NEXT), ("Reckless Impulse", 2, NEXT),
     ("Sizzling Changeling", 1, NEXT), ("Stella Lee, Wild Card", 1, NEXT), ("The Legend of Roku", 3, NEXT),
-    ("Wrenn's Resolve", 2, NEXT),
+    ("Wrenn's Resolve", 2, NEXT), ("Elkin Bottle", 1, UPKEEP), ("Dragonhawk, Fate's Tempest", 1, END),
+    ("Yasmin Khan", 1, END),
 ];
 
 fn registry() -> &'static CardRegistry {
@@ -153,6 +156,35 @@ fn offered_over_four_turns(s: GameState) -> [Vec<&'static str>; 4] {
     for _ in 0..3 { let next = next_main(at.last().unwrap()); at.push(next); }
     let mut all = at.iter().map(offered);
     std::array::from_fn(|_| all.next().unwrap())
+}
+
+/// Player 0 to act in this step of turn `turn`, with mana to spend.
+fn at(s: &GameState, turn: u32, step: Step) -> GameState {
+    let mut s = go_on(s.clone(), |s| s.turn.turn_number == turn && s.turn.step == step
+        && s.stack_is_empty() && s.priority_player() == 0);
+    fill(&mut s, 0);
+    s
+}
+
+/// The steps in which player 0 may play an exiled card, of the upkeep, the
+/// main phase and the end step of this turn and the next `turns`.
+fn played_in(s: &GameState, turns: u32) -> Vec<(u32, Step)> {
+    let now = s.turn.turn_number;
+    let mut found = Vec::new();
+    let mut s = s.clone();
+    let steps = [Step::Upkeep, Step::Main, Step::End];
+    let from = steps.iter().position(|step| *step == s.turn.step).unwrap();
+    for (turn, step) in (now..=now + turns).flat_map(|turn| steps.map(|step| (turn, step))).skip(from) {
+        s = at(&s, turn, step);
+        if !offered(&s).is_empty() { found.push((turn - now, step)); }
+    }
+    found
+}
+
+fn activate(s: GameState, card: ObjectId) -> GameState {
+    let a = legal_actions(&s, registry()).into_iter()
+        .find(|a| matches!(a, Action::ActivateAbility { source, .. } if *source == card)).expect("it can be activated");
+    resolve(s, a)
 }
 
 /// What the abilities of a card do when each is resolved for player 0.
@@ -270,4 +302,46 @@ fn waltz_of_rage_exiles_cards_until_the_next_turn_ends() {
     let both = ["Forest", "Grizzly Bears"];
     assert_eq!(names(&s, Zone::Exile), both);
     assert_eq!(offered_over_four_turns(s), [both.to_vec(), vec![], both.to_vec(), vec![]]);
+}
+
+/// "Until the beginning of your next upkeep": through the opponent's turn,
+/// and gone before anyone could act in that upkeep. Used in your upkeep, it is
+/// for the next one.
+#[test]
+fn elkin_bottle_exiles_a_card_until_the_next_upkeep() {
+    let mut s = table(&["Shock", "Shock", "Shock"]);
+    let bottle = add(&mut s, "Elkin Bottle", Zone::Battlefield);
+    let used = activate(s.clone(), bottle);
+    assert_eq!(names(&used, Zone::Exile), ["Shock"]);
+    let turn = [(0, Step::Main), (0, Step::End), (1, Step::Upkeep), (1, Step::Main), (1, Step::End)];
+    assert_eq!(played_in(&used, 3), turn);
+    let used = activate(at(&s, s.turn.turn_number + 2, Step::Upkeep), bottle);
+    assert_eq!(played_in(&used, 2), [&[(0, Step::Upkeep)], &turn[..]].concat());
+}
+
+/// "Until your next end step": this turn's when it is still to come, and the
+/// next turn's from the end step on or from an opponent's turn.
+#[test]
+fn yasmin_khan_exiles_a_card_until_the_next_end_step() {
+    let mut s = table(&["Shock", "Shock", "Shock"]);
+    let yasmin = add(&mut s, "Yasmin Khan", Zone::Battlefield);
+    let now = s.turn.turn_number;
+    assert_eq!(played_in(&activate(s.clone(), yasmin), 2), [(0, Step::Main)]);
+    let ending = activate(at(&s, now, Step::End), yasmin);
+    assert_eq!(played_in(&ending, 2),
+        [(0, Step::End), (1, Step::Upkeep), (1, Step::Main), (1, Step::End), (2, Step::Upkeep), (2, Step::Main)]);
+    let theirs = activate(at(&s, now + 1, Step::End), yasmin);
+    assert_eq!(played_in(&theirs, 3), [(0, Step::End), (1, Step::Upkeep), (1, Step::Main)]);
+}
+
+/// A card for each creature with power 4 or greater, itself among them, to
+/// play until the end step.
+#[test]
+fn dragonhawk_exiles_cards_until_the_end_step() {
+    let mut s = table(&["Forest", "Shock"]);
+    add(&mut s, "Colossal Dreadmaw", Zone::Battlefield);
+    let hawk = add(&mut s, "Dragonhawk, Fate's Tempest", Zone::Hand(0));
+    let s = cast(s, hawk, None);
+    assert_eq!((names(&s, Zone::Exile), offered(&s)), (vec!["Forest", "Shock"], vec!["Forest", "Shock"]));
+    assert_eq!(played_in(&s, 2), [(0, Step::Main)]);
 }

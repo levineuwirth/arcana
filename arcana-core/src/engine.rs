@@ -3522,18 +3522,9 @@ fn cleanup_step(state: &mut GameState) {
     state.expire_end_of_turn_replacements();
 
     // Leave to play a card from exile ends with this turn, or with the
-    // owner's next. The cards stay in exile.
+    // owner's next.
     let (turn, active) = (state.turn.turn_number, state.active_player());
-    let ended: Vec<ObjectId> = state.objects
-        .objects_in_zone(Zone::Exile)
-        .filter(|o| o.play_from_exile.is_some_and(|p| p.ends_with(turn, o.owner == active)))
-        .map(|o| o.id)
-        .collect();
-    for id in ended {
-        if let Some(o) = state.objects.get_mut(id) {
-            o.play_from_exile = None;
-        }
-    }
+    end_plays_from_exile(state, |o, p| p.ends_with(turn, o.owner == active));
 
     // Drop "until end of turn" granted triggered abilities (longer
     // durations — e.g. WhileSourceOnBattlefield — persist).
@@ -5340,7 +5331,28 @@ fn begin_step(state: &mut GameState, new_phase: bool) {
     if new_phase {
         state.emit(GameEvent::PhaseBegins { phase: state.turn.phase });
     }
-    state.emit(GameEvent::StepBegins { step: state.turn.step });
+    // "Until your next end step, you may play it" is over before anyone has
+    // priority in that step.
+    let (step, active) = (state.turn.step, state.active_player());
+    if matches!(step, Step::Upkeep | Step::End) {
+        end_plays_from_exile(state, |o, p| o.owner == active && p.ends_before(step));
+    }
+    state.emit(GameEvent::StepBegins { step });
+}
+
+/// Take back the leave to play the exiled cards for which `over` holds. The
+/// cards stay in exile.
+fn end_plays_from_exile(
+    state: &mut GameState,
+    over: impl Fn(&crate::objects::GameObject, crate::objects::PlayFromExile) -> bool,
+) {
+    let ended: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Exile)
+        .filter(|o| o.play_from_exile.is_some_and(|p| over(o, p)))
+        .map(|o| o.id)
+        .collect();
+    for id in ended {
+        if let Some(o) = state.objects.get_mut(id) { o.play_from_exile = None; }
+    }
 }
 
 // =============================================================================
