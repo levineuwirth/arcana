@@ -9,12 +9,12 @@
 //!   do, tap this creature and create a 1/1 blue Fish creature token
 //!   with 'This token can't be blocked.'" — GAP'd: the body is an
 //!   opponent's may-tap choice with a conditional follow-up (tap self
-//!   + token) that has no expressible primitive, and the "if this
-//!   creature is untapped" intervening-if has no condition helper.
+//!   + token) that has no expressible primitive.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -22,7 +22,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Phase;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -54,15 +54,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     phase: Phase::Combat,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if "if this creature is untapped" — no
-                // source-untapped condition helper.
-                intervening_if: None,
+                intervening_if: Some(if_untapped),
                 effect: combat_opponent_tap,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if this creature is untapped"
+fn if_untapped(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_is_untapped(s, src)
 }
 
 fn combat_opponent_tap(

@@ -106,6 +106,8 @@ fn registry() -> CardRegistry {
         arcana_cards::gn2::consul_s_lieutenant::register,
         arcana_cards::grn::runaway_steam_kin::register,
         arcana_cards::inr::apothecary_geist::register,
+        arcana_cards::lcc::zegana_utopian_speaker::register,
+        arcana_cards::mid::celestus_sanctifier::register,
         arcana_cards::lcc::zacama_primal_calamity::register,
         arcana_cards::lci::geological_appraiser::register,
         arcana_cards::lea::plains::register,
@@ -622,7 +624,7 @@ const TURN_END: When = When::Goes(Step::End, 0);
 const NEXT_UPKEEP: When = When::Goes(Step::Upkeep, 1);
 const COMBAT: When = When::Goes(Step::BeginCombat, 0);
 
-const CASES: [Case; 18] = [
+const CASES: [Case; 19] = [
     Case { card: "Agent of Treachery", p: 0, when: TURN_END, met: |s, r, _| taken(s, r, 3),
         unmet: |s, r, _| { taken(s, r, 2); puts(s, r, 0, &["Plains"]); puts(s, r, 1, &["Plains"]) },
         undo: others_die, read: cards, change: 3 },
@@ -666,6 +668,9 @@ const CASES: [Case; 18] = [
         read: lands, change: 1 },
     Case { card: "Ticket Tortoise", p: 0, when: When::Enters, met: their_land, unmet: a_land_each, undo: my_land,
         read: tokens, change: 1 },
+    Case { card: "Zegana, Utopian Speaker", p: 0, when: When::Enters,
+        met: |s, r, _| { let id = put(s, r, 0, Zone::Battlefield, CREATURE); s.objects.get_mut(id).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1) },
+        unmet: |s, r, _| puts(s, r, 0, &[CREATURE]), undo: others_die, read: cards, change: 1 },
     Case { card: "Supply Caravan", p: 0, when: When::Enters,
         met: |s, r, _| { let id = put(s, r, 0, Zone::Battlefield, CREATURE); s.objects.get_mut(id).unwrap().status.tapped = true },
         unmet: |s, r, _| puts(s, r, 0, &[CREATURE]), undo: others_die, read: tokens, change: 1 },
@@ -1034,4 +1039,33 @@ fn a_lone_boarder_costs_two_life() {
         let s = resolve_all(s, &reg);
         assert_eq!(s.player(0).life, 20 - lost, "another: {other}, source dies: {source_dies}");
     }
+}
+
+/// Celestus Sanctifier brings day only where there was neither.
+#[test]
+fn the_sanctifier_leaves_the_night_alone() {
+    use arcana_core::turn::DayNight;
+    for (was, becomes) in [(DayNight::Neither, DayNight::Day), (DayNight::Night, DayNight::Night)] {
+        let reg = registry();
+        let mut s = table(&reg);
+        s.day_night = was;
+        enters(&mut s, &reg, 0, "Celestus Sanctifier");
+        let s = cast(s, &reg, 1, INSTANT);
+        assert_eq!(s.day_night, becomes);
+    }
+}
+
+/// Zegana's other line: a creature of yours with a +1/+1 counter has trample.
+#[test]
+fn zegana_gives_trample_to_creatures_with_counters() {
+    let reg = registry();
+    let mut s = table(&reg);
+    let mine = put(&mut s, &reg, 0, Zone::Battlefield, CREATURE);
+    let bare = put(&mut s, &reg, 0, Zone::Battlefield, CREATURE);
+    let theirs = put(&mut s, &reg, 1, Zone::Battlefield, CREATURE);
+    for id in [mine, theirs] { s.objects.get_mut(id).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1); }
+    let zegana = enters(&mut s, &reg, 0, "Zegana, Utopian Speaker");
+    let s = cast(s, &reg, 1, INSTANT);
+    let tramples = |id| s.has_keyword(id, &KeywordAbility::Trample);
+    assert_eq!([mine, bare, theirs, zegana].map(tramples), [true, false, false, false]);
 }
