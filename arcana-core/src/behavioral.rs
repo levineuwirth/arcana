@@ -255,7 +255,8 @@ fn probe_triggered_seeing(
         // dead card there) and for graveyard-zone abilities (Lingering
         // Phantom: "when you cast …, return THIS from your graveyard").
         let from_graveyard = matches!(ability.trigger_condition,
-            crate::triggers::TriggerCondition::SelfDies)
+            crate::triggers::TriggerCondition::SelfDies
+            | crate::triggers::TriggerCondition::SelfPutIntoGraveyardFromBattlefield)
             || (ability.trigger_zones.iter().any(|z| matches!(z, Zone::Graveyard(_)))
                 && !ability.trigger_zones.iter().any(|z| matches!(z, Zone::Battlefield)));
         let src_zone = if from_graveyard { Zone::Graveyard(0) } else { Zone::Battlefield };
@@ -348,6 +349,10 @@ fn synth_event(
         TC::SelfEntersBattlefield | TC::SelfEntersBattlefieldUntapped =>
             GE::EntersBattlefield { object_id: source, from_zone: Zone::Stack, was_cast: true },
         TC::SelfDies => GE::Dies { object_id: source },
+        // The probe's source is already in the graveyard under its own id.
+        TC::SelfPutIntoGraveyardFromBattlefield => GE::ZoneChange {
+            object_id: source, from: Zone::Battlefield, to: Zone::Graveyard(controller),
+            new_id: source, cause: crate::events::MoveCause::StateBasedAction },
         TC::SelfLeavesBattlefield => GE::LeavesBattlefield {
             object_id: source, destination: Zone::Graveyard(controller) },
         TC::SelfAttacks => GE::CreatureAttacks {
@@ -640,7 +645,8 @@ pub fn noop_mechanisms(reg: &CardRegistry, card_id: CardId) -> Vec<(&'static str
             ..Default::default()
         };
         let from_graveyard = matches!(ability.trigger_condition,
-            crate::triggers::TriggerCondition::SelfDies)
+            crate::triggers::TriggerCondition::SelfDies
+            | crate::triggers::TriggerCondition::SelfPutIntoGraveyardFromBattlefield)
             || (ability.trigger_zones.iter().any(|z| matches!(z, Zone::Graveyard(_)))
                 && !ability.trigger_zones.iter().any(|z| matches!(z, Zone::Battlefield)));
         let src_zone = if from_graveyard { Zone::Graveyard(0) } else { Zone::Battlefield };
