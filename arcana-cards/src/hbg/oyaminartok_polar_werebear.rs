@@ -2,15 +2,17 @@
 // SPDX-License-Identifier: MIT
 //! Oyaminartok, Polar Werebear — `{2}{G}{G}` 4/5 Legendary Giant Bear.
 //! Combat damage to a player → create a Food token.
-//! Static conditional hexproof and the spellbook-draft activation are GAP'd.
+//! "{U}, Sacrifice a Food: Draft a card from Oyaminartok, Polar Werebear's
+//! spellbook. When you do, add {U}{U}{U}. Spend this mana only to cast blue
+//! creature spells."
+//! GAP: the conditional hexproof. The activated ability is left out for good,
+//! so that nobody pays for nothing: a spellbook is digital only, and it won't
+//! be written.
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
-    CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
@@ -26,10 +28,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(giant);
     subtypes.0.insert(bear);
-
-    // Sacrifice-a-Food cost filter.
-    let food = reg.interner_mut().intern("Food");
-    let food_filter = ObjectFilter::permanent().with_subtype_sym(food);
 
     let chars = Characteristics {
         name,
@@ -59,22 +57,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{U}, Sacrifice a Food: Draft a card from Oyaminartok's spellbook. \
-                       When you do, add {U}{U}{U}.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{U}").expect("valid cost"),
-                    sacrifice_other: Some(food_filter),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: draft_from_spellbook,
             }),
     )
 }
@@ -85,15 +67,4 @@ fn make_food(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> 
         kind: CommodityToken::Food,
         count: 1,
     }]
-}
-
-fn draft_from_spellbook(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Draft a card from Oyaminartok's spellbook" plus restricted-mana
-    // generation is not expressible (no spellbook/draft primitive and no
-    // spend-restriction mana). Cost (mana + sacrifice a Food) is modeled.
-    Vec::new()
 }

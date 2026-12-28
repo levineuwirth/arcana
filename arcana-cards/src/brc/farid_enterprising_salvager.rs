@@ -3,9 +3,15 @@
 //! Farid, Enterprising Salvager — `{2}{R}` 3/3 Legendary Human Soldier.
 //! "Whenever a nontoken artifact you control is put into a graveyard from the
 //! battlefield, create a colorless artifact token named Scrap."
-//! "{1}{R}, Sacrifice an artifact: Choose one — …" (modal activated — GAP)
+//! "{1}{R}, Sacrifice an artifact: Choose one —
+//! • Put a +1/+1 counter on Farid. It gains menace until end of turn.
+//! • Goad target creature.
+//! • Discard a card, then draw a card."
+//! Each mode is an ability of its own: the mode is chosen as the ability is
+//! activated (CR 700.2a), so choosing the ability is choosing the mode.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,11 +19,11 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -62,24 +68,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{1}{R}, Sacrifice an artifact: Choose one — Put a +1/+1 counter on Farid and it gains menace until end of turn; or Goad target creature; or Discard a card, then draw a card.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{1}{R}").expect("valid cost"),
-                    sacrifice_other: Some(ObjectFilter {
-                        types: Some(TypeLine::ARTIFACT.into()),
-                        ..ObjectFilter::default()
-                    }),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: modal_choose_one,
-            }),
+            .with_activated_ability(sacrifice_ability(
+                "{1}{R}, Sacrifice an artifact: Put a +1/+1 counter on Farid. It gains menace until end of turn.",
+                Vec::new(), counter_and_menace))
+            .with_activated_ability(sacrifice_ability(
+                "{1}{R}, Sacrifice an artifact: Goad target creature.",
+                vec![TargetRequirement::target_creature()], goad_target))
+            .with_activated_ability(sacrifice_ability(
+                "{1}{R}, Sacrifice an artifact: Discard a card, then draw a card.",
+                Vec::new(), discard_then_draw)),
     )
 }
 
@@ -102,13 +99,43 @@ fn make_scrap(
     vec![Effect::CreateToken { controller: trig.controller, token }]
 }
 
-fn modal_choose_one(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Choose one — …" — ActivatedAbilityDef has no modal field, so the
-    // three-mode choice (counter+menace / goad target / loot) is not
-    // expressible. The cost ({1}{R}, sacrifice an artifact) is faithful.
-    Vec::new()
+fn sacrifice_ability(
+    text: &str,
+    target_requirements: Vec<TargetRequirement>,
+    effect: fn(&GameState, &ActivationContext, &CardRegistry) -> Vec<Effect>,
+) -> ActivatedAbilityDef {
+    ActivatedAbilityDef {
+        text: text.into(),
+        cost: ActivationCost {
+            mana_cost: ManaCost::parse("{1}{R}").expect("valid cost"),
+            sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
+            ..ActivationCost::default()
+        },
+        target_requirements,
+        is_mana_ability: false,
+        is_loyalty_ability: false,
+        activation_zone: ActivationZone::Battlefield,
+        is_instant_speed: true,
+        face_gate: None,
+        effect,
+    }
+}
+
+fn counter_and_menace(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::AddCounters { target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: 1 },
+        Effect::GrantKeyword { target: ctx.source, keyword: KeywordAbility::Menace, duration: Duration::EndOfTurn },
+    ]
+}
+
+fn goad_target(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new() };
+    vec![Effect::Goad { target: *id, goader: ctx.controller, duration: Duration::UntilYourNextTurn(ctx.controller) }]
+}
+
+fn discard_then_draw(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::Discard { player: ctx.controller, count: 1, choice: DiscardChoice::ControllerChooses },
+        Effect::DrawCards { player: ctx.controller, count: 1 },
+    ]
 }

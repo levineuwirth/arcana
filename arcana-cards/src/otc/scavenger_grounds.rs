@@ -3,10 +3,6 @@
 //! Scavenger Grounds — Land — Desert.
 //! "{T}: Add {C}." and "{2}, {T}, Sacrifice a Desert: Exile all
 //! graveyards."
-//!
-//! The mana ability and the sacrifice-a-Desert cost are wired; "Exile
-//! all graveyards" (mass exile of every card in every graveyard) has
-//! no catalog primitive, so the resolver is an honest GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -15,6 +11,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, ManaColor, SubtypeSet, TypeLine};
@@ -78,12 +75,12 @@ fn add_colorless_mana(
 }
 
 fn exile_all_graveyards(
-    _state: &GameState,
-    _ctx: &ActivationContext,
+    state: &GameState,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'Exile all graveyards' — mass exile of every card in every
-    // graveyard has no Effect variant (ExileFromGraveyard is
-    // single-target and there is no graveyard-wide id enumerator).
-    Vec::new()
+    script::all_players(state).into_iter()
+        .flat_map(|p| script::graveyard_ids_matching(state, &ObjectFilter::default(), p, ctx.controller))
+        .map(|target| Effect::ExileFromGraveyard { target })
+        .collect()
 }

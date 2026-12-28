@@ -5289,6 +5289,11 @@ fn choose_from_zone(
         .map(|o| o.id)
         .collect();
     candidates.sort();
+    // The player looking at cards of a library sees which is on top.
+    if let Zone::Library(p) = zone {
+        let library = &state.player(p).library_top_to_bottom;
+        candidates.sort_by_key(|id| library.iter().position(|card| card == id));
+    }
     if candidates.is_empty() { return; }
     let Some(stack_entry) = state.currently_resolving else { return; };
     // `None` = the any-number form (min 0, max all); `Some` clamps

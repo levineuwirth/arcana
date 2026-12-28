@@ -14,7 +14,7 @@
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
 
-use arcana_core::actions::{Action, AdditionalCostPayment};
+use arcana_core::actions::{Action, AdditionalCostPayment, ChoiceKind, ChoiceResponse};
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::engine::step;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -34,10 +34,12 @@ const LIST: &str = include_str!("sacrifice_costs.tsv");
 
 /// Their cost can be charged, but their effect isn't written, so the ability is
 /// left out: nobody pays for nothing. The generator's `NO_EFFECT` lists them too.
-const NO_EFFECT: [&str; 15] = [
-    "Audacious Reshapers", "Cartel Aristocrat", "Cleaver Skaab", "Dark Supplicant", "Dark-Dweller Oracle",
-    "Koma and Toski, Compleated", "Maraleaf Rider", "Pygmy Giant", "Sloppity Bilepiper", "The Ever-Changing 'Dane",
-    "The Karst, Enchanted", "Thelonite Druid", "Thoughtpicker Witch", "Undercity Informer", "Warehouse Thief",
+const NO_EFFECT: [&str; 19] = [
+    "Bill the Pony", "Breya's Apprentice", "Cartel Aristocrat", "Dark Supplicant", "Dark-Dweller Oracle",
+    "Excogitator Sphinx", "Ezrim, Agency Chief", "Koma and Toski, Compleated", "Maraleaf Rider",
+    "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Sloppity Bilepiper",
+    "Strax, Sontaran Nurse", "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
+    "Undercity Informer", "Warehouse Thief",
 ];
 
 fn registry() -> &'static CardRegistry {
@@ -352,6 +354,10 @@ fn pay(s: &GameState, source: ObjectId, place: usize, paid: &[ObjectId]) -> Game
 
 /// [`pay`], targeting `at`.
 fn pay_at(s: &GameState, source: ObjectId, place: usize, paid: &[ObjectId], at: Option<ObjectId>) -> GameState {
+    resolve(s.clone(), activation(s, source, place, paid, at))
+}
+
+fn activation(s: &GameState, source: ObjectId, place: usize, paid: &[ObjectId], at: Option<ObjectId>) -> Action {
     let r = registry();
     let paid: BTreeSet<_> = paid.iter().copied().collect();
     let ways: Vec<_> = legal_actions(s, r).into_iter().filter(|a| {
@@ -365,8 +371,7 @@ fn pay_at(s: &GameState, source: ObjectId, place: usize, paid: &[ObjectId], at: 
         ([TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))], Some(at)) => *id == at,
         _ => false,
     });
-    let a = ways.iter().find(aimed).or(ways.first().filter(|_| at.is_none())).expect("it can be paid with those").clone();
-    resolve(s.clone(), a)
+    ways.iter().find(aimed).or(ways.first().filter(|_| at.is_none())).expect("it can be paid with those").clone()
 }
 
 fn there(s: &GameState, id: ObjectId) -> bool { s.objects.get(id).is_some_and(|o| o.zone.is_battlefield()) }
@@ -697,12 +702,6 @@ fn a_counter_or_a_designation_decides_what_can_pay() {
 /// Two abilities whose effect was left out along with the cost.
 #[test]
 fn a_paid_ability_does_what_it_says() {
-    let names = |s: &GameState, zone| {
-        let mut n: Vec<_> = s.objects_in_zone(zone)
-            .map(|o| registry().interner().resolve(o.characteristics.name).unwrap()).collect();
-        n.sort_unstable();
-        n
-    };
     let mut s = table();
     let ids = put_all(&mut s, &["Drowned Rusalka", "Grizzly Bears"]);
     add(&mut s, registry(), "Forest", Zone::Hand(0));
@@ -790,6 +789,239 @@ fn a_cost_that_cannot_be_charged_is_not_offered() {
         "Viscerid Drone", "Baba Lysaga, Night Witch", "Emrakul's Evangel", "Sidisi, Regent of the Mire", "Scrap Welder"]
         .iter().chain(&NO_EFFECT) {
         let def = r.get(r.card_id_by_name(card).unwrap_or_else(|| panic!("unregistered: {card}"))).unwrap();
-        assert!(def.activated_abilities.is_empty(), "{card}");
+        // Tawnos keeps "{2}, {T}: Create a token …", which is written.
+        let others = usize::from(*card == "Tawnos, Solemn Survivor");
+        assert_eq!(def.activated_abilities.len(), others, "{card}");
+        assert!(def.activated_abilities.iter().all(|a| !a.text.contains("acrifice")), "{card}");
+    }
+}
+
+// --- effects written since (A1.5mo) ------------------------------------------
+
+/// The cards in `zone`, by name, sorted.
+fn names(s: &GameState, zone: Zone) -> Vec<&'static str> {
+    let mut n: Vec<_> = s.objects_in_zone(zone).map(|o| registry().interner().resolve(o.characteristics.name).unwrap()).collect();
+    n.sort_unstable();
+    n
+}
+
+/// Player `p`'s library, from the top.
+fn library(s: &GameState, p: u8) -> Vec<&'static str> {
+    s.player(p).library_top_to_bottom.iter()
+        .map(|id| registry().interner().resolve(s.objects.get(*id).unwrap().characteristics.name).unwrap()).collect()
+}
+
+/// Put cards on top of player `p`'s library, the first one on top.
+fn stack_library(s: &mut GameState, p: u8, cards: &[&str]) -> Vec<ObjectId> {
+    let ids: Vec<_> = cards.iter().map(|n| add(s, registry(), n, Zone::Library(p))).collect();
+    s.player_mut(p).library_top_to_bottom.splice(0..0, ids.iter().copied());
+    ids
+}
+
+/// "Look at the top two cards of target opponent's library, then exile one of
+/// them": the Witch's controller is shown those two and picks either.
+#[test]
+fn thoughtpicker_witch_exiles_one_of_two_cards() {
+    let r = registry();
+    let asked = |s: &GameState, ids: &[ObjectId]| {
+        let mut s = step(s.clone(), activation(s, ids[0], 0, &[ids[1]], None), r).0;
+        for _ in 0..4 { if s.pending_choice.is_none() && !s.stack_is_empty() { s = step(s, Action::PassPriority, r).0; } }
+        s
+    };
+    let picks = |s: &GameState| -> Vec<(Vec<ObjectId>, Action)> {
+        legal_actions(s, r).into_iter().filter_map(|a| match &a {
+            Action::SubmitResolutionChoice { response: ChoiceResponse::PickCards { picked }, .. } => Some((picked.clone(), a)),
+            _ => None,
+        }).collect()
+    };
+    let mut s = table();
+    let ids = put_all(&mut s, &["Thoughtpicker Witch", "Grizzly Bears"]);
+    // The later card on top, so that the order isn't the order of their ids.
+    let ring = stack_library(&mut s, 1, &["Sol Ring"])[0];
+    let forest = stack_library(&mut s, 1, &["Forest"])[0];
+    let (mine, rest) = (library(&s, 0), library(&s, 1)[2..].to_vec());
+    let s = asked(&s, &ids);
+    let asks = s.pending_choice.as_ref().unwrap();
+    assert_eq!(asks.choosing_player, 0);
+    assert!(matches!(&asks.kind, ChoiceKind::PickCards { candidates, .. } if *candidates == [forest, ring]), "from the top");
+    assert_eq!(picks(&s).len(), 2, "one of the two, no more and no less");
+    for (card, gone, left) in [(forest, "Forest", "Sol Ring"), (ring, "Sol Ring", "Forest")] {
+        let pick = picks(&s).into_iter().find(|p| p.0 == [card]).unwrap().1;
+        let after = step(s.clone(), pick, r).0;
+        assert_eq!(names(&after, Zone::Exile), [gone]);
+        assert_eq!(library(&after, 1), [vec![left], rest.clone()].concat(), "the other stays on top");
+        assert_eq!(library(&after, 0), mine);
+        assert!(after.stack_is_empty() && !there(&after, ids[1]));
+    }
+
+    // One card left is the one exiled, and none is no choice.
+    for left in [1, 0] {
+        let mut s = table();
+        let ids = put_all(&mut s, &["Thoughtpicker Witch", "Grizzly Bears"]);
+        for id in s.player_mut(1).library_top_to_bottom.split_off(left) { s.objects.remove(id); }
+        let mut s = asked(&s, &ids);
+        assert_eq!(picks(&s).len(), left);
+        if let Some((_, pick)) = picks(&s).pop() { s = step(s, pick, r).0; }
+        assert_eq!((names(&s, Zone::Exile).len(), library(&s, 1).len()), (left, 0));
+        assert!(s.stack_is_empty() && s.pending_choice.is_none());
+    }
+}
+
+/// The tokens copy the creature that has left: its own values, not the counter
+/// or the pump it had.
+#[test]
+fn cleaver_skaab_makes_two_copies_of_the_zombie_that_paid() {
+    let mut s = table();
+    let ids = put_all(&mut s, &["Cleaver Skaab", "Gluttonous Zombie", "Scathe Zombies"]);
+    s.objects.get_mut(ids[1]).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1);
+    s.add_continuous_effect(ContinuousEffect::pump(ids[1], ids[1], 2, 0, Duration::EndOfTurn));
+    let after = pay(&s, ids[0], 0, &[ids[1]]);
+    assert!(there(&after, ids[0]) && !there(&after, ids[1]) && there(&after, ids[2]));
+    let tokens: Vec<_> = after.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).collect();
+    assert_eq!(tokens.len(), 2);
+    for t in tokens {
+        assert_eq!((registry().interner().resolve(t.characteristics.name), t.controller), (Some("Gluttonous Zombie"), 0));
+        assert_eq!((after.computed_power(t.id), after.computed_toughness(t.id)), (Some(3), Some(3)));
+        assert!(after.has_keyword(t.id, &KeywordAbility::Fear));
+    }
+}
+
+/// Forests its controller has as the ability resolves, until the turn ends.
+#[test]
+fn thelonite_druid_animates_the_forests_you_control() {
+    let r = registry();
+    let mut s = table();
+    let ids = put_all(&mut s, &["Thelonite Druid", "Grizzly Bears", "Forest", "Bayou", "Swamp", "Forest"]);
+    s.objects.get_mut(ids[5]).unwrap().controller = 1;
+    let is = |s: &GameState, id: ObjectId| {
+        let types = s.compute_characteristics(id).unwrap().types;
+        assert!(types.is_land());
+        types.is_creature().then(|| (s.computed_power(id).unwrap(), s.computed_toughness(id).unwrap()))
+    };
+    let mut s = pay(&s, ids[0], 0, &[ids[1]]);
+    assert_eq!([2, 3, 4, 5].map(|i| is(&s, ids[i])), [Some((2, 3)), Some((2, 3)), None, None], "Forest, Bayou, Swamp, theirs");
+    let late = add(&mut s, r, "Forest", Zone::Battlefield);
+    assert_eq!(is(&s, late), None, "a Forest that comes later (CR 611.2c)");
+    let turn = s.turn.turn_number;
+    for _ in 0..60 {
+        if s.turn.turn_number != turn { break }
+        let legal = legal_actions(&s, r);
+        let a = legal.iter().find(|a| a.is_pass()).unwrap_or(&legal[0]).clone();
+        s = step(s, a, r).0;
+    }
+    assert_ne!(s.turn.turn_number, turn);
+    assert_eq!([2, 3].map(|i| is(&s, ids[i])), [None, None], "the next turn");
+}
+
+/// The artifact card counts among the cards revealed, and without one the whole
+/// library is revealed.
+#[test]
+fn audacious_reshapers_deals_damage_for_each_card_revealed() {
+    let bears = ["Runeclaw Bear"; 8];
+    for (on_top, found, lost) in [
+        (&["Forest", "Grizzly Bears", "Sol Ring", "Ornithopter"][..], Some("Sol Ring"), 3),
+        (&["Ornithopter", "Forest"][..], Some("Ornithopter"), 1),
+        (&[][..], None, 8),
+    ] {
+        let mut s = table();
+        let ids = put_all(&mut s, &["Audacious Reshapers", "Ornithopter"]);
+        stack_library(&mut s, 0, on_top);
+        let (life, theirs) = (s.player(0).life, s.player(1).life);
+        let after = pay(&s, ids[0], 0, &[ids[1]]);
+        assert_eq!((life - after.player(0).life, theirs - after.player(1).life), (lost, 0), "{on_top:?}");
+        let came: Vec<_> = names(&after, Zone::Battlefield).into_iter().filter(|n| !["Audacious Reshapers", ""].contains(n)).collect();
+        assert_eq!(came, Vec::from_iter(found), "{on_top:?}");
+        // What was revealed and isn't an artifact is at the bottom, in any order.
+        let seen = lost as usize - usize::from(found.is_some());
+        let library = library(&after, 0);
+        let (above, below) = library.split_at(library.len() - seen);
+        let mut below = below.to_vec();
+        below.sort_unstable();
+        let mut expected = if found.is_some() { on_top[..seen].to_vec() } else { bears.to_vec() };
+        expected.sort_unstable();
+        assert_eq!(below, expected, "{on_top:?}");
+        let untouched = if found.is_some() { [&on_top[lost as usize..], &bears].concat() } else { Vec::new() };
+        assert_eq!(above, untouched, "{on_top:?}");
+    }
+    // An empty library: nothing revealed, no damage.
+    let mut s = table();
+    let ids = put_all(&mut s, &["Audacious Reshapers", "Ornithopter"]);
+    for id in std::mem::take(&mut s.player_mut(0).library_top_to_bottom) { s.objects.remove(id); }
+    let life = s.player(0).life;
+    assert_eq!(pay(&s, ids[0], 0, &[ids[1]]).player(0).life, life);
+}
+
+/// Cast from hand, then countered by the Shaman, which pays with itself.
+#[test]
+fn brine_shaman_counters_a_creature_spell() {
+    let r = registry();
+    for (card, creature) in [("Grizzly Bears", true), ("Sol Ring", false)] {
+        let mut s = table();
+        let shaman = add(&mut s, r, "Brine Shaman", Zone::Battlefield);
+        let spell = add(&mut s, r, card, Zone::Hand(0));
+        assert!(ways(&s, shaman, 1).is_empty(), "no spell to target");
+        let cast = legal_actions(&s, r).into_iter()
+            .find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell)).unwrap();
+        let s = step(s, cast, r).0;
+        let at = s.stack.iter().next().unwrap().id;
+        assert_eq!(ways(&s, shaman, 1).len(), usize::from(creature), "{card}");
+        if !creature { continue }
+        let after = pay_at(&s, shaman, 1, &[shaman], Some(at));
+        assert_eq!(names(&after, Zone::Graveyard(0)), ["Brine Shaman", card]);
+        assert!(!names(&after, Zone::Battlefield).contains(&card));
+    }
+}
+
+/// Each mode is an ability with the same cost.
+#[test]
+fn farid_has_each_of_three_modes() {
+    let mut s = table();
+    let ids = put_all(&mut s, &["Farid, Enterprising Salvager", "Sol Ring", "Grizzly Bears"]);
+    add(&mut s, registry(), "Forest", Zone::Hand(0));
+    let theirs = s.objects.iter().find(|o| o.controller == 1 && o.zone.is_battlefield()).unwrap().id;
+    let farid = ids[0];
+    let did = |s: &GameState| (
+        s.objects.get(farid).unwrap().count_counters(CounterKind::PlusOnePlusOne), s.has_keyword(farid, &KeywordAbility::Menace),
+        s.goaders_of(theirs), names(s, Zone::Hand(0)), names(s, Zone::Graveyard(0)),
+    );
+    assert_eq!(did(&s), (0, false, vec![], vec!["Forest"], vec![]));
+    let paid = &ids[1..2];
+    assert_eq!(did(&pay(&s, farid, 0, paid)), (1, true, vec![], vec!["Forest"], vec!["Sol Ring"]));
+    assert_eq!(did(&pay_at(&s, farid, 1, paid, Some(theirs))), (0, false, vec![0], vec!["Forest"], vec!["Sol Ring"]));
+    assert_eq!(did(&pay(&s, farid, 2, paid)), (0, false, vec![], vec!["Runeclaw Bear"], vec!["Forest", "Sol Ring"]));
+}
+
+/// Every graveyard, with the Desert that paid.
+#[test]
+fn scavenger_grounds_exiles_all_graveyards() {
+    let r = registry();
+    let mut s = table();
+    let ids = put_all(&mut s, &["Scavenger Grounds", "Desert"]);
+    for (card, p) in [("Forest", 0), ("Grizzly Bears", 1), ("Sol Ring", 1)] { add(&mut s, r, card, Zone::Graveyard(p)); }
+    for paid in ids.iter().copied() {
+        let after = pay(&s, ids[0], 1, &[paid]);
+        let desert = if paid == ids[0] { "Scavenger Grounds" } else { "Desert" };
+        let mut exiled = vec!["Forest", "Grizzly Bears", "Sol Ring", desert];
+        exiled.sort_unstable();
+        assert_eq!(names(&after, Zone::Exile), exiled);
+        assert_eq!([0, 1].map(|p| after.objects.count_in_zone(Zone::Graveyard(p))), [0, 0]);
+    }
+}
+
+/// One mana of any color, at once: it is a mana ability (CR 605.1a).
+#[test]
+fn gilded_goose_makes_one_mana_of_any_color() {
+    let r = registry();
+    let mut s = table();
+    let goose = add(&mut s, r, "Gilded Goose", Zone::Battlefield);
+    let colors = [ManaColor::White, ManaColor::Blue, ManaColor::Black, ManaColor::Red, ManaColor::Green];
+    assert!((1..=5).all(|at| ways(&s, goose, at).is_empty()), "no Food");
+    Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Food, count: 1 }.execute(&mut s);
+    let food = s.objects.iter().find(|o| o.is_token).unwrap().id;
+    for (i, color) in colors.into_iter().enumerate() {
+        let after = step(s.clone(), activation(&s, goose, i + 1, &[food], None), r).0;
+        let more = colors.map(|c| after.player(0).mana_pool.count_color(c) - s.player(0).mana_pool.count_color(c));
+        assert_eq!(more, colors.map(|c| usize::from(c == color)));
+        assert!(after.stack_is_empty() && !there(&after, food) && after.objects.get(goose).unwrap().status.tapped);
     }
 }

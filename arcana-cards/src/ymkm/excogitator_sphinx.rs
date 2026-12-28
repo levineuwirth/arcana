@@ -8,18 +8,14 @@
 //! `Effect::CreateCommodityToken`.)
 //! `{1}, Sacrifice a Clue: Seek an instant or sorcery card.`
 //!
-//! GAP: keyword line `Investigate` / `Seek` are not in the usable
-//! `KeywordAbility` surface — `keywords` is just `Flying`. Investigate
-//! is wired as a Clue commodity token. Seek (CR 701.55) has no engine
-//! `Effect`, so the activated ability is GAP'd (returns `Vec::new()`).
+//! GAP: the activated ability is left out for good, so that nobody pays for
+//! nothing. Seek is a digital-only action the Comprehensive Rules don't have,
+//! and it won't be written.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
@@ -32,7 +28,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Excogitator Sphinx");
     let sphinx = reg.interner_mut().intern("Sphinx");
     let detective = reg.interner_mut().intern("Detective");
-    let clue = reg.interner_mut().intern("Clue");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(sphinx);
     subtypes.0.insert(detective);
@@ -64,21 +59,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            })
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{1}, Sacrifice a Clue: Seek an instant or sorcery card.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{1}").expect("valid cost"),
-                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(clue)),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: seek_gap,
             }),
     )
 }
@@ -94,16 +74,4 @@ fn investigate(
         kind: CommodityToken::Clue,
         count: 1,
     }]
-}
-
-/// GAP: Seek (CR 701.55, "reveal cards from your library at random until
-/// you reveal a matching card, put it into your hand") has no engine
-/// `Effect` variant. No fixed-count library search matches its random
-/// reveal semantics faithfully — emit nothing rather than invent.
-fn seek_gap(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    Vec::new()
 }
