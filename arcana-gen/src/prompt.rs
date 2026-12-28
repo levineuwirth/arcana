@@ -116,19 +116,20 @@ pub enum PromptShape {
     UtilityLand,
     /// Wave-1: artifact — Equipment. `with_equip(cost)` synthesizes
     /// the CR 702.6 Equip activation; the "equipped creature gets
-    /// +P/+T" static installs via an ETB-triggered
+    /// +P/+T" static is a printed static, `.with_static` of
     /// `ContinuousEffect::attached_pt` (Bonesplitter pattern).
     Equipment,
     /// Wave-1: enchantment whose text is a single static continuous
     /// effect (anthems, "creatures you control have flying") —
-    /// the Glorious Anthem ETB-install pattern.
+    /// the Glorious Anthem `.with_static` pattern.
     StaticEnchantment,
     /// Wave-2: Aura enchantment ("Enchant creature. Enchanted creature
     /// …"). `with_enchant(filter)` carries the enchant target to the
     /// cast path; the engine attaches the Aura on resolution (CR
-    /// 303.4f). The grant is an ETB-installed `attached_*`
-    /// `ContinuousEffect` that follows `source.attached_to` — the
-    /// Equipment idiom (Holy Strength / Pacifism patterns).
+    /// 303.4f). The grant is a printed static, `.with_static` of an
+    /// `attached_*` `ContinuousEffect` that follows
+    /// `source.attached_to` — the Equipment idiom (Holy Strength /
+    /// Pacifism patterns).
     Aura,
     /// Wave-2: single-faced planeswalker. `loyalty: Some(N)` printed
     /// starting loyalty + one `ActivatedAbilityDef` per loyalty ability
