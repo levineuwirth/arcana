@@ -1297,8 +1297,8 @@ fn sacrifice_filter_fits(words: &str, filter: &str) -> bool {
 /// Registered cards that print a sacrifice which can be charged, for an effect
 /// that isn't written. Their ability is left out: nobody pays for nothing
 /// (A1.5mo). Once such a card has a sacrifice, it is checked like any other's.
-const NO_EFFECT: [&str; 12] = [
-    "Bill the Pony", "Dark Supplicant", "Excogitator Sphinx", "Koma and Toski, Compleated", "Maraleaf Rider",
+const NO_EFFECT: [&str; 11] = [
+    "Dark Supplicant", "Excogitator Sphinx", "Koma and Toski, Compleated", "Maraleaf Rider",
     "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Strax, Sontaran Nurse",
     "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
 ];

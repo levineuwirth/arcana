@@ -34,8 +34,8 @@ const LIST: &str = include_str!("sacrifice_costs.tsv");
 
 /// Their cost can be charged, but their effect isn't written, so the ability is
 /// left out: nobody pays for nothing. The generator's `NO_EFFECT` lists them too.
-const NO_EFFECT: [&str; 12] = [
-    "Bill the Pony", "Dark Supplicant", "Excogitator Sphinx", "Koma and Toski, Compleated", "Maraleaf Rider",
+const NO_EFFECT: [&str; 11] = [
+    "Dark Supplicant", "Excogitator Sphinx", "Koma and Toski, Compleated", "Maraleaf Rider",
     "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Strax, Sontaran Nurse",
     "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
 ];
@@ -1241,4 +1241,75 @@ fn ezrim_gains_the_chosen_keyword() {
         assert_eq!(has(&after), [gained.clone()]);
         assert_eq!(has(&next_main(after)), [], "until end of turn");
     }
+}
+
+/// Attack with `attacker` alone, and block it with `blockers`, up to the
+/// damage: what the next steps are is left to the test.
+fn fight(s: GameState, attacker: ObjectId, blockers: &[ObjectId]) -> GameState {
+    let declares = |s: &GameState| legal_actions(s, registry()).into_iter().find(|a| match a {
+        Action::DeclareAttackers { attackers } => attackers.len() == 1 && attackers[0].attacker == attacker,
+        Action::DeclareBlockers { blockers: all } => all.iter().map(|b| b.blocker).collect::<Vec<_>>() == blockers,
+        _ => false,
+    });
+    let mut s = s;
+    for _ in 0..2 {
+        s = go_on(s, |s| declares(s).is_some());
+        let a = declares(&s).unwrap();
+        s = step(s, a, registry()).0;
+    }
+    s
+}
+
+/// "Assigns combat damage equal to its toughness rather than its power":
+/// attacking, blocked, with damage to divide, and blocking; for the turn, and
+/// its power stays what it is.
+#[test]
+fn bill_the_pony_has_a_creature_assign_its_toughness() {
+    let r = registry();
+    let end = |s: GameState| go_on(s, |s| s.turn.phase == Phase::PostCombatMain);
+    let marked = |s: &GameState, id| s.objects.get(id).unwrap().damage_marked;
+    let mut s = table();
+    let ids = put_all(&mut s, &["Bill the Pony", "Phyrexian Walker", "Grizzly Bears"]);
+    for _ in 0..3 { Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Food, count: 1 }.execute(&mut s); }
+    let food: Vec<_> = s.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).map(|o| o.id).collect();
+    let big = s.objects_in_zone(Zone::Battlefield).find(|o| o.controller == 1).unwrap().id;
+    let wall = add(&mut s, r, "Wall of Stone", Zone::Battlefield);
+    let o = s.objects.get_mut(wall).unwrap();
+    (o.owner, o.controller) = (1, 1);
+    let at = |s: &GameState, who| legal_actions(s, r).iter().any(|a| matches!(a, Action::ActivateAbility { source, ability_index: 0, targets, .. }
+        if *source == ids[0] && targets.targets == [TargetChoice::Object(who)]));
+    assert!(at(&s, ids[1]) && at(&s, ids[2]) && !at(&s, big), "a creature you control");
+
+    for (creature, power, toughness) in [(ids[0], 1, 4), (ids[1], 0, 3), (ids[2], 2, 2)] {
+        let paid = pay_at(&s, ids[0], 0, &[food[0]], Some(creature));
+        assert_eq!(paid.computed_power(creature), Some(power));
+        for (s, damage) in [(&s, power), (&paid, toughness)] {
+            assert_eq!(end(fight(s.clone(), creature, &[])).player(1).life, 20 - damage, "unblocked");
+            assert_eq!(marked(&end(fight(s.clone(), creature, &[big])), big), damage as u32, "blocked");
+        }
+        let later = next_main(next_main(paid));
+        assert_eq!(end(fight(later, creature, &[])).player(1).life, 20 - power, "until end of turn");
+    }
+
+    // Four damage to divide between two blockers.
+    let paid = pay_at(&s, ids[0], 0, &[food[0]], Some(ids[0]));
+    let s2 = go_on(fight(paid, ids[0], &[big, wall]), |s| legal_actions(s, r).iter().any(|a| matches!(a, Action::AssignCombatDamage { .. })));
+    let ways: Vec<Vec<u32>> = legal_actions(&s2, r).into_iter().filter_map(|a| {
+        let Action::AssignCombatDamage { distributions } = a else { return None };
+        Some(distributions[0].distribution.iter().map(|(_, n)| *n).collect())
+    }).collect();
+    assert_eq!((ways.len(), ways.iter().all(|w| w.iter().sum::<u32>() == 4)), (5, true), "{ways:?}");
+
+    // On the opponent's turn, once they attack.
+    let theirs = |s: &GameState| legal_actions(s, r).into_iter().find(|a| matches!(a, Action::DeclareAttackers { attackers }
+        if attackers.len() == 1 && attackers[0].attacker == big));
+    let s = go_on(s, |s| theirs(s).is_some());
+    let a = theirs(&s).unwrap();
+    let s = go_on(step(s, a, r).0, |s| s.priority_player() == 0);
+    let s = step(s.clone(), activation(&s, ids[0], 0, &[food[0]], Some(ids[0])), r).0;
+    let blocks = |s: &GameState| legal_actions(s, r).into_iter().find(|a| matches!(a, Action::DeclareBlockers { blockers }
+        if blockers.len() == 1 && blockers[0].blocker == ids[0]));
+    let s = go_on(s, |s| blocks(s).is_some());
+    let a = blocks(&s).unwrap();
+    assert_eq!(marked(&end(step(s, a, r).0), big), 4, "blocking");
 }

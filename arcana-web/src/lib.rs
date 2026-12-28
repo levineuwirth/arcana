@@ -569,7 +569,7 @@ fn combat_prompt(state: &GameState, legal: &[Action]) -> Option<CombatPrompt> {
             kind: CombatKind::AssignDamage,
             damage: dmg.into_iter().map(|(attacker, targets)| DamageGroup {
                 attacker,
-                power: state.computed_power(attacker).unwrap_or(0).max(0) as u32,
+                power: state.combat_damage_assigned(attacker).max(0) as u32,
                 trample: state.has_keyword(attacker, &KeywordAbility::Trample),
                 lethal: targets.iter().map(|&t| lethal_assignment(state, attacker, t)).collect(),
                 auto: targets.iter().map(|&t| amount(attacker, t)).collect(),

@@ -1446,6 +1446,16 @@ impl ContinuousEffect {
         }
     }
 
+    /// "Target creature assigns combat damage equal to its toughness rather
+    /// than its power."
+    pub fn assigns_toughness(source: ObjectId, target: ObjectId, duration: Duration) -> Self {
+        Self {
+            source, layer: Layer::L6Ability, timestamp: 0, duration,
+            made_by: None, printed: None,
+            kind: ContinuousEffectKind::AssignsToughness { target },
+        }
+    }
+
     /// "Target loses all abilities", Layer 6.
     pub fn lose_all_abilities(source: ObjectId, target: ObjectId,
                               duration: Duration) -> Self {
@@ -1636,6 +1646,10 @@ pub enum ContinuousEffectKind {
     /// consumed by [`crate::combat::GameState::blocker_eligible`].
     /// Doesn't modify characteristics.
     CantBlock { target: ObjectId },
+    /// "Target creature assigns combat damage equal to its toughness rather
+    /// than its power" (Bill the Pony). Doesn't modify characteristics;
+    /// read by [`GameState::combat_damage_assigned`](crate::state::GameState).
+    AssignsToughness { target: ObjectId },
     /// Layer 6 — "Target loses all abilities" (Ovinize / Humility-style,
     /// the per-target form). Clears the in-flight `keywords`. NOTE:
     /// registry-defined activated/triggered abilities are dispatched
@@ -2345,6 +2359,7 @@ impl ContinuousEffectKind {
             | Self::MustAttack { target }
             | Self::CantBeBlocked { target }
             | Self::CantBlock { target }
+            | Self::AssignsToughness { target }
             | Self::LoseAllAbilities { target }
             | Self::AddType { target, .. }
             | Self::RemoveKeywordTarget { target, .. }
@@ -2428,6 +2443,7 @@ impl ContinuousEffectKind {
             | Self::MustAttack { target }
             | Self::CantBeBlocked { target }
             | Self::CantBlock { target }
+            | Self::AssignsToughness { target }
             | Self::LoseAllAbilities { target }
             | Self::AddType { target, .. }
             | Self::RemoveKeywordTarget { target, .. }
@@ -2588,6 +2604,7 @@ impl ContinuousEffectKind {
             | Self::FilteredMustAttack { .. }
             | Self::CantBeBlocked { .. }
             | Self::CantBlock { .. }
+            | Self::AssignsToughness { .. }
             | Self::FilteredSetBasePt { .. }
             | Self::AddType { .. }
             | Self::FilteredAddType { .. }
@@ -2654,6 +2671,7 @@ impl ContinuousEffectKind {
             | Self::MustAttack { target, .. }
             | Self::CantBeBlocked { target, .. }
             | Self::CantBlock { target, .. }
+            | Self::AssignsToughness { target, .. }
             | Self::LoseAllAbilities { target, .. }
             | Self::AddType { target, .. }
             | Self::SetColor { target, .. }
@@ -2769,6 +2787,7 @@ impl ContinuousEffectKind {
             | Self::CantAttack { .. }
             | Self::CantBeBlocked { .. }
             | Self::CantBlock { .. }
+            | Self::AssignsToughness { .. }
             | Self::CastAsThoughFlash { .. }
             | Self::ConditionalSelf { .. }
             | Self::DontUntapTarget { .. }
@@ -2993,7 +3012,8 @@ impl ContinuousEffectKind {
             | Self::CantAttack { .. }
             | Self::MustAttack { .. }
             | Self::CantBeBlocked { .. }
-            | Self::CantBlock { .. } => {
+            | Self::CantBlock { .. }
+            | Self::AssignsToughness { .. } => {
                 // No characteristic modification — these are
                 // combat-time modifiers consumed by `legal_actions`
                 // (attack) / `combat` (block).
@@ -3325,7 +3345,7 @@ impl CacheReads {
             K::PumpTarget { .. } | K::AnthemForController { .. } | K::SetPt { .. }
             | K::GrantKeywordTarget { .. } | K::GrantKeywordToController { .. } | K::Goaded { .. }
             | K::CantAttack { .. } | K::MustAttack { .. } | K::CantBeBlocked { .. }
-            | K::CantBlock { .. } | K::LoseAllAbilities { .. } | K::AddType { .. }
+            | K::CantBlock { .. } | K::AssignsToughness { .. } | K::LoseAllAbilities { .. } | K::AddType { .. }
             | K::SetColor { .. } | K::AttachedCreatureGetsPt { .. }
             | K::AttachedCreatureGainsKeyword { .. }
             | K::AttachedCreatureGainsProtection { .. }
@@ -4915,6 +4935,15 @@ impl GameState {
                 Some(*generic),
             _ => None,
         }).sum()
+    }
+
+    /// The combat damage `object_id` assigns: its power (CR 510.1a), or its
+    /// toughness if an effect says so. Zero or less is none.
+    pub fn combat_damage_assigned(&self, object_id: ObjectId) -> i32 {
+        let toughness = self.continuous_effects.iter().any(|e| matches!(&e.kind,
+            ContinuousEffectKind::AssignsToughness { target } if *target == object_id) && e.is_live(self));
+        let amount = if toughness { self.computed_toughness(object_id) } else { self.computed_power(object_id) };
+        amount.unwrap_or(0)
     }
 
     /// Does `object_id` have an active "can't be blocked" restriction?
