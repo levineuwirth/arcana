@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Stormscape Master — `{2}{U}{U}` 2/2 Human Wizard.
 //! {W}{W}, {T}: Target creature gains protection from the color of your
-//! choice until end of turn (left out: see the note at the effect).
+//! choice until end of turn.
 //! {B}{B}, {T}: Target player loses 2 life and you gain 2 life.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -70,17 +72,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn grant_protection(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice until end of turn"
-    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
-    // the chosen color's protection only to the creature an Aura is attached
-    // to (`AttachProtectionFromChosenColor`); nothing gives it to a target
-    // until end of turn.
-    Vec::new()
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn grant_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }
 
 fn drain_two(

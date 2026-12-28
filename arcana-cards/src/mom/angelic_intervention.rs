@@ -47,11 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
     // GAP: "gains protection from colorless or from the color of your choice
-    // until end of turn" — the color is chosen as this resolves.
-    // `Effect::ChooseColor` can give the chosen color's protection only to
-    // the creature an Aura is attached to
-    // (`AttachProtectionFromChosenColor`); nothing gives it to a target until
-    // end of turn. `ProtectionQuality` has no colorless quality either.
+    // until end of turn" — `Effect::ChooseColor` offers the five colors, not
+    // colorless, and `ProtectionQuality` has no colorless quality.
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };

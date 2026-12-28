@@ -24,6 +24,10 @@
 //! they enter, and three read the colors of another object. They have a test
 //! each after the table, as have the lines these cards print beside the
 //! protection.
+//!
+//! Sixteen more give protection from a color chosen as their spell or
+//! ability resolves. They are played through the game's own moves, so that
+//! the question is asked, and asked of the right player.
 
 use std::sync::OnceLock;
 
@@ -38,7 +42,7 @@ use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{ActivationContext, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement, TargetSelection};
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement, TargetSelection};
 use arcana_core::triggers::PendingTrigger;
 use arcana_core::turn::{Phase, Step};
 use arcana_core::types::{Color, ColorSet, CounterKind, ManaColor, PlayerId};
@@ -520,4 +524,144 @@ fn opal_titan_takes_the_colors_of_the_spell_that_woke_it() {
     for e in (a.effect)(&s, &trigger, reg()) { e.execute(&mut s); }
     assert!(s.compute_characteristics(titan).unwrap().types.is_creature());
     assert_eq!(kept_out(&mut s, titan), Ok(vec!["blue", "black"]));
+}
+
+// ---------------------------------------------------------------------------
+// A color chosen as the spell or ability resolves
+// ---------------------------------------------------------------------------
+
+/// Who gets the protection, and so who is targeted: the card itself, the
+/// Grizzly Bears of its controller, or those of the other player.
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Gets { Itself, Mine, Theirs }
+
+/// The sixteen cards, who gets the protection, and who is asked for the
+/// color: player 0 controls the card, player 1 is the other. The two that
+/// leave the choice to the target's controller are here twice.
+const CHOSEN: [(&str, Gets, PlayerId); 18] = [
+    ("Mother of Runes", Gets::Mine, 0),
+    ("Benevolent Bodyguard", Gets::Mine, 0),
+    ("Armored Guardian", Gets::Mine, 0),
+    ("Moonlit Strider", Gets::Mine, 0),
+    ("Alseid of Life's Bounty", Gets::Mine, 0),
+    ("Feat of Resistance", Gets::Mine, 0),
+    // "Target creature ... the color of your choice": the player who
+    // activated it chooses, whoever controls the target.
+    ("Stormscape Master", Gets::Theirs, 0),
+    ("Thornscape Master", Gets::Theirs, 0),
+    // "... the color of its controller's choice".
+    ("Wishmonger", Gets::Theirs, 1),
+    ("Wishmonger", Gets::Mine, 0),
+    ("Pale Wayfarer", Gets::Theirs, 1),
+    ("Pale Wayfarer", Gets::Mine, 0),
+    ("Jareth, Leonine Titan", Gets::Itself, 0),
+    ("Radiant, Serra Archangel", Gets::Itself, 0),
+    ("Rappelling Scouts", Gets::Itself, 0),
+    ("Resilient Wanderer", Gets::Itself, 0),
+    ("Knight of Dawn", Gets::Itself, 0),
+    ("Pristine Skywise", Gets::Itself, 0),
+];
+
+/// Player 0 uses `name` through the game's own moves and the player who is
+/// asked answers `word`. Returns the game, the card, the two Grizzly Bears
+/// (player 0's, then player 1's) and the player who was asked.
+fn use_and_choose(name: &str, gets: Gets, word: &'static str) -> (GameState, ObjectId, [ObjectId; 2], PlayerId) {
+    let (mut s, mine) = board();
+    let theirs = put(&mut s, 1, Zone::Battlefield, "Grizzly Bears");
+    let spell = name == "Feat of Resistance";
+    let card = put(&mut s, 0, if spell { Zone::Hand(0) } else { Zone::Battlefield }, name);
+    for _ in 0..4 {
+        s.player_mut(0).mana_pool.add(ManaUnit::plain(ManaColor::White, NULL_OBJECT_ID));
+    }
+    // What the costs and the trigger need.
+    let mut bolt = None;
+    match name {
+        "Radiant, Serra Archangel" => {
+            let flyer = put(&mut s, 0, Zone::Battlefield, "Grizzly Bears");
+            s.objects.get_mut(flyer).unwrap().characteristics.keywords.push(KeywordAbility::Flying);
+        }
+        "Resilient Wanderer" => { put(&mut s, 0, Zone::Hand(0), "Forest"); }
+        "Pristine Skywise" => {
+            bolt = Some(put(&mut s, 0, Zone::Hand(0), "Lightning Bolt"));
+            s.player_mut(0).mana_pool.add(ManaUnit::plain(ManaColor::Red, NULL_OBJECT_ID));
+            s.objects.get_mut(card).unwrap().status.tapped = true;
+        }
+        _ => {}
+    }
+    let target = match gets { Gets::Itself => None, Gets::Mine => Some(mine), Gets::Theirs => Some(theirs) };
+    let aimed = |t: &TargetSelection| t.targets == target.map(TargetChoice::Object).into_iter().collect::<Vec<_>>();
+    let ability = reg().get(s.objects.get(card).unwrap().card_id).unwrap()
+        .activated_abilities.iter().position(|a| a.text.contains("protection from the color"));
+    let want = Color::all().into_iter().find(|c| color(word) == ColorSet::from(*c)).unwrap();
+    let (mut begun, mut asked) = (false, None);
+    for _ in 0..30 {
+        if asked.is_some() && s.stack_size() == 0 && s.pending_choice.is_none() { break; }
+        if let Some(choice) = &s.pending_choice {
+            assert!(begun, "{name}: asked before anything was done");
+            asked = Some(choice.choosing_player);
+        }
+        let legal = legal_actions(&s, reg());
+        let first = if begun { None } else {
+            legal.iter().find(|a| match a {
+                Action::ActivateAbility { source, ability_index, targets, .. } =>
+                    *source == card && Some(*ability_index) == ability && aimed(targets),
+                Action::CastSpell { object_id, targets, .. } if spell => *object_id == card && aimed(targets),
+                Action::CastSpell { object_id, targets, .. } =>
+                    Some(*object_id) == bolt
+                        && targets.targets == vec![TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(1))],
+                _ => false,
+            })
+        };
+        let action = match first {
+            Some(a) => { begun = true; a.clone() }
+            None => legal.iter().find(|a| matches!(a, Action::SubmitResolutionChoice {
+                    response: ChoiceResponse::ChooseColor { color }, .. } if *color == want))
+                .or_else(|| legal.iter().find(|a| a.is_pass()))
+                .unwrap_or_else(|| panic!("{name}: nothing to do; legal {legal:?}"))
+                .clone(),
+        };
+        assert!(begun, "{name}: the game does not offer it; legal {legal:?}");
+        s = step(s, action, reg()).0;
+    }
+    let asked = asked.unwrap_or_else(|| panic!("{name}: nobody was asked for a color"));
+    (s, card, [mine, theirs], asked)
+}
+
+#[test]
+fn a_color_chosen_as_it_resolves_protects_until_end_of_turn() {
+    for (i, (name, gets, chooser)) in CHOSEN.into_iter().enumerate() {
+        let word = COLORS[i % 5];
+        let (mut s, card, [mine, theirs], asked) = use_and_choose(name, gets, word);
+        assert_eq!(asked, chooser, "{name}: who chooses the color");
+        let (has, other) = match gets {
+            Gets::Itself => (card, mine),
+            Gets::Mine => (mine, theirs),
+            Gets::Theirs => (theirs, mine),
+        };
+        assert_eq!(kept_out(&mut s, has), Ok(vec![word]), "{name}, {gets:?}");
+        assert_eq!(kept_out(&mut s, other), Ok(Vec::new()), "{name}: nobody else");
+        s.expire_end_of_turn_effects();
+        assert_eq!(kept_out(&mut s, has), Ok(Vec::new()), "{name}: after the turn");
+    }
+}
+
+#[test]
+fn the_cards_that_choose_a_color_keep_their_other_text() {
+    // Feat of Resistance puts its counter on.
+    let (s, _, [mine, _], _) = use_and_choose("Feat of Resistance", Gets::Mine, "red");
+    assert_eq!(s.objects.get(mine).unwrap().counters.get(&CounterKind::PlusOnePlusOne).copied(), Some(1));
+    // Pristine Skywise untaps, and the spell that set it off still resolves.
+    let (s, skywise, _, _) = use_and_choose("Pristine Skywise", Gets::Itself, "red");
+    assert!(!s.objects.get(skywise).unwrap().status.tapped);
+    assert_eq!(s.player(1).life, 17);
+    // The three that are sacrificed for it are gone, and Radiant tapped
+    // another flyer, not herself.
+    for name in ["Benevolent Bodyguard", "Moonlit Strider", "Alseid of Life's Bounty"] {
+        let (s, card, _, _) = use_and_choose(name, Gets::Mine, "blue");
+        assert!(!s.objects.get(card).is_some_and(|o| o.zone == Zone::Battlefield), "{name}");
+    }
+    let (s, radiant, _, _) = use_and_choose("Radiant, Serra Archangel", Gets::Itself, "blue");
+    assert!(!s.objects.get(radiant).unwrap().status.tapped);
+    let tapped = s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.status.tapped).count();
+    assert_eq!(tapped, 1, "one creature tapped for Radiant");
 }

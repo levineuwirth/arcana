@@ -227,7 +227,6 @@ scenarios/cards/barbed-bloodletter.yaml	wither-applies-to-noncombat-damage-until
 scenarios/cards/barbed-field.yaml	enchanted-land-damage-not-prevented-by-red-source-prevention	unsupported	adapter	activate.from
 scenarios/cards/barls-cage.yaml	does-not-prevent-untapping-from-other-effects	fail	card	GAP in me3/barl_s_cage.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
 scenarios/cards/barls-cage.yaml	untapped-at-next-untap-step-expires-without-effect	fail	card	GAP in me3/barl_s_cage.rs: uses a stun counter instead of ContinuousEffect::dont_untap (UntilNextUpkeepOf)
-scenarios/cards/barret-avalanche-leader.yaml	cannot-attach-equipment-to-rebel-with-protection	fail	untriaged	step 5 expect: armor attached_to is Some(41), not cub; cub power is Some(2), not 4; cub lacks flying; barret power is Some(6), not 4; barret has flying
 scenarios/cards/bastion-inventor.yaml	cost-reduction-applies-before-improvise	unsupported	adapter	cast.improvise
 scenarios/cards/bastion-inventor.yaml	equipment-tapping-is-independent-and-tapped-artifacts-keep-static-abilities	unsupported	adapter	cast.improvise
 scenarios/cards/bastion-inventor.yaml	improvise-cannot-pay-colored-mana-even-with-blue-artifact	unsupported	adapter	cast.improvise
@@ -863,8 +862,6 @@ scenarios/cards/fateful-end.yaml	illegal-target-prevents-resolution-and-scry	par
 scenarios/cards/fateful-end.yaml	legal-target-deals-damage-and-scries	partial	adapter	object.shown_to
 scenarios/cards/fearsome-temper.yaml	activating-after-blockers-declared-does-not-undo-block	unsupported	adapter	activate.from
 scenarios/cards/fearsome-temper.yaml	target-cannot-block-enchanted-creature-but-can-block-other-attacker	unsupported	adapter	activate.from
-scenarios/cards/feat-of-resistance.yaml	color-chosen-on-resolution-counters-opponents-spell-already-on-stack	fail	untriaged	step 9 expect: cub power is Some(1), not 3; cub toughness is Some(1), not 3
-scenarios/cards/feat-of-resistance.yaml	color-chosen-on-resolution-not-cast-allows-response-before-protection	fail	untriaged	step 11 illegal: accepted an illegal move: Cast(Play { card: "downfall", targets: Some(["vampire"]), pay: Some(["s2", "s3", "s4"]), x: None })
 scenarios/cards/feed-the-flames.yaml	exiles-when-destroyed-after-surviving-damage	fail	untriaged	step 5 expect: ceratops zone is graveyard, not exile; bob's graveyard has 1 cards, not 0
 scenarios/cards/feed-the-flames.yaml	exiles-when-sacrificed-after-surviving-damage	fail	untriaged	step 5 expect: ceratops zone is graveyard, not exile; alice's graveyard has 2 cards, not 1
 scenarios/cards/feed-the-swarm.yaml	destroys-opponents-creature-and-loses-life	fail	untriaged	step 2 expect: alice has 20 life, not 14
