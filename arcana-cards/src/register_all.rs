@@ -4899,7 +4899,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::tdc::diviner_of_mist::register(reg); n += 1;
     crate::tdc::nogi_draco_zealot::register(reg); n += 1;
     crate::tdc::rapacious_dragon::register(reg); n += 1;
-    crate::tdc::vengeful_ancestor::register(reg); n += 1;
+    readers.push(crate::tdc::vengeful_ancestor::register(reg)); n += 1;
     crate::tdc::kotis_sibsig_champion::register(reg); n += 1;
     crate::tdc::indulging_patrician::register(reg); n += 1;
     crate::tdc::zurgo_stormrender::register(reg); n += 1;
@@ -21297,7 +21297,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::atq::artifact_possession::register(reg); n += 1;
     crate::atq::phyrexian_gremlins::register(reg); n += 1;
     // --- gn3 ---
-    crate::gn3::maeve_insidious_singer::register(reg); n += 1;
+    readers.push(crate::gn3::maeve_insidious_singer::register(reg)); n += 1;
     readers.push(crate::gn3::vogar_necropolis_tyrant::register(reg)); n += 1;
     crate::gn3::imaryll_elfhame_elite::register(reg); n += 1;
     // --- sum ---

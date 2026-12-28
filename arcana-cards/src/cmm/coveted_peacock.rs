@@ -62,9 +62,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn goad_target(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Goad {
-        target: *id,
-        goader: trig.controller,
-        duration: Duration::UntilYourNextTurn(trig.controller),
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Goad {
+            target: *id,
+            goader: trig.controller,
+            duration: Duration::UntilYourNextTurn(trig.controller),
+        }),
+        otherwise: None,
     }]
 }

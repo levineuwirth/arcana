@@ -91,7 +91,7 @@ fn goad_and_forbid_block(
         Effect::Goad {
             target: *id,
             goader: trig.controller,
-            duration: Duration::EndOfTurn,
+            duration: Duration::UntilYourNextTurn(trig.controller),
         },
         Effect::ForbidBlocking {
             target: *id,

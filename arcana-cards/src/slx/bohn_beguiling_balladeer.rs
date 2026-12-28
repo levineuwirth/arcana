@@ -7,9 +7,6 @@
 //!  opponent controls."
 //!
 //! Decomposition:
-//! - Keyword line: Goad — NOT in the usable keyword surface, so `keywords:
-//!   vec![]`. (Goad here is the Scryfall keyword tag for the goad effect in the
-//!   triggered ability below.)
 //! - "Each nonland card in your hand … has foretell …" is a pure static
 //!   continuous ability granting foretell — GAP (no expressible Effect).
 //! - "Whenever you cast your second spell each turn, goad target creature an
@@ -48,8 +45,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: keyword `Goad` not in usable KeywordAbility surface (the goad
-        // effect itself is modeled in the triggered ability below).
         keywords: vec![],
         ..Default::default()
     };
@@ -85,6 +80,6 @@ fn goad_opponent_creature(
     vec![Effect::Goad {
         target: *id,
         goader: trig.controller,
-        duration: Duration::EndOfTurn,
+        duration: Duration::UntilYourNextTurn(trig.controller),
     }]
 }

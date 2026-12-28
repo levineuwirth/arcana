@@ -5,15 +5,15 @@
 //!  Whenever enchanted creature attacks, each other creature that's
 //!  attacking one of your opponents gets +1/+1 until end of turn."
 //!
-//! The +1/+1 is an ETB-installed `attached_pt`. The "is goaded" rider and
-//! the board-wide "each other attacking creature gets +1/+1" attacks-trigger
-//! payoff have no attached_* / effect representation in this surface, so
-//! those clauses are gapped.
+//! The +1/+1 and the goad are one static ability: `attached_pt` and
+//! `attached_goad`, whose goading player is this Aura's controller for as
+//! long as it is attached (CR 701.15b). The host-attack trigger pumps each
+//! other creature attacking a player other than the Aura's controller.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -36,14 +36,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature gets +1/+1 and is goaded."
+    let attached = vec![
+        ContinuousEffect::attached_pt(NULL_OBJECT_ID, 1, 1, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_goad(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(attached)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                id: 2,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::SelfAttacks),
+                },
                 intervening_if: None,
-                effect: etb_install,
+                effect: on_host_attacks,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -51,20 +59,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_install(
-    _state: &GameState,
+/// "Whenever enchanted creature attacks, each other creature that's
+/// attacking one of your opponents gets +1/+1 until end of turn." "Your"
+/// is this Aura's controller; a creature attacking a planeswalker or a
+/// battle is not attacking a player.
+fn on_host_attacks(
+    state: &GameState,
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "is goaded" rider — no goad builder.
-    // GAP: "Whenever enchanted creature attacks, each other attacking
-    // creature gets +1/+1" — board-wide attacks payoff not expressible here.
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_pt(
-            trig.source,
-            1,
-            1,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
+    let host = state.object_or_lki(trig.source).and_then(|o| o.attached_to);
+    let Some(combat) = state.combat.as_ref() else { return Vec::new() };
+    combat.attackers.iter()
+        .filter(|a| Some(a.object_id) != host
+            && a.defending_planeswalker.is_none()
+            && a.defending_player != trig.controller)
+        .map(|a| Effect::Pump {
+            target: a.object_id,
+            power: 1,
+            toughness: 1,
+            duration: Duration::EndOfTurn,
+            keywords: Vec::new(),
+        })
+        .collect()
 }

@@ -6,10 +6,11 @@
 //! counter on it, it is goaded, can't attack you or a permanent you
 //! control, and can't block creatures you control."
 //!
-//! # GAP: "duty counter", goad, and the associated combat restrictions
-//! are not in the Effect catalog or CounterKind enum. The
-//! ReturnFromGraveyardToBattlefield effect is emitted; the duty counter
-//! and goad restrictions are omitted.
+//! The creature comes back under its owner's control with a duty counter
+//! (`CounterKind::Named`). GAP: what the counter does. The card returns as
+//! a new object, and the spell's effect has no way to name it afterwards,
+//! nor is there a duration "for as long as it has a duty counter": so it
+//! is not goaded, and may attack you and block your creatures.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -20,7 +21,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,6 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::INSTANT.into(),
         ..Default::default()
     };
+    reg.interner_mut().intern("duty");
     reg.register(
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {
@@ -50,11 +52,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     use arcana_core::targets::TargetChoice;
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: duty counter, goad, and combat restrictions not expressible
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    // GAP: "For as long as that creature has a duty counter on it, it is
+    // goaded, can't attack you or a permanent you control, and can't block
+    // creatures you control" — the returned creature is a new object this
+    // effect can't name, and no duration follows a counter.
+    let Some(duty) = reg.interner().lookup("duty") else { return Vec::new(); };
+    vec![Effect::ReturnFromGraveyardWithCounters {
+        target: *id,
+        kind: CounterKind::Named(duty),
+        count: 1,
+    }]
 }

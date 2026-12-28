@@ -55,16 +55,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn each_player_birds(state: &GameState, _trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: the created Bird tokens enter "tapped" and are "goaded for the rest of
-    // the game"; CreateToken has no tapped flag and goad needs a known id, so the
-    // tapped + goad riders aren't expressible. Mint the 2/2 black flying Birds.
+    // The Birds enter tapped. GAP: "The tokens are goaded for the rest of the
+    // game" — an effect that creates a token can't name it afterwards (its id
+    // isn't known until it exists), so nothing can goad it.
     let bird = reg.interner().lookup("Bird").unwrap_or_default();
     script::all_players(state)
         .into_iter()
         .map(|p| {
             let mut subs = SubtypeSet::default();
             subs.0.insert(bird);
-            Effect::CreateToken {
+            Effect::CreateTokenTapped {
                 controller: p,
                 token: TokenDefinition {
                     name: bird,

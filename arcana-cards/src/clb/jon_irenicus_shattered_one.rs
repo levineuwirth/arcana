@@ -105,9 +105,8 @@ fn end_step_donate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
         Effect::ChangeControl { target: id, new_controller: p },
         Effect::AddCounters { target: id, kind: CounterKind::PlusOnePlusOne, count: 2 },
         Effect::Tap { target: id },
-        // "Goaded for the rest of the game" — engine Goad is until-EOT; this is
-        // the closest expressible duration.
-        Effect::Goad { target: id, goader: trig.controller, duration: Duration::EndOfTurn },
+        // "It's goaded for the rest of the game": no next turn ends it.
+        Effect::Goad { target: id, goader: trig.controller, duration: Duration::Permanent },
         // GAP: grant "This creature can't be sacrificed" — no such ability grant.
     ]
 }

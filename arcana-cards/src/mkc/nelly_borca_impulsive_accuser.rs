@@ -22,9 +22,10 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::script;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetFilter, TargetRequirement,
 };
@@ -85,7 +86,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn suspect_and_goad(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -95,17 +96,21 @@ fn suspect_and_goad(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // Suspect the target, then goad it (now a suspected creature).
-    // PARTIAL: "goad ALL suspected creatures" — no helper enumerates
-    // the suspected set, so only the just-suspected target is goaded.
-    vec![
-        Effect::Suspect { target: *id },
-        Effect::Goad {
-            target: *id,
-            goader: trig.controller,
-            duration: Duration::EndOfTurn,
-        },
-    ]
+    // Suspect the target, "then goad all suspected creatures": the target,
+    // suspected by then, and every creature that already was, whoever
+    // controls it.
+    let mut suspected: Vec<ObjectId> =
+        script::ids_matching(state, &ObjectFilter::creature(), trig.controller).into_iter()
+            .filter(|c| c != id && state.objects.get(*c).is_some_and(|o| o.status.suspected))
+            .collect();
+    suspected.sort();
+    let mut effects = vec![Effect::Suspect { target: *id }];
+    effects.extend(std::iter::once(*id).chain(suspected).map(|creature| Effect::Goad {
+        target: creature,
+        goader: trig.controller,
+        duration: Duration::UntilYourNextTurn(trig.controller),
+    }));
+    effects
 }
 
 fn you_draw(
