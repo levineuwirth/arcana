@@ -142,9 +142,16 @@ pub fn an_opponent_controls_a(state: &GameState, you: PlayerId, filter: &ObjectF
 /// more of them than `you` do, not the opponents together. The filter says
 /// what is counted, without a controller.
 pub fn an_opponent_controls_more(state: &GameState, you: PlayerId, filter: &ObjectFilter) -> bool {
-    let yours = count_you_control(state, you, filter);
     crate::script::opponents(state, you).into_iter()
-        .any(|p| count_you_control(state, p, filter) > yours)
+        .any(|p| player_controls_more(state, p, you, filter))
+}
+
+/// "if that player controls more [filter] than you". In "at the beginning of
+/// each opponent's end step", that player is the active one.
+pub fn player_controls_more(
+    state: &GameState, player: PlayerId, you: PlayerId, filter: &ObjectFilter,
+) -> bool {
+    count_you_control(state, player, filter) > count_you_control(state, you, filter)
 }
 
 /// "if an opponent has more life than you".
