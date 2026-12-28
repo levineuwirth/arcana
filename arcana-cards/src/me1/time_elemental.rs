@@ -105,7 +105,7 @@ fn at_end_of_combat(
 }
 
 /// The delayed ability. "Sacrifice it" is for its controller to do, so it does
-/// nothing to a Time Elemental another player has by then (CR 701.17a); the
+/// nothing to a Time Elemental another player has by then (CR 701.21a); the
 /// damage is dealt either way.
 fn sacrifice_and_burn(
     state: &GameState,

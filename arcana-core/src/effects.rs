@@ -275,7 +275,7 @@ pub enum Effect {
     /// [`Self::CreateToken`] + [`Self::DelayedAction`] because the
     /// token id isn't visible to the resolver. The sacrifice is
     /// `DelayedAction::Sacrifice`'s: the creating player sacrifices the
-    /// token if they still control it (CR 701.17a).
+    /// token if they still control it (CR 701.21a).
     CreateTokenSacEot { controller: PlayerId, token: TokenDefinition },
     /// Like [`Self::CreateToken`] but the token enters TAPPED (without
     /// attacking, and without firing "becomes tapped" triggers). Token
@@ -1248,7 +1248,7 @@ impl DelayedWhen {
 pub enum DelayedAction {
     /// "Sacrifice it": the delayed ability's controller sacrifices the
     /// source. A player can sacrifice only a permanent they control
-    /// (CR 701.17a), so nothing happens if it is another player's by then,
+    /// (CR 701.21a), so nothing happens if it is another player's by then,
     /// or has left the battlefield. For "its controller sacrifices it" use
     /// [`Self::ItsControllerSacrifices`]; for "destroy it",
     /// [`Self::Destroy`].
@@ -1258,7 +1258,7 @@ pub enum DelayedAction {
     /// Sword).
     ItsControllerSacrifices,
     /// "Destroy it": the source is destroyed, whoever controls it
-    /// (CR 701.7), so indestructible and regeneration apply as for any
+    /// (CR 701.8), so indestructible and regeneration apply as for any
     /// destruction.
     Destroy,
     /// Exile the source.
@@ -3357,7 +3357,7 @@ pub enum PickAction {
     Sacrifice,
     /// Exile the picked cards.
     Exile,
-    /// Destroy the picked permanents (CR 701.7 — regeneration and
+    /// Destroy the picked permanents (CR 701.8 — regeneration and
     /// indestructible apply via the normal destruction path).
     Destroy,
 }
@@ -8963,7 +8963,7 @@ mod tests {
     }
 
     /// "Sacrifice it" is for the delayed ability's controller to do, and a
-    /// player can sacrifice only what they control (CR 701.17a): a creature
+    /// player can sacrifice only what they control (CR 701.21a): a creature
     /// another player has by then stays. "Its controller sacrifices it" and
     /// "destroy it" do not ask who has it.
     #[test]

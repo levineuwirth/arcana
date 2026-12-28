@@ -8,7 +8,7 @@
 //! it was made in. That ability acts once, on the object it was made for: a
 //! creature that left the battlefield and came back is a new object
 //! (CR 400.7), and "sacrifice it" is for the ability's controller to do, so
-//! it does nothing to a creature another player has by then (CR 701.17a).
+//! it does nothing to a creature another player has by then (CR 701.21a).
 //! "If this creature attacked or blocked this combat" is about being
 //! declared in this combat: true of a creature since removed from combat,
 //! false in a later combat of the same turn that it sat out.

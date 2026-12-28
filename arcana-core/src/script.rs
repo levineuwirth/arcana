@@ -299,7 +299,7 @@ pub fn opponents(state: &GameState, you: PlayerId) -> Vec<PlayerId> {
 /// "Sacrifice it", said by an ability `player` controls about the permanent
 /// `target`: the sacrifice, or nothing when `player` does not control
 /// `target` as the ability resolves or it has left the battlefield. A
-/// player can sacrifice only a permanent they control (CR 701.17a), so a
+/// player can sacrifice only a permanent they control (CR 701.21a), so a
 /// creature another player has taken stays where it is.
 pub fn sacrifice_it(
     state: &GameState, target: ObjectId, player: PlayerId,
