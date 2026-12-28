@@ -9,7 +9,7 @@
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
@@ -92,13 +92,16 @@ fn upkeep_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry
     }]
 }
 
+/// "Destroy it at end of combat."
 fn destroy_at_end_of_combat(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "destroy it at end of combat" — DelayedWhen has no end-of-combat
-    // timing (only NextEndStep / NextUpkeep / ThisDies) and DelayedAction has no
-    // Destroy variant.
-    Vec::new()
+    vec![Effect::DelayedAction {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
+    }]
 }

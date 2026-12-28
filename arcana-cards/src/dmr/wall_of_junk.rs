@@ -6,10 +6,8 @@
 //! * Defender.
 //! * When this creature blocks, return it to its owner's hand at end of combat.
 //!
-//! GAP (timing only): "at end of combat" has no `DelayedWhen` variant; the
-//! return is scheduled for the next end step instead (`DelayedWhen::NextEndStep`)
-//! — the bounce-after-blocking behavior is preserved, only the exact step
-//! differs.
+//! The return is scheduled for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -62,7 +60,7 @@ fn bounce_after_block(
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,
     }]
 }

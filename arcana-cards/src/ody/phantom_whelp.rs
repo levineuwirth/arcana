@@ -61,12 +61,11 @@ fn on_attack_or_block_return(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "Return at end of combat" — DelayedAction::ReturnToHand at NextEndStep
-    // is the closest available; end-of-combat timing is a GAP.
+    // "Return it to its owner's hand at end of combat."
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,
     }]
 }

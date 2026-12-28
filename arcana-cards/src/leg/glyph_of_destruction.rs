@@ -65,7 +65,7 @@ fn resolve(
             source: *id,
             controller: entry.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::Destroy,
         },
     ]
 }

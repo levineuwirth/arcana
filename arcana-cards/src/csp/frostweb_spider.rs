@@ -3,12 +3,14 @@
 //! Frostweb Spider — `{2}{G}` 1/3 Snow Spider with Reach.
 //! Whenever this creature blocks a creature with flying, put a +1/+1 counter
 //! on this creature at end of combat.
-//! (Modeled with SelfBlocks; the "with flying" restriction and the "at end of
-//! combat" timing are fidelity gaps — the counter is added on resolution.)
+//! The trigger is the block of an attacker that has flying as blockers are
+//! declared. It schedules the counter for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DelayedWhen, Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -40,12 +42,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: SelfBlocks is unit — the "a creature with flying"
-                // restriction on the blocked creature is not expressible, so
-                // this over-fires on any block.
-                trigger_condition: TriggerCondition::SelfBlocks,
+                trigger_condition: TriggerCondition::Custom(blocks_a_flyer),
                 intervening_if: None,
-                effect: add_counter,
+                effect: counter_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -53,12 +52,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Whenever this creature blocks a creature with flying": the declaration
+/// of this creature as a blocker of an attacker that has flying then.
+fn blocks_a_flyer(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    matches!(event, GameEvent::CreatureBlocks { blocker, attacker }
+        if *blocker == source && state.has_keyword(*attacker, &KeywordAbility::Flying))
+}
+
+/// "Put a +1/+1 counter on this creature at end of combat."
+fn counter_at_end_of_combat(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ScheduleDelayedEffect {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        effect: add_counter,
+    }]
+}
+
+/// The delayed ability, at end of combat: the creature it was made for gets the
+/// counter. One that has left the battlefield since is a new object and is
+/// not touched (CR 400.7).
 fn add_counter(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "at end of combat" delay not modeled — counter added on resolution.
     vec![Effect::AddCounters {
         target: trig.source,
         kind: CounterKind::PlusOnePlusOne,

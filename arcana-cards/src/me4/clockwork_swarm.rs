@@ -17,7 +17,8 @@
 //! - "enters with four +1/+0 counters".
 //! - "can't be blocked by Walls" → static evasion restriction; GAP'd.
 //! - "at end of combat … remove a counter" → EndCombat trigger; the "if
-//!   attacked or blocked" intervening-if has no helper, so it is GAP'd.
+//!   attacked or blocked" intervening if is
+//!   `conditions::source_attacked_or_blocked_this_combat`.
 //! - "{X}, {T}: put up to X counters; cap at four; upkeep only" → X-cost tap
 //!   activation adding X Named counters; the four-cap and upkeep-only timing
 //!   restriction are GAP'd.
@@ -25,9 +26,10 @@
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry, EntersWithSpec,
@@ -38,7 +40,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -71,9 +73,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::EndCombat,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if "if this creature attacked or blocked this
-                // combat" — no helper for a per-combat attacked/blocked flag.
-                intervening_if: None,
+                intervening_if: Some(if_attacked_or_blocked_this_combat),
                 effect: end_combat_remove_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -123,4 +123,15 @@ fn add_x_counters(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistr
     // GAP: the "no more than four total" cap and "activate only during your
     // upkeep" timing restriction are not expressible; X counters are added raw.
     vec![Effect::AddCounters { target: ctx.source, kind, count: x }]
+}
+
+/// "If this creature attacked or blocked this combat" (CR 603.4): asked as
+/// the end of combat step begins and again as the ability resolves.
+fn if_attacked_or_blocked_this_combat(
+    s: &GameState,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
+) -> bool {
+    conditions::source_attacked_or_blocked_this_combat(s, src)
 }

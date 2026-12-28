@@ -3,9 +3,8 @@
 //! Mardu Blazebringer — `{2}{R}` 4/4 red creature. "When this creature attacks
 //! or blocks, sacrifice it at end of combat."
 //!
-//! GAP: trigger — "attacks or blocks" compound; using two defs.
-//! GAP: effect — "sacrifice at end of combat"; DelayedWhen has NextEndStep not
-//! EndOfCombat. Using NextEndStep as best-effort.
+//! "Attacks or blocks" is two triggers, each scheduling the sacrifice for the
+//! next end of combat (`DelayedWhen::NextEndOfCombat`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
@@ -64,11 +63,10 @@ fn sac_at_end_of_combat(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: effect — sacrifice at end of combat; using NextEndStep as best-effort
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::Sacrifice,
     }]
 }

@@ -5,9 +5,8 @@
 //!
 //! "attacks or blocks" has no single TriggerCondition variant, so it is
 //! decomposed into a SelfAttacks trigger and a SelfBlocks trigger, each
-//! scheduling the delayed sacrifice. FIDELITY GAP: DelayedWhen has no
-//! "end of combat" window, so the sacrifice is scheduled for the next end
-//! step (the nearest expressible timing).
+//! scheduling the sacrifice for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -69,7 +68,7 @@ fn schedule_sacrifice(
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::Sacrifice,
     }]
 }

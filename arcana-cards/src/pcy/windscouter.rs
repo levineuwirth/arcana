@@ -60,12 +60,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn schedule_return(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // Partial: "at end of combat" approximated by the next end step (no
-    // end-of-combat DelayedWhen variant).
+    // "Return it to its owner's hand at end of combat."
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
+        when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,
     }]
 }

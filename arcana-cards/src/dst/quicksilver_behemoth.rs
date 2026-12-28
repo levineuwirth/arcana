@@ -8,12 +8,11 @@
 //!
 //! "When this creature attacks or blocks, return it to its owner's
 //! hand at end of combat." — there is no combined "attacks or blocks"
-//! TriggerCondition, so this is decomposed into two triggers
-//! (SelfAttacks, SelfBlocks). The "return at end of combat" delayed
-//! action has no end-of-combat delayed-trigger variant in the catalog,
-//! so each effect is GAP'd.
+//! TriggerCondition, so this is two triggers (SelfAttacks, SelfBlocks),
+//! each scheduling the return for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -68,12 +67,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "Return it to its owner's hand at end of combat."
 fn return_at_end_of_combat(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no end-of-combat delayed-trigger variant exists in the
-    // effect/DelayedWhen catalog (only NextEndStep / NextUpkeep /
-    // ThisDies), so the delayed "return to owner's hand at end of
-    // combat" cannot be scheduled. Effect omitted.
-    Vec::new()
+    vec![Effect::DelayedAction {
+        source: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::ReturnToHand,
+    }]
 }

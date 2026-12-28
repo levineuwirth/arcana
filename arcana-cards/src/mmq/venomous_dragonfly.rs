@@ -4,10 +4,9 @@
 //! "Whenever this creature blocks or becomes blocked by a creature,
 //! destroy that creature at end of combat."
 //!
-//! GAP (fidelity): no `DelayedWhen::EndOfCombat` / `DelayedAction::Destroy`;
-//! modeled as a scheduled sacrifice (engine routes Sacrifice → destroy) of
-//! the other combatant at the next end step — destruction occurs slightly
-//! later than "end of combat" but the creature is destroyed.
+//! The destruction is scheduled for the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`, `DelayedAction::Destroy`). GAP: the
+//! delayed ability's source is the other creature, not this one.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -62,7 +61,7 @@ fn destroy_other_combatant(
     vec![Effect::DelayedAction {
         source: id,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
-        action: DelayedAction::Sacrifice,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
     }]
 }

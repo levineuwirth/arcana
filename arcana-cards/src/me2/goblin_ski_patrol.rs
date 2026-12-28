@@ -69,7 +69,7 @@ fn pump_fly_then_sacrifice(
             source: ctx.source,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::Sacrifice,
+            action: DelayedAction::ItsControllerSacrifices,
         },
     ]
 }

@@ -4,16 +4,19 @@
 //! up to one target attacking creature gets +2/+0 and gains trample until end
 //! of turn. Return that creature to its owner's hand at end of combat."
 //!
-//! GAP: effect — "at end of combat" delayed return; DelayedWhen has NextEndStep
-//! but not EndOfCombat. Emitting Pump + ReturnToHand immediately as best-effort.
+//! The return is a delayed `ReturnToHand` at the next end of combat
+//! (`DelayedWhen::NextEndOfCombat`). GAP: the delayed ability's source is the
+//! target creature, not this one.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -48,9 +51,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
                     count: TargetCount::UpTo(1),
-                    controller: Some(ControllerConstraint::You),
+                    controller: None,
                 }],
             }),
     )
@@ -61,14 +64,12 @@ fn attack_pump_trample(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    use arcana_core::targets::TargetChoice;
     let Some(target) = trig.targets.targets.first() else {
         return Vec::new();
     };
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: effect — "return at end of combat"; DelayedWhen has no EndOfCombat variant
     vec![
         Effect::Pump {
             target: *id,
@@ -77,6 +78,11 @@ fn attack_pump_trample(
             duration: Duration::EndOfTurn,
             keywords: vec![KeywordAbility::Trample],
         },
-        Effect::ReturnToHand { target: *id },
+        Effect::DelayedAction {
+            source: *id,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            action: DelayedAction::ReturnToHand,
+        },
     ]
 }

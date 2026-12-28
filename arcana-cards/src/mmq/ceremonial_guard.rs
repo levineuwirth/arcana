@@ -3,15 +3,9 @@
 //! Ceremonial Guard — `{2}{R}` 3/4 red Creature — Human Soldier.
 //! "When this creature attacks or blocks, destroy it at end of combat."
 //!
-//! The trigger fires when the creature attacks or blocks. We model the
-//! "attacks or blocks" with SelfAttacks (GAP: only one condition per def;
-//! the blocks side needs a separate trigger). The delayed destroy at end of
-//! combat is approximated with DelayedAction at NextEndStep.
-//!
-//! GAP: trigger — "attacks or blocks" requires two TriggeredAbilityDefs
-//! (SelfAttacks + SelfBlocks); only one condition is supported per def here.
-//! GAP: "at end of combat" — DelayedWhen has no EndOfCombat variant;
-//! using NextEndStep as the closest approximation.
+//! Two triggers (SelfAttacks, SelfBlocks), each scheduling the destruction
+//! for the next end of combat (`DelayedWhen::NextEndOfCombat`,
+//! `DelayedAction::Destroy`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
@@ -48,7 +42,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
                 intervening_if: None,
-                effect: schedule_destroy,
+                effect: destroy_at_end_of_combat,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfBlocks,
+                intervening_if: None,
+                effect: destroy_at_end_of_combat,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -56,7 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn schedule_destroy(
+/// "Destroy it at end of combat."
+fn destroy_at_end_of_combat(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
@@ -64,7 +68,7 @@ fn schedule_destroy(
     vec![Effect::DelayedAction {
         source: trig.source,
         controller: trig.controller,
-        when: DelayedWhen::NextEndStep,
-        action: DelayedAction::Sacrifice,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
     }]
 }
