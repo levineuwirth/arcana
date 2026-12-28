@@ -1142,6 +1142,7 @@ pub fn cast_trigger_reason(name: &str, oracle: &str, source: &str) -> Option<Str
 pub fn end_of_combat_reason(oracle: &str, source: &str) -> Option<String> {
     const WHEN: &str = "DelayedWhen::NextEndOfCombat";
     const TOKEN: &str = "Effect::CreateTokenTappedAttackingExileEoc";
+    const SAC_TOKEN: &str = "Effect::CreateTokenAttackingSacEoc";
     const FOUGHT: &str = "conditions::source_attacked_or_blocked_this_combat";
     let clean = strip_comments(source);
     for line in oracle.lines() {
@@ -1163,7 +1164,7 @@ pub fn end_of_combat_reason(oracle: &str, source: &str) -> Option<String> {
             }
             // "At end of combat, …" is a trigger of its own, not a delayed ability.
             if !sentence.contains("at end of combat") || sentence.starts_with("at end of combat") { continue; }
-            if clean.contains(WHEN) || clean.contains(TOKEN) { continue; }
+            if clean.contains(WHEN) || clean.contains(TOKEN) || clean.contains(SAC_TOKEN) { continue; }
             let has = if clean.contains("DelayedWhen::NextEndStep") {
                 "schedules it for the next end step, a main phase too late"
             } else {
@@ -1171,8 +1172,30 @@ pub fn end_of_combat_reason(oracle: &str, source: &str) -> Option<String> {
             };
             return Some(format!("layer-3 end-of-combat: the oracle prints \"{sentence}\" and the card {has} — use \
                 `when: {WHEN}` in `Effect::DelayedAction` or `Effect::ScheduleDelayedEffect` (or `{TOKEN}` for a \
-                token that is exiled then); doing it as the attack or block trigger resolves is before combat damage"));
+                token that is exiled then, `{SAC_TOKEN}` for one that is sacrificed then); doing it as the attack or block trigger resolves is before combat damage"));
         }
+    }
+    None
+}
+
+/// A delayed ability's source is the card whose ability made it (CR 603.7e;
+/// A1.5ns part 2). `Effect::DelayedAction` acts on its `source`, so one
+/// scheduled for the end of combat with another object in that slot ("destroy
+/// that creature at end of combat") makes the delayed ability that object's.
+/// The object goes in `Effect::DelayedActionOn`'s `affected`.
+pub fn delayed_source_reason(source: &str) -> Option<String> {
+    let clean = strip_comments(source);
+    for (at, _) in clean.match_indices("Effect::DelayedAction {") {
+        let body = &clean[at..];
+        let body = &body[..body.find('}').unwrap_or(body.len())];
+        if !body.contains("DelayedWhen::NextEndOfCombat") { continue; }
+        let Some(slot) = body.split("source:").nth(1) else { continue };
+        let slot = slot.split(',').next().unwrap_or(slot).trim();
+        if slot.ends_with(".source") { continue; }
+        return Some(format!("layer-3 delayed-source: `Effect::DelayedAction {{ source: {slot}, .. }}` at end of \
+            combat makes the delayed ability `{slot}`'s own — its source is the card that made it (CR 603.7e). \
+            For another object write `Effect::DelayedActionOn {{ source: <this card>.source, affected: {slot}, \
+            controller, when, action }}`"));
     }
     None
 }
@@ -1978,6 +2001,30 @@ mod tests {
             include_str!("../../arcana-cards/src/bfz/ruin_processor.rs")).is_some());
     }
 
+    /// At end of combat, the delayed ability's source is the card that made
+    /// it; another object goes in `DelayedActionOn`'s `affected`.
+    #[test]
+    fn a_delayed_ability_at_end_of_combat_names_its_own_card() {
+        let reason = delayed_source_reason;
+        let about = |effect: &str, slots: &str, when: &str| format!(
+            "let Some(blocked) = trig.other_combatant() else {{ return Vec::new(); }};\n    \
+             vec![Effect::{effect} {{\n        {slots}\n        controller: trig.controller,\n        \
+             when: DelayedWhen::{when},\n        action: DelayedAction::ReturnToHand,\n    }}]");
+        assert!(reason(&about("DelayedAction", "source: blocked,", "NextEndOfCombat"))
+            .is_some_and(|r| r.starts_with("layer-3 delayed-source:") && r.contains("affected: blocked")));
+        assert!(reason(&about("DelayedActionOn", "source: trig.source,\n        affected: blocked,", "NextEndOfCombat")).is_none());
+        // Its own sacrifice is its own delayed ability.
+        assert!(reason(&about("DelayedAction", "source: trig.source,", "NextEndOfCombat")).is_none());
+        assert!(reason(&about("DelayedAction", "source: ctx.source,", "NextEndOfCombat")).is_none());
+        // Only the end of combat is read here.
+        assert!(reason(&about("DelayedAction", "source: blocked,", "NextEndStep")).is_none());
+        // A comment is not the card.
+        assert!(reason(&format!("// Effect::DelayedAction {{ source: blocked, when: DelayedWhen::NextEndOfCombat }}\n{}",
+            about("DelayedActionOn", "source: trig.source,\n        affected: blocked,", "NextEndOfCombat"))).is_none());
+        // The catalog's own: Kaijin names itself, and the creature it blocked as the affected one.
+        assert!(reason(include_str!("../../arcana-cards/src/bok/kaijin_of_the_vanishing_touch.rs")).is_none());
+    }
+
     /// "At end of combat" is a delayed ability for the end of combat step, and
     /// "attacked or blocked this combat" asks about this combat.
     #[test]
@@ -2000,6 +2047,12 @@ mod tests {
             that's tapped and attacking. Exile that token at end of combat.";
         assert!(reason(geist, "vec![Effect::CreateTokenTappedAttackingExileEoc { source, controller, token, supertypes }]").is_none());
         assert!(reason(geist, "vec![Effect::CreateTokenTappedAttacking { controller, token }]").is_some());
+        // So does the token that is sacrificed then.
+        let trebuchet = "Whenever one or more Goblins and/or Orcs you control attack, create a 2/1 colorless \
+            Construct artifact creature token with flying named Ballistic Boulder that's tapped and attacking. \
+            Sacrifice that token at end of combat.";
+        assert!(reason(trebuchet, "vec![Effect::CreateTokenAttackingSacEoc { source, controller, token, tapped: true }]").is_none());
+        assert!(reason(trebuchet, "vec![Effect::CreateTokenSacEot { controller, token }]").is_some());
         // An "at end of combat" trigger is not a delayed ability; its "if" is about this combat.
         let beast = "At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.";
         let trigger = |iff: &str| format!("trigger_condition: TriggerCondition::StepBegins {{ step: Step::EndCombat, \
