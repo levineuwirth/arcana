@@ -10,14 +10,9 @@
 //!
 //! GAP: the "+3/+1 while four or more instant/sorcery cards are in your
 //! graveyard" is a continuous static, not a triggered/activated ability.
-//!
-//! Fidelity note: the activated ability is modeled with `ImpulseExile`
-//! (exile the top two, you may play them until end of turn). The printed
-//! card lets you play only ONE of the two; ImpulseExile permits playing
-//! both — a documented over-grant, strictly closer than GAP'ing.
 
 use arcana_core::effects::Effect;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -74,8 +69,9 @@ fn impulse_two(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
+    vec![Effect::ExileTopChooseOneToPlay {
         player: ctx.controller,
         count: 2,
+        until: PlayUntil::EndOfTurn,
     }]
 }

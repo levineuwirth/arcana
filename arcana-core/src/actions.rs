@@ -914,6 +914,10 @@ pub enum ChoiceFollowUp {
     /// picked player into `effect` (via `Effect::for_player`) and
     /// execute it.
     EffectForChosenPlayer { effect: crate::effects::Effect },
+    /// "Choose one of them. You may play that card": leave to play each picked
+    /// card from exile, where it is already
+    /// ([`crate::effects::Effect::ExileTopChooseOneToPlay`]).
+    MayPlayFromExile { leave: crate::objects::PlayFromExile },
     /// Put the picked card onto the battlefield TAPPED AND ATTACKING
     /// (CR 508.3a fused entry — silent tap, joins the live combat's
     /// attacker list, no `CreatureAttacks` event). Pushed by

@@ -294,6 +294,7 @@ pub fn build_choice_view(
         }
         (Some(ChoiceFollowUp::MoveToZone { destination: Zone::Exile, shuffle_library_owner: None, .. }),
             Zone::Library(_)) => "Choose a card to exile".to_string(),
+        (Some(ChoiceFollowUp::MayPlayFromExile { .. }), _) => "Choose the card you may play".to_string(),
         (_, Zone::Library(_)) => "Search your library".to_string(),
         (_, Zone::Graveyard(_)) => "Choose a card from the graveyard".to_string(),
         (_, Zone::Exile) => "Choose an exiled card".to_string(),
@@ -325,6 +326,7 @@ fn pick_prompt(state: &GameState, candidates: &[ObjectId], min: u32, max: u32) -
         (Some(ChoiceFollowUp::Sacrifice { .. }), _) => format!("Sacrifice {}", many("permanent")),
         (Some(ChoiceFollowUp::Discard { .. }), _) => format!("Discard {}", many("card")),
         (Some(ChoiceFollowUp::Destroy), _) => format!("Destroy {}", many("permanent")),
+        (Some(ChoiceFollowUp::MayPlayFromExile { .. }), _) => "Choose the card you may play".to_string(),
         (Some(ChoiceFollowUp::SearchPicks { groups, .. }), _) => {
             search_prompt(groups.first().map_or(&[], |(_, to)| to))
         }

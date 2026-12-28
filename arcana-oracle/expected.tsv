@@ -2366,13 +2366,7 @@ scenarios/cards/stromkirk-condemned.yaml	vampire-gained-control-after-resolution
 scenarios/cards/stromkirk-condemned.yaml	vampires-entering-after-resolution-do-not-get-bonus	fail	untriaged	step 2 expect: discard_card zone is hand, not graveyard; condemned power is Some(2), not 3; condemned toughness is Some(2), not 3
 scenarios/cards/stromkirk-noble.yaml	cannot-be-blocked-by-a-human-and-grows-on-combat-damage	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("librarian", "noble")])
 scenarios/cards/stromkirk-noble.yaml	changeling-cannot-block-even-in-multiblock	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("mascot", "noble")])
-scenarios/cards/strongbox-raider.yaml	chosen-card-costs-its-full-price	fail	untriaged	step 7 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: None, x: None })
-scenarios/cards/strongbox-raider.yaml	exiled-instant-on-the-opponents-turn	fail	untriaged	step 6 cast: refused a legal move: Cast(Play { card: "stab", targets: Some(["goblin"]), pay: None, x: None })
-scenarios/cards/strongbox-raider.yaml	exiled-land-uses-the-land-drop-and-lasts-into-next-turn	fail	untriaged	step 10 play_land: refused a legal move: PlayLand("land_card")
-scenarios/cards/strongbox-raider.yaml	exiled-land-waits-for-an-empty-stack	fail	untriaged	step 7 play_land: refused a legal move: PlayLand("land_card")
 scenarios/cards/strongbox-raider.yaml	no-attack-no-trigger	partial	adapter	player.exile
-scenarios/cards/strongbox-raider.yaml	permission-ends-after-the-next-turn	partial	untriaged	never asked for choose
-scenarios/cards/strongbox-raider.yaml	raid-exiles-two-and-alice-casts-the-chosen-one	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "turtle", targets: None, pay: None, x: None })
 scenarios/cards/stronghold-confessor.yaml	kicked-enters-with-two-counters	unsupported	adapter	cast.kicked
 scenarios/cards/stronghold-rats.yaml	both-players-choose-without-revealing-and-discard-simultaneously	fail	untriaged	step 7 expect: a_cub zone is graveyard, not exile; a_cub counters is {}, not stash: 1; b_cub zone is graveyard, not exile; b_cub counters is {}, not stash: 1
 scenarios/cards/stronghold-rats.yaml	empty-hand-still-makes-other-player-discard	partial	adapter	object.shown_to, object.visible_to
@@ -3209,8 +3203,6 @@ scenarios/core/planeswalkers.yaml	loyalty-ability-adding-mana-uses-stack-not-man
 scenarios/core/planeswalkers.yaml	noncombat-damage-removes-loyalty-and-kills-at-zero-no-redirection	fail	untriaged	step 6 cast: refused a legal move: Cast(Play { card: "charm", targets: Some(["ajani"]), pay: None, x: None, modes: [1] })
 scenarios/core/play-from-exile.yaml	exiled-card-cannot-be-played-after-duration-expires	fail	untriaged	step 2 expect: bolt zone is library, not exile
 scenarios/core/play-from-exile.yaml	exiled-creature-spell-follows-sorcery-timing-rules	fail	untriaged	step 2 expect: cub zone is library, not exile
-scenarios/core/play-from-exile.yaml	exiled-instant-can-be-cast-on-opponents-turn	fail	untriaged	step 7 cast: refused a legal move: Cast(Play { card: "bolt", targets: Some(["bob"]), pay: Some(["m5"]), x: None })
-scenarios/core/play-from-exile.yaml	exiled-land-cannot-be-played-on-opponents-turn	fail	untriaged	step 9 play_land: refused a legal move: PlayLand("exiled_forest")
 scenarios/core/play-from-exile.yaml	exiled-land-only-in-own-main-phase-with-empty-stack	fail	untriaged	step 2 expect: exiled_forest zone is library, not exile
 scenarios/core/play-from-exile.yaml	exiled-land-uses-and-requires-available-land-play	fail	untriaged	step 3 expect: exiled_forest zone is library, not exile
 scenarios/core/plot.yaml	plot-cast-later-turn-only-without-paying-keeps-mana-value-and-triggers-cast	unsupported	adapter	special

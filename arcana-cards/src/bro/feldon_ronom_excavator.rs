@@ -6,15 +6,10 @@
 //! Whenever Feldon is dealt damage, exile that many cards from the top of
 //! your library. Choose one of them. Until the end of your next turn, you
 //! may play that card.
-//!
-//! The dealt-damage trigger is implemented with Effect::ImpulseExile of
-//! N = damage taken (closest primitive: it exiles N cards with play-
-//! permission; "choose one of them" / the until-end-of-next-turn window are
-//! a fidelity gap vs ImpulseExile's "play any of them this turn").
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
-use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
+use arcana_core::objects::{Characteristics, PlayUntil, NULL_OBJECT_ID};
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
@@ -70,8 +65,9 @@ fn impulse_dealt(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry)
     if n == 0 {
         return Vec::new();
     }
-    vec![Effect::ImpulseExile {
+    vec![Effect::ExileTopChooseOneToPlay {
         player: trig.controller,
         count: n,
+        until: PlayUntil::EndOfYourNextTurn,
     }]
 }

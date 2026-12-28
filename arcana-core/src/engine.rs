@@ -1692,6 +1692,7 @@ fn apply_choice_follow_up_to(
             panic!("apply_choice_follow_up: EffectForChosenPlayer pairs \
                     with PickPlayer, not PickCards");
         }
+        ChoiceFollowUp::MayPlayFromExile { leave } => crate::effects::let_play_from_exile(state, chosen, leave),
         ChoiceFollowUp::MoveToBattlefieldAttacking { controller } => {
             let requests = chosen.iter().map(|id| {
                 let mut entry = crate::entry::BattlefieldEntry::new(*id, controller, MoveCause::SpellResolution);

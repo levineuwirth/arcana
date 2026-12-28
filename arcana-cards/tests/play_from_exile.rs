@@ -6,10 +6,10 @@
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
 
-use arcana_core::actions::Action;
+use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
 use arcana_core::effects::Effect;
 use arcana_core::engine;
-use arcana_core::events::GameEvent;
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId, PlayUntil, NULL_OBJECT_ID};
 use arcana_core::registry::{ActivationContext, CardDefinition, CardRegistry};
@@ -51,6 +51,13 @@ const PLAYS: [(&str, u32, PlayUntil); 57] = [
     ("Sizzling Changeling", 1, NEXT), ("Stella Lee, Wild Card", 1, NEXT), ("The Legend of Roku", 3, NEXT),
     ("Wrenn's Resolve", 2, NEXT), ("Elkin Bottle", 1, UPKEEP), ("Dragonhawk, Fate's Tempest", 1, END),
     ("Yasmin Khan", 1, END),
+];
+
+/// "Choose one of them. You may play that card." Feldon asks for as many as
+/// the damage he is dealt, and is played below.
+const CHOOSES: [(&str, u32, PlayUntil); 4] = [
+    ("Fireglass Mentor", 2, TURN), ("Jaya, Fiery Negotiator", 2, TURN), ("Magmatic Channeler", 2, TURN),
+    ("Strongbox Raider", 2, NEXT),
 ];
 
 fn registry() -> &'static CardRegistry {
@@ -181,10 +188,29 @@ fn played_in(s: &GameState, turns: u32) -> Vec<(u32, Step)> {
     found
 }
 
+fn activation(s: &GameState, card: ObjectId, place: usize) -> Action {
+    legal_actions(s, registry()).into_iter().find(|a| matches!(a, Action::ActivateAbility { source, ability_index, .. }
+        if (*source, *ability_index) == (card, place))).expect("it can be activated")
+}
+
 fn activate(s: GameState, card: ObjectId) -> GameState {
-    let a = legal_actions(&s, registry()).into_iter()
-        .find(|a| matches!(a, Action::ActivateAbility { source, .. } if *source == card)).expect("it can be activated");
+    let a = activation(&s, card, 0);
     resolve(s, a)
+}
+
+/// At "choose one of them", of every card in exile: what each choice leads to.
+fn each_choice(s: GameState) -> Vec<(&'static str, GameState)> {
+    let s = go_on(s, |s| s.pending_choice.is_some());
+    let asked = s.pending_choice.as_ref().unwrap();
+    let ChoiceKind::PickCards { candidates, min: 1, max: 1 } = &asked.kind else { panic!("asked {:?}", asked.kind) };
+    assert_eq!((asked.choosing_player, candidates.len()), (0, names(&s, Zone::Exile).len()));
+    let mut all: Vec<_> = legal_actions(&s, registry()).into_iter().filter_map(|a| {
+        let Action::SubmitResolutionChoice { response: ChoiceResponse::PickCards { picked }, .. } = &a else { return None };
+        let name = s.objects.get(picked[0]).unwrap().characteristics.name;
+        Some((registry().interner().resolve(name).unwrap(), resolve(s.clone(), a)))
+    }).collect();
+    all.sort_by_key(|(name, _)| *name);
+    all
 }
 
 /// What the abilities of a card do when each is resolved for player 0.
@@ -236,6 +262,11 @@ fn every_swept_card_says_play_and_until_when() {
         }).collect();
         // Syr Carah's one ability is two here, for her own damage and a spell's.
         if did.is_empty() || did.iter().any(|d| *d != (count, Some(until))) { wrong.push(format!("{name}: {did:?}, printed {count}, {until:?}")); }
+    }
+    for (name, printed, lasts) in CHOOSES {
+        let did = effects_of(registry().get_by_str(name).unwrap());
+        if !did.iter().any(|e| matches!(e, Effect::ExileTopChooseOneToPlay { player: 0, count, until }
+            if (*count, *until) == (printed, lasts))) { wrong.push(format!("{name}: {did:?}, printed {printed}, {lasts:?}")); }
     }
     assert!(wrong.is_empty(), "{wrong:#?}");
 }
@@ -344,4 +375,59 @@ fn dragonhawk_exiles_cards_until_the_end_step() {
     let s = cast(s, hawk, None);
     assert_eq!((names(&s, Zone::Exile), offered(&s)), (vec!["Forest", "Shock"], vec!["Forest", "Shock"]));
     assert_eq!(played_in(&s, 2), [(0, Step::Main)]);
+}
+
+/// "Choose one of them": either of the two, and the other can't be played.
+#[test]
+fn only_the_chosen_card_is_played() {
+    for (card, place) in [("Magmatic Channeler", 0), ("Jaya, Fiery Negotiator", 1)] {
+        let mut s = table(&["Forest", "Shock"]);
+        let source = add(&mut s, card, Zone::Battlefield);
+        add(&mut s, "Runeclaw Bear", Zone::Hand(0));
+        let a = activation(&s, source, place);
+        let choices = each_choice(step(s, a));
+        assert_eq!(choices.iter().map(|(name, _)| *name).collect::<Vec<_>>(), ["Forest", "Shock"], "{card}");
+        for (chosen, s) in choices {
+            assert_eq!(names(&s, Zone::Exile), ["Forest", "Shock"], "{card}");
+            assert_eq!(offered_over_four_turns(s), [vec![chosen], vec![], vec![], vec![]], "{card}");
+        }
+    }
+}
+
+/// One card for each damage, to the end of the next turn. With one card there
+/// is nothing to choose.
+#[test]
+fn feldon_exiles_a_card_for_each_damage() {
+    for damage in [1, 3] {
+        let mut s = table(&["Forest", "Grizzly Bears", "Shock"]);
+        let feldon = add(&mut s, "Feldon, Ronom Excavator", Zone::Battlefield);
+        s.deal_damage(feldon, DamageTarget::Object(feldon), damage, false);
+        let s = go_on(s, |s| !s.stack_is_empty());
+        let choices = if damage == 1 { vec![("Forest", resolve(s, Action::PassPriority))] } else { each_choice(s) };
+        assert_eq!(choices.len(), damage as usize);
+        for (chosen, s) in choices {
+            assert_eq!(names(&s, Zone::Exile).len(), damage as usize);
+            assert_eq!(offered_over_four_turns(s), [vec![chosen], vec![], vec![chosen], vec![]]);
+        }
+    }
+}
+
+/// In the second main phase, if an opponent lost life.
+#[test]
+fn fireglass_mentor_exiles_two_cards_and_one_is_played() {
+    for lost in [0, 1] {
+        let mut s = table(&["Forest", "Grizzly Bears"]);
+        add(&mut s, "Fireglass Mentor", Zone::Battlefield);
+        if lost > 0 { Effect::LoseLife { player: 1, amount: lost }.execute(&mut s); }
+        if lost == 0 {
+            assert!(names(&next_main(&s), Zone::Exile).is_empty());
+            continue;
+        }
+        for (chosen, mut s) in each_choice(s) {
+            assert_eq!(s.turn.phase, Phase::PostCombatMain);
+            fill(&mut s, 0);
+            assert_eq!(offered(&s), [chosen]);
+            assert_eq!(offered(&next_main(&next_main(&s))), [""; 0]);
+        }
+    }
 }
