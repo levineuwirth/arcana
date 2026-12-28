@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! A1.5iy: in layer 4 an effect on permanents of a type waits for what gives
 //! or takes that type (CR 613.8), and its power and toughness follow the
-//! permanents it applied to there (CR 613.6). Shown with made-up statics.
+//! permanents it applied to there (CR 613.6). A1.5iw: a printed ability of
+//! a land waits for what sets the land's type and so ends it (CR 305.7).
+//! Shown with made-up statics.
 
 use arcana_core::layers::{push_static_ability, ContinuousEffect, Duration, StaticAbilityDef};
 use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{ColorSet, PtValue, SmallString, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{Color, ColorSet, PtValue, SmallString, StringInterner, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 const FOREST: SmallString = 7;
@@ -253,4 +255,111 @@ fn every_question_about_types_waits() {
         b.s.add_continuous_effect(change(creature));
         assert_eq!(b.is(creature).2.contains(&FROG), after, "{n}, after");
     }
+}
+
+/// "Becomes an Island" for `land`, until end of turn.
+fn becomes_an_island(land: ObjectId) -> ContinuousEffect {
+    ContinuousEffect::set_land_types(land, land, island(), Duration::EndOfTurn)
+}
+
+fn island() -> SubtypeSet { subtype(StringInterner::new().lookup("Island").unwrap()) }
+
+impl Board {
+    /// A land with one printed static ability of these parts.
+    fn land_with(&mut self, parts: Vec<ContinuousEffect>) -> ObjectId {
+        let mut chars = Characteristics { types: TypeLine::LAND.into(), ..Default::default() };
+        push_static_ability(&mut chars, StaticAbilityDef::new(parts));
+        self.enter(chars)
+    }
+
+    fn attach(&mut self, attachment: ObjectId, host: ObjectId) {
+        self.s.objects.get_mut(attachment).unwrap().attached_to = Some(host);
+        self.s.objects.get_mut(host).unwrap().attachments.push(attachment);
+    }
+}
+
+/// A land with "all lands are 2/2 creatures" that becomes an Island loses
+/// that, and it never applied, whichever came first: "existence" in CR
+/// 613.8a. Neither does its power and toughness, in a later layer.
+#[test]
+fn a_printed_ability_waits_for_what_ends_it() {
+    for ability_first in [true, false] {
+        let mut b = Board::new();
+        let (plain, source) = (b.land(), b.land_with(lands_are_creatures()));
+        let made = (true, true, vec![], Some((2, 2)));
+        assert_eq!((b.is(plain), b.is(source)), (made.clone(), made.clone()));
+        b.s.add_continuous_effect(becomes_an_island(source));
+        if !ability_first { b.s.stamp_object(source, None); }
+        let bare = (true, false, vec![], None);
+        assert_eq!((b.is(plain), b.is(source)), (bare.clone(), bare), "{ability_first}");
+        assert!(!b.s.has_printed_abilities(source) && b.s.has_printed_abilities(plain));
+        b.s.expire_end_of_turn_effects();
+        assert_eq!((b.is(plain), b.is(source)), (made.clone(), made));
+        assert!(b.s.has_printed_abilities(source));
+    }
+}
+
+/// Only a land loses its abilities so. An effect aimed at one that is a land
+/// no more takes nothing from it.
+#[test]
+fn what_is_no_land_keeps_its_abilities() {
+    use arcana_core::effects::KeywordAbility::Flying;
+    let mut b = Board::new();
+    for (types, keeps) in [(TypeLine::CREATURE, true), (TypeLine::CREATURE | TypeLine::LAND, false)] {
+        let id = b.enter(Characteristics { types: TypeLine(types), keywords: vec![Flying], ..Default::default() });
+        b.s.add_continuous_effect(becomes_an_island(id));
+        assert_eq!((b.s.has_printed_abilities(id), b.s.has_keyword(id, &Flying)), (keeps, keeps));
+    }
+}
+
+/// Two lands, each with "the land this is attached to is an Island", on each
+/// other. Each would end the other's ability, so they go by timestamp, and
+/// the first to apply ends the second.
+#[test]
+fn abilities_that_end_each_other_go_by_timestamp() {
+    let mut b = Board::new();
+    let [one, two] = [(); 2].map(|_|
+        b.land_with(vec![ContinuousEffect::attached_set_land_types(NULL_OBJECT_ID, island(), WHILE)]));
+    b.attach(one, two);
+    b.attach(two, one);
+    let have = |b: &Board| [one, two].map(|id| b.s.has_printed_abilities(id));
+    assert_eq!(have(&b), [true, false]);
+    b.s.stamp_object(one, None);
+    assert_eq!(have(&b), [false, true]);
+}
+
+/// An ability that starts after layer 4 ends, and one that started before it
+/// goes on (CR 613.6).
+#[test]
+fn only_an_ability_that_has_not_started_ends() {
+    let mut b = Board::new();
+    let creature = b.creature();
+    let red = b.land_with(vec![ContinuousEffect::attached_set_colors(NULL_OBJECT_ID, ColorSet::red(), WHILE)]);
+    let control = b.land_with(vec![ContinuousEffect::attached_control(NULL_OBJECT_ID, WHILE)]);
+    for land in [red, control] { b.attach(land, creature); }
+    let color = |b: &Board| b.s.compute_characteristics(creature).unwrap().colors;
+    let live = |b: &Board| [red, control].map(|id| b.s.continuous_effects.iter()
+        .find(|e| e.source == id && e.printed.is_some()).unwrap().is_live(&b.s));
+    assert_eq!((color(&b), live(&b)), (ColorSet::red(), [true, true]));
+    for land in [red, control] { b.s.add_continuous_effect(becomes_an_island(land)); }
+    assert_eq!((color(&b), live(&b)), (ColorSet::green(), [false, true]));
+}
+
+/// "Has protection from red" from a land that has become an Island takes no
+/// red Aura off, though another protection is there that spares it.
+#[test]
+fn an_ended_protection_removes_nothing() {
+    use arcana_core::effects::ProtectionQuality;
+    use arcana_core::layers::ProtectionExemption;
+    let from_red = |spares| vec![ContinuousEffect::attached_protection(
+        NULL_OBJECT_ID, ProtectionQuality::Color(Color::Red), spares, WHILE)];
+    let mut b = Board::new();
+    let creature = b.creature();
+    let land = b.land_with(from_red(ProtectionExemption::None));
+    let aura = b.enchantment(from_red(ProtectionExemption::SourceAura));
+    b.s.objects.get_mut(aura).unwrap().characteristics.colors = ColorSet::red();
+    for attachment in [land, aura] { b.attach(attachment, creature); }
+    assert!(b.s.is_protected_from_attachment(creature, aura));
+    b.s.add_continuous_effect(becomes_an_island(land));
+    assert!(!b.s.is_protected_from_attachment(creature, aura));
 }

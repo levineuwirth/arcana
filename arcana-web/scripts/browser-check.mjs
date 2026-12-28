@@ -958,6 +958,55 @@ async function fullStore(cdp, fail) {
   if (left) fail(`two changes at once left ${left} more dialog(s) after the first`);
 }
 
+// The deck store is parsed once for as long as it stays the same (audit
+// L10-10), a change is read back wherever it was made, and one that was not
+// kept is not read back.
+async function deckReads(cdp, fail) {
+  await cdp.eval(`Arcana.Decks.ready`);
+  const r = await cdp.eval(`(() => {
+    const D = Arcana.Decks, was = localStorage.getItem(D.KEY), parse = JSON.parse, set = Storage.prototype.setItem;
+    let parsed = 0;
+    JSON.parse = function (text, ...rest) { if (text === localStorage.getItem(D.KEY)) parsed++; return parse.call(this, text, ...rest); };
+    const count = (f) => { parsed = 0; f(); return parsed; };
+    const out = {};
+    try {
+      const id = D.create("Read me", [{ count: 4, info: { id: 1, name: "One" } }], []);
+      const readAll = () => { D.all(); D.list(); D.get(id); D.content(id); D.ids(id); D.history(id); D.family(id); };
+      out.reads = count(readAll);
+      out.again = count(readAll);
+      D.rename(id, "Renamed");
+      out.renamed = D.get(id).name;
+      out.afterChange = count(readAll);
+      // As another tab would: the store is written and this page is not told.
+      const other = parse(localStorage.getItem(D.KEY));
+      other.decks[id].name = "From another tab";
+      localStorage.setItem(D.KEY, JSON.stringify(other));
+      out.other = D.get(id).name;
+      // The deckbuilder's save, in a browser with no room for it.
+      Storage.prototype.setItem = function (k, v) { if (k === D.KEY) throw new DOMException("no room", "QuotaExceededError"); return set.call(this, k, v); };
+      D.rename(id, "Not kept"); D.save(id, [], [], "edit"); D.remove(id);
+      Storage.prototype.setItem = set;
+      out.refused = [D.get(id).name, D.history(id).length, D.ids(id).main.length];
+      // The store as it was before it had versions.
+      localStorage.setItem(D.KEY, JSON.stringify({ Old: { main: [{ count: 2, info: { id: 2, name: "Two" } }], side: [] } }));
+      out.old = D.list().map((d) => [d.name, D.ids(d.id).main.length]);
+      out.oldIsKept = D.list()[0].id === D.list()[0].id;
+    } finally {
+      JSON.parse = parse; Storage.prototype.setItem = set;
+      if (was === null) localStorage.removeItem(D.KEY); else localStorage.setItem(D.KEY, was);
+    }
+    return out;
+  })()`);
+  if (r.reads > 1 || r.again !== 0) fail(`seven reads parsed the store ${r.reads} time(s), and seven more ${r.again}`);
+  if (r.afterChange > 1) fail(`seven reads after a change parsed the store ${r.afterChange} times`);
+  if (r.renamed !== "Renamed") fail(`a renamed deck is read back as ${JSON.stringify(r.renamed)}`);
+  if (r.other !== "From another tab") fail(`another tab's change is read as ${JSON.stringify(r.other)}`);
+  if (JSON.stringify(r.refused) !== `["From another tab",1,4]`) fail(`changes that were not kept are read back: ${JSON.stringify(r.refused)}`);
+  if (JSON.stringify(r.old) !== `[["Old",2]]` || !r.oldIsKept) fail(`a store of the old kind is read as ${JSON.stringify(r.old)}`);
+  await sleep(100);
+  await press(cdp, "Enter");   // the one dialog that said so
+}
+
 // A duel between this script (the guest) and the page (the host), in which the
 // host goes first: who does is a coin flip, so duels are begun until it is.
 async function hostDuel(base) {
@@ -1962,6 +2011,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       await guard("import", () => importCheck(cdp, fail));
       await guard("export", () => exportCheck(cdp, fail));
       await guard("a full store", () => fullStore(cdp, fail));
+      await guard("deck reads", () => deckReads(cdp, fail));
     }
     // Only against the one game this script played.
     if (pageName === "analysis" && theme === "dark" && w === 1000 && seededLibrary) await guard("records", () => recordsList(cdp, fail));

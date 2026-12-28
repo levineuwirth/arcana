@@ -141,12 +141,11 @@ fn a_swamp_keeps_one_black_ability() {
         "no second {{T}}: Add {{B}} from a type it already prints");
 }
 
-/// A1.5iu: a Forest whose land types are set to Island (Spreading Seas,
-/// "Enchanted land is an Island") is an Island and no Forest (CR 305.7),
-/// and taps for {U} by its new type. The same rule takes the ability the
-/// card prints, and the engine does not: index 0 still adds {G}.
+/// A1.5iu, A1.5iw: a Forest whose land types are set to Island (Spreading
+/// Seas, "Enchanted land is an Island") is an Island and no Forest, taps for
+/// {U} by its new type, and has lost the {G} its card prints (CR 305.7).
 #[test]
-fn a_forest_made_an_island_is_no_forest_and_taps_for_blue() {
+fn a_forest_made_an_island_is_no_forest_and_taps_for_blue_alone() {
     use arcana_core::layers::ContinuousEffect;
     use arcana_core::types::SubtypeSet;
     let r = registry();
@@ -160,9 +159,8 @@ fn a_forest_made_an_island_is_no_forest_and_taps_for_blue() {
     assert_eq!(names, ["Island"]);
     assert!(now.types.is_land() && now.supertypes.has(arcana_core::types::SupertypeSet::BASIC),
         "its card type and supertype stay");
-    assert_eq!(produced(&s, &r, forest),
-        vec![(0, vec![ManaColor::Green]), (1, vec![ManaColor::Blue])],
-        "{{U}} by the type it has; the printed {{G}} is not yet taken");
+    assert_eq!(produced(&s, &r, forest), vec![(1, vec![ManaColor::Blue])],
+        "the ability keeps its place after the printed one, which is gone");
     s.expire_end_of_turn_effects();
     assert_eq!(produced(&s, &r, forest), vec![(0, vec![ManaColor::Green])]);
 }

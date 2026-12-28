@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Deepwood Elder — `{G}{G}` 2/2 Creature — Dryad Spellshaper.
 //! `{X}{G}{G}, {T}, Discard a card: X target lands become Forests until end of turn.`
-//! X target lands' land types are set to Forest until end of turn (CR 305.7).
-//! GAP: each keeps the abilities it was printed with.
+//! X target lands' land types are set to Forest until end of turn, and each
+//! loses its printed abilities (CR 305.7).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -69,7 +69,7 @@ fn make_forests(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "X target lands become Forests": each land's land types are set
-    // (CR 305.7). GAP: it keeps the abilities it was printed with.
+    // (CR 305.7).
     let mut forest = SubtypeSet::default();
     if let Some(sym) = reg.interner().lookup("Forest") { forest.0.insert(sym); }
     ctx.targets
