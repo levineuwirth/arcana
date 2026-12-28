@@ -6,13 +6,12 @@
 //! * Flying.
 //! * "As this creature enters, choose a color."
 //! * "This creature has protection from the chosen color."
-//!
-//! The last two lines are left out: see the note in `register`.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
+use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,9 +32,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "As this creature enters, choose a color. This creature has
-    // protection from the chosen color." — the choice is part of entering
-    // (CR 614.12), and the engine has no as-enters choice. `Effect::ChooseColor`
-    // asks only while a spell or ability resolves.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_enters_with(EntersWithSpec::ChooseColor)
+            .with_static(vec![ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Protection(
+                    ProtectionQuality::ChosenColor,
+                )),
+                Duration::WhileSourceOnBattlefield,
+            )]),
+    )
 }
