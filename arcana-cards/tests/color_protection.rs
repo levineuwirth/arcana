@@ -890,6 +890,19 @@ fn a_creature_keeps_the_color_chosen_as_it_entered() {
 }
 
 #[test]
+fn a_protected_creature_can_block_what_it_is_protected_from() {
+    let (s, _) = board();
+    let s = cast_to_choice(s, "Order of the Stars", 1, None);
+    let mut s = answer(s, "red");
+    let order = on_battlefield(&s, "Order of the Stars")[0];
+    let attacker = bears(&mut s, 1, Zone::Battlefield, "red");
+    assert!(s.blocker_eligible(order, attacker), "it may block a red creature");
+    assert!(!s.blocker_eligible(attacker, order), "a red creature may not block it");
+    s.deal_damage(attacker, DamageTarget::Object(order), 2, true);
+    assert_eq!(s.objects.get(order).unwrap().damage_marked, 0);
+}
+
+#[test]
 fn floating_shield_gives_the_color_it_entered_with_twice() {
     // White is the Aura's own color: "This effect doesn't remove this Aura."
     for word in ["white", "black"] {
