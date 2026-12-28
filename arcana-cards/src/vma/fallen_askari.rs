@@ -2,21 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Fallen Askari — `{1}{B}` 2/2 black Human Knight.
 //! * Flanking (keyword).
-//! * "This creature can't block." — a static self-restriction installed as a
-//!   `ContinuousEffect::cant_block` anchored to this creature, lasting while it
-//!   remains on the battlefield (via a `SelfEntersBattlefield` trigger).
+//! * "This creature can't block." — a printed static.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Fallen Askari");
@@ -38,27 +32,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cant_block,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(cant_block),
     )
-}
-
-/// Static "This creature can't block": install a self-targeted CantBlock
-/// continuous effect lasting while this creature is on the battlefield.
-fn install_cant_block(_s: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::cant_block(
-            trig.source,
-            trig.source,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }

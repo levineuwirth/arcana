@@ -4,8 +4,8 @@
 //! "Enchant creature. Enchanted creature can't attack or block.
 //!  Enchanted creature has \"{T}: Add one mana of any color.\""
 //!
-//! Restriction + host-activated mana Aura. ETB installs
-//! `attached_cant_attack` + `attached_cant_block`, plus five
+//! Restriction + host-activated mana Aura. `attached_cant_attack` +
+//! `attached_cant_block` are a printed static. The ETB installs five
 //! `attached_activated` mana abilities ({T}: add one mana of a fixed color,
 //! one per WUBRG color — the shared tap cost means only one fires, modeling
 //! "any color"). The cost and effect run against the HOST (`ctx.source`).
@@ -13,7 +13,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -39,8 +39,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack or block."
+    let restriction = vec![
+        ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(restriction)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -60,18 +66,6 @@ fn etb_install(
     _: &CardRegistry,
 ) -> Vec<Effect> {
     vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
         host_mana_grant(trig.source, "{T}: Add {W}.", uv_add_white),
         host_mana_grant(trig.source, "{T}: Add {U}.", uv_add_blue),
         host_mana_grant(trig.source, "{T}: Add {B}.", uv_add_black),

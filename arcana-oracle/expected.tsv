@@ -40,7 +40,6 @@ scenarios/cards/aerial-caravan.yaml	unplayed-exiled-card-remains-exiled-after-en
 scenarios/cards/aerial-predation.yaml	target-loses-flying-before-resolution-gains-no-life	fail	untriaged	step 4 expect: skyhunter zone is graveyard, not battlefield; skyhunter has flying; skyhunter power is Some(2), not 1; skyhunter toughness is Some(2), not 1; pir
 scenarios/cards/aesi-tyrant-of-gyre-strait.yaml	additional-land-plays-are-cumulative	fail	untriaged	step 2 play_land: refused a legal move: PlayLand("f2")
 scenarios/cards/aether-figment.yaml	kicked-enters-with-two-counters	unsupported	adapter	cast.kicked
-scenarios/cards/aether-figment.yaml	unkicked-enters-without-counters	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/aether-gale.yaml	partial-illegal-targets-returns-remaining-legal-targets-to-owners	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "gale", targets: Some(["cub", "gear", "anthem", "lions_a", "lions_b", "turtle"]), pay: None, x: None })
 scenarios/cards/aether-gale.yaml	requires-six-different-nonland-permanent-targets	fail	untriaged	step 8 cast: refused a legal move: Cast(Play { card: "gale", targets: Some(["cub_a", "cub_b", "gear", "gear_b", "lions_a", "lions_b"]), pay: Some(["i1", "i2", "
 scenarios/cards/aether-helix.yaml	cannot-cast-without-permanent-on-battlefield	unsupported	adapter	activate.mana
@@ -343,7 +342,7 @@ scenarios/cards/boulderfall.yaml	divide-on-cast-requires-at-least-one-per-target
 scenarios/cards/boulderfall.yaml	illegal-target-on-resolution-loses-its-share-without-redividing	unsupported	adapter	cast.divide
 scenarios/cards/bound-in-silence.yaml	attached-to-already-attacking-creature-continues-attacking	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "bound", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/bound-in-silence.yaml	attached-to-already-blocking-creature-continues-blocking	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "bound", targets: Some(["vampire"]), pay: None, x: None })
-scenarios/cards/bound-in-silence.yaml	put-onto-battlefield-with-no-creatures-stays-in-library	fail	untriaged	step 8 expect: 1 on the stack, not 0; bound_lib zone is graveyard, not library; alice's graveyard: bound_lib breaks excludes
+scenarios/cards/bound-in-silence.yaml	put-onto-battlefield-with-no-creatures-stays-in-library	fail	untriaged	step 8 expect: bound_lib zone is graveyard, not library; alice's graveyard: bound_lib breaks excludes
 scenarios/cards/bound-in-silence.yaml	recruited-by-amrou-scout-attaches-bypassing-hexproof	unsupported	adapter	choices.illegal.attach
 scenarios/cards/bramblesnap.yaml	can-tap-summoning-sick-creatures-including-itself	unsupported	adapter	activate.tap
 scenarios/cards/bramblewood-paragon.yaml	adds-one-counter-with-or-without-existing-entry-counters	unsupported	adapter	cast.kicked
@@ -1096,7 +1095,6 @@ scenarios/cards/gilded-lotus.yaml	can-tap-the-turn-it-enters	unsupported	adapter
 scenarios/cards/gilded-lotus.yaml	cannot-activate-while-tapped	unsupported	adapter	activate.mana
 scenarios/cards/gilded-lotus.yaml	cannot-choose-colorless	unsupported	adapter	activate.mana
 scenarios/cards/gilded-lotus.yaml	mana-ability-works-on-opponents-turn	unsupported	adapter	activate.mana
-scenarios/cards/gilded-scuttler.yaml	targets-already-tapped-creature-and-puts-stun-counter	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/gingerbrute.yaml	activating-before-blockers-allows-only-haste-blockers	fail	untriaged	step 4 block: refused a legal move: Block([("firebrand", "brute")])
 scenarios/cards/glaring-aegis.yaml	target-gains-hexproof-before-resolution-does-not-trigger-tap	fail	untriaged	step 12 expect: alice_cub power is Some(2), not 3; alice_cub toughness is Some(2), not 5; 2 on the stack, not 1
 scenarios/cards/glimmerdust-nap.yaml	enchanted-creature-untapping-sends-aura-to-owners-graveyard	fail	untriaged	step 3 expect: nap zone is battlefield, not graveyard; alice's graveyard: nap breaks includes
@@ -2422,7 +2420,7 @@ scenarios/cards/stop-cold.yaml	abilities-gained-after-stop-cold-attaches-are-kep
 scenarios/cards/stop-cold.yaml	equipment-attached-after-stop-cold-grants-working-hexproof	fail	untriaged	step 2 expect: serra has flying; serra has vigilance
 scenarios/cards/storm-fleet-spy.yaml	opponents-attack-does-not-count	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "spy", targets: None, pay: None, x: None })
 scenarios/cards/storm-sculptor.yaml	choice-made-on-resolution-with-no-response-window	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
-scenarios/cards/storm-sculptor.yaml	must-return-self-when-only-creature	fail	untriaged	step 3 expect: 2 on the stack, not 1
+scenarios/cards/storm-sculptor.yaml	must-return-self-when-only-creature	partial	untriaged	never asked for return
 scenarios/cards/storm-sculptor.yaml	return-is-not-optional-when-other-creatures-exist	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/storm-sculptor.yaml	returns-untargetable-creature-without-targeting	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/storm-strike.yaml	illegal-target-prevents-scry	partial	adapter	object.shown_to, object.visible_to
@@ -4144,13 +4142,11 @@ scenarios/templates/sacrifice-and-untap-1.yaml	send-in-the-pest-donated-token-ga
 scenarios/templates/sacrifice-and-untap-2.yaml	aether-barrier-no-permanents-to-sacrifice-does-nothing	unsupported	adapter	activate.mana
 scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-cannot-pay-colorless-with-colored-lands	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-decline-payment-no-sacrifice	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-does-not-trigger-when-not-cast	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-decline-sacrifice	fail	untriaged	step 3 expect: cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-casters-creature	fail	untriaged	step 3 expect: cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-noncreature	fail	untriaged	step 3 expect: cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-two-creatures	fail	untriaged	step 3 expect: cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-sacrifices-hexproof-indestructible-creature	fail	untriaged	step 4 expect: ooze zone is battlefield, not graveyard; boots attached_to is Some(46), not null
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-with-hexproof-removes-trigger	fail	untriaged	step 4 expect: 1 on the stack, not 0
+scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-decline-sacrifice	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
+scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-casters-creature	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
+scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-noncreature	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
+scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-two-creatures	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
+scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-sacrifices-hexproof-indestructible-creature	fail	untriaged	step 4 expect: 0 on the stack, not 1; ooze zone is battlefield, not graveyard; boots attached_to is Some(46), not null
 scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-with-no-creatures-does-nothing	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-pay-cost-opponent-sacrifices-one-creature	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-trigger-resolves-when-spell-is-countered	fail	untriaged	step 1 expect: 1 on the stack, not 2
@@ -4240,8 +4236,6 @@ scenarios/templates/stack-library-zones-3.yaml	trip-up-owner-chooses-bottom	unsu
 scenarios/templates/stack-library-zones-3.yaml	trip-up-refuses-land-animated-land-player-and-graveyard-card	unsupported	adapter	choices.option
 scenarios/templates/stack-library-zones-3.yaml	trip-up-stolen-permanent-owner-chooses-and-gets-it	unsupported	adapter	choices.option
 scenarios/templates/stack-library-zones-3.yaml	trip-up-token-ceases-to-exist-after-moving	unsupported	adapter	choices.option
-scenarios/templates/statics-1.yaml	aether-figment-cant-be-blocked-overrides-must-block	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("cub", "figment")])
-scenarios/templates/statics-1.yaml	aether-figment-cant-be-blocked-while-other-creatures-can	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("cub", "figment")])
 scenarios/templates/statics-1.yaml	arcane-teachings-buffs-and-grants-ping-to-enchanted-creature	unsupported	adapter	activate.from
 scenarios/templates/statics-1.yaml	arcane-teachings-destroyed-removes-buff-and-granted-ability	unsupported	adapter	activate.from
 scenarios/templates/statics-1.yaml	arcane-teachings-on-opponents-creature-grants-ability-to-its-controller	unsupported	adapter	activate.from

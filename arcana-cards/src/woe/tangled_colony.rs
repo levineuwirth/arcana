@@ -3,8 +3,7 @@
 //! Tangled Colony — `{1}{B}` 3/2 black Rat.
 //!
 //! Rules text:
-//! * This creature can't block. (static — modeled as the source forbidding
-//!   itself from blocking while on the battlefield)
+//! * This creature can't block. (a printed static)
 //! * When this creature dies, create X 1/1 black Rat creature tokens with
 //!   "This token can't block," where X is the amount of damage dealt to it
 //!   this turn.
@@ -16,11 +15,12 @@
 //! dies effect is GAP'd rather than emitting a wrong fixed count.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -44,18 +44,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't block."
+    let cant_block = vec![ContinuousEffect::filtered_cant_block(
+        NULL_OBJECT_ID,
+        ObjectFilter::this_object(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            // "This creature can't block." — its own static can't-block.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: forbid_self_block,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(cant_block)
             // "When this creature dies, create X 1/1 black Rats ..." — GAP'd.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -67,18 +64,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-/// Forbid this creature from ever blocking while it is on the battlefield.
-fn forbid_self_block(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::ForbidBlocking {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn dies_make_rats(

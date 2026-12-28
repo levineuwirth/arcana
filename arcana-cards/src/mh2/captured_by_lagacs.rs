@@ -5,14 +5,14 @@
 //!  Aura enters, support 2. (Put a +1/+1 counter on each of up to two
 //!  target creatures.)"
 //!
-//! The ETB trigger both installs the can't-attack / can't-block
-//! restriction (Pacifism pattern) and resolves support 2 by putting a
-//! +1/+1 counter on each of up to two target creatures it chose.
+//! The can't-attack / can't-block restriction (Pacifism pattern) is a printed
+//! static. The ETB trigger resolves support 2 by putting a +1/+1 counter on
+//! each of up to two target creatures it chose.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -35,8 +35,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack or block."
+    let restriction = vec![
+        ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(restriction)
             .with_enchant(TargetFilter::Creature)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -59,20 +65,7 @@ fn etb_install(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects = vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ];
+    let mut effects = Vec::new();
     for choice in &trig.targets.targets {
         if let TargetChoice::Object(id) = choice {
             effects.push(Effect::AddCounters {

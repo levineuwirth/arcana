@@ -7,22 +7,17 @@
 //!   onto it.)
 //! This creature can't attack or block.
 //!
-//! Graft 5 is a fully-implemented parametrized keyword. The static
-//! "can't attack or block" self-restriction is installed as two self-targeted
-//! continuous effects (`cant_attack` + `cant_block`) lasting while this
-//! creature remains on the battlefield, via a `SelfEntersBattlefield` trigger.
+//! Graft 5 is a fully-implemented parametrized keyword. The "can't attack or
+//! block" self-restriction is one printed static of two parts
+//! (`filtered_cant_attack` + `filtered_cant_block` over this creature).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Vigean Hydropon");
@@ -44,41 +39,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't attack or block."
+    let cant_attack_or_block = vec![
+        ContinuousEffect::filtered_cant_attack(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        ),
+        ContinuousEffect::filtered_cant_block(
+            NULL_OBJECT_ID,
+            ObjectFilter::this_object(),
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: install_cant_attack_or_block,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars).with_static(cant_attack_or_block),
     )
-}
-
-/// Static "This creature can't attack or block": install self-targeted
-/// CantAttack + CantBlock continuous effects lasting while this creature is on
-/// the battlefield.
-fn install_cant_attack_or_block(
-    _s: &GameState,
-    trig: &PendingTrigger,
-    _r: &CardRegistry,
-) -> Vec<Effect> {
-    vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::cant_attack(
-                trig.source,
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::cant_block(
-                trig.source,
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
 }

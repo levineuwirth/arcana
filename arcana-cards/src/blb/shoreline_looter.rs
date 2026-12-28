@@ -6,15 +6,14 @@
 //!  draw a card. Then discard a card unless there are seven or more cards
 //!  in your graveyard."
 //!
-//! The unblockable static is modeled as a self-targeting CantBeBlocked
-//! while on the battlefield. The combat-damage trigger draws, then the
-//! discard is gated by an intervening-if-style graveyard threshold —
-//! expressed at resolution via a conditional on graveyard size.
+//! The unblockable sentence is a printed static. The combat-damage trigger
+//! draws, then the discard is gated by an intervening-if-style graveyard
+//! threshold — expressed at resolution via a conditional on graveyard size.
 
 use arcana_core::effects::{DiscardChoice, Effect};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -44,20 +43,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "This creature can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            // "This creature can't be blocked." (static, modeled by
-            // an ETB self-trigger that grants the unblockable status
-            // while on the battlefield).
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: make_unblockable,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(unblockable)
             // Threshold combat-damage trigger.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -73,17 +68,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn make_unblockable(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn draw_then_maybe_discard(

@@ -3,16 +3,15 @@
 //! Ukkima, Stalking Shadow — `{1}{U}{B}` 2/2 legendary Whale Wolf.
 //! "Partner with Cazur, Ruthless Stalker" — GAP (Partner-with tutor is
 //! not expressible; Partner is not a usable KeywordAbility).
-//! "Ukkima can't be blocked." — modeled as a self-applied
-//! can't-be-blocked static via an ETB trigger.
+//! "Ukkima can't be blocked." — a printed static.
 //! "When Ukkima leaves the battlefield, it deals X damage to target
 //! player and you gain X life, where X is its power."
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -43,19 +42,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Ukkima can't be blocked."
+    let unblockable = vec![ContinuousEffect::conditional_self(
+        NULL_OBJECT_ID,
+        SourceCondition::Always,
+        SelfModification::CantBeBlocked,
+        Duration::WhileSourceOnBattlefield,
+    )];
     // GAP: "Partner with Cazur, Ruthless Stalker" ETB tutor — not
     // expressible (no partner-with primitive).
     reg.register(
         CardDefinition::new(name, chars)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: make_unblockable,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
+            .with_static(unblockable)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfLeavesBattlefield,
@@ -66,13 +64,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement::target_player()],
             }),
     )
-}
-
-fn make_unblockable(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::CantBeBlocked {
-        target: trig.source,
-        duration: Duration::WhileSourceOnBattlefield,
-    }]
 }
 
 fn leaves_drain(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

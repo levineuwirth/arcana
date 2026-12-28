@@ -5,30 +5,26 @@
 //!  {5}, Sacrifice this Aura: Exile enchanted creature. Create a 1/1
 //!  white Ally creature token. Activate only during your turn."
 //!
-//! Restriction Aura. ETB installs `attached_cant_attack` +
-//! `attached_cant_block`. The Aura gains a self-sacrifice activated
-//! ability ({5}, sacrifice the Aura) that exiles the enchanted creature
-//! (reached via the Aura's `attached_to` before it leaves) and creates a
-//! 1/1 white Ally token. "Activate only during your turn" timing is not
-//! separately expressible — noted, ability emitted at sorcery speed.
+//! Restriction Aura. `attached_cant_attack` + `attached_cant_block` are a
+//! printed static. The Aura gains a self-sacrifice activated ability ({5},
+//! sacrifice the Aura) that exiles the enchanted creature (reached via the
+//! Aura's `attached_to` before it leaves) and creates a 1/1 white Ally token.
+//! "Activate only during your turn" timing is not separately expressible —
+//! noted, ability emitted at sorcery speed.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{
     CardId, ColorSet, PtValue, SubtypeSet, TypeLine,
 };
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Path to Redemption");
@@ -44,20 +40,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         ..Default::default()
     };
+    // "Enchanted creature can't attack or block."
+    let restriction = vec![
+        ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+        ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield),
+    ];
     reg.register(
         // NOTE: "activate only during your turn" timing not separately
         // expressible.
         CardDefinition::new(name, chars)
+            .with_static(restriction)
             .with_enchant(TargetFilter::Creature)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_pacify,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{5}, Sacrifice this Aura: Exile enchanted creature. \
                        Create a 1/1 white Ally creature token.".into(),
@@ -75,27 +68,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: exile_and_make_ally,
             }),
     )
-}
-
-fn etb_install_pacify(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    vec![
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_attack(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_cant_block(
-                trig.source,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
 }
 
 fn exile_and_make_ally(
