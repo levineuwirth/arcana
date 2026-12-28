@@ -170,7 +170,13 @@ pub struct ContinuousEffect {
     /// a layer, lower timestamps apply first.
     pub timestamp: u64,
     pub duration: Duration,
-    pub dependency: Option<DependencyInfo>,
+    /// The spell or ability that made this effect as it resolved, by its
+    /// entry on the stack ([`GameState::currently_resolving`]). The effects
+    /// of one apply together within a layer: "becomes a Forest land" is two,
+    /// one for the card type and one for the land type, and nothing goes
+    /// between them. `None` for an effect made otherwise, which stands
+    /// alone, and for a printed static, whose tag says it.
+    pub made_by: Option<ObjectId>,
     /// `Some` for an effect of a printed static ability, installed by the
     /// engine as its source entered the battlefield (A1.5br). `None` for
     /// every effect a spell or ability created.
@@ -312,7 +318,7 @@ impl ContinuousEffect {
             | SelfModification::DontUntap
             | SelfModification::GrantKeyword(_) => Layer::L6Ability,
         };
-        Self { source, layer, timestamp: 0, duration, dependency: None, printed: None,
+        Self { source, layer, timestamp: 0, duration, made_by: None, printed: None,
             kind: ContinuousEffectKind::ConditionalSelf { condition, modification } }
     }
 
@@ -324,7 +330,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0, // overwritten by `add_continuous_effect`
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::PumpTarget { target, power, toughness },
         }
     }
@@ -337,7 +343,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AnthemForController {
                 controller, power, toughness,
             },
@@ -352,7 +358,7 @@ impl ContinuousEffect {
             layer: Layer::L7bPTSetting,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetPt { target, power, toughness },
         }
     }
@@ -366,7 +372,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::GrantKeywordTarget { target, keyword },
         }
     }
@@ -386,7 +392,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::GrantKeywordToController { controller, keyword },
         }
     }
@@ -400,7 +406,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::Goaded { target, goader },
         }
     }
@@ -417,7 +423,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGetsPt { power, toughness },
         }
     }
@@ -438,7 +444,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGetsPtDynamic { compute },
         }
     }
@@ -455,7 +461,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGetsPtPerMatch {
                 filter, per_power, per_toughness },
         }
@@ -473,7 +479,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGainsKeyword { keyword },
         }
     }
@@ -494,7 +500,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGainsProtection {
                 quality,
                 exemption,
@@ -513,7 +519,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::RemoveKeywordTarget { target, keyword },
         }
     }
@@ -528,7 +534,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureLosesKeyword { keyword },
         }
     }
@@ -547,7 +553,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureAddSubtypes { subtypes },
         }
     }
@@ -563,7 +569,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AddSubtypesTarget { target, subtypes },
         }
     }
@@ -579,7 +585,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetCreatureTypesTarget { target, subtypes },
         }
     }
@@ -596,7 +602,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetCreatureTypes { subtypes },
         }
     }
@@ -612,7 +618,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetLandTypesTarget { target, subtypes },
         }
     }
@@ -628,7 +634,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetLandTypes { subtypes },
         }
     }
@@ -645,7 +651,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetCardTypesTarget { target, types },
         }
     }
@@ -661,7 +667,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetCardTypes { types },
         }
     }
@@ -677,7 +683,7 @@ impl ContinuousEffect {
             layer: Layer::L5Color,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetColors { colors },
         }
     }
@@ -692,7 +698,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AddSupertypesTarget { target, supertypes },
         }
     }
@@ -707,7 +713,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureAddTypes { types },
         }
     }
@@ -721,7 +727,7 @@ impl ContinuousEffect {
             layer: Layer::L4Type,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureEveryCreatureType,
         }
     }
@@ -737,7 +743,7 @@ impl ContinuousEffect {
             layer: Layer::L5Color,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureAddColors { colors },
         }
     }
@@ -753,7 +759,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureCantAttack,
         }
     }
@@ -766,7 +772,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureCantBlock,
         }
     }
@@ -783,7 +789,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGrantsActivated { ability },
         }
     }
@@ -803,7 +809,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredGrantsActivated {
                 filter, ability: Box::new(ability),
             },
@@ -818,7 +824,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureDontUntap,
         }
     }
@@ -832,7 +838,7 @@ impl ContinuousEffect {
             layer: Layer::L2Control,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedControl,
         }
     }
@@ -845,7 +851,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureCantBeBlocked,
         }
     }
@@ -860,7 +866,7 @@ impl ContinuousEffect {
             layer: Layer::L7bPTSetting,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureSetsPt { power, toughness },
         }
     }
@@ -877,7 +883,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredPump { filter, power, toughness },
         }
     }
@@ -905,7 +911,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredPumpDynamic { filter, compute },
         }
     }
@@ -929,7 +935,7 @@ impl ContinuousEffect {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredPumpPerMatch {
                 filter, count_filter, per_power, per_toughness },
         }
@@ -956,7 +962,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromCda { compute },
         }
     }
@@ -978,7 +984,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromMatch { count_filter },
         }
     }
@@ -1003,7 +1009,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromMatchAsym {
                 count_filter, count_is_power, other_fixed },
         }
@@ -1026,7 +1032,7 @@ impl ContinuousEffect {
             layer: Layer::L7aPTCharacteristicDefining,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetBasePtFromSum { base, terms },
         }
     }
@@ -1042,7 +1048,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredGrantKeyword { filter, keyword },
         }
     }
@@ -1056,7 +1062,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredCantAttack { filter },
         }
     }
@@ -1070,7 +1076,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredCantBlock { filter },
         }
     }
@@ -1091,7 +1097,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredGrantTriggeredAbility {
                 filter, ability: Box::new(ability),
             },
@@ -1113,7 +1119,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGrantsTriggered {
                 ability: Box::new(ability),
             },
@@ -1129,7 +1135,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::DontUntapTarget { target },
         }
     }
@@ -1144,7 +1150,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredDontUntap { filter },
         }
     }
@@ -1160,7 +1166,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredUntapInOthersUntapStep { filter },
         }
     }
@@ -1176,7 +1182,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::UntapCap { filter, max },
         }
     }
@@ -1193,7 +1199,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SpellCostModifier {
                 spell_filter, caster, generic_delta,
             },
@@ -1222,7 +1228,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AbilityCostModifier {
                 scope, source_filter, generic_delta,
             },
@@ -1240,7 +1246,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredMaxBlockers { filter, max },
         }
     }
@@ -1256,7 +1262,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::MaxHandSize { modifier },
         }
     }
@@ -1273,7 +1279,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CastAsThoughFlash { spell_filter, player: None },
         }
     }
@@ -1290,7 +1296,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CastAsThoughFlash { spell_filter, player: Some(player) },
         }
     }
@@ -1309,7 +1315,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SpellCastLimit { spell_filter, player, max },
         }
     }
@@ -1322,7 +1328,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::PlayFromTopOfLibrary,
         }
     }
@@ -1339,7 +1345,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredRemoveKeyword { filter, keyword },
         }
     }
@@ -1353,7 +1359,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AttackTax { generic },
         }
     }
@@ -1366,7 +1372,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CantAttack { target },
         }
     }
@@ -1377,7 +1383,7 @@ impl ContinuousEffect {
                        duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::MustAttack { target },
         }
     }
@@ -1388,7 +1394,7 @@ impl ContinuousEffect {
                                 duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredMustAttack { filter },
         }
     }
@@ -1404,7 +1410,7 @@ impl ContinuousEffect {
             layer: Layer::L6Ability,
             timestamp: 0,
             duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CantBeBlocked { target },
         }
     }
@@ -1415,7 +1421,7 @@ impl ContinuousEffect {
                       duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::CantBlock { target },
         }
     }
@@ -1425,7 +1431,7 @@ impl ContinuousEffect {
                               duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::LoseAllAbilities { target },
         }
     }
@@ -1441,7 +1447,7 @@ impl ContinuousEffect {
                                    duration: Duration) -> Self {
         Self {
             source, layer: Layer::L6Ability, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredLoseAllAbilities { filter },
         }
     }
@@ -1456,7 +1462,7 @@ impl ContinuousEffect {
                                 duration: Duration) -> Self {
         Self {
             source, layer: Layer::L7bPTSetting, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredSetBasePt { filter, power, toughness },
         }
     }
@@ -1466,7 +1472,7 @@ impl ContinuousEffect {
                     types: crate::types::TypeLine, duration: Duration) -> Self {
         Self {
             source, layer: Layer::L4Type, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AddType { target, types },
         }
     }
@@ -1480,7 +1486,7 @@ impl ContinuousEffect {
                              duration: Duration) -> Self {
         Self {
             source, layer: Layer::L4Type, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredAddType { filter, types },
         }
     }
@@ -1493,7 +1499,7 @@ impl ContinuousEffect {
                                  duration: Duration) -> Self {
         Self {
             source, layer: Layer::L4Type, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::FilteredAddSubtypes { filter, subtypes },
         }
     }
@@ -1503,7 +1509,7 @@ impl ContinuousEffect {
                      colors: crate::types::ColorSet, duration: Duration) -> Self {
         Self {
             source, layer: Layer::L5Color, timestamp: 0, duration,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::SetColor { target, colors },
         }
     }
@@ -2163,6 +2169,16 @@ pub enum MaxHandSizeMod {
 }
 
 impl ContinuousEffect {
+    /// Do the two come from one ability: one printed static, or one spell or
+    /// ability that resolved?
+    fn of_one_ability(&self, other: &Self) -> bool {
+        match (self.printed, other.printed) {
+            (Some(a), Some(b)) => self.source == other.source && a.index == b.index,
+            (None, None) => self.made_by.is_some() && self.made_by == other.made_by,
+            _ => false,
+        }
+    }
+
     /// Is this effect currently LIVE? `WhileSourceShowsFace` dims
     /// while the source shows a different face (and while off the
     /// battlefield); every other duration is live until removed by
@@ -2967,6 +2983,19 @@ fn gain_keyword(chars: &mut Characteristics, keyword: &KeywordAbility) {
     }
 }
 
+/// Effects in timestamp order, those of one ability together, each ability
+/// where its first effect stands.
+fn by_ability<'a>(effects: impl Iterator<Item = &'a ContinuousEffect>) -> Vec<Vec<&'a ContinuousEffect>> {
+    let mut abilities: Vec<Vec<&ContinuousEffect>> = Vec::new();
+    for e in effects {
+        match abilities.iter_mut().find(|parts| parts[0].of_one_ability(e)) {
+            Some(parts) => parts.push(e),
+            None => abilities.push(vec![e]),
+        }
+    }
+    abilities
+}
+
 /// Of `n` effects in timestamp order, the one that applies next (CR 613.8b):
 /// the first that waits for nothing, or only for effects that wait for it in
 /// turn. `depends_on(a, b)` says whether `a` waits for `b` as things are now;
@@ -2999,11 +3028,6 @@ fn add_to_pt(chars: &mut Characteristics, p: i32, t: i32) {
     if t != 0 {
         if let Some(PtValue::Fixed(n)) = chars.toughness.as_mut() { *n += t; }
     }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DependencyInfo {
-    pub depends_on: Vec<ObjectId>,
 }
 
 // =============================================================================
@@ -3446,6 +3470,7 @@ impl GameState {
             return;
         }
         effect.timestamp = self.next_timestamp();
+        effect.made_by = self.currently_resolving.filter(|_| effect.printed.is_none());
         let changes_control = effect.layer == Layer::L2Control;
         // The effect of a resolving spell or ability is that spell's or
         // ability's controller's from here on (A1.5lz). An emblem's effect
@@ -4077,7 +4102,8 @@ impl GameState {
     /// The live effects of layer 6 (the `li`th) in the order they apply to
     /// the object, which has `chars` before them: by timestamp, but one that
     /// asks for a keyword waits for any that would change the answer (CR
-    /// 613.8a). The question is asked for this object alone. The rule asks it
+    /// 613.8a). What one ability does is one step, whatever effects it is
+    /// made of. The question is asked for this object alone. The rule asks it
     /// of all of them at once, which differs only if an effect that takes
     /// abilities from several creatures meets one on creatures "without" a
     /// keyword; no registered card has such a one.
@@ -4086,25 +4112,32 @@ impl GameState {
         groups: &[((ObjectId, u16), bool)],
     ) -> Vec<&ContinuousEffect> {
         let kept = |e: &ContinuousEffect| self.continuous_effects.kept_controller(e);
-        let mut waiting: Vec<&ContinuousEffect> =
-            self.continuous_effects.layer(li).filter(|e| e.is_live(self)).collect();
+        let mut waiting = by_ability(self.continuous_effects.layer(li).filter(|e| e.is_live(self)));
+        // Apply one ability; does it do anything to the object?
+        let run = |ability: &[&ContinuousEffect], chars: &mut Characteristics,
+                   groups: &mut Vec<((ObjectId, u16), bool)>| {
+            ability.iter().fold(false, |any, e| {
+                let (applies, asked) = self.applies_now(e, object_id, kept(e), chars, groups);
+                groups.extend(asked.map(|group| (group, applies)));
+                if applies { e.kind.apply(object_id, e.source, kept(e), chars, self); }
+                any || applies
+            })
+        };
         let (mut chars, mut groups) = (chars.clone(), groups.to_vec());
-        let mut order = Vec::with_capacity(waiting.len());
+        let mut order = Vec::new();
         while !waiting.is_empty() {
-            let applies = |e: &ContinuousEffect, chars: &Characteristics|
-                self.applies_now(e, object_id, kept(e), chars, &groups).0;
             let next = next_by_dependency(waiting.len(), |a, b| {
-                let (a, b) = (waiting[a], waiting[b]);
-                if std::ptr::eq(a, b) || !a.kind.asks_for_keywords() || !applies(b, &chars) { return false; }
-                let mut after = chars.clone();
-                b.kind.apply(object_id, b.source, kept(b), &mut after, self);
-                applies(a, &after) != applies(a, &chars)
+                let mut asks = waiting[a].iter().filter(|e| e.kind.asks_for_keywords()).peekable();
+                if a == b || asks.peek().is_none() { return false; }
+                let (mut after, mut then) = (chars.clone(), groups.clone());
+                run(&waiting[b], &mut after, &mut then) && asks.any(|e| {
+                    let applies = |chars| self.applies_now(e, object_id, kept(e), chars, &groups).0;
+                    applies(&after) != applies(&chars)
+                })
             });
-            let e = waiting.remove(next);
-            let (applies, asked) = self.applies_now(e, object_id, kept(e), &chars, &groups);
-            groups.extend(asked.map(|group| (group, applies)));
-            if applies { e.kind.apply(object_id, e.source, kept(e), &mut chars, self); }
-            order.push(e);
+            let ability = waiting.remove(next);
+            run(&ability, &mut chars, &mut groups);
+            order.extend(ability);
         }
         order
     }
@@ -6006,7 +6039,7 @@ mod tests {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration: Duration::WhileSourceShowsFace(1),
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::AnthemForController {
                 controller: 0, power: 1, toughness: 1 },
         });
@@ -6665,7 +6698,7 @@ mod tests {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration: Duration::Permanent,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::Custom(grow),
         });
         assert_eq!(s.computed_power(c), Some(4));
@@ -6845,6 +6878,31 @@ mod tests {
         ]), [Flanking]);
     }
 
+    /// A spell gives first strike and takes double strike, as two effects.
+    /// "Creatures with first strike have double strike" came before it and
+    /// waits for all it does, not for the first half (CR 613.8b).
+    #[test]
+    fn the_effects_of_one_spell_apply_together() {
+        use KeywordAbility::{DoubleStrike, FirstStrike};
+        let double_after = |spells: [ObjectId; 2]| {
+            let mut s = GameState::new(2, 0);
+            let c = put_creature(&mut s, 0, 2, 2);
+            let striking = ObjectFilter::creature().with_keyword(FirstStrike);
+            s.add_continuous_effect(ContinuousEffect::filtered_keyword(c, striking, DoubleStrike, Duration::Permanent));
+            for (spell, effect) in spells.into_iter().zip([
+                ContinuousEffect::grant_keyword(c, c, FirstStrike, Duration::EndOfTurn),
+                ContinuousEffect::remove_keyword(c, c, DoubleStrike, Duration::EndOfTurn),
+            ]) {
+                s.currently_resolving = Some(spell);
+                Effect::InstallContinuousEffect { effect }.execute(&mut s);
+            }
+            s.currently_resolving = None;
+            s.effective_keywords(c).contains(&DoubleStrike)
+        };
+        assert!(double_after([90, 90]));
+        assert!(!double_after([90, 91]), "two spells are two steps");
+    }
+
     #[test]
     fn layer_6_effects_that_wait_for_each_other_go_by_timestamp() {
         use KeywordAbility::{Flanking, Flying, Reach, Vigilance};
@@ -7009,7 +7067,7 @@ mod tests {
         // A layer-1 `Custom` can add one: the shortcut steps aside.
         s.add_continuous_effect(ContinuousEffect {
             source: 0, layer: Layer::L1Copy, timestamp: 0, duration: Duration::Permanent,
-            dependency: None, printed: None, kind: ContinuousEffectKind::Custom(give_flying),
+            made_by: None, printed: None, kind: ContinuousEffectKind::Custom(give_flying),
         });
         let (k, n) = both(&s);
         assert_eq!((k.contains(&Flying), n), (true, 0));

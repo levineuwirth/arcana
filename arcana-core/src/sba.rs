@@ -1026,7 +1026,7 @@ mod tests {
             layer: Layer::L7cPTModifying,
             timestamp: 0,
             duration: Duration::Permanent,
-            dependency: None, printed: None,
+            made_by: None, printed: None,
             kind: ContinuousEffectKind::PumpTarget {
                 target: c, power: 0, toughness: -2,
             },
