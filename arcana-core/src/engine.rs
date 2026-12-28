@@ -3688,6 +3688,9 @@ fn mask_illegal_targets(
 /// the host the same way. An Aura also finds itself, in the graveyard only,
 /// where it went along with its host or because it had none (CR 400.7;
 /// A1.5dp): Guardian Zendikon returns the land, Angelic Destiny itself.
+/// The host's own move to a graveyard counts as its leaving, for the Auras
+/// on an artifact or a land, which does not die (A1.5mm): Genju of the
+/// Spires returns itself.
 /// An ability that triggers on any other card moving there finds that card
 /// too (A1.5ed): Athreos returns the creature that died, Planar Void exiles
 /// the card that arrived. Nothing else follows the card. Source attribution, last-known
@@ -3706,7 +3709,8 @@ fn follow_moved_source(
     if let Some(moved) = first_public_destination(state, entry.source, trigger_event) {
         links.push((entry.source, moved));
     } else if let GameEvent::Dies { object_id: host }
-        | GameEvent::LeavesBattlefield { object_id: host, .. } = trigger_event
+        | GameEvent::LeavesBattlefield { object_id: host, .. }
+        | GameEvent::ZoneChange { object_id: host, from: crate::zones::Zone::Battlefield, .. } = trigger_event
     {
         let aura = state.lki(entry.source);
         if aura.is_some_and(|a| a.attached_to == Some(*host))

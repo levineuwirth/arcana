@@ -5,8 +5,8 @@
 //! graveyard from the battlefield, you may search your library for a
 //! Plains card, put it onto the battlefield tapped, then shuffle."
 //!
-//! The dies trigger tutors a Plains to the battlefield tapped (the
-//! "may" is folded into the search — finding nothing is always legal).
+//! The trigger (`SelfPutIntoGraveyardFromBattlefield`: a land does not die)
+//! asks first (`Effect::May`), then tutors a Plains to the battlefield tapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaUnit;
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: fetch_plains_tapped,
                 trigger_zones: vec![Zone::Battlefield],
@@ -78,11 +78,17 @@ fn fetch_plains_tapped(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let plains = reg.interner().lookup("Plains").unwrap_or_default();
-    vec![Effect::TutorToBattlefield {
+    // "You may search": the player is asked first, and one who declines does
+    // not search or shuffle.
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter::new()
-            .with_types(TypeLine::LAND.into())
-            .with_subtypes_any(vec![plains]),
-        tapped: true,
+        then: Box::new(Effect::TutorToBattlefield {
+            player: trig.controller,
+            filter: ObjectFilter::new()
+                .with_types(TypeLine::LAND.into())
+                .with_subtypes_any(vec![plains]),
+            tapped: true,
+        }),
+        otherwise: None,
     }]
 }

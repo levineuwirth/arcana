@@ -5005,7 +5005,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::nph::greenhilt_trainee::register(reg); n += 1;
     crate::nph::isolation_cell::register(reg); n += 1;
     crate::nph::soul_conduit::register(reg); n += 1;
-    readers.push(crate::nph::glistening_oil::register(reg)); n += 1;
+    crate::nph::glistening_oil::register(reg); n += 1;
     crate::nph::viridian_harvest::register(reg); n += 1;
     crate::nph::evil_presence::register(reg); n += 1;
     crate::nph::defensive_stance::register(reg); n += 1;

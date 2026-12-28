@@ -5,17 +5,22 @@
 //! put into a graveyard from the battlefield, return it to its owner's
 //! hand."
 //!
-//! The can't-block restriction is a printed static. GAP: the self-recur
-//! "when this Aura is put into a graveyard from the battlefield, return
-//! it to hand" — a payoff that fires when the Aura itself leaves the
-//! battlefield is not expressible.
+//! The can't-block restriction is a printed static. The return is a
+//! `SelfPutIntoGraveyardFromBattlefield` trigger: the engine finds the card in
+//! the graveyard, and nothing returns once it has left.
 
+use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Sluggishness");
@@ -35,10 +40,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         NULL_OBJECT_ID,
         Duration::WhileSourceOnBattlefield,
     )];
-    // GAP: "when put into graveyard from battlefield, return to hand" (self-leaves trigger).
     reg.register(
         CardDefinition::new(name, chars)
             .with_static(restriction)
-            .with_enchant(TargetFilter::Creature),
+            .with_enchant(TargetFilter::Creature)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
+                intervening_if: None,
+                effect: return_to_owner,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
+}
+
+/// "When this Aura is put into a graveyard from the battlefield, return it to
+/// its owner's hand." `trig.source` is the id it had on the battlefield: the
+/// engine finds the card in the graveyard, and nothing returns once it has
+/// left.
+fn return_to_owner(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardToHand { target: trig.source }]
 }

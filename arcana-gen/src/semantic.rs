@@ -1018,6 +1018,77 @@ pub fn static_block_reason(name: &str, oracle: &str, source: &str) -> Option<Str
     None
 }
 
+/// "When this is put into a graveyard from the battlefield" on a card that is
+/// not a creature (A1.5mm). The engine announces a death for creatures and
+/// planeswalkers only, so `TriggerCondition::SelfDies` never fires on an
+/// artifact, an enchantment or a land, and `SelfLeavesBattlefield` also fires
+/// on exile and on a return to hand. The sentence is
+/// `TriggerCondition::SelfPutIntoGraveyardFromBattlefield`, about the card
+/// itself or, wrapped, about the artifact or land an Aura is on. Fails a card
+/// that prints it and writes something else, and a card that is not a creature
+/// and has `SelfDies` as its own condition. A token's ability, one granted to
+/// a creature and "when enchanted creature dies" are not read.
+pub fn graveyard_trigger_reason(name: &str, oracle: &str, source: &str) -> Option<String> {
+    const NEW: &str = "TriggerCondition::SelfPutIntoGraveyardFromBattlefield";
+    const DIES: &str = "trigger_condition: TriggerCondition::SelfDies";
+    let clean = strip_comments(source);
+    let name = name.to_lowercase();
+    let short = name.split(',').next().unwrap_or(&name).to_string();
+    let fail = |what: String| Some(format!("layer-3 graveyard-trigger: {what}"));
+    // Whether a `SelfDies` at `at` is the card's own ability: the definition
+    // it sits in is handed straight to `.with_triggered_ability(`.
+    let own_dies = |at: usize| clean[..at].rfind("TriggeredAbilityDef {")
+        .is_some_and(|def| clean[..def].trim_end().ends_with(".with_triggered_ability("));
+    let dies_itself = clean.match_indices(DIES).any(|(at, _)| own_dies(at));
+
+    for line in oracle.lines() {
+        // What an ability in quotes says is another object's.
+        let line: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ").to_lowercase();
+        for sentence in line.split(". ") {
+            let Some(at) = sentence.find(" is put into a graveyard") else { continue };
+            let subject = sentence[..at].trim_start_matches("whenever ").trim_start_matches("when ");
+            let subject = subject.trim_end_matches(" enters or").trim_end_matches(" enters the battlefield or");
+            let this_one = subject.strip_prefix("this ").is_some_and(|kind| !kind.contains(' '));
+            let host = ["enchanted ", "equipped ", "fortified "].iter()
+                .find_map(|p| subject.strip_prefix(p))
+                .filter(|kind| !kind.contains(' ') && *kind != "creature");
+            let from_battlefield = sentence[at..].starts_with(" is put into a graveyard from the battlefield");
+            if (this_one || subject == name || subject == short) && from_battlefield {
+                if clean.contains(&format!("trigger_condition: {NEW}")) { continue; }
+                let has = if dies_itself {
+                    "writes it as `TriggerCondition::SelfDies`, which fires for a creature or planeswalker only"
+                } else if clean.contains("trigger_condition: TriggerCondition::SelfLeavesBattlefield") {
+                    "writes it as `TriggerCondition::SelfLeavesBattlefield`, which also fires on exile and on a return to hand"
+                } else {
+                    "has no trigger with that condition"
+                };
+                return fail(format!("the oracle prints \"{}\" and the card {has} — use \
+                    `trigger_condition: {NEW}`, and for \"return it to its owner's hand\" \
+                    `Effect::ReturnFromGraveyardToHand {{ target: trig.source }}`", sentence.trim()));
+            }
+            if let Some(kind) = host {
+                if clean.contains(&format!("Box::new({NEW})")) { continue; }
+                return fail(format!("the oracle prints \"{}\" and an {kind} does not die — wrap \
+                    `TriggerCondition::AttachedCreatureDoes {{ condition: Box::new({NEW}) }}`", sentence.trim()));
+            }
+        }
+    }
+
+    // A card of its own types: the `types:` of a `Characteristics`, not of a
+    // token it makes.
+    let dies_announced = clean.match_indices("types:").any(|(at, _)| {
+        let of_card = clean[..at].rfind("Characteristics {") > clean[..at].rfind("TokenDefinition {");
+        let value = clean[at..].split(",\n").next().unwrap_or("");
+        of_card && (value.contains("TypeLine::CREATURE") || value.contains("TypeLine::PLANESWALKER"))
+    });
+    if dies_itself && !dies_announced {
+        return fail(format!("the card is not a creature and has `{DIES}` as its own condition, \
+            which never fires: the engine announces a death for creatures and planeswalkers only — \
+            use `trigger_condition: {NEW}`"));
+    }
+    None
+}
+
 /// "Do this only once each turn" counts what the player does, and "This
 /// ability triggers only once each turn" counts the triggers (CR 603.2h;
 /// A1.5ko): one used for the other, or an action the player is not asked about.
@@ -1767,6 +1838,88 @@ mod tests {
         assert!(catalog("Revoke Privileges", revoke, include_str!("../../arcana-cards/src/kld/revoke_privileges.rs")).is_none());
         assert!(catalog("Cagemail", cagemail, include_str!("../../arcana-cards/src/jud/cagemail.rs")).is_none());
         assert!(catalog("Moat", moat, include_str!("../../arcana-cards/src/me1/moat.rs")).is_none());
+    }
+
+    /// "Put into a graveyard from the battlefield" has its own condition, and
+    /// `SelfDies` on a card that is not a creature never fires.
+    #[test]
+    fn a_graveyard_trigger_has_to_use_its_own_condition() {
+        const NEW: &str = "TriggerCondition::SelfPutIntoGraveyardFromBattlefield";
+        let card = |types: &str, condition: &str| format!(
+            "let chars = Characteristics {{\n        name,\n        types: {types},\n        ..Default::default()\n    }};\n\
+             reg.register(CardDefinition::new(name, chars)\n            .with_triggered_ability(TriggeredAbilityDef {{\n                \
+             id: 1,\n                trigger_condition: {condition},\n                effect: f,\n            }}))");
+        let artifact = |condition: &str| card("TypeLine::ARTIFACT.into()", condition);
+        let reason = |name: &str, oracle: &str, source: &str| graveyard_trigger_reason(name, oracle, source);
+
+        // The card itself.
+        let well = "When this artifact enters or is put into a graveyard from the battlefield, draw a card.";
+        assert!(reason("Ichor Wellspring", well, &artifact(NEW)).is_none());
+        assert!(reason("Ichor Wellspring", well, &artifact("TriggerCondition::SelfDies"))
+            .is_some_and(|r| r.contains("writes it as `TriggerCondition::SelfDies`")));
+        assert!(reason("Ichor Wellspring", well, &artifact("TriggerCondition::SelfEntersBattlefield"))
+            .is_some_and(|r| r.contains("has no trigger with that condition")));
+        let chill = "Enchant creature\nWhen this Aura is put into a graveyard from the battlefield, you may pay {1}. If you do, scry 1, then draw a card.";
+        assert!(reason("Bitter Chill", chill, &artifact("TriggerCondition::SelfLeavesBattlefield"))
+            .is_some_and(|r| r.contains("also fires on exile")));
+        let flagstones = "{T}: Add {W}.\nWhen Flagstones of Trokair is put into a graveyard from the battlefield, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.";
+        assert!(reason("Flagstones of Trokair", flagstones, &card("TypeLine::LAND.into()", "TriggerCondition::SelfDies")).is_some());
+        assert!(reason("Flagstones of Trokair", flagstones, &card("TypeLine::LAND.into()", NEW)).is_none());
+        let eye = "{T}: Add {C}.\nWhen Gods' Eye is put into a graveyard from the battlefield, create a 1/1 colorless Spirit creature token.";
+        assert!(reason("Gods' Eye, Gate to the Reikai", eye, &card("TypeLine::LAND.into()", "TriggerCondition::SelfDies")).is_some());
+        // A comment that names the condition is not the condition.
+        assert!(reason("Ichor Wellspring", well, &format!("// trigger_condition: {NEW}\n{}", artifact("TriggerCondition::SelfDies"))).is_some());
+
+        // The artifact or land an Aura is on.
+        let harvest = "Enchant artifact\nWhen enchanted artifact is put into a graveyard, you gain 6 life.";
+        let hosted = |inner: &str| artifact(&format!("TriggerCondition::AttachedCreatureDoes {{ condition: Box::new({inner}) }}"));
+        assert!(reason("Viridian Harvest", harvest, &hosted(NEW)).is_none());
+        assert!(reason("Viridian Harvest", harvest, &hosted("TriggerCondition::SelfDies"))
+            .is_some_and(|r| r.contains("an artifact does not die")));
+        // "When enchanted creature dies" is a death.
+        assert!(reason("Dying Wish", "Enchant creature you control\nWhen enchanted creature dies, target player loses X life.",
+            &hosted("TriggerCondition::SelfDies")).is_none());
+
+        // `SelfDies` on a card that is not a creature, whatever it prints.
+        let warship = "When this Vehicle dies, create a Clue token.\nCrew 2";
+        assert!(reason("Fire Nation Warship", warship, &artifact("TriggerCondition::SelfDies"))
+            .is_some_and(|r| r.contains("is not a creature")));
+        assert!(reason("Fire Nation Warship", warship, &artifact(NEW)).is_none());
+        for types in ["TypeLine::CREATURE.into()", "TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)", "TypeLine::PLANESWALKER.into()"] {
+            assert!(reason("Doomed Traveler", "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+                &card(types, "TriggerCondition::SelfDies")).is_none(), "{types}");
+        }
+        // A token's types do not make the card a creature.
+        let token = "TokenDefinition {\n        types: TypeLine::CREATURE.into(),\n    };\n";
+        assert!(reason("Fire Nation Warship", warship, &format!("{}{token}", artifact("TriggerCondition::SelfDies"))).is_some());
+
+        // Not the card's own ability: a token's, and one granted for the turn.
+        let garruk = "let chars = Characteristics {\n        types: TypeLine::PLANESWALKER.into(),\n    };\n\
+            TokenDefinition {\n        types: TypeLine::CREATURE.into(),\n        abilities: vec![TriggeredAbilityDef {\n            id: 1,\n            trigger_condition: TriggerCondition::SelfDies,\n        }],\n    }";
+        assert!(reason("Garruk, Cursed Huntsman", "0: Create two 2/2 black and green Wolf creature tokens with \"When this token dies, put a loyalty counter on each Garruk you control.\"", garruk).is_none());
+        let showstopper = "let chars = Characteristics {\n        types: TypeLine::INSTANT.into(),\n    };\n\
+            let ability = TriggeredAbilityDef {\n        id: GRANTED_TRIGGER_ID_BASE + 1,\n        trigger_condition: TriggerCondition::SelfDies,\n    };";
+        assert!(reason("Showstopper", "Until end of turn, creatures you control gain \"When this creature dies, it deals 2 damage to target creature an opponent controls.\"", showstopper).is_none());
+
+        // Not read: an ability in quotes, a wider subject, another graveyard.
+        let none = artifact("TriggerCondition::SelfEntersBattlefield");
+        for oracle in [
+            "It gains \"When this permanent is put into a graveyard from the battlefield, exile it and you gain 2 life.\"",
+            "Whenever this artifact or another nontoken artifact you control is put into a graveyard from the battlefield, create a tapped Powerstone token.",
+            "Whenever an artifact is put into a graveyard from the battlefield, you may draw a card.",
+            "When this creature is put into your graveyard from the battlefield, you may return it to your hand.",
+            "When this creature leaves the battlefield, sacrifice a land.",
+        ] {
+            assert!(reason("Test Card", oracle, &none).is_none(), "{oracle}");
+        }
+
+        // Cards in the catalog.
+        assert!(reason("Ichor Wellspring", well, include_str!("../../arcana-cards/src/c21/ichor_wellspring.rs")).is_none());
+        assert!(reason("Flagstones of Trokair", flagstones, include_str!("../../arcana-cards/src/tsr/flagstones_of_trokair.rs")).is_none());
+        assert!(reason("Viridian Harvest", harvest, include_str!("../../arcana-cards/src/nph/viridian_harvest.rs")).is_none());
+        assert!(reason("Bitter Chill", chill, include_str!("../../arcana-cards/src/woe/bitter_chill.rs")).is_none());
+        let rancor = "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.";
+        assert!(reason("Rancor", rancor, include_str!("../../arcana-cards/src/s2x2/rancor.rs")).is_none());
     }
 
     /// `this_object()` in a "can't block" static does not clear a damage

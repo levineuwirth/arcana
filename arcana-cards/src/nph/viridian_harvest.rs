@@ -4,8 +4,9 @@
 //! "Enchant artifact. When enchanted artifact is put into a graveyard, you
 //!  gain 6 life."
 //!
-//! A host-death trigger (AttachedCreatureDoes wrapping SelfDies) that makes
-//! the Aura's controller gain 6 life when the enchanted artifact dies.
+//! A host trigger (`AttachedCreatureDoes` wrapping
+//! `SelfPutIntoGraveyardFromBattlefield`: an artifact does not die) that makes
+//! the Aura's controller gain 6 life.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -40,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::AttachedCreatureDoes {
-                    condition: Box::new(TriggerCondition::SelfDies),
+                    condition: Box::new(TriggerCondition::SelfPutIntoGraveyardFromBattlefield),
                 },
                 intervening_if: None,
                 effect: gain_six_life,

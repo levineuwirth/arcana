@@ -9,8 +9,9 @@
 //! The animation grant is a bundle of ETB-installed continuous effects:
 //! `attached_set_pt(4,2)` + `attached_set_colors(black)` + `attached_set_creature_types
 //! (Dragon)` + `attached_keyword(Flying)` + `attached_keyword(Deathtouch)`.
-//! "Is goaded" has no goad primitive and is GAP'd. A `SelfDies` trigger on the
-//! Aura itself returns this card to its owner's hand.
+//! "Is goaded" has no goad primitive and is GAP'd. A
+//! `SelfPutIntoGraveyardFromBattlefield` trigger returns this card to its
+//! owner's hand.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -54,9 +55,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
-                effect: on_self_dies,
+                effect: return_to_owner,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -114,10 +115,12 @@ fn etb_install(
     ]
 }
 
-fn on_self_dies(
+fn return_to_owner(
     _state: &GameState,
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnToHand { target: trig.source }]
+    // The id it had on the battlefield: the engine finds the card in the
+    // graveyard, and nothing returns once it has left.
+    vec![Effect::ReturnFromGraveyardToHand { target: trig.source }]
 }

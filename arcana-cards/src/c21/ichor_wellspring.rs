@@ -4,7 +4,7 @@
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, draw a card."
 //! Modeled as TWO triggered abilities — `SelfEntersBattlefield` and
-//! `SelfDies` — each drawing a card.
+//! `SelfPutIntoGraveyardFromBattlefield` — each drawing a card.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfDies,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: draw_one,
                 trigger_zones: vec![Zone::Battlefield],

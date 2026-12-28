@@ -399,8 +399,20 @@ pub enum TriggerCondition {
     /// or not based on how it entered and then resolves regardless of any
     /// later tap (e.g. the land being tapped for mana in response).
     SelfEntersBattlefieldUntapped,
-    /// "When ~ dies".
+    /// "When ~ dies": a creature or planeswalker put into a graveyard from
+    /// the battlefield. The engine announces a death for those two types
+    /// only, so on an artifact, enchantment or land this never matches; the
+    /// sentence such a card prints is
+    /// [`Self::SelfPutIntoGraveyardFromBattlefield`].
     SelfDies,
+    /// "When ~ is put into a graveyard from the battlefield", whatever the
+    /// permanent's types when it goes (A1.5mm): Ichor Wellspring, Flagstones
+    /// of Trokair, and the Auras that return to their owner's hand. Matches
+    /// the permanent's own move, so not a move to exile, a hand or a library,
+    /// and once for an artifact that was a creature when it died. The source
+    /// is found under its old id; an effect that returns or exiles
+    /// `trig.source` acts on the card in the graveyard, if it is still there.
+    SelfPutIntoGraveyardFromBattlefield,
     /// "When ~ leaves the battlefield" (broader than SelfDies — fires
     /// on a move to ANY zone: graveyard, exile, hand, library). Fires
     /// from LKI for the pre-move id. The canonical consumer is a
@@ -678,6 +690,11 @@ impl TriggerCondition {
 
             SelfDies => matches!(event,
                 GameEvent::Dies { object_id } if *object_id == source),
+
+            SelfPutIntoGraveyardFromBattlefield => matches!(event,
+                GameEvent::ZoneChange {
+                    object_id, from: Zone::Battlefield, to: Zone::Graveyard(_), ..
+                } if *object_id == source),
 
             SelfLeavesBattlefield => matches!(event,
                 GameEvent::LeavesBattlefield { object_id, .. } if *object_id == source),
@@ -1724,6 +1741,37 @@ mod tests {
         // Does NOT fire on a plain Dies-only consumer's event shape.
         let dies = GameEvent::Dies { object_id: 7 };
         assert!(!TriggerCondition::SelfLeavesBattlefield.matches(&dies, 7, 0, &s));
+    }
+
+    #[test]
+    fn self_put_into_graveyard_from_battlefield_matches_that_move_only() {
+        use crate::events::MoveCause;
+        let s = GameState::new(2, 0);
+        let cond = TriggerCondition::SelfPutIntoGraveyardFromBattlefield;
+        let moved = |from, to| GameEvent::ZoneChange {
+            object_id: 7, from, to, new_id: 9, cause: MoveCause::StateBasedAction,
+        };
+        for owner in 0..2 {
+            let ev = moved(Zone::Battlefield, Zone::Graveyard(owner));
+            assert!(cond.matches(&ev, 7, 0, &s));
+            assert!(!cond.matches(&ev, 8, 0, &s), "another permanent's move");
+            assert!(!cond.matches(&ev, 9, 0, &s), "the card it became watches nothing");
+        }
+        for to in [Zone::Exile, Zone::Hand(0), Zone::Library(0)] {
+            assert!(!cond.matches(&moved(Zone::Battlefield, to), 7, 0, &s), "{to:?}");
+        }
+        for from in [Zone::Hand(0), Zone::Library(0), Zone::Stack] {
+            assert!(!cond.matches(&moved(from, Zone::Graveyard(0)), 7, 0, &s), "{from:?}");
+        }
+        // The same move's other events: a death and a departure are announced
+        // beside it, and the ability triggers once.
+        assert!(!cond.matches(&GameEvent::Dies { object_id: 7 }, 7, 0, &s));
+        assert!(!cond.matches(&GameEvent::LeavesBattlefield {
+            object_id: 7, destination: Zone::Graveyard(0) }, 7, 0, &s));
+        assert!(!cond.matches(&GameEvent::PutIntoGraveyard { object_id: 7, from: Zone::Battlefield }, 7, 0, &s));
+        // On an Aura it is the enchanted permanent's move.
+        let host = TriggerCondition::AttachedCreatureDoes { condition: Box::new(cond) };
+        assert!(!host.matches(&moved(Zone::Battlefield, Zone::Graveyard(0)), 7, 0, &s), "attached to nothing");
     }
 
     #[test]

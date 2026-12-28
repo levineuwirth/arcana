@@ -34,7 +34,8 @@ use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
     block_this_turn_reason, control_aura_reason, control_for_the_turn_reason, damage_recipient_reason,
-    damage_source_reason, dynamic_literal_reason, graveyard_whose_reason, once_each_turn_reason,
+    damage_source_reason, dynamic_literal_reason, graveyard_trigger_reason, graveyard_whose_reason,
+    once_each_turn_reason,
     permanent_card_reason, printed_keyword_reason, side_reason, single_graveyard_reason,
     static_block_reason, stub_reason_with_oracle, token_name_reason, type_mask_reason,
 };
@@ -386,6 +387,7 @@ fn outcomes_batched<'a>(
             .or_else(|| printed_keyword_reason(&oracle, &src))
             .or_else(|| block_this_turn_reason(&oracle, &src))
             .or_else(|| static_block_reason(&row.name, &oracle, &src))
+            .or_else(|| graveyard_trigger_reason(&row.name, &oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -700,6 +702,11 @@ fn verify_one(
     // Layer 3p: a plain "can't block" or "can't be blocked" static left out,
     // or installed by a trigger (A1.5mq).
     if let Some(reason) = static_block_reason(&row.name, oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3q: "put into a graveyard from the battlefield" written as a
+    // death, which an artifact, enchantment or land does not have (A1.5mm).
+    if let Some(reason) = graveyard_trigger_reason(&row.name, oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

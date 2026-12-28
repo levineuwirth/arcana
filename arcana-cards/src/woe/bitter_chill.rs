@@ -7,7 +7,7 @@
 //!  pay {1}. If you do, scry 1, then draw a card."
 //!
 //! ETB (id 1) taps the host and installs an `attached_dont_untap` marker.
-//! The leaves-battlefield payoff (id 2) is a SelfLeavesBattlefield trigger
+//! The graveyard payoff (id 2) is a SelfPutIntoGraveyardFromBattlefield trigger
 //! firing an `OptionalPayment` of {1}: on pay, scry 1 then draw a card.
 
 use arcana_core::actions::OptionalPaymentKind;
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfLeavesBattlefield,
+                trigger_condition: TriggerCondition::SelfPutIntoGraveyardFromBattlefield,
                 intervening_if: None,
                 effect: leaves_payoff,
                 trigger_zones: vec![Zone::Battlefield],
