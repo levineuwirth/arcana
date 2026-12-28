@@ -6,17 +6,19 @@
 //! "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two
 //!  permanents of their choice.)"
 //!
-//! The cast trigger is a GAP — there is no "when you cast this spell" trigger
-//! condition. Annihilator 2 is not in the usable KeywordAbility surface but is
-//! modeled as a SelfAttacks trigger making the defending player sacrifice two
-//! permanents (fully wired via Effect::Sacrifice).
+//! The cast trigger works from the stack (`script::is_own_cast`); "you may" is
+//! asked when it resolves. Annihilator 2 is modeled as a SelfAttacks trigger
+//! making the defending player sacrifice two permanents (`Effect::Sacrifice`).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -43,20 +45,37 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: triggered ability — "When you cast this spell, you may return target
-    // creature card from your graveyard to the battlefield." There is no cast
-    // trigger condition (no SelfCast / "when you cast this spell" variant), so it
-    // is omitted.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfAttacks,
-            intervening_if: None,
-            effect: annihilator_2,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: annihilator_2,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            // "When you cast this spell, you may return target creature card
+            // from your graveyard to the battlefield."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: may_return_creature,
+                trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Card {
+                        zone: Zone::Graveyard(0),
+                        filter: ObjectFilter::new()
+                            .with_types(TypeLine::CREATURE.into())
+                            .controlled_by(ControllerConstraint::You),
+                    },
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            }),
     )
 }
 
@@ -70,5 +89,22 @@ fn annihilator_2(
         player: defender,
         filter: ObjectFilter::permanent(),
         count: 2,
+    }]
+}
+
+/// "You may return target creature card from your graveyard to the
+/// battlefield."
+fn may_return_creature(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: *id }),
+        otherwise: None,
     }]
 }

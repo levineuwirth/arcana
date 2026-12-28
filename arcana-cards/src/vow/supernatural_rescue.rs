@@ -7,17 +7,20 @@
 //!  Enchant creature you control.
 //!  Enchanted creature gets +1/+2."
 //!
-//! The buff is the Holy Strength pattern (attached_pt +1/+2). The
-//! conditional flash and the cast-trigger tap are GAPs (cast trigger is
-//! not a Self*/ETB condition, and conditional flash is not expressible).
+//! The buff is the Holy Strength pattern (attached_pt +1/+2). The cast
+//! trigger works from the stack (`script::is_own_cast`). GAP: the
+//! conditional flash is not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,6 +53,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // "When you cast this spell, tap up to two target creatures you don't control."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: tap_targets,
+                trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::UpTo(2),
+                    controller: None,
+                }],
             }),
     )
 }
@@ -60,7 +79,6 @@ fn etb_install_pump(
     _: &CardRegistry,
 ) -> Vec<Effect> {
     // GAP: "flash as long as you control a Spirit" (conditional flash)
-    // GAP: cast-trigger "tap up to two target creatures you don't control"
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::attached_pt(
             trig.source,
@@ -69,4 +87,17 @@ fn etb_install_pump(
             Duration::WhileSourceOnBattlefield,
         ),
     }]
+}
+
+/// "When you cast this spell, tap up to two target creatures you don't
+/// control."
+fn tap_targets(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    trig.targets
+        .targets
+        .iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(Effect::Tap { target: *id }),
+            _ => None,
+        })
+        .collect()
 }

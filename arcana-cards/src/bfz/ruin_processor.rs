@@ -3,10 +3,12 @@
 //! Ruin Processor — `{7}` 7/8 colorless Eldrazi Processor.
 //! "When you cast this spell, you may put a card an opponent owns from exile into
 //! that player's graveyard. If you do, you gain 5 life."
-//! GAP: "SpellCast self" trigger not in catalog; using SelfEntersBattlefield as
-//! best-effort (fires on ETB rather than on cast).
-//! GAP: Moving a card an opponent owns from exile to their graveyard is not in the
-//! engine effect catalog; effect returns GainLife 5 as partial best-effort.
+//! GAP: no effect moves a chosen card an opponent owns from exile to that
+//! player's graveyard, or says whether it did for the "if you do" (A1.5np).
+//! Until there is one this file is an approximation, wrong twice: the trigger
+//! is on entering the battlefield and not on the cast (`script::is_own_cast`
+//! from the stack is the right condition), and it gains 5 life with no card
+//! moved.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -40,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: "when you cast this spell" trigger not in catalog; using ETB as closest
+                // GAP (A1.5np): on entering, not on the cast; see the header.
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
                 effect: on_cast_gain_life,

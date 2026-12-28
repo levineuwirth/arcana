@@ -5,17 +5,16 @@
 //! flying and vigilance."
 //!
 //! The flying + vigilance grant is two ETB-installed attached_keyword
-//! continuous effects (full). The cast-trigger "draw a card" fires when
-//! the Aura is cast (from the stack, not an ETB/host condition) and is
-//! not expressible in this template, so it is GAP'd. The "Commander
-//! enchantment" zone-tracking nuance is approximated as a normal
-//! creature enchant.
+//! continuous effects (full). The draw is a cast trigger from the stack
+//! (`script::is_own_cast`). The "Commander enchantment" zone-tracking
+//! nuance is approximated as a normal creature enchant.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
@@ -49,12 +48,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // "When you cast Taught by Serra, draw a card."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: draw_on_cast,
+                trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
 
 fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "When you cast Taught by Serra, draw a card" — cast trigger not expressible here.
     vec![
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::attached_keyword(
@@ -71,4 +79,9 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> V
             ),
         },
     ]
+}
+
+/// "When you cast Taught by Serra, draw a card."
+fn draw_on_cast(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

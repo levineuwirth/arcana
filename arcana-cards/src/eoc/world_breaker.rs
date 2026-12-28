@@ -8,13 +8,13 @@
 //! {2}{C}, Sacrifice a land: Return this card from your graveyard to your hand."
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(on_self_cast),
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: cast_exile_target,
                 trigger_zones: vec![Zone::Stack],
@@ -79,10 +79,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: return_from_graveyard,
             }),
     )
-}
-
-fn on_self_cast(event: &GameEvent, _state: &GameState, source: ObjectId) -> bool {
-    matches!(event, GameEvent::SpellCast { object_id, .. } if *object_id == source)
 }
 
 fn cast_exile_target(

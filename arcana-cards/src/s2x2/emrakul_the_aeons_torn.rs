@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(on_self_cast),
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: take_extra_turn,
                 trigger_zones: vec![Zone::Stack],
@@ -66,10 +66,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn on_self_cast(event: &GameEvent, _state: &GameState, source: ObjectId) -> bool {
-    matches!(event, GameEvent::SpellCast { object_id, .. } if *object_id == source)
 }
 
 fn take_extra_turn(

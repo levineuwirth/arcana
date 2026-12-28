@@ -5,12 +5,14 @@
 //!
 //! Flying is expressible. Annihilator 1 is modeled as its reminder text: when
 //! this creature attacks, the defending player sacrifices a permanent. The cast
-//! trigger and Evoke are GAP'd (no self-cast trigger scoping / no evoke cost).
+//! trigger works from the stack (`script::is_own_cast`). GAP: Evoke (no evoke
+//! cost).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -42,8 +44,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: "When you cast this spell, draw two cards" — no self-only cast
-            // trigger scoping; SpellCast{caster:You} would over-fire on every spell.
             // Annihilator 1 (reminder text): when this attacks, defending player
             // sacrifices a permanent of their choice.
             .with_triggered_ability(TriggeredAbilityDef {
@@ -54,6 +54,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            // "When you cast this spell, draw two cards."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: draw_two,
+                trigger_zones: vec![Zone::Stack],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
@@ -61,4 +71,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn annihilator_one(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(p) = trig.defending_player() else { return Vec::new(); };
     vec![Effect::Sacrifice { player: p, filter: ObjectFilter::permanent(), count: 1 }]
+}
+
+/// "When you cast this spell, draw two cards."
+fn draw_two(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 2 }]
 }

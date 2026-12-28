@@ -26,8 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(eldrazi);
 
-    let self_filter = ObjectFilter { name: Some(name), ..ObjectFilter::default() };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{R}{G}").expect("valid cost")),
@@ -45,13 +43,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(self_filter),
-                    caster: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: counter_each_colorless,
-                trigger_zones: vec![Zone::Battlefield, Zone::Stack],
+                trigger_zones: vec![Zone::Stack],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })

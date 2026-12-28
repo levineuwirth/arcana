@@ -5,9 +5,8 @@
 //! "When you cast this spell, return all cards named Demigod of Revenge
 //! from your graveyard to the battlefield."
 //!
-//! Flying + Haste are base keywords. The cast trigger is wired as a
-//! SpellCast (filtered to this card's name, caster = You) firing from the
-//! Stack zone. The effect — "return ALL cards named ~ from your graveyard
+//! Flying + Haste are base keywords. The cast trigger works from
+//! the stack (`script::is_own_cast`). The effect — "return ALL cards named ~ from your graveyard
 //! to the battlefield" — has no expressible primitive (no graveyard-all-
 //! return-by-name effect; Reanimate is a single non-named pick), so the
 //! body is GAP'd.
@@ -16,8 +15,8 @@ use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -31,8 +30,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit);
     subtypes.0.insert(avatar);
-
-    let self_name = reg.interner().lookup("Demigod of Revenge");
 
     let chars = Characteristics {
         name,
@@ -51,13 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SpellCast {
-                filter: Some(ObjectFilter {
-                    name: self_name,
-                    ..ObjectFilter::default()
-                }),
-                caster: ControllerConstraint::You,
-            },
+            trigger_condition: TriggerCondition::Custom(script::is_own_cast),
             intervening_if: None,
             effect: cast_return_all,
             trigger_zones: vec![Zone::Stack],
