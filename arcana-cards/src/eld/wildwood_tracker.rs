@@ -3,25 +3,25 @@
 //! Wildwood Tracker — `{G}` 1/1 green Elf Warrior. "Whenever this creature
 //! attacks or blocks, if you control another non-Human creature, this
 //! creature gets +1/+1 until end of turn."
-//!
-//! GAP: no intervening-if for "if you control another non-Human creature".
-//! Using two triggers (SelfAttacks + SelfBlocks not possible in one def).
-//! Emitting SelfAttacks only; the blocks half is dropped. GAP noted.
+//! Two triggers, one for attacking and one for blocking.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Wildwood Tracker");
+    reg.interner_mut().intern("Human");
     let elf = reg.interner_mut().intern("Elf");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -42,10 +42,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: only SelfAttacks; blocks half dropped; no intervening-if for non-Human check
                 trigger_condition: TriggerCondition::SelfAttacks,
-                intervening_if: None,
-                effect: on_attacks,
+                intervening_if: Some(if_another_non_human),
+                effect: pump_self,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SelfBlocks,
+                intervening_if: Some(if_another_non_human),
+                effect: pump_self,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -53,7 +61,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_attacks(
+/// "if you control another non-Human creature"
+fn if_another_non_human(s: &GameState, src: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
+    let human = reg.interner().lookup("Human");
+    let filter = ObjectFilter { not_subtypes: human.map(|h| vec![h]), ..ObjectFilter::creature() };
+    conditions::you_control_others_at_least(s, src, you, &filter, 1)
+}
+
+fn pump_self(
     _state: &GameState,
     trig: &PendingTrigger,
     _: &CardRegistry,

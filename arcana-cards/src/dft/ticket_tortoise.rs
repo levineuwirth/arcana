@@ -5,15 +5,17 @@
 //! When this creature enters, if an opponent controls more lands than you,
 //! you create a Treasure token.
 
+use arcana_core::conditions;
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,19 +36,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: intervening-if "an opponent controls more lands than you"
-            // has no land-count-comparison condition helper; trigger fires
-            // unconditionally.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
+                intervening_if: Some(if_an_opponent_has_more_lands),
                 effect: etb_treasure,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if an opponent controls more lands than you"
+fn if_an_opponent_has_more_lands(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::an_opponent_controls_more(s, you, &ObjectFilter::new().with_types(TypeLine::LAND.into()))
 }
 
 fn etb_treasure(

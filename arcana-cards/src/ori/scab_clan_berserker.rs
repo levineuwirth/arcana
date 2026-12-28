@@ -7,20 +7,20 @@
 //!
 //! Haste and Renown 1 are base keywords. The trigger fires on an
 //! opponent casting a noncreature spell and deals 2 damage to that
-//! player; the "if it is renowned" intervening-if has no conditions::
-//! predicate (renowned-state isn't exposed), so it is GAP'd to None.
+//! player.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,19 +46,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP (intervening-if): "if this creature is renowned" has no
-            // conditions:: predicate; the gate is dropped (None).
             trigger_condition: TriggerCondition::SpellCast {
                 filter: Some(ObjectFilter::new().without_types(TypeLine::CREATURE.into())),
                 caster: ControllerConstraint::Opponent,
             },
-            intervening_if: None,
+            intervening_if: Some(if_renowned),
             effect: damage_caster,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "if this creature is renowned"
+fn if_renowned(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_is_renowned(s, src)
 }
 
 fn damage_caster(

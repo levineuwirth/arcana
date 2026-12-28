@@ -1,9 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sigardian Savior — `{3}{W}{W}` 3/3 Angel with Flying.
-//! When it enters, return up to two target creature cards with mana value
-//! 2 or less from your graveyard to the battlefield. (The "if you cast it"
-//! cast-condition gate is not in the conditions surface and is GAP'd.)
+//! When it enters, if you cast it, return up to two target creature cards
+//! with mana value 2 or less from your graveyard to the battlefield.
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
@@ -15,7 +14,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -26,8 +25,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(angel);
 
-    // GAP: intervening-if "if you cast it" — cast-vs-otherwise gate has no
-    // conditions:: predicate; trigger fires whenever it enters.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}{W}").expect("valid cost")),
@@ -43,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
+            trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
             intervening_if: None,
             effect: return_two_creatures,
             trigger_zones: vec![Zone::Battlefield],

@@ -3,22 +3,18 @@
 //! Farsight Mask — `{5}` artifact (Mirrodin).
 //! "Whenever a source an opponent controls deals damage to you, if
 //! this artifact is untapped, you may draw a card."
-//!
-//! GAP: the intervening-if "if this artifact is untapped" has no
-//! `conditions::` predicate (no source-untapped check) — the trigger
-//! fires unconditionally. GAP: "you may" — the draw is modeled
-//! as mandatory (no optional-trigger prompt).
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,9 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
                     combat_only: false,
                 },
-                // GAP: "if this artifact is untapped" — no untapped-source
-                // conditions:: predicate available.
-                intervening_if: None,
+                intervening_if: Some(if_untapped),
                 effect: draw_a_card,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -52,11 +46,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if this artifact is untapped"
+fn if_untapped(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_is_untapped(s, src)
+}
+
 fn draw_a_card(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may draw a card" — modeled as a mandatory draw.
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        otherwise: None,
+    }]
 }

@@ -3,14 +3,13 @@
 //! Duelcraft Trainer — `{3}{W}` 3/3 Human Soldier with First strike.
 //! "Coven — At the beginning of combat on your turn, if you control three or
 //! more creatures with different powers, target creature you control gains
-//! double strike until end of turn." (the Coven "three or more creatures with
-//! different powers" intervening-if has no condition predicate — fires
-//! unconditionally; documented as a fidelity gap.)
+//! double strike until end of turn."
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -21,7 +20,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Phase;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -51,9 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 phase: Phase::Combat,
                 whose: ControllerConstraint::You,
             },
-            // GAP: intervening-if "three or more creatures with different
-            // powers" has no condition predicate; fires unconditionally.
-            intervening_if: None,
+            intervening_if: Some(if_coven),
             effect: grant_double_strike,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
@@ -66,6 +63,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             }],
         }),
     )
+}
+
+/// "if you control three or more creatures with different powers"
+fn if_coven(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::coven(s, you)
 }
 
 fn grant_double_strike(

@@ -5,17 +5,18 @@
 //! turn, this creature deals 3 damage to any target."
 //! The death trigger fires and deals 3 to any target.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,15 +40,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfDies,
-            // GAP: intervening-if "if 4 or more damage was dealt to it this turn"
-            // — no conditions:: helper exposes damage-dealt-to-source-this-turn.
-            intervening_if: None,
+            intervening_if: Some(if_dealt_four_damage),
             effect: deal_three,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement::any_target()],
         }),
     )
+}
+
+/// "if 4 or more damage was dealt to it this turn"
+fn if_dealt_four_damage(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_was_dealt_damage_at_least(s, src, 4)
 }
 
 fn deal_three(

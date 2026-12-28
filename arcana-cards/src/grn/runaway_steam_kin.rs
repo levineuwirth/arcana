@@ -5,9 +5,10 @@
 //! +1/+1 counters on it, put a +1/+1 counter on this creature.
 //! Remove three +1/+1 counters from this creature: Add {R}{R}{R}.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -17,7 +18,9 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, ManaColor, PlayerId, PtValue, SubtypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 use arcana_core::targets::ObjectFilter;
 
@@ -46,9 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: Some(ObjectFilter::new().with_colors(ColorSet::red())),
                     caster: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "if it has fewer than three +1/+1 counters"
-                // — no source_counters_at_most predicate in the catalog.
-                intervening_if: None,
+                intervening_if: Some(if_fewer_than_three),
                 effect: add_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -69,6 +70,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: add_rrr,
             }),
     )
+}
+
+/// "if this creature has fewer than three +1/+1 counters on it"
+fn if_fewer_than_three(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    !conditions::source_counters_at_least(s, src, CounterKind::PlusOnePlusOne, 3)
 }
 
 fn add_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

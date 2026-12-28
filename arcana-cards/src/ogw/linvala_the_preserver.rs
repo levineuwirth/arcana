@@ -4,26 +4,22 @@
 //!
 //! * Flying (keyword).
 //! * "When Linvala enters, if an opponent has more life than you, you
-//!   gain 5 life." ETB trigger gaining 5 life. GAP: the intervening-if
-//!   ("an opponent has more life than you") compares an opponent's life
-//!   to yours, which the listed `conditions::` predicates (fixed-N
-//!   comparisons only) can't express — left as `None`.
+//!   gain 5 life." ETB trigger gaining 5 life.
 //! * "When Linvala enters, if an opponent controls more creatures than
 //!   you, create a 3/3 white Angel creature token with flying." ETB
-//!   trigger minting the Angel token. GAP: same — the cross-player
-//!   creature-count comparison isn't expressible as an intervening-if.
+//!   trigger minting the Angel token.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{
-    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
-};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -50,9 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: intervening-if "if an opponent has more life than
-                // you" — no cross-player life comparison predicate.
-                intervening_if: None,
+                intervening_if: Some(if_an_opponent_has_more_life),
                 effect: gain_five,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -61,15 +55,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: intervening-if "if an opponent controls more
-                // creatures than you" — no cross-player count predicate.
-                intervening_if: None,
+                intervening_if: Some(if_an_opponent_has_more_creatures),
                 effect: make_angel,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if an opponent has more life than you"
+fn if_an_opponent_has_more_life(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::an_opponent_has_more_life(s, you)
+}
+
+/// "if an opponent controls more creatures than you"
+fn if_an_opponent_has_more_creatures(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::an_opponent_controls_more(s, you, &ObjectFilter::creature())
 }
 
 fn gain_five(

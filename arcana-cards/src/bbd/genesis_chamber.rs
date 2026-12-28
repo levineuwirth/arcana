@@ -5,13 +5,11 @@
 //! that creature's controller creates a 1/1 colorless Myr artifact
 //! creature token." ZoneChange trigger over nontoken creatures entering
 //! the battlefield; the token goes to the entering creature's controller.
-//! GAP: the intervening-if "if this artifact is untapped" has no
-//! conditions:: predicate (no source-untapped helper) — the trigger fires
-//! unconditionally.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -19,9 +17,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{
-    CardId, ColorSet, PtValue, SubtypeSet, TypeLine,
-};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,9 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     from: None,
                     to: Zone::Battlefield,
                 },
-                // GAP: intervening-if "if this artifact is untapped" — no
-                // source-untapped conditions:: predicate available.
-                intervening_if: None,
+                intervening_if: Some(if_untapped),
                 effect: make_myr,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -53,6 +47,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             },
         ),
     )
+}
+
+/// "if this artifact is untapped"
+fn if_untapped(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_is_untapped(s, src)
 }
 
 fn make_myr(
