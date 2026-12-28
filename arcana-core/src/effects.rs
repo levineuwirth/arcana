@@ -275,7 +275,9 @@ pub enum Effect {
     /// [`Self::CreateToken`] + [`Self::DelayedAction`] because the
     /// token id isn't visible to the resolver. The sacrifice is
     /// `DelayedAction::Sacrifice`'s: the creating player sacrifices the
-    /// token if they still control it (CR 701.21a).
+    /// token if they still control it (CR 701.21a). The delayed ability
+    /// is the resolving spell's, or the resolving ability's source's
+    /// (CR 603.7d, 603.7e); outside a resolution it is the token's own.
     CreateTokenSacEot { controller: PlayerId, token: TokenDefinition },
     /// Like [`Self::CreateToken`] but the token enters TAPPED (without
     /// attacking, and without firing "becomes tapped" triggers). Token
@@ -1100,11 +1102,15 @@ pub enum Effect {
     /// blink/flicker and dies-on-target rider family: "exile target
     /// creature, return it at the beginning of the next end step",
     /// "when that creature dies, …". Registers a [`DelayedTrigger`]
-    /// internally; `source` is the object the delayed action acts on,
-    /// which makes it the delayed trigger's source as well. That is right
-    /// when a permanent schedules something for itself ("sacrifice it at
-    /// end of combat"); for another object write
-    /// [`Self::DelayedActionOn`].
+    /// internally; `source` is the object the delayed action acts on.
+    /// The delayed trigger's source is the spell that is resolving, or
+    /// the source of the ability that is (CR 603.7d, 603.7e): the engine
+    /// takes it from the resolving stack entry, so `source` may be that
+    /// card ("sacrifice it at end of combat") or another object ("exile
+    /// target creature. Return it at the beginning of the next end
+    /// step"), which is then what [`Self::DelayedActionOn`] calls
+    /// `affected`. With [`DelayedWhen::ThisDies`] `source` is the object
+    /// watched and stays the trigger's source.
     /// (Does not cover "create a token, sacrifice it at end of turn"
     /// — the token id isn't available to the resolver; that stays a
     /// documented GAP.)
@@ -1120,7 +1126,9 @@ pub enum Effect {
     /// its owner's hand at end of combat" is the blocker's delayed ability,
     /// controlled by the blocker's controller, about the attacker. The
     /// engine also produces it, for the object a resolving ability found
-    /// its moved card became (CR 400.7e; A1.5bh, A1.5az).
+    /// its moved card became (CR 400.7e; A1.5bh, A1.5az). While a spell
+    /// or an ability resolves, `source` is read from the resolving stack
+    /// entry, as for [`Self::DelayedAction`].
     DelayedActionOn {
         source: ObjectId,
         affected: ObjectId,
@@ -2195,16 +2203,11 @@ impl Effect {
                 state.enter_battlefield(entry);
             }
             Effect::CreateTokenSacEot { controller, token } => {
-                use crate::triggers::{DelayedTrigger, TriggerCondition};
                 for new_id in create_token(state, *controller, token) {
-                    state.register_delayed_trigger(DelayedTrigger::one_shot(
-                        new_id, *controller,
-                        TriggerCondition::StepBegins {
-                            step: crate::turn::Step::End,
-                            whose: crate::targets::ControllerConstraint::Any,
-                        },
-                        delayed_sacrifice,
-                    ));
+                    let (source, affected) = delayed_parties(state, new_id, None, DelayedWhen::NextEndStep);
+                    install_delayed_action(
+                        state, source, affected, *controller,
+                        DelayedWhen::NextEndStep, DelayedAction::Sacrifice);
                 }
             }
             Effect::CreateCommodityToken { controller, kind, count } => {
@@ -2976,10 +2979,14 @@ impl Effect {
                     outcome.effect.execute(state);
                 }
             }
-            Effect::DelayedAction { source, controller, when, action } =>
-                install_delayed_action(state, *source, None, *controller, *when, *action),
-            Effect::DelayedActionOn { source, affected, controller, when, action } =>
-                install_delayed_action(state, *source, Some(*affected), *controller, *when, *action),
+            Effect::DelayedAction { source, controller, when, action } => {
+                let (source, affected) = delayed_parties(state, *source, None, *when);
+                install_delayed_action(state, source, affected, *controller, *when, *action)
+            }
+            Effect::DelayedActionOn { source, affected, controller, when, action } => {
+                let (source, affected) = delayed_parties(state, *source, Some(*affected), *when);
+                install_delayed_action(state, source, affected, *controller, *when, *action)
+            }
 
             Effect::NextCastThisTurn { controller, kind, rider } => {
                 if !valid_player(state, *controller) { return; }
@@ -3146,6 +3153,28 @@ fn each_cast_copy_your_token(
     }
 }
 
+/// Whose a delayed action is, and what it is done to, as it is installed.
+/// A delayed triggered ability made while a spell or an ability resolves
+/// has that spell, or that ability's source, as its source (CR 603.7d,
+/// 603.7e). `named` is what the effect wrote in its `source` slot: when
+/// that is another object, it is the object the action is done to, unless
+/// the effect named one. The two timings that watch their own source
+/// ([`DelayedWhen::ThisDies`], [`DelayedWhen::SelfResolvesToPermanent`])
+/// keep it, and so does an effect run outside a resolution.
+fn delayed_parties(
+    state: &GameState,
+    named: ObjectId,
+    affected: Option<ObjectId>,
+    when: DelayedWhen,
+) -> (ObjectId, Option<ObjectId>) {
+    let at_a_step = matches!(when,
+        DelayedWhen::NextEndStep | DelayedWhen::NextUpkeep | DelayedWhen::NextEndOfCombat);
+    match state.currently_resolving_source {
+        Some(by) if at_a_step && by != named => (by, Some(affected.unwrap_or(named))),
+        _ => (named, affected),
+    }
+}
+
 /// Install a delayed action (`Effect::DelayedAction` and, with the object
 /// it falls on, `Effect::DelayedActionOn`).
 fn install_delayed_action(
@@ -3191,8 +3220,9 @@ fn install_delayed_action(
 }
 
 // Fixed delayed-action callbacks for [`Effect::DelayedAction`]. Each
-// acts on the firing trigger's `source` (set to the scheduled object
-// id). Bare fns so they fit [`crate::triggers::EffectFn`].
+// acts on the firing trigger's `affected` object, or on its `source`
+// when the ability is about its own source. Bare fns so they fit
+// [`crate::triggers::EffectFn`].
 fn delayed_sacrifice(
     s: &GameState, pt: &crate::triggers::PendingTrigger,
     _r: &crate::registry::CardRegistry,
@@ -9171,6 +9201,69 @@ mod tests {
         };
         let due = (t.effect)(&s, &pt, &reg);
         assert!(matches!(due[..], [Effect::Tap { target }] if target == other), "{due:?}");
+    }
+
+    /// While a spell or an ability resolves, the delayed ability it makes
+    /// is its own (CR 603.7d, 603.7e): the engine reads the source from the
+    /// resolving stack entry, whatever object the effect wrote in the slot,
+    /// and that object is what the action is done to.
+    #[test]
+    fn a_delayed_ability_takes_its_source_from_what_is_resolving() {
+        use DelayedWhen::*;
+        let mut reg = crate::registry::CardRegistry::new();
+        let token = TokenDefinition {
+            name: reg.interner_mut().intern("Goblin"), colors: ColorSet::red(),
+            types: TypeLine::CREATURE.into(), subtypes: Default::default(),
+            power: Some(PtValue::Fixed(1)), toughness: Some(PtValue::Fixed(1)),
+            keywords: vec![], abilities: vec![],
+        };
+        let mut s = GameState::new(2, 0);
+        let maker = put_creature(&mut s, 1, Zone::Battlefield, 0, 3);
+        let other = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        let third = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        let delayed = |source, when| Effect::DelayedAction {
+            source, controller: 1, when, action: DelayedAction::Destroy,
+        };
+        fn made(s: &mut GameState) -> Vec<(ObjectId, PlayerId, Option<ObjectId>)> {
+            s.delayed_triggers.drain(..).map(|t| (t.source, t.controller, t.affected)).collect()
+        }
+
+        // Outside a resolution the slot is all there is to go by.
+        delayed(other, NextEndStep).execute(&mut s);
+        assert_eq!(made(&mut s), [(other, 1, None)]);
+
+        s.currently_resolving_source = Some(maker);
+        for when in [NextEndStep, NextUpkeep, NextEndOfCombat] { delayed(other, when).execute(&mut s); }
+        assert_eq!(made(&mut s), [(maker, 1, Some(other)); 3], "the maker's, about the other creature");
+        // About itself, it is as it was.
+        delayed(maker, NextEndStep).execute(&mut s);
+        assert_eq!(made(&mut s), [(maker, 1, None)]);
+        // "When that creature dies" watches the creature: it stays the source.
+        delayed(other, ThisDies).execute(&mut s);
+        assert_eq!(made(&mut s), [(other, 1, None)]);
+        // The object named apart: the source is still read from what resolves.
+        Effect::DelayedActionOn {
+            source: other, affected: third, controller: 1,
+            when: NextEndStep, action: DelayedAction::ReturnToHand,
+        }.execute(&mut s);
+        assert_eq!(made(&mut s), [(maker, 1, Some(third))]);
+        // A token to be sacrificed at the end step: the maker's ability, about the token.
+        Effect::CreateTokenSacEot { controller: 1, token }.execute(&mut s);
+        let token_id = s.objects.objects_in_zone(Zone::Battlefield).find(|o| o.is_token).unwrap().id;
+        assert!(matches!(s.delayed_triggers[..], [ref t] if t.fire_once && matches!(t.condition,
+            crate::triggers::TriggerCondition::StepBegins { step: crate::turn::Step::End, .. })));
+        let t = s.delayed_triggers[0].clone();
+        assert_eq!((t.source, t.controller, t.affected), (maker, 1, Some(token_id)));
+        let pt = crate::triggers::PendingTrigger {
+            source: t.source, trigger_id: 0, controller: t.controller,
+            trigger_event: GameEvent::StepBegins { step: crate::turn::Step::End },
+            targets: crate::targets::TargetSelection::new(),
+            effect_override: None,
+            intervening_if: None,
+            affected: t.affected,
+        };
+        let due = (t.effect)(&s, &pt, &reg);
+        assert!(matches!(due[..], [Effect::SacrificePermanent { target }] if target == token_id), "{due:?}");
     }
 
     #[test]

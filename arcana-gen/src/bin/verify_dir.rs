@@ -34,7 +34,7 @@ use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
     block_this_turn_reason, cast_trigger_reason, control_aura_reason, control_for_the_turn_reason,
-    damage_recipient_reason, damage_source_reason, delayed_source_reason, dynamic_literal_reason,
+    damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
     end_of_combat_reason,
     graveyard_trigger_reason,
     graveyard_whose_reason,
@@ -395,7 +395,6 @@ fn outcomes_batched<'a>(
             .or_else(|| cast_trigger_reason(&row.name, &oracle, &src))
             .or_else(|| end_of_combat_reason(&oracle, &src))
             .or_else(|| sacrifice_cost_reason(&oracle, &src))
-            .or_else(|| delayed_source_reason(&src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -729,11 +728,6 @@ fn verify_one(
     }
     // Layer 3t: a chosen sacrifice left out of a cost, or not the printed one (A1.5md).
     if let Some(reason) = sacrifice_cost_reason(oracle, source) {
-        return Ok(Outcome::Layer3Failed { reason });
-    }
-    // Layer 3u: a delayed ability at end of combat with another object in
-    // its source slot (A1.5ns part 2).
-    if let Some(reason) = delayed_source_reason(source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

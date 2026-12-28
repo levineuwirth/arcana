@@ -1178,28 +1178,6 @@ pub fn end_of_combat_reason(oracle: &str, source: &str) -> Option<String> {
     None
 }
 
-/// A delayed ability's source is the card whose ability made it (CR 603.7e;
-/// A1.5ns part 2). `Effect::DelayedAction` acts on its `source`, so one
-/// scheduled for the end of combat with another object in that slot ("destroy
-/// that creature at end of combat") makes the delayed ability that object's.
-/// The object goes in `Effect::DelayedActionOn`'s `affected`.
-pub fn delayed_source_reason(source: &str) -> Option<String> {
-    let clean = strip_comments(source);
-    for (at, _) in clean.match_indices("Effect::DelayedAction {") {
-        let body = &clean[at..];
-        let body = &body[..body.find('}').unwrap_or(body.len())];
-        if !body.contains("DelayedWhen::NextEndOfCombat") { continue; }
-        let Some(slot) = body.split("source:").nth(1) else { continue };
-        let slot = slot.split(',').next().unwrap_or(slot).trim();
-        if slot.ends_with(".source") { continue; }
-        return Some(format!("layer-3 delayed-source: `Effect::DelayedAction {{ source: {slot}, .. }}` at end of \
-            combat makes the delayed ability `{slot}`'s own — its source is the card that made it (CR 603.7e). \
-            For another object write `Effect::DelayedActionOn {{ source: <this card>.source, affected: {slot}, \
-            controller, when, action }}`"));
-    }
-    None
-}
-
 /// "Do this only once each turn" counts what the player does, and "This
 /// ability triggers only once each turn" counts the triggers (CR 603.2h;
 /// A1.5ko): one used for the other, or an action the player is not asked about.
@@ -2219,29 +2197,6 @@ mod tests {
             include_str!("../../arcana-cards/src/bfz/ruin_processor.rs")).is_some());
     }
 
-    /// At end of combat, the delayed ability's source is the card that made
-    /// it; another object goes in `DelayedActionOn`'s `affected`.
-    #[test]
-    fn a_delayed_ability_at_end_of_combat_names_its_own_card() {
-        let reason = delayed_source_reason;
-        let about = |effect: &str, slots: &str, when: &str| format!(
-            "let Some(blocked) = trig.other_combatant() else {{ return Vec::new(); }};\n    \
-             vec![Effect::{effect} {{\n        {slots}\n        controller: trig.controller,\n        \
-             when: DelayedWhen::{when},\n        action: DelayedAction::ReturnToHand,\n    }}]");
-        assert!(reason(&about("DelayedAction", "source: blocked,", "NextEndOfCombat"))
-            .is_some_and(|r| r.starts_with("layer-3 delayed-source:") && r.contains("affected: blocked")));
-        assert!(reason(&about("DelayedActionOn", "source: trig.source,\n        affected: blocked,", "NextEndOfCombat")).is_none());
-        // Its own sacrifice is its own delayed ability.
-        assert!(reason(&about("DelayedAction", "source: trig.source,", "NextEndOfCombat")).is_none());
-        assert!(reason(&about("DelayedAction", "source: ctx.source,", "NextEndOfCombat")).is_none());
-        // Only the end of combat is read here.
-        assert!(reason(&about("DelayedAction", "source: blocked,", "NextEndStep")).is_none());
-        // A comment is not the card.
-        assert!(reason(&format!("// Effect::DelayedAction {{ source: blocked, when: DelayedWhen::NextEndOfCombat }}\n{}",
-            about("DelayedActionOn", "source: trig.source,\n        affected: blocked,", "NextEndOfCombat"))).is_none());
-        // The catalog's own: Kaijin names itself, and the creature it blocked as the affected one.
-        assert!(reason(include_str!("../../arcana-cards/src/bok/kaijin_of_the_vanishing_touch.rs")).is_none());
-    }
 
     /// "At end of combat" is a delayed ability for the end of combat step, and
     /// "attacked or blocked this combat" asks about this combat.

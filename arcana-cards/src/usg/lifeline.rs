@@ -5,8 +5,8 @@
 //! return the first card to the battlefield under its owner's control at
 //! the beginning of the next end step."
 //!
-//! The return is scheduled on the card in the graveyard; it does nothing if
-//! the card has left by then.
+//! The delayed ability is Lifeline's, about the card in the graveyard; it
+//! does nothing if the card has left by then.
 
 use arcana_core::events::GameEvent;
 use arcana_core::effects::{DelayedWhen, Effect};
@@ -72,8 +72,10 @@ fn return_the_dead(
     let GameEvent::ZoneChange { new_id, .. } = &trig.trigger_event else {
         return Vec::new();
     };
-    vec![Effect::ScheduleDelayedEffect {
-        source: *new_id,
+    // The delayed ability is this permanent's (CR 603.7e), about that card.
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: trig.source,
+        affected: *new_id,
         controller: trig.controller,
         when: DelayedWhen::NextEndStep,
         effect: return_that_card,
@@ -85,8 +87,9 @@ fn return_that_card(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
     vec![Effect::ReturnFromGraveyardAs {
-        target: trig.source,
+        target: card,
         controller: None,
         tapped: false,
         transformed: false,

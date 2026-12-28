@@ -2,12 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Phytotitan — `{4}{G}{G}` 7/2 Plant Elemental.
 //! "When this creature dies, return it to the battlefield tapped under its owner's control at the beginning of their next upkeep."
-//! The return is scheduled via `ScheduleDelayedEffect` at the next
+//! The return is scheduled via `ScheduleDelayedEffectOn` at the next
 //! upkeep. The death re-ids the card, so the dies-trigger's id is the
-//! OLD battlefield id; the fresh graveyard id is recovered by name from
-//! the controller's graveyard at trigger resolution.
-//! GAP: "returns ... tapped" — no tapped variant of
-//! ReturnFromGraveyardToBattlefield; it returns untapped.
+//! OLD battlefield id, which stays the delayed ability's source
+//! (CR 603.7e); the fresh graveyard id is recovered by name from the
+//! controller's graveyard at trigger resolution and is what returns.
 //! GAP (narrow): printed timing is the OWNER'S next upkeep;
 //! DelayedWhen::NextUpkeep fires at the next upkeep that begins,
 //! whoever's turn it is.
@@ -76,8 +75,9 @@ fn on_dies(
     else {
         return Vec::new();
     };
-    vec![Effect::ScheduleDelayedEffect {
-        source: gy_id,
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: trig.source,
+        affected: gy_id,
         controller: trig.controller,
         when: DelayedWhen::NextUpkeep,
         effect: delayed_return,
@@ -85,13 +85,20 @@ fn on_dies(
 }
 
 /// "Return it to the battlefield ... at the beginning of their next
-/// upkeep." `pt.source` is the graveyard id captured at death; the
+/// upkeep." `pt.affected` is the graveyard id captured at death; the
 /// effect no-ops if the card has since left the graveyard.
-/// GAP: returns untapped (no tapped return-from-graveyard variant).
 fn delayed_return(
     _state: &GameState,
     pt: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: pt.source }]
+    let Some(card) = pt.affected else { return Vec::new(); };
+    vec![Effect::ReturnFromGraveyardAs {
+        target: card,
+        controller: None,
+        tapped: true,
+        transformed: false,
+        counters: Vec::new(),
+        becomes: Vec::new(),
+    }]
 }

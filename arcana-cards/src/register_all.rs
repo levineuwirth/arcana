@@ -693,7 +693,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::m15::mercurial_pretender::register(reg); n += 1;
     crate::m15::selfless_cathar::register(reg); n += 1;
     crate::m15::miner_s_bane::register(reg); n += 1;
-    crate::m15::phytotitan::register(reg); n += 1;
+    readers.push(crate::m15::phytotitan::register(reg)); n += 1;
     crate::m15::research_assistant::register(reg); n += 1;
     crate::m15::amphin_pathmage::register(reg); n += 1;
     crate::m15::zof_shade::register(reg); n += 1;
@@ -8751,7 +8751,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::con::lapse_of_certainty::register(reg); n += 1;
     crate::con::shard_convergence::register(reg); n += 1;
     crate::con::view_from_above::register(reg); n += 1;
-    crate::con::quenchable_fire::register(reg); n += 1;
+    readers.push(crate::con::quenchable_fire::register(reg)); n += 1;
     crate::con::wretched_banquet::register(reg); n += 1;
     crate::con::voices_from_the_void::register(reg); n += 1;
     crate::con::wild_leotau::register(reg); n += 1;
@@ -13442,7 +13442,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::eoe::scour_for_scrap::register(reg); n += 1;
     crate::eoe::space_time_anomaly::register(reg); n += 1;
     crate::eoe::squire_s_lightblade::register(reg); n += 1;
-    crate::eoe::systems_override::register(reg); n += 1;
+    readers.push(crate::eoe::systems_override::register(reg)); n += 1;
     crate::eoe::the_endstone::register(reg); n += 1;
     crate::eoe::thrumming_hivepool::register(reg); n += 1;
     readers.push(crate::eoe::virulent_silencer::register(reg)); n += 1;
