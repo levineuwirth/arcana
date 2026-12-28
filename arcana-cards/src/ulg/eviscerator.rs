@@ -3,11 +3,8 @@
 //! Eviscerator — `{3}{B}{B}` 5/5 Creature — Phyrexian Horror.
 //! Protection from white.
 //! When this creature enters, you lose 5 life.
-//!
-//! GAP (keyword): Protection is not in the usable KeywordAbility surface —
-//! emitted as `keywords: vec![]`.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -15,7 +12,7 @@ use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,7 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(5)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::White))],
         ..Default::default()
     };
 

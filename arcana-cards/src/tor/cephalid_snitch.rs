@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: MIT
 //! Cephalid Snitch — `{1}{U}` 1/1 blue Octopus Wizard.
 //! "Sacrifice this creature: Target creature loses protection from black until end of turn."
-//! GAP: "loses protection from black" — no Effect variant for removing a Protection keyword.
+//! The loss is a targeted `ContinuousEffect::remove_keyword` until end of turn.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -12,8 +13,8 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cephalid Snitch");
@@ -53,9 +54,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn lose_protection_black(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "loses protection from black" — no Effect variant for removing Protection.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::remove_keyword(
+            ctx.source,
+            *id,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+            Duration::EndOfTurn,
+        ),
+    }]
 }

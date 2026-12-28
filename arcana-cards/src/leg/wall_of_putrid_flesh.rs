@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Wall of Putrid Flesh — `{2}{B}` 2/4 Wall with Defender.
-//! "Protection from white" — GAP (Protection keyword not modeled).
+//! "Protection from white" — a keyword.
 //! "Prevent all damage that would be dealt to this creature by
 //! enchanted creatures" — GAP (static replacement, no trigger/cost).
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Wall of Putrid Flesh");
@@ -17,8 +17,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(wall);
 
-    // GAP: "Protection from white" — Protection is not an available
-    // KeywordAbility variant for this card class.
     // GAP: "Prevent all damage that would be dealt to this creature by
     // enchanted creatures" — pure static replacement, no triggered or
     // activated ability to attach.
@@ -30,7 +28,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Defender],
+        keywords: vec![
+            KeywordAbility::Defender,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        ],
         ..Default::default()
     };
 

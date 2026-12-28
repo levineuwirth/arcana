@@ -36,9 +36,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "{W}: gains protection from the color of your choice until end of
-    // turn" — Protection is not a supported KeywordAbility and there is no
-    // grant-protection Effect.
+    // GAP: "{W}: Jareth gains protection from the color of your choice until
+    // end of turn." — the color is chosen as this resolves.
+    // `Effect::ChooseColor` can give the chosen color's protection only to
+    // the creature an Aura is attached to
+    // (`AttachProtectionFromChosenColor`); nothing gives it to the source
+    // until end of turn.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {

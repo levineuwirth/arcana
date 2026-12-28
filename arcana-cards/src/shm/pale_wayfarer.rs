@@ -4,8 +4,7 @@
 //! creature gains protection from the color of its controller's choice until
 //! end of turn. ({Q} is the untap symbol.)"
 //!
-//! GAP: "protection from the color of its controller's choice" — player choice
-//! of color not expressible. Also {Q} untap cost not supported.
+//! The protection is left out: see the note at the effect. The {Q} untap cost has a note too.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -60,6 +59,11 @@ fn protection_gap(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "protection from color of controller's choice" not expressible.
+    // GAP: "gains protection from the color of its controller's choice until
+    // end of turn" — the color is chosen as this resolves.
+    // `Effect::ChooseColor` can give the chosen color's protection only to
+    // the creature an Aura is attached to
+    // (`AttachProtectionFromChosenColor`); nothing gives it to a target until
+    // end of turn.
     Vec::new()
 }

@@ -2,15 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Order of the Ebon Hand — `{B}{B}` 2/1 Cleric Knight.
 //!
-//! * "Protection from white" — GAP: Protection is not a usable
-//!   `KeywordAbility` variant in the demonstrated surface (`keywords:
-//!   vec![]`).
+//! * "Protection from white" — a keyword.
 //! * "{B}: This creature gains first strike until end of turn." — mana
 //!   activation granting first strike to itself.
 //! * "{B}{B}: This creature gets +1/+0 until end of turn." — mana
 //!   activation pumping itself +1/+0.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -19,7 +17,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Order of the Ebon Hand");
@@ -37,6 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::White))],
         ..Default::default()
     };
 

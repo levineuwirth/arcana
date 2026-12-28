@@ -53,8 +53,11 @@ fn resolve(
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: protection from a chosen color is not an expressible keyword;
-    // emit the +1/+1 counter only.
+    // GAP: "It gains protection from the color of your choice until end of
+    // turn." — the color is chosen as this resolves. `Effect::ChooseColor`
+    // can give the chosen color's protection only to the creature an Aura is
+    // attached to (`AttachProtectionFromChosenColor`); nothing gives it to a
+    // target until end of turn. Only the +1/+1 counter is put.
     vec![Effect::AddCounters {
         target: *id,
         kind: CounterKind::PlusOnePlusOne,

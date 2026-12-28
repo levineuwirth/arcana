@@ -49,8 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn gain_protection(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "you gain protection from the color of your choice until end of turn"
-    // — Protection is not a usable keyword, and there is no effect that grants a
-    // PLAYER protection from a chosen color.
+    // GAP: "you gain protection from the color of your choice until end of
+    // turn" — protection is a keyword of objects here; a player can't have
+    // it, and no effect asks for the color.
     Vec::new()
 }

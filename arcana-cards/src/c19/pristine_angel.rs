@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Pristine Angel — `{4}{W}{W}` 4/4 white Angel with Flying.
 //! "As long as this creature is untapped, it has protection from artifacts
-//!  and from each color." (static — GAP'd; protection is unsupported)
+//!  and from each color." (left out: see the note in `register`)
 //! "Whenever you cast a spell, you may untap this creature."
 //!
 //! The "may" untap is modeled as an unconditional untap of the source (the
@@ -38,9 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "as long as ~ is untapped, it has protection from artifacts
-    // and from each color" — protection keyword + untapped-conditional static
-    // are not expressible with the documented keyword/Effect surface.
+    // GAP: "As long as this creature is untapped, it has protection from
+    // artifacts and from each color." — `SourceCondition` has no untapped
+    // condition and `ProtectionQuality` has no artifact quality. Protection
+    // from each color alone is `ProtectionQuality::AnyColor`.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,

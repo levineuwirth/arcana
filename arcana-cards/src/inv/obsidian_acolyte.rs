@@ -4,11 +4,11 @@
 //! Protection from black.
 //! `{W}: Target creature gains protection from black until end of turn.`
 //!
-//! Protection (from a single color) is not in the usable KeywordAbility
-//! surface, so the static is GAP'd; the activated grant is likewise
-//! inexpressible (no protection-grant Effect), so it returns Vec::new().
+//! Protection from black is a keyword; the activated ability grants it with
+//! `Effect::GrantKeyword`.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -16,8 +16,8 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Obsidian Acolyte");
@@ -27,7 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(cleric);
 
-    // GAP: "Protection from black" — Protection keyword is not in the usable surface.
 
     let chars = Characteristics {
         name,
@@ -37,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))],
         ..Default::default()
     };
 
@@ -61,9 +60,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn grant_protection(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: granting "protection from black" is not an expressible Effect.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::GrantKeyword {
+        target: *id,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        duration: Duration::EndOfTurn,
+    }]
 }

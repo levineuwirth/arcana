@@ -4,15 +4,14 @@
 //! Protection from green; "At the beginning of each end step, if this
 //! creature dealt damage to an opponent this turn, put a +1/+1 counter on it."
 //!
-//! GAP (keyword): Protection from green is not in the usable KeywordAbility
-//! surface — emit `keywords: vec![]`.
+//! Protection from green is a keyword.
 //! GAP (trigger): the end-step trigger is gated by an intervening-if
 //! ("if this creature dealt damage to an opponent this turn"); there is no
 //! conditions:: predicate or trig accessor for "this source dealt damage to
 //! an opponent this turn", so the whole ability is omitted rather than
 //! firing unconditionally.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -22,7 +21,7 @@ use arcana_core::triggers::{
 };
 use arcana_core::turn::Step;
 use arcana_core::targets::ControllerConstraint;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Green))],
         ..Default::default()
     };
     reg.register(

@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Hand of Cruelty — `{B}{B}` 2/2 Human Samurai.
-//! "Protection from white" (not in the supported keyword surface — GAP'd).
+//! "Protection from white" (keyword).
 //! "Bushido 1" (parametrized keyword, supported).
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Hand of Cruelty");
@@ -18,7 +18,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(samurai);
 
-    // GAP (keyword): Protection from white is not in the supported KeywordAbility set.
 
     let chars = Characteristics {
         name,
@@ -28,7 +27,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Bushido(1)],
+        keywords: vec![
+            KeywordAbility::Bushido(1),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        ],
         ..Default::default()
     };
 

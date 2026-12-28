@@ -5,7 +5,7 @@
 //! "Tap five untapped Goblins you control: This creature deals 10 damage to
 //!  each creature and each player."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
@@ -16,10 +16,8 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
-// GAP (keyword): "Protection from red" is not in the usable KeywordAbility
-// surface for this shape (Protection is unavailable).
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Skirk Fire Marshal");
@@ -35,6 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))],
         ..Default::default()
     };
     reg.register(

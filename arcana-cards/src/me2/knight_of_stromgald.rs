@@ -6,11 +6,10 @@
 //! * `{B}`: This creature gains first strike until end of turn.
 //! * `{B}{B}`: This creature gets +1/+0 until end of turn.
 //!
-//! Protection from white has no usable `KeywordAbility` variant (Protection is
-//! outside the supported keyword surface), so it is GAP'd. Both pump-style
-//! activated abilities target the source itself.
+//! Protection from white is a keyword. Both pump-style activated abilities
+//! target the source itself.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -19,7 +18,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Knight of Stromgald");
@@ -37,9 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: "Protection from white" — Protection is not in the supported
-        // keyword surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::White))],
         ..Default::default()
     };
 

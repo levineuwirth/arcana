@@ -6,14 +6,14 @@
 //! This creature gets +1/+1 as long as an opponent controls a nontoken
 //! white permanent.
 //!
-//! Protection is not an available `KeywordAbility` variant for this card
-//! class, and the conditional static +1/+1 is a pure continuous static with
-//! no triggered/activated form. Both are GAP'd; the bones are emitted.
+//! Protection from red is a keyword. The conditional +1/+1 is left out: see the
+//! note in `register`.
 
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Beasts of Bogardan");
@@ -21,7 +21,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(beast);
 
-    // GAP: keyword — Protection from red is not an available KeywordAbility.
     // GAP: static — "+1/+1 as long as an opponent controls a nontoken white
     //      permanent" is a pure conditional continuous static.
     let chars = Characteristics {
@@ -32,6 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))],
         ..Default::default()
     };
 

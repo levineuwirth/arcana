@@ -2,13 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Dross Harvester — `{1}{B}{B}` 4/4 black Horror.
 //!
-//! * Protection from white. — GAP: Protection is not in the usable
-//!   `KeywordAbility` surface for this card class, so it is omitted
-//!   (`keywords: vec![]`).
+//! * Protection from white.
 //! * At the beginning of your end step, you lose 4 life.
 //! * Whenever a creature dies, you gain 2 life.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -18,7 +16,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,6 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::White))],
         ..Default::default()
     };
 

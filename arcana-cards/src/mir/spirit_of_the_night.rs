@@ -3,15 +3,15 @@
 //! Spirit of the Night — `{6}{B}{B}{B}` 6/5 Legendary Demon Spirit.
 //! Flying, trample, haste, protection from black.
 //! "Spirit of the Night has first strike as long as it's attacking."
-//! Protection from black is not an expressible KeywordAbility — GAP'd.
-//! The conditional "has first strike while attacking" is a static continuous
-//! ability (no trigger/cost) and not expressible here — GAP'd.
+//! The four keywords are printed; first strike is a printed static with
+//! `SourceCondition::Attacking`.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Spirit of the Night");
@@ -30,14 +30,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: Protection from black not an expressible KeywordAbility variant.
         keywords: vec![
             KeywordAbility::Flying,
             KeywordAbility::Trample,
             KeywordAbility::Haste,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
         ],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Attacking,
+            SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

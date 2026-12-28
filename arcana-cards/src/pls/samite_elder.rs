@@ -4,20 +4,22 @@
 //! `{T}: Creatures you control gain protection from the colors of
 //! target permanent you control until end of turn.`
 //!
-//! GAP: Protection keyword is not modeled. "protection from colors of
-//! target permanent" requires querying the target's colors, then
-//! granting protection from those colors — neither is in the catalog.
+//! The target's colors are read as the ability resolves, and each creature
+//! you control then gets one `Effect::GrantKeyword` for each of them.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetCount, TargetFilter,
-    TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -60,11 +62,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn protection_from_colors(
-    _state: &GameState,
-    _ctx: &ActivationContext,
+    state: &GameState,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Protection keyword not supported; color-querying a target
-    // permanent's colors is not in the script API.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let Some(colors) = state.compute_characteristics(*id).map(|c| c.colors) else {
+        return Vec::new();
+    };
+    let mine = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    let mut effects = Vec::new();
+    for creature in script::ids_matching(state, &mine, ctx.controller) {
+        for color in colors.iter() {
+            effects.push(Effect::GrantKeyword {
+                target: creature,
+                keyword: KeywordAbility::Protection(ProtectionQuality::Color(color)),
+                duration: Duration::EndOfTurn,
+            });
+        }
+    }
+    effects
 }

@@ -3,8 +3,8 @@
 //! Angelic Intervention — `{1}{W}` instant. "Target creature or
 //! planeswalker you control gains protection from colorless or from the
 //! color of your choice until end of turn. If it's a creature, put a
-//! +1/+1 counter on it." Protection is not a usable keyword; only the
-//! +1/+1 counter is emitted.
+//! +1/+1 counter on it." Only the +1/+1 counter is emitted: see the note at
+//! the effect.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -46,7 +46,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: protection from a chosen color/colorless is not a usable keyword.
+    // GAP: "gains protection from colorless or from the color of your choice
+    // until end of turn" — the color is chosen as this resolves.
+    // `Effect::ChooseColor` can give the chosen color's protection only to
+    // the creature an Aura is attached to
+    // (`AttachProtectionFromChosenColor`); nothing gives it to a target until
+    // end of turn. `ProtectionQuality` has no colorless quality either.
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };

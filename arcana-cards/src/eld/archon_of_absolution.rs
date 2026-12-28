@@ -1,19 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Archon of Absolution — `{3}{W}` 3/2 Archon with Flying.
-//! Protection from white and the attack-tax static are GAP'd.
+//! Protection from white is a keyword; the attack tax is a printed static
+//! [`ContinuousEffect::attack_tax`] of {1} for each attacker.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-
-// GAP: Protection from white — Protection keyword not in the usable
-// KeywordAbility surface for this generator.
-// GAP: static "Creatures can't attack you or planeswalkers you control
-// unless their controller pays {1} for each of those creatures" — an
-// attack-tax continuous effect, not a triggered/activated ability.
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Archon of Absolution");
@@ -29,9 +25,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![
+            KeywordAbility::Flying,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        ],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "Creatures can't attack you or planeswalkers you control unless their
+    // controller pays {1} for each of those creatures."
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::attack_tax(NULL_OBJECT_ID, 1, Duration::WhileSourceOnBattlefield),
+    ]))
 }

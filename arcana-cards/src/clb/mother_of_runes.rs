@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Mother of Runes — `{W}` 1/1 Creature — Human Cleric.
 //! `{T}: Target creature you control gains protection from the color of your choice until end of turn.`
-//! GAP: no Effect variant for "gains protection from a chosen color"; KeywordAbility::Protection
-//! with a chosen color parameter is not in the catalog. Emitting Vec::new().
+//! The protection is left out: see the note at the effect.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -60,7 +59,10 @@ fn grant_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no Effect variant for "gains protection from chosen color"
-    // KeywordAbility::Protection with color choice not modeled in catalog
+    // GAP: "gains protection from the color of your choice until end of turn"
+    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
+    // the chosen color's protection only to the creature an Aura is attached
+    // to (`AttachProtectionFromChosenColor`); nothing gives it to a target
+    // until end of turn.
     Vec::new()
 }

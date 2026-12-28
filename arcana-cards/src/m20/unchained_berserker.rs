@@ -4,16 +4,15 @@
 //! "Protection from white. This creature gets +2/+0 as long as it's
 //! attacking."
 //!
-//! GAP: Protection is not in the usable KeywordAbility surface for this
-//! card class — emitted `keywords: vec![]`.
-//! GAP (static): "+2/+0 as long as it's attacking" is a static
-//! continuous ability with a combat-status condition; no triggered or
-//! activated form expresses it.
+//! Protection from white is a keyword; the +2/+0 is a printed static with
+//! `SourceCondition::Attacking`.
 
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Unchained Berserker");
@@ -31,9 +30,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::White))],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Attacking,
+            SelfModification::ModifyPt { power: 2, toughness: 0 },
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

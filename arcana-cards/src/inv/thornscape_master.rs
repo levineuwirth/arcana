@@ -11,11 +11,8 @@
 //! fully wired. The second ability keeps its cost and target shape but its
 //! payload is GAP'd.
 //!
-//! GAP: "Target creature gains protection from the color of your choice
-//! until end of turn" — granting protection from a chosen color is not
-//! expressible with the documented effect surface (no protection-grant
-//! effect, no color-choice effect). The targeted ability is recorded with
-//! an empty payload.
+//! The protection is left out: see the note at the effect. The targeted
+//! ability is recorded with an empty payload.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -104,8 +101,10 @@ fn grant_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice until end of
-    // turn" — no protection-grant / color-choice effect in the documented
-    // surface.
+    // GAP: "gains protection from the color of your choice until end of turn"
+    // — the color is chosen as this resolves. `Effect::ChooseColor` can give
+    // the chosen color's protection only to the creature an Aura is attached
+    // to (`AttachProtectionFromChosenColor`); nothing gives it to a target
+    // until end of turn.
     Vec::new()
 }

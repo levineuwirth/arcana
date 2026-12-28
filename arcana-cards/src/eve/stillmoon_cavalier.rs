@@ -3,13 +3,12 @@
 //! Stillmoon Cavalier — `{1}{W/B}{W/B}` 2/1 Creature — Zombie Knight. B/W.
 //!
 //! Oracle:
-//! - "Protection from white and from black" — GAP: Protection is not an
-//!   expressible KeywordAbility / Effect.
+//! - "Protection from white and from black" — two keywords.
 //! - "{W/B}: This creature gains flying until end of turn." — activated grant.
 //! - "{W/B}: This creature gains first strike until end of turn." — activated.
 //! - "{W/B}{W/B}: This creature gets +1/+0 until end of turn." — activated pump.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -18,7 +17,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Stillmoon Cavalier");
@@ -35,8 +34,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: "Protection from white and from black" — Protection is not an
-        // expressible keyword/effect.
+        keywords: vec![
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        ],
         ..Default::default()
     };
     reg.register(

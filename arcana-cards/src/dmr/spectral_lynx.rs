@@ -5,12 +5,10 @@
 //! Protection from green
 //! {B}: Regenerate this creature.
 //!
-//! Decomposition: Protection is NOT in the usable keyword surface (no
-//! KeywordAbility::Protection variant), so `keywords: vec![]` and it is
-//! GAP'd. The regenerate activation → one `ActivatedAbilityDef` (mana-only
+//! Decomposition: protection from green is a keyword. The regenerate activation → one `ActivatedAbilityDef` (mana-only
 //! cost) emitting `Effect::Regenerate` on the source.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -18,7 +16,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Spectral Lynx");
@@ -35,9 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: keyword "Protection from green" — no KeywordAbility::Protection
-        // variant in the usable surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Green))],
         ..Default::default()
     };
     reg.register(

@@ -5,14 +5,13 @@
 //! When this creature enters, return target blue or red creature card
 //! from your graveyard to your hand.
 //!
-//! Flying is wired as a keyword. Protection from white is NOT a
-//! KeywordAbility variant (only the unit evergreens are available), so
-//! it is GAP'd. The ETB return is wired as a targeted triggered ability;
+//! Flying and protection from white are keywords.
+//! The ETB return is wired as a targeted triggered ability;
 //! the "blue OR red" color restriction has no OR-color ObjectFilter
 //! refinement, so the target filter is a creature card in your graveyard
 //! (the color-OR narrowing is a GAP).
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -23,7 +22,7 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,7 +31,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(angel);
 
-    // GAP: "protection from white" is not an available KeywordAbility variant.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{B}").expect("valid cost")),
@@ -41,7 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![
+            KeywordAbility::Flying,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        ],
         ..Default::default()
     };
 

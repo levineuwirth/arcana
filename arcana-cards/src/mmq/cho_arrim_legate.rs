@@ -3,12 +3,13 @@
 //! Cho-Arrim Legate — `{2}{W}` 1/2 Human Soldier.
 //! "If an opponent controls a Swamp and you control a Plains, you may cast this
 //! spell without paying its mana cost." (alternative-cost permission — GAP)
-//! "Protection from black" (keyword not in the usable surface — GAP)
+//! "Protection from black"
 
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cho-Arrim Legate");
@@ -26,8 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Protection from black is not in the usable KeywordAbility surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))],
         ..Default::default()
     };
 
