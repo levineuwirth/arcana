@@ -11,9 +11,7 @@
 //! Back (Avatar Roku, Legendary Creature — Avatar):
 //!   Firebending 4; {8}: Create a 4/4 red Dragon token with flying and firebending 4.
 //!
-//! Chapter I uses Effect::ImpulseExile (exile the top three, flagged playable
-//! from exile). Residual GAP: the play window is until end of THIS turn, not
-//! your NEXT turn (the standard one-turn impulse window).
+//! Chapter I uses Effect::ExileTopMayPlay.
 //! GAP: Chapter III "exile this Saga, then return it transformed" — modeled as
 //! in-place `Effect::Transform`; the engine cannot return a card from exile
 //! transformed, so Avatar Roku is the same object, with its lore counters, and
@@ -23,7 +21,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardFace, CardRegistry,
@@ -149,11 +147,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     // I — Exile the top three cards of your library; until end of your next turn
-    // you may play those cards. Modeled with Effect::ImpulseExile (exile top 3,
-    // flagged castable-from-exile).
-    // GAP (residual): the play window is until end of THIS turn, not your NEXT
-    // turn — ImpulseExile uses the standard one-turn impulse window.
-    vec![Effect::ImpulseExile { player: trig.controller, count: 3 }]
+    // you may play those cards.
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 3, until: PlayUntil::EndOfYourNextTurn }]
 }
 
 fn chapter_ii(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

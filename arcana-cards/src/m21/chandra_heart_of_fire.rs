@@ -18,7 +18,7 @@
 use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -106,7 +106,7 @@ fn plus_one_wheel(
             choice: DiscardChoice::ControllerChooses,
         });
     }
-    effects.push(Effect::ImpulseExile { player: ctx.controller, count: 3 });
+    effects.push(Effect::ExileTopMayPlay { player: ctx.controller, count: 3, until: PlayUntil::EndOfTurn });
     effects
 }
 

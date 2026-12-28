@@ -5,7 +5,7 @@
 //! graveyard on the bottom of your library. If you do, exile the top two
 //! cards of your library. You may play those cards this turn."
 //!
-//! The attack trigger fires; we model the payoff with `Effect::ImpulseExile`
+//! The attack trigger fires; we model the payoff with `Effect::ExileTopMayPlay`
 //! (exile the top two, playable this turn). The optional "put an instant or
 //! sorcery from your graveyard on the bottom" precondition has no expressible
 //! cost shape on a triggered ability, so it is GAP'd — the impulse is applied
@@ -13,7 +13,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -63,5 +63,5 @@ fn on_attack_impulse(
     // on the bottom of your library" precondition ("if you do") has no
     // expressible cost/choice shape here; applying the impulse-exile payoff
     // unconditionally as a best effort.
-    vec![Effect::ImpulseExile { player: trig.controller, count: 2 }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 2, until: PlayUntil::EndOfTurn }]
 }

@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Alania's Pathmaker — `{3}{R}` 4/2 red Otter Wizard. "When this
 //! creature enters, exile the top card of your library. Until the end
-//! of your next turn, you may play that card." The canonical impulse:
-//! exile the top card with play-permission. (`ImpulseExile`'s permission
-//! lapses at end of turn — the "end of your NEXT turn" extension is a
-//! documented fidelity gap.)
+//! of your next turn, you may play that card."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -55,5 +52,5 @@ fn etb_impulse_one(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: trig.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }

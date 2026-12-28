@@ -13,7 +13,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -61,8 +61,5 @@ fn wild_magic_surge(
 ) -> Vec<Effect> {
     // GAP: "roll a d20" band scaling (1 / 2 / 3 cards) — no die-roll
     // Effect exists; emit the minimum band (exile top card, may play it).
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

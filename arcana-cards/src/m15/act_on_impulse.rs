@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Act on Impulse — `{2}{R}` sorcery. "Exile the top three cards of
 //! your library. Until end of turn, you may play those cards." The
-//! archetypal impulse-draw: `Effect::ImpulseExile` moves the top three
+//! archetypal impulse-draw: `Effect::ExileTopMayPlay` moves the top three
 //! cards to exile and marks them playable until end of turn (casting
 //! still pays costs; lands need an available land play).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -38,5 +38,5 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: entry.controller, count: 3 }]
+    vec![Effect::ExileTopMayPlay { player: entry.controller, count: 3, until: PlayUntil::EndOfTurn }]
 }

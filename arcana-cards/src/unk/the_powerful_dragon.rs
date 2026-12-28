@@ -6,11 +6,11 @@
 //! * Flying, Mentor  (keyword line)
 //! * Whenever one or more +1/+1 counters are put on a creature you control,
 //!   exile the top card of your library. Until end of turn, you may play that
-//!   card.  (Triggered, wired via `Effect::ImpulseExile`.)
+//!   card.  (Triggered, wired via `Effect::ExileTopMayPlay`.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -64,5 +64,5 @@ fn impulse_top_card(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: trig.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

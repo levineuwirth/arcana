@@ -763,8 +763,9 @@ pub enum Effect {
 
     /// "Exile the top `count` cards of your library. You may cast them this
     /// turn": spells only, no lands. "You may play them" is
-    /// [`Self::ExileTopMayPlay`]. Many cards that say so still use this one,
-    /// and can't play a land they exile (A1.5nu).
+    /// [`Self::ExileTopMayPlay`]. The cards that say so and still use this
+    /// one, and can't play a land they exile, ask for more: one of the cards,
+    /// for no cost, for as long as something lasts (A1.5nu).
     ImpulseExile { player: PlayerId, count: u32 },
     /// "Exile the top `count` cards of your library. Until [`until`], you may
     /// play them" (Dark-Dweller Oracle, Warehouse Thief), a land among them
@@ -4958,17 +4959,9 @@ fn cascade_resolve(
 ) {
     if !valid_player(state, controller) { return; }
 
-    // Source mana value — read from the source stack entry's
-    // characteristics (for spells) or from the source object.
-    let source_mv = state.stack.iter()
-        .find(|e| e.id == source)
-        .and_then(|e| match &e.kind {
-            crate::stack::StackEntryKind::Spell { characteristics, .. } =>
-                characteristics.mana_cost.as_ref().map(|c| c.mana_value()),
-            _ => None,
-        })
-        .or_else(|| state.objects.get(source).map(|o| o.characteristics.mana_value()))
-        .unwrap_or(0);
+    // The spell's mana value, with its X (CR 202.3e), or the one it had on
+    // the stack if it has been countered since (CR 608.2h).
+    let source_mv = crate::script::mana_value_of(state, source);
 
     let mut other_exiled: Vec<ObjectId> = Vec::new();
     let mut hit: Option<ObjectId> = None;

@@ -10972,6 +10972,43 @@ mod tests {
         assert_eq!(s.player(0).library_top_to_bottom.len(), 2);
     }
 
+    /// A1.5nv — cascade looks for less than the spell's mana value, which is
+    /// the last it had if it was countered first (CR 702.85a, 608.2h), with
+    /// the X it was cast for (CR 202.3e).
+    #[test]
+    fn cascade_uses_the_mana_value_of_a_countered_spell() {
+        use crate::targets::{TargetChoice, TargetSelection};
+        for (x, countered) in [(None, false), (None, true), (Some(3), false), (Some(3), true)] {
+            let mut registry = CardRegistry::new();
+            let card = register_cascade_card(&mut registry);
+            let mut s = GameState::new(2, 0);
+            let four = Characteristics {
+                mana_cost: Some(crate::mana::ManaCost::parse("{3}{R}").unwrap()), ..cmc1_instant_chars()
+            };
+            seed_library(&mut s, 0, vec![four, cmc1_instant_chars()]);
+            // Mana value four either way: {3}{R}, or {X}{R} with X = 3.
+            let mut chars = registry.get(card).unwrap().base_characteristics.clone();
+            if x.is_some() { chars.mana_cost = Some(crate::mana::ManaCost::parse("{X}{R}").unwrap()); }
+            let id = s.allocate_object_id();
+            s.objects.insert(crate::objects::GameObject::new(id, 0, crate::zones::Zone::Hand(0), card, chars));
+            let mut targets = TargetSelection::new();
+            targets.targets.push(TargetChoice::Player(1));
+            let reqs = registry.get(card).unwrap().spell_ability.as_ref().unwrap().target_requirements.clone();
+            let cast_id = s.announce_spell_on_stack(id, 0, targets, vec![], x, reqs);
+            s.emit_spell_cast(cast_id);
+            run_sba_and_triggers(&mut s, &registry);
+            if countered {
+                crate::effects::Effect::Counter { target: cast_id }.execute(&mut s);
+                run_sba_and_triggers(&mut s, &registry);
+            }
+            assert_eq!((s.stack.len(), s.objects.contains(cast_id)), (2 - usize::from(countered), !countered));
+
+            resolve_top_of_stack(&mut s, &registry);
+            let hit = s.pending_cascade.as_ref().and_then(|p| s.objects.get(p.hit)).map(|o| o.characteristics.mana_value());
+            assert_eq!(hit, Some(1), "x {x:?}, countered: {countered}");
+        }
+    }
+
     /// A permanent of `controller`'s restricting the other player to
     /// sorcery timing, as Teferi, Time Raveler's static does (an
     /// enchantment here, so no loyalty rule removes it).

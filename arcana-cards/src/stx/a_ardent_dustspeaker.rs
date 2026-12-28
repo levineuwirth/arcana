@@ -7,7 +7,7 @@
 //! turn."
 //!
 //! We model the attack trigger and the impulse-exile payoff (exile the
-//! top two cards; you may play them this turn) via `Effect::ImpulseExile`.
+//! top two cards; you may play them this turn) via `Effect::ExileTopMayPlay`.
 //! The optional "put an instant or sorcery from your graveyard on the
 //! bottom of your library" prerequisite cost (and its "if you do" gate)
 //! is not expressible as an optional in-effect graveyard-to-library
@@ -16,7 +16,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -65,8 +65,5 @@ fn impulse_top_two(
     // graveyard on the bottom of your library" prerequisite (and the
     // "if you do" gate) is not expressible as an optional cost; the
     // impulse-exile payoff is emitted unconditionally as a best effort.
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 2,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 2, until: PlayUntil::EndOfTurn }]
 }

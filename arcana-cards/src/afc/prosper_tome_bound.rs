@@ -7,15 +7,13 @@
 //!   of your library. Until the end of your next turn, you may play that card.
 //! * Pact Boon — Whenever you play a card from exile, create a Treasure token.
 //!
-//! The Mystic Arcanum impulse maps to `Effect::ImpulseExile { count: 1 }`
-//! (exile top card, may play it) though the printed window is "until end of
-//! your next turn" while ImpulseExile is "until end of turn" — a fidelity
-//! GAP. Pact Boon has no matching trigger condition (there is no "whenever
-//! you play a card from exile" variant) and is GAP'd.
+//! Mystic Arcanum is `Effect::ExileTopMayPlay`. Pact Boon has no matching
+//! trigger condition (there is no "whenever you play a card from exile"
+//! variant) and is GAP'd.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -86,9 +84,7 @@ fn mystic_arcanum(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Fidelity GAP: printed window is "until the end of your next turn";
-    // ImpulseExile grants play-permission only until end of turn.
-    vec![Effect::ImpulseExile { player: trig.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }
 
 fn pact_boon(

@@ -24,6 +24,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.insert(warrior);
 
     let chars = Characteristics {
+        name,
         mana_cost: Some(ManaCost::parse("{5}{R}").expect("valid cost")),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
@@ -35,6 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let back_chars = Characteristics {
+        name: back_name,
         types: TypeLine::LAND.into(),
         ..Default::default()
     };

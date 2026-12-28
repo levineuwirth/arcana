@@ -35,7 +35,7 @@ scenarios/cards/adventuring-gear.yaml	bonus-stays-after-the-gear-leaves	fail	unt
 scenarios/cards/adventuring-gear.yaml	gear-destroyed-before-resolution	fail	untriaged	step 4 expect: cub power is Some(2), not 4; cub toughness is Some(2), not 4
 scenarios/cards/advocate-of-the-beast.yaml	removed-from-stack-when-controlling-no-beast	prompt	untriaged	step 0 pass_until: ChooseTargets asked of alice
 scenarios/cards/aeon-chronicler.yaml	suspend-draw-triggers-feed-power-and-toughness	unsupported	adapter	special
-scenarios/cards/aerial-caravan.yaml	played-exiled-cards-go-to-their-normal-zones	fail	untriaged	step 3 play_land: refused a legal move: PlayLand("exiled_plains")
+scenarios/cards/aerial-caravan.yaml	played-exiled-cards-go-to-their-normal-zones	partial	adapter	player.exile
 scenarios/cards/aerial-caravan.yaml	unplayed-exiled-card-remains-exiled-after-end-of-turn	partial	adapter	object.visible_to, player.exile
 scenarios/cards/aerial-predation.yaml	target-loses-flying-before-resolution-gains-no-life	fail	untriaged	step 4 expect: skyhunter zone is graveyard, not battlefield; skyhunter has flying; skyhunter power is Some(2), not 1; skyhunter toughness is Some(2), not 1; pir
 scenarios/cards/aesi-tyrant-of-gyre-strait.yaml	additional-land-plays-are-cumulative	fail	untriaged	step 2 play_land: refused a legal move: PlayLand("f2")
@@ -526,7 +526,7 @@ scenarios/cards/cosmos-charger.yaml	cost-reduction-applies-to-exiling-not-castin
 scenarios/cards/cosmos-charger.yaml	foretell-any-time-with-priority-on-opponents-turn	unsupported	adapter	special
 scenarios/cards/cosmos-charger.yaml	third-ability-only-functions-on-battlefield	unsupported	adapter	special
 scenarios/cards/cosmos-charger.yaml	two-or-more-cosmos-chargers-reduce-foretell-exile-cost-to-zero	unsupported	adapter	special
-scenarios/cards/count-on-luck.yaml	exiled-land-follows-timing-and-land-play-limit	fail	untriaged	step 10 play_land: refused a legal move: PlayLand("exiled_forest")
+scenarios/cards/count-on-luck.yaml	exiled-land-follows-timing-and-land-play-limit	partial	adapter	object.visible_to
 scenarios/cards/countermand.yaml	uncounterable-spell-still-resolves-and-controller-mills	fail	untriaged	step 5 expect: sphinx zone is graveyard, not stack; 0 on the stack, not 1; bob's graveyard has 5 cards, not 4
 scenarios/cards/countersquall.yaml	uncounterable-noncreature-spell-still-loses-life	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/courageous-goblin.yaml	losing-power-four-creature-before-resolution-still-resolves	fail	untriaged	step 5 expect: goblin power is Some(2), not 3; goblin lacks menace
@@ -1121,7 +1121,6 @@ scenarios/cards/greensleeves-maro-sorcerer.yaml	library-power-check-uses-land-co
 scenarios/cards/griffin-guide.yaml	simultaneous-destruction-triggers-griffin-token	unsupported	adapter	activate.x
 scenarios/cards/grinning-ignus.yaml	enters-trigger-prevents-immediate-activation-allowing-removal	fail	untriaged	step 4 illegal: accepted an illegal move: Activate(Play { card: "ignus", targets: None, pay: Some(["m4"]), x: None })
 scenarios/cards/grinning-ignus.yaml	mana-ability-resolves-immediately-and-respects-sorcery-timing	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "ignus", targets: None, pay: Some(["m1"]), x: None })
-scenarios/cards/grotag-night-runner.yaml	exiled-land-follows-timing-and-land-play-limit	fail	untriaged	step 18 play_land: refused a legal move: PlayLand("mountain_1")
 scenarios/cards/grotag-siege-runner.yaml	legal-target-destroyed-and-controller-dealt-damage	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "runner", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/grotag-siege-runner.yaml	target-loses-defender-before-resolution-and-deals-no-damage	fail	untriaged	step 5 expect: wall zone is graveyard, not battlefield; wall has defender; wall power is Some(0), not 1; wall toughness is Some(6), not 1; piranhas zone is grav
 scenarios/cards/groundbreaker.yaml	cast-on-opponents-turn-sacrificed-at-opponents-end-step	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "gb", targets: None, pay: None, x: None })
@@ -1293,7 +1292,6 @@ scenarios/cards/into-the-roil.yaml	kicked-also-draws-a-card	unsupported	adapter	
 scenarios/cards/into-the-roil.yaml	target-gains-hexproof-so-no-draw	unsupported	adapter	cast.kicked
 scenarios/cards/into-the-roil.yaml	target-leaves-so-no-draw	unsupported	adapter	cast.kicked
 scenarios/cards/invasive-species.yaml	choice-made-on-resolution-after-responses-with-no-response-to-choice	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
-scenarios/cards/irascible-wolverine.yaml	exiled-land-follows-timing-and-land-play-rules	fail	untriaged	step 11 play_land: refused a legal move: PlayLand("exiled_forest")
 scenarios/cards/irascible-wolverine.yaml	exiled-spell-requires-mana-and-normal-timing	partial	adapter	object.visible_to
 scenarios/cards/iroass-blessing.yaml	illegal-enchant-target-fails-to-resolve-and-does-not-trigger	fail	untriaged	step 12 expect: cub_b power is Some(2), not 3; cub_b toughness is Some(2), not 3
 scenarios/cards/iron-shield-elf.yaml	activate-while-already-tapped-grants-indestructible	fail	untriaged	step 4 expect: card_a zone is hand, not graveyard; elf zone is graveyard, not battlefield; elf tapped is false, not true
@@ -1364,7 +1362,7 @@ scenarios/cards/keldon-overseer.yaml	kicked-untaps-own-tapped-sick-creature-and-
 scenarios/cards/keldon-overseer.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kellan-planar-trailblazer.yaml	abilities-can-be-activated-with-wrong-type-and-do-nothing	fail	untriaged	step 3 expect: kellan power is Some(3), not 2; kellan toughness is Some(2), not 1; kellan has double strike
 scenarios/cards/kellan-planar-trailblazer.yaml	exiled-card-cannot-be-played-after-this-turn	partial	adapter	object.shown_to, object.visible_to
-scenarios/cards/kellan-planar-trailblazer.yaml	exiled-land-can-be-played-this-turn	fail	untriaged	step 7 play_land: refused a legal move: PlayLand("forest")
+scenarios/cards/kellan-planar-trailblazer.yaml	exiled-land-can-be-played-this-turn	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/kellan-planar-trailblazer.yaml	first-ability-becomes-detective-and-exiles-castable-spell	fail	untriaged	step 2 expect: kellan subtypes is [Faerie, Human, Scout], not [Detective, Faerie, Human]
 scenarios/cards/kellan-planar-trailblazer.yaml	granted-trigger-ignores-noncombat-and-planeswalker-damage	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/kellan-planar-trailblazer.yaml	no-duration-persists-across-turns-and-resets-on-zone-change	fail	untriaged	step 6 expect: kellan subtypes is [Faerie, Human, Scout], not [Faerie, Human, Rogue]
@@ -2858,7 +2856,7 @@ scenarios/core/cascade.yaml	cascade-hit-mandatory-additional-cost-required-and-r
 scenarios/core/cascade.yaml	cascade-hit-x-spell-must-choose-zero	unsupported	adapter	choices.illegal.casts of this shape
 scenarios/core/cascade.yaml	cascade-must-exile-but-casting-is-optional-declined-goes-to-bottom	prompt	untriaged	step 3 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	cascade-no-hit-exiles-entire-library-and-does-not-lose	partial	adapter	object.shown_to, object.visible_to
-scenarios/core/cascade.yaml	cascade-resolves-even-if-original-spell-is-countered	fail	untriaged	step 9 expect: 0 on the stack, not 1
+scenarios/core/cascade.yaml	cascade-resolves-even-if-original-spell-is-countered	prompt	untriaged	step 8 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	cascade-skips-lands-and-equal-or-greater-mv-casts-strictly-lesser-above-original	prompt	untriaged	step 3 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	cascading-into-another-cascade-spell-chains-before-resolving	prompt	untriaged	step 2 pass: YesNo asked of alice
 scenarios/core/cascade.yaml	dark-apostle-grants-cascade-to-next-noncreature-spell-only	fail	card	GAP in s40k/dark_apostle.rs: the cascade grant is missing
@@ -4057,10 +4055,7 @@ scenarios/templates/stack-library-zones-1.yaml	amrou-scout-may-fail-to-find	part
 scenarios/templates/stack-library-zones-1.yaml	chrome-companion-puts-opponents-noncreature-graveyard-card-on-owners-bottom	partial	adapter	object.visible_to
 scenarios/templates/stack-library-zones-1.yaml	chrome-companion-puts-own-graveyard-card-on-bottom	partial	adapter	object.visible_to
 scenarios/templates/stack-library-zones-1.yaml	pathmaker-empty-library-exiles-nothing-and-does-not-lose	partial	adapter	player.exile
-scenarios/templates/stack-library-zones-1.yaml	pathmaker-exiled-instant-cast-on-opponents-turn	fail	untriaged	step 4 cast: refused a legal move: Cast(Play { card: "stab", targets: Some(["goblin"]), pay: Some(["swamp"]), x: None })
-scenarios/templates/stack-library-zones-1.yaml	pathmaker-exiled-land-obeys-land-play-rules	fail	untriaged	step 9 play_land: refused a legal move: PlayLand("exiled_forest")
 scenarios/templates/stack-library-zones-1.yaml	pathmaker-exiles-top-card-face-up-and-lets-you-cast-it	partial	adapter	object.visible_to
-scenarios/templates/stack-library-zones-1.yaml	pathmaker-requires-mana-and-persists-through-next-turn-even-if-pathmaker-dies	fail	untriaged	step 11 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["forest_a", "mountain_a"]), x: None })
 scenarios/templates/stack-library-zones-1.yaml	quench-cannot-target-nonspell-ability-or-itself	unsupported	adapter	cast.targets by description
 scenarios/templates/stack-library-zones-1.yaml	quench-uncounterable-spell-still-resolves	fail	untriaged	step 4 expect: sphinx zone is graveyard, not battlefield
 scenarios/templates/stack-library-zones-2.yaml	avarax-cannot-search-opponents-library	partial	adapter	object.shown_to, object.visible_to

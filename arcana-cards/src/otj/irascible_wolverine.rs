@@ -7,13 +7,13 @@
 //! Plot {2}{R}
 //!
 //! Decomposition: the ETB impulse-exile → one `TriggeredAbilityDef`
-//! emitting `Effect::ImpulseExile { count: 1 }`. Plot is NOT in the
+//! emitting `Effect::ExileTopMayPlay`. Plot is NOT in the
 //! usable keyword surface (it's a cast-from-exile cost mechanic), so
 //! `keywords: vec![]` and the Plot line is GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -59,8 +59,5 @@ fn etb_impulse(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

@@ -7,7 +7,7 @@
 //!
 //! Trample is a base keyword. The combat-damage trigger is the canonical
 //! impulse: exile the top card with permission to play it this turn
-//! (`Effect::ImpulseExile`). Madness (an alternative cast on discard) is not
+//! (`Effect::ExileTopMayPlay`). Madness (an alternative cast on discard) is not
 //! in the supported keyword surface — recorded as a GAP.
 //!
 //! GAP: Madness {1}{R} (alternative cast on discard; not expressible).
@@ -15,7 +15,7 @@
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -68,8 +68,5 @@ fn impulse_one(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }
