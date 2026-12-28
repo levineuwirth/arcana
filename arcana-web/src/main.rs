@@ -198,7 +198,18 @@ struct AppState {
     suggesting: Arc<PerSeat>,
     /// Leave to work out a duel's suggestions, [`SUGGESTIONS_AT_ONCE`] of them.
     thinking: Arc<tokio::sync::Semaphore>,
+    /// How often a duel's socket asks its client whether it is still there:
+    /// [`SOCKET_KEEPALIVE`], or less in a test.
+    socket_keepalive: std::time::Duration,
 }
+
+/// How often a duel's socket pings its client and marks the seat seen. A
+/// client that has sent nothing between two of these, not even the answer to
+/// the ping, is gone without having said so (its network dropped): the socket
+/// is closed, which gives back its place among the seat's [`SEAT_SOCKETS`]
+/// and lets the seat go stale. Twenty seconds is a third of the default
+/// `MATCH_TIMEOUT_SECS`, so a seat with a live socket is never near it.
+const SOCKET_KEEPALIVE: std::time::Duration = std::time::Duration::from_secs(20);
 
 /// The most sockets one seat of a duel has open at once. Each is a task that
 /// asks the match for the seat's view whenever the match changes. A player
@@ -1571,17 +1582,32 @@ async fn match_ws_loop(mut socket: WebSocket, app: AppState, at: MatchRef) {
     if !push_match_state(&mut socket, &app, &at).await {
         return;
     }
-    // Keepalive: while this socket is open, mark the seat alive so the reaper
-    // (which times out silent seats) doesn't drop a connected-but-quiet client
-    // between game actions. Stops when the socket closes → the seat goes stale.
-    let mut keepalive = tokio::time::interval(std::time::Duration::from_secs(20));
+    // Keepalive: while this socket is open and its client answers, mark the
+    // seat alive so the reaper (which times out silent seats) doesn't drop a
+    // connected-but-quiet client between game actions. Stops when the socket
+    // closes → the seat goes stale.
+    //
+    // Each tick pings the client. A browser answers a ping by itself, so a
+    // client from which nothing has come since the tick before, a pong or
+    // any other frame, is not there any more, though its connection never
+    // closed: the socket is closed for it. The first tick is at once and
+    // has no tick before it.
+    let mut keepalive = tokio::time::interval(app.socket_keepalive);
+    let mut heard = true;
     loop {
         tokio::select! {
             _ = keepalive.tick() => {
+                if !heard {
+                    return;
+                }
                 // A match that went without a word to its sockets (finished,
                 // then cleared for a new lobby) is not waited on for ever.
                 if !lock_matches(&app.matches).touch(&at.code, at.seat) {
                     let _ = push_match_state(&mut socket, &app, &at).await;
+                    return;
+                }
+                heard = false;
+                if socket.send(Message::Ping(Default::default())).await.is_err() {
                     return;
                 }
             }
@@ -1598,7 +1624,8 @@ async fn match_ws_loop(mut socket: WebSocket, app: AppState, at: MatchRef) {
             incoming = socket.recv() => match incoming {
                 Some(Ok(Message::Close(_))) | None => return,
                 Some(Err(_)) => return,
-                Some(Ok(_)) => {}                            // client frames ignored
+                // Client frames are ignored, but each says the client is there.
+                Some(Ok(_)) => heard = true,
             },
         }
     }
@@ -2203,6 +2230,7 @@ fn build_state(
         sockets: Arc::default(),
         suggesting: Arc::default(),
         thinking: Arc::new(tokio::sync::Semaphore::new(SUGGESTIONS_AT_ONCE)),
+        socket_keepalive: SOCKET_KEEPALIVE,
     }
 }
 
@@ -3673,5 +3701,79 @@ mod http_tests {
         assert!(reopened.is_some(), "a closed socket gave its place back");
         refused().await.expect("and the seat is at its share again");
         assert_eq!(state.sockets.0.lock().unwrap().values().sum::<usize>(), SEAT_SOCKETS + 1, "four of the host's and the guest's one");
+    }
+
+    /// A raw client on an open socket that reads what the server sends and,
+    /// while `answers` is set, answers each ping as a browser does. It ends
+    /// when the server closes the connection.
+    fn raw_client(mut tcp: tokio::net::TcpStream, answers: Arc<std::sync::atomic::AtomicBool>) -> tokio::task::JoinHandle<()> {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        tokio::spawn(async move {
+            loop {
+                let mut head = [0u8; 2];
+                if tcp.read_exact(&mut head).await.is_err() { return; }
+                let len = match head[1] & 0x7f {
+                    126 => match tcp.read_u16().await { Ok(n) => n as u64, Err(_) => return },
+                    127 => match tcp.read_u64().await { Ok(n) => n, Err(_) => return },
+                    n => n as u64,
+                };
+                let mut payload = vec![0u8; len as usize];
+                if tcp.read_exact(&mut payload).await.is_err() { return; }
+                let ping = head[0] & 0x0f == 0x9;
+                if ping && answers.load(std::sync::atomic::Ordering::SeqCst) {
+                    // A pong with the ping's payload, masked with zeros.
+                    let mut pong = vec![0x8a, 0x80 | payload.len() as u8, 0, 0, 0, 0];
+                    pong.extend(&payload);
+                    if tcp.write_all(&pong).await.is_err() { return; }
+                }
+            }
+        })
+    }
+
+    /// A socket whose client is gone without closing it (its network
+    /// dropped) is closed at the keepalive after the one it did not answer:
+    /// its place comes back and its seat goes stale. One that answers stays.
+    #[tokio::test]
+    async fn a_socket_whose_client_stopped_answering_is_closed() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        use std::time::Duration;
+        let (_s, state, [host, guest]) = duel("half-open").await;
+        let code = host[6..10].to_string();
+        let period = Duration::from_millis(150);
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn({
+            let app = router(AppState { socket_keepalive: period, ..state.clone() });
+            async move { axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await.unwrap() }
+        });
+        let open = |seat: PlayerId| state.sockets.0.lock().unwrap().get(&(code.clone(), seat)).copied().unwrap_or(0);
+        let mut clients = Vec::new();
+        for at in [&host, &guest] {
+            let (tcp, head) = ask_socket(addr, at).await;
+            assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+            let answers = Arc::new(AtomicBool::new(true));
+            clients.push((raw_client(tcp, answers.clone()), answers));
+        }
+        // A second socket on the host's seat, whose client never answers.
+        let (silent, head) = ask_socket(addr, &host).await;
+        assert!(head.starts_with("HTTP/1.1 101"), "{head}");
+        assert_eq!((open(0), open(1)), (2, 1));
+
+        // Many keepalives on: the silent one is closed and its place is back;
+        // the two that answer are open, and both seats have been seen.
+        tokio::time::sleep(period * 8).await;
+        assert_eq!((open(0), open(1)), (1, 1), "the socket that never answered was closed, the others were not");
+        assert!(clients.iter().all(|(task, _)| !task.is_finished()), "a client that answers keeps its socket");
+        assert!(lock_matches(&state.matches).reap_stale(period * 4).is_empty(), "both seats are seen");
+
+        // The guest's client stops answering, its connection still open: the
+        // socket is closed, and nothing speaks for the seat any more.
+        clients[1].1.store(false, Ordering::SeqCst);
+        tokio::time::timeout(period * 20, &mut clients[1].0).await.expect("the server closed the guest's socket").unwrap();
+        assert_eq!((open(0), open(1)), (1, 0), "the guest's place came back");
+        tokio::time::sleep(period * 8).await;
+        assert!(!clients[0].0.is_finished(), "the host's socket is still open");
+        assert_eq!(lock_matches(&state.matches).reap_stale(period * 4), vec![code.clone()], "the guest's seat went stale");
+        drop(silent);
     }
 }
