@@ -202,6 +202,16 @@ pub struct GameState {
     /// assign ownership/control of copies to the resolving player per CR 707.10
     /// even when the resolving entry is an ability with no arena object.
     pub currently_resolving_controller: Option<PlayerId>,
+    /// Source of the currently resolving stack entry: the spell itself, or
+    /// the object whose ability it is. Set and cleared alongside
+    /// [`Self::currently_resolving`]. A delayed triggered ability made
+    /// while it resolves has this source (CR 603.7d, 603.7e).
+    pub currently_resolving_source: Option<ObjectId>,
+    /// How long [`Self::event_log`] was when the resolving stack entry
+    /// began to resolve: what it has moved since is read from there
+    /// ([`Self::moved_in_this_resolution`]). Kept while the resolution is
+    /// parked on a choice, cleared when its last effect is done.
+    pub(crate) resolution_began_at: Option<usize>,
     /// Follow-up semantics for the current [`Self::pending_choice`]
     /// when it's a [`crate::actions::ChoiceKind::PickCards`]. The
     /// effect that pushed the choice fills this slot; the dispatcher
@@ -420,6 +430,8 @@ impl GameState {
             entry_continuations: Default::default(),
             currently_resolving: None,
             currently_resolving_controller: None,
+            currently_resolving_source: None,
+            resolution_began_at: None,
             pending_choice_follow_up: None,
             lki: BTreeMap::new(),
             lki_held: BTreeMap::new(),
@@ -672,6 +684,27 @@ impl GameState {
         self.objects.get(id).or_else(|| self.lki(id))
     }
 
+    /// CR 400.7j: "If an effect causes an object to move to a public zone,
+    /// other parts of that effect can find that object." The object `old`
+    /// became when the spell or ability now resolving moved it to the
+    /// battlefield, a graveyard or exile, if that object is still there.
+    ///
+    /// `None` for an id that still names an object, for a card that went
+    /// to a hand or a library, and for one that has left the zone it was
+    /// moved to: it is a new object again there, even if it has come back
+    /// (CR 400.7). `None` for a token, which cannot move again once it has
+    /// left the battlefield (CR 111.8), and outside a resolution.
+    pub(crate) fn moved_in_this_resolution(&self, old: ObjectId) -> Option<ObjectId> {
+        let began = self.resolution_began_at?;
+        if self.objects.get(old).is_some() { return None; }
+        let (new, to) = self.event_log.get(began..)?.iter().find_map(|e| match e {
+            GameEvent::ZoneChange { object_id, new_id, to, .. } if *object_id == old => Some((*new_id, *to)),
+            _ => None,
+        })?;
+        let public = matches!(to, Zone::Battlefield | Zone::Graveyard(_) | Zone::Exile);
+        self.objects.get(new).filter(|o| public && o.zone == to && !o.is_token).map(|o| o.id)
+    }
+
     /// Was the spell with stack id `spell` kicked (CR 702.33d)? Answered
     /// from the record made when it was cast, so it does not change when
     /// the spell is countered or resolves: the spell's object is then read
@@ -705,7 +738,11 @@ impl GameState {
     }
 
     /// Drop [`Self::lki_held`] once nothing can read it: no stack
-    /// entry, no queued trigger, no parked resolution or choice.
+    /// entry, no queued trigger, no parked resolution or choice. The
+    /// source of a delayed triggered ability that is still waiting is
+    /// kept: a spell that resolved, or a permanent that left, is still
+    /// what that ability is an ability of when it goes on the stack
+    /// (CR 603.7d, 603.7e, 113.7a).
     pub fn release_held_lki(&mut self) {
         if self.stack_is_empty()
             && self.pending_trigger_queue.is_empty()
@@ -713,12 +750,17 @@ impl GameState {
             && self.pending_resolution.is_none()
             && self.pending_choice.is_none()
         {
-            self.lki_held.clear();
+            if self.delayed_triggers.is_empty() {
+                self.lki_held.clear();
+            } else if !self.lki_held.is_empty() {
+                let waiting = &self.delayed_triggers;
+                self.lki_held.retain(|id, _| waiting.iter().any(|t| t.source == *id));
+            }
             // The effective snapshots go with the raw ones they sit
             // beside; this sweep's moves are still being read.
             if !self.departed_characteristics.is_empty() {
-                let lki = &self.lki;
-                self.departed_characteristics.retain(|id, _| lki.contains_key(id));
+                let (lki, held) = (&self.lki, &self.lki_held);
+                self.departed_characteristics.retain(|id, _| lki.contains_key(id) || held.contains_key(id));
                 if self.continuous_effects.left_without_abilities() { self.forget_lost_abilities(); }
             }
         }
@@ -2177,6 +2219,38 @@ mod tests {
     }
 
     // --- printed abilities (A1.5iw) ------------------------------------------
+
+    /// What a delayed ability is an ability of is remembered while that
+    /// ability waits, and no longer (CR 603.7d, 603.7e): a permanent that
+    /// left, a spell that resolved. Nothing else outlives the release.
+    #[test]
+    fn the_source_of_a_waiting_delayed_ability_is_remembered() {
+        use crate::objects::{Characteristics, GameObject};
+        use crate::triggers::{DelayedTrigger, PendingTrigger, TriggerCondition};
+        fn nothing(_: &GameState, _: &PendingTrigger, _: &crate::registry::CardRegistry) -> Vec<crate::effects::Effect> {
+            Vec::new()
+        }
+        let mut s = GameState::new(2, 0);
+        let [maker, other] = [(); 2].map(|_| {
+            let id = s.allocate_object_id();
+            let types = crate::types::TypeLine::CREATURE.into();
+            s.objects.insert(GameObject::new(id, 0, Zone::Battlefield, 1, Characteristics { types, ..Default::default() }));
+            id
+        });
+        s.register_delayed_trigger(DelayedTrigger::one_shot(maker, 0, TriggerCondition::StepBegins {
+            step: crate::turn::Step::End, whose: crate::targets::ControllerConstraint::Any }, nothing));
+        for id in [maker, other] {
+            s.move_object_to_zone(id, Zone::Graveyard(0), crate::events::MoveCause::StateBasedAction).unwrap();
+        }
+        s.retire_lki();
+        s.release_held_lki();
+        assert!(s.lki(maker).is_some(), "its delayed ability is still to come");
+        assert!(s.lki(other).is_none(), "nothing reads this one");
+        assert!(s.objects.get(maker).is_none(), "and it names no object");
+        s.delayed_triggers.clear();
+        s.release_held_lki();
+        assert!(s.lki(maker).is_none(), "forgotten once the ability is gone");
+    }
 
     /// The list's flag is up while something may have lost its printed
     /// abilities: while an effect can take them, and while a permanent is

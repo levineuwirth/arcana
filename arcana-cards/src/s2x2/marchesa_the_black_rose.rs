@@ -77,8 +77,10 @@ fn reanimate_counter_creature(
     let GameEvent::ZoneChange { new_id, .. } = &trig.trigger_event else {
         return Vec::new();
     };
-    vec![Effect::ScheduleDelayedEffect {
-        source: *new_id,
+    // The delayed ability is this permanent's (CR 603.7e), about that card.
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: trig.source,
+        affected: *new_id,
         controller: trig.controller,
         when: DelayedWhen::NextEndStep,
         effect: return_that_card,
@@ -86,8 +88,9 @@ fn reanimate_counter_creature(
 }
 
 fn return_that_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
     vec![Effect::ReturnFromGraveyardAs {
-        target: trig.source,
+        target: card,
         controller: Some(trig.controller),
         tapped: false,
         transformed: false,

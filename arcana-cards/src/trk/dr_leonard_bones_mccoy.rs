@@ -155,6 +155,10 @@ fn on_chosen_creature_dies(
     }) else {
         return Vec::new();
     };
+    // GAP: the delayed ability should be Dr. McCoy's (CR 603.7e). It is
+    // made here by a floating trigger, which watches its own source (the
+    // chosen creature) and so cannot keep the card that made it; the card
+    // in the graveyard stays in the source slot, which the return reads.
     vec![Effect::ScheduleDelayedEffect {
         source: gy_id,
         controller: trig.controller,

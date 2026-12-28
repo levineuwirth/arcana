@@ -72,8 +72,10 @@ fn resolve(state: &GameState, entry: &StackEntry, reg: &CardRegistry) -> Vec<Eff
             kind: CounterKind::Charge,
             count: 10,
         });
-        effects.push(Effect::ScheduleDelayedEffect {
-            source: id,
+        // The delayed ability is this spell's (CR 603.7d), about the permanent.
+        effects.push(Effect::ScheduleDelayedEffectOn {
+            source: entry.source,
+            affected: id,
             controller: entry.controller,
             when: DelayedWhen::NextEndStep,
             effect: remove_ten_charge_counters,
@@ -87,8 +89,9 @@ fn remove_ten_charge_counters(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let Some(permanent) = trig.affected else { return Vec::new(); };
     vec![Effect::RemoveCounters {
-        target: trig.source,
+        target: permanent,
         kind: CounterKind::Charge,
         count: 10,
     }]
