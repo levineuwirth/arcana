@@ -206,6 +206,24 @@ function tile(info) {
   el.addEventListener("focus", () => { previewCard(info); reachTile(el); });
   return Arcana.asButton(el, tileLabel(info, have ? have.count : 0));
 }
+/** The count on the tile of card `id`, if it is among the cards found, set to
+ *  what the deck has now: its badge and its words, and nothing else of it. The
+ *  tile stays the element it was, so the keyboard stays where it is. */
+function recount(id) {
+  const el = document.querySelector('#results .ac-card[data-card-id="' + id + '"]');
+  const info = el && (window._lastResults || []).find((c) => c.id === id);
+  if (!info) return;
+  const have = main.get(id), n = have ? have.count : 0, frame = el.querySelector(".ac-frame");
+  let badge = frame.querySelector(".ac-count");
+  if (n && !badge) {
+    // Where Arcana.renderCard puts it: after the power and toughness, or the art.
+    badge = document.createElement("div"); badge.className = "ac-count";
+    const before = frame.querySelector(".ac-pt") || frame.firstElementChild;
+    if (before) before.after(badge); else frame.appendChild(badge);
+  }
+  if (badge) { if (n) badge.textContent = n; else badge.remove(); }
+  el.setAttribute("aria-label", tileLabel(info, n));
+}
 /** A tile in words: what its picture shows, and how many the deck has. */
 function tileLabel(info, count) {
   const said = [info.name, info.type_line];
@@ -232,12 +250,20 @@ function moveInResults(e) {
 }
 
 // ---- deck ops (generic over a map: main or side) ----
-function addCard(m, info) { const e = m.get(info.id); if (e) e.count++; else m.set(info.id, { info, count: 1 }); render(); }
-function setCount(m, id, n) { const e = m.get(id); if (!e) return; e.count = n; if (e.count <= 0) m.delete(id); render(); }
-function moveCard(from, to, info) { setCountSilent(from, info.id, (from.get(info.id) ? from.get(info.id).count : 0) - 1); addCardSilent(to, info); render(); }
+function addCard(m, info) { const e = m.get(info.id); if (e) e.count++; else m.set(info.id, { info, count: 1 }); counted(info.id); }
+function setCount(m, id, n) { const e = m.get(id); if (!e) return; e.count = n; if (e.count <= 0) m.delete(id); counted(id); }
+function moveCard(from, to, info) { setCountSilent(from, info.id, (from.get(info.id) ? from.get(info.id).count : 0) - 1); addCardSilent(to, info); counted(info.id); }
 function setCountSilent(m, id, n) { const e = m.get(id); if (!e) return; e.count = n; if (e.count <= 0) m.delete(id); }
 function addCardSilent(m, info) { const e = m.get(info.id); if (e) e.count++; else m.set(info.id, { info, count: 1 }); }
 
+/** One card's count changed: the deck is drawn again, and of the cards found
+ *  only that card's tile is touched. */
+function counted(id) {
+  renderDeck();
+  recount(id);
+  scheduleLegality();
+}
+/** The whole deck changed (loaded, imported, cleared), or the art did. */
 function render() {
   renderDeck();
   if (window._lastResults) renderResults(window._lastResults);
@@ -447,7 +473,8 @@ async function search() {
 }
 function renderResults(results) {
   const box = document.getElementById("results");
-  // Drawn again after each card added: the keyboard stays on the card it was on.
+  // Drawn again when a deck is loaded or the art is cached, not for a card
+  // added (see recount): the keyboard stays on the card it was on.
   const held = box.querySelector('.ac-card[tabindex="0"]'), id = held && held.dataset.cardId, focused = held === document.activeElement;
   box.innerHTML = "";
   if (!results.length) { box.innerHTML = '<span class="empty">No matches.</span>'; return; }
@@ -518,20 +545,19 @@ function openIo(mode) {
   document.getElementById("iomsg").textContent = "";
   document.getElementById("ioreport").replaceChildren();
   const ta = document.getElementById("iotext");
-  ta.value = mode === "export" ? exportText() : "";
+  ta.value = "";
   ta.readOnly = false;
   io.dataset.mode = mode;
   io.hidden = false;
   ta.focus();
+  if (mode !== "export") return;
+  // The server writes the list, as it does for My Decks: what is exported
+  // here imports again with the same name, main deck and sideboard.
+  Arcana.Api.exportText(document.getElementById("deckname").value, sortedEntries(main), sortedEntries(side)).then(
+    (text) => { if (io.dataset.mode === "export" && !io.hidden) ta.value = text; },
+    (e) => { document.getElementById("iomsg").textContent = "The deck couldn't be exported: " + (e && e.message ? e.message : "try again") + "."; });
 }
 function closeIo() { document.getElementById("io").hidden = true; }
-function exportText() {
-  const name = document.getElementById("deckname").value.trim() || "Untitled";
-  let s = "About\nName " + name + "\n\nDeck\n";
-  for (const { info, count } of sortedEntries(main)) s += count + " " + info.name + "\n";
-  if (side.size) { s += "\nSideboard\n"; for (const { info, count } of sortedEntries(side)) s += count + " " + info.name + "\n"; }
-  return s;
-}
 async function ioAction() {
   const io = document.getElementById("io");
   const ta = document.getElementById("iotext");
