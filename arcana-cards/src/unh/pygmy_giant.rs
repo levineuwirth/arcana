@@ -5,19 +5,12 @@
 //! target creature, where X is a number in the sacrificed creature's
 //! text box."
 //!
-//! GAP: "X is a number in the sacrificed creature's text box" —
-//! this is not computable from the game state with any available
-//! script helper. Emitting Vec::new() for the effect.
+//! GAP: the ability is left out, so that nobody pays for nothing. No effect
+//! reads a number in a text box.
 
-use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetRequirement};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,31 +28,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{R}, {T}, Sacrifice a creature: This creature deals X damage to target creature, where X is a number in the sacrificed creature's text box.".into(),
-                cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{R}").unwrap(),
-                    tap: true,
-                    sacrifice_other: Some(ObjectFilter::creature()),
-                    ..ActivationCost::default()
-                },
-                target_requirements: vec![TargetRequirement::target_creature()],
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: deal_x_damage,
-            }),
-    )
-}
-
-fn deal_x_damage(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

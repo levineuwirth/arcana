@@ -2,22 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Maraleaf Rider — `{1}{G}` 3/1 green Elf Knight.
 //! `Sacrifice a Food: Target creature blocks this creature this turn if able.`
-//! GAP: "target creature blocks this creature if able" effect not modeled in engine effect catalog.
+//! GAP: the ability is left out, so that nobody pays for nothing. No effect
+//! has a creature block this one if able.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetRequirement};
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::effects::Effect;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Maraleaf Rider");
-    let food = reg.interner_mut().intern("Food");
     let elf = reg.interner_mut().intern("Elf");
     let knight = reg.interner_mut().intern("Knight");
     let mut subtypes = SubtypeSet::default();
@@ -33,30 +27,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(1)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "Sacrifice a Food: Target creature blocks this creature this turn if able.".into(),
-                cost: ActivationCost {
-                    sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(food)),
-                    ..ActivationCost::default()
-                },
-                target_requirements: vec![TargetRequirement::target_creature()],
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: must_block,
-            }),
-    )
-}
-
-fn must_block(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "target creature must block this creature if able" not modeled in engine effect catalog
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

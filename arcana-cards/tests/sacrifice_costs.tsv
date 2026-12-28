@@ -22,7 +22,6 @@ Ashnod's Altar	0	a creature
 Asmoranomardicadaistinaculdacar	0	two Foods
 Atog	0	an artifact
 Atogatog	0	an Atog creature
-Audacious Reshapers	0	an artifact
 Auratog	0	an enchantment
 Ayara, First of Locthwain	0	another black creature
 Ayara, Widow of the Realm	0	another creature or artifact
@@ -76,7 +75,6 @@ Caregiver	0	a creature
 Caribou Range	0	a Caribou token
 Carnage Altar	0	a creature
 Carrion Feeder	0	a creature
-Cartel Aristocrat	0	another creature
 Castle Doom	6	an artifact
 Catapult Fodder	0	another creature
 Cateran Overlord	0	a creature
@@ -87,7 +85,6 @@ Chittering Witch	0	a creature
 Chronomancer	0	another artifact
 Cirith Ungol Patrol	0	another creature
 Claws of Gix	0	a permanent
-Cleaver Skaab	0	another Zombie
 Clickslither	0	a Goblin
 Coastal Hornclaw	0	a land
 Coffin Puppets	0	two lands
@@ -100,8 +97,6 @@ Corrupted Harvester	0	a creature
 Cutthroat Centurion	0	another artifact or creature
 Dai Li Censor	0	another creature
 Dark Privilege	0	a creature
-Dark Supplicant	0	three Clerics
-Dark-Dweller Oracle	0	a creature
 Deathless Behemoth	0	two Eldrazi Scions
 Deathmark Prelate	0	a Zombie
 Deathspore Thallid	1	a Saproling
@@ -264,7 +259,6 @@ Kingpin's Enforcers	0	an artifact or creature
 Knight of the Last Breath	0	another nontoken creature
 Knight of the Reliquary	0	a Forest or Plains
 Knight-Captain of Eos	0	a Soldier
-Koma and Toski, Compleated	0	another Serpent or Squirrel
 Koma, Cosmos Serpent	0	another Serpent
 Korozda Guildmage	1	a nontoken creature
 Krark-Clan Engineers	0	two artifacts
@@ -295,7 +289,6 @@ Magda, Brazen Outlaw	0	five Treasures
 Magmaw	0	a nonland permanent
 Magus of the Order	0	this creature and another green creature
 Malevolent Noble	0	an artifact or another creature
-Maraleaf Rider	0	a Food
 Marrow-Gnawer	0	a Rat
 Marsh Flitter	0	a Goblin
 Marsh Lurker	0	a Swamp
@@ -377,7 +370,6 @@ Professional Face-Breaker	0	a Treasure
 Prosperity Tycoon	0	a token
 Prossh, Skyraider of Kher	0	another creature
 Psychotrope Thallid	1	a Saproling
-Pygmy Giant	0	a creature
 Qarsi High Priest	0	another creature
 Quagmire Druid	0	a creature
 Quina, Qu Gourmet	0	a Frog
@@ -466,7 +458,6 @@ Sling-Gang Lieutenant	0	a Goblin
 Slobad, Actually Just Fine	0	another artifact or creature
 Slobad, Goblin Tinkerer	0	an artifact
 Slobad, Iron Goblin	0	an artifact
-Sloppity Bilepiper	0	a creature
 Soldevi Adnate	0	a black or artifact creature
 Soldevi Sage	0	two lands
 Sophia, Dogged Detective	0	an artifact token
@@ -503,17 +494,13 @@ Thaumatog	0	a land
 Thaumatog	1	an enchantment
 The Caffeinated Runner	0	a Food
 The Crafter	0	an artifact
-The Ever-Changing 'Dane	0	another creature
 The Gold Saucer	2	two artifacts
-The Karst, Enchanted	0	another creature
 The Multifaceted Phyrexian	0	another creature
-Thelonite Druid	0	a creature
 Thelonite Monk	0	a green creature
 Thermal Navigator	0	an artifact
 Thermopod	1	a creature
 Thopter Foundry	0	a nontoken artifact
 Thopter Squadron	1	another Thopter
-Thoughtpicker Witch	0	a creature
 Thraxodemon	0	another creature or artifact
 Threefold Thunderhulk	0	another artifact
 Throne of Geth	0	an artifact
@@ -533,7 +520,6 @@ Tymaret, the Murder King	1	a creature
 Uktabi Wildcats	0	a Forest
 Umbral Collar Zealot	0	another creature or artifact
 Unburied Earthcarver	0	another creature
-Undercity Informer	0	a creature
 Undercity Necrolisk	0	another creature
 Unrooted Ancestor	0	another creature
 Unshakable Tail	0	a Clue
@@ -563,7 +549,6 @@ Voldaren Pariah	0	three other creatures
 Voracious Null	0	another creature
 Wake of Vultures	0	a creature
 Wall of Mulch	0	a Wall
-Warehouse Thief	0	an artifact or creature
 Warren Soultrader	0	another creature
 Weirding Shaman	0	a Goblin
 Westvale Abbey	2	five creatures
@@ -584,12 +569,17 @@ Zopandrel, Hunger Dominus	0	two other creatures
 Zuran Orb	0	a land
 # Not in the table, and why. The first word is the card, then the printed words.
 # Angel's Herald	a green creature, a white creature, and a blue creature	permanents of two descriptions in one cost
+# Audacious Reshapers	an artifact	left out for its effect: the number of cards revealed is not kept
 # Baba Lysaga, Night Witch	up to three permanents	a number chosen as the cost is paid
 # Behemoth's Herald	a red creature, a green creature, and a white creature	permanents of two descriptions in one cost
 # Bloodfire Infusion	enchanted creature	the ability is granted to the enchanted creature, which sacrifices itself
+# Cartel Aristocrat	another creature	left out for its effect: protection from a color chosen as it resolves
 # Champion of Stray Souls	X other creatures	a number chosen as the cost is paid, or all of them
 # Chatterfang, Squirrel General	X Squirrels	a number chosen as the cost is paid, or all of them
+# Cleaver Skaab	another Zombie	left out for its effect: copies of a creature that has left the battlefield
 # Consecrated by Blood	two other creatures	granted by the Aura; its filter is read in the test of granted costs
+# Dark Supplicant	three Clerics	left out for its effect: a search of three zones for a card by its name
+# Dark-Dweller Oracle	a creature	left out for its effect: still to be written
 # Demon's Herald	a blue creature, a black creature, and a red creature	permanents of two descriptions in one cost
 # Dragon's Herald	a black creature, a red creature, and a green creature	permanents of two descriptions in one cost
 # Elesh Norn	three other creatures	left out: no effect exiles a permanent and returns it transformed
@@ -600,15 +590,25 @@ Zuran Orb	0	a land
 # Insatiable Frugivore	X Foods	a number chosen as the cost is paid, or all of them
 # Jarad, Golgari Lich Lord	a Swamp and a Forest	permanents of two descriptions in one cost
 # Jeweled Spirit	two lands	left out: protection of a chosen quality
+# Koma and Toski, Compleated	another Serpent or Squirrel	left out for its effect: a modal activated ability
 # Lonis, Cryptozoologist	X Clues	a number chosen as the cost is paid, or all of them
 # Lunarch Mantle	a permanent	granted by the Aura; its filter is read in the test of granted costs
+# Maraleaf Rider	a Food	left out for its effect: a creature that has to block this one
 # Ob Nixilis of the Black Oath	a creature	an emblem's activated ability
+# Pygmy Giant	a creature	left out for its effect: a number in a text box
 # Scrap Welder	an artifact with mana value X	a mana value of X
 # Sidisi, Regent of the Mire	a creature you control with mana value X other than Sidisi	a mana value of X
+# Sloppity Bilepiper	a creature	left out for its effect: cascade for the next spell
 # Sphinx's Herald	a white creature, a blue creature, and a black creature	permanents of two descriptions in one cost
+# The Ever-Changing 'Dane	another creature	left out for its effect: a copy of a creature that has left the battlefield
 # The Good Time Sleuth	a Blood	left out: turning a permanent face up
+# The Karst, Enchanted	another creature	left out for its effect: a search for cards that differ from each other
+# Thelonite Druid	a creature	left out for its effect: still to be written
+# Thoughtpicker Witch	a creature	left out for its effect: looking at the top cards of a library and exiling one
 # Toggo, Goblin Weaponsmith	Rock	the token sacrifices itself
 # Tomb of Urami	all lands you control	a number chosen as the cost is paid, or all of them
+# Undercity Informer	a creature	left out for its effect: revealing until a land and putting it into the graveyard
 # Urborg Panther	a creature named Feral Shadow, a creature named Breathstealer, and this creature	permanents of two descriptions in one cost
 # Viscerid Drone	a creature and a Swamp	permanents of two descriptions in one cost
 # Viscerid Drone	a creature and a snow Swamp	permanents of two descriptions in one cost
+# Warehouse Thief	an artifact or creature	left out for its effect: an exiled card that can be played until the end of the next turn

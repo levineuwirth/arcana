@@ -3,18 +3,13 @@
 //! Audacious Reshapers — `{2}{R}` 3/3 Human Artificer.
 //! `{T}, Sacrifice an artifact: Reveal cards until you reveal an artifact. Put it onto
 //! battlefield, rest on bottom. Deal damage to you equal to number revealed.`
-//! GAP: "reveal until artifact" — no Effect for reveal-until; number revealed is dynamic.
+//! GAP: the ability is left out, so that nobody pays for nothing. `RevealUntil`
+//! does not keep how many cards it revealed, which is the damage.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
-};
-use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::effects::Effect;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Audacious Reshapers");
@@ -33,32 +28,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(3)),
         ..Default::default()
     };
-    reg.register(
-        CardDefinition::new(name, chars)
-            .with_activated_ability(ActivatedAbilityDef {
-                text: "{T}, Sacrifice an artifact: Reveal until artifact card, put it onto battlefield, rest on bottom. Deal damage to you equal to cards revealed.".into(),
-                cost: ActivationCost {
-                    tap: true,
-                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
-                    ..ActivationCost::default()
-                },
-                target_requirements: Vec::new(),
-                is_mana_ability: false,
-                is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
-                is_instant_speed: true,
-                face_gate: None,
-                effect: reveal_to_artifact,
-            }),
-    )
-}
-
-fn reveal_to_artifact(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "reveal until artifact card, put to battlefield" — no reveal-until Effect;
-    // damage amount is count of revealed cards, not computable.
-    Vec::new()
+    reg.register(CardDefinition::new(name, chars))
 }

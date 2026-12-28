@@ -871,6 +871,15 @@ fn sacrifice_filter_fits(words: &str, filter: &str) -> bool {
         && (!quality || types.iter().any(|ty| says(ty)) || !asks("creature"))
 }
 
+/// Registered cards that print a sacrifice which can be charged, for an effect
+/// that isn't written. Their ability is left out: nobody pays for nothing
+/// (A1.5mo). Once a card has an ability, its costs are checked like any other's.
+const NO_EFFECT: [&str; 15] = [
+    "Audacious Reshapers", "Cartel Aristocrat", "Cleaver Skaab", "Dark Supplicant", "Dark-Dweller Oracle",
+    "Koma and Toski, Compleated", "Maraleaf Rider", "Pygmy Giant", "Sloppity Bilepiper", "The Ever-Changing 'Dane",
+    "The Karst, Enchanted", "Thelonite Druid", "Thoughtpicker Witch", "Undercity Informer", "Warehouse Thief",
+];
+
 /// "Sacrifice a creature: …" left out, paid with the source alone, or paid
 /// with something else than the words say (A1.5md). A chosen sacrifice is
 /// `sacrifice_other`; "another" leaves the source out and "a" does not
@@ -889,6 +898,9 @@ pub fn sacrifice_cost_reason(oracle: &str, source: &str) -> Option<String> {
         .map(|code| clean.split("\nfn ").skip(1).filter(|f| f.split_once('(').is_some_and(|(name, _)|
             code.contains(&format!("{name}(")))).fold(code.clone(), |all, body| all + " " + body))
         .collect();
+    if !clean.contains("ActivatedAbilityDef") && NO_EFFECT.iter().any(|name| clean.contains(&format!("intern(\"{name}\")"))) {
+        return None;
+    }
     if let Some(words) = said.first().filter(|_| filters.len() < said.len()) {
         return fail(format!(
             "the oracle prints {} cost(s) that sacrifice a chosen permanent (\"Sacrifice {words}\") but \
@@ -1509,6 +1521,12 @@ mod tests {
             let there = format!("text: \"{}\".into(), cost: {}", says.replace("creature, ", "creature, \\\n    "), cost(""));
             assert!(reason(says, &there).is_some_and(|r| r.contains("GAP")), "{there}");
         }
+        // A card listed as left out for its effect, until it has the ability.
+        let witch = "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library, then exile one of them.";
+        let bare = "let name = reg.interner_mut().intern(\"Thoughtpicker Witch\"); reg.register(CardDefinition::new(name, chars))";
+        assert!(reason(witch, bare).is_none());
+        assert!(reason(witch, &bare.replace("Thoughtpicker Witch", "Viscera Seer")).is_some());
+        assert!(reason(witch, &format!("{bare} ActivatedAbilityDef {{ {} }}", cost("sacrifice: true,"))).is_some());
         // The source's own sacrifice, an effect, a granted cost and a reminder.
         assert!(reason("{T}, Sacrifice this artifact: Draw a card.", &cost("sacrifice: true,")).is_none());
         assert!(reason("When this creature enters, sacrifice a land.", "Effect::Sacrifice { .. }").is_none());

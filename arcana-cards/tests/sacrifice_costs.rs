@@ -32,6 +32,14 @@ use arcana_core::zones::Zone;
 
 const LIST: &str = include_str!("sacrifice_costs.tsv");
 
+/// Their cost can be charged, but their effect isn't written, so the ability is
+/// left out: nobody pays for nothing. The generator's `NO_EFFECT` lists them too.
+const NO_EFFECT: [&str; 15] = [
+    "Audacious Reshapers", "Cartel Aristocrat", "Cleaver Skaab", "Dark Supplicant", "Dark-Dweller Oracle",
+    "Koma and Toski, Compleated", "Maraleaf Rider", "Pygmy Giant", "Sloppity Bilepiper", "The Ever-Changing 'Dane",
+    "The Karst, Enchanted", "Thelonite Druid", "Thoughtpicker Witch", "Undercity Informer", "Warehouse Thief",
+];
+
 fn registry() -> &'static CardRegistry {
     static REGISTRY: OnceLock<CardRegistry> = OnceLock::new();
     REGISTRY.get_or_init(arcana_cards::build_catalog)
@@ -759,7 +767,8 @@ fn an_aura_deals_the_power_its_creature_had() {
 fn a_cost_that_cannot_be_charged_is_not_offered() {
     let r = registry();
     for card in ["Sphinx's Herald", "Behemoth's Herald", "Demon's Herald", "Dragon's Herald", "Angel's Herald",
-        "Viscerid Drone", "Baba Lysaga, Night Witch", "Emrakul's Evangel", "Sidisi, Regent of the Mire", "Scrap Welder"] {
+        "Viscerid Drone", "Baba Lysaga, Night Witch", "Emrakul's Evangel", "Sidisi, Regent of the Mire", "Scrap Welder"]
+        .iter().chain(&NO_EFFECT) {
         let def = r.get(r.card_id_by_name(card).unwrap_or_else(|| panic!("unregistered: {card}"))).unwrap();
         assert!(def.activated_abilities.is_empty(), "{card}");
     }
