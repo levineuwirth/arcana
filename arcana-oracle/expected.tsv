@@ -228,9 +228,6 @@ scenarios/cards/bastion-inventor.yaml	improvise-cannot-pay-colored-mana-even-wit
 scenarios/cards/bastion-inventor.yaml	improvise-cannot-pay-non-casting-mana-payments	unsupported	adapter	cast.improvise
 scenarios/cards/bastion-inventor.yaml	improvise-does-not-change-mana-value	unsupported	adapter	cast.improvise
 scenarios/cards/bastion-inventor.yaml	mana-ability-tapped-or-sacrificed-in-601-2g-cannot-also-improvise	unsupported	adapter	cast.improvise
-scenarios/cards/battle-rattle-shaman.yaml	can-target-opponents-creature-or-self-not-noncreature	partial	untriaged	never asked for may
-scenarios/cards/battle-rattle-shaman.yaml	may-decline-bonus-after-choosing-required-target	fail	untriaged	step 3 expect: cub power is Some(4), not 2
-scenarios/cards/battle-rattle-shaman.yaml	triggers-at-beginning-of-combat-before-declare-attackers	partial	untriaged	never asked for may
 scenarios/cards/battle-rattle-shaman.yaml	triggers-during-each-combat-phase-of-same-turn	fail	untriaged	step 8 expect: 0 on the stack, not 1
 scenarios/cards/battlesong-berserker.yaml	triggers-once-for-two-attackers-and-can-target-non-attacker	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/battlewing-mystic.yaml	kicked-triggers-discard-hand-and-draw-two	unsupported	adapter	cast.kicked
@@ -1124,8 +1121,6 @@ scenarios/cards/gutless-plunderer.yaml	raid-may-put-none-back	prompt	untriaged	s
 scenarios/cards/guttersnipe.yaml	copied-spell-is-not-cast-and-does-not-trigger	unsupported	adapter	step 4 pass_until: label keep
 scenarios/cards/haazda-marshal.yaml	does-not-trigger-with-two-attackers-but-resolves-if-dropped-to-two-after-triggering	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/cards/haazda-marshal.yaml	resolves-even-after-all-attackers-including-marshal-leave	fail	untriaged	step 15 expect: nothing fits soldier: token: true, name: Soldier Token, controller: alice; tokens without a label: []; alice's tokens are {}, not {"Soldier": 1}
-scenarios/cards/haazda-snare-squad.yaml	attack-trigger-targets-on-stack-pays-once-on-resolution-and-prevents-block	fail	untriaged	step 13 illegal: accepted an illegal move: Cast(Play { card: "lions_b", targets: None, pay: None, x: None })
-scenarios/cards/haazda-snare-squad.yaml	decline-payment-on-resolution-leaves-creature-untapped-to-block	fail	untriaged	step 4 expect: cub tapped is true, not false
 scenarios/cards/harbinger-of-the-tides.yaml	cannot-target-untapped-creature	partial	untriaged	never asked for may
 scenarios/cards/harbinger-of-the-tides.yaml	cast-as-flash-for-two-more-during-combat	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "harbinger", targets: None, pay: None, x: None })
 scenarios/cards/harbinger-of-the-tides.yaml	cast-as-flash-in-response-on-own-turn	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "harbinger", targets: None, pay: None, x: None })
@@ -1316,13 +1311,7 @@ scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-before
 scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-even-if-spell-is-countered	partial	adapter	bind.name, player.emblems
 scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-triggers-on-either-players-spells-not-lands	partial	adapter	bind.name, player.emblems
 scenarios/cards/kaitos-pursuit.yaml	losing-ninja-or-rogue-type-after-resolution-keeps-menace	fail	untriaged	step 7 expect: bloodthief subtypes is [Rogue, Vampire], not [Coward]; ninja subtypes is [Ninja], not [Coward]
-scenarios/cards/kalastria-highborn.yaml	another-vampire-dies-pay-on-resolution	partial	untriaged	never asked for pay_cost
-scenarios/cards/kalastria-highborn.yaml	can-target-self	partial	untriaged	never asked for pay_cost
-scenarios/cards/kalastria-highborn.yaml	may-decline-payment	fail	untriaged	step 5 expect: alice has 22 life, not 20; bob has 18 life, not 20
-scenarios/cards/kalastria-highborn.yaml	multiple-vampires-including-self-die-simultaneously	partial	untriaged	never asked for pay_cost
-scenarios/cards/kalastria-highborn.yaml	non-vampire-dying-does-not-trigger	prompt	untriaged	step 3 pass: ChooseTargets asked of alice
 scenarios/cards/kalastria-highborn.yaml	target-becomes-illegal-before-resolution	fail	untriaged	step 6 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: Some(["plains_a", "plains_b"]), x: None })
-scenarios/cards/kalastria-highborn.yaml	triggers-without-black-mana-cannot-pay	fail	untriaged	step 6 expect: alice has 22 life, not 20; bob has 18 life, not 20
 scenarios/cards/kalonian-hydra.yaml	doubling-counters-interacts-with-doubling-season	fail	untriaged	step 3 expect: hydra counters is {PlusOnePlusOne: 4}, not +1/+1: 12; hydra power is Some(4), not 12; hydra toughness is Some(4), not 12; cub counters is {PlusOn
 scenarios/cards/kalonian-hydra.yaml	doubling-counters-triggers-put-counters-watcher	fail	untriaged	step 4 expect: hydra counters is {PlusOnePlusOne: 4}, not +1/+1: 8; hydra power is Some(4), not 8; hydra toughness is Some(4), not 8; scourge counters is {PlusO
 scenarios/cards/kami-of-the-crescent-moon.yaml	triggers-after-normal-draw-for-both-players	fail	untriaged	step 10 expect: lions zone is hand, not library
@@ -1548,13 +1537,7 @@ scenarios/cards/mazirek-kraul-death-priest.yaml	simultaneous-sacrifice-with-mazi
 scenarios/cards/mazirek-kraul-death-priest.yaml	triggered-ability-cannot-be-activated-to-sacrifice	partial	untriaged	refused for want of any activated ability
 scenarios/cards/meltstrider-eulogist.yaml	simultaneous-death-without-plus-counter-on-self-triggers-only-for-others	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/meltstrider-eulogist.yaml	simultaneous-deaths-trigger-for-each-including-self-with-counter	fail	untriaged	step 3 expect: 4 on the stack, not 3
-scenarios/cards/mentor-of-the-meek.yaml	cannot-pay-multiple-times-per-trigger	fail	untriaged	step 9 expect: alice's mana is {"W": 3}, not W: 2
-scenarios/cards/mentor-of-the-meek.yaml	continuous-anthem-effect-counted-on-entry	fail	untriaged	step 9 expect: plains_b tapped is false, not true
-scenarios/cards/mentor-of-the-meek.yaml	decline-to-pay-draws-nothing	fail	untriaged	step 2 expect: alice's hand has 1 cards, not 0
 scenarios/cards/mentor-of-the-meek.yaml	enters-with-counters-counted-on-entry	unsupported	adapter	cast.kicked
-scenarios/cards/mentor-of-the-meek.yaml	no-mana-to-pay-draws-nothing	fail	untriaged	step 5 expect: alice's hand has 1 cards, not 0
-scenarios/cards/mentor-of-the-meek.yaml	power-two-creature-triggers-and-pays-to-draw	fail	untriaged	step 5 expect: plains_b tapped is false, not true
-scenarios/cards/mentor-of-the-meek.yaml	raising-power-after-trigger-still-resolves	fail	untriaged	step 9 expect: plains_b tapped is false, not true
 scenarios/cards/merchant-of-venom.yaml	choices-gathered-before-either-sacrifice-occurs	fail	untriaged	step 11 expect: bob_cub zone is graveyard, not battlefield; 2 on the stack, not 1
 scenarios/cards/merchant-of-venom.yaml	simultaneous-sacrifice-of-merchant-and-opponent-creature-triggers-twice	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/cards/mercurial-pretender.yaml	copy-choice-does-not-target-bypasses-protection-and-unrespondable	unsupported	adapter	choices.choose of this shape
@@ -1729,8 +1712,6 @@ scenarios/cards/nobilis-of-war.yaml	static-bonus-applies-during-combat-and-ends-
 scenarios/cards/nobody.yaml	chosen-target-becomes-illegal-no-scry	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/nobody.yaml	no-other-artifact-still-triggers-and-scries	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/nobody.yaml	zero-targets-chosen-still-scries	partial	adapter	object.shown_to, object.visible_to
-scenarios/cards/noosegraf-mob.yaml	mob-leaves-battlefield-before-resolution-creates-no-token	fail	untriaged	step 9 expect: alice's tokens are {"Zombie": 1}, not {}
-scenarios/cards/noosegraf-mob.yaml	mob-on-battlefield-with-no-counters-on-resolution-creates-no-token	fail	untriaged	step 13 expect: alice's tokens are {"Zombie": 2}, not {"Zombie": 1}
 scenarios/cards/novablast-wurm.yaml	two-novablast-wurms-destroy-each-other-before-combat-damage	fail	untriaged	step 4 expect: wurm_a zone is graveyard, not battlefield; wurm_b zone is battlefield, not graveyard
 scenarios/cards/noxious-grasp.yaml	indestructible-target-not-destroyed-still-gains-life	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "grasp", targets: Some(["zetalpa"]), pay: None, x: None })
 scenarios/cards/noxious-grasp.yaml	target-changes-color-before-resolution-no-life-gained	fail	untriaged	step 5 expect: cub colors is [green], not [black]; cub power is Some(2), not 1; cub toughness is Some(2), not 1; 2 on the stack, not 1
@@ -2538,7 +2519,6 @@ scenarios/cards/trygon-predator.yaml	target-is-required-but-destruction-is-optio
 scenarios/cards/trygon-predator.yaml	target-leaves-before-resolution-fizzles-without-asking	prompt	untriaged	step 1 pass_until: ChooseTargets asked of alice
 scenarios/cards/tura-kenner-d-skyknight.yaml	trigger-resolves-before-triggering-spell	fail	untriaged	step 8 expect: tura damage is 2, not 0
 scenarios/cards/turn-to-slag.yaml	can-target-unequipped-creature-and-leaves-other-equipment	fail	untriaged	step 5 expect: pick zone is battlefield, not graveyard
-scenarios/cards/tweeze.yaml	illegal-target-on-resolution-no-discard-or-draw	fail	untriaged	step 11 expect: spare zone is hand, not graveyard; top_card zone is library, not hand; alice's hand: top_card breaks includes
 scenarios/cards/twinblade-paladin.yaml	double-strike-turns-on-at-twenty-five-life	fail	untriaged	step 3 expect: paladin lacks double strike
 scenarios/cards/twinblade-paladin.yaml	gains-double-strike-during-first-strike-damage-deals-only-regular	fail	untriaged	step 2 expect: bob has 14 life, not 15; alice has 29 life, not 28; paladin lacks double strike
 scenarios/cards/twinblade-paladin.yaml	gains-double-strike-during-regular-damage-no-extra-step	fail	untriaged	step 2 expect: paladin lacks double strike

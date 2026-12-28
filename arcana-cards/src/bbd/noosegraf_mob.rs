@@ -6,9 +6,6 @@
 //! * This creature enters with five +1/+1 counters on it.
 //! * Whenever a player casts a spell, remove a +1/+1 counter from this
 //!   creature. If you do, create a 2/2 black Zombie creature token.
-//!   GAP (fidelity): the "If you do" guard on the token creation is not
-//!   conditioned on the counter actually coming off — both effects are
-//!   emitted in sequence (RemoveCounters is a no-op when none remain).
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
@@ -64,10 +61,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn remove_counter_make_zombie(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
+    // "If you do": no counter to remove, or no Mob, makes no Zombie.
+    let has_counter = state.objects.get(trig.source)
+        .is_some_and(|o| o.count_counters(CounterKind::PlusOnePlusOne) > 0);
+    if !has_counter {
+        return Vec::new();
+    }
     let zombie = reg
         .interner()
         .lookup("Zombie")

@@ -1,13 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Order of the Golden Cricket — `{1}{W}` 2/2 white creature (Kithkin
-//! Knight). "Whenever this creature attacks, you may pay {W}. If you
-//! do, it gains flying until end of turn."
-//!
-//! GAP: "you may pay {W}. If you do, …" — optional mana payment
-//! branching is not in the Effect catalog. Emitting GrantKeyword Flying
-//! unconditionally as best effort.
+//! Order of the Golden Cricket — `{1}{W}` 2/2 white Kithkin Knight.
+//! "Whenever this creature attacks, you may pay {W}. If you do, it gains
+//! flying until end of turn."
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -57,11 +54,14 @@ fn on_attacks(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {W}. If you do, …" — optional cost branch not
-    // expressible; granting Flying unconditionally as best effort.
-    vec![Effect::GrantKeyword {
-        target: trig.source,
-        keyword: KeywordAbility::Flying,
-        duration: Duration::EndOfTurn,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{W}").expect("valid cost")),
+        then: Box::new(Effect::GrantKeyword {
+            target: trig.source,
+            keyword: KeywordAbility::Flying,
+            duration: Duration::EndOfTurn,
+        }),
+        else_effect: None,
     }]
 }

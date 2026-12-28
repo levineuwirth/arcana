@@ -4,13 +4,17 @@
 //! "Whenever another artifact you control enters or leaves the
 //! battlefield, you may pay {1}. If you do, target player loses 1 life
 //! and you gain 1 life."
-//! GAP: the "you may pay {1}" optional cost is not in the effect catalog;
-//! the life loss/gain effects are emitted unconditionally.
+//!
+//! Written as two abilities, one for each event: no single
+//! [`TriggerCondition`] names both.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
@@ -47,9 +51,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     from: None,
                     to: Zone::Battlefield,
                 },
-                // GAP: "you may pay {1}" optional mana cost not in engine catalog
                 intervening_if: None,
-                effect: artifact_etb_drain,
+                effect: may_pay_to_drain,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement::target_player()],
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(another_artifact_leaves),
+                intervening_if: None,
+                effect: may_pay_to_drain,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement::target_player()],
@@ -57,15 +69,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn artifact_etb_drain(
+/// "Another artifact you control leaves the battlefield", to any zone. The
+/// artifact is read as it last was there (CR 603.10a).
+fn another_artifact_leaves(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    let GameEvent::ZoneChange { object_id, from: Zone::Battlefield, to, .. } = event else {
+        return false;
+    };
+    let artifact = ObjectFilter::new()
+        .with_types(TypeLine::ARTIFACT.into())
+        .controlled_by(ControllerConstraint::You);
+    *object_id != source
+        && !to.is_battlefield()
+        && script::matches_filter(state, *object_id, &artifact, source)
+}
+
+fn may_pay_to_drain(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Player(p) = target else { return Vec::new(); };
-    vec![
-        Effect::LoseLife { player: *p, amount: 1 },
-        Effect::GainLife { player: trig.controller, amount: 1 },
-    ]
+    let Some(TargetChoice::Player(p)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(vec![
+            Effect::LoseLife { player: *p, amount: 1 },
+            Effect::GainLife { player: trig.controller, amount: 1 },
+        ])),
+        else_effect: None,
+    }]
 }

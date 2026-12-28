@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Estwald Shieldbasher — `{3}{W}` 4/2 white Human Soldier.
-//! "Whenever Estwald Shieldbasher attacks, you may pay {1}. If you do,
-//! it gains indestructible until end of turn."
-//! GAP: optional cost not in Effect catalog; emitting GrantKeyword unconditionally.
+//! "Whenever this creature attacks, you may pay {1}. If you do, it gains
+//! indestructible until end of turn."
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -54,10 +54,14 @@ fn attack_effect(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: optional pay {1} cost not in Effect catalog; granting indestructible unconditionally
-    vec![Effect::GrantKeyword {
-        target: trig.source,
-        keyword: KeywordAbility::Indestructible,
-        duration: Duration::EndOfTurn,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::GrantKeyword {
+            target: trig.source,
+            keyword: KeywordAbility::Indestructible,
+            duration: Duration::EndOfTurn,
+        }),
+        else_effect: None,
     }]
 }

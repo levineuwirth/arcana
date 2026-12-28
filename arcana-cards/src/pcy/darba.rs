@@ -3,16 +3,15 @@
 //! Darba — `{3}{G}` 5/4 green Creature — Bird Beast.
 //! "At the beginning of your upkeep, sacrifice this creature unless you pay
 //! {G}{G}."
-//!
-//! GAP: effect — "unless you pay {G}{G}" optional mana payment not
-//! expressible; using Sacrifice as best effort.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -47,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     whose: ControllerConstraint::You,
                 },
                 intervening_if: None,
-                effect: upkeep_sac_unless_pay,
+                effect: sacrifice_unless_paid,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -55,15 +54,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn upkeep_sac_unless_pay(
-    _state: &GameState,
+fn sacrifice_unless_paid(
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "unless you pay {G}{G}" optional payment not expressible
-    vec![Effect::Sacrifice {
-        player: trig.controller,
-        filter: ObjectFilter::creature(),
-        count: 1,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{G}{G}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(Vec::new())),
+        else_effect: Some(Box::new(Effect::Sequence(
+            script::sacrifice_it(state, trig.source, trig.controller),
+        ))),
     }]
 }

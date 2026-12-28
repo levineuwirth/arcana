@@ -7,14 +7,9 @@
 //!  spell unless that player pays {1}."
 //! "Whenever an opponent casts a spell, counter it unless that player
 //!  pays {1}."
-//!
-//! Flying is a base keyword. The battlefield "tax" trigger fires on an
-//! opponent casting a spell; its counter-unless-pays payload is not in
-//! the demonstrated effect catalog, so the effect body is GAP'd while
-//! the trigger shape is preserved. The opening-hand reveal clause is a
-//! pre-game mechanic and is not expressible here.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -34,8 +29,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(angel);
 
-    // GAP: "You may reveal this card from your opening hand …" — opening-hand
-    //      pre-game reveal mechanic; not expressible with the demonstrated API.
+    // GAP: "You may reveal this card from your opening hand. If you do, when
+    // each opponent casts their first spell of the game, counter that spell
+    // unless that player pays {1}." No choice is offered between the mulligans
+    // and the first turn (CR 103.6), and no `SpecialAction` or trigger zone
+    // stands for it; the ability is left out.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{W}{W}{W}").expect("valid cost")),
@@ -67,10 +65,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn counter_unless_pays(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "counter it unless that player pays {1}" — no counter /
-    //      counter-unless-pays Effect variant in the demonstrated catalog.
-    Vec::new()
+    let GameEvent::SpellCast { object_id, .. } = &trig.trigger_event else {
+        return Vec::new();
+    };
+    vec![Effect::CounterUnlessPays {
+        target: *object_id,
+        cost: ManaCost::parse("{1}").expect("valid cost"),
+    }]
 }

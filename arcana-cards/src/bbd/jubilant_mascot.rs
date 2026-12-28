@@ -4,10 +4,10 @@
 //! combat on your turn, you may pay {3}{W}. If you do, support 2. (Put a
 //! +1/+1 counter on each of up to two other target creatures.)"
 //!
-//! GAP: no Effect variant for optional mana payment trigger. GAP: no
-//! Effect::Support variant. Using AddCounters on targets as approximation;
-//! the optional payment is not modeled.
+//! The targets are chosen as the ability goes on the stack, the payment as it
+//! resolves (CR 603.3d, 608.2d).
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -63,18 +63,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn on_combat(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: optional mana payment not modeled
-    trig.targets.targets.iter().filter_map(|t| {
-        if let TargetChoice::Object(id) = t {
-            Some(Effect::AddCounters {
-                target: *id,
-                kind: CounterKind::PlusOnePlusOne,
-                count: 1,
-            })
-        } else {
-            None
-        }
-    }).collect()
+    let support: Vec<Effect> = trig.targets.targets.iter().filter_map(|t| match t {
+        TargetChoice::Object(id) => Some(Effect::AddCounters {
+            target: *id,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        }),
+        _ => None,
+    }).collect();
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{3}{W}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(support)),
+        else_effect: None,
+    }]
 }

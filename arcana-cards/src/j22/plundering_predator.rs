@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Plundering Predator — `{4}{R}` 3/3 Dragon with Flying.
 //! "When this creature enters, you may discard a card. If you do, draw a card."
-//!
-//! GAP (fidelity): the "you may … if you do" optionality and linkage isn't
-//! expressible (OptionalPayment only takes Mana/Life costs); modeled as the
-//! mandatory rummage discard-1-then-draw-1.
 
-use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::actions::OptionalPaymentKind;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -49,13 +46,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn rummage(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::Sequence(vec![
-        Effect::Discard {
-            player: trig.controller,
-            count: 1,
-            choice: DiscardChoice::ControllerChooses,
-        },
-        Effect::DrawCards { player: trig.controller, count: 1 },
-    ])]
+fn rummage(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Discard(1),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }

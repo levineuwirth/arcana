@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Practical Research — `{3}{U}{R}` instant. "Draw four cards. Then discard
 //! two cards unless you discard an instant or sorcery card."
-//!
-//! Draw expressible; the 'discard two cards unless you discard an instant or
-//! sorcery' conditional discount isn't modeled. Emit base draw + a plain
-//! discard-two (controller chooses).
 
 use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::mana::ManaCost;
@@ -40,7 +36,10 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'unless you discard an instant or sorcery card' conditional discount.
+    // GAP: "unless you discard an instant or sorcery card": two cards are always
+    // discarded. The choice depends on the hand after the draw; no `Condition`
+    // looks for a card type in hand, and `OptionalPaymentKind::Discard` takes any
+    // card.
     vec![
         Effect::DrawCards { player: entry.controller, count: 4 },
         Effect::Discard {

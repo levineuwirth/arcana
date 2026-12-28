@@ -4,11 +4,6 @@
 //! "Whenever a nontoken creature you control attacks, you may pay {W}. If
 //! you do, create a 1/1 white Kithkin Soldier creature token that's tapped
 //! and attacking."
-//!
-//! `CreatureAttacks` over nontoken creatures you control; the may-pay gate
-//! is `Effect::OptionalPayment` minting the token. GAP: the token entering
-//! "tapped and attacking" (CreateToken has no tapped/attacking rider in
-//! this catalog).
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, TokenDefinition};
@@ -72,14 +67,12 @@ fn muster_kithkin(
     if let Some(s) = reg.interner().lookup("Soldier") {
         subtypes.0.insert(s);
     }
-    // GAP: the token should enter TAPPED AND ATTACKING; CreateToken has no
-    // tapped/attacking rider in this catalog.
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(
             ManaCost::parse("{W}").expect("valid cost"),
         ),
-        then: Box::new(Effect::CreateToken {
+        then: Box::new(Effect::CreateTokenTappedAttacking {
             controller: trig.controller,
             token: TokenDefinition {
                 name: token_name,

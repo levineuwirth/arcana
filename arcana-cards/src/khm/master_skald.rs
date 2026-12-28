@@ -3,13 +3,14 @@
 //! Master Skald — `{4}{W}` 4/4 white Dwarf Warrior. "When this creature enters,
 //! you may exile a creature card from your graveyard. If you do, return target
 //! artifact or enchantment card from your graveyard to your hand."
-//! SelfEntersBattlefield trigger with conditional exile + return.
-//! GAP: conditional "if you do" logic; effect fn returns the return-from-graveyard effect directly.
+//!
+//! The exiled card may be the target itself, which then stays in exile.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, PickAction};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -60,11 +61,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_return_artifact_or_enchantment(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToHand { target: *id }]
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    let creature_cards = ObjectFilter::creature();
+    if script::graveyard_matching(state, &creature_cards, trig.controller, trig.controller) == 0 {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::ChooseNFromZone {
+                chooser: trig.controller,
+                zone: Zone::Graveyard(trig.controller),
+                filter: creature_cards,
+                min: 1,
+                max: 1,
+                action: PickAction::Exile,
+            },
+            Effect::ReturnFromGraveyardToHand { target: *id },
+        ])),
+        otherwise: None,
+    }]
 }

@@ -83,12 +83,25 @@ fn put_feeding_counter(
 }
 
 fn on_attack_remove_counters(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    state: &GameState,
+    trig: &PendingTrigger,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may remove three feeding counters from it. If you do, …"
-    // is an optional counter-removal gate; OptionalPayment supports only
-    // Mana/Life costs, with no counter-removal-then-effect primitive.
-    Vec::new()
+    let Some(feeding) = reg.interner().lookup("feeding").map(CounterKind::Named) else {
+        return Vec::new();
+    };
+    // With fewer than three, or once Nazar has left, there is nothing to choose.
+    let on_nazar = state.objects.get(trig.source).map_or(0, |o| o.count_counters(feeding));
+    if on_nazar < 3 {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::RemoveCounters { target: trig.source, kind: feeding, count: 3 },
+            Effect::DrawCards { player: trig.controller, count: 3 },
+            Effect::LoseLife { player: trig.controller, amount: 3 },
+        ])),
+        otherwise: None,
+    }]
 }

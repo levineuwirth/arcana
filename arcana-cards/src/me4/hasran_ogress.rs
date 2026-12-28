@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Hasran Ogress — `{B}{B}` 3/2 black Creature — Ogre.
 //! "Whenever this creature attacks, it deals 3 damage to you unless you pay {2}."
-//!
-//! GAP: effect — "unless you pay {2}" optional mana payment not expressible;
-//! using DealDamage to controller as best effort.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -53,10 +51,14 @@ fn attack_damage_self(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "unless you pay {2}" not expressible; always deals 3
-    vec![Effect::DealDamage {
-        target: DamageTarget::Player(trig.controller),
-        amount: 3,
-        source: trig.source,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(Vec::new())),
+        else_effect: Some(Box::new(Effect::DealDamage {
+            target: DamageTarget::Player(trig.controller),
+            amount: 3,
+            source: trig.source,
+        })),
     }]
 }

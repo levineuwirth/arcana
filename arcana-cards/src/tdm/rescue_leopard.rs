@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Rescue Leopard — `{2}{R}` 4/2 red Cat. "Whenever this creature becomes
 //! tapped, you may discard a card. If you do, draw a card."
-//!
-//! GAP: no optional "if you do" chaining in trigger effect. Approximating
-//! as unconditional loot (discard then draw).
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::actions::OptionalPaymentKind;
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -50,10 +48,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn on_tap(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![
-        Effect::Discard { player: trig.controller, count: 1, choice: DiscardChoice::ControllerChooses },
-        Effect::DrawCards { player: trig.controller, count: 1 },
-    ]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Discard(1),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }

@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Cleansing — `{W}{W}{W}` sorcery. "For each land, destroy that
 //! land unless any player pays 1 life."
-//!
-//! "Unless any player pays" cost-prompt per land is not in catalog;
-//! best-effort: destroy all lands (the optional life-pay opt-out is
-//! GAP'd).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -42,7 +38,10 @@ fn resolve(state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Ef
         &ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
         entry.controller,
     );
-    // GAP: "unless any player pays 1 life" per-permanent opt-out cost not in catalog.
+    // GAP: "unless any player pays 1 life": every land is destroyed and nobody is
+    // asked. `script::unless_any_player` can ask about one land, but asked land by
+    // land it would destroy each before the next question; no `Effect` gathers the
+    // answers and then destroys the unpaid lands together.
     vec![Effect::ForEach {
         targets: ids,
         effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),

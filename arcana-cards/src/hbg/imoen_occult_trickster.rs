@@ -7,19 +7,15 @@
 //! black Zombie creature token.
 //!
 //! "Imoen can't be blocked" is a printed static.
-//! The combat-damage ability is GAP'd: it couples an
-//! optional graveyard exile ("you may exile … if you do") to a token
-//! payoff, and that conditional-on-a-resource-cost coupling is not
-//! expressible (OptionalPayment supports only mana/life, not exiling a
-//! chosen graveyard card).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, PickAction, TokenDefinition};
 use arcana_core::layers::{Duration, ContinuousEffect, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -56,6 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         SelfModification::CantBeBlocked,
         Duration::WhileSourceOnBattlefield,
     )];
+    let _zombie = reg.interner_mut().intern("Zombie");
     reg.register(
         CardDefinition::new(name, chars)
             .with_static(unblockable)
@@ -67,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     combat_only: true,
                 },
                 intervening_if: None,
-                effect: combat_damage_gap,
+                effect: may_exile_for_a_zombie,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -75,14 +72,44 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn combat_damage_gap(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
+fn may_exile_for_a_zombie(
+    state: &GameState,
+    trig: &PendingTrigger,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may exile an instant or sorcery from your graveyard; if you
-    // do, create a 2/2 black Zombie" couples an optional chosen-card exile
-    // to a token payoff — not expressible (OptionalPayment is mana/life
-    // only).
-    Vec::new()
+    let instant_or_sorcery =
+        ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
+    if script::graveyard_matching(state, &instant_or_sorcery, trig.controller, trig.controller) == 0 {
+        return Vec::new();
+    }
+    let zombie = reg.interner().lookup("Zombie").expect("Zombie interned during register()");
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(zombie);
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::ChooseNFromZone {
+                chooser: trig.controller,
+                zone: Zone::Graveyard(trig.controller),
+                filter: instant_or_sorcery,
+                min: 1,
+                max: 1,
+                action: PickAction::Exile,
+            },
+            Effect::CreateToken {
+                controller: trig.controller,
+                token: TokenDefinition {
+                    name: zombie,
+                    colors: ColorSet::black(),
+                    types: TypeLine::CREATURE.into(),
+                    subtypes,
+                    power: Some(PtValue::Fixed(2)),
+                    toughness: Some(PtValue::Fixed(2)),
+                    keywords: vec![],
+                    abilities: vec![],
+                },
+            },
+        ])),
+        otherwise: None,
+    }]
 }

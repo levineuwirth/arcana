@@ -3,13 +3,8 @@
 //! Moku, Meandering Drummer — {1}{R} 2/2 Legendary Creature — Human Bard Ally.
 //! "Whenever you cast a noncreature spell, you may pay {1}. If you do,
 //! Moku gets +2/+1 and creatures you control gain haste until end of turn."
-//!
-//! GAP: the "you may pay {1}" optional-cost gate is not expressible with the
-//! demonstrated effect catalog (no optional-cost variant on triggered
-//! resolution). The conditional payload (pump + haste sweep) is emitted as
-//! best-effort so the rest of the rules text is captured; verify will flag the
-//! missing cost gate.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -66,35 +61,36 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// "If you do, Moku gets +2/+1 and creatures you control gain haste until end
-/// of turn." (Optional `{1}` cost is GAPped — see file-level note.)
 fn on_noncreature_cast(
     state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {1}" — optional triggered-ability cost cannot be
-    // modeled with the catalog; resolving the payload unconditionally.
     let creatures_you_control = script::ids_matching(
         state,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
         trig.controller,
     );
-    vec![
-        Effect::Pump {
-            target: trig.source,
-            power: 2,
-            toughness: 1,
-            duration: Duration::EndOfTurn,
-            keywords: vec![],
-        },
-        Effect::ForEach {
-            targets: creatures_you_control,
-            effect: Box::new(Effect::GrantKeyword {
-                target: arcana_core::objects::NULL_OBJECT_ID,
-                keyword: KeywordAbility::Haste,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(vec![
+            Effect::Pump {
+                target: trig.source,
+                power: 2,
+                toughness: 1,
                 duration: Duration::EndOfTurn,
-            }),
-        },
-    ]
+                keywords: vec![],
+            },
+            Effect::ForEach {
+                targets: creatures_you_control,
+                effect: Box::new(Effect::GrantKeyword {
+                    target: arcana_core::objects::NULL_OBJECT_ID,
+                    keyword: KeywordAbility::Haste,
+                    duration: Duration::EndOfTurn,
+                }),
+            },
+        ])),
+        else_effect: None,
+    }]
 }

@@ -1,12 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tweeze — `{2}{R}` instant. "Tweeze deals 3 damage to any target. You
-//! may discard a card. If you do, draw a card." 'Optional' /
-//! 'if-you-do' chaining isn't a Conditional primitive over a player
-//! choice — Discard already has the cost concept but draw-on-discard
-//! cycling isn't a single effect. We emit deal-3 + non-optional
-//! discard/draw pair (engine-faithful approximation; GAP the optional).
+//! may discard a card. If you do, draw a card."
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -51,10 +48,13 @@ fn resolve(
             ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
         },
     };
-    // GAP: optional 'you may discard; if you do, draw' chain.
-    vec![Effect::DealDamage {
-        source: entry.source,
-        target: dt,
-        amount: 3,
-    }]
+    vec![
+        Effect::DealDamage { source: entry.source, target: dt, amount: 3 },
+        Effect::OptionalPayment {
+            chooser: entry.controller,
+            cost: OptionalPaymentKind::Discard(1),
+            then: Box::new(Effect::DrawCards { player: entry.controller, count: 1 }),
+            else_effect: None,
+        },
+    ]
 }

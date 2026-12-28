@@ -4,11 +4,9 @@
 //! `Discard a card at random:` This creature gets +2/+2 until end of turn
 //! unless a player has this creature deal 4 damage to them. Activate only
 //! once each turn.
-//! GAP: "unless a player has this creature deal 4 damage to them" —
-//! optional-payment by opponent (deal damage to self) not expressible as
-//! OptionalPaymentKind (not a mana/life payment).
 
 use arcana_core::effects::Effect;
+use arcana_core::events::DamageTarget;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -16,6 +14,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -51,23 +50,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: pump_self,
+                effect: pump_unless_damaged,
             }),
     )
 }
 
-fn pump_self(
-    _state: &GameState,
+fn pump_unless_damaged(
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "unless a player has this creature deal 4 damage to them" —
-    // not expressible as OptionalPaymentKind.
-    vec![Effect::Pump {
+    let pump = Effect::Pump {
         target: ctx.source,
         power: 2,
         toughness: 2,
         duration: Duration::EndOfTurn,
         keywords: vec![],
-    }]
+    };
+    vec![script::unless_any_player(state, pump, |player, otherwise| Effect::May {
+        player,
+        then: Box::new(Effect::DealDamage {
+            source: ctx.source,
+            target: DamageTarget::Player(player),
+            amount: 4,
+        }),
+        otherwise: Some(Box::new(otherwise)),
+    })]
 }

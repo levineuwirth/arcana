@@ -11,18 +11,14 @@
 //! Ultimecia, Omnipotent, take an extra turn after this one." Wired as a
 //! back-face SelfTransforms trigger (gated to face 1) emitting
 //! `Effect::ExtraTurn { player: controller }`.
-//!
-//! # GAP notes
-//! - "Exile eight cards from your graveyard" as an additional cost alongside
-//!   the mana payment is not expressible with OptionalPaymentKind (only Mana/Life).
-//!   The exile-eight requirement is omitted; only the mana payment is modeled.
 
 use arcana_core::actions::OptionalPaymentKind;
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, PickAction};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::script;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -147,18 +143,32 @@ fn surveil_2_trigger(
 }
 
 fn end_step_transform(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "exile eight cards from your graveyard" requirement is not expressible
-    // with OptionalPaymentKind (only Mana/Life); only the mana payment is modeled.
+    // "Pay {4}{U}{U}{B}{B} and exile eight cards" is one cost: without the
+    // eight cards it can't be paid at all (CR 118.3). They are picked one at a
+    // time, so that any eight can be chosen.
+    if script::graveyard_size(state, trig.controller) < 8 {
+        return Vec::new();
+    }
+    let mut then = vec![
+        Effect::ChooseNFromZone {
+            chooser: trig.controller,
+            zone: Zone::Graveyard(trig.controller),
+            filter: ObjectFilter::new(),
+            min: 1,
+            max: 1,
+            action: PickAction::Exile,
+        };
+        8
+    ];
+    then.push(Effect::Transform { target: trig.source });
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
-        cost: OptionalPaymentKind::Mana(
-            ManaCost::parse("{4}{U}{U}{B}{B}").expect("valid cost"),
-        ),
-        then: Box::new(Effect::Transform { target: trig.source }),
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{4}{U}{U}{B}{B}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(then)),
         else_effect: None,
     }]
 }

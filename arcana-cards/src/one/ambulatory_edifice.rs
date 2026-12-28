@@ -3,8 +3,6 @@
 //! Ambulatory Edifice — `{2}{B}` 3/2 black Artifact Creature — Phyrexian Construct.
 //! "When this creature enters, you may pay 2 life. When you do,
 //! target creature gets -1/-1 until end of turn."
-//! GAP: "you may pay 2 life" optional cost is not in the engine
-//! catalog; the Pump effect is emitted unconditionally.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -42,7 +40,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: "you may pay 2 life" optional life cost not expressible
                 intervening_if: None,
                 effect: etb_minus_one_minus_one,
                 trigger_zones: vec![Zone::Battlefield],
@@ -57,6 +54,10 @@ fn etb_minus_one_minus_one(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
+    // GAP: "you may pay 2 life. When you do, target creature gets -1/-1": the
+    // target is taken as the creature enters and no life is paid.
+    // `OptionalPaymentKind::Life` can ask for the 2 life, but no `Effect` puts a
+    // reflexive trigger on the stack to take the target after that (CR 603.12).
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![Effect::Pump {

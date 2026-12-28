@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Merfolk Seer — `{2}{U}` 2/2 blue Creature — Merfolk Wizard.
 //! "When this creature dies, you may pay {1}{U}. If you do, draw a card."
-//! GAP: optional mana payment ("you may pay {1}{U}") not expressible;
-//! emitting DrawCards unconditionally.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -52,6 +51,10 @@ fn on_dies_draw(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: optional mana payment "you may pay {1}{U}" not expressible
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}{U}").expect("valid cost")),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }

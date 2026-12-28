@@ -337,6 +337,38 @@ pub fn sacrifice_it(
     if mine { vec![crate::effects::Effect::SacrificePermanent { target }] } else { Vec::new() }
 }
 
+/// "`effect` unless any player …": each living player in turn order from the
+/// active one (CR 101.4) may stop it, and once one has nobody else is asked.
+/// `ask` builds one player's question; the effect it is given is what happens
+/// when that player declines.
+pub fn unless_any_player(
+    state: &GameState,
+    effect: crate::effects::Effect,
+    ask: impl Fn(PlayerId, crate::effects::Effect) -> crate::effects::Effect,
+) -> crate::effects::Effect {
+    let players: Vec<PlayerId> =
+        crate::priority::apnap_order(state.active_player(), state.num_players())
+            .filter(|&p| state.player(p).is_alive())
+            .collect();
+    players.into_iter().rev().fold(effect, |declined, player| ask(player, declined))
+}
+
+/// "`effect` unless any player pays `cost`" (the rhystic cards): see
+/// [`unless_any_player`].
+pub fn unless_any_player_pays(
+    state: &GameState,
+    cost: &crate::mana::ManaCost,
+    effect: crate::effects::Effect,
+) -> crate::effects::Effect {
+    use crate::effects::Effect;
+    unless_any_player(state, effect, |chooser, declined| Effect::OptionalPayment {
+        chooser,
+        cost: crate::actions::OptionalPaymentKind::Mana(cost.clone()),
+        then: Box::new(Effect::Sequence(Vec::new())),
+        else_effect: Some(Box::new(declined)),
+    })
+}
+
 /// `player`'s life total (`0` for an invalid player).
 pub fn life(state: &GameState, player: PlayerId) -> i32 {
     if !valid(state, player) {

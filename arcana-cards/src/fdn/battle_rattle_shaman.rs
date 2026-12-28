@@ -3,9 +3,6 @@
 //! Battle-Rattle Shaman — `{3}{R}` 2/2 red Goblin Shaman. "At the
 //! beginning of combat on your turn, you may have target creature get
 //! +2/+0 until end of turn."
-//!
-//! GAP: "you may" on the trigger (optional targeting) is not expressible
-//! without an `OptionalPayment` cost; modeled as a required target pump.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -65,13 +62,18 @@ fn combat_pump(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Pump {
-        target: *id,
-        power: 2,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Pump {
+            target: *id,
+            power: 2,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        }),
+        otherwise: None,
     }]
 }

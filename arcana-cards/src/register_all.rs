@@ -5014,7 +5014,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     readers.push(crate::nph::mortis_dogs::register(reg)); n += 1;
     crate::nph::dementia_bat::register(reg); n += 1;
     crate::nph::inquisitor_exarch::register(reg); n += 1;
-    crate::nph::chancellor_of_the_annex::register(reg); n += 1;
+    readers.push(crate::nph::chancellor_of_the_annex::register(reg)); n += 1;
     crate::nph::chancellor_of_the_forge::register(reg); n += 1;
     crate::nph::invader_parasite::register(reg); n += 1;
     crate::nph::porcelain_legionnaire::register(reg); n += 1;
@@ -10305,7 +10305,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::pcy::gulf_squid::register(reg); n += 1;
     crate::pcy::whipstitched_zombie::register(reg); n += 1;
     crate::pcy::darba::register(reg); n += 1;
-    crate::pcy::soul_charmer::register(reg); n += 1;
+    readers.push(crate::pcy::soul_charmer::register(reg)); n += 1;
     readers.push(crate::pcy::thresher_beast::register(reg)); n += 1;
     crate::pcy::keldon_berserker::register(reg); n += 1;
     crate::pcy::reveille_squad::register(reg); n += 1;

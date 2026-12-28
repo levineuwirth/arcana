@@ -3,8 +3,8 @@
 //! Nurturer Initiate — `{G}` 1/1 green Elf Shaman creature.
 //! "Whenever a player casts a green spell, you may pay {1}. If you do, target creature
 //! gets +1/+1 until end of turn."
-//! GAP: "you may pay {1}" optional mana payment not expressible.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -58,14 +58,19 @@ fn green_spell_pump(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {1}; if you do" — optional mana payment not expressible.
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Pump {
-        target: *id,
-        power: 1,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::Pump {
+            target: *id,
+            power: 1,
+            toughness: 1,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        }),
+        else_effect: None,
     }]
 }

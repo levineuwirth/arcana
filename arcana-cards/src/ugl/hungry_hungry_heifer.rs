@@ -3,9 +3,6 @@
 //! Hungry Hungry Heifer — `{2}{G}` 3/3 green Cow.
 //! "At the beginning of your upkeep, you may remove a counter from a permanent you
 //! control. If you don't, sacrifice this creature."
-//! GAP: "remove a counter from a permanent you control" — no targeted
-//! RemoveCounter-with-optional gate in OptionalPaymentKind. Emitting self-sacrifice
-//! as else_effect with no-op then (punishing shape).
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -58,10 +55,10 @@ fn upkeep_remove_counter_or_sacrifice(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may remove a counter from a permanent you control" — no
-    // OptionalPaymentKind variant for removing counters. Using a Life(0) placeholder
-    // payment as stand-in; else_effect triggers the self-sacrifice.
-    // This is a materially incorrect model — the verify pipeline will flag it.
+    // GAP: "you may remove a counter from a permanent you control": no `PickAction`
+    // removes a counter from a chosen permanent, and `RemoveCounters` wants the
+    // permanent and the kind named beforehand. A payment of 0 life stands in, so
+    // the Heifer can always be kept for free.
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Life(0),

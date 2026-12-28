@@ -12,9 +12,7 @@
 //! `ContinuousEffect::self_pt_from_match` (PtValue::Star marks the bones).
 //! The ETB
 //! is modeled as a single iteration: put a land from hand onto the
-//! battlefield tapped. The "draw a card and repeat this process" loop is
-//! not expressible (no iterate-until-decline primitive), so the draw and
-//! repeat are GAP'd.
+//! battlefield tapped.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -78,9 +76,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn etb_put_land(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     // Single iteration: put a land card from hand onto the battlefield tapped.
-    // GAP: "If you do, draw a card and repeat this process." — there is no
-    // iterate-until-decline loop primitive, so the draw and the repeat are
-    // omitted.
+    // GAP: "If you do, draw a card and repeat this process." No `Effect` repeats
+    // itself until its player declines, and `PutFromHandOntoBattlefield` does not
+    // say whether a land was put; the draw and the repeat are left out.
     vec![Effect::PutFromHandOntoBattlefield {
         player: trig.controller,
         filter: ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
