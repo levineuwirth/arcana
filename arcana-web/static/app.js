@@ -555,10 +555,35 @@
     (Date.now().toString(36) + Math.random().toString(36).slice(2));
   const nowTs = () => Date.now();
 
+  /** The store last parsed for reading, and the text it was parsed from. */
+  let read = { text: null, store: null };
+  function storeText() {
+    try { return localStorage.getItem(DECKS_KEY); } catch { return null; }
+  }
+  /** The store, for reading only: every reader is given the same one, parsed
+      once for as long as its text stays the same. The text is looked at each
+      time, so a change from another tab is seen. To change the store, take
+      `storeToChange()`: a change made to this one would be read back without
+      ever having been written. */
   function readStore() {
+    const text = storeText();
+    if (text !== null && text === read.text) return read.store;
+    const store = parseStore(text);
+    if (store) read = { text, store };
+    return store || migrateStore(text);
+  }
+  /** A copy of the store that is the caller's own, to change and commit. */
+  function storeToChange() {
+    const text = storeText();
+    return parseStore(text) || migrateStore(text);
+  }
+  /** The store in `text`, or null if there is none or it is of the old kind. */
+  function parseStore(text) {
+    try { const raw = JSON.parse(text || "{}"); return raw && raw.version === 2 ? raw : null; } catch { return null; }
+  }
+  function migrateStore(text) {
     let raw;
-    try { raw = JSON.parse(localStorage.getItem(DECKS_KEY) || "{}"); } catch { raw = {}; }
-    if (raw && raw.version === 2) return raw;
+    try { raw = JSON.parse(text || "{}"); } catch { raw = {}; }
     // --- migrate the old `{ name: {main,side} }` (or `{name:[...]}`) map ---
     let overrides = {};
     try { overrides = JSON.parse(localStorage.getItem("arcana.identities") || "{}"); } catch {}
@@ -631,7 +656,7 @@
     /** Head content as engine ids `{ main:[id…], side:[id…] }`. */
     ids(id) { const c = this.content(id); return { main: toIds(c.main), side: toIds(c.side) }; },
     create(name, main, side, relation, parent) {
-      const store = readStore();
+      const store = storeToChange();
       const id = genId(), vid = genId();
       store.decks[id] = {
         id, name: name || "New deck", parent: parent || null,
@@ -642,7 +667,7 @@
     },
     /** Append a new version (a commit) and make it head. */
     save(id, main, side, label) {
-      const store = readStore();
+      const store = storeToChange();
       const d = store.decks[id];
       if (!d) return null;
       const vid = genId();
@@ -651,13 +676,13 @@
       return commit(store) ? vid : null;
     },
     rename(id, name) {
-      const store = readStore(); const d = store.decks[id];
+      const store = storeToChange(); const d = store.decks[id];
       if (!d) return false;
       d.name = name;
       return commit(store);
     },
     setIdentity(id, identity) {
-      const store = readStore(); const d = store.decks[id];
+      const store = storeToChange(); const d = store.decks[id];
       if (!d) return false;
       d.identity = identity;
       return commit(store);
@@ -676,7 +701,7 @@
       return this.create(name || ((src ? src.name : "Deck") + " copy"), c.main, c.side, "native", null);
     },
     remove(id) {
-      const store = readStore();
+      const store = storeToChange();
       // Re-parent children to this deck's parent so a family isn't orphaned.
       const gone = store.decks[id];
       if (!gone) return;
