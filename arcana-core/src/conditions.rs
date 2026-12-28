@@ -165,6 +165,27 @@ pub fn you_attacked_this_turn(state: &GameState, you: PlayerId) -> bool {
     crate::script::player_attacked_this_turn(state, you)
 }
 
+/// "if this creature attacked or blocked this combat" (the Clockwork
+/// creatures): declared as an attacker or a blocker in the combat that is
+/// going on. Still true once it has been removed from combat; false in a
+/// later combat of the same turn it sat out, and for a creature put onto
+/// the battlefield attacking or blocking (CR 508.4, 509.4).
+pub fn source_attacked_or_blocked_this_combat(state: &GameState, source: ObjectId) -> bool {
+    state.attacked_this_combat(source) || state.blocked_this_combat(source)
+}
+
+/// "if this creature attacked this combat".
+pub fn source_attacked_this_combat(state: &GameState, source: ObjectId) -> bool {
+    state.attacked_this_combat(source)
+}
+
+/// How many creatures other than `source` were declared as attackers in the
+/// combat that is going on ("if ~ and at least two other creatures attacked
+/// this combat").
+pub fn others_attacked_this_combat(state: &GameState, source: ObjectId) -> usize {
+    state.attackers_declared_this_combat().iter().filter(|id| **id != source).count()
+}
+
 /// Morbid — "if a creature died this turn" (any controller).
 pub fn a_creature_died_this_turn(state: &GameState) -> bool {
     crate::script::creatures_died_this_turn(state) >= 1
