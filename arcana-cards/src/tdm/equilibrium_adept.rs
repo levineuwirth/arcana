@@ -2,15 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Equilibrium Adept — `{3}{R}` 2/4 red Dog Monk.
 //! ETB: exile the top card of your library; until the end of your next turn
-//! you may play it (modeled as ImpulseExile 1 — the "until end of your next
-//! turn" window is a documented fidelity gap; engine grants play-until-EOT).
+//! you may play it.
 //! Flurry — Whenever you cast your second spell each turn, this creature gains
 //! double strike until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -67,7 +66,7 @@ fn etb_impulse(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: trig.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }
 
 fn gain_double_strike(

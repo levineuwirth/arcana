@@ -24,11 +24,11 @@
 //!      (playing a land is not casting a spell — no SpellCast/SpellCastFromZone event
 //!      fires); left unwired.
 //! Back-face activated ability (remove two +1/+1 counters → exile top card, may play this turn)
-//!      is wired via remove_self_counter + Effect::ImpulseExile, gated to face 1.
+//!      is wired via remove_self_counter + Effect::ExileTopMayPlay, gated to face 1.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardFace, CardRegistry,
@@ -165,7 +165,7 @@ fn ghost_spider_impulse(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: ctx.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: ctx.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }
 
 fn ghost_spider_counter(

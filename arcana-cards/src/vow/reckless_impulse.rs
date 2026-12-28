@@ -7,7 +7,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -38,8 +38,5 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "until the end of your NEXT turn" — ImpulseExile clears the
-    // play-permission at end of THIS turn, not the next. The exile +
-    // play-this-turn portion is modeled faithfully.
-    vec![Effect::ImpulseExile { player: entry.controller, count: 2 }]
+    vec![Effect::ExileTopMayPlay { player: entry.controller, count: 2, until: PlayUntil::EndOfYourNextTurn }]
 }

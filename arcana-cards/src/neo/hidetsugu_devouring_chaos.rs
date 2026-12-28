@@ -8,7 +8,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -84,5 +84,5 @@ fn impulse_one(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry)
     // GAP: "When you exile a nonland card this way, Hidetsugu deals damage
     // equal to the exiled card's mana value to any target" — no exiled-card
     // mana-value accessor / reflexive rider available here; emit the impulse.
-    vec![Effect::ImpulseExile { player: ctx.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: ctx.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

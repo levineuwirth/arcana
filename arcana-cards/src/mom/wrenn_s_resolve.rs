@@ -4,15 +4,12 @@
 //! your library. Until the end of your next turn, you may play those
 //! cards." A two-card impulse draw.
 //!
-//! Modeled with [`Effect::ImpulseExile`] (CR 601.3e): the top two
-//! library cards are exiled and flagged playable. NOTE/partial: the
-//! engine clears the impulse-play flags at the end of THIS turn, not
-//! at the end of your NEXT turn — the extra-turn window is a
-//! documented fidelity gap in the underlying primitive.
+//! Modeled with [`Effect::ExileTopMayPlay`] (CR 601.3e): the top two
+//! library cards are exiled and flagged playable.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -43,5 +40,5 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: entry.controller, count: 2 }]
+    vec![Effect::ExileTopMayPlay { player: entry.controller, count: 2, until: PlayUntil::EndOfYourNextTurn }]
 }

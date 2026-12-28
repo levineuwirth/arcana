@@ -763,8 +763,9 @@ pub enum Effect {
 
     /// "Exile the top `count` cards of your library. You may cast them this
     /// turn": spells only, no lands. "You may play them" is
-    /// [`Self::ExileTopMayPlay`]. Many cards that say so still use this one,
-    /// and can't play a land they exile (A1.5nu).
+    /// [`Self::ExileTopMayPlay`]. The cards that say so and still use this
+    /// one, and can't play a land they exile, ask for more: one of the cards,
+    /// for no cost, for as long as something lasts (A1.5nu).
     ImpulseExile { player: PlayerId, count: u32 },
     /// "Exile the top `count` cards of your library. Until [`until`], you may
     /// play them" (Dark-Dweller Oracle, Warehouse Thief), a land among them

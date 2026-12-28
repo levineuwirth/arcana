@@ -5,15 +5,13 @@
 //! library. Until the end of your next turn, you may play that card."
 //! Saddle 1.
 //!
-//! The attack trigger is wired with Effect::ImpulseExile (exile top card, play it
-//! later); the "while saddled" gate is GAP'd (no saddled-state predicate) and the
-//! "until end of your NEXT turn" play window is approximated by the impulse's
-//! end-of-turn permission. Saddle 1 itself is not a supported keyword and has no
-//! saddle-cost shape — GAP'd.
+//! The attack trigger is wired with Effect::ExileTopMayPlay; the "while saddled"
+//! gate is GAP'd (no saddled-state predicate). Saddle 1 itself is not a supported
+//! keyword and has no saddle-cost shape — GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -58,8 +56,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn impulse_top(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }

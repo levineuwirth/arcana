@@ -5,14 +5,10 @@
 //! Back face (Compleated Conjurer): When this creature transforms into
 //! Compleated Conjurer, exile the top card of your library; until end of your
 //! next turn you may play that card.
-//!
-//! GAP: "until end of your NEXT turn you may play that card" — the impulse-exile
-//! play window only lasts until end of the current turn (Effect::ImpulseExile);
-//! the extra turn of play permission is not modeled.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardFace, CardRegistry,
@@ -84,8 +80,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Back: When this creature transforms into Compleated Conjurer, exile
             // the top card of your library. Until end of your next turn, you may
             // play that card.
-            // GAP: play window is until end of THIS turn (ImpulseExile), not end
-            // of your next turn.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfTransforms { to_face: Some(1) },
@@ -111,8 +105,5 @@ fn on_transform_impulse(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }

@@ -8,7 +8,7 @@
 use arcana_core::effects::{Effect, FloatingUntil};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
@@ -89,7 +89,5 @@ fn impulse_on_death(
     pt: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP-NARROW: oracle grants play "until the end of your next turn";
-    // the engine impulse window lapses at end of this turn.
-    vec![Effect::ImpulseExile { player: pt.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: pt.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }
