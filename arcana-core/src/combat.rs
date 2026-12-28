@@ -797,12 +797,11 @@ impl GameState {
         let atk = self.characteristics_view(attacker);
         let blk = self.characteristics_view(blocker);
 
-        // CR 702.16b — Protection, both directions.
+        // CR 702.16f — Protection: an attacker that has it can't be blocked
+        // by creatures with the stated quality. The blocker's own protection
+        // doesn't restrict what it blocks.
         if let Some(bc) = &blk {
             if self.is_protected_from(attacker, bc) { return false; }
-        }
-        if let Some(ac) = &atk {
-            if self.is_protected_from(blocker, ac) { return false; }
         }
 
         // CR 702.36b — Fear: only artifact and/or black creatures.
@@ -2073,6 +2072,28 @@ mod tests {
         // And a shadow creature can't block a normal attacker.
         let normal_atk = put_creature(&mut s, 0, 2, 2);
         assert!(!elig(&s, shadow_blk, normal_atk));
+    }
+
+    #[test]
+    fn protection_restricts_only_who_blocks_the_protected_creature() {
+        use crate::effects::ProtectionQuality;
+        let mut s = GameState::new(2, 0);
+        let mut pair = |p| {
+            let protected = put_creature(&mut s, p, 2, 2); // green
+            kw(&mut s, protected, KeywordAbility::Protection(
+                ProtectionQuality::Color(crate::types::Color::Red)));
+            let red = put_creature(&mut s, p, 2, 2);
+            s.objects.get_mut(red).unwrap().characteristics.colors = ColorSet::red();
+            (protected, red)
+        };
+        let (protected_atk, red_atk) = pair(0);
+        let (protected_blk, red_blk) = pair(1);
+
+        // CR 702.16f: red creatures can't block it, and others can.
+        assert!(!elig(&s, red_blk, protected_atk));
+        assert!(elig(&s, protected_blk, protected_atk));
+        // It says nothing of what the protected creature blocks.
+        assert!(elig(&s, protected_blk, red_atk));
     }
 
     #[test]
