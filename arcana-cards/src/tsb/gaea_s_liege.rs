@@ -89,7 +89,6 @@ fn become_forest(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes a Forest": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     // "Until this creature leaves the battlefield": the creature is the
     // effect's source.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {

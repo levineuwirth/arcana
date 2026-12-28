@@ -9,8 +9,8 @@
 //! The attack-restriction static has no expressible primitive, so it is
 //! GAP'd. The activated ability's cost (mana {U} + sacrifice a chosen
 //! Island via sacrifice_other) and its target (a land) are wired, and
-//! "becomes an Island" sets the land's land types (CR 305.7); GAP: the
-//! land keeps the abilities it was printed with.
+//! "becomes an Island" sets the land's land types and takes its printed
+//! abilities (CR 305.7).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -85,7 +85,6 @@ fn become_island(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes an Island": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };

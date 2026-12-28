@@ -3,8 +3,8 @@
 //! Tidal Warrior — `{U}` 1/1 blue Merfolk Warrior. "{T}: Target land becomes
 //! an Island until end of turn."
 //!
-//! The land's land types are set (CR 305.7). GAP: it keeps the abilities
-//! it was printed with.
+//! The land's land types are set, and it loses its printed abilities (CR
+//! 305.7).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -63,7 +63,6 @@ fn become_island(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes an Island": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };

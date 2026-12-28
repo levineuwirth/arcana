@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Slimy Kavu — `{2}{R}` 2/2 Kavu.
 //! `{T}:` Target land becomes a Swamp until end of turn.
-//! The land's land types are set (CR 305.7). GAP: it keeps the abilities
-//! it was printed with.
+//! The land's land types are set, and it loses its printed abilities (CR
+//! 305.7).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -62,7 +62,6 @@ fn land_becomes_swamp(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes a Swamp": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };

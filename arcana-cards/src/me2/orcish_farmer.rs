@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Orcish Farmer — `{1}{R}{R}` 2/2 Orc.
 //! `{T}: Target land becomes a Swamp until its controller's next untap step.`
-//! The land's land types are set (CR 305.7) until its controller's next turn
-//! begins, which is that player's next untap step here (no turn skips its
-//! untap step). GAP: the land keeps the abilities it was printed with.
+//! The land's land types are set, and it loses its printed abilities (CR
+//! 305.7), until its controller's next turn begins, which is that player's
+//! next untap step here (no turn skips its untap step).
 
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
@@ -63,7 +63,6 @@ fn become_swamp(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     // "Target land becomes a Swamp": its land types are set (CR 305.7).
-    // GAP: it keeps the abilities it was printed with.
     let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
