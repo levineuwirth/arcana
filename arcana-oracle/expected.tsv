@@ -4013,7 +4013,6 @@ scenarios/templates/pt-and-evasion-1.yaml	highland-berserker-affects-only-allies
 scenarios/templates/pt-and-evasion-1.yaml	highland-berserker-may-false-grants-nothing	fail	untriaged	step 6 expect: berserker has first strike; pathwarden has first strike
 scenarios/templates/pt-and-evasion-1.yaml	highland-berserker-may-true-allies-only-and-expires	partial	untriaged	never asked for may
 scenarios/templates/pt-and-evasion-2.yaml	compelled-duel-boosts-and-requires-one-blocker	fail	untriaged	step 4 illegal: accepted an illegal move: Block([])
-scenarios/templates/pt-and-evasion-2.yaml	rush-of-blood-negative-power-uses-zero	fail	untriaged	step 5 expect: turtle power is Some(-4), not -2
 scenarios/templates/pt-counts-and-costs-1.yaml	heedless-one-counts-permanent-gaining-elf-subtype-and-layer-7c	fail	untriaged	step 4 expect: sanctuary subtypes is [], without Elf; heedless power is Some(2), not 3; heedless toughness is Some(2), not 3
 scenarios/templates/random-card-selection-1.yaml	exalted-flamer-returns-one-matching-card-at-random	fail	untriaged	step 4 expect: alice's hand has 0 cards, not 1; alice's graveyard has 4 cards, not 3
 scenarios/templates/random-card-selection-1.yaml	exalted-flamer-returns-sole-instant-ignoring-other-types	fail	untriaged	step 4 expect: opt zone is graveyard, not hand; alice's hand has 0 cards, not 1; alice's hand: opt breaks includes; alice's graveyard has 5 cards, not 4
