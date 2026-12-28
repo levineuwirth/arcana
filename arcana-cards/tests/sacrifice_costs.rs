@@ -15,7 +15,7 @@ use std::collections::BTreeSet;
 use std::sync::OnceLock;
 
 use arcana_core::actions::{Action, AdditionalCostPayment, ChoiceKind, ChoiceResponse};
-use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::effects::{CommodityToken, Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::engine::step;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
@@ -26,7 +26,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice};
 use arcana_core::turn::{Phase, Step};
 use arcana_core::types::{
-    seeded_subtype, subtype_card_types, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    seeded_subtype, subtype_card_types, Color, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -34,12 +34,10 @@ const LIST: &str = include_str!("sacrifice_costs.tsv");
 
 /// Their cost can be charged, but their effect isn't written, so the ability is
 /// left out: nobody pays for nothing. The generator's `NO_EFFECT` lists them too.
-const NO_EFFECT: [&str; 19] = [
-    "Bill the Pony", "Breya's Apprentice", "Cartel Aristocrat", "Dark Supplicant", "Dark-Dweller Oracle",
-    "Excogitator Sphinx", "Ezrim, Agency Chief", "Koma and Toski, Compleated", "Maraleaf Rider",
-    "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Sloppity Bilepiper",
-    "Strax, Sontaran Nurse", "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
-    "Undercity Informer", "Warehouse Thief",
+const NO_EFFECT: [&str; 13] = [
+    "Bill the Pony", "Dark Supplicant", "Excogitator Sphinx", "Ezrim, Agency Chief", "Koma and Toski, Compleated",
+    "Maraleaf Rider", "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Strax, Sontaran Nurse",
+    "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
 ];
 
 fn registry() -> &'static CardRegistry {
@@ -1023,5 +1021,200 @@ fn gilded_goose_makes_one_mana_of_any_color() {
         let more = colors.map(|c| after.player(0).mana_pool.count_color(c) - s.player(0).mana_pool.count_color(c));
         assert_eq!(more, colors.map(|c| usize::from(c == color)));
         assert!(after.stack_is_empty() && !there(&after, food) && after.objects.get(goose).unwrap().status.tapped);
+    }
+}
+
+// --- the first four additions of A1.5mo's second part -----------------------
+
+/// Pass, or give the first answer, until `until` holds.
+fn go_on(mut s: GameState, until: impl Fn(&GameState) -> bool) -> GameState {
+    for _ in 0..400 {
+        if until(&s) { return s }
+        let legal = legal_actions(&s, registry());
+        let a = legal.iter().find(|a| a.is_pass()).unwrap_or(&legal[0]).clone();
+        s = step(s, a, registry()).0;
+    }
+    panic!("it never came")
+}
+
+/// The next first main phase, with its player to act and mana for any card.
+fn next_main(s: GameState) -> GameState {
+    let turn = s.turn.turn_number;
+    let mut s = go_on(s, |s| s.turn.turn_number > turn && s.turn.phase == Phase::PreCombatMain
+        && s.priority_player() == s.active_player());
+    let p = s.active_player();
+    for c in [ManaColor::White, ManaColor::Red, ManaColor::Green] { s.player_mut(p).mana_pool.add_mana(c, 3, NULL_OBJECT_ID); }
+    s
+}
+
+/// The plays of the exiled cards that are offered now, a land's and a spell's.
+fn plays_from_exile(s: &GameState) -> Vec<Action> {
+    let exiled = |id: &ObjectId| s.objects.get(*id).is_some_and(|o| o.zone == Zone::Exile);
+    legal_actions(s, registry()).into_iter().filter(|a| match a {
+        Action::PlayLand { object_id, .. } | Action::CastSpell { object_id, .. } => exiled(object_id),
+        _ => false,
+    }).collect()
+}
+
+/// "Exile the top card of your library", played as a land or a spell "this
+/// turn" or "until the end of your next turn", and not after.
+#[test]
+fn an_exiled_card_is_played_until_its_time_is_up() {
+    for (card, next_turn) in [("Dark-Dweller Oracle", false), ("Warehouse Thief", true), ("Breya's Apprentice", true)] {
+        for top in ["Forest", "Grizzly Bears"] {
+            let mut s = table();
+            let ids = put_all(&mut s, &[card, "Ornithopter"]);
+            stack_library(&mut s, 0, &[top]);
+            let s = pay(&s, ids[0], 0, &[ids[1]]);
+            assert_eq!((names(&s, Zone::Exile), names(&s, Zone::Hand(0))), (vec![top], vec![]), "{card}");
+            // This turn, the opponent's, the next and the one after that.
+            let mut at = vec![s];
+            for _ in 0..4 { let next = next_main(at.last().unwrap().clone()); at.push(next); }
+            let offered: Vec<_> = at.iter().map(|s| !plays_from_exile(s).is_empty()).collect();
+            assert_eq!(offered, [true, false, next_turn, false, false], "{card}, {top}");
+            assert!(at.iter().all(|s| names(s, Zone::Exile).contains(&top)), "{card}: it stays in exile");
+            for s in [Some(&at[0]), next_turn.then_some(&at[2])].into_iter().flatten() {
+                let after = resolve(s.clone(), plays_from_exile(s).pop().unwrap());
+                assert!(names(&after, Zone::Battlefield).contains(&top) && !names(&after, Zone::Exile).contains(&top), "{card}, {top}");
+            }
+        }
+    }
+}
+
+/// A land from exile is the turn's land play, and a card with a land on its
+/// back is played as that.
+#[test]
+fn a_land_from_exile_is_a_land_play() {
+    let r = registry();
+    let mut s = table();
+    let ids = put_all(&mut s, &["Dark-Dweller Oracle", "Ornithopter", "Memnite"]);
+    stack_library(&mut s, 0, &["Forest", "Akoum Warrior"]);
+    let hand = add(&mut s, r, "Swamp", Zone::Hand(0));
+    let s = pay(&pay(&s, ids[0], 0, &[ids[1]]), ids[0], 0, &[ids[2]]);
+    let lands = |s: &GameState| legal_actions(s, r).into_iter().filter(|a| matches!(a, Action::PlayLand { .. })).collect::<Vec<_>>();
+    let offered = lands(&s);
+    assert_eq!(offered.len(), 3, "the Swamp, the Forest and the back of Akoum Warrior: {offered:?}");
+    assert!(offered.contains(&Action::PlayLand { object_id: hand, mdfc_back: false }));
+    for a in offered {
+        let after = step(s.clone(), a.clone(), r).0;
+        assert_eq!(lands(&after), [], "one land a turn");
+        let came = after.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_land() && !o.is_creature()).count();
+        assert_eq!(came, 1, "{a:?}");
+    }
+}
+
+/// Exiled on the opponent's turn: the next turn is the one that follows.
+#[test]
+fn the_next_turn_after_the_opponents_is_the_one_that_follows() {
+    let mut s = table();
+    let ids = put_all(&mut s, &["Breya's Apprentice", "Ornithopter"]);
+    let s = next_main(s);
+    let mut s = go_on(s, |s| s.priority_player() == 0);
+    assert_eq!(s.active_player(), 1);
+    stack_library(&mut s, 0, &["Forest"]);
+    let theirs = pay(&s, ids[0], 0, &[ids[1]]);
+    let mine = next_main(theirs);
+    assert_eq!((mine.active_player(), plays_from_exile(&mine).len()), (0, 1));
+    let later = next_main(next_main(mine));
+    assert_eq!((later.active_player(), plays_from_exile(&later).len()), (0, 0));
+}
+
+#[test]
+fn breyas_apprentice_has_its_other_mode() {
+    let mut s = table();
+    let ids = put_all(&mut s, &["Breya's Apprentice", "Ornithopter", "Grizzly Bears"]);
+    let after = pay_at(&s, ids[0], 1, &[ids[0]], Some(ids[2]));
+    assert!(!there(&after, ids[0]) && there(&after, ids[1]), "it paid with itself");
+    assert_eq!((after.computed_power(ids[2]), after.computed_toughness(ids[2])), (Some(4), Some(2)));
+    assert_eq!(names(&after, Zone::Exile), Vec::<&str>::new());
+}
+
+/// The color is asked for as the ability resolves, and lasts for the turn.
+#[test]
+fn cartel_aristocrat_is_protected_from_the_chosen_color() {
+    let r = registry();
+    let mut s = table();
+    let ids = put_all(&mut s, &["Cartel Aristocrat", "Grizzly Bears"]);
+    let bolt = add(&mut s, r, "Lightning Bolt", Zone::Hand(0));
+    let blade = add(&mut s, r, "Doom Blade", Zone::Hand(0));
+    let aimed = |s: &GameState, spell: ObjectId| legal_actions(s, r).iter().any(|a| matches!(a, Action::CastSpell { object_id, targets, .. }
+        if *object_id == spell && targets.targets.iter().any(|t| matches!(t,
+            TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) if *id == ids[0]))));
+    assert!(aimed(&s, bolt));
+    let s = step(s.clone(), activation(&s, ids[0], 0, &[ids[1]], None), r).0;
+    assert!(s.pending_choice.is_none() && aimed(&s, bolt), "nothing is chosen yet");
+    let s = go_on(s, |s| s.pending_choice.is_some());
+    let asks = s.pending_choice.as_ref().unwrap();
+    assert!(asks.choosing_player == 0 && matches!(asks.kind, ChoiceKind::ChooseColor));
+    let answers: Vec<_> = legal_actions(&s, r).into_iter().filter(|a| matches!(a, Action::SubmitResolutionChoice { .. })).collect();
+    assert_eq!(answers.len(), 5);
+    for a in answers {
+        let Action::SubmitResolutionChoice { response: ChoiceResponse::ChooseColor { color }, .. } = a else { panic!("{a:?}") };
+        let after = step(s.clone(), a, r).0;
+        assert_eq!(after.protections_on(ids[0]), [ProtectionQuality::Color(color)]);
+        assert_eq!(aimed(&after, bolt), color != Color::Red, "{color:?}");
+        assert!(!aimed(&after, blade), "it is black itself");
+        assert_eq!(next_main(after).protections_on(ids[0]), [], "until end of turn");
+    }
+}
+
+/// Each activation gives the next creature spell cascade once; another spell
+/// waits for none of it, and the turn ends it.
+#[test]
+fn sloppity_bilepiper_gives_the_next_creature_spell_cascade() {
+    let r = registry();
+    let cast = |s: &GameState, card: ObjectId| {
+        let a = legal_actions(s, r).into_iter().find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == card));
+        step(s.clone(), a.expect("it can be cast"), r).0
+    };
+    for times in [1, 2] {
+        let mut s = table();
+        let pipers = put_all(&mut s, &["Sloppity Bilepiper", "Sloppity Bilepiper"]);
+        stack_library(&mut s, 0, &["Forest", "Savannah Lions", "Swamp"]);
+        let [ring, first, second] = ["Sol Ring", "Grizzly Bears", "Grizzly Bears"].map(|n| add(&mut s, r, n, Zone::Hand(0)));
+        for piper in &pipers[..times] { s = pay(&s, *piper, 0, &[*piper]); }
+        assert_eq!(cast(&next_main(next_main(s.clone())), first).stack.iter().count(), 1, "the next turn");
+        let s = cast(&s, ring);
+        assert_eq!(s.stack.iter().count(), 1, "an artifact spell");
+        let s = cast(&go_on(s, |s| s.stack_is_empty()), first);
+        assert_eq!(s.stack.iter().count(), 1 + times, "one trigger for each");
+        // Forest is passed over, and Savannah Lions costs less than two.
+        let s = go_on(s, |s| s.pending_choice.is_some());
+        let yes = legal_actions(&s, r).into_iter()
+            .find(|a| matches!(a, Action::SubmitResolutionChoice { response: ChoiceResponse::YesNo { answer: true }, .. })).expect("it may be cast");
+        let s = go_on(step(s, yes, r).0, |s| s.stack_is_empty() && s.pending_choice.is_none());
+        let here = names(&s, Zone::Battlefield);
+        assert!(here.contains(&"Savannah Lions") && here.contains(&"Grizzly Bears"), "{here:?}");
+        assert_eq!(library(&s, 0).first(), Some(&if times == 1 { "Swamp" } else { "Runeclaw Bear" }));
+        assert_eq!(cast(&s, second).stack.iter().count(), 1, "only the next one");
+    }
+}
+
+/// The land that ends it goes with the others, and a library without one goes
+/// whole.
+#[test]
+fn a_library_is_milled_to_a_land_and_the_land_too() {
+    let r = registry();
+    for land in [true, false] {
+        let mut s = table();
+        let ids = put_all(&mut s, &["Undercity Informer", "Ornithopter"]);
+        let spy = add(&mut s, r, "Balustrade Spy", Zone::Hand(0));
+        if land { stack_library(&mut s, 1, &["Sol Ring", "Grizzly Bears", "Forest", "Swamp"]); }
+        let mine = library(&s, 0);
+        let informer = pay(&s, ids[0], 0, &[ids[1]]);
+        let cast = legal_actions(&s, r).into_iter().find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spy)).unwrap();
+        let mut spied = step(s, cast, r).0;
+        for _ in 0..20 {
+            if spied.stack_is_empty() && spied.pending_choice.is_none() { break }
+            let legal = legal_actions(&spied, r);
+            let at_them = |a: &&Action| matches!(a, Action::SubmitResolutionChoice { response, .. } if format!("{response:?}").contains("Player(1)"));
+            let a = legal.iter().find(at_them).or(legal.iter().find(|a| a.is_pass())).unwrap_or(&legal[0]).clone();
+            spied = step(spied, a, r).0;
+        }
+        for (by, after) in [("Undercity Informer", informer), ("Balustrade Spy", spied)] {
+            let (gone, next) = if land { (vec!["Forest", "Grizzly Bears", "Sol Ring"], Some(&"Swamp")) } else { (vec!["Runeclaw Bear"; 8], None) };
+            assert_eq!((names(&after, Zone::Graveyard(1)), library(&after, 1).first()), (gone, next), "{by}");
+            assert_eq!((names(&after, Zone::Hand(1)), library(&after, 0)), (vec![], mine.clone()), "{by}");
+        }
     }
 }

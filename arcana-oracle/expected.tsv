@@ -214,9 +214,9 @@ scenarios/cards/ball-lightning.yaml	indestructible-does-not-prevent-end-step-sac
 scenarios/cards/ball-lightning.yaml	sacrificed-at-opponents-end-step-too	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "ball", targets: None, pay: None, x: None })
 scenarios/cards/ballyrush-banneret.yaml	both-types-reduced-once-not-twice	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "mascot", targets: None, pay: None, x: None })
 scenarios/cards/balmor-battlemage-captain.yaml	copied-spell-does-not-trigger-again	unsupported	adapter	step 4 pass_until: label keep
-scenarios/cards/balustrade-spy.yaml	land-on-top-reveals-and-puts-only-that-land-into-graveyard	fail	untriaged	step 5 expect: plains zone is hand, not graveyard; alice's graveyard has 0 cards, not 1; alice's graveyard: plains breaks includes
+scenarios/cards/balustrade-spy.yaml	land-on-top-reveals-and-puts-only-that-land-into-graveyard	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/balustrade-spy.yaml	no-lands-in-library-reveals-and-puts-entire-library-into-graveyard	partial	adapter	object.shown_to, object.visible_to
-scenarios/cards/balustrade-spy.yaml	reveals-until-land-and-puts-land-into-graveyard-too	fail	untriaged	step 6 expect: forest zone is hand, not graveyard; bob's graveyard has 2 cards, not 3; bob's graveyard: forest breaks includes
+scenarios/cards/balustrade-spy.yaml	reveals-until-land-and-puts-land-into-graveyard-too	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/banishing-betrayal.yaml	target-gains-hexproof-no-bounce-and-no-surveil	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/banishing-betrayal.yaml	target-leaves-before-resolution-no-surveil	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/banishing-light.yaml	exiled-aura-returns-bypassing-hexproof	unsupported	adapter	choices.illegal.attach
@@ -396,7 +396,6 @@ scenarios/cards/carmen-cruel-skymarcher.yaml	attack-trigger-target-becomes-illeg
 scenarios/cards/carnelian-orb-of-dragonkind.yaml	changeling-spell-is-a-dragon-spell-and-gains-haste	fail	untriaged	step 3 expect: mascot lacks haste
 scenarios/cards/carnelian-orb-of-dragonkind.yaml	mana-ability-grants-dragon-haste-until-end-of-turn	fail	untriaged	step 4 expect: whelp lacks haste
 scenarios/cards/carnelian-orb-of-dragonkind.yaml	paying-any-part-of-dragon-cost-grants-haste	fail	untriaged	step 3 expect: hellkite lacks haste
-scenarios/cards/cartel-aristocrat.yaml	color-is-chosen-on-resolution-not-activation	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "aristocrat", targets: None, pay: None, x: None, sacrifice: ["cub"] })
 scenarios/cards/cartouche-of-ambition.yaml	etb-trigger-can-also-target-enchanted-creature	fail	untriaged	step 5 expect: cub counters is {}, not -1/-1: 1; cub power is Some(3), not 2; cub toughness is Some(3), not 2
 scenarios/cards/cartouche-of-ambition.yaml	etb-trigger-can-target-different-creature-from-enchanted	fail	untriaged	step 3 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3; cub lacks lifelink
 scenarios/cards/cat-collector.yaml	life-gain-on-opponents-turn-does-not-trigger	fail	untriaged	step 4 expect: 1 on the stack, not 0
@@ -605,10 +604,7 @@ scenarios/cards/daring-escape.yaml	no-scry-when-target-leaves-before-resolution	
 scenarios/cards/dark-apostle.yaml	continuous-effect-persists-after-apostle-leaves-and-waits-for-noncreature	fail	card	GAP in s40k/dark_apostle.rs: the cascade grant is missing
 scenarios/cards/dark-apostle.yaml	same-apostle-activated-twice-grants-two-cascades	fail	card	GAP in s40k/dark_apostle.rs: the cascade grant is missing
 scenarios/cards/dark-apostle.yaml	two-apostles-grant-two-separate-cascade-instances	fail	card	GAP in s40k/dark_apostle.rs: the cascade grant is missing
-scenarios/cards/dark-dweller-oracle.yaml	can-sacrifice-itself-to-pay-its-own-ability	fail	card	GAP in s2x2/dark_dweller_oracle.rs: the ability is left out until its effect is written (A1.5mo)
-scenarios/cards/dark-dweller-oracle.yaml	exiled-land-follows-land-timing-and-land-play-limit	fail	card	GAP in s2x2/dark_dweller_oracle.rs: the ability is left out until its effect is written (A1.5mo)
-scenarios/cards/dark-dweller-oracle.yaml	exiled-sorcery-follows-sorcery-timing	fail	card	GAP in s2x2/dark_dweller_oracle.rs: the ability is left out until its effect is written (A1.5mo)
-scenarios/cards/dark-dweller-oracle.yaml	unplayed-card-remains-in-exile-after-turn-ends	fail	card	GAP in s2x2/dark_dweller_oracle.rs: the ability is left out until its effect is written (A1.5mo)
+scenarios/cards/dark-dweller-oracle.yaml	can-sacrifice-itself-to-pay-its-own-ability	partial	adapter	object.visible_to
 scenarios/cards/dark-favor.yaml	legal-target-enters-triggers-life-loss-and-pumps	fail	untriaged	step 3 expect: cub power is Some(2), not 5; cub toughness is Some(2), not 3
 scenarios/cards/dark-nourishment.yaml	illegal-target-player-on-resolution-gains-no-life	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: None, x: None })
 scenarios/cards/darksteel-colossus.yaml	countered-on-stack-shuffles-into-library	fail	untriaged	step 5 expect: colossus zone is graveyard, not library; alice's graveyard has 1 cards, not 0; alice's library has 0 cards, not 1; alice's library: colossus brea
@@ -2236,10 +2232,9 @@ scenarios/cards/slickshot-lockpicker.yaml	flashback-allows-optional-kicker-addit
 scenarios/cards/slickshot-lockpicker.yaml	flashback-requires-mandatory-additional-cost	unsupported	adapter	cast.using
 scenarios/cards/slickshot-lockpicker.yaml	x-spell-flashed-back-chooses-and-pays-x	unsupported	adapter	cast.using
 scenarios/cards/sliversmith.yaml	metallic-sliver-token-has-mana-value-zero	fail	untriaged	step 1 expect: discard_card zone is hand, not graveyard
-scenarios/cards/sloppity-bilepiper.yaml	continuous-effect-expires-at-end-of-turn	fail	card	GAP in s40k/sloppity_bilepiper.rs: the ability is left out until its effect can be written (A1.5mo)
-scenarios/cards/sloppity-bilepiper.yaml	continuous-effect-persists-after-sacrifice-and-waits-for-creature	fail	card	GAP in s40k/sloppity_bilepiper.rs: the ability is left out until its effect can be written (A1.5mo)
-scenarios/cards/sloppity-bilepiper.yaml	same-bilepiper-activated-twice-grants-two-cascades	fail	card	GAP in s40k/sloppity_bilepiper.rs: the ability is left out until its effect can be written (A1.5mo)
-scenarios/cards/sloppity-bilepiper.yaml	two-bilepipers-grant-two-separate-cascade-instances	fail	card	GAP in s40k/sloppity_bilepiper.rs: the ability is left out until its effect can be written (A1.5mo)
+scenarios/cards/sloppity-bilepiper.yaml	continuous-effect-persists-after-sacrifice-and-waits-for-creature	prompt	untriaged	step 10 pass: YesNo asked of alice
+scenarios/cards/sloppity-bilepiper.yaml	same-bilepiper-activated-twice-grants-two-cascades	prompt	untriaged	step 15 pass: YesNo asked of alice
+scenarios/cards/sloppity-bilepiper.yaml	two-bilepipers-grant-two-separate-cascade-instances	prompt	untriaged	step 7 pass: YesNo asked of alice
 scenarios/cards/sludge-monster.yaml	affects-non-horror-with-slime-counter-from-other-source	fail	untriaged	step 12 expect: 2 on the stack, not 1; serra power is Some(4), not 2; serra toughness is Some(4), not 2; serra has flying; serra has vigilance
 scenarios/cards/slum-reaper.yaml	both-players-sacrifice-simultaneously	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/cards/slumbering-cerberus.yaml	does-not-untap-during-controllers-untap-step	fail	untriaged	step 1 expect: cerberus tapped is false, not true
@@ -2608,8 +2603,8 @@ scenarios/cards/uncharted-haven.yaml	reentering-chooses-new-color	unsupported	ad
 scenarios/cards/uncharted-haven.yaml	untaps-and-adds-chosen-color	unsupported	adapter	step 4 activate: which ability: line 2 is 5 of them
 scenarios/cards/undead-augur.yaml	simultaneous-death-triggers-for-self-and-other-zombies-you-control	fail	untriaged	step 3 expect: 4 on the stack, not 3
 scenarios/cards/undead-slayer.yaml	exiles-skeleton-zombie-and-noncreature-changeling-permanents	fail	card	A1.5je: the target must be a creature, where any permanent of the type is legal
-scenarios/cards/undercity-informer.yaml	no-lands-in-library-reveals-and-mills-all-cards	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "informer", targets: Some(["bob"]), pay: Some(["p1"]), x: None, sacrifice: ["cub"] })
-scenarios/cards/undercity-informer.yaml	stops-at-first-land-leaving-remaining-cards-hidden	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "informer", targets: Some(["bob"]), pay: Some(["p1"]), x: None, sacrifice: ["cub"] })
+scenarios/cards/undercity-informer.yaml	no-lands-in-library-reveals-and-mills-all-cards	partial	adapter	object.shown_to
+scenarios/cards/undercity-informer.yaml	stops-at-first-land-leaving-remaining-cards-hidden	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/undercity-scavenger.yaml	cannot-sacrifice-multiple-creatures	fail	untriaged	step 6 expect: cub zone is battlefield, not graveyard
 scenarios/cards/undercity-scavenger.yaml	declining-sacrifice-on-resolution-gives-no-counters-and-no-scry	prompt	untriaged	step 5 pass: OrderCards asked of alice
 scenarios/cards/undercity-scavenger.yaml	sacrifice-chosen-on-resolution-with-no-priority-between-steps	fail	untriaged	step 11 expect: cub zone is battlefield, not graveyard
@@ -2751,8 +2746,6 @@ scenarios/cards/wardens-of-the-cycle.yaml	no-creature-died-does-not-trigger	fail
 scenarios/cards/wardens-of-the-cycle.yaml	noncreature-to-graveyard-does-not-count	fail	untriaged	step 4 expect: 1 on the stack, not 0
 scenarios/cards/wardens-of-the-cycle.yaml	only-on-your-end-step-and-resets-next-turn	fail	untriaged	step 7 expect: 1 on the stack, not 0
 scenarios/cards/wardens-of-the-cycle.yaml	wardens-arrives-after-creature-died-still-triggers	fail	untriaged	step 9 expect: alice has 20 life, not 22
-scenarios/cards/warehouse-thief.yaml	exiled-land-follows-timing-and-land-play-limit	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "thief", targets: None, pay: Some(["m1", "m2"]), x: None, sacrifice: ["gear"] })
-scenarios/cards/warehouse-thief.yaml	exiled-sorcery-follows-timing-and-must-pay-all-costs	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "thief", targets: None, pay: Some(["m1", "m2"]), x: None, sacrifice: ["gear"] })
 scenarios/cards/warstorm-surge.yaml	creature-lifelink-deathtouch-and-infect-apply-even-after-leaving	partial	adapter	player.counters
 scenarios/cards/warteye-witch.yaml	simultaneous-deaths-scry-one-separately-not-scry-two	partial	adapter	object.shown_to
 scenarios/cards/warteye-witch.yaml	warteye-witch-dies-with-other-creatures-triggers-for-each	partial	adapter	object.shown_to
@@ -3882,10 +3875,10 @@ scenarios/templates/library-search-2.yaml	assassins-trophy-controller-searches-e
 scenarios/templates/library-search-2.yaml	assassins-trophy-destroys-permanent-and-controller-searches-untapped	fail	untriaged	step 2 expect: bob_island zone is library, not battlefield; bob's library has 3 cards, not 2; bob's library: bob_island breaks excludes
 scenarios/templates/library-search-2.yaml	assassins-trophy-illegal-target-on-resolution-no-search	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	assassins-trophy-indestructible-target-still-lets-controller-search	fail	untriaged	step 2 expect: bob_forest zone is library, not battlefield
-scenarios/templates/library-search-2.yaml	balustrade-spy-can-target-self-and-refuses-nonplayer	fail	untriaged	step 5 expect: swamp_lib zone is hand, not graveyard; alice's graveyard has 1 cards, not 2; alice's graveyard: swamp_lib breaks includes
+scenarios/templates/library-search-2.yaml	balustrade-spy-can-target-self-and-refuses-nonplayer	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	balustrade-spy-no-land-reveals-and-puts-entire-library-into-graveyard	partial	adapter	object.shown_to, object.visible_to
-scenarios/templates/library-search-2.yaml	balustrade-spy-reveals-until-land-and-puts-all-into-graveyard	fail	untriaged	step 2 expect: forest zone is hand, not graveyard; bob's graveyard has 2 cards, not 3; bob's graveyard: forest breaks includes
-scenarios/templates/library-search-2.yaml	balustrade-spy-stops-at-nonbasic-land-on-top	fail	untriaged	step 2 expect: gate zone is hand, not graveyard; bob's graveyard has 0 cards, not 1; bob's graveyard: gate breaks includes
+scenarios/templates/library-search-2.yaml	balustrade-spy-reveals-until-land-and-puts-all-into-graveyard	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/library-search-2.yaml	balustrade-spy-stops-at-nonbasic-land-on-top	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	flagstones-cannot-find-nonland	partial	untriaged	never asked for search, object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	flagstones-cannot-find-other-basic-land-type	partial	untriaged	never asked for search, object.shown_to, object.visible_to
 scenarios/templates/library-search-2.yaml	flagstones-cannot-find-white-producing-nonplains-land	partial	untriaged	never asked for search, object.shown_to, object.visible_to

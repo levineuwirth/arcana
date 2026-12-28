@@ -61,6 +61,8 @@ Boneyard Desecrator	0	another creature
 Bontu the Glorified	0	another creature
 Bosco, Just a Bear	0	a Food
 Bound by Moonsilver	0	another permanent
+Breya's Apprentice	0	an artifact
+Breya's Apprentice	1	an artifact
 Breya, Etherium Shaper	0	two artifacts
 Brine Shaman	0	a creature
 Brine Shaman	1	a creature
@@ -74,6 +76,7 @@ Caregiver	0	a creature
 Caribou Range	0	a Caribou token
 Carnage Altar	0	a creature
 Carrion Feeder	0	a creature
+Cartel Aristocrat	0	another creature
 Castle Doom	6	an artifact
 Catapult Fodder	0	another creature
 Cateran Overlord	0	a creature
@@ -97,6 +100,7 @@ Corrupted Harvester	0	a creature
 Cutthroat Centurion	0	another artifact or creature
 Dai Li Censor	0	another creature
 Dark Privilege	0	a creature
+Dark-Dweller Oracle	0	a creature
 Deathless Behemoth	0	two Eldrazi Scions
 Deathmark Prelate	0	a Zombie
 Deathspore Thallid	1	a Saproling
@@ -460,6 +464,7 @@ Sling-Gang Lieutenant	0	a Goblin
 Slobad, Actually Just Fine	0	another artifact or creature
 Slobad, Goblin Tinkerer	0	an artifact
 Slobad, Iron Goblin	0	an artifact
+Sloppity Bilepiper	0	a creature
 Soldevi Adnate	0	a black or artifact creature
 Soldevi Sage	0	two lands
 Sophia, Dogged Detective	0	an artifact token
@@ -522,6 +527,7 @@ Tymaret, the Murder King	1	a creature
 Uktabi Wildcats	0	a Forest
 Umbral Collar Zealot	0	another creature or artifact
 Unburied Earthcarver	0	another creature
+Undercity Informer	0	a creature
 Undercity Necrolisk	0	another creature
 Unrooted Ancestor	0	another creature
 Unshakable Tail	0	a Clue
@@ -551,6 +557,7 @@ Voldaren Pariah	0	three other creatures
 Voracious Null	0	another creature
 Wake of Vultures	0	a creature
 Wall of Mulch	0	a Wall
+Warehouse Thief	0	an artifact or creature
 Warren Soultrader	0	another creature
 Weirding Shaman	0	a Goblin
 Westvale Abbey	2	five creatures
@@ -575,13 +582,10 @@ Zuran Orb	0	a land
 # Behemoth's Herald	a red creature, a green creature, and a white creature	permanents of two descriptions in one cost
 # Bill the Pony	a Food	left out for its effect: assigning combat damage equal to toughness
 # Bloodfire Infusion	enchanted creature	the ability is granted to the enchanted creature, which sacrifices itself
-# Breya's Apprentice	an artifact	left out for its effect: a card that can be played from exile until the end of the next turn
-# Cartel Aristocrat	another creature	left out for its effect: protection from a color chosen as it resolves
 # Champion of Stray Souls	X other creatures	a number chosen as the cost is paid, or all of them
 # Chatterfang, Squirrel General	X Squirrels	a number chosen as the cost is paid, or all of them
 # Consecrated by Blood	two other creatures	granted by the Aura; its filter is read in the test of granted costs
 # Dark Supplicant	three Clerics	left out for its effect: a search of three zones for a card by its name
-# Dark-Dweller Oracle	a creature	left out for its effect: still to be written
 # Demon's Herald	a blue creature, a black creature, and a red creature	permanents of two descriptions in one cost
 # Dragon's Herald	a black creature, a red creature, and a green creature	permanents of two descriptions in one cost
 # Elesh Norn	three other creatures	left out: no effect exiles a permanent and returns it transformed
@@ -604,7 +608,6 @@ Zuran Orb	0	a land
 # Quintorius, Loremaster	a Spirit	left out for its effect: casting a card exiled with this one
 # Scrap Welder	an artifact with mana value X	a mana value of X
 # Sidisi, Regent of the Mire	a creature you control with mana value X other than Sidisi	a mana value of X
-# Sloppity Bilepiper	a creature	left out for its effect: cascade for the next spell
 # Sphinx's Herald	a white creature, a blue creature, and a black creature	permanents of two descriptions in one cost
 # Strax, Sontaran Nurse	an artifact	left out for its effect: a player chosen at random
 # Tawnos, Solemn Survivor	two artifact tokens	left out for its effect: a copy of the card exiled to pay for it
@@ -613,8 +616,6 @@ Zuran Orb	0	a land
 # The Karst, Enchanted	another creature	left out for its effect: a search for cards that differ from each other
 # Toggo, Goblin Weaponsmith	Rock	the token sacrifices itself
 # Tomb of Urami	all lands you control	a number chosen as the cost is paid, or all of them
-# Undercity Informer	a creature	left out for its effect: revealing until a land and putting it into the graveyard
 # Urborg Panther	a creature named Feral Shadow, a creature named Breathstealer, and this creature	permanents of two descriptions in one cost
 # Viscerid Drone	a creature and a Swamp	permanents of two descriptions in one cost
 # Viscerid Drone	a creature and a snow Swamp	permanents of two descriptions in one cost
-# Warehouse Thief	an artifact or creature	left out for its effect: an exiled card that can be played until the end of the next turn
