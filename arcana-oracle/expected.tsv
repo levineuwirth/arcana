@@ -5,8 +5,6 @@ scenarios	15800
 selected	10434
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrupt-decay.yaml	ward-unpaid-does-not-counter-and-ward-may-still-be-paid	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/cards/absolute-grace.yaml	grants-protection-from-black-to-both-players-creatures	fail	untriaged	step 6 block: refused a legal move: Block([("bob_cub", "alice_vampire_a")])
-scenarios/cards/absolute-law.yaml	grants-protection-from-red-to-both-players-creatures	fail	untriaged	step 6 block: refused a legal move: Block([("bob_cub", "alice_elemental_a")])
 scenarios/cards/absorb.yaml	targets-uncounterable-spell-and-still-gains-life	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/abundant-growth.yaml	basic-land-retains-intrinsic-ability-and-activates-independently	unsupported	adapter	activate.from
 scenarios/cards/abundant-growth.yaml	nonbasic-land-retains-mana-and-nonmana-abilities-independently	unsupported	adapter	activate.from
@@ -3950,7 +3948,6 @@ scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-excludes-oppo
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-gives-each-creature-separate-one-damage-shield	fail	untriaged	step 5 expect: cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1; cub_b zone is graveyard, not battlefield; cub_b damage is 0, not 1
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-locks-in-creatures-at-resolution	fail	untriaged	step 7 expect: cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1
 scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-prevents-combat-damage	fail	untriaged	step 5 expect: lions zone is graveyard, not battlefield; cub_a zone is graveyard, not battlefield; cub_a damage is 0, not 1
-scenarios/templates/protection-1.yaml	apostle-protection-from-black-prevents-black-combat-damage-and-ability-targeting	fail	untriaged	step 8 block: refused a legal move: Block([("apostle", "vampire")])
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-ends-when-destroyed	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["cub"]), pay: Some(["m1"]), x: None })
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-flash-counters-chosen-color-spell-not-unchosen	fail	untriaged	step 6 expect: 2 on the stack, not 1
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-white-stays-attached-and-removes-other-white-aura	fail	untriaged	step 3 expect: pacifism zone is battlefield, not graveyard; 1 on the stack, not 0
