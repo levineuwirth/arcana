@@ -150,7 +150,7 @@ fn protection_ability(s: &GameState, source: ObjectId, target: ObjectId) -> Vec<
     }
     let ctx = ActivationContext {
         source, controller: 0, ability_index: i, targets,
-        x_value: None, card_id: card, sacrificed: Vec::new(),
+        x_value: None, card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
     };
     (ability.effect)(s, &ctx, reg())
 }
@@ -232,7 +232,7 @@ fn a_token_made_with_it_has_it() {
         for (i, a) in def.activated_abilities.iter().enumerate() {
             let ctx = ActivationContext {
                 source: card, controller: 0, ability_index: i, targets: TargetSelection::default(),
-                x_value: None, card_id: id, sacrificed: Vec::new(),
+                x_value: None, card_id: id, sacrificed: Vec::new(), exiled: Vec::new(),
             };
             effects.extend((a.effect)(&s, &ctx, reg()));
         }

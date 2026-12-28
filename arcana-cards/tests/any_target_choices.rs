@@ -94,7 +94,7 @@ fn every_any_target_ability_hears_its_target() {
             if deaf(goat, |targets| {
                 let ctx = ActivationContext {
                     source, controller: 0, ability_index: i, targets, x_value: Some(1),
-                    card_id: card, sacrificed: Vec::new(),
+                    card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
                 };
                 !(a.effect)(&s, &ctx, &reg).is_empty()
             }) { wrong.push(format!("{name}: ability {i}")); }

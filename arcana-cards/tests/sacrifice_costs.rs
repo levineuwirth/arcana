@@ -34,10 +34,10 @@ const LIST: &str = include_str!("sacrifice_costs.tsv");
 
 /// Their cost can be charged, but their effect isn't written, so the ability is
 /// left out: nobody pays for nothing. The generator's `NO_EFFECT` lists them too.
-const NO_EFFECT: [&str; 11] = [
+const NO_EFFECT: [&str; 10] = [
     "Dark Supplicant", "Excogitator Sphinx", "Koma and Toski, Compleated", "Maraleaf Rider",
     "Oyaminartok, Polar Werebear", "Pygmy Giant", "Quintorius, Loremaster", "Strax, Sontaran Nurse",
-    "Tawnos, Solemn Survivor", "The Ever-Changing 'Dane", "The Karst, Enchanted",
+    "The Ever-Changing 'Dane", "The Karst, Enchanted",
 ];
 
 fn registry() -> &'static CardRegistry {
@@ -787,10 +787,7 @@ fn a_cost_that_cannot_be_charged_is_not_offered() {
         "Viscerid Drone", "Baba Lysaga, Night Witch", "Emrakul's Evangel", "Sidisi, Regent of the Mire", "Scrap Welder"]
         .iter().chain(&NO_EFFECT) {
         let def = r.get(r.card_id_by_name(card).unwrap_or_else(|| panic!("unregistered: {card}"))).unwrap();
-        // Tawnos keeps "{2}, {T}: Create a token …", which is written.
-        let others = usize::from(*card == "Tawnos, Solemn Survivor");
-        assert_eq!(def.activated_abilities.len(), others, "{card}");
-        assert!(def.activated_abilities.iter().all(|a| !a.text.contains("acrifice")), "{card}");
+        assert!(def.activated_abilities.is_empty(), "{card}");
     }
 }
 
@@ -1312,4 +1309,54 @@ fn bill_the_pony_has_a_creature_assign_its_toughness() {
     let s = go_on(s, |s| blocks(s).is_some());
     let a = blocks(&s).unwrap();
     assert_eq!(marked(&end(step(s, a, r).0), big), 4, "blocking");
+}
+
+/// "A token that's a copy of the exiled card, except it's an artifact in
+/// addition to its other types": either of the cards that can be exiled, and
+/// a copy of the token is an artifact too.
+#[test]
+fn tawnos_copies_the_card_exiled_to_pay() {
+    let r = registry();
+    let mut s = table();
+    let tawnos = add(&mut s, r, "Tawnos, Solemn Survivor", Zone::Battlefield);
+    let spare = add(&mut s, r, "Ornithopter", Zone::Battlefield);
+    for _ in 0..2 { Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Food, count: 1 }.execute(&mut s); }
+    for card in ["Elvish Visionary", "Ornithopter", "Shock"] { add(&mut s, r, card, Zone::Graveyard(0)); }
+    add(&mut s, r, "Colossal Dreadmaw", Zone::Graveyard(1));
+    let name = |s: &GameState, id: ObjectId| r.interner().resolve(s.objects.get(id).unwrap().characteristics.name).unwrap();
+    let offered = |s: &GameState| -> Vec<(&str, Action)> {
+        let mut all: Vec<_> = legal_actions(s, r).into_iter().filter_map(|a| {
+            let Action::ActivateAbility { source, ability_index: 1, additional_costs, .. } = &a else { return None };
+            assert_eq!((*source, additional_costs.contains(&AdditionalCostPayment::Sacrifice(spare))), (tawnos, false));
+            let exiled = additional_costs.iter().find_map(|c| match c {
+                AdditionalCostPayment::ExileFromGraveyard(ids) => Some(ids[0]), _ => None }).expect("it exiles a card");
+            Some((name(s, exiled), a))
+        }).collect();
+        all.sort_by_key(|(card, _)| *card);
+        all.dedup_by_key(|(card, _)| *card);
+        all
+    };
+    let all = offered(&s);
+    assert_eq!(all.iter().map(|(card, _)| *card).collect::<Vec<_>>(), ["Elvish Visionary", "Ornithopter"]);
+    for (card, a) in all {
+        let hand = s.objects_in_zone(Zone::Hand(0)).count();
+        let after = resolve(s.clone(), a);
+        let tokens: Vec<_> = after.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).map(|o| o.id).collect();
+        let [token] = tokens[..] else { panic!("{card}: {tokens:?}") };
+        let printed = r.get_by_str(card).unwrap().initial_characteristics().clone();
+        let made = after.compute_characteristics(token).unwrap();
+        assert_eq!((name(&after, token), made.types.0), (card, printed.types.0 | TypeLine::ARTIFACT));
+        assert_eq!((made.power, made.toughness, made.subtypes), (printed.power, printed.toughness, printed.subtypes));
+        assert_eq!(names(&after, Zone::Exile), [card], "the card itself stays there");
+        assert_eq!(after.objects_in_zone(Zone::Hand(0)).count() - hand, usize::from(card == "Elvish Visionary"), "it has its ability");
+        assert!(after.objects.get(tawnos).unwrap().is_tapped());
+        let mut again = after.clone();
+        Effect::CopyPermanent { target: token }.execute(&mut again);
+        assert_eq!(again.objects_in_zone(Zone::Battlefield)
+            .filter(|o| o.is_token && o.characteristics.types.0 & TypeLine::ARTIFACT != 0).count(), 2);
+    }
+    // Only as a sorcery.
+    let mut late = go_on(s, |s| s.turn.step == Step::End);
+    for c in [ManaColor::White, ManaColor::Blue, ManaColor::Black] { late.player_mut(0).mana_pool.add_mana(c, 3, NULL_OBJECT_ID); }
+    assert!(offered(&late).is_empty() && !ways(&late, tawnos, 0).is_empty());
 }

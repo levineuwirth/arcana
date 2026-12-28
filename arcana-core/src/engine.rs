@@ -679,7 +679,7 @@ fn activate_ability_as(
             _ => None,
         })
         .collect();
-    apply_costs_sacrificing_together(state, controller, &additional_costs, &cost_sacrificed);
+    let cost_exiled = apply_costs_sacrificing_together(state, controller, &additional_costs, &cost_sacrificed);
     // "Discard N at random" (CR 701.8d) — the engine, not the player,
     // picks the cards, so it's paid here rather than via an enumerated
     // AdditionalCostPayment. legal_actions already gated on hand size.
@@ -706,6 +706,7 @@ fn activate_ability_as(
             x_value: None,
             card_id,
             sacrificed: cost_sacrificed,
+            exiled: cost_exiled,
         };
         // Mana-ability resolution dispatches via the snapshotted effect
         // fn pointer so commodity-token intrinsics (which aren't keyed
@@ -752,6 +753,7 @@ fn activate_ability_as(
             x_value,
         );
         entry.cost_sacrificed = cost_sacrificed;
+        entry.cost_exiled = cost_exiled;
         state.push_stack_entry(entry);
         // CR 115 — activated abilities that target emit BecomesTarget
         // after landing on the stack, same hook as cast spells. Ward
@@ -4222,6 +4224,7 @@ fn resolution_effects(
                 x_value: entry.x_value,
                 card_id: *card_id,
                 sacrificed: entry.cost_sacrificed.clone(),
+                exiled: entry.cost_exiled.clone(),
             };
             if let Some(effect) = resolved_effect {
                 return (effect)(state, &ctx, registry);
@@ -4814,14 +4817,16 @@ fn apply_additional_costs(
 /// staging starts at that first sacrifice and not before, so a cost
 /// paid ahead of it has had its effect; separate costs are never
 /// grouped. Empty when no cost sacrifices more than its own permanent.
+/// Returns the cards exiled from a graveyard to pay, as they are in exile.
 fn apply_costs_sacrificing_together(
     state: &mut GameState,
     player: PlayerId,
     costs: &[crate::actions::AdditionalCostPayment],
     one_sacrifice: &[ObjectId],
-) {
+) -> Vec<ObjectId> {
     use crate::actions::AdditionalCostPayment as A;
     let mut staged: Option<Vec<ObjectId>> = None;
+    let mut exiled = Vec::new();
     for cost in costs {
         match cost {
             A::Sacrifice(id) => {
@@ -4839,8 +4844,7 @@ fn apply_costs_sacrificing_together(
             }
             A::ExileFromGraveyard(ids) => {
                 for id in ids {
-                    state.move_object_to_zone(
-                        *id, Zone::Exile, MoveCause::Cost);
+                    exiled.extend(state.move_object_to_zone(*id, Zone::Exile, MoveCause::Cost));
                 }
             }
             // Paying life is losing that much life (CR 119.4).
@@ -4895,6 +4899,7 @@ fn apply_costs_sacrificing_together(
     if let Some(staged) = staged {
         state.unstage_departures(&staged);
     }
+    exiled
 }
 
 // =============================================================================

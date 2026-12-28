@@ -88,7 +88,7 @@ fn made_with(registry: &CardRegistry, card: CardId, n: u32) -> BTreeMap<String, 
         for (ability_index, ability) in def.activated_abilities.iter().enumerate() {
             effects.extend((ability.effect)(&state, &ActivationContext {
                 source, controller: 0, ability_index, targets: targets.clone(), x_value: Some(n),
-                card_id: card, sacrificed: Vec::new(),
+                card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
             }, registry));
         }
         let modes = |id| def.trigger_modes.iter().filter(move |(of, _)| *of == id)

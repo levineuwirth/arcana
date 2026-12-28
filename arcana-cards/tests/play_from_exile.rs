@@ -236,7 +236,7 @@ fn effects_of(def: &CardDefinition) -> Vec<Effect> {
     did.extend(def.triggered_abilities.iter().flat_map(&triggered));
     for (ability_index, a) in def.activated_abilities.iter().enumerate() {
         let ctx = ActivationContext {
-            source, controller: 0, ability_index, targets: none(), x_value: None, card_id: card, sacrificed: Vec::new(),
+            source, controller: 0, ability_index, targets: none(), x_value: None, card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
         };
         did.extend((a.effect)(&s, &ctx, r));
     }

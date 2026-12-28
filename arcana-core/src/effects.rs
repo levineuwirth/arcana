@@ -370,6 +370,11 @@ pub enum Effect {
     /// ("that creature's controller creates a token that's a copy of that
     /// creature", e.g. Bramble Sovereign).
     CopyPermanentFor { target: ObjectId, controller: PlayerId },
+    /// "Create a token that's a copy of [it], except it's an artifact in
+    /// addition to its other types": [`Self::CopyPermanent`] with `types` too,
+    /// which a copy of the token has as well (CR 707.9b). `target` can be a
+    /// card that isn't on the battlefield ("a copy of the exiled card").
+    CopyPermanentAs { target: ObjectId, types: crate::types::TypeLine },
 
     // --- cascade (CR 702.85) -----------------------------------------------
     /// Exile cards off the top of `controller`'s library until a
@@ -1454,6 +1459,7 @@ impl Effect {
             | Effect::CopySpell { target, .. }
             | Effect::CopySpellFor { target, .. }
             | Effect::CopyPermanent { target, .. }
+            | Effect::CopyPermanentAs { target, .. }
             | Effect::CopyPermanentFor { target, .. }
             | Effect::AddCounters { target, .. }
             | Effect::RemoveCounters { target, .. }
@@ -1749,6 +1755,7 @@ impl Effect {
             | Effect::Cascade { .. }
             | Effect::CopySpell { .. }
             | Effect::CopyPermanent { .. }
+            | Effect::CopyPermanentAs { .. }
             | Effect::AddCounters { .. }
             | Effect::RemoveCounters { .. }
             | Effect::BecomeRenowned { .. }
@@ -2260,10 +2267,13 @@ impl Effect {
                 // TODO(decision): copies may choose to enter tapped,
                 // token/nontoken, etc. For Phase 1 we produce a token
                 // copy with the same characteristics.
-                copy_permanent(state, *target, None);
+                copy_permanent(state, *target, None, Default::default());
+            }
+            Effect::CopyPermanentAs { target, types } => {
+                copy_permanent(state, *target, None, *types);
             }
             Effect::CopyPermanentFor { target, controller } => {
-                copy_permanent(state, *target, Some(*controller));
+                copy_permanent(state, *target, Some(*controller), Default::default());
             }
             Effect::Cascade { source, controller } => {
                 cascade_resolve(state, *source, *controller);
@@ -5582,8 +5592,15 @@ fn venture(state: &mut GameState, player: PlayerId) {
 /// A permanent that has left is copied as it last existed (CR 608.2h), so
 /// "when it dies, create a token that's a copy of it" makes one (A1.5ez). A
 /// token multiplier makes further copies, as it does of any token (CR 614.5).
-fn copy_permanent(state: &mut GameState, target: ObjectId, explicit_controller: Option<PlayerId>) {
-    let Some(src) = state.object_or_lki(target).cloned() else { return; };
+/// The token has the card types `also` in addition to those it copies.
+fn copy_permanent(
+    state: &mut GameState, target: ObjectId, explicit_controller: Option<PlayerId>, also: crate::types::TypeLine,
+) {
+    let Some(mut src) = state.object_or_lki(target).cloned() else { return; };
+    for face in [Some(&mut src.characteristics), src.default_face_characteristics.as_mut(), src.back_face_characteristics.as_mut()]
+        .into_iter().flatten() {
+        face.types.0 |= also.0;
+    }
     let controller = explicit_controller
         .or(state.currently_resolving_controller)
         .unwrap_or(src.controller);

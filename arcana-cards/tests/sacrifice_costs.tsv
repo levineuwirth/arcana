@@ -487,6 +487,7 @@ Sweettooth Witch	0	a Food
 Sylvan Safekeeper	0	a land
 Syndicate Trafficker	0	an artifact
 Tar Pitcher	0	a Goblin
+Tawnos, Solemn Survivor	1	two artifact tokens
 Technodrome	0	another artifact
 Tel-Jilad Lifebreather	0	a Forest
 Tempestra, Dame of Games	0	an artifact
@@ -610,7 +611,6 @@ Zuran Orb	0	a land
 # Sidisi, Regent of the Mire	a creature you control with mana value X other than Sidisi	a mana value of X
 # Sphinx's Herald	a white creature, a blue creature, and a black creature	permanents of two descriptions in one cost
 # Strax, Sontaran Nurse	an artifact	left out for its effect: a player chosen at random
-# Tawnos, Solemn Survivor	two artifact tokens	left out for its effect: a copy of the card exiled to pay for it
 # The Ever-Changing 'Dane	another creature	left out for its effect: a copy of a creature that has left the battlefield
 # The Good Time Sleuth	a Blood	left out: turning a permanent face up
 # The Karst, Enchanted	another creature	left out for its effect: a search for cards that differ from each other
