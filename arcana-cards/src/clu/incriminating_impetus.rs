@@ -59,8 +59,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// "When this Aura enters, suspect enchanted creature." Suspected stays
 /// with the creature after the Aura has gone (CR 701.60).
+/// If the Aura has left before this resolves, the creature it was on is
+/// still suspected (CR 608.2h).
 fn etb_suspect(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    let Some(host) = state.objects.get(trig.source).and_then(|o| o.attached_to) else {
+    let Some(host) = state.object_or_lki(trig.source).and_then(|o| o.attached_to) else {
         return Vec::new();
     };
     vec![Effect::Suspect { target: host }]

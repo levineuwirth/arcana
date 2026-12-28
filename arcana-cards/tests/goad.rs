@@ -261,3 +261,69 @@ fn an_attack_requirement_with_no_goader_is_not_goad() {
     }
     assert!(!s.must_attack(theirs), "the Saga's controller's own need not");
 }
+
+/// The Aura is destroyed, as it would be in response. Returns the id it had
+/// on the battlefield, which is what the ability on the stack still holds.
+fn destroyed_in_response(s: &mut GameState, aura: ObjectId, host: ObjectId) -> ObjectId {
+    Effect::DestroyPermanent { target: aura }.execute(s);
+    assert!(s.objects.get(aura).is_none_or(|o| o.zone != Zone::Battlefield), "the Aura has left");
+    assert!(s.objects.get(host).is_some_and(|o| o.zone == Zone::Battlefield && o.attached_to.is_none()
+        && o.attachments.is_empty()), "the creature stays, with nothing on it");
+    aura
+}
+
+/// CR 608.2h: an ability that needs information from its source, which has
+/// left, uses what was last known of it. Redemption Arc's "{1}{W}: Exile
+/// enchanted creature" exiles the creature the Aura was on when the Aura is
+/// destroyed in response.
+#[test]
+fn redemption_arc_exiles_the_creature_it_was_on() {
+    let reg = catalog();
+    let mut s = GameState::new(2, 7);
+    let host = creature(&mut s, 0);
+    let arc = put_card(&mut s, 1, "Redemption Arc");
+    attach(&mut s, arc, host);
+    let def = reg.get(card("Redemption Arc")).unwrap();
+    assert_eq!(def.activated_abilities.len(), 1, "the exile is the Aura's own ability");
+    let ctx = ActivationContext {
+        source: arc, controller: 1, ability_index: 0, targets: TargetSelection::default(),
+        x_value: None, card_id: card("Redemption Arc"), sacrificed: Vec::new(),
+    };
+
+    let arc = destroyed_in_response(&mut s, arc, host);
+    let effects = (def.activated_abilities[0].effect)(&s, &ctx, reg);
+    assert!(!effects.is_empty(), "the ability still finds the creature");
+    for effect in effects { effect.execute(&mut s); }
+    assert!(s.objects.get(host).is_none_or(|o| o.zone != Zone::Battlefield),
+        "the creature {host} is exiled though the Aura {arc} was gone");
+    assert!(s.objects.iter().any(|o| matches!(o.zone, Zone::Exile)), "and it is in exile");
+}
+
+/// The same for Incriminating Impetus's "When this Aura enters, suspect
+/// enchanted creature": the creature is suspected though the Aura left
+/// with the trigger on the stack.
+#[test]
+fn incriminating_impetus_suspects_the_creature_it_was_on() {
+    let reg = catalog();
+    let mut s = GameState::new(2, 7);
+    let host = creature(&mut s, 0);
+    let impetus = put_card(&mut s, 1, "Incriminating Impetus");
+    attach(&mut s, impetus, host);
+    let def = reg.get(card("Incriminating Impetus")).unwrap();
+    let enters = def.triggered_abilities.iter().find(|t| t.id == 1).unwrap();
+    let pending = PendingTrigger {
+        source: impetus, trigger_id: 1, controller: 1,
+        trigger_event: GameEvent::CreatureAttacks {
+            attacker: impetus, defending: DefendingEntity::Player(0),
+        },
+        targets: TargetSelection::default(),
+        effect_override: None, intervening_if: None, affected: None,
+    };
+
+    destroyed_in_response(&mut s, impetus, host);
+    let effects = (enters.effect)(&s, &pending, reg);
+    assert!(!effects.is_empty(), "the trigger still finds the creature");
+    for effect in effects { effect.execute(&mut s); }
+    assert!(s.objects.get(host).unwrap().status.suspected, "the creature is suspected");
+    assert!(s.goaders_of(host).is_empty(), "and no longer goaded: the Aura is gone");
+}

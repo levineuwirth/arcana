@@ -63,12 +63,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// "{1}{W}: Exile enchanted creature." The Aura's own ability: its
 /// controller activates it, not the creature's.
+/// If the Aura has left before this resolves, the creature it was on
+/// is still exiled (CR 608.2h).
 fn exile_host(
     state: &GameState,
     ctx: &ActivationContext,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(host) = state.objects.get(ctx.source).and_then(|o| o.attached_to) else {
+    let Some(host) = state.object_or_lki(ctx.source).and_then(|o| o.attached_to) else {
         return Vec::new();
     };
     vec![Effect::ExilePermanent { target: host }]
