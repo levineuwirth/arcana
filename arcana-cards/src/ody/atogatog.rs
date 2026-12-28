@@ -54,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn pump_self(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
-    let x = script::power_of(state, paid);
+    let x = script::power_of(state, paid).max(0);
     vec![Effect::Pump {
         target: ctx.source, power: x, toughness: x, duration: Duration::EndOfTurn, keywords: Vec::new(),
     }]

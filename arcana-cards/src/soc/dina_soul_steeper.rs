@@ -100,7 +100,7 @@ fn opponents_lose_one(
 
 fn pump_by_sacrificed_power(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
-    let x = script::power_of(state, paid);
+    let x = script::power_of(state, paid).max(0);
     vec![Effect::Pump {
         target: ctx.source, power: x, toughness: 0, duration: Duration::EndOfTurn, keywords: Vec::new(),
     }]

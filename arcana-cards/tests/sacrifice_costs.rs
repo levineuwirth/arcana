@@ -600,6 +600,26 @@ fn every_effect_reads_the_permanent_that_paid() {
     assert!(bad.is_empty(), "{} of {}:\n{}", bad.len(), cases.len(), bad.join("\n"));
 }
 
+/// "+X/+X, where X is the sacrificed creature's power": a power below zero
+/// makes X zero (CR 107.1b), and the creature that gets it doesn't shrink.
+#[test]
+fn a_power_below_zero_counts_as_zero() {
+    for (card, says) in [("Atogatog", "an Atog creature"), ("Dina, Soul Steeper", "another creature")] {
+        let mut s = table();
+        let ids = put_all(&mut s, &[card, "Grizzly Bears"]);
+        let (source, paid) = (ids[0], ids[1]);
+        let mut atog = SubtypeSet::default();
+        atog.insert(seeded_subtype("Atog").unwrap());
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(paid, paid, atog, Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::pump(paid, paid, -5, 0, Duration::EndOfTurn));
+        assert_eq!(s.computed_power(paid), Some(-3));
+        let size = |s: &GameState| (s.computed_power(source), s.computed_toughness(source));
+        let after = pay(&s, source, place(card, says), &[paid]);
+        assert!(after.objects.get(paid).is_none(), "{card}: the Bears paid");
+        assert_eq!(size(&after), size(&s), "{card}");
+    }
+}
+
 /// "A creature card with mana value equal to 1 plus the sacrificed creature's
 /// mana value", and "each creature with the same mana value".
 #[test]
