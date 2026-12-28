@@ -1089,6 +1089,47 @@ pub fn graveyard_trigger_reason(name: &str, oracle: &str, source: &str) -> Optio
     None
 }
 
+/// "When you cast this spell" (A1.5nl) is the spell's own casting, seen from
+/// the stack: `TriggerCondition::Custom(script::is_own_cast)` with
+/// `trigger_zones: vec![Zone::Stack]`. `TriggerCondition::SpellCast` also
+/// fires for the next spell the player casts while this one is on the stack,
+/// and an enters trigger misses a countered spell and fires for a permanent
+/// that was not cast. Fails a card that prints the sentence about itself and
+/// has no such trigger. Reminder text (cascade, storm) and an ability in
+/// quotes are not read.
+pub fn cast_trigger_reason(name: &str, oracle: &str, source: &str) -> Option<String> {
+    const OWN: &str = "TriggerCondition::Custom(script::is_own_cast)";
+    let clean = strip_comments(source);
+    let name = name.to_lowercase();
+    let short = name.split(',').next().unwrap_or(&name).to_string();
+    for line in oracle.lines() {
+        // What an ability in quotes says is another object's.
+        let line: String = line.split('"').step_by(2).collect::<Vec<_>>().join(" ").to_lowercase();
+        // Reminder text is in parentheses.
+        let mut depth = 0usize;
+        let plain: String = line.chars().filter(|c| {
+            match c { '(' => depth += 1, ')' => depth = depth.saturating_sub(1), _ => return depth == 0 }
+            false
+        }).collect();
+        for sentence in plain.split(". ") {
+            // An ability word may come first: "The Last Centurion — When you cast …".
+            let sentence = sentence.rsplit(" — ").next().unwrap_or(sentence).trim();
+            let Some(what) = sentence.strip_prefix("when you cast ") else { continue };
+            if !["this spell", name.as_str(), short.as_str()].iter().any(|own| what.starts_with(own)) { continue; }
+            if clean.contains(OWN) && clean.contains("Zone::Stack") { continue; }
+            let has = if clean.contains("TriggerCondition::SpellCast {") {
+                "writes `TriggerCondition::SpellCast`, which also fires for the next spell its controller casts"
+            } else {
+                "has no trigger for its own cast"
+            };
+            return Some(format!("layer-3 cast-trigger: the oracle prints \"{sentence}\" and the card {has} — use \
+                `trigger_condition: {OWN}` with `trigger_zones: vec![Zone::Stack]`; an enters trigger \
+                misses a countered spell and fires for a permanent that was not cast"));
+        }
+    }
+    None
+}
+
 /// "Do this only once each turn" counts what the player does, and "This
 /// ability triggers only once each turn" counts the triggers (CR 603.2h;
 /// A1.5ko): one used for the other, or an action the player is not asked about.
@@ -1838,6 +1879,56 @@ mod tests {
         assert!(catalog("Revoke Privileges", revoke, include_str!("../../arcana-cards/src/kld/revoke_privileges.rs")).is_none());
         assert!(catalog("Cagemail", cagemail, include_str!("../../arcana-cards/src/jud/cagemail.rs")).is_none());
         assert!(catalog("Moat", moat, include_str!("../../arcana-cards/src/me1/moat.rs")).is_none());
+    }
+
+    /// "When you cast this spell" is the spell's own cast, from the stack.
+    #[test]
+    fn a_cast_trigger_is_the_spells_own_cast_from_the_stack() {
+        const OWN: &str = "TriggerCondition::Custom(script::is_own_cast)";
+        let card = |condition: &str, zone: &str| format!(
+            "reg.register(CardDefinition::new(name, chars)\n            .with_triggered_ability(TriggeredAbilityDef {{\n                \
+             id: 1,\n                trigger_condition: {condition},\n                effect: f,\n                \
+             trigger_zones: vec![Zone::{zone}],\n            }}))");
+        let draws = "When you cast this spell, draw two cards.\nFlying";
+        assert!(cast_trigger_reason("Nulldrifter", draws, &card(OWN, "Stack")).is_none());
+        assert!(cast_trigger_reason("Nulldrifter", draws, &card("TriggerCondition::SelfEntersBattlefield", "Battlefield"))
+            .is_some_and(|r| r.starts_with("layer-3 cast-trigger:") && r.contains("has no trigger for its own cast")));
+        assert!(cast_trigger_reason("Nulldrifter", draws, "reg.register(CardDefinition::new(name, chars))").is_some());
+        // "Whenever you cast a spell", from the stack, also answers the next spell.
+        let watcher = card("TriggerCondition::SpellCast {\n                    filter: None,\n                    caster: ControllerConstraint::You,\n                }", "Stack");
+        assert!(cast_trigger_reason("Wretched Gryff", "Emerge {5}{U}\nWhen you cast this spell, draw a card.\nFlying", &watcher)
+            .is_some_and(|r| r.contains("TriggerCondition::SpellCast")));
+        // The condition in a comment does not count.
+        assert!(cast_trigger_reason("Nulldrifter", draws, &format!("// {OWN} from Zone::Stack\n{}",
+            card("TriggerCondition::SelfEntersBattlefield", "Battlefield"))).is_some());
+        // By name, with a comma in it, after an ability word, and with a rider.
+        for (name, oracle) in [
+            ("Taught by Surrak", "Enchant creature\nWhen you cast Taught by Surrak, draw a card."),
+            ("Emrakul, the Aeons Torn", "When you cast Emrakul, take an extra turn after this one."),
+            ("Rory Williams", "The Last Centurion — When you cast this spell from anywhere other than exile, exile it with three time counters on it."),
+            ("Titans' Vanguard", "When you cast this spell and whenever this creature attacks, put a +1/+1 counter on each colorless creature you control."),
+            ("Scourge of the Skyclaves", "Kicker {4}{B}\nWhen you cast this spell, if it was kicked, each player loses half their life, rounded up."),
+        ] {
+            assert!(cast_trigger_reason(name, oracle, &card(OWN, "Stack")).is_none(), "{name}");
+            assert!(cast_trigger_reason(name, oracle, &card("TriggerCondition::SelfAttacks", "Battlefield")).is_some(), "{name}");
+        }
+        // Not the card's own sentence: reminder text, an ability it grants, another spell.
+        let enters = card("TriggerCondition::SelfEntersBattlefield", "Battlefield");
+        for oracle in [
+            "Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less.)",
+            "Storm (When you cast this spell, copy it for each spell cast before it this turn.)",
+            "When this creature enters, target opponent reveals their hand. That card perpetually gains \"When you cast this spell, each opponent draws a card and gains 3 life.\"",
+            "Whenever you cast a spell, draw a card.",
+            "When you cast your next spell this turn, copy it.",
+        ] {
+            assert!(cast_trigger_reason("Wingbright Thief", oracle, &enters).is_none(), "{oracle}");
+        }
+        // The catalog's own files.
+        assert!(cast_trigger_reason("Nulldrifter", draws,
+            include_str!("../../arcana-cards/src/mh3/nulldrifter.rs")).is_none());
+        assert!(cast_trigger_reason("Ruin Processor",
+            "When you cast this spell, you may put a card an opponent owns from exile into that player's graveyard. If you do, you gain 5 life.",
+            include_str!("../../arcana-cards/src/bfz/ruin_processor.rs")).is_some());
     }
 
     /// "Put into a graveyard from the battlefield" has its own condition, and

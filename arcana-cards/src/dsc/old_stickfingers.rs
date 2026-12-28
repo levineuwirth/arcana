@@ -6,10 +6,10 @@
 //! * "When you cast this spell, reveal cards from the top of your library
 //!   until you reveal X creature cards. Put all creature cards revealed
 //!   this way into your graveyard, then put the rest on the bottom of your
-//!   library in a random order." — GAP: there is no "when you cast this
-//!   spell" self-cast trigger condition, and `RevealUntil` finds only the
-//!   FIRST matching card (it can't reveal-until-X with X from the cast),
-//!   so the whole cast ability is unexpressible.
+//!   library in a random order." — GAP, not written. The trigger is
+//!   expressible (`script::is_own_cast` from the stack, X from the spell);
+//!   the effect is not: `RevealUntil` stops at the FIRST matching card and
+//!   has no graveyard destination (A1.5nn).
 //! * "Old Stickfingers's power and toughness are each equal to the number
 //!   of creature cards in your graveyard." — a characteristic-defining
 //!   ability (symmetric `*/*`), wired at Layer 7a via a printed-static
@@ -50,8 +50,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         cda_pt,
         Duration::WhileSourceOnBattlefield,
     )];
-    // GAP: cast-trigger — no self-cast trigger, and reveal-until-X (X from
-    // cast cost) is not expressible via RevealUntil (first-match only).
+    // GAP (A1.5nn): the cast trigger — reveal-until-X (X from the cast) is
+    // not expressible via RevealUntil (first match only, no graveyard).
     reg.register(
         CardDefinition::new(name, chars).with_static(star),
     )

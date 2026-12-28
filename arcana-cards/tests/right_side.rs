@@ -459,6 +459,8 @@ const ANOTHER: &[(&str, &str)] = &[
     ("Fire Whip", "all"), ("Inferno Fist", "all"), ("Joven and Chandler", "all"), ("Mortal Obstinacy", "all"),
     // "When this Aura enters, target creature can't block this turn."
     ("Cartouche of Zeal", "all"),
+    // "When you cast this spell, tap up to two target creatures you don't control."
+    ("Supernatural Rescue", "opponents'"),
 ];
 
 /// A target is only what the ability names (CR 115.1), and an Aura spell

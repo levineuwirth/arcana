@@ -508,6 +508,11 @@ pub(crate) fn apply_cast_spell(
         // without mana and are tracked separately, correctly excluded).
         entry.mana_spent = mana_payment.assignments.len() as u32;
     }
+    // The spell's object keeps the same fact for a reader that comes after
+    // the entry is gone (`GameState::spell_was_kicked`).
+    if let Some(obj) = state.objects.get_mut(entry_id) {
+        obj.kicked = elected_kicker;
+    }
 
     // 4. Emit SpellCast (CR 601.2e) — triggers pick this up.
     state.emit_spell_cast(entry_id);

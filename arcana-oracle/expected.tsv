@@ -257,9 +257,7 @@ scenarios/cards/bazaar-trader.yaml	illegal-player-target-does-nothing	fail	untri
 scenarios/cards/bazaar-trader.yaml	target-self-overrides-temporary-control-change	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "trader", targets: Some(["alice", "cub"]), pay: None, x: None })
 scenarios/cards/beamsaw-prospector.yaml	dies-creates-predefined-lander-token-and-activates	fail	untriaged	step 8 activate: refused a legal move: Activate(Play { card: "lander", targets: None, pay: Some(["p1", "p2"]), x: None })
 scenarios/cards/beamsaw-prospector.yaml	targeted-lander-spell-with-illegal-target-creates-no-lander	fail	untriaged	step 10 expect: alice's tokens are {}, not {"Lander": 1}
-scenarios/cards/bearer-of-silence.yaml	declining-to-pay-causes-no-sacrifice	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/cards/bearer-of-silence.yaml	respond-before-resolution-then-no-response-after-paying	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/cards/bearer-of-silence.yaml	targets-opponent-not-creature-forces-hexproof-creature-sacrifice	fail	untriaged	step 1 expect: 1 on the stack, not 2
+scenarios/cards/bearer-of-silence.yaml	opponent-with-hexproof-removes-trigger-from-stack	fail	engine	A1.5ke: a player cannot have hexproof, so Crystal Barricade's controller is a legal target and the cast trigger stays on the stack (CR 702.11c, 603.3d); passed before only because the card had no trigger
 scenarios/cards/beastcaller-savant.yaml	cannot-pay-creature-activated-ability-cost	unsupported	adapter	activate.mana
 scenarios/cards/beastcaller-savant.yaml	cannot-pay-for-token-making-spell-or-ability	unsupported	adapter	activate.mana
 scenarios/cards/bedlam-reveler.yaml	reduction-cannot-reduce-red-mana	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "reveler", targets: None, pay: None, x: None })
@@ -1886,8 +1884,7 @@ scenarios/cards/persistent-petitioners.yaml	tapping-four-pays-only-one-activatio
 scenarios/cards/pestilent-spirit.yaml	spell-instructing-another-object-to-deal-damage-does-not-apply-deathtouch	fail	untriaged	step 1 expect: bite lacks deathtouch
 scenarios/cards/pestilent-spirit.yaml	targeting-without-dealing-damage-does-not-destroy	fail	untriaged	step 1 expect: distraction lacks deathtouch
 scenarios/cards/petrahydrox.yaml	trigger-resolves-even-if-targeting-ability-is-countered	unsupported	adapter	cast.targets by description
-scenarios/cards/petrifying-meddler.yaml	cast-trigger-resolves-before-meddler-enters	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/cards/petrifying-meddler.yaml	cast-trigger-still-resolves-when-meddler-is-countered	fail	untriaged	step 1 expect: 1 on the stack, not 2
+scenarios/cards/petrifying-meddler.yaml	cast-trigger-resolves-before-meddler-enters	partial	adapter	object.has
 scenarios/cards/phantasmal-bear.yaml	multi-target-ability-still-resolves-for-remaining-target	prompt	untriaged	step 3 pass: PickCards asked of alice
 scenarios/cards/phantasmal-shieldback.yaml	activated-ability-triggers-sacrifice-and-fizzles	fail	untriaged	step 4 expect: shieldback zone is battlefield, not graveyard; 1 on the stack, not 2
 scenarios/cards/phantasmal-shieldback.yaml	sacrificed-before-spell-resolves-and-single-target-spell-does-nothing	fail	untriaged	step 5 expect: shieldback zone is battlefield, not graveyard; 1 on the stack, not 2
@@ -4132,16 +4129,7 @@ scenarios/templates/sacrifice-and-untap-1.yaml	ruthless-lawbringer-sacrifice-fir
 scenarios/templates/sacrifice-and-untap-1.yaml	send-in-the-pest-discards-creates-pest-token-and-triggers-on-attack	fail	untriaged	step 10 expect: 0 on the stack, not 1
 scenarios/templates/sacrifice-and-untap-1.yaml	send-in-the-pest-donated-token-gains-life-for-current-controller	fail	untriaged	step 10 expect: 0 on the stack, not 1
 scenarios/templates/sacrifice-and-untap-2.yaml	aether-barrier-no-permanents-to-sacrifice-does-nothing	unsupported	adapter	activate.mana
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-cannot-pay-colorless-with-colored-lands	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-decline-payment-no-sacrifice	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-decline-sacrifice	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-casters-creature	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-noncreature	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-cannot-sacrifice-two-creatures	fail	untriaged	step 3 expect: 0 on the stack, not 1; cub zone is battlefield, not graveyard
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-sacrifices-hexproof-indestructible-creature	fail	untriaged	step 4 expect: 0 on the stack, not 1; ooze zone is battlefield, not graveyard; boots attached_to is Some(46), not null
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-with-no-creatures-does-nothing	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-pay-cost-opponent-sacrifices-one-creature	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-trigger-resolves-when-spell-is-countered	fail	untriaged	step 1 expect: 1 on the stack, not 2
+scenarios/templates/sacrifice-and-untap-2.yaml	bearer-of-silence-opponent-with-hexproof-removes-trigger	fail	engine	A1.5ke: a player cannot have hexproof, so Crystal Barricade's controller is a legal target and the cast trigger stays on the stack (CR 702.11c, 603.3d); passed before only because the card had no trigger
 scenarios/templates/sacrifice-and-untap-2.yaml	carnophage-already-tapped-declining-keeps-life-and-stays-tapped	partial	untriaged	never asked for pay_cost
 scenarios/templates/sacrifice-and-untap-2.yaml	carnophage-bounced-before-resolution-still-allows-paying	fail	untriaged	step 9 expect: alice has 20 life, not 19
 scenarios/templates/sacrifice-and-untap-2.yaml	carnophage-decline-life-taps-only-itself	partial	untriaged	never asked for pay_cost
@@ -4377,5 +4365,5 @@ scenarios/templates/zone-queries-1.yaml	neheb-buff-toggles-dynamically-as-hand-c
 scenarios/templates/zone-queries-1.yaml	neheb-buffs-all-your-minotaurs-at-one-card-in-hand	fail	untriaged	step 0 expect: neheb power is Some(2), not 4; raider power is Some(4), not 6
 scenarios/templates/zone-queries-1.yaml	supernatural-rescue-cast-in-response-after-gaining-spirit	fail	untriaged	step 9 cast: refused a legal move: Cast(Play { card: "rescue", targets: Some(["cub"]), pay: Some(["p1", "p2", "p3", "p4"]), x: None })
 scenarios/templates/zone-queries-1.yaml	supernatural-rescue-cast-on-opponents-turn-with-spirit	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "rescue", targets: Some(["cub"]), pay: None, x: None })
-scenarios/templates/zone-queries-1.yaml	supernatural-rescue-refused-without-spirit-even-when-opponent-has-one	fail	untriaged	step 11 expect: 1 on the stack, not 2
+scenarios/templates/zone-queries-1.yaml	supernatural-rescue-refused-without-spirit-even-when-opponent-has-one	fail	untriaged	step 16 expect: 1 on the stack, not 0; cub power is Some(5), not 6; cub toughness is Some(5), not 7
 scenarios/templates/zone-queries-1.yaml	supernatural-rescue-spirit-leaving-after-cast-does-not-undo-cast	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "rescue_a", targets: Some(["cub"]), pay: Some(["p1", "p2", "p3", "p4"]), x: None })

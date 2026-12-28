@@ -2255,6 +2255,39 @@ fn burst_lightning_unkicked_deals_2_damage() {
     let _ = bears;
 }
 
+/// "If it was kicked" is a fact about the spell that was cast (CR 702.33d),
+/// so the record made at the cast answers for the spell's id after the
+/// spell has been countered, when its stack entry is gone.
+#[test]
+fn a_countered_spell_was_still_kicked() {
+    for kicked in [true, false] {
+        let (mut s, registry, ids) = fresh_game();
+        let bl = put_in_hand(&mut s, &registry, 0, ids.burst_lightning);
+        put_on_battlefield(&mut s, &registry, 1, ids.grizzly_bears);
+        give_mana(&mut s, 0, ManaColor::Red, 1);
+        if kicked {
+            give_mana(&mut s, 0, ManaColor::Colorless, 4);
+        }
+        priority_to_main(&mut s, 0);
+        let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
+        let cast = burst_lightning_cast_action(&actions, bl, kicked).expect("the cast is offered");
+        let (mut s, _) = step(s, cast, &registry);
+
+        let spell = s.stack.last().expect("the spell is on the stack").id;
+        assert_eq!(s.find_stack_entry(spell).map(|e| e.kicked), Some(kicked));
+        assert_eq!(s.spell_was_kicked(spell), kicked, "on the stack");
+
+        let entry = s.pop_stack_entry().expect("the spell");
+        s.counter_resolved_spell(entry);
+        assert!(s.find_stack_entry(spell).is_none(), "the entry is gone");
+        assert_eq!(s.zone_count(Zone::Graveyard(0)), 1, "the card is in the graveyard");
+        assert_eq!(s.spell_was_kicked(spell), kicked, "countered (kicked: {kicked})");
+        // The card in the graveyard is a new object and was never kicked.
+        let card = s.objects_in_zone(Zone::Graveyard(0)).next().expect("the card").id;
+        assert!(!s.spell_was_kicked(card), "the card it became");
+    }
+}
+
 #[test]
 fn burst_lightning_kicked_deals_4_damage_to_player() {
     let (mut s, registry, ids) = fresh_game();
