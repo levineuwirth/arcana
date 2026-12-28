@@ -3455,12 +3455,8 @@ mod http_tests {
     #[tokio::test]
     async fn an_exported_deck_imports_with_its_name_and_both_parts() {
         let s = server("export", false);
-        // Every card by its own name, once each, a few copies apiece. One is
-        // left out: the reader takes the "(Used)" of "Hazmat Suit (Used)" for
-        // a set code and looks for "Hazmat Suit". That is the reader's to
-        // mend (`parse_deck_text`), and this test is of the writer.
+        // Every card by its own name, once each, a few copies apiece.
         let cards: Vec<(String, u32)> = all_card_names(catalog()).into_iter()
-            .filter(|n| n != "Hazmat Suit (Used)")
             .zip((1..=4).cycle()).collect();
         assert!(cards.len() > 1000, "{} cards", cards.len());
         let (main, side) = cards.split_at(cards.len() / 2);
