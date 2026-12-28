@@ -4,18 +4,21 @@
 //! creature gains protection from the color of its controller's choice until
 //! end of turn. ({Q} is the untap symbol.)"
 //!
-//! GAP: "protection from the color of its controller's choice" — player choice
-//! of color not expressible. Also {Q} untap cost not supported.
+//! The target's controller is asked for the color as the ability resolves.
+//! The {Q} cost has a note below.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
+use arcana_core::script;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,28 +41,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{2}{W}{W}, {Q}: Target creature gains protection from chosen color until end of turn.".into(),
+                text: "{2}{W}{W}, {Q}: Target creature gains protection from the color of its controller's choice until end of turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{W}{W}").unwrap(),
                     ..ActivationCost::default()
                 },
-                // GAP: {Q} untap cost not supported; using mana-only.
+                // GAP: "{Q}" — `ActivationCost` has no untap cost, so the ability
+                // costs mana only and can be activated while untapped.
                 target_requirements: vec![TargetRequirement::target_creature()],
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: protection_gap,
+                effect: grant_protection,
             }),
     )
 }
 
-fn protection_gap(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "protection from color of controller's choice" not expressible.
-    Vec::new()
+/// The target's controller chooses the color, as the ability resolves
+/// (CR 608.2d).
+fn grant_protection(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ChooseColor {
+        chooser: script::target_controller(state, *id, ctx.controller),
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

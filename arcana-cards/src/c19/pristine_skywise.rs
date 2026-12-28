@@ -4,12 +4,11 @@
 //! "Whenever you cast a noncreature spell, untap this creature. It gains
 //!  protection from the color of your choice until end of turn."
 //!
-//! GAP: granting "protection from the color of your choice" is not expressible
-//! (Protection is not an available KeywordAbility variant and there is no
-//! grant-protection effect). The untap half is implemented; the protection half
-//! is omitted.
+//! The color is asked for as the trigger resolves, after the untap.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -47,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 caster: ControllerConstraint::You,
             },
             intervening_if: None,
-            effect: untap_self,
+            effect: untap_and_protect,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
@@ -55,7 +54,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn untap_self(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: protection from the color of your choice not expressible.
-    vec![Effect::Untap { target: trig.source }]
+fn untap_and_protect(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::Untap { target: trig.source },
+        Effect::ChooseColor {
+            chooser: trig.controller,
+            follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+                target: trig.source,
+                duration: Duration::EndOfTurn,
+            }),
+        },
+    ]
 }

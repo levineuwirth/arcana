@@ -5,16 +5,16 @@
 //! Creatures named Ivory Guardians get +1/+1 as long as an opponent
 //! controls a nontoken red permanent.
 //!
-//! GAP: Protection is not an expressible `KeywordAbility` variant — the
-//! keyword line is dropped (`keywords: vec![]`).
+//! Protection from red is a keyword.
 //! GAP: the "+1/+1 as long as …" line is a STATIC continuous anthem
 //! (no trigger word, no cost); it is not a triggered/activated ability
 //! and cannot be expressed in this card class.
 
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ivory Guardians");
@@ -32,8 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Protection from red is not an expressible KeywordAbility.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))],
         ..Default::default()
     };
 

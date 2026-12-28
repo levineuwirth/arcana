@@ -4,12 +4,11 @@
 //! "Sacrifice this creature: Target creature you control gains protection from
 //!  the color of your choice until end of turn."
 //!
-//! Soulshift 3 is a supported parametrized keyword. The activated ability's
-//! sacrifice-self cost and "target creature you control" target are
-//! expressible; the effect (grant protection from a chosen color) has no
-//! Effect form here, so the effect body is GAP'd.
+//! Soulshift 3 is a keyword. The color is asked for as the ability resolves.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -18,7 +17,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -65,12 +64,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn grant_protection(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice" — no protection-
-    // granting Effect/keyword in this API surface.
-    Vec::new()
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn grant_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

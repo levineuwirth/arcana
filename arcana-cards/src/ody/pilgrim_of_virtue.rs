@@ -5,14 +5,13 @@
 //! "{W}, Sacrifice this creature: The next time a black source of your choice
 //!  would deal damage this turn, prevent that damage."
 //!
-//! GAP: Protection (from black) is not an available KeywordAbility variant; the
-//! keyword line is omitted.
+//! Protection from black is a keyword.
 //! Fidelity GAP: "a black source of your choice ... the next time" is a single
 //! chosen one-shot prevention; the engine only offers source-filtered board-wide
 //! prevention. Implemented as "prevent all damage from black permanents to any
 //! target this turn" via PreventDamageFrom — broader than the printed effect.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -22,7 +21,7 @@ use arcana_core::registry::{
 use arcana_core::replacement::ReplacementDuration;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Pilgrim of Virtue");
@@ -40,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: Protection from black not an available keyword.
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))],
         ..Default::default()
     };
 

@@ -13,10 +13,6 @@
 //!   Exile an artifact or creature card from your graveyard: Create a
 //!   token that's a copy of the exiled card, except it's an artifact in
 //!   addition to its other types. Activate only as a sorcery."
-//!
-//! GAP: ability 2 is left out, so that nobody pays for nothing. Its cost can
-//! be charged, but an effect isn't told which card was exiled to pay it, and
-//! no effect makes a copy that is an artifact as well.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -80,8 +76,34 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: true,
                 face_gate: None,
                 effect: copy_token_and_mill,
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{1}{W}{U}{B}, {T}, Sacrifice two artifact tokens, Exile an artifact or creature card from your \
+                       graveyard: Create a token that's a copy of the exiled card, except it's an artifact in addition \
+                       to its other types. Activate only as a sorcery.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{1}{W}{U}{B}").expect("valid cost"),
+                    tap: true,
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into()).tokens_only()),
+                    sacrifice_other_count: 2,
+                    exile_graveyard_other: Some(
+                        ObjectFilter::new().with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: false,
+                face_gate: None,
+                effect: copy_the_exiled_card,
             }),
     )
+}
+
+/// A copy of the card exiled to pay for it, and an artifact.
+fn copy_the_exiled_card(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    ctx.exiled.iter().map(|card| Effect::CopyPermanentAs { target: *card, types: TypeLine::ARTIFACT.into() }).collect()
 }
 
 /// {2},{T}: copy up to one target artifact token, then mill two.

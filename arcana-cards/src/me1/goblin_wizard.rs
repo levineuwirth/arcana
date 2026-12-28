@@ -7,9 +7,10 @@
 //!   battlefield." — activated, `PutFromHandOntoBattlefield` over a Goblin
 //!   subtype filter.
 //! - "{R}: Target Goblin gains protection from white until end of turn." —
-//!   GAP: Protection is not an expressible `KeywordAbility` / `Effect`.
+//!   activated, `Effect::GrantKeyword` on a Goblin permanent.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -18,8 +19,10 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Goblin Wizard");
@@ -51,9 +54,42 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: put_goblin_from_hand,
             })
-            // GAP: "{R}: Target Goblin gains protection from white until end of
-            // turn." — Protection is not an expressible effect/keyword.
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{R}: Target Goblin gains protection from white until end of turn.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{R}").expect("valid cost"),
+                    ..ActivationCost::default()
+                },
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::permanent().with_subtype_sym(goblin),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: grant_protection_white,
+            }),
     )
+}
+
+fn grant_protection_white(
+    _state: &GameState,
+    ctx: &ActivationContext,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::GrantKeyword {
+        target: *id,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        duration: Duration::EndOfTurn,
+    }]
 }
 
 fn put_goblin_from_hand(

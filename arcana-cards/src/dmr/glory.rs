@@ -56,8 +56,10 @@ fn grant_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Creatures you control gain protection from the chosen color
-    // until end of turn" — no chosen-color protection grant effect is
-    // available (no Effect for granting protection to a board).
+    // GAP: "Choose a color. Creatures you control gain protection from the
+    // chosen color until end of turn." — one color for the whole team.
+    // `ChoiceFollowUp::GrantProtectionFromChosenColor` gives the chosen
+    // color's protection to one object; no follow-up gives it to each
+    // creature a player controls.
     Vec::new()
 }

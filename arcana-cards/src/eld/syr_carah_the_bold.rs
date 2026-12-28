@@ -10,13 +10,13 @@
 //!
 //! The damage trigger is two `DamageDealt` abilities with one effect, one for
 //! Syr Carah's own damage and one for an instant or sorcery spell you control;
-//! each resolves to `Effect::ImpulseExile { count: 1 }` (exile top card, may
+//! each resolves to `Effect::ExileTopMayPlay` (exile top card, may
 //! play it this turn). The pinger activated ability is faithful.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -107,10 +107,7 @@ fn exile_and_play(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }
 
 fn ping_any_target(

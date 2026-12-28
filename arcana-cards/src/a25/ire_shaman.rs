@@ -6,13 +6,13 @@
 //! * Megamorph {R} (not an expressible keyword — the morph/megamorph cast
 //!   mechanic is not modeled, so it is omitted from `keywords`).
 //! * When this creature is turned face up, exile the top card of your
-//!   library. Until end of turn, you may play that card. — modeled as an
-//!   `ImpulseExile` of 1; the trigger CONDITION is GAP'd (no "turned face up"
+//!   library. Until end of turn, you may play that card. — wired as
+//!   `ExileTopMayPlay`; the trigger CONDITION is GAP'd (no "turned face up"
 //!   variant; `SelfTransforms` is the closest analogue).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -63,8 +63,5 @@ fn impulse_top_card(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

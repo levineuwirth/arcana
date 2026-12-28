@@ -14,17 +14,14 @@
 //!   - "enters or attacks" is two trigger conditions, so it is wired as
 //!     two `TriggeredAbilityDef`s (SelfEntersBattlefield + SelfAttacks)
 //!     with the same resolver.
-//!   - The "exile top X, you may play them until end of turn" body is
-//!     `Effect::ImpulseExile`, with X computed dynamically at
-//!     resolution (creatures you control with power >= 4).
+//!   - X is counted as the ability resolves.
 //!   - GAP: the delayed "deal 2 damage to each opponent for each of
-//!     those cards still exiled at your next end step" — there is no
-//!     primitive to schedule a delayed amount keyed on how many of THIS
-//!     impulse's cards remain exiled.
+//!     those cards still exiled at your next end step" — a delayed
+//!     ability doesn't know which cards this one exiled.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -92,7 +89,6 @@ fn impulse_for_x(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) 
         return Vec::new();
     }
     // GAP: the delayed "at your next end step, deal 2 damage to each
-    // opponent for each of those cards still exiled" — no primitive
-    // tracks the leftover of this specific impulse exile.
-    vec![Effect::ImpulseExile { player: trig.controller, count: x }]
+    // opponent for each of those cards still exiled".
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: x, until: PlayUntil::YourNextEndStep }]
 }

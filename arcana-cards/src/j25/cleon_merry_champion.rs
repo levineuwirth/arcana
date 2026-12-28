@@ -8,13 +8,11 @@
 //! Heroic has no dedicated trigger variant; the closest expressible
 //! condition is "whenever you cast a spell" (SpellCast, caster You). The
 //! "that targets Cleon" restriction is NOT expressible, so this over-fires
-//! relative to the printed heroic gate (GAP'd below). The exile-and-play
-//! payoff is modeled with ImpulseExile (a one-turn play window vs. the
-//! printed "until end of your next turn" — a duration fidelity gap).
+//! relative to the printed heroic gate (GAP'd below).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -64,8 +62,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn heroic_impulse(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }

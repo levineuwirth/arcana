@@ -6,10 +6,11 @@
 //!  opponents control as long as there are seven or more cards in your
 //!  graveyard."
 
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nantuko Blightcutter");
@@ -19,8 +20,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(insect);
     subtypes.0.insert(druid);
 
-    // GAP: keyword Protection (from black) — not in the implemented keyword
-    // surface; no Protection variant.
     // GAP: static Threshold ability "+1/+1 for each black permanent your
     // opponents control as long as 7+ cards are in your graveyard" — a
     // graveyard-gated dynamic continuous P/T boost; not expressible as a
@@ -33,6 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))],
         ..Default::default()
     };
 

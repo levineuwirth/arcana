@@ -369,6 +369,11 @@ pub enum PlayUntil {
     EndOfTurn,
     /// "Until the end of your next turn, you may play that card."
     EndOfYourNextTurn,
+    /// "Until the beginning of your next upkeep, you may play that card."
+    YourNextUpkeep,
+    /// "Until your next end step, you may play it": this turn's, if it is
+    /// yours and its end step is still to come.
+    YourNextEndStep,
 }
 
 /// Leave for a card's owner to play it from exile. It is played by the usual
@@ -382,15 +387,35 @@ pub struct PlayFromExile {
     pub until: PlayUntil,
     /// The number of the turn it was given in.
     pub since: u32,
+    /// "You may play one of those cards": the cards with the same mark share
+    /// one play, and playing one ends the leave for the others. The mark is
+    /// the first of them, which no other group has.
+    #[serde(default)]
+    pub one_of: Option<ObjectId>,
 }
 
 impl PlayFromExile {
+    /// "You may play that card", said in turn number `since`.
+    pub fn new(until: PlayUntil, since: u32) -> Self {
+        PlayFromExile { lands: true, until, since, one_of: None }
+    }
+
     /// Does it end with turn number `turn`? `own` says that turn is the
     /// owner's.
     pub fn ends_with(self, turn: u32, own: bool) -> bool {
         match self.until {
             PlayUntil::EndOfTurn => true,
             PlayUntil::EndOfYourNextTurn => own && turn > self.since,
+            PlayUntil::YourNextUpkeep | PlayUntil::YourNextEndStep => false,
+        }
+    }
+
+    /// Does it end as `step` of its owner's turn begins?
+    pub fn ends_before(self, step: crate::turn::Step) -> bool {
+        match self.until {
+            PlayUntil::YourNextUpkeep => step == crate::turn::Step::Upkeep,
+            PlayUntil::YourNextEndStep => step == crate::turn::Step::End,
+            PlayUntil::EndOfTurn | PlayUntil::EndOfYourNextTurn => false,
         }
     }
 }
@@ -559,9 +584,9 @@ pub struct GameObject {
     /// ([`crate::effects::Effect::ExileTopMayPlay`],
     /// [`crate::effects::Effect::ImpulseExile`]). It is cast as
     /// [`crate::actions::CastModifier::ImpulsePlay`] at its own cost, like
-    /// [`Self::adventure_exile_pending`], or played as a land. `cleanup_step`
-    /// ends it, and the card stays in exile. Dropped on re-id, so a card that
-    /// is played leaves clean.
+    /// [`Self::adventure_exile_pending`], or played as a land. The turn or the
+    /// step it lasts until ends it, and the card stays in exile. Dropped on
+    /// re-id, so a card that is played leaves clean.
     pub play_from_exile: Option<PlayFromExile>,
     /// Per-object activated abilities populated at object-creation time
     /// when the card isn't a registry-resident definition. Used by the

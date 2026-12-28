@@ -35,6 +35,7 @@ Barrage Ogre	0	an artifact
 Barrage Tyrant	0	another colorless creature
 Barrin, Master Wizard	0	a permanent
 Bartolomé del Presidio	0	another creature or artifact
+Bill the Pony	0	a Food
 Biolume Egg	0	two Islands
 Bjorna, Nightfall Alchemist	0	an artifact
 Black Carriage	0	a creature
@@ -152,6 +153,7 @@ Facevaulter	0	a Goblin
 Fain, the Broker	0	a creature
 Fain, the Broker	1	an artifact
 Faith Healer	0	an enchantment
+Ezrim, Agency Chief	0	an artifact
 Falkenrath Aristocrat	0	a creature
 Falkenrath Forebear	0	two Blood tokens
 Falkenrath Pit Fighter	0	a Vampire
@@ -485,6 +487,7 @@ Sweettooth Witch	0	a Food
 Sylvan Safekeeper	0	a land
 Syndicate Trafficker	0	an artifact
 Tar Pitcher	0	a Goblin
+Tawnos, Solemn Survivor	1	two artifact tokens
 Technodrome	0	another artifact
 Tel-Jilad Lifebreather	0	a Forest
 Tempestra, Dame of Games	0	an artifact
@@ -580,7 +583,6 @@ Zuran Orb	0	a land
 # Angel's Herald	a green creature, a white creature, and a blue creature	permanents of two descriptions in one cost
 # Baba Lysaga, Night Witch	up to three permanents	a number chosen as the cost is paid
 # Behemoth's Herald	a red creature, a green creature, and a white creature	permanents of two descriptions in one cost
-# Bill the Pony	a Food	left out for its effect: assigning combat damage equal to toughness
 # Bloodfire Infusion	enchanted creature	the ability is granted to the enchanted creature, which sacrifices itself
 # Champion of Stray Souls	X other creatures	a number chosen as the cost is paid, or all of them
 # Chatterfang, Squirrel General	X Squirrels	a number chosen as the cost is paid, or all of them
@@ -591,7 +593,6 @@ Zuran Orb	0	a land
 # Elesh Norn	three other creatures	left out: no effect exiles a permanent and returns it transformed
 # Emrakul's Evangel	this creature and any number of other non-Eldrazi creatures	a number chosen as the cost is paid, or all of them
 # Excogitator Sphinx	a Clue	left out for its effect: seek, which won't be written
-# Ezrim, Agency Chief	an artifact	left out for its effect: a keyword chosen as it resolves
 # Fallen Ideal	a creature	granted by the Aura; its filter is read in the test of granted costs
 # Greater Gargadon	an artifact, creature, or land	left out: suspend
 # Grim Hireling	X Treasures	a number chosen as the cost is paid, or all of them
@@ -610,7 +611,6 @@ Zuran Orb	0	a land
 # Sidisi, Regent of the Mire	a creature you control with mana value X other than Sidisi	a mana value of X
 # Sphinx's Herald	a white creature, a blue creature, and a black creature	permanents of two descriptions in one cost
 # Strax, Sontaran Nurse	an artifact	left out for its effect: a player chosen at random
-# Tawnos, Solemn Survivor	two artifact tokens	left out for its effect: a copy of the card exiled to pay for it
 # The Ever-Changing 'Dane	another creature	left out for its effect: a copy of a creature that has left the battlefield
 # The Good Time Sleuth	a Blood	left out: turning a permanent face up
 # The Karst, Enchanted	another creature	left out for its effect: a search for cards that differ from each other

@@ -6,12 +6,11 @@
 //! control gains protection from the color of your choice until end of
 //! turn."
 //!
-//! Lifelink is a base keyword. The activated ability's cost (mana +
-//! sacrifice-self) is wired; the effect (grant protection-from-a-chosen-
-//! color) is a GAP — protection-from-chosen-color is not expressible
-//! with the usable Effect catalog.
+//! Lifelink is a keyword. The color is asked for as the ability resolves.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -20,7 +19,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -71,13 +70,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn grant_protection(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice until end of turn"
-    // — protection-from-a-chosen-color is not expressible with the usable
-    // Effect/KeywordAbility catalog (no chosen-color protection grant).
-    Vec::new()
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn grant_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

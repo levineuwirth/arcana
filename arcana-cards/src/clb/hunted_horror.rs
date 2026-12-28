@@ -7,11 +7,9 @@
 //!   Centaur creature tokens with protection from black." — a
 //!   `SelfEntersBattlefield` trigger targeting an opponent (player)
 //!   that mints two 3/3 green Centaur tokens under that player's
-//!   control. GAP: the "protection from black" rider on the tokens —
-//!   Protection is not in the usable keyword set for this card class,
-//!   so the tokens are minted without it.
+//!   control. The tokens have protection from black.
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -22,7 +20,7 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -76,7 +74,6 @@ fn opponent_makes_centaurs(
     let centaur = reg.interner().lookup("Centaur").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(centaur);
-    // GAP: "with protection from black" — Protection not in usable keyword set.
     let token = TokenDefinition {
         name: centaur,
         colors: ColorSet::green(),
@@ -84,7 +81,7 @@ fn opponent_makes_centaurs(
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))],
         abilities: vec![],
     };
     vec![

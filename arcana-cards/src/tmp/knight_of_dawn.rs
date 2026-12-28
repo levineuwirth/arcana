@@ -4,11 +4,11 @@
 //! "{W}{W}: This creature gains protection from the color of your choice until end
 //! of turn."
 //!
-//! First strike is expressible. The protection-granting activated ability is GAP'd:
-//! Protection is not in the permitted keyword surface, and there is no
-//! choose-a-color-then-grant-protection effect available.
+//! First strike is a keyword. The color is asked for as the ability resolves.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -51,17 +51,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             activation_zone: ActivationZone::Battlefield,
             is_instant_speed: true,
             face_gate: None,
-            effect: grant_protection_gap,
+            effect: gain_protection,
         }),
     )
 }
 
-fn grant_protection_gap(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains protection from the color of your choice" — Protection keyword is
-    // not in the permitted surface, and no choose-color-then-grant-protection effect.
-    Vec::new()
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn gain_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: ctx.source,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

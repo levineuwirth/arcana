@@ -1109,7 +1109,7 @@ impl GameState {
     /// CR 510.1c legality predicate for a proposed assignment.
     ///
     /// Each entry names a different live blocker of `attacker`. Their
-    /// amounts sum to the attacker's computed power, divided as its
+    /// amounts sum to the damage it assigns, its power as a rule, divided as its
     /// controller chooses. With trample (CR 702.19b) they may sum to less,
     /// the rest going to what it attacks, if every live blocker is assigned
     /// at least lethal damage.
@@ -1125,7 +1125,7 @@ impl GameState {
                 return false;
             }
         }
-        let power = self.computed_power(attacker).unwrap_or(0).max(0) as u64;
+        let power = self.combat_damage_assigned(attacker).max(0) as u64;
         let total: u64 = distribution.iter().map(|(_, a)| u64::from(*a)).sum();
         if total == power { return true; }
         total < power
@@ -1189,7 +1189,7 @@ impl GameState {
         for atk in &combat.attackers {
             if dead_at_start.contains(&atk.object_id) { continue; }
             if !self.should_deal_damage_this_pass(atk.object_id, pass) { continue; }
-            let atk_power = self.computed_power(atk.object_id).unwrap_or(0);
+            let atk_power = self.combat_damage_assigned(atk.object_id);
             if atk_power <= 0 { continue; }
 
             let has_trample = self.has_keyword(atk.object_id, &KeywordAbility::Trample);
@@ -1257,7 +1257,7 @@ impl GameState {
         for blk in &combat.blockers {
             if dead_at_start.contains(&blk.object_id) { continue; }
             if !self.should_deal_damage_this_pass(blk.object_id, pass) { continue; }
-            let blk_power = self.computed_power(blk.object_id).unwrap_or(0);
+            let blk_power = self.combat_damage_assigned(blk.object_id);
             if blk_power <= 0 { continue; }
             dealt.push((blk.object_id, DamageTarget::Object(blk.blocking), blk_power as u32));
         }
@@ -1298,7 +1298,7 @@ impl GameState {
                 }
                 // CR 510.1a — a creature that would assign 0 or less
                 // assigns none.
-                let power = self.computed_power(a.object_id).unwrap_or(0);
+                let power = self.combat_damage_assigned(a.object_id);
                 if power <= 0 { return false; }
                 let live: Vec<ObjectId> = a.blocked_by.iter()
                     .copied()

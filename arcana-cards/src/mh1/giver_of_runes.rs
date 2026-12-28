@@ -3,8 +3,7 @@
 //! Giver of Runes — `{W}` 1/2 white Kor Cleric.
 //! "{T}: Another target creature you control gains protection from colorless or
 //! from the color of your choice until end of turn."
-//! GAP: Protection is not in the KeywordAbility catalog. The ability effect cannot
-//! be expressed with any available Effect variant.
+//! The protection is left out: see the note at the effect.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -63,7 +62,8 @@ fn grant_protection(
     _ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Protection keyword (from colorless or chosen color) is not modeled in
-    // the Effect catalog. KeywordAbility::Protection does not exist.
+    // GAP: "gains protection from colorless or from the color of your choice
+    // until end of turn" — `Effect::ChooseColor` offers the five colors, not
+    // colorless, and `ProtectionQuality` has no colorless quality.
     Vec::new()
 }

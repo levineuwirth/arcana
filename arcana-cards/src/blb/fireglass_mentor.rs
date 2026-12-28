@@ -6,15 +6,12 @@
 //!  them. Until end of turn, you may play that card."
 //!
 //! Trigger fires at the post-combat (second) main phase, gated by an
-//! intervening-if (an opponent lost life this turn). The payoff is modeled
-//! with ImpulseExile of two cards (the "choose one of them to play" — vs
-//! play either — is a documented fidelity gap: ImpulseExile enables
-//! playing all exiled cards this turn rather than restricting to one).
+//! intervening-if (an opponent lost life this turn).
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -75,5 +72,5 @@ fn impulse_two(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile { player: trig.controller, count: 2 }]
+    vec![Effect::ExileTopChooseOneToPlay { player: trig.controller, count: 2, until: PlayUntil::EndOfTurn }]
 }

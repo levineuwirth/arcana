@@ -3,14 +3,13 @@
 //! Defender of Law — `{2}{W}` 2/1 Human Knight with Flash.
 //! "Protection from red."
 //!
-//! Flash is expressible. Protection is not in the available keyword
-//! surface (GAP).
+//! Both are keywords.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Defender of Law");
@@ -20,7 +19,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(knight);
 
-    // GAP: Protection from red — not in the available keyword surface.
 
     let chars = Characteristics {
         name,
@@ -30,7 +28,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Flash],
+        keywords: vec![
+            KeywordAbility::Flash,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        ],
         ..Default::default()
     };
 

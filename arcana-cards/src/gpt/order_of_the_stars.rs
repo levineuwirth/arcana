@@ -4,9 +4,8 @@
 //! "As this creature enters, choose a color. This creature has
 //! protection from the chosen color."
 //!
-//! Defender is a base keyword. The choose-a-color ETB and the
-//! resulting protection-from-chosen-color static are not expressible
-//! with the demonstrated API.
+//! Defender is a base keyword. The color choice and the protection are left
+//! out: see the note in `register`.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -34,9 +33,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "As this creature enters, choose a color." — choose-a-color
-    // ETB replacement is not expressible with the demonstrated API.
-    // GAP: "This creature has protection from the chosen color." —
-    // dynamic protection-from-chosen-color static is not expressible.
+    // GAP: "As this creature enters, choose a color. This creature has
+    // protection from the chosen color." — the choice is part of entering
+    // (CR 614.12), and the engine has no as-enters choice. `Effect::ChooseColor`
+    // asks only while a spell or ability resolves.
     reg.register(CardDefinition::new(name, chars))
 }

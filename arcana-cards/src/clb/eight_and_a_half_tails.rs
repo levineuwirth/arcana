@@ -4,13 +4,12 @@
 //! `{1}{W}: Target permanent you control gains protection from white until end of turn.`
 //! `{1}: Target spell or permanent becomes white until end of turn.`
 //!
-//! Ability 1 (grant protection from white) has no protection-granting
-//! Effect in the available catalog — emitted as an empty-effect GAP.
-//! Ability 2 is expressed via `Effect::SetColor` on a permanent target
-//! (the "spell" half of "target spell or permanent" is not expressible
-//! as a single combined TargetFilter — narrowed to permanent).
+//! Ability 1 grants protection from white with `Effect::GrantKeyword`.
+//! Ability 2 is expressed via `Effect::SetColor` on a permanent target.
+//! GAP: "target spell or permanent" — no single TargetFilter takes a spell or
+//! a permanent, so the second ability can't target a spell.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -23,7 +22,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eight-and-a-Half-Tails");
@@ -90,11 +89,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn grant_protection_white(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no protection-granting Effect in the available catalog.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::GrantKeyword {
+        target: *id,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        duration: Duration::EndOfTurn,
+    }]
 }
 
 fn become_white(

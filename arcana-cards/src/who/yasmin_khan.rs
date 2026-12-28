@@ -3,15 +3,13 @@
 //! Yasmin Khan — `{3}{R}` 3/3 Legendary Creature — Human Detective.
 //!
 //! * "{T}: Exile the top card of your library. Until your next end step, you may
-//!   play it." — a tap-activated impulse: `Effect::ImpulseExile { count: 1 }`.
-//!   (Fidelity: ImpulseExile's window is "until end of turn"; the printed window
-//!   is "until your next end step" — the closest available primitive.)
+//!   play it."
 //! * "Doctor's companion" — GAP: a commander-construction rule (you may have two
 //!   commanders if the other is the Doctor); no gameplay primitive.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -61,8 +59,9 @@ fn impulse_top(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
+    vec![Effect::ExileTopMayPlay {
         player: ctx.controller,
         count: 1,
+        until: PlayUntil::YourNextEndStep,
     }]
 }

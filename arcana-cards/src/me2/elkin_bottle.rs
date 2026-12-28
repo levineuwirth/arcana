@@ -3,14 +3,10 @@
 //! Elkin Bottle — `{3}` artifact (Ice Age, 1995).
 //! "{3}, {T}: Exile the top card of your library. Until the beginning
 //! of your next upkeep, you may play that card."
-//! Wired with [`Effect::ImpulseExile`] — the engine's exile-and-may-play
-//! primitive. FIDELITY GAP: the engine's play-permission lapses at end
-//! of turn rather than at the beginning of your next upkeep (the oracle
-//! window is slightly wider).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -56,7 +52,5 @@ fn impulse_one(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: oracle window is "until the beginning of your next upkeep";
-    // ImpulseExile's permission lapses at end of turn.
-    vec![Effect::ImpulseExile { player: ctx.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: ctx.controller, count: 1, until: PlayUntil::YourNextUpkeep }]
 }

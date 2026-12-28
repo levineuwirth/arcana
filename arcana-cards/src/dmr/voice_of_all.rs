@@ -4,12 +4,10 @@
 //!
 //! Oracle:
 //! * Flying.
-//! * "As this creature enters, choose a color." — an as-enters
-//!   color-choice (a CR 614.12 replacement-style setup); no expressible
-//!   "choose a color as it enters" hook. GAP'd.
-//! * "This creature has protection from the chosen color." — a static
-//!   protection ability; the `Protection` keyword has no `KeywordAbility`
-//!   variant and there is no protection-from-color primitive. GAP'd.
+//! * "As this creature enters, choose a color."
+//! * "This creature has protection from the chosen color."
+//!
+//! The last two lines are left out: see the note in `register`.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
@@ -35,8 +33,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: as-enters — "choose a color" (no as-enters color-choice hook).
-    // GAP: static — "protection from the chosen color" (no Protection
-    // KeywordAbility variant / protection-from-color primitive).
+    // GAP: "As this creature enters, choose a color. This creature has
+    // protection from the chosen color." — the choice is part of entering
+    // (CR 614.12), and the engine has no as-enters choice. `Effect::ChooseColor`
+    // asks only while a spell or ability resolves.
     reg.register(CardDefinition::new(name, chars))
 }

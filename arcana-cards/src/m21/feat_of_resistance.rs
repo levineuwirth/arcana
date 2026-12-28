@@ -4,7 +4,9 @@
 //! target creature you control. It gains protection from the color of
 //! your choice until end of turn."
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -53,11 +55,20 @@ fn resolve(
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: protection from a chosen color is not an expressible keyword;
-    // emit the +1/+1 counter only.
-    vec![Effect::AddCounters {
-        target: *id,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+    // The counter first, then the color, chosen as the spell resolves
+    // (CR 608.2d).
+    vec![
+        Effect::AddCounters {
+            target: *id,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        },
+        Effect::ChooseColor {
+            chooser: entry.controller,
+            follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+                target: *id,
+                duration: Duration::EndOfTurn,
+            }),
+        },
+    ]
 }

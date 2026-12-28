@@ -625,6 +625,7 @@ pub enum ChoiceKind {
     /// Choose exactly one available mode as a trigger goes on the stack,
     /// before choosing that mode's targets (CR 603.3c, 700.2b).
     /// `source` names the stack entry; indices retain printed clause order.
+    /// Also asked as something resolves, by [`crate::effects::Effect::ChooseOne`].
     ChooseTriggerMode {
         source: ObjectId,
         modes: Vec<(usize, String)>,
@@ -914,6 +915,10 @@ pub enum ChoiceFollowUp {
     /// picked player into `effect` (via `Effect::for_player`) and
     /// execute it.
     EffectForChosenPlayer { effect: crate::effects::Effect },
+    /// "Choose one of them. You may play that card": leave to play each picked
+    /// card from exile, where it is already
+    /// ([`crate::effects::Effect::ExileTopChooseOneToPlay`]).
+    MayPlayFromExile { leave: crate::objects::PlayFromExile },
     /// Put the picked card onto the battlefield TAPPED AND ATTACKING
     /// (CR 508.3a fused entry — silent tap, joins the live combat's
     /// attacker list, no `CreatureAttacks` event). Pushed by
@@ -1041,6 +1046,9 @@ pub enum ChoiceFollowUp {
         then: crate::effects::Effect,
         otherwise: Option<crate::effects::Effect>,
     },
+    /// Pair with [`ChoiceKind::ChooseTriggerMode`] pushed by
+    /// [`crate::effects::Effect::ChooseOne`]: execute the option chosen.
+    ChosenEffect { options: Vec<crate::effects::Effect> },
     /// Pair with a [`ChoiceKind::YesNo`] response from an Explore
     /// (CR 701.40) on the "may put the revealed nonland card into
     /// the graveyard" decision. `yes` → move `card` to

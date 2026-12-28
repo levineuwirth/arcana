@@ -4,14 +4,14 @@
 //! "Flying, protection from black
 //!  Suspend 3—{1}{W}"
 //!
-//! Only Flying is expressible. Protection (from black) is not in the usable keyword
-//! surface, and Suspend is not a modeled keyword — both are GAP'd.
+//! Flying and protection from black are keywords. Suspend is not a modeled
+//! keyword — GAP'd.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Duskrider Peregrine");
@@ -27,9 +27,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: "protection from black" — Protection is not in the usable keyword
-        // surface. "Suspend 3—{1}{W}" — Suspend is not a modeled keyword.
-        keywords: vec![KeywordAbility::Flying],
+        // GAP: "Suspend 3—{1}{W}" — the engine has no suspend keyword or
+        // time-counter upkeep.
+        keywords: vec![
+            KeywordAbility::Flying,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        ],
         ..Default::default()
     };
 

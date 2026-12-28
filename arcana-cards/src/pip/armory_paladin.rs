@@ -3,13 +3,11 @@
 //! Armory Paladin — `{1}{R}{W}` 3/3 Human Knight with Trample.
 //! "Whenever you cast an Aura or Equipment spell, exile the top card of
 //! your library. You may play that card until the end of your next
-//! turn." Modeled as Impulse-exile 1 (the play-permission lasting until
-//! end of NEXT turn rather than this turn is a documented fidelity
-//! diff).
+//! turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -60,8 +58,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn impulse_one(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: trig.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 1, until: PlayUntil::EndOfYourNextTurn }]
 }

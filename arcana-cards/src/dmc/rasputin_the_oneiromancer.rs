@@ -3,9 +3,9 @@
 //! Rasputin, the Oneiromancer — `{1}{W}{U}` 4/1 Legendary Human Wizard.
 //! ETB: a dream counter for each opponent + each opponent makes a Goblin.
 //! Two tap activations spend dream counters; the variable-count mana
-//! ability is GAP'd, and the Knight token's protection-from-red is GAP'd.
+//! ability is GAP'd. The Knight token has protection from red.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -17,7 +17,9 @@ use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, Color, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -60,8 +62,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             // "{T}, Remove a dream counter from Rasputin: Create a 2/2
             // white Knight creature token with protection from red."
-            // (Protection from red is GAP'd — the keyword surface has no
-            // Protection; a plain 2/2 white Knight is minted.)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}, Remove a dream counter from Rasputin: Create a 2/2 white Knight creature token with protection from red.".into(),
                 cost: ActivationCost {
@@ -125,7 +125,7 @@ fn etb_dreams_and_goblins(
     effects
 }
 
-/// Create a 2/2 white Knight token. GAP: protection from red.
+/// Create a 2/2 white Knight token with protection from red.
 fn make_knight(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let knight = reg.interner().lookup("Knight").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
@@ -139,7 +139,7 @@ fn make_knight(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) 
             subtypes,
             power: Some(PtValue::Fixed(2)),
             toughness: Some(PtValue::Fixed(2)),
-            keywords: vec![],
+            keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))],
             abilities: vec![],
         },
     }]

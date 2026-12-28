@@ -3,15 +3,14 @@
 //! Scragnoth — `{4}{G}` 3/4 Beast. "This spell can't be countered."
 //! "Protection from blue."
 //!
-//! Both abilities are static and not expressible with the available
-//! triggered/activated primitives: "can't be countered" has no Effect/
-//! ability shape, and Protection is not in the usable keyword surface
-//! for this card class. Bones only.
+//! "Can't be countered" is the `cant_be_countered` characteristic;
+//! protection from blue is a keyword.
 
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Scragnoth");
@@ -27,13 +26,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: "Protection from blue" — Protection is not in the usable
-        // keyword surface for this card class.
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Blue))],
+        cant_be_countered: true,
         ..Default::default()
     };
-
-    // GAP: "This spell can't be countered." — static, no expressible
-    // ability shape.
 
     reg.register(CardDefinition::new(name, chars))
 }

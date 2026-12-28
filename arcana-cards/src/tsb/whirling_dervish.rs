@@ -5,12 +5,12 @@
 //!  At the beginning of each end step, if this creature dealt damage to an
 //!  opponent this turn, put a +1/+1 counter on it."
 //!
-//! Protection is not a usable KeywordAbility — GAP'd. The end-step trigger puts
+//! Protection from black is a keyword. The end-step trigger puts
 //! a +1/+1 counter on this creature. The intervening-if "if this creature dealt
 //! damage to an opponent this turn" is not expressible (no such conditions::
 //! predicate), so the gate is GAP'd and the trigger fires unconditionally.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -20,7 +20,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,11 +39,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))],
         ..Default::default()
     };
 
-    // GAP: "Protection from black" — Protection is not a usable KeywordAbility.
 
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {

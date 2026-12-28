@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: MIT
 //! Keeper of Kookus — `{R}` 1/1 Creature — Goblin.
 //! `{R}: This creature gains protection from red until end of turn.`
-//! GAP: KeywordAbility::Protection with a color argument not in the catalog.
+//! The grant is `Effect::GrantKeyword` on itself.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -12,7 +13,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Keeper of Kookus");
@@ -50,9 +51,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn prot_red(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: KeywordAbility::Protection with color argument not in catalog
-    Vec::new()
+    vec![Effect::GrantKeyword {
+        target: ctx.source,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+        duration: Duration::EndOfTurn,
+    }]
 }

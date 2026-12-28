@@ -4,13 +4,11 @@
 //! "{2}{W}: This creature gains protection from the color of your
 //! choice until end of turn."
 //!
-//! Flying is a base keyword. The activated ability's effect (grant
-//! protection from a chosen color) has no expressible primitive in the
-//! provided catalog (Protection is not a usable KeywordAbility, and
-//! there is no choose-color-then-grant-protection Effect), so the
-//! effect body is GAP'd while the cost-bearing ability is still wired.
+//! Flying is a keyword. The color is asked for as the ability resolves.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -60,12 +58,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_protection(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: gain protection from a chosen color — Protection is not a
-    // usable KeywordAbility and no choose-color-then-grant Effect exists.
-    Vec::new()
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn gain_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: ctx.source,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

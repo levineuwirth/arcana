@@ -6,15 +6,17 @@
 //! When Ezrim enters, investigate twice. (Create two Clue tokens.)
 //! {1}, Sacrifice an artifact: Ezrim gains your choice of vigilance, lifelink,
 //! or hexproof until end of turn.
-//! GAP: the ability is left out, so that nobody pays for nothing. No effect
-//! gives a keyword chosen as it resolves.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::effects::CommodityToken;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry,
+};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,8 +54,37 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{1}, Sacrifice an artifact: Ezrim gains your choice of vigilance, lifelink, or hexproof until end of turn.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{1}").expect("valid cost"),
+                    sacrifice_other: Some(ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: gain_a_keyword,
             }),
     )
+}
+
+/// The keyword is chosen as the ability resolves.
+fn gain_a_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let gain = |name: &str, keyword| (name.to_string(),
+        Effect::GrantKeyword { target: ctx.source, keyword, duration: Duration::EndOfTurn });
+    vec![Effect::ChooseOne {
+        chooser: ctx.controller,
+        options: vec![
+            gain("Vigilance", KeywordAbility::Vigilance),
+            gain("Lifelink", KeywordAbility::Lifelink),
+            gain("Hexproof", KeywordAbility::Hexproof),
+        ],
+    }]
 }
 
 /// ETB: investigate twice — create two Clue tokens.

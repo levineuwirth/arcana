@@ -4,15 +4,14 @@
 //!
 //! Oracle:
 //! * First strike → `KeywordAbility::FirstStrike` (in the keyword line).
-//! * "Protection from white" — GAP: Protection is NOT part of the usable
-//!   keyword surface for this card class (no `KeywordAbility::Protection`
-//!   variant is demonstrated), so it is omitted.
+//! * "Protection from white" → `KeywordAbility::Protection` with
+//!   `ProtectionQuality::Color(Color::White)`.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Black Knight");
@@ -30,8 +29,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::FirstStrike],
-        // GAP: "Protection from white" — no usable Protection keyword.
+        keywords: vec![
+            KeywordAbility::FirstStrike,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::White)),
+        ],
         ..Default::default()
     };
 

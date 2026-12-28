@@ -4,14 +4,14 @@
 //!
 //! Oracle:
 //! * Changeling (this card is every creature type)
-//! * Protection from black (GAP — Protection not in usable keyword surface)
+//! * Protection from black
 //! * "{2}{G}{G}: This creature gets +X/+X until end of turn, where X is
 //!   its power."
 //!
-//! Changeling is wired. Protection from black is GAP'd. The pump
+//! Changeling and protection from black are keywords. The pump
 //! activation computes X = the creature's current power at resolution.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -21,7 +21,7 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Chameleon Colossus");
@@ -29,8 +29,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(shapeshifter);
 
-    // GAP: "Protection from black" — Protection is not in the usable
-    // keyword surface for this card class.
 
     let chars = Characteristics {
         name,
@@ -40,7 +38,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Changeling],
+        keywords: vec![
+            KeywordAbility::Changeling,
+            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+        ],
         ..Default::default()
     };
 

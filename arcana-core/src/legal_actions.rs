@@ -1280,7 +1280,7 @@ fn enumerate_combat_damage_assignments(state: &GameState) -> Vec<Action> {
         .collect()
 }
 
-/// Every legal division of `attacker`'s computed power among its live
+/// Every legal division of the damage `attacker` assigns among its live
 /// blockers (CR 510.1c), each naming all of them in the order they were
 /// declared, up to [`MAX_COMBAT_ENUM`]: first the one that kills the most,
 /// then the rest from everything on the first blocker down. With trample the
@@ -1291,7 +1291,7 @@ fn enumerate_distributions_for_attacker(
     attacker: ObjectId,
 ) -> Vec<Vec<(ObjectId, u32)>> {
     let live = state.live_blockers_of(attacker);
-    let power = state.computed_power(attacker).unwrap_or(0).max(0) as u32;
+    let power = state.combat_damage_assigned(attacker).max(0) as u32;
     let lethal: Vec<u32> = live.iter()
         .map(|&b| crate::combat::lethal_assignment(state, attacker, b)).collect();
     let tramples = state.has_keyword(attacker, &crate::effects::KeywordAbility::Trample);

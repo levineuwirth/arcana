@@ -326,7 +326,7 @@ fn tokens_of(name: &str) -> (GameState, Vec<ObjectId>) {
         let ctx = ActivationContext {
             source, controller: 0, ability_index: i,
             targets: targets(&a.target_requirements, theirs),
-            x_value: Some(1), card_id: card, sacrificed: Vec::new(),
+            x_value: Some(1), card_id: card, sacrificed: Vec::new(), exiled: Vec::new(),
         };
         effects.extend((a.effect)(&s, &ctx, r));
     }

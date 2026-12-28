@@ -15,12 +15,12 @@
 //!   counter on this creature.
 //! - The flame counter is `CounterKind::Named("flame")`. The back-face activated
 //!   ability "{1}, Remove a flame counter: exile the top card of your library, you may
-//!   play it this turn" is wired via `ImpulseExile` with a `remove_self_counter` cost.
+//!   play it this turn" is wired via `ExileTopMayPlay` with a `remove_self_counter` cost.
 //! - "Transform" Scryfall keyword is a marker; not a KeywordAbility variant.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardFace, CardRegistry,
@@ -166,8 +166,5 @@ fn impulse_top(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ImpulseExile {
-        player: ctx.controller,
-        count: 1,
-    }]
+    vec![Effect::ExileTopMayPlay { player: ctx.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

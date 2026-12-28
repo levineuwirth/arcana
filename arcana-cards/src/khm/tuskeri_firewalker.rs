@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Tuskeri Firewalker — `{2}{R}` 3/2 red Human Berserker. "Boast — {1}: Exile the
 //! top card of your library. You may play that card this turn."
-//! The effect is `Effect::ImpulseExile` (exile top card, may play it this turn).
+//! The effect is `Effect::ExileTopMayPlay` (exile top card, may play it this turn).
 //! The "attacked this turn" half of Boast is enforced via
 //! `ActivationCost::activation_condition` + `conditions::source_attacked_this_turn`;
 //! "only once each turn" via `once_per_turn`.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -64,5 +64,5 @@ fn boast_exile_play(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // Impulse: exile the top card; you may play it this turn.
-    vec![Effect::ImpulseExile { player: ctx.controller, count: 1 }]
+    vec![Effect::ExileTopMayPlay { player: ctx.controller, count: 1, until: PlayUntil::EndOfTurn }]
 }

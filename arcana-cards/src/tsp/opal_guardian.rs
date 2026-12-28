@@ -8,9 +8,9 @@
 //! The trigger sets this permanent's card types to creature and its
 //! creature types to Gargoyle (CR 205.1a). It is no enchantment
 //! afterwards, so the "if this permanent is an enchantment" check keeps
-//! it from waking twice. GAP: protection from red.
+//! it from waking twice.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
@@ -20,7 +20,7 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -59,7 +59,6 @@ fn become_gargoyle(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "protection from red" is not an available KeywordAbility.
     // Its card types are set to creature and its creature types to
     // Gargoyle: it is no enchantment afterwards (CR 205.1a).
     let mut kinds = SubtypeSet::default();
@@ -86,6 +85,11 @@ fn become_gargoyle(
         Effect::GrantKeyword {
             target: trig.source,
             keyword: KeywordAbility::Flying,
+            duration: Duration::WhileSourceOnBattlefield,
+        },
+        Effect::GrantKeyword {
+            target: trig.source,
+            keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
             duration: Duration::WhileSourceOnBattlefield,
         },
     ]

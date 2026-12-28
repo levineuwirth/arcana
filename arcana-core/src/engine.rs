@@ -369,6 +369,7 @@ pub(crate) fn apply_cast_spell(
 ) {
     use crate::actions::{AdditionalCostPayment, CastFace};
     let obj = state.objects.get(object_id).expect("a legal cast is of a card");
+    let leave = obj.play_from_exile.filter(|_| cast_modifier == crate::actions::CastModifier::ImpulsePlay);
     // Only the face being cast is read from here on (CR 709.3a, 712.8c,
     // 716.3a).
     let face = SpellFace::of(obj, registry, cast_modifier.face()).expect("a legal cast is of a face it has");
@@ -489,6 +490,7 @@ pub(crate) fn apply_cast_spell(
     }
     let entry_id = state.announce_spell_on_stack(
         object_id, controller, targets, modes, x_value, target_requirements);
+    use_play_from_exile(state, leave);
 
     // Stamp the entry with the cast modifier so leave-the-stack paths
     // (resolve / counter / fizzle) can route Flashback casts to exile.
@@ -677,7 +679,7 @@ fn activate_ability_as(
             _ => None,
         })
         .collect();
-    apply_costs_sacrificing_together(state, controller, &additional_costs, &cost_sacrificed);
+    let cost_exiled = apply_costs_sacrificing_together(state, controller, &additional_costs, &cost_sacrificed);
     // "Discard N at random" (CR 701.8d) — the engine, not the player,
     // picks the cards, so it's paid here rather than via an enumerated
     // AdditionalCostPayment. legal_actions already gated on hand size.
@@ -704,6 +706,7 @@ fn activate_ability_as(
             x_value: None,
             card_id,
             sacrificed: cost_sacrificed,
+            exiled: cost_exiled,
         };
         // Mana-ability resolution dispatches via the snapshotted effect
         // fn pointer so commodity-token intrinsics (which aren't keyed
@@ -750,6 +753,7 @@ fn activate_ability_as(
             x_value,
         );
         entry.cost_sacrificed = cost_sacrificed;
+        entry.cost_exiled = cost_exiled;
         state.push_stack_entry(entry);
         // CR 115 — activated abilities that target emit BecomesTarget
         // after landing on the stack, same hook as cast spells. Ward
@@ -810,6 +814,8 @@ fn apply_play_land(
     entry.clauses = Some(state.objects.get(object_id)
         .and_then(|o| registry.get(o.card_id))
         .map(|d| d.enters_with.clone()).unwrap_or_default());
+    let leave = state.objects.get(object_id).and_then(|o| o.play_from_exile);
+    use_play_from_exile(state, leave);
     state.enter_battlefield(entry);
     state.priority.record_action();
 }
@@ -1258,6 +1264,20 @@ pub(crate) fn apply_resolution_choice(
             drain_one_queued_trigger(state, registry);
         }
 
+        // "Gains your choice of …" (Effect::ChooseOne, CR 608.2d): only the
+        // option chosen happens.
+        (
+            ChoiceKind::ChooseTriggerMode { .. },
+            _,
+            ChoiceResponse::ChooseTriggerMode { mode },
+        ) if matches!(state.pending_choice_follow_up,
+            Some(crate::actions::ChoiceFollowUp::ChosenEffect { .. })) =>
+        {
+            let Some(crate::actions::ChoiceFollowUp::ChosenEffect { mut options }) =
+                state.pending_choice_follow_up.take() else { unreachable!() };
+            execute_optional_branch(state, options.swap_remove(*mode));
+        }
+
         // Modal triggers choose their clause at stack placement, then ask
         // only for that clause's targets. No priority window intervenes.
         (
@@ -1692,6 +1712,7 @@ fn apply_choice_follow_up_to(
             panic!("apply_choice_follow_up: EffectForChosenPlayer pairs \
                     with PickPlayer, not PickCards");
         }
+        ChoiceFollowUp::MayPlayFromExile { leave } => crate::effects::let_play_from_exile(state, chosen, leave),
         ChoiceFollowUp::MoveToBattlefieldAttacking { controller } => {
             let requests = chosen.iter().map(|id| {
                 let mut entry = crate::entry::BattlefieldEntry::new(*id, controller, MoveCause::SpellResolution);
@@ -1813,6 +1834,13 @@ fn apply_choice_follow_up_to(
                         state.enter_battlefield_batch(requests);
                     }
                 }
+                crate::effects::DigDest::ExileToPlay(until) => {
+                    let exiled: Vec<ObjectId> = chosen.iter()
+                        .filter_map(|id| state.move_object_to_zone(*id, Zone::Exile, MoveCause::SpellResolution))
+                        .collect();
+                    let leave = crate::objects::PlayFromExile::new(until, state.turn.turn_number);
+                    crate::effects::let_play_from_exile(state, &exiled, leave);
+                }
             }
             let rest_ids: Vec<ObjectId> = looked_at.iter()
                 .copied()
@@ -1863,6 +1891,11 @@ fn apply_choice_follow_up_to(
             unreachable!(
                 "apply_choice_follow_up: MayBranch should be consumed \
                  at the ChoiceKind::YesNo dispatch arm");
+        }
+        ChoiceFollowUp::ChosenEffect { .. } => {
+            panic!(
+                "apply_choice_follow_up: ChosenEffect should be consumed \
+                 at the ChoiceKind::ChooseTriggerMode dispatch arm");
         }
         ChoiceFollowUp::ExploreMayMill { .. } => {
             // Paired with ChoiceKind::YesNo for Explore's mill
@@ -3522,18 +3555,9 @@ fn cleanup_step(state: &mut GameState) {
     state.expire_end_of_turn_replacements();
 
     // Leave to play a card from exile ends with this turn, or with the
-    // owner's next. The cards stay in exile.
+    // owner's next.
     let (turn, active) = (state.turn.turn_number, state.active_player());
-    let ended: Vec<ObjectId> = state.objects
-        .objects_in_zone(Zone::Exile)
-        .filter(|o| o.play_from_exile.is_some_and(|p| p.ends_with(turn, o.owner == active)))
-        .map(|o| o.id)
-        .collect();
-    for id in ended {
-        if let Some(o) = state.objects.get_mut(id) {
-            o.play_from_exile = None;
-        }
-    }
+    end_plays_from_exile(state, |o, p| p.ends_with(turn, o.owner == active));
 
     // Drop "until end of turn" granted triggered abilities (longer
     // durations — e.g. WhileSourceOnBattlefield — persist).
@@ -4195,6 +4219,7 @@ fn resolution_effects(
                 x_value: entry.x_value,
                 card_id: *card_id,
                 sacrificed: entry.cost_sacrificed.clone(),
+                exiled: entry.cost_exiled.clone(),
             };
             if let Some(effect) = resolved_effect {
                 return (effect)(state, &ctx, registry);
@@ -4787,14 +4812,16 @@ fn apply_additional_costs(
 /// staging starts at that first sacrifice and not before, so a cost
 /// paid ahead of it has had its effect; separate costs are never
 /// grouped. Empty when no cost sacrifices more than its own permanent.
+/// Returns the cards exiled from a graveyard to pay, as they are in exile.
 fn apply_costs_sacrificing_together(
     state: &mut GameState,
     player: PlayerId,
     costs: &[crate::actions::AdditionalCostPayment],
     one_sacrifice: &[ObjectId],
-) {
+) -> Vec<ObjectId> {
     use crate::actions::AdditionalCostPayment as A;
     let mut staged: Option<Vec<ObjectId>> = None;
+    let mut exiled = Vec::new();
     for cost in costs {
         match cost {
             A::Sacrifice(id) => {
@@ -4812,8 +4839,7 @@ fn apply_costs_sacrificing_together(
             }
             A::ExileFromGraveyard(ids) => {
                 for id in ids {
-                    state.move_object_to_zone(
-                        *id, Zone::Exile, MoveCause::Cost);
+                    exiled.extend(state.move_object_to_zone(*id, Zone::Exile, MoveCause::Cost));
                 }
             }
             // Paying life is losing that much life (CR 119.4).
@@ -4868,6 +4894,7 @@ fn apply_costs_sacrificing_together(
     if let Some(staged) = staged {
         state.unstage_departures(&staged);
     }
+    exiled
 }
 
 // =============================================================================
@@ -5335,7 +5362,36 @@ fn begin_step(state: &mut GameState, new_phase: bool) {
     if new_phase {
         state.emit(GameEvent::PhaseBegins { phase: state.turn.phase });
     }
-    state.emit(GameEvent::StepBegins { step: state.turn.step });
+    // "Until your next end step, you may play it" is over before anyone has
+    // priority in that step.
+    let (step, active) = (state.turn.step, state.active_player());
+    if matches!(step, Step::Upkeep | Step::End) {
+        end_plays_from_exile(state, |o, p| o.owner == active && p.ends_before(step));
+    }
+    state.emit(GameEvent::StepBegins { step });
+}
+
+/// A card is played with the `leave` it had in exile. If that was for one of
+/// several cards, the others can't be played any more.
+fn use_play_from_exile(state: &mut GameState, leave: Option<crate::objects::PlayFromExile>) {
+    if let Some(group) = leave.and_then(|p| p.one_of) {
+        end_plays_from_exile(state, |_, p| p.one_of == Some(group));
+    }
+}
+
+/// Take back the leave to play the exiled cards for which `over` holds. The
+/// cards stay in exile.
+fn end_plays_from_exile(
+    state: &mut GameState,
+    over: impl Fn(&crate::objects::GameObject, crate::objects::PlayFromExile) -> bool,
+) {
+    let ended: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Exile)
+        .filter(|o| o.play_from_exile.is_some_and(|p| over(o, p)))
+        .map(|o| o.id)
+        .collect();
+    for id in ended {
+        if let Some(o) = state.objects.get_mut(id) { o.play_from_exile = None; }
+    }
 }
 
 // =============================================================================
@@ -10968,6 +11024,43 @@ mod tests {
             "only the original cascade spell remains on the stack");
         // Library now has both exiled cards back at the bottom.
         assert_eq!(s.player(0).library_top_to_bottom.len(), 2);
+    }
+
+    /// A1.5nv — cascade looks for less than the spell's mana value, which is
+    /// the last it had if it was countered first (CR 702.85a, 608.2h), with
+    /// the X it was cast for (CR 202.3e).
+    #[test]
+    fn cascade_uses_the_mana_value_of_a_countered_spell() {
+        use crate::targets::{TargetChoice, TargetSelection};
+        for (x, countered) in [(None, false), (None, true), (Some(3), false), (Some(3), true)] {
+            let mut registry = CardRegistry::new();
+            let card = register_cascade_card(&mut registry);
+            let mut s = GameState::new(2, 0);
+            let four = Characteristics {
+                mana_cost: Some(crate::mana::ManaCost::parse("{3}{R}").unwrap()), ..cmc1_instant_chars()
+            };
+            seed_library(&mut s, 0, vec![four, cmc1_instant_chars()]);
+            // Mana value four either way: {3}{R}, or {X}{R} with X = 3.
+            let mut chars = registry.get(card).unwrap().base_characteristics.clone();
+            if x.is_some() { chars.mana_cost = Some(crate::mana::ManaCost::parse("{X}{R}").unwrap()); }
+            let id = s.allocate_object_id();
+            s.objects.insert(crate::objects::GameObject::new(id, 0, crate::zones::Zone::Hand(0), card, chars));
+            let mut targets = TargetSelection::new();
+            targets.targets.push(TargetChoice::Player(1));
+            let reqs = registry.get(card).unwrap().spell_ability.as_ref().unwrap().target_requirements.clone();
+            let cast_id = s.announce_spell_on_stack(id, 0, targets, vec![], x, reqs);
+            s.emit_spell_cast(cast_id);
+            run_sba_and_triggers(&mut s, &registry);
+            if countered {
+                crate::effects::Effect::Counter { target: cast_id }.execute(&mut s);
+                run_sba_and_triggers(&mut s, &registry);
+            }
+            assert_eq!((s.stack.len(), s.objects.contains(cast_id)), (2 - usize::from(countered), !countered));
+
+            resolve_top_of_stack(&mut s, &registry);
+            let hit = s.pending_cascade.as_ref().and_then(|p| s.objects.get(p.hit)).map(|o| o.characteristics.mana_value());
+            assert_eq!(hit, Some(1), "x {x:?}, countered: {countered}");
+        }
     }
 
     /// A permanent of `controller`'s restricting the other player to

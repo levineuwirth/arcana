@@ -8,14 +8,13 @@
 //!   1/1 green Hippo creature token." → Pump self + CreateToken (Hippo) for the
 //!   opponent.
 //! * "{W}: This creature gains protection from black and from red until end of
-//!   turn. Target opponent gains 2 life." → GainLife for the opponent.
-//!   GAP: granting protection-from-color is not in the usable keyword/effect
-//!   surface; only the opponent's life gain is wired.
+//!   turn. Target opponent gains 2 life." → GrantKeyword (twice) on self +
+//!   GainLife for the opponent.
 //! * "{U}: This creature gains flying until end of turn. Target opponent may draw
 //!   a card." → GrantKeyword Flying on self + DrawCards for the opponent (the
 //!   "may" is simplified to an unconditional draw).
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality, TokenDefinition};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -27,7 +26,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Questing Phelddagrif");
@@ -132,10 +131,22 @@ fn green_ability(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry
 }
 
 fn white_ability(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "this creature gains protection from black and from red" — protection
-    // is not in the usable keyword/effect surface.
-    let Some(TargetChoice::Player(p)) = ctx.targets.targets.first() else { return Vec::new(); };
-    vec![Effect::GainLife { player: *p, amount: 2 }]
+    let mut out = vec![
+        Effect::GrantKeyword {
+            target: ctx.source,
+            keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+            duration: Duration::EndOfTurn,
+        },
+        Effect::GrantKeyword {
+            target: ctx.source,
+            keyword: KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)),
+            duration: Duration::EndOfTurn,
+        },
+    ];
+    if let Some(TargetChoice::Player(p)) = ctx.targets.targets.first() {
+        out.push(Effect::GainLife { player: *p, amount: 2 });
+    }
+    out
 }
 
 fn blue_ability(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
@@ -145,7 +156,8 @@ fn blue_ability(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry
         duration: Duration::EndOfTurn,
     }];
     if let Some(TargetChoice::Player(p)) = ctx.targets.targets.first() {
-        // "may draw a card" simplified to an unconditional draw for the opponent.
+        // GAP: "Target opponent may draw a card" — the opponent is not asked
+        // and always draws.
         out.push(Effect::DrawCards { player: *p, count: 1 });
     }
     out

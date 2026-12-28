@@ -3,12 +3,12 @@
 //! Armored Guardian — `{3}{W}{U}` 2/5 Cat Soldier.
 //!
 //! * `{1}{W}{W}: Target creature you control gains protection from the
-//!   color of your choice until end of turn.` — GAP: granting Protection
-//!   from a chosen color is not in the demonstrated effect surface
-//!   (`ProtectionQuality` / a protection-granting `Effect` is not listed).
+//!   color of your choice until end of turn.` — `Effect::ChooseColor`,
+//!   asked as the ability resolves.
 //! * `{1}{U}{U}: This creature gains shroud until end of turn.` —
 //!   expressed via `Effect::GrantKeyword` targeting this creature.
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -19,7 +19,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -81,15 +81,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn grant_protection(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: granting "protection from the color of your choice" is not in the
-    // demonstrated effect/keyword surface (no protection-granting Effect, and
-    // KeywordAbility::Protection / ProtectionQuality are not listed as usable).
-    Vec::new()
+/// The color is chosen as the ability resolves (CR 608.2d).
+fn grant_protection(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColor {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }
 
 fn gain_shroud(
