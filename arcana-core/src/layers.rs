@@ -391,8 +391,10 @@ impl ContinuousEffect {
         }
     }
 
-    /// Build a "target is goaded by `goader`" effect (CR 701.38). Lives
-    /// at Layer 6 alongside ability-granting effects.
+    /// Build a "target is goaded by `goader`" effect (CR 701.15). Lives
+    /// at Layer 6 alongside ability-granting effects. A spell or ability
+    /// that goads does so until its controller's next turn (701.15a):
+    /// [`Duration::UntilYourNextTurn`] of `goader`.
     pub fn goad(source: ObjectId, target: ObjectId, goader: PlayerId,
                 duration: Duration) -> Self {
         Self {
@@ -1584,7 +1586,7 @@ pub enum ContinuousEffectKind {
     /// level statics like "Creatures you control have menace"). The
     /// keyword analogue of [`Self::AnthemForController`].
     GrantKeywordToController { controller: PlayerId, keyword: KeywordAbility },
-    /// CR 701.38 — Goad. "That creature attacks each combat if able
+    /// CR 701.15 — Goad. "That creature attacks each combat if able
     /// and attacks a player other than `goader` if able." Doesn't
     /// modify characteristics; consumed by the legal-action enumerator.
     Goaded { target: ObjectId, goader: PlayerId },
@@ -4281,18 +4283,21 @@ impl GameState {
             .unwrap_or(&[]))
     }
 
-    /// Is `object_id` goaded? Returns the first goading player if so
-    /// (CR 701.38a — a creature can be goaded by multiple players; the
-    /// aggregate restriction is "can't attack any of them", handled by
-    /// [`Self::goaders_of`]).
+    /// The players who have goaded `object_id`, each once and in seat
+    /// order; empty when it isn't goaded. A creature can be goaded by
+    /// several players (CR 701.15c), and a player goading it again adds
+    /// nothing (701.15d).
     pub fn goaders_of(&self, object_id: ObjectId) -> Vec<PlayerId> {
-        self.continuous_effects.iter()
+        let mut goaders: Vec<PlayerId> = self.continuous_effects.iter()
             .filter_map(|e| match &e.kind {
                 ContinuousEffectKind::Goaded { target, goader }
                     if *target == object_id => Some(*goader),
                 _ => None,
             })
-            .collect()
+            .collect();
+        goaders.sort_unstable();
+        goaders.dedup();
+        goaders
     }
 
     /// Does `object_id` have an active "can't attack" restriction?
@@ -4321,7 +4326,7 @@ impl GameState {
     /// CR 508.1a — does `object_id` have a "must attack if able" requirement?
     /// Sources: [`ContinuousEffectKind::MustAttack`] (self, Juggernaut-style),
     /// [`ContinuousEffectKind::FilteredMustAttack`] (board-wide), and Goad
-    /// (CR 701.38a — a goaded creature attacks if able). Consumed by the
+    /// (CR 701.15b — a goaded creature attacks if able). Consumed by the
     /// attacker enumerator. Whether the requirement can actually be met is the
     /// enumerator's concern ("able" = has a legal defender).
     pub fn must_attack(&self, object_id: ObjectId) -> bool {
