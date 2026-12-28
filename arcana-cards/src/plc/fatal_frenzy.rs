@@ -50,7 +50,7 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    let x = script::power_of(state, *id);
+    let x = script::power_of(state, *id).max(0);
     vec![
         Effect::Pump {
             target: *id,
