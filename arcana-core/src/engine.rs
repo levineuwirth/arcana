@@ -3660,6 +3660,7 @@ fn resolve_top_of_stack(state: &mut GameState, registry: &CardRegistry) {
             };
             let effects = follow_moved_source(state, &entry, effects);
             let is_spell = entry.is_spell();
+            state.resolution_began_at = Some(state.event_log.len());
             execute_effects_or_park(state, entry, effects, is_spell);
         }
     }
@@ -3808,23 +3809,14 @@ fn relink_moved_card(
     new: ObjectId,
 ) -> crate::effects::Effect {
     use crate::effects::{DelayedWhen, Effect as E};
-    let to = |t: ObjectId| if t == old { new } else { t };
     let deep = |b: Box<E>| Box::new(relink_moved_card(*b, old, new));
+    let mut e = e;
+    // The effects that move or return a card ([`E::card_it_moves`]).
+    if let Some(target) = e.card_it_moves_mut() {
+        if *target == old { *target = new; }
+        return e;
+    }
     match e {
-        E::ReturnToHand { target } => E::ReturnToHand { target: to(target) },
-        E::PutOnTopOfLibrary { target } => E::PutOnTopOfLibrary { target: to(target) },
-        E::PutOnBottomOfLibrary { target } => E::PutOnBottomOfLibrary { target: to(target) },
-        E::ReturnFromGraveyardToHand { target } =>
-            E::ReturnFromGraveyardToHand { target: to(target) },
-        E::ReturnFromGraveyardToBattlefield { target } =>
-            E::ReturnFromGraveyardToBattlefield { target: to(target) },
-        E::ReturnFromGraveyardWithCounters { target, kind, count } =>
-            E::ReturnFromGraveyardWithCounters { target: to(target), kind, count },
-        E::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters, becomes } =>
-            E::ReturnFromGraveyardAs { target: to(target), controller, tapped, transformed, counters, becomes },
-        E::ReturnFromExileToBattlefield { target } =>
-            E::ReturnFromExileToBattlefield { target: to(target) },
-        E::ExileFromGraveyard { target } => E::ExileFromGraveyard { target: to(target) },
         // A delayed action the ability schedules on its card falls on
         // the object the card became, while its source stays the
         // creating ability's source (CR 603.7e).
@@ -4006,6 +3998,7 @@ fn execute_effects_or_park(
     state.currently_resolving = None;
     state.currently_resolving_controller = None;
     state.currently_resolving_source = None;
+    state.resolution_began_at = None;
     if is_spell {
         state.finalize_resolved_spell(entry);
     } else {
@@ -6997,6 +6990,9 @@ mod prowess_tests {
             E::ReturnFromExileToBattlefield { target } if target == new));
         assert!(matches!(r(E::ReturnFromGraveyardWithCounters { target: old, kind: CounterKind::PlusOnePlusOne, count: 1 }),
             E::ReturnFromGraveyardWithCounters { target, .. } if target == new));
+        assert!(matches!(r(E::ReturnFromExileUnderControl { target: old, controller: 1 }),
+            E::ReturnFromExileUnderControl { target, controller: 1 } if target == new));
+        assert!(matches!(r(E::ReturnToHand { target: other }), E::ReturnToHand { target } if target == other));
         let E::FlipCoin { win, lose, .. } = r(E::FlipCoin { player: 0,
             win: Box::new(E::ReturnToHand { target: old }),
             lose: Some(Box::new(E::ReturnToHand { target: other })) }) else { panic!() };

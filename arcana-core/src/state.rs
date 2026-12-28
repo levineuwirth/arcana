@@ -207,6 +207,11 @@ pub struct GameState {
     /// [`Self::currently_resolving`]. A delayed triggered ability made
     /// while it resolves has this source (CR 603.7d, 603.7e).
     pub currently_resolving_source: Option<ObjectId>,
+    /// How long [`Self::event_log`] was when the resolving stack entry
+    /// began to resolve: what it has moved since is read from there
+    /// ([`Self::moved_in_this_resolution`]). Kept while the resolution is
+    /// parked on a choice, cleared when its last effect is done.
+    pub(crate) resolution_began_at: Option<usize>,
     /// Follow-up semantics for the current [`Self::pending_choice`]
     /// when it's a [`crate::actions::ChoiceKind::PickCards`]. The
     /// effect that pushed the choice fills this slot; the dispatcher
@@ -426,6 +431,7 @@ impl GameState {
             currently_resolving: None,
             currently_resolving_controller: None,
             currently_resolving_source: None,
+            resolution_began_at: None,
             pending_choice_follow_up: None,
             lki: BTreeMap::new(),
             lki_held: BTreeMap::new(),
@@ -676,6 +682,27 @@ impl GameState {
     /// in its original zone or has moved on (e.g. dies-trigger scan).
     pub fn object_or_lki(&self, id: ObjectId) -> Option<&GameObject> {
         self.objects.get(id).or_else(|| self.lki(id))
+    }
+
+    /// CR 400.7j: "If an effect causes an object to move to a public zone,
+    /// other parts of that effect can find that object." The object `old`
+    /// became when the spell or ability now resolving moved it to the
+    /// battlefield, a graveyard or exile, if that object is still there.
+    ///
+    /// `None` for an id that still names an object, for a card that went
+    /// to a hand or a library, and for one that has left the zone it was
+    /// moved to: it is a new object again there, even if it has come back
+    /// (CR 400.7). `None` for a token, which cannot move again once it has
+    /// left the battlefield (CR 111.8), and outside a resolution.
+    pub(crate) fn moved_in_this_resolution(&self, old: ObjectId) -> Option<ObjectId> {
+        let began = self.resolution_began_at?;
+        if self.objects.get(old).is_some() { return None; }
+        let (new, to) = self.event_log.get(began..)?.iter().find_map(|e| match e {
+            GameEvent::ZoneChange { object_id, new_id, to, .. } if *object_id == old => Some((*new_id, *to)),
+            _ => None,
+        })?;
+        let public = matches!(to, Zone::Battlefield | Zone::Graveyard(_) | Zone::Exile);
+        self.objects.get(new).filter(|o| public && o.zone == to && !o.is_token).map(|o| o.id)
     }
 
     /// Was the spell with stack id `spell` kicked (CR 702.33d)? Answered

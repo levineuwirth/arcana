@@ -1825,6 +1825,16 @@ impl Effect {
             state.entry_continuations.push_back(crate::entry::EntryContinuation::Effect(Box::new(self.clone())));
             return;
         }
+        // CR 400.7j: an effect that moves or returns a card which this same
+        // resolution moved to a public zone finds the object it became
+        // there ("exile target creature, then return it to the battlefield").
+        if let Some(old) = self.card_it_moves() {
+            if let Some(found) = state.moved_in_this_resolution(old) {
+                let mut this = self.clone();
+                if let Some(target) = this.card_it_moves_mut() { *target = found; }
+                return this.execute(state);
+            }
+        }
         match self {
             // --- damage / life -------------------------------------------
             Effect::DealDamage { source, target, amount } => {
@@ -3153,6 +3163,34 @@ fn each_cast_copy_your_token(
     }
 }
 
+/// The effects that move or return one card, named by its id: the list
+/// the engine follows a moved card through. An ability that triggered on a
+/// card's move finds it where the event put it (CR 400.7e; the engine's
+/// `relink_moved_card`), and an effect finds the card an earlier part of
+/// the same resolution moved (CR 400.7j;
+/// [`GameState::moved_in_this_resolution`]). One list, read both ways.
+macro_rules! card_movers {
+    ($($variant:ident),* $(,)?) => {
+        impl Effect {
+            /// The card this effect moves or returns, if it is one of the
+            /// effects that follow a card to where it went.
+            pub(crate) fn card_it_moves(&self) -> Option<ObjectId> {
+                match self { $(Effect::$variant { target, .. } => Some(*target),)* _ => None }
+            }
+            /// The same, to point the effect at the object the card became.
+            pub(crate) fn card_it_moves_mut(&mut self) -> Option<&mut ObjectId> {
+                match self { $(Effect::$variant { target, .. } => Some(target),)* _ => None }
+            }
+        }
+    };
+}
+card_movers!(
+    ReturnToHand, PutOnTopOfLibrary, PutOnBottomOfLibrary,
+    ReturnFromGraveyardToHand, ReturnFromGraveyardToBattlefield,
+    ReturnFromGraveyardWithCounters, ReturnFromGraveyardAs,
+    ReturnFromExileToBattlefield, ReturnFromExileUnderControl, ExileFromGraveyard,
+);
+
 /// Whose a delayed action is, and what it is done to, as it is installed.
 /// A delayed triggered ability made while a spell or an ability resolves
 /// has that spell, or that ability's source, as its source (CR 603.7d,
@@ -3161,6 +3199,14 @@ fn each_cast_copy_your_token(
 /// the effect named one. The two timings that watch their own source
 /// ([`DelayedWhen::ThisDies`], [`DelayedWhen::SelfResolvesToPermanent`])
 /// keep it, and so does an effect run outside a resolution.
+///
+/// What the action is done to is the object that card became, if this same
+/// resolution moved it to a public zone (CR 400.7j): "exile target creature.
+/// Return it to the battlefield at the beginning of the next end step"
+/// returns the card in exile, "return target creature card from your
+/// graveyard to the battlefield. Sacrifice it at the beginning of the next
+/// end step" sacrifices the creature, and a permanent that exiles itself
+/// and returns later is found the same way.
 fn delayed_parties(
     state: &GameState,
     named: ObjectId,
@@ -3169,9 +3215,12 @@ fn delayed_parties(
 ) -> (ObjectId, Option<ObjectId>) {
     let at_a_step = matches!(when,
         DelayedWhen::NextEndStep | DelayedWhen::NextUpkeep | DelayedWhen::NextEndOfCombat);
+    if !at_a_step { return (named, affected); }
+    let about = affected.unwrap_or(named);
+    let found = state.moved_in_this_resolution(about);
     match state.currently_resolving_source {
-        Some(by) if at_a_step && by != named => (by, Some(affected.unwrap_or(named))),
-        _ => (named, affected),
+        Some(by) if by != named => (by, Some(found.unwrap_or(about))),
+        _ => (named, found.or(affected)),
     }
 }
 
@@ -9264,6 +9313,108 @@ mod tests {
         };
         let due = (t.effect)(&s, &pt, &reg);
         assert!(matches!(due[..], [Effect::SacrificePermanent { target }] if target == token_id), "{due:?}");
+    }
+
+    /// CR 400.7j: an effect that moves or returns a card finds the object
+    /// the card became when this same resolution moved it to a public zone.
+    /// It finds nothing else: not a card that has left that zone, even one
+    /// that is back there; not a card in a hidden zone; not a token
+    /// (CR 111.8); not what an earlier resolution moved; and nothing outside
+    /// a resolution.
+    #[test]
+    fn an_effect_finds_the_card_this_resolution_moved() {
+        fn only_in(s: &GameState, zone: Zone) -> ObjectId {
+            let there: Vec<ObjectId> = s.objects.objects_in_zone(zone).map(|o| o.id).collect();
+            assert_eq!(there.len(), 1, "one object in {zone:?}: {there:?}");
+            there[0]
+        }
+        fn none_in(s: &GameState, zone: Zone) -> bool { s.objects.objects_in_zone(zone).next().is_none() }
+        fn begin(s: &mut GameState) { s.resolution_began_at = Some(s.event_log.len()); }
+
+        // Exiled and returned by one resolution.
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        begin(&mut s);
+        Effect::ExilePermanent { target: card }.execute(&mut s);
+        let exiled = only_in(&s, Zone::Exile);
+        assert_eq!(s.moved_in_this_resolution(card), Some(exiled));
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        let back = only_in(&s, Zone::Battlefield);
+        assert!(back != card && back != exiled && none_in(&s, Zone::Exile), "back, as a new object");
+
+        // It has left exile. Exiled again, it is not the object the first
+        // id became, and that id finds nothing.
+        Effect::ExilePermanent { target: back }.execute(&mut s);
+        let again = only_in(&s, Zone::Exile);
+        assert_eq!(s.moved_in_this_resolution(card), None);
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        assert!(only_in(&s, Zone::Exile) == again && none_in(&s, Zone::Battlefield), "it stays in exile");
+        // The id it had as it was exiled this time does find it.
+        Effect::ReturnToHand { target: back }.execute(&mut s);
+        let in_hand = only_in(&s, Zone::Hand(0));
+        assert!(none_in(&s, Zone::Exile));
+        // A hand is hidden: nothing finds the card there.
+        assert_eq!(s.moved_in_this_resolution(again), None);
+        Effect::PutOnTopOfLibrary { target: again }.execute(&mut s);
+        assert_eq!(only_in(&s, Zone::Hand(0)), in_hand);
+
+        // A token that has left the battlefield does not come back.
+        let mut s = GameState::new(2, 0);
+        let token = put_creature(&mut s, 0, Zone::Battlefield, 1, 1);
+        s.objects.get_mut(token).unwrap().is_token = true;
+        begin(&mut s);
+        Effect::ExilePermanent { target: token }.execute(&mut s);
+        only_in(&s, Zone::Exile);
+        Effect::ReturnFromExileToBattlefield { target: token }.execute(&mut s);
+        assert!(none_in(&s, Zone::Battlefield));
+
+        // Outside a resolution nothing is followed, and a later resolution
+        // does not find what an earlier one moved.
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        Effect::ExilePermanent { target: card }.execute(&mut s);
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        assert!(none_in(&s, Zone::Battlefield), "outside a resolution");
+        begin(&mut s);
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        assert!(none_in(&s, Zone::Battlefield), "moved before this resolution began");
+    }
+
+    /// A delayed action is about the object its card became in this
+    /// resolution (CR 400.7j): the card in exile to return, the permanent
+    /// that exiled itself, the creature a graveyard card became.
+    #[test]
+    fn a_delayed_action_is_about_the_object_its_card_became() {
+        fn made(s: &mut GameState) -> Vec<(ObjectId, PlayerId, Option<ObjectId>)> {
+            s.delayed_triggers.drain(..).map(|t| (t.source, t.controller, t.affected)).collect()
+        }
+        let newest_in = |s: &GameState, zone: Zone| s.objects.objects_in_zone(zone).map(|o| o.id).max().unwrap();
+        let later = |source, action| Effect::DelayedAction {
+            source, controller: 1, when: DelayedWhen::NextEndStep, action,
+        };
+        let mut s = GameState::new(2, 0);
+        let maker = put_creature(&mut s, 1, Zone::Battlefield, 0, 3);
+        let other = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        let dead = put_creature(&mut s, 0, Zone::Graveyard(0), 2, 2);
+        s.resolution_began_at = Some(s.event_log.len());
+        s.currently_resolving_source = Some(maker);
+
+        Effect::ExilePermanent { target: other }.execute(&mut s);
+        let exiled = newest_in(&s, Zone::Exile);
+        later(other, DelayedAction::ReturnFromExileToBattlefield).execute(&mut s);
+        assert_eq!(made(&mut s), [(maker, 1, Some(exiled))], "the maker's, about the card in exile");
+
+        Effect::ReturnFromGraveyardToBattlefield { target: dead }.execute(&mut s);
+        let creature = newest_in(&s, Zone::Battlefield);
+        assert_ne!(creature, dead);
+        later(dead, DelayedAction::Sacrifice).execute(&mut s);
+        assert_eq!(made(&mut s), [(maker, 1, Some(creature))], "about the creature it became");
+
+        Effect::ExilePermanent { target: maker }.execute(&mut s);
+        let own = newest_in(&s, Zone::Exile);
+        assert_ne!(own, exiled);
+        later(maker, DelayedAction::ReturnFromExileToBattlefield).execute(&mut s);
+        assert_eq!(made(&mut s), [(maker, 1, Some(own))], "its own, about the card it became");
     }
 
     #[test]
