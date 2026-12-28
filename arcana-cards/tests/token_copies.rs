@@ -124,12 +124,14 @@ fn a_token_copy_belongs_to_the_player_who_makes_it() {
     let s = settle(s, &reg, false).unwrap();
     assert_eq!(tokens(&s, &reg, "Savannah Lions"), [(1, 1)], "Faerie Artisans");
 
-    // "That creature's controller creates a token", whoever's the Sovereign is.
+    // "That creature's controller creates a token", whoever's the Sovereign is
+    // and so pays the {1}{G}.
     for (sovereign, lions) in [(1, 0), (0, 1)] {
         let mut s = table(&reg);
         put_named(&mut s, &reg, sovereign, Zone::Battlefield, "Bramble Sovereign");
         let id = put_named(&mut s, &reg, lions, Zone::Hand(lions), "Savannah Lions");
         s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
+        s.player_mut(sovereign).mana_pool.add_mana(ManaColor::Green, 2, 0);
         let s = settle(s, &reg, false).unwrap();
         assert_eq!(tokens(&s, &reg, "Savannah Lions"), [(lions, lions)], "player {sovereign}'s Sovereign");
     }
