@@ -8,14 +8,14 @@
 //!   inverted-polarity `Effect::OptionalPayment` ("Z unless you pay X"):
 //!   the engine prompts the controller to pay `{1}{W}`; on no-pay the
 //!   punishment in `else_effect` fires.
-//! * "Creatures can't attack." — a PURE STATIC continuous ability with no
-//!   trigger word and no cost. Not expressible as a triggered/activated
-//!   ability on this card class; GAP'd in `register` (see below).
+//! * "Creatures can't attack." — a printed static (`filtered_cant_attack` over
+//!   every creature).
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -43,10 +43,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Creatures can't attack."
+    let restriction = vec![ContinuousEffect::filtered_cant_attack(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature(),
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: static "Creatures can't attack." — no static-continuous
-            // ability mechanism in this card class; omitted.
+            .with_static(restriction)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {

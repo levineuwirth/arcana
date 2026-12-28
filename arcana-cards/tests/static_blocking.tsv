@@ -26,6 +26,8 @@ Bound in Gold	cab	attached
 Bound in Silence	cab	attached
 Broodrage Mycoid	cb	token	Fungus
 Cage of Hands	cab	attached
+Cagemail	ca	attached	+2/+2
+Calming Licid	ca	attached
 Canoptek Wraith	cbb	self
 Captured by Lagacs	cab	attached
 Carrion Feeder	cb	self
@@ -33,6 +35,7 @@ Cast into Darkness	cb	attached	-2/-0
 Caught in the Brights	cab	attached
 Cephalid Facetaker	cbb	self
 Cephalid Pathmage	cbb	self
+Cessation	ca	attached
 Changeling Outcast	cb+cbb	self
 Charging Slateback	cb	self
 Choking Restraints	cab	attached
@@ -47,6 +50,7 @@ Crystallization	cab	attached
 Cybernetica Datasmith	cb	token	Robot
 Daggerclaw Imp	cb	self
 Defective Detective	cbb	self
+Demonic Torment	ca	attached
 Demotion	cb	attached
 Desert's Hold	cab	attached
 Despoiler of Souls	cb	self
@@ -74,6 +78,7 @@ Flameskull	cb	self
 Flitterstep Eidolon	cbb	attached	+1/+1
 Flitterstep Eidolon	cbb	self
 Fog on the Barrow-Downs	cab	attached	Spirit
+Forced Worship	ca	attached
 Foul Familiar	cb	self
 Francisco, Fowl Marauder	cb	self
 Fretwork Colony	cb	self
@@ -93,6 +98,7 @@ Harried Spearguard	cb	token	Rat
 Headstrong Brute	cb	self
 Heliod's Punishment	cab	attached
 Heroes of the Revel	cb	token	Satyr
+Hobble	ca	attached
 Hold for Ransom	cab	attached
 Hunted Phantasm	cbb	self
 Ice Cage	cab	attached
@@ -106,6 +112,7 @@ Invisible Stalker	cbb	self
 Iron-Barb Hellion	cb	self
 Kavu Aggressor	cb	self
 Keymaster Rogue	cbb	self
+Kirtar's Desire	ca	attached
 Krasis Incubation	cab	attached
 Kyren Glider	cb	self
 Lawmage's Binding	cab	attached
@@ -114,6 +121,7 @@ Lord Skitter, Sewer King	cb	token	Rat
 Lost in Thought	cab	attached
 Loyal Cathar	cb	back
 Luminous Bonds	cab	attached
+Manacles of Decay	ca	attached
 Maniacal Rage	cb	attached	+2/+2
 Marang River Prowler	cb+cbb	self
 Mindmelter	cbb	self
@@ -153,6 +161,7 @@ Reckless Imp	cb	self
 Recumbent Bliss	cab	attached
 Redcap Gutter-Dweller	cb	token	Rat
 Relic Robber	cb	token	Goblin Construct
+Retro-Mutation	ca	attached	Turtle 0/1
 Revenant Patriarch	cb	self
 Revoke Privileges	cab	attached
 Rimrock Knight	cb	self
@@ -214,6 +223,7 @@ Voltaic Visionary	cb	back
 Voracious Vermin	cb	token	Rat
 Walking Dream	cbb	self
 Warehouse Tabby	cb	token	Rat
+Weight of Conscience	ca	attached
 Wilson, Subtle Bear	cbb	self
 Wormfang Crab	cbb	self
 Yellow Scarves Cavalry	cb	self

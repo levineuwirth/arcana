@@ -8,8 +8,8 @@
 //! had no static for it. It has: a printed static (`with_static`), installed
 //! as the permanent enters by any route, and lost with the permanent's
 //! abilities. Each row says which restriction (`cb` can't block, `cbb` can't
-//! be blocked, `cb+cbb` both, `cab` can't attack or block) and where it is
-//! printed:
+//! be blocked, `cb+cbb` both, `cab` can't attack or block, `ca` can't attack)
+//! and where it is printed:
 //!
 //! - `self`: on the creature;
 //! - `back`, `front`: on one face of a two-faced card, `faces` on both;
@@ -17,8 +17,9 @@
 //!   cast as one face or the other;
 //! - `attached`: on the creature an Aura or Equipment is attached to. The
 //!   fourth column is what the same sentence also gives that creature: a
-//!   change to power and toughness, `shroud`, the `planeswalker` type, or
-//!   `Spirit` as its only creature type;
+//!   change to power and toughness, `shroud`, the `planeswalker` type,
+//!   `Spirit` as its only creature type, or `Turtle 0/1` for that as its
+//!   only creature type with those as its power and toughness;
 //! - `token`: on a token the card makes, named in the fourth column.
 //!
 //! Half of the rows are cards that installed the restriction from an enters
@@ -106,6 +107,7 @@ fn printed(kind: &str) -> Held {
         "cbb" => (true, false, false),
         "cb+cbb" => (true, true, false),
         "cab" => (false, true, true),
+        "ca" => (false, false, true),
         other => panic!("no such restriction: {other}"),
     }
 }
@@ -141,10 +143,10 @@ fn rows(on: &[&str]) -> Vec<(&'static str, &'static str, &'static str, Option<&'
 
 #[test]
 fn the_list_is_whole() {
-    assert_eq!(LIST.lines().count(), 221);
+    assert_eq!(LIST.lines().count(), 231);
     let count = |on: &str| rows(&[on]).len();
     assert_eq!([count("self"), count("token"), count("attached"), count("back"), count("front"), count("faces"),
-        count("modal front")], [118, 32, 63, 4, 1, 2, 1]);
+        count("modal front")], [118, 32, 73, 4, 1, 2, 1]);
 }
 
 #[test]
@@ -241,6 +243,8 @@ fn an_attached_static_follows_what_it_is_attached_to() {
                 "shroud" => c.keywords.contains(&KeywordAbility::Shroud),
                 "planeswalker" => c.types.0 & TypeLine::PLANESWALKER != 0,
                 "Spirit" => c.subtypes.0.iter().copied().collect::<Vec<_>>() == vec![sym("Spirit")],
+                "Turtle 0/1" => c.subtypes.0.iter().copied().collect::<Vec<_>>() == vec![sym("Turtle")]
+                    && (script::power_of(s, id), script::toughness_of(s, id)) == (0, 1),
                 pt => {
                     let (p, t) = pt.split_once('/').unwrap_or_else(|| panic!("{name}: {pt}"));
                     let (p, t): (i32, i32) = (p.parse().expect("power"), t.parse().expect("toughness"));
@@ -518,6 +522,62 @@ fn light_of_day_holds_black_creatures() {
     }
 }
 
+/// "Creatures without flying can't attack", whoever controls them.
+#[test]
+fn moat_holds_creatures_without_flying_from_attacking() {
+    for me in 0..2 {
+        let (mut s, mine, theirs) = board(me);
+        let moat = enter(&mut s, me, "Moat");
+        let drakes = [me, 1 - me].map(|p| put(&mut s, p, Zone::Battlefield, "Wind Drake"));
+        assert_eq!([mine, theirs, drakes[0], drakes[1]].map(|id| held(&s, id)), [printed("ca"), printed("ca"), FREE, FREE], "seat {me}");
+        gone(&mut s, moat, &[mine, theirs, drakes[0], drakes[1]]);
+    }
+}
+
+/// "Creatures without flying or islandwalk can't attack": either keyword
+/// frees a creature, and the Leviathan has islandwalk itself.
+#[test]
+fn stormtide_leviathan_holds_creatures_without_flying_or_islandwalk() {
+    for me in 0..2 {
+        let (mut s, mine, theirs) = board(me);
+        let leviathan = enter(&mut s, me, "Stormtide Leviathan");
+        let drake = put(&mut s, 1 - me, Zone::Battlefield, "Wind Drake");
+        let walker = put(&mut s, 1 - me, Zone::Battlefield, "Segovian Leviathan");
+        assert_eq!([mine, theirs, drake, walker, leviathan].map(|id| held(&s, id)),
+            [printed("ca"), printed("ca"), FREE, FREE, FREE], "seat {me}");
+        gone(&mut s, leviathan, &[mine, theirs, drake, walker]);
+    }
+}
+
+/// "Non-Eye creatures you control can't attack": its controller's, and not
+/// the Eye. A creature that changes sides is judged by who controls it now.
+#[test]
+fn an_evil_eye_holds_its_controllers_other_creatures() {
+    for name in ["Evil Eye of Orms-by-Gore", "Evil Eye of Urborg"] {
+        for me in 0..2 {
+            let (mut s, mine, theirs) = board(me);
+            let eye = enter(&mut s, me, name);
+            assert_eq!([mine, theirs, eye].map(|id| held(&s, id)), [printed("ca"), FREE, FREE], "{name}, seat {me}");
+            add_subtype(&mut s, mine, "Eye");
+            assert_eq!(held(&s, mine), FREE, "{name}, seat {me}: an Eye attacks");
+            Effect::ChangeControl { target: theirs, new_controller: me }.execute(&mut s);
+            assert_eq!(held(&s, theirs), printed("ca"), "{name}, seat {me}: taken");
+            gone(&mut s, eye, &[mine, theirs]);
+        }
+    }
+}
+
+/// "Creatures can't attack": every one, the Peacekeeper too.
+#[test]
+fn peacekeeper_holds_every_creature_from_attacking() {
+    for me in 0..2 {
+        let (mut s, mine, theirs) = board(me);
+        let keeper = enter(&mut s, me, "Peacekeeper");
+        assert_eq!([mine, theirs, keeper].map(|id| held(&s, id)), [printed("ca"); 3], "seat {me}");
+        gone(&mut s, keeper, &[mine, theirs]);
+    }
+}
+
 // Played through
 // ---------------------------------------------------------------------------
 
@@ -590,6 +650,24 @@ fn attack(mut s: GameState, attacker: ObjectId) -> GameState {
     for _ in 0..20 {
         if legal_actions(&s, reg()).iter().any(|a| matches!(a, Action::DeclareAttackers { .. })) {
             return act(s, "the attack", |a| matches!(a, Action::DeclareAttackers { attackers } if *attackers == want));
+        }
+        s = act(s, "a pass", |a| a.is_pass());
+    }
+    panic!("never got to attack: {:?}", s.turn.step);
+}
+
+/// The creatures the active player is offered as attackers.
+fn attackers_offered(mut s: GameState) -> Vec<ObjectId> {
+    for _ in 0..20 {
+        let offered: Vec<Vec<ObjectId>> = legal_actions(&s, reg()).into_iter().filter_map(|a| match a {
+            Action::DeclareAttackers { attackers } => Some(attackers.iter().map(|a| a.attacker).collect()),
+            _ => None,
+        }).collect();
+        if !offered.is_empty() {
+            let mut ids: Vec<ObjectId> = offered.into_iter().flatten().collect();
+            ids.sort();
+            ids.dedup();
+            return ids;
         }
         s = act(s, "a pass", |a| a.is_pass());
     }
@@ -744,4 +822,65 @@ fn faiths_fetters_holds_its_permanent_and_its_trigger_gains_life() {
     let s = resolve(s);
     assert_eq!(s.player(0).life, 24);
     assert_eq!([mine, theirs].map(|id| held(&s, id)), [FREE, printed("cab")]);
+}
+
+/// Hobble's enters trigger draws a card and nothing more: the creature is
+/// held from attacking while the trigger is on the stack, and it may block.
+#[test]
+fn hobble_holds_its_creature_and_its_trigger_draws() {
+    let (s, mine, theirs) = board(0);
+    let s = until_entered(cast_only(s, 0, "Hobble", "{2}{W}", &[TargetChoice::Object(theirs)]), "Hobble");
+    let hand = |s: &GameState| s.objects.objects_in_zone(Zone::Hand(0)).count();
+    assert_eq!((s.stack.len(), hand(&s)), (1, 0), "its enters trigger is on the stack");
+    assert_eq!([mine, theirs].map(|id| held(&s, id)), [FREE, printed("ca")]);
+    let s = resolve(s);
+    assert_eq!(hand(&s), 1, "the trigger draws a card");
+    assert_eq!([mine, theirs].map(|id| held(&s, id)), [FREE, printed("ca")]);
+}
+
+/// Manacles of Decay keeps its enters trigger for the two abilities it
+/// hands out; "can't attack" does not wait for it.
+#[test]
+fn manacles_of_decay_holds_its_creature_before_its_enters_trigger_resolves() {
+    let (s, mine, theirs) = board(0);
+    let s = until_entered(cast_only(s, 0, "Manacles of Decay", "{1}{W}", &[TargetChoice::Object(mine)]), "Manacles of Decay");
+    assert_eq!(s.stack.len(), 1, "its enters trigger is on the stack");
+    assert_eq!([mine, theirs].map(|id| held(&s, id)), [printed("ca"), FREE]);
+    let activations = |s: &GameState| legal_actions(s, reg()).iter()
+        .filter(|a| matches!(a, Action::ActivateAbility { source, .. } if *source == mine)).count();
+    let mut s = resolve(s);
+    for color in [ManaColor::Black, ManaColor::Red] { s.player_mut(0).mana_pool.add(ManaUnit::plain(color, NULL_OBJECT_ID)); }
+    assert_eq!(activations(&s), 2, "the trigger handed out both abilities");
+    assert_eq!(held(&s, mine), printed("ca"));
+}
+
+/// Retro-Mutation cast on a creature: a 0/1 Turtle that can't attack, from
+/// the moment the Aura is on it, and itself again when the Aura is gone.
+#[test]
+fn retro_mutation_makes_a_turtle_that_cannot_attack() {
+    let (s, _, theirs) = board(0);
+    let mut s = cast(s, 0, "Retro-Mutation", "{2}{U}", &[TargetChoice::Object(theirs)]);
+    let read = |s: &GameState| {
+        let c = s.compute_characteristics(theirs).expect("on the battlefield");
+        let mut types: Vec<_> = c.subtypes.0.iter().copied().collect();
+        types.sort();
+        (types, script::power_of(s, theirs), script::toughness_of(s, theirs), held(s, theirs))
+    };
+    assert_eq!(read(&s), (vec![sym("Turtle")], 0, 1, printed("ca")));
+    let aura = named(&s, "Retro-Mutation")[0];
+    Effect::DestroyPermanent { target: aura }.execute(&mut s);
+    assert_eq!(read(&s), (vec![sym("Bear")], 2, 2, FREE));
+}
+
+/// With Moat out the active player is offered the creature with flying as
+/// an attacker and not the one without.
+#[test]
+fn a_creature_that_cannot_attack_is_not_offered_as_an_attacker() {
+    let (mut s, mine, _) = board(0);
+    let drake = put(&mut s, 0, Zone::Battlefield, "Wind Drake");
+    let mut both = vec![mine, drake];
+    both.sort();
+    assert_eq!(attackers_offered(s.clone()), both);
+    enter(&mut s, 1, "Moat");
+    assert_eq!(attackers_offered(s), vec![drake]);
 }
