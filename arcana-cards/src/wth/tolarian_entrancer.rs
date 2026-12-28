@@ -3,18 +3,20 @@
 //! Tolarian Entrancer — `{1}{U}` 1/1 blue Human Wizard.
 //! "Whenever this creature becomes blocked by a creature, gain control of that creature
 //! at end of combat."
-//! "That creature" is recovered via `script::blockers_of` (every blocker —
-//! the oracle trigger fires once per blocking creature).
-//! GAP: "at end of combat" — ChangeControl is immediate and permanent; no
-//! end-of-combat-delayed control-change variant exists. Using ChangeControl
-//! at trigger resolution as best effort.
+//! The control change is this creature's own delayed ability at the next
+//! end of combat, about each creature that blocked it
+//! (`Effect::ScheduleDelayedEffectOn`; CR 603.7e).
+//! GAP: blocked by several such creatures, this is one trigger that makes a
+//! delayed ability for each, where the rules give one trigger for each
+//! (CR 509.3d, A1.5kk).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,18 +54,38 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Gain control of that creature at end of combat": this creature's delayed
+/// ability, one for each creature blocking it.
 fn becomes_blocked_gain_control(
     state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "at end of combat" — using ChangeControl (immediate, permanent)
-    // as best effort; no end-of-combat-delayed control-change variant.
-    script::blockers_of(state, trig.source)
+    script::other_combatants(state, trig, &ObjectFilter::creature())
         .into_iter()
-        .map(|blocker| Effect::ChangeControl {
-            target: blocker,
-            new_controller: trig.controller,
+        .map(|creature| Effect::ScheduleDelayedEffectOn {
+            source: trig.source,
+            affected: creature,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            effect: gain_control,
         })
         .collect()
+}
+
+/// The delayed ability, at end of combat: its controller gains control of
+/// that creature. One that has left the battlefield since is a new object
+/// and is not taken (CR 400.7).
+fn gain_control(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(creature) = trig.affected.filter(|id| script::still_on_battlefield(state, *id)) else {
+        return Vec::new();
+    };
+    vec![Effect::ChangeControl {
+        target: creature,
+        new_controller: trig.controller,
+    }]
 }

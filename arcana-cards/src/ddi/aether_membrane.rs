@@ -57,10 +57,10 @@ fn bounce_blocked_creature(
     let Some(blocked) = trig.other_combatant() else {
         return Vec::new();
     };
-    // GAP: the delayed ability's source is the blocked creature, not this
-    // one.
-    vec![Effect::DelayedAction {
-        source: blocked,
+    // This creature's delayed ability, about the blocked creature.
+    vec![Effect::DelayedActionOn {
+        source: trig.source,
+        affected: blocked,
         controller: trig.controller,
         when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,

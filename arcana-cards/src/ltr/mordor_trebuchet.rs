@@ -9,11 +9,11 @@
 //!  at end of combat."
 //!
 //! Decomposition: Defender keyword + a CreatureAttacks trigger (filtered
-//! to Goblins/Orcs you control) that mints a tapped-and-attacking 2/1
-//! flying Construct token. The trigger fires per matching attacker
-//! (fidelity widening vs the once-per-attack-step batch). The "sacrifice
-//! that token at end of combat" rider is GAP'd — the token's id is
-//! engine-assigned and not available to schedule a delayed sacrifice.
+//! to Goblins/Orcs you control) that makes a tapped-and-attacking 2/1
+//! flying Construct token, which the ability's controller sacrifices at the
+//! next end of combat (`Effect::CreateTokenAttackingSacEoc`).
+//! GAP: the trigger fires for each matching attacker, not once for the
+//! declaration ("one or more").
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -76,10 +76,10 @@ fn make_boulder(
     let construct = reg.interner().lookup("Construct").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(construct);
-    // GAP: "Sacrifice that token at end of combat." — the token's id is
-    // engine-assigned and not available here to schedule a delayed sac.
-    vec![Effect::CreateTokenTappedAttacking {
+    vec![Effect::CreateTokenAttackingSacEoc {
+        source: trig.source,
         controller: trig.controller,
+        tapped: true,
         token: TokenDefinition {
             name: token_name,
             colors: ColorSet::colorless(),

@@ -2025,7 +2025,10 @@ mod tests {
         assert!(reason(fog, include_str!("../../arcana-cards/src/s10e/fog_elemental.rs")).is_none());
         assert!(reason(beast, include_str!("../../arcana-cards/src/me1/clockwork_beast.rs")).is_none());
         assert!(reason("When enchanted creature attacks, return it and this Aura to their owners' hands at end of combat.",
-            include_str!("../../arcana-cards/src/sth/contempt.rs")).is_some());
+            include_str!("../../arcana-cards/src/sth/contempt.rs")).is_none());
+        // Not written: nothing records the creatures a creature blocked this turn.
+        assert!(reason("When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn.",
+            include_str!("../../arcana-cards/src/tsb/defiant_vanguard.rs")).is_some());
     }
 
     /// "Put into a graveyard from the battlefield" has its own condition, and

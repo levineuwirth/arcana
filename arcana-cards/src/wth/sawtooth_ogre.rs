@@ -4,17 +4,21 @@
 //! creature blocks or becomes blocked by a creature, this creature deals
 //! 1 damage to that creature at end of combat."
 //!
-//! GAP: the damage is dealt "at end of combat" (a delayed/deferred timing).
-//! The engine's DealDamage effect fires immediately at resolution; there is no
-//! DelayedAction variant for dealing damage. We emit the damage immediately
-//! at trigger resolution instead (belt-and-suspenders approximation).
+//! The damage is this creature's own delayed ability at the next end of
+//! combat, about the other creature and dealt by this one
+//! (`Effect::ScheduleDelayedEffectOn`; CR 603.7e).
+//! GAP: blocked by several such creatures, this is one trigger that makes a
+//! delayed ability for each, where the rules give one trigger for each
+//! (CR 509.3d, A1.5kk).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -51,14 +55,37 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "This creature deals 1 damage to that creature at end of combat": this
+/// creature's delayed ability, one for each creature on the other side.
 fn deal_one_damage_to_other_combatant(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(other) = trig.other_combatant() else { return Vec::new(); };
+    script::other_combatants(state, trig, &ObjectFilter::creature())
+        .into_iter()
+        .map(|creature| Effect::ScheduleDelayedEffectOn {
+            source: trig.source,
+            affected: creature,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            effect: one_damage,
+        })
+        .collect()
+}
+
+/// The delayed ability, at end of combat. A creature that has left the
+/// battlefield since is a new object and is dealt nothing (CR 400.7).
+fn one_damage(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(creature) = trig.affected.filter(|id| script::still_on_battlefield(state, *id)) else {
+        return Vec::new();
+    };
     vec![Effect::DealDamage {
-        target: DamageTarget::Object(other),
+        target: DamageTarget::Object(creature),
         amount: 1,
         source: trig.source,
     }]

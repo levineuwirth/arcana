@@ -6,8 +6,8 @@
 //! * Whenever this creature blocks a creature, return that creature to its
 //!   owner's hand at end of combat.
 //!     (Wired: a delayed `ReturnToHand` on the blocked creature at the next
-//!      end of combat, `DelayedWhen::NextEndOfCombat`. GAP: the delayed
-//!      ability's source is the blocked creature, not this one.)
+//!      end of combat, `DelayedWhen::NextEndOfCombat`, as this creature's
+//!      delayed ability about the blocked one, `Effect::DelayedActionOn`.)
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -60,8 +60,9 @@ fn schedule_bounce(
     let Some(blocked) = trig.other_combatant() else {
         return Vec::new();
     };
-    vec![Effect::DelayedAction {
-        source: blocked,
+    vec![Effect::DelayedActionOn {
+        source: trig.source,
+        affected: blocked,
         controller: trig.controller,
         when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,

@@ -1130,8 +1130,6 @@ scenarios/cards/golgari-guildgate.yaml	taps-for-green	unsupported	adapter	activa
 scenarios/cards/golgari-raiders.yaml	returning-alone-from-graveyard-counts-itself-and-survives	fail	untriaged	step 3 expect: 1 on the stack, not 0; raiders zone is graveyard, not battlefield; raiders counters is {}, not +1/+1: 1; raiders power is Some(0), not 1; raiders
 scenarios/cards/golgari-raiders.yaml	returning-from-graveyard-counts-itself-plus-other-creature-cards	fail	untriaged	step 2 expect: raiders zone is graveyard, not battlefield; raiders counters is {}, not +1/+1: 2; raiders power is Some(0), not 2; raiders toughness is Some(0),
 scenarios/cards/gorgon-recluse.yaml	becomes-blocked-by-nonblack-destroys-even-if-blocker-becomes-black	fail	untriaged	step 7 expect: cub colors is [green], not [black]; cub power is Some(4), not 3; cub toughness is Some(4), not 3; 2 on the stack, not 1
-scenarios/cards/gorgon-recluse.yaml	blocks-nonblack-destroys-at-end-of-combat-even-after-recluse-dies	fail	untriaged	step 5 expect: elemental zone is graveyard, not battlefield
-scenarios/cards/gorgon-recluse.yaml	does-not-trigger-against-black-creature	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/cards/gorilla-shaman.yaml	mv-two-costs-five-and-rejects-artifact-creature	unsupported	adapter	activate.x
 scenarios/cards/gorilla-shaman.yaml	mv-zero-costs-one-and-mv-one-costs-three	unsupported	adapter	activate.x
 scenarios/cards/grand-arbiter-augustin-iv.yaml	monocolor-white-or-blue-reduced-by-one-and-other-colors-unreduced	fail	card	GAP in s2x2/grand_arbiter_augustin_iv.rs: no cost changes
@@ -2138,8 +2136,6 @@ scenarios/cards/savai-thundermane.yaml	can-pay-and-trigger-reflexive-after-thund
 scenarios/cards/savai-thundermane.yaml	cannot-pay-more-than-once-per-cycle-trigger	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/cards/savai-thundermane.yaml	reflexive-trigger-illegal-target-gains-no-life	fail	untriaged	step 3 expect: 0 on the stack, not 2
 scenarios/cards/savai-thundermane.yaml	reflexive-trigger-resolves-separately-allowing-responses	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/cards/sawtooth-ogre.yaml	ogre-bounced-before-combat-damage-still-deals-damage-at-end-of-combat-when-blocking	fail	untriaged	step 8 expect: lions zone is graveyard, not battlefield
-scenarios/cards/sawtooth-ogre.yaml	ogre-dies-in-combat-still-deals-damage-at-end-of-combat-when-blocked	fail	untriaged	step 4 expect: elemental damage is 1, not 0
 scenarios/cards/scalding-tongs.yaml	removed-from-stack-when-opponent-has-hexproof	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/cards/scalding-tongs.yaml	targets-fresh-opponent-or-planeswalker-each-upkeep	fail	untriaged	step 6 pass_until: refused targets ["ajani"] for tongs
 scenarios/cards/scaled-nurturer.yaml	delayed-trigger-fires-after-nurturer-leaves-battlefield	fail	untriaged	step 8 expect: 1 on the stack, not 2
@@ -2241,8 +2237,6 @@ scenarios/cards/shrieking-drake.yaml	returns-untargetable-creature-without-targe
 scenarios/cards/sigardas-imprisonment.yaml	changing-control-of-aura-transfers-activation-permission	fail	untriaged	step 6 activate: refused a legal move: Activate(Play { card: "imprisonment", targets: None, pay: Some(["bp1", "bp2", "bp3", "bp4", "bp5"]), x: None })
 scenarios/cards/sigardas-imprisonment.yaml	only-auras-controller-may-activate-exile-ability	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "imprisonment", targets: None, pay: Some(["p1", "p2", "p3", "p4", "p5"]), x: None })
 scenarios/cards/sigardian-priest.yaml	human-with-other-creature-types-cannot-be-targeted	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "priest", targets: Some(["arch"]), pay: None, x: None })
-scenarios/cards/silent-assassin.yaml	activated-before-end-of-combat-destroys-at-current-end-of-combat	fail	untriaged	step 5 expect: turtle_a zone is graveyard, not battlefield; turtle_a damage is 0, not 2
-scenarios/cards/silent-assassin.yaml	activated-during-end-of-combat-destroys-at-next-turns-end-of-combat	fail	untriaged	step 7 expect: turtle zone is graveyard, not battlefield
 scenarios/cards/silent-sentinel.yaml	aura-with-no-legal-object-stays-in-graveyard-without-entering	fail	untriaged	step 4 expect: 1 on the stack, not 0
 scenarios/cards/silent-sentinel.yaml	returns-aura-attaching-without-targeting-bypasses-hexproof	unsupported	adapter	choices.illegal.attach
 scenarios/cards/silhana-starfletcher.yaml	chosen-color-links-to-mana-ability-and-rejects-unchosen-colors	fail	untriaged	step 9 expect: 1 on the stack, not 0; alice's mana is {}, not R: 1
@@ -2541,8 +2535,6 @@ scenarios/cards/the-first-sliver.yaml	second-first-sliver-two-cascades-first-spe
 scenarios/cards/the-wandering-rescuer.yaml	convoke-cannot-tap-more-creatures-than-total-cost	unsupported	adapter	cast.convoke
 scenarios/cards/thelonite-hermit.yaml	damage-removed-at-cleanup-so-hermit-leaving-next-turn-spares-saproling	unsupported	adapter	setup: token_of: Thelonite Hermit makes none
 scenarios/cards/thelonite-hermit.yaml	nonlethal-damage-becomes-lethal-when-hermit-leaves-same-turn	unsupported	adapter	setup: token_of: Thelonite Hermit makes none
-scenarios/cards/thicket-basilisk.yaml	one-regeneration-saves-from-combat-damage-but-not-end-of-combat-destroy	fail	untriaged	step 7 expect: basilisk damage is 0, not 1
-scenarios/cards/thicket-basilisk.yaml	regenerating-twice-after-first-strike-and-normal-damage-saves-blocker	fail	untriaged	step 11 expect: 0 on the stack, not 1
 scenarios/cards/thieves-guild-enforcer.yaml	bonus-applies-once-regardless-of-cards-past-eight	fail	untriaged	step 0 expect: enforcer power is Some(1), not 3; enforcer toughness is Some(1), not 2; enforcer lacks deathtouch
 scenarios/cards/thieves-guild-enforcer.yaml	gaining-deathtouch-after-combat-damage-does-not-make-damage-lethal	fail	untriaged	step 4 expect: enforcer power is Some(1), not 3; enforcer toughness is Some(1), not 2; enforcer lacks deathtouch
 scenarios/cards/think-twice.yaml	cast-from-hand-then-flashback	unsupported	adapter	cast.using
@@ -3619,16 +3611,8 @@ scenarios/templates/combat-restrictions-1.yaml	nerd-rage-abilities-lost-when-enc
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-does-not-trigger-with-nine-cards	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-grants-both-abilities-to-enchanted-creature	fail	untriaged	step 3 expect: cub power is Some(2), not 12; cub toughness is Some(2), not 12
 scenarios/templates/combat-restrictions-1.yaml	nerd-rage-on-opponents-creature-grants-abilities-to-its-controller	fail	untriaged	step 9 expect: bob_cub power is Some(2), not 12; bob_cub toughness is Some(2), not 12
-scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-black-and-multicolor-black-does-not-trigger	fail	untriaged	step 2 expect: 1 on the stack, not 0
-scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-colorless-creature-triggers	fail	untriaged	step 6 expect: gazer zone is battlefield, not graveyard; golem zone is graveyard, not battlefield; golem damage is 0, not 2
-scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-nonblack-creature-destroys-it-at-end-of-combat	fail	untriaged	step 6 expect: turtle zone is graveyard, not battlefield
 scenarios/templates/combat-triggers-1.yaml	deathgazer-becomes-blocked-by-two-nonblack-creatures-triggers-twice	fail	untriaged	step 2 expect: 1 on the stack, not 2
-scenarios/templates/combat-triggers-1.yaml	deathgazer-blocks-black-creature-does-not-trigger	fail	untriaged	step 2 expect: 1 on the stack, not 0
-scenarios/templates/combat-triggers-1.yaml	deathgazer-blocks-nonblack-creature-destroys-it-at-end-of-combat	fail	untriaged	step 5 expect: turtle zone is graveyard, not battlefield
-scenarios/templates/combat-triggers-1.yaml	ohran-viper-attacker-deals-combat-damage-to-creature	fail	untriaged	step 10 expect: 0 on the stack, not 1
-scenarios/templates/combat-triggers-1.yaml	ohran-viper-blocker-deals-combat-damage-to-creature	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/templates/combat-triggers-1.yaml	ohran-viper-combat-damage-to-player-does-not-trigger-line-1	partial	untriaged	never asked for may
-scenarios/templates/combat-triggers-1.yaml	ohran-viper-deals-combat-damage-to-two-of-three-blockers	fail	card	GAP in c15/ohran_viper.rs: does not destroy the creature at end of combat
 scenarios/templates/combat-triggers-1.yaml	ohran-viper-prevented-combat-damage-does-not-trigger	fail	untriaged	step 3 expect: fog_bank damage is 1, not 0; 1 on the stack, not 0
 scenarios/templates/conditional-statics-1.yaml	akki-war-paint-on-vehicle-applies-only-while-crewed	unsupported	adapter	activate.tap
 scenarios/templates/conditional-statics-1.yaml	crash-of-rhino-beetles-drops-from-ten-to-nine-lands-and-dies-to-marked-damage	fail	untriaged	step 0 expect: beetles power is Some(5), not 15; beetles toughness is Some(5), not 15
@@ -3744,14 +3728,7 @@ scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-cast-outside-main-ph
 scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-cast-via-other-flash-effect-not-sacrificed	unsupported	adapter	cast.with
 scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-cast-with-nonempty-stack-sacrificed-at-cleanup	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "armor", targets: Some(["cub"]), pay: Some(["f2", "f3"]), x: None })
 scenarios/templates/delayed-triggers-1.yaml	armor-of-thorns-control-change-new-controller-sacrifices	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "armor", targets: Some(["cub"]), pay: Some(["f1", "f2"]), x: None })
-scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-blocked-by-black-creature-does-not-trigger	fail	untriaged	step 2 expect: 1 on the stack, not 0
-scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-blocked-by-nonblack-destroys-at-end-of-combat	fail	untriaged	step 5 expect: turtle zone is graveyard, not battlefield
-scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-blocks-nonblack-and-dies-still-destroys-at-end-of-combat	fail	untriaged	step 5 expect: elemental zone is graveyard, not battlefield
-scenarios/templates/delayed-triggers-combat-1.yaml	deathgazer-indestructible-blocker-survives	fail	untriaged	step 8 expect: 0 on the stack, not 1
 scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-blocked-by-two-creatures-damages-each	fail	untriaged	step 2 expect: 1 on the stack, not 2
-scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-blocked-deals-one-damage-at-end-of-combat	fail	untriaged	step 5 expect: turtle damage is 1, not 0
-scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-blocks-dies-still-deals-damage-at-end-of-combat	fail	untriaged	step 5 expect: elemental damage is 1, not 0
-scenarios/templates/delayed-triggers-combat-1.yaml	sawtooth-ogre-is-source-of-delayed-damage	fail	untriaged	step 6 expect: wall zone is graveyard, not battlefield; wall damage is 0, not 5; alice has 26 life, not 25
 scenarios/templates/draw-discard-1.yaml	brutal-nightstalker-cannot-target-self	partial	untriaged	never asked for may
 scenarios/templates/draw-discard-1.yaml	brutal-nightstalker-may-no-opponent-keeps-hand	prompt	untriaged	step 5 pass: PickCards asked of bob
 scenarios/templates/draw-discard-1.yaml	brutal-nightstalker-may-yes-opponent-discards-one	partial	untriaged	never asked for may

@@ -6,14 +6,13 @@
 //! "{R}{R}{R}{R}, {T}: Target creature you control can't be blocked this
 //!  turn. Destroy it at end of combat."
 //!
-//! The "can't be blocked this turn" clause is expressible via
-//! Effect::CantBeBlocked. The "destroy it [the target] / this creature at
-//! end of combat" delayed-destruction riders are NOT expressible:
-//! DelayedAction operates only on the scheduled source object (not an
-//! arbitrary target) and DelayedWhen has no "end of combat" timing — so
-//! those riders are GAP'd.
+//! Each ability makes the target unblockable (`Effect::CantBeBlocked`) and
+//! schedules this creature's own delayed ability for the next end of combat
+//! about the target: the first destroys it and this creature
+//! (`Effect::ScheduleDelayedEffectOn`), the second destroys it
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -21,11 +20,13 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
+use arcana_core::triggers::PendingTrigger;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -66,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: make_unblockable,
+                effect: unblockable_then_both_destroyed,
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{R}{R}{R}{R}, {T}: Target creature you control can't be blocked this turn. Destroy it at end of combat.".into(),
@@ -87,28 +88,73 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: make_unblockable,
+                effect: unblockable_then_destroyed,
             }),
     )
 }
 
-fn make_unblockable(
+/// "Target creature you control can't be blocked this turn. Destroy it and
+/// this creature at end of combat."
+fn unblockable_then_both_destroyed(
     _state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    let TargetChoice::Object(id) = target else {
+    vec![
+        Effect::CantBeBlocked {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
+        Effect::ScheduleDelayedEffectOn {
+            source: ctx.source,
+            affected: *id,
+            controller: ctx.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            effect: destroy_both,
+        },
+    ]
+}
+
+/// The delayed ability, at end of combat: "destroy it and this creature".
+/// Either one that has left the battlefield since is a new object and is
+/// not destroyed (CR 400.7).
+fn destroy_both(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    trig.affected
+        .into_iter()
+        .chain([trig.source])
+        .filter(|id| script::still_on_battlefield(state, *id))
+        .map(|target| Effect::DestroyPermanent { target })
+        .collect()
+}
+
+/// "Target creature you control can't be blocked this turn. Destroy it at
+/// end of combat."
+fn unblockable_then_destroyed(
+    _state: &GameState,
+    ctx: &ActivationContext,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: "Destroy it [and this creature] at end of combat" — a delayed
-    // destruction of the chosen target (and source) at end-of-combat;
-    // DelayedAction acts only on the scheduled source and DelayedWhen has
-    // no end-of-combat timing, so only the unblockable clause is emitted.
-    vec![Effect::CantBeBlocked {
-        target: *id,
-        duration: Duration::EndOfTurn,
-    }]
+    vec![
+        Effect::CantBeBlocked {
+            target: *id,
+            duration: Duration::EndOfTurn,
+        },
+        Effect::DelayedActionOn {
+            source: ctx.source,
+            affected: *id,
+            controller: ctx.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            action: DelayedAction::Destroy,
+        },
+    ]
 }

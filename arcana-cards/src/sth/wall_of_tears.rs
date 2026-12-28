@@ -8,8 +8,8 @@
 //!   owner's hand at end of combat." — SelfBlocks trigger; the blocked creature
 //!   (`trig.other_combatant()`) is scheduled to be returned to its owner's hand.
 //!   The return is scheduled for the next end of combat
-//!   (`DelayedWhen::NextEndOfCombat`). GAP: the delayed ability's source is
-//!   the blocked creature, not this one.
+//!   (`DelayedWhen::NextEndOfCombat`), as this creature's delayed ability
+//!   about the blocked one (`Effect::DelayedActionOn`).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -60,8 +60,9 @@ fn bounce_blocked(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(id) = trig.other_combatant() else { return Vec::new(); };
-    vec![Effect::DelayedAction {
-        source: id,
+    vec![Effect::DelayedActionOn {
+        source: trig.source,
+        affected: id,
         controller: trig.controller,
         when: DelayedWhen::NextEndOfCombat,
         action: DelayedAction::ReturnToHand,

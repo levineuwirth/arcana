@@ -4,19 +4,27 @@
 //!
 //! Oracle:
 //! * "Whenever this creature blocks or becomes blocked by a nonblack
-//!   creature, destroy that creature at end of combat." — modeled with
-//!   `SelfBlocksOrBecomesBlocked`, reading the other combatant via
-//!   `trig.other_combatant()` and destroying it. GAPs: the "nonblack"
-//!   restriction (the trigger condition is a unit, no filter), and the "at
-//!   end of combat" delay (no end-of-combat DelayedWhen) — destruction is
-//!   applied on resolution instead.
+//!   creature, destroy that creature at end of combat."
 //! * Madness {B}{B} — not in the usable keyword surface; GAP'd.
+//!
+//! The trigger is `SelfBlocksOrBecomesBlockedBy` a nonblack creature.
+//! It schedules the destruction for the next end of combat as this
+//! creature's own delayed ability about the other creature
+//! (`Effect::DelayedActionOn`, `DelayedAction::Destroy`; CR 603.7e).
+//! GAP: blocked by several such creatures, this is one trigger that makes a
+//! delayed ability for each, where the rules give one trigger for each
+//! (CR 509.3d, A1.5kk).
+//! GAP: the kind of creature is read again as the trigger resolves, so one
+//! that changed kind in between is left out; the rules read it as blockers
+//! are declared (CR 509.3f).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -46,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfBlocksOrBecomesBlocked,
+                trigger_condition: TriggerCondition::SelfBlocksOrBecomesBlockedBy { filter: nonblack() },
                 intervening_if: None,
                 effect: destroy_combatant,
                 trigger_zones: vec![Zone::Battlefield],
@@ -56,16 +64,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "Destroy that creature at end of combat": this creature's delayed ability,
+/// one for each creature on the other side that the trigger is about.
 fn destroy_combatant(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "nonblack" creature restriction (no filter on the condition) and
-    // "at end of combat" delay (no end-of-combat DelayedWhen) — destroyed on
-    // resolution.
-    let Some(id) = trig.other_combatant() else {
-        return Vec::new();
-    };
-    vec![Effect::DestroyPermanent { target: id }]
+    script::other_combatants(state, trig, &nonblack())
+        .into_iter()
+        .map(|creature| Effect::DelayedActionOn {
+            source: trig.source,
+            affected: creature,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndOfCombat,
+            action: DelayedAction::Destroy,
+        })
+        .collect()
+}
+
+/// "A nonblack creature."
+fn nonblack() -> ObjectFilter {
+    ObjectFilter::creature().without_colors(ColorSet::black())
 }

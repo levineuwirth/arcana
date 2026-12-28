@@ -3,11 +3,11 @@
 //! Silent Assassin — `{B}{B}` 2/1 black Human Mercenary Assassin. "{3}{B}:
 //! Destroy target blocking creature at end of combat."
 //!
-//! GAP: "at end of combat" timing — DelayedAction::Sacrifice targets the
-//! source, not a chosen creature. "Target blocking creature" filter also not
-//! expressible (no "blocking" filter). Using DestroyPermanent immediately.
+//! The target is a blocking creature, and its destruction is this creature's
+//! own delayed ability at the next end of combat (`Effect::DelayedActionOn`,
+//! `DelayedAction::Destroy`; CR 603.7e).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -15,7 +15,9 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().blocking_only()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
@@ -65,9 +67,14 @@ fn destroy_blocker(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "at end of combat" timing and "blocking" filter not expressible.
-    // Destroying immediately as approximation.
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::DestroyPermanent { target: *id }]
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::DelayedActionOn {
+        source: ctx.source,
+        affected: *id,
+        controller: ctx.controller,
+        when: DelayedWhen::NextEndOfCombat,
+        action: DelayedAction::Destroy,
+    }]
 }
