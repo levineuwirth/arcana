@@ -6,15 +6,16 @@
 //!
 //! Buff Aura. Double strike is an `attached_keyword(DoubleStrike)`; protection
 //! from Oxen is `attached_keyword(Protection(CreatureType(Ox)))` — both ETB
-//! installs that follow the host. The "Commander enchantment" command-zone
-//! targeting rules and the "when you cast, draw a card" cast trigger are outside
-//! the demonstrated aura surface — GAP.
+//! installs that follow the host. The draw is a cast trigger from the stack
+//! (`script::is_own_cast`). GAP: the "Commander enchantment" command-zone
+//! targeting rules.
 
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
@@ -30,7 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let _ox = reg.interner_mut().intern("Ox");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(aura);
-    // GAP: "Commander enchantment" command-zone targeting; "When you cast …, draw a card."
+    // GAP: "Commander enchantment" command-zone targeting.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{R}").expect("valid cost")),
@@ -48,6 +49,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None,
                 effect: etb_install,
                 trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            // "When you cast Taught by Bruce Tarl, draw a card."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
+                intervening_if: None,
+                effect: draw_on_cast,
+                trigger_zones: vec![Zone::Stack],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
@@ -76,4 +87,9 @@ fn etb_install(
             ),
         },
     ]
+}
+
+/// "When you cast Taught by Bruce Tarl, draw a card."
+fn draw_on_cast(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

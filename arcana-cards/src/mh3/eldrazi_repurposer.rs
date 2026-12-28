@@ -14,8 +14,8 @@ use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -33,9 +33,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(eldrazi);
     subtypes.0.insert(drone);
 
-    let self_filter =
-        arcana_core::targets::ObjectFilter { name: Some(name), ..Default::default() };
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{G}").expect("valid cost")),
@@ -51,13 +48,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(self_filter),
-                    caster: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: make_spawn,
-                trigger_zones: vec![Zone::Stack, Zone::Battlefield],
+                trigger_zones: vec![Zone::Stack],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })

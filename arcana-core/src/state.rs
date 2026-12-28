@@ -672,6 +672,16 @@ impl GameState {
         self.objects.get(id).or_else(|| self.lki(id))
     }
 
+    /// Was the spell with stack id `spell` kicked (CR 702.33d)? Answered
+    /// from the record made when it was cast, so it does not change when
+    /// the spell is countered or resolves: the spell's object is then read
+    /// as last known information, which is kept while anything that
+    /// triggered beside it is still waiting. False for an id that was
+    /// never a kicked spell.
+    pub fn spell_was_kicked(&self, spell: ObjectId) -> bool {
+        self.object_or_lki(spell).is_some_and(|o| o.kicked)
+    }
+
     /// What `attachment` is attached to, or was when either of the two left
     /// the battlefield in this sweep (A1.5dp). An Equipment has come off a
     /// departed host by the time triggers are looked for, so that host is

@@ -7,9 +7,10 @@
 //! Back: Land — enters tapped; {T}: Add {G} or {U}.
 //!
 //! # GAPs
-//! - "If {C} was spent to cast it": condition cannot be checked at effect resolution;
-//!   the cast trigger is emitted but without the conditional (fires unconditionally if present).
-//!   Since we cannot check the mana-spent condition, the token creation is GAP'd.
+//! - GAP: "When you cast this spell, if {C} was spent to cast it" is not written.
+//!   The trigger is expressible (`script::is_own_cast` from the stack); its
+//!   condition is not: the engine records how much mana paid for a spell and
+//!   which colors, not whether any of it was colorless (A1.5nm).
 //! - Eldrazi Spawn "Sacrifice this token: Add {C}": activated ability on token not authorable
 //!   via TokenDefinition (only TriggeredAbilityDef supported).
 //! - Back face land "enters tapped" and "{T}: Add {G} or {U}": land activated abilities on
@@ -50,9 +51,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "When you cast this spell, if {C} was spent to cast it, create two 0/1 colorless
-    // Eldrazi Spawn tokens with Sacrifice: Add {C}" — mana-spent conditional not checkable;
-    // Eldrazi Spawn sacrifice ability not authorable on TokenDefinition.
+    // GAP (A1.5nm): "When you cast this spell, if {C} was spent to cast it, create two 0/1
+    // colorless Eldrazi Spawn tokens with Sacrifice: Add {C}" — which mana paid for a spell
+    // is not recorded; Eldrazi Spawn sacrifice ability not authorable on TokenDefinition.
 
     reg.register(
         CardDefinition::new(name, chars)

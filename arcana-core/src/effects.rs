@@ -4731,6 +4731,9 @@ fn copy_spell_on_stack(
         src_obj.characteristics.clone());
     copy_obj.owner = copy_controller;
     copy_obj.is_spell_copy = true;
+    // A copy of a kicked spell is kicked (CR 707.10); its entry is cloned
+    // from the original's below.
+    copy_obj.kicked = src_obj.kicked;
     state.objects.insert(copy_obj);
     let mut copy = entry;
     copy.id = new_id;

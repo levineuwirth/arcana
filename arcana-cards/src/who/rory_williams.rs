@@ -34,10 +34,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "The Last Centurion — When you cast this spell from anywhere other
-    // than exile, exile it with three time counters and suspend, then
-    // investigate." No trigger condition expresses "when you cast THIS spell
-    // (zone-qualified)", and the exile-with-time-counters/grant-suspend body is
-    // not expressible. Omitted entirely rather than partially mis-modeled.
+    // GAP (A1.5nq): "The Last Centurion — When you cast this spell from
+    // anywhere other than exile, exile it with three time counters on it. It
+    // gains suspend. Then investigate." is not written. The engine can trigger
+    // on the cast (`script::is_own_cast` from the stack) and investigate. It
+    // does not record the zone a spell was cast from, cannot exile a spell from
+    // the stack by the spell's own trigger, and has no suspend (A1.5kk).
+    // Omitted whole rather than investigating alone.
     reg.register(CardDefinition::new(name, chars))
 }

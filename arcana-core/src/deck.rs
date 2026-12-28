@@ -70,11 +70,9 @@ fn strip_set_annotation(name: &str) -> String {
         let tail = &name[idx + 2..];
         if let Some(close) = tail.find(')') {
             let code = &tail[..close];
-            let after = tail[close + 1..].trim();
             let code_ok = !code.is_empty() && code.len() <= 6
                 && code.chars().all(|c| c.is_ascii_alphanumeric());
-            let after_ok = after.is_empty() || after.chars().all(|c| c.is_ascii_digit());
-            if code_ok && after_ok {
+            if code_ok {
                 return name[..idx].trim().to_string();
             }
         }
@@ -375,6 +373,24 @@ mod tests {
         // It stood in the sideboard, so the deck that is played is whole.
         assert_eq!(d.unresolved_sideboard, d.unresolved);
         assert_eq!(d.missing_main(), 0);
+    }
+
+    /// A collector number is not always digits: a promo's has a letter, others
+    /// a star or a set code, a few no digit at all. Such a line kept its
+    /// annotation as part of the card's name, and the card was reported missing.
+    #[test]
+    fn a_collector_number_that_is_not_all_digits_is_stripped() {
+        for line in ["Opt", "Opt (M21)", "Opt (M21) 59", "Opt (PXLN) 65p", "Opt (PXLN) 65★", "Opt (PLST) XLN-65", "Opt (XXX) A65",
+            "Opt (4ED) 107†", "Opt (SLD) SCTLR", "Opt (M21) 59 *F*"] {
+            assert_eq!(strip_set_annotation(line), "Opt", "{line}");
+        }
+        // The control: what the parentheses hold is not a set code, so it is the name's.
+        for name in ["B.F.M. (Big Furry Monster)", "Erase (Not the Urza's Legacy One)", "Fear (split card) // Loathing"] {
+            assert_eq!(strip_set_annotation(name), name);
+        }
+        let r = reg();
+        let d = parse_deck_text("4 Lightning Bolt (PM10) 146p\n20 Mountain\n", &r);
+        assert_eq!((total(&d.main), d.unresolved), (24, vec![]));
     }
 
     /// A name the catalog lacks is told apart by where it stood: only the
