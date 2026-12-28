@@ -2,18 +2,17 @@
 // SPDX-License-Identifier: MIT
 //! Pippin's Bravery — `{G}` instant. "You may sacrifice a Food. If
 //! you do, target creature gets +4/+4 until end of turn. Otherwise,
-//! that creature gets +2/+2 until end of turn." GAP: optional cost
-//! (sacrifice Food) branching effect not in catalog; emit the
-//! +2/+2 base branch.
+//! that creature gets +2/+2 until end of turn."
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -37,18 +36,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    _state: &GameState,
+    state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: optional sac-a-Food cost + branching pump amount not in catalog.
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Pump {
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
+        return Vec::new();
+    };
+    let pump = |n: i32| Effect::Pump {
         target: *id,
-        power: 2,
-        toughness: 2,
+        power: n,
+        toughness: n,
         duration: Duration::EndOfTurn,
         keywords: vec![],
+    };
+    let food = script::subtype_filter(reg, "Food").controlled_by(ControllerConstraint::You);
+    if script::count_matching(state, &food, entry.controller) == 0 {
+        return vec![pump(2)];
+    }
+    vec![Effect::May {
+        player: entry.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::Sacrifice { player: entry.controller, filter: food, count: 1 },
+            pump(4),
+        ])),
+        otherwise: Some(Box::new(pump(2))),
     }]
 }

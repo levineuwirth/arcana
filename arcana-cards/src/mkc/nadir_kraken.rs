@@ -3,10 +3,8 @@
 //! Nadir Kraken — `{1}{U}{U}` 2/3 blue Kraken.
 //! "Whenever you draw a card, you may pay {1}. If you do, put a +1/+1
 //! counter on this creature and create a 1/1 blue Tentacle creature token."
-//!
-//! GAP: "you may pay {1}" optional mana cost on trigger resolution is not
-//! expressible. Emitting counter + token unconditionally.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -42,7 +40,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::CardDrawn {
                 player: ControllerConstraint::You,
             },
-            // GAP: "you may pay {1}" optional cost not expressible; using None.
             intervening_if: None,
             effect: on_draw,
             trigger_zones: vec![Zone::Battlefield],
@@ -73,15 +70,17 @@ fn on_draw(
         keywords: vec![],
         abilities: vec![],
     };
-    vec![
-        Effect::AddCounters {
-            target: trig.source,
-            kind: CounterKind::PlusOnePlusOne,
-            count: 1,
-        },
-        Effect::CreateToken {
-            controller: trig.controller,
-            token,
-        },
-    ]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(vec![
+            Effect::AddCounters {
+                target: trig.source,
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
+            },
+            Effect::CreateToken { controller: trig.controller, token },
+        ])),
+        else_effect: None,
+    }]
 }

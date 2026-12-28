@@ -3,8 +3,8 @@
 //! Bramble Sovereign — `{2}{G}{G}` 4/4 green Dryad.
 //! "Whenever another nontoken creature enters, you may pay {1}{G}. If you do,
 //! that creature's controller creates a token that's a copy of that creature."
-//! GAP: the optional {1}{G} is not asked for; the copy is made unconditionally.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -58,8 +58,11 @@ fn on_creature_enters(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let id = trig.entering_object().unwrap_or(trig.source);
-    // GAP: "you may pay {1}{G}" is not asked for; the copy is made
-    // unconditionally as best-effort.
     let controller = script::target_controller(state, id, trig.controller);
-    vec![Effect::CopyPermanentFor { target: id, controller }]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}{G}").expect("valid cost")),
+        then: Box::new(Effect::CopyPermanentFor { target: id, controller }),
+        else_effect: None,
+    }]
 }

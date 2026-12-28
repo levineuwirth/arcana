@@ -3,9 +3,8 @@
 //! Lifesmith — `{1}{G}` 2/1 green Creature — Human Artificer.
 //! "Whenever you cast an artifact spell, you may pay {1}. If you do, you gain
 //! 3 life."
-//! GAP: "you may pay {1}" optional mana cost within trigger — no Effect for
-//! conditional mana payment. Emitting GainLife unconditionally as best effort.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -57,7 +56,10 @@ fn on_artifact_spell_gain_life(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {1}" optional mana payment not expressible;
-    // emitting GainLife unconditionally as best effort
-    vec![Effect::GainLife { player: trig.controller, amount: 3 }]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::GainLife { player: trig.controller, amount: 3 }),
+        else_effect: None,
+    }]
 }

@@ -8,7 +8,8 @@
 //! * Whenever Spider-Gwen becomes tapped, you may discard a card. If you do,
 //!   draw a card.
 
-use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::actions::OptionalPaymentKind;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -61,14 +62,10 @@ fn loot_on_tap(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the "you may" / "if you do" optionality is not expressible (no
-    // optional-discard gate); modeled as a faithful discard-then-draw loot.
-    vec![
-        Effect::Discard {
-            player: trig.controller,
-            count: 1,
-            choice: DiscardChoice::ControllerChooses,
-        },
-        Effect::DrawCards { player: trig.controller, count: 1 },
-    ]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Discard(1),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }

@@ -2,20 +2,18 @@
 // SPDX-License-Identifier: MIT
 //! Dwarven Driller — `{3}{R}` 2/2 red Dwarf. "{T}: Destroy target land unless
 //! its controller has this creature deal 2 damage to them."
-//!
-//! GAP: "unless its controller has this creature deal 2 damage to them" is a
-//! complex optional-payment-by-opponent clause not expressible via
-//! OptionalPaymentKind. Emitting Vec::new().
 
 use arcana_core::effects::Effect;
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::targets::ObjectFilter;
 
@@ -51,17 +49,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: destroy_land_or_deal_damage,
+                effect: destroy_unless_damaged,
             }),
     )
 }
 
-fn destroy_land_or_deal_damage(
-    _state: &GameState,
-    _ctx: &ActivationContext,
+fn destroy_unless_damaged(
+    state: &GameState,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "unless its controller has this creature deal 2 damage to them" —
-    // optional payment by opponent not expressible via OptionalPaymentKind.
-    Vec::new()
+    let Some(TargetChoice::Object(land)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let controller = script::target_controller(state, *land, ctx.controller);
+    vec![Effect::May {
+        player: controller,
+        then: Box::new(Effect::DealDamage {
+            source: ctx.source,
+            target: DamageTarget::Player(controller),
+            amount: 2,
+        }),
+        otherwise: Some(Box::new(Effect::DestroyPermanent { target: *land })),
+    }]
 }

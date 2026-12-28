@@ -3,8 +3,8 @@
 //! Oreplate Pangolin — `{1}{R}` 2/2 red Artifact Creature — Robot Pangolin.
 //! "Whenever another artifact you control enters, you may pay {1}. If you do,
 //! put a +1/+1 counter on this creature."
-//! GAP: "you may pay {1}" optional mana payment not in engine effect catalog.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -61,10 +61,14 @@ fn on_artifact_enters(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {1}" optional cost not in engine. Best-effort: always counter.
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::AddCounters {
+            target: trig.source,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        }),
+        else_effect: None,
     }]
 }

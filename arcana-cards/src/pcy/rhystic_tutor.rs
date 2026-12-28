@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Rhystic Tutor — `{2}{B}` sorcery. "Unless any player pays {2},
 //! search your library for a card, put that card into your hand,
-//! then shuffle." The 'unless any player pays' rider isn't in the
-//! catalog — best effort: tutor unconditionally.
+//! then shuffle."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
@@ -35,14 +35,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    _state: &GameState,
+    state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'unless any player pays {2}' rhystic-tax rider is not in the catalog.
-    vec![Effect::TutorToHand {
+    let tutor = Effect::TutorToHand {
         player: entry.controller,
         filter: ObjectFilter::new(),
         reveal: false,
-    }]
+    };
+    let cost = ManaCost::parse("{2}").expect("valid cost");
+    vec![script::unless_any_player_pays(state, &cost, tutor)]
 }

@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Skyline Scout — `{1}{W}` 2/1 white Human Scout.
-//! "Whenever Skyline Scout attacks, you may pay {1}{W}. If you do,
-//! Skyline Scout gains flying until end of turn."
-//! GAP: optional cost not in Effect catalog; emitting GrantKeyword unconditionally.
+//! "Whenever this creature attacks, you may pay {1}{W}. If you do, it gains
+//! flying until end of turn."
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -54,10 +54,14 @@ fn attack_effect(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: optional pay {1}{W} cost not in Effect catalog; granting flying unconditionally
-    vec![Effect::GrantKeyword {
-        target: trig.source,
-        keyword: KeywordAbility::Flying,
-        duration: Duration::EndOfTurn,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}{W}").expect("valid cost")),
+        then: Box::new(Effect::GrantKeyword {
+            target: trig.source,
+            keyword: KeywordAbility::Flying,
+            duration: Duration::EndOfTurn,
+        }),
+        else_effect: None,
     }]
 }

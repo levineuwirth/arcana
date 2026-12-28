@@ -4,10 +4,10 @@
 //! "At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may discard a card. If you do, draw a card."
 //! Intervening-if "if you control a creature with power 4 or greater" modeled via
 //! `conditions::you_control_a` with a `with_min_power(4)` creature filter.
-//! GAP: "you may discard, if you do draw" optional loot not expressible; emitted unconditionally.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::conditions;
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::objects::ObjectId;
@@ -70,13 +70,10 @@ fn combat_loot(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may discard, if you do draw" optionality not expressible; emitting unconditionally
-    vec![
-        Effect::Discard {
-            player: trig.controller,
-            count: 1,
-            choice: DiscardChoice::ControllerChooses,
-        },
-        Effect::DrawCards { player: trig.controller, count: 1 },
-    ]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Discard(1),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }

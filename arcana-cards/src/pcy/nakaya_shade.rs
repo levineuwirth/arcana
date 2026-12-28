@@ -3,8 +3,6 @@
 //! Nakaya Shade — `{1}{B}` 1/1 black Shade.
 //! "{B}: This creature gets +1/+1 until end of turn unless any player pays
 //! {2}."
-//! GAP: "unless any player pays {2}" — multi-player optional payment with
-//! any-player chooser is not expressible; emitting unconditional pump.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -14,6 +12,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -52,17 +51,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn pump_unless_player_pays(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "unless any player pays {2}" — multi-player optional payment
-    // not expressible; emitting unconditionally.
-    vec![Effect::Pump {
+    let pump = Effect::Pump {
         target: ctx.source,
         power: 1,
         toughness: 1,
         duration: Duration::EndOfTurn,
         keywords: vec![],
-    }]
+    };
+    let cost = ManaCost::parse("{2}").expect("valid cost");
+    vec![script::unless_any_player_pays(state, &cost, pump)]
 }

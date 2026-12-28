@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Mentor of the Meek — `{2}{W}` 2/2 white Human Soldier. "Whenever another
 //! creature you control with power 2 or less enters, you may pay {1}. If you
-//! do, draw a card." ZoneChange trigger on friendly creature with power ≤ 2;
-//! optional {1} payment to draw. GAP: optional mana payment gate not in engine;
-//! emit draw unconditionally (best effort).
+//! do, draw a card."
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -62,6 +61,10 @@ fn on_creature_etb(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {1}" gate not expressible; draw unconditionally.
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }

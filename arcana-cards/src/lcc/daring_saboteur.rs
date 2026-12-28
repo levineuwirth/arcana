@@ -89,17 +89,16 @@ fn loot_on_damage(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP (fidelity): "you may draw … if you do, discard" is an optional loot;
-    //      modeled as draw 1 then discard 1.
-    vec![
-        Effect::DrawCards {
-            player: trig.controller,
-            count: 1,
-        },
-        Effect::Discard {
-            player: trig.controller,
-            count: 1,
-            choice: DiscardChoice::ControllerChooses,
-        },
-    ]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::DrawCards { player: trig.controller, count: 1 },
+            Effect::Discard {
+                player: trig.controller,
+                count: 1,
+                choice: DiscardChoice::ControllerChooses,
+            },
+        ])),
+        otherwise: None,
+    }]
 }

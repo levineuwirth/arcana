@@ -4,20 +4,11 @@
 //!
 //! Oracle:
 //! * "{2}{B}: Adapt 2. (If this creature has no +1/+1 counters on it,
-//!   put two +1/+1 counters on it.)" — an activated ability. There is
-//!   no Effect::Adapt and no "if it has no +1/+1 counters" precondition,
-//!   so it is modeled as a {2}{B} activation that places two +1/+1
-//!   counters on this creature; the "only if it has none" guard is a
-//!   documented fidelity gap.
+//!   put two +1/+1 counters on it.)" The keyword "Adapt" is an inert marker
+//!   in the engine, so this is written as an activated ability that looks for
+//!   counters as it resolves (CR 701.46a).
 //! * "Whenever one or more +1/+1 counters are put on this creature, you
-//!   may draw two cards. If you do, you lose 2 life." — a CounterAdded
-//!   trigger. The "you may ... if you do" optionality has no free-may
-//!   primitive, so the draw-2 / lose-2 are sequenced unconditionally
-//!   (the may-optionality is a documented fidelity gap).
-//!
-//! Note: the Scryfall keyword "Adapt" is an inert marker in the engine
-//! (it synthesizes no ability), so it is omitted in favor of the
-//! explicit activated ability above.
+//!   may draw two cards. If you do, you lose 2 life."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -26,6 +17,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
@@ -83,12 +75,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn adapt_two(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP fidelity: "if this creature has no +1/+1 counters on it" guard
-    // is not expressible; always places the two counters.
+    if script::source_counter_count(state, ctx.source, CounterKind::PlusOnePlusOne) > 0 {
+        return Vec::new();
+    }
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::PlusOnePlusOne,
@@ -101,17 +94,12 @@ fn counter_added_draw(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP fidelity: "you may draw two cards. If you do, you lose 2 life"
-    // has no free-may primitive; the draw and life loss are sequenced
-    // unconditionally.
-    vec![Effect::Sequence(vec![
-        Effect::DrawCards {
-            player: trig.controller,
-            count: 2,
-        },
-        Effect::LoseLife {
-            player: trig.controller,
-            amount: 2,
-        },
-    ])]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::DrawCards { player: trig.controller, count: 2 },
+            Effect::LoseLife { player: trig.controller, amount: 2 },
+        ])),
+        otherwise: None,
+    }]
 }

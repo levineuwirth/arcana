@@ -3,9 +3,8 @@
 //! Haazda Snare Squad — `{2}{W}` 1/4 white Human Soldier.
 //! "Whenever this creature attacks, you may pay {W}. If you do, tap target
 //! creature an opponent controls."
-//! GAP: "you may pay {W}" optional cost not in engine effect catalog;
-//! emitting Tap on target unconditionally as best-effort.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -61,8 +60,13 @@ fn on_attacks(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "you may pay {W}" optional cost not expressible; tapping unconditionally.
-    vec![Effect::Tap { target: *id }]
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{W}").expect("valid cost")),
+        then: Box::new(Effect::Tap { target: *id }),
+        else_effect: None,
+    }]
 }

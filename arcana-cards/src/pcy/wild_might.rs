@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Wild Might — `{1}{G}` instant. "Target creature gets +1/+1 until
 //! end of turn. That creature gets an additional +4/+4 until end of
-//! turn unless any player pays {2}." The 'unless any player pays' rider
-//! isn't expressible; emit only the +1/+1 bones.
+//! turn unless any player pays {2}."
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
@@ -36,18 +36,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    _state: &GameState,
+    state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: 'unless any player pays {2}' mana-tax-on-resolution.
-    vec![Effect::Pump {
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
+        return Vec::new();
+    };
+    let pump = |n: i32| Effect::Pump {
         target: *id,
-        power: 1,
-        toughness: 1,
+        power: n,
+        toughness: n,
         duration: Duration::EndOfTurn,
         keywords: vec![],
-    }]
+    };
+    let cost = ManaCost::parse("{2}").expect("valid cost");
+    vec![pump(1), script::unless_any_player_pays(state, &cost, pump(4))]
 }

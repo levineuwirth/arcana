@@ -54,29 +54,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_attack(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // "you may discard your hand and draw two cards" — modeled mandatorily.
-    // GAP: the "you may … if you do" optional gate is not separately modeled.
+fn on_attack(
+    state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
     let hand = script::hand_size(state, trig.controller);
-    let mut effects = vec![
+    // X counts the hand this ability discards along with the turn's earlier cards.
+    let x = script::cards_discarded_this_turn(state, trig.controller) + hand;
+    let mut steps = vec![
         Effect::Discard {
             player: trig.controller,
             count: hand,
             choice: DiscardChoice::ControllerChooses,
         },
-        Effect::DrawCards {
-            player: trig.controller,
-            count: 2,
-        },
+        Effect::DrawCards { player: trig.controller, count: 2 },
     ];
-    // X = number of cards discarded this turn (after the discard above).
-    let x = script::cards_discarded_this_turn(state, trig.controller) + hand;
-    for opp in script::opponents(state, trig.controller) {
-        effects.push(Effect::DealDamage {
+    steps.extend(script::opponents(state, trig.controller).into_iter().map(|opp| {
+        Effect::DealDamage {
             source: trig.source,
             target: DamageTarget::Player(opp),
             amount: x,
-        });
-    }
-    effects
+        }
+    }));
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(steps)),
+        otherwise: None,
+    }]
 }

@@ -3,10 +3,8 @@
 //! Serene Steward — `{1}{W}` 2/2 white Human Cleric Ally.
 //! "Whenever you gain life, you may pay {W}. If you do, put a +1/+1 counter
 //! on target creature."
-//!
-//! GAP: "you may pay {W}" optional cost check on trigger resolution is not
-//! expressible. Emitting the counter effect unconditionally.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -59,16 +57,17 @@ fn on_life_gained(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may pay {W}" optional cost not expressible.
-    let Some(target) = trig.targets.targets.first() else {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    vec![Effect::AddCounters {
-        target: *id,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{W}").expect("valid cost")),
+        then: Box::new(Effect::AddCounters {
+            target: *id,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        }),
+        else_effect: None,
     }]
 }

@@ -3,12 +3,10 @@
 //! Soul Charmer — `{2}{W}` 2/2 white creature. "Whenever this creature deals
 //! combat damage to a creature, you gain 2 life unless that creature's
 //! controller pays {2}."
-//!
-//! GAP: effect — "unless opponent pays {2}" optional payment rider; no
-//! Effect variant for conditional opponent-payment gate. Emitting life gain
-//! unconditionally.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -57,10 +55,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn combat_damage_gain_life(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: effect — "unless opponent pays {2}"; no optional-payment Effect variant
-    vec![Effect::GainLife { player: trig.controller, amount: 2 }]
+    let GameEvent::DamageDealt { target: DamageTarget::Object(damaged), .. } = &trig.trigger_event
+    else {
+        return Vec::new();
+    };
+    // The damage has often killed it, so its controller is last known (CR 608.2h).
+    let Some(payer) = state.object_or_lki(*damaged).map(|o| o.controller) else {
+        return Vec::new();
+    };
+    vec![Effect::OptionalPayment {
+        chooser: payer,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}").expect("valid cost")),
+        then: Box::new(Effect::Sequence(Vec::new())),
+        else_effect: Some(Box::new(Effect::GainLife { player: trig.controller, amount: 2 })),
+    }]
 }

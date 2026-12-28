@@ -4,13 +4,10 @@
 //! "Whenever a creature you control dies while this card is in your graveyard,
 //! you may pay {1}{W}. If you do, return this card from your graveyard to your hand."
 //!
-//! # Notes
-//! The trigger zone is Graveyard (non-standard). The "may pay" cost and
-//! conditional return-to-hand is modeled as ReturnFromGraveyardToHand on source.
-//! GAP: trigger fires from graveyard zone, not battlefield — trigger_zones uses
-//! Graveyard(0) as best approximation; engine may not support non-battlefield trigger zones.
-//! GAP: optional payment of {1}{W} before the effect — no cost-gate Effect variant available.
+//! Its own death is not one it sees from the graveyard (CR 603.10a), so the
+//! filter leaves out the source.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -45,8 +42,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
+                // GAP: "while this card is in your graveyard": when it dies at the
+                // same time as another creature of yours, it was not there to see
+                // that (CR 603.10a), but it triggers. `matches_event` lets a source
+                // that just left the battlefield, and the card it became, look back
+                // on the whole batch, and no condition here can tell the two apart.
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::creature()
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
@@ -62,8 +66,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn return_from_graveyard(
     _state: &GameState,
     trig: &PendingTrigger,
-    _: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: optional payment of {1}{W} cost-gate before returning — no cost-gate Effect variant.
-    vec![Effect::ReturnFromGraveyardToHand { target: trig.source }]
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}{W}").expect("valid cost")),
+        then: Box::new(Effect::ReturnFromGraveyardToHand { target: trig.source }),
+        else_effect: None,
+    }]
 }
