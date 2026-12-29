@@ -157,6 +157,7 @@ fn on_spell_cast(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) 
     let GameEvent::SpellCast { object_id: spell, .. } = trig.trigger_event else { return Vec::new() };
     let filter = ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
     let amount = script::spells_cast_this_turn(state, &filter, trig.controller);
+    if amount == 0 { return Vec::new(); }
     script::opponents(state, trig.controller).into_iter()
         .map(|p| Effect::DealDamage { target: DamageTarget::Player(p), amount, source: spell }).collect()
 }
