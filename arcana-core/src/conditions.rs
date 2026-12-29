@@ -502,7 +502,8 @@ pub fn source_is_renowned(state: &GameState, source: ObjectId) -> bool {
 /// "if another creature entered the battlefield under your control this turn":
 /// one matching `filter` that is not the ability's `source`.
 pub fn another_entered_this_turn(state: &GameState, source: ObjectId, you: PlayerId, filter: &ObjectFilter) -> bool {
-    entered_this_turn(state, you, &ObjectFilter { not_object: Some(source), ..filter.clone() })
+    let yours = filter.clone().controlled_by(ControllerConstraint::You);
+    entered_this_turn(state, you, &ObjectFilter { not_object: Some(source), ..yours })
 }
 
 /// "unless it came under your control this turn": did [this permanent] enter,

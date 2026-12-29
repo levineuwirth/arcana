@@ -6,9 +6,10 @@
 
 use arcana_core::actions::{Action, ChoiceResponse};
 use arcana_core::combat::{AttackerDeclaration, BlockerDeclaration, DefendingEntity};
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{CommodityToken, DiscardChoice, Effect, KeywordAbility};
 use arcana_core::engine;
 use arcana_core::events::{DamageTarget, MoveCause};
+use arcana_core::layers::Duration;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::CardRegistry;
@@ -20,43 +21,99 @@ use arcana_core::types::{CounterKind, ManaColor, PlayerId};
 use arcana_core::zones::Zone;
 use std::collections::BTreeSet;
 
-/// A 2/2 with no abilities, and a land.
+/// A 2/2 with no abilities, a land, an artifact creature and a Wizard.
 const BEAR: &str = "Grizzly Bears";
 const FOREST: &str = "Forest";
+const THOPTER: &str = "Ornithopter";
+const WIZARD: &str = "Fissure Wizard";
 
 fn registry() -> CardRegistry {
     let mut reg = CardRegistry::new();
     for register in [
+        arcana_cards::a25::dark_ritual::register,
+        arcana_cards::a25::erg_raiders::register,
+        arcana_cards::afr::death_priest_of_myrkul::register,
+        arcana_cards::afr::eccentric_apprentice::register,
+        arcana_cards::afr::loyal_warhound::register,
         arcana_cards::afr::minion_of_the_mighty::register,
+        arcana_cards::afr::wandering_troubadour::register,
         arcana_cards::all::fyndhorn_druid::register,
+        arcana_cards::blb::waterspout_warden::register,
         arcana_cards::blc::rapid_augmenter::register,
+        arcana_cards::c19::anje_falkenrath::register,
+        arcana_cards::c20::glademuse::register,
+        arcana_cards::c20::majestic_myriarch::register,
+        arcana_cards::clb::firkraag_cunning_instigator::register,
         arcana_cards::clb::guildsworn_prowler::register,
+        arcana_cards::clb::lulu_loyal_hollyphant::register,
+        arcana_cards::clb::pegasus_guardian_rescue_the_foal::register,
+        arcana_cards::clu::syndicate_heavy::register,
+        arcana_cards::clu::unruly_krasis::register,
         arcana_cards::cmm::shirei_shizo_s_caretaker::register,
         arcana_cards::cmr::first_response::register,
         arcana_cards::dmc::o_kagachi_vengeful_kami::register,
+        arcana_cards::dmc::xira_the_golden_sting::register,
+        arcana_cards::dmr::ornithopter::register,
+        arcana_cards::dmr::wild_dogs::register,
+        arcana_cards::dmu::raff_weatherlight_stalwart::register,
+        arcana_cards::dom::mox_amber::register,
         arcana_cards::dsk::enduring_innocence::register,
         arcana_cards::ecc::blowfly_infestation::register,
+        arcana_cards::ecl::wary_farmer::register,
+        arcana_cards::eoe::insatiable_skittermaw::register,
+        arcana_cards::eoe::interceptor_mechan::register,
         arcana_cards::eoe::kavaron_skywarden::register,
         arcana_cards::exo::zealots_en_dal::register,
+        arcana_cards::fdn::wardens_of_the_cycle::register,
         arcana_cards::fic::gau_feral_youth::register,
+        arcana_cards::fic::lord_jyscal_guado::register,
+        arcana_cards::fic::y_shtola_night_s_blessed::register,
+        arcana_cards::fin::serah_farron_crystallized_serah::register,
+        arcana_cards::ice::seizures::register,
+        arcana_cards::ima::angelic_accord::register,
         arcana_cards::jmp::lightning_phoenix::register,
         arcana_cards::lci::preacher_of_the_schism::register,
         arcana_cards::lea::forest::register,
         arcana_cards::lea::grizzly_bears::register,
         arcana_cards::lea::llanowar_elves::register,
+        arcana_cards::lrw::faerie_tauntings::register,
+        arcana_cards::ltc::gwaihir_greatest_of_the_eagles::register,
+        arcana_cards::ltr::elanor_gardner::register,
         arcana_cards::m14::guardian_of_the_ages::register,
+        arcana_cards::m14::witchstalker::register,
         arcana_cards::m15::feast_on_the_fallen::register,
+        arcana_cards::m20::knight_of_the_ebon_legion::register,
+        arcana_cards::m21::basri_s_lieutenant::register,
         arcana_cards::mat::samut_vizier_of_naktamun::register,
         arcana_cards::me3::rasputin_dreamweaver::register,
+        arcana_cards::me4::urza_s_miter::register,
+        arcana_cards::mh2::glorious_enforcer::register,
+        arcana_cards::mh3::conduit_goblin::register,
+        arcana_cards::mic::liliana_s_devotee::register,
+        arcana_cards::moc::acclaimed_contender::register,
         arcana_cards::mom::botanical_brawler::register,
         arcana_cards::mom::fairgrounds_trumpeter::register,
+        arcana_cards::ncc::angelic_sleuth::register,
+        arcana_cards::ody::mad_dog::register,
+        arcana_cards::onc::contaminant_grafter::register,
+        arcana_cards::one::malcator_purity_overseer::register,
+        arcana_cards::ons::thoughtbound_primoc::register,
+        arcana_cards::rex::compy_swarm::register,
         arcana_cards::rix::paladin_of_atonement::register,
+        arcana_cards::s40k::lictor::register,
+        arcana_cards::snc::celestial_regulator::register,
         arcana_cards::soc::relic_retriever::register,
         arcana_cards::som::tunnel_ignus::register,
         arcana_cards::tdc::scourge_of_the_throne::register,
         arcana_cards::tdm::host_of_the_hereafter::register,
+        arcana_cards::tmt::lord_dregg_insect_invader::register,
+        arcana_cards::tor::fiery_temper::register,
+        arcana_cards::vow::courier_bat::register,
         arcana_cards::vow::skulking_killer::register,
         arcana_cards::who::thijarian_witness::register,
+        arcana_cards::woe::discerning_financier::register,
+        arcana_cards::woe::lady_of_laughter::register,
+        arcana_cards::woe::tenacious_tomeseeker::register,
     ] {
         register(&mut reg);
     }
@@ -107,6 +164,8 @@ fn loses_a(s: &mut GameState, reg: &CardRegistry, p: PlayerId, name: &str) {
 fn hurt(s: &mut GameState, p: PlayerId, amount: u32) {
     Effect::DealDamage { source: NULL_OBJECT_ID, target: DamageTarget::Player(p), amount }.execute(s);
 }
+
+fn gains(s: &mut GameState, p: PlayerId, amount: u32) { Effect::GainLife { player: p, amount }.execute(s) }
 
 fn plus(s: &mut GameState, id: ObjectId, count: u32) {
     Effect::AddCounters { target: id, kind: CounterKind::PlusOnePlusOne, count }.execute(s);
@@ -245,6 +304,58 @@ const CASES: &[Case] = &[
         // Tapped on the opponent's turn, it is untapped only after its
         // controller's turn has begun.
         |s, _, id| { s.objects.get_mut(id).unwrap().status.tapped = true; }, nothing),
+    // Life gained and lost: the total counts, and four is not three.
+    this_turn("Angelic Accord", |s, _, _| gains(s, 0, 3), |s, _, _| { gains(s, 0, 3); gains(s, 0, 1) }),
+    this_turn("Syndicate Heavy", |s, _, _| { gains(s, 0, 3); gains(s, 1, 4) }, |s, _, _| gains(s, 0, 4)),
+    this_turn("Gwaihir, Greatest of the Eagles", |s, _, _| gains(s, 0, 2), |s, _, _| gains(s, 0, 3)),
+    this_turn("Knight of the Ebon Legion", |s, _, _| { hurt(s, 0, 3); hurt(s, 1, 3) }, |s, _, _| hurt(s, 0, 4)),
+    this_turn("Y'shtola, Night's Blessed", |s, _, _| { hurt(s, 0, 3); hurt(s, 1, 3) }, |s, _, _| hurt(s, 1, 4)),
+    // Something left the battlefield.
+    this_turn("Insatiable Skittermaw", a_land_goes, a_creature_dies),
+    this_turn("Interceptor Mechan", a_land_goes, a_creature_dies),
+    this_turn("Lord Dregg, Insect Invader", a_creature_dies, a_land_goes),
+    this_turn("Pegasus Guardian", a_creature_dies, a_land_goes),
+    this_turn("Lulu, Loyal Hollyphant", a_creature_dies, a_land_goes),
+    this_turn("Compy Swarm", a_land_goes, a_creature_dies),
+    this_turn("Liliana's Devotee", a_land_goes, a_creature_dies),
+    this_turn("Death-Priest of Myrkul", a_land_goes, a_creature_dies),
+    this_turn("Wardens of the Cycle", a_land_goes, a_creature_dies),
+    this_turn("Elanor Gardner", a_creature_dies, |s, _, _| {
+        Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Food, count: 1 }.execute(s);
+        let food = s.objects.objects_in_zone(Zone::Battlefield).find(|o| o.is_token).unwrap().id;
+        Effect::SacrificePermanent { target: food }.execute(s);
+    }),
+    // Something entered.
+    this_turn("Lady of Laughter",
+        |s, r, _| { enters(s, r, 0, BEAR); enters(s, r, 0, FOREST); enters(s, r, 1, BEAR); },
+        |s, r, _| { enters(s, r, 0, BEAR); enters(s, r, 0, BEAR); }),
+    this_turn("Malcator, Purity Overseer",
+        |s, r, _| { for _ in 0..2 { enters(s, r, 0, THOPTER); } enters(s, r, 0, BEAR); },
+        |s, r, _| for _ in 0..3 { enters(s, r, 0, THOPTER); }),
+    this_turn("Wandering Troubadour",
+        |s, r, _| { enters(s, r, 0, BEAR); enters(s, r, 1, FOREST); }, |s, r, _| { enters(s, r, 0, FOREST); }),
+    this_turn("Wary Farmer",
+        |s, r, _| { enters(s, r, 1, BEAR); enters(s, r, 0, FOREST); }, |s, r, _| { enters(s, r, 0, BEAR); }),
+    // The rest of the turn.
+    this_turn("Mad Dog", |s, _, id| {
+        Effect::ChangeControl { target: id, new_controller: 1 }.execute(s);
+        Effect::ChangeControl { target: id, new_controller: 0 }.execute(s);
+    }, nothing),
+    this_turn("Contaminant Grafter", |s, _, _| s.player_mut(1).poison_counters = 2, |s, _, _| s.player_mut(1).poison_counters = 3),
+    this_turn("Lord Jyscal Guado",
+        |s, r, _| { let id = has(s, r, 0, FOREST); plus(s, id, 1) },
+        |s, r, _| { let id = has(s, r, 0, BEAR); plus(s, id, 1) }),
+    // At the beginning of combat.
+    this_turn("Glorious Enforcer", nothing, |s, _, _| gains(s, 0, 1)),
+    this_turn("Serah Farron",
+        |s, r, _| { has(s, r, 0, "Mad Dog"); has(s, r, 0, "Elanor Gardner"); },
+        |s, r, _| { has(s, r, 0, "Lord Jyscal Guado"); has(s, r, 0, "Elanor Gardner"); }),
+    this_turn("Eccentric Apprentice", nothing, |s, _, _| s.player_mut(0).dungeons_completed = 1),
+    // At the next upkeep of player 0.
+    later("Discerning Financier", 3, |s, r, _| { has(s, r, 0, FOREST); has(s, r, 1, FOREST); }, |s, r, _| { has(s, r, 1, FOREST); }),
+    later("Thoughtbound Primoc", 3,
+        |s, r, _| { has(s, r, 0, WIZARD); has(s, r, 1, WIZARD); }, |s, r, _| { has(s, r, 1, WIZARD); }),
+    later("Wild Dogs", 3, nothing, |s, _, _| gains(s, 1, 1)),
 ];
 
 #[test]
@@ -543,4 +654,363 @@ fn the_killer_wants_a_creature_alone() {
         let left = s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.controller == 1).count();
         assert_eq!((left, s.objects.get(bear).is_none() && !alone), (if alone { 0 } else { 2 }, false));
     }
+}
+
+// --- What the condition lets happen, for cards that needed more than one.
+
+/// The abilities of `card` as it enters after `happens`.
+fn as_it_enters(reg: &CardRegistry, card: &str, happens: Happens) -> (GameState, usize) {
+    let mut s = turn_of(reg, 0);
+    happens(&mut s, reg, NULL_OBJECT_ID);
+    let id = enters(&mut s, reg, 0, card);
+    settle(s, reg, id)
+}
+
+#[test]
+fn an_entering_creature_asks_what_came_before() {
+    let reg = registry();
+    let a_wizard_is_buried: Happens = |s, r, _| { put(s, r, 0, Zone::Graveyard(0), BEAR); };
+    let cases: [(&str, Happens, Happens); 4] = [
+        ("Lictor", |s, r, _| { has(s, r, 1, BEAR); enters(s, r, 0, BEAR); }, |s, r, _| { enters(s, r, 1, BEAR); }),
+        ("Loyal Warhound", nothing, |s, r, _| { has(s, r, 1, FOREST); }),
+        ("Acclaimed Contender", nothing, |s, r, _| { has(s, r, 0, "Tenacious Tomeseeker"); }),
+        ("Courier Bat", a_wizard_is_buried, |s, r, _| { put(s, r, 0, Zone::Graveyard(0), BEAR); gains(s, 0, 1) }),
+    ];
+    for (card, no, yes) in cases {
+        assert_eq!(as_it_enters(&reg, card, no).1, 0, "{card}");
+        assert_eq!(as_it_enters(&reg, card, yes).1, 1, "{card}");
+    }
+    let (s, _) = as_it_enters(&reg, "Lictor", |s, r, _| { enters(s, r, 1, BEAR); });
+    assert_eq!(tokens(&s, 0), 1);
+    let (s, _) = as_it_enters(&reg, "Courier Bat", |s, r, _| { put(s, r, 0, Zone::Graveyard(0), BEAR); gains(s, 0, 1) });
+    assert_eq!(hand(&s, 0), 1);
+}
+
+/// Acclaimed Contender finds a legendary artifact as well as a Knight, and no
+/// other artifact or legend.
+#[test]
+fn the_contender_finds_either_kind() {
+    let reg = registry();
+    for (card, found) in [("Tenacious Tomeseeker", 1), ("Mox Amber", 1), (THOPTER, 0), ("Elanor Gardner", 0)] {
+        let mut s = turn_of(&reg, 0);
+        has(&mut s, &reg, 0, "Tenacious Tomeseeker");
+        let top = put(&mut s, &reg, 0, Zone::Library(0), card);
+        s.player_mut(0).library_top_to_bottom.retain(|id| *id != top);
+        s.player_mut(0).library_top_to_bottom.insert(0, top);
+        let id = enters(&mut s, &reg, 0, "Acclaimed Contender");
+        let (s, _) = settle(s, &reg, id);
+        assert_eq!(hand(&s, 0), found, "{card}");
+    }
+}
+
+/// Erg Raiders: no damage on the turn they come under your control, or if they
+/// attacked.
+#[test]
+fn the_raiders_want_to_attack() {
+    let reg = registry();
+    for (new, attacks, life) in [(false, false, 18), (true, false, 20), (false, true, 20)] {
+        let mut s = turn_of(&reg, 0);
+        let id = if new { enters(&mut s, &reg, 0, "Erg Raiders") } else { has(&mut s, &reg, 0, "Erg Raiders") };
+        if attacks { s = attack(s, &reg, &[id]); }
+        let turn = s.turn.turn_number;
+        let (s, _) = play_until(s, &reg, id, |s| s.turn.turn_number > turn);
+        assert_eq!(s.player(0).life, life, "new: {new}, attacks: {attacks}");
+    }
+}
+
+/// Compy Swarm's copy enters tapped, and it is a copy: it has the ability.
+#[test]
+fn the_swarm_copies_itself_tapped() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Compy Swarm");
+    loses_a(&mut s, &reg, 1, BEAR);
+    let turn = s.turn.turn_number;
+    let (s, _) = play_until(s, &reg, id, |s| s.turn.turn_number > turn);
+    let copy = s.objects.objects_in_zone(Zone::Battlefield).find(|o| o.is_token).expect("a copy");
+    assert!(copy.is_tapped() && copy.card_id == s.objects.get(id).unwrap().card_id);
+}
+
+/// "Whenever one or more Dragons you control attack an opponent": once for two
+/// Dragons. And only a creature that had to attack is worth a card.
+#[test]
+fn firkraag_goads_once_and_draws_for_the_goaded() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Firkraag, Cunning Instigator");
+    let other = has(&mut s, &reg, 0, "Scourge of the Throne");
+    let bear = has(&mut s, &reg, 1, BEAR);
+    s.player_mut(1).life = 15;
+    let (s, fired) = play_until(attack(s, &reg, &[id, other]), &reg, id, |s| s.turn.step == Step::EndCombat);
+    assert_eq!((fired, counters(&s, id)), (1, 0));
+    assert!(s.must_attack(bear));
+
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Firkraag, Cunning Instigator");
+    let bear = has(&mut s, &reg, 0, BEAR);
+    Effect::Goad { target: bear, goader: 1, duration: Duration::EndOfTurn }.execute(&mut s);
+    let before = hand(&s, 0);
+    let (s, _) = play_until(attack(s, &reg, &[bear]), &reg, id, combat_is_over);
+    assert_eq!((counters(&s, id), hand(&s, 0) - before), (1, 1));
+}
+
+/// "Whenever one or more creatures you control deal combat damage": once.
+#[test]
+fn the_grafter_proliferates_once() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Contaminant Grafter");
+    let bears = [has(&mut s, &reg, 0, BEAR), has(&mut s, &reg, 0, BEAR)];
+    plus(&mut s, bears[0], 1);
+    let (s, fired) = play_until(attack(s, &reg, &bears), &reg, id, combat_is_over);
+    assert_eq!((fired, counters(&s, bears[0])), (1, 2));
+}
+
+/// Waterspout Warden: "another creature", so not itself.
+#[test]
+fn the_warden_flies_with_company() {
+    let reg = registry();
+    for (company, flies) in [(false, false), (true, true)] {
+        let mut s = turn_of(&reg, 0);
+        let id = enters(&mut s, &reg, 0, "Waterspout Warden");
+        Effect::GrantKeyword { target: id, keyword: KeywordAbility::Haste, duration: Duration::EndOfTurn }.execute(&mut s);
+        if company { enters(&mut s, &reg, 0, BEAR); }
+        let (s, _) = play_until(attack(s, &reg, &[id]), &reg, id, |s| s.turn.step == Step::EndCombat);
+        assert_eq!(s.has_keyword(id, &KeywordAbility::Flying), flies);
+    }
+}
+
+/// Majestic Myriarch has what its fellows have, in each combat.
+#[test]
+fn the_myriarch_shares_keywords() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 1);
+    let id = has(&mut s, &reg, 0, "Majestic Myriarch");
+    has(&mut s, &reg, 0, THOPTER);
+    has(&mut s, &reg, 0, "Insatiable Skittermaw");
+    has(&mut s, &reg, 1, "Kavaron Skywarden");
+    let (s, _) = play_until(s, &reg, id, |s| s.turn.step == Step::BeginCombat);
+    let has = [KeywordAbility::Flying, KeywordAbility::Menace, KeywordAbility::Reach].map(|k| s.has_keyword(id, &k));
+    assert_eq!(has, [true, true, false]);
+}
+
+// --- What the ability needs to know about another object.
+
+#[test]
+fn a_departed_permanent_is_known_by_its_counters() {
+    let reg = registry();
+    for (card, any_kind) in [("Angelic Sleuth", true), ("Basri's Lieutenant", false)] {
+        for (kind, fires) in [(None, false), (Some(CounterKind::Stun), any_kind), (Some(CounterKind::PlusOnePlusOne), true)] {
+            let mut s = turn_of(&reg, 0);
+            let id = has(&mut s, &reg, 0, card);
+            let bear = has(&mut s, &reg, 0, BEAR);
+            if let Some(kind) = kind { Effect::AddCounters { target: bear, kind, count: 1 }.execute(&mut s); }
+            dies(&mut s, bear);
+            let (s, fired) = settle(s, &reg, id);
+            assert_eq!((fired, tokens(&s, 0)), (usize::from(fires), usize::from(fires)), "{card}, {kind:?}");
+        }
+    }
+}
+
+#[test]
+fn the_miter_ignores_a_sacrifice() {
+    let reg = registry();
+    for sacrificed in [true, false] {
+        let mut s = turn_of(&reg, 0);
+        let id = has(&mut s, &reg, 0, "Urza's Miter");
+        let thopter = has(&mut s, &reg, 0, THOPTER);
+        if sacrificed { Effect::SacrificePermanent { target: thopter }.execute(&mut s); } else { dies(&mut s, thopter); }
+        assert_eq!(settle(s, &reg, id).1, usize::from(!sacrificed));
+    }
+}
+
+#[test]
+fn anje_untaps_for_madness() {
+    let reg = registry();
+    for (card, fires) in [(BEAR, 0), ("Fiery Temper", 1)] {
+        let mut s = turn_of(&reg, 0);
+        let id = has(&mut s, &reg, 0, "Anje Falkenrath");
+        put(&mut s, &reg, 0, Zone::Hand(0), card);
+        Effect::Discard { player: 0, count: 1, choice: DiscardChoice::ControllerChooses }.execute(&mut s);
+        assert_eq!(settle(s, &reg, id).1, fires, "{card}");
+    }
+}
+
+/// Xira: no second egg on the same creature, and the egg hatches as it dies.
+#[test]
+fn xira_lays_one_egg_on_each() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Xira, the Golden Sting");
+    let bear = has(&mut s, &reg, 1, BEAR);
+    let (s, fired) = play_until(attack(s, &reg, &[id]), &reg, id, combat_is_over);
+    assert_eq!(fired, 1);
+    let (s, _) = play_until(s, &reg, id, |s| s.turn.turn_number == 3 && s.turn.phase == Phase::PreCombatMain);
+    let (mut s, fired) = play_until(attack(s, &reg, &[id]), &reg, id, combat_is_over);
+    assert_eq!(fired, 0, "the only other creature has an egg on it");
+    let before = hand(&s, 0);
+    dies(&mut s, bear);
+    let (s, _) = settle(s, &reg, id);
+    assert_eq!((hand(&s, 0) - before, tokens(&s, 0)), (1, 1));
+}
+
+// --- Whose turn it is.
+
+/// Player `caster` casts Ornithopter in player `turn`'s main phase, with `card`
+/// on player 0's side.
+fn a_thopter_is_cast(reg: &CardRegistry, card: &str, spell: &str, turn: PlayerId, caster: PlayerId) -> (GameState, usize, ObjectId) {
+    let mut s = turn_of(reg, turn);
+    let id = has(&mut s, reg, 0, card);
+    let spell = put(&mut s, reg, caster, Zone::Hand(caster), spell);
+    mana(&mut s, caster);
+    s.priority.give_to(caster);
+    let s = act(s, reg, |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell));
+    let (s, fired) = play_until(s, reg, id, |_| true);
+    (s, fired, id)
+}
+
+#[test]
+fn a_spell_is_cast_on_someones_turn() {
+    let reg = registry();
+    // The printed colors of these flash creatures and instants matter to one card.
+    for (card, spell, turn, caster, fires) in [
+        ("Glademuse", "Fiery Temper", 0, 1, 1), ("Glademuse", "Fiery Temper", 1, 1, 0),
+        ("Glademuse", "Fiery Temper", 1, 0, 1),
+        ("Faerie Tauntings", "Fiery Temper", 0, 0, 0), ("Faerie Tauntings", "Fiery Temper", 1, 0, 1),
+        ("Witchstalker", "Fiery Temper", 0, 1, 0), ("Witchstalker", "Dark Ritual", 0, 1, 1),
+        ("Witchstalker", "Dark Ritual", 1, 1, 0), ("Witchstalker", "Dark Ritual", 0, 0, 0),
+    ] {
+        let (_, fired, _) = a_thopter_is_cast(&reg, card, spell, turn, caster);
+        assert_eq!(fired, fires, "{card}: player {caster} casts {spell} on player {turn}'s turn");
+    }
+}
+
+/// Raff: two untapped creatures, or no card.
+#[test]
+fn raff_taps_two_to_draw() {
+    let reg = registry();
+    for (bears, tapped, drawn) in [(0, 0, 0), (2, 2, 1)] {
+        let mut s = turn_of(&reg, 0);
+        let id = has(&mut s, &reg, 0, "Raff, Weatherlight Stalwart");
+        for _ in 0..bears { has(&mut s, &reg, 0, BEAR); }
+        let spell = put(&mut s, &reg, 0, Zone::Hand(0), "Dark Ritual");
+        mana(&mut s, 0);
+        let s = act(s, &reg, |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell));
+        let (s, _) = play_until(s, &reg, id, |_| true);
+        let now = s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_tapped()).count();
+        assert_eq!((now, hand(&s, 0)), (tapped, drawn), "{bears} bears");
+    }
+}
+
+// --- Effects the notes had called impossible.
+
+#[test]
+fn seizures_can_be_paid_for() {
+    let reg = registry();
+    for (pays, life) in [(false, 17), (true, 20)] {
+        let mut s = turn_of(&reg, 0);
+        let bear = has(&mut s, &reg, 1, BEAR);
+        let id = has(&mut s, &reg, 0, "Seizures");
+        Effect::Attach { equipment_or_aura: id, target: bear }.execute(&mut s);
+        if pays { mana(&mut s, 1); }
+        Effect::Tap { target: bear }.execute(&mut s);
+        let (s, fired) = settle(s, &reg, id);
+        assert_eq!((fired, s.player(1).life), (1, life), "pays: {pays}");
+    }
+}
+
+#[test]
+fn the_regulator_holds_it_down_with_a_counter() {
+    let reg = registry();
+    for n in [0, 1] {
+        let mut s = turn_of(&reg, 0);
+        let bear = has(&mut s, &reg, 1, BEAR);
+        let mine = has(&mut s, &reg, 0, BEAR);
+        if n > 0 { plus(&mut s, mine, n); }
+        let id = enters(&mut s, &reg, 0, "Celestial Regulator");
+        let (s, _) = settle(s, &reg, id);
+        let bear = s.objects.get(bear).unwrap();
+        assert_eq!((bear.is_tapped(), bear.count_counters(CounterKind::Stun)), (true, n));
+    }
+}
+
+#[test]
+fn conduit_goblin_pays_energy() {
+    let reg = registry();
+    for (energy, power) in [(0, 2), (1, 3)] {
+        let mut s = turn_of(&reg, 0);
+        let id = has(&mut s, &reg, 0, "Conduit Goblin");
+        let bear = has(&mut s, &reg, 0, BEAR);
+        s.player_mut(0).energy = energy;
+        let (s, _) = play_until(s, &reg, id, |s| s.turn.step == Step::BeginCombat);
+        assert_eq!((script::power_of(&s, bear), s.player(0).energy), (power, 0));
+    }
+}
+
+/// Unruly Krasis: Adapt 3 once, and its power shared with another attacker.
+#[test]
+fn the_krasis_adapts_once() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Unruly Krasis");
+    let bear = has(&mut s, &reg, 0, BEAR);
+    for _ in 0..2 {
+        mana(&mut s, 0);
+        s = act(s, &reg, |a| matches!(a, Action::ActivateAbility { source, .. } if *source == id));
+        s = play_until(s, &reg, id, |_| true).0;
+        assert_eq!(counters(&s, id), 3);
+    }
+    let (s, _) = play_until(attack(s, &reg, &[id]), &reg, id, |s| s.turn.step == Step::EndCombat);
+    assert_eq!(script::power_of(&s, bear), 7);
+}
+
+/// Thoughtbound Primoc and Wild Dogs go to whoever has the most.
+#[test]
+fn they_go_to_whoever_has_the_most() {
+    let reg = registry();
+    for card in ["Thoughtbound Primoc", "Wild Dogs"] {
+        let mut s = turn_of(&reg, 1);
+        let id = has(&mut s, &reg, 0, card);
+        has(&mut s, &reg, 1, WIZARD);
+        gains(&mut s, 1, 1);
+        let (s, _) = play_until(s, &reg, id, |s| s.turn.active_player == 0 && s.turn.phase == Phase::PreCombatMain);
+        assert_eq!(s.objects.get(id).unwrap().controller, 1, "{card}");
+    }
+}
+
+#[test]
+fn the_financier_gives_a_treasure_away() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Discerning Financier");
+    Effect::CreateCommodityToken { controller: 0, kind: CommodityToken::Treasure, count: 1 }.execute(&mut s);
+    mana(&mut s, 0);
+    let s = act(s, &reg, |a| matches!(a, Action::ActivateAbility { source, .. } if *source == id));
+    let (s, _) = play_until(s, &reg, id, |_| true);
+    assert_eq!((tokens(&s, 0), tokens(&s, 1), hand(&s, 0)), (0, 1, 1));
+}
+
+/// Serah Farron: the first legendary creature spell of the turn costs {2}
+/// less, and Crystallized Serah helps legendary creatures.
+#[test]
+fn serah_helps_the_first_legend_and_then_all() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Serah Farron");
+    let legends = [0, 1].map(|_| put(&mut s, &reg, 0, Zone::Hand(0), "Elanor Gardner"));
+    // Elanor costs {3}{G}.
+    s.player_mut(0).mana_pool.add_mana(ManaColor::Green, 2, 0);
+    let casts = |s: &GameState, card| legal_actions(s, &reg).iter()
+        .any(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == card));
+    assert!(casts(&s, legends[0]));
+    let s = act(s, &reg, |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == legends[0]));
+    let (mut s, _) = play_until(s, &reg, id, |_| true);
+    s.player_mut(0).mana_pool.add_mana(ManaColor::Green, 2, 0);
+    s.priority.give_to(0);
+    assert!(!casts(&s, legends[1]), "the second is at full price");
+    let elanor = on_the_battlefield(&s, &reg, "Elanor Gardner").unwrap();
+    has(&mut s, &reg, 0, "Lord Jyscal Guado");
+    let (s, _) = play_until(s, &reg, id, |s| s.turn.step == Step::EndCombat);
+    assert_eq!(s.objects.get(id).unwrap().visible_face, 1);
+    assert_eq!(script::power_of(&s, elanor), 4);
 }

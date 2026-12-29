@@ -56,7 +56,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// "if you had a land enter the battlefield under your control this turn"
 fn if_a_land_entered(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
-    conditions::entered_this_turn(s, you, &ObjectFilter::permanent().with_types(TypeLine::LAND.into()))
+    conditions::entered_this_turn(s, you, &ObjectFilter::permanent()
+        .with_types(TypeLine::LAND.into()).controlled_by(ControllerConstraint::You))
 }
 
 fn on_end_step_venture(

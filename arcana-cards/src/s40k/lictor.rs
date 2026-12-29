@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 /// "if a creature entered the battlefield under an opponent's control this
 /// turn"
 fn if_an_opponents_creature_entered(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
-    script::opponents(s, you).into_iter().any(|p| conditions::entered_this_turn(s, p, &ObjectFilter::creature()))
+    conditions::entered_this_turn(s, you, &ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent))
 }
 
 /// "…create a 3/3 green Tyranid Warrior creature token with trample."
