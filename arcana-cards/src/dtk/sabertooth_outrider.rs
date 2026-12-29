@@ -5,20 +5,19 @@
 //! total power 8 or greater, this creature gains first strike until end of turn."
 //!
 //! Formidable is not a keyword (it's an ability word). The attacks trigger and
-//! its first-strike payoff are wired. The "total power 8 or greater" intervening-
-//! if has no total-power condition helper available, so the gate is GAP'd (left
-//! None) — the first strike currently fires on every attack.
+//! its first-strike payoff are wired.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,15 +44,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
-            // GAP: intervening-if "if creatures you control have total power 8 or
-            // greater" — no total-power condition helper; gate omitted.
-            intervening_if: None,
+            intervening_if: Some(if_formidable),
             effect: gain_first_strike,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "if creatures you control have total power 8 or greater"
+fn if_formidable(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::formidable(s, you)
 }
 
 fn gain_first_strike(

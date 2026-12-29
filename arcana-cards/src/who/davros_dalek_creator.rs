@@ -7,10 +7,11 @@
 //!  Then each opponent who lost 3 or more life this turn faces a villainous
 //!  choice — You draw a card, or that player discards a card."
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
@@ -42,14 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // "At the beginning of your end step, create a 3/3 black Dalek
-            // artifact creature token with menace [if an opponent lost 3+ life
-            // this turn]."
-            // GAP: the "if an opponent lost 3 or more life this turn" intervening-
-            // if gate is not in the blessed conditions surface, so the token is
-            // created every end step. The "villainous choice" follow-up clause
-            // (each qualifying opponent: you draw, or they discard) is also
-            // omitted — there is no blessed villainous-choice effect.
+            // No intervening "if": the ability always triggers, and looks at
+            // the life lost as it resolves.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
@@ -57,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     whose: ControllerConstraint::You,
                 },
                 intervening_if: None,
-                effect: make_dalek,
+                effect: dalek_and_choices,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -65,11 +60,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn make_dalek(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+fn dalek_and_choices(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let losers: Vec<_> = script::opponents(state, trig.controller).into_iter()
+        .filter(|&p| script::life_lost_this_turn(state, p) >= 3)
+        .collect();
+    if losers.is_empty() { return Vec::new(); }
     let dalek = reg.interner().lookup("Dalek").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dalek);
-    vec![Effect::CreateToken {
+    let mut effects = vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
             name: dalek,
@@ -81,5 +80,13 @@ fn make_dalek(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
             keywords: vec![KeywordAbility::Menace],
             abilities: vec![],
         },
-    }]
+    }];
+    effects.extend(losers.into_iter().map(|p| Effect::ChooseOne {
+        chooser: p,
+        options: vec![
+            ("Davros's controller draws a card".into(), Effect::DrawCards { player: trig.controller, count: 1 }),
+            ("You discard a card".into(), Effect::Discard { player: p, count: 1, choice: DiscardChoice::ControllerChooses }),
+        ],
+    }));
+    effects
 }

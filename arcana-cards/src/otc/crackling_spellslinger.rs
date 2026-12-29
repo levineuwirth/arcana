@@ -10,7 +10,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -39,9 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: "if you cast it" cast-from-stack intervening condition is
-                // not in the conditions catalog.
+                trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
                 intervening_if: None,
                 effect: grant_storm,
                 trigger_zones: vec![Zone::Battlefield],

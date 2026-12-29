@@ -4,16 +4,18 @@
 //! attacks, if your team controls another Warrior, this creature gains first
 //! strike until end of turn."
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::script;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,14 +41,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
-                // intervening_if: "if your team controls another Warrior" — GAP: intervening-if not supported
-                intervening_if: None,
+                intervening_if: Some(if_another_warrior),
                 effect: gain_first_strike,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if your team controls another Warrior": without teammates, you do
+fn if_another_warrior(s: &GameState, src: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
+    conditions::you_control_others_at_least(s, src, you, &script::subtype_filter(reg, "Warrior"), 1)
 }
 
 fn gain_first_strike(

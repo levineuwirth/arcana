@@ -6,20 +6,25 @@
 //!   it, draw a card.
 //! * {4}{G}{U}: Adapt 4. (If this creature has no +1/+1 counters on it, put four
 //!   +1/+1 counters on it.)
-//! * Each creature you control with a +1/+1 counter on it has trample. (static — GAP)
+//! * Each creature you control with a +1/+1 counter on it has trample.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,20 +44,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        // GAP: static "Each creature you control with a +1/+1 counter on it has trample"
-        // — counter-conditioned continuous keyword grant has no static primitive here.
         ..Default::default()
     };
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter {
+                    has_counter: Some(CounterKind::PlusOnePlusOne),
+                    ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                },
+                KeywordAbility::Trample,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: intervening-if "if you control another creature with a +1/+1
-                // counter on it" — no conditions:: helper for a counter-bearing-creature
-                // board predicate; fires unconditionally.
-                intervening_if: None,
+                intervening_if: Some(if_another_has_a_counter),
                 effect: etb_draw,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -73,6 +82,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: adapt_4,
             }),
     )
+}
+
+/// "if you control another creature with a +1/+1 counter on it"
+fn if_another_has_a_counter(s: &GameState, src: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    let filter = ObjectFilter {
+        has_counter: Some(CounterKind::PlusOnePlusOne),
+        ..ObjectFilter::creature()
+    };
+    conditions::you_control_others_at_least(s, src, you, &filter, 1)
 }
 
 fn etb_draw(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

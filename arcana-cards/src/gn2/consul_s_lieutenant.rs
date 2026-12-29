@@ -7,16 +7,13 @@
 //! * "Renown 1" — keyword (parametrized, usable as `Renown(1)`).
 //! * "Whenever this creature attacks, if it's renowned, other attacking
 //!   creatures you control get +1/+1 until end of turn." — a SelfAttacks
-//!   trigger. The "if it's renowned" intervening-if has no demonstrated
-//!   `conditions::` predicate, so it is GAP'd (intervening_if: None) and
-//!   the trigger fires unconditionally. The pump applies +1/+1 to every
-//!   attacking creature you control (the "other" / non-self exclusion is
-//!   a documented fidelity gap).
+//!   trigger with an intervening "if".
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -24,7 +21,7 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -49,12 +46,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP (intervening-if): "if it's renowned" has no available
-            // conditions:: predicate, so the trigger fires unconditionally.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
-                intervening_if: None,
+                intervening_if: Some(if_renowned),
                 effect: pump_attackers,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -63,18 +58,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if it's renowned"
+fn if_renowned(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_is_renowned(s, src)
+}
+
 fn pump_attackers(
     state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let ids = script::ids_matching(
+    let mut ids = script::ids_matching(
         state,
         &ObjectFilter::creature()
             .controlled_by(ControllerConstraint::You)
             .attacking_only(),
         trig.controller,
     );
+    ids.retain(|&id| id != trig.source);
     vec![Effect::ForEach {
         targets: ids,
         effect: Box::new(Effect::Pump {

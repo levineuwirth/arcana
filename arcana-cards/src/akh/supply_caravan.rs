@@ -60,25 +60,10 @@ fn iif_control_tapped_creature(state: &GameState, _source: ObjectId, you: Player
 }
 
 fn etb_warrior_token(
-    state: &GameState,
+    _state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: intervening-if "if you control a tapped creature" not modeled as engine
-    // intervening_if — approximating by checking at resolution time
-    let tapped_count = {
-        use arcana_core::targets::ControllerConstraint;
-        arcana_core::script::count_matching(
-            state,
-            &ObjectFilter::creature()
-                .controlled_by(ControllerConstraint::You)
-                .tapped_only(),
-            trig.controller,
-        )
-    };
-    if tapped_count == 0 {
-        return Vec::new();
-    }
     let warrior = reg.interner().lookup("Warrior")
         .expect("Warrior interned during register()");
     let mut token_subtypes = SubtypeSet::default();
