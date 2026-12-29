@@ -5,13 +5,13 @@
 //! "Vibro-Shock Gauntlets — When Shocker enters, he deals 2 damage to
 //!  target creature and 2 damage to that creature's controller."
 //!
-//! The conditional "during your turn, has first strike" static is not
-//! expressible (GAP). The ETB damage ability is a targeted trigger.
+//! The ETB damage ability is a targeted trigger.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -34,10 +34,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(rogue);
     subtypes.0.insert(villain);
 
-    // GAP: "During your turn, Shocker has first strike." — a conditional
-    // turn-gated continuous keyword grant on itself is not expressible
-    // with the available primitives.
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{R}{R}").expect("valid cost")),
@@ -51,7 +47,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,

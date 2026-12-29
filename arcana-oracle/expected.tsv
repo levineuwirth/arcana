@@ -1259,11 +1259,6 @@ scenarios/cards/insolence.yaml	triggers-however-enchanted-creature-becomes-tappe
 scenarios/cards/inspiration-from-beyond.yaml	flashback-from-graveyard	unsupported	adapter	cast.using
 scenarios/cards/inspiring-call.yaml	counter-added-after-resolution-does-not-grant-indestructible	fail	card	A1.5mr: fdn/inspiring_call.rs grants the keyword through a filter that is asked all turn, so a creature that gets its counter after the spell is included (CR 611.2c)
 scenarios/cards/inspiring-call.yaml	indestructible-remains-after-losing-all-counters	fail	untriaged	step 3 expect: ramos counters is {PlusOnePlusOne: 4}, not +1/+1: 5
-scenarios/cards/inspiring-paladin.yaml	does-not-grant-first-strike-to-opponents-creatures	fail	untriaged	step 0 expect: paladin lacks first strike
-scenarios/cards/inspiring-paladin.yaml	gaining-first-strike-after-first-strike-damage-still-deals-regular-damage	fail	untriaged	step 2 expect: bob has 15 life, not 17
-scenarios/cards/inspiring-paladin.yaml	grants-first-strike-to-own-creatures-with-plus-one-counters	fail	untriaged	step 0 expect: cub lacks first strike
-scenarios/cards/inspiring-paladin.yaml	has-first-strike-during-your-turn	fail	untriaged	step 0 expect: paladin lacks first strike
-scenarios/cards/inspiring-paladin.yaml	losing-first-strike-after-first-strike-damage-does-not-deal-damage-twice	fail	untriaged	step 2 expect: bob has 12 life, not 14; cub lacks first strike
 scenarios/cards/into-the-roil.yaml	kicked-also-draws-a-card	unsupported	adapter	cast.kicked
 scenarios/cards/into-the-roil.yaml	target-gains-hexproof-so-no-draw	unsupported	adapter	cast.kicked
 scenarios/cards/into-the-roil.yaml	target-leaves-so-no-draw	unsupported	adapter	cast.kicked
@@ -1880,10 +1875,6 @@ scenarios/cards/pyrotechnics.yaml	division-chosen-at-cast-and-each-target-must-r
 scenarios/cards/pyrotechnics.yaml	illegal-target-damage-is-not-redistributed	unsupported	adapter	cast.divide
 scenarios/cards/quarry-beetle.yaml	returning-land-does-not-consume-land-play	partial	untriaged	never asked for may
 scenarios/cards/quarry-beetle.yaml	returns-land-after-playing-land	partial	untriaged	never asked for may
-scenarios/cards/quick-draw-katana.yaml	bonus-turns-off-and-back-on-across-turns	fail	untriaged	step 0 expect: cub power is Some(2), not 4; cub lacks first strike
-scenarios/cards/quick-draw-katana.yaml	equip-attaches-and-moves-for-two	fail	untriaged	step 4 expect: cub power is Some(2), not 4; cub lacks first strike
-scenarios/cards/quick-draw-katana.yaml	grants-bonus-and-first-strike-during-your-turn	fail	untriaged	step 0 expect: cub power is Some(2), not 4; cub lacks first strike
-scenarios/cards/quick-draw-katana.yaml	your-turn-follows-katanas-controller	fail	untriaged	step 3 expect: cub power is Some(2), not 4; cub lacks first strike
 scenarios/cards/quicksilver-dagger.yaml	enchanted-creature-is-source-of-damage	unsupported	adapter	activate.from
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-accepts-any-counter-kinds-across-multiple-creatures	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "wurm", targets: None, pay: None, x: None })
 scenarios/cards/quilled-greatwurm.yaml	cast-from-graveyard-chooses-which-six-counters-to-remove	unsupported	adapter	choices.illegal.remove_counters
@@ -3314,7 +3305,7 @@ scenarios/core/zone-queries.yaml	union-of-the-third-path-and-master-the-way-coun
 scenarios/core/zone-queries.yaml	upkeep-intervening-if-emptying-hand-in-response-saves-imaginary-pet	fail	untriaged	step 13 expect: 1 on the stack, not 0
 scenarios/interactions/auras-equipment-and-type-changes.yaml	starlight-snare-falls-off-deanimated-vehicle-allowing-untap-unlike-animated-land	unsupported	adapter	activate.tap
 scenarios/interactions/cant-rules-and-golden-rule.yaml	giant-cindermaw-allows-life-loss-and-trigger-while-blocking-gain-triggers-and-cost-reduction	fail	untriaged	step 3 expect: alice has 24 life, not 20; 2 on the stack, not 1
-scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-lifelink-turns-on-twinblade-paladin-double-strike-mid-combat	fail	untriaged	step 0 expect: paladin lacks first strike
+scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-lifelink-turns-on-twinblade-paladin-double-strike-mid-combat	fail	untriaged	step 3 expect: paladin lacks double strike
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	first-strike-poison-sba-ends-game-before-regular-damage	unsupported	adapter	setup.player.counters
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	fynn-double-strike-triggers-in-both-combat-damage-steps	partial	adapter	player.counters
 scenarios/interactions/combat-damage-assignment-and-keywords.yaml	prevented-combat-damage-suppresses-and-reduces-greatwurm-triggers	fail	untriaged	step 6 expect: bank zone is graveyard, not battlefield; 2 on the stack, not 1

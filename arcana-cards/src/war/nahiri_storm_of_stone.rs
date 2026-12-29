@@ -4,25 +4,25 @@
 //!
 //! Static (NOT a loyalty ability): During your turn, creatures you
 //!   control have first strike and equip abilities you activate cost {1}
-//!   less to activate. GAP: a turn-gated controller-wide keyword anthem
-//!   plus an equip-cost reduction; the demonstrated builders for an
-//!   on-card static can't express either (no "during your turn" duration
-//!   gate, no cost-reduction static). Noted, not modeled.
+//!   less to activate. GAP: the equip part; no `AbilityScope` is "equip
+//!   abilities".
 //! −X: Nahiri deals X damage to target tapped creature. IMPLEMENTED via
 //!   dynamic-X loyalty (remove_loyalty_x) dealing X = loyalty paid to a
 //!   tapped-creature target.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, SupertypeSet, TypeLine};
 
@@ -44,7 +44,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                KeywordAbility::FirstStrike,
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "−X: Nahiri deals X damage to target tapped creature.".into(),
             cost: ActivationCost {
                 remove_loyalty_x: true,

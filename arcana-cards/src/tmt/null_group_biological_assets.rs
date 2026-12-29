@@ -4,16 +4,14 @@
 //! "During your turn, this creature has first strike. Whenever this
 //! creature attacks, you may discard a card. If you do, draw a card."
 //!
-//! No keyword line. "During your turn, this creature has first strike" is
-//! a conditional continuous keyword static (granted only on your turn),
-//! which is not a triggered/activated ability and not expressible here —
-//! GAP. The attack rummage IS expressible: discard a card then draw a
+//! The attack rummage: discard a card then draw a
 //! card (the "you may … if you do" loot, wrapped in a Sequence so the
 //! discard posts its choice).
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -38,12 +36,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: static — "During your turn, this creature has first strike" (conditional continuous keyword grant).
         ..Default::default()
     };
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,

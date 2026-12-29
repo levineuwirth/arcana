@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Freya Crescent — `{R}` 1/1 Legendary Rat Knight.
-//! "Jump — During your turn, Freya Crescent has flying." (conditional static — GAP)
+//! "Jump — During your turn, Freya Crescent has flying."
 //! "{T}: Add {R}. Spend this mana only to cast an Equipment spell or activate an
 //!  equip ability." (mana ability; the spend restriction is a GAP)
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -35,10 +36,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Jump — During your turn, Freya Crescent has flying." — a conditional
-    // self-static keyword grant is not expressible with the demonstrated API.
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Flying),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "{T}: Add {R}. Spend this mana only to cast an Equipment spell or activate an equip ability.".into(),
             cost: ActivationCost {
                 tap: true,

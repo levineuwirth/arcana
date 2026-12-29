@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ratcatcher Trainee // Pest Problem — `{1}{R}` 2/1 red Human Peasant.
-//! "During your turn, this creature has first strike." (static — GAP)
+//! "During your turn, this creature has first strike."
 //! Adventure face "Pest Problem" (`{2}{R}` Instant):
 //! "Create two 1/1 black Rat creature tokens with 'This token can't block.'"
 
-use arcana_core::effects::{Effect, TokenDefinition};
-use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
@@ -34,7 +34,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet::default(),
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        // GAP: "during your turn, first strike" static conditional not expressible
         ..Default::default()
     };
 
@@ -60,7 +59,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_adventure(adventure),
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_adventure(adventure),
     )
 }
 

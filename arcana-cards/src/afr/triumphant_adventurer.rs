@@ -5,15 +5,12 @@
 //! * Deathtouch → base keyword.
 //! * "Whenever this creature attacks, venture into the dungeon." →
 //!   `SelfAttacks` trigger emitting `Effect::Venture`.
-//!
-//! GAP: "During your turn, this creature has first strike." is a
-//! conditional static (gain a keyword only on your turn); the
-//! demonstrated API has no static-keyword-grant primitive on this
-//! card class, so this clause is omitted.
+//! * "During your turn, this creature has first strike."
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -43,7 +40,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
             intervening_if: None,

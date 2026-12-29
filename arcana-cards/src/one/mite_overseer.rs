@@ -2,13 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Mite Overseer — `{3}{W}` 4/2 Phyrexian Soldier with First strike.
 //! "During your turn, creature tokens you control get +1/+0 and have
-//! first strike." (static — GAP)
+//! first strike."
 //! "{3}{W/P}: Create a 1/1 colorless Phyrexian Mite artifact creature
 //! token with toxic 1 and 'This token can't block.'"
 //!
-//! First strike is a base keyword. The "during your turn, tokens get
-//! +1/+0 and have first strike" line is a conditional continuous static
-//! with no triggered/activated shape, so it is GAP'd. The activated
+//! First strike is a base keyword. The activated
 //! ability mints the Mite token (with Toxic 1 and its printed "can't block"
 //! static).
 
@@ -22,7 +20,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -49,11 +47,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "During your turn, creature tokens you control get +1/+0 and have
-    // first strike." — a conditional continuous static; no triggered/activated form.
-
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::filtered_pump(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::creature().tokens_only().controlled_by(ControllerConstraint::You),
+                    1, 0,
+                    Duration::WhileControllerTurn,
+                ),
+                ContinuousEffect::filtered_keyword(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::creature().tokens_only().controlled_by(ControllerConstraint::You),
+                    KeywordAbility::FirstStrike,
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{W/P}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\"".into(),
                 cost: ActivationCost {

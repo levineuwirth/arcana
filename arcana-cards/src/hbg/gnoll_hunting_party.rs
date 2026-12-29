@@ -2,16 +2,17 @@
 // SPDX-License-Identifier: MIT
 //! Gnoll Hunting Party — `{5}{R}` 4/4 Creature — Gnoll.
 //!
-//! All non-bone text is inexpressible with the available surface:
+//! "As long as it's your turn, Gnoll Hunting Party has first strike."
+//!
+//! Left out:
 //! * "This spell costs {1} less to cast for each creature you attacked
 //!   with this turn." — a cast cost reduction; no primitive; GAP'd.
 //! * Double team — not in the usable keyword surface; GAP'd.
-//! * "As long as it's your turn, Gnoll Hunting Party has first strike."
-//!   — a conditional static; no triggered/activated hook; GAP'd.
-//! Emitted as faithful bones only.
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -32,9 +33,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: cost reduction ({1} less per creature attacked with this
-    // turn); Double team keyword; conditional static first strike on
-    // your turn — none expressible.
-
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

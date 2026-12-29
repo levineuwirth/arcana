@@ -4,7 +4,7 @@
 //!
 //! Oracle:
 //! * During your turn, The River Warlock has flying, lifelink, and
-//!   indestructible.  (Conditional continuous static — GAP.)
+//!   indestructible.
 //! * Whenever The River Warlock attacks, you and defending player each
 //!   draw a card, then discard a card. If you discarded a card with
 //!   equal or greater mana value than the card that player discarded,
@@ -17,13 +17,11 @@
 //! look at the defender's hand, exile-until-leaves) is GAP'd: it depends
 //! on the mana values of the just-discarded cards, which there is no
 //! primitive to capture and compare at resolution time.
-//!
-//! The "During your turn, has flying/lifelink/indestructible" line is a
-//! turn-gated continuous static and is GAP'd.
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -40,9 +38,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(warlock);
 
-    // GAP: static — "During your turn, The River Warlock has flying,
-    // lifelink, and indestructible": turn-gated continuous self-static.
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{B}{R}{G}").expect("valid cost")),
@@ -57,6 +52,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::Flying),
+                    Duration::WhileControllerTurn,
+                ),
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::Lifelink),
+                    Duration::WhileControllerTurn,
+                ),
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::Indestructible),
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
