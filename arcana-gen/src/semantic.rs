@@ -1366,6 +1366,46 @@ pub fn single_graveyard_reason(oracle: &str, source: &str) -> Option<String> {
             text's `count` and `controller: None`".to_string())
 }
 
+/// `Effect::Tap`, `Effect::Transform` or `Effect::ChangeControl` on the id a
+/// return in the same function has just used (A1.5oj). An effect after a
+/// return acts on the permanent the card is once it is back (CR 400.7j), so
+/// it says "then tap it", after the card entered untapped, front face up or
+/// under its owner's control and whatever triggers on that has triggered.
+/// "Return it tapped", "transformed", "under your control" is how the card
+/// enters, which the return says.
+pub fn after_return_reason(source: &str) -> Option<String> {
+    const RETURNS: [&str; 6] = [
+        "Effect::ReturnFromGraveyardToBattlefield", "Effect::ReturnFromGraveyardWithCounters",
+        "Effect::ReturnFromGraveyardAs", "Effect::ReturnFromExileToBattlefield",
+        "Effect::ReturnFromExileUnderControl", "Effect::ReturnFromExileAs",
+    ];
+    const AFTER: [&str; 3] = ["Effect::Tap", "Effect::Transform", "Effect::ChangeControl"];
+    /// The id in `{ target: <id>` at the start of `rest`, without its `*`.
+    /// `None` when another name goes on there (`Effect::TapAll`).
+    fn target_of(rest: &str) -> Option<&str> {
+        let rest = rest.trim_start().strip_prefix('{')?.trim_start().strip_prefix("target:")?;
+        let id = rest[..rest.find([',', '}'])?].trim().trim_start_matches('*').trim();
+        (!id.is_empty()).then_some(id)
+    }
+    let clean = strip_comments(source);
+    // One function at a time: the same name in another function is another id.
+    clean.split("fn ").find_map(|body| RETURNS.iter().find_map(|name| {
+        body.match_indices(name).find_map(|(at, _)| {
+            let after = &body[at + name.len()..];
+            let id = target_of(after)?;
+            AFTER.iter().find_map(|effect| after.match_indices(effect).find_map(|(i, _)| {
+                (target_of(&after[i + effect.len()..]) == Some(id)).then(|| format!(
+                    "layer-3 after-return: `{effect} {{ target: {id} }}` follows a return of `{id}` — an \
+                     effect after a return acts on the permanent once it is back, so this is \"then tap / \
+                     transform / take control of it\". \"Return it tapped\", \"transformed\", \"under your \
+                     control\" is how the card enters: say it in the return (`Effect::ReturnFromGraveyardAs \
+                     {{ .. }}`, `Effect::ReturnFromExileAs {{ .. }}`, `tapped: true`, `transformed: true`, \
+                     `controller: Some(you)`) and drop this effect"))
+            }))
+        })
+    }))
+}
+
 /// Whose permanents a phrase or a filter is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Side { You, Opponent }
@@ -1716,6 +1756,41 @@ mod tests {
         let permanent = req(yours, "None")
             + "TargetRequirement { filter: TargetFilter::Permanent(ObjectFilter::new()), controller: None }";
         assert!(graveyard_whose_reason(&permanent).is_none());
+    }
+
+    /// How a card enters is said by the return, never by an effect after it.
+    #[test]
+    fn a_return_is_not_followed_by_how_the_card_enters() {
+        let body = |effects: &str| format!("fn resolve(entry: &StackEntry) -> Vec<Effect> {{\n    vec![{effects}]\n}}\n");
+        let back = "Effect::ReturnFromGraveyardToBattlefield { target: *id },";
+        for after in ["Effect::Tap { target: *id }", "Effect::Transform { target: id }",
+            "Effect::ChangeControl { target: *id, new_controller: entry.controller }"]
+        {
+            let reason = after_return_reason(&body(&format!("{back} {after}"))).expect(after);
+            assert!(reason.starts_with("layer-3 after-return: `Effect::T") || reason.contains("`Effect::ChangeControl {"), "{reason}");
+        }
+        // From exile, and a return that already says how the card enters.
+        for back in ["Effect::ExilePermanent { target: *id }, Effect::ReturnFromExileToBattlefield { target: *id },",
+            "Effect::ReturnFromExileAs { target: card, controller: None, tapped: true, transformed: false, counters: vec![], becomes: vec![] },"]
+        {
+            let id = if back.contains("card") { "card" } else { "*id" };
+            assert!(after_return_reason(&body(&format!("{back} Effect::Tap {{ target: {id} }}"))).is_some(), "{back}");
+        }
+        // What happens to the permanent once it is back is written after the return.
+        for after in ["Effect::GrantKeyword { target: *id, keyword: KeywordAbility::Haste, duration: Duration::EndOfTurn }",
+            "Effect::AddCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 }",
+            "Effect::ChangeControlEot { target: *id, new_controller: entry.controller }",
+            "Effect::TapAll { filter: ObjectFilter::creature() }",
+            // Another object.
+            "Effect::Tap { target: entry.source }",
+            "// Effect::Tap { target: *id }"]
+        {
+            assert_eq!(after_return_reason(&body(&format!("{back} {after}"))), None, "{after}");
+        }
+        // Before the return, and in another function.
+        assert_eq!(after_return_reason(&body(&format!("Effect::Tap {{ target: *id }}, {back}"))), None);
+        let two = body(back) + &body("Effect::Tap { target: *id }").replace("fn resolve", "fn other");
+        assert_eq!(after_return_reason(&two), None);
     }
 
     #[test]

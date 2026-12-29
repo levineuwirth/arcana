@@ -33,7 +33,7 @@ use std::process::{Command, ExitCode};
 use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
 use arcana_gen::semantic::{
-    block_this_turn_reason, cast_trigger_reason, control_aura_reason, control_for_the_turn_reason,
+    after_return_reason, block_this_turn_reason, cast_trigger_reason, control_aura_reason, control_for_the_turn_reason,
     damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
     end_of_combat_reason,
     graveyard_trigger_reason,
@@ -395,6 +395,7 @@ fn outcomes_batched<'a>(
             .or_else(|| cast_trigger_reason(&row.name, &oracle, &src))
             .or_else(|| end_of_combat_reason(&oracle, &src))
             .or_else(|| sacrifice_cost_reason(&oracle, &src))
+            .or_else(|| after_return_reason(&src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -728,6 +729,11 @@ fn verify_one(
     }
     // Layer 3t: a chosen sacrifice left out of a cost, or not the printed one (A1.5md).
     if let Some(reason) = sacrifice_cost_reason(oracle, source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3u: a tap, a transformation or a change of control after a
+    // return, where the return should say how the card enters (A1.5oj).
+    if let Some(reason) = after_return_reason(source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 
