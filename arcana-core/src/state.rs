@@ -1635,6 +1635,9 @@ pub struct PlayerState {
     /// [`crate::effects::Effect::Venture`]; the room data lives in
     /// [`crate::dungeon`].
     pub dungeon: Option<crate::dungeon::DungeonPosition>,
+    /// How many dungeons the player has completed this game (CR 309.7).
+    #[serde(default)]
+    pub dungeons_completed: u32,
     /// Library ordering. `library_top_to_bottom[0]` is the top of the
     /// library (next card drawn); the last element is the bottom.
     /// Maintained by [`GameState::move_object_to_zone`] and the dedicated
@@ -1671,6 +1674,7 @@ impl PlayerState {
             energy: 0,
             experience: 0,
             dungeon: None,
+            dungeons_completed: 0,
             library_top_to_bottom: Vec::new(),
             mulligans_taken: 0,
             mulligan_declared: false,

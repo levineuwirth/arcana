@@ -775,6 +775,155 @@ pub fn dealt_damage_to_player_this_turn(state: &GameState, source: ObjectId, pla
         } if *s == source && *p == player))
 }
 
+/// Damage dealt to `player` this turn, by all sources ("if an opponent was
+/// dealt 3 or more damage this turn"). Not the same as the life they lost.
+pub fn damage_dealt_to_player_this_turn(state: &GameState, player: PlayerId) -> u32 {
+    this_turn_events(state).iter()
+        .filter_map(|ev| match ev {
+            crate::events::GameEvent::DamageDealt {
+                target: crate::events::DamageTarget::Player(p), amount, ..
+            } if *p == player => Some(*amount),
+            _ => None,
+        })
+        .sum()
+}
+
+/// Permanents matching `filter` that left the battlefield this turn, each
+/// matched as it last existed there. `you` resolves the filter's controller.
+pub fn left_battlefield_this_turn_matching(state: &GameState, filter: &ObjectFilter, you: PlayerId) -> u32 {
+    this_turn_events(state).iter().filter(|ev| {
+        let crate::events::GameEvent::LeavesBattlefield { object_id, .. } = ev else { return false };
+        departed_matches(state, *object_id, filter, you)
+    }).count() as u32
+}
+
+/// Permanents matching `filter` that `player` sacrificed this turn, each
+/// matched as it last existed on the battlefield.
+pub fn sacrificed_this_turn_matching(state: &GameState, filter: &ObjectFilter, player: PlayerId) -> u32 {
+    this_turn_events(state).iter().filter(|ev| matches!(ev,
+        crate::events::GameEvent::Sacrifice { player: p, object_id }
+            if *p == player && departed_matches(state, *object_id, filter, player))).count() as u32
+}
+
+/// Does `filter` match `id` as it left the battlefield this turn?
+fn departed_matches(state: &GameState, id: ObjectId, filter: &ObjectFilter, you: PlayerId) -> bool {
+    match state.turn_history.departures.get(&id) {
+        Some(o) => filter.matches_in_layer(o, &o.characteristics, state, crate::objects::NULL_OBJECT_ID, you),
+        None => state.object_or_lki(id).is_some_and(|o| filter.matches(o, state, you)),
+    }
+}
+
+/// Was the permanent `id` sacrificed this turn, rather than destroyed or
+/// put into the graveyard some other way?
+pub fn was_sacrificed_this_turn(state: &GameState, id: ObjectId) -> bool {
+    this_turn_events(state).iter().any(|ev| matches!(ev,
+        crate::events::GameEvent::Sacrifice { object_id, .. } if *object_id == id))
+}
+
+/// How many cards left `player`'s graveyard this turn, for any zone.
+pub fn cards_left_graveyard_this_turn(state: &GameState, player: PlayerId) -> u32 {
+    let graveyard = crate::zones::Zone::Graveyard(player);
+    this_turn_events(state).iter().filter(|ev| matches!(ev,
+        crate::events::GameEvent::ZoneChange { from, to, .. } if *from == graveyard && *to != graveyard))
+        .count() as u32
+}
+
+/// Was a counter of `kind` put on a permanent `player` controlled at that
+/// moment this turn, a permanent that entered with one among them (CR 122.6)?
+pub fn counter_put_on_permanent_of_this_turn(state: &GameState, kind: crate::types::CounterKind, player: PlayerId) -> bool {
+    use crate::events::GameEvent as E;
+    let events = this_turn_events(state);
+    events.iter().enumerate().any(|(i, ev)| {
+        let E::CounterAdded { object_id, kind: k, count: 1.., .. } = ev else { return false };
+        if *k != kind { return false; }
+        let departed = state.turn_history.departures.get(object_id).map(|o| &**o);
+        let Some(o) = departed.or_else(|| state.objects.get(*object_id).filter(|o| o.zone.is_battlefield()))
+            else { return false };
+        // Whoever controlled it before its next change of control.
+        let then = events[i..].iter().find_map(|e| match e {
+            E::ControlChanged { object_id: id, old, .. } if id == object_id => Some(*old),
+            _ => None,
+        });
+        then.unwrap_or(o.controller) == player
+    })
+}
+
+/// For a [`crate::events::GameEvent::CounterAdded`] of this turn: the object it
+/// is about, if nothing of `kind` was put on that object earlier in the turn.
+pub fn first_counters_this_turn(
+    state: &GameState,
+    event: &crate::events::GameEvent,
+    kind: crate::types::CounterKind,
+) -> Option<ObjectId> {
+    use crate::events::GameEvent::CounterAdded;
+    let put = |e: &crate::events::GameEvent| match e {
+        CounterAdded { object_id, kind: k, count: 1.., .. } if *k == kind => Some(*object_id),
+        _ => None,
+    };
+    let id = put(event)?;
+    let mut earlier = this_turn_events(state).iter().filter(|e| put(e) == Some(id));
+    (earlier.next() == Some(event) && !earlier.any(|e| e == event)).then_some(id)
+}
+
+/// Did a permanent matching `filter` that `you` control enter this turn, or
+/// attack `player` this turn? (Creepy Crawler: "is afraid of you".)
+pub fn entered_or_attacked_this_turn(state: &GameState, filter: &ObjectFilter, you: PlayerId, player: PlayerId) -> bool {
+    use crate::events::GameEvent as E;
+    entered_this_turn_matching(state, filter, you) > 0
+        || this_turn_events(state).iter().any(|ev| matches!(ev,
+            E::CreatureAttacks { attacker, defending: crate::combat::DefendingEntity::Player(p) }
+                if *p == player && was(state, *attacker, filter, you)))
+}
+
+/// Was the attacking creature `id` blocked this turn?
+pub fn was_blocked_this_turn(state: &GameState, id: ObjectId) -> bool {
+    this_turn_events(state).iter().any(|ev| matches!(ev,
+        crate::events::GameEvent::CreatureBlocked { attacker, .. } if *attacker == id))
+}
+
+/// How many times the creature `id` has attacked this turn.
+pub fn times_attacked_this_turn(state: &GameState, id: ObjectId) -> u32 {
+    this_turn_events(state).iter().filter(|ev| matches!(ev,
+        crate::events::GameEvent::CreatureAttacks { attacker, .. } if *attacker == id)).count() as u32
+}
+
+/// Was the permanent `id` on the battlefield untapped as this turn began?
+/// Its first tap or untap since says what it was.
+pub fn started_the_turn_untapped(state: &GameState, id: ObjectId) -> bool {
+    use crate::events::GameEvent as E;
+    if entered_battlefield_this_turn(state, id) { return false; }
+    this_turn_events(state).iter()
+        .find_map(|ev| match ev {
+            E::Tapped { object_id } if *object_id == id => Some(true),
+            E::Untapped { object_id } if *object_id == id => Some(false),
+            _ => None,
+        })
+        .unwrap_or_else(|| state.object_or_lki(id).is_some_and(|o| !o.is_tapped()))
+}
+
+/// Has nobody more life than `player`? True for each of several who are tied.
+pub fn has_the_most_life(state: &GameState, player: PlayerId) -> bool {
+    valid(state, player) && state.players.iter().all(|p| !p.is_alive() || p.life <= life(state, player))
+}
+
+/// The one player with the highest `score`, or nobody when it is a tie.
+pub fn the_player_with_the_most(state: &GameState, score: impl Fn(PlayerId) -> i32) -> Option<PlayerId> {
+    let alive = || (0..state.num_players()).filter(|p| state.player(*p).is_alive());
+    let top = alive().map(&score).max()?;
+    let mut leaders = alive().filter(|p| score(*p) == top);
+    leaders.next().filter(|_| leaders.next().is_none())
+}
+
+/// The base power of the permanent `id` (CR 208.4b): what its printed or
+/// copied value, and the effects that set it, leave it at, before counters
+/// and effects that only change it.
+pub fn base_power(state: &GameState, id: ObjectId) -> Option<i32> {
+    match state.compute_characteristics_through(id, crate::layers::Layer::L7bPTSetting)?.power? {
+        crate::types::PtValue::Fixed(n) => Some(n),
+        _ => None,
+    }
+}
+
 /// Did `id` enter the battlefield this turn? Per-object timestamp
 /// check ("if ~ entered the battlefield this turn").
 pub fn entered_battlefield_this_turn(state: &GameState, id: ObjectId) -> bool {
@@ -814,6 +963,30 @@ fn last_turn_events(state: &GameState) -> &[crate::events::GameEvent] {
     let end = state.turn_event_log_start.min(state.event_log.len());
     if start > end { return &[]; }
     &state.event_log[start..end]
+}
+
+/// Total life `player` lost during the turn before this one. See
+/// [`life_lost_this_turn`].
+pub fn life_lost_last_turn(state: &GameState, player: PlayerId) -> u32 {
+    last_turn_events(state).iter()
+        .filter_map(|ev| match ev {
+            crate::events::GameEvent::LifeLost { player: p, amount } if *p == player => Some(*amount),
+            _ => None,
+        })
+        .sum()
+}
+
+/// Did `attacker` attack `you`, rather than a planeswalker or a battle, during
+/// the last turn of theirs that is over?
+pub fn attacked_you_during_their_last_turn(state: &GameState, attacker: PlayerId, you: PlayerId) -> bool {
+    use crate::events::GameEvent as E;
+    let over = &state.event_log[..state.turn_event_log_start.min(state.event_log.len())];
+    let Some(began) = over.iter().rposition(|ev| matches!(ev, E::TurnBegins { player, .. } if *player == attacker))
+        else { return false };
+    over[began + 1..].iter()
+        .take_while(|ev| !matches!(ev, E::TurnBegins { .. }))
+        .any(|ev| matches!(ev, E::CreatureAttacks {
+            defending: crate::combat::DefendingEntity::Player(p), .. } if *p == you))
 }
 
 /// Total spells cast last turn by ALL players. `0` is the werewolf

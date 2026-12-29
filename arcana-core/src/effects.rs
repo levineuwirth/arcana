@@ -5675,6 +5675,7 @@ fn venture(state: &mut GameState, player: PlayerId) {
     // next venture starts a fresh dungeon (CR 309.6).
     if room.next.is_empty() {
         state.player_mut(player).dungeon = None;
+        state.player_mut(player).dungeons_completed += 1;
     }
 }
 
