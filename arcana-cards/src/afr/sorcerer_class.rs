@@ -11,19 +11,18 @@
 //! GAP: Level 2 grants a creature-mounted mana ability ("creatures you control have
 //! {T}: Add {U} or {R}...") — per-creature granted activated mana ability is not
 //! expressible via InstallContinuousEffect anthems; omitted.
-//! GAP: Level 3 grants a "whenever you cast an instant or sorcery, deal damage equal
-//! to spells cast this turn" effect — this requires a triggered ability gated on
-//! the Class being at level 3, which is not expressible with the current install-on-
-//! level-up continuous-effect model. Omitted.
 
 use arcana_core::effects::{Effect, DiscardChoice};
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationCost, ActivationContext, ActivationZone,
     CardDefinition, CardRegistry, EntersWithSpec,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -61,6 +60,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            // Level 3: "Whenever you cast an instant or sorcery spell"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::SpellCast {
+                    filter: Some(ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))),
+                    caster: ControllerConstraint::You,
+                },
+                intervening_if: None,
+                effect: on_spell_cast,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_level(2, 3)
             // Level 2: {U}{R} — requires level 1
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{U}{R}: Level 2.".into(),
@@ -131,13 +144,20 @@ fn level_up_to_3(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Level 3 grants "whenever you cast an instant or sorcery, that spell
-    // deals damage to each opponent equal to the number of instant/sorcery spells
-    // cast this turn" — triggered ability gated on level ≥ 3 is not expressible.
-    // Only the level counter is added.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
         count: 1,
     }]
+}
+
+/// "That spell deals damage to each opponent equal to the number of instant
+/// and sorcery spells you've cast this turn."
+fn on_spell_cast(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let GameEvent::SpellCast { object_id: spell, .. } = trig.trigger_event else { return Vec::new() };
+    let filter = ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
+    let amount = script::spells_cast_this_turn(state, &filter, trig.controller);
+    if amount == 0 { return Vec::new(); }
+    script::opponents(state, trig.controller).into_iter()
+        .map(|p| Effect::DealDamage { target: DamageTarget::Player(p), amount, source: spell }).collect()
 }

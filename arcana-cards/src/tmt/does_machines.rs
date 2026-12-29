@@ -28,7 +28,7 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
@@ -68,7 +68,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![],
             })
             // Level 2 activation: {1}{U}.
-            // Effect: add level counter + return up to two artifact cards from graveyard to hand.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{U}: Level 2. When this Class becomes level 2, return up to two target artifact cards from your graveyard to your hand.".into(),
                 cost: ActivationCost {
@@ -76,15 +75,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     class_level: Some(1),
                     ..ActivationCost::default()
                 },
-                target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new()
-                            .with_types(TypeLine::ARTIFACT.into()),
-                    },
-                    count: TargetCount::UpTo(2),
-                    controller: Some(ControllerConstraint::You),
-                }],
+                target_requirements: vec![],
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Battlefield,
@@ -129,7 +120,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            .with_trigger_level(2, 3),
+            .with_trigger_level(2, 3)
+            // "When this Class becomes level 2"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 3,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(2),
+                },
+                intervening_if: None,
+                effect: on_become_level_2,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Card {
+                        zone: Zone::Graveyard(0),
+                        filter: ObjectFilter::new()
+                            .with_types(TypeLine::ARTIFACT.into()),
+                    },
+                    count: TargetCount::UpTo(2),
+                    controller: Some(ControllerConstraint::You),
+                }],
+            }),
     )
 }
 
@@ -154,18 +167,11 @@ fn level_up_to_2(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects = vec![Effect::AddCounters {
+    vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
         count: 1,
-    }];
-    // Return up to two targeted artifact cards from graveyard to hand.
-    for target in &ctx.targets.targets {
-        if let TargetChoice::Object(id) = target {
-            effects.push(Effect::ReturnFromGraveyardToHand { target: *id });
-        }
-    }
-    effects
+    }]
 }
 
 fn level_up_to_3(
@@ -219,4 +225,12 @@ fn begin_combat_counters(
         });
     }
     effects
+}
+
+/// "Return up to two target artifact cards from your graveyard to your hand."
+fn on_become_level_2(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    trig.targets.targets.iter().filter_map(|target| match target {
+        TargetChoice::Object(id) => Some(Effect::ReturnFromGraveyardToHand { target: *id }),
+        _ => None,
+    }).collect()
 }

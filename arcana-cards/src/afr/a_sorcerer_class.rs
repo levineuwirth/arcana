@@ -12,14 +12,9 @@
 //! GAP: Level 2 per-creature activated mana ability "{T}: Add {U} or {R} (spend on instant/
 //!   sorcery/Class level)" — this is not a P/T anthem or keyword anthem; it is deferred
 //!   (continuous-effect engine subsystem).
-//! GAP: Level 3 "that spell deals damage" — the damage comes from the spell itself, not from
-//!   this triggered ability; "that spell deals damage equal to # inst/sor cast this turn" is
-//!   a replacement/rider on the spell's resolution, not directly expressible. Best effort:
-//!   we model it as a triggered ability dealing damage to each opponent on behalf of this
-//!   source when you cast an instant or sorcery.
 
 use arcana_core::effects::{DiscardChoice, Effect};
-use arcana_core::events::DamageTarget;
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -66,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // Level 3: Whenever you cast an instant or sorcery spell, deal damage to each opponent.
+            // Level 3: "Whenever you cast an instant or sorcery spell"
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -77,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     caster: ControllerConstraint::You,
                 },
                 intervening_if: None,
-                effect: level3_cast_trigger,
+                effect: on_spell_cast,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -156,24 +151,13 @@ fn level_up_to_3(
     }]
 }
 
-fn level3_cast_trigger(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // Deal damage to each opponent equal to # of instant/sorcery spells cast this turn.
-    let filter = ObjectFilter::new()
-        .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
-    let count = script::spells_cast_this_turn(state, &filter, trig.controller);
-    if count == 0 {
-        return Vec::new();
-    }
-    let opponents = script::opponents(state, trig.controller);
-    opponents.into_iter().map(|opp| {
-        Effect::DealDamage {
-            target: DamageTarget::Player(opp),
-            amount: count,
-            source: trig.source,
-        }
-    }).collect()
+/// "That spell deals damage to each opponent equal to the number of instant
+/// and sorcery spells you've cast this turn."
+fn on_spell_cast(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let GameEvent::SpellCast { object_id: spell, .. } = trig.trigger_event else { return Vec::new() };
+    let filter = ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
+    let amount = script::spells_cast_this_turn(state, &filter, trig.controller);
+    if amount == 0 { return Vec::new(); }
+    script::opponents(state, trig.controller).into_iter()
+        .map(|p| Effect::DealDamage { target: DamageTarget::Player(p), amount, source: spell }).collect()
 }

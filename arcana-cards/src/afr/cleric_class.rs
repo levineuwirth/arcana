@@ -13,9 +13,6 @@
 //! GAP: Level 1 "if you would gain life, you gain that much life plus 1 instead"
 //!      — replacement effect; not expressible as a P/T or keyword anthem.
 //!      Deferred (continuous-effect engine subsystem).
-//! GAP: Level 2 "Whenever you gain life, put a +1/+1 counter on target creature
-//!      you control" — triggered ability based on GainLife events; not expressible
-//!      as install-on-level-up continuous effect. Deferred.
 //! GAP: Level 3 "You gain life equal to that creature's toughness" — the creature
 //!      is on the battlefield only after this ability's effects are listed.
 
@@ -53,7 +50,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::Level,
                 count: 1,
             })
-            // Level 2: {3}{W} — whenever you gain life, put +1/+1 counter on target creature.
+            // Level 2: "Whenever you gain life"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::LifeGained { player: ControllerConstraint::You },
+                intervening_if: None,
+                effect: on_life_gained,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::You)),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            })
+            .with_trigger_level(2, 2)
+            // Level 2: {3}{W}
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{W}: Level 2".into(),
                 cost: ActivationCost {
@@ -110,9 +122,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Level 2: bump level counter.
-/// GAP: "Whenever you gain life, put a +1/+1 counter on target creature you control"
-///      — GainLife event trigger not expressible as an install-on-level-up continuous effect.
 fn level_up_to_2(
     _state: &GameState,
     ctx: &ActivationContext,
@@ -124,15 +133,9 @@ fn level_up_to_2(
             kind: CounterKind::Level,
             count: 1,
         },
-        // GAP: per-level granted ability deferred (continuous-effect engine subsystem)
-        // "Whenever you gain life, put a +1/+1 counter on target creature you control"
-        // is not an anthem-style continuous effect; requires GainLife event trigger.
     ]
 }
 
-/// Level 3: bump level counter, return target creature from graveyard to battlefield.
-/// GAP: "You gain life equal to that creature's toughness" — dynamic life gain
-///      based on the just-entered creature's toughness not expressible.
 fn level_up_to_3(
     _state: &GameState,
     ctx: &ActivationContext,
@@ -154,4 +157,10 @@ fn on_become_level_3(
 ) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
     vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+}
+
+/// "Put a +1/+1 counter on target creature you control."
+fn on_life_gained(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new() };
+    vec![Effect::AddCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 }]
 }

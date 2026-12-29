@@ -11,20 +11,8 @@
 //! Level 3 ({4}{W}):
 //!   Whenever you attack, until end of turn, target attacking creature gets
 //!   +1/+1 for each other attacking creature and gains double strike.
-//!
-//! # GAPs
-//! - Level 3 installs a triggered ability ("Whenever you attack, target
-//!   attacking creature gets +1/+1 for each other attacking creature and
-//!   gains double strike"). The attacker count is now expressible
-//!   (`ObjectFilter::attacking_only()` + script::count_matching, minus the
-//!   target by id), but the trigger shape is not: there is no mechanism for
-//!   a level-gated triggered ability installed by an activated ability, and
-//!   "Whenever you attack" must fire once per combat (CreatureAttacks +
-//!   EachTime fires per attacker). The Level 3 trigger remains GAP'd.
-//!   // GAP: Level 3 trigger — level-gated triggered-ability installation +
-//!   once-per-combat "whenever you attack" condition not available.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
@@ -32,9 +20,14 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry, EntersWithSpec,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::triggers::{
+    you_attack, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+};
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Paladin Class");
@@ -97,7 +90,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: false,
                 face_gate: None,
                 effect: level_up_to_3,
-            }),
+            })
+            // Level 3: "Whenever you attack"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::Custom(you_attack),
+                intervening_if: None,
+                effect: on_attack,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            })
+            .with_trigger_level(1, 3),
     )
 }
 
@@ -129,13 +137,24 @@ fn level_up_to_3(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Level 3 triggered ability — the "for each other attacking
-    // creature" count is now expressible (attacking_only filter), but
-    // installing a level-gated "whenever you attack" (once-per-combat)
-    // trigger is not; entire Level 3 triggered ability is deferred.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
         count: 1,
+    }]
+}
+
+/// "Until end of turn, target attacking creature gets +1/+1 for each other
+/// attacking creature and gains double strike."
+fn on_attack(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new() };
+    let others = script::ids_matching(state, &ObjectFilter::creature().attacking_only(), trig.controller)
+        .into_iter().filter(|other| other != id).count() as i32;
+    vec![Effect::Pump {
+        target: *id,
+        power: others,
+        toughness: others,
+        duration: Duration::EndOfTurn,
+        keywords: vec![KeywordAbility::DoubleStrike],
     }]
 }

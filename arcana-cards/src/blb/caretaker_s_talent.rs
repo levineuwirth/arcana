@@ -7,12 +7,6 @@
 //!               of target token you control.
 //! {3}{W}: Level 3 — Creature tokens you control get +2/+2.
 //! Level 1 "triggers only once each turn" via TriggerFrequency::OncePerTurn.
-//! GAP: Level 2 "when this Class becomes level 2, create a copy of target token"
-//!      is a triggered ability on level-up; modeled as the level-2 activation effect
-//!      creating a copy of target token you control. Targeting not directly supported
-//!      on ActivatedAbilityDef in the same way; the copy effect is emitted but without
-//!      a true target selection (GAP: CopyPermanent needs an ObjectId from the resolver context).
-//!      Level 2 activation simply adds the counter; the "when you level up, copy a token" trigger is GAP.
 //! GAP: Level 3 "Creature tokens you control get +2/+2" — anthem applied to all creatures
 //!      you control (no tokens-only variant available in ContinuousEffect::anthem).
 
@@ -25,9 +19,9 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -100,6 +94,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: false,
                 face_gate: None,
                 effect: level_up_to_3,
+            })
+            // "When this Class becomes level 2"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(2),
+                },
+                intervening_if: None,
+                effect: on_become_level_2,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::permanent()
+                            .tokens_only()
+                            .controlled_by(ControllerConstraint::You),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }
@@ -117,9 +133,6 @@ fn level_up_to_2(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Add Level counter. GAP: "create a token that's a copy of target token you control"
-    // is a triggered effect on becoming level 2 that requires a target selection;
-    // not expressible as part of the level-up activation effect (no target access here).
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
@@ -149,4 +162,10 @@ fn level_up_to_3(
             ),
         },
     ]
+}
+
+/// "Create a token that's a copy of target token you control."
+fn on_become_level_2(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new() };
+    vec![Effect::CopyPermanent { target: *id }]
 }

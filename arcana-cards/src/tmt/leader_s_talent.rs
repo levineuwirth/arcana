@@ -7,15 +7,11 @@
 //!   if it had a counter on it, you gain 2 life.
 //! Level 3 ({3}{W}): Whenever you cast a spell, put a +1/+1 counter on each
 //!   creature you control.
-//!
-//! GAP: Level 2 "if it had a counter on it" — the intervening-if condition
-//!   requires querying last-known-information for counter presence, which is
-//!   not expressible via the standard `intervening_if` function pointer
-//!   without custom state access. Trigger omitted for Level 2.
 
 use arcana_core::effects::Effect;
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry, EntersWithSpec,
@@ -26,7 +22,7 @@ use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, Tar
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -61,6 +57,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement::target_creature()],
             })
+            // Level 2: "Whenever a creature you control leaves the battlefield, if it had a counter on it"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 3,
+                trigger_condition: TriggerCondition::Custom(creature_with_a_counter_leaves),
+                intervening_if: None,
+                effect: on_leaving_gain_two,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_trigger_level(3, 2)
             // Level 3: Whenever you cast a spell, put a +1/+1 counter on each creature you control.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -151,9 +158,6 @@ fn level_up_to_2(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Level 2 "Whenever a creature you control leaves the battlefield,
-    // if it had a counter on it, you gain 2 life." — per-level trigger install
-    // is engine debt; the intervening-if counter check is also not expressible.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
@@ -171,4 +175,18 @@ fn level_up_to_3(
         kind: CounterKind::Level,
         count: 1,
     }]
+}
+
+/// "Whenever a creature you control leaves the battlefield, if it had a
+/// counter on it": as it last was there, wherever it went.
+fn creature_with_a_counter_leaves(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    let GameEvent::LeavesBattlefield { object_id, .. } = event else { return false };
+    let you = state.object_or_lki(source).map_or(PlayerId::MAX, |o| o.controller);
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_any_counter();
+    script::was(state, *object_id, &yours, you)
+}
+
+/// "You gain 2 life."
+fn on_leaving_gain_two(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::GainLife { player: trig.controller, amount: 2 }]
 }
