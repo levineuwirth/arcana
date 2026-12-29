@@ -18387,7 +18387,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::who::the_master_mesmerist::register(reg); n += 1;
     crate::who::the_second_doctor::register(reg); n += 1;
     crate::who::lunar_hatchling::register(reg); n += 1;
-    crate::who::thijarian_witness::register(reg); n += 1;
+    readers.push(crate::who::thijarian_witness::register(reg)); n += 1;
     crate::who::dalek_squadron::register(reg); n += 1;
     crate::who::graham_o_brien::register(reg); n += 1;
     crate::who::danny_pink::register(reg); n += 1;
