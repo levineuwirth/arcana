@@ -571,20 +571,18 @@ pub fn source_attacks_the_player_with_the_most_life(state: &GameState, source: O
         a.defending_planeswalker.is_none() && crate::script::has_the_most_life(state, a.defending_player))
 }
 
-/// Is [this creature] blocking, or was it as it died?
+/// Is [this creature] blocking, or was it as it left the battlefield?
 pub fn source_is_blocking(state: &GameState, source: ObjectId) -> bool {
-    state.combat.as_ref().is_some_and(|c| c.is_blocker(source))
+    match state.turn_history.left_combat.get(&source) {
+        Some(left) => left.blocking,
+        None => state.combat.as_ref().is_some_and(|c| c.is_blocker(source)),
+    }
 }
 
-/// "if it was attacking or blocking alone" (CR 506.5), of a creature that is
-/// just leaving the battlefield: no other creature was doing the same. One
-/// that leaves in the same event was still there with it.
+/// "if it was attacking or blocking alone" (CR 506.5), of a creature that has
+/// left the battlefield.
 pub fn was_attacking_or_blocking_alone(state: &GameState, id: ObjectId) -> bool {
-    let Some(combat) = state.combat.as_ref() else { return false };
-    let there = |other: ObjectId| other != id
-        && (crate::script::still_on_battlefield(state, other) || state.lki.contains_key(&other));
-    (combat.is_attacker(id) && !combat.attackers.iter().any(|a| there(a.object_id)))
-        || (combat.is_blocker(id) && !combat.blockers.iter().any(|b| there(b.object_id)))
+    state.turn_history.left_combat.get(&id).is_some_and(|left| left.alone)
 }
 
 /// "if [this permanent] is tapped", or was as it left.
