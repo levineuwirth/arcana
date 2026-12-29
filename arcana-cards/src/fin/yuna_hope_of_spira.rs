@@ -4,16 +4,15 @@
 //!
 //! Oracle:
 //! * During your turn, Yuna and enchantment creatures you control have
-//!   trample, lifelink, and ward {2}. (Static, turn-gated, board-wide keyword
-//!   grant — no demonstrated triggered/activated API expresses a continuous
-//!   "during your turn … have keywords" anthem; GAP'd.)
+//!   trample, lifelink, and ward {2}.
 //! * At the beginning of your end step, return up to one target enchantment
 //!   card from your graveyard to the battlefield with a finality counter on
 //!   it. (Wired as an end-step targeted trigger.)
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -48,15 +47,50 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(5)),
-        // GAP: "During your turn, Yuna and enchantment creatures you control
-        // have trample, lifelink, and ward {2}." — a turn-gated, board-wide
-        // continuous keyword anthem; not a triggered/activated ability and not
-        // expressible with the demonstrated API.
         ..Default::default()
     };
 
+    let ward = ManaCost::parse("{2}").expect("valid cost");
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Trample),
+                Duration::WhileControllerTurn,
+            ),
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Lifelink),
+                Duration::WhileControllerTurn,
+            ),
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Ward(ward.clone())),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_static(vec![
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().with_types(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)).controlled_by(ControllerConstraint::You).excluding_source(),
+                KeywordAbility::Trample,
+                Duration::WhileControllerTurn,
+            ),
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().with_types(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)).controlled_by(ControllerConstraint::You).excluding_source(),
+                KeywordAbility::Lifelink,
+                Duration::WhileControllerTurn,
+            ),
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().with_types(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)).controlled_by(ControllerConstraint::You).excluding_source(),
+                KeywordAbility::Ward(ward),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::StepBegins {
                 step: Step::End,

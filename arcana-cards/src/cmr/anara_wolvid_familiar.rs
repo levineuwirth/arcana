@@ -1,12 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Anara, Wolvid Familiar — `{3}{G}` 4/4 Legendary Creature — Wolf Beast.
-//! During your turn, commanders you control have indestructible. (static — GAP)
+//! During your turn, commanders you control have indestructible.
 //! Partner. (keyword not in usable surface — GAP)
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,8 +34,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "During your turn, commanders you control have indestructible."
-    // — a conditional continuous keyword-granting static is not expressible here.
-
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            ObjectFilter::permanent().commander_only().controlled_by(ControllerConstraint::You),
+            KeywordAbility::Indestructible,
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

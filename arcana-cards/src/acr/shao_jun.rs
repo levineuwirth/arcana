@@ -5,14 +5,14 @@
 //! strike.") and Rope Dart ("Tap two untapped artifacts you control:
 //! Shao Jun deals 1 damage to each opponent.").
 //!
-//! Leap Strike is a conditional static (your-turn keyword grant) and is
-//! GAP'd. Rope Dart is wired as an activated ability whose cost taps two
+//! Rope Dart is wired as an activated ability whose cost taps two
 //! untapped artifacts you control.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -21,10 +21,6 @@ use arcana_core::state::GameState;
 use arcana_core::script;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-
-// GAP: "Leap Strike — During your turn, Shao Jun has flying and first
-//      strike." — a conditional (your-turn-only) static keyword grant;
-//      not expressible as a triggered/activated ability.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Shao Jun");
@@ -48,6 +44,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::Flying),
+                    Duration::WhileControllerTurn,
+                ),
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Tap two untapped artifacts you control: Shao Jun deals 1 damage to each opponent.".into(),
                 cost: ActivationCost {

@@ -4,14 +4,11 @@
 //! "During your turn, Spider-Girl has flying."
 //! "When Spider-Girl leaves the battlefield, create a 1/1 green and white Human
 //! Citizen creature token."
-//!
-//! The during-your-turn conditional Flying is a static, time-gated keyword grant
-//! with no expressible primitive in this class — GAP'd. The leaves-the-
-//! battlefield token trigger is wired.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
@@ -45,10 +42,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "During your turn, Spider-Girl has flying" — a time-gated
-    // conditional self-keyword grant has no expressible primitive here.
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::Flying),
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfLeavesBattlefield,

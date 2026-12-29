@@ -3,19 +3,18 @@
 //! Razorkin Needlehead — `{R}{R}` 2/2 Human Assassin.
 //!
 //! Oracle:
-//! * This creature has first strike during your turn. — a conditional
-//!   static keyword grant; not expressible as a triggered/activated ability
-//!   on this card class, so it is GAP'd.
+//! * This creature has first strike during your turn.
 //! * Whenever an opponent draws a card, this creature deals 1 damage to
 //!   them. — `CardDrawn { Opponent }` trigger dealing 1 damage to the
 //!   opponent. No typed "drawing player" accessor exists; in a two-player
 //!   game the lone opponent is the drawer (multiplayer fidelity gap: hits
 //!   the first opponent).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -45,10 +44,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "This creature has first strike during your turn."
-
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::CardDrawn {
                 player: ControllerConstraint::Opponent,
