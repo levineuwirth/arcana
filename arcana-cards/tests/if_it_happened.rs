@@ -400,6 +400,30 @@ fn the_preacher_asks_who_has_the_most_life() {
     }
 }
 
+/// Neither of the Preacher's abilities has an "if": the life totals are asked
+/// as it attacks, and whatever they become with both abilities on the stack,
+/// both still happen.
+#[test]
+fn the_preacher_does_not_ask_again() {
+    let reg = registry();
+    for (mine, theirs) in [(30, 10), (10, 30)] {
+        let mut s = turn_of(&reg, 0);
+        let id = has(&mut s, &reg, 0, "Preacher of the Schism");
+        let before = hand(&s, 0);
+        let mut s = attack(s, &reg, &[id]);
+        for _ in 0..10 {
+            if abilities_of(&s, id).count() == 2 { break; }
+            s = go_on(s, &reg);
+        }
+        assert_eq!(abilities_of(&s, id).count(), 2, "both trigger on a tie");
+        s.player_mut(0).life = mine;
+        s.player_mut(1).life = theirs;
+        let (s, _) = play_until(s, &reg, id, combat_is_over);
+        assert_eq!((tokens(&s, 0), hand(&s, 0) - before), (1, 1), "{mine} to {theirs}");
+        assert_eq!(s.player(0).life, mine - 1, "the card costs 1 life");
+    }
+}
+
 /// Scourge of the Throne: its first attack of the turn earns a second combat,
 /// and the second attack earns no third.
 #[test]
