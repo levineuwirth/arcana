@@ -52,12 +52,10 @@ fn dies_pay_return(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // "return it to the battlefield tapped" — ReturnFromGraveyardToBattlefield doesn't have a tapped option;
-    // using it as closest approximation (enters untapped; GAP: tapped ETB not modeled)
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}{B}").expect("valid cost")),
-        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: trig.source }),
+        then: Box::new(Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }),
         else_effect: None,
     }]
 }

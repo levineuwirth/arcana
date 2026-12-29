@@ -72,11 +72,8 @@ fn reanimate_target(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "tapped and attacking" rider — no graveyard→battlefield-tapped-and-
-    // attacking primitive (only the from-hand variant exists); returns it
-    // normally instead.
     // GAP: "It gains 'When you don't control a legendary Vampire, exile this
     // creature.'" — the granted ability has no TriggerCondition for "you don't
     // control a [filter]"; omitted.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::PutOntoBattlefieldTappedAttacking { target: *id, controller: trig.controller }]
 }

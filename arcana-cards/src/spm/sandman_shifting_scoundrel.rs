@@ -11,8 +11,7 @@
 //!   evasion primitive is unconditional CantBeBlocked.
 //! * "{3}{G}{G}: Return this card and target land card from your
 //!   graveyard to the battlefield tapped." — implemented as a
-//!   graveyard-activated ability returning both cards. FIDELITY GAP:
-//!   the returns enter untapped (no graveyard-return-tapped primitive).
+//!   graveyard-activated ability returning both cards tapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -103,11 +102,9 @@ fn return_self_and_land(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects = vec![Effect::ReturnFromGraveyardToBattlefield {
-        target: ctx.source,
-    }];
+    let mut effects = vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }];
     if let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() {
-        effects.push(Effect::ReturnFromGraveyardToBattlefield { target: *id });
+        effects.push(Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() });
     }
     effects
 }

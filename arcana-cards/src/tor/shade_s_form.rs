@@ -8,8 +8,8 @@
 //! id:1 — ETB: grant the host the activated ability "{B}: gets +1/+1
 //! until end of turn" via `attached_activated`. The ability's cost and
 //! effect run against the HOST (`ctx.source`).
-//! The "when enchanted creature dies, return it under your control" is
-//! a control-change reanimation with no clean expression — GAP.
+//! id:2 — when the enchanted creature dies, the card comes back under your
+//! control (`ReturnFromGraveyardAs`).
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -51,10 +51,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::AttachedCreatureDoes {
+                    condition: Box::new(TriggerCondition::SelfDies),
+                },
+                intervening_if: None,
+                effect: on_host_dies,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
-    // GAP: "when enchanted creature dies, return that card to the
-    // battlefield under YOUR control" — control-change reanimation.
+}
+
+fn on_host_dies(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(dead) = trig.dying_object() else {
+        return Vec::new();
+    };
+    vec![Effect::ReturnFromGraveyardAs { target: dead, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
 
 fn etb_install_shade(

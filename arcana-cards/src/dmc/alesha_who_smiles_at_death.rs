@@ -7,9 +7,7 @@
 //!
 //! First strike is a base keyword. The attack trigger targets a creature
 //! card (power 2 or less) in your graveyard and, on optional {W/B}{W/B}
-//! payment, returns it to the battlefield. The "tapped and attacking"
-//! rider has no documented graveyard-return variant, so the reanimation
-//! uses the plain battlefield return (a fidelity GAP on tapped+attacking).
+//! payment, returns it to the battlefield tapped and attacking.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -81,9 +79,7 @@ fn alesha_reanimate(
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{W/B}{W/B}").expect("valid cost")),
-        // Returns to the battlefield; the "tapped and attacking" rider is
-        // a fidelity GAP (no graveyard-return-tapped-attacking variant).
-        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: *id }),
+        then: Box::new(Effect::PutOntoBattlefieldTappedAttacking { target: *id, controller: trig.controller }),
         else_effect: None,
     }]
 }

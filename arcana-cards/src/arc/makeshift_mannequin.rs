@@ -4,9 +4,8 @@
 //! card from your graveyard to the battlefield with a mannequin
 //! counter on it. For as long as that creature has a mannequin
 //! counter on it, it has 'When this creature becomes the target of a
-//! spell or ability, sacrifice it.'" GAP: 'mannequin counter' kind
-//! and the associated becomes-target trigger aren't in catalog; emit
-//! the bare graveyard-to-battlefield return.
+//! spell or ability, sacrifice it.'" GAP: the becomes-target trigger the
+//! counter stands for isn't in catalog; the card returns with the counter.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -17,10 +16,11 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
+    reg.interner_mut().intern("mannequin");
     let name = reg.interner_mut().intern("Makeshift Mannequin");
     let chars = Characteristics {
         name,
@@ -50,10 +50,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: 'mannequin counter' kind + becomes-target trigger rider not in catalog.
+    // GAP: the becomes-target trigger rider is not in catalog.
+    let Some(mannequin) = reg.interner().lookup("mannequin") else { return Vec::new(); };
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: false, transformed: false, counters: vec![(CounterKind::Named(mannequin), 1)], becomes: Vec::new() }]
 }

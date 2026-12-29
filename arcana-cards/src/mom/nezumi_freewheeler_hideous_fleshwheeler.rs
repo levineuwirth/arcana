@@ -11,10 +11,6 @@
 //!   When this creature transforms into Hideous Fleshwheeler, put target permanent card with
 //!     mana value 2 or less from a graveyard onto the battlefield under your control.
 //!
-//! GAP: the back-face transform trigger returns the permanent card to the battlefield
-//!   via Effect::ReturnFromGraveyardToBattlefield, which places it under its OWNER's
-//!   control — the "under your control" rider for cards from an opponent's graveyard
-//!   is not modeled.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -107,8 +103,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Back: When this creature transforms into Hideous Fleshwheeler, put
             // target permanent card with mana value 2 or less from a graveyard
             // onto the battlefield under your control.
-            // GAP: returns under the owner's control; the "under your control"
-            // rider for opponent-owned cards is not modeled.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfTransforms { to_face: Some(1) },
@@ -162,6 +156,5 @@ fn on_transform_reanimate(
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: enters under its owner's control, not "under your control".
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

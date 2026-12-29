@@ -3,11 +3,10 @@
 //! Return to Action — `{1}{B}` instant. "Until end of turn, target
 //! creature gets +1/+0 and gains lifelink and 'When this creature
 //! dies, return it to the battlefield tapped under its owner's
-//! control.'" We emit the +1/+0 + lifelink pump and the
-//! "this-dies → return-from-graveyard" delayed action (tapped is
-//! GAPped — DelayedAction returns untapped).
+//! control.'" The granted ability is a `SelfDies` trigger that lasts until
+//! end of turn (`Effect::GrantTriggeredAbility`).
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -16,6 +15,11 @@ use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    GRANTED_TRIGGER_ID_BASE,
+};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Return to Action");
@@ -36,27 +40,33 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn resolve(
-    _state: &GameState,
-    entry: &StackEntry,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: the granted dies-trigger that returns *tapped* — DelayedAction returns from graveyard untapped; "tapped" rider lost.
+fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
+        return Vec::new();
+    };
+    let ability = TriggeredAbilityDef {
+        id: GRANTED_TRIGGER_ID_BASE + 1,
+        trigger_condition: TriggerCondition::SelfDies,
+        intervening_if: None,
+        effect: granted_dies_return,
+        trigger_zones: vec![Zone::Battlefield],
+        frequency: TriggerFrequency::EachTime,
+        target_requirements: Vec::new(),
+    };
     vec![
-        Effect::Pump {
+        Effect::Pump { target: *id, power: 1, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![KeywordAbility::Lifelink] },
+        Effect::GrantTriggeredAbility {
             target: *id,
-            power: 1,
-            toughness: 0,
+            ability: Box::new(ability),
             duration: Duration::EndOfTurn,
-            keywords: vec![KeywordAbility::Lifelink],
-        },
-        Effect::DelayedAction {
-            source: *id,
-            controller: entry.controller,
-            when: DelayedWhen::ThisDies,
-            action: DelayedAction::ReturnFromExileToBattlefield,
         },
     ]
+}
+
+fn granted_dies_return(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

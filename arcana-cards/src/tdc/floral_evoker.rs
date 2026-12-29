@@ -7,9 +7,8 @@
 //!   battlefield) that adds a +1/+1 counter to the source.
 //! * "{G}, Discard a creature card: Return target land card from your graveyard
 //!   to the battlefield tapped." → an activated ability: mana `{G}` + discard a
-//!   creature card cost, targeting a land card in your graveyard, returning it.
-//!   (The "tapped" rider is a fidelity gap: the demonstrated return primitive
-//!   places the card untapped.)
+//!   creature card cost, targeting a land card in your graveyard, returning it
+//!   tapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -103,5 +102,5 @@ fn landfall_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
 fn return_land_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

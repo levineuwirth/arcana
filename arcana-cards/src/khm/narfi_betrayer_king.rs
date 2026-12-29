@@ -7,8 +7,7 @@
 //!
 //! The anthem ("Other snow and Zombie creatures you control get +1/+1") is a
 //! pure continuous static with no trigger/activation hook — GAP'd. The
-//! graveyard-activated recursion is wired; the "tapped" rider on the return is
-//! not expressible on ReturnFromGraveyardToBattlefield and is GAP'd.
+//! graveyard-activated recursion is wired and returns the card tapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -66,7 +65,5 @@ fn return_self_from_graveyard(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "tapped" — ReturnFromGraveyardToBattlefield has no tapped rider;
-    // the creature returns untapped.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

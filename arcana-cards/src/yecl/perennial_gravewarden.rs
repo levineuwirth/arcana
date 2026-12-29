@@ -6,7 +6,7 @@
 //! that the perpetual-across-zones semantics are not modeled.)
 //! "At the beginning of your end step, if a creature entered and a creature
 //! died this turn, return this card from your graveyard to the battlefield
-//! tapped." (The "tapped" rider is a minor fidelity GAP.)
+//! tapped."
 
 use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -85,7 +85,5 @@ fn if_entered_and_died(s: &GameState, _src: ObjectId, you: PlayerId, _reg: &Card
 }
 
 fn return_self(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: returns to the battlefield, but the "tapped" rider is not
-    // expressible via ReturnFromGraveyardToBattlefield.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

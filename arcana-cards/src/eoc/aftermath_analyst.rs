@@ -7,8 +7,8 @@
 //!
 //! The Mill keyword line is reminder text for the ETB; the engine has
 //! no standalone Mill keyword to attach, so `keywords` is empty and the
-//! mill is wired as the ETB effect. The sac-activation's batch
-//! graveyard return is not expressible (no enumeration of graveyard ids).
+//! mill is wired as the ETB effect. The sac-activation returns every land
+//! card in your graveyard as it resolves, tapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -23,6 +23,8 @@ use arcana_core::triggers::{
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
+use arcana_core::script;
+use arcana_core::targets::ObjectFilter;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Aftermath Analyst");
@@ -76,10 +78,10 @@ fn etb_mill_three(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry
     vec![Effect::Mill { player: trig.controller, count: 3 }]
 }
 
-fn return_all_lands(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Return ALL land cards from your graveyard to the battlefield tapped" —
-    // no batch graveyard-return effect and no graveyard id enumeration in script::;
-    // Reanimate returns a single chosen card and ReturnFromGraveyardToBattlefield is
-    // targeted/single. Cannot enumerate "all lands" in the graveyard.
-    Vec::new()
+fn return_all_lands(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    // Every land card in your graveyard as this resolves.
+    script::graveyard_ids_matching(state, &ObjectFilter::new().with_types(TypeLine::LAND.into()), ctx.controller, ctx.controller)
+        .into_iter()
+        .map(|card| Effect::ReturnFromGraveyardAs { target: card, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() })
+        .collect()
 }

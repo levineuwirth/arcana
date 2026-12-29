@@ -54,7 +54,7 @@ fn resolve(
     let id = *id;
     let power = script::power_of(state, id).max(0) as u32;
     let creatures = script::ids_matching(state, &ObjectFilter::creature(), entry.controller);
-    let mut effects: Vec<Effect> = vec![Effect::ReturnFromGraveyardToBattlefield { target: id }];
+    let mut effects: Vec<Effect> = vec![Effect::ReturnFromGraveyardAs { target: id, controller: Some(entry.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }];
     for other in creatures {
         if other == id {
             continue;

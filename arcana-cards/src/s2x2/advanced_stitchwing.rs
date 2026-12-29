@@ -5,8 +5,7 @@
 //!  battlefield tapped."
 //!
 //! Flying is a base keyword. The graveyard-activated recursion is wired with a
-//! two-card discard cost; the "tapped" rider on the return is not expressible
-//! (ReturnFromGraveyardToBattlefield has no tapped flag — GAP fidelity).
+//! two-card discard cost; the card returns tapped.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -64,6 +63,5 @@ fn return_self_from_gy(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP fidelity: "tapped" — no tapped flag on ReturnFromGraveyardToBattlefield.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

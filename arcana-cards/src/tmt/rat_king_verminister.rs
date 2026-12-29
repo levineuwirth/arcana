@@ -10,9 +10,8 @@
 //!   body is wired.)
 //! * {T}, Sacrifice three Rats: Return target creature card and all
 //!   other cards with the same name as that card from your graveyard
-//!   to the battlefield tapped. (Partial: the single targeted card is
-//!   reanimated; the "all other cards with the same name" fan-out and
-//!   the "tapped" rider are not expressible — GAP.)
+//!   to the battlefield tapped. (The cards are read from your graveyard as
+//!   the ability resolves.)
 //!
 //! "Disappear" is not a usable `KeywordAbility` variant — keyword line
 //! is empty.
@@ -129,10 +128,16 @@ fn end_step_breed(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry)
     ]
 }
 
-fn reanimate_target(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+fn reanimate_target(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "all other cards with the same name" fan-out and the
-    // "tapped" rider are not expressible; reanimate the single target.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    let Some(name) = state.objects.get(*id).map(|o| o.characteristics.name) else { return Vec::new(); };
+    // The target, then every other card with its name in your graveyard.
+    let mut cards = vec![*id];
+    cards.extend(
+        script::graveyard_ids_matching(state, &ObjectFilter::new(), ctx.controller, ctx.controller)
+            .into_iter()
+            .filter(|other| *other != *id && state.objects.get(*other).is_some_and(|o| o.characteristics.name == name)),
+    );
+    cards.into_iter().map(|card| Effect::ReturnFromGraveyardAs { target: card, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }).collect()
 }

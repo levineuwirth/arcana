@@ -18,9 +18,6 @@
 //!   noncombat-damage minimum replacement effect filtered to red sources you
 //!   control is not expressible with the available Effect/replacement API; not
 //!   modeled.
-//! - Dies trigger: "return it tapped and transformed under its owner's control"
-//!   — ReturnFromGraveyardToBattlefield has no tapped/transformed rider; the
-//!   tapped + transformed-on-return aspect is not expressible. Not modeled.
 //! - Back-face transform activation gate "red sources you controlled dealt 4 or
 //!   more noncombat damage this turn" has no `conditions::`/`script::` predicate;
 //!   the damage-this-turn precondition is not expressible (the activation is
@@ -35,6 +32,8 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ojer Axonil, Deepest Might");
@@ -70,6 +69,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            // "When Ojer Axonil dies, return it to the battlefield tapped and transformed
+            // under its owner's control."
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfDies,
+                intervening_if: None,
+                effect: on_dies,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            // Trigger 1 belongs to the front face only.
+            .with_trigger_face_gate(1, 0)
             // Back (face 1): {T}: Add {R}.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}: Add {R}.".to_string(),
@@ -105,6 +117,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: transform_self,
             }),
     )
+}
+
+fn on_dies(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: true, counters: Vec::new(), becomes: Vec::new() }]
 }
 
 fn add_red(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

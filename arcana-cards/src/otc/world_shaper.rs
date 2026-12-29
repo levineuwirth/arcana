@@ -18,6 +18,8 @@ use arcana_core::triggers::{
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
+use arcana_core::script;
+use arcana_core::targets::ObjectFilter;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("World Shaper");
@@ -69,9 +71,10 @@ fn mill_three(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) ->
     }]
 }
 
-fn return_lands(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "return ALL land cards from your graveyard to the battlefield tapped"
-    // — no return-all-from-graveyard-to-battlefield primitive (Reanimate
-    // returns a single card), and no "tapped" rider on graveyard return.
-    Vec::new()
+fn return_lands(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    // Every land card in your graveyard as this resolves.
+    script::graveyard_ids_matching(state, &ObjectFilter::new().with_types(TypeLine::LAND.into()), trig.controller, trig.controller)
+        .into_iter()
+        .map(|card| Effect::ReturnFromGraveyardAs { target: card, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() })
+        .collect()
 }

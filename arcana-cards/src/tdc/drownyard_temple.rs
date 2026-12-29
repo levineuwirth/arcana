@@ -3,7 +3,7 @@
 //! Drownyard Temple — nonbasic land.
 //! "{T}: Add {C}." and "{3}: Return this card from your graveyard to the
 //! battlefield tapped." The recursion activation is wired from the graveyard
-//! (`ActivationZone::Graveyard`); the "tapped" rider on the return is a GAP.
+//! (`ActivationZone::Graveyard`).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
@@ -70,8 +70,5 @@ fn return_self_from_graveyard(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: returns to the battlefield UNtapped — the "tapped" rider on
-    // ReturnFromGraveyardToBattlefield is not expressible (the object is
-    // re-identified on the zone change, so a follow-up Tap can't track it).
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

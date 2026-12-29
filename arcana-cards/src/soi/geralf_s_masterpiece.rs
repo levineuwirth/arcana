@@ -10,8 +10,7 @@
 //!   battlefield tapped.
 //!
 //! The graveyard activated ability is wired ({3}{U} + discard three cards,
-//! activated from the graveyard). The "tapped" rider on the return is a
-//! fidelity gap — `ReturnFromGraveyardToBattlefield` returns untapped.
+//! activated from the graveyard); the card returns tapped.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -72,5 +71,5 @@ fn return_self(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

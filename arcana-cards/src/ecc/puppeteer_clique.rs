@@ -69,7 +69,7 @@ fn reanimate_steal(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
     };
     let id = *id;
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: id },
+        Effect::ReturnFromGraveyardAs { target: id, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() },
         Effect::GrantKeyword {
             target: id,
             keyword: KeywordAbility::Haste,

@@ -2714,12 +2714,17 @@ impl Effect {
             }
             Effect::GrantTriggeredAbility { target, ability, duration } => {
                 if let Some(obj) = state.objects.get_mut(*target) {
+                    // A pending trigger finds its ability by id, and cards
+                    // number the abilities they grant from the same base. Two
+                    // on one permanent keep their own ids, or both resolve as
+                    // the first (Fake Your Own Death and Undying Malice on
+                    // one creature made two Treasures).
+                    let mut def = (**ability).clone();
+                    while obj.granted_triggered_abilities.iter().any(|g| g.def.id == def.id) {
+                        def.id += 1;
+                    }
                     obj.granted_triggered_abilities.push(
-                        crate::triggers::GrantedTrigger {
-                            def: (**ability).clone(),
-                            duration: *duration,
-                            printed: false,
-                        });
+                        crate::triggers::GrantedTrigger { def, duration: *duration, printed: false });
                 }
             }
             Effect::Suspect { target } => {
@@ -6862,6 +6867,57 @@ mod tests {
         assert_eq!(granted.len(), 1, "ability stored on the target");
         assert_eq!(granted[0].def.id, GRANTED_TRIGGER_ID_BASE + 1);
         assert_eq!(granted[0].duration, crate::layers::Duration::EndOfTurn);
+    }
+
+    /// Two cards grant one creature an ability each, both numbered from the
+    /// same base: each keeps an id of its own, so that a pending trigger
+    /// finds the ability it came from.
+    #[test]
+    fn two_granted_abilities_on_one_permanent_keep_their_own_ids() {
+        use crate::triggers::{TriggeredAbilityDef, TriggerCondition, TriggerFrequency,
+            GRANTED_TRIGGER_ID_BASE};
+        fn one(_s: &GameState, t: &crate::triggers::PendingTrigger,
+            _r: &crate::registry::CardRegistry) -> Vec<Effect> {
+            vec![Effect::GainLife { player: t.controller, amount: 1 }]
+        }
+        fn two(_s: &GameState, t: &crate::triggers::PendingTrigger,
+            _r: &crate::registry::CardRegistry) -> Vec<Effect> {
+            vec![Effect::GainLife { player: t.controller, amount: 2 }]
+        }
+        let mut s = GameState::new(2, 0);
+        let creature = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        for effect in [one as crate::triggers::EffectFn, two, one] {
+            Effect::GrantTriggeredAbility {
+                target: creature,
+                ability: Box::new(TriggeredAbilityDef {
+                    id: GRANTED_TRIGGER_ID_BASE + 1,
+                    trigger_condition: TriggerCondition::SelfDies,
+                    intervening_if: None,
+                    effect,
+                    trigger_zones: vec![Zone::Battlefield],
+                    frequency: TriggerFrequency::EachTime,
+                    target_requirements: Vec::new(),
+                }),
+                duration: crate::layers::Duration::EndOfTurn,
+            }.execute(&mut s);
+        }
+        let granted = &s.objects.get(creature).unwrap().granted_triggered_abilities;
+        let ids: Vec<_> = granted.iter().map(|g| g.def.id - GRANTED_TRIGGER_ID_BASE).collect();
+        assert_eq!(ids, [1, 2, 3], "each grant has its own id, the same card's second grant too");
+        let reg = crate::registry::CardRegistry::new();
+        let life = |g: &crate::triggers::GrantedTrigger| {
+            let pt = crate::triggers::PendingTrigger {
+                effect_override: None, intervening_if: None, affected: None,
+                source: creature, trigger_id: g.def.id, controller: 0,
+                trigger_event: crate::events::GameEvent::Dies { object_id: creature },
+                targets: Default::default(),
+            };
+            match (g.def.effect)(&s, &pt, &reg).as_slice() {
+                [Effect::GainLife { amount, .. }] => *amount,
+                other => panic!("{other:?}"),
+            }
+        };
+        assert_eq!(granted.iter().map(life).collect::<Vec<_>>(), [1, 2, 1]);
     }
 
     #[test]

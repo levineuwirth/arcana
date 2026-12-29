@@ -10,8 +10,8 @@
 //!   (`Effect::Search` destinations are bare zones with no top/bottom
 //!   placement).
 //! * `−8`: Put all creature cards from all graveyards onto the battlefield
-//!   under your control. (Functional via `Effect::Reanimate` over every
-//!   player's graveyard, controlled by you.)
+//!   under your control. (Every creature card in every graveyard as the
+//!   ability resolves, each returned under your control.)
 
 use arcana_core::effects::{DiscardChoice, Effect};
 use arcana_core::mana::ManaCost;
@@ -24,7 +24,6 @@ use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Liliana Vess");
@@ -112,14 +111,10 @@ fn minus_two_gap(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegist
 }
 
 fn minus_eight_reanimate(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // Reanimate every player's graveyard creatures under your control.
-    let effects: Vec<Effect> = script::all_players(state)
+    // Every creature card in every graveyard, under your control.
+    script::all_players(state)
         .into_iter()
-        .map(|p| Effect::Reanimate {
-            player: ctx.controller,
-            filter: ObjectFilter::creature(),
-            from_zone: Zone::Graveyard(p),
-        })
-        .collect();
-    vec![Effect::Sequence(effects)]
+        .flat_map(|p| script::graveyard_ids_matching(state, &ObjectFilter::creature(), p, ctx.controller))
+        .map(|card| Effect::ReturnFromGraveyardAs { target: card, controller: Some(ctx.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() })
+        .collect()
 }

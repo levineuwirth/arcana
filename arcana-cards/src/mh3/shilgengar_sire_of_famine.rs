@@ -12,7 +12,7 @@
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -20,10 +20,12 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
-use arcana_core::zones::Zone;
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::layers::{ContinuousEffect, Duration};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
+    reg.interner_mut().intern("finality");
+    reg.interner_mut().intern("Vampire");
     let name = reg.interner_mut().intern("Shilgengar, Sire of Famine");
     let _angel = reg.interner_mut().intern("Angel");
     let elder = reg.interner_mut().intern("Elder");
@@ -98,16 +100,20 @@ fn make_blood(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) ->
 }
 
 fn mass_reanimate(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "return EACH creature card" (returns one chosen creature instead —
-    // no all-graveyard reanimation primitive), the finality counter, and the
-    // "those creatures are Vampires" type-grant rider are not expressible.
-    vec![Effect::Reanimate {
-        player: ctx.controller,
-        filter: ObjectFilter::creature(),
-        from_zone: Zone::Graveyard(ctx.controller),
-    }]
+    // The counter is put; the engine has no rule for it yet (A1.5os).
+    let Some(finality) = reg.interner().lookup("finality") else { return Vec::new(); };
+    let mut vampire = SubtypeSet::default();
+    if let Some(sym) = reg.interner().lookup("Vampire") { vampire.0.insert(sym); }
+    // "Those creatures are Vampires in addition to their other types."
+    let becomes = vec![Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::add_subtypes(NULL_OBJECT_ID, NULL_OBJECT_ID, vampire, Duration::WhileSourceOnBattlefield),
+    }];
+    script::graveyard_ids_matching(state, &ObjectFilter::creature(), ctx.controller, ctx.controller)
+        .into_iter()
+        .map(|card| Effect::ReturnFromGraveyardAs { target: card, controller: None, tapped: false, transformed: false, counters: vec![(CounterKind::Named(finality), 1)], becomes: becomes.clone() })
+        .collect()
 }

@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Persist — `{1}{B}` sorcery. "Return target nonlegendary creature
 //! card from your graveyard to the battlefield with a -1/-1 counter
-//! on it." Nonlegendary filter has no ObjectFilter refinement; -1/-1
-//! counter isn't in the CounterKind catalog (only PlusOnePlusOne).
-//! Emit the reanimate (without the nonlegendary restriction) and GAP
-//! the counter.
+//! on it." Nonlegendary filter has no ObjectFilter refinement (GAP): the
+//! return is emitted without the nonlegendary restriction.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -16,7 +14,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -53,7 +51,6 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: 'nonlegendary' ObjectFilter refinement; -1/-1 counter
-    // CounterKind variant.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    // GAP: 'nonlegendary' ObjectFilter refinement.
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: false, transformed: false, counters: vec![(CounterKind::MinusOneMinusOne, 1)], becomes: Vec::new() }]
 }

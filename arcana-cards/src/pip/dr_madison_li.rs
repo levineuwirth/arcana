@@ -160,6 +160,5 @@ fn reanimate_artifact(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: enters "tapped" rider not expressible via ReturnFromGraveyardToBattlefield.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

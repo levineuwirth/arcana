@@ -71,7 +71,10 @@ fn reanimate_aura(
         return Vec::new();
     };
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
+        Effect::ReturnFromGraveyardAs { target: *id, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() },
+        // GAP: "attached to this creature" — a return cannot say what the card
+        // enters attached to; this Attach names the card by the id it had in the
+        // graveyard.
         Effect::Attach {
             equipment_or_aura: *id,
             target: trig.source,

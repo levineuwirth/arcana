@@ -283,6 +283,7 @@ fn probe_triggered_seeing(
         // fires faithfully; falls back to a generic ETB for execution
         // (panic-catching) when the condition can't be synthesized.
         let synth = counter
+            .or_else(|| host_death_event(&ability.trigger_condition, &state))
             .or_else(|| synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy))
             .or_else(|| cycled_event(&ability.trigger_condition, &state, src));
         let event = synth.clone().unwrap_or(
@@ -326,6 +327,23 @@ fn cycled_event(
     let crate::triggers::TriggerCondition::Custom(asks) = cond else { return None };
     let event = crate::events::GameEvent::Cycled { player: 0, object_id: source };
     asks(&event, state, source).then_some(event)
+}
+
+/// "When enchanted creature dies" (Necrogen Communion, Fungal Fortitude): the
+/// creature that died is the probe's creature card that died this turn, in
+/// its owner's graveyard, where such a trigger finds it. Without this the
+/// dying object is the Aura itself, on the battlefield, and "return that
+/// card to the battlefield" does nothing there.
+fn host_death_event(
+    cond: &crate::triggers::TriggerCondition,
+    state: &GameState,
+) -> Option<crate::events::GameEvent> {
+    use crate::events::GameEvent as GE;
+    use crate::triggers::TriggerCondition as TC;
+    let TC::AttachedCreatureDoes { condition } = cond else { return None; };
+    if !matches!(**condition, TC::SelfDies) { return None; }
+    state.event_log.iter().find(|e| matches!(e, GE::Dies { object_id }
+        if state.objects.get(*object_id).is_some_and(|o| o.zone == Zone::Graveyard(0)))).cloned()
 }
 
 /// Synthesize a [`crate::events::GameEvent`] that fires `cond` on
@@ -671,6 +689,7 @@ pub fn noop_mechanisms(reg: &CardRegistry, card_id: CardId) -> Vec<(&'static str
         let dummy = first_battlefield_creature(&state, 0);
         let targets = selection_for(&state, &ability.target_requirements, dummy, stack_spell);
         let synth = counter
+            .or_else(|| host_death_event(&ability.trigger_condition, &state))
             .or_else(|| synth_event(&ability.trigger_condition, src, 0, stack_spell, dummy))
             .or_else(|| cycled_event(&ability.trigger_condition, &state, src));
         let event = synth.clone().unwrap_or(crate::events::GameEvent::EntersBattlefield {

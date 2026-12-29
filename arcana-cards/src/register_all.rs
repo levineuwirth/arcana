@@ -945,7 +945,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::tor::crazed_firecat::register(reg); n += 1;
     crate::tor::cephalid_vandal::register(reg); n += 1;
     crate::tor::shambling_swarm::register(reg); n += 1;
-    crate::tor::shade_s_form::register(reg); n += 1;
+    readers.push(crate::tor::shade_s_form::register(reg)); n += 1;
     crate::tor::strength_of_isolation::register(reg); n += 1;
     crate::tor::crackling_club::register(reg); n += 1;
     crate::tor::strength_of_lunacy::register(reg); n += 1;
@@ -12425,7 +12425,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::lci::deeproot_pilgrimage::register(reg); n += 1;
     crate::lci::might_of_the_ancestors::register(reg); n += 1;
     crate::lci::etali_s_favor::register(reg); n += 1;
-    crate::lci::fungal_fortitude::register(reg); n += 1;
+    readers.push(crate::lci::fungal_fortitude::register(reg)); n += 1;
     crate::lci::dead_weight::register(reg); n += 1;
     crate::lci::petrify::register(reg); n += 1;
     crate::lci::zoetic_glyph::register(reg); n += 1;
@@ -16126,7 +16126,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s2x2::gloryscale_viashino::register(reg); n += 1;
     crate::s2x2::scab_clan_giant::register(reg); n += 1;
     crate::s2x2::relief_captain::register(reg); n += 1;
-    crate::s2x2::prized_amalgam::register(reg); n += 1;
+    readers.push(crate::s2x2::prized_amalgam::register(reg)); n += 1;
     crate::s2x2::chronicler_of_heroes::register(reg); n += 1;
     crate::s2x2::hissing_iguanar::register(reg); n += 1;
     readers.push(crate::s2x2::kambal_consul_of_allocation::register(reg)); n += 1;

@@ -251,7 +251,7 @@ fn minus_four_reanimate(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(ctx.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
 
 fn minus_twelve(

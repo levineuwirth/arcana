@@ -13,10 +13,7 @@
 //!   return this card from your graveyard to the battlefield tapped and
 //!   attacking." — a graveyard-zoned attack trigger gated by an
 //!   intervening-if (graveyard >= 7), whose effect offers an optional
-//!   {2}{B} payment to return this card from the graveyard. FIDELITY GAP:
-//!   `ReturnFromGraveyardToBattlefield` returns it to the battlefield but
-//!   not positioned "tapped and attacking" (no graveyard->battlefield
-//!   tapped-attacking primitive); the return itself is faithful.
+//!   {2}{B} payment to return this card from the graveyard tapped and attacking.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -89,9 +86,7 @@ fn maybe_return_self(
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}{B}").expect("valid cost")),
-        then: Box::new(Effect::ReturnFromGraveyardToBattlefield {
-            target: trig.source,
-        }),
+        then: Box::new(Effect::PutOntoBattlefieldTappedAttacking { target: trig.source, controller: trig.controller }),
         else_effect: None,
     }]
 }

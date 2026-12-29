@@ -69,8 +69,5 @@ fn steal_from_graveyard(
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: "under your control" — ReturnFromGraveyardToBattlefield puts
-    // the card onto the battlefield per the engine's default owner
-    // routing; the control-stealing rider is a documented fidelity gap.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

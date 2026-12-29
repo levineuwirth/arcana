@@ -75,7 +75,5 @@ fn reanimate_tapped(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP (fidelity): the "tapped" rider has no flag on
-    // ReturnFromGraveyardToBattlefield — the creature returns untapped.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
