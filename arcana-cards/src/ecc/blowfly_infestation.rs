@@ -1,14 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Blowfly Infestation — `{2}{B}` enchantment.
-//! "Whenever a creature dies, if it had a -1/-1 counter on it, put a
-//! -1/-1 counter on target creature."
+//! Blowfly Infestation — `{2}{B}` Enchantment.
 //!
-//! A dies-`ZoneChange` trigger. GAP: the intervening-if ("if it had a
-//! -1/-1 counter on it") inspects the DYING creature's counters, which
-//! no `conditions::` helper can express (`source_has_counter` checks
-//! this enchantment, not the dying object) — the trigger fires
-//! unconditionally.
+//! Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1
+//! counter on target creature.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -17,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
 use arcana_core::zones::Zone;
@@ -36,14 +31,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature(),
+                    filter: ObjectFilter {
+                        has_counter: Some(CounterKind::MinusOneMinusOne),
+                        ..ObjectFilter::creature()
+                    },
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
-                // GAP: intervening-if "if it had a -1/-1 counter on it"
-                // checks the dying creature's counters; no conditions::
-                // helper reads a non-source object's counters, so the
-                // trigger fires unconditionally.
                 intervening_if: None,
                 effect: spread_counter,
                 trigger_zones: vec![Zone::Battlefield],

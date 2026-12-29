@@ -1,21 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Skulking Killer — `{3}{B}` 4/2 black Vampire Assassin. "When this creature
-//! enters, target creature an opponent controls gets -2/-2 until end of turn if that
-//! opponent controls no other creatures."
+//! Skulking Killer — `{3}{B}` Creature — Vampire Assassin 4/2.
 //!
-//! GAP: the "if that opponent controls no other creatures" intervening-if condition
-//! is not expressible. Emitting Pump -2/-2 unconditionally.
+//! When this creature enters, target creature an opponent controls gets -2/-2
+//! until end of turn if that opponent controls no other creatures.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -43,7 +45,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: intervening-if "if opponent controls no other creatures" not expressible
                 intervening_if: None,
                 effect: minus_two,
                 trigger_zones: vec![Zone::Battlefield],
@@ -57,13 +58,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn minus_two(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
+fn minus_two(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    // "if that opponent controls no other creatures", asked as it resolves.
+    let them = script::target_controller(state, *id, trig.controller);
+    let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    if script::count_matching(state, &theirs, them) != 1 { return Vec::new(); }
     vec![Effect::Pump {
         target: *id,
         power: -2,

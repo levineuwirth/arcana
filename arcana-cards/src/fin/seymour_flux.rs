@@ -1,12 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Seymour Flux — `{4}{B}` 5/5 Legendary Spirit Avatar.
-//! "At the beginning of your upkeep, you may pay 1 life. If you do,
-//! draw a card and put a +1/+1 counter on Seymour Flux."
+//! Seymour Flux — `{4}{B}` Legendary Creature — Spirit Avatar 5/5.
 //!
-//! GAP: optional life-payment cost not expressible; effect fires
-//! unconditionally as best effort.
+//! At the beginning of your upkeep, you may pay 1 life. If you do, draw a card
+//! and put a +1/+1 counter on Seymour Flux.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -14,10 +13,12 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -55,19 +56,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn upkeep_draw_counter(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: optional "pay 1 life" cost not expressible; fires unconditionally
-    vec![
-        Effect::LoseLife { player: trig.controller, amount: 1 },
-        Effect::DrawCards { player: trig.controller, count: 1 },
-        Effect::AddCounters {
-            target: trig.source,
-            kind: CounterKind::PlusOnePlusOne,
-            count: 1,
-        },
-    ]
+fn upkeep_draw_counter(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Life(1),
+        then: Box::new(Effect::Sequence(vec![
+            Effect::DrawCards { player: trig.controller, count: 1 },
+            Effect::AddCounters { target: trig.source, kind: CounterKind::PlusOnePlusOne, count: 1 },
+        ])),
+        else_effect: None,
+    }]
 }

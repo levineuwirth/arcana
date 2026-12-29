@@ -1,15 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Jason Bright, Glowing Prophet — `{2}{U}` 2/3 Legendary Zombie Mutant
-//! Advisor (blue).
-//! "Whenever a Zombie or Mutant you control dies, if its power was different
-//! from its base power, draw a card.
-//! Come Fly With Me — {2}, Sacrifice a creature: Put a +1/+1 counter on
-//! target creature you control. It gains flying until end of turn."
+//! Jason Bright, Glowing Prophet — `{2}{U}` Legendary Creature — Zombie Mutant
+//! Advisor 2/3.
 //!
-//! "Come Fly With Me" is flavor naming on the activated ability, not a
-//! Scryfall keyword with engine rules — there is no `KeywordAbility` variant
-//! for it, so the keyword line is empty and the ability itself is wired.
+//! Whenever a Zombie or Mutant you control dies, if its power was different
+//! from its base power, draw a card.
+//! Come Fly With Me — {2}, Sacrifice a creature: Put a +1/+1 counter on target
+//! creature you control. It gains flying until end of turn.
+//!
+//! GAP: "if its power was different from its base power": the draw happens for
+//! every Zombie or Mutant of yours that dies. `script::base_power` answers for a
+//! permanent, but what is kept of one that has died is its final power only.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -25,7 +26,7 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
@@ -68,9 +69,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
-                // GAP: intervening-if "if its power was different from its base
-                // power" — no condition helper compares an object's actual vs
-                // base power; fire unconditionally (None) rather than invent one.
                 intervening_if: None,
                 effect: on_zombie_or_mutant_dies,
                 trigger_zones: vec![Zone::Battlefield],

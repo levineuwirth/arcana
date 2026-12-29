@@ -1,19 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Samut, Vizier of Naktamun — `{1}{R}{G}` 2/3 Legendary Human Warrior Cleric.
+//! Samut, Vizier of Naktamun — `{1}{R}{G}` Legendary Creature — Human Warrior
+//! Cleric 2/3.
 //!
-//! * First strike, vigilance, haste.
-//! * Whenever a creature you control deals combat damage to a player, if that
-//!   creature entered this turn, draw a card.
+//! First strike, vigilance, haste
+//! Whenever a creature you control deals combat damage to a player, if that
+//! creature entered this turn, draw a card.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -49,13 +51,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
-                source_filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                source_filter: ObjectFilter {
+                        // "if that creature entered this turn"
+                        custom: Some(|o, s| script::entered_battlefield_this_turn(s, o.id)),
+                        ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                    },
                 target_filter: TargetFilter::Player,
                 combat_only: true,
             },
-            // GAP: intervening-if "if that creature entered this turn" — no
-            // entered-this-turn predicate in the conditions:: surface; fires for any
-            // creature-vs-player combat damage.
             intervening_if: None,
             effect: draw_card,
             trigger_zones: vec![Zone::Battlefield],

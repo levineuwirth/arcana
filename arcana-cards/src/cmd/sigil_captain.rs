@@ -1,11 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Sigil Captain — `{1}{G}{W}{W}` 3/3 green-white Rhino Soldier. "Whenever a
-//! creature you control enters, if that creature is 1/1, put two +1/+1 counters
-//! on it." ZoneChange trigger on friendly creature ETB with intervening-if
-//! (1/1 check); add 2 +1/+1 counters to the entering creature.
-//! GAP: intervening-if condition (is it 1/1) not expressible; use None and
-//! check at resolution via script::power_of / toughness_of.
+//! Sigil Captain — `{1}{G}{W}{W}` Creature — Rhino Soldier 3/3.
+//!
+//! Whenever a creature you control enters, if that creature is 1/1, put two
+//! +1/+1 counters on it.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -15,9 +13,11 @@ use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {

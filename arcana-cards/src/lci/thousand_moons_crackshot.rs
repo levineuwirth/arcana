@@ -1,12 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Thousand Moons Crackshot — `{1}{W}` 2/2 Human Soldier.
-//! "Whenever this creature attacks, you may pay {2}{W}. When you do,
-//! tap target creature."
+//! Thousand Moons Crackshot — `{1}{W}` Creature — Human Soldier 2/2.
 //!
-//! GAP: optional mana-payment cost on trigger not expressible; effect
-//! fires unconditionally.
+//! Whenever this creature attacks, you may pay {2}{W}. When you do, tap target
+//! creature.
+//!
+//! GAP: "When you do": the target is chosen as the attack ability goes on the
+//! stack, before the payment. No `Effect` makes a reflexive triggered ability,
+//! which would choose it after paying.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -14,7 +17,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -51,13 +54,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn attack_tap_creature(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: optional {2}{W} payment not expressible; fires unconditionally
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Tap { target: *id }]
+fn attack_tap_creature(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}{W}").expect("valid cost")),
+        then: Box::new(Effect::Tap { target: *id }),
+        else_effect: None,
+    }]
 }

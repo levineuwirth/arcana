@@ -4531,7 +4531,7 @@ impl GameState {
     }
 
     /// Run the partitioned CR 613 pipeline up through `max_layer` (inclusive).
-    fn compute_characteristics_through(
+    pub(crate) fn compute_characteristics_through(
         &self,
         object_id: ObjectId,
         max_layer: Layer,

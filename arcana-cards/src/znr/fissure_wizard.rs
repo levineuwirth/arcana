@@ -1,18 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Fissure Wizard — `{1}{R}` 2/1 red Goblin Wizard.
-//! "When this creature enters, you may discard a card. If you do, draw a card."
+//! Fissure Wizard — `{1}{R}` Creature — Goblin Wizard 2/1.
 //!
-//! NOTE: "you may discard ... if you do, draw" — emitting discard then draw;
-//! the "you may" optional is not expressible, so it fires unconditionally.
+//! When this creature enters, you may discard a card. If you do, draw a card.
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::actions::OptionalPaymentKind;
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -48,19 +47,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_loot(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // "you may discard a card. If you do, draw a card." — emitting as discard+draw.
-    // GAP: "you may" optional not expressible; fires unconditionally.
-    vec![
-        Effect::Discard {
-            player: trig.controller,
-            count: 1,
-            choice: DiscardChoice::ControllerChooses,
-        },
-        Effect::DrawCards { player: trig.controller, count: 1 },
-    ]
+fn etb_loot(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Discard(1),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }

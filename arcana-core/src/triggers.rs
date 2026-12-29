@@ -652,6 +652,22 @@ pub fn another_creature_of_yours_entered_from_a_graveyard(
             source, s.controller))
 }
 
+/// "Whenever one or more creatures you control deal combat damage to one or
+/// more players": matches the first such damage of a combat damage step, so
+/// the ability triggers once for all of it. For [`TriggerCondition::Custom`].
+pub fn creatures_of_yours_dealt_combat_damage_to_players(
+    event: &GameEvent, state: &GameState, source: ObjectId,
+) -> bool {
+    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else { return false };
+    let yours = ObjectFilter::creature().controlled_by(crate::targets::ControllerConstraint::You);
+    let counts = |e: &GameEvent| matches!(e, GameEvent::DamageDealt {
+        source: dealer, target: crate::events::DamageTarget::Player(_), amount: 1.., is_combat: true,
+    } if match_filter_from(state, *dealer, &yours, source, you));
+    if !counts(event) { return false; }
+    let step = state.event_log.iter().rposition(|e| matches!(e, GameEvent::StepBegins { .. })).unwrap_or(0);
+    state.event_log[step..].iter().find(|e| counts(e)) == Some(event)
+}
+
 /// "Whenever you draw your second card each turn" is
 /// `TriggerCondition::Custom(your_nth_draw::<2>)`. It matches the Nth draw
 /// itself, so drawing three cards at once triggers it once, and a later draw

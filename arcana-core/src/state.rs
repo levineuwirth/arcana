@@ -64,6 +64,19 @@ pub(crate) struct TurnHistory {
     /// Permanents as they last existed on the battlefield, those that died
     /// among them (A1.5cn, A1.5ee).
     pub(crate) departures: HashMap<ObjectId, std::sync::Arc<GameObject>>,
+    /// Those of them that left while attacking or blocking. Combat itself
+    /// forgets a creature that has gone (CR 506.4).
+    pub(crate) left_combat: HashMap<ObjectId, LeftCombat>,
+}
+
+/// What a creature was doing in combat as it left the battlefield
+/// ([`TurnHistory::left_combat`]).
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct LeftCombat {
+    pub(crate) blocking: bool,
+    /// No other creature was doing the same (CR 506.5). One that left in the
+    /// same event was still there with it.
+    pub(crate) alone: bool,
 }
 
 /// A spell as it was cast ([`TurnHistory::casts`]).
@@ -1544,6 +1557,14 @@ impl GameState {
                 if let Some(o) = self.computed_object(object_id) {
                     self.turn_history.departures.insert(object_id, o);
                 }
+                if let Some(c) = &self.combat {
+                    let blocking = c.is_blocker(object_id);
+                    let alone = if blocking { c.blockers.iter().all(|b| b.object_id == object_id) }
+                        else { c.attackers.iter().all(|a| a.object_id == object_id) };
+                    if blocking || c.is_attacker(object_id) {
+                        self.turn_history.left_combat.insert(object_id, LeftCombat { blocking, alone });
+                    }
+                }
             }
             _ => {}
         }
@@ -1642,6 +1663,9 @@ pub struct PlayerState {
     /// [`crate::effects::Effect::Venture`]; the room data lives in
     /// [`crate::dungeon`].
     pub dungeon: Option<crate::dungeon::DungeonPosition>,
+    /// How many dungeons the player has completed this game (CR 309.7).
+    #[serde(default)]
+    pub dungeons_completed: u32,
     /// Library ordering. `library_top_to_bottom[0]` is the top of the
     /// library (next card drawn); the last element is the bottom.
     /// Maintained by [`GameState::move_object_to_zone`] and the dedicated
@@ -1678,6 +1702,7 @@ impl PlayerState {
             energy: 0,
             experience: 0,
             dungeon: None,
+            dungeons_completed: 0,
             library_top_to_bottom: Vec::new(),
             mulligans_taken: 0,
             mulligan_declared: false,

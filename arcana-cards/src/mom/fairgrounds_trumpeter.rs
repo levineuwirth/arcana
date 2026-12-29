@@ -1,24 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Fairgrounds Trumpeter — `{2}{G}` 2/2 Elephant.
-//! "At the beginning of each end step, if a +1/+1 counter was put on
-//! a permanent under your control this turn, put a +1/+1 counter on
-//! this creature."
+//! Fairgrounds Trumpeter — `{2}{G}` Creature — Elephant 2/2.
 //!
-//! GAP: intervening-if "a +1/+1 counter was put on a permanent this
-//! turn" not expressible; counter applied unconditionally.
+//! At the beginning of each end step, if a +1/+1 counter was put on a permanent
+//! under your control this turn, put a +1/+1 counter on this creature.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::Any,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_a_plus_counter_was_put_on_yours),
                 effect: end_step_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -54,12 +54,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if a +1/+1 counter was put on a permanent under your control this turn"
+fn if_a_plus_counter_was_put_on_yours(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::counter_put_on_permanent_of_this_turn(s, CounterKind::PlusOnePlusOne, you)
+}
+
 fn end_step_counter(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if a +1/+1 counter was put on a permanent this turn" not expressible
     vec![Effect::AddCounters {
         target: trig.source,
         kind: CounterKind::PlusOnePlusOne,

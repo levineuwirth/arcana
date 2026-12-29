@@ -1,21 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Shirei, Shizo's Caretaker — `{4}{B}` 2/2 Legendary Spirit.
-//! "Whenever a creature with power 1 or less is put into your graveyard
-//! from the battlefield, you may return that card to the battlefield
-//! at the beginning of the next end step if Shirei is still on the
-//! battlefield."
+//! Shirei, Shizo's Caretaker — `{4}{B}` Legendary Creature — Spirit 2/2.
+//!
+//! Whenever a creature with power 1 or less is put into your graveyard from the
+//! battlefield, you may return that card to the battlefield at the beginning of
+//! the next end step if Shirei is still on the battlefield.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::{DelayedWhen, Effect};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,13 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::ZoneChange {
-                    filter: arcana_core::targets::ObjectFilter::creature()
-                        .with_max_power(1)
-                        .controlled_by(ControllerConstraint::You),
-                    from: Some(Zone::Battlefield),
-                    to: Zone::Graveyard(0),
-                },
+                trigger_condition: TriggerCondition::Custom(a_small_creature_dies_to_your_graveyard),
                 intervening_if: None,
                 effect: on_creature_dies,
                 trigger_zones: vec![Zone::Battlefield],
@@ -54,21 +50,34 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_creature_dies(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(dying) = trig.dying_object() else {
-        return Vec::new();
-    };
-    // "if Shirei is still on the battlefield" — intervening-if
-    // not modeled (GAP: conditional check on Shirei presence at
-    // end step); emitting return unconditionally.
-    vec![Effect::DelayedAction {
-        source: dying,
+/// "Whenever a creature with power 1 or less is put into your graveyard from the
+/// battlefield".
+fn a_small_creature_dies_to_your_graveyard(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let GameEvent::ZoneChange { object_id, from: Zone::Battlefield, to: Zone::Graveyard(owner), .. } = event
+        else { return false };
+    *owner == s.object_or_lki(src).map_or(PlayerId::MAX, |o| o.controller)
+        && script::was(s, *object_id, &ObjectFilter::creature().with_max_power(1), *owner)
+}
+
+fn on_creature_dies(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let GameEvent::ZoneChange { new_id, .. } = &trig.trigger_event else { return Vec::new(); };
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: trig.source,
+        affected: *new_id,
         controller: trig.controller,
         when: DelayedWhen::NextEndStep,
-        action: DelayedAction::ReturnFromExileToBattlefield,
+        effect: may_return_it,
+    }]
+}
+
+/// "…you may return that card to the battlefield … if Shirei is still on the
+/// battlefield."
+fn may_return_it(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
+    if !script::still_on_battlefield(state, trig.source) { return Vec::new(); }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: card }),
+        otherwise: None,
     }]
 }

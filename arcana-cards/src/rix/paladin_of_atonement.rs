@@ -1,22 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Paladin of Atonement — `{1}{W}` 1/1 Vampire Knight.
-//! "At the beginning of each upkeep, if you lost life last turn, put a
-//!  +1/+1 counter on this creature."
-//! "When this creature dies, you gain life equal to its toughness."
+//! Paladin of Atonement — `{1}{W}` Creature — Vampire Knight 1/1.
+//!
+//! At the beginning of each upkeep, if you lost life last turn, put a +1/+1
+//! counter on this creature.
+//! When this creature dies, you gain life equal to its toughness.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,16 +42,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP (intervening-if): "if you lost life last turn" — no
-            // conditions/script helper exposes life lost on the PRIOR turn;
-            // gate omitted (intervening_if: None).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::Upkeep,
                     whose: ControllerConstraint::Any,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_you_lost_life_last_turn),
                 effect: upkeep_add_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -65,6 +64,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if you lost life last turn"
+fn if_you_lost_life_last_turn(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::you_lost_life_last_turn(s, you)
 }
 
 fn upkeep_add_counter(

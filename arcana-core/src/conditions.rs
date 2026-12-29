@@ -499,6 +499,78 @@ pub fn source_is_renowned(state: &GameState, source: ObjectId) -> bool {
     state.object_or_lki(source).is_some_and(|o| o.status.renowned)
 }
 
+/// Void: "if a nonland permanent left the battlefield this turn or a spell
+/// was warped this turn". No spell can be cast for its warp cost yet, so the
+/// second half has nothing to ask; a record of that belongs here.
+pub fn void(state: &GameState) -> bool {
+    let nonland = ObjectFilter::permanent().without_types(crate::types::TypeLine::LAND.into());
+    crate::script::left_battlefield_this_turn_matching(state, &nonland, 0) > 0
+}
+
+/// "if a player lost N or more life this turn": one player lost that much.
+pub fn a_player_lost_life_at_least(state: &GameState, n: u32) -> bool {
+    (0..state.num_players()).any(|p| crate::script::life_lost_this_turn(state, p) >= n)
+}
+
+/// "if you lost life last turn".
+pub fn you_lost_life_last_turn(state: &GameState, you: PlayerId) -> bool {
+    crate::script::life_lost_last_turn(state, you) > 0
+}
+
+/// "if an opponent lost life last turn".
+pub fn an_opponent_lost_life_last_turn(state: &GameState, you: PlayerId) -> bool {
+    crate::script::opponents(state, you).into_iter().any(|p| crate::script::life_lost_last_turn(state, p) > 0)
+}
+
+/// "if an opponent was dealt N or more damage this turn".
+pub fn an_opponent_was_dealt_damage_at_least(state: &GameState, you: PlayerId, n: u32) -> bool {
+    crate::script::opponents(state, you).into_iter()
+        .any(|p| crate::script::damage_dealt_to_player_this_turn(state, p) >= n)
+}
+
+/// Corrupted: "if an opponent has N or more poison counters".
+pub fn an_opponent_has_poison(state: &GameState, you: PlayerId, n: u32) -> bool {
+    crate::script::opponents(state, you).into_iter().any(|p| state.player(p).poison_counters >= n)
+}
+
+/// "if a card left your graveyard this turn".
+pub fn a_card_left_your_graveyard(state: &GameState, you: PlayerId) -> bool {
+    crate::script::cards_left_graveyard_this_turn(state, you) > 0
+}
+
+/// "if you've completed a dungeon" (CR 309.7).
+pub fn you_have_completed_a_dungeon(state: &GameState, you: PlayerId) -> bool {
+    valid(state, you) && state.player(you).dungeons_completed > 0
+}
+
+/// Pack tactics: "if you attacked with creatures with total power 6 or greater
+/// this combat". It is about the attack as it was declared, so ask it only as
+/// the ability triggers
+/// ([`with_trigger_time_condition`](crate::registry::CardDefinition::with_trigger_time_condition)).
+pub fn pack_tactics(state: &GameState) -> bool {
+    state.attackers_declared_this_combat().iter().map(|&id| crate::script::power_of(state, id)).sum::<i32>() >= 6
+}
+
+/// "if it's attacking the player with the most life or tied for most life".
+pub fn source_attacks_the_player_with_the_most_life(state: &GameState, source: ObjectId) -> bool {
+    state.combat.as_ref().and_then(|c| c.attacker(source)).is_some_and(|a|
+        a.defending_planeswalker.is_none() && crate::script::has_the_most_life(state, a.defending_player))
+}
+
+/// Is [this creature] blocking, or was it as it left the battlefield?
+pub fn source_is_blocking(state: &GameState, source: ObjectId) -> bool {
+    match state.turn_history.left_combat.get(&source) {
+        Some(left) => left.blocking,
+        None => state.combat.as_ref().is_some_and(|c| c.is_blocker(source)),
+    }
+}
+
+/// "if it was attacking or blocking alone" (CR 506.5), of a creature that has
+/// left the battlefield.
+pub fn was_attacking_or_blocking_alone(state: &GameState, id: ObjectId) -> bool {
+    state.turn_history.left_combat.get(&id).is_some_and(|left| left.alone)
+}
+
 /// "if it was kicked" (CR 702.33d), asked of a permanent about the spell it
 /// was, or of a spell. It has the shape of an
 /// [`intervening_if`](crate::triggers::TriggeredAbilityDef::intervening_if),

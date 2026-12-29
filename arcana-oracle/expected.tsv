@@ -886,7 +886,6 @@ scenarios/cards/firespitter-whelp.yaml	playing-land-and-copying-spell-do-not-tri
 scenarios/cards/firespitter-whelp.yaml	trigger-resolves-when-spell-is-countered	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/cards/first-sphere-gargantua.yaml	unearthed-exiled-and-returned-loses-unearth-effects	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "garg", targets: None, pay: Some(["s1", "s2", "s3"]), x: None })
 scenarios/cards/first-sphere-gargantua.yaml	unearthed-leaving-for-non-exile-zone-is-exiled-instead	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "garg_a", targets: None, pay: Some(["s1", "s2", "s3"]), x: None })
-scenarios/cards/fissure-wizard.yaml	declining-to-discard-draws-no-card	fail	untriaged	step 1 pass_until: refused discard []
 scenarios/cards/fists-of-ironwood.yaml	cannot-cast-without-existing-creature-and-tokens-created-by-trigger	fail	untriaged	step 7 expect: lions lacks trample
 scenarios/cards/flame-blessed-bolt.yaml	creature-survives-then-destroyed-later-this-turn-is-exiled	fail	untriaged	step 6 expect: vampire zone is graveyard, not exile; 1 on the stack, not 0
 scenarios/cards/flame-blessed-bolt.yaml	planeswalker-survives-then-reaches-zero-loyalty-this-turn-is-exiled	fail	untriaged	step 5 expect: kaito zone is graveyard, not exile

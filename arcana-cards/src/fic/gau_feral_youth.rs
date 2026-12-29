@@ -1,23 +1,27 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Gau, Feral Youth — `{1}{R}` 2/2 Legendary Human Berserker.
+//! Gau, Feral Youth — `{1}{R}` Legendary Creature — Human Berserker 2/2.
+//!
 //! Rage — Whenever Gau attacks, put a +1/+1 counter on it.
-//! At the beginning of each end step, if a card left your graveyard this
-//! turn, Gau deals damage equal to its power to each opponent.
+//! At the beginning of each end step, if a card left your graveyard this turn,
+//! Gau deals damage equal to its power to each opponent.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -57,15 +61,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP intervening-if: "if a card left your graveyard this turn"
-                // has no conditions:: predicate; fires unconditionally.
-                intervening_if: None,
+                intervening_if: Some(if_a_card_left_your_graveyard),
                 effect: end_step_damage_each_opponent,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if a card left your graveyard this turn"
+fn if_a_card_left_your_graveyard(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::a_card_left_your_graveyard(s, you)
 }
 
 fn rage_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

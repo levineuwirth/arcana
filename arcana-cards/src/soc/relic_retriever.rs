@@ -1,26 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Relic Retriever — `{1}{R}` 2/1 Spirit Monkey.
-//! First strike.
+//! Relic Retriever — `{1}{R}` Creature — Spirit Monkey 2/1.
+//!
+//! First strike
 //! At the beginning of each end step, if a card left your graveyard this turn,
 //! create a Treasure token.
-//!
-//! First strike is a base keyword. The each-end-step trigger creates a Treasure
-//! (via the commodity-token path). Its intervening-if ("if a card left your
-//! graveyard this turn") is GAP'd — there is no conditions:: predicate for
-//! "a card left your graveyard this turn" — so it fires unconditionally.
 
+use arcana_core::conditions;
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -50,15 +47,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 step: Step::End,
                 whose: ControllerConstraint::Any,
             },
-            // GAP: intervening-if "if a card left your graveyard this turn" —
-            // no conditions:: predicate; fires unconditionally.
-            intervening_if: None,
+            intervening_if: Some(if_a_card_left_your_graveyard),
             effect: make_treasure,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "if a card left your graveyard this turn"
+fn if_a_card_left_your_graveyard(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::a_card_left_your_graveyard(s, you)
 }
 
 fn make_treasure(

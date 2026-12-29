@@ -1,34 +1,39 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Rasputin Dreamweaver — `{4}{W}{U}` 4/1 Legendary Human Wizard.
-//! Enters with seven dream counters.
-//! Remove a dream counter: Add {C}.
-//! Remove a dream counter: Prevent the next 1 damage that would be
-//! dealt to Rasputin this turn.
-//! At the beginning of your upkeep, if Rasputin started the turn
-//! untapped, put a dream counter on it.
+//! Rasputin Dreamweaver — `{4}{W}{U}` Legendary Creature — Human Wizard 4/1.
+//!
+//! Rasputin enters with seven dream counters on it.
+//! Remove a dream counter from Rasputin: Add {C}.
+//! Remove a dream counter from Rasputin: Prevent the next 1 damage that would
+//! be dealt to Rasputin this turn.
+//! At the beginning of your upkeep, if Rasputin started the turn untapped, put
+//! a dream counter on it.
 //! Rasputin can't have more than seven dream counters on it.
 //!
-//! The counters it enters with are declared with
-//! [`EntersWithSpec::Counters`] (CR 614.1c).
+//! GAP: "Rasputin can't have more than seven dream counters on it": no replacement
+//! or static limits how many counters a permanent has. The upkeep ability stops at
+//! seven; an effect that adds more, such as proliferate, is not stopped.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry, EntersWithSpec,
 };
 use arcana_core::replacement::ReplacementDuration;
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, CounterKind, ManaColor, PlayerId, PtValue, SubtypeSet, SupertypeSet,
+    TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -60,16 +65,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 7 })
-            // GAP: the "if Rasputin started the turn untapped" intervening
-            // condition is not expressible (no started-turn-untapped
-            // predicate); the counter add fires unconditionally.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::Upkeep,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_it_started_untapped),
                 effect: upkeep_add_dream,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -103,19 +105,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: prevent_one,
             }),
-        // GAP: static "can't have more than seven dream counters on it"
-        // — no counter-cap static is expressible.
     )
 }
 
-fn upkeep_add_dream(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(kind) = reg.interner().lookup("dream").map(CounterKind::Named) else {
-        return Vec::new();
-    };
+/// "if Rasputin started the turn untapped"
+fn if_it_started_untapped(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    script::started_the_turn_untapped(s, src)
+}
+
+fn upkeep_add_dream(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let Some(kind) = reg.interner().lookup("dream").map(CounterKind::Named) else { return Vec::new(); };
+    if conditions::source_counters_at_least(state, trig.source, kind, 7) { return Vec::new(); }
     vec![Effect::AddCounters { target: trig.source, kind, count: 1 }]
 }
 

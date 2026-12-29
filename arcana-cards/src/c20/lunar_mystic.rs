@@ -1,11 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Lunar Mystic — `{2}{U}{U}` 2/2 Human Wizard.
-//! "Whenever you cast an instant spell, you may pay {1}. If you do,
-//! draw a card."
+//! Lunar Mystic — `{2}{U}{U}` Creature — Human Wizard 2/2.
 //!
-//! GAP: optional {1} payment not expressible; effect fires unconditionally.
+//! Whenever you cast an instant spell, you may pay {1}. If you do, draw a card.
 
+use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -13,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -56,11 +55,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn instant_cast_draw(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: optional {1} payment not expressible; fires unconditionally
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+fn instant_cast_draw(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")),
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        else_effect: None,
+    }]
 }
