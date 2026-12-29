@@ -338,6 +338,7 @@ fn home(reg: &CardRegistry, name: &str) -> Zone {
 const NEEDS_MORE: &[(&str, &str)] = &[
     ("Vengeful Pharaoh", "targets an attacking creature"),
     ("The Rani", "watches a goaded creature"),
+    ("Firkraag, Cunning Instigator", "watches a creature that had to attack"),
 ];
 
 /// "Whenever a goaded creature deals combat damage to one of your
