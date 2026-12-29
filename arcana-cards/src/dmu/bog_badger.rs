@@ -1,24 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Bog Badger — `{2}{G}` 3/3 green Badger.
-//!
-//! Oracle:
-//! * Kicker {B} — an alternative/additional casting cost. This is a static
-//!   casting modifier, not a triggered or activated ability.
-//!   GAP: Kicker is not in the usable `KeywordAbility` surface and the
-//!   "pay an additional {B}" casting modifier is not expressible — `keywords: vec![]`.
-//! * "When this creature enters, if it was kicked, creatures you control gain
-//!   menace until end of turn." This is an ETB trigger gated on the
-//!   intervening-if "if it was kicked". There is no `conditions::` predicate
-//!   (nor any state accessor in the demonstrated API) for "this spell was
-//!   kicked", so the gate is unexpressible — and firing the menace grant
-//!   unconditionally would be a materially wrong card. GAP the whole trigger.
+//! Kicker {B}.
+//! When this creature enters, if it was kicked, creatures you control gain
+//! menace until end of turn.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -39,7 +34,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{B}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -48,8 +45,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_if_kicked_menace,
+                intervening_if: Some(conditions::it_was_kicked),
+                effect: team_gains_menace,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -57,13 +54,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_if_kicked_menace(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "if it was kicked" intervening-if is unexpressible (no kicked-state
-    // predicate in conditions:: / no kicked accessor). Firing the menace grant
-    // unconditionally would be materially wrong, so the whole effect is gapped.
-    Vec::new()
+fn team_gains_menace(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    vec![Effect::ForEach {
+        targets: script::ids_matching(state, &yours, trig.controller),
+        effect: Box::new(Effect::GrantKeyword {
+            target: NULL_OBJECT_ID,
+            keyword: KeywordAbility::Menace,
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

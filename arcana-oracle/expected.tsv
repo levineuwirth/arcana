@@ -232,7 +232,6 @@ scenarios/cards/battle-rattle-shaman.yaml	triggers-during-each-combat-phase-of-s
 scenarios/cards/battlesong-berserker.yaml	triggers-once-for-two-attackers-and-can-target-non-attacker	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/battlewing-mystic.yaml	kicked-triggers-discard-hand-and-draw-two	unsupported	adapter	cast.kicked
 scenarios/cards/battlewing-mystic.yaml	kicked-with-empty-hand-still-draws-two	unsupported	adapter	cast.kicked
-scenarios/cards/battlewing-mystic.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/baylen-the-haymaker.yaml	can-tap-summoning-sick-creature-tokens-and-noncreature-tokens	unsupported	adapter	activate.tap
 scenarios/cards/baylen-the-haymaker.yaml	first-ability-can-be-activated-while-casting-a-spell	unsupported	adapter	cast.pay by description
 scenarios/cards/baylen-the-haymaker.yaml	first-ability-is-mana-ability-does-not-use-stack	unsupported	adapter	activate.tap
@@ -296,7 +295,6 @@ scenarios/cards/blossoming-sands.yaml	taps-for-green	unsupported	adapter	activat
 scenarios/cards/blossoming-sands.yaml	taps-for-white	unsupported	adapter	activate.mana
 scenarios/cards/blurred-mongoose.yaml	can-be-targeted-on-stack-and-counterspell-resolves-without-countering	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/bog-badger.yaml	kicked-grants-menace-to-creatures-you-control-until-end-of-turn	unsupported	adapter	cast.kicked
-scenarios/cards/bog-badger.yaml	unkicked-or-not-cast-does-not-trigger-or-grant-menace	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/boldwyr-aggressor.yaml	losing-double-strike-after-first-strike-damage-skips-normal-combat-damage	fail	untriaged	step 0 expect: giant lacks double strike
 scenarios/cards/boldwyr-aggressor.yaml	other-giant-deals-damage-in-both-steps-when-aggressor-stays	prompt	card	GAP in ecl/boldwyr_aggressor.rs: other Giants get no double strike
 scenarios/cards/boldwyr-intimidator.yaml	coward-ability-replaces-all-creature-types	fail	untriaged	step 3 expect: elves subtypes is [Druid, Elf], not [Coward]; elves power is Some(2), not 1; elves toughness is Some(2), not 1
@@ -769,7 +767,6 @@ scenarios/cards/elvish-hunter.yaml	control-change-applies-to-new-controllers-nex
 scenarios/cards/elvish-hunter.yaml	targets-untapped-creature-and-locks-if-tapped-before-untap	fail	untriaged	step 7 expect: elves tapped is false, not true
 scenarios/cards/elvish-hydromancer.yaml	kicked-copies-another-creature-you-control	unsupported	adapter	cast.kicked
 scenarios/cards/elvish-hydromancer.yaml	kicked-targets-itself-and-copy-does-not-trigger	unsupported	adapter	cast.kicked
-scenarios/cards/elvish-hydromancer.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/emancipation-angel.yaml	destroyed-before-resolution-cannot-return-itself	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/emancipation-angel.yaml	destroying-a-permanent-in-response-still-resolves-and-chooses-another	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/emancipation-angel.yaml	may-return-emancipation-angel-itself	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
@@ -811,7 +808,6 @@ scenarios/cards/ethersworn-sphinx.yaml	sacrificing-artifact-before-casting-loses
 scenarios/cards/evolving-wilds.yaml	cannot-find-nonbasic-land	partial	untriaged	never asked for search
 scenarios/cards/evolving-wilds.yaml	cannot-find-nonland-card	partial	untriaged	never asked for search
 scenarios/cards/excavation-elephant.yaml	kicked-triggers-and-returns-artifact-card	unsupported	adapter	cast.kicked
-scenarios/cards/excavation-elephant.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/exemplar-of-light.yaml	counter-from-other-source-triggers-draw-once-for-two-counters	fail	untriaged	step 6 expect: exemplar counters is {}, not +1/+1: 2; exemplar power is Some(3), not 5; exemplar toughness is Some(3), not 5; 0 on the stack, not 1
 scenarios/cards/exemplar-of-light.yaml	non-plus-one-counter-does-not-trigger-draw	fail	untriaged	step 3 expect: exemplar counters is {Stun: 1}, not stun: 2
 scenarios/cards/exemplar-of-light.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; alice's hand has 0 cards, not 1; exemplar counters is {}, not +1/+1: 1; exemplar power is Some(3), not 4; exemplar tou
@@ -1017,7 +1013,6 @@ scenarios/cards/ghen-arcanum-weaver.yaml	returned-aura-bypasses-hexproof-and-obe
 scenarios/cards/ghirapur-guide.yaml	shrinking-blocker-after-block-does-not-undo-block	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub", "elemental")])
 scenarios/cards/ghitu-chronicler.yaml	kicked-returns-instant-from-graveyard-and-rejects-creature	unsupported	adapter	cast.kicked
 scenarios/cards/ghitu-chronicler.yaml	kicked-returns-sorcery-and-rejects-opponents-graveyard	unsupported	adapter	cast.kicked
-scenarios/cards/ghitu-chronicler.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/ghitu-firebreathing.yaml	recasting-aura-on-another-creature-still-pumps-original-creature	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "firebreathing", targets: None, pay: Some(["m1"]), x: None })
 scenarios/cards/ghitu-firebreathing.yaml	returning-aura-with-pump-on-stack-still-pumps-last-enchanted-creature	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "firebreathing", targets: None, pay: Some(["m1"]), x: None })
 scenarios/cards/ghost-quarter.yaml	indestructible-land-still-lets-controller-search	fail	untriaged	step 5 expect: target_forest lacks indestructible
@@ -1145,7 +1140,6 @@ scenarios/cards/havengul-skaab.yaml	must-return-another-own-creature-not-itself	
 scenarios/cards/havengul-skaab.yaml	other-creature-dies-before-trigger-resolves-does-nothing	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/havoc-jester.yaml	triggered-ability-cannot-be-activated-to-sacrifice	partial	untriaged	refused for want of any activated ability
 scenarios/cards/heartstabber-mosquito.yaml	kicked-destroys-target-creature	unsupported	adapter	cast.kicked
-scenarios/cards/heartstabber-mosquito.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/hedron-archive.yaml	mana-ability-can-be-activated-while-paying-for-a-spell	unsupported	adapter	cast.pay by description
 scenarios/cards/hedron-detonator.yaml	exiled-land-requires-available-land-play	fail	untriaged	step 7 play_land: refused a legal move: PlayLand("exiled_mountain")
 scenarios/cards/hedron-detonator.yaml	unplayed-card-remains-exiled	partial	adapter	object.visible_to
@@ -1300,7 +1294,6 @@ scenarios/cards/juggernaut.yaml	changeling-counts-as-a-wall-and-cannot-block	fai
 scenarios/cards/juggernaut.yaml	must-attack-in-additional-combat-phase	fail	untriaged	step 7 attack: refused a legal move: Attack([("juggernaut", None)])
 scenarios/cards/juniper-order-rootweaver.yaml	kicked-can-target-itself	unsupported	adapter	cast.kicked
 scenarios/cards/juniper-order-rootweaver.yaml	kicked-puts-counter-on-target-creature-you-control	unsupported	adapter	cast.kicked
-scenarios/cards/juniper-order-rootweaver.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/juri-master-of-the-revue.yaml	first-ability-cannot-be-activated-to-sacrifice	partial	untriaged	refused for want of any activated ability
 scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-before-triggering-spell	partial	adapter	bind.name, player.emblems
 scenarios/cards/kaito-cunning-infiltrator.yaml	minus-nine-emblem-resolves-even-if-spell-is-countered	partial	adapter	bind.name, player.emblems
@@ -1324,7 +1317,6 @@ scenarios/cards/kefnet-the-mindful.yaml	stays-attacking-after-hand-drops-below-s
 scenarios/cards/kefnet-the-mindful.yaml	stays-blocking-after-hand-drops-below-seven	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("kefnet", "cub")])
 scenarios/cards/keldon-overseer.yaml	kicked-gains-control-of-untapped-opponent-creature	unsupported	adapter	cast.kicked
 scenarios/cards/keldon-overseer.yaml	kicked-untaps-own-tapped-sick-creature-and-gives-haste	unsupported	adapter	cast.kicked
-scenarios/cards/keldon-overseer.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kellan-planar-trailblazer.yaml	abilities-can-be-activated-with-wrong-type-and-do-nothing	fail	untriaged	step 3 expect: kellan power is Some(3), not 2; kellan toughness is Some(2), not 1; kellan has double strike
 scenarios/cards/kellan-planar-trailblazer.yaml	exiled-card-cannot-be-played-after-this-turn	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/kellan-planar-trailblazer.yaml	exiled-land-can-be-played-this-turn	partial	adapter	object.shown_to, object.visible_to
@@ -1362,11 +1354,9 @@ scenarios/cards/knightly-valor.yaml	requires-existing-creature-target-attaches-b
 scenarios/cards/koma-world-eater.yaml	cannot-be-countered-by-spell-additional-effects-still-happen	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/koma-world-eater.yaml	cannot-be-countered-by-triggered-ability	fail	untriaged	step 7 expect: koma zone is graveyard, not battlefield
 scenarios/cards/kor-aeronaut.yaml	kicked-triggers-and-grants-flying-until-end-of-turn	unsupported	adapter	cast.kicked
-scenarios/cards/kor-aeronaut.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kor-hookmaster.yaml	can-target-already-tapped-creature-and-still-skips-next-untap	fail	untriaged	step 7 expect: bob_cub tapped is false, not true
 scenarios/cards/kor-outfitter.yaml	targets-itself-and-attaches-equipment	partial	untriaged	never asked for may
 scenarios/cards/kor-sanctifiers.yaml	kicked-destroys-target-artifact-or-enchantment	unsupported	adapter	cast.kicked
-scenarios/cards/kor-sanctifiers.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/kor-skyfisher.yaml	does-not-target-chooses-on-resolution-and-can-return-shroud	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kor-skyfisher.yaml	may-return-itself-on-resolution	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kozileks-pathfinder.yaml	activating-after-blocked-does-not-undo-block	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub_a", "pathfinder")])
@@ -1793,7 +1783,6 @@ scenarios/cards/phantasmal-shieldback.yaml	sacrificed-even-if-targeting-spell-is
 scenarios/cards/pharikas-cure.yaml	prevented-damage-still-gains-life	fail	untriaged	step 2 expect: cub zone is graveyard, not battlefield
 scenarios/cards/phyresis.yaml	multiple-instances-of-infect-are-redundant	partial	adapter	player.counters
 scenarios/cards/phyrexian-warhorse.yaml	kicked-creates-soldier-token	unsupported	adapter	cast.kicked
-scenarios/cards/phyrexian-warhorse.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/pilfer.yaml	cannot-choose-a-land-card	fail	untriaged	step 1 pass_until: accepted choose ["plains"]
 scenarios/cards/pilfer.yaml	cannot-target-hexproof-opponent	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "pilfer", targets: Some(["bob"]), pay: None, x: None })
 scenarios/cards/pilfer.yaml	only-lands-in-hand-discards-nothing	prompt	untriaged	step 1 pass_until: PickCards asked of alice
@@ -2100,7 +2089,6 @@ scenarios/cards/separatist-voidmage.yaml	only-creature-must-target-itself-and-ma
 scenarios/cards/seraph-of-the-sword.yaml	trample-counts-noncombat-damage-marked-on-seraph	fail	untriaged	step 6 expect: seraph zone is graveyard, not battlefield; seraph damage is 0, not 2
 scenarios/cards/seraph-of-the-sword.yaml	trample-must-assign-three-to-seraph-then-rest-to-defending-player	fail	untriaged	step 3 expect: seraph zone is graveyard, not battlefield
 scenarios/cards/sergeant-at-arms.yaml	kicked-creates-two-soldiers	unsupported	adapter	cast.kicked
-scenarios/cards/sergeant-at-arms.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/serpent-warrior.yaml	castable-at-two-life-and-survives-with-response-before-trigger-resolves	fail	untriaged	step 4 activate: refused a legal move: Activate(Play { card: "food", targets: None, pay: Some(["s4", "s5"]), x: None })
 scenarios/cards/serra-ascendant.yaml	lifelink-reaching-30-saves-from-lethal-damage-then-life-loss-kills-it	fail	untriaged	step 4 expect: ascendant zone is graveyard, not battlefield; ascendant power is Some(1), not 6; ascendant toughness is Some(1), not 6; ascendant damage is 0, no
 scenarios/cards/serra-redeemer.yaml	entering-counters-included-in-power-check	fail	untriaged	step 7 expect: 2 on the stack, not 1
@@ -2383,7 +2371,6 @@ scenarios/cards/tel-jilad-fallen.yaml	sheds-aura-that-becomes-artifact	fail	untr
 scenarios/cards/tempest-owl.yaml	kicked-can-target-one-or-two-permanents	unsupported	adapter	cast.kicked
 scenarios/cards/tempest-owl.yaml	kicked-can-target-zero-permanents	unsupported	adapter	cast.kicked
 scenarios/cards/tempest-owl.yaml	kicked-targets-three-including-already-tapped-and-refuses-four	unsupported	adapter	cast.kicked
-scenarios/cards/tempest-owl.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/temple-garden.yaml	has-forest-and-plains-types-without-basic-supertype	fail	untriaged	step 5 expect: elf power is Some(1), not 2; elf toughness is Some(1), not 2
 scenarios/cards/temple-of-deceit.yaml	taps-for-black	unsupported	adapter	activate.mana
 scenarios/cards/temple-of-deceit.yaml	taps-for-blue	unsupported	adapter	activate.mana
@@ -2467,7 +2454,6 @@ scenarios/cards/tinybones-bauble-burglar.yaml	triggers-on-any-opponent-discard-n
 scenarios/cards/tinybones-trinket-thief.yaml	activated-ability-checks-empty-hand-at-resolution-draws-in-response	unsupported	adapter	cast.using
 scenarios/cards/tolarian-emissary.yaml	kicked-destroys-target-enchantment-and-refuses-nonenchantment	unsupported	adapter	cast.kicked
 scenarios/cards/tolarian-emissary.yaml	kicked-with-no-enchantments-removes-trigger	unsupported	adapter	cast.kicked
-scenarios/cards/tolarian-emissary.yaml	unkicked-emissary-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/tolarian-terror.yaml	cost-cannot-be-reduced-below-blue	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
 scenarios/cards/tolarian-terror.yaml	cost-reduced-by-instants-and-sorceries-in-your-graveyard	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })
 scenarios/cards/tolarian-terror.yaml	cost-reduction-ignores-other-card-types-and-opponents-graveyard	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "terror", targets: None, pay: None, x: None })

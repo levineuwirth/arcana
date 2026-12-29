@@ -1,17 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Kor Aeronaut — `{W}{W}` 2/2 Kor Soldier with Flying.
-//!
-//! Oracle:
-//! * Kicker {1}{W} — Kicker is not a usable keyword for this card class; the
-//!   additional-cost mechanic is GAP'd.
-//! * Flying
-//! * "When this creature enters, if it was kicked, target creature gains
-//!   flying until end of turn." — modeled as an ETB trigger granting flying
-//!   to a target creature. The "if it was kicked" gate is NOT expressible
-//!   (no kicked-state intervening-if predicate), so the grant fires
-//!   unconditionally. GAP: kicked gate.
+//! Kor Aeronaut — `{W}{W}` 2/2 Kor Soldier.
+//! Kicker {1}{W}. Flying.
+//! When this creature enters, if it was kicked, target creature gains
+//! flying until end of turn.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -33,7 +27,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(kor);
     subtypes.0.insert(soldier);
 
-    // GAP: Kicker {1}{W} — additional-cost keyword not in the usable surface.
 
     let chars = Characteristics {
         name,
@@ -43,7 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Kicker(
+            ManaCost::parse("{1}{W}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -52,8 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: "if it was kicked" gate — no kicked-state intervening-if.
-                intervening_if: None,
+                intervening_if: Some(conditions::it_was_kicked),
                 effect: etb_grant_flying,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
