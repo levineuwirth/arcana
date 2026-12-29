@@ -3,16 +3,16 @@
 //! Exava, Rakdos Blood Witch — `{2}{B}{R}` 3/3 Legendary Human Cleric.
 //! First strike, haste, unleash.
 //! "Each other creature you control with a +1/+1 counter on it has haste."
-//!
-//! GAP: the static anthem-style grant ("each other creature you control with a
-//! +1/+1 counter has haste") is a continuous effect with no triggered/activated
-//! hook — not expressible here.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Exava, Rakdos Blood Witch");
@@ -39,5 +39,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "Each other creature you control with a +1/+1 counter on it has haste."
+    let others_with_counter = ObjectFilter {
+        has_counter: Some(CounterKind::PlusOnePlusOne),
+        ..ObjectFilter::creature()
+            .controlled_by(ControllerConstraint::You)
+            .excluding_source()
+    };
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            others_with_counter,
+            KeywordAbility::Haste,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

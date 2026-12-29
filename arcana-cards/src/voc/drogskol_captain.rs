@@ -3,15 +3,13 @@
 //! Drogskol Captain — `{1}{W}{U}` 2/2 Spirit Soldier (white/blue).
 //! Flying.
 //! Other Spirit creatures you control get +1/+1 and have hexproof.
-//!
-//! Flying is a base keyword. The Spirit anthem-plus-hexproof clause is a pure
-//! STATIC continuous ability and is not expressible in the
-//! MultiAbilityCreature shape — GAP'd.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,6 +32,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other Spirit creatures you control get +1/+1 and have hexproof." (continuous anthem + keyword grant).
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Spirit creatures you control get +1/+1 and have hexproof."
+    let other_spirits = ObjectFilter::creature()
+        .with_subtype_sym(spirit)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            other_spirits.clone(),
+            1,
+            1,
+            Duration::WhileSourceOnBattlefield,
+        ),
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            other_spirits,
+            KeywordAbility::Hexproof,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

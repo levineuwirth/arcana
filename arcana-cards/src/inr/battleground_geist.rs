@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Battleground Geist — `{4}{U}` 3/3 Spirit.
 //! Flying.
-//! Other Spirit creatures you control get +1/+0. (static anthem — GAP)
+//! Other Spirit creatures you control get +1/+0.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -15,9 +17,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let spirit = reg.interner_mut().intern("Spirit");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spirit);
-
-    // GAP: static "Other Spirit creatures you control get +1/+0" — a continuous
-    // anthem, not a triggered/activated ability.
 
     let chars = Characteristics {
         name,
@@ -31,5 +30,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Spirit creatures you control get +1/+0."
+    let other_spirits = ObjectFilter::creature()
+        .with_subtype_sym(spirit)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            other_spirits,
+            1,
+            0,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

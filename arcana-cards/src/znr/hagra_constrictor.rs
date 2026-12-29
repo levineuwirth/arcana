@@ -3,14 +3,16 @@
 //! Hagra Constrictor — `{2}{B}` 0/0 Snake.
 //! "This creature enters with two +1/+1 counters on it."
 //! "Each creature you control with a +1/+1 counter on it has menace."
-//!  (a static anthem — GAP'd.)
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -30,10 +32,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static anthem "Each creature you control with a +1/+1 counter
-    // on it has menace."
+    // "Each creature you control with a +1/+1 counter on it has menace."
+    let with_counter = ObjectFilter {
+        has_counter: Some(CounterKind::PlusOnePlusOne),
+        ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+    };
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                with_counter,
+                KeywordAbility::Menace,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::PlusOnePlusOne,
                 count: 2,

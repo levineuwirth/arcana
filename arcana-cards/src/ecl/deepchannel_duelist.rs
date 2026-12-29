@@ -3,16 +3,16 @@
 //! Deepchannel Duelist — `{W}{U}` 2/2 Creature — Merfolk Soldier.
 //! At the beginning of your end step, untap target Merfolk you control.
 //! Other Merfolk you control get +1/+1.
-//!   GAP: the +1/+1 anthem over other Merfolk you control is a continuous static.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -45,9 +45,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Other Merfolk you control get +1/+1" — continuous static anthem.
+    // "Other Merfolk you control get +1/+1."
+    let other_merfolk = ObjectFilter::permanent()
+        .with_subtype_sym(merfolk)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_merfolk,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {

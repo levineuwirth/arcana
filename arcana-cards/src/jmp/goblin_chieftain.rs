@@ -4,14 +4,14 @@
 //!
 //! Oracle:
 //! * Haste — keyword.
-//! * Other Goblin creatures you control get +1/+1 and have haste. — a
-//!   static continuous anthem. No `Effect` / ability shape models a
-//!   passive board-wide buff on this card class, so it is GAP'd.
+//! * Other Goblin creatures you control get +1/+1 and have haste.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,8 +32,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "Other Goblin creatures you control get +1/+1 and have
-    // haste." A passive continuous anthem; not expressible as a
-    // triggered/activated ability on this card class.
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Goblin creatures you control get +1/+1 and have haste."
+    let other_goblins = ObjectFilter::creature()
+        .with_subtype_sym(goblin)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            other_goblins.clone(),
+            1,
+            1,
+            Duration::WhileSourceOnBattlefield,
+        ),
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            other_goblins,
+            KeywordAbility::Haste,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

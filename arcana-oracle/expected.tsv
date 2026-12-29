@@ -117,9 +117,6 @@ scenarios/cards/apothecary-stomper.yaml	mode-one-cannot-target-opponents-creatur
 scenarios/cards/apothecary-stomper.yaml	mode-one-fizzles-without-switching-to-mode-two	partial	untriaged	never asked for trigger_targets
 scenarios/cards/apothecary-stomper.yaml	mode-one-puts-two-counters-on-another-creature	fail	untriaged	step 2 expect: cub counters is {}, not +1/+1: 2; cub power is Some(2), not 4; cub toughness is Some(2), not 4
 scenarios/cards/apothecary-stomper.yaml	mode-two-gains-four-life	fail	untriaged	step 2 expect: alice has 20 life, not 24
-scenarios/cards/arahbo-the-first-fang.yaml	another-nontoken-cat-entering-triggers-arahbo	fail	untriaged	step 3 expect: lions power is Some(2), not 3; lions toughness is Some(1), not 2
-scenarios/cards/arahbo-the-first-fang.yaml	arahbo-enters-creates-cat-token-and-buffs-it	fail	untriaged	step 6 expect: cat power is Some(1), not 2; cat toughness is Some(1), not 2
-scenarios/cards/arahbo-the-first-fang.yaml	other-cats-get-plus-one-and-bonus-ends-when-arahbo-leaves	fail	untriaged	step 0 expect: alice_lions power is Some(2), not 3; alice_lions toughness is Some(1), not 2; cat_token power is Some(1), not 2; cat_token toughness is Some(1),
 scenarios/cards/arbalest-elite.yaml	resolving-ability-prevents-untap-during-next-untap-step	fail	untriaged	step 6 expect: elite tapped is false, not true
 scenarios/cards/arbiter-of-woe.yaml	cannot-cast-without-a-creature-to-sacrifice	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "arbiter", targets: None, pay: None, x: None })
 scenarios/cards/arbiter-of-woe.yaml	cannot-sacrifice-noncreature-permanent	fail	untriaged	step 1 expect: cub zone is battlefield, not graveyard
@@ -367,12 +364,9 @@ scenarios/cards/campus-guide.yaml	may-decline-to-search	partial	adapter	object.s
 scenarios/cards/campus-guide.yaml	may-search-and-find-nothing	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/campus-guide.yaml	searches-basic-land-and-puts-on-top-after-shuffle	fail	untriaged	step 5 expect: island zone is hand, not library; alice's library has 22 cards, not 23; alice's library: island breaks top; alice's hand has 1 cards, not 0
 scenarios/cards/cancel.yaml	uncounterable-spell-still-resolves	fail	untriaged	step 4 expect: sphinx zone is graveyard, not battlefield
-scenarios/cards/canopy-tactician.yaml	damage-removed-at-turn-end-survives-next-turn	fail	untriaged	step 3 expect: elves zone is graveyard, not battlefield; elves damage is 0, not 1
-scenarios/cards/canopy-tactician.yaml	nonlethal-damage-becomes-lethal-when-tactician-leaves	fail	untriaged	step 0 expect: elves power is Some(1), not 2; elves toughness is Some(1), not 2
 scenarios/cards/captain-lannery-storm.yaml	activate-treasure-with-nothing-to-spend-mana-on	unsupported	adapter	activate.mana
 scenarios/cards/captain-lannery-storm.yaml	sacrifice-treasure-for-non-mana-reason-triggers	unsupported	adapter	choices.option
 scenarios/cards/captain-lannery-storm.yaml	sacrificing-treasures-to-cast-does-not-trigger	unsupported	adapter	cast.pay by description
-scenarios/cards/captain-of-the-watch.yaml	buffs-all-other-soldiers-not-just-own-tokens	fail	untriaged	step 3 expect: alice_soldier power is Some(2), not 3; alice_soldier toughness is Some(2), not 3; alice_soldier lacks vigilance
 scenarios/cards/carapace.yaml	intervening-response-destroys-unbuffed-creature-before-regenerate-resolves	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "carapace", targets: None, pay: None, x: None })
 scenarios/cards/carapace.yaml	sacrificing-carapace-destroys-damaged-creature-before-shield-is-created	fail	untriaged	step 7 activate: refused a legal move: Activate(Play { card: "carapace", targets: None, pay: None, x: None })
 scenarios/cards/carapace.yaml	sacrificing-carapace-without-lethal-damage-regenerates-via-lki	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "carapace", targets: None, pay: None, x: None })
@@ -499,10 +493,6 @@ scenarios/cards/corrupted-conscience.yaml	multiple-infect-instances-are-redundan
 scenarios/cards/corrupted-conscience.yaml	removing-one-of-two-corrupted-consciences-keeps-infect	partial	adapter	object.has
 scenarios/cards/corrupted-crossroads.yaml	restricted-mana-refuses-colorless-artifacts-and-casts-devoid	unsupported	adapter	activate.mana
 scenarios/cards/corrupted-crossroads.yaml	restricted-mana-refuses-colorless-eldrazi-without-devoid	unsupported	adapter	activate.mana
-scenarios/cards/corsair-captain.yaml	buffs-other-pirates-you-control-only	fail	untriaged	step 0 expect: alice_goblin power is Some(2), not 3; alice_goblin toughness is Some(2), not 3
-scenarios/cards/corsair-captain.yaml	damage-cleared-at-cleanup-survives-captain-leaving-next-turn	fail	untriaged	step 3 expect: goblin zone is graveyard, not battlefield; goblin damage is 0, not 2
-scenarios/cards/corsair-captain.yaml	nonlethal-damage-becomes-lethal-when-captain-leaves-same-turn	fail	untriaged	step 0 expect: goblin power is Some(2), not 3; goblin toughness is Some(2), not 3
-scenarios/cards/corsair-captain.yaml	two-captains-buff-each-other	fail	untriaged	step 0 expect: cap_a power is Some(2), not 3; cap_a toughness is Some(2), not 3; cap_b power is Some(2), not 3; cap_b toughness is Some(2), not 3; goblin power
 scenarios/cards/cosmogrand-zenith.yaml	counts-countered-first-spell-and-unresolved-spell-still-on-stack	fail	untriaged	step 8 expect: zenith counters is {}, not +1/+1: 1; zenith power is Some(2), not 3; zenith toughness is Some(4), not 5
 scenarios/cards/cosmogrand-zenith.yaml	counts-zenith-itself-as-first-spell	partial	untriaged	never asked for mode
 scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-before-second-spell-creature-gets-no-counter	fail	untriaged	step 7 expect: zenith counters is {}, not +1/+1: 1; zenith power is Some(2), not 3; zenith toughness is Some(4), not 5
@@ -529,7 +519,6 @@ scenarios/cards/crawling-barrens.yaml	counters-on-noncreature-do-not-trigger-sco
 scenarios/cards/crawling-barrens.yaml	counters-remain-after-turn-ends-and-apply-next-time	fail	untriaged	step 8 expect: barrens subtypes is [], not [Elemental]
 scenarios/cards/crawling-barrens.yaml	needs-four-mana-and-can-tap-itself-to-pay	fail	untriaged	step 4 expect: barrens types is [Creature, Land], not [Land]
 scenarios/cards/crawling-barrens.yaml	summoning-sick-when-animated-same-turn	partial	untriaged	never asked for may
-scenarios/cards/creakwood-liege.yaml	worm-token-gets-plus-two-while-liege-is-on-battlefield	fail	untriaged	step 5 expect: worm power is Some(1), not 3; worm toughness is Some(1), not 3
 scenarios/cards/crossroads-village.yaml	cannot-produce-unchosen-color	fail	untriaged	step 3 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["bob"]), pay: None, x: None })
 scenarios/cards/crossroads-village.yaml	enters-tapped-chooses-color-and-adds-chosen-color	unsupported	adapter	step 6 activate: which ability: line 2 is 5 of them
 scenarios/cards/crossroads-village.yaml	reentering-chooses-new-color	unsupported	adapter	step 9 activate: which ability: line 2 is 5 of them
@@ -726,8 +715,6 @@ scenarios/cards/duress.yaml	cannot-target-hexproof-opponent	fail	untriaged	step 
 scenarios/cards/duress.yaml	only-creatures-artifact-creatures-and-lands-discards-nothing	prompt	untriaged	step 1 pass_until: PickCards asked of alice
 scenarios/cards/duress.yaml	opponent-discards-chosen-noncreature-nonland-card	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/duskmourns-domination.yaml	equipment-attached-after-domination-grants-abilities-that-stay	fail	untriaged	step 5 expect: serra lacks hexproof; serra lacks haste
-scenarios/cards/dwynen-gilt-leaf-daen.yaml	attack-trigger-counts-attacking-elves-including-dwynen	fail	untriaged	step 5 expect: bob has 14 life, not 13
-scenarios/cards/dwynen-gilt-leaf-daen.yaml	buffs-only-other-elves-you-control	fail	untriaged	step 0 expect: alice_elves power is Some(1), not 2; alice_elves toughness is Some(1), not 2
 scenarios/cards/dwynens-elite.yaml	no-other-own-elf-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/dwynens-elite.yaml	other-elf-removed-before-resolution-gives-no-token	fail	untriaged	step 7 expect: alice's tokens are {"Elf Warrior": 1}, not {}
 scenarios/cards/eat-to-extinction.yaml	exiles-target-and-surveil-keeps-card-on-top-or-puts-in-graveyard	partial	adapter	object.shown_to, object.visible_to
@@ -744,7 +731,7 @@ scenarios/cards/elder-gargaroth.yaml	attack-beast-token-cannot-attack-same-comba
 scenarios/cards/elder-gargaroth.yaml	block-beast-token-cannot-block-same-combat-even-with-haste	fail	untriaged	step 2 expect: 0 on the stack, not 1
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-attack-trigger-before-blockers	fail	untriaged	step 2 expect: unsummon zone is library, not hand
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-block-trigger-before-combat-damage	fail	untriaged	step 3 expect: alice_growth zone is library, not hand
-scenarios/cards/elesh-norn-grand-cenobite.yaml	second-elesh-norn-sbas-occur-simultaneously	fail	untriaged	step 0 expect: hunter power is Some(5), not 3; hunter toughness is Some(3), not 1; elemental power is Some(5), not 3; elemental toughness is Some(4), not 2; tur
+scenarios/cards/elesh-norn-grand-cenobite.yaml	second-elesh-norn-sbas-occur-simultaneously	fail	engine	no item yet: the legend rule asks its question after the pass that buries creatures with no toughness, not in it (704.3)
 scenarios/cards/eloise-nephalia-sleuth.yaml	sacrificing-treasure-triggers-surveil-and-nontoken-does-not	unsupported	adapter	activate.mana
 scenarios/cards/elspeth-knight-errant.yaml	emblem-indestructible-survives-lethal-damage-and-destroy-not-planeswalkers	fail	untriaged	step 2 expect: elspeth has indestructible
 scenarios/cards/elspeths-smite.yaml	cannot-target-noncombat-creature-player-or-planeswalker	fail	untriaged	step 9 expect: vampire zone is graveyard, not exile
@@ -979,7 +966,6 @@ scenarios/cards/geier-reach-sanitarium.yaml	simultaneous-madness-on-opponents-tu
 scenarios/cards/geist-snatch.yaml	uncounterable-creature-spell-still-creates-spirit-token	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/gene-pollinator.yaml	can-tap-summoning-sick-creature-or-noncreature	unsupported	adapter	activate.tap
 scenarios/cards/gene-pollinator.yaml	summoning-sick-pollinator-cannot-activate	unsupported	adapter	activate.tap
-scenarios/cards/general-kudro-of-drannith.yaml	planeswalker-does-not-trigger-human-enters-ability	fail	untriaged	step 7 expect: librarian power is Some(1), not 2; librarian toughness is Some(1), not 2
 scenarios/cards/generals-enforcer.yaml	legendary-planeswalker-is-not-a-human-and-not-indestructible	fail	untriaged	step 0 expect: alesha lacks indestructible
 scenarios/cards/generals-enforcer.yaml	marked-damage-becomes-lethal-when-enforcer-leaves-same-turn	fail	untriaged	step 0 expect: alesha lacks indestructible
 scenarios/cards/generals-enforcer.yaml	marked-damage-cleared-at-cleanup-before-enforcer-leaves-next-turn	fail	untriaged	step 3 expect: alesha zone is graveyard, not battlefield; alesha lacks indestructible; alesha damage is 0, not 2
@@ -1045,8 +1031,6 @@ scenarios/cards/goblin-ringleader.yaml	kindred-goblin-instant-is-goblin-card-whi
 scenarios/cards/goblin-ringleader.yaml	only-cards-with-goblin-subtype-go-to-hand	fail	untriaged	step 6 expect: swab zone is library, not hand; mascot zone is library, not hand; alice's hand has 0 cards, not 2; alice's hand: swab breaks includes; alice's ha
 scenarios/cards/goblin-ruinblaster.yaml	kicked-destroys-target-nonbasic-land	unsupported	adapter	cast.kicked
 scenarios/cards/goblin-ruinblaster.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/cards/goblin-trashmaster.yaml	damage-cleared-at-cleanup-survives-trashmaster-leaving-next-turn	fail	untriaged	step 3 expect: goblin_a zone is graveyard, not battlefield; goblin_a power is Some(2), not 3; goblin_a toughness is Some(2), not 3; goblin_a damage is 0, not 2
-scenarios/cards/goblin-trashmaster.yaml	nonlethal-damage-becomes-lethal-when-trashmaster-leaves	fail	untriaged	step 0 expect: goblin_a power is Some(2), not 3; goblin_a toughness is Some(2), not 3; goblin_b power is Some(2), not 3; goblin_b toughness is Some(2), not 3
 scenarios/cards/goblinslide.yaml	payment-decided-on-resolution-using-mana-gained-in-response	unsupported	adapter	activate.mana
 scenarios/cards/goldfury-strider.yaml	tap-artifact-and-creature-and-refuse-tapped-or-opponent	unsupported	adapter	activate.tap
 scenarios/cards/goldfury-strider.yaml	tap-summoning-sick-strider-and-sick-creature	unsupported	adapter	activate.tap
@@ -1213,10 +1197,6 @@ scenarios/cards/immortal-phoenix.yaml	leaves-and-returns-to-graveyard-before-tri
 scenarios/cards/immortal-phoenix.yaml	returned-to-battlefield-before-trigger-resolves	fail	untriaged	step 9 expect: phoenix tapped is false, not true
 scenarios/cards/imoti-celebrant-of-bounty.yaml	removing-imoti-after-casting-still-resolves-cascade	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/cards/imoti-celebrant-of-bounty.yaml	sacrificing-imoti-while-casting-prevents-cascade	fail	untriaged	step 1 expect: sac_cub zone is battlefield, not graveyard; 1 on the stack, not 2
-scenarios/cards/imperious-perfect.yaml	activated-ability-creates-elf-warrior-token	fail	untriaged	step 4 expect: token power is Some(1), not 2; token toughness is Some(1), not 2
-scenarios/cards/imperious-perfect.yaml	buffs-other-elves-you-control-only	fail	untriaged	step 0 expect: elves power is Some(1), not 2; elves toughness is Some(1), not 2
-scenarios/cards/imperious-perfect.yaml	damage-clears-at-end-of-turn-before-perfect-leaves-next-turn	fail	untriaged	step 3 expect: elite zone is graveyard, not battlefield; elite damage is 0, not 2
-scenarios/cards/imperious-perfect.yaml	nonlethal-damage-becomes-lethal-when-perfect-leaves	fail	untriaged	step 0 expect: elite power is Some(2), not 3; elite toughness is Some(2), not 3
 scenarios/cards/incursion-specialist.yaml	triggers-once-resolves-before-second-spell-and-blocks-refused	fail	untriaged	step 1 expect: 2 on the stack, not 1
 scenarios/cards/incursion-specialist.yaml	triggers-when-first-spell-was-countered	fail	untriaged	step 4 expect: spec power is Some(3), not 1
 scenarios/cards/incursion-specialist.yaml	triggers-while-first-spell-is-still-on-stack	fail	untriaged	step 1 expect: 2 on the stack, not 1
@@ -1330,8 +1310,7 @@ scenarios/cards/kitesail-cleric.yaml	kicked-triggers-and-taps-up-to-two-creature
 scenarios/cards/kitesail-cleric.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/knight-exemplar.yaml	indestructible-knight-survives-deathtouch-lethal-damage-and-destroy	unsupported	adapter	cast.kicked
 scenarios/cards/knight-exemplar.yaml	lethal-damage-kills-knight-when-control-of-exemplar-is-lost	unsupported	adapter	cast.kicked
-scenarios/cards/knight-exemplar.yaml	simultaneous-destroy-only-destroys-knight-exemplar	fail	untriaged	step 0 expect: skyhunter power is Some(2), not 3; skyhunter toughness is Some(2), not 3; skyhunter lacks indestructible
-scenarios/cards/knight-exemplar.yaml	two-knight-exemplars-buff-and-protect-each-other	fail	untriaged	step 0 expect: exemplar_a power is Some(2), not 3; exemplar_a toughness is Some(2), not 3; exemplar_a lacks indestructible; exemplar_b power is Some(2), not 3;
+scenarios/cards/knight-exemplar.yaml	simultaneous-destroy-only-destroys-knight-exemplar	fail	engine	no item yet: a ForEach over DestroyPermanent asks each creature for indestructible in turn, so the Exemplar destroyed first no longer gives it
 scenarios/cards/knight-of-dawns-light.yaml	for-each-and-equal-to-life-gain-apply-once	fail	untriaged	step 3 expect: alice has 23 life, not 24
 scenarios/cards/knight-of-dawns-light.yaml	multiple-knights-stack-additively	fail	untriaged	step 2 expect: alice has 23 life, not 25
 scenarios/cards/knight-of-dawns-light.yaml	one-lifelinker-multiple-blockers-applies-once	fail	untriaged	step 3 expect: alice has 22 life, not 23
@@ -1486,11 +1465,8 @@ scenarios/cards/marsh-crocodile.yaml	order-discard-first-then-return-self-keeps-
 scenarios/cards/mask-of-riddles.yaml	opponents-equipped-creature-hitting-controller-triggers-for-mask-controller	partial	adapter	object.has
 scenarios/cards/master-of-the-pearl-trident.yaml	damage-removed-at-cleanup-before-master-leaves-next-turn	partial	adapter	object.lacks
 scenarios/cards/master-of-the-pearl-trident.yaml	nonlethal-damage-becomes-lethal-when-master-leaves-same-turn	partial	adapter	object.has, object.lacks
-scenarios/cards/master-splicer.yaml	damage-removed-at-cleanup-golem-survives-next-turn	fail	untriaged	step 3 expect: golem zone is nowhere, not battlefield; golem power is None, not 4; golem toughness is None, not 4
-scenarios/cards/master-splicer.yaml	nonlethal-damage-becomes-lethal-when-splicer-leaves-same-turn	fail	untriaged	step 0 expect: golem power is Some(3), not 4; golem toughness is Some(3), not 4
 scenarios/cards/master-transmuter.yaml	can-return-itself-to-pay-activation-cost	fail	untriaged	step 1 expect: transmuter zone is battlefield, not hand
 scenarios/cards/master-transmuter.yaml	may-put-same-returned-artifact-back-as-new-object	fail	untriaged	step 5 expect: juggernaut zone is battlefield, not hand
-scenarios/cards/master-trinketeer.yaml	creature-that-is-both-servo-and-thopter-gets-plus-one-not-two	fail	untriaged	step 0 expect: mascot power is Some(2), not 3; mascot toughness is Some(1), not 2; servo power is Some(1), not 2; servo toughness is Some(1), not 2; thopter pow
 scenarios/cards/maulfist-doorbuster.yaml	target-cannot-block-any-creature-this-turn	unsupported	adapter	setup.player.counters
 scenarios/cards/mayhem-devil.yaml	does-not-grant-sacrifice-ability-and-triggers-from-other-sacrifices	partial	untriaged	refused for want of any activated ability
 scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2601): 3}, not page: 6; 0 on the stack, not 1
@@ -1509,7 +1485,6 @@ scenarios/cards/mercurial-pretender.yaml	declining-to-copy-enters-as-printed-zer
 scenarios/cards/merfolk-cave-diver.yaml	creature-leaves-before-exploring-land-triggers-only-controllers-cave-diver	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/merfolk-cave-diver.yaml	creature-leaves-before-exploring-nonland-still-triggers-cave-diver	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/merfolk-looter.yaml	draw-and-discard-happen-without-priority-or-triggers-between-them	fail	untriaged	step 6 expect: drawn_bolt zone is graveyard, not exile; drawn_bolt counters is {}, not stash: 1
-scenarios/cards/merfolk-sovereign.yaml	activating-before-declare-blockers-prevents-blocking	fail	untriaged	step 5 expect: bob has 18 life, not 17; cutthroat power is Some(2), not 3; cutthroat toughness is Some(1), not 2
 scenarios/cards/merfolk-trickster.yaml	activated-ability-on-stack-resolves-despite-losing-abilities	fail	untriaged	step 10 illegal: accepted an illegal move: Activate(Play { card: "ooze", targets: Some(["cub_b"]), pay: Some(["f2"]), x: None })
 scenarios/cards/merfolk-trickster.yaml	one-plus-star-creature-becomes-1-3-until-end-of-turn	fail	untriaged	step 5 expect: scavenger power is None, not 1
 scenarios/cards/merfolk-trickster.yaml	star-star-creature-becomes-0-0-and-dies	fail	untriaged	step 6 expect: crusader zone is battlefield, not graveyard
@@ -3293,7 +3268,6 @@ scenarios/interactions/sacrifice-cost-simultaneous-and-edicts.yaml	liliana-minus
 scenarios/interactions/sacrifice-cost-simultaneous-and-edicts.yaml	liliana-minus-nine-simultaneous-sacrifice-of-valkyries-call-angelic-destiny-and-ordeal	unsupported	adapter	choices.keep
 scenarios/interactions/sacrifice-cost-simultaneous-and-edicts.yaml	sacrifice-cost-bloodwitch-stacks-above-arbiter-and-kills-before-resolution	fail	untriaged	step 1 expect: witch zone is battlefield, not graveyard; 1 on the stack, not 2
 scenarios/interactions/simultaneous-sbas-and-triggers.yaml	legend-rule-sba-kills-zegana-before-etb-stacks-yet-lki-draws-six	fail	untriaged	step 5 expect: alice's hand has 1 cards, not 6
-scenarios/interactions/simultaneous-sbas-and-triggers.yaml	three-pass-sba-cascade-with-aura-and-equipment-before-trigger	fail	untriaged	step 0 expect: hunter power is Some(5), not 6; hunter toughness is Some(5), not 6
 scenarios/interactions/simultaneous-triggers-and-apnap.yaml	apnap-cast-triggers-diamond-mare-saves-caster-on-opponents-turn	fail	card	GAP in fdn/mindsparker.rs: the damage trigger does nothing
 scenarios/interactions/simultaneous-triggers-and-apnap.yaml	apnap-cast-triggers-mindsparker-kills-before-diamond-mare-on-ap-turn	fail	card	GAP in fdn/mindsparker.rs: the damage trigger does nothing
 scenarios/interactions/simultaneous-triggers-and-apnap.yaml	apnap-flips-on-opponents-turn-even-when-nonactive-player-casts-wrath	fail	untriaged	step 1 cast: refused a legal move: Cast(Play { card: "wrath", targets: None, pay: None, x: None })
@@ -3310,7 +3284,6 @@ scenarios/interactions/zone-changes-and-lki.yaml	competing-death-returns-undying
 scenarios/interactions/zone-changes-and-lki.yaml	flickering-hoarding-dragon-breaks-link-to-exiled-artifact	fail	untriaged	step 2 expect: gear zone is library, not exile
 scenarios/interactions/zone-changes-and-lki.yaml	scorching-dragonfire-exile-replacement-cleared-by-zone-change	prompt	untriaged	step 12 pass: ChooseTargets asked of alice
 scenarios/interactions/zone-changes-and-lki.yaml	steel-hellkite-zone-change-resets-activation-limit-and-combat-damage-memory	unsupported	adapter	activate.x
-scenarios/templates/abilities-and-split-second-1.yaml	merfolk-trickster-removes-static-ability-until-end-of-turn	fail	untriaged	step 0 expect: elves power is Some(1), not 2; elves toughness is Some(1), not 2
 scenarios/templates/abilities-and-split-second-1.yaml	merfolk-trickster-taps-and-removes-keyword-and-activated-abilities-until-cleanup	fail	untriaged	step 4 illegal: accepted an illegal move: Activate(Play { card: "dragon", targets: None, pay: None, x: None })
 scenarios/templates/abilities-and-split-second-1.yaml	mystic-subdual-modifies-power-and-removes-abilities-only-on-enchanted-creature	fail	untriaged	step 2 expect: dragon has flying
 scenarios/templates/abilities-and-split-second-1.yaml	mystic-subdual-stacks-pt-modifiers-and-respects-layer-6-timestamps	fail	untriaged	step 5 expect: vampire has first strike

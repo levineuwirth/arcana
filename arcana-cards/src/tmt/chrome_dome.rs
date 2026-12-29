@@ -3,26 +3,22 @@
 //! Chrome Dome — `{2}` 1/3 Artifact Creature — Robot Ninja.
 //!
 //! Oracle:
-//! * "Other artifact creatures you control get +1/+0." — GAP: a static
-//!   continuous anthem; no triggered/activated form expressible here.
+//! * "Other artifact creatures you control get +1/+0."
 //! * "{5}: Create a token that's a copy of another target artifact you
 //!   control. That token gains haste. Sacrifice it at the beginning of
-//!   the next end step." — a mana activation that mints a token copy of
-//!   the chosen artifact. The "gains haste / sacrifice at next end step"
-//!   riders attach to the newly-minted token, whose id is engine-side
-//!   and not visible in this resolver — fidelity partial.
+//!   the next end step."
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -45,32 +41,43 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Other artifact creatures you control get +1/+0." (static anthem).
-
+    // "Other artifact creatures you control get +1/+0."
+    let other_artifact_creatures = ObjectFilter::creature()
+        .with_types(TypeLine::ARTIFACT.into())
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
-            text: "{5}: Create a token that's a copy of another target artifact you control. That token gains haste. Sacrifice it at the beginning of the next end step.".into(),
-            cost: ActivationCost {
-                mana_cost: ManaCost::parse("{5}").expect("valid cost"),
-                ..ActivationCost::default()
-            },
-            target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(
-                    ObjectFilter::permanent()
-                        .with_types(TypeLine::ARTIFACT.into())
-                        .controlled_by(ControllerConstraint::You)
-                        .excluding_source(),
-                ),
-                count: TargetCount::Exactly(1),
-                controller: None,
-            }],
-            is_mana_ability: false,
-            is_loyalty_ability: false,
-            activation_zone: ActivationZone::Battlefield,
-            is_instant_speed: true,
-            face_gate: None,
-            effect: copy_artifact,
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_artifact_creatures,
+                1,
+                0,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{5}: Create a token that's a copy of another target artifact you control. That token gains haste. Sacrifice it at the beginning of the next end step.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{5}").expect("valid cost"),
+                    ..ActivationCost::default()
+                },
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::permanent()
+                            .with_types(TypeLine::ARTIFACT.into())
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: copy_artifact,
+            }),
     )
 }
 
@@ -81,5 +88,8 @@ fn copy_artifact(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistr
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
+    // GAP: "That token gains haste. Sacrifice it at the beginning of the next
+    // end step." `Effect::CopyPermanent` tells no later effect which token it
+    // made; the token stays, without haste.
     vec![Effect::CopyPermanent { target: *id }]
 }

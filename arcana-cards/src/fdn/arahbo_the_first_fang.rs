@@ -1,17 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Arahbo, the First Fang — `{2}{W}` 2/2 Legendary Cat Avatar.
-//! Other Cats you control get +1/+1 (static — GAP).
+//! Other Cats you control get +1/+1.
 //! Whenever Arahbo or another nontoken Cat you control enters, create a 1/1
 //! white Cat creature token.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -38,27 +39,37 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other Cats you control get +1/+1" — continuous anthem,
-    // not a triggered/activated ability.
-
     let cat_filter = script::subtype_filter(reg, "Cat")
         .controlled_by(ControllerConstraint::You)
         .nontoken();
 
+    // "Other Cats you control get +1/+1."
+    let other_cats = ObjectFilter::permanent()
+        .with_subtype_sym(cat)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::ZoneChange {
-                filter: cat_filter,
-                from: None,
-                to: Zone::Battlefield,
-            },
-            intervening_if: None,
-            effect: make_cat_token,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_cats,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::ZoneChange {
+                    filter: cat_filter,
+                    from: None,
+                    to: Zone::Battlefield,
+                },
+                intervening_if: None,
+                effect: make_cat_token,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 

@@ -1,24 +1,26 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! King Darien XLVIII — `{1}{G}{W}` 2/3 Legendary Human Soldier.
-//! Other creatures you control get +1/+1 (static anthem — GAP).
+//! Other creatures you control get +1/+1.
 //! {3}{G}{W}: Put a +1/+1 counter on King Darien and create a 1/1 white
 //!   Soldier creature token.
 //! Sacrifice King Darien: Creature tokens you control gain hexproof and
 //!   indestructible until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("King Darien XLVIII");
@@ -40,10 +42,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other creatures you control get +1/+1" anthem.
-
+    // "Other creatures you control get +1/+1."
+    let others = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                others,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{G}{W}: Put a +1/+1 counter on King Darien and create a 1/1 white Soldier creature token.".into(),
                 cost: ActivationCost {
@@ -99,15 +110,14 @@ fn counter_and_token(
             kind: CounterKind::PlusOnePlusOne,
             count: 1,
         },
-        Effect::CreateToken { controller: ctx.controller, token },
+        Effect::CreateToken {
+            controller: ctx.controller,
+            token,
+        },
     ]
 }
 
-fn protect_tokens(
-    state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn protect_tokens(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     let token_filter = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::You)
         .tokens_only();

@@ -6,17 +6,18 @@
 //! * Vanishing 3 (keyword — engine handles the time-counter enters-with,
 //!   per-upkeep removal, and final sacrifice).
 //! * When this creature enters, create four 1/1 green Squirrel creature tokens.
-//! * Squirrels you control get +1/+1. (static anthem — GAP'd below.)
+//! * Squirrels you control get +1/+1.
 //!
 //! The ETB creates four 1/1 green Squirrel tokens (four repeated CreateToken
-//! values). The "Squirrels you control get +1/+1" anthem is a pure static with
-//! no triggered/activated representation in this shape, so it is GAP'd.
+//! values).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -32,10 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elf);
     subtypes.0.insert(druid);
-    let _ = squirrel;
 
-    // GAP: "Squirrels you control get +1/+1." — a static anthem with no
-    // triggered/activated representation in this shape.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{G}{G}").expect("valid cost")),
@@ -48,16 +46,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Squirrels you control get +1/+1."
+    let squirrels = ObjectFilter::permanent()
+        .with_subtype_sym(squirrel)
+        .controlled_by(ControllerConstraint::You);
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: etb_make_squirrels,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                squirrels,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                intervening_if: None,
+                effect: etb_make_squirrels,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
@@ -80,9 +90,21 @@ fn etb_make_squirrels(
         abilities: vec![],
     };
     vec![
-        Effect::CreateToken { controller: trig.controller, token: token.clone() },
-        Effect::CreateToken { controller: trig.controller, token: token.clone() },
-        Effect::CreateToken { controller: trig.controller, token: token.clone() },
-        Effect::CreateToken { controller: trig.controller, token },
+        Effect::CreateToken {
+            controller: trig.controller,
+            token: token.clone(),
+        },
+        Effect::CreateToken {
+            controller: trig.controller,
+            token: token.clone(),
+        },
+        Effect::CreateToken {
+            controller: trig.controller,
+            token: token.clone(),
+        },
+        Effect::CreateToken {
+            controller: trig.controller,
+            token,
+        },
     ]
 }

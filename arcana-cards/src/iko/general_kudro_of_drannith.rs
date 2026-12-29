@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! General Kudro of Drannith — `{1}{W}{B}` 3/3 Legendary Human Soldier.
-//! * "Other Humans you control get +1/+1." — a static continuous anthem; not
-//!   expressible as a triggered/activated ability, GAP'd.
+//! * "Other Humans you control get +1/+1."
 //! * "Whenever General Kudro or another Human you control enters, exile target
 //!   card from an opponent's graveyard." — wired as a ZoneChange trigger on
 //!   Humans you control entering the battlefield (covers Kudro itself and any
@@ -12,26 +11,23 @@
 //!   as part of the cost; destroys the targeted high-power creature).
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
-
-// GAP: "Other Humans you control get +1/+1." — static continuous anthem; no
-// triggered/activated hook expresses a permanent board-wide buff.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("General Kudro of Drannith");
@@ -44,8 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // Human-you-control filter for both the ETB trigger and the sac cost.
     let humans_you_control =
         script::subtype_filter(reg, "Human").controlled_by(ControllerConstraint::You);
-    let humans_sac =
-        script::subtype_filter(reg, "Human").controlled_by(ControllerConstraint::You);
+    let humans_sac = script::subtype_filter(reg, "Human").controlled_by(ControllerConstraint::You);
 
     let chars = Characteristics {
         name,
@@ -59,8 +54,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other Humans you control get +1/+1."
+    let other_humans = ObjectFilter::permanent()
+        .with_subtype_sym(human)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_humans,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
@@ -75,15 +82,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
                         zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::new()
-                            .controlled_by(ControllerConstraint::Opponent),
+                        filter: ObjectFilter::new().controlled_by(ControllerConstraint::Opponent),
                     },
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
             })
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{2}, Sacrifice two Humans: Destroy target creature with power 4 or greater.".into(),
+                text: "{2}, Sacrifice two Humans: Destroy target creature with power 4 or greater."
+                    .into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").expect("valid cost"),
                     sacrifice_other: Some(humans_sac),
@@ -119,11 +126,7 @@ fn exile_opp_graveyard_card(
     vec![Effect::ExileFromGraveyard { target: *id }]
 }
 
-fn destroy_target(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn destroy_target(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else {
         return Vec::new();
     };

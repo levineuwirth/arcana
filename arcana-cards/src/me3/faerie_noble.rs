@@ -4,22 +4,19 @@
 //! Other Faerie creatures you control get +0/+1.
 //! {T}: Other Faerie creatures you control get +1/+0 until end of turn.
 //!
-//! Flying is wired. The static "+0/+1" anthem has no triggered/activated form
-//! (GAP). The {T} activation pumps every Faerie you control +1/+0 via ForEach over
-//! the matching ids; "other" exclusion of this source is a minor fidelity GAP
-//! (ForEach has no exclude-source option).
+//! The activated ability finds its Faeries as it resolves.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,9 +39,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other Faerie creatures you control get +0/+1."
+    let other_faeries = ObjectFilter::creature()
+        .with_subtype_sym(faerie)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP static: "Other Faerie creatures you control get +0/+1."
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_faeries,
+                0,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}: Other Faerie creatures you control get +1/+0 until end \
                        of turn."
@@ -61,13 +69,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn pump_faeries(
-    state: &GameState,
-    ctx: &ActivationContext,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let filter = script::subtype_filter(reg, "Faerie").controlled_by(ControllerConstraint::You);
-    let ids = script::ids_matching(state, &filter, ctx.controller);
+fn pump_faeries(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
+    let filter = script::subtype_filter(reg, "Faerie")
+        .with_types(TypeLine::CREATURE.into())
+        .controlled_by(ControllerConstraint::You);
+    let ids = script::ids_matching(state, &filter, ctx.controller)
+        .into_iter()
+        .filter(|id| *id != ctx.source)
+        .collect();
     vec![Effect::ForEach {
         targets: ids,
         effect: Box::new(Effect::Pump {

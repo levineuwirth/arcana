@@ -1,17 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Canopy Tactician — `{3}{G}` 3/3 Elf Warrior.
-//! Other Elves you control get +1/+1. (static — GAP)
+//! Other Elves you control get +1/+1.
 //! {T}: Add {G}{G}{G}.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -21,9 +23,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elf);
     subtypes.0.insert(warrior);
-
-    // GAP: "Other Elves you control get +1/+1" is a continuous anthem static,
-    // not a triggered/activated ability.
 
     let chars = Characteristics {
         name,
@@ -36,21 +35,34 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other Elves you control get +1/+1."
+    let other_elves = ObjectFilter::permanent()
+        .with_subtype_sym(elf)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
-            text: "{T}: Add {G}{G}{G}.".into(),
-            cost: ActivationCost {
-                tap: true,
-                ..ActivationCost::default()
-            },
-            target_requirements: Vec::new(),
-            is_mana_ability: true,
-            is_loyalty_ability: false,
-            activation_zone: ActivationZone::Battlefield,
-            is_instant_speed: false,
-            face_gate: None,
-            effect: add_three_green,
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_elves,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{T}: Add {G}{G}{G}.".into(),
+                cost: ActivationCost {
+                    tap: true,
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: true,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: false,
+                face_gate: None,
+                effect: add_three_green,
+            }),
     )
 }
 

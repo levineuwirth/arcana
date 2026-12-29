@@ -1,17 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Creakwood Liege — `{1}{B/G}{B/G}{B/G}` 2/2 Horror.
-//! "Other black creatures you control get +1/+1." (static anthem)
-//! "Other green creatures you control get +1/+1." (static anthem)
+//! "Other black creatures you control get +1/+1."
+//! "Other green creatures you control get +1/+1."
 //! "At the beginning of your upkeep, you may create a 1/1 black and green
 //! Worm creature token."
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -37,21 +38,44 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![],
         ..Default::default()
     };
-    // GAP: "Other black creatures you control get +1/+1." — continuous static anthem.
-    // GAP: "Other green creatures you control get +1/+1." — continuous static anthem.
+    // "Other black creatures you control get +1/+1."
+    let other_black = ObjectFilter::creature()
+        .with_colors(ColorSet::black())
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    // "Other green creatures you control get +1/+1."
+    let other_green = ObjectFilter::creature()
+        .with_colors(ColorSet::green())
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::StepBegins {
-                step: Step::Upkeep,
-                whose: ControllerConstraint::You,
-            },
-            intervening_if: None,
-            effect: make_worm,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_black,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_green,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::StepBegins {
+                    step: Step::Upkeep,
+                    whose: ControllerConstraint::You,
+                },
+                intervening_if: None,
+                effect: make_worm,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
@@ -59,17 +83,21 @@ fn make_worm(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
     let worm = reg.interner().lookup("Worm").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(worm);
-    vec![Effect::CreateToken {
-        controller: trig.controller,
-        token: TokenDefinition {
-            name: worm,
-            colors: ColorSet::black() | ColorSet::green(),
-            types: TypeLine::CREATURE.into(),
-            subtypes,
-            power: Some(PtValue::Fixed(1)),
-            toughness: Some(PtValue::Fixed(1)),
-            keywords: vec![],
-            abilities: vec![],
-        },
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::CreateToken {
+            controller: trig.controller,
+            token: TokenDefinition {
+                name: worm,
+                colors: ColorSet::black() | ColorSet::green(),
+                types: TypeLine::CREATURE.into(),
+                subtypes,
+                power: Some(PtValue::Fixed(1)),
+                toughness: Some(PtValue::Fixed(1)),
+                keywords: vec![],
+                abilities: vec![],
+            },
+        }),
+        otherwise: None,
     }]
 }

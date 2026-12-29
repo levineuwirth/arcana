@@ -4,16 +4,14 @@
 //! Vigilance.
 //! Other Soldier creatures you control get +1/+1 and have vigilance.
 //! When this creature enters, create three 1/1 white Soldier creature tokens.
-//!
-//! GAP: "Other Soldier creatures you control get +1/+1 and have vigilance" —
-//! a static continuous anthem is not a triggered/activated ability and is not
-//! expressible in this card class.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -40,24 +38,41 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other Soldier creatures you control get +1/+1 and have vigilance."
+    let other_soldiers = ObjectFilter::creature()
+        .with_subtype_sym(soldier)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: etb_make_soldiers,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::filtered_pump(
+                    NULL_OBJECT_ID,
+                    other_soldiers.clone(),
+                    1,
+                    1,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+                ContinuousEffect::filtered_keyword(
+                    NULL_OBJECT_ID,
+                    other_soldiers,
+                    KeywordAbility::Vigilance,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                intervening_if: None,
+                effect: etb_make_soldiers,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
-fn etb_make_soldiers(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
+fn etb_make_soldiers(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let soldier = reg.interner().lookup("Soldier").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(soldier);

@@ -3,9 +3,7 @@
 //! Hobgoblin Bandit Lord — `{1}{R}{R}` 2/3 Creature — Goblin Rogue.
 //!
 //! Oracle:
-//! * "Other Goblins you control get +1/+1." — a static anthem/lord effect (no
-//!   trigger word, no cost); not expressible as a triggered/activated ability,
-//!   GAP'd.
+//! * "Other Goblins you control get +1/+1."
 //! * "{R}, {T}: This creature deals damage equal to the number of Goblins that
 //!   entered the battlefield under your control this turn to any target." — a
 //!   mana + tap activation; the dynamic amount is the count of Goblins that
@@ -13,19 +11,19 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-
-// GAP: static — "Other Goblins you control get +1/+1." Anthem/lord effect not
-// expressible as a triggered/activated ability.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Hobgoblin Bandit Lord");
@@ -46,22 +44,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other Goblins you control get +1/+1."
+    let other_goblins = ObjectFilter::permanent()
+        .with_subtype_sym(goblin)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
-            text: "{R}, {T}: This creature deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target.".into(),
-            cost: ActivationCost {
-                mana_cost: ManaCost::parse("{R}").expect("valid cost"),
-                tap: true,
-                ..ActivationCost::default()
-            },
-            target_requirements: vec![TargetRequirement::any_target()],
-            is_mana_ability: false,
-            is_loyalty_ability: false,
-            activation_zone: ActivationZone::Battlefield,
-            is_instant_speed: true,
-            face_gate: None,
-            effect: deal_per_goblin_entered,
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_goblins,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{R}, {T}: This creature deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{R}").expect("valid cost"),
+                    tap: true,
+                    ..ActivationCost::default()
+                },
+                target_requirements: vec![TargetRequirement::any_target()],
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: deal_per_goblin_entered,
+            }),
     )
 }
 

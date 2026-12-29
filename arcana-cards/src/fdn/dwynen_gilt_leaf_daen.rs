@@ -7,21 +7,16 @@
 //!  Whenever Dwynen attacks, you gain 1 life for each attacking Elf you
 //!  control."
 //!
-//! Reach is a base keyword. The "Other Elf creatures you control get +1/+1"
-//! line is a pure static continuous anthem with no triggered/activated hook on
-//! this card shape — GAP'd. The attack trigger gains life equal to the number
-//! of attacking Elves you control (dynamic; computed at resolution).
-
-// GAP (static): "Other Elf creatures you control get +1/+1." — pure static
-// continuous anthem, not a triggered/activated ability.
+//! The attack trigger counts the attacking Elves you control as it resolves.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -49,16 +44,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other Elf creatures you control get +1/+1."
+    let other_elves = ObjectFilter::creature()
+        .with_subtype_sym(elf)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfAttacks,
-            intervening_if: None,
-            effect: gain_life_per_attacking_elf,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_elves,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfAttacks,
+                intervening_if: None,
+                effect: gain_life_per_attacking_elf,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 

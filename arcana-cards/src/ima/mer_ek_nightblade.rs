@@ -6,17 +6,18 @@
 //!   as a sorcery." — modeled as an activated ability ({B} + tap, sorcery-speed)
 //!   adding a +1/+1 counter to itself. (Outlast is not a usable keyword variant,
 //!   so it is decomposed into its activated ability.)
-//! * "Each creature you control with a +1/+1 counter on it has deathtouch." —
-//!   a continuous static anthem. GAP: not expressible with the demonstrated API.
+//! * "Each creature you control with a +1/+1 counter on it has deathtouch."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,26 +39,36 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Each creature you control with a +1/+1 counter on it has deathtouch."
+    let with_counter = ObjectFilter {
+        has_counter: Some(CounterKind::PlusOnePlusOne),
+        ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+    };
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
-            text: "{B}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery."
-                .into(),
-            cost: ActivationCost {
-                mana_cost: ManaCost::parse("{B}").expect("valid cost"),
-                tap: true,
-                ..ActivationCost::default()
-            },
-            target_requirements: Vec::new(),
-            is_mana_ability: false,
-            is_loyalty_ability: false,
-            activation_zone: ActivationZone::Battlefield,
-            is_instant_speed: false,
-            face_gate: None,
-            effect: outlast_counter,
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                with_counter,
+                KeywordAbility::Deathtouch,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{B}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery."
+                    .into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{B}").expect("valid cost"),
+                    tap: true,
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: false,
+                face_gate: None,
+                effect: outlast_counter,
+            }),
     )
-    // GAP: static "Each creature you control with a +1/+1 counter on it has
-    // deathtouch" — continuous keyword-granting anthem, not expressible.
 }
 
 fn outlast_counter(

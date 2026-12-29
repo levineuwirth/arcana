@@ -10,12 +10,12 @@
 //!   source), for which no intervening-if predicate exists, so it is
 //!   checked at resolution time on the entering object (CR-faithful
 //!   counter read) and the oil counter is added only when present.
-//! * "Creatures you control with oil counters on them get +1/+1." —
-//!   GAP: a continuous anthem static, not a triggered/activated ability.
+//! * "Creatures you control with oil counters on them get +1/+1."
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -29,7 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ichorplate Golem");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let golem = reg.interner_mut().intern("Golem");
-    let _oil = reg.interner_mut().intern("oil");
+    let oil = reg.interner_mut().intern("oil");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(golem);
@@ -45,36 +45,42 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Creatures you control with oil counters on them get +1/+1."
+    let oiled = ObjectFilter {
+        has_counter: Some(CounterKind::Named(oil)),
+        ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+    };
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                from: None,
-                to: Zone::Battlefield,
-            },
-            intervening_if: None,
-            effect: add_oil_if_present,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                oiled,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::ZoneChange {
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    from: None,
+                    to: Zone::Battlefield,
+                },
+                intervening_if: None,
+                effect: add_oil_if_present,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
-fn add_oil_if_present(
-    state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
+fn add_oil_if_present(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let id = trig.entering_object().unwrap_or(trig.source);
     let Some(oil) = reg.interner().lookup("oil").map(CounterKind::Named) else {
         return Vec::new();
     };
-    let current = state
-        .objects
-        .get(id)
-        .map_or(0, |o| o.count_counters(oil));
+    let current = state.objects.get(id).map_or(0, |o| o.count_counters(oil));
     if current >= 1 {
         vec![Effect::AddCounters {
             target: id,
