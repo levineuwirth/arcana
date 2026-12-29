@@ -8,11 +8,9 @@
 
 use arcana_core::conditions;
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
-use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -45,7 +43,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             // "another creature dies" — any creature moving battlefield→graveyard.
-            trigger_condition: TriggerCondition::Custom(another_dies_fighting_alone),
+            trigger_condition: TriggerCondition::ZoneChange {
+                    filter: ObjectFilter {
+                        // "if it was attacking or blocking alone"
+                        custom: Some(|o, s| conditions::was_attacking_or_blocking_alone(s, o.id)),
+                        ..ObjectFilter::creature().excluding_source()
+                    },
+                    from: Some(Zone::Battlefield),
+                    to: Zone::Graveyard(0),
+                },
             intervening_if: None,
             effect: bear_witness,
             trigger_zones: vec![Zone::Battlefield],
@@ -53,14 +59,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: Vec::new(),
         }),
     )
-}
-
-/// "Whenever another creature dies, if it was attacking or blocking alone".
-fn another_dies_fighting_alone(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
-    let GameEvent::ZoneChange { object_id, from: Zone::Battlefield, to: Zone::Graveyard(_), .. } = event
-        else { return false };
-    *object_id != src && script::was(s, *object_id, &ObjectFilter::creature(), 0)
-        && conditions::was_attacking_or_blocking_alone(s, *object_id)
 }
 
 fn bear_witness(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {

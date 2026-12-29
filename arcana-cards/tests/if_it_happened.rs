@@ -471,6 +471,12 @@ fn the_witness_mourns_only_the_lone_fighter() {
         assert_eq!((fired, tokens(&s, 0)), (clues, clues), "{attackers} attack");
         assert_eq!(s.zone_count(Zone::Exile), clues);
     }
+    // "Another creature": it does not mourn itself.
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Thijarian Witness");
+    let big = has(&mut s, &reg, 1, "Kavaron Skywarden");
+    let s = block(attack(s, &reg, &[id]), &reg, big, id);
+    assert_eq!(play_until(s, &reg, id, combat_is_over).1, 0);
 }
 
 /// Guardian of the Ages wakes once: then it no longer has defender.
@@ -631,6 +637,9 @@ fn rapid_augmenter_reads_base_power() {
         assert_eq!(s.has_keyword(new, &KeywordAbility::Haste), haste, "{card}");
         assert_eq!(counters(&s, id), 1, "it was not cast");
     }
+    let mut s = turn_of(&reg, 0);
+    let id = enters(&mut s, &reg, 0, "Rapid Augmenter");
+    assert_eq!(settle(s, &reg, id).1, 0, "another creature, so not itself");
     let mut s = turn_of(&reg, 0);
     let id = has(&mut s, &reg, 0, "Rapid Augmenter");
     let elves = put(&mut s, &reg, 0, Zone::Hand(0), "Llanowar Elves");
