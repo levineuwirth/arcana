@@ -363,6 +363,31 @@ fn a_creature_that_died_was_equipped_or_not() {
     }
 }
 
+/// Planar Cleansing destroys the creature and its Equipment together, so it
+/// was equipped as it died, whichever is moved first. A creature that has
+/// lost its Equipment before was not.
+#[test]
+fn a_sweep_takes_the_creature_and_its_equipment_together() {
+    for order in [["Grizzly Bears", "Bonesplitter"], ["Bonesplitter", "Grizzly Bears"]] {
+        for equipped in [true, false] {
+            let mut s = table();
+            add(&mut s, "Stone Haven Outfitter", 0);
+            let ids = order.map(|name| add(&mut s, name, 0));
+            let (bear, blade) = if order[0] == "Bonesplitter" { (ids[1], ids[0]) } else { (ids[0], ids[1]) };
+            attach(&mut s, blade, bear);
+            if !equipped {
+                let other = add(&mut s, "Grizzly Bears", 1);
+                attach(&mut s, blade, other);
+            }
+            let sweep = add_to(&mut s, "Planar Cleansing", Zone::Hand(0), 0);
+            s.player_mut(0).mana_pool.add_mana(ManaColor::White, 6, NULL_OBJECT_ID);
+            let s = settled(act(s, "Planar Cleansing", |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == sweep)));
+            assert!([bear, blade].iter().all(|&id| s.objects.get(id).is_none()), "destroyed");
+            assert_eq!(hand(&s), equipped as usize, "{order:?}, equipped: {equipped}");
+        }
+    }
+}
+
 /// Avacynian Missionaries transform at your end step if equipped, and Lunarch
 /// Inquisitors have no such line.
 #[test]

@@ -282,11 +282,11 @@ pub struct GameState {
     /// Read through [`Self::last_known_characteristics`].
     pub(crate) departed_characteristics: HashMap<ObjectId, crate::objects::Characteristics>,
     /// Characteristics computed ahead for permanents that leave together
-    /// (a state-based sweep, a board wipe), so each capture shows the
-    /// board as it stood before the first of them moved. Filled and
-    /// emptied by [`Self::departing_together`]; a staged entry whose
-    /// permanent stays (regenerated, replaced) is dropped unused.
-    pub(crate) staged_departures: HashMap<ObjectId, crate::objects::Characteristics>,
+    /// (a state-based sweep, a board wipe), and what was attached to each,
+    /// so each capture shows the board as it stood before the first of them
+    /// moved. Filled and emptied by [`Self::departing_together`]; a staged
+    /// entry whose permanent stays (regenerated, replaced) is dropped unused.
+    pub(crate) staged_departures: HashMap<ObjectId, (crate::objects::Characteristics, Vec<ObjectId>)>,
     /// A layer 2 effect started or ended while permanents were leaving
     /// together: control is worked out again when the last of them has left
     /// ([`Self::refresh_control`]).
@@ -799,10 +799,17 @@ impl GameState {
     /// Record `id`'s effective characteristics as it leaves the
     /// battlefield. Must run before anything about the departure changes
     /// the board: the permanent's own source-bound effects expire next.
-    /// A capture staged by [`Self::departing_together`] is used as it is.
+    /// A capture staged by [`Self::departing_together`] is used as it is, and
+    /// an Equipment or Aura that left first is on the permanent again for the
+    /// raw snapshot taken next: they left at the same time.
     fn capture_departure(&mut self, id: ObjectId) {
         let chars = match self.staged_departures.remove(&id) {
-            Some(staged) => Some(staged),
+            Some((staged, attachments)) => {
+                if self.objects.get(id).is_some_and(|o| o.attachments != attachments) {
+                    self.objects.get_mut(id).expect("just read").attachments = attachments;
+                }
+                Some(staged)
+            }
             None => self.compute_characteristics(id),
         };
         if let Some(chars) = chars {
@@ -838,11 +845,10 @@ impl GameState {
         if ids.len() < 2 { return staged; }
         for &id in ids {
             if self.staged_departures.contains_key(&id) { continue; }
-            if !self.objects.get(id).is_some_and(|o| o.zone.is_battlefield()) {
-                continue;
-            }
+            let Some(o) = self.objects.get(id).filter(|o| o.zone.is_battlefield()) else { continue };
+            let attachments = o.attachments.clone();
             if let Some(chars) = self.compute_characteristics(id) {
-                self.staged_departures.insert(id, chars);
+                self.staged_departures.insert(id, (chars, attachments));
                 staged.push(id);
             }
         }
