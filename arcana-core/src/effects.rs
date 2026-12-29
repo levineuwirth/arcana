@@ -1466,77 +1466,6 @@ impl Effect {
         use crate::objects::NULL_OBJECT_ID;
         let mut e = self.clone();
         match &mut e {
-            // Object-targeted variants: stamp the NULL placeholder with the
-            // iteration id. ONLY the placeholder — a real id in the body is a
-            // fixed target the author chose ("put a counter on ~ for each …"),
-            // which the old unconditional stamp clobbered.
-            Effect::DestroyPermanent { target }
-            | Effect::SacrificePermanent { target }
-            | Effect::ExilePermanent { target }
-            | Effect::ExileAndSchedule { target, .. }
-            | Effect::ReturnFromExileUnderControl { target, .. }
-            | Effect::ReturnToHand { target }
-            | Effect::ReturnFromGraveyardToHand { target }
-            | Effect::ReturnFromGraveyardToBattlefield { target }
-            | Effect::ReturnFromExileToBattlefield { target, .. }
-            | Effect::ReturnFromGraveyardWithCounters { target, .. }
-            | Effect::ReturnFromGraveyardAs { target, .. }
-            | Effect::ReturnFromExileAs { target, .. }
-            | Effect::ExileFromGraveyard { target, .. }
-            | Effect::PutOnTopOfLibrary { target, .. }
-            | Effect::PutOnBottomOfLibrary { target, .. }
-            | Effect::PutOntoBattlefieldTappedAttacking { target, .. }
-            | Effect::Regenerate { target, .. }
-            | Effect::CopySpell { target, .. }
-            | Effect::CopySpellFor { target, .. }
-            | Effect::CopyPermanent { target, .. }
-            | Effect::CopyPermanentAs { target, .. }
-            | Effect::CopyPermanentTapped { target }
-            | Effect::CopyPermanentFor { target, .. }
-            | Effect::AddCounters { target, .. }
-            | Effect::RemoveCounters { target, .. }
-            | Effect::BecomeRenowned { target }
-            | Effect::Pump { target, .. }
-            | Effect::GrantKeyword { target, .. }
-            | Effect::CantBeBlocked { target, .. }
-            | Effect::SetBasePT { target, .. }
-            | Effect::Counter { target, .. }
-            | Effect::CounterTo { target, .. }
-            | Effect::CastFromHandFree { target, .. }
-            | Effect::CastFromGraveyard { target, .. }
-            | Effect::CastFromExileFree { target, .. }
-            | Effect::ExileSpell { target, .. }
-            | Effect::GrantFlashback { target, .. }
-            | Effect::ChangeControl { target, .. }
-            | Effect::ChangeControlEot { target, .. }
-            | Effect::EndControl { target, .. }
-            | Effect::Transform { target, .. }
-            | Effect::Tap { target }
-            | Effect::Untap { target }
-            | Effect::Attach { target, .. }
-            | Effect::CounterUnlessPays { target, .. }
-            | Effect::Explore { target, .. }
-            | Effect::ExileUntilSourceLeaves { target, .. }
-            | Effect::Specialize { target, .. }
-            | Effect::GrantTriggeredAbility { target, .. }
-            | Effect::Suspect { target, .. }
-            | Effect::Goad { target, .. }
-            | Effect::ForbidAttacking { target, .. }
-            | Effect::ForbidBlocking { target, .. }
-            | Effect::LoseAllAbilities { target, .. }
-            | Effect::AddType { target, .. }
-            | Effect::SetColor { target, .. } => {
-                if *target == NULL_OBJECT_ID {
-                    *target = id;
-                }
-            }
-            // DamageTarget carriers: same placeholder rule.
-            Effect::DealDamage { target, .. }
-            | Effect::PreventDamage { target, .. } => {
-                if matches!(target, DamageTarget::Object(t) if *t == NULL_OBJECT_ID) {
-                    *target = DamageTarget::Object(id);
-                }
-            }
             // Composites: recurse so "for each X, tap it AND pump it" works
             // (previously Sequence/Conditional bodies were never substituted —
             // a silent per-iteration no-op).
@@ -1562,94 +1491,17 @@ impl Effect {
                     *o = Box::new(o.retargeted(id));
                 }
             }
-            // Explicit passthrough: no per-object target — ForEach's
-            // run-once-per-id IS the semantics ("draw a card for each …").
-            // NameCardAndExile's `target` is a PLAYER; nested ForEach owns its
-            // own target list.
-            Effect::DealDamageDivided { .. }
-            | Effect::GainLife { .. }
-            | Effect::GainEnergy { .. }
-            | Effect::GivePlayerCounters { .. }
-            | Effect::LoseLife { .. }
-            | Effect::SetLifeTotal { .. }
-            | Effect::RedirectDamage { .. }
-            | Effect::PreventDamageFrom { .. }
-            | Effect::Manifest { .. }
-            | Effect::DrawCards { .. }
-            | Effect::Discard { .. }
-            | Effect::Mill { .. }
-            | Effect::Shuffle { .. }
-            | Effect::Scry { .. }
-            | Effect::Surveil { .. }
-            | Effect::DigTopN { .. }
-            | Effect::DigTopNTo { .. }
-            | Effect::RevealUntil { .. }
-            | Effect::CreateToken { .. }
-            | Effect::CreateTokenSacEot { .. }
-            | Effect::CreateTokenTapped { .. }
-            | Effect::CreateTokenAndAttach { .. }
-            | Effect::CreateTokenTappedAttacking { .. }
-            | Effect::CreateTokenTappedAttackingExileEoc { .. }
-            | Effect::CreateTokenAttackingSacEoc { .. }
-            | Effect::CreateCommodityToken { .. }
-            | Effect::Cascade { .. }
-            | Effect::Proliferate
-            | Effect::MoveCounter { .. }
-            | Effect::Anthem { .. }
-            | Effect::InstallContinuousEffect { .. }
-            | Effect::GrantFlashbackToInstantOrSorceryInGraveyard { .. }
-            | Effect::WardPrompt { .. }
-            | Effect::OptionalPayment { .. }
-            | Effect::ChooseColor { .. }
-            | Effect::Discover { .. }
-            | Effect::Incubate { .. }
-            | Effect::Amass { .. }
-            | Effect::ChooseAnyNumberFromZone { .. }
-            | Effect::ChooseNFromZone { .. }
-            | Effect::ImpulseExile { .. }
-            | Effect::ExileTopMayPlay { .. }
-            | Effect::ExileTopChooseOneToPlay { .. }
-            | Effect::ExileTopMayPlayOneOf { .. }
-            | Effect::ExileTopFaceDownLinked { .. }
-            | Effect::ExileTopMayCast { .. }
-            | Effect::Venture { .. }
-            | Effect::NameCardAndExile { .. }
-            | Effect::AddMana { .. }
-            | Effect::ExtraTurn { .. }
-            | Effect::AdditionalCombatPhase
-            | Effect::SkipNextPhase { .. }
-            | Effect::PlayExtraLand { .. }
-            | Effect::EmptyManaPool { .. }
-            | Effect::CreateEmblem { .. }
-            | Effect::Search { .. }
-            | Effect::Reanimate { .. }
-            | Effect::PutFromHandOntoBattlefield { .. }
-            | Effect::PutFromHandOntoBattlefieldTappedAttacking { .. }
-            | Effect::ScheduleDelayedEffect { .. }
-            | Effect::ScheduleDelayedEffectOn { .. }
-            | Effect::InstallReplacementEffect { .. }
-            | Effect::ScheduleFloatingTrigger { .. }
-            | Effect::ChoosePlayerThen { .. }
-            | Effect::Sacrifice { .. }
-            | Effect::EnlistTap { .. }
-            | Effect::DevourSacrifice { .. }
-            | Effect::AmplifyReveal { .. }
-            | Effect::UnleashCounter { .. }
-            | Effect::ProvokeChoice { .. }
-            | Effect::TutorToHand { .. }
-            | Effect::TutorToBattlefield { .. }
-            | Effect::TutorToGraveyard { .. }
-            | Effect::SearchLibrary { .. }
-            | Effect::Fight { .. }
-            | Effect::ForEach { .. }
-            | Effect::FlipCoin { .. }
-            | Effect::RollDie { .. }
-            | Effect::SetDayNight { .. }
-            | Effect::DelayedAction { .. }
-            | Effect::DelayedActionOn { .. }
-            | Effect::NextCastThisTurn { .. }
-            | Effect::OfferCastWithoutPaying { .. }
-            | Effect::EachCastThisTurn { .. } => {}
+            // The effects on one object: stamp the NULL placeholder with the
+            // iteration id. ONLY the placeholder — a real id in the body is a
+            // fixed target the author chose ("put a counter on ~ for each …"),
+            // which the old unconditional stamp clobbered.
+            leaf => {
+                if let Some(target) = leaf.object_slot_mut() {
+                    if *target == NULL_OBJECT_ID {
+                        *target = id;
+                    }
+                }
+            }
         }
         e
     }
@@ -1898,6 +1750,20 @@ impl Effect {
                 let mut this = self.clone();
                 if let Some(target) = this.card_it_moves_mut() { *target = found; }
                 return this.execute(state);
+            }
+        }
+        // CR 400.7j, once the card is back: an effect on one object acts on
+        // the permanent its card has become, when this same resolution moved
+        // the card and it is on the battlefield now ("return target creature
+        // card to the battlefield. It gains haste", "exile target creature,
+        // then return it. Put a +1/+1 counter on it").
+        if let Some(old) = self.object_slot().copied() {
+            if !self.reads_last_known() {
+                if let Some(found) = state.became_this_resolution(old) {
+                    let mut this = self.clone();
+                    if let Some(target) = this.object_slot_mut() { *target = found; }
+                    return this.execute(state);
+                }
             }
         }
         match self {
@@ -2390,7 +2256,16 @@ impl Effect {
                         *controller, *power, *toughness, *duration));
             }
             Effect::InstallContinuousEffect { effect } => {
-                state.add_continuous_effect(effect.clone());
+                let mut effect = effect.clone();
+                // CR 400.7j: an effect on one object is on the permanent its
+                // card has become in this resolution, as in the hook above.
+                if let Some(old) = effect.kind.target_mut().map(|target| *target) {
+                    if let Some(found) = state.became_this_resolution(old) {
+                        if effect.source == old { effect.source = found; }
+                        if let Some(target) = effect.kind.target_mut() { *target = found; }
+                    }
+                }
+                state.add_continuous_effect(effect);
             }
             Effect::GrantFlashbackToInstantOrSorceryInGraveyard {
                 source, controller, duration,
@@ -2939,7 +2814,7 @@ impl Effect {
                     *source, *controller, when.condition(), *effect);
                 // "Exile it. Return it tapped at the beginning of the next end
                 // step": the object is the card this resolution exiled.
-                trig.affected = Some(state.moved_in_this_resolution(*affected).unwrap_or(*affected));
+                trig.affected = Some(state.found_this_resolution(*affected).unwrap_or(*affected));
                 state.register_delayed_trigger(trig);
             }
             Effect::ChoosePlayerThen { chooser, opponents_only, then } => {
@@ -3278,6 +3153,192 @@ fn each_cast_copy_your_token(
     }
 }
 
+/// The one object an effect acts on, by reference and by mutable reference.
+/// The match has no wildcard: a new variant has to say here whether it acts
+/// on one object. [`Effect::retargeted`] stamps this slot, and
+/// [`Effect::execute`] follows it to the permanent a card became (CR 400.7j).
+macro_rules! object_slot {
+    ($(#[$doc:meta])* $name:ident $(, $m:tt)?) => {
+        $(#[$doc])*
+        pub(crate) fn $name(& $($m)? self) -> Option<& $($m)? ObjectId> {
+            match self {
+                    Effect::DestroyPermanent { target }
+                    | Effect::SacrificePermanent { target }
+                    | Effect::ExilePermanent { target }
+                    | Effect::ExileAndSchedule { target, .. }
+                    | Effect::ReturnFromExileUnderControl { target, .. }
+                    | Effect::ReturnToHand { target }
+                    | Effect::ReturnFromGraveyardToHand { target }
+                    | Effect::ReturnFromGraveyardToBattlefield { target }
+                    | Effect::ReturnFromExileToBattlefield { target, .. }
+                    | Effect::ReturnFromGraveyardWithCounters { target, .. }
+                    | Effect::ReturnFromGraveyardAs { target, .. }
+                    | Effect::ReturnFromExileAs { target, .. }
+                    | Effect::ExileFromGraveyard { target, .. }
+                    | Effect::PutOnTopOfLibrary { target, .. }
+                    | Effect::PutOnBottomOfLibrary { target, .. }
+                    | Effect::PutOntoBattlefieldTappedAttacking { target, .. }
+                    | Effect::Regenerate { target, .. }
+                    | Effect::CopySpell { target, .. }
+                    | Effect::CopySpellFor { target, .. }
+                    | Effect::CopyPermanent { target, .. }
+                    | Effect::CopyPermanentAs { target, .. }
+                    | Effect::CopyPermanentTapped { target }
+                    | Effect::CopyPermanentFor { target, .. }
+                    | Effect::AddCounters { target, .. }
+                    | Effect::RemoveCounters { target, .. }
+                    | Effect::BecomeRenowned { target }
+                    | Effect::Pump { target, .. }
+                    | Effect::GrantKeyword { target, .. }
+                    | Effect::CantBeBlocked { target, .. }
+                    | Effect::SetBasePT { target, .. }
+                    | Effect::Counter { target, .. }
+                    | Effect::CounterTo { target, .. }
+                    | Effect::CastFromHandFree { target, .. }
+                    | Effect::CastFromGraveyard { target, .. }
+                    | Effect::CastFromExileFree { target, .. }
+                    | Effect::ExileSpell { target, .. }
+                    | Effect::GrantFlashback { target, .. }
+                    | Effect::ChangeControl { target, .. }
+                    | Effect::ChangeControlEot { target, .. }
+                    | Effect::EndControl { target, .. }
+                    | Effect::Transform { target, .. }
+                    | Effect::Tap { target }
+                    | Effect::Untap { target }
+                    | Effect::Attach { target, .. }
+                    | Effect::CounterUnlessPays { target, .. }
+                    | Effect::Explore { target, .. }
+                    | Effect::ExileUntilSourceLeaves { target, .. }
+                    | Effect::Specialize { target, .. }
+                    | Effect::GrantTriggeredAbility { target, .. }
+                    | Effect::Suspect { target, .. }
+                    | Effect::Goad { target, .. }
+                    | Effect::ForbidAttacking { target, .. }
+                    | Effect::ForbidBlocking { target, .. }
+                    | Effect::LoseAllAbilities { target, .. }
+                    | Effect::AddType { target, .. }
+                    | Effect::SetColor { target, .. } => Some(target),
+                // DamageTarget carriers: the object, when it is one.
+                Effect::DealDamage { target: DamageTarget::Object(target), .. }
+                | Effect::PreventDamage { target: DamageTarget::Object(target), .. } => Some(target),
+                Effect::DealDamage { .. } | Effect::PreventDamage { .. } => None,
+                // Composites have none of their own; their parts do.
+                Effect::Sequence(..)
+                | Effect::Conditional { .. }
+                | Effect::ChooseOne { .. }
+                | Effect::May { .. } => None,
+                // No object of their own: [`Effect::ForEach`]'s
+                // run-once-per-id IS the semantics ("draw a card for each …").
+                // NameCardAndExile's `target` is a PLAYER; nested ForEach owns its
+                // own target list.
+                    Effect::DealDamageDivided { .. }
+                    | Effect::GainLife { .. }
+                    | Effect::GainEnergy { .. }
+                    | Effect::GivePlayerCounters { .. }
+                    | Effect::LoseLife { .. }
+                    | Effect::SetLifeTotal { .. }
+                    | Effect::RedirectDamage { .. }
+                    | Effect::PreventDamageFrom { .. }
+                    | Effect::Manifest { .. }
+                    | Effect::DrawCards { .. }
+                    | Effect::Discard { .. }
+                    | Effect::Mill { .. }
+                    | Effect::Shuffle { .. }
+                    | Effect::Scry { .. }
+                    | Effect::Surveil { .. }
+                    | Effect::DigTopN { .. }
+                    | Effect::DigTopNTo { .. }
+                    | Effect::RevealUntil { .. }
+                    | Effect::CreateToken { .. }
+                    | Effect::CreateTokenSacEot { .. }
+                    | Effect::CreateTokenTapped { .. }
+                    | Effect::CreateTokenAndAttach { .. }
+                    | Effect::CreateTokenTappedAttacking { .. }
+                    | Effect::CreateTokenTappedAttackingExileEoc { .. }
+                    | Effect::CreateTokenAttackingSacEoc { .. }
+                    | Effect::CreateCommodityToken { .. }
+                    | Effect::Cascade { .. }
+                    | Effect::Proliferate
+                    | Effect::MoveCounter { .. }
+                    | Effect::Anthem { .. }
+                    | Effect::InstallContinuousEffect { .. }
+                    | Effect::GrantFlashbackToInstantOrSorceryInGraveyard { .. }
+                    | Effect::WardPrompt { .. }
+                    | Effect::OptionalPayment { .. }
+                    | Effect::ChooseColor { .. }
+                    | Effect::Discover { .. }
+                    | Effect::Incubate { .. }
+                    | Effect::Amass { .. }
+                    | Effect::ChooseAnyNumberFromZone { .. }
+                    | Effect::ChooseNFromZone { .. }
+                    | Effect::ImpulseExile { .. }
+                    | Effect::ExileTopMayPlay { .. }
+                    | Effect::ExileTopChooseOneToPlay { .. }
+                    | Effect::ExileTopMayPlayOneOf { .. }
+                    | Effect::ExileTopFaceDownLinked { .. }
+                    | Effect::ExileTopMayCast { .. }
+                    | Effect::Venture { .. }
+                    | Effect::NameCardAndExile { .. }
+                    | Effect::AddMana { .. }
+                    | Effect::ExtraTurn { .. }
+                    | Effect::AdditionalCombatPhase
+                    | Effect::SkipNextPhase { .. }
+                    | Effect::PlayExtraLand { .. }
+                    | Effect::EmptyManaPool { .. }
+                    | Effect::CreateEmblem { .. }
+                    | Effect::Search { .. }
+                    | Effect::Reanimate { .. }
+                    | Effect::PutFromHandOntoBattlefield { .. }
+                    | Effect::PutFromHandOntoBattlefieldTappedAttacking { .. }
+                    | Effect::ScheduleDelayedEffect { .. }
+                    | Effect::ScheduleDelayedEffectOn { .. }
+                    | Effect::InstallReplacementEffect { .. }
+                    | Effect::ScheduleFloatingTrigger { .. }
+                    | Effect::ChoosePlayerThen { .. }
+                    | Effect::Sacrifice { .. }
+                    | Effect::EnlistTap { .. }
+                    | Effect::DevourSacrifice { .. }
+                    | Effect::AmplifyReveal { .. }
+                    | Effect::UnleashCounter { .. }
+                    | Effect::ProvokeChoice { .. }
+                    | Effect::TutorToHand { .. }
+                    | Effect::TutorToBattlefield { .. }
+                    | Effect::TutorToGraveyard { .. }
+                    | Effect::SearchLibrary { .. }
+                    | Effect::Fight { .. }
+                    | Effect::ForEach { .. }
+                    | Effect::FlipCoin { .. }
+                    | Effect::RollDie { .. }
+                    | Effect::SetDayNight { .. }
+                    | Effect::DelayedAction { .. }
+                    | Effect::DelayedActionOn { .. }
+                    | Effect::NextCastThisTurn { .. }
+                    | Effect::OfferCastWithoutPaying { .. }
+                    | Effect::EachCastThisTurn { .. } => None,
+            }
+        }
+    };
+}
+
+impl Effect {
+    object_slot!(
+        /// The object this effect acts on, if it acts on one.
+        object_slot
+    );
+    object_slot!(
+        /// [`Self::object_slot`], to write.
+        object_slot_mut, mut
+    );
+
+    /// Does this effect mean the object as it last existed? A copy of a
+    /// permanent that has left copies what it was, from last known
+    /// information, so it is not aimed at the permanent the card has become
+    /// since.
+    pub(crate) fn reads_last_known(&self) -> bool {
+        matches!(self, Effect::CopyPermanent { .. } | Effect::CopyPermanentAs { .. } | Effect::CopyPermanentFor { .. })
+    }
+}
+
 /// The effects that move or return one card, named by its id: the list
 /// the engine follows a moved card through. An ability that triggered on a
 /// card's move finds it where the event put it (CR 400.7e; the engine's
@@ -3333,7 +3394,7 @@ fn delayed_parties(
         DelayedWhen::NextEndStep | DelayedWhen::NextUpkeep | DelayedWhen::NextEndOfCombat);
     if !at_a_step { return (named, affected); }
     let about = affected.unwrap_or(named);
-    let found = state.moved_in_this_resolution(about);
+    let found = state.found_this_resolution(about);
     match state.currently_resolving_source {
         Some(by) if by != named => (by, Some(found.unwrap_or(about))),
         _ => (named, found.or(affected)),
@@ -3516,6 +3577,12 @@ pub enum Condition {
     /// `object` has `at_least` counters of `kind`, or had as it left (CR
     /// 608.2h): "then if it has three or more +1/+1 counters on it".
     HasCounters { object: ObjectId, kind: CounterKind, at_least: u32 },
+    /// "If it's a Spirit", "if that creature is a Bird, Frog, Otter, or
+    /// Rat": `object` is there and matches `filter`, whose "you" is `you`.
+    /// An id whose card this resolution moved is read as the permanent the
+    /// card is now (CR 400.7j), so the condition can follow a return with
+    /// the same id. False for an object that is gone and not found that way.
+    ObjectMatches { object: ObjectId, filter: ObjectFilter, you: PlayerId },
     Custom(fn(&GameState) -> bool),
 }
 
@@ -3569,6 +3636,10 @@ impl Condition {
             Condition::HasCounters { object, kind, at_least } =>
                 state.object_or_lki(*object)
                     .is_some_and(|o| o.count_counters(*kind) >= *at_least),
+            Condition::ObjectMatches { object, filter, you } => {
+                let id = state.became_this_resolution(*object).unwrap_or(*object);
+                state.objects.get(id).is_some_and(|o| filter.matches(o, state, *you))
+            }
             Condition::Custom(f) => f(state),
         }
     }
@@ -9521,6 +9592,147 @@ mod tests {
         begin(&mut s);
         Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
         assert!(none_in(&s, Zone::Battlefield), "moved before this resolution began");
+    }
+
+    /// Once a card is back, an effect on one object acts on the permanent
+    /// the card is now, when this same resolution moved it (CR 400.7j):
+    /// after one move from a graveyard, and after an exile and a return.
+    /// Nothing is found for a card that is not on the battlefield, for a
+    /// token, outside a resolution, or for a card another resolution moved.
+    #[test]
+    fn an_effect_on_one_object_finds_the_permanent_its_card_became() {
+        fn begin(s: &mut GameState) { s.resolution_began_at = Some(s.event_log.len()); }
+        fn newest(s: &GameState, zone: Zone) -> ObjectId {
+            s.objects.objects_in_zone(zone).map(|o| o.id).max().expect("an object there")
+        }
+        fn plus(s: &GameState, id: ObjectId) -> u32 {
+            s.objects.get(id).unwrap().count_counters(CounterKind::PlusOnePlusOne)
+        }
+        let counter = |target| Effect::AddCounters { target, kind: CounterKind::PlusOnePlusOne, count: 1 };
+
+        // One move: from a graveyard.
+        let mut s = GameState::new(2, 0);
+        let dead = put_creature(&mut s, 0, Zone::Graveyard(0), 2, 2);
+        begin(&mut s);
+        Effect::ReturnFromGraveyardToBattlefield { target: dead }.execute(&mut s);
+        let back = newest(&s, Zone::Battlefield);
+        assert_ne!(back, dead);
+        assert_eq!(s.became_this_resolution(dead), Some(back));
+        counter(dead).execute(&mut s);
+        Effect::Tap { target: dead }.execute(&mut s);
+        Effect::DealDamage { source: back, target: DamageTarget::Object(dead), amount: 1 }.execute(&mut s);
+        let it = s.objects.get(back).unwrap();
+        assert_eq!((plus(&s, back), it.is_tapped(), it.damage_marked), (1, true, 1), "the counter, the tap and the damage found it");
+
+        // Two moves: exiled, then returned.
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        begin(&mut s);
+        Effect::ExilePermanent { target: card }.execute(&mut s);
+        counter(card).execute(&mut s);
+        assert_eq!(s.became_this_resolution(card), None, "in exile: not a permanent");
+        assert_eq!(s.objects.get(newest(&s, Zone::Exile)).unwrap().count_counters(CounterKind::PlusOnePlusOne), 0);
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        let back = newest(&s, Zone::Battlefield);
+        counter(card).execute(&mut s);
+        assert_eq!(plus(&s, back), 1, "through both moves");
+        // A sequence and a for-each reach it the same way.
+        Effect::Sequence(vec![counter(card), counter(card)]).execute(&mut s);
+        Effect::ForEach { targets: vec![card], effect: Box::new(counter(crate::objects::NULL_OBJECT_ID)) }.execute(&mut s);
+        assert_eq!(plus(&s, back), 4);
+        // So does a continuous effect installed on it.
+        Effect::InstallContinuousEffect {
+            effect: crate::layers::ContinuousEffect::must_attack(card, card, crate::layers::Duration::WhileSourceOnBattlefield),
+        }.execute(&mut s);
+        let installed = s.continuous_effects.iter().last().expect("an effect");
+        assert!(installed.source == back
+            && matches!(installed.kind, crate::layers::ContinuousEffectKind::MustAttack { target } if target == back));
+        // A delayed ability made now is about the permanent.
+        s.currently_resolving_source = Some(back);
+        Effect::DelayedActionOn {
+            source: back, affected: card, controller: 0,
+            when: DelayedWhen::NextEndStep, action: DelayedAction::Sacrifice,
+        }.execute(&mut s);
+        assert_eq!(s.delayed_triggers[0].affected, Some(back));
+
+        // A token does not come back, and nothing is found for it.
+        let mut s = GameState::new(2, 0);
+        let token = put_creature(&mut s, 0, Zone::Battlefield, 1, 1);
+        s.objects.get_mut(token).unwrap().is_token = true;
+        let other = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        begin(&mut s);
+        Effect::ExilePermanent { target: token }.execute(&mut s);
+        Effect::ReturnFromExileToBattlefield { target: token }.execute(&mut s);
+        counter(token).execute(&mut s);
+        assert_eq!(s.became_this_resolution(token), None);
+        assert_eq!((s.zone_count(Zone::Battlefield), plus(&s, other)), (1, 0), "the token is not back, and no counter went anywhere");
+        // Were it put back by the id it has in exile, the id it had on the
+        // battlefield would still find nothing.
+        let exiled = newest(&s, Zone::Exile);
+        Effect::ReturnFromExileToBattlefield { target: exiled }.execute(&mut s);
+        let forced = newest(&s, Zone::Battlefield);
+        assert!(forced != other && s.objects.get(forced).unwrap().is_token, "the token was put back");
+        counter(token).execute(&mut s);
+        assert_eq!((s.became_this_resolution(token), plus(&s, forced)), (None, 0));
+
+        // Outside a resolution, and in a later one, the old id finds nothing.
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        begin(&mut s);
+        Effect::ExilePermanent { target: card }.execute(&mut s);
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        let back = newest(&s, Zone::Battlefield);
+        s.resolution_began_at = None;
+        counter(card).execute(&mut s);
+        assert_eq!(plus(&s, back), 0, "outside a resolution");
+        begin(&mut s);
+        counter(card).execute(&mut s);
+        assert_eq!((s.became_this_resolution(card), plus(&s, back)), (None, 0), "it left and came back in another resolution");
+    }
+
+    /// What means the object as it last existed still reads that one after
+    /// its card is back: a counter condition, and a copy.
+    #[test]
+    fn last_known_information_is_of_the_object_that_left() {
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        s.objects.get_mut(card).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1);
+        s.resolution_began_at = Some(s.event_log.len());
+        Effect::ExilePermanent { target: card }.execute(&mut s);
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        let back = s.objects.objects_in_zone(Zone::Battlefield).next().unwrap().id;
+        assert_eq!(s.became_this_resolution(card), Some(back));
+        assert_eq!(s.objects.get(back).unwrap().count_counters(CounterKind::PlusOnePlusOne), 0, "the new object has no counter");
+        let had = |object| Condition::HasCounters { object, kind: CounterKind::PlusOnePlusOne, at_least: 1 };
+        assert!(had(card).evaluate(&s), "the object that left had one");
+        assert!(!had(back).evaluate(&s));
+
+        // The permanent it became is 7/7 now; a copy of the one that left is 2/2.
+        s.objects.get_mut(back).unwrap().characteristics.power = Some(PtValue::Fixed(7));
+        let copy = Effect::CopyPermanent { target: card };
+        assert!(copy.object_slot().is_some() && copy.reads_last_known());
+        copy.execute(&mut s);
+        let token = s.objects.objects_in_zone(Zone::Battlefield).find(|o| o.is_token).expect("a token copy");
+        assert_eq!(token.characteristics.power, Some(PtValue::Fixed(2)), "a copy of what it was");
+    }
+
+    /// "If it's a Spirit": the condition reads the permanent the card is now.
+    #[test]
+    fn a_condition_on_one_object_follows_its_card() {
+        let is_creature = |object| Condition::ObjectMatches { object, filter: ObjectFilter::creature(), you: 0 };
+        let is_land = |object| Condition::ObjectMatches {
+            object, filter: ObjectFilter::permanent().with_types(TypeLine::LAND.into()), you: 0,
+        };
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        assert!(is_creature(card).evaluate(&s) && !is_land(card).evaluate(&s), "an object that is there");
+        s.resolution_began_at = Some(s.event_log.len());
+        Effect::ExilePermanent { target: card }.execute(&mut s);
+        assert!(!is_creature(card).evaluate(&s), "gone, and not a permanent");
+        Effect::ReturnFromExileToBattlefield { target: card }.execute(&mut s);
+        assert!(is_creature(card).evaluate(&s) && !is_land(card).evaluate(&s), "the permanent it became");
+        s.resolution_began_at = Some(s.event_log.len());
+        assert!(!is_creature(card).evaluate(&s), "another resolution");
     }
 
     /// A delayed action is about the object its card became in this
