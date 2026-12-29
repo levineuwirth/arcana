@@ -73,7 +73,7 @@ fn reanimate_steal(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
         Effect::GrantKeyword {
             target: id,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::DelayedAction {
             source: id,

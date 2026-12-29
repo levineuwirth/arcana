@@ -6,10 +6,9 @@
 //! hand at the beginning of your next end step."
 //!
 //! GAP: Vehicle subtype filter for graveyard target not expressible (no
-//! subtype filter on TargetFilter::Card); "return to hand at next end step"
-//! delayed trigger not expressible via DelayedAction.
+//! subtype filter on TargetFilter::Card).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -80,9 +79,15 @@ fn combat_return_vehicle(
         Effect::GrantKeyword {
             target: *id,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
-        // GAP: "return to hand at beginning of your next end step" delayed
-        // trigger not expressible via DelayedAction
+        // "Return it to its owner's hand at the beginning of your next end
+        // step": this turn's, since the trigger is in your combat.
+        Effect::DelayedAction {
+            source: *id,
+            controller: trig.controller,
+            when: DelayedWhen::NextEndStep,
+            action: DelayedAction::ReturnToHand,
+        },
     ]
 }

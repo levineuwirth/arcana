@@ -14,7 +14,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
+use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -54,14 +54,10 @@ fn resolve(
 ) -> Vec<Effect> {
     let targets = &entry.targets.targets;
     let Some(TargetChoice::Object(card_id)) = targets.first() else { return Vec::new(); };
-    let mut effects = vec![Effect::ReturnFromGraveyardToBattlefield { target: *card_id }];
-    // GAP: "distribute four +1/+1 counters among any number of creatures" is
-    // an interactive choice not in the catalog. Best-effort: lump 4 counters
-    // onto the returned permanent.
-    effects.push(Effect::AddCounters {
-        target: *card_id,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 4,
-    });
-    effects
+    // GAP: "then distribute four +1/+1 counters among any number of creatures
+    // and/or Vehicles target player controls" — no effect distributes counters
+    // among a player's permanents. The counters are not put on the returned
+    // permanent instead: it need not be a creature or a Vehicle, nor that
+    // player's.
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: *card_id }]
 }

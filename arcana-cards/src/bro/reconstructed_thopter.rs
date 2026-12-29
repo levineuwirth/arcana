@@ -6,11 +6,13 @@
 //! * Unearth {2} — `{2}: Return this card from your graveyard to the
 //!   battlefield. It gains haste. Exile it at the next end step or if it
 //!   would leave.` Modeled as a graveyard-activated ability that returns
-//!   this card and grants haste. The "exile it at the next end step / if it
-//!   would leave" rider GAPs (the returned object is re-id'd on the zone
-//!   change, so a delayed exile can't be aimed at it here).
+//!   this card, grants haste and exiles it at the next end step: the
+//!   haste and the delayed exile are about the permanent the card becomes
+//!   (CR 400.7j).
+//!   GAP: "or if it would leave the battlefield" — no replacement effect
+//!   for it.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -63,14 +65,19 @@ fn unearth_self(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "exile it at the next end step or if it would leave" rider — the
-    // returned object is re-id'd on the zone change.
+    // GAP: "or if it would leave the battlefield".
     vec![
         Effect::ReturnFromGraveyardToBattlefield { target: ctx.source },
         Effect::GrantKeyword {
             target: ctx.source,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
+        },
+        Effect::DelayedAction {
+            source: ctx.source,
+            controller: ctx.controller,
+            when: DelayedWhen::NextEndStep,
+            action: DelayedAction::Exile,
         },
     ]
 }

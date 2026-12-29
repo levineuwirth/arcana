@@ -12,7 +12,8 @@
 //! mv <= 3, in your graveyard -> battlefield) and the returned creature is
 //! granted both gained abilities: "attacks each combat if able" (a
 //! `must_attack` continuous effect) and "deals combat damage to a player ->
-//! sacrifice it" (`GrantTriggeredAbility`), both tied to Carnage's presence.
+//! sacrifice it" (`GrantTriggeredAbility`), both for as long as it is on the
+//! battlefield: the text sets no duration.
 //! Mayhem is GAP'd (not in the usable keyword surface; its graveyard-cast
 //! mechanic is not expressible).
 
@@ -98,8 +99,8 @@ fn etb_reanimate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry)
         target_requirements: Vec::new(),
     };
     // It also gains "This creature attacks each combat if able" — a
-    // must_attack continuous effect on the returned creature, tied (like the
-    // granted trigger above) to Carnage's presence on the battlefield.
+    // must_attack continuous effect on the returned creature, its own for as
+    // long as it is on the battlefield, whatever becomes of Carnage.
     vec![
         Effect::ReturnFromGraveyardToBattlefield { target: *id },
         Effect::GrantTriggeredAbility {
@@ -109,7 +110,7 @@ fn etb_reanimate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry)
         },
         Effect::InstallContinuousEffect {
             effect: arcana_core::layers::ContinuousEffect::must_attack(
-                trig.source,
+                *id,
                 *id,
                 arcana_core::layers::Duration::WhileSourceOnBattlefield,
             ),

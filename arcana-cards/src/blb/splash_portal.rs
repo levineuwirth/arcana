@@ -4,7 +4,7 @@
 //! then return it to the battlefield under its owner's control. If
 //! that creature is a Bird, Frog, Otter, or Rat, draw a card."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Condition, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -46,16 +46,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
     // The return finds the card this resolution exiled (CR 400.7j).
-    // GAP: "If that creature is a Bird, Frog, Otter, or Rat, draw a card" asks
-    // what the returned permanent is, a new object (CR 400.7) that no effect
-    // can name: a return from exile carries nothing to do to the card it
-    // returns, and a condition cannot read it.
+    // "If that creature is a Bird, Frog, Otter, or Rat" asks the permanent
+    // the card is once it is back: the condition finds it by the same id.
+    let kinds: Vec<_> = ["Bird", "Frog", "Otter", "Rat"].into_iter()
+        .filter_map(|word| reg.interner().lookup(word))
+        .collect();
     vec![
         Effect::ExilePermanent { target: *id },
         Effect::ReturnFromExileToBattlefield { target: *id },
+        Effect::Conditional {
+            condition: Condition::ObjectMatches {
+                object: *id,
+                filter: ObjectFilter::creature().with_subtypes_any(kinds),
+                you: entry.controller,
+            },
+            then: Box::new(Effect::DrawCards { player: entry.controller, count: 1 }),
+            otherwise: None,
+        },
     ]
 }

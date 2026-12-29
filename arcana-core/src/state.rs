@@ -718,6 +718,45 @@ impl GameState {
         self.objects.get(new).filter(|o| public && o.zone == to && !o.is_token).map(|o| o.id)
     }
 
+    /// CR 400.7j, for what happens to a card once it is back: the permanent
+    /// the card that was `old` is now, when the spell or ability now
+    /// resolving moved it there, in one move ("return target creature card
+    /// to the battlefield. It gains haste") or several ("exile target
+    /// creature, then return it to the battlefield. It gains first strike").
+    ///
+    /// `None` for an id that still names an object; for a card that is
+    /// anywhere but the battlefield; for a token, which does not come back
+    /// (CR 111.8); outside a resolution; and for a card that left and came
+    /// back in another resolution, which has no move in this one.
+    pub(crate) fn became_this_resolution(&self, old: ObjectId) -> Option<ObjectId> {
+        let began = self.resolution_began_at?;
+        if self.objects.get(old).is_some() { return None; }
+        let moves = self.event_log.get(began..)?;
+        let mut at = old;
+        // Each move gave the card a new id (CR 400.7): walk them to the
+        // object that exists now.
+        for _ in 0..moves.len() {
+            let next = moves.iter().find_map(|e| match e {
+                GameEvent::ZoneChange { object_id, new_id, .. } if *object_id == at => Some(*new_id),
+                _ => None,
+            })?;
+            if next == at { return None; }
+            at = next;
+            if let Some(o) = self.objects.get(at) {
+                return (o.zone == Zone::Battlefield && !o.is_token).then_some(at);
+            }
+        }
+        None
+    }
+
+    /// The object a delayed ability made in this resolution is about, when
+    /// its card has moved since the id was read: where one move left it
+    /// ([`Self::moved_in_this_resolution`]), or the permanent it is now
+    /// ([`Self::became_this_resolution`]).
+    pub(crate) fn found_this_resolution(&self, old: ObjectId) -> Option<ObjectId> {
+        self.moved_in_this_resolution(old).or_else(|| self.became_this_resolution(old))
+    }
+
     /// Was the spell with stack id `spell` kicked (CR 702.33d)? Answered
     /// from the record made when it was cast, so it does not change when
     /// the spell is countered or resolves: the spell's object is then read

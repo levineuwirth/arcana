@@ -118,13 +118,12 @@ fn on_dies(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "return it to the battlefield transformed attached to target creature or
-    // planeswalker an opponent controls" — full semantics require targeting at trigger
-    // resolution; emitting Transform only as approximate skeleton.
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: trig.source },
-        Effect::Transform { target: trig.source },
-    ]
+    // GAP: "return it to the battlefield transformed under your control attached
+    // to target creature or planeswalker an opponent controls" — the trigger has
+    // no target, and no return enters attached to one. The card returns front
+    // face up, as it did: a `Transform` after the return would turn the creature
+    // into an Aura attached to nothing.
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }]
 }
 
 /// Back face: "…enchanted permanent's controller sacrifices a nonland

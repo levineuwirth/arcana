@@ -3,9 +3,6 @@
 //! Bond of Revival — `{4}{B}` sorcery. Return target creature card from
 //! your graveyard to the battlefield. It gains haste until your next
 //! turn.
-//! GAP: the haste grant targets the graveyard id; the return re-ids the
-//! object on the zone move, so the grant may not stick (no
-//! return-with-keyword rider in the catalog).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -54,8 +51,7 @@ fn resolve(
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let id = *id;
-    // GAP: the return re-ids the object, so the haste grant on the
-    // graveyard id may miss (no return-with-keyword rider).
+    // The haste is for the permanent the card becomes (CR 400.7j).
     vec![
         Effect::ReturnFromGraveyardToBattlefield { target: id },
         Effect::GrantKeyword {

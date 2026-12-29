@@ -1560,7 +1560,6 @@ scenarios/cards/minwu-white-mage.yaml	one-lifelinker-damaging-two-blockers-trigg
 scenarios/cards/minwu-white-mage.yaml	triggers-once-per-event-whether-one-life-or-more	fail	untriaged	step 12 expect: alice has 21 life, not 25; 0 on the stack, not 1
 scenarios/cards/miraculous-recovery.yaml	etb-trigger-resolves-after-counter-is-placed	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/miraculous-recovery.yaml	etb-triggers-evaluate-before-counter-is-placed	fail	engine	A1.5bs: uma/miraculous_recovery.rs AddCounters targets retired graveyard id after ReturnFromGraveyardToBattlefield
-scenarios/cards/miraculous-recovery.yaml	no-actions-between-return-and-counter	fail	untriaged	step 3 expect: cub counters is {}, not +1/+1: 1; cub power is Some(2), not 3; cub toughness is Some(2), not 3
 scenarios/cards/mirage-mesa.yaml	enters-tapped-chooses-color-and-produces-only-chosen-color	fail	untriaged	step 6 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/mirage-mesa.yaml	reentering-resets-linked-color-choice	fail	untriaged	step 9 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["pup"]), pay: None, x: None })
 scenarios/cards/mirage-mesa.yaml	two-mirage-mesas-track-chosen-colors-independently	unsupported	adapter	step 6 activate: which ability: line 2 is 5 of them

@@ -4,10 +4,6 @@
 //! "At the beginning of your upkeep, return up to two target creature
 //! cards with power 2 or less from your graveyard to the battlefield.
 //! Put a +1/+1 counter on each of those creatures."
-//!
-//! Fidelity note: the +1/+1 counter is addressed at the graveyard-card
-//! id; if the engine re-ids the object on re-entry the counter half may
-//! not land (known continuation limitation).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
