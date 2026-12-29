@@ -54,7 +54,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
-        }),
+        })
+        // "during your turn" says which spells trigger it; it is no "if".
+        .with_trigger_time_condition(1),
     )
 }
 
