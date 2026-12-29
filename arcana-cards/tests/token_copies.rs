@@ -194,30 +194,53 @@ fn ran_and_shaw_are_copied_once_when_cast_with_three_dragons_or_lessons() {
 #[test]
 fn a_copied_or_uncast_permanent_was_not_cast() {
     let reg = registry();
-    let name = "Elvish Hydromancer";
+    let name = "Zacama, Primal Calamity";
     let mut s = table(&reg);
     cast_free(&mut s, &reg, reg.card_id_by_name(name).unwrap());
     let spell = s.objects.objects_in_zone(Zone::Stack).next().expect("on the stack").id;
     Effect::CopySpell { target: spell }.execute(&mut s);
     let s = settle(s, &reg, true).expect("it settles");
     assert_eq!(resolved(&s), 1, "only the spell that was cast");
-    assert_eq!(tokens(&s, &reg, name).len(), 2, "the spell's copy, and the one it makes");
 
     let mut s = table(&reg);
     let id = put_named(&mut s, &reg, 0, Zone::Graveyard(0), name);
     s.move_object_to_zone(id, Zone::Battlefield, MoveCause::AbilityResolution);
     let s = settle(s, &reg, true).expect("it settles");
-    assert_eq!((resolved(&s), tokens_made(&s)), (0, 0), "put onto the battlefield");
+    assert_eq!(resolved(&s), 0, "put onto the battlefield");
+}
+
+/// Mark the spell just cast as kicked, which [`cast_free`] does not ask about.
+fn kick(s: &mut GameState) {
+    let entry = s.stack.last_mut().expect("a spell");
+    entry.kicked = true;
+    let id = entry.id;
+    s.objects.get_mut(id).unwrap().kicked = true;
+}
+
+/// A copy of a kicked spell is kicked (CR 707.10), so the token it becomes
+/// makes a copy too. A copy of the kicked creature was not kicked.
+#[test]
+fn a_copy_of_a_kicked_spell_is_kicked() {
+    let reg = registry();
+    let name = "Elvish Hydromancer";
+    for (kicked, abilities, made) in [(true, 2, 3), (false, 0, 1)] {
+        let mut s = table(&reg);
+        cast_free(&mut s, &reg, reg.card_id_by_name(name).unwrap());
+        if kicked { kick(&mut s); }
+        let spell = s.objects.objects_in_zone(Zone::Stack).next().expect("on the stack").id;
+        Effect::CopySpell { target: spell }.execute(&mut s);
+        let s = settle(s, &reg, true).expect("it settles");
+        assert_eq!((resolved(&s), tokens(&s, &reg, name).len()), (abilities, made), "kicked: {kicked}");
+    }
 }
 
 #[test]
-fn a_wolf_is_no_ally_and_a_copy_was_not_kicked() {
+fn a_wolf_is_no_ally() {
     let reg = registry();
     for (name, entering, made) in [
         ("Turntimber Ranger", None, 1),
         ("Turntimber Ranger", Some("Hada Freeblade"), 2),
         ("Turntimber Ranger", Some("Savannah Lions"), 1),
-        ("Elvish Hydromancer", None, 1),
     ] {
         let mut s = table(&reg);
         cast_free(&mut s, &reg, reg.card_id_by_name(name).unwrap());
