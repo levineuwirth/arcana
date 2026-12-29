@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! A1.5op: a filter with a least and a greatest mana value or power keeps
 //! both: "mana value 2 or 3", "1/1". The later bound used to replace the
-//! earlier one.
+//! earlier one. Desynchronization, whose filter leaves out all that is
+//! historic, is here too.
 
 use std::sync::OnceLock;
 
@@ -178,4 +179,15 @@ fn only_a_one_one_that_enters_counts() {
         while s.stack.iter().any(|e| e.is_spell()) { s = step(s, Action::PassPriority, registry()).0; }
         assert_eq!(s.stack.iter().filter(|e| e.is_triggered()).count(), counts as usize, "{creature}");
     }
+}
+
+/// "Each nonland permanent that's not historic": no artifact, legendary
+/// permanent or Saga (CR 700.6).
+#[test]
+fn desynchronization_leaves_what_is_historic() {
+    let names = ["Bonesplitter", "Ornithopter", "Isamaru, Hound of Konda", "History of Benalia", "Forest", "Grizzly Bears", "Glorious Anthem"];
+    let (s, cards) = table(&names, Zone::Battlefield);
+    let s = cast(s, "Desynchronization");
+    let left: Vec<_> = cards.iter().filter(|c| s.objects.get(c.1).is_some_and(|o| o.zone.is_battlefield())).map(|c| c.0).collect();
+    assert_eq!(left, names[..5]);
 }
