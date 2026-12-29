@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Brokers' Safeguard — `{W}{U}` instant. "Exile target nonartifact
-//! creature you control. It perpetually gains '...'. Then return
-//! that card to the battlefield under its owner's control."
-//! Blink the target via ExilePermanent + DelayedAction
-//! ReturnFromExileToBattlefield at NextEndStep. GAP: perpetual-gain
-//! shield-counters rider not in catalog.
+//! creature you control. It perpetually gains 'This creature enters with
+//! an additional shield counter on it.' Then return that card to the
+//! battlefield under its owner's control."
+//!
+//! GAP: the perpetual ability. The engine has no perpetual changes to a
+//! card and no shield counters, so the card returns as it was.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -52,16 +53,11 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: perpetual gains + shield-counter mechanic.
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
+    // GAP: the perpetual shield-counter ability (see the header).
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: entry.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileToBattlefield { target: *id },
     ]
 }

@@ -13,12 +13,10 @@
 //! — there is no cost-reduction `NextCastRider` (only GainsHaste / counter /
 //! copy riders exist). The second-spell trigger fires on `SpellCast`, gated in
 //! the effect body to the 2nd cast (the count includes the just-cast spell,
-//! the Captain Ripley Vance pattern), then blinks up to one target creature
-//! you control via the established `ExilePermanent` + delayed
-//! `ReturnFromExileToBattlefield` slow-blink (a documented partial: the return
-//! lands at the next end step rather than immediately).
+//! the Captain Ripley Vance pattern), then exiles up to one target creature
+//! you control and returns it.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -95,15 +93,10 @@ fn flurry_blink(
     if count != 2 {
         return Vec::new();
     }
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: trig.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileToBattlefield { target: *id },
     ]
 }

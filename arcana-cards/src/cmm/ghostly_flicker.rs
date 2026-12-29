@@ -4,9 +4,9 @@
 //! creatures, and/or lands you control, then return those cards to the
 //! battlefield under your control."
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -51,17 +51,19 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut out: Vec<Effect> = Vec::new();
-    for t in entry.targets.targets.iter().take(2) {
-        if let TargetChoice::Object(id) = t {
-            out.push(Effect::ExilePermanent { target: *id });
-            out.push(Effect::DelayedAction {
-                source: *id,
-                controller: entry.controller,
-                when: DelayedWhen::NextEndStep,
-                action: DelayedAction::ReturnFromExileToBattlefield,
-            });
-        }
-    }
-    out
+    let ids: Vec<ObjectId> = entry.targets.targets.iter()
+        .filter_map(|t| match t { TargetChoice::Object(id) => Some(*id), _ => None })
+        .collect();
+    if ids.is_empty() { return Vec::new(); }
+    // They are exiled at once; then each return finds the card this
+    // resolution exiled (CR 400.7j).
+    let mut effects = vec![Effect::ForEach {
+        targets: ids.clone(),
+        effect: Box::new(Effect::ExilePermanent { target: NULL_OBJECT_ID }),
+    }];
+    effects.extend(ids.into_iter().map(|id| Effect::ReturnFromExileUnderControl {
+        target: id,
+        controller: entry.controller,
+    }));
+    effects
 }

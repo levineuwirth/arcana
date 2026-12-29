@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Flicker of Fate — `{1}{W}` instant. "Exile target creature or
 //! enchantment, then return it to the battlefield under its owner's
-//! control." Schedule a delayed return from exile in the same
-//! resolution.
+//! control."
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -49,16 +48,10 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "then return" — should happen immediately, not at next end step. Closest catalog primitive is delayed return.
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: entry.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileToBattlefield { target: *id },
     ]
 }

@@ -4,7 +4,7 @@
 //! return that card to the battlefield under its owner's control. If it's
 //! a Spirit, put a +1/+1 counter on it."
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -47,21 +47,13 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // "then return that card" — the typical Cloudshift idiom is exile +
-    // delayed return-from-exile-to-battlefield at next end step. Essence
-    // Flux's text says "then" (same-resolution return), but the catalog's
-    // only blink primitive is the delayed shape; record the Spirit
-    // +1/+1-counter rider as a GAP.
-    // GAP: Spirit-subtype-conditional +1/+1 counter rider not modeled.
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
+    // GAP: "If it's a Spirit, put a +1/+1 counter on it" is about the
+    // returned permanent, a new object (CR 400.7) that no effect can name: a
+    // return from exile carries nothing to do to the card it returns.
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: entry.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileToBattlefield { target: *id },
     ]
 }

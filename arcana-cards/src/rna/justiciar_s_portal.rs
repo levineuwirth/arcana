@@ -2,16 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Justiciar's Portal — `{1}{W}` instant. "Exile target creature you
 //! control, then return that card to the battlefield under its
-//! owner's control. It gains first strike until end of turn." Blink
-//! shape: ExilePermanent now + DelayedAction Return-from-exile at
-//! NextEndStep would model 'until EOT' blinks; here the card returns
-//! immediately, which doesn't quite match the resolver model — we
-//! use DelayedAction with a NextEndStep return as the closest
-//! catalog approximation, and grant first strike on the live target
-//! before exile.
+//! owner's control. It gains first strike until end of turn."
+//!
+//! GAP: "It gains first strike until end of turn" is about the permanent
+//! the card becomes as it returns, a new object (CR 400.7). No effect can
+//! name it: a return from exile carries no `becomes` list, as
+//! `ReturnFromGraveyardAs` does for a return from a graveyard.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -55,24 +53,11 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: 'exile then immediately return' — modeled with
-    // DelayedAction at NextEndStep (Cloudshift-class), the closest
-    // catalog approximation. First-strike grant on the still-live
-    // creature precedes the exile.
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
+    // GAP: first strike for the returned permanent (see the header).
     vec![
-        Effect::GrantKeyword {
-            target: *id,
-            keyword: KeywordAbility::FirstStrike,
-            duration: Duration::EndOfTurn,
-        },
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: entry.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileToBattlefield { target: *id },
     ]
 }
