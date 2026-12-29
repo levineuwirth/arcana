@@ -1,32 +1,26 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Raff, Weatherlight Stalwart — `{W}{U}` Legendary 1/3 Human Wizard.
-//! "Whenever you cast an instant or sorcery spell, you may tap two untapped
+//! Raff, Weatherlight Stalwart — `{W}{U}` Legendary Creature — Human Wizard
+//! 1/3.
+//!
+//! Whenever you cast an instant or sorcery spell, you may tap two untapped
 //! creatures you control. If you do, draw a card.
 //! {3}{W}{W}: Creatures you control get +1/+1 and gain vigilance until end of
-//! turn."
-//!
-//! The cast trigger's condition (you cast an instant or sorcery) is expressible,
-//! but its "you may tap two untapped creatures you control; if you do, draw a
-//! card" payload is a tap-as-optional-cost gate on a triggered ability — not
-//! expressible (OptionalPayment only models Mana/Life, and tap_other is an
-//! activation-cost field, not a triggered effect) — so the effect is GAP'd.
-//! The activated team pump is fully wired via ForEach + Pump (carrying
-//! Vigilance).
+//! turn.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, PickAction};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -84,15 +78,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_cast_tap_two_draw(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "you may tap two untapped creatures you control; if you do, draw a
-    // card" — a tap-as-optional-cost gate on a triggered ability is not
-    // expressible.
-    Vec::new()
+fn on_cast_tap_two_draw(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let untapped = ObjectFilter::creature().controlled_by(ControllerConstraint::You).untapped_only();
+    if script::count_matching(state, &untapped, trig.controller) < 2 { return Vec::new(); }
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::ChooseNFromZone {
+                chooser: trig.controller,
+                zone: Zone::Battlefield,
+                filter: untapped,
+                min: 2,
+                max: 2,
+                action: PickAction::Tap,
+            },
+            Effect::DrawCards { player: trig.controller, count: 1 },
+        ])),
+        otherwise: None,
+    }]
 }
 
 fn pump_team(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

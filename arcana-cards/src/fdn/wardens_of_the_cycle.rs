@@ -1,30 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Wardens of the Cycle — `{1}{B}{G}{G}` 3/4 Elf Warlock.
-//! "Morbid — At the beginning of your end step, if a creature died this
-//! turn, choose one — • You gain 2 life. • You draw a card and you lose
-//! 1 life."
+//! Wardens of the Cycle — `{1}{B}{G}{G}` Creature — Elf Warlock 3/4.
 //!
-//! Morbid is reminder text for the intervening-if, not a usable
-//! KeywordAbility. The end-step trigger is wired, but:
-//!  - the intervening-if ("if a creature died this turn") has no general
-//!    conditions:: predicate (only subtype-scoped death counts exist),
-//!    so it is left None and GAP-noted.
-//!  - "choose one" modal on a TRIGGERED ability is not expressible in the
-//!    provided catalog (ModalSpec is a spell-ability shape only), so the
-//!    effect body is GAP'd.
+//! Morbid — At the beginning of your end step, if a creature died this turn,
+//! choose one —
+//! • You gain 2 life.
+//! • You draw a card and you lose 1 life.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency, TriggerMode,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -53,23 +47,41 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 step: Step::End,
                 whose: ControllerConstraint::You,
             },
-            // GAP: intervening-if "if a creature died this turn" — no
-            // general "a creature died this turn" conditions predicate.
-            intervening_if: None,
-            effect: morbid_end_step,
+            intervening_if: Some(if_a_creature_died),
+            effect: gain_two,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
-        }),
+        })
+        .with_trigger_modes(1, vec![
+            TriggerMode {
+                description: "You gain 2 life.".into(),
+                target_requirements: Vec::new(),
+                effect: gain_two,
+            },
+            TriggerMode {
+                description: "You draw a card and you lose 1 life.".into(),
+                target_requirements: Vec::new(),
+                effect: draw_and_lose_one,
+            },
+        ]),
     )
 }
 
-fn morbid_end_step(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "choose one" modal on a triggered ability is not expressible
-    // (ModalSpec is spell-only in the provided catalog).
-    Vec::new()
+/// "if a creature died this turn"
+fn if_a_creature_died(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::a_creature_died_this_turn(s)
+}
+
+/// "You gain 2 life."
+fn gain_two(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::GainLife { player: trig.controller, amount: 2 }]
+}
+
+/// "You draw a card and you lose 1 life."
+fn draw_and_lose_one(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::DrawCards { player: trig.controller, count: 1 },
+        Effect::LoseLife { player: trig.controller, amount: 1 },
+    ]
 }

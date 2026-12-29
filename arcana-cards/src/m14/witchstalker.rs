@@ -1,19 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Witchstalker — `{1}{G}{G}` 3/3 Wolf with Hexproof.
-//! "Whenever an opponent casts a blue or black spell during your turn,
-//! put a +1/+1 counter on this creature."
+//! Witchstalker — `{1}{G}{G}` Creature — Wolf 3/3.
+//!
+//! Hexproof
+//! Whenever an opponent casts a blue or black spell during your turn, put a
+//! +1/+1 counter on this creature.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,24 +37,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "during your turn" restriction is not expressible as an intervening-if
-    // condition here; the trigger fires whenever an opponent casts a blue or black spell.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SpellCast {
                 filter: Some(
-                    ObjectFilter::new().with_colors(ColorSet::blue() | ColorSet::black()),
+                    ObjectFilter {
+                        custom: Some(|o, _| o.characteristics.colors.0 & (ColorSet::BLUE | ColorSet::BLACK) != 0),
+                        ..ObjectFilter::new()
+                    },
                 ),
                 caster: ControllerConstraint::Opponent,
             },
-            intervening_if: None,
+            intervening_if: Some(during_your_turn),
             effect: add_counter,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "during your turn"
+fn during_your_turn(s: &GameState, src: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::is_your_turn(s, src, you)
 }
 
 fn add_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

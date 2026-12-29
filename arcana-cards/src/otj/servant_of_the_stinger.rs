@@ -1,9 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Servant of the Stinger — `{1}{B}` 1/3 Human Warlock with Deathtouch.
-//! "Whenever this creature deals combat damage to a player, if you've
-//!  committed a crime this turn, you may sacrifice this creature. If you do,
-//!  search your library for a card, put it into your hand, then shuffle."
+//! Servant of the Stinger — `{1}{B}` Creature — Human Warlock 1/3.
+//!
+//! Deathtouch
+//! Whenever this creature deals combat damage to a player, if you've committed
+//! a crime this turn, you may sacrifice this creature. If you do, search your
+//! library for a card, put it into your hand, then shuffle.
+//!
+//! GAP: "if you've committed a crime this turn": the ability triggers on every hit.
+//! `GameEvent::BecomesTarget` tells of an ability that targets an object, but no
+//! event tells of an ability that targets a player, so a crime can go unseen.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -12,7 +18,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -39,10 +45,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP intervening-if: "if you've committed a crime this turn" —
-            // no crime-tracking condition predicate is available; the gate is
-            // omitted, so the trigger fires on every hit. The sacrifice is
-            // asked as it resolves, and the search follows only if it is made.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {
@@ -66,9 +68,6 @@ fn tutor_a_card(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if you've committed a crime this turn" — nothing records a
-    // crime, so the ability triggers on every hit.
-    // "If you do": you sacrifice only a permanent you still control.
     let yours = arcana_core::script::on_battlefield(state, trig.source, 1) == 1
         && arcana_core::script::target_controller(state, trig.source, trig.controller)
             == trig.controller;

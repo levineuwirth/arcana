@@ -1,20 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Unruly Krasis — `{1}{G}{U}` 4/4 Shark Octopus Lizard with Trample.
-//! - "Whenever this creature attacks, you may have the base power and
-//!   toughness of another target creature you control become X/X until end of
-//!   turn, where X is this creature's power." → SetBasePT with X computed
-//!   from this creature's power at resolution.
-//! - "{3}{G}{U}: Adapt 3." — Adapt (conditional counter-add gated on having
-//!   no +1/+1 counters) has no engine primitive; the body is GAP'd.
+//! Unruly Krasis — `{1}{G}{U}` Creature — Shark Octopus Lizard 4/4.
+//!
+//! Trample
+//! Whenever this creature attacks, you may have the base power and toughness of
+//! another target creature you control become X/X until end of turn, where X is
+//! this creature's power.
+//! {3}{G}{U}: Adapt 3.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -23,9 +24,9 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -85,32 +86,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn set_base_pt(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else {
-        return Vec::new();
-    };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
+fn set_base_pt(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
     let x = script::power_of(state, trig.source).max(0);
-    vec![Effect::SetBasePT {
-        target: *id,
-        power: x,
-        toughness: x,
-        duration: Duration::EndOfTurn,
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::SetBasePT { target: *id, power: x, toughness: x, duration: Duration::EndOfTurn }),
+        otherwise: None,
     }]
 }
 
-fn adapt_three(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Adapt 3" — conditional +1/+1 counter add gated on the source
-    // having no +1/+1 counters; no engine Effect expresses the gate.
-    Vec::new()
+fn adapt_three(state: &GameState, ctx: &ActivationContext, _: &CardRegistry) -> Vec<Effect> {
+    if conditions::source_has_counter(state, ctx.source, CounterKind::PlusOnePlusOne) { return Vec::new(); }
+    vec![Effect::AddCounters { target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: 3 }]
 }

@@ -1,29 +1,26 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Malcator, Purity Overseer — `{1}{W}{U}` 1/1 Legendary Phyrexian
-//! Elephant Wizard.
-//! "When Malcator enters, create a 3/3 colorless Phyrexian Golem
-//! artifact creature token. At the beginning of your end step, if three
-//! or more artifacts entered the battlefield under your control this
-//! turn, create a 3/3 colorless Phyrexian Golem artifact creature token."
+//! Malcator, Purity Overseer — `{1}{W}{U}` Legendary Creature — Phyrexian
+//! Elephant Wizard 1/1.
 //!
-//! Both triggers mint the Golem token. The end-step intervening-if
-//! ("if three or more artifacts entered under your control this turn")
-//! needs an artifacts-entered-this-turn count with no demonstrated
-//! helper, so it is GAP'd (intervening_if: None) and the end-step
-//! trigger fires unconditionally.
+//! When Malcator enters, create a 3/3 colorless Phyrexian Golem artifact
+//! creature token.
+//! At the beginning of your end step, if three or more artifacts entered the
+//! battlefield under your control this turn, create a 3/3 colorless Phyrexian
+//! Golem artifact creature token.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -69,16 +66,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "if three or more artifacts entered
-                // the battlefield under your control this turn" — no
-                // artifacts-entered-this-turn count helper.
-                intervening_if: None,
+                intervening_if: Some(if_three_artifacts_entered),
                 effect: make_golem,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if three or more artifacts entered the battlefield under your control this
+/// turn"
+fn if_three_artifacts_entered(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    let yours = ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into())
+        .controlled_by(ControllerConstraint::You);
+    script::entered_this_turn_matching(s, &yours, you) >= 3
 }
 
 fn make_golem(

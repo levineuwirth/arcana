@@ -1,30 +1,27 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Lulu, Loyal Hollyphant — `{3}{W}` 3/2 Legendary Elephant Angel.
-//! Flying.
-//! "At the beginning of your end step, if a permanent you controlled
-//! left the battlefield this turn, put a +1/+1 counter on each tapped
-//! creature you control, then untap them."
-//! "Choose a Background" (GAP — not a usable KeywordAbility).
+//! Lulu, Loyal Hollyphant — `{3}{W}` Legendary Creature — Elephant Angel 3/2.
 //!
-//! Flying is a whitelisted unit keyword. The end-step trigger's
-//! intervening-if ("a permanent you controlled left the battlefield this
-//! turn") has no matching condition helper — GAP'd, so the trigger fires
-//! every end step (the counter/untap body is faithful).
+//! Flying
+//! At the beginning of your end step, if a permanent you controlled left the
+//! battlefield this turn, put a +1/+1 counter on each tapped creature you
+//! control, then untap them.
+//! Choose a Background
 
-use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,8 +45,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Choose a Background" — not a usable KeywordAbility variant.
-
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -57,15 +52,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 step: Step::End,
                 whose: ControllerConstraint::You,
             },
-            // GAP (intervening-if): "if a permanent you controlled left the
-            // battlefield this turn" has no matching condition helper.
-            intervening_if: None,
+            intervening_if: Some(if_a_permanent_of_yours_left),
             effect: counter_and_untap_tapped,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "if a permanent you controlled left the battlefield this turn"
+fn if_a_permanent_of_yours_left(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::permanent_left_battlefield_this_turn(s, you)
 }
 
 fn counter_and_untap_tapped(

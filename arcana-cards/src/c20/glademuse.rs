@@ -1,19 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Glademuse — `{2}{G}` 2/4 green Creature — Beast.
-//! "Whenever a player casts a spell, if it's not their turn, that player
-//! draws a card."
-//! GAP: "if it's not their turn" intervening-if condition not expressible;
-//! using SpellCast/Any and emitting DrawCards to the caster unconditionally.
+//! Glademuse — `{2}{G}` Creature — Beast 2/4.
+//!
+//! Whenever a player casts a spell, if it's not their turn, that player draws a
+//! card.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -37,13 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::Any,
-                },
-                // GAP: "if it's not their turn" condition not expressible
+                trigger_condition: TriggerCondition::Custom(cast_on_another_players_turn),
                 intervening_if: None,
-                effect: on_flash_spell_draw,
+                effect: that_player_draws,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -51,14 +47,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_flash_spell_draw(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: should only fire "if it's not the caster's turn"; using caster
-    let Some(caster) = trig.triggering_caster() else {
-        return vec![Effect::DrawCards { player: trig.controller, count: 1 }];
-    };
+/// "Whenever a player casts a spell, if it's not their turn".
+fn cast_on_another_players_turn(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    matches!(event, GameEvent::SpellCast { controller, .. }
+        if !conditions::is_your_turn(s, src, *controller))
+}
+
+fn that_player_draws(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(caster) = trig.triggering_caster() else { return Vec::new(); };
     vec![Effect::DrawCards { player: caster, count: 1 }]
 }

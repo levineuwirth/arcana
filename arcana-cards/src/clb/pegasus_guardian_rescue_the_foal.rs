@@ -1,29 +1,34 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Pegasus Guardian // Rescue the Foal — `{5}{W}` 3/3 white Pegasus.
-//! Flying. "At the beginning of your end step, if a permanent you controlled
-//! left the battlefield this turn, create a 1/1 white Pegasus creature token
-//! with flying."
-//! Adventure face "Rescue the Foal" (`{1}{W}` Instant):
-//! "Exile target creature you control, then return that card to the battlefield
-//! under its owner's control."
-//! GAP: end step trigger "if a permanent you controlled left the battlefield
-//! this turn" — no script helper for permanents-left-this-turn count.
+//! Pegasus Guardian // Rescue the Foal — `{5}{W}` Creature — Pegasus 3/3.
+//!
+//! Flying
+//! At the beginning of your end step, if a permanent you controlled left the
+//! battlefield this turn, create a 1/1 white Pegasus creature token with
+//! flying.
+//!
+//! //
+//!
+//! {1}{W} Instant — Adventure
+//! Exile target creature you control, then return that card to the battlefield
+//! under its owner's control.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
-use arcana_core::registry::{
-    CardDefinition, CardFace, CardRegistry, SpellAbilityDef,
-};
+use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -79,7 +84,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None, // GAP: "if a permanent you controlled left the BF this turn"
+                intervening_if: Some(if_a_permanent_of_yours_left),
                 effect: end_step_token,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -89,13 +94,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if a permanent you controlled left the battlefield this turn"
+fn if_a_permanent_of_yours_left(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::permanent_left_battlefield_this_turn(s, you)
+}
+
 fn end_step_token(
     _state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: should only trigger if a permanent you controlled left BF this turn;
-    // no script helper available; fires unconditionally
     let pegasus = reg.interner().lookup("Pegasus").expect("Pegasus interned during register()");
     let mut token_subtypes = SubtypeSet::default();
     token_subtypes.0.insert(pegasus);

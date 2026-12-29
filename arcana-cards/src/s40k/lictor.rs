@@ -1,25 +1,31 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Lictor — `{3}{G}` 3/3 Tyranid with Flash.
-//! "Pheromone Trail — When this creature enters, if a creature entered the
-//! battlefield under an opponent's control this turn, create a 3/3 green
-//! Tyranid Warrior creature token with trample."
+//! Lictor — `{3}{G}` Creature — Tyranid 3/3.
 //!
-//! Flash is a keyword. The ETB ability carries an intervening-if ("if a
-//! creature entered the battlefield under an opponent's control this turn")
-//! for which no `conditions::` predicate exists; per the intervening-if
-//! rule it must not be baked into the effect nor fired unconditionally, so
-//! the whole triggered ability is GAP'd. Bones + Flash are faithful.
+//! Flash
+//! Pheromone Trail — When this creature enters, if a creature entered the
+//! battlefield under an opponent's control this turn, create a 3/3 green
+//! Tyranid Warrior creature token with trample.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::script;
+use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
+};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lictor");
     let tyranid = reg.interner_mut().intern("Tyranid");
+    reg.interner_mut().intern("Warrior");
+    reg.interner_mut().intern("Tyranid Warrior");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(tyranid);
 
@@ -35,10 +41,40 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: ETB "if a creature entered under an opponent's control this turn,
-    // create a 3/3 green Tyranid Warrior with trample" — no conditions::
-    // predicate for "creature entered under opponent's control this turn",
-    // so the intervening-if gate cannot be expressed and the trigger is
-    // omitted rather than fired unconditionally.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+            id: 1,
+            trigger_condition: TriggerCondition::SelfEntersBattlefield,
+            intervening_if: Some(if_an_opponents_creature_entered),
+            effect: make_a_warrior,
+            trigger_zones: vec![Zone::Battlefield],
+            frequency: TriggerFrequency::EachTime,
+            target_requirements: Vec::new(),
+        }),
+    )
+}
+
+/// "if a creature entered the battlefield under an opponent's control this
+/// turn"
+fn if_an_opponents_creature_entered(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::opponents(s, you).into_iter().any(|p| conditions::entered_this_turn(s, p, &ObjectFilter::creature()))
+}
+
+/// "…create a 3/3 green Tyranid Warrior creature token with trample."
+fn make_a_warrior(_: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.extend(["Tyranid", "Warrior"].iter().filter_map(|t| reg.interner().lookup(t)));
+    vec![Effect::CreateToken {
+        controller: trig.controller,
+        token: TokenDefinition {
+            name: reg.interner().lookup("Tyranid Warrior").expect("interned during register()"),
+            colors: ColorSet::green(),
+            types: TypeLine::CREATURE.into(),
+            subtypes,
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
+            keywords: vec![KeywordAbility::Trample],
+            abilities: vec![],
+        },
+    }]
 }

@@ -1,25 +1,28 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Y'shtola, Night's Blessed — `{1}{W}{U}{B}` 2/4 Legendary Cat Warlock.
-//! Vigilance.
-//! At the beginning of each end step, if a player lost 4 or more life this turn,
-//! you draw a card.
+//! Y'shtola, Night's Blessed — `{1}{W}{U}{B}` Legendary Creature — Cat Warlock
+//! 2/4.
+//!
+//! Vigilance
+//! At the beginning of each end step, if a player lost 4 or more life this
+//! turn, you draw a card.
 //! Whenever you cast a noncreature spell with mana value 3 or greater, Y'shtola
 //! deals 2 damage to each opponent and you gain 2 life.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,17 +48,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // At the beginning of each end step, IF a player lost 4+ life this
-            // turn, you draw a card.
-            // GAP: no conditions helper for "a player lost 4+ life this turn";
-            //      intervening-if left None (fires unconditionally each end step).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::Any,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_a_player_lost_four),
                 effect: end_step_draw,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -80,6 +79,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if a player lost 4 or more life this turn"
+fn if_a_player_lost_four(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::a_player_lost_life_at_least(s, 4)
 }
 
 fn end_step_draw(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

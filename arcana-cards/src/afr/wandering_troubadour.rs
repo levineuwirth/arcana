@@ -1,20 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Wandering Troubadour — `{3}{G}` 4/2 green Dragon Bard. "At the
-//! beginning of your end step, if you had a land enter the battlefield
-//! under your control this turn, venture into the dungeon."
+//! Wandering Troubadour — `{3}{G}` Creature — Dragon Bard 4/2.
+//!
+//! At the beginning of your end step, if you had a land enter the battlefield
+//! under your control this turn, venture into the dungeon.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,17 +45,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "if you had a land enter the battlefield
-                // under your control this turn" — no conditions:: predicate for
-                // a per-turn land-ETB count; firing unconditionally as the
-                // closest expressible form.
-                intervening_if: None,
+                intervening_if: Some(if_a_land_entered),
                 effect: on_end_step_venture,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if you had a land enter the battlefield under your control this turn"
+fn if_a_land_entered(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::entered_this_turn(s, you, &ObjectFilter::permanent().with_types(TypeLine::LAND.into()))
 }
 
 fn on_end_step_venture(

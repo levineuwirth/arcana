@@ -1,28 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Elanor Gardner — `{3}{G}` 2/4 Legendary Halfling Scout.
+//! Elanor Gardner — `{3}{G}` Legendary Creature — Halfling Scout 2/4.
 //!
 //! When Elanor enters, create a Food token.
 //! At the beginning of your end step, if you sacrificed a Food this turn, you
 //! may search your library for a basic land card, put that card onto the
 //! battlefield tapped, then shuffle.
-//!
-//! Food is an ability word, not an expressible keyword variant (keyword line
-//! empty). The ETB Food token is wired via CreateCommodityToken. The end-step
-//! tutor is wired (StepBegins End/You) but the "if you sacrificed a Food this
-//! turn" intervening-if has no helper and is GAP'd (over-fires).
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -59,19 +55,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                // GAP: "if you sacrificed a Food this turn" intervening-if has
-                // no helper — over-fires each end step.
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_you_sacrificed_a_food),
                 effect: end_step_tutor_land,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if you sacrificed a Food this turn"
+fn if_you_sacrificed_a_food(s: &GameState, _: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
+    script::sacrificed_this_turn_matching(s, &script::subtype_filter(reg, "Food"), you) > 0
 }
 
 fn etb_food(

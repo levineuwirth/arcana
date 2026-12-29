@@ -1,19 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Celestial Regulator — `{1}{W}{U}` 2/3 Angel Advisor.
-//! Flying.
+//! Celestial Regulator — `{1}{W}{U}` Creature — Angel Advisor 2/3.
+//!
+//! Flying
 //! When this creature enters, choose target creature you don't control and tap
 //! it. If you control a creature with a counter on it, the chosen creature
 //! doesn't untap during its controller's next untap step.
-//!
-//! Abilities:
-//!  - Flying → `KeywordAbility::Flying`.
-//!  - ETB targeted trigger: tap a target creature you don't control. The
-//!    conditional "doesn't untap during its controller's next untap step"
-//!    rider (gated on "if you control a creature with a counter on it") is not
-//!    expressible — there is no don't-untap / skip-untap effect in the catalog
-//!    → the rider is GAP'd; the tap is emitted.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -24,9 +18,9 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -68,19 +62,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_tap_target(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else {
-        return Vec::new();
-    };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    // GAP: "If you control a creature with a counter on it, the chosen creature
-    // doesn't untap during its controller's next untap step." — no don't-untap /
-    // skip-next-untap effect primitive is available; only the tap is emitted.
-    vec![Effect::Tap { target: *id }]
+fn etb_tap_target(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    let mut effects = vec![Effect::Tap { target: *id }];
+    let countered = ObjectFilter::creature().with_any_counter();
+    if conditions::you_control_a(state, trig.controller, &countered) {
+        // "doesn't untap during its controller's next untap step" == a stun counter.
+        effects.push(Effect::AddCounters { target: *id, kind: CounterKind::Stun, count: 1 });
+    }
+    effects
 }

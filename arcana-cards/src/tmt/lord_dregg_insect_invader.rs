@@ -1,39 +1,34 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Lord Dregg, Insect Invader — `{3}{B}` 3/2 Legendary Insect Warrior
-//! with Flying.
-//! "Flying
-//!  Disappear — At the beginning of your end step, if a permanent left
-//!  the battlefield under your control this turn, create a 1/1 black
-//!  Insect Warrior creature token with flying.
-//!  {3}{G}, Sacrifice a token: Draw a card."
+//! Lord Dregg, Insect Invader — `{3}{B}` Legendary Creature — Insect Warrior
+//! 3/2.
 //!
-//! Flying is a base keyword ("Disappear" is just an ability-word
-//! indicator). The end-step token-maker is wired as a trigger, but its
-//! intervening-if ("a permanent left the battlefield under your control
-//! this turn") has no usable predicate — so the effect is GAP'd rather
-//! than create a token unconditionally. The "{3}{G}, Sacrifice a token:
-//! Draw a card" activated ability is fully wired.
+//! Flying
+//! Disappear — At the beginning of your end step, if a permanent left the
+//! battlefield under your control this turn, create a 1/1 black Insect Warrior
+//! creature token with flying.
+//! {3}{G}, Sacrifice a token: Draw a card.
 
-use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lord Dregg, Insect Invader");
+    reg.interner_mut().intern("Insect Warrior");
     let insect = reg.interner_mut().intern("Insect");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
@@ -65,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_a_permanent_of_yours_left),
                 effect: end_step_make_insect,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -89,16 +84,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn end_step_make_insect(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: intervening-if "if a permanent left the battlefield under your
-    // control this turn" — no usable predicate for permanents-left-this-turn.
-    // The token-creation half is expressible, but firing it unconditionally
-    // every end step would be materially wrong, so the whole effect is GAP'd.
-    Vec::new()
+/// "if a permanent left the battlefield under your control this turn"
+fn if_a_permanent_of_yours_left(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::permanent_left_battlefield_this_turn(s, you)
+}
+
+fn end_step_make_insect(_: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.extend(["Insect", "Warrior"].iter().filter_map(|t| reg.interner().lookup(t)));
+    vec![Effect::CreateToken {
+        controller: trig.controller,
+        token: TokenDefinition {
+            name: reg.interner().lookup("Insect Warrior").expect("interned during register()"),
+            colors: ColorSet::black(),
+            types: TypeLine::CREATURE.into(),
+            subtypes,
+            power: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(1)),
+            keywords: vec![KeywordAbility::Flying],
+            abilities: vec![],
+        },
+    }]
 }
 
 fn draw_a_card(

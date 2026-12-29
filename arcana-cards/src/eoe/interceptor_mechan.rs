@@ -1,26 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Interceptor Mechan — `{2}{B}{R}` 2/2 Artifact Creature — Robot with
-//! Flying.
+//! Interceptor Mechan — `{2}{B}{R}` Artifact Creature — Robot 2/2.
 //!
-//! Oracle:
-//! * Flying — keyword. (Scryfall also lists `Void`; it is not a supported
-//!   `KeywordAbility` and names the triggered ability below.)
-//! * When this creature enters, return target artifact or creature card
-//!   from your graveyard to your hand. — ETB targeted trigger over an
-//!   artifact-or-creature card in your graveyard.
-//! * Void — At the beginning of your end step, if a nonland permanent left
-//!   the battlefield this turn or a spell was warped this turn, put a +1/+1
-//!   counter on this creature. — `StepBegins { End, You }` trigger placing
-//!   the counter. GAP: the intervening-if ("a nonland permanent left the
-//!   battlefield this turn or a spell was warped this turn") is not
-//!   expressible — no condition helper tracks permanents that left this turn
-//!   and warp is unmodeled, so the gate is omitted (the counter is placed
-//!   each end step rather than conditionally).
+//! Flying
+//! When this creature enters, return target artifact or creature card from your
+//! graveyard to your hand.
+//! Void — At the beginning of your end step, if a nonland permanent left the
+//! battlefield this turn or a spell was warped this turn, put a +1/+1 counter
+//! on this creature.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -28,10 +20,10 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -78,15 +70,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if — "if a nonland permanent left the
-                // battlefield this turn or a spell was warped this turn".
-                intervening_if: None,
+                intervening_if: Some(if_void),
                 effect: end_step_counter,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// Void: "if a nonland permanent left the battlefield this turn or a spell was
+/// warped this turn"
+fn if_void(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::void(s)
 }
 
 fn etb_return_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

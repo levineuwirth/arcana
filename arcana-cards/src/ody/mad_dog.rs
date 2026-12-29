@@ -1,23 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Mad Dog — `{1}{R}` 2/2 red Creature — Dog.
-//! "At the beginning of your end step, if this creature didn't attack or come
-//! under your control this turn, sacrifice it."
-//! GAP: intervening-if "didn't attack or come under your control this turn"
-//! state-tracking condition not expressible; using intervening_if: None
-//! and emitting Sacrifice unconditionally as approximation.
+//! Mad Dog — `{1}{R}` Creature — Dog 2/2.
+//!
+//! At the beginning of your end step, if this creature didn't attack or come
+//! under your control this turn, sacrifice it.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,10 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: "if this creature didn't attack or come under your
-                // control this turn" not expressible
-                intervening_if: None,
-                effect: on_end_step_sacrifice,
+                intervening_if: Some(if_it_didnt_attack_or_come_to_you),
+                effect: sacrifice_it,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -54,15 +52,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn on_end_step_sacrifice(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: should only fire if didn't attack/come under control this turn
-    vec![Effect::Sacrifice {
-        player: trig.controller,
-        filter: ObjectFilter::new(),
-        count: 1,
-    }]
+/// "if this creature didn't attack or come under your control this turn"
+fn if_it_didnt_attack_or_come_to_you(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    !conditions::source_attacked_this_turn(s, src) && !conditions::source_came_under_your_control_this_turn(s, src)
+}
+
+fn sacrifice_it(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    // Only its controller can sacrifice it.
+    if script::target_controller(state, trig.source, PlayerId::MAX) != trig.controller { return Vec::new(); }
+    vec![Effect::SacrificePermanent { target: trig.source }]
 }

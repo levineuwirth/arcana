@@ -1,20 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Acclaimed Contender — `{2}{W}` 3/3 white creature. "When this creature
-//! enters, if you control another Knight, look at the top five cards of your
-//! library. You may reveal a Knight, Aura, Equipment, or legendary artifact
-//! card from among them and put it into your hand. Put the rest on the bottom
-//! of your library in a random order."
+//! Acclaimed Contender — `{2}{W}` Creature — Human Knight 3/3.
+//!
+//! When this creature enters, if you control another Knight, look at the top
+//! five cards of your library. You may reveal a Knight, Aura, Equipment, or
+//! legendary artifact card from among them and put it into your hand. Put the
+//! rest on the bottom of your library in a random order.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{DigRest, Effect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,9 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // intervening_if: "if you control another Knight" — GAP: intervening-if not supported
-                intervening_if: None,
-                effect: etb_tutor,
+                intervening_if: Some(if_you_control_another_knight),
+                effect: look_at_the_top_five,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -50,16 +53,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_tutor(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "look at top N cards, pick one matching filter, put rest on bottom" — no partial-reveal tutor in catalog
-    // Approximation: tutor a Knight to hand
-    vec![Effect::TutorToHand {
+/// "if you control another Knight"
+fn if_you_control_another_knight(s: &GameState, src: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
+    conditions::you_control_others_at_least(s, src, you, &script::subtype_filter(reg, "Knight"), 1)
+}
+
+fn look_at_the_top_five(_: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let kinds = ["Knight", "Aura", "Equipment"].iter().filter_map(|t| reg.interner().lookup(t)).collect();
+    let legendary_artifact = ObjectFilter::new()
+        .with_types(TypeLine::ARTIFACT.into())
+        .with_supertypes(SupertypeSet(SupertypeSet::LEGENDARY));
+    vec![Effect::DigTopN {
         player: trig.controller,
-        filter: arcana_core::targets::ObjectFilter::creature(),
-        reveal: true,
+        count: 5,
+        filter: Some(ObjectFilter {
+            or: Some(Box::new(legendary_artifact)),
+            ..ObjectFilter::new().with_subtypes_any(kinds)
+        }),
+        rest: DigRest::BottomRandom,
     }]
 }

@@ -1,21 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Anje Falkenrath — `{1}{B}{R}` 1/3 Legendary Vampire (B/R).
-//! Haste.
+//! Anje Falkenrath — `{1}{B}{R}` Legendary Creature — Vampire 1/3.
+//!
+//! Haste
 //! {T}, Discard a card: Draw a card.
 //! Whenever you discard a card, if it has madness, untap Anje Falkenrath.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -58,12 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Whenever you discard a card, if it has madness, untap Anje.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDiscarded {
-                    player: ControllerConstraint::You,
-                },
-                // GAP: intervening-if "if it has madness" is not an
-                // expressible condition predicate; the trigger fires on
-                // every discard.
+                trigger_condition: TriggerCondition::Custom(you_discard_a_card_with_madness),
                 intervening_if: None,
                 effect: untap_self,
                 trigger_zones: vec![Zone::Battlefield],
@@ -71,6 +69,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "Whenever you discard a card, if it has madness".
+fn you_discard_a_card_with_madness(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let GameEvent::Discarded { player, object_id } = event else { return false };
+    let madness = ObjectFilter {
+        custom: Some(|o, _| o.characteristics.keywords.iter().any(|k| matches!(k, KeywordAbility::Madness(_)))),
+        ..ObjectFilter::default()
+    };
+    s.object_or_lki(src).is_some_and(|o| o.controller == *player)
+        && script::was(s, *object_id, &madness, *player)
 }
 
 fn draw_a_card(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

@@ -1,22 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Gwaihir, Greatest of the Eagles — `{4}{W}` 5/5 Legendary Creature —
-//! Bird Noble with Flying.
-//! "Whenever Gwaihir attacks, target attacking creature gains flying until
-//! end of turn."
-//! "At the beginning of each end step, if you gained 3 or more life this
-//! turn, create a 3/3 white Bird creature token with flying and 'Whenever
-//! this token attacks, target attacking creature gains flying until end of
-//! turn.'"
+//! Gwaihir, Greatest of the Eagles — `{4}{W}` Legendary Creature — Bird Noble
+//! 5/5.
 //!
-//! Both triggers are wired. The end-step token's "if you gained 3 or more
-//! life this turn" gate has no conditions:: predicate and is GAP'd to None
-//! (so it fires each end step).
+//! Flying
+//! Whenever Gwaihir attacks, target attacking creature gains flying until end
+//! of turn.
+//! At the beginning of each end step, if you gained 3 or more life this turn,
+//! create a 3/3 white Bird creature token with flying and "Whenever this token
+//! attacks, target attacking creature gains flying until end of turn."
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -24,12 +22,10 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{
-    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
-};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -68,16 +64,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if "if you gained 3 or more life this
-                //      turn" — no conditions:: predicate for life gained
-                //      this turn; left None so the body fires each end step.
-                intervening_if: None,
+                intervening_if: Some(if_you_gained_3),
                 effect: make_bird_token,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if you gained 3 or more life this turn"
+fn if_you_gained_3(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::you_gained_life_at_least(s, you, 3)
 }
 
 fn attacking_creature_target() -> TargetRequirement {

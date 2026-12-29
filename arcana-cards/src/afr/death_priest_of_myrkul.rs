@@ -1,35 +1,37 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Death-Priest of Myrkul — `{2}{B}{B}` 2/2 Tiefling Cleric.
-//! Skeletons, Vampires, and Zombies you control get +1/+1 (static,
-//! GAP'd — not a triggered/activated ability). At the beginning of your
-//! end step, if a creature died this turn, you may pay {1}; if you do,
-//! create a 1/1 black Skeleton creature token.
+//! Death-Priest of Myrkul — `{2}{B}{B}` Creature — Tiefling Cleric 2/2.
+//!
+//! Skeletons, Vampires, and Zombies you control get +1/+1.
+//! At the beginning of your end step, if a creature died this turn, you may pay
+//! {1}. If you do, create a 1/1 black Skeleton creature token.
 
 use arcana_core::actions::OptionalPaymentKind;
-use arcana_core::effects::Effect;
-use arcana_core::effects::TokenDefinition;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Death-Priest of Myrkul");
+    let zombie = reg.interner_mut().intern("Zombie");
+    let vampire = reg.interner_mut().intern("Vampire");
+    let skeleton = reg.interner_mut().intern("Skeleton");
     let tiefling = reg.interner_mut().intern("Tiefling");
     let cleric = reg.interner_mut().intern("Cleric");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(tiefling);
     subtypes.0.insert(cleric);
-    // Pre-intern the Skeleton token subtype so the resolver can recover it.
-    let _skeleton = reg.interner_mut().intern("Skeleton");
 
     let chars = Characteristics {
         name,
@@ -43,27 +45,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static anthem "Skeletons, Vampires, and Zombies you control
-    // get +1/+1" is a continuous static, not a triggered/activated ability.
-
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature()
+                    .with_subtypes_any(vec![skeleton, vampire, zombie])
+                    .controlled_by(ControllerConstraint::You),
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "if a creature died this turn" — no
-                // generic "a creature died this turn" predicate is exposed
-                // (only subtype-scoped died-this-turn counts). Left None.
-                intervening_if: None,
+                intervening_if: Some(if_a_creature_died),
                 effect: end_step_pay_make_skeleton,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if a creature died this turn"
+fn if_a_creature_died(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::a_creature_died_this_turn(s)
 }
 
 fn end_step_pay_make_skeleton(

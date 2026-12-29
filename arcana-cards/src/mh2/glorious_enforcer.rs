@@ -1,31 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Glorious Enforcer — `{5}{W}{W}` 5/5 Creature — Angel with Flying and
-//! Lifelink.
+//! Glorious Enforcer — `{5}{W}{W}` Creature — Angel 5/5.
 //!
-//! Oracle:
-//! * Flying, lifelink
-//! * At the beginning of each combat, if you have more life than an opponent,
-//!   this creature gains double strike until end of turn.
-//!
-//! GAP: the intervening-if "you have more life than an opponent" is a
-//! comparison against opponent life totals; the demonstrated `conditions::`
-//! helpers only compare your life to a fixed N, so the gate is not expressible.
-//! Per guidance the if-clause is GAP'd and `intervening_if` is left `None`; the
-//! double-strike grant fires at the beginning of each combat.
+//! Flying, lifelink
+//! At the beginning of each combat, if you have more life than an opponent,
+//! this creature gains double strike until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Phase;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -53,14 +46,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 phase: Phase::Combat,
                 whose: ControllerConstraint::Any,
             },
-            // GAP: "if you have more life than an opponent" — not expressible.
-            intervening_if: None,
+            intervening_if: Some(if_you_have_more_life),
             effect: gain_double_strike,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "if you have more life than an opponent"
+fn if_you_have_more_life(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::opponents(s, you).into_iter().any(|p| script::life(s, you) > script::life(s, p))
 }
 
 fn gain_double_strike(
