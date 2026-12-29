@@ -10,15 +10,17 @@
 //! you draw a card.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
+use arcana_core::triggers;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
@@ -50,11 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::OneOrMoreAttackPlayer {
-                    filter: ObjectFilter::creature()
-                        .with_subtype_sym(dragon)
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::Custom(dragons_attack_an_opponent),
                 intervening_if: None,
                 effect: goad_their_creature,
                 trigger_zones: vec![Zone::Battlefield],
@@ -86,6 +84,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_trigger_targets(1, that_players_creatures),
     )
+}
+
+/// "Whenever one or more Dragons you control attack an opponent". A trigger
+/// function gets no registry to look the word up in, so "Dragon" is read off
+/// this card, whose one printed creature type it is.
+fn dragons_attack_an_opponent(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let Some(this) = s.object_or_lki(src) else { return false };
+    let dragon = this.characteristics.subtypes.0.iter().copied().collect();
+    let dragons = ObjectFilter::creature()
+        .with_subtypes_any(dragon)
+        .controlled_by(ControllerConstraint::You);
+    triggers::first_of_them_to_attack_a_player(event, s, src, &dragons)
 }
 
 /// "target creature that player controls": the player who was attacked.
