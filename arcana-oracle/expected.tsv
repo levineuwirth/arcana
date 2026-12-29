@@ -1529,12 +1529,11 @@ scenarios/cards/metallic-mimic.yaml	simultaneous-entry-with-mimic-gets-no-counte
 scenarios/cards/metallic-rebuke.yaml	improvise-cannot-pay-blue-mana-even-with-blue-artifact	unsupported	adapter	cast.improvise
 scenarios/cards/miasmic-mummy.yaml	both-players-choose-without-revealing-and-discard-simultaneously	fail	untriaged	step 8 expect: a_cub zone is graveyard, not exile; a_cub counters is {}, not stash: 1; b_cub zone is graveyard, not exile; b_cub counters is {}, not stash: 1
 scenarios/cards/miasmic-mummy.yaml	empty-hand-still-makes-other-player-discard	partial	adapter	object.shown_to, object.visible_to
-scenarios/cards/micromancer.yaml	cannot-find-mv-2-instant	fail	untriaged	step 1 pass_until: accepted search ["disenchant"]
 scenarios/cards/micromancer.yaml	finds-mv-1-instant	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/micromancer.yaml	finds-mv-1-sorcery	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/micromancer.yaml	may-decline-search-without-shuffling	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/micromancer.yaml	may-fail-to-find-even-with-valid-card	partial	adapter	object.shown_to, object.visible_to
-scenarios/cards/micromancer.yaml	x-in-mana-cost-is-zero-in-library	fail	untriaged	step 1 pass_until: accepted search ["exsanguinate"]
+scenarios/cards/micromancer.yaml	x-in-mana-cost-is-zero-in-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/midnight-entourage.yaml	leaving-battlefield-kills-aetherborn-reduced-to-zero-toughness	fail	untriaged	step 0 expect: salvager power is Some(2), not 3; salvager toughness is Some(2), not 3
 scenarios/cards/midnight-entourage.yaml	leaving-battlefield-kills-damaged-aetherborn-with-marked-damage	fail	untriaged	step 0 expect: security power is Some(3), not 4; security toughness is Some(4), not 5
 scenarios/cards/midnight-entourage.yaml	simultaneous-death-with-another-aetherborn-triggers-twice	fail	untriaged	step 0 expect: security power is Some(3), not 4; security toughness is Some(4), not 5
@@ -3055,7 +3054,6 @@ scenarios/core/mana.yaml	painland-is-colorless-and-deals-damage-as-colorless-sou
 scenarios/core/mana.yaml	spend-mana-of-any-type-effect-applies-only-to-permitted-spells	fail	card	GAP in fdn/vizier_of_the_menagerie.rs: "spend mana as though it were mana of any type" is left out
 scenarios/core/mana.yaml	x-in-ability-text-chosen-on-resolution	unsupported	adapter	choices.illegal.pay_cost of this shape
 scenarios/core/mana.yaml	x-in-activated-ability-cost	unsupported	adapter	activate.x
-scenarios/core/mana.yaml	x-in-library-is-zero-for-mana-value	fail	untriaged	step 1 pass_until: accepted search ["exsanguinate"]
 scenarios/core/mana.yaml	x-on-battlefield-is-zero-for-permanent-and-creature-mana-value	fail	card	GAP in tdc/feed_the_swarm.rs: the life loss is left out
 scenarios/core/manifest-and-cloak.yaml	opponent-manifests-and-manifests-dread-controller-visibility-and-choices	unsupported	adapter	special
 scenarios/core/mill.yaml	mill-replaced-by-exile-prevents-graveyard-return	fail	card	GAP in fdn/dryad_militant.rs: the replacement is left out
