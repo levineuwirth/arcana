@@ -8,26 +8,15 @@
 //!  This creature assigns combat damage equal to its toughness rather than its
 //!  power."
 //!
-//! "Backup" is an ability-word, not a `KeywordAbility` variant → keywords empty.
-//! Backup's ETB places one +1/+1 counter on a target creature, which IS
-//! expressible.
-//!
-//! The granted/static ability — "assigns combat damage equal to its toughness
-//! rather than its power" — has no expressible Effect, so both the Backup grant
-//! ("it gains the following ability until end of turn") and Streetwise's own
-//! copy of that static are GAP'd.
-
-// GAP (Backup grant + static): "assigns combat damage equal to its toughness
-// rather than its power" — no Effect models a toughness-assigns-damage
-// characteristic, so the granted-ability half of Backup and the creature's own
-// static are not expressed.
+//! Backup is a triggered ability here, not a `KeywordAbility`.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -54,7 +43,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_assigns_toughness(
+                NULL_OBJECT_ID,
+                ObjectFilter::this_object(),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,
@@ -73,11 +68,15 @@ fn backup_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "it gains the following ability until end of turn" (assigns combat
-    // damage = toughness) is not expressible; only the +1/+1 counter is placed.
-    vec![Effect::AddCounters {
+    let mut effects = vec![Effect::AddCounters {
         target: *id,
         kind: CounterKind::PlusOnePlusOne,
         count: 1,
-    }]
+    }];
+    if *id != trig.source {
+        effects.push(Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::assigns_toughness(trig.source, *id, Duration::EndOfTurn),
+        });
+    }
+    effects
 }

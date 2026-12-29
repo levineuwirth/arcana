@@ -2,18 +2,18 @@
 // SPDX-License-Identifier: MIT
 //! Baldin, Century Herdmaster — `{4}{W}{W}` 0/7 Legendary Human Warrior.
 //! During your turn, each creature assigns combat damage equal to its
-//! toughness rather than its power (GAP'd static). Whenever Baldin attacks,
+//! toughness rather than its power. Whenever Baldin attacks,
 //! up to one hundred target creatures each get +0/+X until end of turn, where
 //! X is the number of cards in your hand.
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -28,9 +28,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(warrior);
 
-    // GAP: static "during your turn, each creature assigns combat damage equal
-    // to its toughness rather than its power" — combat damage replacement is
-    // not expressible.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{W}{W}").expect("valid cost")),
@@ -44,7 +41,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_assigns_toughness(NULL_OBJECT_ID, ObjectFilter::creature(), Duration::WhileControllerTurn),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
             intervening_if: None,

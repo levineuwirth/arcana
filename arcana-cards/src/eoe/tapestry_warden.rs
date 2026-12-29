@@ -6,17 +6,17 @@
 //! * Vigilance — a base keyword.
 //! * "Each creature you control with toughness greater than its power
 //!   assigns combat damage equal to its toughness rather than its
-//!   power." — pure static combat-replacement, not expressible. GAP'd.
+//!   power."
 //! * "Each creature you control with toughness greater than its power
 //!   stations permanents using its toughness rather than its power." —
 //!   pure static (stations is unmodeled), not expressible. GAP'd.
-//!
-//! Bones-only registering file: keyword line + two GAP'd statics.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, PtCompare};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,10 +40,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // GAP: static — "Each creature you control with toughness greater
-    // than its power assigns combat damage equal to its toughness
-    // rather than its power."
-    // GAP: static — "Each creature you control with toughness greater
     // than its power stations permanents using its toughness rather
     // than its power." (stations is unmodeled in the engine)
-    reg.register(CardDefinition::new(name, chars))
+    let tougher = ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_pt_compare(PtCompare::ToughnessGreater);
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_assigns_toughness(NULL_OBJECT_ID, tougher, Duration::WhileSourceOnBattlefield),
+    ]))
 }
