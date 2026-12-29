@@ -46,7 +46,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             },
-        ),
+        )
+        // "during an opponent's turn" says which spells trigger it; it is no "if".
+        .with_trigger_time_condition(1),
     )
 }
 
