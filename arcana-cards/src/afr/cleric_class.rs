@@ -16,13 +16,8 @@
 //! GAP: Level 2 "Whenever you gain life, put a +1/+1 counter on target creature
 //!      you control" — triggered ability based on GainLife events; not expressible
 //!      as install-on-level-up continuous effect. Deferred.
-//! The level-3 on-level-up trigger (return creature from graveyard, gain life
-//! equal to its toughness) is a triggered ability that fires when the class
-//! becomes level 3 — modeled via install-level-3 effect fn. However, the
-//! "gain life equal to its toughness" is DYNAMIC and requires a script helper;
-//! the return is modeled via ReturnFromGraveyardToBattlefield. The dynamic life
-//! gain based on the returned creature's toughness is GAP'd (can't query the
-//! toughness of the just-entered creature from the resolver context).
+//! GAP: Level 3 "You gain life equal to that creature's toughness" — the creature
+//!      is on the battlefield only after this ability's effects are listed.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -32,6 +27,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
+use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef};
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -82,20 +78,34 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     class_level: Some(2),
                     ..ActivationCost::default()
                 },
-                target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                    },
-                    count: TargetCount::Exactly(1),
-                    controller: None,
-                }],
+                target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: false,
                 face_gate: None,
                 effect: level_up_to_3,
+            })
+            // "When this Class becomes level 3"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(3),
+                },
+                intervening_if: None,
+                effect: on_become_level_3,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Card {
+                        zone: Zone::Graveyard(0),
+                        filter: ObjectFilter::creature(),
+                    },
+                    count: TargetCount::Exactly(1),
+                    controller: Some(ControllerConstraint::You),
+                }],
             }),
     )
 }
@@ -128,29 +138,20 @@ fn level_up_to_3(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else {
-        return vec![Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        }];
-    };
-    let TargetChoice::Object(id) = target else {
-        return vec![Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        }];
-    };
-    let creature_id = *id;
-    vec![
-        Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        },
-        Effect::ReturnFromGraveyardToBattlefield { target: creature_id },
-        // GAP: "You gain life equal to that creature's toughness" — the toughness
-        // of the just-returned creature is not accessible from the resolver context.
-    ]
+    vec![Effect::AddCounters {
+        target: ctx.source,
+        kind: CounterKind::Level,
+        count: 1,
+    }]
+}
+
+/// "When this Class becomes level 3, return target creature
+/// card from your graveyard to the battlefield."
+fn on_become_level_3(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
 }

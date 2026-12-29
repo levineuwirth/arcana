@@ -958,23 +958,27 @@ impl ObjectFilter {
         self
     }
 
-    /// Builder: require type bits.
+    // The builders for types, supertypes and colors add up: each call keeps
+    // what the calls before it said.
+
+    /// Builder: require type bits, and those already required. "Artifact
+    /// creature" = `creature().with_types(TypeLine::ARTIFACT.into())`.
     pub fn with_types(mut self, tl: TypeLine) -> Self {
-        self.types = Some(tl);
+        self.types = Some(self.types.unwrap_or_default() | tl);
         self
     }
 
     /// Builder: require at least one of the given type bits (OR).
     /// E.g. `with_types_any(INSTANT | SORCERY)` for Young Pyromancer-
-    /// style "instant or sorcery" triggers.
+    /// style "instant or sorcery" triggers. A second call widens the choice.
     pub fn with_types_any(mut self, tl: TypeLine) -> Self {
-        self.types_any = Some(tl);
+        self.types_any = Some(self.types_any.unwrap_or_default() | tl);
         self
     }
 
-    /// Builder: exclude type bits.
+    /// Builder: exclude type bits, and those already excluded.
     pub fn without_types(mut self, tl: TypeLine) -> Self {
-        self.not_types = Some(tl);
+        self.not_types = Some(self.not_types.unwrap_or_default() | tl);
         self
     }
 
@@ -986,7 +990,7 @@ impl ObjectFilter {
 
     /// Builder: require a color mask (all listed colors must be present).
     pub fn with_colors(mut self, colors: ColorSet) -> Self {
-        self.colors = Some(colors);
+        self.colors = Some(self.colors.unwrap_or_default() | colors);
         self
     }
 
@@ -997,27 +1001,27 @@ impl ObjectFilter {
 
     /// Builder: mana value ≤ `n`.
     pub fn with_max_cmc(mut self, n: u32) -> Self {
-        self.cmc_condition = Some(CmcCondition::Le(n));
+        self.cmc_condition = Some(CmcCondition::Le(n).and_earlier(self.cmc_condition));
         self
     }
     /// Builder: mana value ≥ `n`.
     pub fn with_min_cmc(mut self, n: u32) -> Self {
-        self.cmc_condition = Some(CmcCondition::Ge(n));
+        self.cmc_condition = Some(CmcCondition::Ge(n).and_earlier(self.cmc_condition));
         self
     }
     /// Builder: mana value exactly `n`.
     pub fn with_exact_cmc(mut self, n: u32) -> Self {
-        self.cmc_condition = Some(CmcCondition::Eq(n));
+        self.cmc_condition = Some(CmcCondition::Eq(n).and_earlier(self.cmc_condition));
         self
     }
     /// Builder: power ≥ `n`.
     pub fn with_min_power(mut self, n: i32) -> Self {
-        self.power_condition = Some(PtCondition::Ge(n));
+        self.power_condition = Some(PtCondition::Ge(n).and_earlier(self.power_condition));
         self
     }
     /// Builder: power ≤ `n`.
     pub fn with_max_power(mut self, n: i32) -> Self {
-        self.power_condition = Some(PtCondition::Le(n));
+        self.power_condition = Some(PtCondition::Le(n).and_earlier(self.power_condition));
         self
     }
     /// Builder: compare the object's own power vs toughness (CR 208) —
@@ -1034,7 +1038,7 @@ impl ObjectFilter {
     }
     /// Builder: toughness ≤ `n`.
     pub fn with_max_toughness(mut self, n: i32) -> Self {
-        self.toughness_condition = Some(PtCondition::Le(n));
+        self.toughness_condition = Some(PtCondition::Le(n).and_earlier(self.toughness_condition));
         self
     }
     /// Builder: only tokens.
@@ -1078,19 +1082,19 @@ impl ObjectFilter {
     /// Builder: require supertype bits (AND). "Legendary creature" =
     /// `creature().with_supertypes(SupertypeSet(SupertypeSet::LEGENDARY))`.
     pub fn with_supertypes(mut self, st: SupertypeSet) -> Self {
-        self.supertypes = Some(st);
+        self.supertypes = Some(SupertypeSet(self.supertypes.unwrap_or_default().0 | st.0));
         self
     }
     /// Builder: forbid supertype bits. "nonlegendary creature" =
     /// `creature().without_supertypes(SupertypeSet(SupertypeSet::LEGENDARY))`.
     pub fn without_supertypes(mut self, st: SupertypeSet) -> Self {
-        self.not_supertypes = Some(st);
+        self.not_supertypes = Some(SupertypeSet(self.not_supertypes.unwrap_or_default().0 | st.0));
         self
     }
     /// Builder: exclude a color ("nonblack creature" =
     /// `creature().without_colors(ColorSet::black())`).
     pub fn without_colors(mut self, colors: ColorSet) -> Self {
-        self.not_colors = Some(colors);
+        self.not_colors = Some(self.not_colors.unwrap_or_default() | colors);
         self
     }
     /// Builder: require a keyword (AND if called repeatedly). "creature
@@ -1665,6 +1669,8 @@ impl ControllerConstraint {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CmcCondition {
     Eq(u32), Le(u32), Ge(u32), Lt(u32), Gt(u32),
+    /// From the first to the second, both included: "mana value 2 or 3".
+    Between(u32, u32),
 }
 
 impl CmcCondition {
@@ -1675,13 +1681,37 @@ impl CmcCondition {
             Self::Ge(n) => cmc >= n,
             Self::Lt(n) => cmc <  n,
             Self::Gt(n) => cmc >  n,
+            Self::Between(least, greatest) => (least..=greatest).contains(&cmc),
         }
+    }
+
+    /// The least and the greatest mana values that match; none do if the first
+    /// is the greater.
+    fn range(self) -> (u32, u32) {
+        const NONE: (u32, u32) = (1, 0);
+        match self {
+            Self::Eq(n) => (n, n),
+            Self::Le(n) => (u32::MIN, n),
+            Self::Ge(n) => (n, u32::MAX),
+            Self::Lt(n) => n.checked_sub(1).map_or(NONE, |n| (u32::MIN, n)),
+            Self::Gt(n) => n.checked_add(1).map_or(NONE, |n| (n, u32::MAX)),
+            Self::Between(least, greatest) => (least, greatest),
+        }
+    }
+
+    /// Both conditions: what `earlier` asks, if anything, and this one.
+    fn and_earlier(self, earlier: Option<Self>) -> Self {
+        let Some(earlier) = earlier else { return self };
+        let ((a, b), (c, d)) = (earlier.range(), self.range());
+        Self::Between(a.max(c), b.min(d))
     }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PtCondition {
     Eq(i32), Le(i32), Ge(i32), Lt(i32), Gt(i32),
+    /// From the first to the second, both included.
+    Between(i32, i32),
 }
 
 /// Compare a creature's OWN power against its OWN toughness (CR 208/107) —
@@ -1717,7 +1747,29 @@ impl PtCondition {
             Self::Ge(n) => pt >= n,
             Self::Lt(n) => pt <  n,
             Self::Gt(n) => pt >  n,
+            Self::Between(least, greatest) => (least..=greatest).contains(&pt),
         }
+    }
+
+    /// The least and the greatest values that match; none do if the first
+    /// is the greater.
+    fn range(self) -> (i32, i32) {
+        const NONE: (i32, i32) = (1, 0);
+        match self {
+            Self::Eq(n) => (n, n),
+            Self::Le(n) => (i32::MIN, n),
+            Self::Ge(n) => (n, i32::MAX),
+            Self::Lt(n) => n.checked_sub(1).map_or(NONE, |n| (i32::MIN, n)),
+            Self::Gt(n) => n.checked_add(1).map_or(NONE, |n| (n, i32::MAX)),
+            Self::Between(least, greatest) => (least, greatest),
+        }
+    }
+
+    /// Both conditions: what `earlier` asks, if anything, and this one.
+    fn and_earlier(self, earlier: Option<Self>) -> Self {
+        let Some(earlier) = earlier else { return self };
+        let ((a, b), (c, d)) = (earlier.range(), self.range());
+        Self::Between(a.max(c), b.min(d))
     }
 }
 
@@ -2074,6 +2126,25 @@ mod tests {
         assert!(!f.matches(s.objects.get(c_id).unwrap(), &s, 0));
     }
 
+    /// A second call of a type, supertype or color builder keeps the first.
+    #[test]
+    fn object_filter_builders_add_up() {
+        let [a, c, l] = [TypeLine::ARTIFACT, TypeLine::CREATURE, TypeLine::LAND].map(TypeLine);
+        let (w, u) = (ColorSet::white(), ColorSet::blue());
+        let [basic, legendary] = [SupertypeSet::BASIC, SupertypeSet::LEGENDARY].map(SupertypeSet);
+        let f = ObjectFilter::creature().with_types(a)
+            .with_types_any(a).with_types_any(l)
+            .without_types(l).without_types(c)
+            .with_colors(w).with_colors(u)
+            .without_colors(u).without_colors(w)
+            .with_supertypes(basic).with_supertypes(legendary)
+            .without_supertypes(legendary).without_supertypes(basic);
+        assert_eq!((f.types, f.types_any, f.not_types), (Some(a | c), Some(a | l), Some(l | c)));
+        assert_eq!((f.colors, f.not_colors), (Some(w | u), Some(w | u)));
+        let both = Some(SupertypeSet(SupertypeSet::BASIC | SupertypeSet::LEGENDARY));
+        assert_eq!((f.supertypes, f.not_supertypes), (both, both));
+    }
+
     #[test]
     fn object_filter_colors_requires_all() {
         let mut s = GameState::new(2, 0);
@@ -2098,6 +2169,31 @@ mod tests {
         assert!(!you.matches(s.objects.get(theirs).unwrap(), &s, 0));
         assert!(!opp.matches(s.objects.get(mine).unwrap(),   &s, 0));
         assert!( opp.matches(s.objects.get(theirs).unwrap(), &s, 0));
+    }
+
+    /// "Mana value 2 or 3", "1/1": a second bound on a number keeps the
+    /// first, whichever is said first.
+    #[test]
+    fn object_filter_bounds_add_up() {
+        let (f, cmc) = (ObjectFilter::new, |f: ObjectFilter| (0..=5).filter(|&n| f.cmc_condition.unwrap().matches(n)).collect::<Vec<_>>());
+        assert_eq!(cmc(f().with_min_cmc(2).with_max_cmc(3)), [2, 3]);
+        assert_eq!(cmc(f().with_max_cmc(3).with_min_cmc(2)), [2, 3]);
+        assert_eq!(cmc(f().with_max_cmc(1).with_max_cmc(3)), [0, 1]);
+        assert_eq!(cmc(f().with_max_cmc(3).with_exact_cmc(2)), [2]);
+        assert!(cmc(f().with_max_cmc(1).with_min_cmc(2)).is_empty());
+        let filter = f().with_min_power(-1).with_max_power(1).with_max_toughness(4).with_max_toughness(2);
+        let (power, toughness) = (filter.power_condition.unwrap(), filter.toughness_condition.unwrap());
+        assert_eq!((-3..=5).filter(|&n| power.matches(n)).collect::<Vec<_>>(), [-1, 0, 1]);
+        assert_eq!((0..=5).filter(|&n| toughness.matches(n)).collect::<Vec<_>>(), [0, 1, 2]);
+        // One bound stays as it is said.
+        assert_eq!(f().with_max_cmc(3).cmc_condition, Some(CmcCondition::Le(3)));
+        // What lies beyond the last number is nothing.
+        for (never, any) in [(CmcCondition::Lt(0), CmcCondition::Ge(0)), (CmcCondition::Gt(u32::MAX), CmcCondition::Ge(0))] {
+            assert!([0, 1, u32::MAX].iter().all(|&n| !never.and_earlier(Some(any)).matches(n) && !any.and_earlier(Some(never)).matches(n)));
+        }
+        for never in [PtCondition::Lt(i32::MIN), PtCondition::Gt(i32::MAX)] {
+            assert!([i32::MIN, 0, 1, i32::MAX].iter().all(|&n| !never.and_earlier(Some(PtCondition::Ge(i32::MIN))).matches(n)));
+        }
     }
 
     #[test]

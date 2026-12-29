@@ -11,7 +11,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Desynchronization");
@@ -36,13 +36,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn resolve(
     state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Best-effort: nonland, nonartifact (artifacts are historic). Cannot
-    // exclude legendaries/Sagas via script filters. GAP: full historic filter.
-    let filter = ObjectFilter::permanent()
-        .without_types(TypeLine::LAND.into())
-        .without_types(TypeLine::ARTIFACT.into());
+    // Artifacts, legendaries and Sagas are historic (CR 700.6).
+    let mut filter = ObjectFilter::permanent()
+        .without_types(TypeLine(TypeLine::LAND | TypeLine::ARTIFACT))
+        .without_supertypes(SupertypeSet(SupertypeSet::LEGENDARY));
+    if let Some(saga) = reg.interner().lookup("Saga") { filter = filter.without_subtype_sym(saga); }
     let ids = script::ids_matching(state, &filter, entry.controller);
     ids.into_iter()
         .map(|id| Effect::ReturnToHand { target: id })

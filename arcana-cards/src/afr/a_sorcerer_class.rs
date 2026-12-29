@@ -82,6 +82,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(2, 3)
             // Level 2: {U}{R} — requires level 1.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{U}{R}: Level 2.".into(),
@@ -160,8 +161,6 @@ fn level3_cast_trigger(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Only fires at level 3 (at least 3 Level counters). No level gate on TriggeredAbilityDef,
-    // so this triggers at all levels — acceptable for best-effort; verify pipeline will note gap.
     // Deal damage to each opponent equal to # of instant/sorcery spells cast this turn.
     let filter = ObjectFilter::new()
         .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));

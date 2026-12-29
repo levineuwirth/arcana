@@ -9,7 +9,6 @@
 //!
 //! Level 3 ({5}{U}): Whenever you cast an instant or sorcery spell, create a 1/1 blue and red
 //!   Otter creature token with prowess.
-//!   GAP: Level 3 triggered ability fires from level 1 (no level-gate on TriggeredAbilityDef).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -117,7 +116,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             // Level 3 "whenever you cast an instant or sorcery spell, create a 1/1 blue and
             // red Otter creature token."
-            // GAP: fires from level 1 (no level-gate on TriggeredAbilityDef).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -132,7 +130,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            .with_trigger_level(3, 3),
     )
 }
 
