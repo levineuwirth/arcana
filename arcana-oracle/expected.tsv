@@ -1747,7 +1747,6 @@ scenarios/cards/orcish-hellraiser.yaml	echo-retriggers-when-control-returns-afte
 scenarios/cards/orcish-hellraiser.yaml	echo-triggers-after-entering-and-not-again-once-paid	fail	untriaged	step 6 expect: 0 on the stack, not 1
 scenarios/cards/orcish-hellraiser.yaml	echo-triggers-for-new-controller-after-control-change	fail	untriaged	step 15 expect: 0 on the stack, not 1
 scenarios/cards/ordeal-of-nylea.yaml	sacrificed-for-another-reason-still-triggers-search	unsupported	adapter	choices.option
-scenarios/cards/order-of-the-stars.yaml	chosen-color-grants-protection-and-refuses-noncolors	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["order"]), pay: Some(["m1"]), x: None })
 scenarios/cards/orzhov-guildgate.yaml	taps-for-black	unsupported	adapter	activate.mana
 scenarios/cards/orzhov-guildgate.yaml	taps-for-white	unsupported	adapter	activate.mana
 scenarios/cards/otherworldly-outburst.yaml	dies-this-turn-creates-eldrazi-horror-token	fail	untriaged	step 7 expect: 0 on the stack, not 1
@@ -2647,8 +2646,6 @@ scenarios/cards/vizier-of-the-menagerie.yaml	new-top-card-visible-once-cast-comp
 scenarios/cards/vizier-of-the-menagerie.yaml	opponent-cannot-cast-from-top-of-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vizier-of-the-menagerie.yaml	spend-mana-of-any-type-including-colorless-for-creatures-in-hand-and-top	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "drake", targets: None, pay: Some(["swamp", "barrens_a", "barrens_b"]), x: None })
 scenarios/cards/vodalian-wave-knight.yaml	merfolk-and-knight-gets-one-counter-not-two	fail	card	GAP in fdn/brineborn_cutthroat.rs: triggers on its controller's own turn
-scenarios/cards/voice-of-all.yaml	chosen-color-grants-protection-from-that-color-only	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["voice"]), pay: Some(["m1"]), x: None })
-scenarios/cards/voice-of-all.yaml	flicker-resets-chosen-color-as-new-object	fail	untriaged	step 3 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["voice"]), pay: Some(["bm1"]), x: None })
 scenarios/cards/voidwielder.yaml	only-creature-must-target-itself-and-may-decline-return	fail	untriaged	step 6 expect: voidwielder zone is hand, not battlefield
 scenarios/cards/voidwielder.yaml	only-creature-targets-itself-and-may-choose-to-return	partial	untriaged	never asked for may
 scenarios/cards/voldaren-thrillseeker.yaml	backed-up-creature-uses-last-known-power-when-sacrificed	unsupported	adapter	activate.from
@@ -3179,7 +3176,6 @@ scenarios/core/priority-and-stack.yaml	casting-exiled-card-leaves-exile-and-cann
 scenarios/core/priority-and-stack.yaml	intervening-if-checked-at-trigger-and-resolution	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/core/priority-and-stack.yaml	simultaneous-triggers-wait-until-priority-and-stack-in-apnap-order	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/core/proliferate.yaml	plus-and-minus-counters-removed-in-pairs-on-noncreature-permanent	fail	untriaged	step 20 expect: barrens types is [Creature, Land], not [Land]
-scenarios/core/protection.yaml	as-enters-choose-color-refuses-multicolored-and-protects-from-chosen-color	fail	card	GAP in gpt/order_of_the_stars.rs: the chosen color and its protection are left out
 scenarios/core/protection.yaml	protection-from-instant-and-sorcery-spells-stops-spells-not-creature-abilities	fail	card	GAP in ody/devoted_caretaker.rs: the ability does nothing; the engine has no protection from a card type (CR 702.16b)
 scenarios/core/protection.yaml	tattoo-ward-stays-attached-with-protection-from-enchantments-and-blocks-other-auras	fail	card	GAP in ody/tattoo_ward.rs: the ability does nothing; the engine has no protection from a card type (CR 702.16b)
 scenarios/core/prowess.yaml	copying-a-spell-does-not-trigger-prowess	unsupported	adapter	step 4 pass_until: label keep
@@ -3910,9 +3906,6 @@ scenarios/templates/prevention-shields-1.yaml	samite-censer-bearer-prevents-comb
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-ends-when-destroyed	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["cub"]), pay: Some(["m1"]), x: None })
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-flash-counters-chosen-color-spell-not-unchosen	fail	untriaged	step 6 expect: 2 on the stack, not 1
 scenarios/templates/protection-2.yaml	cho-mannos-blessing-white-stays-attached-and-removes-other-white-aura	fail	untriaged	step 3 expect: pacifism zone is battlefield, not graveyard; 1 on the stack, not 0
-scenarios/templates/protection-2.yaml	order-of-the-stars-protects-from-chosen-color	fail	untriaged	step 5 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["order"]), pay: None, x: None })
-scenarios/templates/protection-2.yaml	order-of-the-stars-reentering-chooses-new-color	fail	untriaged	step 11 illegal: accepted an illegal move: Cast(Play { card: "unsummon_b", targets: Some(["order"]), pay: Some(["i2"]), x: None })
-scenarios/templates/protection-2.yaml	order-of-the-stars-unchosen-color-and-other-creature-unprotected	partial	untriaged	never asked for color
 scenarios/templates/protection-2.yaml	tattoo-ward-buffs-stays-attached-and-removes-other-aura	fail	untriaged	step 2 expect: pacifism_a zone is battlefield, not graveyard
 scenarios/templates/protection-2.yaml	tattoo-ward-non-enchantments-unaffected-and-ends-when-removed	fail	untriaged	step 12 illegal: accepted an illegal move: Cast(Play { card: "pacifism_b", targets: Some(["elemental"]), pay: Some(["p5", "p6"]), x: None })
 scenarios/templates/protection-2.yaml	tattoo-ward-prevents-enchantment-creature-block-and-damage	fail	untriaged	step 4 expect: cub zone is graveyard, not battlefield

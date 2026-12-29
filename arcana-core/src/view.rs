@@ -476,6 +476,10 @@ pub fn decision_prompt(
             let name = name_of(object_id).unwrap_or_else(|| "This permanent".to_string());
             return Some(format!("Pay {life} life? If you decline, {name} enters tapped."));
         }
+        if matches!(pc.kind, ChoiceKind::ChooseColor) {
+            let name = name_of(object_id).unwrap_or_else(|| "this permanent".to_string());
+            return Some(format!("Choose a color for {name}"));
+        }
         // A reveal land: name what may be revealed and what declining costs.
         if let (ChoiceKind::PickCards { .. }, Some(filter)) =
             (&pc.kind, state.pending_entry_reveal_filter())

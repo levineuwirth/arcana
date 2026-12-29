@@ -626,6 +626,14 @@ pub struct GameObject {
     /// Cleared by [`Self::reset_on_zone_change`]: a fresh re-id'd
     /// object spent no mana until a cast says otherwise.
     pub colors_paid: ColorSet,
+    /// The color chosen for this permanent as it entered ("As this creature
+    /// enters, choose a color", [`crate::registry::EntersWithSpec::ChooseColor`]).
+    /// Read by [`crate::effects::ProtectionQuality::ChosenColor`], and by an
+    /// ability whose cost sacrificed the permanent through its last known
+    /// information. Not a copiable value (CR 707.2). Cleared by
+    /// [`Self::reset_on_zone_change`]: a new object has a new choice.
+    #[serde(default)]
+    pub chosen_color: Option<Color>,
     /// This spell was kicked (CR 702.33d). Written when the spell is cast,
     /// beside [`crate::stack::StackEntry::kicked`], so that the fact
     /// outlives the stack entry: a spell that is countered leaves its
@@ -685,6 +693,7 @@ impl GameObject {
             is_spell_copy: false,
             commodity: None,
             colors_paid: ColorSet::new(),
+            chosen_color: None,
             kicked: false,
             timestamp: 0,
             intrinsic_activated_abilities: Vec::new(),
@@ -929,6 +938,8 @@ impl GameObject {
         // so the spent-colors record must not survive the re-id. The
         // cast path re-stamps this in `finalize_resolved_spell`.
         self.colors_paid = ColorSet::new();
+        // The color was chosen for the old object (CR 400.7, 607.2d).
+        self.chosen_color = None;
         // Kicked is a fact about one spell (CR 702.33d).
         self.kicked = false;
         // Control-changing effects applied to the old object only.

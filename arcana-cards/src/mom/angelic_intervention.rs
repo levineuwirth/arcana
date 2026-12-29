@@ -3,10 +3,10 @@
 //! Angelic Intervention — `{1}{W}` instant. "Target creature or
 //! planeswalker you control gains protection from colorless or from the
 //! color of your choice until end of turn. If it's a creature, put a
-//! +1/+1 counter on it." Only the +1/+1 counter is emitted: see the note at
-//! the effect.
+//! +1/+1 counter on it."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -16,7 +16,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
+use arcana_core::types::{CardId, Color, ColorSet, CounterKind, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Angelic Intervention");
@@ -45,16 +45,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "gains protection from colorless or from the color of your choice
-    // until end of turn" — `Effect::ChooseColor` offers the five colors, not
-    // colorless, and `ProtectionQuality` has no colorless quality.
+fn resolve(state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    vec![Effect::AddCounters {
+    // One choice of six, made as the spell resolves.
+    let gains = |quality| Effect::GrantKeyword {
         target: *id,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+        keyword: KeywordAbility::Protection(quality),
+        duration: Duration::EndOfTurn,
+    };
+    let mut options = vec![("Colorless".to_string(), gains(ProtectionQuality::Colorless))];
+    options.extend(Color::all().into_iter().map(|c| (format!("{c:?}"), gains(ProtectionQuality::Color(c)))));
+    let mut effects = vec![Effect::ChooseOne { chooser: entry.controller, options }];
+    if state.compute_characteristics(*id).is_some_and(|c| c.types.is_creature()) {
+        effects.push(Effect::AddCounters {
+            target: *id,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        });
+    }
+    effects
 }

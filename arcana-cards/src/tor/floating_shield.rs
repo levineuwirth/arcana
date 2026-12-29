@@ -5,31 +5,18 @@
 //!  has protection from the chosen color. This effect doesn't remove this Aura.
 //!  Sacrifice this Aura: Target creature gains protection from the chosen
 //!  color until end of turn."
-//!
-//! Protection-grant Aura. The "as this Aura enters, choose a color" +
-//! "protection from the chosen color" grant is wired via `Effect::ChooseColor`
-//! on the ETB trigger: it posts a choose-a-color decision to the controller,
-//! and on the answer the engine installs
-//! `attached_protection(Color(chosen), SourceAura)` on the enchanted creature
-//! (`Duration::WhileSourceOnBattlefield`) via
-//! `ChoiceFollowUp::AttachProtectionFromChosenColor`.
-//! GAP: "Sacrifice this Aura: Target creature gains protection from the chosen
-//! color until end of turn." — the color is the one chosen as the Aura
-//! entered, and a permanent does not remember the color chosen for it. That
-//! ability is left out.
 
-use arcana_core::actions::{ChoiceFollowUp, ChosenColorProtectionExemption};
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration, ProtectionExemption};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::targets::TargetFilter;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
+use arcana_core::registry::{
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
+    CardDefinition, CardRegistry, EntersWithSpec,
 };
+use arcana_core::state::GameState;
+use arcana_core::targets::{TargetChoice, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Floating Shield");
@@ -47,27 +34,43 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_enchant(TargetFilter::Creature)
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_grant,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_enters_with(EntersWithSpec::ChooseColor)
+            .with_static(vec![ContinuousEffect::attached_protection(
+                NULL_OBJECT_ID,
+                ProtectionQuality::ChosenColor,
+                ProtectionExemption::SourceAura,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Sacrifice this Aura: Target creature gains protection from the chosen color until end of turn.".into(),
+                cost: ActivationCost { sacrifice: true, ..ActivationCost::default() },
+                target_requirements: vec![TargetRequirement::target_creature()],
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Battlefield,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: grant_protection,
             }),
     )
 }
 
-fn etb_grant(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Sacrifice this Aura: Target creature gains protection from the
-    // chosen color until end of turn." — a permanent does not remember the
-    // color chosen as it entered, so the ability is left out.
-    vec![Effect::ChooseColor {
-        chooser: trig.controller,
-        follow_up: Box::new(ChoiceFollowUp::AttachProtectionFromChosenColor {
-            source: trig.source,
-            exemption: ChosenColorProtectionExemption::SourceAura,
-        }),
+fn grant_protection(
+    state: &GameState,
+    ctx: &ActivationContext,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    // The Aura was sacrificed for the cost, so its color is last known
+    // information. It has none if it never entered with a choice.
+    let Some(color) = state.object_or_lki(ctx.source).and_then(|aura| aura.chosen_color) else {
+        return Vec::new();
+    };
+    vec![Effect::GrantKeyword {
+        target: *id,
+        keyword: KeywordAbility::Protection(ProtectionQuality::Color(color)),
+        duration: Duration::EndOfTurn,
     }]
 }
