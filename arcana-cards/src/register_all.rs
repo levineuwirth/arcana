@@ -16864,7 +16864,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::ecl::mistmeadow_council::register(reg); n += 1;
     crate::ecl::dawnhand_dissident::register(reg); n += 1;
     crate::ecl::changeling_wayfinder::register(reg); n += 1;
-    crate::ecl::shadow_urchin::register(reg); n += 1;
+    readers.push(crate::ecl::shadow_urchin::register(reg)); n += 1;
     crate::ecl::shinestriker::register(reg); n += 1;
     crate::ecl::disruptor_of_currents::register(reg); n += 1;
     crate::ecl::mudbutton_cursetosser::register(reg); n += 1;
