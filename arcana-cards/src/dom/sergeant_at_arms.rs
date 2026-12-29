@@ -1,17 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sergeant-at-Arms — `{2}{W}` 2/3 Human Soldier.
-//!
-//! * Kicker {2}{W}.
-//! * When this creature enters, if it was kicked, create two 1/1 white
-//!   Soldier creature tokens.
-//!
-//! Kicker is not in the usable KeywordAbility surface (keyword GAP'd) and
-//! there is no "was kicked" intervening-if condition, so the kicker-
-//! conditional ETB is GAP'd: firing the token creation unconditionally would
-//! be a materially wrong card.
+//! Kicker {2}{W}.
+//! When this creature enters, if it was kicked, create two 1/1 white
+//! Soldier creature tokens.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -36,9 +31,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: Kicker {2}{W} — not in the usable KeywordAbility surface.
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{2}{W}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -47,9 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: "if it was kicked" — no "was kicked" intervening-if.
-                intervening_if: None,
-                effect: etb_if_kicked,
+                intervening_if: Some(conditions::it_was_kicked),
+                effect: make_two_soldiers,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -57,12 +53,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_if_kicked(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "if it was kicked, create two 1/1 white Soldier tokens" — kicker
-    //       gate has no condition; firing unconditionally would be wrong.
-    Vec::new()
+fn make_two_soldiers(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let soldier = reg.interner().lookup("Soldier").unwrap_or_default();
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(soldier);
+    let token = TokenDefinition {
+        name: soldier,
+        colors: ColorSet::white(),
+        types: TypeLine::CREATURE.into(),
+        subtypes,
+        power: Some(PtValue::Fixed(1)),
+        toughness: Some(PtValue::Fixed(1)),
+        keywords: vec![],
+        abilities: vec![],
+    };
+    let make = Effect::CreateToken { controller: trig.controller, token };
+    vec![make.clone(), make]
 }

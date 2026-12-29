@@ -4,13 +4,13 @@
 //! "Any player may cast spells as though they had flash.
 //!  Your opponents can't cast spells during your turn."
 //!
-//! Both lines are static rule-altering abilities (timing-permission grants
-//! and a casting restriction). Neither is expressible with the demonstrated
-//! triggered/activated API, so both are GAP'd and only the bones are emitted.
+//! The first line is left out (GAP).
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,7 +32,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: "Any player may cast spells as though they had flash." — static
     // timing-permission grant, not expressible.
-    // GAP: "Your opponents can't cast spells during your turn." — static
-    // casting restriction, not expressible.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::spell_cast_limit(
+            NULL_OBJECT_ID,
+            ObjectFilter::default(),
+            ControllerConstraint::Opponent,
+            0,
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

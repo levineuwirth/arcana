@@ -4,7 +4,7 @@
 //! it triggers and again as it resolves (A1.5ea), and what only looks like
 //! such a clause is checked once.
 
-use arcana_core::actions::{Action, ChoiceResponse};
+use arcana_core::actions::{Action, AdditionalCostPayment, ChoiceResponse};
 use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::combat::{AttackerDeclaration, BlockerDeclaration, DefendingEntity};
@@ -89,6 +89,7 @@ fn registry() -> CardRegistry {
         arcana_cards::bbd::genesis_chamber::register,
         arcana_cards::bbd::sickle_dancer::register,
         arcana_cards::bfz::dominator_drone::register,
+        arcana_cards::c15::kor_sanctifiers::register,
         arcana_cards::c18::blinkmoth_urn::register,
         arcana_cards::chk::gutwrencher_oni::register,
         arcana_cards::clb::scouting_hawk::register,
@@ -96,23 +97,37 @@ fn registry() -> CardRegistry {
         arcana_cards::clu::colossal_majesty::register,
         arcana_cards::clu::thunder_drake::register,
         arcana_cards::clu::turret_ogre::register,
+        arcana_cards::ddf::kor_aeronaut::register,
+        arcana_cards::ddp::heartstabber_mosquito::register,
         arcana_cards::dft::ticket_tortoise::register,
+        arcana_cards::dmu::battlewing_mystic::register,
+        arcana_cards::dmu::bog_badger::register,
+        arcana_cards::dmu::cleaving_skyrider::register,
+        arcana_cards::dmu::elvish_hydromancer::register,
+        arcana_cards::dmu::juniper_order_rootweaver::register,
+        arcana_cards::dmu::phyrexian_warhorse::register,
+        arcana_cards::dom::excavation_elephant::register,
+        arcana_cards::dom::ghitu_chronicler::register,
+        arcana_cards::dom::keldon_overseer::register,
+        arcana_cards::dom::sergeant_at_arms::register,
         arcana_cards::dst::nim_abomination::register,
         arcana_cards::dtk::sabertooth_outrider::register,
         arcana_cards::ecc::oft_nabbed_goat::register,
         arcana_cards::eld::wildwood_tracker::register,
+        arcana_cards::eoc::sprouting_goblin::register,
         arcana_cards::fdn::erudite_wizard::register,
         arcana_cards::fra::edgar_moonlit_sovereign::register,
         arcana_cards::gn2::consul_s_lieutenant::register,
         arcana_cards::grn::runaway_steam_kin::register,
         arcana_cards::inr::apothecary_geist::register,
-        arcana_cards::lcc::zegana_utopian_speaker::register,
-        arcana_cards::mid::celestus_sanctifier::register,
+        arcana_cards::inv::tolarian_emissary::register,
         arcana_cards::lcc::zacama_primal_calamity::register,
+        arcana_cards::lcc::zegana_utopian_speaker::register,
         arcana_cards::lci::geological_appraiser::register,
         arcana_cards::lea::plains::register,
         arcana_cards::m20::agent_of_treachery::register,
         arcana_cards::m21::griffin_aerie::register,
+        arcana_cards::mid::celestus_sanctifier::register,
         arcana_cards::mid::dawnhart_wardens::register,
         arcana_cards::mid::duelcraft_trainer::register,
         arcana_cards::mid::sigardian_savior::register,
@@ -136,6 +151,7 @@ fn registry() -> CardRegistry {
         arcana_cards::tsr::deadly_grub::register,
         arcana_cards::tsr::dunerider_outlaw::register,
         arcana_cards::who::davros_dalek_creator::register,
+        arcana_cards::zen::tempest_owl::register,
         arcana_cards::znc::sygg_river_cutthroat::register,
         arcana_cards::znr::expedition_diviner::register,
     ] {
@@ -1068,4 +1084,143 @@ fn zegana_gives_trample_to_creatures_with_counters() {
     let s = cast(s, &reg, 1, INSTANT);
     let tramples = |id| s.has_keyword(id, &KeywordAbility::Trample);
     assert_eq!([mine, bare, theirs, zegana].map(tramples), [true, false, false, false]);
+}
+
+/// A creature cast with or without its kicker, and what its ability changes.
+struct Kicked {
+    card: &'static str,
+    read: fn(&GameState, &CardRegistry) -> i32,
+    /// `read` once the unkicked and the kicked spell have resolved.
+    after: [i32; 2],
+}
+
+fn on_the_table(s: &GameState, reg: &CardRegistry, name: &str) -> i32 { count_named(s, reg, name) as i32 }
+fn urns(s: &GameState, reg: &CardRegistry) -> i32 { on_the_table(s, reg, "Blinkmoth Urn") }
+fn aeries(s: &GameState, reg: &CardRegistry) -> i32 { on_the_table(s, reg, "Griffin Aerie") }
+fn my_hand(s: &GameState, _: &CardRegistry) -> i32 { hand(s, 0) as i32 }
+fn my_tokens(s: &GameState, _: &CardRegistry) -> i32 {
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token && o.controller == 0).count() as i32
+}
+fn all_with(s: &GameState, keyword: KeywordAbility) -> i32 { with_keyword(s, keyword) }
+
+/// Each is cast onto a table with one of player 1's artifacts, enchantments
+/// and creatures; player 0 holds two spare cards, and has an artifact, an
+/// instant and the creature cards of the game in the graveyard.
+const KICKED: [Kicked; 16] = [
+    Kicked { card: "Battlewing Mystic", read: |s, _| s.zone_count(Zone::Graveyard(0)) as i32, after: [2, 4] },
+    Kicked { card: "Bog Badger", read: |s, _| all_with(s, KeywordAbility::Menace), after: [0, 1] },
+    Kicked { card: "Cleaving Skyrider", read: |s, _| s.players.iter().map(|p| p.life).sum(), after: [40, 40] },
+    Kicked { card: "Elvish Hydromancer", read: my_tokens, after: [0, 1] },
+    Kicked { card: "Excavation Elephant", read: my_hand, after: [2, 3] },
+    Kicked { card: "Ghitu Chronicler", read: my_hand, after: [2, 3] },
+    Kicked { card: "Heartstabber Mosquito", read: |s, _| creatures(s), after: [2, 1] },
+    Kicked { card: "Juniper Order Rootweaver", read: |s, _| all_counters(s), after: [0, 1] },
+    Kicked { card: "Keldon Overseer", read: |s, _| all_with(s, KeywordAbility::Haste), after: [1, 2] },
+    Kicked { card: "Kor Aeronaut", read: |s, _| all_with(s, KeywordAbility::Flying), after: [1, 2] },
+    Kicked { card: "Kor Sanctifiers", read: |s, reg| urns(s, reg) + aeries(s, reg), after: [2, 1] },
+    Kicked { card: "Phyrexian Warhorse", read: my_tokens, after: [0, 1] },
+    Kicked { card: "Sergeant-at-Arms", read: my_tokens, after: [0, 2] },
+    Kicked { card: "Sprouting Goblin", read: my_hand, after: [2, 3] },
+    Kicked { card: "Tempest Owl", read: |s, _| s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_tapped()).count() as i32, after: [0, 3] },
+    Kicked { card: "Tolarian Emissary", read: aeries, after: [1, 0] },
+];
+
+fn creatures(s: &GameState) -> i32 {
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_creature()).count() as i32
+}
+fn all_counters(s: &GameState) -> i32 {
+    s.objects.objects_in_zone(Zone::Battlefield).map(|o| o.count_counters(CounterKind::PlusOnePlusOne) as i32).sum()
+}
+
+/// Player 0 casts `name` from hand with plenty of mana of every color.
+fn cast_kicked(mut s: GameState, reg: &CardRegistry, name: &str, kicked: bool) -> GameState {
+    let id = put(&mut s, reg, 0, Zone::Hand(0), name);
+    for color in [ManaColor::White, ManaColor::Blue, ManaColor::Black, ManaColor::Red, ManaColor::Green] {
+        s.player_mut(0).mana_pool.add_mana(color, 5, 0);
+    }
+    s.priority.give_to(0);
+    act(s, reg, |a| matches!(a, Action::CastSpell { object_id, additional_costs, .. }
+        if *object_id == id && additional_costs.contains(&AdditionalCostPayment::Kicker) == kicked))
+}
+
+/// "When this creature enters, if it was kicked, …": the permanent knows what
+/// was paid for the spell it was (CR 400.7d).
+#[test]
+fn a_kicked_creature_knows_that_it_was_kicked() {
+    let reg = registry();
+    for c in &KICKED {
+        for kicked in [false, true] {
+            let what = format!("{}, kicked: {kicked}", c.card);
+            let mut s = table(&reg);
+            puts(&mut s, &reg, 1, &["Blinkmoth Urn", "Griffin Aerie"]);
+            let theirs = put(&mut s, &reg, 1, Zone::Battlefield, CREATURE);
+            for _ in 0..2 { put(&mut s, &reg, 0, Zone::Hand(0), CREATURE); }
+            for name in ["Blinkmoth Urn", INSTANT] { put(&mut s, &reg, 0, Zone::Graveyard(0), name); }
+            for name in ["Desert", "Plains"] { put(&mut s, &reg, 0, Zone::Library(0), name); }
+            let s = cast_kicked(s, &reg, c.card, kicked);
+            let s = pass_until(s, &reg, |s| s.pending_choice.is_some() || ability_waits(s) || s.stack_is_empty());
+            // Player 1's creature is the only target where it can be.
+            let at_theirs = legal_actions(&s, &reg).into_iter().find(|a| c.card != "Tempest Owl" && matches!(a,
+                Action::SubmitResolutionChoice { response: ChoiceResponse::ChooseTargets { selection }, .. }
+                    if selection.targets.len() == 1 && selection.targets[0].object_id() == Some(theirs)));
+            let s = match at_theirs { Some(a) => engine::step(s, a, &reg).0, None => s };
+            let s = decide_until(s, &reg, true, |s| ability_waits(s) || s.stack_is_empty());
+            assert_eq!(ability_waits(&s), kicked, "{what}");
+            let s = accept_all(s, &reg);
+            assert_eq!((c.read)(&s, &reg), c.after[usize::from(kicked)], "{what}");
+        }
+    }
+}
+
+/// A permanent that was not a kicked spell was not kicked: put onto the
+/// battlefield, returned to it, or made as a copy of one that was.
+#[test]
+fn only_the_kicked_spell_makes_a_kicked_permanent() {
+    let reg = registry();
+    let name = "Sergeant-at-Arms";
+    let mut s = table(&reg);
+    enters(&mut s, &reg, 0, name);
+    let s = resolve_all(announce(s, &reg, 1, INSTANT), &reg);
+    assert_eq!(my_tokens(&s, &reg), 0, "put onto the battlefield");
+
+    let mut s = resolve_all(cast_kicked(table(&reg), &reg, name, true), &reg);
+    assert_eq!(my_tokens(&s, &reg), 2);
+    let card = reg.card_id_by_name(name).unwrap();
+    let id = s.objects.objects_in_zone(Zone::Battlefield).find(|o| o.card_id == card).unwrap().id;
+    assert!(s.spell_was_kicked(id));
+    let gone = s.move_object_to_zone(id, Zone::Exile, MoveCause::SpellResolution).unwrap();
+    let back = s.move_object_to_zone(gone, Zone::Battlefield, MoveCause::SpellResolution).unwrap();
+    assert!(!s.spell_was_kicked(back));
+    let s = resolve_all(announce(s, &reg, 1, INSTANT), &reg);
+    assert_eq!(my_tokens(&s, &reg), 2, "exiled and returned");
+
+    // Elvish Hydromancer may copy itself. The token was not kicked.
+    let s = cast_kicked(table(&reg), &reg, "Elvish Hydromancer", true);
+    let s = resolve_all(s, &reg);
+    assert_eq!(my_tokens(&s, &reg), 1, "one copy, which makes no other");
+    assert!(s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).all(|o| !s.spell_was_kicked(o.id)));
+}
+
+/// The condition is asked again as the ability resolves, of the creature as it
+/// last was. Cleaving Skyrider counts the attackers there are by then.
+#[test]
+fn a_dead_kicked_creature_was_still_kicked() {
+    let reg = registry();
+    let s = cast_kicked(table(&reg), &reg, "Sergeant-at-Arms", true);
+    let mut s = until_triggered(s, &reg);
+    let id = s.objects.objects_in_zone(Zone::Battlefield).next().unwrap().id;
+    dies(&mut s, id);
+    assert_eq!(my_tokens(&resolve_all(s, &reg), &reg), 2);
+
+    let mut s = table(&reg);
+    let two = [CREATURE; 2].map(|name| put(&mut s, &reg, 0, Zone::Battlefield, name));
+    let s = attack(s, &reg, &two);
+    let s = cast_kicked(s, &reg, "Cleaving Skyrider", true);
+    let life: i32 = s.players.iter().map(|p| p.life).sum();
+    let s = pass_until(s, &reg, ability_waits);
+    let s = pass_until(s, &reg, |s| s.stack_is_empty());
+    let dealt = life - s.players.iter().map(|p| p.life).sum::<i32>()
+        + s.objects.objects_in_zone(Zone::Battlefield).map(|o| o.damage_marked as i32).sum::<i32>()
+        + 2 * s.objects.iter().filter(|o| matches!(o.zone, Zone::Graveyard(_))).count() as i32;
+    assert_eq!(dealt, 2, "two attackers");
 }

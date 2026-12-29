@@ -1,13 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Juniper Order Rootweaver — `{1}{W}` 2/2 white Human Druid.
-//!
-//! GAP (keyword): Kicker {G} — Kicker is not in the usable KeywordAbility surface,
-//!   so the "was kicked" precondition on the ETB trigger cannot be gated.
-//! When this creature enters, [if it was kicked,] put a +1/+1 counter on target
-//!   creature you control.
+//! Kicker {G}.
+//! When this creature enters, if it was kicked, put a +1/+1 counter on
+//! target creature you control.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -38,7 +37,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{G}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -46,8 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            // GAP: "if it was kicked" — no kicked precondition predicate; fires unconditionally.
-            intervening_if: None,
+            intervening_if: Some(conditions::it_was_kicked),
             effect: etb_counter,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,

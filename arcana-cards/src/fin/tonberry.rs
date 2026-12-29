@@ -7,14 +7,12 @@
 //!
 //! "Enters tapped with a stun counter" is modeled as an ETB trigger that
 //! taps this creature and adds a stun counter (close to the printed
-//! enters-with modifier). The conditional static "during your turn, has
-//! first strike and deathtouch" has no conditional keyword-grant effect
-//! in this card class — GAP'd. "Chef's Knife" is an ability-word label,
-//! not a usable keyword.
+//! enters-with modifier). "Chef's Knife" is an ability-word label.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -43,7 +41,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Deathtouch),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,
@@ -53,9 +64,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: Vec::new(),
         }),
     )
-    // GAP: "Chef's Knife — During your turn, this creature has first
-    // strike and deathtouch" — a turn-conditional keyword static with no
-    // conditional keyword-grant effect in this card class.
 }
 
 fn enters_tapped_with_stun(

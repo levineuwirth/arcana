@@ -30,6 +30,8 @@ pub(crate) struct BattlefieldEntry {
     pub transformed: bool,
     pub counters: Vec<(CounterKind, u32)>,
     pub colors_spent: Option<ColorSet>,
+    /// The spell that became this permanent was kicked (CR 702.33d).
+    pub kicked: bool,
     /// The answer to the entry's [`EntryDecision::Color`].
     pub chosen_color: Option<Color>,
     pub attached_to: Option<ObjectId>,
@@ -63,6 +65,7 @@ impl BattlefieldEntry {
             transformed: false,
             counters: Vec::new(),
             colors_spent: None,
+            kicked: false,
             chosen_color: None,
             attached_to: None,
             was_cast: false,
@@ -498,6 +501,7 @@ impl GameState {
         if let Some(colors) = request.colors_spent {
             obj.colors_paid = colors;
         }
+        obj.kicked = request.kicked;
         obj.chosen_color = request.chosen_color;
         if request.face_down {
             obj.status.face_down = true;

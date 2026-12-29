@@ -640,8 +640,9 @@ pub struct GameObject {
     /// object behind as last known information under its stack id, and
     /// "when you cast this spell, if it was kicked" still reads it there.
     /// Read it with [`crate::state::GameState::spell_was_kicked`]. Cleared
-    /// by [`Self::reset_on_zone_change`]: what the spell became is a new
-    /// object, and resolution reads the stack entry.
+    /// by [`Self::reset_on_zone_change`], and written again on the permanent
+    /// the spell becomes, whose abilities can ask about it (CR 400.7d). Not
+    /// a copiable value: a copy of a kicked permanent was not kicked.
     #[serde(default)]
     pub kicked: bool,
     /// CR 613.7 — this permanent's timestamp, from the shared clock
@@ -940,7 +941,8 @@ impl GameObject {
         self.colors_paid = ColorSet::new();
         // The color was chosen for the old object (CR 400.7, 607.2d).
         self.chosen_color = None;
-        // Kicked is a fact about one spell (CR 702.33d).
+        // Kicked is a fact about one spell (CR 702.33d). The entry writes it
+        // again on the permanent a kicked spell becomes.
         self.kicked = false;
         // Control-changing effects applied to the old object only.
         self.base_controller = None;

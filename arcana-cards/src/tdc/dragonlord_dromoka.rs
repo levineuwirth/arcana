@@ -3,13 +3,14 @@
 //! Dragonlord Dromoka — `{4}{G}{W}` 5/7 Legendary Elder Dragon.
 //! Flying, lifelink.
 //! GAP: "This spell can't be countered." — a static cast property.
-//! GAP: "Your opponents can't cast spells during your turn." — a static
-//! casting restriction; not expressible as a triggered/activated ability.
+//! Your opponents can't cast spells during your turn.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,5 +32,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Flying, KeywordAbility::Lifelink],
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::spell_cast_limit(
+            NULL_OBJECT_ID,
+            ObjectFilter::default(),
+            ControllerConstraint::Opponent,
+            0,
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

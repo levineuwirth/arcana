@@ -1,11 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Duelist of Deep Faith — `{1}{W}` 2/2 Phyrexian Soldier with Toxic 1.
-//! During your turn, this creature has first strike. (conditional static — GAP'd)
+//! During your turn, this creature has first strike.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -29,7 +30,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "During your turn, this creature has first strike" — a conditional continuous
-    //      static, not a triggered/activated ability.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

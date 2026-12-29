@@ -6,19 +6,14 @@
 //! * During your turn, this creature has first strike.
 //! * During your turn, creatures you control with +1/+1 counters on
 //!   them have first strike.
-//!
-//! Implemented: the bones only (3/3 Human Knight).
-//!
-//! GAP: both lines are turn-conditional static continuous abilities
-//! ("during your turn, … has first strike") — neither a keyword on the
-//! base characteristics (the grant is conditional on the active player)
-//! nor any triggered/activated ability, and the engine exposes no
-//! conditional-static representation here, so both are omitted.
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Inspiring Paladin");
@@ -37,5 +32,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(3)),
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+            Duration::WhileControllerTurn,
+        ),
+    ]).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            ObjectFilter {
+                has_counter: Some(CounterKind::PlusOnePlusOne),
+                ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+            },
+            KeywordAbility::FirstStrike,
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }
