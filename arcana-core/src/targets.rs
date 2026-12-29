@@ -958,23 +958,27 @@ impl ObjectFilter {
         self
     }
 
-    /// Builder: require type bits.
+    // The builders for types, supertypes and colors add up: each call keeps
+    // what the calls before it said.
+
+    /// Builder: require type bits, and those already required. "Artifact
+    /// creature" = `creature().with_types(TypeLine::ARTIFACT.into())`.
     pub fn with_types(mut self, tl: TypeLine) -> Self {
-        self.types = Some(tl);
+        self.types = Some(self.types.unwrap_or_default() | tl);
         self
     }
 
     /// Builder: require at least one of the given type bits (OR).
     /// E.g. `with_types_any(INSTANT | SORCERY)` for Young Pyromancer-
-    /// style "instant or sorcery" triggers.
+    /// style "instant or sorcery" triggers. A second call widens the choice.
     pub fn with_types_any(mut self, tl: TypeLine) -> Self {
-        self.types_any = Some(tl);
+        self.types_any = Some(self.types_any.unwrap_or_default() | tl);
         self
     }
 
-    /// Builder: exclude type bits.
+    /// Builder: exclude type bits, and those already excluded.
     pub fn without_types(mut self, tl: TypeLine) -> Self {
-        self.not_types = Some(tl);
+        self.not_types = Some(self.not_types.unwrap_or_default() | tl);
         self
     }
 
@@ -986,7 +990,7 @@ impl ObjectFilter {
 
     /// Builder: require a color mask (all listed colors must be present).
     pub fn with_colors(mut self, colors: ColorSet) -> Self {
-        self.colors = Some(colors);
+        self.colors = Some(self.colors.unwrap_or_default() | colors);
         self
     }
 
@@ -1078,19 +1082,19 @@ impl ObjectFilter {
     /// Builder: require supertype bits (AND). "Legendary creature" =
     /// `creature().with_supertypes(SupertypeSet(SupertypeSet::LEGENDARY))`.
     pub fn with_supertypes(mut self, st: SupertypeSet) -> Self {
-        self.supertypes = Some(st);
+        self.supertypes = Some(SupertypeSet(self.supertypes.unwrap_or_default().0 | st.0));
         self
     }
     /// Builder: forbid supertype bits. "nonlegendary creature" =
     /// `creature().without_supertypes(SupertypeSet(SupertypeSet::LEGENDARY))`.
     pub fn without_supertypes(mut self, st: SupertypeSet) -> Self {
-        self.not_supertypes = Some(st);
+        self.not_supertypes = Some(SupertypeSet(self.not_supertypes.unwrap_or_default().0 | st.0));
         self
     }
     /// Builder: exclude a color ("nonblack creature" =
     /// `creature().without_colors(ColorSet::black())`).
     pub fn without_colors(mut self, colors: ColorSet) -> Self {
-        self.not_colors = Some(colors);
+        self.not_colors = Some(self.not_colors.unwrap_or_default() | colors);
         self
     }
     /// Builder: require a keyword (AND if called repeatedly). "creature
@@ -2072,6 +2076,25 @@ mod tests {
         // "noncreature" — exclude CREATURE bit
         let f = ObjectFilter::new().without_types(TypeLine::CREATURE.into());
         assert!(!f.matches(s.objects.get(c_id).unwrap(), &s, 0));
+    }
+
+    /// A second call of a type, supertype or color builder keeps the first.
+    #[test]
+    fn object_filter_builders_add_up() {
+        let [a, c, l] = [TypeLine::ARTIFACT, TypeLine::CREATURE, TypeLine::LAND].map(TypeLine);
+        let (w, u) = (ColorSet::white(), ColorSet::blue());
+        let [basic, legendary] = [SupertypeSet::BASIC, SupertypeSet::LEGENDARY].map(SupertypeSet);
+        let f = ObjectFilter::creature().with_types(a)
+            .with_types_any(a).with_types_any(l)
+            .without_types(l).without_types(c)
+            .with_colors(w).with_colors(u)
+            .without_colors(u).without_colors(w)
+            .with_supertypes(basic).with_supertypes(legendary)
+            .without_supertypes(legendary).without_supertypes(basic);
+        assert_eq!((f.types, f.types_any, f.not_types), (Some(a | c), Some(a | l), Some(l | c)));
+        assert_eq!((f.colors, f.not_colors), (Some(w | u), Some(w | u)));
+        let both = Some(SupertypeSet(SupertypeSet::BASIC | SupertypeSet::LEGENDARY));
+        assert_eq!((f.supertypes, f.not_supertypes), (both, both));
     }
 
     #[test]
