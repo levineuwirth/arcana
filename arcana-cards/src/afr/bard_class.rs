@@ -13,12 +13,10 @@
 //!
 //! Level 3 ({3}{R}{G}): Whenever you cast a legendary spell, exile the top
 //! two cards of your library. You may play them this turn.
-//! GAP: "exile and may play this turn" (impulse-exile) is not in the Effect
-//! catalog; the trigger is wired but its body returns Vec::new().
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry, EntersWithSpec,
@@ -130,12 +128,7 @@ fn level_up_to_3(
     }]
 }
 
-fn legendary_spell_cast(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "exile the top two cards of your library; you may play them this
-    // turn" (impulse-exile) is not in the Effect catalog.
-    Vec::new()
+/// "Exile the top two cards of your library. You may play them this turn."
+fn legendary_spell_cast(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ExileTopMayPlay { player: trig.controller, count: 2, until: PlayUntil::EndOfTurn }]
 }

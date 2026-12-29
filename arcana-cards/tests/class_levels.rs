@@ -188,14 +188,17 @@ fn at_level(mut s: GameState, card: CardId, level: u32) -> (GameState, ObjectId)
 /// Play a turn cycle in which everything happens that a Class waits for, and
 /// see which of its triggered abilities go on the stack.
 fn triggered(mut s: GameState, class: ObjectId) -> BTreeSet<TriggerId> {
-    let wurm = put(&mut s, "Craw Wurm", Zone::Battlefield, 0);
+    let attackers = ["Craw Wurm", "Grizzly Bears"].map(|name| put(&mut s, name, Zone::Battlefield, 0));
+    let leaves = put(&mut s, "Grizzly Bears", Zone::Battlefield, 0);
+    s.objects.get_mut(leaves).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1);
+    Effect::ReturnToHand { target: leaves }.execute(&mut s);
     let mine = put(&mut s, "Bonesplitter", Zone::Battlefield, 0);
     let theirs = put(&mut s, "Bonesplitter", Zone::Battlefield, 1);
     put(&mut s, "Forest", Zone::Hand(0), 0);
     Effect::Discard { player: 0, count: 1, choice: DiscardChoice::Random }.execute(&mut s);
     let spells = ["Lightning Bolt", "Isamaru, Hound of Konda", "Bonesplitter"].map(|name| put(&mut s, name, Zone::Hand(0), 0));
     Effect::GainLife { player: 0, amount: 1 }.execute(&mut s);
-    Effect::LoseLife { player: 1, amount: 1 }.execute(&mut s);
+    for player in [0, 1] { Effect::LoseLife { player, amount: 1 }.execute(&mut s); }
     Effect::SacrificePermanent { target: mine }.execute(&mut s);
     Effect::DestroyPermanent { target: theirs }.execute(&mut s);
     let mut seen = BTreeSet::new();
@@ -208,7 +211,7 @@ fn triggered(mut s: GameState, class: ObjectId) -> BTreeSet<TriggerId> {
         if s.stack_is_empty() && s.pending_choice.is_none() && s.turn.turn_number == 3 { mana(&mut s); }
         let legal = legal_actions(&s, registry());
         let next = if s.turn.active_player == 0 && legal.iter().any(|a| matches!(a, Action::DeclareAttackers { .. })) {
-            Action::DeclareAttackers { attackers: vec![AttackerDeclaration { attacker: wurm, defending: DefendingEntity::Player(1) }] }
+            Action::DeclareAttackers { attackers: attackers.map(|attacker| AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) }).to_vec() }
         } else {
             legal.iter().find(|a| s.stack_is_empty() && matches!(a, Action::CastSpell { object_id, .. } if spells.contains(object_id)))
                 .or_else(|| legal.iter().find(|a| a.is_pass()))
@@ -240,9 +243,9 @@ fn a_class_has_the_triggers_of_its_level() {
             }
         }
     }
-    assert_eq!(gates, 22);
+    assert_eq!(gates, 31);
     // Nothing else has levels.
-    assert_eq!(registry().iter().filter(|(_, def)| !def.trigger_levels.is_empty()).count(), 17);
+    assert_eq!(registry().iter().filter(|(_, def)| !def.trigger_levels.is_empty()).count(), 24);
 }
 
 /// A Class that leaves with what its ability waits for looks back at the

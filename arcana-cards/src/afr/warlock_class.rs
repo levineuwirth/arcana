@@ -23,7 +23,7 @@ use arcana_core::registry::{
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
@@ -113,7 +113,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_trigger_level(2, 3),
+            .with_trigger_level(2, 3)
+            // "When this Class becomes level 2"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 3,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(2),
+                },
+                intervening_if: None,
+                effect: on_become_level_2,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
@@ -130,25 +144,17 @@ fn end_step_level1(
         .collect()
 }
 
-/// Level 2 activation: add a Level counter and look at top 3 cards.
+/// Level 2 activation: add a Level counter.
 fn level_up_to_2(
     _state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![
-        Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        },
-        Effect::DigTopN {
-            player: ctx.controller,
-            count: 3,
-            filter: None,
-            rest: DigRest::Graveyard,
-        },
-    ]
+    vec![Effect::AddCounters {
+        target: ctx.source,
+        kind: CounterKind::Level,
+        count: 1,
+    }]
 }
 
 /// Level 3 activation: add a Level counter.
@@ -177,4 +183,10 @@ fn end_step_level3(
             (lost > 0).then_some(Effect::LoseLife { player: opp, amount: lost })
         })
         .collect()
+}
+
+/// "Look at the top three cards of your library. Put one of them into your
+/// hand and the rest into your graveyard."
+fn on_become_level_2(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DigTopN { player: trig.controller, count: 3, filter: None, rest: DigRest::Graveyard }]
 }

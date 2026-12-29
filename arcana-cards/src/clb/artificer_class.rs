@@ -11,9 +11,6 @@
 //! GAP: Level 1 "first artifact spell you cast each turn costs {1} less" is a
 //!   cost-reduction continuous effect not expressible with install-on-level-up
 //!   (no ContinuousEffect builder for cost reduction).
-//! GAP: Level 3 "at the beginning of your end step, create a token that's a copy
-//!   of target artifact you control" is a triggered ability installed on level-up
-//!   that requires targeting from a triggered context; not yet expressible.
 
 use arcana_core::effects::{Effect, RevealDest, DigRest};
 use arcana_core::mana::ManaCost;
@@ -23,8 +20,13 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
+};
+use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Artificer Class");
@@ -47,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::Level,
                 count: 1,
             })
-            // Level 2: {1}{U} — reveal until artifact, put it in hand.
+            // Level 2: {1}{U}
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{U}: Level 2".into(),
                 cost: ActivationCost {
@@ -63,7 +65,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: level_up_to_2,
             })
-            // Level 3: {5}{U} — at beginning of your end step, copy target artifact.
+            // Level 3: {5}{U}
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{5}{U}: Level 3".into(),
                 cost: ActivationCost {
@@ -78,49 +80,85 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: false,
                 face_gate: None,
                 effect: level_up_to_3,
-            }),
+            })
+            // "When this Class becomes level 2"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(2),
+                },
+                intervening_if: None,
+                effect: on_become_level_2,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            // Level 3: "At the beginning of your end step"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::StepBegins {
+                    step: Step::End,
+                    whose: ControllerConstraint::You,
+                },
+                intervening_if: None,
+                effect: on_end_step,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::new()
+                            .with_types(TypeLine::ARTIFACT.into())
+                            .controlled_by(ControllerConstraint::You),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            })
+            .with_trigger_level(2, 3),
     )
 }
 
-/// Level 2: add Level counter + reveal until artifact card, put it in hand.
 fn level_up_to_2(
     _state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let artifact_filter = ObjectFilter::new().with_types(TypeLine::ARTIFACT.into());
-    vec![
-        Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        },
-        Effect::RevealUntil {
-            player: ctx.controller,
-            filter: artifact_filter,
-            found_dest: RevealDest::Hand,
-            rest: DigRest::BottomRandom,
-            max_reveal: None,
-        },
-    ]
-}
-
-/// Level 3: add Level counter. "At the beginning of your end step, create a
-/// token that's a copy of target artifact you control" is a triggered ability
-/// installed on level-up; not expressible with the current install-on-level-up
-/// builders (which only support anthem/keyword-anthem).
-/// GAP: copy-artifact end-step trigger not modeled.
-fn level_up_to_3(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "At the beginning of your end step, create a token that's a copy of
-    // target artifact you control" — install-on-level-up does not support
-    // triggered-ability installation; deferred.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
         count: 1,
     }]
+}
+
+fn level_up_to_3(
+    _state: &GameState,
+    ctx: &ActivationContext,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::AddCounters {
+        target: ctx.source,
+        kind: CounterKind::Level,
+        count: 1,
+    }]
+}
+
+/// "Reveal cards from the top of your library until you reveal an artifact
+/// card. Put that card into your hand and the rest on the bottom of your
+/// library in a random order."
+fn on_become_level_2(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::RevealUntil {
+        player: trig.controller,
+        filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
+        found_dest: RevealDest::Hand,
+        rest: DigRest::BottomRandom,
+        max_reveal: None,
+    }]
+}
+
+/// "Create a token that's a copy of target artifact you control."
+fn on_end_step(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new() };
+    vec![Effect::CopyPermanent { target: *id }]
 }

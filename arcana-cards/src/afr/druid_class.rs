@@ -9,12 +9,11 @@
 //! Level 3 ({4}{G}): When this Class becomes level 3, target land you control becomes a creature
 //!   with haste and "This creature's power and toughness are each equal to the number of lands you
 //!   control." It's still a land.
-//!   GAP: per-level granted ability deferred (continuous-effect engine subsystem) — dynamic P/T
-//!   equal to lands controlled and land-becomes-creature cannot be expressed with current API.
 //! Keyword note: Landfall is not a keyword in the engine keyword list; the Landfall trigger is
 //!   modeled as a ZoneChange triggered ability.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, Layer};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -22,11 +21,11 @@ use arcana_core::registry::{
     EntersWithSpec,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::state::GameState;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -100,6 +99,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: level_up_to_3,
             })
+            // "When this Class becomes level 3"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(3),
+                },
+                intervening_if: None,
+                effect: on_become_level_3,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::new()
+                            .with_types(TypeLine::LAND.into())
+                            .controlled_by(ControllerConstraint::You),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            }),
     )
 }
 
@@ -117,10 +138,26 @@ fn level_up_to_2(_state: &GameState, ctx: &arcana_core::registry::ActivationCont
 }
 
 fn level_up_to_3(_state: &GameState, ctx: &arcana_core::registry::ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: per-level granted ability deferred (continuous-effect engine subsystem)
-    // "Target land you control becomes a creature with haste and dynamic P/T equal to lands
-    // controlled" — land-becomes-creature with dynamic P/T is not expressible with current API.
     vec![
         Effect::AddCounters { target: ctx.source, kind: CounterKind::Level, count: 1 },
+    ]
+}
+
+/// "Target land you control becomes a creature with haste and 'This creature's
+/// power and toughness are each equal to the number of lands you control.'
+/// It's still a land." The ability it is given is not characteristic-defining
+/// (CR 604.3a), so it sets power and toughness in layer 7b.
+fn on_become_level_3(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new() };
+    let lands = ObjectFilter::new().with_types(TypeLine::LAND.into()).controlled_by(ControllerConstraint::You);
+    vec![
+        Effect::AddType { target: *id, types: TypeLine::CREATURE.into(), duration: Duration::Permanent },
+        Effect::GrantKeyword { target: *id, keyword: KeywordAbility::Haste, duration: Duration::Permanent },
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect {
+                layer: Layer::L7bPTSetting,
+                ..ContinuousEffect::self_pt_from_match(*id, lands, Duration::Permanent)
+            },
+        },
     ]
 }

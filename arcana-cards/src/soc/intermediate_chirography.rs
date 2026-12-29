@@ -14,22 +14,21 @@
 //! create a 2/1 white and black Inkling creature token with flying. (Equipment, Auras you
 //! control, and counters are modifications.)
 //!
-//! GAP: Level 2 per-level ability "Whenever you lose life for the first time each turn, put a
-//! +1/+1 counter on target creature you control" — not a P/T or keyword anthem; continuous-effect
-//! engine subsystem deferred. Level-up activation modeled; static ability not installed.
-//! GAP: Level 3 per-level ability "At the beginning of each end step, if a modified creature
-//! died under your control this turn, create a 2/1 white and black Inkling creature token with
-//! flying" — not a P/T or keyword anthem; "modified creature" predicate not expressible;
-//! continuous-effect engine subsystem deferred. Level-up activation modeled; static not installed.
+//! GAP: the level 3 ability. A creature that has died is not known to have been
+//! modified by an Aura its controller controlled.
 //! Level 1 ETB token creation is modeled via a triggered ability (ETB).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationCost, ActivationZone, CardDefinition, CardRegistry,
     EntersWithSpec,
 };
+use arcana_core::script;
+use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -70,6 +69,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            // Level 2: "Whenever you lose life for the first time each turn"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(first_life_lost),
+                intervening_if: None,
+                effect: on_first_life_lost,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::OncePerTurn,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::You)),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            })
+            .with_trigger_level(2, 2)
             // Level 2 activation: {1}{B}, requires level >= 1.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{B}: Level 2.".into(),
@@ -125,7 +139,7 @@ fn make_inkling_token(controller: arcana_core::types::PlayerId, reg: &CardRegist
 }
 
 fn etb_create_inkling(
-    _state: &arcana_core::state::GameState,
+    _state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -133,13 +147,10 @@ fn etb_create_inkling(
 }
 
 fn level_up_to_2(
-    _state: &arcana_core::state::GameState,
+    _state: &GameState,
     ctx: &arcana_core::registry::ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Level 2 per-level granted ability "Whenever you lose life for the first time each
-    // turn, put a +1/+1 counter on target creature you control" — not a P/T or keyword anthem;
-    // continuous-effect engine subsystem deferred.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
@@ -148,17 +159,31 @@ fn level_up_to_2(
 }
 
 fn level_up_to_3(
-    _state: &arcana_core::state::GameState,
+    _state: &GameState,
     ctx: &arcana_core::registry::ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: Level 3 per-level granted ability "At the beginning of each end step, if a modified
-    // creature died under your control this turn, create a 2/1 white and black Inkling creature
-    // token with flying" — not a P/T or keyword anthem; continuous-effect engine subsystem
-    // deferred.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
         count: 1,
     }]
+}
+
+/// "Whenever you lose life for the first time each turn." The ability
+/// triggers once a turn, so what is left to ask is whether you lost life this
+/// turn before the Class had it: then the first time has passed.
+fn first_life_lost(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else { return false };
+    let lost = |e: &GameEvent| matches!(e, GameEvent::LifeLost { player, .. } if *player == you);
+    let events = script::this_turn_events(state);
+    let since = events.iter().position(|e| matches!(e,
+        GameEvent::CounterAdded { object_id, kind: CounterKind::Level, before: 1, .. } if *object_id == source)).unwrap_or(0);
+    lost(event) && !events[..since].iter().any(lost)
+}
+
+/// "Put a +1/+1 counter on target creature you control."
+fn on_first_life_lost(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new() };
+    vec![Effect::AddCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 }]
 }

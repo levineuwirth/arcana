@@ -10,11 +10,6 @@
 //! The level-1 ETB token is installed from a SelfEntersBattlefield trigger
 //! (the base ability is on as soon as the Class enters).
 //!
-//! GAP: Level 2's granted triggered ability ("Whenever you attack, put a
-//!      +1/+1 counter on target attacking creature") is not a P/T or keyword
-//!      anthem, so it is per-level granted-ability continuous-effect engine
-//!      debt — the install-on-level-up builders only cover anthems. The
-//!      level-up cost and Level-2 precondition are modeled faithfully.
 //! GAP: Level 3's statics ("look at the top card of your library any time",
 //!      "cast creature spells from the top of your library") are per-level
 //!      granted abilities deferred (continuous-effect engine subsystem).
@@ -27,8 +22,9 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    you_attack, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
     CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
@@ -63,6 +59,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            // Level 2: "Whenever you attack"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::Custom(you_attack),
+                intervening_if: None,
+                effect: on_attack,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            })
+            .with_trigger_level(2, 2)
             // Level 2: {1}{G}
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{G}: Level 2".into(),
@@ -126,4 +137,10 @@ fn level_up(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) ->
         kind: CounterKind::Level,
         count: 1,
     }]
+}
+
+/// "Put a +1/+1 counter on target attacking creature."
+fn on_attack(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new() };
+    vec![Effect::AddCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 }]
 }

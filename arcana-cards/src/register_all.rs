@@ -11385,13 +11385,13 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::afr::gretchen_titchwillow::register(reg); n += 1;
     crate::afr::rogue_class::register(reg); n += 1;
     crate::afr::a_druid_class::register(reg); n += 1;
-    crate::afr::sorcerer_class::register(reg); n += 1;
+    readers.push(crate::afr::sorcerer_class::register(reg)); n += 1;
     crate::afr::bard_class::register(reg); n += 1;
     crate::afr::wizard_class::register(reg); n += 1;
     crate::afr::barbarian_class::register(reg); n += 1;
     crate::afr::monk_class::register(reg); n += 1;
     crate::afr::a_wizard_class::register(reg); n += 1;
-    crate::afr::a_sorcerer_class::register(reg); n += 1;
+    readers.push(crate::afr::a_sorcerer_class::register(reg)); n += 1;
     crate::afr::cleric_class::register(reg); n += 1;
     crate::afr::fighter_class::register(reg); n += 1;
     crate::afr::paladin_class::register(reg); n += 1;
@@ -11899,7 +11899,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::blb::builder_s_talent::register(reg); n += 1;
     crate::blb::bandit_s_talent::register(reg); n += 1;
     crate::blb::blacksmith_s_talent::register(reg); n += 1;
-    crate::blb::gossip_s_talent::register(reg); n += 1;
+    readers.push(crate::blb::gossip_s_talent::register(reg)); n += 1;
     crate::blb::wick_s_patrol::register(reg); n += 1;
     crate::blb::jolly_gerbils::register(reg); n += 1;
     crate::blb::harnesser_of_storms::register(reg); n += 1;

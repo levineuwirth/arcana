@@ -6,8 +6,6 @@
 //! Level 2 ({1}{R}): Whenever you discard a card, this Class deals 2 damage to each opponent.
 //! Level 3 ({1}{R}): When this Class becomes level 3, search your library for a card,
 //!   put it into your hand, shuffle, then discard a card at random.
-//!
-//! GAP: Level 3 "when this becomes level 3" — modeled as effect in level-up-to-3 activation.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{DiscardChoice, Effect};
@@ -22,7 +20,7 @@ use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -102,6 +100,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: false,
                 face_gate: None,
                 effect: level_up_to_3,
+            })
+            // "When this Class becomes level 3"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 3,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(3),
+                },
+                intervening_if: None,
+                effect: on_become_level_3,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
@@ -154,23 +166,18 @@ fn level_up_to_3(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // When this Class becomes level 3, search for a card, put into hand, shuffle,
-    // then discard a card at random.
+    vec![Effect::AddCounters {
+        target: ctx.source,
+        kind: CounterKind::Level,
+        count: 1,
+    }]
+}
+
+/// "Search your library for a card, put it into your hand, shuffle, then
+/// discard a card at random."
+fn on_become_level_3(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     vec![
-        Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        },
-        Effect::TutorToHand {
-            player: ctx.controller,
-            filter: ObjectFilter::new(),
-            reveal: false,
-        },
-        Effect::Discard {
-            player: ctx.controller,
-            count: 1,
-            choice: DiscardChoice::Random,
-        },
+        Effect::TutorToHand { player: trig.controller, filter: ObjectFilter::new(), reveal: false },
+        Effect::Discard { player: trig.controller, count: 1, choice: DiscardChoice::Random },
     ]
 }

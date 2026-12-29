@@ -652,6 +652,17 @@ pub fn another_creature_of_yours_entered_from_a_graveyard(
             source, s.controller))
 }
 
+/// "Whenever you attack": matches the declaration of attackers itself, if one
+/// or more creatures you control are in it, so the ability triggers once for
+/// all of them (CR 508.3d). A creature put onto the battlefield attacking was
+/// not declared. "Whenever a creature you control attacks" is
+/// [`TriggerCondition::CreatureAttacks`]. For [`TriggerCondition::Custom`].
+pub fn you_attack(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    let GameEvent::AttacksDeclared { attackers } = event else { return false };
+    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else { return false };
+    attackers.iter().any(|a| state.object_or_lki(a.attacker).is_some_and(|o| o.controller == you))
+}
+
 /// "Whenever one or more [filter] attack a player": is `event` the first
 /// attack of this declaration by one of [filter] on that player? The ability
 /// then triggers once for each player attacked, however many attack them, and

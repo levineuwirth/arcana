@@ -19,7 +19,7 @@ use arcana_core::registry::{
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -91,6 +91,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_instant_speed: false,
                 face_gate: None,
                 effect: level_up_to_3,
+            })
+            // "When this Class becomes level 2"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(2),
+                },
+                intervening_if: None,
+                effect: on_become_level_2,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
@@ -114,18 +128,11 @@ fn level_up_to_2(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // When this Class becomes level 2, draw two cards.
-    vec![
-        Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        },
-        Effect::DrawCards {
-            player: ctx.controller,
-            count: 2,
-        },
-    ]
+    vec![Effect::AddCounters {
+        target: ctx.source,
+        kind: CounterKind::Level,
+        count: 1,
+    }]
 }
 
 fn level_up_to_3(
@@ -140,4 +147,9 @@ fn level_up_to_3(
         kind: CounterKind::Level,
         count: 1,
     }]
+}
+
+/// "Draw two cards."
+fn on_become_level_2(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 2 }]
 }
