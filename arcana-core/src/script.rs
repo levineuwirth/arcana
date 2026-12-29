@@ -408,7 +408,7 @@ pub fn life(state: &GameState, player: PlayerId) -> i32 {
 // turn", "[player] drew/discarded a card this turn", and similar.
 
 /// Slice of `state.event_log` covering only the current turn.
-fn this_turn_events(state: &GameState) -> &[crate::events::GameEvent] {
+pub fn this_turn_events(state: &GameState) -> &[crate::events::GameEvent] {
     let start = state.turn_event_log_start.min(state.event_log.len());
     &state.event_log[start..]
 }

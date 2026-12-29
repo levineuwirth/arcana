@@ -571,6 +571,12 @@ pub enum TriggerCondition {
     DiceRolled { player: ControllerConstraint },
     /// "Whenever a creature you control attacks".
     CreatureAttacks { filter: ObjectFilter },
+    /// "Whenever one or more [filter] attack a player": triggers once for each
+    /// player attacked, however many attack them. Matches the first
+    /// [`GameEvent::CreatureAttacks`] of the combat that is one of [filter]
+    /// attacking that player, so
+    /// [`PendingTrigger::defending_player`] is them.
+    OneOrMoreAttackPlayer { filter: ObjectFilter },
     /// "Whenever you sacrifice a permanent".
     Sacrificed { filter: ObjectFilter },
     /// Catch-all for complex triggers.
@@ -935,6 +941,18 @@ impl TriggerCondition {
                 let GameEvent::CreatureAttacks { attacker, .. } = event
                     else { return false; };
                 match_filter_from(state, *attacker, filter, source, source_controller)
+            }
+
+            OneOrMoreAttackPlayer { filter } => {
+                let attacked = |e: &GameEvent| match e {
+                    GameEvent::CreatureAttacks { attacker, defending: crate::combat::DefendingEntity::Player(p) }
+                        if match_filter_from(state, *attacker, filter, source, source_controller) => Some(*p),
+                    _ => None,
+                };
+                let Some(player) = attacked(event) else { return false; };
+                let step = state.event_log.iter()
+                    .rposition(|e| matches!(e, GameEvent::StepBegins { .. })).unwrap_or(0);
+                state.event_log[step..].iter().find(|e| attacked(e) == Some(player)) == Some(event)
             }
 
             Sacrificed { filter } => {
