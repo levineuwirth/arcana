@@ -1,12 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Telekinetic Bonds — `{2}{U}{U}{U}` enchantment.
-//! "Whenever a player discards a card, you may pay {1}{U}. If you do,
-//! you may tap or untap target permanent."
+//! Telekinetic Bonds — `{2}{U}{U}{U}` Enchantment.
 //!
-//! A `CardDiscarded` trigger (any player) with an
-//! [`Effect::OptionalPayment`] gate on {1}{U}. GAP: the tap-or-untap
-//! mode choice has no primitive — only the untap half is modeled.
+//! Whenever a player discards a card, you may pay {1}{U}. If you do, you may
+//! tap or untap target permanent.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -15,11 +12,11 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount,
-    TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -64,14 +61,19 @@ fn pay_to_twiddle(
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: "tap or untap target permanent" is a mode choice with no
-    // primitive — only the untap half is modeled.
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(
             ManaCost::parse("{1}{U}").expect("valid cost"),
         ),
-        then: Box::new(Effect::Untap { target: *id }),
+        then: Box::new(Effect::ChooseOne {
+            chooser: trig.controller,
+            options: vec![
+                ("Tap it".into(), Effect::Tap { target: *id }),
+                ("Untap it".into(), Effect::Untap { target: *id }),
+                ("Do neither".into(), Effect::Sequence(vec![])),
+            ],
+        }),
         else_effect: None,
     }]
 }

@@ -44,7 +44,7 @@
 use crate::objects::ObjectId;
 use crate::registry::CardRegistry;
 use crate::state::GameState;
-use crate::targets::ObjectFilter;
+use crate::targets::{ControllerConstraint, ObjectFilter};
 use crate::types::{CounterKind, PlayerId};
 use crate::zones::Zone;
 
@@ -497,6 +497,21 @@ pub fn source_counters_at_least(
 /// "if [this creature] is renowned" (CR 702.112b), or was as it left.
 pub fn source_is_renowned(state: &GameState, source: ObjectId) -> bool {
     state.object_or_lki(source).is_some_and(|o| o.status.renowned)
+}
+
+/// "if another creature entered the battlefield under your control this turn":
+/// one matching `filter` that is not the ability's `source`.
+pub fn another_entered_this_turn(state: &GameState, source: ObjectId, you: PlayerId, filter: &ObjectFilter) -> bool {
+    let yours = filter.clone().controlled_by(ControllerConstraint::You);
+    entered_this_turn(state, you, &ObjectFilter { not_object: Some(source), ..yours })
+}
+
+/// "unless it came under your control this turn": did [this permanent] enter,
+/// or change controller, this turn?
+pub fn source_came_under_your_control_this_turn(state: &GameState, source: ObjectId) -> bool {
+    crate::script::entered_battlefield_this_turn(state, source)
+        || crate::script::this_turn_events(state).iter().any(|ev| matches!(ev,
+            crate::events::GameEvent::ControlChanged { object_id, .. } if *object_id == source))
 }
 
 /// Void: "if a nonland permanent left the battlefield this turn or a spell

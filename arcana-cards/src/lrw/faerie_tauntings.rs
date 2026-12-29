@@ -1,24 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Faerie Tauntings — `{2}{B}` Kindred Enchantment — Faerie (Lorwyn,
-//! 2007). "Whenever you cast a spell during an opponent's turn, you
-//! may have each opponent lose 1 life."
+//! Faerie Tauntings — `{2}{B}` Kindred Enchantment — Faerie.
 //!
-//! Wired on `SpellCast { caster: You }`. GAP: the "during an opponent's turn"
-//! restriction (no turn-ownership gate on SpellCast) — this over-fires
-//! on your own turn. The "may" is resolved as draining.
+//! Whenever you cast a spell during an opponent's turn, you may have each
+//! opponent lose 1 life.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,36 +36,36 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: "during an opponent's turn" — SpellCast has no
-                // turn-ownership restriction; this fires on any spell you
-                // cast.
                 trigger_condition: TriggerCondition::SpellCast {
                     filter: None,
                     caster: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(during_an_opponents_turn),
                 effect: taunt,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             },
-        ),
+        )
+        // "during an opponent's turn" says which spells trigger it; it is no "if".
+        .with_trigger_time_condition(1),
     )
 }
 
-/// "…you may have each opponent lose 1 life." ("may" resolved as
-/// draining.)
-fn taunt(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+/// "during an opponent's turn"
+fn during_an_opponents_turn(s: &GameState, src: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    !conditions::is_your_turn(s, src, you)
+}
+
+/// "…you may have each opponent lose 1 life."
+fn taunt(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
     let effects = script::opponents(state, trig.controller)
         .into_iter()
-        .map(|p| Effect::LoseLife {
-            player: p,
-            amount: 1,
-        })
+        .map(|p| Effect::LoseLife { player: p, amount: 1 })
         .collect();
-    vec![Effect::Sequence(effects)]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(effects)),
+        otherwise: None,
+    }]
 }

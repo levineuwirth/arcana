@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Basri's Lieutenant — `{3}{W}` 3/4 white Creature — Human Knight.
-//! Vigilance, protection from multicolored.
-//! When this creature enters, put a +1/+1 counter on target creature you control.
-//! Whenever this creature or another creature you control dies, if it had a
-//! +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.
+//! Basri's Lieutenant — `{3}{W}` Creature — Human Knight 3/4.
 //!
-//! GAP: "protection from multicolored" — Protection is not a usable
-//! KeywordAbility variant in this card class; only Vigilance is wired.
+//! Vigilance, protection from multicolored
+//! When this creature enters, put a +1/+1 counter on target creature you
+//! control.
+//! Whenever this creature or another creature you control dies, if it had a
+//! +1/+1 counter on it, create a 2/2 white Knight creature token with
+//! vigilance.
 
-use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -19,9 +19,11 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,7 +42,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet::default(),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Vigilance],
+        keywords: vec![
+            KeywordAbility::Vigilance,
+            KeywordAbility::Protection(ProtectionQuality::Multicolored),
+        ],
         ..Default::default()
     };
     reg.register(
@@ -63,17 +68,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter {
+                        // "if it had a +1/+1 counter on it"
+                        has_counter: Some(CounterKind::PlusOnePlusOne),
+                        ..ObjectFilter::creature().controlled_by(ControllerConstraint::You)
+                    },
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
-                // GAP: "if it had a +1/+1 counter on it" — intervening-if
-                // receives the ability SOURCE, not the dying object, and there
-                // is no LKI counter accessor for the dying creature. Following
-                // the established catalog precedent (Promising Duskmage), the
-                // condition is not evaluated; the token is created on each
-                // qualifying death.
                 intervening_if: None,
                 effect: dies_make_knight,
                 trigger_zones: vec![Zone::Battlefield],

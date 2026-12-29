@@ -1,27 +1,28 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Lord Jyscal Guado — `{1}{W}` 2/1 Legendary Spirit Cleric with Flying.
+//! Lord Jyscal Guado — `{1}{W}` Legendary Creature — Spirit Cleric 2/1.
 //!
-//! Oracle:
-//! * Flying.
-//! * At the beginning of each end step, if you put a counter on a creature
-//!   this turn, investigate.
+//! Flying
+//! At the beginning of each end step, if you put a counter on a creature this
+//! turn, investigate.
 //!
-//! The intervening-if ("if you put a counter on a creature this turn") has no
-//! `conditions::` predicate — GAP'd (the trigger fires each end step). The
-//! investigate payload mints a Clue.
+//! GAP: "if you put a counter on a creature this turn": `GameEvent::CounterAdded`
+//! does not say who put the counter there, so this asks whether anyone put one on
+//! a creature this turn.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -52,15 +53,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 step: Step::End,
                 whose: ControllerConstraint::Any,
             },
-            // GAP: intervening-if "if you put a counter on a creature this turn"
-            // has no conditions:: predicate.
-            intervening_if: None,
+            intervening_if: Some(if_a_counter_was_put_on_a_creature),
             effect: investigate,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// What stands in for "if you put a counter on a creature this turn".
+fn if_a_counter_was_put_on_a_creature(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::this_turn_events(s).iter().any(|e| matches!(e, GameEvent::CounterAdded { object_id, count: 1.., .. }
+        if script::was(s, *object_id, &ObjectFilter::creature(), you)))
 }
 
 fn investigate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

@@ -1,25 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Wary Farmer — `{1}{G/W}{G/W}` 3/3 Kithkin Citizen.
-//! Keywords: Surveil
-//! "At the beginning of your end step, if another creature entered
-//! the battlefield under your control this turn, surveil 1."
+//! Wary Farmer — `{1}{G/W}{G/W}` Creature — Kithkin Citizen 3/3.
 //!
-//! GAP: "if another creature entered the battlefield under your
-//! control this turn" — intervening-if tracking ETB events this
-//! turn is not available via script helpers.
+//! At the beginning of your end step, if another creature entered the
+//! battlefield under your control this turn, surveil 1.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,15 +45,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "if another creature entered this
-                // turn" — no script helper for per-turn ETB tracking.
-                intervening_if: None,
+                intervening_if: Some(if_another_creature_entered),
                 effect: on_end_step,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if another creature entered the battlefield under your control this turn"
+fn if_another_creature_entered(s: &GameState, src: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::another_entered_this_turn(s, src, you, &ObjectFilter::creature())
 }
 
 fn on_end_step(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

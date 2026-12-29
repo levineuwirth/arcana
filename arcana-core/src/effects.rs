@@ -392,6 +392,9 @@ pub enum Effect {
     /// which a copy of the token has as well (CR 707.9b). `target` can be a
     /// card that isn't on the battlefield ("a copy of the exiled card").
     CopyPermanentAs { target: ObjectId, types: crate::types::TypeLine },
+    /// "Create a tapped token that's a copy of [it]": [`Self::CopyPermanent`],
+    /// whose token enters tapped. It did not become tapped (CR 110.5b).
+    CopyPermanentTapped { target: ObjectId },
 
     // --- cascade (CR 702.85) -----------------------------------------------
     /// Exile cards off the top of `controller`'s library until a
@@ -1488,6 +1491,7 @@ impl Effect {
             | Effect::CopySpellFor { target, .. }
             | Effect::CopyPermanent { target, .. }
             | Effect::CopyPermanentAs { target, .. }
+            | Effect::CopyPermanentTapped { target }
             | Effect::CopyPermanentFor { target, .. }
             | Effect::AddCounters { target, .. }
             | Effect::RemoveCounters { target, .. }
@@ -1785,6 +1789,7 @@ impl Effect {
             | Effect::CopySpell { .. }
             | Effect::CopyPermanent { .. }
             | Effect::CopyPermanentAs { .. }
+            | Effect::CopyPermanentTapped { .. }
             | Effect::AddCounters { .. }
             | Effect::RemoveCounters { .. }
             | Effect::BecomeRenowned { .. }
@@ -2304,13 +2309,16 @@ impl Effect {
                 // TODO(decision): copies may choose to enter tapped,
                 // token/nontoken, etc. For Phase 1 we produce a token
                 // copy with the same characteristics.
-                copy_permanent(state, *target, None, Default::default());
+                copy_permanent(state, *target, None, Default::default(), false);
             }
             Effect::CopyPermanentAs { target, types } => {
-                copy_permanent(state, *target, None, *types);
+                copy_permanent(state, *target, None, *types, false);
+            }
+            Effect::CopyPermanentTapped { target } => {
+                copy_permanent(state, *target, None, Default::default(), true);
             }
             Effect::CopyPermanentFor { target, controller } => {
-                copy_permanent(state, *target, Some(*controller), Default::default());
+                copy_permanent(state, *target, Some(*controller), Default::default(), false);
             }
             Effect::Cascade { source, controller } => {
                 cascade_resolve(state, *source, *controller);
@@ -3626,6 +3634,9 @@ pub enum PickAction {
     /// Destroy the picked permanents (CR 701.8 — regeneration and
     /// indestructible apply via the normal destruction path).
     Destroy,
+    /// Tap the picked permanents ("tap two untapped creatures you control":
+    /// pair it with [`crate::targets::ObjectFilter::untapped_only`]).
+    Tap,
 }
 
 /// Where chosen cards of an [`Effect::DigTopNTo`] go.
@@ -5601,6 +5612,7 @@ fn choose_from_zone(
         PickAction::Discard => crate::actions::ChoiceFollowUp::Discard { player: chooser },
         PickAction::Sacrifice => crate::actions::ChoiceFollowUp::Sacrifice { player: chooser },
         PickAction::Destroy => crate::actions::ChoiceFollowUp::Destroy,
+        PickAction::Tap => crate::actions::ChoiceFollowUp::Tap,
     };
     state.pending_choice_follow_up = Some(follow_up);
     state.push_pending_choice(
@@ -5717,6 +5729,7 @@ fn venture(state: &mut GameState, player: PlayerId) {
 /// The token has the card types `also` in addition to those it copies.
 fn copy_permanent(
     state: &mut GameState, target: ObjectId, explicit_controller: Option<PlayerId>, also: crate::types::TypeLine,
+    tapped: bool,
 ) {
     let Some(mut src) = state.object_or_lki(target).cloned() else { return; };
     for face in [Some(&mut src.characteristics), src.default_face_characteristics.as_mut(), src.back_face_characteristics.as_mut()]
@@ -5727,15 +5740,15 @@ fn copy_permanent(
         .or(state.currently_resolving_controller)
         .unwrap_or(src.controller);
     if !can_receive_control(state, controller) { return; }
-    let first = mint_one_copy(state, &src, target, controller);
+    let first = mint_one_copy(state, &src, target, controller, tapped);
     for _ in 1..token_multiplier(state, first) {
-        mint_one_copy(state, &src, target, controller);
+        mint_one_copy(state, &src, target, controller, tapped);
     }
 }
 
 /// One token that is a copy of `src`, which had the id `target`.
 fn mint_one_copy(
-    state: &mut GameState, src: &GameObject, target: ObjectId, controller: PlayerId,
+    state: &mut GameState, src: &GameObject, target: ObjectId, controller: PlayerId, tapped: bool,
 ) -> ObjectId {
     let src = src.clone();
     let id = state.allocate_object_id();
@@ -5747,6 +5760,7 @@ fn mint_one_copy(
         src.characteristics.clone(),
     );
     token.is_token = true;
+    token.status.tapped = tapped;
     token.visible_face = src.visible_face;
     token.default_face_characteristics = src.default_face_characteristics;
     token.back_face_characteristics = src.back_face_characteristics;

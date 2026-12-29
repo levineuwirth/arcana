@@ -1,26 +1,26 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Majestic Myriarch — `{4}{G}` */* Chimera (G).
+//! Majestic Myriarch — `{4}{G}` Creature — Chimera */*.
 //!
-//! Oracle:
-//! * Majestic Myriarch's power and toughness are each equal to twice the
-//!   number of creatures you control — a characteristic-defining ability wired
-//!   at Layer 7a via a printed-static `self_pt_cda`. Both `*` axes
-//!   resolve to `2 × (creatures you control)`. (`self_pt_from_match` counts a
-//!   filter 1:1 and so cannot express the ×2 multiplier — `self_pt_cda` reads
-//!   the live battlefield and doubles the count.)
-//! * GAP: "At the beginning of each combat, this creature gains flying … if you
-//!   control a creature with flying. The same is true for first strike, …,
-//!   vigilance." — each grant must be gated on "you control a creature with
-//!   <that keyword>"; expressing the per-keyword conditional grant set is
-//!   outside the demonstrated trigger/effect surface, so the begin-combat
-//!   ability is GAP'd whole.
+//! Majestic Myriarch's power and toughness are each equal to twice the number
+//! of creatures you control.
+//! At the beginning of each combat, this creature gains flying until end of
+//! turn if you control a creature with flying. The same is true for first
+//! strike, double strike, deathtouch, haste, hexproof, indestructible,
+//! lifelink, menace, reach, trample, and vigilance.
 
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
+};
+use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
@@ -52,7 +52,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         Duration::WhileSourceOnBattlefield,
     )];
     reg.register(
-        CardDefinition::new(name, chars).with_static(star),
+        CardDefinition::new(name, chars).with_static(star).with_triggered_ability(TriggeredAbilityDef {
+            id: 1,
+            trigger_condition: TriggerCondition::PhaseBegins {
+                phase: Phase::Combat,
+                whose: ControllerConstraint::Any,
+            },
+            intervening_if: None,
+            effect: share_keywords,
+            trigger_zones: vec![Zone::Battlefield],
+            frequency: TriggerFrequency::EachTime,
+            target_requirements: Vec::new(),
+        }),
     )
 }
 
@@ -65,4 +76,27 @@ fn cda_pt(s: &GameState, source: ObjectId) -> (i32, i32) {
         .filter(|o| o.controller == who && o.characteristics.types.is_creature())
         .count() as i32;
     (2 * n, 2 * n)
+}
+
+/// "…this creature gains flying until end of turn if you control a creature
+/// with flying. The same is true for" the rest of the list.
+fn share_keywords(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    [
+        KeywordAbility::Flying,
+        KeywordAbility::FirstStrike,
+        KeywordAbility::DoubleStrike,
+        KeywordAbility::Deathtouch,
+        KeywordAbility::Haste,
+        KeywordAbility::Hexproof,
+        KeywordAbility::Indestructible,
+        KeywordAbility::Lifelink,
+        KeywordAbility::Menace,
+        KeywordAbility::Reach,
+        KeywordAbility::Trample,
+        KeywordAbility::Vigilance,
+    ]
+    .into_iter()
+    .filter(|k| conditions::you_control_a(state, trig.controller, &ObjectFilter::creature().with_keyword(k.clone())))
+    .map(|keyword| Effect::GrantKeyword { target: trig.source, keyword, duration: Duration::EndOfTurn })
+    .collect()
 }

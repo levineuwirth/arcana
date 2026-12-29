@@ -1,26 +1,25 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Courier Bat — `{2}{B}` 2/2 Bat.
-//! Flying.
-//! When this creature enters, if you gained life this turn, return up to
-//! one target creature card from your graveyard to your hand.
+//! Courier Bat — `{2}{B}` Creature — Bat 2/2.
 //!
-//! The intervening-if ("if you gained life this turn") has no predicate in
-//! the available `conditions::` set — GAP the gate (left as `None`); the
-//! up-to-one targeted graveyard-return effect is emitted faithfully.
+//! Flying
+//! When this creature enters, if you gained life this turn, return up to one
+//! target creature card from your graveyard to your hand.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,8 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            // GAP: intervening-if "if you gained life this turn" — no such predicate available.
-            intervening_if: None,
+            intervening_if: Some(if_you_gained_life),
             effect: return_creature_card,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
@@ -58,6 +56,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             }],
         }),
     )
+}
+
+/// "if you gained life this turn"
+fn if_you_gained_life(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::you_gained_life_this_turn(s, you)
 }
 
 fn return_creature_card(

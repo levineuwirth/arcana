@@ -1,26 +1,29 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Orator of Ojutai — `{1}{W}` 0/4 Creature — Bird Monk.
-//! As an additional cost to cast this spell, you may reveal a Dragon
-//! card from your hand. (Additional optional cast cost — GAP'd: not
-//! expressible as a triggered/activated ability.)
-//! Defender, flying.
-//! When this creature enters, if you revealed a Dragon card or
-//! controlled a Dragon as you cast this spell, draw a card. (The
-//! intervening-if depends on the optional reveal made during casting,
-//! which the demonstrated `conditions::` predicates can't observe — the
-//! gate is GAP'd; the ETB draw is emitted unconditionally as best
-//! effort.)
+//! Orator of Ojutai — `{1}{W}` Creature — Bird Monk 0/4.
+//!
+//! As an additional cost to cast this spell, you may reveal a Dragon card from
+//! your hand.
+//! Defender, flying
+//! When this creature enters, if you revealed a Dragon card or controlled a
+//! Dragon as you cast this spell, draw a card.
+//!
+//! GAP: "if you revealed a Dragon card or controlled a Dragon as you cast this
+//! spell": there is no reveal as an additional cost, and nothing records what you
+//! controlled as you cast a spell. The ability asks as it triggers and resolves
+//! whether you have a Dragon card in hand or control a Dragon.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,22 +46,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: optional additional cast cost "you may reveal a Dragon card"
-    // is not expressible.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            // GAP: intervening-if "if you revealed a Dragon card or
-            // controlled a Dragon as you cast this spell" depends on a
-            // cast-time reveal not observable via conditions::.
-            intervening_if: None,
+            intervening_if: Some(if_you_have_a_dragon),
             effect: etb_draw,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// What stands in for the reveal and the Dragon you controlled.
+fn if_you_have_a_dragon(s: &GameState, _: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
+    let dragon = script::subtype_filter(reg, "Dragon");
+    conditions::you_control_a(s, you, &dragon) || s.objects.iter().any(|o| o.zone == Zone::Hand(you) && dragon.matches(o, s, you))
 }
 
 fn etb_draw(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

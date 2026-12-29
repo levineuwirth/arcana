@@ -9996,7 +9996,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::dmc::greensleeves_maro_sorcerer::register(reg); n += 1;
     crate::dmc::moira_urborg_haunt::register(reg); n += 1;
     crate::dmc::bell_borca_spectral_sergeant::register(reg); n += 1;
-    crate::dmc::xira_the_golden_sting::register(reg); n += 1;
+    readers.push(crate::dmc::xira_the_golden_sting::register(reg)); n += 1;
     crate::dmc::o_kagachi_vengeful_kami::register(reg); n += 1;
     crate::dmc::zeriam_golden_wind::register(reg); n += 1;
     crate::dmc::rasputin_the_oneiromancer::register(reg); n += 1;
@@ -10822,7 +10822,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::clb::ganax_astral_hunter::register(reg); n += 1;
     crate::clb::taunting_kobold::register(reg); n += 1;
     crate::clb::grim_haruspex::register(reg); n += 1;
-    crate::clb::firkraag_cunning_instigator::register(reg); n += 1;
+    readers.push(crate::clb::firkraag_cunning_instigator::register(reg)); n += 1;
     readers.push(crate::clb::miirym_sentinel_wyrm::register(reg)); n += 1;
     crate::clb::nine_fingers_keene::register(reg); n += 1;
     crate::clb::vrock::register(reg); n += 1;

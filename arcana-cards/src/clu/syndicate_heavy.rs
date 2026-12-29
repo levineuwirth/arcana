@@ -1,34 +1,25 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Syndicate Heavy — `{2}{W/B}{W/B}` 4/4 black/white Giant Rogue.
+//! Syndicate Heavy — `{2}{W/B}{W/B}` Creature — Giant Rogue 4/4.
 //!
-//! * Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each
-//!   opponent loses 1 life and you gain that much life.) — modeled as a
-//!   SpellCast trigger with an OptionalPayment gate. Fidelity note: the gain
-//!   is fixed at the number of opponents (1 life each), which matches a
-//!   two-player game; for the "you gain that much life" total we sum 1 per
-//!   opponent.
-//! * At the beginning of each end step, if you gained 4 or more life this
-//!   turn, investigate. — Investigate is a Clue commodity token. The
-//!   intervening-if ("you gained 4 or more life this turn") has no available
-//!   conditions/script predicate, so it is GAP'd (fires unconditionally).
-//!
-//! The "Investigate" / "Extort" keyword line has no KeywordAbility variants
-//! (`keywords: vec![]`); both are realized as abilities below.
+//! Extort
+//! At the beginning of each end step, if you gained 4 or more life this turn,
+//! investigate.
 
 use arcana_core::actions::OptionalPaymentKind;
+use arcana_core::conditions;
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -69,15 +60,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if "if you gained 4 or more life this turn"
-                // has no conditions/script predicate for life gained this turn.
-                intervening_if: None,
+                intervening_if: Some(if_you_gained_4),
                 effect: investigate,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if you gained 4 or more life this turn"
+fn if_you_gained_4(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::you_gained_life_at_least(s, you, 4)
 }
 
 /// Extort: you may pay {W/B}; if you do, each opponent loses 1 life and you

@@ -613,10 +613,6 @@ scenarios/cards/deadly-brew.yaml	sacrificing-a-token-counts-for-return	fail	untr
 scenarios/cards/deadly-brew.yaml	simultaneous-sacrifice-triggers-both-dies-abilities	fail	untriaged	step 3 expect: 1 on the stack, not 2
 scenarios/cards/death-baron.yaml	applies-dynamically-when-permanent-gains-creature-types	fail	untriaged	step 2 expect: sanctuary power is Some(3), not 4; sanctuary toughness is Some(3), not 4; sanctuary lacks deathtouch
 scenarios/cards/death-greeters-champion.yaml	dash-and-backup-grants-double-strike-only-not-dash-or-haste	unsupported	adapter	cast.using
-scenarios/cards/death-priest-of-myrkul.yaml	creature-with-multiple-listed-types-gets-only-plus-one-plus-one	fail	untriaged	step 0 expect: mascot power is Some(2), not 3; mascot toughness is Some(1), not 2; alice_vampire power is Some(4), not 5; alice_vampire toughness is Some(3), no
-scenarios/cards/death-priest-of-myrkul.yaml	does-not-trigger-if-no-creature-died-before-end-step	fail	untriaged	step 1 expect: 1 on the stack, not 0
-scenarios/cards/death-priest-of-myrkul.yaml	triggers-only-once-even-when-multiple-creatures-died	fail	untriaged	step 9 expect: skel power is Some(1), not 2; skel toughness is Some(1), not 2
-scenarios/cards/death-priest-of-myrkul.yaml	triggers-when-cast-after-creature-died-earlier-in-turn	fail	untriaged	step 12 expect: skel power is Some(1), not 2; skel toughness is Some(1), not 2
 scenarios/cards/deathless-ancient.yaml	activates-only-from-your-graveyard	unsupported	adapter	activate.tap
 scenarios/cards/deathless-ancient.yaml	can-tap-summoning-sick-vampires-not-tapped-or-non-vampires	unsupported	adapter	activate.tap
 scenarios/cards/deathless-ancient.yaml	tapping-vampires-is-paid-as-cost-before-responses	unsupported	adapter	activate.tap
@@ -1408,9 +1404,6 @@ scenarios/cards/liliana-dreadhorde-general.yaml	minus-nine-multitype-counts-for-
 scenarios/cards/liliana-dreadhorde-general.yaml	minus-nine-one-permanent-for-two-types	unsupported	adapter	choices.keep
 scenarios/cards/liliana-dreadhorde-general.yaml	minus-nine-sacrifices-at-once	unsupported	adapter	choices.keep
 scenarios/cards/lilianas-caress.yaml	cleanup-step-multi-discard-triggers-once-per-card	fail	untriaged	step 2 expect: priority is not bob's; alice_cub tapped is false, not true
-scenarios/cards/lilianas-devotee.yaml	cannot-pay-more-than-once-for-extra-tokens	fail	untriaged	step 12 expect: zombie power is Some(2), not 3
-scenarios/cards/lilianas-devotee.yaml	creature-died-before-devotee-entered-still-triggers-and-pumps-token	fail	untriaged	step 10 expect: zombie power is Some(2), not 3
-scenarios/cards/lilianas-devotee.yaml	no-creature-died-before-end-step-does-not-trigger-even-if-one-dies-during-end-step	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/cards/livonya-silone.yaml	legendary-landwalk-requires-defending-player-legendary-land	fail	untriaged	step 8 illegal: accepted an illegal move: Block([("turtle", "livonya")])
 scenarios/cards/llanowar-loamspeaker.yaml	animating-tapped-land-leaves-it-tapped	fail	untriaged	step 3 expect: forest_tapped subtypes is [Forest], not [Elemental, Forest]
 scenarios/cards/loam-dryad.yaml	can-tap-summoning-sick-creature-to-pay-cost	unsupported	adapter	activate.tap
@@ -2620,15 +2613,6 @@ scenarios/cards/warbringer.yaml	does-not-reduce-own-dash-cost-but-reduces-anothe
 scenarios/cards/ward-of-lights.yaml	choosing-white-keeps-ward-attached-but-removes-other-white-aura	fail	untriaged	step 3 expect: pacifism_a zone is battlefield, not graveyard
 scenarios/cards/ward-of-lights.yaml	chosen-color-grants-protection-from-that-color-only	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/ward-of-lights.yaml	reentering-resets-linked-chosen-color	prompt	untriaged	step 5 pass_until: ChooseColor asked of alice
-scenarios/cards/wardens-of-the-cycle.yaml	creature-dies-during-end-step-too-late	fail	untriaged	step 1 expect: 1 on the stack, not 0
-scenarios/cards/wardens-of-the-cycle.yaml	creature-token-dying-triggers-morbid	fail	untriaged	step 6 expect: alice has 20 life, not 22
-scenarios/cards/wardens-of-the-cycle.yaml	exiled-creature-does-not-count-as-dying	fail	untriaged	step 4 expect: 1 on the stack, not 0
-scenarios/cards/wardens-of-the-cycle.yaml	morbid-mode-one-gains-two-life	fail	untriaged	step 6 expect: alice has 20 life, not 22
-scenarios/cards/wardens-of-the-cycle.yaml	morbid-mode-two-draws-and-loses-life	fail	untriaged	step 6 expect: alice has 20 life, not 19; alice's hand has 0 cards, not 1; alice's hand: top_card breaks includes
-scenarios/cards/wardens-of-the-cycle.yaml	no-creature-died-does-not-trigger	fail	untriaged	step 1 expect: 1 on the stack, not 0
-scenarios/cards/wardens-of-the-cycle.yaml	noncreature-to-graveyard-does-not-count	fail	untriaged	step 4 expect: 1 on the stack, not 0
-scenarios/cards/wardens-of-the-cycle.yaml	only-on-your-end-step-and-resets-next-turn	fail	untriaged	step 7 expect: 1 on the stack, not 0
-scenarios/cards/wardens-of-the-cycle.yaml	wardens-arrives-after-creature-died-still-triggers	fail	untriaged	step 9 expect: alice has 20 life, not 22
 scenarios/cards/warstorm-surge.yaml	creature-lifelink-deathtouch-and-infect-apply-even-after-leaving	partial	adapter	player.counters
 scenarios/cards/warteye-witch.yaml	simultaneous-deaths-scry-one-separately-not-scry-two	partial	adapter	object.shown_to
 scenarios/cards/warteye-witch.yaml	warteye-witch-dies-with-other-creatures-triggers-for-each	partial	adapter	object.shown_to
@@ -3085,8 +3069,6 @@ scenarios/core/morph.yaml	turn-face-up-triggers-do-not-fire-on-reveal-or-leaving
 scenarios/core/ninjutsu.yaml	ninjutsu-ignores-summoning-sickness-defender-and-triggers-combat-damage	fail	card	GAP in c18/ninja_of_the_deep_hours.rs: no ninjutsu; the engine has none (CR 702.49a)
 scenarios/core/opponent-conditions.yaml	activated-ability-opponent-land-count-checked-at-activation-only	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "edge", targets: Some(["gate"]), pay: Some(["p1"]), x: None })
 scenarios/core/opponent-conditions.yaml	cost-reduction-opponent-controls-green-permanent-ignores-colorless-lands	fail	card	GAP in eld/oakhame_adversary.rs: the cost reduction is left out
-scenarios/core/opponent-conditions.yaml	intervening-if-opponent-more-lands-no-trigger-when-equal-succeeds-when-more	fail	card	GAP in afr/loyal_warhound.rs: the intervening "if" is left out
-scenarios/core/opponent-conditions.yaml	intervening-if-opponent-more-lands-rechecked-on-resolution-does-nothing-when-equalized	prompt	card	GAP in afr/loyal_warhound.rs: the intervening "if" is left out
 scenarios/core/persist-and-undying.yaml	both-persist-and-undying-on-same-creature-first-wins-second-does-nothing	fail	adapter	the runner does not read `from` in a trigger_order, so it cannot tell the granted persist from the printed undying
 scenarios/core/persist-and-undying.yaml	exiling-card-from-graveyard-before-persist-or-undying-resolves-prevents-return	prompt	card	GAP in dmr/tormod_s_crypt.rs: written as a pick of any number of cards, so it asks
 scenarios/core/persist-and-undying.yaml	losing-persist-or-undying-before-dying-prevents-trigger	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
@@ -3763,7 +3745,6 @@ scenarios/templates/look-top-library-1.yaml	spire-owl-refuses-missing-duplicate-
 scenarios/templates/look-top-library-1.yaml	spire-owl-reorders-top-four-and-hides-from-opponent	fail	untriaged	step 6 expect: alice's library: c3 breaks top; alice's library: c1 breaks top; alice's library: c4 breaks top; alice's library: c2 breaks top
 scenarios/templates/madness-and-adventure-1.yaml	anje-falkenrath-discard-madness-card-untaps	unsupported	adapter	choices.casts of this shape
 scenarios/templates/madness-and-adventure-1.yaml	anje-falkenrath-discard-madness-to-other-effect-and-decline-still-untaps	fail	card	GAP in mh2/hell_mongrel.rs: no madness
-scenarios/templates/madness-and-adventure-1.yaml	anje-falkenrath-discard-non-madness-card-no-trigger	fail	untriaged	step 1 expect: 2 on the stack, not 1
 scenarios/templates/madness-and-adventure-1.yaml	anje-falkenrath-opponent-discards-madness-no-trigger	fail	card	GAP in mh2/hell_mongrel.rs: no madness
 scenarios/templates/madness-and-adventure-1.yaml	hell-mongrel-madness-cannot-pay-less-than-madness-cost	unsupported	adapter	choices.illegal.casts of this shape
 scenarios/templates/madness-and-adventure-1.yaml	hell-mongrel-madness-cast-for-madness-cost	unsupported	adapter	choices.casts of this shape

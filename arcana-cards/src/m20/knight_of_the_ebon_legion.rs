@@ -1,28 +1,27 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Knight of the Ebon Legion — `{B}` 1/2 Vampire Knight.
-//! `{2}{B}: This creature gets +3/+3 and gains deathtouch until end of
-//! turn.` "At the beginning of your end step, if a player lost 4 or more
-//! life this turn, put a +1/+1 counter on this creature." The end-step
-//! trigger places the counter; its intervening-if ("a player lost 4+ life
-//! this turn") has no conditions:: helper, so it is GAP'd to `None` (fires
-//! unconditionally).
+//! Knight of the Ebon Legion — `{B}` Creature — Vampire Knight 1/2.
+//!
+//! {2}{B}: This creature gets +3/+3 and gains deathtouch until end of turn.
+//! At the beginning of your end step, if a player lost 4 or more life this
+//! turn, put a +1/+1 counter on this creature.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -64,16 +63,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "if a player lost 4 or more life this turn"
-                // — no conditions:: helper for per-turn life loss; fires
-                // unconditionally.
-                intervening_if: None,
+                intervening_if: Some(if_a_player_lost_four),
                 effect: add_counter_self,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if a player lost 4 or more life this turn"
+fn if_a_player_lost_four(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::a_player_lost_life_at_least(s, 4)
 }
 
 fn pump_and_deathtouch(

@@ -1,25 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Erg Raiders — `{1}{B}` 2/3 black Human Warrior. "At the beginning of your
-//! end step, if this creature didn't attack this turn, it deals 2 damage to
-//! you unless it came under your control this turn."
+//! Erg Raiders — `{1}{B}` Creature — Human Warrior 2/3.
 //!
-//! GAP: no intervening-if condition for "didn't attack this turn" or "came
-//! under your control this turn". Emitting the trigger with None and
-//! approximating: deals 2 damage to controller.
+//! At the beginning of your end step, if this creature didn't attack this turn,
+//! it deals 2 damage to you unless it came under your control this turn.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_it_didnt_attack),
                 effect: end_step_damage,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -57,12 +55,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn end_step_damage(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: intervening-if for "didn't attack this turn" not modeled
+/// "if this creature didn't attack this turn"
+fn if_it_didnt_attack(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    !conditions::source_attacked_this_turn(s, src)
+}
+
+fn end_step_damage(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    // "…unless it came under your control this turn."
+    if conditions::source_came_under_your_control_this_turn(state, trig.source) { return Vec::new(); }
     vec![Effect::DealDamage {
         target: DamageTarget::Player(trig.controller),
         amount: 2,

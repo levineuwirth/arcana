@@ -1732,6 +1732,11 @@ fn apply_choice_follow_up_to(
                     .execute(state);
             }
         }
+        ChoiceFollowUp::Tap => {
+            for id in chosen {
+                crate::effects::Effect::Tap { target: *id }.execute(state);
+            }
+        }
         ChoiceFollowUp::Sacrifice { player } => {
             for id in chosen {
                 state.emit(GameEvent::Sacrifice { player, object_id: *id });

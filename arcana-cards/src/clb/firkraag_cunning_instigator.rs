@@ -1,38 +1,32 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Firkraag, Cunning Instigator — `{3}{U}{R}` 3/3 Legendary Dragon (R/U).
+//! Firkraag, Cunning Instigator — `{3}{U}{R}` Legendary Creature — Dragon 3/3.
 //!
-//! Oracle:
-//! * Flying, haste
-//! * Whenever one or more Dragons you control attack an opponent, goad target
-//!   creature that player controls.
-//! * Whenever a creature deals combat damage to one of your opponents, if that
-//!   creature had to attack this combat, you put a +1/+1 counter on Firkraag
-//!   and you draw a card.
-//!
-//! Flying + Haste are base keywords. Trigger 1 fires on a Dragon you control
-//! attacking; it goads the chosen creature. FIDELITY: the trigger fires per
-//! attacking Dragon (not once for "one or more"), and the target is restricted
-//! to a creature an opponent controls rather than specifically the attacked
-//! player's (the defending player is not bindable into a static target filter).
-//! Trigger 2 fires on combat damage to an opponent and adds a +1/+1 counter to
-//! Firkraag and draws a card. GAP: the "if that creature had to attack this
-//! combat" intervening-if is not expressible — no goad/must-attack predicate
-//! in the demonstrated API, so the trigger fires without that gate.
+//! Flying, haste
+//! Whenever one or more Dragons you control attack an opponent, goad target
+//! creature that player controls.
+//! Whenever a creature deals combat damage to one of your opponents, if that
+//! creature had to attack this combat, you put a +1/+1 counter on Firkraag and
+//! you draw a card.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
+use arcana_core::triggers;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -58,11 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .with_subtype_sym(dragon)
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::Custom(dragons_attack_an_opponent),
                 intervening_if: None,
                 effect: goad_their_creature,
                 trigger_zones: vec![Zone::Battlefield],
@@ -78,7 +68,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature(),
+                    source_filter: ObjectFilter {
+                        // "if that creature had to attack this combat"
+                        custom: Some(|o, s| s.must_attack(o.id)),
+                        ..ObjectFilter::creature()
+                    },
                     target_filter: TargetFilter::PlayerIs(ControllerConstraint::Opponent),
                     combat_only: true,
                 },
@@ -87,8 +81,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            .with_trigger_targets(1, that_players_creatures),
     )
+}
+
+/// "Whenever one or more Dragons you control attack an opponent". A trigger
+/// function gets no registry to look the word up in, so "Dragon" is read off
+/// this card, whose one printed creature type it is.
+fn dragons_attack_an_opponent(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let Some(this) = s.object_or_lki(src) else { return false };
+    let dragon = this.characteristics.subtypes.0.iter().copied().collect();
+    let dragons = ObjectFilter::creature()
+        .with_subtypes_any(dragon)
+        .controlled_by(ControllerConstraint::You);
+    triggers::first_of_them_to_attack_a_player(event, s, src, &dragons)
+}
+
+/// "target creature that player controls": the player who was attacked.
+fn that_players_creatures(_: &GameState, trig: &PendingTrigger, requirements: &mut Vec<TargetRequirement>) {
+    let Some(them) = trig.defending_player() else { return };
+    for r in requirements {
+        r.filter = TargetFilter::Permanent(
+            ObjectFilter::creature().controlled_by(ControllerConstraint::Player(them)));
+    }
 }
 
 fn goad_their_creature(

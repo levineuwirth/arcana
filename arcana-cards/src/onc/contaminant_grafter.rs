@@ -1,24 +1,27 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Contaminant Grafter — `{4}{G}` 5/5 Phyrexian Druid.
-//! Trample, toxic 1.
-//! Whenever one or more creatures you control deal combat damage to one or
-//! more players, proliferate.
-//! Corrupted — At the beginning of your end step, if an opponent has three
-//! or more poison counters, draw a card, then you may put a land card from
-//! your hand onto the battlefield.
+//! Contaminant Grafter — `{4}{G}` Creature — Phyrexian Druid 5/5.
+//!
+//! Trample, toxic 1
+//! Whenever one or more creatures you control deal combat damage to one or more
+//! players, proliferate.
+//! Corrupted — At the beginning of your end step, if an opponent has three or
+//! more poison counters, draw a card, then you may put a land card from your
+//! hand onto the battlefield.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::triggers;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,35 +48,31 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::DamageDealt {
-                    source_filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                    target_filter: TargetFilter::Player,
-                    combat_only: true,
-                },
+                trigger_condition: TriggerCondition::Custom(triggers::creatures_of_yours_dealt_combat_damage_to_players),
                 intervening_if: None,
                 effect: on_combat_damage,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // GAP: intervening-if "if an opponent has three or more poison
-            // counters" — no conditions:: helper for opponent poison counts
-            // and resolver state field-access is disallowed; gate omitted, the
-            // draw + put-land body is emitted faithfully.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_corrupted),
                 effect: corrupted_end_step,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// Corrupted: "if an opponent has three or more poison counters"
+fn if_corrupted(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::an_opponent_has_poison(s, you, 3)
 }
 
 fn on_combat_damage(

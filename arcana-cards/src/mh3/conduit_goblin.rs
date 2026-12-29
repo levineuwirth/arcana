@@ -1,26 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Conduit Goblin — `{R}{W}` 2/2 Goblin Warrior.
+//! Conduit Goblin — `{R}{W}` Creature — Goblin Warrior 2/2.
 //!
-//! Oracle:
-//! * "When this creature enters, you get {E}{E} (two energy counters)." —
-//!   an ETB trigger via `Effect::GainEnergy`.
-//! * "At the beginning of combat on your turn, you may pay {E}. If you do,
-//!   another target creature you control gets +1/+0 and gains haste until
-//!   end of turn." — the effect IS expressible (pump + grant haste), but the
-//!   gate is an energy PAYMENT, and spending {E} as a cost is not a modeled
-//!   cost (`OptionalPaymentKind` has only Mana/Life). Firing the pump
-//!   unconditionally would be materially wrong, so this trigger's effect is
-//!   GAP'd.
+//! When this creature enters, you get {E}{E}.
+//! At the beginning of combat on your turn, you may pay {E}. If you do, another
+//! target creature you control gets +1/+0 and gains haste until end of turn.
 
-use arcana_core::effects::Effect;
+use arcana_core::actions::OptionalPaymentKind;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
+};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
@@ -67,10 +65,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: combat_pay_energy_pump,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // No target requirement: the pump is gated on an energy
-                // payment that cannot be expressed, so the whole effect is
-                // GAP'd (declaring a target with no payoff would be worse).
-                target_requirements: Vec::new(),
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature()
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source(),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }
@@ -86,13 +89,18 @@ fn etb_gain_energy(
     }]
 }
 
-fn combat_pay_energy_pump(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "you may pay {E}. If you do, …" — energy is not a modeled
-    // payment cost (OptionalPaymentKind lacks Energy); the pump+haste effect
-    // cannot be gated on it, so the whole effect is GAP'd.
-    Vec::new()
+fn combat_pay_energy_pump(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    vec![Effect::OptionalPayment {
+        chooser: trig.controller,
+        cost: OptionalPaymentKind::Energy(1),
+        then: Box::new(Effect::Pump {
+            target: *id,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![KeywordAbility::Haste],
+        }),
+        else_effect: None,
+    }]
 }

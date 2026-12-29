@@ -60,7 +60,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            // Neither is an "if": who has the most life is part of what
+            // triggers each ability, and is not asked again as it resolves.
+            .with_trigger_time_condition(1)
+            .with_trigger_time_condition(2),
     )
 }
 

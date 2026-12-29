@@ -1,23 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Compy Swarm — `{1}{B}{G}` 2/2 black-green Creature — Dinosaur.
-//! "At the beginning of your end step, if a creature died this turn, create
-//! a tapped token that's a copy of this creature."
-//! GAP: "if a creature died this turn" intervening-if condition not
-//! expressible; CopyPermanent creates non-tapped; using CopyPermanent
-//! unconditionally as approximation.
+//! Compy Swarm — `{1}{B}{G}` Creature — Dinosaur 2/2.
+//!
+//! At the beginning of your end step, if a creature died this turn, create a
+//! tapped token that's a copy of this creature.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,8 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: "if a creature died this turn" not expressible
-                intervening_if: None,
+                intervening_if: Some(if_a_creature_died),
                 effect: on_end_step_copy_self,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -53,11 +51,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if a creature died this turn"
+fn if_a_creature_died(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::a_creature_died_this_turn(s)
+}
+
 fn on_end_step_copy_self(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if a creature died this turn" condition + "tapped" not expressible
-    vec![Effect::CopyPermanent { target: trig.source }]
+    vec![Effect::CopyPermanentTapped { target: trig.source }]
 }

@@ -1,25 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Scourge of Numai — `{3}{B}` 4/4 black Demon Spirit creature.
-//! "At the beginning of your upkeep, you lose 2 life if you don't control an Ogre."
+//! Scourge of Numai — `{3}{B}` Creature — Demon Spirit 4/4.
 //!
-//! # Notes
-//! GAP: intervening-if "if you don't control an Ogre" — not expressible as intervening_if.
-//! Modeled as upkeep trigger; GAP noted.
+//! At the beginning of your upkeep, you lose 2 life if you don't control an
+//! Ogre.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
-use arcana_core::script;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Scourge of Numai");
@@ -48,7 +46,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::Upkeep,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening_if — "if you don't control an Ogre" not expressible.
                 intervening_if: None,
                 effect: upkeep_lose_life,
                 trigger_zones: vec![Zone::Battlefield],

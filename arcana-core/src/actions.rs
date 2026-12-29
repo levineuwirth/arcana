@@ -974,6 +974,8 @@ pub enum ChoiceFollowUp {
     /// ([`crate::effects::Effect::DestroyPermanent`] semantics) —
     /// pairs with [`crate::effects::PickAction::Destroy`].
     Destroy,
+    /// Tap each picked permanent. Pairs with [`crate::effects::PickAction::Tap`].
+    Tap,
     /// Discard each picked card from hand (move to graveyard, emit
     /// [`crate::events::GameEvent::Discarded`]).
     Discard { player: PlayerId },

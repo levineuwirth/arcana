@@ -327,6 +327,7 @@ fn pick_prompt(state: &GameState, candidates: &[ObjectId], min: u32, max: u32) -
         (Some(ChoiceFollowUp::Sacrifice { .. }), _) => format!("Sacrifice {}", many("permanent")),
         (Some(ChoiceFollowUp::Discard { .. }), _) => format!("Discard {}", many("card")),
         (Some(ChoiceFollowUp::Destroy), _) => format!("Destroy {}", many("permanent")),
+        (Some(ChoiceFollowUp::Tap), _) => format!("Tap {}", many("permanent")),
         (Some(ChoiceFollowUp::MayPlayFromExile { .. }), _) => "Choose the card you may play".to_string(),
         (Some(ChoiceFollowUp::SearchPicks { groups, .. }), _) => {
             search_prompt(groups.first().map_or(&[], |(_, to)| to))

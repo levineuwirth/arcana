@@ -1,27 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Angelic Sleuth — `{2}{W}` 2/3 Angel Advisor with Flying.
-//! "Whenever another permanent you control leaves the battlefield, if it
-//! had counters on it, investigate."
+//! Angelic Sleuth — `{2}{W}` Creature — Angel Advisor 2/3.
 //!
-//! Flying is a base keyword. Investigate maps to creating a Clue
-//! commodity token. The "leaves the battlefield" trigger is modeled as a
-//! ZoneChange to graveyard (the only single destination expressible; a
-//! permanent could also leave to exile/hand/library — that breadth is a
-//! GAP). The "if it had counters on it" intervening-if has no available
-//! predicate (no "the leaving object had counters" condition), so it is
-//! left None and GAP-noted.
+//! Flying
+//! Whenever another permanent you control leaves the battlefield, if it had
+//! counters on it, investigate.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -47,15 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: trigger breadth — "leaves the battlefield" to any zone
-            // is modeled as a ZoneChange to graveyard only.
-            trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::You).excluding_source(),
-                from: Some(Zone::Battlefield),
-                to: Zone::Graveyard(0),
-            },
-            // GAP: intervening-if "if it had counters on it" — no predicate
-            // for "the leaving object had counters".
+            trigger_condition: TriggerCondition::Custom(another_leaves_with_counters),
             intervening_if: None,
             effect: investigate,
             trigger_zones: vec![Zone::Battlefield],
@@ -63,6 +51,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "Whenever another permanent you control leaves the battlefield, if it had
+/// counters on it".
+fn another_leaves_with_counters(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let GameEvent::LeavesBattlefield { object_id, .. } = event else { return false };
+    let you = s.object_or_lki(src).map_or(PlayerId::MAX, |o| o.controller);
+    let yours = ObjectFilter::permanent().controlled_by(ControllerConstraint::You).with_any_counter();
+    *object_id != src && script::was(s, *object_id, &yours, you)
 }
 
 fn investigate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

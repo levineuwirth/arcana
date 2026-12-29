@@ -1,23 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Waterspout Warden — `{2}{U}` 3/2 Frog Soldier. "Whenever this creature
-//! attacks, if another creature entered the battlefield under your control
-//! this turn, this creature gains flying until end of turn."
+//! Waterspout Warden — `{2}{U}` Creature — Frog Soldier 3/2.
 //!
-//! GAP: intervening-if "if another creature entered under your control this
-//! turn" — no script helper to check ETB events this turn.
+//! Whenever this creature attacks, if another creature entered the battlefield
+//! under your control this turn, this creature gains flying until end of turn.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
-use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
-                intervening_if: None,
+                intervening_if: Some(if_another_creature_entered),
                 effect: on_attacks,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -52,13 +51,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if another creature entered the battlefield under your control this turn"
+fn if_another_creature_entered(s: &GameState, src: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::another_entered_this_turn(s, src, you, &ObjectFilter::creature())
+}
+
 fn on_attacks(
     _state: &GameState,
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: intervening-if "if another creature entered under your control
-    // this turn" — no script helper to check ETB events this turn.
     vec![Effect::Pump {
         target: trig.source,
         power: 0,

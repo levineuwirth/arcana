@@ -1,26 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Loyal Warhound — `{1}{W}` 3/1 Dog with Vigilance.
-//! "When this creature enters, if an opponent controls more lands than
-//! you, search your library for a basic Plains card, put it onto the
-//! battlefield tapped, then shuffle."
+//! Loyal Warhound — `{1}{W}` Creature — Dog 3/1.
 //!
-//! The ETB land-fetch is gated by an intervening-if comparing land
-//! counts; the comparison ("an opponent controls MORE lands than you")
-//! is not expressible with the available `conditions::` predicates, so
-//! the gate is GAP'd and the search fires unconditionally (best-effort).
+//! Vigilance
+//! When this creature enters, if an opponent controls more lands than you,
+//! search your library for a basic Plains card, put it onto the battlefield
+//! tapped, then shuffle.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::effects::KeywordAbility;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,19 +39,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: intervening-if "if an opponent controls more lands than you"
-            // — no conditions:: predicate compares your land count to an
-            // opponent's; gate omitted, search fires unconditionally.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
+                intervening_if: Some(if_an_opponent_controls_more_lands),
                 effect: etb_fetch_plains,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if an opponent controls more lands than you"
+fn if_an_opponent_controls_more_lands(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::an_opponent_controls_more(s, you, &ObjectFilter::permanent().with_types(TypeLine::LAND.into()))
 }
 
 fn etb_fetch_plains(

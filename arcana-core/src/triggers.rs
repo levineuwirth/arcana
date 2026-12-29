@@ -652,6 +652,25 @@ pub fn another_creature_of_yours_entered_from_a_graveyard(
             source, s.controller))
 }
 
+/// "Whenever one or more [filter] attack a player": is `event` the first
+/// attack of this declaration by one of [filter] on that player? The ability
+/// then triggers once for each player attacked, however many attack them, and
+/// [`PendingTrigger::defending_player`] is that player. For a
+/// [`TriggerCondition::Custom`].
+pub fn first_of_them_to_attack_a_player(
+    event: &GameEvent, state: &GameState, source: ObjectId, filter: &ObjectFilter,
+) -> bool {
+    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else { return false };
+    let attacked = |e: &GameEvent| match e {
+        GameEvent::CreatureAttacks { attacker, defending: crate::combat::DefendingEntity::Player(p) }
+            if match_filter_from(state, *attacker, filter, source, you) => Some(*p),
+        _ => None,
+    };
+    let Some(player) = attacked(event) else { return false };
+    let step = state.event_log.iter().rposition(|e| matches!(e, GameEvent::StepBegins { .. })).unwrap_or(0);
+    state.event_log[step..].iter().find(|e| attacked(e) == Some(player)) == Some(event)
+}
+
 /// "Whenever one or more creatures you control deal combat damage to one or
 /// more players": matches the first such damage of a combat damage step, so
 /// the ability triggers once for all of it. For [`TriggerCondition::Custom`].

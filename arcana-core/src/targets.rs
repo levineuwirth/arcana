@@ -864,6 +864,8 @@ pub struct ObjectFilter {
     pub not_object: Option<ObjectId>,
     pub is_token: Option<bool>,
     pub has_counter: Option<CounterKind>,
+    /// "Without an egg counter on it": no counter of this kind.
+    pub lacks_counter: Option<CounterKind>,
     /// "With a counter on it": at least one counter of any kind
     /// (Rishkar, Peema Renegade). Contrast [`Self::has_counter`], which
     /// names one kind.
@@ -879,6 +881,11 @@ pub struct ObjectFilter {
     /// A card-supplied predicate. In a continuous effect's filter it reads
     /// only what [`crate::char_cache`]'s card-function read rule allows.
     pub custom: Option<fn(&GameObject, &GameState) -> bool>,
+    /// "…, or [something else]": a second filter, for a list whose parts have
+    /// nothing in common ("a Knight, Aura, Equipment, or legendary artifact
+    /// card"). An object matches if either whole filter does, so what holds
+    /// for the full list ("you control") has to be in both.
+    pub or: Option<Box<ObjectFilter>>,
 }
 
 impl ObjectFilter {
@@ -897,8 +904,8 @@ impl ObjectFilter {
             subtypes, subtypes_any, not_subtypes, supertypes, not_supertypes,
             keywords, keywords_any, not_keywords, keyword_kind, combat_status, attached, controller,
             cmc_condition, power_condition, toughness_condition, pt_compare,
-            is_double_faced, name, not_name, not_object, is_token, has_counter,
-            any_counter, is_commander, custom,
+            is_double_faced, name, not_name, not_object, is_token, has_counter, lacks_counter,
+            any_counter, is_commander, custom, or: _,
         } = self;
         types.is_none() && types_any.is_none() && not_types.is_none()
             && colors.is_none() && not_colors.is_none() && tapped.is_none()
@@ -910,7 +917,7 @@ impl ObjectFilter {
             && cmc_condition.is_none() && power_condition.is_none()
             && toughness_condition.is_none() && pt_compare.is_none()
             && is_double_faced.is_none() && name.is_none() && not_name.is_none()
-            && not_object.is_none() && is_token.is_none() && has_counter.is_none()
+            && not_object.is_none() && is_token.is_none() && has_counter.is_none() && lacks_counter.is_none()
             && !*any_counter && is_commander.is_none()
             && custom.is_none() && !*only_source
     }
@@ -1270,6 +1277,10 @@ impl ObjectFilter {
         debug_assert!(!(self.exclude_source || self.only_source)
                 || source != crate::objects::NULL_OBJECT_ID,
             "source-relative filter requires a source");
+        if self.or.as_ref().is_some_and(|other|
+            other.matches_inner(obj, state, source_controller, base_only, in_flight, source)) {
+            return true;
+        }
         if self.exclude_source && (source == crate::objects::NULL_OBJECT_ID || obj.id == source) {
             return false;
         }
@@ -1540,6 +1551,8 @@ impl ObjectFilter {
                 return false;
             }
         }
+
+        if self.lacks_counter.is_some_and(|kind| obj.has_counter(kind)) { return false; }
 
         // --- has_counter ---
         if let Some(kind) = &self.has_counter {

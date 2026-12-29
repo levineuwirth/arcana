@@ -54,7 +54,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
-        }),
+        })
+        // "a player who is afraid of you" says which damage triggers it; it is
+        // no "if", and is not asked again as the ability resolves.
+        .with_trigger_time_condition(1),
     )
 }
 
