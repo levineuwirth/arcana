@@ -6,7 +6,7 @@
 
 use arcana_core::actions::{Action, ChoiceResponse};
 use arcana_core::combat::{AttackerDeclaration, BlockerDeclaration, DefendingEntity};
-use arcana_core::effects::{CommodityToken, DiscardChoice, Effect, KeywordAbility};
+use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::engine;
 use arcana_core::events::{DamageTarget, MoveCause};
 use arcana_core::layers::Duration;
@@ -114,6 +114,7 @@ fn registry() -> CardRegistry {
         arcana_cards::woe::discerning_financier::register,
         arcana_cards::woe::lady_of_laughter::register,
         arcana_cards::woe::tenacious_tomeseeker::register,
+        arcana_cards::znr::fissure_wizard::register,
     ] {
         register(&mut reg);
     }
@@ -124,7 +125,11 @@ fn put(s: &mut GameState, reg: &CardRegistry, owner: PlayerId, zone: Zone, name:
     let card = reg.card_id_by_name(name).unwrap_or_else(|| panic!("{name} is registered"));
     let id = s.allocate_object_id();
     let chars = reg.get(card).unwrap().initial_characteristics().clone();
-    s.objects.insert(GameObject::new(id, owner, zone, card, chars));
+    let mut object = GameObject::new(id, owner, zone, card, chars);
+    if let Some(back) = reg.get(card).unwrap().alternate_face.as_ref().and_then(|a| a.as_transform()) {
+        object.back_face_characteristics = Some(back.characteristics.clone());
+    }
+    s.objects.insert(object);
     if let Zone::Library(p) = zone { s.player_mut(p).library_top_to_bottom.push(id); }
     id
 }
@@ -197,7 +202,9 @@ fn mana(s: &mut GameState, p: PlayerId) {
 fn go_on(s: GameState, reg: &CardRegistry) -> GameState {
     let acts = legal_actions(&s, reg);
     let act = acts.iter()
-        .find(|a| matches!(a, Action::SubmitResolutionChoice { response: ChoiceResponse::YesNo { answer: true }, .. }))
+        .find(|a| matches!(a, Action::SubmitResolutionChoice {
+            response: ChoiceResponse::YesNo { answer: true } | ChoiceResponse::PayOrDecline { pay: true }
+                | ChoiceResponse::OptionalCost { pay: true }, .. }))
         .or_else(|| acts.iter().find(|a| a.is_pass()))
         .or_else(|| acts.iter().find(|a| matches!(a, Action::DeclareAttackers { attackers } if attackers.is_empty())
             || matches!(a, Action::DeclareBlockers { blockers } if blockers.is_empty())))
@@ -821,6 +828,24 @@ fn a_departed_permanent_is_known_by_its_counters() {
     }
 }
 
+/// "Another permanent": counters on the Sleuth itself are no matter.
+#[test]
+fn the_sleuth_is_no_case_of_its_own() {
+    let reg = registry();
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Angelic Sleuth");
+    plus(&mut s, id, 1);
+    dies(&mut s, id);
+    assert_eq!(settle(s, &reg, id).1, 0);
+    // Any way of leaving will do.
+    let mut s = turn_of(&reg, 0);
+    let id = has(&mut s, &reg, 0, "Angelic Sleuth");
+    let bear = has(&mut s, &reg, 0, BEAR);
+    plus(&mut s, bear, 1);
+    Effect::ReturnToHand { target: bear }.execute(&mut s);
+    assert_eq!(settle(s, &reg, id).1, 1);
+}
+
 #[test]
 fn the_miter_ignores_a_sacrifice() {
     let reg = registry();
@@ -840,8 +865,10 @@ fn anje_untaps_for_madness() {
         let mut s = turn_of(&reg, 0);
         let id = has(&mut s, &reg, 0, "Anje Falkenrath");
         put(&mut s, &reg, 0, Zone::Hand(0), card);
-        Effect::Discard { player: 0, count: 1, choice: DiscardChoice::ControllerChooses }.execute(&mut s);
-        assert_eq!(settle(s, &reg, id).1, fires, "{card}");
+        // "{T}, Discard a card: Draw a card."
+        let s = act(s, &reg, |a| matches!(a, Action::ActivateAbility { source, .. } if *source == id));
+        let (s, fired) = play_until(s, &reg, id, |_| true);
+        assert_eq!((fired, s.objects.get(id).unwrap().is_tapped()), (fires, fires == 0), "{card}");
     }
 }
 
@@ -1005,7 +1032,7 @@ fn the_financier_gives_a_treasure_away() {
 fn serah_helps_the_first_legend_and_then_all() {
     let reg = registry();
     let mut s = turn_of(&reg, 0);
-    let id = has(&mut s, &reg, 0, "Serah Farron");
+    let id = enters(&mut s, &reg, 0, "Serah Farron");
     let legends = [0, 1].map(|_| put(&mut s, &reg, 0, Zone::Hand(0), "Elanor Gardner"));
     // Elanor costs {3}{G}.
     s.player_mut(0).mana_pool.add_mana(ManaColor::Green, 2, 0);

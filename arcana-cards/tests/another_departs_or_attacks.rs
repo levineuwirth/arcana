@@ -5,7 +5,9 @@
 //! the card itself out. another_enters.rs holds the arrivals. The lists were
 //! taken from the printed text; Kothophed's "owned by another player" is not
 //! about Kothophed and is not here, and Electric Seaweed is left out because its
-//! trigger is granted as it enters, not printed in the registry.
+//! trigger is granted as it enters, not printed in the registry. Angelic
+//! Sleuth's condition is a function rather than a filter, and is tested in
+//! `if_it_happened.rs`.
 
 use arcana_core::combat::DefendingEntity;
 use arcana_core::events::{GameEvent, MoveCause};
@@ -53,7 +55,7 @@ const DIES: &[&str] = &[
 ];
 
 const LEAVES: &[&str] = &[
-    "Aang, at the Crossroads", "Angelic Sleuth", "Dour Port-Mage", "Extractor Demon",
+    "Aang, at the Crossroads", "Dour Port-Mage", "Extractor Demon",
     "Flaming Fist Officer", "Genku, Future Shaper", "Nikara, Lair Scavenger",
     "Ninth Bridge Patrol", "Sally Sparrow", "Suki, Courageous Rescuer", "Super Shredder",
     "Syr Konrad, the Grim", "Tokka & Rahzar, Unsupervised",

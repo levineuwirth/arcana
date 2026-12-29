@@ -44,7 +44,7 @@
 use crate::objects::ObjectId;
 use crate::registry::CardRegistry;
 use crate::state::GameState;
-use crate::targets::ObjectFilter;
+use crate::targets::{ControllerConstraint, ObjectFilter};
 use crate::types::{CounterKind, PlayerId};
 use crate::zones::Zone;
 
