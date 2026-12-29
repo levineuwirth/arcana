@@ -405,7 +405,8 @@ impl<'a> Game<'a> {
             .filter(|e| match e {
                 Effect::InstallContinuousEffect { effect } => matches!(effect.duration,
                     Duration::WhileSourceOnBattlefield | Duration::WhileSourceShowsFace(_)
-                        | Duration::WhileControllerTurn | Duration::WhileCondition(_)),
+                        | Duration::WhileControllerTurn | Duration::WhileSourceEquipped
+                        | Duration::WhileCondition(_)),
                 Effect::InstallReplacementEffect { effect } => matches!(
                     effect.duration,
                     ReplacementDuration::WhileSourceOnBattlefield

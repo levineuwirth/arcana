@@ -618,7 +618,7 @@ fn unattach(state: &mut GameState, coming_off: &[(ObjectId, ObjectId)]) -> bool 
 /// Is `attachment`, which is attached to something or about to be, an
 /// Equipment? Told heuristically: it is an artifact and neither an
 /// enchantment nor a Fortification.
-fn is_equipment(attachment: &GameObject) -> bool {
+pub(crate) fn is_equipment(attachment: &GameObject) -> bool {
     let c = &attachment.characteristics;
     c.types.is_artifact() && !c.types.is_enchantment() && !c.is_fortification
 }

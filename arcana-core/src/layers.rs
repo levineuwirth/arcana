@@ -132,6 +132,12 @@ pub enum Duration {
     /// on-turn; removed for real when the source leaves the
     /// battlefield (via [`GameState::expire_effects_from_source`]).
     WhileControllerTurn,
+    /// "As long as this creature is equipped" — LIVE only while an Equipment
+    /// is attached to the source, on the battlefield. A live check, as
+    /// [`Self::WhileControllerTurn`] is, so it ends the moment the Equipment
+    /// moves or leaves. For a static about other permanents that are equipped,
+    /// use [`crate::targets::ObjectFilter::equipped`].
+    WhileSourceEquipped,
     WhileCondition(crate::types::ConditionId),
     WhileExiled(ObjectId),
     Permanent,
@@ -150,7 +156,8 @@ impl Duration {
         matches!(self,
             Duration::WhileSourceOnBattlefield
             | Duration::WhileSourceShowsFace(_)
-            | Duration::WhileControllerTurn)
+            | Duration::WhileControllerTurn
+            | Duration::WhileSourceEquipped)
     }
 }
 
@@ -266,7 +273,8 @@ impl StaticAbilityDef {
         debug_assert!(parts.iter().all(|p| matches!(p.duration,
             Duration::WhileSourceOnBattlefield
             | Duration::WhileSourceShowsFace(_)
-            | Duration::WhileControllerTurn)),
+            | Duration::WhileControllerTurn
+            | Duration::WhileSourceEquipped)),
             "a printed static lasts while its source is on the battlefield");
         Self { parts, replacements: Vec::new() }
     }
@@ -2274,6 +2282,11 @@ impl ContinuousEffect {
                     o.zone.is_battlefield()
                         && o.controller == state.active_player())
             }
+            Duration::WhileSourceEquipped => {
+                state.objects.get(self.source).is_some_and(|o|
+                    o.zone.is_battlefield()
+                        && crate::targets::AttachedFilter::Equipment.is_on(o, state))
+            }
             _ => true,
         }
     }
@@ -4042,7 +4055,8 @@ impl GameState {
             && matches!(e.duration,
                 Duration::WhileSourceOnBattlefield
                 | Duration::WhileSourceShowsFace(_)
-                | Duration::WhileControllerTurn));
+                | Duration::WhileControllerTurn
+                | Duration::WhileSourceEquipped));
     }
 
     /// Is `object_id` a creature right now, by its computed

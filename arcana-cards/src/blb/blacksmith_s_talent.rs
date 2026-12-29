@@ -11,9 +11,6 @@
 //! ability and equip cost) is not expressible via Effect::CreateToken (TokenDefinition
 //! has no activated-ability slot) or Effect::CreateCommodityToken (Equipment is not a
 //! commodity type). Emitting Vec::new() for the ETB.
-//! GAP: Level 3 — "equipped creatures you control" subfilter and "during your turn only"
-//! duration are not expressible via ContinuousEffect builders. Installing keyword anthems
-//! for DoubleStrike and Haste for all creatures as best effort (over-broad).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -21,7 +18,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -69,6 +66,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::Level,
+                count: 1,
+            })
             // Level 1 ETB: create Sword Equipment token — GAP
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -170,29 +171,20 @@ fn level_up_to_3(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: should only apply to "equipped creatures you control" during "your turn" —
-    // installing anthems for all creatures you control as over-broad approximation.
-    vec![
-        Effect::AddCounters {
-            target: ctx.source,
-            kind: CounterKind::Level,
-            count: 1,
-        },
+    let mut effects = vec![Effect::AddCounters {
+        target: ctx.source,
+        kind: CounterKind::Level,
+        count: 1,
+    }];
+    effects.extend([KeywordAbility::DoubleStrike, KeywordAbility::Haste].map(|keyword| {
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::keyword_anthem(
+            effect: ContinuousEffect::filtered_keyword(
                 ctx.source,
-                ctx.controller,
-                KeywordAbility::DoubleStrike,
-                Duration::WhileSourceOnBattlefield,
+                ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
+                keyword,
+                Duration::WhileControllerTurn,
             ),
-        },
-        Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::keyword_anthem(
-                ctx.source,
-                ctx.controller,
-                KeywordAbility::Haste,
-                Duration::WhileSourceOnBattlefield,
-            ),
-        },
-    ]
+        }
+    }));
+    effects
 }
