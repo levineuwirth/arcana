@@ -499,6 +499,14 @@ pub fn source_is_renowned(state: &GameState, source: ObjectId) -> bool {
     state.object_or_lki(source).is_some_and(|o| o.status.renowned)
 }
 
+/// "if it was kicked" (CR 702.33d), asked of a permanent about the spell it
+/// was, or of a spell. It has the shape of an
+/// [`intervening_if`](crate::triggers::TriggeredAbilityDef::intervening_if),
+/// so a card can name it there.
+pub fn it_was_kicked(state: &GameState, source: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    state.spell_was_kicked(source)
+}
+
 /// "if [this permanent] is tapped", or was as it left.
 pub fn source_is_tapped(state: &GameState, source: ObjectId) -> bool {
     state.object_or_lki(source).is_some_and(|o| o.is_tapped())
