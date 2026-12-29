@@ -173,6 +173,23 @@ fn a_class_that_comes_back_is_level_one() {
     assert_eq!((s.objects.get(back).unwrap().class_level(), offered(&s, back).0), (1, vec!["Level 2".to_string()]));
 }
 
+/// A token copy enters at level 1, whatever level the Class it copies has, and
+/// gains level 2 with one payment (CR 707.5).
+#[test]
+fn a_copy_of_a_class_gains_level_two_with_one_payment() {
+    for (card, name) in &classes() {
+        let (mut s, class) = at_level(table(), *card, 2);
+        Effect::CopyPermanent { target: class }.execute(&mut s);
+        let copy = newest(&s, *card);
+        assert_ne!(copy, class, "{name}");
+        assert_eq!((s.objects.get(copy).unwrap().class_level(), offered(&s, copy).0), (1, vec!["Level 2".to_string()]), "{name}");
+        let up = offered(&s, copy).1.unwrap();
+        mana(&mut s);
+        let s = resolved(s, up);
+        assert_eq!([copy, class].map(|id| s.objects.get(id).unwrap().class_level()), [2, 2], "{name}");
+    }
+}
+
 /// The Class, with levels gained up to this one.
 fn at_level(mut s: GameState, card: CardId, level: u32) -> (GameState, ObjectId) {
     let class;
