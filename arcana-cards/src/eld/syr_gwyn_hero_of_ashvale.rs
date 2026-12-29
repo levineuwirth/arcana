@@ -40,10 +40,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: ObjectFilter cannot express "equipped"; approximate as any
-            // creature you control attacking.
             trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
             },
             intervening_if: None,
             effect: draw_and_lose_life,

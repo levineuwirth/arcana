@@ -6,18 +6,18 @@
 //! activate abilities of artifacts." (mana ability — adds {C}{C}; the
 //! spend-restriction rider is a documented fidelity gap.)
 //!
-//! GAP: "Equipped creatures you control have flying and haste." is a
-//! continuous static ability, not a triggered/activated ability —
-//! omitted.
+//! "Equipped creatures you control have flying and haste."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,7 +42,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
+                KeywordAbility::Flying,
+                Duration::WhileSourceOnBattlefield,
+            ),
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
+                KeywordAbility::Haste,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "{T}: Add {C}{C}.".into(),
             cost: ActivationCost::tap_only(),
             target_requirements: Vec::new(),

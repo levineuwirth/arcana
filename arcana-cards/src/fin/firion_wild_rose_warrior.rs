@@ -6,19 +6,19 @@
 //! copy of it, except it has "This Equipment's equip abilities cost {2} less to
 //! activate." Sacrifice that token at the beginning of the next upkeep.
 //!
-//! The first line is a pure STATIC continuous ability — GAP'd. The trigger
-//! mints a token copy of the entering Equipment via Effect::CopyPermanent. The
+//! The trigger mints a token copy of the entering Equipment via Effect::CopyPermanent. The
 //! equip-cost-reduction rider and the "sacrifice that token at the next upkeep"
 //! rider cannot be attached to a CopyPermanent token (the minted token's id is
 //! engine-internal and unavailable to schedule against) — both GAP'd.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,9 +52,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Equipped creatures you control have haste." (continuous ability).
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
+                KeywordAbility::Haste,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: equipment_filter,

@@ -4,17 +4,16 @@
 //! "Whenever Jor Kadeen attacks, it gets +X/+X until end of turn, where X is the
 //! number of equipped creatures you control. Then if Jor Kadeen's power is 4 or
 //! greater, draw a card."
-//!
-//! GAP: trigger effect — X = "number of equipped creatures you control" has no
-//! ObjectFilter predicate for the equipped status (script can't count it), so the
-//! dynamic +X/+X pump and the dependent "power 4+ → draw" rider are inexpressible.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::effects::KeywordAbility;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -55,8 +54,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn attack_pump(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: X = number of equipped creatures you control (no "equipped" filter
-    // predicate); the dependent power-4+ draw rider also depends on it.
-    Vec::new()
+fn attack_pump(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let equipped = ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You);
+    let x = script::count_matching(state, &equipped, trig.controller) as i32;
+    let mut effects = vec![Effect::Pump {
+        target: trig.source,
+        power: x,
+        toughness: x,
+        duration: Duration::EndOfTurn,
+        keywords: vec![],
+    }];
+    // "Then if Jor Kadeen's power is 4 or greater": with the +X/+X on it.
+    if script::power_of(state, trig.source) + x >= 4 {
+        effects.push(Effect::DrawCards { player: trig.controller, count: 1 });
+    }
+    effects
 }

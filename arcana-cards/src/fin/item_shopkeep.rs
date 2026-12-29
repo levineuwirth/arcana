@@ -2,25 +2,18 @@
 // SPDX-License-Identifier: MIT
 //! Item Shopkeep — `{1}{R}` 2/2 Human Citizen. "Whenever you attack,
 //! target attacking equipped creature gains menace until end of turn."
-//! Models the once-per-combat "you attack" trigger via the closest
-//! catalog approximation (`CreatureAttacks` filtered to creatures you
-//! control — fires per attacker rather than once per attack step).
-//!
-//! # GAPs
-//! * "Whenever you attack" — the engine has no once-per-combat
-//!   player-attacks condition; using `CreatureAttacks` filtered to
-//!   You as the nearest available variant.
-//! * Target filter "attacking equipped creature" — `ObjectFilter` has
-//!   no `attacking_only()` / `equipped_only()` refinements, so the
-//!   target is broadened to "target creature" at the def level.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,22 +43,25 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: trigger — no "whenever you attack" (player-level,
-            // once per combat) variant; using CreatureAttacks filtered
-            // to creatures you control as the closest approximation.
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::Custom(you_attack),
             intervening_if: None,
             effect: grant_menace_to_target,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            // GAP: target filter — ObjectFilter cannot express
-            // "attacking" / "equipped"; broadened to target creature.
-            target_requirements: vec![TargetRequirement::target_creature()],
+            target_requirements: vec![TargetRequirement {
+                filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only().equipped()),
+                count: TargetCount::Exactly(1),
+                controller: None,
+            }],
         }),
     )
+}
+
+/// "Whenever you attack": you declare one or more attackers.
+fn you_attack(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    let GameEvent::AttacksDeclared { attackers } = event else { return false; };
+    let your_creature = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    attackers.iter().any(|a| script::matches_filter(state, a.attacker, &your_creature, source))
 }
 
 fn grant_menace_to_target(

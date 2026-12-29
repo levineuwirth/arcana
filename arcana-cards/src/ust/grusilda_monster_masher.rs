@@ -6,9 +6,10 @@
 //! {3}{B}{R}, {T}: Put two target creature cards from graveyards onto the
 //! battlefield combined into one creature under your control.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -40,11 +41,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Combined, enchanted, and equipped creatures you control have
-    // menace." is a static continuous anthem with no trigger word and no
-    // activation cost; not expressible in this shape.
+    // No creature can be combined yet: the ability below does nothing.
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().enchanted_or_equipped().controlled_by(ControllerConstraint::You),
+                KeywordAbility::Menace,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "{3}{B}{R}, {T}: Put two target creature cards from graveyards onto the battlefield combined into one creature under your control."
                 .into(),
             cost: ActivationCost {

@@ -3,15 +3,16 @@
 //! Barret Wallace — `{3}{R}` 4/4 Legendary Human Rebel.
 //! Reach.
 //! Whenever Barret Wallace attacks, it deals damage equal to the number of
-//! equipped creatures you control to defending player. (GAP — no script helper
-//! counts "equipped creatures you control", so the dynamic amount is
-//! uncomputable; the whole effect is GAP'd rather than emit a wrong literal.)
+//! equipped creatures you control to defending player.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,8 +51,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn attack_damage(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: damage = number of equipped creatures you control; no script helper
-    // computes "equipped creatures", so the dynamic amount cannot be derived.
-    Vec::new()
+fn attack_damage(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(defender) = trig.defending_player() else {
+        return Vec::new();
+    };
+    let equipped = ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You);
+    vec![Effect::DealDamage {
+        source: trig.source,
+        target: DamageTarget::Player(defender),
+        amount: script::count_matching(state, &equipped, trig.controller),
+    }]
 }

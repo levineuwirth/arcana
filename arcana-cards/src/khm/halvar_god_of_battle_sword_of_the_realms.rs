@@ -9,8 +9,6 @@
 //!   "Equipped creature gets +2/+0 and has vigilance."
 //!   "Whenever equipped creature dies, return it to its owner's hand."
 //!   "Equip {1}{W}"
-//! GAP: "creatures enchanted or equipped have double strike" — continuous effect
-//!      conditioned on enchanted/equipped status not expressible in current engine.
 //! GAP: "attach target Aura or Equipment to target creature" — attach-reroute at
 //!      beginning of combat not expressible (no Aura/Equipment filter for targets,
 //!      no reroute-attach effect).
@@ -26,9 +24,10 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -80,9 +79,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            // The front face's.
+            .with_static(vec![
+                ContinuousEffect::filtered_keyword(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::creature().enchanted_or_equipped().controlled_by(ControllerConstraint::You),
+                    KeywordAbility::DoubleStrike,
+                    Duration::WhileSourceShowsFace(0),
+                ),
+            ])
             .with_mdfc_back(back)
-            // GAP: "Creatures you control that are enchanted or equipped have double strike"
-            // — continuous effect conditioned on enchanted/equipped status not expressible.
             // GAP: "At the beginning of each combat, you may attach target Aura or Equipment
             // to target creature" — attach-reroute trigger not expressible.
             // Back face "Sword of the Realms": Equip {1}{W} (face-gated to the
