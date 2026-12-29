@@ -46,25 +46,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             // "Whenever you attack, put a +1/+1 counter on target attacking creature."
-            // GAP (partial): no "whenever you attack" (once-per-combat) trigger —
-            // modeled as a creature-you-control-attacks trigger, which fires once
-            // per attacker rather than once for the attack step. The target is a
-            // creature you control (the attacker you choose).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: counter_on_target,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(
-                        ObjectFilter::creature()
-                            .controlled_by(ControllerConstraint::You),
-                    ),
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

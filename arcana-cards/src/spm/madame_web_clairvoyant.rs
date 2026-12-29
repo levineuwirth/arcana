@@ -13,7 +13,6 @@ use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -46,11 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: trigger — "whenever you attack" is a player-level attack
-            // trigger; approximated by "whenever a creature you control attacks".
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: may_mill,
             trigger_zones: vec![Zone::Battlefield],

@@ -7,7 +7,6 @@
 //! end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId};
@@ -50,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(you_attack),
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: Some(total_power_at_least_eight),
                 effect: pump_attacking_creature,
                 trigger_zones: vec![Zone::Battlefield],
@@ -63,23 +62,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_trigger_time_condition(1),
     )
-}
-
-fn you_attack(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
-    let GameEvent::AttacksDeclared { attackers } = event else {
-        return false;
-    };
-    if attackers.is_empty() {
-        return false;
-    }
-    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else {
-        return false;
-    };
-    attackers.iter().any(|d| {
-        state
-            .object_or_lki(d.attacker)
-            .is_some_and(|o| o.controller == you)
-    })
 }
 
 fn total_power_at_least_eight(

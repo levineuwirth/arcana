@@ -7,9 +7,8 @@
 //! Timey-Wimey — {7}: Time travel three times. Activate only as a sorcery.
 //!
 //! "Allons-y!", "Time Travel", and "Timey-Wimey" are ability words / unmodeled
-//! keywords (not in the supported keyword surface). The attack trigger is
-//! approximated as CreatureAttacks (your creatures), but its effect — exile
-//! until a nonland, stack time counters on the exiled card, grant suspend — is
+//! keywords (not in the supported keyword surface). The attack trigger's
+//! effect — exile until a nonland, stack time counters on the exiled card, grant suspend — is
 //! not expressible, so it is GAP'd. The {7} activated cost is expressible but
 //! "time travel" has no effect primitive, so that effect is GAP'd too.
 
@@ -21,7 +20,6 @@ use arcana_core::registry::{
     CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -53,10 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // "Whenever you attack" approximated as a creature you control attacking.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: allons_y,
                 trigger_zones: vec![Zone::Battlefield],

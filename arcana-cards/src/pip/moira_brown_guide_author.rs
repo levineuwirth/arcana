@@ -61,15 +61,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // GAP: "Whenever you attack" fires once per attack declaration;
-            // the closest available condition fires per attacking creature
-            // you control.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: attack_quest_counter,
                 trigger_zones: vec![Zone::Battlefield],

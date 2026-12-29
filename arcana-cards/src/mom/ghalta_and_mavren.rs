@@ -9,8 +9,7 @@
 //!  • Create X 1/1 white Vampire creature tokens with lifelink, where X is
 //!    the number of other attacking creatures."
 //!
-//! Trample is wired. The attack trigger is wired with the closest available
-//! condition (CreatureAttacks over your creatures), but its body is GAP'd:
+//! Trample is wired. The attack trigger's body is GAP'd:
 //! the engine has no MODAL TRIGGERED ability (modal is spell-only), no
 //! tapped-and-attacking token effect, and no dynamic-P/T or dynamic-count
 //! token in the demonstrated API (TokenDefinition P/T must be Fixed).
@@ -20,7 +19,6 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -51,9 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: attack_modal,
             trigger_zones: vec![Zone::Battlefield],

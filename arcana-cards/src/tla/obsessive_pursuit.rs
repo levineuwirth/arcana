@@ -12,7 +12,7 @@ use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
-                trigger_condition: TriggerCondition::Custom(you_attack),
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: counters_on_attacker,
                 trigger_zones: vec![Zone::Battlefield],
@@ -89,15 +89,6 @@ fn lose_life_and_investigate(
             count: 1,
         },
     ]
-}
-
-/// "Whenever you attack": once for the whole declaration, however many
-/// creatures attack. The active player is the one who attacks (CR 508.1).
-fn you_attack(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
-    matches!(event, GameEvent::AttacksDeclared { attackers } if !attackers.is_empty())
-        && state
-            .object_or_lki(source)
-            .is_some_and(|o| o.controller == state.active_player())
 }
 
 /// The number of permanents `you` have sacrificed this turn, tokens included.

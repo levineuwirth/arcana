@@ -45,12 +45,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: "Whenever you attack" has no dedicated trigger; SelfAttacks
-            // is the closest (fires when this creature attacks, not on every
-            // attack you make).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfAttacks,
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: pump_other_creatures,
                 trigger_zones: vec![Zone::Battlefield],

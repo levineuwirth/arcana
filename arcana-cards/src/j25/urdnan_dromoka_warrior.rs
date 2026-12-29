@@ -7,7 +7,7 @@
 //! * "Whenever you attack, target attacking creature with a +1/+1 counter
 //!   on it gains first strike until end of turn. If that creature has two
 //!   or more +1/+1 counters on it, it gains double strike instead." —
-//!   modeled as `CreatureAttacks` (you control) targeting an attacking
+//!   it targets an attacking
 //!   creature that already has a +1/+1 counter; the resolver branches on
 //!   the live counter count to grant double strike vs. first strike.
 
@@ -18,8 +18,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -69,10 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: grant_strike,
                 trigger_zones: vec![Zone::Battlefield],

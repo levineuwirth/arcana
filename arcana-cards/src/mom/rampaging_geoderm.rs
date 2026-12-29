@@ -11,7 +11,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -40,20 +40,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        // GAP (trigger fidelity): "Whenever you attack" (once per combat in
-        // which you attack) has no exact condition; modeled as CreatureAttacks
-        // for a creature you control, which over-fires per attacker.
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: pump_attacker,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(ObjectFilter::creature()),
+                filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

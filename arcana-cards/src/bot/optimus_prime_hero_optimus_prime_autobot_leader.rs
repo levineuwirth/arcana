@@ -104,7 +104,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Back: whenever you attack, bolster 2 (+ trample + delayed convert).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
-                trigger_condition: TriggerCondition::SelfAttacks,
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: attack_noop,
                 trigger_zones: vec![Zone::Battlefield],

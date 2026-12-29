@@ -49,9 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Level 1: Whenever you attack, you may discard a card. If you do, draw a card.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: on_attack_loot,
                 trigger_zones: vec![Zone::Battlefield],

@@ -7,7 +7,6 @@
 //! token with hexproof."
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
-use arcana_core::events::GameEvent;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
@@ -67,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(you_attack),
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: Some(if_activated_loyalty_ability_this_turn),
                 effect: untap_and_unblockable,
                 trigger_zones: vec![Zone::Battlefield],
@@ -87,24 +86,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 Duration::WhileSourceOnBattlefield,
             )]),
     )
-}
-
-fn you_attack(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
-    let GameEvent::AttacksDeclared { attackers } = event else {
-        return false;
-    };
-    if attackers.is_empty() {
-        return false;
-    }
-    let Some(src_ctrl) = state.objects.get(source).map(|o| o.controller) else {
-        return false;
-    };
-    attackers.iter().any(|d| {
-        state
-            .objects
-            .get(d.attacker)
-            .is_some_and(|o| o.controller == src_ctrl)
-    })
 }
 
 fn if_activated_loyalty_ability_this_turn(

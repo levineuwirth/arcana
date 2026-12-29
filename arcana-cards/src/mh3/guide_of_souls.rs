@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfAttacks,
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: buff_attacker,
                 trigger_zones: vec![Zone::Battlefield],

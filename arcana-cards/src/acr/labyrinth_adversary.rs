@@ -37,12 +37,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // "Whenever you attack" approximated as SelfAttacks (this creature
-    // attacking); the player-level attack trigger has no variant.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SelfAttacks,
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: pay_then_forbid_block,
             trigger_zones: vec![Zone::Battlefield],

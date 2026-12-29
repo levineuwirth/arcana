@@ -405,6 +405,12 @@ fn synth_event(
         TC::DiceRolled { player } => GE::DieRolled { player: who(player), sides: 20, result: 20 },
         TC::CreatureAttacks { .. } => GE::CreatureAttacks {
             attacker: other, defending: crate::combat::DefendingEntity::Player(1 - controller) },
+        TC::PlayerAttacks { player, .. } => GE::AttacksDeclared {
+            attackers: vec![crate::combat::AttackerDeclaration {
+                attacker: other,
+                defending: crate::combat::DefendingEntity::Player(1 - who(player)),
+            }],
+        },
         TC::Sacrificed { .. } => GE::Sacrifice { player: controller, object_id: other },
         TC::SpellCast { caster, .. } => GE::SpellCast {
             object_id: stack_spell, card_id: 0, controller: who(caster),

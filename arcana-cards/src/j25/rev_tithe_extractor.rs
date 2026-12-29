@@ -49,12 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: "Whenever you attack" (the attack as a whole) has no
-                // exact variant; this fires per attacking creature you
-                // control. The deathtouch grant itself is faithful.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: grant_deathtouch,
                 trigger_zones: vec![Zone::Battlefield],

@@ -6,11 +6,7 @@
 //! "Whenever you draw a card, Zombies you control get +1/+1 until end of
 //! turn."
 //!
-//! Vigilance + Menace wired. The first trigger ("whenever you attack")
-//! has no dedicated "whenever you attack" TriggerCondition (it watches
-//! the attack step, not this creature specifically); SelfAttacks is the
-//! closest available — its draw-then-discard payload is wired faithfully.
-//! The draw trigger and its board-wide Zombie pump are fully wired.
+//! Vigilance + Menace, both triggers and the board-wide Zombie pump are wired.
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -51,9 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — no "whenever you attack" variant; SelfAttacks
-                // is the closest available.
-                trigger_condition: TriggerCondition::SelfAttacks,
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: loot,
                 trigger_zones: vec![Zone::Battlefield],

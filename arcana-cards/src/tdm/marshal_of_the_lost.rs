@@ -6,10 +6,6 @@
 //! Whenever you attack, target creature gets +X/+X until end of turn,
 //! where X is the number of attacking creatures.
 //!
-//! Closest expressible trigger is `CreatureAttacks` filtered to a
-//! creature you control (the "you attack" event has no dedicated
-//! condition). NOTE: this fires once per attacking creature you control
-//! rather than once per combat — a documented over-fire fidelity gap.
 //! X is computed at resolution as the count of attacking creatures.
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -19,9 +15,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement,
-};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,10 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: pump_target_by_attackers,
                 trigger_zones: vec![Zone::Battlefield],

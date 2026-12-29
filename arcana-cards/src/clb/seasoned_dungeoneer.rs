@@ -10,12 +10,9 @@
 //! Scryfall lists "Explore" as a keyword tag; it is the explore mechanic,
 //! not a `KeywordAbility` variant, so the keyword line is empty.
 //!
-//! The second ability is implemented as a CreatureAttacks trigger (you
-//! control, one of the four subtypes) targeting that attacker and having it
-//! explore. Two fidelity gaps: (1) "protection from creatures" is GAP'd —
-//! Protection is not a documented grantable keyword and ProtectionQuality is
-//! outside the documented API; (2) "whenever you attack" is approximated by
-//! per-attacker CreatureAttacks (may fire once per qualifying attacker).
+//! The second ability has its target explore. "Protection from creatures" is
+//! GAP'd — Protection is not a documented grantable keyword and
+//! ProtectionQuality is outside the documented API.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -23,8 +20,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -45,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let warrior_s = reg.interner_mut().intern("Warrior");
     let wizard = reg.interner_mut().intern("Wizard");
     let attacker_filter = ObjectFilter::creature()
-        .controlled_by(ControllerConstraint::You)
+        .attacking_only()
         .with_subtypes_any(vec![cleric, rogue, warrior_s, wizard]);
 
     let chars = Characteristics {
@@ -72,15 +68,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: attacker_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: explore_attacker,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(attacker_filter),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],

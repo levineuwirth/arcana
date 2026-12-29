@@ -12,10 +12,7 @@
 //!   printed fixed 4, so the asymmetric CDA can't use `self_pt_from_match`).
 //! * "Whenever you attack, for each opponent, create a 1/1 white Human
 //!   creature token that's tapped and attacking that player or a
-//!   planeswalker they control." — modeled on `SelfAttacks` (Adeline
-//!   has Vigilance and is the iconic attacker). One token per opponent.
-//!   GAP: "Whenever you attack" is a player-attack trigger (no
-//!   PlayerAttacks variant); approximated with SelfAttacks. The
+//!   planeswalker they control." — one token per opponent. The
 //!   per-opponent attack-target assignment is the engine's default
 //!   tapped-and-attacking placement.
 
@@ -65,9 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: "Whenever you attack" (player attack) approximated as
-            // SelfAttacks — no PlayerAttacks trigger variant.
-            trigger_condition: TriggerCondition::SelfAttacks,
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: tokens_per_opponent,
             trigger_zones: vec![Zone::Battlefield],

@@ -51,12 +51,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // GAP: "Whenever you attack" has no dedicated trigger; SelfAttacks
-            // is the closest. The Lander is minted directly as the 2/1 flying
-            // artifact creature it becomes.
+            // The Lander is minted directly as the 2/1 flying artifact creature
+            // it becomes.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SelfAttacks,
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: attack_make_lander,
                 trigger_zones: vec![Zone::Battlefield],
