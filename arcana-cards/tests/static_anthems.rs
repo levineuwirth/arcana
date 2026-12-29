@@ -12,7 +12,8 @@
 //! more than the card does.
 //!
 //! Each card goes on a board where both players have a creature that fits
-//! every sentence of the card, and for each word of the sentence one that
+//! every sentence of the card and is no more, one that is also everything the
+//! sentence does not rule out, and for each word of the sentence one that
 //! fails it by that word alone. Every permanent there must have the power,
 //! toughness and keywords the sentences give it, and nothing more: when the
 //! card enters, for a token that comes later, with a second copy, under the
@@ -259,16 +260,26 @@ struct Probe {
     counter: Option<CounterKind>,
 }
 
-/// One that the sentence reaches, for each creature type it names.
+/// Ones that the sentence reaches: for each creature type it names one that is
+/// nothing more, and last one that is everything the sentence does not rule
+/// out, so that a card asking for more than it prints is seen.
 fn fitting(r: &Sentence) -> Vec<Probe> {
     let named = if r.types.is_empty() { vec!["Bear"] } else { r.types.clone() };
-    named.into_iter().map(|subtype| Probe {
+    let mut out: Vec<Probe> = named.into_iter().map(|subtype| Probe {
         types: TypeLine(TypeLine::CREATURE | if r.artifact { TypeLine::ARTIFACT } else { 0 }),
         subtype,
         colors: r.color.unwrap_or(ColorSet::colorless()),
         flying: r.flying,
         counter: r.counter,
-    }).collect()
+    }).collect();
+    let allowed = (0..5).map(color).filter(|c| r.not_color.is_none_or(|no| no.0 & c.0 == 0));
+    out.push(Probe {
+        types: TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT),
+        colors: allowed.fold(ColorSet::colorless(), |all, c| all | c),
+        flying: true,
+        ..out[0].clone()
+    });
+    out
 }
 
 /// Ones that fail the sentence by a single word, whoever controls them, and
