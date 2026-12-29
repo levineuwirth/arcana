@@ -6,13 +6,7 @@
 //! It gains 'When this creature dies, draw a card and create a tapped
 //! 4/3 white and black Vampire Demon creature token with flying.'"
 //!
-//! GAP: trigger — "Whenever you attack" (the whole-combat attack
-//! trigger) is approximated with `CreatureAttacks` filtered to your
-//! creatures (fires per attacker rather than once per combat). The
-//! target restriction "Vampire that isn't a Demon" is narrowed to the
-//! Vampire subtype; the "isn't a Demon" exclusion is not expressible
-//! via the documented `ObjectFilter` API. The granted dies-ability's
-//! token is interned at register time.
+//! The granted dies-ability's token is interned at register time.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::layers::Duration;
@@ -20,9 +14,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
-};
+use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     GRANTED_TRIGGER_ID_BASE, PendingTrigger, TriggerCondition, TriggerFrequency,
     TriggeredAbilityDef,
@@ -40,7 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let cleric = reg.interner_mut().intern("Cleric");
     // Interned now so the granted dies-trigger resolver can mint the
     // Vampire Demon token via the read-only interner at resolve time.
-    let _demon = reg.interner_mut().intern("Demon");
+    let demon = reg.interner_mut().intern("Demon");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(vampire);
     subtypes.0.insert(cleric);
@@ -55,16 +47,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
-    let vampire_filter = arcana_core::script::subtype_filter(reg, "Vampire");
-    let attack_filter = arcana_core::targets::ObjectFilter::creature()
-        .controlled_by(ControllerConstraint::You);
+    let vampire_filter = arcana_core::script::subtype_filter(reg, "Vampire")
+        .without_subtype_sym(demon)
+        .attacking_only();
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: attack_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: on_attack,
                 trigger_zones: vec![Zone::Battlefield],

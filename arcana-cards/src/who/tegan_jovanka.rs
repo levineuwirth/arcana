@@ -3,9 +3,8 @@
 //! Tegan Jovanka — `{2}{W}` 2/2 Legendary Human.
 //!
 //! * "Brave Heart — Whenever you attack, target attacking historic creature
-//!   gets +1/+1 and gains indestructible until end of turn." — modelled as a
-//!   `CreatureAttacks` (your creatures) trigger targeting an attacking creature
-//!   and pumping it +1/+1 with indestructible. The "historic" (artifact OR
+//!   gets +1/+1 and gains indestructible until end of turn." — it targets an
+//!   attacking creature. The "historic" (artifact OR
 //!   legendary OR Saga) restriction on the target is an OR across
 //!   type/supertype/subtype that the demonstrated `ObjectFilter` can't express,
 //!   so the target is just an attacking creature and "historic" is GAP'd.
@@ -19,7 +18,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -51,10 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // "Whenever you attack" — CreatureAttacks with your creatures.
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: pump_attacker,
             trigger_zones: vec![Zone::Battlefield],

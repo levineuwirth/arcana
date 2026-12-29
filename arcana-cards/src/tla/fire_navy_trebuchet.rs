@@ -7,10 +7,7 @@
 //! attacking. Sacrifice that token at the beginning of the next end
 //! step."
 //!
-//! Defender and Reach are base keywords. There is no player-level
-//! "whenever you attack" trigger, so this uses `CreatureAttacks`
-//! filtered to creatures you control (fidelity gap: fires once per
-//! attacking creature rather than once per combat). The token is minted
+//! Defender and Reach are base keywords. The token is minted
 //! tapped and attacking via `CreateTokenTappedAttacking`. The
 //! "sacrifice that token at the next end step" rider cannot target the
 //! freshly-minted token (its id isn't known to schedule a delayed
@@ -21,7 +18,6 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,10 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: make_boulder,
                 trigger_zones: vec![Zone::Battlefield],

@@ -5,11 +5,8 @@
 //! Oracle:
 //! * "Whenever you attack, you may sacrifice another creature or an
 //!   artifact. If you do, create a 4/1 black Skeleton creature token
-//!   with menace that's tapped and attacking." — the only attack-shaped
-//!   trigger available is `CreatureAttacks { filter }`, which fires per
-//!   attacking creature you control, not once per declared attack. More
-//!   importantly the "you may sacrifice another creature or an artifact.
-//!   If you do, …" gate is an optional SACRIFICE cost paid during
+//!   with menace that's tapped and attacking." — the "you may sacrifice
+//!   another creature or an artifact. If you do, …" gate is an optional SACRIFICE cost paid during
 //!   resolution, which the `OptionalPayment` primitive does not model
 //!   (only Mana / Life). With no way to make the token contingent on the
 //!   sacrifice, the effect body is GAP'd to avoid an unconditional token.
@@ -21,7 +18,6 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -53,9 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: attack_sacrifice,
             trigger_zones: vec![Zone::Battlefield],

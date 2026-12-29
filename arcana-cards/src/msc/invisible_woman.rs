@@ -12,11 +12,8 @@
 //! 1. PhaseBegins(Combat, You) + intervening-if (cast a noncreature
 //!    spell this turn) → create a 0/3 colorless Wall token (defender,
 //!    reach).
-//! 2. CreatureAttacks (you control) → you may pay {R}{G}{W}{U}; if you
-//!    do, target creature gets +1/+0 per creature you control and can't
-//!    be blocked this turn. PARTIAL: "whenever you attack" is modelled
-//!    per-attacker via CreatureAttacks (fires once per attacking
-//!    creature rather than once for the whole attack).
+//! 2. You attack → you may pay {R}{G}{W}{U}; if you do, target creature
+//!    gets +1/+0 per creature you control and can't be blocked this turn.
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
@@ -74,9 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: may_pay_then_buff,
                 trigger_zones: vec![Zone::Battlefield],

@@ -228,7 +228,6 @@ scenarios/cards/bastion-inventor.yaml	improvise-cannot-pay-non-casting-mana-paym
 scenarios/cards/bastion-inventor.yaml	improvise-does-not-change-mana-value	unsupported	adapter	cast.improvise
 scenarios/cards/bastion-inventor.yaml	mana-ability-tapped-or-sacrificed-in-601-2g-cannot-also-improvise	unsupported	adapter	cast.improvise
 scenarios/cards/battle-rattle-shaman.yaml	triggers-during-each-combat-phase-of-same-turn	fail	untriaged	step 8 expect: 0 on the stack, not 1
-scenarios/cards/battlesong-berserker.yaml	triggers-once-for-two-attackers-and-can-target-non-attacker	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/battlewing-mystic.yaml	kicked-triggers-discard-hand-and-draw-two	unsupported	adapter	cast.kicked
 scenarios/cards/battlewing-mystic.yaml	kicked-with-empty-hand-still-draws-two	unsupported	adapter	cast.kicked
 scenarios/cards/baylen-the-haymaker.yaml	can-tap-summoning-sick-creature-tokens-and-noncreature-tokens	unsupported	adapter	activate.tap
@@ -1484,7 +1483,6 @@ scenarios/cards/markov-baron.yaml	madness-casts-creature-on-opponents-turn-ignor
 scenarios/cards/marrow-gnawer.yaml	counts-rats-on-resolution-excluding-sacrificed-and-removed-rats	partial	adapter	object.has
 scenarios/cards/marsh-crocodile.yaml	can-choose-to-return-itself-with-another-blue-creature	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/marsh-crocodile.yaml	order-discard-first-then-return-self-keeps-crocodile-in-hand	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
-scenarios/cards/marshal-of-the-lost.yaml	x-calculated-once-on-resolution	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
 scenarios/cards/mask-of-riddles.yaml	opponents-equipped-creature-hitting-controller-triggers-for-mask-controller	partial	adapter	object.has
 scenarios/cards/master-of-the-pearl-trident.yaml	damage-removed-at-cleanup-before-master-leaves-next-turn	partial	adapter	object.lacks
 scenarios/cards/master-of-the-pearl-trident.yaml	nonlethal-damage-becomes-lethal-when-master-leaves-same-turn	partial	adapter	object.has, object.lacks

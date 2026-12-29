@@ -6,10 +6,9 @@
 //! Crew 1."
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::events::GameEvent;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -44,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(you_attack),
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: pump_and_untap,
                 trigger_zones: vec![Zone::Battlefield],
@@ -73,27 +72,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: crew,
             }),
     )
-}
-
-fn you_attack(
-    event: &GameEvent,
-    state: &GameState,
-    source: ObjectId,
-) -> bool {
-    let GameEvent::AttacksDeclared { attackers } = event else {
-        return false;
-    };
-    if attackers.is_empty() {
-        return false;
-    }
-    state.object_or_lki(source).is_some_and(|src| {
-        state.active_player() == src.controller
-            && attackers.iter().any(|a| {
-                state
-                    .object_or_lki(a.attacker)
-                    .is_some_and(|o| o.controller == src.controller)
-            })
-    })
 }
 
 fn pump_and_untap(

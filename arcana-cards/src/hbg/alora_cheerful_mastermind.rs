@@ -5,8 +5,6 @@
 //! this turn. At the beginning of the next end step, return that creature to its
 //! owner's hand. If you do, create a 1/1 white Soldier creature token."
 //!
-//! GAP: trigger — "whenever you attack" maps to CreatureAttacks with self-
-//! controlled filter; using that.
 //! GAP: effect — "if you do, create a Soldier" is a delayed conditional; the
 //! return to hand waits for the next end step, the token is made at once.
 
@@ -15,7 +13,9 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -46,17 +46,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: attack_unblockable_bounce_soldier,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
                     count: TargetCount::UpTo(1),
-                    controller: Some(ControllerConstraint::You),
+                    controller: None,
                 }],
             }),
     )

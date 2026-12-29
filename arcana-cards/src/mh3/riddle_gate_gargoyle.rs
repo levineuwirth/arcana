@@ -56,9 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // lifelink grant on attack unconditionally.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: grant_lifelink,
                 trigger_zones: vec![Zone::Battlefield],

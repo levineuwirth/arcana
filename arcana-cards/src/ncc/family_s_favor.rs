@@ -6,12 +6,7 @@
 //! deals combat damage to a player, remove a shield counter from it.
 //! If you do, draw a card.'"
 //!
-//! GAP: "whenever you attack" (once per attack declaration) is
-//! approximated by `CreatureAttacks` over your creatures, which fires
-//! once PER attacker. GAP: "target attacking creature" — the
-//! demonstrated target surface has no attacking-only constraint, so
-//! any creature is targetable. The counter + granted trigger are
-//! wired; the granted trigger's "if you do" reflexive is modeled as
+//! The granted trigger's "if you do" reflexive is modeled as
 //! remove-then-draw.
 
 use arcana_core::effects::Effect;
@@ -21,8 +16,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetFilter,
-    TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -44,19 +38,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: "whenever you attack" fires once per combat in
-                // oracle terms; CreatureAttacks fires per attacker.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: bestow_favor,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                // GAP: "target ATTACKING creature" — no attacking-only
-                // target constraint in the demonstrated surface.
-                target_requirements: vec![TargetRequirement::target_creature()],
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             },
         ),
     )

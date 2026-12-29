@@ -11,9 +11,7 @@
 //!   1 life and scry 1.
 //! * "Whenever you attack, you may pay {2}. If you do, target creature can't
 //!   be blocked this turn." — an attack trigger that targets a creature and
-//!   offers a {2} payment to make it unblockable. "Whenever you attack" is
-//!   approximated by "whenever a creature you control attacks" (no
-//!   declare-attackers-step trigger exists in the demonstrated surface).
+//!   offers a {2} payment to make it unblockable.
 //! (The Scryfall "Mill"/"Scry" keywords are reminder text, not KeywordAbility.)
 
 use arcana_core::actions::OptionalPaymentKind;
@@ -23,9 +21,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetFilter, TargetRequirement,
-};
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -72,11 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                // GAP: "Whenever you attack" — no declare-attackers-step trigger;
-                // approximated with "whenever a creature you control attacks".
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: maybe_unblockable,
                 trigger_zones: vec![Zone::Battlefield],

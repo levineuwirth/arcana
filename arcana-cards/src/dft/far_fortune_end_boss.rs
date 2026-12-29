@@ -7,8 +7,7 @@
 //!   (CR 702.169) is not in the demonstrated keyword/primitive surface;
 //!   emit no keyword for these.
 //! * "Whenever you attack, Far Fortune deals 1 damage to each opponent." —
-//!   a triggered ability, wired below (modeled as the catalog convention
-//!   `CreatureAttacks { creature you control }`).
+//!   a triggered ability, wired below.
 //! * "Max speed — If a source you control would deal damage to an opponent
 //!   or a permanent an opponent controls, it deals that much damage plus 1
 //!   instead." — GAP: a speed-gated damage-increase replacement effect;
@@ -21,7 +20,6 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,9 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: ping_each_opponent,
                 trigger_zones: vec![Zone::Battlefield],

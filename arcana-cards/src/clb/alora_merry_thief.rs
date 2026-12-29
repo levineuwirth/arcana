@@ -7,10 +7,7 @@
 //!  Choose a Background."
 //!
 //! "Choose a Background" is a deck-construction keyword with no board
-//! effect — GAP'd (not a usable keyword). "Whenever you attack" has no
-//! exact TriggerCondition; the closest is `CreatureAttacks { you
-//! control }` (fires per attacking creature you control — a documented
-//! over-fire vs once-per-combat). The targeted attacking creature is
+//! effect — GAP'd (not a usable keyword). The targeted attacking creature is
 //! made unblockable, then a delayed `ReturnToHand` at the next end
 //! step is scheduled on that creature's id.
 
@@ -21,8 +18,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -55,17 +51,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "Whenever you attack" (once per combat) approximated by CreatureAttacks{you control} (fires per attacker).
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: on_you_attack,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 }],

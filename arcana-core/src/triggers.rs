@@ -569,8 +569,18 @@ pub enum TriggerCondition {
     /// single-die case; a true once-per-roll-batch is a follow-up). The
     /// rolled result is reachable in the effect via the trigger event.
     DiceRolled { player: ControllerConstraint },
-    /// "Whenever a creature you control attacks".
+    /// "Whenever a creature you control attacks": once for each. "Whenever
+    /// you attack" is [`Self::PlayerAttacks`].
     CreatureAttacks { filter: ObjectFilter },
+    /// "Whenever [a player] attacks": they declare one or more attackers, so
+    /// it triggers once, however many attack (CR 508.3d), and again in the
+    /// next combat. [`Self::you_attack`] is the plain "whenever you attack".
+    /// `with` and `at_least` narrow it: "with one or more Lizards", or "with
+    /// three or more creatures". They ask about the declared attackers only,
+    /// not about a creature put onto the battlefield attacking. "While ..."
+    /// after it is an `intervening_if` with
+    /// [`crate::registry::CardDefinition::with_trigger_time_condition`].
+    PlayerAttacks { player: ControllerConstraint, with: ObjectFilter, at_least: u32 },
     /// "Whenever you sacrifice a permanent".
     Sacrificed { filter: ObjectFilter },
     /// Catch-all for complex triggers.
@@ -652,17 +662,6 @@ pub fn another_creature_of_yours_entered_from_a_graveyard(
             source, s.controller))
 }
 
-/// "Whenever you attack": matches the declaration of attackers itself, if one
-/// or more creatures you control are in it, so the ability triggers once for
-/// all of them (CR 508.3d). A creature put onto the battlefield attacking was
-/// not declared. "Whenever a creature you control attacks" is
-/// [`TriggerCondition::CreatureAttacks`]. For [`TriggerCondition::Custom`].
-pub fn you_attack(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
-    let GameEvent::AttacksDeclared { attackers } = event else { return false };
-    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else { return false };
-    attackers.iter().any(|a| state.object_or_lki(a.attacker).is_some_and(|o| o.controller == you))
-}
-
 /// "Whenever one or more [filter] attack a player": is `event` the first
 /// attack of this declaration by one of [filter] on that player? The ability
 /// then triggers once for each player attacked, however many attack them, and
@@ -715,6 +714,11 @@ pub fn your_nth_spell<const N: u32>(event: &GameEvent, state: &GameState, source
 }
 
 impl TriggerCondition {
+    /// "Whenever you attack".
+    pub fn you_attack() -> Self {
+        Self::PlayerAttacks { player: ControllerConstraint::You, with: ObjectFilter::creature(), at_least: 1 }
+    }
+
     /// Does `event` match this condition?
     ///
     /// `source` is the triggered-ability's source object (used by the
@@ -805,6 +809,15 @@ impl TriggerCondition {
                     && to_face.is_none_or(|f|
                         state.objects.get(source)
                             .is_some_and(|o| o.visible_face == f))
+            }
+
+            PlayerAttacks { player, with, at_least } => {
+                let GameEvent::AttacksDeclared { attackers } = event
+                    else { return false; };
+                let theirs = attackers.iter().filter(|a|
+                    state.object_or_lki(a.attacker).is_some_and(|o| player.matches(o.controller, source_controller))
+                        && match_filter_from(state, a.attacker, with, source, source_controller)).count();
+                theirs >= (*at_least).max(1) as usize
             }
 
             SelfAttacksAlone => matches!(event,
@@ -2010,6 +2023,35 @@ mod tests {
             AttackerDeclaration { attacker: theirs, defending: DefendingEntity::Player(1) },
         ]};
         assert!(!cond.matches(&ev, 99, 0, &s));
+    }
+
+    /// CR 508.3d: one match for the whole declaration, by who attacks, how
+    /// many match and what they are.
+    #[test]
+    fn player_attacks_counts_the_declared_attackers() {
+        use crate::combat::{AttackerDeclaration, DefendingEntity};
+        let mut s = GameState::new(2, 0);
+        let mine = [0, 1].map(|_| put_creature(&mut s, 0, Zone::Battlefield));
+        let theirs = put_creature(&mut s, 1, Zone::Battlefield);
+        let declared = |ids: &[ObjectId]| GameEvent::AttacksDeclared { attackers: ids.iter()
+            .map(|&attacker| AttackerDeclaration { attacker, defending: DefendingEntity::Player(1) }).collect() };
+        let attacks = |player, at_least| TriggerCondition::PlayerAttacks { player, with: ObjectFilter::creature(), at_least };
+        // Source 99 watches for player 0.
+        for (cond, one, two, enemy) in [
+            (TriggerCondition::you_attack(), true, true, false),
+            (attacks(ControllerConstraint::You, 2), false, true, false),
+            (attacks(ControllerConstraint::Opponent, 1), false, false, true),
+            (attacks(ControllerConstraint::Any, 1), true, true, true),
+            (TriggerCondition::PlayerAttacks { player: ControllerConstraint::You,
+                with: ObjectFilter { not_object: Some(mine[0]), ..ObjectFilter::creature() }, at_least: 1 }, false, true, false),
+        ] {
+            for (ids, expected) in [(&mine[..1], one), (&mine[..], two), (&[theirs][..], enemy), (&[][..], false)] {
+                assert_eq!(cond.matches(&declared(ids), 99, 0, &s), expected, "{cond:?} of {ids:?}");
+            }
+        }
+        // Not the events of the single attackers, which come with it.
+        let one = GameEvent::CreatureAttacks { attacker: mine[0], defending: DefendingEntity::Player(1) };
+        assert!(!TriggerCondition::you_attack().matches(&one, 99, 0, &s));
     }
 
     #[test]

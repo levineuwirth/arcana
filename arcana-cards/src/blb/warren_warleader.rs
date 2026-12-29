@@ -9,16 +9,13 @@
 //!   tapped and attacking; or attacking creatures you control get +1/+1 until
 //!   end of turn." — a modal "choose one" on a TRIGGERED ability has no
 //!   dispatch in the usable API (modal support is spell-ability only), so the
-//!   modal payoff is GAP'd. The trigger itself ("whenever you attack") has no
-//!   exact condition variant; the closest is a you-controlled `CreatureAttacks`
-//!   (which over-fires once per attacker), so the body is GAP'd entirely.
+//!   body is GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -48,9 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: attack_modal,
             trigger_zones: vec![Zone::Battlefield],

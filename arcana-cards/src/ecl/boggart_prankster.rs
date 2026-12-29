@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Boggart Prankster — `{1}{B}` 1/3 black Goblin Warrior. "Whenever you attack,
 //! target attacking Goblin you control gets +1/+0 until end of turn."
-//! CreatureAttacks trigger (any controlled creature); pump a target attacking
-//! Goblin.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -12,7 +10,9 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -41,10 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: on_attack_pump,
                 trigger_zones: vec![Zone::Battlefield],
@@ -52,6 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
                         script::subtype_filter(reg, "Goblin")
+                            .attacking_only()
                             .controlled_by(ControllerConstraint::You),
                     ),
                     count: TargetCount::Exactly(1),

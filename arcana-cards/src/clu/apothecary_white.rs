@@ -68,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfAttacks,
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: attack_make_food,
                 trigger_zones: vec![Zone::Battlefield],

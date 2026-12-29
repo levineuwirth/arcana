@@ -47,10 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: trigger — "Whenever you attack" (any attack declaration) has
-            // no exact variant; SelfAttacks fires only when Banon itself
-            // attacks (a subset).
-            trigger_condition: TriggerCondition::SelfAttacks,
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: attack_loot,
             trigger_zones: vec![Zone::Battlefield],

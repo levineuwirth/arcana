@@ -4,9 +4,8 @@
 //! "Whenever you attack, amass Goblins 2."
 
 use arcana_core::effects::Effect;
-use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -36,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::Custom(you_attack),
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: amass_goblins_2,
             trigger_zones: vec![Zone::Battlefield],
@@ -44,25 +43,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: Vec::new(),
         }),
     )
-}
-
-/// CR 508.3d — "Whenever you attack" fires once per combat when you declare
-/// one or more attackers.
-fn you_attack(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
-    let GameEvent::AttacksDeclared { attackers } = event else {
-        return false;
-    };
-    if attackers.is_empty() {
-        return false;
-    }
-    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else {
-        return false;
-    };
-    attackers.iter().any(|decl| {
-        state
-            .object_or_lki(decl.attacker)
-            .is_some_and(|o| o.controller == you)
-    })
 }
 
 fn amass_goblins_2(

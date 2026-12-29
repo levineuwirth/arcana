@@ -13,9 +13,7 @@
 //! end step (`Effect::DelayedAction` with `ReturnToHand`). Specialize {2}
 //! is NOT in the usable keyword surface (the specialize action — paying a
 //! cost to transform into a colored back face — is unmodeled), so
-//! `keywords: vec![]`. "Whenever you attack" has no exact condition; it is
-//! modeled as `CreatureAttacks` over a creature you control (a documented
-//! over-fire-per-attacker fidelity gap).
+//! `keywords: vec![]`.
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
 use arcana_core::layers::Duration;
@@ -24,8 +22,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -57,14 +54,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        // GAP (trigger fidelity): "Whenever you attack" has no exact
-        // condition; modeled as CreatureAttacks for a creature you control,
-        // which over-fires per attacker.
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: unblockable_then_bounce,
             trigger_zones: vec![Zone::Battlefield],

@@ -24,7 +24,7 @@ use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
-    you_attack, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -94,7 +94,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Level 3: "Whenever you attack"
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(you_attack),
+                trigger_condition: TriggerCondition::you_attack(),
                 intervening_if: None,
                 effect: on_attack,
                 trigger_zones: vec![Zone::Battlefield],
