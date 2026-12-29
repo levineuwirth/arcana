@@ -74,7 +74,7 @@ fn maybe_reanimate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{2}{B}").expect("valid cost")),
-        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: *id }),
+        then: Box::new(Effect::ReturnFromGraveyardAs { target: *id, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }),
         else_effect: None,
     }]
 }

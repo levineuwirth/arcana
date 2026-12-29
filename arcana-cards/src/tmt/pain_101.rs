@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Pain 101 — `{1}{B}` instant. "Until end of turn, target creature gains
 //! deathtouch and 'When this creature dies, return it to the battlefield
-//! tapped under its owner's control.'" Only the deathtouch grant is
-//! expressible; the granted dies-trigger is gapped.
+//! tapped under its owner's control.'" The granted ability is a `SelfDies`
+//! trigger that lasts until end of turn (`Effect::GrantTriggeredAbility`).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -14,6 +14,11 @@ use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    GRANTED_TRIGGER_ID_BASE,
+};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Pain 101");
@@ -35,14 +40,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: granting a triggered ability ("when this dies, return it...") to a
-    // creature is not expressible.
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    vec![Effect::GrantKeyword {
-        target: *id,
-        keyword: KeywordAbility::Deathtouch,
-        duration: Duration::EndOfTurn,
-    }]
+    let ability = TriggeredAbilityDef {
+        id: GRANTED_TRIGGER_ID_BASE + 1,
+        trigger_condition: TriggerCondition::SelfDies,
+        intervening_if: None,
+        effect: granted_dies_return,
+        trigger_zones: vec![Zone::Battlefield],
+        frequency: TriggerFrequency::EachTime,
+        target_requirements: Vec::new(),
+    };
+    vec![
+        Effect::GrantKeyword { target: *id, keyword: KeywordAbility::Deathtouch, duration: Duration::EndOfTurn },
+        Effect::GrantTriggeredAbility {
+            target: *id,
+            ability: Box::new(ability),
+            duration: Duration::EndOfTurn,
+        },
+    ]
+}
+
+fn granted_dies_return(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

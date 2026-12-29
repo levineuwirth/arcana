@@ -38,10 +38,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // GAP (partial): the oracle reanimates up to one creature card from EACH
-    // opponent's graveyard "under your control". We can only express a single
-    // up-to-one target reanimation here, and ReturnFromGraveyardToBattlefield
-    // returns under the owner's control, not ours — the per-opponent
-    // multiplicity and control-grab are not expressible.
+    // opponent's graveyard. We can only express a single up-to-one target
+    // reanimation here; the per-opponent multiplicity is not expressible.
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -73,5 +71,5 @@ fn etb_reanimate(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

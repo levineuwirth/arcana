@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Sneaky Snacker — `{U}{B}` 2/1 Faerie Rogue. Flying.
 //! "When you draw your third card in a turn, return this card from your graveyard
-//!  to the battlefield tapped." — returns self from the graveyard. The "tapped" rider has no
-//!  return-tapped variant and is GAP'd.
+//!  to the battlefield tapped." — returns self from the graveyard, tapped.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -53,7 +52,5 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn return_self_from_gy(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: returns to the battlefield untapped — no "return tapped" variant for
-    // ReturnFromGraveyardToBattlefield.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

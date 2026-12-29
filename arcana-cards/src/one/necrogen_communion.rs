@@ -85,5 +85,5 @@ fn on_host_dies(
     let Some(dead) = trig.dying_object() else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: dead }]
+    vec![Effect::ReturnFromGraveyardAs { target: dead, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

@@ -6,7 +6,7 @@
 //! that creature would leave the battlefield, exile it instead of
 //! putting it anywhere else." Reanimate-from-opponent's-graveyard +
 //! end-of-turn-exile + leave-the-battlefield-replacement: the catalog
-//! has ReturnFromGraveyardToBattlefield + DelayedAction::Exile so we
+//! has ReturnFromGraveyardAs + DelayedAction::Exile so we
 //! can express the first two beats; haste grant is doable too. The
 //! 'leaves the battlefield, exile instead' replacement is not in the
 //! catalog — emit the bones and GAP the replacement.
@@ -65,7 +65,7 @@ fn resolve(
     // GAP: 'if it would leave the battlefield, exile it instead'
     // replacement effect on the reanimated creature.
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
+        Effect::ReturnFromGraveyardAs { target: *id, controller: Some(entry.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() },
         Effect::GrantKeyword {
             target: *id,
             keyword: KeywordAbility::Haste,

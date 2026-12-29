@@ -5,7 +5,7 @@
 //! to the battlefield tapped under its owner's control and you create
 //! a Treasure token.'"
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -14,6 +14,11 @@ use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    GRANTED_TRIGGER_ID_BASE,
+};
+use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Fake Your Own Death");
@@ -38,14 +43,29 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: granting a "when this dies, reanimate it + make a Treasure"
-    // triggered ability to a creature is not expressible; only the +2/+0
-    // pump is emitted.
-    vec![Effect::Pump {
-        target: *id,
-        power: 2,
-        toughness: 0,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+    let ability = TriggeredAbilityDef {
+        id: GRANTED_TRIGGER_ID_BASE + 1,
+        trigger_condition: TriggerCondition::SelfDies,
+        intervening_if: None,
+        effect: granted_dies_return,
+        trigger_zones: vec![Zone::Battlefield],
+        frequency: TriggerFrequency::EachTime,
+        target_requirements: Vec::new(),
+    };
+    vec![
+        Effect::Pump { target: *id, power: 2, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![] },
+        Effect::GrantTriggeredAbility {
+            target: *id,
+            ability: Box::new(ability),
+            duration: Duration::EndOfTurn,
+        },
+    ]
+}
+
+fn granted_dies_return(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }, Effect::CreateCommodityToken { controller: trig.controller, kind: CommodityToken::Treasure, count: 1 }]
 }

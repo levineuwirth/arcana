@@ -10,8 +10,7 @@
 //!   restricted to an opponent.
 //! * "{1}{G}, Discard this card: Return target land card from your graveyard to
 //!   the battlefield tapped." — a hand-activated ability with mana + discard-
-//!   self cost, targeting a land card in your graveyard. FIDELITY GAP: the
-//!   return primitive has no "tapped" rider, so the land returns untapped.
+//!   self cost, targeting a land card in your graveyard.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -113,6 +112,5 @@ fn return_land(
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    // FIDELITY GAP: no "tapped" rider on the graveyard-to-battlefield return.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

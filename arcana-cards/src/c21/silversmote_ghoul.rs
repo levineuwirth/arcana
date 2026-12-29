@@ -44,8 +44,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: returns "tapped" — no tapped variant of graveyard
-            // reanimation is exposed; returns untapped instead.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
@@ -90,7 +88,7 @@ fn return_self_from_graveyard(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
 
 fn draw_a_card(

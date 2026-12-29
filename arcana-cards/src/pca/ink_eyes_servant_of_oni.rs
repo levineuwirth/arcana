@@ -89,15 +89,13 @@ fn reanimate_from_graveyard(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Fidelity note: "under your control" is approximated by the engine's
-    // default graveyard-to-battlefield placement.
     let Some(target) = trig.targets.targets.first() else {
         return Vec::new();
     };
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(trig.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
 
 fn regenerate_self(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

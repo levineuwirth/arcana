@@ -6,7 +6,7 @@
 //! * When this creature enters, create a 1/1 white Spirit creature token with
 //!   flying.
 //! * {1}{B}, Discard two cards: Return this card from your graveyard to the
-//!   battlefield tapped. (the "tapped" rider isn't separately expressible)
+//!   battlefield tapped.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -94,6 +94,5 @@ fn return_self_from_graveyard(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // The "tapped" rider isn't separately expressible; the return itself is faithful.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

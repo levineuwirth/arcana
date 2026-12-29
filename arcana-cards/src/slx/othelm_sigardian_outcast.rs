@@ -6,9 +6,7 @@
 //! "Partner—Friends forever" (not an expressible keyword — GAP).
 //!
 //! Partial: the "put there from the battlefield this turn" restriction is not
-//! an expressible filter, and there is no targeted return-tapped primitive, so
-//! the card returns untapped (ReturnFromGraveyardToBattlefield). These two
-//! riders are noted as GAPs.
+//! an expressible filter (GAP).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -78,6 +76,5 @@ fn reanimate_target(
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: no targeted "return tapped" primitive; returns untapped.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

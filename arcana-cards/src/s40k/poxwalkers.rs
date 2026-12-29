@@ -62,7 +62,5 @@ fn return_self_to_battlefield(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP (tapped): ReturnFromGraveyardToBattlefield has no "tapped" flag, so
-    // the card returns untapped — a minor fidelity gap.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

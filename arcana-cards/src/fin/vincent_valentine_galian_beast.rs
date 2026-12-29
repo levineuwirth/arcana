@@ -16,10 +16,8 @@
 //! Trample, lifelink.
 //! "When Galian Beast dies, return it to the battlefield (front face up)." Wired
 //! as a back-face SelfDies trigger (gated to face 1) emitting
-//! Effect::ReturnFromGraveyardToBattlefield — the returned permanent is a fresh
+//! Effect::ReturnFromGraveyardAs — the returned permanent is a fresh
 //! object showing its default (front) face, satisfying "front face up".
-//! GAP: "tapped" — ReturnFromGraveyardToBattlefield has no tapped option (same
-//! documented gap as Tenacious Dead); the creature returns untapped.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::GameEvent;
@@ -164,9 +162,7 @@ fn galian_beast_dies_return(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "tapped" — ReturnFromGraveyardToBattlefield has no tapped option
-    // (same as Tenacious Dead); returns untapped, front face up.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
 
 fn attacks_transform(

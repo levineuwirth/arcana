@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Nurgle's Conscription — `{4}{B}` instant. "Put target creature card
 //! from an opponent's graveyard onto the battlefield tapped under your
-//! control, then exile that player's graveyard." Only the reanimation
-//! under your control is expressible; the tapped state and graveyard exile
-//! are gapped.
+//! control, then exile that player's graveyard." GAP: the graveyard exile.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -45,11 +43,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "tapped" state on the returned creature and exiling the opponent's
-    // whole graveyard have no catalog Effect. ReturnFromGraveyardToBattlefield
-    // brings it under the controller's control.
+    // GAP: exiling the opponent's whole graveyard has no catalog Effect.
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(entry.controller), tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

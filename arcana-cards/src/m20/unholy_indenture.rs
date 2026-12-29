@@ -6,9 +6,8 @@
 //!
 //! No static grant — the Aura's whole payoff is a host-death trigger.
 //! When the enchanted creature dies it lands in its graveyard; we return
-//! that card to the battlefield with a +1/+1 counter via
-//! `ReturnFromGraveyardWithCounters`. (Owner-control is preserved by the
-//! zone move; the "under your control" wording is approximated.)
+//! that card to the battlefield under your control with a +1/+1 counter
+//! (`ReturnFromGraveyardAs`).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -56,9 +55,5 @@ fn on_host_dies(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> 
     let Some(id) = trig.dying_object() else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardWithCounters {
-        target: id,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+    vec![Effect::ReturnFromGraveyardAs { target: id, controller: Some(trig.controller), tapped: false, transformed: false, counters: vec![(CounterKind::PlusOnePlusOne, 1)], becomes: Vec::new() }]
 }

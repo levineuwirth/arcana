@@ -10,8 +10,8 @@
 //! The graveyard recursion is expressible as a graveyard-activated ability
 //! returning this card to the battlefield. The Domain "{1} less to activate
 //! for each basic land type among lands you control" reduction is wired via
-//! `ActivationCost::cost_reduction` (`script::domain`). The "tapped" rider
-//! and the granted leave-the-battlefield replacement effect remain GAP'd.
+//! `ActivationCost::cost_reduction` (`script::domain`). The granted
+//! leave-the-battlefield replacement effect remains GAP'd.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -46,9 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             // Domain — "costs {1} less for each basic land type among lands
             //   you control" is wired via `cost_reduction`.
-            // GAP (rider): "tapped" + grants the leave-battlefield-exile
-            //   replacement effect — neither return-tapped nor a granted
-            //   replacement is expressible here.
+            // GAP (rider): the granted leave-the-battlefield-exile replacement
+            //   effect is not expressible here.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{7}{G}: Return this card from your graveyard to the battlefield tapped.".into(),
                 cost: ActivationCost {
@@ -83,5 +82,5 @@ fn return_self_to_battlefield(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

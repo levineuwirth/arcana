@@ -6,9 +6,8 @@
 //!  its owner's control."
 //!
 //! Flash is carried on the Aura. The +2/+0 is an ETB-installed
-//! `attached_pt`. The host-dies reanimation rider is a GAP — there is no
-//! demonstrated effect to return the dying object to the battlefield
-//! tapped, so that trigger's effect is a no-op.
+//! `attached_pt`. When the host dies, the card is returned tapped under its
+//! owner's control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -80,10 +79,11 @@ fn etb_install_attached_pump(
 
 fn on_host_dies(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: return the dying host to the battlefield tapped under its
-    // owner's control — no demonstrated reanimation effect.
-    Vec::new()
+    let Some(dead) = trig.dying_object() else {
+        return Vec::new();
+    };
+    vec![Effect::ReturnFromGraveyardAs { target: dead, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

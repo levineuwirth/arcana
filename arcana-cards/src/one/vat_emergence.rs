@@ -51,5 +51,5 @@ fn resolve(
     // GAP: Proliferate not in catalog.
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(entry.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

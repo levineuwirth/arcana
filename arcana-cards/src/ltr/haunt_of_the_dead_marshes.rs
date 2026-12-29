@@ -6,7 +6,6 @@
 //! * When this creature enters, scry 1.
 //! * {2}{B}: Return this card from your graveyard to the battlefield tapped.
 //!   Activate only if you control a legendary creature.
-//!   (The "tapped" rider is a fidelity gap — no tapped graveyard-return variant.)
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
@@ -102,7 +101,5 @@ fn return_self_from_graveyard(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP (fidelity): no tapped variant of ReturnFromGraveyardToBattlefield —
-    // returns untapped.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

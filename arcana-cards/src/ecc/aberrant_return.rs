@@ -14,7 +14,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -29,9 +29,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {
-                // GAP: "enters with a -1/-1 counter" — only
-                // CounterKind::PlusOnePlusOne is available, so the
-                // -1/-1 rider is omitted.
                 text: "Put one, two, or three target creature cards from graveyards onto the battlefield under your control.".into(),
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Card {
@@ -58,7 +55,7 @@ fn resolve(
         .iter()
         .filter_map(|t| match t {
             TargetChoice::Object(id) => {
-                Some(Effect::ReturnFromGraveyardToBattlefield { target: *id })
+                Some(Effect::ReturnFromGraveyardAs { target: *id, controller: Some(entry.controller), tapped: false, transformed: false, counters: vec![(CounterKind::MinusOneMinusOne, 1)], becomes: Vec::new() })
             }
             _ => None,
         })

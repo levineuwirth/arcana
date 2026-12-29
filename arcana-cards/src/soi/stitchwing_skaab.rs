@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Stitchwing Skaab — `{3}{U}` 3/1 Zombie Horror with Flying.
 //! "{1}{U}, Discard two cards: Return this card from your graveyard to the
-//! battlefield tapped." (The "tapped" rider is a fidelity gap —
-//! ReturnFromGraveyardToBattlefield has no tapped flag.)
+//! battlefield tapped."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -60,5 +59,5 @@ fn return_to_battlefield(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

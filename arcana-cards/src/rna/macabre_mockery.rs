@@ -3,11 +3,10 @@
 //! Macabre Mockery — `{2}{B}{R}` instant. "Put target creature card from
 //! an opponent's graveyard onto the battlefield under your control. It
 //! gets +2/+0 and gains haste until end of turn. Sacrifice it at the
-//! beginning of the next end step." Only the reanimation under your
-//! control is expressible; the +2/+0, haste, and EOT-sacrifice cannot be
-//! applied to the returned card (its battlefield id is unavailable).
+//! beginning of the next end step."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -46,10 +45,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: +2/+0, haste, and the next-end-step sacrifice cannot be applied — the
-    // post-return battlefield id of the creature is not available to the resolver.
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![
+        Effect::ReturnFromGraveyardAs { target: *id, controller: Some(entry.controller), tapped: false, transformed: false, counters: Vec::new(), becomes: Vec::new() },
+        Effect::Pump { target: *id, power: 2, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![KeywordAbility::Haste] },
+        Effect::DelayedAction { source: *id, controller: entry.controller, when: DelayedWhen::NextEndStep, action: DelayedAction::Sacrifice },
+    ]
 }

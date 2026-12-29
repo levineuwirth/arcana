@@ -104,13 +104,15 @@ fn chapter_i(
 }
 
 fn chapter_ii(
-    _state: &GameState,
-    _trig: &PendingTrigger,
+    state: &GameState,
+    trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "return all land cards from your graveyard to battlefield tapped" — Reanimate only returns one card;
-    //   no "return all lands from graveyard" in catalog
-    Vec::new()
+    // Every land card in your graveyard as this resolves.
+    script::graveyard_ids_matching(state, &ObjectFilter::new().with_types(TypeLine::LAND.into()), trig.controller, trig.controller)
+        .into_iter()
+        .map(|card| Effect::ReturnFromGraveyardAs { target: card, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() })
+        .collect()
 }
 
 fn chapter_iii(

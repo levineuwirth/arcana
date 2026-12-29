@@ -7,10 +7,10 @@
 //! GAP: trigger condition — no variant for "whenever a creature enters from
 //! your graveyard or is cast from graveyard". Closest is ZoneChange from
 //! graveyard to battlefield; GAP: no way to also include cast-from-graveyard.
-//! GAP: effect — return this card from graveyard at beginning of next end step
-//! (delayed trigger firing in the graveyard zone). Use zone: vec![Zone::Graveyard(0)].
+//! The return waits for the next end step and puts the card back tapped; a card
+//! that has left the graveyard by then has a new id and is not found (CR 400.7).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -65,8 +65,20 @@ fn on_gy_creature_etb(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: no Effect variant for "return this card from graveyard to
-    // battlefield tapped at beginning of next end step".
-    // ReturnFromGraveyardToBattlefield doesn't model the tapped-delayed form.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }]
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: trig.source,
+        affected: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndStep,
+        effect: back_tapped,
+    }]
+}
+
+fn back_tapped(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
+    vec![Effect::ReturnFromGraveyardAs { target: card, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

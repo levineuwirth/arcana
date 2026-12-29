@@ -3,8 +3,7 @@
 //! Purple Pentapus — `{B}` 1/1 Octopus Starfish.
 //! "When this creature enters, surveil 1."
 //! "{2}{B}, Tap an untapped creature you control: Return this card from
-//!   your graveyard to the battlefield tapped." (the "tapped" rider on
-//!   the return is not separately expressible — GAP)
+//!   your graveyard to the battlefield tapped."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -81,6 +80,5 @@ fn etb_surveil(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -
 }
 
 fn reanimate_self(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: returns "tapped" — no tapped rider on ReturnFromGraveyardToBattlefield.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

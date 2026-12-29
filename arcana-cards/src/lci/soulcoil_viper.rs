@@ -5,8 +5,8 @@
 //! graveyard to the battlefield with a finality counter on it. Activate only
 //! as a sorcery."
 //!
-//! GAP: CounterKind::Finality not in catalog; the finality counter placement
-//! is omitted. The reanimate effect is expressed without the counter.
+//! The card returns with a finality counter; the engine has no rule for the
+//! counter yet (A1.5os).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -19,10 +19,11 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
+    reg.interner_mut().intern("finality");
     let name = reg.interner_mut().intern("Soulcoil Viper");
     let snake = reg.interner_mut().intern("Snake");
     let mut subtypes = SubtypeSet::default();
@@ -68,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn reanimate_finality(
     _state: &GameState,
     ctx: &ActivationContext,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else {
         return Vec::new();
@@ -76,6 +77,7 @@ fn reanimate_finality(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: CounterKind::Finality not in catalog; finality counter omitted
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    // The counter is put; the engine has no rule for it yet (A1.5os).
+    let Some(finality) = reg.interner().lookup("finality") else { return Vec::new(); };
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: false, transformed: false, counters: vec![(CounterKind::Named(finality), 1)], becomes: Vec::new() }]
 }

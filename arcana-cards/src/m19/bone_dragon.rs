@@ -10,8 +10,7 @@
 //! The activation cost "exile seven other cards from your graveyard" is wired
 //! via `exile_graveyard_other` / `exile_graveyard_count` (mana + exile-from-
 //! graveyard cost), and the ability reanimates the source from the graveyard.
-//! GAP: the returned card should enter TAPPED — there is no return-from-
-//! graveyard-tapped effect variant, so it enters untapped. GAP: the engine's
+//! GAP: the engine's
 //! exile-from-graveyard enumeration does not exclude the source, so the "other"
 //! qualifier (the seven cards must be other than this card) is not enforced.
 
@@ -72,7 +71,5 @@ fn reanimate_self(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: should enter the battlefield TAPPED — no return-from-graveyard-tapped
-    // effect variant; enters untapped.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

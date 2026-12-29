@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Helping Hand — `{W}` sorcery. "Return target creature card with
 //! mana value 3 or less from your graveyard to the battlefield
-//! tapped." "Enters tapped" rider is not in the catalog; reanimate
-//! and GAP the tapped rider.
+//! tapped."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -54,6 +53,5 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "enters the battlefield tapped" rider for reanimation not expressible (no tapped flag on ReturnFromGraveyardToBattlefield).
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

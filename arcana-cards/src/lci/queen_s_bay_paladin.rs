@@ -16,10 +16,12 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
+use arcana_core::script;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
+    reg.interner_mut().intern("finality");
     let name = reg.interner_mut().intern("Queen's Bay Paladin");
     let vampire = reg.interner_mut().intern("Vampire");
     let knight = reg.interner_mut().intern("Knight");
@@ -75,12 +77,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn reanimate_vampire(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "with a finality counter" — no counter-on-reanimate variant; "lose life equal to mana value" — no mana value query
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    // The counter is put; the engine has no rule for it yet (A1.5os).
+    let Some(finality) = reg.interner().lookup("finality") else { return Vec::new(); };
+    let lost = script::mana_value_of(state, *id);
+    vec![
+        Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: false, transformed: false, counters: vec![(CounterKind::Named(finality), 1)], becomes: Vec::new() },
+        Effect::LoseLife { player: trig.controller, amount: lost },
+    ]
 }

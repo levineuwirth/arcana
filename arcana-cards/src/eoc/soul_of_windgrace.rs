@@ -130,12 +130,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn reanimate_land(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "tapped" rider — no graveyard-to-battlefield-tapped primitive;
-    // the land returns untapped. ("you may" handled via UpTo(1) target.)
+    // GAP: the printed ability picks the land as it resolves; here it is a
+    // target ("you may" is the UpTo(1) target).
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: Some(trig.controller), tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
 
 fn gain_three_life(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {

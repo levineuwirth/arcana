@@ -5,8 +5,7 @@
 //! graveyard to the battlefield tapped."
 //!
 //! An upkeep trigger targeting a land card in a graveyard; the return is
-//! `Effect::ReturnFromGraveyardToBattlefield`. The "tapped" rider is a
-//! fidelity GAP (no tapped flag on the return effect).
+//! `Effect::ReturnFromGraveyardAs`, tapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -71,7 +70,5 @@ fn return_land(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: the land should enter tapped — ReturnFromGraveyardToBattlefield
-    // has no tapped flag; it enters untapped (fidelity gap).
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs { target: *id, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

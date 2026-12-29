@@ -12,8 +12,6 @@
 //!   ZoneChange from your graveyard, creature filter controlled by you.
 //! * "{5}{B}: Return this card from your graveyard to the battlefield
 //!   tapped." — ActivatedAbilityDef, activation_zone Graveyard, self-return.
-//!   The "tapped" rider has no field on ReturnFromGraveyardToBattlefield;
-//!   the return is emitted (fidelity gap: enters untapped).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -125,12 +123,10 @@ fn create_skeleton_pirate_token(
 }
 
 /// "{5}{B}: Return this card from your graveyard to the battlefield tapped."
-/// Fidelity gap: the "tapped" rider has no field on
-/// ReturnFromGraveyardToBattlefield, so the card enters untapped.
 fn return_self_from_graveyard(
     _state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

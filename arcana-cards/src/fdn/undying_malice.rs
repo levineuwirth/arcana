@@ -6,12 +6,8 @@
 //!
 //! Implemented via [`Effect::GrantTriggeredAbility`]: the resolver builds a
 //! `SelfDies` triggered ability (id in the `GRANTED_TRIGGER_ID_BASE` range)
-//! whose effect returns the dead creature with a +1/+1 counter
-//! (`Effect::ReturnFromGraveyardWithCounters`, the Undying primitive). The
-//! grant lasts until end of turn.
-//!
-//! GAP: the engine's return primitive places the creature untapped; the
-//! "tapped" rider of the printed ability is not expressible.
+//! whose effect returns the dead creature tapped with a +1/+1 counter
+//! (`Effect::ReturnFromGraveyardAs`). The grant lasts until end of turn.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -74,9 +70,5 @@ fn granted_dies_return(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::ReturnFromGraveyardWithCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+    vec![Effect::ReturnFromGraveyardAs { target: trig.source, controller: None, tapped: true, transformed: false, counters: vec![(CounterKind::PlusOnePlusOne, 1)], becomes: Vec::new() }]
 }
