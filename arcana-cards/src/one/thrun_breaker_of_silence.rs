@@ -5,8 +5,9 @@
 //! opponents control; has indestructible during your turn.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
@@ -35,7 +36,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // a triggered/activated ability.
     // GAP: "can't be the target of nongreen spells/abilities opponents control"
     // — static targeting restriction, no expressible primitive.
-    // GAP: "During your turn, Thrun has indestructible" — conditional static
-    // continuous ability, no expressible primitive.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::GrantKeyword(KeywordAbility::Indestructible),
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

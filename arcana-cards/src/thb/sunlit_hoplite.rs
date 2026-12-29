@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Sunlit Hoplite — `{1}{W}` 2/1 Human Soldier.
 //!
-//! "During your turn, this creature has first strike." and "This creature gets
-//! +1/+0 as long as you control an Elspeth planeswalker." are both conditional
-//! static continuous abilities with no trigger word or activation cost, so
-//! neither is expressible here; only the bones are emitted.
+//! "During your turn, this creature has first strike."
+//! "This creature gets +1/+0 as long as you control an Elspeth planeswalker."
+//! is left out (GAP).
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -31,7 +32,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "During your turn, this creature has first strike." — conditional static.
     // GAP: "This creature gets +1/+0 as long as you control an Elspeth planeswalker." — conditional static.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

@@ -5,15 +5,14 @@
 //!  Whenever a Mount or Vehicle you control attacks, put a +1/+1 counter
 //!  on it."
 //!
-//! The first line is a conditional STATIC granting hexproof during your
-//! turn — not a triggered/activated ability and not expressible here, so
-//! GAP'd. The second line is a `CreatureAttacks` trigger filtered to
+//! The second line is a `CreatureAttacks` trigger filtered to
 //! Mounts and Vehicles you control; on resolution it puts a +1/+1 counter
 //! on the attacking permanent (read via `trig.attacking_creature()`).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -45,16 +44,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "During your turn, Mounts and Vehicles you control
-    // have hexproof." A conditional continuous static, not a
-    // triggered/activated ability; not expressible here.
-
     let attack_filter = ObjectFilter::permanent()
         .controlled_by(ControllerConstraint::You)
         .with_subtypes_any(vec![mount, vehicle]);
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                ObjectFilter::permanent().with_subtypes_any(vec![mount, vehicle]).controlled_by(ControllerConstraint::You),
+                KeywordAbility::Hexproof,
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::CreatureAttacks {
                 filter: attack_filter,

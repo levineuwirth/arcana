@@ -1,14 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Kain, Traitorous Dragoon — `{2}{B}` 2/4 Legendary Human Knight.
-//! Jump — During your turn, Kain has flying. (GAP — no Jump/conditional-keyword primitive)
+//! Jump — During your turn, Kain has flying.
 //! Whenever Kain deals combat damage to a player, that player gains control of
 //! Kain. If they do, you draw that many cards, create that many tapped Treasure
 //! tokens, then lose that much life.
 
-use arcana_core::effects::{CommodityToken, Effect};
+use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::TargetFilter;
@@ -38,10 +39,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Jump — During your turn, Kain has flying." — conditional keyword
-    // granted only on your turn; no static-keyword-by-turn primitive available.
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::Flying),
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {

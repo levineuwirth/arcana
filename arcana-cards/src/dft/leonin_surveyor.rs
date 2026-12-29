@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Leonin Surveyor — `{1}{W}` 2/2 Cat Scout. Start your engines! / speed
 //! mechanic (GAP). "During your turn, this creature has first strike."
-//! (static — GAP). "Max speed — {3}, Exile this card from your graveyard:
+//! "Max speed — {3}, Exile this card from your graveyard:
 //! Draw a card."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -16,7 +17,6 @@ use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 // GAP: "Start your engines!" / speed and "Max speed" gating are not modeled.
-// GAP static: "During your turn, this creature has first strike."
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Leonin Surveyor");
@@ -38,7 +38,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "Max speed — {3}, Exile this card from your graveyard: Draw a card.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{3}").expect("valid cost"),

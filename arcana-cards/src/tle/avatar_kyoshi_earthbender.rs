@@ -3,8 +3,7 @@
 //! Avatar Kyoshi, Earthbender — `{5}{G}{G}{G}` 6/6 Legendary Creature —
 //! Human Avatar (G).
 //!
-//! * During your turn, Avatar Kyoshi has hexproof. (Conditional static —
-//!   GAP, not a triggered/activated ability.)
+//! * During your turn, Avatar Kyoshi has hexproof.
 //! * At the beginning of combat on your turn, earthbend 8, then untap
 //!   that land. The "earthbend N" mechanic (animate a target land into a
 //!   0/0 with haste, add N +1/+1 counters, return-on-leave) has no
@@ -13,9 +12,10 @@
 //!
 //! Earthbend is not a usable keyword variant, so `keywords` is empty.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -43,13 +43,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(6)),
         toughness: Some(PtValue::Fixed(6)),
-        // GAP: "During your turn, Avatar Kyoshi has hexproof" is a
-        // conditional continuous static, not a base keyword.
         ..Default::default()
     };
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::Hexproof),
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::PhaseBegins {

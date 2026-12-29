@@ -10,14 +10,15 @@
 //!   `CreateTokenSacEot` (created + sacrificed at the next end step). Fidelity
 //!   gap: the tokens aren't created tapped and attacking (no tapped-attacking
 //!   token primitive in this catalog).
-//! * "Your opponents can't cast spells during your turn." — GAP: a static
-//!   cast-restriction (no trigger word, no cost); no API surface.
+//! * "Your opponents can't cast spells during your turn."
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -47,9 +48,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Your opponents can't cast spells during your turn."
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::spell_cast_limit(
+                NULL_OBJECT_ID,
+                ObjectFilter::default(),
+                ControllerConstraint::Opponent,
+                0,
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
             intervening_if: None,

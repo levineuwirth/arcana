@@ -2,16 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Spartan Veteran — `{R}` 1/1 Creature — Human Soldier.
 //!
-//! * During your turn, this creature has first strike. — GAP: a
-//!   conditional continuous static (no trigger word, no cost; only
-//!   active on your turn). Not expressible as a triggered/activated
-//!   ability, and there is no your-turn-gated keyword grant.
+//! * During your turn, this creature has first strike.
 //! * `{2}: This creature gets +1/+0 until end of turn.`
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -39,7 +36,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "{2}: This creature gets +1/+0 until end of turn.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{2}").expect("valid cost"),

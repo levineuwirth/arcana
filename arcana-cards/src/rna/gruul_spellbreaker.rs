@@ -4,13 +4,13 @@
 //! Trample.
 //! "During your turn, you and this creature have hexproof."
 //!
-//! Riot + Trample are base keywords. The "during your turn, you and
-//! this creature have hexproof" conditional static has no expressible
-//! primitive — GAP'd.
+//! Riot + Trample are base keywords. "You have hexproof" is left out: GAP,
+//! the engine has no hexproof for a player.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -34,7 +34,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "during your turn, you and this creature have hexproof"
-    // — no turn-conditional hexproof-granting primitive.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::GrantKeyword(KeywordAbility::Hexproof),
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

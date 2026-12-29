@@ -2,17 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Radha, Heart of Keld — `{1}{R}{G}` 3/3 Legendary Elf Warrior.
 //!
-//! * During your turn, Radha has first strike. — a turn-conditional static
-//!   keyword with no triggered/activated form; GAP'd.
+//! * During your turn, Radha has first strike.
 //! * You may look at the top card of your library any time, and you may play
 //!   lands from the top of your library. — static "play from top"; GAP'd.
 //! * `{4}{R}{G}`: Radha gets +X/+X until end of turn, where X is the number
 //!   of lands you control.
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -43,7 +42,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "{4}{R}{G}: Radha gets +X/+X until end of turn, where X is the number of \
                    lands you control."
                 .into(),

@@ -1,20 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Cleaving Skyrider — `{2}{W}` 2/2 Human Warrior.
-//!
-//! * Flash.
-//! * Kicker {2}{R}. (GAP — no Kicker cost/status modeling.)
-//! * Flying.
-//! * When this creature enters, if it was kicked, it deals X damage to
-//!   any target, where X is the number of attacking creatures. (GAP — no
-//!   "was kicked" status accessor / intervening-if predicate to gate the
-//!   damage on the kicker having been paid.)
+//! Flash. Kicker {2}{R}. Flying.
+//! When this creature enters, if it was kicked, it deals X damage to any
+//! target, where X is the number of attacking creatures.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{
+    ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -37,7 +38,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Flash, KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flash, KeywordAbility::Flying, KeywordAbility::Kicker(
+            ManaCost::parse("{2}{R}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -46,21 +49,28 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: kicked_damage,
+                intervening_if: Some(conditions::it_was_kicked),
+                effect: damage_by_attackers,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::AnyTarget,
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
             }),
     )
 }
 
-fn kicked_damage(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "if it was kicked" — no kicked-status accessor exists, and
-    // firing the X-damage unconditionally would be materially wrong.
-    Vec::new()
+fn damage_by_attackers(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let target = match trig.targets.targets.first() {
+        Some(TargetChoice::Object(id)) => DamageTarget::Object(*id),
+        Some(TargetChoice::Player(p)) => DamageTarget::Player(*p),
+        Some(TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id))) => DamageTarget::Object(*id),
+        Some(TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Player(p))) => DamageTarget::Player(*p),
+        _ => return Vec::new(),
+    };
+    let attacking = ObjectFilter::creature().attacking_only();
+    let amount = script::count_matching(state, &attacking, trig.controller);
+    vec![Effect::DealDamage { source: trig.source, target, amount }]
 }

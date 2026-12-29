@@ -1,18 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sprouting Goblin — `{1}{R}` 2/2 Goblin Druid.
-//!
 //! Kicker {G}.
-//! When this creature enters, if it was kicked, search your library for a land
-//! card with a basic land type, reveal it, put it into your hand, then shuffle.
+//! When this creature enters, if it was kicked, search your library for a
+//! land card with a basic land type, reveal it, put it into your hand, then
+//! shuffle.
 //! {R}, {T}, Sacrifice a land: Draw a card.
-//!
-//! Kicker is not an expressible keyword (GAP), and the "if it was kicked"
-//! gate is not expressible — the ETB tutor therefore fires unconditionally
-//! (GAP). The "basic land type" subtype refinement is approximated as any
-//! land card. The sacrifice-a-land activated ability is faithful.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -43,8 +39,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Kicker keyword is not in the expressible keyword surface.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{G}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -52,10 +49,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: "if it was kicked" gate not expressible — fires
-                // unconditionally.
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
+                intervening_if: Some(conditions::it_was_kicked),
                 effect: etb_tutor_land,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -85,12 +80,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn etb_tutor_land(
     _state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "with a basic land type" subtype refinement approximated as any land.
+    let basic_types = ["Plains", "Island", "Swamp", "Mountain", "Forest"];
+    let filter = ObjectFilter {
+        subtypes_any: Some(
+            basic_types.iter().filter_map(|t| reg.interner().lookup(t)).collect(),
+        ),
+        ..ObjectFilter::permanent().with_types(TypeLine::LAND.into())
+    };
     vec![Effect::TutorToHand {
         player: trig.controller,
-        filter: ObjectFilter::permanent().with_types(TypeLine::LAND.into()),
+        filter,
         reveal: true,
     }]
 }

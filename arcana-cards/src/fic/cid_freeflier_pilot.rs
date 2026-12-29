@@ -4,14 +4,14 @@
 //!
 //! "Equipment and Vehicle spells you cast cost {1} less to cast." (static
 //! cost reduction — not expressible; GAP'd.)
-//! "Jump — During your turn, Cid has flying." (conditional static keyword
-//! grant — not expressible; GAP'd.)
+//! "Jump — During your turn, Cid has flying."
 //! "{2}, {T}: Return target Equipment or Vehicle card from your graveyard
 //! to your hand." (expressed below.)
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -51,10 +51,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // GAP: static — "Equipment and Vehicle spells you cast cost {1} less."
-    // GAP: static — "Jump — During your turn, Cid has flying."
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Flying),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "{2}, {T}: Return target Equipment or Vehicle card from your graveyard to your hand.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{2}").expect("valid cost"),
