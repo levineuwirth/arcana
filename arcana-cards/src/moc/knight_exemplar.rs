@@ -3,14 +3,13 @@
 //! Knight Exemplar — `{1}{W}{W}` 2/2 Human Knight.
 //! First strike.
 //! Other Knight creatures you control get +1/+1 and have indestructible.
-//! — GAP: pure static anthem; no triggered/activated decomposition. Routed
-//! here as a multi-ability creature; the static is not expressible in this
-//! shape's API.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,5 +32,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Knight creatures you control get +1/+1 and have indestructible."
+    let other_knights = ObjectFilter::creature()
+        .with_subtype_sym(knight)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            other_knights.clone(),
+            1,
+            1,
+            Duration::WhileSourceOnBattlefield,
+        ),
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            other_knights,
+            KeywordAbility::Indestructible,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

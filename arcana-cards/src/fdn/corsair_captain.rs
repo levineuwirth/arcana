@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Corsair Captain — `{2}{U}` 2/2 Human Pirate.
 //! "When this creature enters, create a Treasure token."
-//! "Other Pirates you control get +1/+1." (static, see GAP)
+//! "Other Pirates you control get +1/+1."
 
 use arcana_core::effects::{CommodityToken, Effect};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -23,9 +25,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(pirate);
 
-    // GAP: static "Other Pirates you control get +1/+1" — continuous
-    // anthem, no triggered/activated form to express.
-
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{U}").expect("valid cost")),
@@ -37,8 +36,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other Pirates you control get +1/+1."
+    let other_pirates = ObjectFilter::permanent()
+        .with_subtype_sym(pirate)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_pirates,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -51,11 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_treasure(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn etb_treasure(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::CreateCommodityToken {
         controller: trig.controller,
         kind: CommodityToken::Treasure,

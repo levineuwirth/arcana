@@ -5,9 +5,11 @@
 //! "Other creatures you control get +2/+2. Creatures your opponents control get -2/-2."
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,8 +33,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static anthem "Other creatures you control get +2/+2" — pure continuous
-    // static, not a triggered/activated ability expressible here.
-    // GAP: static "Creatures your opponents control get -2/-2" — same.
-    reg.register(CardDefinition::new(name, chars))
+    // "Other creatures you control get +2/+2."
+    let others = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    // "Creatures your opponents control get -2/-2."
+    let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                others,
+                2,
+                2,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                theirs,
+                -2,
+                -2,
+                Duration::WhileSourceOnBattlefield,
+            )]),
+    )
 }

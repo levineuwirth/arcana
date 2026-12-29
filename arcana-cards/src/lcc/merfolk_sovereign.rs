@@ -2,21 +2,22 @@
 // SPDX-License-Identifier: MIT
 //! Merfolk Sovereign — `{1}{U}{U}` 2/2 Merfolk Noble.
 //!
-//! * Other Merfolk creatures you control get +1/+1. — GAP'd: a static
-//!   continuous anthem is not a triggered/activated ability.
+//! * Other Merfolk creatures you control get +1/+1.
 //! * `{T}: Target Merfolk creature can't be blocked this turn.`
 
 use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -38,12 +39,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "Other Merfolk creatures you control get +1/+1."
-
     let merfolk_filter = script::subtype_filter(reg, "Merfolk");
 
+    // "Other Merfolk creatures you control get +1/+1."
+    let other_merfolk = ObjectFilter::creature()
+        .with_subtype_sym(merfolk)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_merfolk,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{T}: Target Merfolk creature can't be blocked this turn.".into(),
                 cost: ActivationCost::tap_only(),
@@ -67,8 +78,12 @@ fn make_unblockable(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
+    let Some(target) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    let TargetChoice::Object(id) = target else {
+        return Vec::new();
+    };
     vec![Effect::CantBeBlocked {
         target: *id,
         duration: Duration::EndOfTurn,

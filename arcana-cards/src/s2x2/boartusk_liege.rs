@@ -4,13 +4,14 @@
 //! "Other red creatures you control get +1/+1."
 //! "Other green creatures you control get +1/+1."
 //!
-//! Trample is a base keyword. Both lord-style continuous anthems are pure
-//! statics with no triggered/activated form expressible in this class — GAP'd.
+//! Two abilities: a creature that is red and green gets +2/+2.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,7 +34,31 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static anthem "Other red creatures you control get +1/+1".
-    // GAP: static anthem "Other green creatures you control get +1/+1".
-    reg.register(CardDefinition::new(name, chars))
+    // "Other red creatures you control get +1/+1."
+    let other_red = ObjectFilter::creature()
+        .with_colors(ColorSet::red())
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    // "Other green creatures you control get +1/+1."
+    let other_green = ObjectFilter::creature()
+        .with_colors(ColorSet::green())
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_red,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_green,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )]),
+    )
 }

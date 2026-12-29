@@ -3,13 +3,14 @@
 //! Azorius Skyguard — `{4}{W}{U}` 3/3 Human Knight with Flying and First strike.
 //!
 //! * Flying, First strike (keywords).
-//! * GAP (static): "Creatures your opponents control get -1/-0." — a
-//!   continuous board-wide static, not a triggered/activated ability.
+//! * "Creatures your opponents control get -1/-0."
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,5 +33,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "Creatures your opponents control get -1/-0."
+    let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            theirs,
+            -1,
+            0,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

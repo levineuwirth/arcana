@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: MIT
 //! Alela, Artful Provocateur — `{1}{W}{U}{B}` 2/3 legendary Faerie Warlock with
 //! Flying, Deathtouch, Lifelink.
-//! "Other creatures you control with flying get +1/+0." — static anthem, GAP.
+//! "Other creatures you control with flying get +1/+0."
 //! "Whenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie
 //! creature token with flying."
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -43,16 +44,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    // "Other creatures you control with flying get +1/+0."
+    let other_fliers = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .with_keyword(KeywordAbility::Flying)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: "Other creatures you control with flying get +1/+0" — static anthem.
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_fliers,
+                1,
+                0,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SpellCast {
                     filter: Some(
-                        ObjectFilter::new().with_types_any(TypeLine(
-                            TypeLine::ARTIFACT | TypeLine::ENCHANTMENT,
-                        )),
+                        ObjectFilter::new()
+                            .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT)),
                     ),
                     caster: ControllerConstraint::You,
                 },
