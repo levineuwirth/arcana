@@ -7,12 +7,7 @@
 //!   characteristic.
 //! * "Protection from blue" — a keyword.
 //! * "{G}: This creature gains your choice of reach, trample, or haste
-//!   until end of turn." — an activated ability whose cost ({G}) is
-//!   expressible, but whose effect (a player choice between three
-//!   keywords) has no modal-on-activated / choose-a-keyword primitive
-//!   (modal dispatch is spell-ability only). The cost is emitted; the
-//!   effect body is GAP'd (granting any single fixed keyword would be
-//!   unfaithful to "your choice of").
+//!   until end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
@@ -21,6 +16,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -63,13 +59,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn choose_keyword(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains your choice of reach, trample, or haste" — no choose-a-
-    // keyword primitive (modal dispatch is spell-ability only); granting a
-    // fixed keyword would be unfaithful to the printed player choice.
-    Vec::new()
+fn choose_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![script::gain_your_choice(ctx.controller, &[ctx.source], &[
+        ("Reach", KeywordAbility::Reach),
+        ("Trample", KeywordAbility::Trample),
+        ("Haste", KeywordAbility::Haste),
+    ])]
 }

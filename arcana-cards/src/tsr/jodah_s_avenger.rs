@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Jodah's Avenger — `{5}{U}` 4/4 blue Shapeshifter.
 //! `{0}: Until end of turn, this creature gets -1/-1 and gains your choice of double strike, protection from red, vigilance, or shadow.`
-//! GAP: "your choice of" — an activated ability can't ask its controller to pick
-//! one of four keywords, so double strike is always the one given.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -13,9 +11,9 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-use arcana_core::effects::KeywordAbility;
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Jodah's Avenger");
@@ -51,19 +49,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn avenger_effect(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "your choice of double strike, protection from red, vigilance, or
-    // shadow" — an activated ability's effect fn has no choose-one-keyword
-    // prompt. All four keywords exist; -1/-1 and double strike are given.
-    vec![Effect::Pump {
-        target: ctx.source,
-        power: -1,
-        toughness: -1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![KeywordAbility::DoubleStrike],
-    }]
+fn avenger_effect(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::Pump { target: ctx.source, power: -1, toughness: -1, duration: Duration::EndOfTurn, keywords: vec![] },
+        script::gain_your_choice(ctx.controller, &[ctx.source], &[
+            ("Double strike", KeywordAbility::DoubleStrike),
+            ("Protection from red", KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))),
+            ("Vigilance", KeywordAbility::Vigilance),
+            ("Shadow", KeywordAbility::Shadow),
+        ]),
+    ]
 }

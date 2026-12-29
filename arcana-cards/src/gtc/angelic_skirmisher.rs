@@ -2,22 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Angelic Skirmisher — `{4}{W}{W}` 4/4 Angel with Flying.
 //!
-//! * Flying / Vigilance — base keyword line. (Scryfall lists both; "Flying"
-//!   is the printed first line and Vigilance is part of the parsed keyword
-//!   set — both are demonstrated `KeywordAbility` variants.)
-//! * "At the beginning of each combat, choose first strike, vigilance, or
-//!   lifelink. Creatures you control gain that ability until end of turn."
-//!   The trigger (each combat) is expressible, but there is no demonstrated
-//!   primitive for "choose one of three keywords" and no board-wide
-//!   "creatures you control gain <chosen keyword>" grant. Effect GAP'd; the
-//!   trigger is still wired so the catalog records it.
+//! * At the beginning of each combat, choose first strike, vigilance, or
+//!   lifelink. Creatures you control gain that ability until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -39,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
-        keywords: vec![KeywordAbility::Flying, KeywordAbility::Vigilance],
+        keywords: vec![KeywordAbility::Flying],
         ..Default::default()
     };
 
@@ -52,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     whose: ControllerConstraint::Any,
                 },
                 intervening_if: None,
-                effect: choose_keyword_gap,
+                effect: choose_keyword,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -60,12 +54,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn choose_keyword_gap(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: no demonstrated primitive to choose one of {first strike,
-    // vigilance, lifelink} and grant it board-wide to creatures you control.
-    Vec::new()
+fn choose_keyword(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    let ids = script::ids_matching(state, &yours, trig.controller);
+    vec![script::gain_your_choice(trig.controller, &ids, &[
+        ("First strike", KeywordAbility::FirstStrike),
+        ("Vigilance", KeywordAbility::Vigilance),
+        ("Lifelink", KeywordAbility::Lifelink),
+    ])]
 }

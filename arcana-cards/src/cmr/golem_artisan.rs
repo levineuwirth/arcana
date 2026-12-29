@@ -4,11 +4,9 @@
 //!
 //! * `{2}: Target artifact creature gets +1/+1 until end of turn.`
 //! * `{2}: Target artifact creature gains your choice of flying,
-//!   trample, or haste until end of turn.` — the player-chosen keyword
-//!   among a fixed menu is NOT expressible (no "choose a keyword"
-//!   primitive); GAP'd.
+//!   trample, or haste until end of turn.`
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -16,6 +14,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter,
@@ -103,13 +102,11 @@ fn pump_artifact_creature(
     }]
 }
 
-fn grant_chosen_keyword(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains your choice of flying, trample, or haste" — no
-    // primitive to post a controller choice among a fixed keyword menu;
-    // picking one arbitrarily would be a wrong card.
-    Vec::new()
+fn grant_chosen_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new(); };
+    vec![script::gain_your_choice(ctx.controller, &[*id], &[
+        ("Flying", KeywordAbility::Flying),
+        ("Trample", KeywordAbility::Trample),
+        ("Haste", KeywordAbility::Haste),
+    ])]
 }

@@ -4,17 +4,12 @@
 //! "Whenever this creature attacks, this creature and up to one other target
 //! creature you control both gain your choice of first strike or lifelink
 //! until end of turn."
-//!
-//! GAP: "your choice of first strike or lifelink" is a modal keyword grant
-//! requiring the controller to choose between two keyword options at resolution.
-//! No engine API exists for modal keyword choice. We emit the trigger with the
-//! correct targeting structure and grant FirstStrike as a best-effort stub.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
@@ -63,28 +58,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn grant_keyword_choice(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "your choice of first strike or lifelink" — no modal keyword-choice API.
-    // Granting FirstStrike to both self and the optional target as a best-effort stub.
-    let mut effects = vec![
-        Effect::GrantKeyword {
-            target: trig.source,
-            keyword: KeywordAbility::FirstStrike,
-            duration: Duration::EndOfTurn,
-        },
-    ];
-    if let Some(target) = trig.targets.targets.first() {
-        if let TargetChoice::Object(id) = target {
-            effects.push(Effect::GrantKeyword {
-                target: *id,
-                keyword: KeywordAbility::FirstStrike,
-                duration: Duration::EndOfTurn,
-            });
-        }
-    }
-    effects
+/// One choice, for both of them.
+fn grant_keyword_choice(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let mut both = vec![trig.source];
+    if let Some(TargetChoice::Object(id)) = trig.targets.targets.first() { both.push(*id); }
+    vec![script::gain_your_choice(trig.controller, &both, &[
+        ("First strike", KeywordAbility::FirstStrike),
+        ("Lifelink", KeywordAbility::Lifelink),
+    ])]
 }

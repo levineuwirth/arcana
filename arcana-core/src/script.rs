@@ -337,6 +337,22 @@ pub fn sacrifice_it(
     if mine { vec![crate::effects::Effect::SacrificePermanent { target }] } else { Vec::new() }
 }
 
+/// "[They] gain your choice of first strike or lifelink until end of turn":
+/// `you` picks one of `keywords`, by the name given with it, as the spell or
+/// ability resolves (CR 608.2d), and each of `ids` gains that same one.
+pub fn gain_your_choice(
+    you: PlayerId, ids: &[ObjectId], keywords: &[(&str, crate::effects::KeywordAbility)],
+) -> crate::effects::Effect {
+    use crate::effects::Effect;
+    let options = keywords.iter().map(|(name, keyword)| (name.to_string(), Effect::ForEach {
+        targets: ids.to_vec(),
+        effect: Box::new(Effect::GrantKeyword {
+            target: crate::objects::NULL_OBJECT_ID, keyword: keyword.clone(), duration: crate::layers::Duration::EndOfTurn,
+        }),
+    })).collect();
+    Effect::ChooseOne { chooser: you, options }
+}
+
 /// "`effect` unless any player …": each living player in turn order from the
 /// active one (CR 101.4) may stop it, and once one has nobody else is asked.
 /// `ask` builds one player's question; the effect it is given is what happens

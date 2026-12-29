@@ -4,20 +4,16 @@
 //!
 //! * Flying (keyword).
 //! * "Sacrifice another creature: This creature gains your choice of
-//!   vigilance, lifelink, or haste until end of turn." — an activated
-//!   ability with a sacrifice-another-creature cost. GAP: "your choice
-//!   of vigilance, lifelink, or haste" is a modal keyword grant with no
-//!   modal keyword-choice API; the ability grants Vigilance (first
-//!   listed) as a best-effort stub (cf. Veteran Warleader).
+//!   vigilance, lifelink, or haste until end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
@@ -62,16 +58,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_keyword(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: modal "your choice of vigilance, lifelink, or haste" — no
-    // keyword-choice API; grants Vigilance as a best-effort stub.
-    vec![Effect::GrantKeyword {
-        target: ctx.source,
-        keyword: KeywordAbility::Vigilance,
-        duration: Duration::EndOfTurn,
-    }]
+fn gain_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![script::gain_your_choice(ctx.controller, &[ctx.source], &[
+        ("Vigilance", KeywordAbility::Vigilance),
+        ("Lifelink", KeywordAbility::Lifelink),
+        ("Haste", KeywordAbility::Haste),
+    ])]
 }

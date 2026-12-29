@@ -2,14 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Alchemist's Gift — `{B}` instant. "Target creature gets +1/+1 and
 //! gains your choice of deathtouch or lifelink until end of turn."
-//! GAP: in-effect modal player choice between two keywords isn't in
-//! catalog; pick deathtouch as the canonical branch.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
@@ -35,19 +34,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn resolve(
-    _state: &GameState,
-    entry: &StackEntry,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: in-resolution choice between Deathtouch and Lifelink not in catalog.
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::Pump {
-        target: *id,
-        power: 1,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![KeywordAbility::Deathtouch],
-    }]
+fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
+    vec![
+        Effect::Pump { target: *id, power: 1, toughness: 1, duration: Duration::EndOfTurn, keywords: vec![] },
+        script::gain_your_choice(entry.controller, &[*id], &[
+            ("Deathtouch", KeywordAbility::Deathtouch),
+            ("Lifelink", KeywordAbility::Lifelink),
+        ]),
+    ]
 }

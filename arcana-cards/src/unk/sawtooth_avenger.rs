@@ -14,18 +14,15 @@
 //! GAP: Megasunburst (enters with two +1/+1 counters per color of mana spent)
 //!      has no ETB-counters-per-color-of-mana primitive (cf. Sunburst) —
 //!      omitted.
-//! GAP: the activated ability's effect "gains your choice of deathtouch,
-//!      lifelink, or menace" is a modal choice; triggered/activated abilities
-//!      have no modal mechanism (only spell abilities carry `modal`). The cost
-//!      is faithful; the chosen-keyword grant is omitted.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
@@ -68,12 +65,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn choose_keyword(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "gains your choice of deathtouch, lifelink, or menace" is a modal
-    //      choice; activated abilities carry no modal mechanism. Omitted.
-    Vec::new()
+fn choose_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![script::gain_your_choice(ctx.controller, &[ctx.source], &[
+        ("Deathtouch", KeywordAbility::Deathtouch),
+        ("Lifelink", KeywordAbility::Lifelink),
+        ("Menace", KeywordAbility::Menace),
+    ])]
 }

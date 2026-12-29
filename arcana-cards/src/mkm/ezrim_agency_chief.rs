@@ -9,12 +9,12 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::effects::CommodityToken;
-use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -75,16 +75,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 /// The keyword is chosen as the ability resolves.
 fn gain_a_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    let gain = |name: &str, keyword| (name.to_string(),
-        Effect::GrantKeyword { target: ctx.source, keyword, duration: Duration::EndOfTurn });
-    vec![Effect::ChooseOne {
-        chooser: ctx.controller,
-        options: vec![
-            gain("Vigilance", KeywordAbility::Vigilance),
-            gain("Lifelink", KeywordAbility::Lifelink),
-            gain("Hexproof", KeywordAbility::Hexproof),
-        ],
-    }]
+    vec![script::gain_your_choice(ctx.controller, &[ctx.source], &[
+        ("Vigilance", KeywordAbility::Vigilance),
+        ("Lifelink", KeywordAbility::Lifelink),
+        ("Hexproof", KeywordAbility::Hexproof),
+    ])]
 }
 
 /// ETB: investigate twice — create two Clue tokens.

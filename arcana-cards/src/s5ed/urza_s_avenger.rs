@@ -3,13 +3,8 @@
 //! Urza's Avenger — `{6}` 4/4 Artifact Creature — Shapeshifter.
 //! `{0}: This creature gets -1/-1 and gains your choice of banding, flying,
 //! first strike, or trample until end of turn.`
-//!
-//! GAP: The "your choice of [keyword A, B, C, or D]" selection mechanic
-//! is not expressible in the engine API — there is no modal dispatch for
-//! activated abilities. The -1/-1 pump is modeled; the keyword grant is
-//! omitted entirely.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -17,6 +12,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -54,19 +50,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn pump_minus_and_keyword(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "your choice of banding, flying, first strike, or trample" —
-    // modal keyword selection for activated abilities is not supported.
-    // Only the -1/-1 power/toughness reduction is modeled.
-    vec![Effect::Pump {
-        target: ctx.source,
-        power: -1,
-        toughness: -1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+fn pump_minus_and_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::Pump { target: ctx.source, power: -1, toughness: -1, duration: Duration::EndOfTurn, keywords: vec![] },
+        script::gain_your_choice(ctx.controller, &[ctx.source], &[
+            ("Banding", KeywordAbility::Banding),
+            ("Flying", KeywordAbility::Flying),
+            ("First strike", KeywordAbility::FirstStrike),
+            ("Trample", KeywordAbility::Trample),
+        ]),
+    ]
 }
