@@ -3,14 +3,15 @@
 //! Otherworldly Journey — `{1}{W}` instant (Arcane). Exile target creature.
 //! At the next end step, return it with a +1/+1 counter on it.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
+use arcana_core::triggers::PendingTrigger;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Otherworldly Journey");
@@ -41,15 +42,34 @@ fn resolve(
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let id = *id;
-    // GAP: "+1/+1 counter on return" rider on the delayed return not in
-    // catalog — emit exile + delayed return without the counter.
+    // The delayed ability is this spell's (CR 603.7d), about the card this
+    // resolution exiled (CR 400.7j).
     vec![
         Effect::ExilePermanent { target: id },
-        Effect::DelayedAction {
-            source: id,
+        Effect::ScheduleDelayedEffectOn {
+            source: entry.source,
+            affected: id,
             controller: entry.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
+            effect: return_with_a_counter,
         },
     ]
+}
+
+/// At the beginning of the next end step: the exiled card returns under its
+/// owner's control with a +1/+1 counter on it.
+fn return_with_a_counter(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
+    vec![Effect::ReturnFromExileAs {
+        target: card,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+        becomes: Vec::new(),
+    }]
 }

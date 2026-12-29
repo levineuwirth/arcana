@@ -83,11 +83,13 @@ fn reanimate_and_exile(
         .map(CounterKind::Named)
         .unwrap_or(CounterKind::PlusOnePlusOne);
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: id },
-        Effect::AddCounters {
+        Effect::ReturnFromGraveyardAs {
             target: id,
-            kind: finality,
-            count: 1,
+            controller: Some(trig.controller),
+            tapped: false,
+            transformed: false,
+            counters: vec![(finality, 1)],
+            becomes: Vec::new(),
         },
         Effect::GrantKeyword {
             target: id,

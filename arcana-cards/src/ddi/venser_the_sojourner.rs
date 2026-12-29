@@ -4,7 +4,7 @@
 //!
 //! +2: Exile target permanent you own. Return it to the battlefield under your
 //!   control at the beginning of the next end step. Modeled as the blink pattern:
-//!   `Effect::ExilePermanent` now + a `DelayedAction::ReturnFromExileToBattlefield`
+//!   `Effect::ExilePermanent` now + a `DelayedAction::ReturnFromExileUnderYourControl`
 //!   scheduled for the next end step (CR Cloudshift family).
 //! −1: Creatures can't be blocked this turn. Modeled by sweeping every creature
 //!   on the battlefield with `Effect::CantBeBlocked` (EndOfTurn).
@@ -117,7 +117,7 @@ fn plus_two_blink(
             source: *id,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
+            action: DelayedAction::ReturnFromExileUnderYourControl,
         },
     ]
 }

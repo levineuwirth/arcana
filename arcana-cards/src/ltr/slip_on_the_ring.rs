@@ -49,6 +49,6 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
     // the catalog; only the blink is expressible.
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::ReturnFromExileToBattlefield { target: *id },
+        Effect::ReturnFromExileUnderControl { target: *id, controller: entry.controller },
     ]
 }

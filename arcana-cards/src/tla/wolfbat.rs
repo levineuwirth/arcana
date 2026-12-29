@@ -65,18 +65,18 @@ fn pay_b_reanimate_self(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let finality = reg.interner().lookup("finality");
-    let mut after = vec![Effect::ReturnFromGraveyardToBattlefield { target: trig.source }];
-    if let Some(sym) = finality {
-        after.push(Effect::AddCounters {
-            target: trig.source,
-            kind: CounterKind::Named(sym),
-            count: 1,
-        });
-    }
+    let back = Effect::ReturnFromGraveyardAs {
+        target: trig.source,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: finality.map(|sym| (CounterKind::Named(sym), 1)).into_iter().collect(),
+        becomes: Vec::new(),
+    };
     vec![Effect::OptionalPayment {
         chooser: trig.controller,
         cost: OptionalPaymentKind::Mana(ManaCost::parse("{B}").expect("valid cost")),
-        then: Box::new(Effect::Sequence(after)),
+        then: Box::new(back),
         else_effect: None,
     }]
 }

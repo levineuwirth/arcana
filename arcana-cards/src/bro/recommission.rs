@@ -3,8 +3,8 @@
 //! Recommission — `{1}{W}` sorcery. "Return target artifact or
 //! creature card with mana value 3 or less from your graveyard to
 //! the battlefield. If a creature enters this way, it enters with
-//! an additional +1/+1 counter on it." Enters-with-counter rider
-//! not in catalog; emit reanimate + a +1/+1 counter as a follow-up.
+//! an additional +1/+1 counter on it." A return that says the counter
+//! the creature card enters with.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -50,19 +50,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(
-    _state: &GameState,
+    state: &GameState,
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "if a creature enters this way" guard — applies counter unconditionally; on a returned artifact-only it would still get a counter.
+    // "If a creature enters this way": a creature card gets the counter.
+    let is_creature = state.objects.get(*id).is_some_and(|o| o.characteristics.types.is_creature());
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        Effect::AddCounters {
+        Effect::ReturnFromGraveyardAs {
             target: *id,
-            kind: CounterKind::PlusOnePlusOne,
-            count: 1,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: if is_creature { vec![(CounterKind::PlusOnePlusOne, 1)] } else { Vec::new() },
+            becomes: Vec::new(),
         },
     ]
 }

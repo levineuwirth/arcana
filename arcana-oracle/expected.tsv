@@ -145,7 +145,6 @@ scenarios/cards/archon-of-falling-stars.yaml	returned-aura-attaches-to-hexproof-
 scenarios/cards/archon-of-falling-stars.yaml	returned-aura-with-no-legal-object-remains-in-graveyard	partial	untriaged	never asked for may
 scenarios/cards/arctic-aven.yaml	multiple-lifelink-activations-are-not-cumulative	fail	untriaged	step 0 expect: aven power is Some(2), not 3; aven toughness is Some(1), not 2
 scenarios/cards/ardent-soldier.yaml	kicked-enters-with-counter-as-replacement	unsupported	adapter	cast.kicked
-scenarios/cards/argent-sphinx.yaml	stolen-sphinx-returns-under-activators-control-indefinitely	fail	untriaged	step 9 expect: sphinx controller is player 1, not alice
 scenarios/cards/argothian-enchantress.yaml	enchantment-entering-without-being-cast-does-not-trigger	unsupported	adapter	cast.kicked
 scenarios/cards/argothian-enchantress.yaml	trigger-resolves-before-enchantment-spell	fail	untriaged	step 7 expect: 1 on the stack, not 0; enchantress power is Some(0), not 1; enchantress toughness is Some(1), not 2
 scenarios/cards/arlinn-voice-of-the-pack.yaml	wolf-and-werewolf-receives-only-one-counter	fail	untriaged	step 2 expect: mascot counters is {}, not +1/+1: 1; mascot power is Some(2), not 3; mascot toughness is Some(1), not 2
@@ -1915,11 +1914,6 @@ scenarios/cards/read-the-bones.yaml	countered-spell-causes-no-life-loss	partial	
 scenarios/cards/reaper-king.yaml	all-five-colors-even-when-cast-with-ten-colorless-mana	fail	untriaged	step 4 expect: king power is Some(6), not 8; king toughness is Some(6), not 8
 scenarios/cards/reaper-king.yaml	mana-value-is-ten-even-when-cast-for-five-colors	fail	untriaged	step 8 expect: bob has 20 life, not 10
 scenarios/cards/reaper-of-the-wilds.yaml	multiple-creatures-die-triggers-separately-scry-one-each	partial	adapter	object.shown_to
-scenarios/cards/reassembling-skeleton.yaml	cannot-activate-from-battlefield-hand-or-exile	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "skel_field", targets: None, pay: None, x: None })
-scenarios/cards/reassembling-skeleton.yaml	cost-requires-black-mana-and-two-total	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "skeleton", targets: None, pay: Some(["swamp", "plains_a"]), x: None })
-scenarios/cards/reassembling-skeleton.yaml	exiled-from-graveyard-in-response-does-not-return	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "skeleton", targets: None, pay: None, x: None })
-scenarios/cards/reassembling-skeleton.yaml	instant-speed-return-enters-tapped-unable-to-block-then-attacks-next-turn	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "skeleton", targets: None, pay: None, x: None })
-scenarios/cards/reassembling-skeleton.yaml	returns-from-graveyard-to-battlefield-tapped	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "skeleton", targets: None, pay: None, x: None })
 scenarios/cards/reckless-racer.yaml	crewing-vehicle-triggers-and-declining-discard-draws-nothing	unsupported	adapter	activate.tap
 scenarios/cards/reckless-racer.yaml	triggered-not-activated-attacking-triggers-rummage	partial	untriaged	refused for want of any activated ability
 scenarios/cards/recumbent-bliss.yaml	control-change-of-aura-moves-upkeep-trigger-to-new-controller	partial	untriaged	never asked for may
@@ -1985,7 +1979,6 @@ scenarios/cards/rubble-reading.yaml	no-scry-when-target-land-leaves-before-resol
 scenarios/cards/rubble-reading.yaml	still-scries-when-target-land-is-indestructible	fail	untriaged	step 4 expect: target_plains zone is graveyard, not battlefield; target_plains lacks indestructible
 scenarios/cards/ruby-daring-tracker.yaml	haste-and-mana-ability-adds-red-or-green	unsupported	adapter	activate.mana
 scenarios/cards/ruby-daring-tracker.yaml	mana-ability-adds-green	unsupported	adapter	activate.mana
-scenarios/cards/ruin-ghost.yaml	stolen-land-returns-under-your-control-not-owners	fail	untriaged	step 6 expect: bob_mtn controller is player 1, not alice
 scenarios/cards/ruinous-rampage.yaml	x-artifacts-have-x-zero-on-battlefield-and-are-exiled	fail	untriaged	step 3 expect: wall zone is graveyard, not battlefield; wall counters is {}, not +1/+1: 4; wall power is Some(0), not 4; wall toughness is Some(0), not 4
 scenarios/cards/rummaging-goblin.yaml	cannot-activate-with-empty-hand	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "goblin", targets: None, pay: None, x: None })
 scenarios/cards/rummaging-goblin.yaml	discard-is-paid-as-cost-before-draw-resolves	fail	untriaged	step 1 expect: goblin tapped is false, not true; fodder zone is hand, not graveyard
@@ -2035,7 +2028,6 @@ scenarios/cards/scaretiller.yaml	both-modes-work-on-opponents-turn	prompt	untria
 scenarios/cards/scaretiller.yaml	neither-mode-counts-as-playing-a-land	unsupported	adapter	activate.tap
 scenarios/cards/scaretiller.yaml	tapped-for-crew-resolves-before-activated-ability	unsupported	adapter	activate.tap
 scenarios/cards/scaretiller.yaml	triggered-not-activated-attacking-taps-and-triggers	partial	untriaged	never asked for mode, refused for want of any activated ability
-scenarios/cards/scavenging-ooze.yaml	target-leaves-graveyard-before-resolution	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "skeleton", targets: None, pay: None, x: None })
 scenarios/cards/schema-thief.yaml	copies-artifact-token-original-characteristics	unsupported	adapter	activate.mana
 scenarios/cards/schema-thief.yaml	copies-token-copy-preserving-copy-exceptions	fail	untriaged	step 6 expect: nothing fits bob_copy: token: true, name: Juggernaut, controller: bob; tokens without a label: []
 scenarios/cards/scion-of-opulence.yaml	exiled-land-obeys-main-phase-empty-stack-and-land-play-limit	fail	untriaged	step 15 play_land: refused a legal move: PlayLand("exiled_forest")
@@ -2224,8 +2216,7 @@ scenarios/cards/spireside-infiltrator.yaml	cannot-activate-to-tap-at-will-but-at
 scenarios/cards/spirit-of-the-spires.yaml	damage-removed-at-cleanup-survives-spirit-leaving-next-turn	fail	untriaged	step 3 expect: skyhunter zone is graveyard, not battlefield; skyhunter toughness is Some(2), not 3; skyhunter damage is 0, not 2
 scenarios/cards/spirit-of-the-spires.yaml	marked-damage-becomes-lethal-when-spirit-leaves	fail	untriaged	step 0 expect: skyhunter toughness is Some(2), not 3
 scenarios/cards/spirit-shackle.yaml	entering-on-tapped-creature-does-not-trigger-until-untap-and-retap	fail	untriaged	step 7 expect: 0 on the stack, not 1
-scenarios/cards/splendid-reclamation.yaml	conditional-tapped-land-enters-tapped-even-when-condition-met	fail	untriaged	step 4 expect: grove_gy tapped is false, not true
-scenarios/cards/splendid-reclamation.yaml	port-town-reveal-still-enters-tapped	fail	untriaged	step 2 expect: port tapped is false, not true
+scenarios/cards/splendid-reclamation.yaml	port-town-reveal-still-enters-tapped	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/springleaf-drum.yaml	can-tap-summoning-sick-creature-for-mana	unsupported	adapter	activate.tap
 scenarios/cards/springleaf-drum.yaml	cannot-tap-already-tapped-or-opponents-creature	unsupported	adapter	activate.tap
 scenarios/cards/sprite-noble.yaml	gaining-flying-before-vs-after-resolution	fail	untriaged	step 5 expect: cub_before toughness is Some(3), not 4
@@ -2586,7 +2577,6 @@ scenarios/cards/vile-entomber.yaml	cannot-find-two-cards	fail	untriaged	step 2 e
 scenarios/cards/vile-entomber.yaml	cannot-search-opponents-library	fail	untriaged	step 2 expect: alice_cub zone is library, not graveyard
 scenarios/cards/vile-entomber.yaml	enters-searches-any-card-into-graveyard	fail	untriaged	step 5 expect: gear zone is library, not graveyard; alice's library has 2 cards, not 1; alice's library: gear breaks excludes
 scenarios/cards/vile-entomber.yaml	search-for-a-card-is-mandatory	fail	untriaged	step 2 expect: cub zone is library, not graveyard; alice's library has 2 cards, not 1
-scenarios/cards/vile-rebirth.yaml	no-zombie-when-target-returns-to-battlefield-in-response	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "skel", targets: None, pay: None, x: None })
 scenarios/cards/vineshaper-mystic.yaml	can-target-itself-and-another-merfolk-but-not-same-twice	prompt	untriaged	step 4 pass_until: ChooseTargets asked of alice
 scenarios/cards/vineshaper-prodigy.yaml	kicked-triggers-and-looks-at-top-three	unsupported	adapter	cast.kicked
 scenarios/cards/vineshaper-prodigy.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
@@ -3053,7 +3043,6 @@ scenarios/core/kicker.yaml	copying-kicked-spell-on-stack-produces-kicked-copy-wh
 scenarios/core/kicker.yaml	kicked-spell-uses-its-kicked-text	unsupported	adapter	cast.kicked
 scenarios/core/kicker.yaml	kicker-paid-only-once	unsupported	adapter	cast.kicked
 scenarios/core/land-subtypes.yaml	common-land-with-basic-land-type-is-not-basic	partial	untriaged	never asked for may
-scenarios/core/land-subtypes.yaml	effect-putting-common-land-onto-battlefield-tapped-overrides-type-count	fail	untriaged	step 7 expect: cabin_gy tapped is false, not true; 1 on the stack, not 0
 scenarios/core/landwalk.yaml	artifact-landwalk-requires-artifact-land-not-nonland-artifact	fail	card	GAP in mh2/vectis_gloves.rs: the landwalk is left out; the engine has landwalk by land subtype only (CR 702.14c)
 scenarios/core/landwalk.yaml	legendary-landwalk-requires-legendary-land-not-nonland-legendary	fail	untriaged	step 8 illegal: accepted an illegal move: Block([("lions", "ayumi")])
 scenarios/core/landwalk.yaml	losing-landwalk-allows-normal-blocking	fail	card	GAP in fdn/eaten_by_piranhas.rs: "loses all abilities" is not written (A1.5iw, A1.5jo)
@@ -3721,7 +3710,6 @@ scenarios/templates/hand-cast-and-foretell-1.yaml	maelstrom-archangel-combat-dam
 scenarios/templates/hand-cast-and-foretell-1.yaml	maelstrom-archangel-refuses-graveyard-card	fail	untriaged	step 5 expect: cub zone is hand, not battlefield
 scenarios/templates/hand-cast-and-foretell-1.yaml	maelstrom-archangel-refuses-land-and-may-decline	partial	untriaged	never asked for casts
 scenarios/templates/hand-cast-and-foretell-1.yaml	maelstrom-archangel-refuses-two-spells-at-once	fail	untriaged	step 5 expect: lions zone is hand, not battlefield
-scenarios/templates/lands-and-mana-1.yaml	dwarven-mine-put-onto-battlefield-tapped-by-effect-does-not-trigger	fail	untriaged	step 3 expect: mine tapped is false, not true; 1 on the stack, not 0
 scenarios/templates/lands-and-mana-1.yaml	lapis-orb-activated-during-cast-triggers-delayed-scry	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/templates/lands-and-mana-1.yaml	lapis-orb-changeling-creature-spell-triggers-scry	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/templates/lands-and-mana-1.yaml	lapis-orb-delayed-trigger-resolves-even-if-dragon-countered	fail	untriaged	step 2 expect: 1 on the stack, not 2

@@ -3380,7 +3380,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::jmp::voyage_s_end::register(reg); n += 1;
     crate::jmp::goblin_lore::register(reg); n += 1;
     crate::jmp::soul_salvage::register(reg); n += 1;
-    crate::jmp::long_road_home::register(reg); n += 1;
+    readers.push(crate::jmp::long_road_home::register(reg)); n += 1;
     crate::jmp::douse_in_gloom::register(reg); n += 1;
     crate::jmp::goblin_rally::register(reg); n += 1;
     crate::jmp::gird_for_battle::register(reg); n += 1;
@@ -5819,7 +5819,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     readers.push(crate::mir::rock_basilisk::register(reg)); n += 1;
     crate::mir::merfolk_seer::register(reg); n += 1;
     crate::mir::nettletooth_djinn::register(reg); n += 1;
-    crate::mir::sand_golem::register(reg); n += 1;
+    readers.push(crate::mir::sand_golem::register(reg)); n += 1;
     crate::mir::brushwagg::register(reg); n += 1;
     crate::mir::harbinger_of_night::register(reg); n += 1;
     readers.push(crate::mir::zebra_unicorn::register(reg)); n += 1;
@@ -11596,7 +11596,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::mm2::terashi_s_grasp::register(reg); n += 1;
     crate::mm2::waking_nightmare::register(reg); n += 1;
     crate::mm2::spectral_procession::register(reg); n += 1;
-    crate::mm2::otherworldly_journey::register(reg); n += 1;
+    readers.push(crate::mm2::otherworldly_journey::register(reg)); n += 1;
     crate::mm2::grim_affliction::register(reg); n += 1;
     crate::mm2::celestial_purge::register(reg); n += 1;
     crate::mm2::spread_the_sickness::register(reg); n += 1;
@@ -13640,7 +13640,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmr::ich_tekik_salvage_splicer::register(reg); n += 1;
     crate::cmr::stormtide_leviathan::register(reg); n += 1;
     crate::cmr::prava_of_the_steel_legion::register(reg); n += 1;
-    crate::cmr::nezahal_primal_tide::register(reg); n += 1;
+    readers.push(crate::cmr::nezahal_primal_tide::register(reg)); n += 1;
     crate::cmr::trove_tracker::register(reg); n += 1;
     crate::cmr::gilanra_caller_of_wirewood::register(reg); n += 1;
     crate::cmr::armix_filigree_thrasher::register(reg); n += 1;
@@ -20168,7 +20168,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::c17::serendib_sorcerer::register(reg); n += 1;
     crate::c17::havengul_lich::register(reg); n += 1;
     crate::c17::urborg_volcano::register(reg); n += 1;
-    crate::c17::mystifying_maze::register(reg); n += 1;
+    readers.push(crate::c17::mystifying_maze::register(reg)); n += 1;
     crate::c17::elfhame_palace::register(reg); n += 1;
     crate::c17::scalelord_reckoner::register(reg); n += 1;
     crate::c17::licia_sanguine_tribune::register(reg); n += 1;

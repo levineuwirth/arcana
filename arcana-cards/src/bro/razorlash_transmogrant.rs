@@ -66,11 +66,13 @@ fn return_with_counter(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: ctx.source },
-        Effect::AddCounters {
+        Effect::ReturnFromGraveyardAs {
             target: ctx.source,
-            kind: CounterKind::PlusOnePlusOne,
-            count: 1,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+            becomes: Vec::new(),
         },
     ]
 }

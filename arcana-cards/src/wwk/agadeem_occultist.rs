@@ -71,7 +71,13 @@ fn reanimate_if_ally_count(
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        Effect::ChangeControl { target: *id, new_controller: ctx.controller },
+        Effect::ReturnFromGraveyardAs {
+            target: *id,
+            controller: Some(ctx.controller),
+            tapped: false,
+            transformed: false,
+            counters: Vec::new(),
+            becomes: Vec::new(),
+        },
     ]
 }

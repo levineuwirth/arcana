@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Retrofitted Transmogrant — `{B}` 1/1 Artifact Creature — Zombie.
 //! `{3}{B}: Return this card from your graveyard to the battlefield tapped with two +1/+1 counters on it.`
-//! GAP: ActivationZone::Graveyard not in catalog; using Battlefield placeholder.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -30,12 +29,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{B}: Return this card from your graveyard to the battlefield tapped with two +1/+1 counters on it.".into(),
-                cost: ActivationCost { mana_cost: ManaCost::parse("{3}{B}").unwrap(), exile_self: true, ..ActivationCost::default() },
+                cost: ActivationCost { mana_cost: ManaCost::parse("{3}{B}").unwrap(), ..ActivationCost::default() },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                // GAP: ActivationZone::Graveyard not in catalog
-                activation_zone: ActivationZone::Battlefield,
+                activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
                 effect: reanimate_self,
@@ -45,7 +43,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn reanimate_self(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: ctx.source },
-        Effect::AddCounters { target: ctx.source, kind: CounterKind::PlusOnePlusOne, count: 2 },
+        Effect::ReturnFromGraveyardAs {
+            target: ctx.source,
+            controller: None,
+            tapped: true,
+            transformed: false,
+            counters: vec![(CounterKind::PlusOnePlusOne, 2)],
+            becomes: Vec::new(),
+        },
     ]
 }

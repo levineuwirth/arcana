@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
+                activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
                 effect: reanimate_self,
@@ -56,7 +56,13 @@ fn reanimate_self(
 ) -> Vec<Effect> {
     // GAP: activation zone should be Graveyard; using ReturnFromGraveyardToBattlefield
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: ctx.source },
-        Effect::Tap { target: ctx.source },
+        Effect::ReturnFromGraveyardAs {
+            target: ctx.source,
+            controller: None,
+            tapped: true,
+            transformed: false,
+            counters: Vec::new(),
+            becomes: Vec::new(),
+        },
     ]
 }

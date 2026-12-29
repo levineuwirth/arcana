@@ -5,10 +5,8 @@
 //! to the battlefield under its owner's control with a +1/+1 counter on
 //! it. Activate only as a sorcery."
 //!
-//! Reach is a base keyword. The activated ability blinks the target
-//! (exile + return from exile); the "+1/+1 counter on it" rider cannot
-//! be attached because the returned permanent is a new object with a new
-//! id, so that part is GAP'd.
+//! Reach is a base keyword. The activated ability exiles the target, then
+//! returns the card this resolution exiled (CR 400.7j) with its counter.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -21,7 +19,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lilysplash Mentor");
@@ -82,10 +80,15 @@ fn blink_own_creature(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    // GAP: "+1/+1 counter on it" rider — the returned permanent is a new
-    // object id, so the counter cannot be re-attached after the blink.
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::ReturnFromExileToBattlefield { target: *id },
+        Effect::ReturnFromExileAs {
+            target: *id,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+            becomes: Vec::new(),
+        },
     ]
 }

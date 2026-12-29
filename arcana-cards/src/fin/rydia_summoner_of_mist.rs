@@ -133,14 +133,14 @@ fn summon_saga(
         .interner()
         .lookup("finality")
         .map(CounterKind::Named);
-    let mut effects = vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }];
-    if let Some(kind) = finality {
-        effects.push(Effect::AddCounters {
-            target: *id,
-            kind,
-            count: 1,
-        });
-    }
+    let mut effects = vec![Effect::ReturnFromGraveyardAs {
+        target: *id,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: finality.map(|kind| (kind, 1)).into_iter().collect(),
+        becomes: Vec::new(),
+    }];
     effects.push(Effect::GrantKeyword {
         target: *id,
         keyword: KeywordAbility::Haste,

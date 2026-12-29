@@ -127,7 +127,13 @@ fn reanimate_from_graveyard(
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        Effect::ChangeControl { target: *id, new_controller: trig.controller },
+        Effect::ReturnFromGraveyardAs {
+            target: *id,
+            controller: Some(trig.controller),
+            tapped: false,
+            transformed: false,
+            counters: Vec::new(),
+            becomes: Vec::new(),
+        },
     ]
 }

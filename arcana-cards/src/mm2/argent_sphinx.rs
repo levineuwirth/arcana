@@ -75,7 +75,7 @@ fn blink_self(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) 
             source: ctx.source,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
+            action: DelayedAction::ReturnFromExileUnderYourControl,
         },
     ]
 }

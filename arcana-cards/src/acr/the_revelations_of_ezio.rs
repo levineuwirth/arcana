@@ -75,7 +75,13 @@ fn chapter_ii(_s: &GameState, _t: &PendingTrigger, _r: &CardRegistry) -> Vec<Eff
 fn chapter_iii(_s: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        Effect::AddCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 },
+        Effect::ReturnFromGraveyardAs {
+            target: *id,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+            becomes: Vec::new(),
+        },
     ]
 }

@@ -8,11 +8,9 @@
 //! # Notes
 //! GAP: trigger fires when this card is discarded due to opponent — trigger_zones should
 //! include hand/exile; using Graveyard(0) as approximation.
-//! GAP: "at the beginning of the next end step" delayed return from graveyard — DelayedAction
-//! does not support ReturnFromGraveyardToBattlefield. Using ReturnFromGraveyardToBattlefield
-//! immediately as best approximation.
+//! The return waits for the next end step as a delayed ability about the card.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -63,9 +61,31 @@ fn discarded_return(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: delayed "at beginning of next end step" return — using immediate return.
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: trig.source },
-        Effect::AddCounters { target: trig.source, kind: CounterKind::PlusOnePlusOne, count: 1 },
-    ]
+    // The delayed ability is about this card in its graveyard.
+    vec![Effect::ScheduleDelayedEffectOn {
+        source: trig.source,
+        affected: trig.source,
+        controller: trig.controller,
+        when: DelayedWhen::NextEndStep,
+        effect: return_with_a_counter,
+    }]
+}
+
+/// At the beginning of the next end step: the card returns from its
+/// graveyard with a +1/+1 counter on it. One that has left the graveyard by
+/// then stays where it is.
+fn return_with_a_counter(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
+    vec![Effect::ReturnFromGraveyardAs {
+        target: card,
+        controller: None,
+        tapped: false,
+        transformed: false,
+        counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+        becomes: Vec::new(),
+    }]
 }

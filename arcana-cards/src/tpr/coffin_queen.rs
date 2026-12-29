@@ -80,10 +80,13 @@ fn reanimate_under_your_control(
     // lose-control exile rider is GAP'd (no delayed exile keyed to untap/control
     // change on the reanimated object).
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        Effect::ChangeControl {
+        Effect::ReturnFromGraveyardAs {
             target: *id,
-            new_controller: ctx.controller,
+            controller: Some(ctx.controller),
+            tapped: false,
+            transformed: false,
+            counters: Vec::new(),
+            becomes: Vec::new(),
         },
     ]
 }
