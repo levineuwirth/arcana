@@ -3088,6 +3088,13 @@ mod tests {
     /// decisions, won by seat 0. Putting that one card file back reproduces
     /// 1449 bit for bit; Bothersome Quasit, swept with it and in the same
     /// deck, changes nothing.
+    /// Juniper Order Rootweaver and Tolarian Emissary, both in Deck B, act
+    /// only "if it was kicked"; both used to act however they were cast. The
+    /// game with plays takes the same actions through decision 998, and at
+    /// 999 taps a permanent for mana where it passed. The other agrees through
+    /// decision 897, and does the same at 898. They are re-recorded at 1069
+    /// and 1024 decisions, won by the same seat as before. Putting those two
+    /// card files back reproduces 1067 and 1218 bit for bit.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -3108,15 +3115,15 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1218, GameResult::Win(0)));
-        assert_eq!(every.2, 0x523c_d7d9_45a6_5b93, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0x3984_a8a1_4e2c_65d6, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1024, GameResult::Win(0)));
+        assert_eq!(every.2, 0xfcb9_0907_5357_e6c7, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0xff87_cca0_a23b_9afa, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and
     /// two fingerprints.
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
-        (1067, GameResult::Win(0), 0xe3a9_e557_f549_826b, 0xae2b_e729_e3ee_035d);
+        (1069, GameResult::Win(0), 0x8f3c_1961_8dd3_cdad, 0x5c98_c4b8_0c8f_9775);
 
     /// The fixture game's two decks, by name, in deck order: what
     /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the
