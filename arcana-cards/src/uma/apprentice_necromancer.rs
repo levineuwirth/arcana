@@ -82,7 +82,7 @@ fn reanimate_haste_sac(
         Effect::GrantKeyword {
             target: creature_id,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::DelayedAction {
             source: creature_id,

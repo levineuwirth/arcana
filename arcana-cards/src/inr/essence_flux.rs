@@ -4,7 +4,7 @@
 //! return that card to the battlefield under its owner's control. If it's
 //! a Spirit, put a +1/+1 counter on it."
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Condition, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -14,7 +14,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Essence Flux");
@@ -45,15 +45,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn resolve(
     _state: &GameState,
     entry: &StackEntry,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
     // The return finds the card this resolution exiled (CR 400.7j).
-    // GAP: "If it's a Spirit, put a +1/+1 counter on it" is about the
-    // returned permanent, a new object (CR 400.7) that no effect can name: a
-    // return from exile carries nothing to do to the card it returns.
-    vec![
+    // "If it's a Spirit" asks the permanent the card is once it is back, and
+    // the counter goes on it: both find it by the same id.
+    let spirit = reg.interner().lookup("Spirit").map(|sym| ObjectFilter::new().with_subtype_sym(sym));
+    let mut effects = vec![
         Effect::ExilePermanent { target: *id },
         Effect::ReturnFromExileToBattlefield { target: *id },
-    ]
+    ];
+    if let Some(filter) = spirit {
+        effects.push(Effect::Conditional {
+            condition: Condition::ObjectMatches { object: *id, filter, you: entry.controller },
+            then: Box::new(Effect::AddCounters {
+                target: *id,
+                kind: CounterKind::PlusOnePlusOne,
+                count: 1,
+            }),
+            otherwise: None,
+        });
+    }
+    effects
 }

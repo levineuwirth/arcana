@@ -8,8 +8,7 @@
 //! GAP: "put your choice of first strike, vigilance, or lifelink counter"
 //! — counter kinds for keyword abilities not in CounterKind catalog.
 
-use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
@@ -100,14 +99,8 @@ fn chapter_ii(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        // GAP: "put your choice of first strike, vigilance, or lifelink counter"
-        // — keyword ability counters not in CounterKind; using GrantKeyword instead
-        Effect::GrantKeyword {
-            target: *id,
-            keyword: KeywordAbility::Lifelink, // placeholder choice
-            duration: Duration::WhileSourceOnBattlefield,
-        },
-    ]
+    // GAP: "put your choice of a first strike, vigilance, or lifelink counter
+    // on it" — `CounterKind` has no keyword counters (A1.5oe). Lifelink is not
+    // granted in their place.
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
 }

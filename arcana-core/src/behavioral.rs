@@ -864,6 +864,12 @@ fn populated_state(reg: &CardRegistry) -> GameState {
             crate::types::TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE).into());
         let dead = make_tribal_creature(&mut state, p, Zone::Graveyard(p), &tribes);
         dead_ids[p as usize] = dead;
+        // A LEGENDARY creature card, so "return target legendary creature
+        // card from your graveyard to the battlefield" (The Night of the
+        // Doctor) has a card to return.
+        let legend = make_typed_card(&mut state, p, Zone::Graveyard(p), TypeLine::CREATURE.into());
+        state.objects.get_mut(legend).unwrap().characteristics.supertypes =
+            crate::types::SupertypeSet::new().with(crate::types::SupertypeSet::LEGENDARY);
     }
     // COMBAT seeding (mirrors the tribal/keyword seeding): a live
     // CombatState so combat-status filters ("each attacking creature",

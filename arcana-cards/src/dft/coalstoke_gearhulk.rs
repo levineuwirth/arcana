@@ -94,17 +94,17 @@ fn reanimate_and_exile(
         Effect::GrantKeyword {
             target: id,
             keyword: KeywordAbility::Menace,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::GrantKeyword {
             target: id,
             keyword: KeywordAbility::Deathtouch,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::GrantKeyword {
             target: id,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::DelayedAction {
             source: id,

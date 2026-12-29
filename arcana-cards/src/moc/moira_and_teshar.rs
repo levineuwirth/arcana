@@ -91,7 +91,7 @@ fn reanimate_with_haste(
         Effect::GrantKeyword {
             target: *id,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::DelayedAction {
             source: *id,

@@ -81,7 +81,7 @@ fn unearth(
         Effect::GrantKeyword {
             target: ctx.source,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::DelayedAction {
             source: ctx.source,

@@ -15,10 +15,8 @@
 //!   At the beginning of combat on your turn, return up to one target artifact or creature
 //!   card from your graveyard to the battlefield. It gains haste. Exile it at the beginning
 //!   of the next end step. — WIRED (face-gated to the back face).
-//!   NOTE: ReturnFromGraveyardToBattlefield re-ids the returned object (CR 400.7), so the
-//!   haste grant and the delayed exile (which reference the pre-move graveyard id) may not
-//!   land on the reanimated permanent — a known engine limitation shared with Gruesome Encore.
-//!   The bones (return + haste + delayed-exile triple) match the established catalog idiom.
+//!   The haste and the delayed exile name the card by the id it had in the graveyard: both
+//!   are about the permanent it becomes (CR 400.7j).
 
 use arcana_core::effects::{DelayedAction, DelayedWhen, Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
@@ -164,15 +162,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn back_reanimate(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // NOTE: the returned object is re-id'd on the graveyard->battlefield move, so the haste
-    // grant and delayed-exile (keyed on the pre-move id) may not bind to the reanimated
-    // permanent — a known engine limitation (cf. Gruesome Encore). Bones match the idiom.
     vec![
         Effect::ReturnFromGraveyardToBattlefield { target: *id },
         Effect::GrantKeyword {
             target: *id,
             keyword: KeywordAbility::Haste,
-            duration: Duration::EndOfTurn,
+            duration: Duration::WhileSourceOnBattlefield,
         },
         Effect::DelayedAction {
             source: *id,

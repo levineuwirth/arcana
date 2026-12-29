@@ -4,12 +4,11 @@
 //! control, then return that card to the battlefield under its
 //! owner's control. It gains first strike until end of turn."
 //!
-//! GAP: "It gains first strike until end of turn" is about the permanent
-//! the card becomes as it returns, a new object (CR 400.7). No effect can
-//! name it: a return from exile carries no `becomes` list, as
-//! `ReturnFromGraveyardAs` does for a return from a graveyard.
+//! "It gains first strike until end of turn" is about the permanent the
+//! card is once it is back: an effect with the same id finds it (CR 400.7j).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -55,9 +54,13 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
     // The return finds the card this resolution exiled (CR 400.7j).
-    // GAP: first strike for the returned permanent (see the header).
     vec![
         Effect::ExilePermanent { target: *id },
         Effect::ReturnFromExileToBattlefield { target: *id },
+        Effect::GrantKeyword {
+            target: *id,
+            keyword: KeywordAbility::FirstStrike,
+            duration: Duration::EndOfTurn,
+        },
     ]
 }

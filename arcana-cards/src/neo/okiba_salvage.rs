@@ -4,6 +4,9 @@
 //! Vehicle card from your graveyard to the battlefield. Then put two
 //! +1/+1 counters on that permanent if you control an artifact and
 //! an enchantment."
+//!
+//! GAP: "or Vehicle card" — a card filter cannot say "creature or Vehicle";
+//! the target is a creature card.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -54,6 +57,9 @@ fn resolve(
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let mut effects = vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }];
+    // "Then ... if you control an artifact and an enchantment" is asked once the
+    // card is back, so the card itself counts.
+    let returned = state.objects.get(*id).map(|o| o.characteristics.types).unwrap_or_default();
     let artifacts = script::count_matching(
         state,
         &ObjectFilter::permanent()
@@ -68,7 +74,9 @@ fn resolve(
             .controlled_by(ControllerConstraint::You),
         entry.controller,
     );
-    if artifacts > 0 && enchantments > 0 {
+    let artifact = artifacts > 0 || returned.has(TypeLine::ARTIFACT);
+    let enchantment = enchantments > 0 || returned.has(TypeLine::ENCHANTMENT);
+    if artifact && enchantment {
         effects.push(Effect::AddCounters {
             target: *id,
             kind: CounterKind::PlusOnePlusOne,
