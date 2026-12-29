@@ -1,14 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Keldon Overseer — `{2}{R}` 3/1 Human Warrior with Haste and Kicker {3}{R}.
-//! "When this creature enters, if it was kicked, gain control of target creature
-//! until end of turn. Untap that creature. It gains haste until end of turn."
-//!
-//! The kicker payment and the "if it was kicked" intervening condition are not
-//! expressible with the demonstrated API (no kicked-state predicate), so the
-//! ETB trigger is GAP'd as a whole.
+//! Keldon Overseer — `{2}{R}` 3/1 Human Warrior.
+//! Kicker {3}{R}. Haste.
+//! When this creature enters, if it was kicked, gain control of target
+//! creature until end of turn. Untap that creature. It gains haste until end
+//! of turn.
 
-use arcana_core::effects::KeywordAbility;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -16,7 +15,6 @@ use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::targets::{
     TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -40,22 +38,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Haste],
-        // GAP: Kicker {3}{R} — no kicker cost field on Characteristics in the demonstrated API.
+        keywords: vec![KeywordAbility::Haste, KeywordAbility::Kicker(
+            ManaCost::parse("{3}{R}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
     reg.register(
         CardDefinition::new(name, chars)
-            // ETB: gain control of target creature until EOT, untap it, it gains haste.
-            // The whole ability is gated on "if it was kicked" (CR 603.4 intervening-if),
-            // but there is no kicked-state predicate in the conditions catalog; rather than
-            // fire unconditionally (a wrong card) the effect body still implements the
-            // expressible part and the kick-gate is GAP'd.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None, // GAP: "if it was kicked" — no kicked predicate.
+                intervening_if: Some(conditions::it_was_kicked),
                 effect: etb_steal,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
