@@ -8,14 +8,12 @@
 //!  controls more lands than you, you may search your library for a
 //!  basic Plains card, put it onto the battlefield tapped, then shuffle."
 //!
-//! Both triggers carry a "more X than you" comparison gate for which
-//! there is no intervening-if predicate; the comparison is GAP'd (the
-//! triggers fire unconditionally). The bodies — token creation and a
-//! basic-Plains tutor onto the battlefield tapped — are wired.
+//! "That player" is the active player, whose end step it is.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -23,13 +21,14 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Keeper of the Accord");
     let human = reg.interner_mut().intern("Human");
     let soldier = reg.interner_mut().intern("Soldier");
+    reg.interner_mut().intern("Plains");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(soldier);
@@ -49,13 +48,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: intervening-if "that player controls more creatures than you" —
-                //      no count-comparison predicate; fires unconditionally.
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::Opponent,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_they_have_more_creatures),
                 effect: make_soldier,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -63,19 +60,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                // GAP: intervening-if "that player controls more lands than you" —
-                //      no count-comparison predicate; fires unconditionally.
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::Opponent,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_they_have_more_lands),
                 effect: fetch_plains,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if that player controls more creatures than you"
+fn if_they_have_more_creatures(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::player_controls_more(s, s.active_player(), you, &ObjectFilter::creature())
+}
+
+/// "if that player controls more lands than you"
+fn if_they_have_more_lands(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::player_controls_more(s, s.active_player(), you, &ObjectFilter::new().with_types(TypeLine::LAND.into()))
 }
 
 fn make_soldier(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
@@ -101,14 +106,18 @@ fn fetch_plains(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
     // "you may search your library for a basic Plains card, put it onto the
     // battlefield tapped, then shuffle."
     let plains = reg.interner().lookup("Plains");
-    vec![Effect::TutorToBattlefield {
+    vec![Effect::May {
         player: trig.controller,
-        filter: ObjectFilter {
-            types: Some(TypeLine::LAND.into()),
-            supertypes: Some(SupertypeSet(SupertypeSet::BASIC)),
-            subtypes: plains.map(|p| vec![p]),
-            ..ObjectFilter::default()
-        },
-        tapped: true,
+        then: Box::new(Effect::TutorToBattlefield {
+            player: trig.controller,
+            filter: ObjectFilter {
+                types: Some(TypeLine::LAND.into()),
+                supertypes: Some(SupertypeSet(SupertypeSet::BASIC)),
+                subtypes: plains.map(|p| vec![p]),
+                ..ObjectFilter::default()
+            },
+            tapped: true,
+        }),
+        otherwise: None,
     }]
 }

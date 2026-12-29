@@ -4241,6 +4241,18 @@ pub enum ProtectionQuality {
     ColoredSpells,
     /// "Protection from everything" (Pristine Angel-style).
     Everything,
+    /// "Protection from colorless" (Giver of Runes): sources with no color.
+    Colorless,
+    /// "Protection from artifacts" (Jeweled Spirit): sources with any of
+    /// these card types.
+    CardType(TypeLine),
+    /// "Protection from the chosen color" (Voice of All): the color chosen as
+    /// the source of the effect entered
+    /// ([`crate::objects::GameObject::chosen_color`]). Only for a printed
+    /// static that grants the keyword (`conditional_self`, `attached_*`,
+    /// `filtered_*`): the layer system puts [`Self::Color`] in its place, or
+    /// grants nothing if no color was chosen. It matches no source itself.
+    ChosenColor,
 }
 
 impl ProtectionQuality {
@@ -4267,6 +4279,9 @@ impl ProtectionQuality {
             Self::Multicolored => source.colors.0.count_ones() >= 2,
             Self::Monocolored => source.colors.0.count_ones() == 1,
             Self::CreatureType(name) => source.subtypes.contains(*name),
+            Self::Colorless => source.colors.is_colorless(),
+            Self::CardType(types) => source.types.0 & types.0 != 0,
+            Self::ChosenColor => false,
         }
     }
 }

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Battlefield entry that can pause before the move for a decision its
 //! controller makes as the permanent enters: an optional life payment
-//! (A1.5bj) or the reveal of a card from hand. The request owns the entry
+//! (A1.5bj), the reveal of a card from hand or a color. The request owns the entry
 //! modifiers; a continuation owns the rest of the instruction, including
 //! internal multi-entry loops.
 
@@ -12,7 +12,7 @@ use crate::events::{GameEvent, MoveCause};
 use crate::objects::{Characteristics, ObjectId};
 use crate::registry::{CardRegistry, EntersWithSpec};
 use crate::state::GameState;
-use crate::types::{CardId, ColorSet, CounterKind, PlayerId};
+use crate::types::{CardId, Color, ColorSet, CounterKind, PlayerId};
 use crate::zones::Zone;
 
 #[derive(Clone, Debug)]
@@ -30,6 +30,8 @@ pub(crate) struct BattlefieldEntry {
     pub transformed: bool,
     pub counters: Vec<(CounterKind, u32)>,
     pub colors_spent: Option<ColorSet>,
+    /// The answer to the entry's [`EntryDecision::Color`].
+    pub chosen_color: Option<Color>,
     pub attached_to: Option<ObjectId>,
     pub was_cast: bool,
     pub resolved_spell: Option<ObjectId>,
@@ -61,6 +63,7 @@ impl BattlefieldEntry {
             transformed: false,
             counters: Vec::new(),
             colors_spent: None,
+            chosen_color: None,
             attached_to: None,
             was_cast: false,
             resolved_spell: None,
@@ -80,6 +83,8 @@ pub(crate) enum EntryDecision {
     /// "You may reveal a [filter] card from your hand. If you don't, it
     /// enters tapped." Boxed: a filter is far larger than a life amount.
     Reveal(Box<crate::targets::ObjectFilter>),
+    /// "Choose a color."
+    Color,
 }
 
 impl EntryDecision {
@@ -92,6 +97,7 @@ impl EntryDecision {
                 EntersWithSpec::TappedUnlessReveal { filter } => {
                     Some(EntryDecision::Reveal(Box::new(filter.clone())))
                 }
+                EntersWithSpec::ChooseColor => Some(EntryDecision::Color),
                 _ => None,
             })
             .collect()
@@ -331,6 +337,7 @@ impl GameState {
                 min: 0,
                 max: 1,
             },
+            EntryDecision::Color => ChoiceKind::ChooseColor,
         };
         self.push_pending_choice(
             player,
@@ -376,7 +383,7 @@ impl GameState {
     pub(crate) fn pending_entry_reveal_filter(&self) -> Option<&crate::targets::ObjectFilter> {
         match self.pending_entry.as_ref()?.decisions.front()? {
             EntryDecision::Reveal(filter) => Some(filter.as_ref()),
-            EntryDecision::PayLife(_) => None,
+            EntryDecision::PayLife(_) | EntryDecision::Color => None,
         }
     }
 
@@ -450,6 +457,16 @@ impl GameState {
         self.continue_pending_entry(entry);
     }
 
+    /// Answer an entry's "choose a color" clause.
+    pub(crate) fn answer_entry_color(&mut self, object_id: ObjectId, color: Color) {
+        let mut entry = self.take_pending_entry(object_id);
+        let Some(EntryDecision::Color) = entry.decisions.pop_front() else {
+            panic!("entry color answered, but the entry asked for something else");
+        };
+        entry.request.chosen_color = Some(color);
+        self.continue_pending_entry(entry);
+    }
+
     fn finish_battlefield_entry(
         &mut self,
         request: BattlefieldEntry,
@@ -481,6 +498,7 @@ impl GameState {
         if let Some(colors) = request.colors_spent {
             obj.colors_paid = colors;
         }
+        obj.chosen_color = request.chosen_color;
         if request.face_down {
             obj.status.face_down = true;
             obj.characteristics = Characteristics {

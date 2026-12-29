@@ -5,15 +5,11 @@
 //! * When this creature enters, gain control of target permanent.
 //! * At the beginning of your end step, if you control three or more
 //!   permanents you don't own, draw three cards.
-//!
-//! GAP: the intervening-if "if you control three or more permanents you
-//! don't own" has no expressible condition helper (no "permanents you don't
-//! own" predicate); the gate is omitted (intervening_if: None) and the draw
-//! fires unconditionally.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -23,7 +19,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -66,15 +62,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "control 3+ permanents you don't own"
-                // not expressible; firing unconditionally.
-                intervening_if: None,
+                intervening_if: Some(if_three_you_dont_own),
                 effect: end_step_draw_three,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if you control three or more permanents you don't own"
+fn if_three_you_dont_own(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    let not_owned = ObjectFilter {
+        custom: Some(|o, _| o.owner != o.controller),
+        ..ObjectFilter::permanent()
+    };
+    conditions::you_control_at_least(s, you, &not_owned, 3)
 }
 
 fn etb_gain_control(

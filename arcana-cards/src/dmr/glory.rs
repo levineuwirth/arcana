@@ -5,14 +5,18 @@
 //! the chosen color until end of turn. Activate only if this card is in
 //! your graveyard."
 
+use arcana_core::actions::ChoiceFollowUp;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -52,14 +56,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn grant_protection(
-    _state: &GameState,
-    _ctx: &ActivationContext,
+    state: &GameState,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "Choose a color. Creatures you control gain protection from the
-    // chosen color until end of turn." — one color for the whole team.
-    // `ChoiceFollowUp::GrantProtectionFromChosenColor` gives the chosen
-    // color's protection to one object; no follow-up gives it to each
-    // creature a player controls.
-    Vec::new()
+    let mine = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    vec![Effect::ChooseColor {
+        chooser: ctx.controller,
+        follow_up: Box::new(ChoiceFollowUp::GrantProtectionFromChosenColorToEach {
+            targets: script::ids_matching(state, &mine, ctx.controller),
+            duration: Duration::EndOfTurn,
+        }),
+    }]
 }

@@ -28,14 +28,19 @@
 //! Sixteen more give protection from a color chosen as their spell or
 //! ability resolves. They are played through the game's own moves, so that
 //! the question is asked, and asked of the right player.
+//!
+//! Seven more came after them: Glory gives one color to a whole team, three
+//! offer colorless or artifacts beside the five colors, and three choose
+//! their color as they enter and keep it.
 
 use std::sync::OnceLock;
 
-use arcana_core::actions::{Action, ChoiceResponse};
+use arcana_core::actions::{Action, ChoiceContext, ChoiceKind, ChoiceResponse};
 use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::engine::{instantiate_card_object, step};
 use arcana_core::events::{DamageTarget, GameEvent};
+use arcana_core::layers::Duration;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaUnit;
 use arcana_core::objects::{ObjectId, NULL_OBJECT_ID};
@@ -45,7 +50,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement, TargetSelection};
 use arcana_core::triggers::PendingTrigger;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{Color, ColorSet, CounterKind, ManaColor, PlayerId};
+use arcana_core::types::{Color, ColorSet, CounterKind, ManaColor, PlayerId, TypeLine};
 use arcana_core::zones::Zone;
 
 const LIST: &str = include_str!("color_protection.tsv");
@@ -99,30 +104,53 @@ fn board() -> (GameState, ObjectId) {
 fn kept_out(s: &mut GameState, id: ObjectId) -> Result<Vec<&'static str>, String> {
     let mut out = Vec::new();
     for word in COLORS {
-        let blocker = bears(s, 1, Zone::Battlefield, word);
-        // Flying and shadow would keep the Bears from blocking by themselves.
-        for evasion in [KeywordAbility::Flying, KeywordAbility::Shadow] {
-            if s.has_keyword(id, &evasion) {
-                s.objects.get_mut(blocker).unwrap().characteristics.keywords.push(evasion);
-            }
-        }
-        let spell = bears(s, 1, Zone::Stack, word);
-        let blocked = s.blocker_eligible(blocker, id);
-        let targeted = TargetRequirement::target_creature()
-            .matches_choice(&TargetChoice::Object(id), s, spell, 1);
-        let before = s.objects.get(id).unwrap().damage_marked;
-        s.deal_damage(blocker, DamageTarget::Object(id), 1, false);
-        let damaged = s.objects.get(id).unwrap().damage_marked == before + 1;
-        s.objects.get_mut(id).unwrap().damage_marked = before;
-        for extra in [blocker, spell] { s.objects.remove(extra); }
-        match (blocked, targeted, damaged) {
-            (false, false, false) => out.push(word),
-            (true, true, true) => {}
-            _ => return Err(format!(
-                "{word}: blocked {blocked}, targeted {targeted}, damaged {damaged}")),
-        }
+        if keeps_out(s, id, word)? { out.push(word); }
     }
     Ok(out)
+}
+
+/// Grizzly Bears of a color, or "colorless", or green ones that are
+/// "artifacts" too.
+fn source_like(s: &mut GameState, zone: Zone, word: &str) -> ObjectId {
+    match word {
+        "colorless" => {
+            let id = bears(s, 1, zone, "green");
+            s.objects.get_mut(id).unwrap().characteristics.colors = ColorSet::default();
+            id
+        }
+        "artifacts" => {
+            let id = bears(s, 1, zone, "green");
+            s.objects.get_mut(id).unwrap().characteristics.types.0 |= TypeLine::ARTIFACT;
+            id
+        }
+        _ => bears(s, 1, zone, word),
+    }
+}
+
+/// Is `id` kept from a source like `word`: from its block, its aim and its
+/// damage alike?
+fn keeps_out(s: &mut GameState, id: ObjectId, word: &str) -> Result<bool, String> {
+    let blocker = source_like(s, Zone::Battlefield, word);
+    // Flying and shadow would keep the Bears from blocking by themselves.
+    for evasion in [KeywordAbility::Flying, KeywordAbility::Shadow] {
+        if s.has_keyword(id, &evasion) {
+            s.objects.get_mut(blocker).unwrap().characteristics.keywords.push(evasion);
+        }
+    }
+    let spell = source_like(s, Zone::Stack, word);
+    let blocked = s.blocker_eligible(blocker, id);
+    let targeted = TargetRequirement::target_creature()
+        .matches_choice(&TargetChoice::Object(id), s, spell, 1);
+    let before = s.objects.get(id).unwrap().damage_marked;
+    s.deal_damage(blocker, DamageTarget::Object(id), 1, false);
+    let damaged = s.objects.get(id).unwrap().damage_marked == before + 1;
+    s.objects.get_mut(id).unwrap().damage_marked = before;
+    for extra in [blocker, spell] { s.objects.remove(extra); }
+    match (blocked, targeted, damaged) {
+        (false, false, false) => Ok(true),
+        (true, true, true) => Ok(false),
+        _ => Err(format!("{word}: blocked {blocked}, targeted {targeted}, damaged {damaged}")),
+    }
 }
 
 fn rows(how: &[&str]) -> Vec<(&'static str, &'static str, Vec<&'static str>)> {
@@ -664,4 +692,234 @@ fn the_cards_that_choose_a_color_keep_their_other_text() {
     assert!(!s.objects.get(radiant).unwrap().status.tapped);
     let tapped = s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.status.tapped).count();
     assert_eq!(tapped, 1, "one creature tapped for Radiant");
+}
+
+// ---------------------------------------------------------------------------
+// One color for a team, and colorless or artifacts beside the colors
+// ---------------------------------------------------------------------------
+
+/// Player 0 takes the first move that `begin` accepts, and passes until a
+/// choice is asked.
+fn begin(mut s: GameState, what: &str, begin: impl Fn(&Action) -> bool) -> GameState {
+    let first = legal_actions(&s, reg()).into_iter().find(|a| begin(a))
+        .unwrap_or_else(|| panic!("{what}: the game does not offer it"));
+    s = step(s, first, reg()).0;
+    for _ in 0..10 {
+        if s.pending_choice.is_some() { return s; }
+        s = step(s, Action::PassPriority, reg()).0;
+    }
+    panic!("{what}: nothing was asked");
+}
+
+/// The words of the options offered: colors, or a list with its own words.
+fn offered(s: &GameState) -> Vec<String> {
+    match &s.pending_choice.as_ref().unwrap().kind {
+        ChoiceKind::ChooseColor => COLORS.map(String::from).to_vec(),
+        ChoiceKind::ChooseTriggerMode { modes, .. } => modes.iter().map(|(_, w)| w.to_lowercase()).collect(),
+        other => panic!("asked something else: {other:?}"),
+    }
+}
+
+/// Answer `word`, and pass until the stack is empty.
+fn answer(mut s: GameState, word: &str) -> GameState {
+    let place = offered(&s).iter().position(|w| w == word).unwrap_or_else(|| panic!("{word} is not offered"));
+    let choice = legal_actions(&s, reg()).into_iter().find(|a| match a {
+        Action::SubmitResolutionChoice { response: ChoiceResponse::ChooseColor { color: c }, .. } =>
+            ColorSet::from(*c) == color(word),
+        Action::SubmitResolutionChoice { response: ChoiceResponse::ChooseTriggerMode { mode }, .. } => *mode == place,
+        _ => false,
+    }).unwrap_or_else(|| panic!("{word} is not legal"));
+    s = step(s, choice, reg()).0;
+    settle(s)
+}
+
+fn settle(mut s: GameState) -> GameState {
+    for _ in 0..10 {
+        assert!(s.pending_choice.is_none(), "asked again: {:?}", s.pending_choice);
+        if s.stack_size() == 0 { return s; }
+        s = step(s, Action::PassPriority, reg()).0;
+    }
+    panic!("the stack does not empty");
+}
+
+fn white_mana(s: &mut GameState, n: usize) {
+    for _ in 0..n { s.player_mut(0).mana_pool.add(ManaUnit::plain(ManaColor::White, NULL_OBJECT_ID)); }
+}
+
+fn on_battlefield(s: &GameState, name: &str) -> Vec<ObjectId> {
+    let card = reg().card_id_by_name(name).unwrap();
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.card_id == card).map(|o| o.id).collect()
+}
+
+/// Is this the activation of `card`, aimed at `target`?
+fn activates(a: &Action, card: ObjectId, target: Option<ObjectId>) -> bool {
+    matches!(a, Action::ActivateAbility { source, targets, .. } if *source == card
+        && targets.targets == target.map(TargetChoice::Object).into_iter().collect::<Vec<_>>())
+}
+
+#[test]
+fn glory_gives_one_color_to_each_creature_of_its_owner_from_the_graveyard() {
+    let (mut s, mine) = board();
+    let other = put(&mut s, 0, Zone::Battlefield, "White Knight");
+    let land = put(&mut s, 0, Zone::Battlefield, "Forest");
+    let theirs = put(&mut s, 1, Zone::Battlefield, "Grizzly Bears");
+    let glory = put(&mut s, 0, Zone::Battlefield, "Glory");
+    white_mana(&mut s, 3);
+    let offers = |s: &GameState, id| legal_actions(s, reg()).iter().any(|a| activates(a, id, None));
+    assert!(!offers(&s, glory), "not from the battlefield");
+    let glory = s.move_object_to_zone(glory, Zone::Graveyard(0), arcana_core::events::MoveCause::SpellResolution).unwrap();
+    let s = begin(s, "Glory", |a| activates(a, glory, None));
+    assert_eq!(s.pending_choice.as_ref().unwrap().choosing_player, 0);
+    let mut s = answer(s, "red");
+    let late = put(&mut s, 0, Zone::Battlefield, "Grizzly Bears");
+    assert_eq!(kept_out(&mut s, mine), Ok(vec!["red"]));
+    // White Knight prints protection from black.
+    assert_eq!(kept_out(&mut s, other), Ok(vec!["black", "red"]));
+    for (id, who) in [(theirs, "the other player's"), (late, "one that came later")] {
+        assert_eq!(kept_out(&mut s, id), Ok(Vec::new()), "{who}");
+    }
+    assert!(!s.has_keyword(land, &KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))), "a land");
+    s.expire_end_of_turn_effects();
+    assert_eq!(kept_out(&mut s, mine), Ok(Vec::new()), "after the turn");
+}
+
+#[test]
+fn colorless_or_artifacts_can_be_chosen_in_place_of_a_color() {
+    for (name, extra) in [("Giver of Runes", "colorless"), ("Angelic Intervention", "colorless"), ("Jeweled Spirit", "artifacts")] {
+        for word in [extra, "white", "green"] {
+            let (mut s, mine) = board();
+            let spell = name == "Angelic Intervention";
+            let card = put(&mut s, 0, if spell { Zone::Hand(0) } else { Zone::Battlefield }, name);
+            if spell { white_mana(&mut s, 2); }
+            for _ in 0..3 { put(&mut s, 0, Zone::Battlefield, "Forest"); }
+            let theirs = put(&mut s, 1, Zone::Battlefield, "Grizzly Bears");
+            let itself = name == "Jeweled Spirit";
+            let has = if itself { card } else { mine };
+            for id in [card, theirs] {
+                let offers = legal_actions(&s, reg()).iter().any(|a| activates(a, card, Some(id)));
+                assert!(!offers, "{name}: another creature you control");
+            }
+            let s = begin(s, name, |a| match a {
+                Action::CastSpell { object_id, targets, .. } =>
+                    *object_id == card && targets.targets == vec![TargetChoice::Object(mine)],
+                a => activates(a, card, (!itself).then_some(mine)),
+            });
+            assert_eq!(s.pending_choice.as_ref().unwrap().choosing_player, 0);
+            assert_eq!(offered(&s), [extra, "white", "blue", "black", "red", "green"], "{name}");
+            let mut s = answer(s, word);
+            for other in ["colorless", "artifacts"].into_iter().chain(COLORS) {
+                // The artifacts of this test are green.
+                let want = other == word || (word, other) == ("green", "artifacts");
+                assert_eq!(keeps_out(&mut s, has, other), Ok(want), "{name}, {word} chosen: {other}");
+            }
+            let bystander = if itself { mine } else { theirs };
+            assert_eq!(kept_out(&mut s, bystander), Ok(Vec::new()), "{name}: nobody else");
+            let lands = on_battlefield(&s, "Forest").len();
+            assert_eq!(lands, if itself { 1 } else { 3 }, "{name}: lands left");
+            let counters = s.objects.get(mine).unwrap().counters.get(&CounterKind::PlusOnePlusOne).copied();
+            assert_eq!(counters, spell.then_some(1), "{name}: counters");
+            s.expire_end_of_turn_effects();
+            assert_eq!(keeps_out(&mut s, has, word), Ok(false), "{name}: after the turn");
+        }
+    }
+}
+
+#[test]
+fn angelic_intervention_puts_no_counter_on_a_planeswalker() {
+    let (mut s, _) = board();
+    let walker = put(&mut s, 0, Zone::Battlefield, "Jace Beleren");
+    s.objects.get_mut(walker).unwrap().counters.insert(CounterKind::Loyalty, 3);
+    let card = put(&mut s, 0, Zone::Hand(0), "Angelic Intervention");
+    white_mana(&mut s, 2);
+    let s = begin(s, "Angelic Intervention", |a| matches!(a, Action::CastSpell { object_id, targets, .. }
+        if *object_id == card && targets.targets == vec![TargetChoice::Object(walker)]));
+    let s = answer(s, "red");
+    assert!(s.has_keyword(walker, &KeywordAbility::Protection(ProtectionQuality::Color(Color::Red))));
+    let counters = &s.objects.get(walker).unwrap().counters;
+    assert_eq!(counters.get(&CounterKind::PlusOnePlusOne), None);
+    assert_eq!(counters.get(&CounterKind::Loyalty), Some(&3));
+}
+
+// ---------------------------------------------------------------------------
+// A color chosen as the permanent enters, which it keeps
+// ---------------------------------------------------------------------------
+
+/// Player 0 casts `name` from hand, on `host` if it is an Aura, up to the
+/// choice of its color.
+fn cast_to_choice(mut s: GameState, name: &str, white: usize, host: Option<ObjectId>) -> GameState {
+    let card = put(&mut s, 0, Zone::Hand(0), name);
+    white_mana(&mut s, white);
+    let s = begin(s, name, |a| matches!(a, Action::CastSpell { object_id, targets, .. } if *object_id == card
+        && targets.targets == host.map(TargetChoice::Object).into_iter().collect::<Vec<_>>()));
+    let asked = s.pending_choice.as_ref().unwrap();
+    assert!(matches!(asked.context, ChoiceContext::EnteringBattlefield { .. }), "{name}: {:?}", asked.context);
+    assert_eq!((asked.choosing_player, asked.kind.clone()), (0, ChoiceKind::ChooseColor), "{name}");
+    s
+}
+
+#[test]
+fn a_creature_keeps_the_color_chosen_as_it_entered() {
+    for (name, white, printed) in [("Voice of All", 4, KeywordAbility::Flying), ("Order of the Stars", 1, KeywordAbility::Defender)] {
+        let (s, mine) = board();
+        let s = cast_to_choice(s, name, white, None);
+        assert!(on_battlefield(&s, name).is_empty(), "{name}: the color comes first");
+        let s = answer(s, "red");
+        let first = on_battlefield(&s, name)[0];
+        let mut s = answer(cast_to_choice(s, name, white, None), "white");
+        let second = on_battlefield(&s, name).into_iter().find(|id| *id != first).unwrap();
+        assert!(s.has_keyword(first, &printed), "{name}");
+        // Each has its own, for as long as it stays.
+        s.expire_end_of_turn_effects();
+        for (id, want) in [(first, vec!["red"]), (second, vec!["white"]), (mine, vec![])] {
+            assert_eq!(kept_out(&mut s, id), Ok(want), "{name}");
+        }
+        // The protection is an ability it has, and can lose.
+        Effect::LoseAllAbilities { target: second, duration: Duration::EndOfTurn }.execute(&mut s);
+        assert_eq!(kept_out(&mut s, second), Ok(Vec::new()), "{name} without abilities");
+        s.expire_end_of_turn_effects();
+        assert_eq!(kept_out(&mut s, second), Ok(vec!["white"]), "{name} with them again");
+        // It comes back as a new object, whose color is chosen anew.
+        Effect::ExilePermanent { target: first }.execute(&mut s);
+        let exiled = s.objects.objects_in_zone(Zone::Exile).next().unwrap().id;
+        assert_eq!(s.objects.get(exiled).unwrap().chosen_color, None);
+        Effect::ReturnFromExileToBattlefield { target: exiled }.execute(&mut s);
+        let mut s = answer(s, "blue");
+        let back = on_battlefield(&s, name).into_iter().find(|id| *id != second).unwrap();
+        assert_eq!(kept_out(&mut s, back), Ok(vec!["blue"]), "{name} returned");
+    }
+}
+
+#[test]
+fn a_protected_creature_can_block_what_it_is_protected_from() {
+    let (s, _) = board();
+    let s = cast_to_choice(s, "Order of the Stars", 1, None);
+    let mut s = answer(s, "red");
+    let order = on_battlefield(&s, "Order of the Stars")[0];
+    let attacker = bears(&mut s, 1, Zone::Battlefield, "red");
+    assert!(s.blocker_eligible(order, attacker), "it may block a red creature");
+    assert!(!s.blocker_eligible(attacker, order), "a red creature may not block it");
+    s.deal_damage(attacker, DamageTarget::Object(order), 2, true);
+    assert_eq!(s.objects.get(order).unwrap().damage_marked, 0);
+}
+
+#[test]
+fn floating_shield_gives_the_color_it_entered_with_twice() {
+    // White is the Aura's own color: "This effect doesn't remove this Aura."
+    for word in ["white", "black"] {
+        let (mut s, mine) = board();
+        let theirs = put(&mut s, 1, Zone::Battlefield, "Grizzly Bears");
+        let s = cast_to_choice(s, "Floating Shield", 3, Some(mine));
+        let mut s = answer(s, word);
+        let shield = on_battlefield(&s, "Floating Shield")[0];
+        assert_eq!(s.objects.get(shield).unwrap().attached_to, Some(mine));
+        assert_eq!([kept_out(&mut s, mine), kept_out(&mut s, theirs)], [Ok(vec![word]), Ok(vec![])]);
+        let sacrifice = legal_actions(&s, reg()).into_iter()
+            .find(|a| activates(a, shield, Some(theirs))).expect("the sacrifice, aimed at any creature");
+        let s = step(s, sacrifice, reg()).0;
+        assert!(on_battlefield(&s, "Floating Shield").is_empty(), "sacrificed as the cost");
+        let mut s = settle(s);
+        assert_eq!([kept_out(&mut s, mine), kept_out(&mut s, theirs)], [Ok(vec![]), Ok(vec![word])]);
+        s.expire_end_of_turn_effects();
+        assert_eq!(kept_out(&mut s, theirs), Ok(Vec::new()), "after the turn");
+    }
 }

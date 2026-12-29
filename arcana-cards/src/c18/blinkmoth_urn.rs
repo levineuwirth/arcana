@@ -6,14 +6,11 @@
 //! control." Modeled as two triggers (one for your precombat main,
 //! one for each opponent's) so "that player" is identified in the
 //! two-player engine.
-//!
-//! GAP: the intervening-if 'if this artifact is untapped' has no
-//! source-untapped condition helper — the trigger fires
-//! unconditionally.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -22,7 +19,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Phase;
-use arcana_core::types::{CardId, ColorSet, ManaColor, TypeLine};
+use arcana_core::types::{CardId, ColorSet, ManaColor, PlayerId, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,9 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     phase: Phase::PreCombatMain,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if 'if this artifact is untapped' —
-                // no source-untapped condition helper.
-                intervening_if: None,
+                intervening_if: Some(if_untapped),
                 effect: your_main_mana,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -56,15 +51,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     phase: Phase::PreCombatMain,
                     whose: ControllerConstraint::Opponent,
                 },
-                // GAP: intervening-if 'if this artifact is untapped' —
-                // no source-untapped condition helper.
-                intervening_if: None,
+                intervening_if: Some(if_untapped),
                 effect: opponent_main_mana,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if this artifact is untapped"
+fn if_untapped(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_is_untapped(s, src)
 }
 
 fn your_main_mana(

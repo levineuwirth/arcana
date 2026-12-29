@@ -4,8 +4,6 @@
 //! Flash.
 //! "When Annie Flash enters, if you cast it, return target permanent card
 //!  with mana value 3 or less from your graveyard to the battlefield tapped."
-//!  — return wired (the "if you cast it" gate and "tapped" rider are
-//!  fidelity gaps).
 //! "Whenever Annie Flash becomes tapped, exile the top two cards of your
 //!  library. You may play those cards this turn." — impulse exile.
 
@@ -19,7 +17,7 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -49,8 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP (intervening-if): "if you cast it" is not expressible.
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
                 intervening_if: None,
                 effect: etb_reanimate,
                 trigger_zones: vec![Zone::Battlefield],
@@ -85,8 +82,14 @@ fn etb_reanimate(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // FIDELITY GAP: returns to the battlefield (the "tapped" rider is not modeled).
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::ReturnFromGraveyardAs {
+        target: *id,
+        controller: None,
+        tapped: true,
+        transformed: false,
+        counters: Vec::new(),
+        becomes: Vec::new(),
+    }]
 }
 
 fn tapped_impulse(

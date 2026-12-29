@@ -1181,6 +1181,11 @@ pub enum EntersWithSpec {
     /// requirements still apply. Build `filter` with the subtype symbols
     /// interned at registration, as [`Self::TappedUnlessControl`] does.
     TappedUnlessReveal { filter: crate::targets::ObjectFilter },
+    /// "As CARDNAME enters, choose a color." The entry continuation asks its
+    /// controller before the permanent moves (CR 614.12), and the answer is
+    /// the permanent's [`crate::objects::GameObject::chosen_color`]. A token
+    /// that is a copy does not ask: tokens don't run any of these clauses.
+    ChooseColor,
 }
 
 // =============================================================================

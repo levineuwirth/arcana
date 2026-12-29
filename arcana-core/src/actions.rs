@@ -546,7 +546,8 @@ pub enum ChoiceContext {
     /// the mulligan phase rather than resuming a stack entry.
     MulliganScry { player: PlayerId },
     /// A decision made as a permanent enters, before it moves: an
-    /// optional life payment (A1.5bj) or the reveal of a card from hand.
+    /// optional life payment (A1.5bj), the reveal of a card from hand, or a
+    /// color.
     EnteringBattlefield { object_id: ObjectId },
     /// Some other engine-driven prompt that doesn't fit the above.
     Other,
@@ -641,7 +642,9 @@ pub enum ChoiceKind {
     /// Choose one of the five colors (CR 700.4 — "choose a color").
     /// Answer: [`ChoiceResponse::ChooseColor`]. The follow-up that
     /// consumes the chosen color lives on
-    /// [`crate::state::GameState::pending_choice_follow_up`].
+    /// [`crate::state::GameState::pending_choice_follow_up`], unless the
+    /// color is chosen for an entering permanent
+    /// ([`ChoiceContext::EnteringBattlefield`]), which keeps it.
     ChooseColor,
     /// "You may cast `object` without paying its mana cost" (CR 118.9,
     /// 608.2g), asked of the card's owner during the resolution of the
@@ -866,7 +869,7 @@ pub enum ChosenColorProtectionExemption {
     #[default]
     None,
     /// "This effect doesn't remove this Aura." (Cho-Manno's Blessing,
-    /// Ward of Lights, Floating Shield).
+    /// Ward of Lights).
     SourceAura,
     /// "This effect doesn't remove Auras and Equipment you control that are
     /// already attached to it." (Benevolent Blessing).
@@ -926,7 +929,7 @@ pub enum ChoiceFollowUp {
     MoveToBattlefieldAttacking { controller: PlayerId },
     /// Consume a [`ChoiceResponse::ChooseColor`]: install on `source` an
     /// attached "protection from the chosen color" (Cho-Manno's Blessing,
-    /// Benevolent Blessing, Ward of Lights, Floating Shield) —
+    /// Benevolent Blessing, Ward of Lights) —
     /// `attached_protection(ProtectionQuality::Color(chosen), exemption)`,
     /// `Duration::WhileSourceOnBattlefield`.
     AttachProtectionFromChosenColor {
@@ -946,6 +949,11 @@ pub enum ChoiceFollowUp {
     /// from the color of your choice until end of turn" (Cartel Aristocrat).
     /// The color is chosen as the ability resolves (CR 608.2d).
     GrantProtectionFromChosenColor { target: ObjectId, duration: crate::layers::Duration },
+    /// Consume a [`ChoiceResponse::ChooseColor`]: "Creatures you control gain
+    /// protection from the chosen color until end of turn" (Glory). One color
+    /// for all of `targets`, which are the creatures as the ability resolves
+    /// (CR 611.2c).
+    GrantProtectionFromChosenColorToEach { targets: Vec<ObjectId>, duration: crate::layers::Duration },
     /// Sacrifice each picked permanent (move to owner's graveyard,
     /// emit [`crate::events::GameEvent::Sacrifice`]).
     Sacrifice { player: PlayerId },

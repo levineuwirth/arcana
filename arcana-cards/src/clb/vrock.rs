@@ -10,14 +10,10 @@
 //! * Keyword line — `Flying`.
 //! * "At the beginning of your end step … each opponent loses 3 life" → an
 //!   end-step trigger (id 1) that drains every opponent for 3.
-//! * GAP: the intervening-if "if a permanent you controlled left the
-//!   battlefield this turn" has no matching `conditions::` predicate, so it is
-//!   left as `None` (the trigger fires unconditionally — a documented
-//!   over-fire, preferred over GAP-ing the whole ability).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -26,7 +22,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 use arcana_core::effects::KeywordAbility;
 
@@ -52,21 +48,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: intervening-if "if a permanent you controlled left the
-            // battlefield this turn" — no matching condition predicate.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_a_permanent_left),
                 effect: drain_each_opponent,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if a permanent you controlled left the battlefield this turn"
+fn if_a_permanent_left(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::permanent_left_battlefield_this_turn(s, you)
 }
 
 fn drain_each_opponent(

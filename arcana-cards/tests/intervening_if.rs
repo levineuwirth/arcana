@@ -4,15 +4,16 @@
 //! it triggers and again as it resolves (A1.5ea), and what only looks like
 //! such a clause is checked once.
 
-use arcana_core::actions::Action;
+use arcana_core::actions::{Action, ChoiceResponse};
 use arcana_core::conditions;
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::combat::{AttackerDeclaration, BlockerDeclaration, DefendingEntity};
 use arcana_core::engine;
-use arcana_core::events::MoveCause;
+use arcana_core::events::{DamageTarget, MoveCause};
 use arcana_core::layers::Duration;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, GameObject, ObjectId};
+use arcana_core::objects::{Characteristics, GameObject, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::{StackEntry, StackEntryKind};
@@ -23,12 +24,15 @@ use arcana_core::triggers::{
     TriggeredAbilityDef, GRANTED_TRIGGER_ID_BASE,
 };
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CounterKind, PlayerId, PtValue, TypeLine};
+use arcana_core::types::{ColorSet, CounterKind, ManaColor, PlayerId, PtValue, TypeLine};
 use arcana_core::zones::Zone;
 
 const INSTANT: &str = "Test Instant";
 const DRAW: [&str; 4] = ["Draw One", "Draw Two", "Draw Three", "Draw Four"];
 const GAIN: &str = "Gain Five";
+const PING: &str = "Your First Permanent Deals Three";
+const SCORCH: [&str; 2] = ["Scorch Two", "Scorch Three"];
+const RED: &str = "Test Red Instant";
 const GRANT: &str = "Grant The Ability";
 const CREATURE: &str = "Test Creature";
 const PRINTED: &str = "Printed Ability";
@@ -68,30 +72,77 @@ fn grant(s: &GameState, _: &StackEntry, _: &CardRegistry) -> Vec<Effect> {
     }).collect()
 }
 
+/// Damage to each creature, from nothing in particular.
+fn scorch(s: &GameState, amount: u32) -> Vec<Effect> {
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_creature())
+        .map(|o| Effect::DealDamage { source: NULL_OBJECT_ID, target: DamageTarget::Object(o.id), amount })
+        .collect()
+}
+
 fn registry() -> CardRegistry {
     let mut reg = CardRegistry::new();
     for register in [
+        arcana_cards::afc::desert::register,
+        arcana_cards::akh::supply_caravan::register,
+        arcana_cards::bbd::aurora_champion::register,
+        arcana_cards::bbd::bull_rush_bruiser::register,
+        arcana_cards::bbd::genesis_chamber::register,
+        arcana_cards::bbd::sickle_dancer::register,
         arcana_cards::bfz::dominator_drone::register,
+        arcana_cards::c18::blinkmoth_urn::register,
         arcana_cards::chk::gutwrencher_oni::register,
+        arcana_cards::clb::scouting_hawk::register,
+        arcana_cards::clb::vrock::register,
         arcana_cards::clu::colossal_majesty::register,
         arcana_cards::clu::thunder_drake::register,
         arcana_cards::clu::turret_ogre::register,
+        arcana_cards::dft::ticket_tortoise::register,
         arcana_cards::dst::nim_abomination::register,
+        arcana_cards::dtk::sabertooth_outrider::register,
         arcana_cards::ecc::oft_nabbed_goat::register,
+        arcana_cards::eld::wildwood_tracker::register,
         arcana_cards::fdn::erudite_wizard::register,
         arcana_cards::fra::edgar_moonlit_sovereign::register,
+        arcana_cards::gn2::consul_s_lieutenant::register,
+        arcana_cards::grn::runaway_steam_kin::register,
         arcana_cards::inr::apothecary_geist::register,
+        arcana_cards::lcc::zegana_utopian_speaker::register,
+        arcana_cards::mid::celestus_sanctifier::register,
+        arcana_cards::lcc::zacama_primal_calamity::register,
+        arcana_cards::lci::geological_appraiser::register,
+        arcana_cards::lea::plains::register,
+        arcana_cards::m20::agent_of_treachery::register,
+        arcana_cards::m21::griffin_aerie::register,
+        arcana_cards::mid::dawnhart_wardens::register,
+        arcana_cards::mid::duelcraft_trainer::register,
+        arcana_cards::mid::sigardian_savior::register,
+        arcana_cards::mkc::keeper_of_the_accord::register,
+        arcana_cards::ogw::linvala_the_preserver::register,
+        arcana_cards::ori::scab_clan_berserker::register,
+        arcana_cards::otc::sand_scout::register,
+        arcana_cards::otj::annie_flash_the_veteran::register,
+        arcana_cards::pca::farsight_mask::register,
+        arcana_cards::rix::fathom_fleet_boarder::register,
         arcana_cards::s2xm::vengevine::register,
+        arcana_cards::soc::claim_jumper::register,
         arcana_cards::soc::monologue_tax::register,
+        arcana_cards::sok::burning_eye_zubera::register,
+        arcana_cards::sok::rushing_tide_zubera::register,
         arcana_cards::spm::lady_octopus_inspired_inventor::register,
+        arcana_cards::stx::promising_duskmage::register,
         arcana_cards::tmc::krang_the_all_powerful::register,
+        arcana_cards::tpr::kezzerdrix::register,
+        arcana_cards::tsb::whirling_dervish::register,
         arcana_cards::tsr::deadly_grub::register,
+        arcana_cards::tsr::dunerider_outlaw::register,
+        arcana_cards::who::davros_dalek_creator::register,
+        arcana_cards::znc::sygg_river_cutthroat::register,
         arcana_cards::znr::expedition_diviner::register,
     ] {
         register(&mut reg);
     }
     type Resolve = fn(&GameState, &StackEntry, &CardRegistry) -> Vec<Effect>;
-    let spells: [(&str, Resolve); 7] = [
+    let spells: [(&str, Resolve); 11] = [
         (INSTANT, |_, _, _| Vec::new()),
         (DRAW[0], |_, e, _| draws(e, 1)),
         (DRAW[1], |_, e, _| draws(e, 2)),
@@ -99,12 +150,22 @@ fn registry() -> CardRegistry {
         (DRAW[3], |_, e, _| draws(e, 4)),
         (GAIN, |_, e, _| vec![Effect::GainLife { player: e.controller, amount: 5 }]),
         (GRANT, grant),
+        (PING, |s, e, _| {
+            let source = s.objects.objects_in_zone(Zone::Battlefield)
+                .find(|o| o.controller == e.controller).expect("a source").id;
+            let target = DamageTarget::Player(1 - e.controller);
+            vec![Effect::DealDamage { source, target, amount: 3 }]
+        }),
+        (SCORCH[0], |s, _, _| scorch(s, 2)),
+        (SCORCH[1], |s, _, _| scorch(s, 3)),
+        (RED, |_, _, _| Vec::new()),
     ];
     for (name, effect) in spells {
         let name_sym = reg.interner_mut().intern(name);
         reg.register(CardDefinition::new(name_sym, Characteristics {
             name: name_sym,
             mana_cost: Some(ManaCost::parse("{0}").unwrap()),
+            colors: if name == RED { ColorSet::red() } else { ColorSet::new() },
             types: TypeLine::INSTANT.into(),
             ..Default::default()
         }).with_spell_ability(SpellAbilityDef {
@@ -376,7 +437,8 @@ fn a_lone_dominator_drone_drains_nobody() {
 /// with, read as it triggers and as it resolves.
 #[test]
 fn a_dead_source_is_asked_about_the_counters_it_had() {
-    for (name, kind) in [("Oft-Nabbed Goat", CounterKind::MinusOneMinusOne), ("Deadly Grub", CounterKind::Time)] {
+    for (name, kind) in [("Oft-Nabbed Goat", CounterKind::MinusOneMinusOne), ("Deadly Grub", CounterKind::Time),
+        ("Promising Duskmage", CounterKind::PlusOnePlusOne)] {
         for with in [true, false] {
             let reg = registry();
             let mut s = table(&reg);
@@ -481,4 +543,529 @@ fn the_creature_must_still_be_there() {
         let s = resolve_all(s, &reg);
         assert_eq!(hand(&s, 1) - before, drawn, "leaves: {leaves}");
     }
+}
+
+// --- Conditions about the board: true or not as the ability triggers, and
+// --- undone or not before it resolves.
+
+/// What the ability's controller and board come to, so that "it did something"
+/// is one number that moved.
+type Read = fn(&GameState, ObjectId) -> i32;
+type Arrange = fn(&mut GameState, &CardRegistry, ObjectId);
+
+/// How the ability comes to trigger.
+#[derive(Clone, Copy, Debug)]
+enum When { Attacks, Enters, Goes(Step, PlayerId) }
+
+struct Case {
+    card: &'static str,
+    /// Who controls it.
+    p: PlayerId,
+    when: When,
+    met: Arrange,
+    unmet: Arrange,
+    undo: Arrange,
+    read: Read,
+    change: i32,
+}
+
+fn tokens(s: &GameState, _: ObjectId) -> i32 {
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).count() as i32
+}
+fn power(s: &GameState, id: ObjectId) -> i32 { script::power_of(s, id) }
+fn life(s: &GameState, id: ObjectId) -> i32 { s.player(s.object_or_lki(id).unwrap().controller).life }
+fn cards(s: &GameState, id: ObjectId) -> i32 { hand(s, s.object_or_lki(id).unwrap().controller) as i32 }
+fn with_keyword(s: &GameState, keyword: KeywordAbility) -> i32 {
+    let filter = arcana_core::targets::ObjectFilter::creature().with_keyword(keyword);
+    script::count_matching(s, &filter, 0) as i32
+}
+fn first_strikers(s: &GameState, _: ObjectId) -> i32 { with_keyword(s, KeywordAbility::FirstStrike) }
+fn double_strikers(s: &GameState, _: ObjectId) -> i32 { with_keyword(s, KeywordAbility::DoubleStrike) }
+fn tapped_creatures(s: &GameState, _: ObjectId) -> i32 {
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_creature() && o.is_tapped()).count() as i32
+}
+fn count_named(s: &GameState, reg: &CardRegistry, name: &str) -> usize {
+    let card = reg.card_id_by_name(name).unwrap();
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.card_id == card).count()
+}
+fn lands(s: &GameState, id: ObjectId) -> i32 {
+    let p = s.object_or_lki(id).unwrap().controller;
+    s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_land() && o.controller == p).count() as i32
+}
+
+fn nothing(_: &mut GameState, _: &CardRegistry, _: ObjectId) {}
+fn puts(s: &mut GameState, reg: &CardRegistry, p: PlayerId, names: &[&str]) {
+    for name in names { put(s, reg, p, Zone::Battlefield, name); }
+}
+/// Everything but the source dies.
+fn others_die(s: &mut GameState, _: &CardRegistry, source: ObjectId) {
+    let ids: Vec<_> = s.objects.objects_in_zone(Zone::Battlefield).map(|o| o.id).filter(|&id| id != source).collect();
+    for id in ids { dies(s, id); }
+}
+fn their_land(s: &mut GameState, reg: &CardRegistry, _: ObjectId) { puts(s, reg, 1, &["Plains"]) }
+fn a_land_each(s: &mut GameState, reg: &CardRegistry, _: ObjectId) {
+    for p in [0, 1] { puts(s, reg, p, &["Plains"]); }
+}
+fn my_land(s: &mut GameState, reg: &CardRegistry, _: ObjectId) { puts(s, reg, 0, &["Plains"]) }
+fn my_warrior(s: &mut GameState, reg: &CardRegistry, _: ObjectId) { puts(s, reg, 0, &["Wildwood Tracker"]) }
+fn their_warrior(s: &mut GameState, reg: &CardRegistry, _: ObjectId) { puts(s, reg, 1, &["Wildwood Tracker"]) }
+fn mixed_powers(s: &mut GameState, reg: &CardRegistry, _: ObjectId) {
+    puts(s, reg, 0, &[CREATURE, "Edgar, Moonlit Sovereign"]);
+}
+fn alike_powers(s: &mut GameState, reg: &CardRegistry, _: ObjectId) { puts(s, reg, 0, &[CREATURE, CREATURE]) }
+fn taken(s: &mut GameState, reg: &CardRegistry, n: usize) {
+    for _ in 0..n {
+        let id = put(s, reg, 1, Zone::Battlefield, "Plains");
+        s.objects.get_mut(id).unwrap().controller = 0;
+    }
+}
+
+const TURN_END: When = When::Goes(Step::End, 0);
+const NEXT_UPKEEP: When = When::Goes(Step::Upkeep, 1);
+const COMBAT: When = When::Goes(Step::BeginCombat, 0);
+
+const CASES: [Case; 19] = [
+    Case { card: "Agent of Treachery", p: 0, when: TURN_END, met: |s, r, _| taken(s, r, 3),
+        unmet: |s, r, _| { taken(s, r, 2); puts(s, r, 0, &["Plains"]); puts(s, r, 1, &["Plains"]) },
+        undo: others_die, read: cards, change: 3 },
+    // What it does is in the next test.
+    Case { card: "Aurora Champion", p: 0, when: When::Attacks, met: my_warrior, unmet: their_warrior,
+        undo: others_die, read: |_, _| 0, change: 0 },
+    Case { card: "Bull-Rush Bruiser", p: 0, when: When::Attacks, met: my_warrior, unmet: their_warrior,
+        undo: others_die, read: first_strikers, change: 1 },
+    Case { card: "Sickle Dancer", p: 0, when: When::Attacks, met: my_warrior, unmet: their_warrior,
+        undo: others_die, read: power, change: 1 },
+    Case { card: "Wildwood Tracker", p: 0, when: When::Attacks,
+        met: |s, r, _| puts(s, r, 0, &[CREATURE]), unmet: |s, r, _| puts(s, r, 0, &["Sickle Dancer"]),
+        undo: others_die, read: power, change: 1 },
+    Case { card: "Sabertooth Outrider", p: 0, when: When::Attacks,
+        met: |s, r, _| puts(s, r, 0, &["Edgar, Moonlit Sovereign"]), unmet: alike_powers,
+        undo: others_die, read: first_strikers, change: 1 },
+    Case { card: "Dawnhart Wardens", p: 0, when: COMBAT, met: mixed_powers, unmet: alike_powers,
+        undo: others_die, read: power, change: 1 },
+    Case { card: "Duelcraft Trainer", p: 0, when: COMBAT, met: mixed_powers, unmet: alike_powers,
+        undo: others_die, read: double_strikers, change: 1 },
+    Case { card: "Kezzerdrix", p: 1, when: NEXT_UPKEEP, met: |s, r, _| puts(s, r, 0, &["Plains"]),
+        unmet: |s, r, _| puts(s, r, 0, &[CREATURE]), undo: |s, r, _| puts(s, r, 0, &[CREATURE]),
+        read: life, change: -4 },
+    // Its other ability asks about lands, and each player has one.
+    Case { card: "Keeper of the Accord", p: 1, when: TURN_END,
+        met: |s, r, id| { a_land_each(s, r, id); puts(s, r, 0, &[CREATURE, CREATURE]) },
+        unmet: |s, r, id| { a_land_each(s, r, id); puts(s, r, 0, &[CREATURE]) },
+        undo: |s, r, _| puts(s, r, 1, &[CREATURE]), read: tokens, change: 1 },
+    Case { card: "Keeper of the Accord", p: 1, when: TURN_END, met: my_land, unmet: a_land_each,
+        undo: their_land, read: lands, change: 1 },
+    Case { card: "Linvala, the Preserver", p: 0, when: When::Enters, met: |s, _, _| s.player_mut(1).life = 21,
+        unmet: nothing, undo: |s, _, _| s.player_mut(1).life = 20, read: life, change: 5 },
+    Case { card: "Linvala, the Preserver", p: 0, when: When::Enters,
+        met: |s, r, _| puts(s, r, 1, &[CREATURE, CREATURE]), unmet: |s, r, _| puts(s, r, 1, &[CREATURE]),
+        undo: |s, r, _| puts(s, r, 0, &[CREATURE]), read: tokens, change: 1 },
+    Case { card: "Sand Scout", p: 0, when: When::Enters, met: their_land, unmet: a_land_each, undo: my_land,
+        read: lands, change: 1 },
+    Case { card: "Scouting Hawk", p: 0, when: When::Enters, met: their_land, unmet: a_land_each, undo: my_land,
+        read: lands, change: 1 },
+    Case { card: "Claim Jumper", p: 0, when: When::Enters, met: their_land, unmet: a_land_each, undo: my_land,
+        read: lands, change: 1 },
+    Case { card: "Ticket Tortoise", p: 0, when: When::Enters, met: their_land, unmet: a_land_each, undo: my_land,
+        read: tokens, change: 1 },
+    Case { card: "Zegana, Utopian Speaker", p: 0, when: When::Enters,
+        met: |s, r, _| { let id = put(s, r, 0, Zone::Battlefield, CREATURE); s.objects.get_mut(id).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1) },
+        unmet: |s, r, _| puts(s, r, 0, &[CREATURE]), undo: others_die, read: cards, change: 1 },
+    Case { card: "Supply Caravan", p: 0, when: When::Enters,
+        met: |s, r, _| { let id = put(s, r, 0, Zone::Battlefield, CREATURE); s.objects.get_mut(id).unwrap().status.tapped = true },
+        unmet: |s, r, _| puts(s, r, 0, &[CREATURE]), undo: others_die, read: tokens, change: 1 },
+];
+
+/// Take the action `want` describes, passing until there is one.
+fn act(mut s: GameState, reg: &CardRegistry, want: impl Fn(&Action) -> bool) -> GameState {
+    for _ in 0..40 {
+        let acts = legal_actions(&s, reg);
+        if let Some(a) = acts.iter().find(|a| want(a)) { return engine::step(s, a.clone(), reg).0; }
+        let pass = acts.iter().find(|a| a.is_pass()).unwrap_or_else(|| panic!("no pass in {acts:?}"));
+        s = engine::step(s, pass.clone(), reg).0;
+    }
+    panic!("never offered");
+}
+
+/// Player 0 attacks with exactly `with`.
+fn attack(s: GameState, reg: &CardRegistry, with: &[ObjectId]) -> GameState {
+    act(s, reg, |a| matches!(a, Action::DeclareAttackers { attackers } if attackers.len() == with.len()
+        && with.iter().all(|&w| attackers.contains(&AttackerDeclaration { attacker: w, defending: DefendingEntity::Player(1) }))))
+}
+
+/// Resolve everything, saying yes to each "you may" and taking the most that a
+/// search or an "up to" allows.
+fn accept_all(s: GameState, reg: &CardRegistry) -> GameState { decide_until(s, reg, true, |s| s.stack_is_empty()) }
+
+/// Go on until `stop` with nothing left to choose, answering each "you may".
+fn decide_until(mut s: GameState, reg: &CardRegistry, yes: bool, stop: impl Fn(&GameState) -> bool) -> GameState {
+    for _ in 0..60 {
+        if s.pending_choice.is_none() && stop(&s) { return s; }
+        let acts = legal_actions(&s, reg);
+        let act = acts.iter()
+            .find(|a| matches!(a, Action::SubmitResolutionChoice { response: ChoiceResponse::YesNo { answer }, .. } if *answer == yes))
+            .or_else(|| acts.iter().find(|a| a.is_pass()))
+            // The longest answer names the most cards.
+            .or_else(|| acts.iter().max_by_key(|a| format!("{a:?}").len()))
+            .expect("an action").clone();
+        s = engine::step(s, act, reg).0;
+    }
+    panic!("never finished");
+}
+
+/// Go on until the ability triggers, or its moment has passed.
+fn reach(c: &Case, mut s: GameState, reg: &CardRegistry, id: ObjectId) -> (GameState, ObjectId, bool) {
+    let mut id = id;
+    match c.when {
+        When::Attacks => s = attack(s, reg, &[id]),
+        When::Enters => {
+            id = s.move_object_to_zone(id, Zone::Battlefield, MoveCause::SpellResolution).unwrap();
+            s = announce(s, reg, 1 - c.p, INSTANT);
+        }
+        When::Goes(..) => {}
+    }
+    let s = pass_until(s, reg, |s| ability_waits(s) || match c.when {
+        When::Goes(step, p) => s.pending_choice.is_none() && s.turn.active_player == p && s.turn.step == step,
+        _ => s.pending_choice.is_none(),
+    });
+    let waits = ability_waits(&s);
+    (s, id, waits)
+}
+
+#[test]
+fn a_condition_about_the_board_is_asked_twice() {
+    for c in &CASES {
+        let reg = registry();
+        for met in [true, false] {
+            for undone in [false, true] {
+                if !met && undone { continue; }
+                let what = format!("{} {:?}, met: {met}, undone: {undone}", c.card, c.when);
+                let mut s = table(&reg);
+                for p in [0, 1] { put(&mut s, &reg, p, Zone::Library(p), "Plains"); put(&mut s, &reg, p, Zone::Library(p), "Desert"); }
+                let from = if matches!(c.when, When::Enters) { Zone::Hand(c.p) } else { Zone::Battlefield };
+                let id = put(&mut s, &reg, c.p, from, c.card);
+                (if met { c.met } else { c.unmet })(&mut s, &reg, id);
+                let (mut s, id, waits) = reach(c, s, &reg, id);
+                assert_eq!(waits, met, "{what}: triggers");
+                if !met { continue; }
+                if undone { (c.undo)(&mut s, &reg, id); }
+                let start = (c.read)(&s, id);
+                let s = accept_all(s, &reg);
+                assert_eq!((c.read)(&s, id) - start, if undone { 0 } else { c.change }, "{what}");
+            }
+        }
+    }
+}
+
+/// Aurora Champion taps what it targets.
+#[test]
+fn aurora_champion_taps_a_creature() {
+    let reg = registry();
+    let mut s = table(&reg);
+    let champion = put(&mut s, &reg, 0, Zone::Battlefield, "Aurora Champion");
+    puts(&mut s, &reg, 0, &["Sickle Dancer"]);
+    let target = put(&mut s, &reg, 1, Zone::Battlefield, CREATURE);
+    let mut s = attack(s, &reg, &[champion]);
+    assert_eq!(tapped_creatures(&s, champion), 1);
+    let pick = format!("Object({target})");
+    let choice = legal_actions(&s, &reg).into_iter().find(|a| format!("{a:?}").contains(&pick)).expect("the target is offered");
+    s = engine::step(s, choice, &reg).0;
+    let s = resolve_all(s, &reg);
+    assert!(s.objects.get(target).unwrap().is_tapped());
+}
+
+/// Wildwood Tracker's other half: "or blocks".
+#[test]
+fn wildwood_tracker_grows_as_it_blocks() {
+    for (friend, grown) in [(CREATURE, 2), ("Sickle Dancer", 1)] {
+        let reg = registry();
+        let mut s = table(&reg);
+        let attacker = put(&mut s, &reg, 0, Zone::Battlefield, "Kezzerdrix");
+        let tracker = put(&mut s, &reg, 1, Zone::Battlefield, "Wildwood Tracker");
+        puts(&mut s, &reg, 1, &[friend]);
+        let s = attack(s, &reg, &[attacker]);
+        let s = act(s, &reg, |a| matches!(a, Action::DeclareBlockers { blockers }
+            if *blockers == [BlockerDeclaration { blocker: tracker, blocking: attacker }]));
+        let s = resolve_all(s, &reg);
+        assert_eq!(power(&s, tracker), grown, "beside {friend}");
+    }
+}
+
+// --- Conditions about the source.
+
+/// Genesis Chamber, Blinkmoth Urn and Farsight Mask: "if this artifact is
+/// untapped", as it triggers and as it resolves.
+#[test]
+fn a_tapped_artifact_does_nothing() {
+    for card in ["Genesis Chamber", "Blinkmoth Urn", "Farsight Mask"] {
+        for tapped in ["never", "before", "in response"] {
+            let reg = registry();
+            let mut s = table(&reg);
+            // The Urn waits for the next first main phase, player 1's.
+            let id = put(&mut s, &reg, 0, Zone::Battlefield, card);
+            puts(&mut s, &reg, 1, &["Genesis Chamber"][..usize::from(card == "Blinkmoth Urn")]);
+            if tapped == "before" { s.objects.get_mut(id).unwrap().status.tapped = true; }
+            let hand_before = hand(&s, 0);
+            match card {
+                "Genesis Chamber" => {
+                    enters(&mut s, &reg, 1, CREATURE);
+                    s = announce(s, &reg, 1, INSTANT);
+                }
+                "Farsight Mask" => {
+                    puts(&mut s, &reg, 1, &[CREATURE]);
+                    s = announce(s, &reg, 1, PING);
+                }
+                _ => {}
+            }
+            let mut s = pass_until(s, &reg, |s| ability_waits(s)
+                || s.pending_choice.is_none() && s.stack_is_empty() && (card != "Blinkmoth Urn"
+                    || s.turn.active_player == 1 && s.turn.phase == Phase::PreCombatMain));
+            assert_eq!(ability_waits(&s), tapped != "before", "{card}, tapped {tapped}");
+            if tapped == "in response" { s.objects.get_mut(id).unwrap().status.tapped = true; }
+            let s = accept_all(s, &reg);
+            let did = match card {
+                "Genesis Chamber" => {
+                    assert!(s.objects.objects_in_zone(Zone::Battlefield).all(|o| !o.is_token || o.controller == 1));
+                    tokens(&s, id)
+                }
+                "Farsight Mask" => (hand(&s, 0) - hand_before) as i32,
+                _ => s.player(1).mana_pool.len() as i32,
+            };
+            assert_eq!(did, i32::from(tapped == "never"), "{card}, tapped {tapped}");
+        }
+    }
+}
+
+/// "You may draw a card" can be declined.
+#[test]
+fn farsight_mask_and_sygg_may_decline() {
+    for card in ["Farsight Mask", "Sygg, River Cutthroat"] {
+        for yes in [true, false] {
+            let reg = registry();
+            let mut s = table(&reg);
+            put(&mut s, &reg, 0, Zone::Battlefield, card);
+            puts(&mut s, &reg, 1, &[CREATURE]);
+            let s = announce(s, &reg, if card == "Farsight Mask" { 1 } else { 0 }, PING);
+            let s = until_triggered(s, &reg);
+            let before = hand(&s, 0);
+            let s = decide_until(s, &reg, yes, |s| s.stack_is_empty());
+            assert_eq!(hand(&s, 0) - before, u32::from(yes), "{card}");
+        }
+    }
+}
+
+/// Consul's Lieutenant pumps the other attackers, once it is renowned.
+#[test]
+fn a_renowned_lieutenant_leads_the_others() {
+    for renowned in [true, false] {
+        let reg = registry();
+        let mut s = table(&reg);
+        let lieutenant = put(&mut s, &reg, 0, Zone::Battlefield, "Consul's Lieutenant");
+        let attacker = put(&mut s, &reg, 0, Zone::Battlefield, CREATURE);
+        let home = put(&mut s, &reg, 0, Zone::Battlefield, CREATURE);
+        s.objects.get_mut(lieutenant).unwrap().status.renowned = renowned;
+        let s = attack(s, &reg, &[lieutenant, attacker]);
+        assert_eq!(ability_waits(&s), renowned);
+        let s = resolve_all(s, &reg);
+        assert_eq!([lieutenant, attacker, home].map(|id| power(&s, id)), [2, 1 + i32::from(renowned), 1]);
+    }
+}
+
+/// Scab-Clan Berserker becomes renowned by its own damage, and is asked after.
+#[test]
+fn the_berserker_burns_once_renowned() {
+    let reg = registry();
+    let mut s = table(&reg);
+    let berserker = put(&mut s, &reg, 0, Zone::Battlefield, "Scab-Clan Berserker");
+    let s = cast(s, &reg, 1, INSTANT);
+    assert_eq!(s.player(1).life, 20, "not yet");
+    let s = attack(s, &reg, &[berserker]);
+    let s = pass_until(s, &reg, |s| s.turn.phase == Phase::PostCombatMain && s.stack_is_empty());
+    assert!(s.objects.get(berserker).unwrap().status.renowned);
+    assert_eq!(s.player(1).life, 18);
+    let s = cast(s, &reg, 0, INSTANT);
+    assert_eq!(s.player(1).life, 18, "its controller's spell");
+    let s = cast(s, &reg, 1, INSTANT);
+    assert_eq!(s.player(1).life, 16);
+}
+
+/// Runaway Steam-Kin stops at three, also when the third came in response.
+#[test]
+fn the_steam_kin_stops_at_three() {
+    for (has, spell, response, ends) in [(2, RED, 0, 3), (3, RED, 0, 3), (2, RED, 1, 3), (2, INSTANT, 0, 2)] {
+        let reg = registry();
+        let mut s = table(&reg);
+        let kin = put(&mut s, &reg, 0, Zone::Battlefield, "Runaway Steam-Kin");
+        s.objects.get_mut(kin).unwrap().add_counters(CounterKind::PlusOnePlusOne, has);
+        let mut s = announce(s, &reg, 0, spell);
+        assert_eq!(ability_waits(&s), has < 3 && spell == RED);
+        if response > 0 { s.objects.get_mut(kin).unwrap().add_counters(CounterKind::PlusOnePlusOne, response); }
+        let s = resolve_all(s, &reg);
+        assert_eq!(counters(&s, kin), ends, "{has} counters, {spell}, {response} in response");
+    }
+}
+
+/// "When this creature enters, if you cast it".
+#[test]
+fn put_onto_the_battlefield_is_not_cast() {
+    for card in ["Annie Flash, the Veteran", "Geological Appraiser", "Sigardian Savior", "Zacama, Primal Calamity"] {
+        for was_cast in [true, false] {
+            let reg = registry();
+            let mut s = table(&reg);
+            let dead = put(&mut s, &reg, 0, Zone::Graveyard(0), CREATURE);
+            let land = put(&mut s, &reg, 0, Zone::Battlefield, "Plains");
+            s.objects.get_mut(land).unwrap().status.tapped = true;
+            let s = if was_cast {
+                for color in [ManaColor::White, ManaColor::Red, ManaColor::Green] {
+                    s.player_mut(0).mana_pool.add_mana(color, 9, NULL_OBJECT_ID);
+                }
+                decide_until(announce(s, &reg, 0, card), &reg, true, ability_waits)
+            } else {
+                enters(&mut s, &reg, 0, card);
+                let s = announce(s, &reg, 1, INSTANT);
+                assert!(s.pending_choice.is_none() && !ability_waits(&s), "{card} was not cast");
+                s
+            };
+            let s = accept_all(s, &reg);
+            let returned = s.objects.get(dead).is_none_or(|o| o.zone == Zone::Battlefield);
+            match card {
+                "Geological Appraiser" => {}
+                "Zacama, Primal Calamity" => assert_eq!(!s.objects.get(land).unwrap().is_tapped(), was_cast),
+                _ => {
+                    assert_eq!(returned, was_cast, "{card}");
+                    let back = s.objects.objects_in_zone(Zone::Battlefield)
+                        .find(|o| Some(o.card_id) == reg.card_id_by_name(CREATURE));
+                    assert_eq!(back.is_some_and(|o| o.is_tapped()), was_cast && card.starts_with("Annie"));
+                }
+            }
+        }
+    }
+}
+
+// --- Conditions about the turn.
+
+/// Four is the damage dealt this turn, not the damage it died of.
+#[test]
+fn a_zubera_counts_all_the_damage_of_the_turn() {
+    for (card, change) in [("Rushing-Tide Zubera", 3), ("Burning-Eye Zubera", 0)] {
+        for (spells, enough) in [(&[SCORCH[1]][..], false), (&[SCORCH[0], SCORCH[0]], true)] {
+            let reg = registry();
+            let mut s = table(&reg);
+            put(&mut s, &reg, 0, Zone::Battlefield, card);
+            for name in &spells[..spells.len() - 1] { s = cast(s, &reg, 1, name); }
+            let s = announce(s, &reg, 1, spells[spells.len() - 1]);
+            let s = pass_until(s, &reg, |s| ability_waits(s) || s.stack_is_empty() && s.pending_choice.is_none());
+            assert_eq!(count_named(&s, &reg, card), 0, "it died");
+            assert_eq!(ability_waits(&s), enough, "{card}, {spells:?}");
+            let (hand_before, life_before) = (hand(&s, 0), s.player(0).life + s.player(1).life);
+            let s = resolve_all(s, &reg);
+            assert_eq!(hand(&s, 0) - hand_before, if enough { change } else { 0 });
+            if change == 0 { assert_eq!(life_before - s.player(0).life - s.player(1).life, if enough { 3 } else { 0 }); }
+        }
+    }
+}
+
+/// End-step abilities that ask what happened this turn, and forget it by the
+/// next one.
+#[test]
+fn an_end_step_ability_asks_about_this_turn() {
+    let vrock = |s: &GameState, _: ObjectId| 20 - s.player(1).life;
+    let on_it = |s: &GameState, id: ObjectId| counters(s, id) as i32;
+    let cases: [(&str, &[&str], Read, i32); 6] = [
+        ("Griffin Aerie", &[GAIN], tokens, 1),
+        ("Dunerider Outlaw", &[PING], on_it, 1),
+        ("Whirling Dervish", &[PING], on_it, 1),
+        ("Sygg, River Cutthroat", &[PING], cards, 1),
+        ("Vrock", &["dies"], vrock, 3),
+        ("Davros, Dalek Creator", &[PING], tokens, 1),
+    ];
+    for (card, happens, read, change) in cases {
+        for it_happened in [true, false] {
+            let reg = registry();
+            let mut s = table(&reg);
+            let id = put(&mut s, &reg, 0, Zone::Battlefield, card);
+            let other = put(&mut s, &reg, 0, Zone::Battlefield, CREATURE);
+            if it_happened {
+                for name in happens {
+                    if *name == "dies" { dies(&mut s, other); } else { s = cast(s, &reg, 0, name); }
+                }
+            }
+            let s = pass_until(s, &reg, |s| s.turn.step == Step::End && s.pending_choice.is_none());
+            let always = card.starts_with("Davros");
+            assert_eq!(ability_waits(&s), it_happened || always, "{card}, {it_happened}");
+            let before = read(&s, id);
+            let s = accept_all(s, &reg);
+            assert_eq!(read(&s, id) - before, if it_happened { change } else { 0 }, "{card}, {it_happened}");
+            // Every end step comes round again, with nothing done in it.
+            if !always {
+                let s = pass_until(s, &reg, |s| s.turn.active_player == 1);
+                let s = pass_until(s, &reg, |s| s.turn.step == Step::End && s.pending_choice.is_none());
+                assert!(!ability_waits(&s), "{card}: nothing happened in the next turn");
+            }
+        }
+    }
+}
+
+/// Davros: a player who lost 3 or more life chooses which way it goes.
+#[test]
+fn davros_offers_the_loser_a_choice() {
+    for (choice, drawn, discarded) in [(0, 1, 0), (1, 0, 1)] {
+        let reg = registry();
+        let mut s = table(&reg);
+        put(&mut s, &reg, 0, Zone::Battlefield, "Davros, Dalek Creator");
+        put(&mut s, &reg, 1, Zone::Hand(1), CREATURE);
+        let s = cast(s, &reg, 0, PING);
+        let s = until_triggered(s, &reg);
+        let (mine, theirs) = (hand(&s, 0), hand(&s, 1));
+        let s = pass_until(s, &reg, |s| s.pending_choice.is_some());
+        assert_eq!(s.pending_choice.as_ref().unwrap().choosing_player, 1, "the opponent chooses");
+        let pick = legal_actions(&s, &reg)[choice].clone();
+        let s = resolve_all(engine::step(s, pick, &reg).0, &reg);
+        assert_eq!((hand(&s, 0) - mine, theirs - hand(&s, 1)), (drawn, discarded));
+    }
+}
+
+/// Fathom Fleet Boarder: "unless you control another Pirate" is asked only as
+/// it resolves, and the Boarder itself is no other Pirate.
+#[test]
+fn a_lone_boarder_costs_two_life() {
+    for (other, source_dies, lost) in [(false, false, 2), (true, false, 0), (true, true, 0), (false, true, 2)] {
+        let reg = registry();
+        let mut s = table(&reg);
+        if other { puts(&mut s, &reg, 0, &["Fathom Fleet Boarder"]); }
+        let id = enters(&mut s, &reg, 0, "Fathom Fleet Boarder");
+        let mut s = until_triggered(announce(s, &reg, 1, INSTANT), &reg);
+        if source_dies { dies(&mut s, id); }
+        let s = resolve_all(s, &reg);
+        assert_eq!(s.player(0).life, 20 - lost, "another: {other}, source dies: {source_dies}");
+    }
+}
+
+/// Celestus Sanctifier brings day only where there was neither.
+#[test]
+fn the_sanctifier_leaves_the_night_alone() {
+    use arcana_core::turn::DayNight;
+    for (was, becomes) in [(DayNight::Neither, DayNight::Day), (DayNight::Night, DayNight::Night)] {
+        let reg = registry();
+        let mut s = table(&reg);
+        s.day_night = was;
+        enters(&mut s, &reg, 0, "Celestus Sanctifier");
+        let s = cast(s, &reg, 1, INSTANT);
+        assert_eq!(s.day_night, becomes);
+    }
+}
+
+/// Zegana's other line: a creature of yours with a +1/+1 counter has trample.
+#[test]
+fn zegana_gives_trample_to_creatures_with_counters() {
+    let reg = registry();
+    let mut s = table(&reg);
+    let mine = put(&mut s, &reg, 0, Zone::Battlefield, CREATURE);
+    let bare = put(&mut s, &reg, 0, Zone::Battlefield, CREATURE);
+    let theirs = put(&mut s, &reg, 1, Zone::Battlefield, CREATURE);
+    for id in [mine, theirs] { s.objects.get_mut(id).unwrap().add_counters(CounterKind::PlusOnePlusOne, 1); }
+    let zegana = enters(&mut s, &reg, 0, "Zegana, Utopian Speaker");
+    let s = cast(s, &reg, 1, INSTANT);
+    let tramples = |id| s.has_keyword(id, &KeywordAbility::Trample);
+    assert_eq!([mine, bare, theirs, zegana].map(tramples), [true, false, false, false]);
 }

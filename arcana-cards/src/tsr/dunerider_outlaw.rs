@@ -5,15 +5,11 @@
 //! creature dealt damage to an opponent this turn, put a +1/+1 counter on it."
 //!
 //! Protection from green is a keyword.
-//! GAP (trigger): the end-step trigger is gated by an intervening-if
-//! ("if this creature dealt damage to an opponent this turn"); there is no
-//! conditions:: predicate or trig accessor for "this source dealt damage to
-//! an opponent this turn", so the whole ability is omitted rather than
-//! firing unconditionally.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -21,7 +17,9 @@ use arcana_core::triggers::{
 };
 use arcana_core::turn::Step;
 use arcana_core::targets::ControllerConstraint;
-use arcana_core::types::{CardId, Color, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{
+    CardId, Color, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine,
+};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -51,10 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 step: Step::End,
                 whose: ControllerConstraint::Any,
             },
-            // GAP (intervening-if): no predicate for "this creature dealt
-            // damage to an opponent this turn" — left unconditional but the
-            // effect is GAP'd to a no-op to avoid a materially wrong card.
-            intervening_if: None,
+            intervening_if: Some(if_it_damaged_an_opponent),
             effect: end_step_counter,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
@@ -63,14 +58,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if this creature dealt damage to an opponent this turn"
+fn if_it_damaged_an_opponent(s: &GameState, src: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_damaged_an_opponent_this_turn(s, src, you)
+}
+
 fn end_step_counter(
     _state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if this creature dealt damage to an opponent this turn" gate is
-    // unexpressible; without it the counter would be added every end step,
-    // which is wrong, so the effect is omitted.
-    let _ = CounterKind::PlusOnePlusOne;
-    Vec::new()
+    vec![Effect::AddCounters {
+        target: trig.source,
+        kind: CounterKind::PlusOnePlusOne,
+        count: 1,
+    }]
 }
