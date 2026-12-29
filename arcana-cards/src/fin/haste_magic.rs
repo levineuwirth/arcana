@@ -2,13 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Haste Magic — `{1}{R}` instant. "Target creature gets +3/+1 and
 //! gains haste until end of turn. Exile the top card of your library.
-//! You may play it until your next end step." The play-from-exile
-//! rider is not in the catalog; emit the pump bones.
+//! You may play it until your next end step."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -42,12 +41,14 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: exile-top-of-library + 'you may play it' impulsive draw.
-    vec![Effect::Pump {
-        target: *id,
-        power: 3,
-        toughness: 1,
-        duration: Duration::EndOfTurn,
-        keywords: vec![KeywordAbility::Haste],
-    }]
+    vec![
+        Effect::Pump {
+            target: *id,
+            power: 3,
+            toughness: 1,
+            duration: Duration::EndOfTurn,
+            keywords: vec![KeywordAbility::Haste],
+        },
+        Effect::ExileTopMayPlay { player: entry.controller, count: 1, until: PlayUntil::YourNextEndStep },
+    ]
 }

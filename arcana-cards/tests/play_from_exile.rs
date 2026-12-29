@@ -6,8 +6,8 @@
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
 
-use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
-use arcana_core::effects::Effect;
+use arcana_core::actions::{Action, CastModifier, ChoiceKind, ChoiceResponse};
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine;
 use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::legal_actions::legal_actions;
@@ -18,7 +18,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetSelection};
 use arcana_core::triggers::{PendingTrigger, TriggeredAbilityDef};
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{ManaColor, PlayerId};
+use arcana_core::types::{CounterKind, ManaColor, PlayerId};
 use arcana_core::zones::Zone;
 
 const TURN: PlayUntil = PlayUntil::EndOfTurn;
@@ -484,5 +484,86 @@ fn florian_exiles_one_of_the_cards_he_looks_at() {
         fill(&mut s, 0);
         assert_eq!(offered(&s), [chosen]);
         assert_eq!(offered(&next_main(&next_main(&s))), [""; 0]);
+    }
+}
+
+#[test]
+fn haste_magic_exiles_a_card_until_the_next_end_step() {
+    let mut s = table(&["Forest"]);
+    let bear = add(&mut s, "Grizzly Bears", Zone::Battlefield);
+    let spells = [add(&mut s, "Haste Magic", Zone::Hand(0)), add(&mut s, "Haste Magic", Zone::Hand(0))];
+    let first = cast(s, spells[0], Some(bear));
+    assert_eq!((first.computed_power(bear), first.has_keyword(bear, &KeywordAbility::Haste)), (Some(5), true));
+    assert_eq!((names(&first, Zone::Exile), played_in(&first, 2)), (vec!["Forest"], vec![(0, Step::Main)]));
+    // In the opponent's turn, it lasts through yours.
+    let theirs = at(&first, first.turn.turn_number + 1, Step::Main);
+    let second = cast(theirs, spells[1], Some(bear));
+    assert_eq!(played_in(&second, 3), [(1, Step::Main)]);
+}
+
+/// The Adventure, and the counter for a spell of any color but green alone.
+#[test]
+fn questing_druid_seeks_two_cards_and_grows() {
+    let mut s = table(&["Forest", "Grizzly Bears"]);
+    let card = add(&mut s, "Questing Druid", Zone::Hand(0));
+    let theirs = at(&s, s.turn.turn_number + 1, Step::Main);
+    let seek = legal_actions(&theirs, registry()).into_iter()
+        .find(|a| matches!(a, Action::CastSpell { object_id, cast_modifier: CastModifier::Adventure, .. } if *object_id == card)).unwrap();
+    let mine = next_main(&resolve(theirs, seek));
+    // The Druid itself is on an adventure for as long as it takes.
+    assert_eq!(offered(&mine), ["Forest", "Grizzly Bears", "Questing Druid"]);
+    assert_eq!(offered(&next_main(&next_main(&mine))), ["Questing Druid"]);
+
+    let mut s = table(&[]);
+    let druid = add(&mut s, "Questing Druid", Zone::Battlefield);
+    let mut size = 1;
+    for (spell, grows) in [("Llanowar Elves", 0), ("Shadow Urchin", 1), ("Memnite", 0), ("Qasali Pridemage", 1)] {
+        fill(&mut s, 0);
+        let spell_id = add(&mut s, spell, Zone::Hand(0));
+        s = cast(s, spell_id, None);
+        size += grows;
+        assert_eq!(s.computed_power(druid), Some(size), "{spell}");
+    }
+}
+
+/// Blight 1 as it attacks: any creature you control, chosen as the ability
+/// resolves. Whichever dies with counters on it exiles as many cards.
+#[test]
+fn shadow_urchin_exiles_a_card_for_each_counter() {
+    let top = ["Forest", "Grizzly Bears", "Island", "Shock"];
+    let mut s = table(&top);
+    let [urchin, small, plain] = ["Shadow Urchin", "Memnite", "Memnite"].map(|name| add(&mut s, name, Zone::Battlefield));
+    let theirs = add(&mut s, "Memnite", Zone::Battlefield);
+    let o = s.objects.get_mut(theirs).unwrap();
+    (o.owner, o.controller) = (1, 1);
+    for id in [small, theirs] { s.objects.get_mut(id).unwrap().add_counters(CounterKind::Charge, 2); }
+
+    let alone = |a: &Action| matches!(a, Action::DeclareAttackers { attackers } if attackers.len() == 1 && attackers[0].attacker == urchin);
+    let there = go_on(s.clone(), |s| legal_actions(s, registry()).iter().any(alone));
+    let a = legal_actions(&there, registry()).into_iter().find(alone).unwrap();
+    let there = go_on(step(there, a), |s| s.pending_choice.is_some());
+    assert!(there.currently_resolving.is_some(), "chosen as it resolves, not as a target");
+    let answers: Vec<_> = legal_actions(&there, registry()).into_iter().filter(|a| matches!(a, Action::SubmitResolutionChoice { .. })).collect();
+    assert_eq!(answers.len(), 3, "yours only");
+    let minus = |s: &GameState, id| s.objects.get(id).map_or(0, |o| o.count_counters(CounterKind::MinusOneMinusOne));
+    for (a, (chosen, exiled)) in answers.into_iter().zip([(urchin, 0), (small, 3), (plain, 1)]) {
+        let after = resolve(there.clone(), a);
+        assert_eq!(minus(&after, urchin), u32::from(chosen == urchin));
+        assert_eq!(names(&after, Zone::Exile), top[..exiled]);
+        assert_eq!(names(&after, Zone::Battlefield).len(), if chosen == urchin { 4 } else { 3 });
+        let mut after = go_on(after, |s| s.turn.phase == Phase::PostCombatMain);
+        fill(&mut after, 0);
+        assert_eq!(offered(&after), top[..exiled], "until the end step");
+        assert_eq!(offered(&next_main(&next_main(&after))), [""; 0]);
+    }
+
+    // Destroyed: with counters, without, the opponent's, and itself.
+    s.objects.get_mut(urchin).unwrap().add_counters(CounterKind::PlusOnePlusOne, 4);
+    for (id, exiled) in [(small, 2), (plain, 0), (theirs, 0), (urchin, 4)] {
+        let mut s = s.clone();
+        Effect::DestroyPermanent { target: id }.execute(&mut s);
+        let after = go_on(step(s, Action::PassPriority), |s| s.stack_is_empty());
+        assert!(!after.objects.get(id).is_some_and(|o| o.zone.is_battlefield()));
+        assert_eq!(names(&after, Zone::Exile), top[..exiled]);
     }
 }

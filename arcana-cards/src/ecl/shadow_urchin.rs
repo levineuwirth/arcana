@@ -6,19 +6,14 @@
 //! Whenever a creature you control with one or more counters on it dies,
 //! exile that many cards from the top of your library. Until your next end
 //! step, you may play those cards.
-//!
-//! "Blight" is not a usable `KeywordAbility` variant — modeled directly as
-//! the attack-trigger effect (put a -1/-1 counter on a creature you control).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, PlayUntil};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
-};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,13 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: blight_one,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
-                target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                    ),
-                    count: TargetCount::Exactly(1),
-                    controller: None,
-                }],
+                target_requirements: Vec::new(),
             })
             // Whenever a creature you control with one or more counters on it
             // dies, exile that many cards ...; until your next end step, you
@@ -64,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_any_counter(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
@@ -77,28 +66,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn blight_one(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::AddCounters {
-        target: *id,
-        kind: CounterKind::MinusOneMinusOne,
-        count: 1,
-    }]
+/// Blight doesn't target: the creature is chosen as the ability resolves.
+fn blight_one(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    let options = script::ids_matching(state, &yours, trig.controller).into_iter().map(|id| {
+        let name = script::name_of(state, id).and_then(|n| reg.interner().resolve(n)).unwrap_or("A creature");
+        (name.to_string(), Effect::AddCounters { target: id, kind: CounterKind::MinusOneMinusOne, count: 1 })
+    }).collect();
+    vec![Effect::ChooseOne { chooser: trig.controller, options }]
 }
 
-fn impulse_on_counter_death(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: the "with one or more counters on it" filter and the dynamic count
-    // ("exile that many cards" = total counters on the dying creature) are not
-    // expressible — no ObjectFilter has-any-counter predicate and no dynamic-x
-    // accessor for total counters on the dying object. Effect omitted.
-    Vec::new()
+/// As many cards as it had counters, of any kind, as it last existed.
+fn impulse_on_counter_death(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(died) = trig.dying_object().and_then(|id| state.object_or_lki(id)) else { return Vec::new(); };
+    vec![Effect::ExileTopMayPlay {
+        player: trig.controller,
+        count: died.counters.values().sum(),
+        until: PlayUntil::YourNextEndStep,
+    }]
 }
