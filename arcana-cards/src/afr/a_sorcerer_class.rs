@@ -87,7 +87,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{U}{R}: Level 2.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{U}{R}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 1)),
+                    class_level: Some(1),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],
@@ -103,7 +103,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{U}{R}: Level 3.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{U}{R}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 2)),
+                    class_level: Some(2),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],

@@ -3582,8 +3582,11 @@ fn ability_is_activatable(
             return false;
         }
     }
-    // Pure-precondition counter gate (CR 717.5b — Class level-up,
-    // among other things): source must have at least `count` counters
+    // "Activate only if this Class is level N-1" (CR 717.2a).
+    if ability.cost.class_level.is_some_and(|level| obj.class_level() != level) {
+        return false;
+    }
+    // Pure-precondition counter gate: source must have at least `count` counters
     // of `kind`, but they are NOT removed by activation. Distinct
     // from `remove_self_counter` above (which both gates and consumes).
     if let Some((kind, count)) = ability.cost.min_self_counters {
@@ -5917,12 +5920,12 @@ mod tests {
             "two artifacts should reduce {{3}} to {{1}}, affordable on 1 mana");
     }
 
-    // --- min_self_counters precondition (Class level-up CR 717.5b) -------
+    // --- min_self_counters and class_level preconditions -----------------
 
     /// Build a permanent with a single activated ability whose only
-    /// gate is a `min_self_counters: Some((Level, 1))` precondition —
-    /// "Level 2" on a Class enchantment. The activation has no cost
-    /// and a trivial effect; we only care about the legality filter.
+    /// gate is a `min_self_counters: Some((Level, 1))` precondition. The
+    /// activation has no cost and a trivial effect; we only care about the
+    /// legality filter.
     fn register_class_level_2_stub(reg: &mut CardRegistry) -> CardId {
         use crate::registry::{ActivatedAbilityDef, ActivationCost, CardDefinition};
         let name = reg.interner_mut().intern("Class Stub");
@@ -6036,6 +6039,46 @@ mod tests {
                 | crate::actions::AdditionalCostPayment::AddCounters { .. })),
             "min_self_counters is a precondition, not a cost — \
              no counter payment should be emitted");
+    }
+
+    /// CR 717.2a, 717.2d, 717.4: each level is gained once, from the one
+    /// below it; a Class that says nothing about its level is level 1; and a
+    /// level is no counter, so nothing takes it off.
+    #[test]
+    fn a_class_gains_each_level_once() {
+        use crate::registry::{ActivatedAbilityDef, ActivationCost, CardDefinition};
+        let mut reg = CardRegistry::new();
+        let name = reg.interner_mut().intern("Class Stub");
+        let mut chars = Characteristics { name, types: TypeLine::ENCHANTMENT.into(), ..Default::default() };
+        chars.subtypes.0.insert(reg.interner_mut().intern("Class"));
+        let level = |n: u32| ActivatedAbilityDef {
+            text: format!("Level {}", n + 1),
+            cost: ActivationCost { class_level: Some(n), ..ActivationCost::default() },
+            target_requirements: vec![],
+            is_mana_ability: false,
+            is_loyalty_ability: false,
+            activation_zone: crate::registry::ActivationZone::Battlefield,
+            is_instant_speed: false,
+            face_gate: None,
+            effect: |_, _, _| Vec::new(),
+        };
+        let cid = reg.register(CardDefinition::new(name, chars)
+            .with_activated_ability(level(1)).with_activated_ability(level(2)));
+        let mut s = GameState::new(2, 0);
+        set_main_phase(&mut s);
+        let sheet = reg.get(cid).unwrap().base_characteristics.clone();
+        let class = state_put_with_card(&mut s, 0, Zone::Battlefield, sheet, cid);
+        for (counters, offered) in [(0, vec![0]), (1, vec![0]), (2, vec![1]), (3, vec![])] {
+            let o = s.objects.get_mut(class).unwrap();
+            o.add_counters(CounterKind::Level, counters - o.count_counters(CounterKind::Level));
+            assert_eq!(o.remove_counters(CounterKind::Level, 9), 0);
+            assert!(!o.has_any_counter());
+            let now: Vec<_> = legal_actions(&s, &reg).iter().filter_map(|a| match a {
+                Action::ActivateAbility { source, ability_index, .. } if *source == class => Some(*ability_index),
+                _ => None,
+            }).collect();
+            assert_eq!(now, offered, "with {counters}");
+        }
     }
 
     #[test]

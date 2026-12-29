@@ -1569,18 +1569,20 @@ pub struct ActivationCost {
     /// legality filter, but the counters stay on the object when the
     /// ability resolves.
     ///
-    /// CR 717.5b — Class level-up: a "Level N" activation requires
-    /// the Class to already have at least `N - 1` level counters. The
-    /// activation then *adds* a level counter via its effect (not via
-    /// [`Self::add_self_counter`], which is the planeswalker
-    /// pay-loyalty pattern). For "Level 2" → `Some((Level, 1))`; for
-    /// "Level 3" → `Some((Level, 2))`.
+    /// The level bars of a Class ask for one level exactly:
+    /// [`Self::class_level`].
     ///
     /// Distinct from [`Self::remove_self_counter`] (cost that consumes
     /// counters) and [`Self::add_self_counter`] (cost that places
     /// counters). This field changes nothing on resolution — it only
     /// gates whether the ability is offered as legal at all.
     pub min_self_counters: Option<(CounterKind, u32)>,
+    /// "Activate only if this Class is level N-1", which is part of
+    /// "\[Cost\]: Level N" (CR 717.2a): `Some(1)` for Level 2, `Some(2)` for
+    /// Level 3. Exactly that level, so none is gained twice. The effect
+    /// raises the level with [`crate::effects::Effect::AddCounters`] of
+    /// [`CounterKind::Level`].
+    pub class_level: Option<u32>,
     /// CR 602.5b — a general "you may activate this ability only if
     /// <condition>" precondition, as a predicate over game state. Like
     /// [`Self::min_self_counters`] this is a pure legality gate (nothing
@@ -1808,12 +1810,17 @@ impl CardRegistry {
             .expect("CardRegistry::new interns \"Aura\"");
         let fort_sym = self.interner.lookup("Fortification")
             .expect("CardRegistry::new interns \"Fortification\"");
+        // Interned by the card itself, if it is one.
+        let class_sym = self.interner.lookup("Class");
         let flag = |c: &mut Characteristics| {
             if c.subtypes.contains(aura_sym) {
                 c.is_aura = true;
             }
             if c.subtypes.contains(fort_sym) {
                 c.is_fortification = true;
+            }
+            if class_sym.is_some_and(|class| c.subtypes.contains(class)) {
+                c.is_class = true;
             }
         };
         flag(&mut definition.base_characteristics);
@@ -1991,6 +1998,7 @@ fn combine_split_characteristics(
         keywords,
         is_aura: left.is_aura || right.is_aura,
         is_fortification: left.is_fortification || right.is_fortification,
+        is_class: left.is_class || right.is_class,
         // Split cards aren't Sagas — neither half can be one, since
         // Sagas are a layout in their own right.
         saga_final_chapter: None,

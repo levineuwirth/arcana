@@ -74,7 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{R}{W}: Level 2. Equip abilities you activate cost {2} less.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{R}{W}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 1)),
+                    class_level: Some(1),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],
@@ -90,7 +90,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}{R}{W}: Level 3. Whenever a creature you control attacks, up to one target creature blocks it this combat if able.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{R}{W}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 2)),
+                    class_level: Some(2),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],

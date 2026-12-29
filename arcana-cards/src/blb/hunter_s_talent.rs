@@ -15,7 +15,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -43,6 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
+            .with_enters_with(EntersWithSpec::Counters { kind: CounterKind::Level, count: 1 })
             // Level 1 ETB fight trigger
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -101,6 +102,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{G}: Level 2".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{G}").unwrap(),
+                    class_level: Some(1),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -115,7 +117,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}{G}: Level 3".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{G}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 2)),
+                    class_level: Some(2),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

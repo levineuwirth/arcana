@@ -1345,7 +1345,7 @@ const ACTIVATION_COST_CATALOG: &str = r#"ACTIVATION COST CATALOG — `ActivatedA
 - `Put a +1/+1 counter on ~ : …` (rare; mainly planeswalker loyalty +N) → `ActivationCost { add_self_counter: Some((CounterKind::PlusOnePlusOne, 1)), ..ActivationCost::default() }`. For planeswalkers use `CounterKind::Loyalty`.
 - `{N}, Discard ~: …` (Channel / cycling from hand) → `ActivationCost { mana_cost: ..., discard_self: true, ..ActivationCost::default() }` PLUS `activation_zone: ActivationZone::Hand`.
 - `cost_reduction: Option<ActivationCostReductionFn>` — intrinsic generic-mana reduction on this ability ("This ability costs {1} less to activate for each legendary creature you control" / Domain — e.g. Sokenzan's Channel, Etherium Pteramander): set `cost_reduction: Some(my_reduction_fn)` where `fn my_reduction_fn(state: &GameState, _source: ObjectId, controller: PlayerId, reg: &CardRegistry) -> u32` returns the generic mana to subtract (floored at 0; use `script::count_matching` / `script::domain`).
-- `min_self_counters: Option<(CounterKind, u32)>` — PURE PRECONDITION (not a cost — counters are not removed; only legality is gated). The source must currently have at least `count` counters of `kind`. Use this for CR 717.5b Class level-up gating: the Level-N activation sets `min_self_counters: Some((CounterKind::Level, N - 1))`. Do NOT use this for "remove N counters" oracle text (that is `remove_self_counter`, which both gates legality and consumes counters). Leave at `None` for activations with no counter precondition.
+- `min_self_counters: Option<(CounterKind, u32)>` — PURE PRECONDITION (not a cost — counters are not removed; only legality is gated). The source must currently have at least `count` counters of `kind`. For a Class's "Level N" use `class_level: Some(N - 1)` instead, which asks for exactly that level. Do NOT use this for "remove N counters" oracle text (that is `remove_self_counter`, which both gates legality and consumes counters). Leave at `None` for activations with no counter precondition.
 
 OTHER FIELDS on `ActivatedAbilityDef`:
 - `text: String` — the oracle text of THIS ability only, e.g. `"{T}: Add {G}.".into()`.
@@ -1565,7 +1565,7 @@ ENGINE STATUS — Class dispatch primitives:
 - `CounterKind::Level` is in the engine.
 - `EntersWithSpec::Counters {{ kind: CounterKind::Level, count: 1 }}` gives the starting level (CR 717.3).
 - Each level-up is a SORCERY-SPEED activated ability: `ActivatedAbilityDef`'s `is_instant_speed: false` (Class levels are sorcery-speed by rule; an activated ability with no timing restriction is `true`). The activation cost is the printed mana cost; the resolver's effect is `Effect::AddCounters {{ target: ctx.source, kind: CounterKind::Level, count: 1 }}`.
-- LEVEL-PRECONDITION GATE (CR 717.5b) is now wired: set `cost.min_self_counters = Some((CounterKind::Level, N - 1))` on the Level-N activation. The engine's `legal_actions` filter consults this and only offers the activation when the Class has at least N-1 level counters. The field is a pure precondition — it does NOT remove counters (your effect does the +1 via `Effect::AddCounters`); it only gates legality.
+- LEVEL GATE (CR 717.2a, \"Activate only if this Class is level N-1\"): set `cost.class_level = Some(N - 1)` on the Level-N activation. The engine offers it only while the Class is exactly that level. It changes nothing by itself (your effect does the +1 via `Effect::AddCounters`).
 - PER-LEVEL STATIC ABILITIES are now expressible via install-on-level-up. A Class level never decreases, so a static that is true \"while at level N or above\" is equivalent to installing a continuous effect WHEN the Level-N activation resolves, with `Duration::WhileSourceOnBattlefield`. Give the Level-N activation its own effect fn (e.g. `level_up_to_2`) that returns BOTH the `Effect::AddCounters` (Level +1) AND an `Effect::InstallContinuousEffect {{ effect: <builder> }}`. Builders available:
   - \"Creatures you control get +P/+T\": `ContinuousEffect::anthem(ctx.source, ctx.controller, P, T, Duration::WhileSourceOnBattlefield)`.
   - \"Creatures you control have [keyword]\" (menace, trample, …): `ContinuousEffect::keyword_anthem(ctx.source, ctx.controller, KeywordAbility::Menace, Duration::WhileSourceOnBattlefield)`.
@@ -1593,8 +1593,8 @@ reg.register(
             text: \"{{2}}{{R}}: Level 2.\".into(),
             cost: ActivationCost {{
                 mana_cost: ManaCost::parse(\"{{2}}{{R}}\").unwrap(),
-                // CR 717.5b — Level-2 requires you to already be at level 1.
-                min_self_counters: Some((CounterKind::Level, 1)),
+                // CR 717.2a — Level 2 is gained from level 1.
+                class_level: Some(1),
                 ..ActivationCost::default()
             }},
             target_requirements: vec![],
@@ -1609,8 +1609,8 @@ reg.register(
             text: \"{{4}}{{R}}: Level 3.\".into(),
             cost: ActivationCost {{
                 mana_cost: ManaCost::parse(\"{{4}}{{R}}\").unwrap(),
-                // Level-3 requires level 2.
-                min_self_counters: Some((CounterKind::Level, 2)),
+                // Level 3 is gained from level 2.
+                class_level: Some(2),
                 ..ActivationCost::default()
             }},
             target_requirements: vec![],
@@ -1622,8 +1622,7 @@ reg.register(
             effect: level_up_to_3,
         }})
         // ... one .with_activated_ability per printed level-up.
-        // Apply `min_self_counters: Some((CounterKind::Level, N - 1))`
-        // for the Level-N activation.
+        // Apply `class_level: Some(N - 1)` for the Level-N activation.
 )
 
 // Level-2 effect fn: bump the counter AND install the level-2 static.
