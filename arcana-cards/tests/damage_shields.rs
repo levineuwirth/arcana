@@ -3,7 +3,7 @@
 //! A1.5og: a printed "Prevent all damage that would be dealt to this
 //! creature" shields that permanent, "other creatures you control" shields
 //! all but it, and neither shields anything once the card has lost its
-//! abilities or left.
+//! abilities or left. Nor does it stop damage that can't be prevented.
 
 use std::sync::OnceLock;
 
@@ -16,6 +16,7 @@ use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId};
 use arcana_core::registry::CardRegistry;
+use arcana_core::replacement::ReplacementDuration;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice};
 use arcana_core::turn::{Phase, Step};
@@ -253,6 +254,71 @@ fn woolly_razorback_thaws() {
     }
 }
 
+/// "Damage can't be prevented": no shield holds, whoever controls the card,
+/// for as long as the card is there and has the line.
+#[test]
+fn damage_that_cant_be_prevented_gets_through_every_shield() {
+    for &(name, _) in CARDS {
+        let (s, card, all) = board(name, 0, 0, true);
+        let whole = prevented(&s, card, 0, &all);
+        for (says_so, owner) in [("Sunspine Lynx", 0), ("Sunspine Lynx", 1), ("Spider-Punk", 1), ("Kevin, Questing Dragon", 0)] {
+            let mut s = s.clone();
+            let says_so_id = add(&mut s, says_so, owner);
+            assert_eq!(prevented(&s, card, 0, &all), [], "{name} beside {says_so} of player {owner}");
+            let blank = add(&mut s, "Grizzly Bears", 1);
+            s.add_continuous_effect(ContinuousEffect::lose_all_abilities(blank, says_so_id, Duration::WhileSourceOnBattlefield));
+            assert_eq!(prevented(&s, card, 0, &all), whole, "{says_so} without its abilities");
+            s.move_object_to_zone(blank, Zone::Graveyard(1), MoveCause::StateBasedAction);
+            assert_eq!(prevented(&s, card, 0, &all), [], "{says_so} with them again");
+            s.move_object_to_zone(says_so_id, Zone::Graveyard(owner), MoveCause::StateBasedAction);
+            assert_eq!(prevented(&s, card, 0, &all), whole, "{says_so} has left");
+        }
+    }
+}
+
+/// Malignus speaks of its own damage, Questing Beast of combat damage by
+/// its controller's creatures.
+#[test]
+fn malignus_and_questing_beast_speak_of_some_damage() {
+    for (name, me) in [("Malignus", 0), ("Malignus", 1), ("Questing Beast", 0), ("Questing Beast", 1)] {
+        let mut s = GameState::new(2, 7);
+        let card = add(&mut s, name, me);
+        let [mine, theirs] = [me, 1 - me].map(|p| add(&mut s, "Grizzly Bears", p));
+        let shielded = add(&mut s, "Dawn Elemental", 1 - me);
+        for by in [card, mine, theirs] {
+            for combat in [false, true] {
+                let dealt = s.replace_damage(by, DamageTarget::Object(shielded), 3, combat).is_some();
+                let expected = if name == "Malignus" { by == card } else { combat && by != theirs };
+                assert_eq!(dealt, expected, "{name} of player {me}: by {by}, combat: {combat}");
+            }
+        }
+    }
+}
+
+/// Protection prevents damage too, as a "prevent the next 3 damage" does. An
+/// effect that changes damage without preventing it goes on applying.
+#[test]
+fn what_else_cant_and_can_change_it() {
+    let hit = |s: &GameState, by, to, amount| {
+        let mut s = s.clone();
+        s.deal_damage(by, DamageTarget::Object(to), amount, false);
+        s.objects.get(to).unwrap().damage_marked
+    };
+    let mut s = GameState::new(2, 7);
+    let red = add(&mut s, "Wall of Stone", 0);
+    let [firewalker, wurm] = ["Kor Firewalker", "Craw Wurm"].map(|n| add(&mut s, n, 1));
+    Effect::PreventDamage { target: DamageTarget::Object(wurm), amount: Some(3), duration: ReplacementDuration::EndOfTurn }.execute(&mut s);
+    assert_eq!((hit(&s, red, firewalker, 5), hit(&s, red, wurm, 5)), (0, 2));
+    let lynx = add(&mut s, "Sunspine Lynx", 0);
+    assert_eq!((hit(&s, red, firewalker, 5), hit(&s, red, wurm, 5)), (5, 5));
+    // "It deals 3 damage instead."
+    let presence = add(&mut s, "Divine Presence", 1);
+    assert_eq!((hit(&s, red, firewalker, 5), hit(&s, red, wurm, 5)), (3, 3));
+    s.move_object_to_zone(presence, Zone::Graveyard(1), MoveCause::StateBasedAction);
+    s.move_object_to_zone(lynx, Zone::Graveyard(0), MoveCause::StateBasedAction);
+    assert_eq!((hit(&s, red, firewalker, 5), hit(&s, red, wurm, 5)), (0, 2));
+}
+
 fn act(s: GameState, what: &str, want: impl Fn(&Action) -> bool) -> GameState {
     let legal = legal_actions(&s, registry());
     let action = legal.iter().find(|a| want(a)).unwrap_or_else(|| panic!("no {what} in {legal:?}")).clone();
@@ -314,5 +380,13 @@ fn a_block_and_a_lightning_bolt() {
         assert_eq!(s.player(1).life, 20);
         assert_eq!(s.objects.get(wurm).unwrap().damage_marked, if name == "Fog Bank" { 0 } else { 3 }, "{name} dealt");
         assert_eq!(there(&bolt(s, card), card), survives, "{name} and Lightning Bolt");
+    }
+
+    // With Sunspine Lynx neither survives the block.
+    for name in ["Fog Bank", "Dawn Elemental"] {
+        let mut s = table();
+        let [wurm, _] = ["Craw Wurm", "Sunspine Lynx"].map(|n| add(&mut s, n, 0));
+        let card = add(&mut s, name, 1);
+        assert!(!there(&fight(s, wurm, card), card), "{name}");
     }
 }

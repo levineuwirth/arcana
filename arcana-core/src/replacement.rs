@@ -344,6 +344,11 @@ pub enum ReplacementKind {
     PreventAllDamage,
     /// "Prevent the next N damage …" (Healing Salve style).
     PreventDamageUpTo(u32),
+    /// "Damage can't be prevented", "combat damage that would be dealt by
+    /// creatures you control can't be prevented" (CR 615.12): the damage its
+    /// condition matches is dealt as though no effect prevented it, and no
+    /// "next N damage" shield is used up. It replaces nothing itself.
+    DamageCantBePrevented,
     /// "Damage dealt by this source is doubled" (Furnace of Rath).
     DoubleDamage,
     /// "Instead, that damage is dealt to [target]" (Palisade Giant).
@@ -617,6 +622,18 @@ impl GameState {
         });
     }
 
+    /// Does an effect say that this damage can't be prevented
+    /// ([`ReplacementKind::DamageCantBePrevented`])?
+    pub(crate) fn damage_cant_be_prevented(&self, damage: &ReplacementEvent) -> bool {
+        self.replacement_effects.iter().any(|e| {
+            matches!(e.kind, ReplacementKind::DamageCantBePrevented) && !self.is_replacement_suppressed(e) && {
+                let source_ctrl = source_controller_of(e, self);
+                e.state_gate.is_none_or(|gate| gate(self, e.source, source_ctrl))
+                    && e.condition.matches(damage, e.source, source_ctrl, self)
+            }
+        })
+    }
+
     /// Route (source, target, amount) through all applicable
     /// replacement effects. Returns the post-replacement tuple, or
     /// `None` if damage is fully prevented.
@@ -639,8 +656,16 @@ impl GameState {
         let mut used: crate::collections::HashSet<u64> = crate::collections::HashSet::default();
 
         loop {
+            // Asked each time around: a redirection changes what it is about.
+            let unpreventable = self.damage_cant_be_prevented(&current);
             let candidates: Vec<&ReplacementEffect> = self.replacement_effects.iter()
                 .filter(|e| {
+                    match e.kind {
+                        ReplacementKind::DamageCantBePrevented => return false,
+                        ReplacementKind::PreventAllDamage | ReplacementKind::PreventDamageUpTo(_)
+                            if unpreventable => return false,
+                        _ => {}
+                    }
                     if used.contains(&e.id) || self.is_replacement_suppressed(e) { return false; }
                     let source_ctrl = source_controller_of(e, self);
                     if let Some(gate) = e.state_gate {

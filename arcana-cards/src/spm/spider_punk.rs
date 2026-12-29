@@ -1,14 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Spider-Punk — `{1}{R}` 2/1 Legendary Spider Human Hero with Riot.
-//! Static abilities (other Spiders have riot; spells/abilities can't be
-//! countered; damage can't be prevented) are GAP'd — none are expressible
-//! as triggered/activated abilities or available primitives.
+//! Damage can't be prevented. Two static abilities are left out (GAP): other
+//! Spiders you control have riot; spells and abilities can't be countered.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -23,7 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: "Other Spiders you control have riot" — static keyword grant.
     // GAP: "Spells and abilities can't be countered" — global static.
-    // GAP: "Damage can't be prevented" — global static.
 
     let chars = Characteristics {
         name,
@@ -38,5 +40,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+        source: NULL_OBJECT_ID,
+        id: 0,
+        condition: ReplacementCondition::WouldDealDamage {
+            source_filter: ObjectFilter::default(),
+            target_filter: TargetFilter::AnyTarget,
+            combat: None,
+        },
+        kind: ReplacementKind::DamageCantBePrevented,
+        is_self_replacement: false,
+        duration: ReplacementDuration::WhileSourceOnBattlefield,
+        state_gate: None,
+    }))
 }

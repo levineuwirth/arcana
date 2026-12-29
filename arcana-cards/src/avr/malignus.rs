@@ -9,15 +9,18 @@
 //!   compute takes the maximum life total among the controller's opponents and
 //!   halves it rounding up (`(max + 1) / 2`), setting base P/T to `(n, n)`
 //!   (symmetric scalar). Reads life-total state scalars (recursion-proof).
-//! * "Damage that would be dealt by this creature can't be prevented." — GAP:
-//!   there is no unpreventable-damage continuous-effect primitive available.
+//! * "Damage that would be dealt by this creature can't be prevented."
 
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -47,7 +50,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         Duration::WhileSourceOnBattlefield,
     )];
     reg.register(
-        CardDefinition::new(name, chars).with_static(star),
+        CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+            source: NULL_OBJECT_ID,
+            id: 0,
+            condition: ReplacementCondition::WouldDealDamage {
+                source_filter: ObjectFilter::this_object(),
+                target_filter: TargetFilter::AnyTarget,
+                combat: None,
+            },
+            kind: ReplacementKind::DamageCantBePrevented,
+            is_self_replacement: false,
+            duration: ReplacementDuration::WhileSourceOnBattlefield,
+            state_gate: None,
+        }).with_static(star),
     )
 }
 
