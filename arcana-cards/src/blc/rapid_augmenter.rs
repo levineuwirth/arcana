@@ -47,7 +47,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::Custom(another_with_base_power_one_enters),
+                trigger_condition: TriggerCondition::ZoneChange {
+                    filter: ObjectFilter {
+                        custom: Some(|o, s| script::base_power(s, o.id) == Some(1)),
+                        ..ObjectFilter::creature()
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source()
+                    },
+                    from: None,
+                    to: Zone::Battlefield,
+                },
                 intervening_if: None,
                 effect: grant_haste_to_entering,
                 trigger_zones: vec![Zone::Battlefield],
@@ -66,22 +75,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// The creature of yours other than this one that `event` says entered, and
-/// whether it was cast.
-fn another_of_yours_enters(event: &GameEvent, s: &GameState, src: ObjectId) -> Option<(ObjectId, bool)> {
-    let GameEvent::EntersBattlefield { object_id, was_cast, .. } = event else { return None };
-    let another = ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source();
-    script::matches_filter(s, *object_id, &another, src).then_some((*object_id, *was_cast))
-}
-
 /// "Whenever another creature you control enters, if it wasn't cast".
 fn another_enters_uncast(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
-    another_of_yours_enters(event, s, src).is_some_and(|(_, was_cast)| !was_cast)
-}
-
-/// "Whenever another creature you control with base power 1 enters".
-fn another_with_base_power_one_enters(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
-    another_of_yours_enters(event, s, src).is_some_and(|(id, _)| script::base_power(s, id) == Some(1))
+    let another = ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source();
+    matches!(event, GameEvent::EntersBattlefield { object_id, was_cast: false, .. }
+        if script::matches_filter(s, *object_id, &another, src))
 }
 
 fn grant_haste_to_entering(
