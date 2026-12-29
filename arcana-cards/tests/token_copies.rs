@@ -581,6 +581,132 @@ fn dutiful_replicator_pays_for_a_copy_of_another_token() {
     }
 }
 
+/// Player 0's `name`, beside `others`, copied by `copy`. The permanent copied has
+/// nine +1/+1 counters, which are not copied, and `change` has happened to it.
+/// Nothing has resolved since, and no state-based action was checked.
+fn copied(
+    reg: &CardRegistry, name: &str, others: &[&str], change: impl Fn(&mut GameState, ObjectId),
+    copy: impl Fn(ObjectId) -> Effect,
+) -> (GameState, Vec<ObjectId>) {
+    let mut s = table(reg);
+    for other in others {
+        // A token multiplier is installed as its permanent enters.
+        let id = put_named(&mut s, reg, 0, Zone::Battlefield, other);
+        s.after_enter_battlefield(id);
+    }
+    let id = put_named(&mut s, reg, 0, Zone::Battlefield, name);
+    s.objects.get_mut(id).unwrap().add_counters(CounterKind::PlusOnePlusOne, 9);
+    // The engine reads the cards in the game as a step begins.
+    let pass = legal_actions(&s, reg).into_iter().find(|a| a.is_pass()).expect("a pass");
+    let mut s = engine::step(s, pass, reg).0;
+    change(&mut s, id);
+    copy(id).execute(&mut s);
+    let tokens = s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).map(|o| o.id).collect();
+    (s, tokens)
+}
+
+fn as_it_is(_: &mut GameState, _: ObjectId) {}
+
+fn plus_ones(s: &GameState, id: ObjectId) -> u32 {
+    s.objects.get(id).map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne))
+}
+
+/// A creature whose toughness is 0 lives as a copy by the counters it enters
+/// with (CR 614.1c, 707.5), however the copy is made. They are on it
+/// before anything sees it enter, and each token of a doubled copy has its own.
+#[test]
+fn a_copy_enters_with_its_counters() {
+    let reg = registry();
+    let makers: [fn(ObjectId) -> Effect; 4] = [
+        |target| Effect::CopyPermanent { target },
+        |target| Effect::CopyPermanentFor { target, controller: 1 },
+        |target| Effect::CopyPermanentAs { target, types: TypeLine::ARTIFACT.into() },
+        |target| Effect::CopyPermanentTapped { target },
+    ];
+    for (name, counters) in [("Yorvo, Lord of Garenbrig", 4), ("Spike Weaver", 3), ("Iron Apprentice", 1)] {
+        for (n, make) in makers.iter().enumerate() {
+            for doubled in [false, true] {
+                let what = format!("{name}, maker {n}, doubled: {doubled}");
+                // The other player's tokens are not doubled.
+                let others: &[&str] = if doubled { &["Parallel Lives"] } else { &[] };
+                let (s, tokens) = copied(&reg, name, others, as_it_is, make);
+                assert_eq!(tokens.len(), if doubled && n != 1 { 2 } else { 1 }, "{what}");
+                for id in &tokens {
+                    assert_eq!(plus_ones(&s, *id), counters, "{what}");
+                    assert_eq!(s.objects.get(*id).unwrap().is_tapped(), n == 3, "{what}");
+                    let placed = s.event_log.iter().position(|e|
+                        matches!(e, GameEvent::CounterAdded { object_id, .. } if object_id == id));
+                    let entered = s.event_log.iter().position(|e|
+                        matches!(e, GameEvent::EntersBattlefield { object_id, .. } if object_id == id));
+                    assert!(placed.is_some() && placed < entered, "{what}: {placed:?}, {entered:?}");
+                }
+                // The legend rule is not what is asked here.
+                if name.contains(',') { continue; }
+                let s = settle(s, &reg, false).expect("it settles");
+                for id in tokens { assert!(plus_ones(&s, id) >= counters, "{what} lives"); }
+            }
+        }
+    }
+}
+
+/// X is 0 for a permanent that was not cast, and nothing was exiled to delve.
+#[test]
+fn a_copy_of_a_card_that_enters_with_x_counters_has_none() {
+    let reg = registry();
+    let copy = |target| Effect::CopyPermanent { target };
+    for name in ["Endless One", "Walking Ballista", "Hangarback Walker", "Murktide Regent"] {
+        let (s, tokens) = copied(&reg, name, &[], as_it_is, copy);
+        let [token] = tokens[..] else { panic!("one copy of {name}") };
+        assert_eq!(plus_ones(&s, token), 0, "{name}");
+        let s = settle(s, &reg, false).expect("it settles");
+        assert_eq!(s.objects.get(token).is_some(), name == "Murktide Regent", "{name}: a 0/0 dies");
+    }
+}
+
+/// "Enters tapped" is asked of each copy with the permanents already there. A
+/// land that could be paid or revealed for enters as if that were declined.
+#[test]
+fn a_copy_enters_tapped_as_its_card_does() {
+    let reg = registry();
+    for (name, others, tapped) in [
+        ("Diregraf Ghoul", &[][..], true),
+        ("Savannah Lions", &[], false),
+        // "Unless you control two or fewer other lands."
+        ("Copperline Gorge", &["Forest"], false),
+        ("Copperline Gorge", &["Forest", "Forest"], true),
+        ("Steam Vents", &[], true),
+        ("Port Town", &[], true),
+    ] {
+        let (s, tokens) = copied(&reg, name, others, as_it_is, |target| Effect::CopyPermanent { target });
+        let [token] = tokens[..] else { panic!("one copy of {name}") };
+        assert_eq!(s.objects.get(token).unwrap().is_tapped(), tapped, "{name} beside {others:?}");
+    }
+    let (s, tokens) = copied(&reg, "Diregraf Ghoul", &["Parallel Lives"], as_it_is, |target| Effect::CopyPermanent { target });
+    assert_eq!(tokens.iter().map(|id| s.objects.get(*id).unwrap().is_tapped()).collect::<Vec<_>>(), [true, true]);
+}
+
+/// The clauses are the front face's: a copy of a permanent that is back face up
+/// or face down has not got them.
+#[test]
+fn a_copy_of_another_face_has_no_clauses_of_the_front() {
+    let reg = registry();
+    let copy = |target| Effect::CopyPermanent { target };
+    let has = |s: &GameState, id| s.objects.get(id).unwrap().has_any_counter();
+    let (s, tokens) = copied(&reg, "Thing in the Ice", &[], as_it_is, copy);
+    assert!(has(&s, tokens[0]), "the front enters with ice counters");
+    let (mut s, tokens) = copied(&reg, "Thing in the Ice", &[],
+        |s, id| Effect::Transform { target: id }.execute(s), copy);
+    assert_eq!(s.objects.get(tokens[0]).unwrap().visible_face, 1);
+    assert!(!has(&s, tokens[0]), "Awoken Horror");
+    // A copy of the copy.
+    copy(tokens[0]).execute(&mut s);
+    assert_eq!(s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token && !o.has_any_counter()).count(), 2);
+
+    let (s, tokens) = copied(&reg, "Iron Apprentice", &[],
+        |s, id| s.objects.get_mut(id).unwrap().status.face_down = true, copy);
+    assert!(!has(&s, tokens[0]), "face down");
+}
+
 /// Set up `cases` of every registered card's board and let it settle; the names
 /// of the cards that never do.
 fn endless(reg: &CardRegistry, cases: &[bool], board: impl Fn(CardId, bool) -> GameState + Sync) -> BTreeSet<String> {

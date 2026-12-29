@@ -5748,10 +5748,30 @@ fn copy_permanent(
     }
 }
 
+/// The "enters with" and "enters tapped" clauses that a token copy of `src` has
+/// (CR 614.1c, 707.5). They are the card's front face's: a permanent showing
+/// its transformed back face or face down has none to copy. A modal back face
+/// shares them.
+///
+/// No choice can be asked while the token is made, so one that enters tapped
+/// unless its controller pays life or reveals a card enters tapped, as if they
+/// declined, and "choose a color" is left unanswered.
+fn copied_entry_clauses(state: &GameState, src: &GameObject) -> Vec<crate::registry::EntersWithSpec> {
+    use crate::registry::EntersWithSpec::{Tapped, TappedUnlessPayLife, TappedUnlessReveal};
+    let transformed = src.visible_face == 1 && src.back_face_characteristics.is_some();
+    if transformed || src.status.face_down { return Vec::new(); }
+    let clauses = state.entry_specs.get(&src.card_id).map_or(&[][..], Vec::as_slice);
+    clauses.iter().map(|clause| match clause {
+        TappedUnlessPayLife { .. } | TappedUnlessReveal { .. } => Tapped,
+        clause => clause.clone(),
+    }).collect()
+}
+
 /// One token that is a copy of `src`, which had the id `target`.
 fn mint_one_copy(
     state: &mut GameState, src: &GameObject, target: ObjectId, controller: PlayerId, tapped: bool,
 ) -> ObjectId {
+    let clauses = copied_entry_clauses(state, src);
     let src = src.clone();
     let id = state.allocate_object_id();
     // Preserve `card_id`, face state, and intrinsic token abilities so the
@@ -5778,6 +5798,7 @@ fn mint_one_copy(
     state.objects.insert(token);
     state.emit(GameEvent::TokenCreated { object_id: id, controller });
     state.emit(GameEvent::CopyCreated { object_id: id, copying: target });
+    crate::stack::apply_enters_with_clauses(state, id, &clauses, None, 0);
     state.after_enter_battlefield(id);
     state.emit(GameEvent::EntersBattlefield {
         object_id: id, from_zone: Zone::Stack, was_cast: false,
