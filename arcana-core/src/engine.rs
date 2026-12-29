@@ -2740,6 +2740,12 @@ fn collect_pending_triggers(
                                     if let Some(face) = def.trigger_face_gate(ability.id) {
                                         if visible_face != face { continue; }
                                     }
+                                    // CR 717.2a: a Class has the abilities below a
+                                    // level bar from that level on. One that has
+                                    // left is asked for the level it had.
+                                    if let Some(level) = def.trigger_level(ability.id) {
+                                        if state.object_or_lki(source).is_none_or(|o| o.class_level() < level) { continue; }
+                                    }
                                     let limited = ability.frequency.limits_triggering();
                                     if limited && batch_fired.contains(&(source, ability.id)) {
                                         continue;

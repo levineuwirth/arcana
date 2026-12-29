@@ -250,6 +250,10 @@ pub struct CardDefinition {
     /// `TriggeredAbilityDef` field) so the 1,800+ existing trigger
     /// literals stay stable. Empty = every trigger fires on any face.
     pub trigger_face_gates: Vec<(crate::types::TriggerId, u8)>,
+    /// Sidecar: the triggered abilities below a Class's level bars, each with
+    /// the level the Class has them from (CR 717.2a). See
+    /// [`Self::with_trigger_level`].
+    pub trigger_levels: Vec<(crate::types::TriggerId, u32)>,
     /// A static casting RESTRICTION this permanent imposes on its controller
     /// while on the battlefield (CR 601 permission) — e.g. Codie, Vociferous
     /// Codex's "You can't cast permanent spells." `None` for the vast majority.
@@ -433,6 +437,7 @@ impl CardDefinition {
             trigger_modes: Vec::new(),
             mode_effects: None,
             trigger_face_gates: Vec::new(),
+            trigger_levels: Vec::new(),
             cant_cast: None,
             free_cast_from_hand: None,
             exert_as_attacks: false,
@@ -575,6 +580,23 @@ impl CardDefinition {
         self.trigger_face_gates.iter()
             .find(|(id, _)| *id == trigger_id)
             .map(|(_, face)| *face)
+    }
+
+    /// "As long as this Class is level N or greater, it has \[abilities\]"
+    /// (CR 717.2a): triggered ability `trigger_id` is one of those, and
+    /// triggers only from that level on. "When this Class becomes level N"
+    /// needs no gate: it is
+    /// [`CounterAdded`](crate::triggers::TriggerCondition::CounterAdded) of
+    /// the Nth [`CounterKind::Level`].
+    pub fn with_trigger_level(mut self, trigger_id: crate::types::TriggerId, level: u32) -> Self {
+        self.trigger_levels.push((trigger_id, level));
+        self
+    }
+
+    /// The level a Class has triggered ability `trigger_id` from, if it is
+    /// below a level bar.
+    pub fn trigger_level(&self, trigger_id: crate::types::TriggerId) -> Option<u32> {
+        self.trigger_levels.iter().find(|(id, _)| *id == trigger_id).map(|&(_, level)| level)
     }
 
     /// Narrow the `target_requirements` of triggered ability `trigger_id` by

@@ -72,6 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(2, 2)
             // Level 3: draw step draw for each low-hand opponent
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
@@ -85,6 +86,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(3, 3)
             // Level 2 activation
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{B}: Level 2".into(),

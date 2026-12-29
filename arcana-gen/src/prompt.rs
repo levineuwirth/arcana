@@ -1570,7 +1570,8 @@ ENGINE STATUS — Class dispatch primitives:
   - \"Creatures you control get +P/+T\": `ContinuousEffect::anthem(ctx.source, ctx.controller, P, T, Duration::WhileSourceOnBattlefield)`.
   - \"Creatures you control have [keyword]\" (menace, trample, …): `ContinuousEffect::keyword_anthem(ctx.source, ctx.controller, KeywordAbility::Menace, Duration::WhileSourceOnBattlefield)`.
   A level-1 (base) static instead installs from an ETB trigger (the static is on as soon as the Class enters).
-- STILL DEFERRED engine debt: per-level abilities that are NOT a P/T or keyword anthem (e.g. \"you may play lands from your graveyard\", \"spells you cast cost less\", replacement effects). Document those as `// GAP: per-level granted ability deferred (continuous-effect engine subsystem)` in the doc comment.
+- PER-LEVEL TRIGGERED ABILITIES (\"Whenever …\" / \"At the beginning of …\" printed below a level bar): an ordinary `TriggeredAbilityDef`, followed by `.with_trigger_level(trigger_id, N)`. The Class has it from level N on; without the gate it would trigger from level 1. \"When this Class becomes level N, …\" is a trigger too, on `TriggerCondition::CounterAdded {{ on: TriggerSelf::Source, kind: Some(CounterKind::Level), chapter: Some(N) }}`, with its targets in its own `target_requirements` and no gate; do NOT put its effect or its targets on the Level-N activation.
+- STILL DEFERRED engine debt: per-level abilities that are NEITHER triggered NOR a P/T or keyword anthem (e.g. \"you may play lands from your graveyard\", \"spells you cast cost less\", replacement effects). Document those as `// GAP: per-level granted ability deferred (continuous-effect engine subsystem)` in the doc comment.
 
 BUILD PATTERN:
 ```rust

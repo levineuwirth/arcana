@@ -12,9 +12,6 @@
 //! Level 1's "if a creature died this turn" intervening-if is checked via
 //! `conditions::a_creature_died_this_turn`; Level 3's drain amount uses
 //! `script::life_lost_this_turn` per opponent.
-//!
-//! GAP: Level-gating triggers (level 1/3 end-step abilities should only fire
-//!   at the correct level) — the engine does not support level-gated triggers.
 
 use arcana_core::effects::{DigRest, Effect};
 use arcana_core::mana::ManaCost;
@@ -115,7 +112,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
-            }),
+            })
+            .with_trigger_level(2, 3),
     )
 }
 
