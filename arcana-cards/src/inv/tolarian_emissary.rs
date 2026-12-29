@@ -1,18 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Tolarian Emissary — `{2}{U}` 1/2 Human Wizard with Flying.
-//! "Kicker {1}{W}. Flying. When this creature enters, if it was
-//! kicked, destroy target enchantment."
-//!
-//! Flying is a base keyword. The ETB trigger destroys a target
-//! enchantment.
-//!
-//! GAP: Kicker is not a `KeywordAbility` variant — the additional-cost
-//! mechanic is unmodeled, so it is omitted from the keyword line.
-//! GAP: the "if it was kicked" intervening-if cannot be expressed
-//! (there is no kicked-this-cast predicate), so `intervening_if` is
-//! None and the destroy fires unconditionally on ETB.
+//! Tolarian Emissary — `{2}{U}` 1/2 Human Wizard.
+//! Kicker {1}{W}. Flying.
+//! When this creature enters, if it was kicked, destroy target enchantment.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -44,7 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet::default(),
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(2)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Kicker(
+            ManaCost::parse("{1}{W}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -52,8 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            // GAP: "if it was kicked" gate is not expressible — fires unconditionally.
-            intervening_if: None,
+            intervening_if: Some(conditions::it_was_kicked),
             effect: etb_destroy_enchantment,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,

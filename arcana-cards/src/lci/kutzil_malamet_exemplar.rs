@@ -5,8 +5,6 @@
 //! Whenever one or more creatures you control each with power greater
 //! than its base power deals combat damage to a player, draw a card.
 //!
-//! GAP: "Your opponents can't cast spells during your turn" is a static
-//! turn-gated cast restriction with no expressible Effect/keyword.
 //! GAP (trigger refinement): ObjectFilter cannot express "power greater
 //! than its base power", so the combat-damage draw trigger uses the
 //! closest DamageDealt variant (a creature you control deals combat
@@ -14,8 +12,9 @@
 //! gate. The draw effect itself is fully wired.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
@@ -47,6 +46,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::spell_cast_limit(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::default(),
+                    ControllerConstraint::Opponent,
+                    0,
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {

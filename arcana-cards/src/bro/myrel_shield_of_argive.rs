@@ -5,14 +5,18 @@
 //! abilities of artifacts, creatures, or enchantments."
 //! "Whenever Myrel attacks, create X 1/1 colorless Soldier artifact
 //! creature tokens, where X is the number of Soldiers you control."
+//!
+//! GAP: "or activate abilities of artifacts, creatures, or enchantments".
+//! Only the spells are stopped.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -39,11 +43,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "During your turn, your opponents can't cast spells or activate
-    // abilities of artifacts, creatures, or enchantments" is a static
-    // continuous restriction, not a triggered/activated ability.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::spell_cast_limit(
+                NULL_OBJECT_ID,
+                ObjectFilter::default(),
+                ControllerConstraint::Opponent,
+                0,
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
             intervening_if: None,

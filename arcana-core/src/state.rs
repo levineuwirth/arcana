@@ -722,8 +722,9 @@ impl GameState {
     /// from the record made when it was cast, so it does not change when
     /// the spell is countered or resolves: the spell's object is then read
     /// as last known information, which is kept while anything that
-    /// triggered beside it is still waiting. False for an id that was
-    /// never a kicked spell.
+    /// triggered beside it is still waiting. The permanent a kicked spell
+    /// becomes has the same record under its own id. False for an id that
+    /// was never a kicked spell.
     pub fn spell_was_kicked(&self, spell: ObjectId) -> bool {
         self.object_or_lki(spell).is_some_and(|o| o.kicked)
     }

@@ -4,12 +4,11 @@
 //! "During your turn, this creature gets +2/+0."
 //! Madness {1}{R}.
 //!
-//! The only non-keyword line is a conditional static self-pump ("during your
-//! turn"), which has no expressible Effect in this surface — GAP'd. Madness is
-//! a casting keyword not in the usable keyword surface — GAP'd.
+//! Madness is a casting keyword not in the usable keyword surface — GAP'd.
 
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -33,8 +32,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "during your turn, this creature gets +2/+0" — conditional
-    //      continuous self-pump, not expressible.
     // GAP: Madness {1}{R} — casting keyword not in usable surface.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::ModifyPt { power: 2, toughness: 0 },
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

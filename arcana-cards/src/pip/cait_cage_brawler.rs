@@ -3,8 +3,7 @@
 //! Cait, Cage Brawler — `{R}{G}` 1/1 Legendary Human Warrior.
 //!
 //! Oracle:
-//! * During your turn, Cait has indestructible. — a conditional static
-//!   keyword grant; not expressible on this card class, so it is GAP'd.
+//! * During your turn, Cait has indestructible.
 //! * Whenever Cait attacks, you and defending player each draw a card, then
 //!   discard a card. Put two +1/+1 counters on Cait if you discarded the
 //!   card with the greatest mana value among those cards or tied for
@@ -13,9 +12,10 @@
 //!   you discarded the greatest-mv card" rider is GAP'd (no way to compare
 //!   the discarded cards' mana values).
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -46,10 +46,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static — "During your turn, Cait has indestructible."
-
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Indestructible),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
             intervening_if: None,

@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Bearer of Glory — `{1}{W}` 2/1 Human Soldier.
-//! During your turn, this creature has first strike (GAP: conditional static).
+//! During your turn, this creature has first strike.
 //! {4}{W}: Creatures you control get +1/+1 until end of turn.
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
@@ -35,9 +35,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        // GAP: static "During your turn, this creature has first strike" is a
-        // conditional continuous ability not expressible here.
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::conditional_self(
+                    NULL_OBJECT_ID,
+                    SourceCondition::Always,
+                    SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{4}{W}: Creatures you control get +1/+1 until end of turn.".into(),
                 cost: ActivationCost {

@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Embereth Skyblazer — `{3}{R}` 4/3 red Human Knight.
-//! "During your turn, this creature has flying" (static — unmodeled).
+//! "During your turn, this creature has flying."
 //! "Whenever this creature attacks, you may pay {2}{R}. If you do, creatures you
 //! control get +X/+0 until end of turn, where X is the number of opponents you
 //! have."
 
 use arcana_core::actions::OptionalPaymentKind;
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -40,9 +40,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "during your turn, this creature has flying" — unmodeled.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Flying),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
             intervening_if: None,

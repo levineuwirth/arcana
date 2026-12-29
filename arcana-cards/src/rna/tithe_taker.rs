@@ -3,14 +3,15 @@
 //! Tithe Taker — `{1}{W}` 2/1 Human Soldier.
 //! During your turn, spells your opponents cast cost {1} more and
 //! abilities your opponents activate cost {1} more unless they're mana
-//! abilities. (GAP'd — static cost-increase on opponents' spells/
-//! abilities, not a triggered or activated ability.)
+//! abilities.
 //! Afterlife 1.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{AbilityScope, ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -29,9 +30,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
         keywords: vec![KeywordAbility::Afterlife(1)],
-        // GAP: opponent spell/ability tax during your turn is a static
-        // cost-modification effect.
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::spell_cost_modifier(
+            NULL_OBJECT_ID,
+            ObjectFilter::default(),
+            ControllerConstraint::Opponent,
+            1,
+            Duration::WhileControllerTurn,
+        ),
+        ContinuousEffect::ability_cost_modifier_for(
+            NULL_OBJECT_ID,
+            AbilityScope::AnyZone,
+            ObjectFilter::default().controlled_by(ControllerConstraint::Opponent),
+            1,
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

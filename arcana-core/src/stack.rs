@@ -841,6 +841,9 @@ impl GameState {
             request.x_value = x_value;
             request.delve_count = entry.delve_count;
             request.colors_spent = Some(colors_spent);
+            // CR 400.7d — the permanent's abilities can ask what costs were
+            // paid for the spell it was. A copy of a kicked spell is kicked.
+            request.kicked = entry.kicked;
             // CR 707.10 — a copy of a spell was not cast.
             request.was_cast = !is_spell_copy;
             request.resolved_spell = Some(id);

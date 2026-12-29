@@ -1,9 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Kor Sanctifiers — `{2}{W}` 2/3 Kor Cleric (Kicker {W}).
-//! When this creature enters, if it was kicked, destroy target artifact or enchantment.
+//! Kor Sanctifiers — `{2}{W}` 2/3 Kor Cleric.
+//! Kicker {W}.
+//! When this creature enters, if it was kicked, destroy target artifact or
+//! enchantment.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -33,7 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(3)),
-        // Kicker is not in the supported KeywordAbility set — GAP.
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{W}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -41,9 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            // GAP: intervening-if "if it was kicked" — no kicker-state condition helper;
-            // trigger fires unconditionally.
-            intervening_if: None,
+            intervening_if: Some(conditions::it_was_kicked),
             effect: destroy_artifact_or_enchantment,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,

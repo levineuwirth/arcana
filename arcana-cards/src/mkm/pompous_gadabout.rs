@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Pompous Gadabout — `{2}{G}` 4/2 Human Citizen.
-//! "During your turn, this creature has hexproof." (conditional static)
+//! "During your turn, this creature has hexproof."
 //! "This creature can't be blocked by creatures that don't have a name."
-//! Both lines are static continuous abilities that the MultiAbilityCreature
-//! decomposition can't express, so the card is bones-only.
+//! The second line is left out (GAP).
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -28,8 +29,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
-    // GAP: "During your turn, this creature has hexproof" — conditional static.
     // GAP: "can't be blocked by creatures that don't have a name" — filtered
     //      can't-be-blocked static (no name-based block restriction primitive).
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::conditional_self(
+            NULL_OBJECT_ID,
+            SourceCondition::Always,
+            SelfModification::GrantKeyword(KeywordAbility::Hexproof),
+            Duration::WhileControllerTurn,
+        ),
+    ]))
 }

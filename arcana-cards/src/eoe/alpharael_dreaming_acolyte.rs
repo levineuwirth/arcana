@@ -4,17 +4,17 @@
 //!
 //! When Alpharael enters, draw two cards. Then discard two cards unless
 //! you discard an artifact card.
-//! "During your turn, Alpharael has deathtouch." (static — GAP'd)
+//! "During your turn, Alpharael has deathtouch."
 //!
 //! The ETB draws two and discards two. The "unless you discard an
 //! artifact card" alternative (discard one artifact instead of two) has
 //! no demonstrated branch-on-discarded-type primitive, so it is a
-//! documented fidelity GAP (two cards are discarded). The during-your-
-//! turn deathtouch is a conditional static and is GAP'd.
+//! documented fidelity GAP (two cards are discarded).
 
-use arcana_core::effects::{DiscardChoice, Effect};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
@@ -43,9 +43,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP (static): "During your turn, Alpharael has deathtouch" — conditional continuous ability.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::Deathtouch),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,

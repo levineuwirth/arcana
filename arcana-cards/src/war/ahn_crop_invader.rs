@@ -3,13 +3,13 @@
 //! Ahn-Crop Invader — `{2}{R}` 2/2 red Zombie Minotaur Warrior.
 //!
 //! Oracle:
-//! * During your turn, this creature has first strike. (conditional static — GAP)
+//! * During your turn, this creature has first strike.
 //! * {1}, Sacrifice another creature: This creature gets +2/+0 until end of turn.
 
-use arcana_core::effects::Effect;
-use arcana_core::layers::Duration;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -39,10 +39,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: conditional static "During your turn, this creature has first
-    //      strike" — not expressible as a triggered/activated ability.
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::Always,
+                SelfModification::GrantKeyword(KeywordAbility::FirstStrike),
+                Duration::WhileControllerTurn,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "{1}, Sacrifice another creature: This creature gets +2/+0 until end of turn."
                 .into(),
             cost: ActivationCost {

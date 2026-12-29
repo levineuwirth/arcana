@@ -13,10 +13,6 @@
 //!   +1/+1 for each other attacking creature and gains double strike.
 //!
 //! # GAPs
-//! - Level 1 "opponents' spells cost {1} more during your turn" is a
-//!   cost-modification continuous effect; not in ContinuousEffect builders.
-//!   // GAP: Level 1 opponent spell cost increase — continuous-effect engine
-//!   debt (cost modification not in ContinuousEffect builders).
 //! - Level 3 installs a triggered ability ("Whenever you attack, target
 //!   attacking creature gets +1/+1 for each other attacking creature and
 //!   gains double strike"). The attacker count is now expressible
@@ -31,12 +27,13 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry, EntersWithSpec,
 };
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -56,6 +53,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::spell_cost_modifier(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::default(),
+                    ControllerConstraint::Opponent,
+                    1,
+                    Duration::WhileControllerTurn,
+                ),
+            ])
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Level,
                 count: 1,

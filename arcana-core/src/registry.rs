@@ -517,7 +517,9 @@ impl CardDefinition {
     /// at the permanent as it enters, on every entry route, before
     /// state-based actions and priority (A1.5br). Call once per ability:
     /// the parts of one call are one ability, and stay one group across
-    /// layers. Written into the card's characteristics, as
+    /// layers: the first part decides which objects all of them reach. So
+    /// "this creature and [others] have …" takes a call for each of the two
+    /// sets. Written into the card's characteristics, as
     /// [`Self::with_cast_timing`] is, so every object made from the card,
     /// and every copy of it, carries the definition. A printed `*` goes
     /// here (a `self_pt_*` part): the engine reads it from the definition
