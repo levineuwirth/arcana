@@ -1456,6 +1456,16 @@ impl ContinuousEffect {
         }
     }
 
+    /// "Each [filter] assigns combat damage equal to its toughness rather than
+    /// its power." For "this creature assigns", the filter is only the source.
+    pub fn filtered_assigns_toughness(source: ObjectId, filter: crate::targets::ObjectFilter, duration: Duration) -> Self {
+        Self {
+            source, layer: Layer::L6Ability, timestamp: 0, duration,
+            made_by: None, printed: None,
+            kind: ContinuousEffectKind::FilteredAssignsToughness { filter },
+        }
+    }
+
     /// "Target loses all abilities", Layer 6.
     pub fn lose_all_abilities(source: ObjectId, target: ObjectId,
                               duration: Duration) -> Self {
@@ -1975,6 +1985,10 @@ pub enum ContinuousEffectKind {
     /// kin, "creatures with power 2 or less can't block"). Consumed
     /// by [`GameState::cant_block`].
     FilteredCantBlock { filter: crate::targets::ObjectFilter },
+    /// "Each creature you control assigns combat damage equal to its toughness
+    /// rather than its power" (Huatli, the Sun's Heart). [`Self::AssignsToughness`]
+    /// for every creature that matches.
+    FilteredAssignsToughness { filter: crate::targets::ObjectFilter },
     /// "Enchanted/equipped permanent has '[triggered ability]'": a marker
     /// read by the engine's trigger collection, which offers `ability` to
     /// the permanent the source is attached to. Inert while unattached.
@@ -2285,6 +2299,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
+            | Self::FilteredAssignsToughness { .. }
             | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
@@ -2399,6 +2414,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
+            | Self::FilteredAssignsToughness { .. }
             | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
@@ -2503,6 +2519,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
+            | Self::FilteredAssignsToughness { .. }
             | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
@@ -2639,6 +2656,7 @@ impl ContinuousEffectKind {
             | Self::SetBasePtFromSum { .. }
             | Self::FilteredCantAttack { .. }
             | Self::FilteredCantBlock { .. }
+            | Self::FilteredAssignsToughness { .. }
             | Self::AttachedCreatureGrantsTriggered { .. }
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::DontUntapTarget { .. }
@@ -2723,6 +2741,7 @@ impl ContinuousEffectKind {
             | Self::FilteredGrantKeyword { .. }
             | Self::FilteredCantAttack { .. }
             | Self::FilteredCantBlock { .. }
+            | Self::FilteredAssignsToughness { .. }
             | Self::AttachedCreatureGrantsTriggered { .. }
             | Self::FilteredGrantTriggeredAbility { .. }
             | Self::FilteredDontUntap { .. }
@@ -2794,6 +2813,7 @@ impl ContinuousEffectKind {
             | Self::FilteredAddType { .. }
             | Self::FilteredCantAttack { .. }
             | Self::FilteredCantBlock { .. }
+            | Self::FilteredAssignsToughness { .. }
             | Self::FilteredDontUntap { .. }
             | Self::FilteredUntapInOthersUntapStep { .. }
             | Self::FilteredGrantKeyword { .. }
@@ -2968,6 +2988,7 @@ impl ContinuousEffectKind {
             Self::FilteredCantAttack { .. }
             | Self::FilteredMustAttack { .. }
             | Self::FilteredCantBlock { .. }
+            | Self::FilteredAssignsToughness { .. }
             | Self::AttachedCreatureCantAttack | Self::AttachedCreatureGoaded
             | Self::AttachedCreatureCantBlock
             | Self::AttachedCreatureDontUntap
@@ -3338,6 +3359,7 @@ impl CacheReads {
             | K::FilteredGrantsActivated { filter, .. } | K::AttachedCreatureGetsPtPerMatch { filter, .. }
             | K::FilteredPump { filter, .. } | K::FilteredGrantKeyword { filter, .. }
             | K::FilteredCantAttack { filter } | K::FilteredCantBlock { filter }
+            | K::FilteredAssignsToughness { filter }
             | K::FilteredGrantTriggeredAbility { filter, .. } | K::FilteredDontUntap { filter }
             | K::FilteredUntapInOthersUntapStep { filter }
             | K::UntapCap { filter, .. } | K::FilteredMaxBlockers { filter, .. }
@@ -4960,8 +4982,13 @@ impl GameState {
     /// The combat damage `object_id` assigns: its power (CR 510.1a), or its
     /// toughness if an effect says so. Zero or less is none.
     pub fn combat_damage_assigned(&self, object_id: ObjectId) -> i32 {
-        let toughness = self.continuous_effects.iter().any(|e| matches!(&e.kind,
-            ContinuousEffectKind::AssignsToughness { target } if *target == object_id) && e.is_live(self));
+        let toughness = self.continuous_effects.iter().any(|e| match &e.kind {
+            ContinuousEffectKind::AssignsToughness { target } => *target == object_id && e.is_live(self),
+            ContinuousEffectKind::FilteredAssignsToughness { filter } => e.is_live(self)
+                && self.effect_controller(e).zip(self.objects.get(object_id))
+                    .is_some_and(|(you, o)| filter.matches_with_source(o, self, e.source, you)),
+            _ => false,
+        });
         let amount = if toughness { self.computed_toughness(object_id) } else { self.computed_power(object_id) };
         amount.unwrap_or(0)
     }

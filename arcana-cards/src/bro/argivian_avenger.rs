@@ -3,15 +3,16 @@
 //! Argivian Avenger — `{6}` 5/5 colorless Artifact Creature — Shapeshifter.
 //! "{1}: Until end of turn, this creature gets -1/-1 and gains your choice of
 //! flying, vigilance, deathtouch, or haste."
-//! GAP: "your choice of keyword" interactive choice not in Effect catalog.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -49,12 +50,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn debuff_and_choose_keyword(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "your choice of flying, vigilance, deathtouch, or haste" — interactive
-    // keyword choice not in Effect catalog.
-    Vec::new()
+fn debuff_and_choose_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::Pump { target: ctx.source, power: -1, toughness: -1, duration: Duration::EndOfTurn, keywords: vec![] },
+        script::gain_your_choice(ctx.controller, &[ctx.source], &[
+            ("Flying", KeywordAbility::Flying),
+            ("Vigilance", KeywordAbility::Vigilance),
+            ("Deathtouch", KeywordAbility::Deathtouch),
+            ("Haste", KeywordAbility::Haste),
+        ]),
+    ]
 }

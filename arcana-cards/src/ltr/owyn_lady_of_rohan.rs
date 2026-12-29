@@ -2,20 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Éowyn, Lady of Rohan — `{2}{W}` 2/4 Legendary Creature — Human Noble.
 //! At the beginning of combat on your turn, target creature gains your choice of
-//! first strike or vigilance until end of turn (both if it's equipped).
-//! Equip abilities you activate cost {1} less to activate.
-//!
-//! The combat trigger is wired and grants a keyword to the chosen creature; the
-//! "your choice of first strike OR vigilance" modal pick (and the "both if
-//! equipped" upgrade) are resolution-time branches with no demonstrated primitive,
-//! so we grant first strike as the best-effort payload and GAP the modal/equipped
-//! nuance. The equip-cost reduction is a pure static — GAP'd.
+//! first strike or vigilance until end of turn. If that creature is equipped, it
+//! gains first strike and vigilance until end of turn instead.
+//! Equip abilities you activate cost {1} less to activate. GAP: left out.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
@@ -55,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     whose: ControllerConstraint::You,
                 },
                 intervening_if: None,
-                effect: grant_first_strike,
+                effect: gain_one_or_both,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement::target_creature()],
@@ -64,18 +60,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn grant_first_strike(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: "your choice of first strike or vigilance" modal pick + "both if
-    // equipped" — granting first strike as the best-effort payload.
-    vec![Effect::GrantKeyword {
-        target: *id,
-        keyword: KeywordAbility::FirstStrike,
-        duration: Duration::EndOfTurn,
-    }]
+/// Whether it is equipped is asked as the ability resolves.
+fn gain_one_or_both(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    let equipped = script::ids_matching(state, &script::subtype_filter(reg, "Equipment"), trig.controller).into_iter()
+        .any(|e| state.objects.get(e).is_some_and(|e| e.attached_to == Some(*id)));
+    if equipped {
+        return [KeywordAbility::FirstStrike, KeywordAbility::Vigilance].into_iter()
+            .map(|keyword| Effect::GrantKeyword { target: *id, keyword, duration: Duration::EndOfTurn }).collect();
+    }
+    vec![script::gain_your_choice(trig.controller, &[*id], &[
+        ("First strike", KeywordAbility::FirstStrike),
+        ("Vigilance", KeywordAbility::Vigilance),
+    ])]
 }

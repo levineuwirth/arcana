@@ -8,9 +8,6 @@
 //!
 //! The characteristic-defining "power and toughness equal to the number of
 //! creatures you control" is set at Layer 7a by a printed static.
-//! GAP: "your choice of first strike, vigilance, or trample" is a modal
-//! keyword grant — no modal keyword-choice API exists. The activated
-//! ability grants FirstStrike as a best-effort stub.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -83,16 +80,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn grant_keyword_choice(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "your choice of first strike, vigilance, or trample" — no modal
-    // keyword-choice API. Granting FirstStrike as a best-effort stub.
-    vec![Effect::GrantKeyword {
-        target: ctx.source,
-        keyword: KeywordAbility::FirstStrike,
-        duration: Duration::EndOfTurn,
-    }]
+fn grant_keyword_choice(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![script::gain_your_choice(ctx.controller, &[ctx.source], &[
+        ("First strike", KeywordAbility::FirstStrike),
+        ("Vigilance", KeywordAbility::Vigilance),
+        ("Trample", KeywordAbility::Trample),
+    ])]
 }

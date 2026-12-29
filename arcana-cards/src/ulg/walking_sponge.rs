@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Walking Sponge — `{1}{U}` 1/1 blue Sponge. "{T}: Target creature loses your
 //! choice of flying, first strike, or trample until end of turn."
-//!
-//! GAP: "loses keyword of your choice" — no RemoveKeyword Effect; player choice
-//! of keyword not expressible.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -14,7 +12,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetRequirement;
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{T}: Target creature loses flying, first strike, or trample (your choice) until end of turn.".into(),
+                text: "{T}: Target creature loses your choice of flying, first strike, or trample until end of turn.".into(),
                 cost: ActivationCost::tap_only(),
                 target_requirements: vec![TargetRequirement::target_creature()],
                 is_mana_ability: false,
@@ -43,16 +41,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: remove_keyword_gap,
+                effect: lose_a_keyword,
             }),
     )
 }
 
-fn remove_keyword_gap(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: no RemoveKeyword Effect; "choice of flying/first strike/trample" not expressible.
-    Vec::new()
+fn lose_a_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new(); };
+    let lose = |name: &str, keyword| (name.to_string(), Effect::InstallContinuousEffect {
+        effect: ContinuousEffect::remove_keyword(ctx.source, *id, keyword, Duration::EndOfTurn),
+    });
+    vec![Effect::ChooseOne {
+        chooser: ctx.controller,
+        options: vec![
+            lose("Flying", KeywordAbility::Flying),
+            lose("First strike", KeywordAbility::FirstStrike),
+            lose("Trample", KeywordAbility::Trample),
+        ],
+    }]
 }

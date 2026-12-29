@@ -8,17 +8,14 @@
 //! until end of turn."
 //!
 //! Menace is a base keyword (Alliance is a trigger-naming label, not a
-//! standalone keyword). The Alliance trigger fires on another creature
-//! you control entering; its "your choice of flying/menace/haste"
-//! payload has no choose-among-keywords primitive, so the body is GAP'd.
-//! The attack pump targets "each OTHER attacking creature" — the
-//! demonstrated ObjectFilter surface can't restrict to attackers, so
-//! that trigger's body is GAP'd too.
+//! standalone keyword).
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -75,24 +72,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn alliance_gain_keyword(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "Wingnut gains your choice of flying, menace, or haste until end of
-    // turn" — there is no choose-among-keywords primitive; GrantKeyword takes a
-    // single fixed keyword, not a modal choice.
-    Vec::new()
+fn alliance_gain_keyword(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![script::gain_your_choice(trig.controller, &[trig.source], &[
+        ("Flying", KeywordAbility::Flying),
+        ("Menace", KeywordAbility::Menace),
+        ("Haste", KeywordAbility::Haste),
+    ])]
 }
 
-fn pump_other_attackers(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "each other attacking creature gets +1/+0 until end of turn" — the
-    // demonstrated ObjectFilter surface cannot restrict to attacking creatures,
-    // so the affected set is inexpressible.
-    Vec::new()
+/// Each other attacking creature, whoever controls it.
+fn pump_other_attackers(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let attacking = ObjectFilter::creature().attacking_only();
+    script::ids_matching(state, &attacking, trig.controller).into_iter()
+        .filter(|id| *id != trig.source)
+        .map(|target| Effect::Pump { target, power: 1, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![] })
+        .collect()
 }

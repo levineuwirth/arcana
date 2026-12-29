@@ -2,21 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Assassin Initiate — `{B}` 1/1 black Human Assassin.
 //! "{1}: This creature gains your choice of flying, deathtouch, or lifelink until end of turn."
-//!
-//! GAP: "Your choice of flying, deathtouch, or lifelink" is a player-choice modal grant.
-//! No modal keyword selection is available in ActivatedAbilityDef. Wiring all three as
-//! a simplified approximation (grants all three), which is over-powerful but structurally
-//! closest to the intent. Alternatively emitting flying only as an approximation.
-//! Using flying only as single representative keyword.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
@@ -56,16 +50,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_keyword(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: Player chooses one of flying/deathtouch/lifelink; modal keyword choice not expressible.
-    // Granting flying as representative approximation.
-    vec![Effect::GrantKeyword {
-        target: ctx.source,
-        keyword: KeywordAbility::Flying,
-        duration: Duration::EndOfTurn,
-    }]
+fn gain_keyword(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![script::gain_your_choice(ctx.controller, &[ctx.source], &[
+        ("Flying", KeywordAbility::Flying),
+        ("Deathtouch", KeywordAbility::Deathtouch),
+        ("Lifelink", KeywordAbility::Lifelink),
+    ])]
 }

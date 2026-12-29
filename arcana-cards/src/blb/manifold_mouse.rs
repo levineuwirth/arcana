@@ -5,18 +5,15 @@
 //! At the beginning of combat on your turn, target Mouse you control gains
 //! your choice of double strike or trample until end of turn.
 //!
-//! Offspring is not an emittable KeywordAbility and its 1/1-token-copy ETB
-//! rider is unexpressible — GAP'd.
-//! The combat trigger is GAP'd: "your choice of double strike or trample" is
-//! a player choice between two keyword grants, and triggered abilities have
-//! no modal/choice machinery (modal is a SpellAbilityDef feature only).
+//! GAP: Offspring is left out.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -43,8 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: Offspring {2} — not an emittable KeywordAbility; token-copy rider
-    // unexpressible.
+    let mouse_you_control = script::subtype_filter(reg, "Mouse").controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
@@ -56,17 +52,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             effect: combat_grant_choice,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
+            target_requirements: vec![TargetRequirement {
+                filter: TargetFilter::Permanent(mouse_you_control),
+                count: TargetCount::Exactly(1),
+                controller: None,
+            }],
         }),
     )
 }
 
-fn combat_grant_choice(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "your choice of double strike or trample" — player choice between
-    // two keyword grants; no modal machinery for triggered abilities.
-    Vec::new()
+fn combat_grant_choice(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    vec![script::gain_your_choice(trig.controller, &[*id], &[
+        ("Double strike", KeywordAbility::DoubleStrike),
+        ("Trample", KeywordAbility::Trample),
+    ])]
 }

@@ -27,6 +27,7 @@ use arcana_core::turn::Phase;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 use arcana_core::effects::KeywordAbility;
+use arcana_core::script;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Linvala, Shield of Sea Gate");
@@ -73,9 +74,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            // GAP: "Choose hexproof or indestructible. Creatures you control gain that
-            // ability until end of turn." — modal keyword choice + mass keyword grant not
-            // expressible with the available Effect set.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice Linvala: Choose hexproof or indestructible. Creatures you control gain that ability until end of turn.".into(),
                 cost: ActivationCost {
@@ -104,8 +102,11 @@ fn lock_down_permanent(_state: &GameState, trig: &PendingTrigger, _reg: &CardReg
     ]
 }
 
-fn grant_ability(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: choose-one keyword (hexproof/indestructible) granted to all creatures you
-    // control — no mass keyword-grant Effect available.
-    Vec::new()
+fn grant_ability(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    let ids = script::ids_matching(state, &yours, ctx.controller);
+    vec![script::gain_your_choice(ctx.controller, &ids, &[
+        ("Hexproof", KeywordAbility::Hexproof),
+        ("Indestructible", KeywordAbility::Indestructible),
+    ])]
 }

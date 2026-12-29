@@ -5,16 +5,11 @@
 //! Static: Each creature you control assigns combat damage equal to its
 //!   toughness rather than its power.
 //! −3: You gain life equal to the greatest toughness among creatures you control.
-//!
-//! # Scope
-//! GAP: the "assign combat damage equal to toughness" static (a combat-damage
-//!   replacement on all your creatures) is not expressible in the demonstrated
-//!   surface; it is not a loyalty ability and carries no loyalty cost, so it is
-//!   recorded only in this doc comment.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -42,7 +37,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_assigns_toughness(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_activated_ability(ActivatedAbilityDef {
             text: "-3: You gain life equal to the greatest toughness among creatures you control.".into(),
             cost: ActivationCost {
                 remove_self_counter: Some((CounterKind::Loyalty, 3)),

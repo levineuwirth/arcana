@@ -6,20 +6,16 @@
 //! Adventure face "Seek the Beast" (`{1}{R}` Instant):
 //! "Exile the top two cards of your library. Until your next end step, you may
 //! play those cards."
-//! GAP: Seek the Beast effect "exile top 2 and play them until next end step"
-//! not expressible.
-//! GAP: creature trigger condition should only fire on white/blue/black/red
-//! spells; SpellCast filter for multi-color OR not expressible.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, GameObject, PlayUntil};
 use arcana_core::registry::{
     CardDefinition, CardFace, CardRegistry, SpellAbilityDef,
 };
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -70,10 +66,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: should only fire for white/blue/black/red spells;
-                // SpellCast can't filter for multi-color OR; fires on all spells
                 trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
+                    filter: Some(ObjectFilter { custom: Some(not_only_green), ..ObjectFilter::new() }),
                     caster: ControllerConstraint::You,
                 },
                 intervening_if: None,
@@ -84,6 +78,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_adventure(adventure),
     )
+}
+
+/// White, blue, black, or red, whatever else it is.
+fn not_only_green(o: &GameObject, state: &GameState) -> bool {
+    let colors = state.compute_characteristics(o.id).map_or(o.characteristics.colors, |c| c.colors);
+    let four = ColorSet::white() | ColorSet::blue() | ColorSet::black() | ColorSet::red();
+    colors.0 & four.0 != 0
 }
 
 fn add_counter(
@@ -100,9 +101,8 @@ fn add_counter(
 
 fn seek_the_beast(
     _state: &GameState,
-    _entry: &StackEntry,
+    entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "exile top two cards and play them until next end step" not expressible
-    Vec::new()
+    vec![Effect::ExileTopMayPlay { player: entry.controller, count: 2, until: PlayUntil::YourNextEndStep }]
 }
