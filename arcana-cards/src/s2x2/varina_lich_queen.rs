@@ -9,11 +9,8 @@
 //!   Zombie creature token.
 //!
 //! Implemented:
-//! * The attack trigger — wired as `CreatureAttacks { filter: Zombie you
-//!   control }`. "That many" is computed at resolution as the number of
-//!   attacking Zombies you control (`script::count_matching` over an
-//!   attacking-only Zombie filter). NOTE: the closest available variant
-//!   fires per attacking Zombie rather than once for the whole batch.
+//! * The attack trigger. "That many" is the number of Zombies you attacked
+//!   with, whatever has become of them since.
 //! * The activated token-maker (mana portion of the cost only).
 //!
 //! GAP: the `Exile two cards from your graveyard` part of the activation
@@ -30,7 +27,6 @@ use arcana_core::registry::{
 use arcana_core::effects::{DiscardChoice, TokenDefinition};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -61,10 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // Closest variant: fires per attacking Zombie you control.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: zombie_attacking_filter(reg),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(script::subtype_filter(reg, "Zombie"), 1),
                 intervening_if: None,
                 effect: attack_loot_and_gain,
                 trigger_zones: vec![Zone::Battlefield],
@@ -90,19 +83,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Filter for an attacking Zombie creature you control.
-fn zombie_attacking_filter(reg: &CardRegistry) -> ObjectFilter {
-    script::subtype_filter(reg, "Zombie")
-        .controlled_by(ControllerConstraint::You)
-        .attacking_only()
-}
-
 fn attack_loot_and_gain(
     state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let n = script::count_matching(state, &zombie_attacking_filter(reg), trig.controller);
+    let n = trig.declared_attackers(state, &script::subtype_filter(reg, "Zombie")).len() as u32;
     if n == 0 {
         return Vec::new();
     }

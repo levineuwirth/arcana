@@ -8,9 +8,8 @@
 //!   then discard a card." The Eminence intervening-if (source in command
 //!   zone OR on battlefield) is not expressible with the available
 //!   `conditions::` predicates, and Eminence's command-zone activity is
-//!   not modeled, so this clause's gate is GAP'd; we fire the
-//!   draw-then-discard on a Knight-you-control attack (per attacking
-//!   Knight, a fidelity gap vs once-per-attack).
+//!   not modeled, so this clause's gate is GAP'd; it triggers from the
+//!   battlefield only.
 //! * Flying, first strike (keyword line).
 //! * "Whenever Sidar Jabari deals combat damage to a player, return target
 //!   Knight creature card from your graveyard to the battlefield."
@@ -39,8 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(knight);
 
-    let knight_attacker_filter = script::subtype_filter(reg, "Knight")
-        .controlled_by(ControllerConstraint::You);
+    let knight_attacker_filter = script::subtype_filter(reg, "Knight");
 
     let chars = Characteristics {
         name,
@@ -62,9 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // available conditions; command-zone activity unmodeled.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: knight_attacker_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(knight_attacker_filter, 1),
                 intervening_if: None,
                 effect: loot_one,
                 trigger_zones: vec![Zone::Battlefield],

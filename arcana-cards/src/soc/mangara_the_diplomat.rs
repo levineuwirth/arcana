@@ -6,11 +6,7 @@
 //!  card."
 //! "Whenever an opponent casts their second spell each turn, draw a card."
 //!
-//! GAP: ability 1's gate ("two or more of those creatures attacking you")
-//!      is not expressible — there is no attacker-count condition — and the
-//!      "attacks with creatures" batch trigger has no matching variant; the
-//!      closest (`CreatureAttacks`) fires per attacker. To avoid an
-//!      over-firing draw-per-attacker, the effect is GAP'd.
+//! GAP: ability 1's draw is not written.
 //! GAP: ability 2's "their second spell each turn" gate is not expressible
 //!      with the available `conditions::` intervening-if helpers; firing on
 //!      every opponent spell would be materially wrong, so the effect is
@@ -19,14 +15,15 @@
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -54,10 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
-                },
-                intervening_if: None,
+                trigger_condition: TriggerCondition::PlayerAttacks { player: ControllerConstraint::Opponent, with: ObjectFilter::creature(), at_least: 1 },
+                intervening_if: Some(two_are_attacking_you),
                 effect: gapped_draw,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -78,8 +73,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "If two or more of those creatures are attacking you and/or planeswalkers
+/// you control"
+fn two_are_attacking_you(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    script::count_matching(state, &ObjectFilter::creature().attacking_you_only(), you) >= 2
+}
+
 fn gapped_draw(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: the gating condition (two attackers / opponent's second spell) is
-    //      not expressible; firing unconditionally would be materially wrong.
+    // GAP: the draw for two attackers is not written, and "their second spell
+    //      each turn" has no condition; drawing for every spell would be wrong.
     Vec::new()
 }

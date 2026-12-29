@@ -2,18 +2,13 @@
 // SPDX-License-Identifier: MIT
 //! Military Intelligence — `{1}{U}` enchantment.
 //! "Whenever you attack with two or more creatures, draw a card."
-//!
-//! Wired on `CreatureAttacks` over your creatures with frequency
-//! `OncePerTurn` (the oracle trigger is per-combat, at most once a
-//! turn in the common case). The "two or more" attacker-count gate is
-//! not expressible — documented GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -33,17 +28,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "you attack with TWO OR MORE creatures" has
-                // no attacker-count condition; CreatureAttacks fires on each
-                // attacker (clamped to once per turn), even for one attacker.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature(), 2),
                 intervening_if: None,
                 effect: draw_one,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             },
         ),

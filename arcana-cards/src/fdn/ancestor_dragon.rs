@@ -5,9 +5,8 @@
 //! Whenever one or more creatures you control attack, you gain 1 life for each attacking creature.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -39,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::Custom(one_or_more_your_creatures_attack),
+            trigger_condition: TriggerCondition::you_attack(),
             intervening_if: None,
             effect: gain_life_for_attackers,
             trigger_zones: vec![Zone::Battlefield],
@@ -47,25 +46,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             target_requirements: Vec::new(),
         }),
     )
-}
-
-fn one_or_more_your_creatures_attack(
-    event: &GameEvent,
-    state: &GameState,
-    source: ObjectId,
-) -> bool {
-    let GameEvent::AttacksDeclared { attackers } = event else {
-        return false;
-    };
-    let Some(ctrl) = state.objects.get(source).map(|o| o.controller) else {
-        return false;
-    };
-    attackers.iter().any(|decl| {
-        state
-            .objects
-            .get(decl.attacker)
-            .is_some_and(|o| o.controller == ctrl)
-    })
 }
 
 fn gain_life_for_attackers(

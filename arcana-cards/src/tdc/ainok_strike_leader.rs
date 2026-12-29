@@ -42,16 +42,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
+    let this_or_commander = ObjectFilter {
+        or: Some(Box::new(ObjectFilter::creature().commander_only())),
+        ..ObjectFilter::this_object()
+    };
     reg.register(
         CardDefinition::new(name, chars)
-            // "Whenever you attack with this creature [and/or your commander]…"
-            // GAP: the "and/or your commander" clause (commander identity) isn't
-            // modeled; we fire on this creature attacking.
+            // "Whenever you attack with this creature and/or your commander…"
             // GAP: tokens are created untapped and not attacking — no
             // tapped-and-attacking token primitive in the demonstrated API.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfAttacks,
+                trigger_condition: TriggerCondition::you_attack_with(this_or_commander, 1),
                 intervening_if: None,
                 effect: attack_make_goblins,
                 trigger_zones: vec![Zone::Battlefield],

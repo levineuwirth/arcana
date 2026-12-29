@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let devil_attackers = script::subtype_filter(reg, "Devil")
-        .controlled_by(ControllerConstraint::You);
+        .attacking_player(ControllerConstraint::Any);
 
     reg.register(
         CardDefinition::new(name, chars)
@@ -63,9 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // players, you … draw a card, then discard a card at random."
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: devil_attackers,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(devil_attackers, 1),
                 intervening_if: None,
                 effect: devils_attack_wheel,
                 trigger_zones: vec![Zone::Battlefield],

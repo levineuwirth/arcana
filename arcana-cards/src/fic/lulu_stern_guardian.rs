@@ -52,18 +52,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::Opponent)
-                        .attacking_you_only(),
-                },
+                trigger_condition: TriggerCondition::PlayerAttacks { player: ControllerConstraint::Opponent, with: ObjectFilter::creature().attacking_player(ControllerConstraint::You), at_least: 1 },
                 intervening_if: None,
                 effect: stun_attacker,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature().attacking_you_only(),
+                        ObjectFilter::creature().attacking_player(ControllerConstraint::You),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

@@ -22,7 +22,6 @@ use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,14 +51,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: static — "+1/+0 for each other Rat you control" (no dynamic
     // self-pump-per-other-subtype primitive).
+    let rats = script::subtype_filter(reg, "Rat");
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(rats, 1),
                 intervening_if: Some(if_seven_in_graveyard),
                 effect: maybe_return_self,
                 trigger_zones: vec![Zone::Graveyard(0)],

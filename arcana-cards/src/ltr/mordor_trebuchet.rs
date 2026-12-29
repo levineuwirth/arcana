@@ -8,19 +8,17 @@
 //!  Ballistic Boulder that's tapped and attacking. Sacrifice that token
 //!  at end of combat."
 //!
-//! Decomposition: Defender keyword + a CreatureAttacks trigger (filtered
-//! to Goblins/Orcs you control) that makes a tapped-and-attacking 2/1
+//! Decomposition: Defender keyword + an attack trigger (with Goblins and/or
+//! Orcs) that makes a tapped-and-attacking 2/1
 //! flying Construct token, which the ability's controller sacrifices at the
 //! next end of combat (`Effect::CreateTokenAttackingSacEoc`).
-//! GAP: the trigger fires for each matching attacker, not once for the
-//! declaration ("one or more").
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -48,16 +46,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Defender],
         ..Default::default()
     };
-    let attacker_filter = ObjectFilter::creature()
-        .controlled_by(ControllerConstraint::You)
-        .with_subtypes_any(vec![goblin, orc]);
+    let attacker_filter = ObjectFilter::creature().with_subtypes_any(vec![goblin, orc]);
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: attacker_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(attacker_filter, 1),
                 intervening_if: None,
                 effect: make_boulder,
                 trigger_zones: vec![Zone::Battlefield],

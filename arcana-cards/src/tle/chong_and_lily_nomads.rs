@@ -12,7 +12,6 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -29,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(bard);
     subtypes.0.insert(ally);
 
-    let bard_filter = script::subtype_filter(reg, "Bard").controlled_by(ControllerConstraint::You);
+    let bard_filter = script::subtype_filter(reg, "Bard");
 
     let chars = Characteristics {
         name,
@@ -54,9 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: bard_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(bard_filter, 1),
                 intervening_if: None,
                 effect: choose_one,
                 trigger_zones: vec![Zone::Battlefield],

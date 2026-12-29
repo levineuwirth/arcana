@@ -4,21 +4,13 @@
 //! Flying.
 //! "Whenever you attack with one or more other creatures with flying, create
 //!  that many 1/1 white Soldier creature tokens that are tapped and attacking."
-//!
-//! Flying is wired. The attack trigger has no exact "whenever you attack with
-//! one or more …" batch trigger condition, so it is modeled as SelfAttacks
-//! (Lulu attacking), counting attacking flying creatures you control at
-//! resolution and minting that many tapped+attacking Soldier tokens. Minor
-//! fidelity GAP: Lulu herself is counted among "other" attacking flyers (no
-//! self-exclusion in the combat filter).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SelfAttacks,
+            trigger_condition: TriggerCondition::you_attack_with(other_flyers(), 1),
             intervening_if: None,
             effect: make_soldiers,
             trigger_zones: vec![Zone::Battlefield],
@@ -60,19 +52,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+fn other_flyers() -> ObjectFilter {
+    ObjectFilter::creature().with_keyword(KeywordAbility::Flying).excluding_source()
+}
+
 fn make_soldiers(
     state: &GameState,
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let n = script::count_matching(
-        state,
-        &arcana_core::targets::ObjectFilter::creature()
-            .controlled_by(ControllerConstraint::You)
-            .with_keyword(KeywordAbility::Flying)
-            .attacking_only(),
-        trig.controller,
-    );
+    let n = trig.declared_attackers(state, &other_flyers()).len();
     let soldier = reg.interner().lookup("Soldier").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(soldier);

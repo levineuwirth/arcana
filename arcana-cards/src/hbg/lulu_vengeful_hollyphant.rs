@@ -5,19 +5,14 @@
 //! Whenever you attack with one or more other creatures with flying, each
 //! opponent loses that much life and you gain that much life.
 //!
-//! The keyword line (Flying) is a base characteristic. The attack trigger is
-//! a once-per-combat batch trigger ("attack with one or more …") whose amount
-//! ("that much") is the count of OTHER attacking creatures with flying — there
-//! is no single TriggerCondition for a batched attack declaration, and no
-//! PendingTrigger accessor exposing the full attacking set to derive the
-//! count, so the effect is GAP'd (a per-creature CreatureAttacks fire would be
-//! materially wrong: it would multi-fire and lose the batch count).
+//! GAP: the attack trigger's effect is not written.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -48,9 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // Closest available trigger; Lulu itself attacking is a proxy for
-            // the attack declaration. See GAP below for why the effect is empty.
-            trigger_condition: TriggerCondition::SelfAttacks,
+            trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_keyword(KeywordAbility::Flying).excluding_source(), 1),
             intervening_if: None,
             effect: gap_attack_with_flyers,
             trigger_zones: vec![Zone::Battlefield],
@@ -65,10 +58,6 @@ fn gap_attack_with_flyers(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "attack with one or more other creatures with flying → each opponent
-    // loses that much life and you gain that much life." The amount is the
-    // count of OTHER attacking flyers, which requires reading the full set of
-    // declared attackers from the combat state — no script/accessor exposes it,
-    // and there is no batched-attack TriggerCondition.
+    // GAP: not written. "That much" is `PendingTrigger::declared_attackers`.
     Vec::new()
 }

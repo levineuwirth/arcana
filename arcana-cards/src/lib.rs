@@ -1573,6 +1573,7 @@ mod behavioral_triage {
             T::CardDrawn{..} => "CardDrawn", T::CardDiscarded{..} => "CardDiscarded",
             T::DiceRolled{..} => "DiceRolled",
             T::CreatureAttacks{..} => "CreatureAttacks", T::PlayerAttacks{..} => "PlayerAttacks",
+            T::PlayerIsAttacked{..} => "PlayerIsAttacked",
             T::Sacrificed{..} => "Sacrificed",
             T::AttachedCreatureDoes{..} => "AttachedCreatureDoes",
             T::SelfLeavesBattlefield => "SelfLeavesBattlefield",

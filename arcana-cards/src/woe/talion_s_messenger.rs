@@ -4,11 +4,9 @@
 //! Flying.
 //! Whenever you attack with one or more Faeries, draw a card, then discard a card.
 //! When you discard a card this way, put a +1/+1 counter on target Faerie you control.
-//!   Modeled as one CreatureAttacks (Faerie you control) trigger that draws, discards,
+//!   Modeled as one trigger that draws, discards,
 //!   then adds a +1/+1 counter to a targeted Faerie you control. The discard always
 //!   happens, so the reflexive counter trigger is folded in unconditionally.
-//!   FIDELITY: CreatureAttacks fires once per attacking Faerie rather than once per
-//!   "attack with one or more Faeries"; there is no "attack with one or more" variant.
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -52,9 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: faerie_filter.clone(),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(faerie_filter.clone(), 1),
                 intervening_if: None,
                 effect: attack_loot_and_counter,
                 trigger_zones: vec![Zone::Battlefield],
