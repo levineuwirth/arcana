@@ -102,10 +102,11 @@ fn attack_treasures(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let equipped = ObjectFilter::creature().attacking_only().equipped().controlled_by(ControllerConstraint::You);
-    let mut effects = vec![Effect::DrawCards {
-        player: trig.controller,
-        count: script::count_matching(state, &equipped, trig.controller),
-    }];
+    let mut effects = Vec::new();
+    let count = script::count_matching(state, &equipped, trig.controller);
+    if count > 0 {
+        effects.push(Effect::DrawCards { player: trig.controller, count });
+    }
     // "Then if Cloud has power 7 or greater, create two Treasure tokens."
     if script::power_of(state, trig.source) >= 7 {
         effects.push(Effect::CreateCommodityToken {

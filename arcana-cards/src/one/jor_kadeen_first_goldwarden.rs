@@ -57,13 +57,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn attack_pump(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let equipped = ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You);
     let x = script::count_matching(state, &equipped, trig.controller) as i32;
-    let mut effects = vec![Effect::Pump {
-        target: trig.source,
-        power: x,
-        toughness: x,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }];
+    let mut effects = Vec::new();
+    if x > 0 {
+        effects.push(Effect::Pump {
+            target: trig.source,
+            power: x,
+            toughness: x,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        });
+    }
     // "Then if Jor Kadeen's power is 4 or greater": with the +X/+X on it.
     if script::power_of(state, trig.source) + x >= 4 {
         effects.push(Effect::DrawCards { player: trig.controller, count: 1 });

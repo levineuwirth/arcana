@@ -56,9 +56,13 @@ fn attack_damage(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) 
         return Vec::new();
     };
     let equipped = ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You);
+    let amount = script::count_matching(state, &equipped, trig.controller);
+    if amount == 0 {
+        return Vec::new();
+    }
     vec![Effect::DealDamage {
         source: trig.source,
         target: DamageTarget::Player(defender),
-        amount: script::count_matching(state, &equipped, trig.controller),
+        amount,
     }]
 }
