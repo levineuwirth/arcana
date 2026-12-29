@@ -420,7 +420,7 @@ scenarios/cards/chandra-flameshaper.yaml	minus-four-rejects-invalid-divisions	un
 scenarios/cards/chandra-flameshaper.yaml	minus-four-requires-four-loyalty	unsupported	adapter	activate.divide
 scenarios/cards/chandra-flameshaper.yaml	minus-four-target-restrictions	unsupported	adapter	activate.divide
 scenarios/cards/chandra-flameshaper.yaml	plus-one-copied-enters-trigger-fires	fail	untriaged	step 3 expect: copy lacks haste
-scenarios/cards/chandra-flameshaper.yaml	plus-one-copied-enters-with-counters-works	fail	untriaged	step 2 expect: nothing fits copy: token: true, name: Heroes' Bane; tokens without a label: []
+scenarios/cards/chandra-flameshaper.yaml	plus-one-copied-enters-with-counters-works	fail	untriaged	step 3 expect: copy lacks haste
 scenarios/cards/chandra-flameshaper.yaml	plus-one-copies-printed-values-only	fail	untriaged	step 6 expect: copy lacks haste
 scenarios/cards/chandra-flameshaper.yaml	plus-one-copy-of-a-copy-preserves-copiable-values	fail	untriaged	step 5 expect: nothing fits first_copy: token: true, name: Bear Cub; tokens without a label: []
 scenarios/cards/chandra-flameshaper.yaml	plus-one-copy-of-a-token-uses-its-creation-characteristics	fail	untriaged	step 6 expect: copy lacks haste
@@ -2048,7 +2048,6 @@ scenarios/cards/selesnya-evangel.yaml	can-tap-summoning-sick-creature-to-pay-cos
 scenarios/cards/selesnya-evangel.yaml	summoning-sick-evangel-cannot-activate-until-next-turn	unsupported	adapter	activate.tap
 scenarios/cards/selesnya-guildgate.yaml	taps-for-green	unsupported	adapter	activate.mana
 scenarios/cards/selesnya-guildgate.yaml	taps-for-white	unsupported	adapter	activate.mana
-scenarios/cards/self-reflection.yaml	copy-uses-enters-with-abilities	fail	untriaged	step 2 expect: nothing fits copy: token: true, name: Heroes' Bane, controller: alice; tokens without a label: []
 scenarios/cards/self-reflection.yaml	flashback-from-graveyard-costs-four	unsupported	adapter	cast.using
 scenarios/cards/sengir-vampire.yaml	death-on-later-turn-does-not-trigger	fail	untriaged	step 7 expect: 1 on the stack, not 0
 scenarios/cards/sengir-vampire.yaml	dies-at-same-time-triggers-but-does-nothing	fail	untriaged	step 3 expect: 2 on the stack, not 1
@@ -3127,7 +3126,6 @@ scenarios/core/replacement-and-prevention.yaml	enters-with-and-enters-tapped-are
 scenarios/core/replacement-and-prevention.yaml	finite-prevention-shield-decrements-across-sequential-damage-events	unsupported	adapter	activate.x
 scenarios/core/replacement-and-prevention.yaml	instead-replacement-applies-once-per-effect-and-stacks-across-sources	fail	card	GAP in fdn/angel_of_vitality.rs: the life-gain replacement is left out
 scenarios/core/replacement-and-prevention.yaml	mass-prevention-shield-locks-in-creatures-at-resolution	fail	card	GAP in fut/samite_censer_bearer.rs: the ability does nothing
-scenarios/core/replacement-and-prevention.yaml	outer-event-replacement-applies-before-inner-entering-replacement	fail	untriaged	step 2 expect: nothing fits copy: token: true, name: Heroes' Bane; tokens without a label: []; alice's tokens are {}, not {"Heroes' Bane": 2}
 scenarios/core/replacement-and-prevention.yaml	replaced-event-never-happens-no-death-trigger	prompt	card	GAP in fdn/scorching_dragonfire.rs: "exile it instead" is left out
 scenarios/core/replacement-and-prevention.yaml	replacement-effect-must-exist-before-the-event-occurs	fail	card	GAP in fdn/dryad_militant.rs: the replacement is left out
 scenarios/core/sacrifice-triggers.yaml	activation-cost-sacrifice-trigger-above-ability-and-token-gone-via-sba	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "clue", targets: None, pay: Some(["p1", "p2"]), x: None })
