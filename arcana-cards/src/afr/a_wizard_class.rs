@@ -6,10 +6,8 @@
 //!   engine subsystem deferred.)
 //! Level 2 ({2}{U}): When this Class becomes level 2, draw two cards.
 //! Level 3 ({2}{U}): Whenever you draw a card, put a +1/+1 counter on target creature you control.
-//!   (GAP: per-level trigger gating not implemented — trigger fires regardless of level.)
 //!
 //! GAP: Level 1 "no maximum hand size" — continuous replacement effect, engine debt.
-//! GAP: Level 3 trigger fires regardless of level (level-gating engine debt).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -48,7 +46,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: 1,
             })
             // Level 3: Whenever you draw a card, put a +1/+1 counter on target creature you control.
-            // GAP: per-level ability gating not implemented — fires regardless of level.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::CardDrawn {
@@ -64,6 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: Some(ControllerConstraint::You),
                 }],
             })
+            .with_trigger_level(1, 3)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{U}: Level 2.".into(),
                 cost: ActivationCost {
@@ -136,8 +134,7 @@ fn level_up_to_3(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // Level 3 — no immediate effect beyond bumping the counter.
-    // The "whenever you draw a card" trigger (id: 1) activates once at level 3.
-    // GAP: per-level granted ability deferred (continuous-effect engine subsystem).
+    // The "whenever you draw a card" trigger (id: 1) is there from level 3 on.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,

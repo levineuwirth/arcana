@@ -12,10 +12,6 @@
 //!   requires querying last-known-information for counter presence, which is
 //!   not expressible via the standard `intervening_if` function pointer
 //!   without custom state access. Trigger omitted for Level 2.
-//! GAP: Level 3 "put a +1/+1 counter on each creature you control" requires
-//!   install-on-level-up but the per-level trigger install is engine debt.
-//!   Modeled as a separate triggered ability but without level-gating, which
-//!   will fire at all levels. The counter-on-each is expressed via ForEach.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -66,7 +62,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: vec![TargetRequirement::target_creature()],
             })
             // Level 3: Whenever you cast a spell, put a +1/+1 counter on each creature you control.
-            // GAP: this trigger fires at all levels (level-gating is engine debt).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SpellCast {
@@ -79,6 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(2, 3)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{W}: Level 2.".into(),
                 cost: ActivationCost {

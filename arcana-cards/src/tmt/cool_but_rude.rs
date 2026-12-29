@@ -7,8 +7,6 @@
 //! Level 3 ({1}{R}): When this Class becomes level 3, search your library for a card,
 //!   put it into your hand, shuffle, then discard a card at random.
 //!
-//! GAP: Level 2 "whenever you discard a card, deals 2 damage to each opponent" —
-//!   per-level trigger gating not implemented; trigger fires regardless of level.
 //! GAP: Level 3 "when this becomes level 3" — modeled as effect in level-up-to-3 activation.
 
 use arcana_core::actions::OptionalPaymentKind;
@@ -63,7 +61,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             // Level 2: Whenever you discard a card, deal 2 damage to each opponent.
-            // GAP: per-level ability gating not implemented — fires regardless of level.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CardDiscarded {
@@ -75,6 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(2, 2)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{R}: Level 2.".into(),
                 cost: ActivationCost {

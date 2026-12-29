@@ -81,6 +81,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(2, 2)
             // Level 3 trigger: when you attack → up to one target attacking creature gets +X/+X
             // GAP: "whenever one or more of your opponents are attacked" not modeled exactly;
             // approximated as "whenever a creature you control attacks".
@@ -101,6 +102,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     },
                 ],
             })
+            .with_trigger_level(3, 3)
             // Level 2 activation
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{G}: Level 2.".into(),

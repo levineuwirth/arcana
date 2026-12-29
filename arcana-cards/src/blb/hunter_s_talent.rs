@@ -85,6 +85,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
+            .with_trigger_level(2, 2)
             // Level 3: end step draw if power 4+
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
@@ -98,6 +99,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(3, 3)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}{G}: Level 2".into(),
                 cost: ActivationCost {

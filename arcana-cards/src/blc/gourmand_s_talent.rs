@@ -90,6 +90,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::OncePerTurn,
                 target_requirements: Vec::new(),
             })
+            .with_trigger_level(1, 2)
             // Level 3 trigger: when you gain life, counter all creatures
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
@@ -101,7 +102,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::OncePerTurn,
                 target_requirements: Vec::new(),
-            }),
+            })
+            .with_trigger_level(2, 3),
     )
 }
 

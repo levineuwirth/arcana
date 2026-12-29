@@ -8,13 +8,8 @@
 //! {4}{W}: Level 3 — When this Class becomes level 3, return target noncreature, nonland
 //!   permanent card from your graveyard to the battlefield.
 //!
-//! GAP: Level-2 trigger fires for any noncreature nonland permanent entering under your
-//!   control (no level-gating on triggers — fires regardless of level). Modeled as ZoneChange
-//!   trigger.
-//! GAP: Level-3 effect fires from level-up activation (not a separate "when becomes level 3"
-//!   event). Target is a noncreature nonland permanent in graveyard.
-//! GAP: per-level static abilities beyond counter placement are deferred
-//!   (continuous-effect engine subsystem).
+//! GAP: Level 2 "one or more ... enter" triggers once for each permanent of several that
+//!   enter together.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -28,7 +23,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -68,7 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // Level 2: activated ability (requires level >= 1)
+            // Level 2: activated ability
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{W}: Level 2.".into(),
                 cost: ActivationCost {
@@ -86,13 +81,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             // Level 2 trigger: whenever noncreature, nonland permanents you control enter,
             // put a +1/+1 counter on target creature you control.
-            // GAP: no level-gating on triggers — fires at any level.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::new()
-                        .without_types(TypeLine::CREATURE.into())
-                        .without_types(TypeLine::LAND.into())
+                        .without_types(TypeLine(TypeLine::CREATURE | TypeLine::LAND))
                         .controlled_by(ControllerConstraint::You),
                     from: None,
                     to: Zone::Battlefield,
@@ -109,8 +102,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            // Level 3: activated ability (requires level >= 2); returns target noncreature nonland
-            // permanent from graveyard.
+            .with_trigger_level(2, 2)
+            // Level 3: activated ability
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{4}{W}: Level 3.".into(),
                 cost: ActivationCost {
@@ -118,22 +111,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     class_level: Some(2),
                     ..ActivationCost::default()
                 },
-                target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Card {
-                        zone: Zone::Graveyard(0),
-                        filter: ObjectFilter::permanent()
-                            .without_types(TypeLine::CREATURE.into())
-                            .without_types(TypeLine::LAND.into()),
-                    },
-                    count: TargetCount::Exactly(1),
-                    controller: Some(ControllerConstraint::You),
-                }],
+                target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Battlefield,
                 is_instant_speed: false,
                 face_gate: None,
                 effect: level_up_to_3,
+            })
+            // "When this Class becomes level 3"
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 3,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Level),
+                    chapter: Some(3),
+                },
+                intervening_if: None,
+                effect: on_become_level_3,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Card {
+                        zone: Zone::Graveyard(0),
+                        filter: ObjectFilter::permanent()
+                            .without_types(TypeLine(TypeLine::CREATURE | TypeLine::LAND)),
+                    },
+                    count: TargetCount::Exactly(1),
+                    controller: Some(ControllerConstraint::You),
+                }],
             })
     )
 }
@@ -192,15 +198,20 @@ fn level_up_to_3(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects = vec![Effect::AddCounters {
+    vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,
         count: 1,
-    }];
-    if let Some(target) = ctx.targets.targets.first() {
-        if let TargetChoice::Object(id) = target {
-            effects.push(Effect::ReturnFromGraveyardToBattlefield { target: *id });
-        }
-    }
-    effects
+    }]
+}
+
+/// "When this Class becomes level 3, return target noncreature, nonland permanent
+/// card from your graveyard to the battlefield."
+fn on_become_level_3(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
 }

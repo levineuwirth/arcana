@@ -11,10 +11,6 @@
 //!   (Modeled as a triggered ability on CounterAdded to Level 2.)
 //!
 //! Level 3 ({4}{U}): Whenever you draw a card, put a +1/+1 counter on target creature you control.
-//!   GAP: Level 3 "Whenever you draw a card" is a triggered ability that should only fire
-//!        while the Class is at level 3; the engine installs all TriggeredAbilityDefs
-//!        unconditionally on the CardDefinition. Modeled without level gate as closest
-//!        approximation (will fire from level 1 onward).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -106,7 +102,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             // Level 3 "whenever you draw a card, put a +1/+1 counter on target creature you control":
-            // GAP: fires from level 1 onward (no level-gate on TriggeredAbilityDef).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CardDrawn {
@@ -123,7 +118,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
-            }),
+            })
+            .with_trigger_level(2, 3),
     )
 }
 
@@ -148,7 +144,6 @@ fn level_up_to_3(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: level-3 "whenever you draw a card" ability is not gated; fires from registration.
     vec![Effect::AddCounters {
         target: ctx.source,
         kind: CounterKind::Level,

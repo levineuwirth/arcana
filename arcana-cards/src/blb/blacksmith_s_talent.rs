@@ -93,6 +93,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![equip_target, creature_target],
             })
+            .with_trigger_level(2, 2)
             // Level 2 activation
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{R}: Level 2".into(),
