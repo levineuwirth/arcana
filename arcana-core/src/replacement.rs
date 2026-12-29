@@ -759,8 +759,11 @@ impl GameState {
         if count == 0 { return None; }
         let mut current = ReplacementEvent::PlaceCounters { target, kind, count };
         let mut used: crate::collections::HashSet<u64> = crate::collections::HashSet::default();
+        // A Class that gains a level gets no counter.
+        let is_level = matches!(target, CounterTarget::Object(id)
+            if self.objects.get(id).is_some_and(|o| o.is_class_level(kind)));
 
-        loop {
+        while !is_level {
             let candidates: Vec<u64> = self.replacement_effects.iter()
                 .filter(|e| {
                     if used.contains(&e.id) || self.is_replacement_suppressed(e) { return false; }

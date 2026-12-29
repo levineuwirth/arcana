@@ -73,7 +73,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}{U}: Level 2. When this Class becomes level 2, return up to two target artifact cards from your graveyard to your hand.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{U}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 1)),
+                    class_level: Some(1),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement {
@@ -97,7 +97,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{4}{U}: Level 3.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{4}{U}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 2)),
+                    class_level: Some(2),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],

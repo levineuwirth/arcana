@@ -3891,6 +3891,7 @@ impl TokenDefinition {
             keywords: self.keywords.clone(),
             is_aura: false,
             is_fortification: false,
+            is_class: false,
             // Tokens are never Sagas.
             saga_final_chapter: None,
             lost_printed_abilities: false,
@@ -4362,8 +4363,9 @@ fn proliferate(state: &mut GameState) {
     let targets: Vec<(ObjectId, Vec<CounterKind>)> = state.objects
         .objects_in_zone(Zone::Battlefield)
         .filter_map(|o| {
-            if o.counters.is_empty() { return None; }
-            let mut kinds: Vec<CounterKind> = o.counters.keys().copied().collect();
+            let mut kinds: Vec<CounterKind> = o.counters.keys().copied()
+                .filter(|&kind| !o.is_class_level(kind)).collect();
+            if kinds.is_empty() { return None; }
             // Deterministic order so triggers replay identically.
             kinds.sort_by_key(|k| format!("{:?}", k));
             Some((o.id, kinds))

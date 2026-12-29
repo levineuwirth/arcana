@@ -774,9 +774,21 @@ impl GameObject {
         self.count_counters(kind) > 0
     }
 
+    /// Is what this object keeps as counters of `kind` its level as a Class?
+    /// A level is a designation and not a counter (CR 717.2b, 717.4), so
+    /// nothing that counts, adds, multiplies or removes counters is about it.
+    pub fn is_class_level(&self, kind: CounterKind) -> bool {
+        kind == CounterKind::Level && self.characteristics.is_class
+    }
+
+    /// The level of this object as a Class: 1 if it has none (CR 717.2d).
+    pub fn class_level(&self) -> u32 {
+        self.count_counters(CounterKind::Level).max(1)
+    }
+
     /// Is there a counter of any kind on this object?
     pub fn has_any_counter(&self) -> bool {
-        self.counters.values().any(|&n| n > 0)
+        self.counters.iter().any(|(&kind, &n)| n > 0 && !self.is_class_level(kind))
     }
 
     /// Add `count` counters of `kind`. No-op if `count == 0`.
@@ -787,9 +799,9 @@ impl GameObject {
 
     /// Remove up to `count` counters of `kind`. Returns the number actually
     /// removed, capped at the current count. The entry is evicted when its
-    /// count drops to zero.
+    /// count drops to zero. A Class's level stays as it is.
     pub fn remove_counters(&mut self, kind: CounterKind, count: u32) -> u32 {
-        if count == 0 { return 0; }
+        if count == 0 || self.is_class_level(kind) { return 0; }
         match self.counters.get_mut(&kind) {
             Some(n) => {
                 let removed = (*n).min(count);
@@ -1004,6 +1016,12 @@ pub struct Characteristics {
     /// (must be on a creature) without walking the interner.
     #[serde(default)]
     pub is_fortification: bool,
+    /// Do this object's subtypes include "Class"? Set by
+    /// [`crate::registry::CardRegistry::register`] like [`Self::is_aura`].
+    /// Its level is kept as [`CounterKind::Level`], but is no counter: see
+    /// [`GameObject::is_class_level`].
+    #[serde(default)]
+    pub is_class: bool,
     /// CR 715.2d — a Saga's final chapter number: the greatest among the
     /// chapter abilities this face has. `None` for a face that is no Saga or
     /// has none. Set by [`crate::registry::CardRegistry::register`] on each
@@ -1237,6 +1255,7 @@ mod tests {
             keywords: vec![],
             is_aura: false,
             is_fortification: false,
+            is_class: false,
             saga_final_chapter: None,
             every_creature_type: false,
             lost_printed_abilities: false,

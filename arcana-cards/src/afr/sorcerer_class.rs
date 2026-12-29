@@ -61,12 +61,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // Level 2: {U}{R} — requires level 1 (min_self_counters = 1)
+            // Level 2: {U}{R} — requires level 1
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{U}{R}: Level 2.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{U}{R}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 1)),
+                    class_level: Some(1),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],
@@ -77,12 +77,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: level_up_to_2,
             })
-            // Level 3: {3}{U}{R} — requires level 2 (min_self_counters = 2)
+            // Level 3: {3}{U}{R} — requires level 2
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{U}{R}: Level 3.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{U}{R}").unwrap(),
-                    min_self_counters: Some((CounterKind::Level, 2)),
+                    class_level: Some(2),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],

@@ -32,8 +32,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 intervening_if: None, effect: combat_counter, trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement { filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::You)), count: TargetCount::Exactly(1), controller: None }],
             })
-            .with_activated_ability(ActivatedAbilityDef { text: "{G}: Level 2.".into(), cost: ActivationCost { mana_cost: ManaCost::parse("{G}").unwrap(), min_self_counters: Some((CounterKind::Level, 1)), ..ActivationCost::default() }, target_requirements: vec![], is_mana_ability: false, is_loyalty_ability: false, activation_zone: ActivationZone::Battlefield, is_instant_speed: false, face_gate: None, effect: level_up_to_2 })
-            .with_activated_ability(ActivatedAbilityDef { text: "{3}{G}: Level 3.".into(), cost: ActivationCost { mana_cost: ManaCost::parse("{3}{G}").unwrap(), min_self_counters: Some((CounterKind::Level, 2)), ..ActivationCost::default() }, target_requirements: vec![], is_mana_ability: false, is_loyalty_ability: false, activation_zone: ActivationZone::Battlefield, is_instant_speed: false, face_gate: None, effect: level_up_to_3 }),
+            .with_activated_ability(ActivatedAbilityDef { text: "{G}: Level 2.".into(), cost: ActivationCost { mana_cost: ManaCost::parse("{G}").unwrap(), class_level: Some(1), ..ActivationCost::default() }, target_requirements: vec![], is_mana_ability: false, is_loyalty_ability: false, activation_zone: ActivationZone::Battlefield, is_instant_speed: false, face_gate: None, effect: level_up_to_2 })
+            .with_activated_ability(ActivatedAbilityDef { text: "{3}{G}: Level 3.".into(), cost: ActivationCost { mana_cost: ManaCost::parse("{3}{G}").unwrap(), class_level: Some(2), ..ActivationCost::default() }, target_requirements: vec![], is_mana_ability: false, is_loyalty_ability: false, activation_zone: ActivationZone::Battlefield, is_instant_speed: false, face_gate: None, effect: level_up_to_3 }),
     )
 }
 

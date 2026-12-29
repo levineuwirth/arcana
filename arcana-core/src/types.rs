@@ -690,8 +690,9 @@ pub enum CounterKind {
     Stun,
     Lore,
     Defense,
-    /// CR 717.5 — Class enchantment level counter. Starts at 1 on
-    /// ETB (CR 717.3); each "{cost}: Level N+1" activation adds one.
+    /// A level counter (CR 711). A Class's level is kept here too, though it
+    /// is no counter (CR 717.4): 1 as it enters, and one more for each level
+    /// gained. See [`crate::objects::GameObject::is_class_level`].
     Level,
     /// Extensible for set-specific counters (e.g. "verse", "wish").
     Named(SmallString),
