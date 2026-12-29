@@ -4,9 +4,6 @@
 //!
 //! Front face: Creature — Human Cleric, {3}{W}, 3/3.
 //! At the beginning of your end step, if this creature is equipped, transform it.
-//! GAP: Intervening-if "if this creature is equipped" not expressible as intervening_if fn
-//! pointer without state access to check attached Equipment. Trigger fires unconditionally
-//! each end step (human will need to act manually).
 //!
 //! Back face: Creature — Human Cleric.
 //! When this creature transforms into Lunarch Inquisitors, you may exile another target
@@ -14,8 +11,9 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -24,7 +22,7 @@ use arcana_core::triggers::{
     ControllerConstraint, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -71,14 +69,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_transform_back(back)
             // At the beginning of your end step, if equipped, transform.
-            // GAP: intervening-if "if equipped" not expressible; fires unconditionally.
+            // The front face's.
+            .with_trigger_face_gate(1, 0)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::StepBegins {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: None,
+                intervening_if: Some(if_equipped),
                 effect: end_step_transform,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -102,6 +101,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
+}
+
+fn if_equipped(state: &GameState, source: ObjectId, _you: PlayerId, _reg: &CardRegistry) -> bool {
+    script::matches_filter(state, source, &ObjectFilter::this_object().equipped(), source)
 }
 
 fn end_step_transform(

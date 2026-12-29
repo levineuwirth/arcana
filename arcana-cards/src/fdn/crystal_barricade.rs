@@ -5,14 +5,16 @@
 //! "Prevent all noncombat damage that would be dealt to other creatures you
 //! control."
 //!
-//! Defender is a base keyword. The "you have hexproof" player-static and the
-//! board-wide noncombat-damage prevention static both have no triggered/
-//! activated form expressible in this class — GAP'd.
+//! Defender is a base keyword. "You have hexproof" is left out (GAP).
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,7 +36,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // GAP: static "You have hexproof" (player-level static keyword grant).
-    // GAP: static "Prevent all noncombat damage to other creatures you control"
-    // (continuous board-wide prevention replacement).
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+        source: NULL_OBJECT_ID,
+        id: 0,
+        condition: ReplacementCondition::WouldDealDamage {
+            source_filter: ObjectFilter::default(),
+            target_filter: TargetFilter::Permanent(
+                ObjectFilter::creature()
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
+            ),
+            combat: Some(false),
+        },
+        kind: ReplacementKind::PreventAllDamage,
+        is_self_replacement: false,
+        duration: ReplacementDuration::WhileSourceOnBattlefield,
+        state_gate: None,
+    }))
 }

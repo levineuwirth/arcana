@@ -2,25 +2,24 @@
 // SPDX-License-Identifier: MIT
 //! The Wanderer — `{3}{W}` legendary planeswalker, starting loyalty 5.
 //!
-//! Static: Prevent all noncombat damage that would be dealt to you and
-//!   other permanents you control (static prevention, no loyalty cost —
-//!   not a loyalty ability — GAP).
+//! Prevent all noncombat damage that would be dealt to you and other
+//! permanents you control.
 //! −2: Exile target creature with power 4 or greater.
-//!
-//! Scope: the −2 ability is fully expressed (exile a power-4-or-greater
-//! creature). The static noncombat-damage prevention has no loyalty cost
-//! and no demonstrated targeted-static-prevention Effect — noted GAP.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, SupertypeSet, TypeLine};
 
@@ -37,13 +36,43 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Prevent all noncombat damage to you and your permanents" static
-    // ability has no loyalty cost and no demonstrated prevention Effect.
 
     let power_four = ObjectFilter::creature().with_min_power(4);
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_replacements(vec![
+                ReplacementEffect {
+                    source: NULL_OBJECT_ID,
+                    id: 0,
+                    condition: ReplacementCondition::WouldDealDamage {
+                        source_filter: ObjectFilter::default(),
+                        target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
+                        combat: Some(false),
+                    },
+                    kind: ReplacementKind::PreventAllDamage,
+                    is_self_replacement: false,
+                    duration: ReplacementDuration::WhileSourceOnBattlefield,
+                    state_gate: None,
+                },
+                ReplacementEffect {
+                    source: NULL_OBJECT_ID,
+                    id: 0,
+                    condition: ReplacementCondition::WouldDealDamage {
+                        source_filter: ObjectFilter::default(),
+                        target_filter: TargetFilter::Permanent(
+                            ObjectFilter::permanent()
+                                .controlled_by(ControllerConstraint::You)
+                                .excluding_source(),
+                        ),
+                        combat: Some(false),
+                    },
+                    kind: ReplacementKind::PreventAllDamage,
+                    is_self_replacement: false,
+                    duration: ReplacementDuration::WhileSourceOnBattlefield,
+                    state_gate: None,
+                },
+            ])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "−2: Exile target creature with power 4 or greater.".into(),
                 cost: ActivationCost {

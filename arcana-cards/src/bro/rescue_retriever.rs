@@ -9,16 +9,18 @@
 //! control.
 //!
 //! Flash is a base keyword. The ETB counter clause is emitted via ForEach over
-//! the Soldiers you control (self excluded). The final line is a STATIC
-//! continuous prevention (no trigger word, no cost) — it is GAP'd.
+//! the Soldiers you control (self excluded).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -42,14 +44,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
         keywords: vec![KeywordAbility::Flash],
-        // GAP: static "Prevent all damage that would be dealt to other
-        // attacking Soldiers you control" — a continuous static prevention
-        // (no trigger word, no cost); not expressible as a triggered ability.
         ..Default::default()
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+            source: NULL_OBJECT_ID,
+            id: 0,
+            condition: ReplacementCondition::WouldDealDamage {
+                source_filter: ObjectFilter::default(),
+                target_filter: TargetFilter::Permanent(
+                    ObjectFilter::creature()
+                        .with_subtypes_any(vec![soldier])
+                        .attacking_only()
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
+                ),
+                combat: None,
+            },
+            kind: ReplacementKind::PreventAllDamage,
+            is_self_replacement: false,
+            duration: ReplacementDuration::WhileSourceOnBattlefield,
+            state_gate: None,
+        }).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,

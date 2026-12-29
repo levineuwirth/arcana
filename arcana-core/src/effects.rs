@@ -4558,7 +4558,7 @@ fn token_multiplier(state: &GameState, first: ObjectId) -> u64 {
             if let Some(gate) = e.state_gate {
                 if !gate(state, e.source, src_ctrl) { return None; }
             }
-            e.condition.matches(&event, src_ctrl, state).then_some(m as u64)
+            e.condition.matches(&event, e.source, src_ctrl, state).then_some(m as u64)
         })
         .fold(1u64, u64::saturating_mul)
         .min(64)

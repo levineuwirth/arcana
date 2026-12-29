@@ -5,8 +5,9 @@
 //! Whenever an equipped creature you control dies, draw a card.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
@@ -37,17 +38,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP (static): "Equipped creatures you control get +1/+1" — a static
-    // continuous anthem filtered on the "equipped" status; no expressible
-    // representation here.
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
+                1, 1,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // "an equipped creature you control dies" — the "equipped" status is
-            // not an available ObjectFilter predicate (see GAP); modeled as
-            // "a creature you control dies", which over-fires.
+            // Equipped as it died.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },
@@ -61,8 +64,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn draw_a_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: the "equipped" qualifier on the dying creature is not expressible in
-    // the ObjectFilter — this draws for any creature you control that dies.
     vec![Effect::DrawCards {
         player: trig.controller,
         count: 1,

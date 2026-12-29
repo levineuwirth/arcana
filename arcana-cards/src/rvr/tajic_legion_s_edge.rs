@@ -8,20 +8,22 @@
 //! control.
 //! {R}{W}: Tajic gains first strike until end of turn.
 //!
-//! Haste and Mentor are base keywords. The "prevent all noncombat damage to
-//! other creatures you control" line is a STATIC continuous prevention (no
-//! trigger word, no cost) — GAP'd. The `{R}{W}` activation grants first strike
-//! to self.
+//! Haste and Mentor are base keywords. The `{R}{W}` activation grants first
+//! strike to self.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,13 +44,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
         keywords: vec![KeywordAbility::Mentor, KeywordAbility::Haste],
-        // GAP: static "Prevent all noncombat damage that would be dealt to other
-        // creatures you control" — continuous prevention; not expressible here.
         ..Default::default()
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+            source: NULL_OBJECT_ID,
+            id: 0,
+            condition: ReplacementCondition::WouldDealDamage {
+                source_filter: ObjectFilter::default(),
+                target_filter: TargetFilter::Permanent(
+                    ObjectFilter::creature()
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
+                ),
+                combat: Some(false),
+            },
+            kind: ReplacementKind::PreventAllDamage,
+            is_self_replacement: false,
+            duration: ReplacementDuration::WhileSourceOnBattlefield,
+            state_gate: None,
+        }).with_activated_ability(ActivatedAbilityDef {
             text: "{R}{W}: Tajic gains first strike until end of turn.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{R}{W}").expect("valid cost"),

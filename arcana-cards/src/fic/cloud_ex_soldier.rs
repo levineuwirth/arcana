@@ -8,9 +8,7 @@
 //!   it." — ETB trigger; attach the chosen Equipment to Cloud.
 //! * "Whenever Cloud attacks, draw a card for each equipped attacking
 //!   creature you control. Then if Cloud has power 7 or greater, create two
-//!   Treasure tokens." — attack trigger. The draw count requires an
-//!   "equipped" filter predicate that doesn't exist (GAP the draw); the
-//!   power-7 Treasure clause is computed at resolution.
+//!   Treasure tokens."
 
 use arcana_core::effects::{CommodityToken, Effect};
 use arcana_core::mana::ManaCost;
@@ -103,18 +101,19 @@ fn attack_treasures(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "draw a card for each equipped attacking creature you control" —
-    // there is no "equipped" filter predicate to count equipped creatures.
-    //
+    let equipped = ObjectFilter::creature().attacking_only().equipped().controlled_by(ControllerConstraint::You);
+    let mut effects = Vec::new();
+    let count = script::count_matching(state, &equipped, trig.controller);
+    if count > 0 {
+        effects.push(Effect::DrawCards { player: trig.controller, count });
+    }
     // "Then if Cloud has power 7 or greater, create two Treasure tokens."
-    let power = script::power_of(state, trig.source);
-    if power >= 7 {
-        vec![Effect::CreateCommodityToken {
+    if script::power_of(state, trig.source) >= 7 {
+        effects.push(Effect::CreateCommodityToken {
             controller: trig.controller,
             kind: CommodityToken::Treasure,
             count: 2,
-        }]
-    } else {
-        Vec::new()
+        });
     }
+    effects
 }

@@ -5,20 +5,20 @@
 //! Vigilance, deathtouch, haste.
 //! Questing Beast can't be blocked by creatures with power 2 or less. (static — GAP)
 //! Combat damage that would be dealt by creatures you control can't be
-//! prevented. (static — GAP)
+//! prevented.
 //! Whenever Questing Beast deals combat damage to an opponent, it deals
 //! that much damage to target planeswalker that player controls.
 //!
 //! Three keywords (base characteristics) plus a combat-damage trigger.
-//! The two static lines (a block restriction and an unpreventable-
-//! damage replacement) have no trigger word or activation cost and are
-//! not expressible with the triggered/activated primitives — GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -55,10 +55,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: static "can't be blocked by creatures with power 2 or less"
     // — a conditional block restriction (pure static, no trigger/cost).
-    // GAP: static "combat damage dealt by creatures you control can't be
-    // prevented" — a board-wide replacement modifier (pure static).
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+            source: NULL_OBJECT_ID,
+            id: 0,
+            condition: ReplacementCondition::WouldDealDamage {
+                source_filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                target_filter: TargetFilter::AnyTarget,
+                combat: Some(true),
+            },
+            kind: ReplacementKind::DamageCantBePrevented,
+            is_self_replacement: false,
+            duration: ReplacementDuration::WhileSourceOnBattlefield,
+            state_gate: None,
+        }).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::DamageDealt {
                 source_filter: ObjectFilter::this_object(),

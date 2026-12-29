@@ -5,19 +5,23 @@
 //! Oracle:
 //! * First strike
 //! * Prevent all combat damage that would be dealt by blocking creatures
-//!   that are tapped. (GAP — a pure static prevention with no expressible
-//!   trigger/activated wrapper.)
+//!   that are tapped.
 //! * {1}{W}: Tap target creature blocking New Master of Arms.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
 };
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -28,9 +32,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(soldier);
 
-    // GAP: "Prevent all combat damage that would be dealt by blocking
-    // creatures that are tapped" — pure static prevention, not a
-    // triggered/activated ability.
 
     let chars = Characteristics {
         name,
@@ -45,7 +46,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+            source: NULL_OBJECT_ID,
+            id: 0,
+            condition: ReplacementCondition::WouldDealDamage {
+                source_filter: ObjectFilter::creature().blocking_only().tapped_only(),
+                target_filter: TargetFilter::AnyTarget,
+                combat: Some(true),
+            },
+            kind: ReplacementKind::PreventAllDamage,
+            is_self_replacement: false,
+            duration: ReplacementDuration::WhileSourceOnBattlefield,
+            state_gate: None,
+        }).with_activated_ability(ActivatedAbilityDef {
             text: "{1}{W}: Tap target creature blocking New Master of Arms.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{1}{W}").expect("valid cost"),

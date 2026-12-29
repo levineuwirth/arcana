@@ -13560,7 +13560,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmr::eyeblight_assassin::register(reg); n += 1;
     crate::cmr::howling_golem::register(reg); n += 1;
     crate::cmr::scholar_of_the_ages::register(reg); n += 1;
-    crate::cmr::reyav_master_smith::register(reg); n += 1;
+    readers.push(crate::cmr::reyav_master_smith::register(reg)); n += 1;
     crate::cmr::scourge_of_fleets::register(reg); n += 1;
     crate::cmr::valakut_invoker::register(reg); n += 1;
     crate::cmr::defiant_salvager::register(reg); n += 1;
@@ -15646,7 +15646,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::fin::stiltzkin_moogle_merchant::register(reg); n += 1;
     crate::fin::demon_wall::register(reg); n += 1;
     crate::fin::il_mheg_pixie::register(reg); n += 1;
-    crate::fin::barret_wallace::register(reg); n += 1;
+    readers.push(crate::fin::barret_wallace::register(reg)); n += 1;
     crate::fin::noctis_prince_of_lucis::register(reg); n += 1;
     crate::fin::black_waltz_no_3::register(reg); n += 1;
     crate::fin::rook_turret::register(reg); n += 1;

@@ -838,6 +838,11 @@ pub struct ObjectFilter {
     /// blocking, so every variant except `NotAttacking` matches no
     /// object.
     pub combat_status: Option<CombatStatusFilter>,
+    /// What must be attached to the object: "equipped creatures you
+    /// control", "a creature that's enchanted or equipped". Read from
+    /// [`GameObject::attachments`] each time it is asked, whoever controls
+    /// the attachment.
+    pub attached: Option<AttachedFilter>,
     pub controller: Option<ControllerConstraint>,
     pub cmc_condition: Option<CmcCondition>,
     pub power_condition: Option<PtCondition>,
@@ -890,7 +895,7 @@ impl ObjectFilter {
             exclude_source: _, permanent_card: _, only_source,
             types, types_any, not_types, colors, not_colors, tapped,
             subtypes, subtypes_any, not_subtypes, supertypes, not_supertypes,
-            keywords, keywords_any, not_keywords, keyword_kind, combat_status, controller,
+            keywords, keywords_any, not_keywords, keyword_kind, combat_status, attached, controller,
             cmc_condition, power_condition, toughness_condition, pt_compare,
             is_double_faced, name, not_name, not_object, is_token, has_counter,
             any_counter, is_commander, custom,
@@ -901,7 +906,7 @@ impl ObjectFilter {
             && supertypes.is_none() && not_supertypes.is_none()
             && keywords.is_none() && keywords_any.is_none() && not_keywords.is_none()
             && keyword_kind.is_none()
-            && combat_status.is_none() && controller.is_none()
+            && combat_status.is_none() && attached.is_none() && controller.is_none()
             && cmc_condition.is_none() && power_condition.is_none()
             && toughness_condition.is_none() && pt_compare.is_none()
             && is_double_faced.is_none() && name.is_none() && not_name.is_none()
@@ -1146,6 +1151,22 @@ impl ObjectFilter {
     /// Builder: only *blocked* attackers ("target blocked creature").
     pub fn blocked_only(mut self) -> Self {
         self.combat_status = Some(CombatStatusFilter::Blocked);
+        self
+    }
+    /// Builder: only what an Equipment is attached to ("equipped creatures
+    /// you control" = `creature().equipped().controlled_by(You)`).
+    pub fn equipped(mut self) -> Self {
+        self.attached = Some(AttachedFilter::Equipment);
+        self
+    }
+    /// Builder: only what an Aura is attached to ("enchanted creatures").
+    pub fn enchanted(mut self) -> Self {
+        self.attached = Some(AttachedFilter::Aura);
+        self
+    }
+    /// Builder: "that's enchanted or equipped".
+    pub fn enchanted_or_equipped(mut self) -> Self {
+        self.attached = Some(AttachedFilter::AuraOrEquipment);
         self
     }
     /// Builder: a permanent of the commodity's artifact type ("sacrifice a
@@ -1436,6 +1457,11 @@ impl ObjectFilter {
             }
         }
 
+        // --- what is attached to it ---
+        if self.attached.is_some_and(|what| !what.is_on(obj, state)) {
+            return false;
+        }
+
         // --- controller ---
         if let Some(ctrl) = &self.controller {
             if !ctrl.matches(obj.controller, source_controller) {
@@ -1563,6 +1589,39 @@ pub enum CombatStatusFilter {
     /// "whenever a creature you control becomes blocked" effects that
     /// read state. Distinct from `Blocking`, which is the blocker side.
     Blocked,
+}
+
+// =============================================================================
+// Attachments
+// =============================================================================
+
+/// What is attached to an object, for [`ObjectFilter::attached`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AttachedFilter {
+    /// "Equipped" (CR 301.5).
+    Equipment,
+    /// "Enchanted" (CR 303.4).
+    Aura,
+    /// "Enchanted or equipped".
+    AuraOrEquipment,
+}
+
+impl AttachedFilter {
+    /// Is such an attachment on `obj` now? For an object that has left, on it
+    /// as it left, whether or not the attachment has left too. What an
+    /// attachment is comes from its own characteristics, as it does for the
+    /// state-based actions, and never from the layers, so a continuous
+    /// effect's filter may ask.
+    pub(crate) fn is_on(self, obj: &GameObject, state: &GameState) -> bool {
+        obj.attachments.iter().filter_map(|&id| state.object_or_lki(id)).any(|a| {
+            let (equipment, aura) = (crate::sba::is_equipment(a), a.characteristics.is_aura);
+            match self {
+                Self::Equipment => equipment,
+                Self::Aura => aura,
+                Self::AuraOrEquipment => equipment || aura,
+            }
+        })
+    }
 }
 
 // =============================================================================
@@ -2106,6 +2165,48 @@ mod tests {
             ..Default::default()
         };
         assert!(!f.matches(s.objects.get(id).unwrap(), &s, 0));
+    }
+
+    #[test]
+    fn attached_filters_ask_what_is_attached_now() {
+        use crate::layers::{ContinuousEffect, Duration};
+        let mut s = GameState::new(2, 0);
+        let put = |s: &mut GameState, types: u16, is_aura: bool| {
+            let id = s.allocate_object_id();
+            let chars = Characteristics {
+                types: TypeLine(types), is_aura,
+                power: Some(crate::types::PtValue::Fixed(1)), toughness: Some(crate::types::PtValue::Fixed(1)),
+                ..Default::default()
+            };
+            s.objects.insert(GameObject::new(id, 0, Zone::Battlefield, 0, chars));
+            id
+        };
+        let [host, other] = [0, 1].map(|_| put(&mut s, TypeLine::CREATURE, false));
+        let equipment = put(&mut s, TypeLine::ARTIFACT, false);
+        let aura = put(&mut s, TypeLine::ENCHANTMENT, true);
+        s.add_continuous_effect(ContinuousEffect::pump(host, host, 1, 0, Duration::WhileSourceEquipped));
+        let on = |s: &mut GameState, attachment: ObjectId, to: Option<ObjectId>| {
+            for id in [host, other] { s.objects.get_mut(id).unwrap().attachments.retain(|&a| a != attachment); }
+            s.objects.get_mut(attachment).unwrap().attached_to = to;
+            if let Some(id) = to { s.objects.get_mut(id).unwrap().attachments.push(attachment); }
+        };
+        // Equipped, enchanted, either; and the pump that lasts while it is equipped.
+        let asks = |s: &GameState, id: ObjectId| {
+            let is = |f: ObjectFilter| f.matches(s.objects.get(id).unwrap(), s, 0);
+            (is(ObjectFilter::creature().equipped()), is(ObjectFilter::creature().enchanted()),
+                is(ObjectFilter::creature().enchanted_or_equipped()), s.computed_power(id))
+        };
+        assert_eq!(asks(&s, host), (false, false, false, Some(1)));
+        on(&mut s, aura, Some(host));
+        assert_eq!(asks(&s, host), (false, true, true, Some(1)));
+        on(&mut s, equipment, Some(host));
+        assert_eq!(asks(&s, host), (true, true, true, Some(2)));
+        on(&mut s, equipment, Some(other));
+        assert_eq!(asks(&s, host), (false, true, true, Some(1)));
+        assert_eq!(asks(&s, other), (true, false, true, Some(1)));
+        on(&mut s, equipment, None);
+        assert_eq!(asks(&s, other), (false, false, false, Some(1)));
+        assert!(!ObjectFilter::default().equipped().is_unconstrained());
     }
 
     #[test]

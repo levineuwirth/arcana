@@ -3,17 +3,15 @@
 //! Seraph of the Sword — `{3}{W}` 3/3 Angel.
 //! Flying.
 //! Prevent all combat damage that would be dealt to this creature.
-//!
-//! The keyword line (Flying) is a base characteristic. The combat-
-//! damage-prevention clause is a STATIC replacement effect on the
-//! creature itself (CR 614); there is no triggered/activated form, and
-//! `Effect::PreventDamageFrom` cannot express "to THIS creature only,
-//! combat damage only" — so that ability is GAP'd.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,8 +32,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static replacement "Prevent all combat damage that would be
-    // dealt to this creature" — no Effect can express a self-scoped,
-    // combat-only prevention shield as a continuous static ability.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+        source: NULL_OBJECT_ID,
+        id: 0,
+        condition: ReplacementCondition::WouldDealDamage {
+            source_filter: ObjectFilter::default(),
+            target_filter: TargetFilter::Permanent(ObjectFilter::this_object()),
+            combat: Some(true),
+        },
+        kind: ReplacementKind::PreventAllDamage,
+        is_self_replacement: false,
+        duration: ReplacementDuration::WhileSourceOnBattlefield,
+        state_gate: None,
+    }))
 }

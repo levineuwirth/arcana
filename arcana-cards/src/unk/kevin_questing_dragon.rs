@@ -4,14 +4,18 @@
 //! "Kevin can't be countered" — GAP (no can't-be-countered effect).
 //! Devour 2, Flying, Mountainwalk, Rampage 2, Bushido 2, Trample
 //!  (trample "over planeswalkers" modeled as plain Trample).
-//! "Damage can't be prevented." / "Players can't gain life." — GAP (statics).
+//! "Damage can't be prevented." / "Players can't gain life." — the second is
+//!  left out (GAP).
 //! "Whenever Kevin deals combat damage to a player, gain control of target
 //!  land that player controls. Untap it."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
@@ -30,8 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(dragon);
     let mountain = reg.interner_mut().intern("Mountain");
 
-    // GAP (statics): "Kevin can't be countered", "Damage can't be prevented",
-    // "Players can't gain life" — none expressible as base characteristics.
+    // GAP (statics): "Kevin can't be countered", "Players can't gain life".
 
     let chars = Characteristics {
         name,
@@ -55,6 +58,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldDealDamage {
+                    source_filter: ObjectFilter::default(),
+                    target_filter: TargetFilter::AnyTarget,
+                    combat: None,
+                },
+                kind: ReplacementKind::DamageCantBePrevented,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: None,
+            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::DamageDealt {

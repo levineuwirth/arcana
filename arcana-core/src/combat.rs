@@ -499,7 +499,11 @@ impl GameState {
             let source_is_spell = self.object_or_lki(source)
                 .is_some_and(|o| o.zone == crate::zones::Zone::Stack);
             if let Some(src_chars) = self.damage_source_view(source) {
-                if self.is_protected_from_source(target_id, &src_chars, source_is_spell) {
+                if self.is_protected_from_source(target_id, &src_chars, source_is_spell)
+                    && !self.damage_cant_be_prevented(&crate::replacement::ReplacementEvent::Damage {
+                        source, target, amount, is_combat,
+                    })
+                {
                     return;
                 }
             }

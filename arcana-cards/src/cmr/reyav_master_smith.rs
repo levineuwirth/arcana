@@ -3,11 +3,6 @@
 //! Reyav, Master Smith — `{R}{W}` 2/2 Legendary Dwarf Artificer.
 //! "Whenever a creature you control that's enchanted or equipped
 //! attacks, that creature gains double strike until end of turn."
-//!
-//! GAP: trigger condition "whenever a creature you control that's
-//! enchanted or equipped attacks" — no catalog variant for
-//! CreatureAttacks with an enchanted/equipped constraint. Using
-//! CreatureAttacks with controller filter as closest match.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -45,11 +40,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "creature you control that's enchanted or equipped attacks";
-                // no CreatureAttacks filter for enchanted/equipped state. Using
-                // CreatureAttacks with controller constraint as closest match.
                 trigger_condition: TriggerCondition::CreatureAttacks {
                     filter: ObjectFilter::creature()
+                        .enchanted_or_equipped()
                         .controlled_by(ControllerConstraint::You),
                 },
                 intervening_if: None,
@@ -66,8 +59,11 @@ fn on_creature_attacks(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
+    let Some(attacker) = trig.attacking_creature() else {
+        return Vec::new();
+    };
     vec![Effect::GrantKeyword {
-        target: trig.source,
+        target: attacker,
         keyword: KeywordAbility::DoubleStrike,
         duration: Duration::EndOfTurn,
     }]

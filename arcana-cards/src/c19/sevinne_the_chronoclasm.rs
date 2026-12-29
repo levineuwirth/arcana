@@ -10,13 +10,14 @@
 //! the triggering spell's stack object id.
 
 use arcana_core::effects::Effect;
-use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::replacement::ReplacementDuration;
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,17 +46,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // "Prevent all damage that would be dealt to Sevinne." — a static
-            // self-prevention; established at ETB via a replacement effect that
-            // prevents all damage to this creature.
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: prevent_self_damage,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldDealDamage {
+                    source_filter: ObjectFilter::default(),
+                    target_filter: TargetFilter::Permanent(ObjectFilter::this_object()),
+                    combat: None,
+                },
+                kind: ReplacementKind::PreventAllDamage,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: None,
             })
             // "Whenever you cast your first instant or sorcery spell from your
             // graveyard each turn, copy that spell." OncePerTurn approximates
@@ -67,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::SpellCastFromZone {
                     filter: Some(
-                        arcana_core::targets::ObjectFilter::new().with_types_any(TypeLine(
+                        ObjectFilter::new().with_types_any(TypeLine(
                             TypeLine::INSTANT | TypeLine::SORCERY,
                         )),
                     ),
@@ -81,18 +83,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn prevent_self_damage(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::PreventDamage {
-        target: DamageTarget::Object(trig.source),
-        amount: None,
-        duration: ReplacementDuration::EndOfTurn,
-    }]
 }
 
 fn copy_that_spell(

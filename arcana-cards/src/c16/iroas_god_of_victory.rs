@@ -1,18 +1,20 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Iroas, God of Victory — `{2}{R}{W}` 7/4 Legendary Enchantment Creature — God,
-//! with Indestructible. The three remaining lines are pure static abilities with no
-//! expressible primitive on the MultiAbilityCreature surface, so they are GAP'd:
+//! with Indestructible. Of the three remaining lines the first two are left out (GAP):
 //!   - "As long as your devotion to red and white is less than seven, Iroas isn't a
 //!     creature." (devotion-gated type removal — static)
 //!   - "Creatures you control have menace." (anthem-style keyword grant — static)
 //!   - "Prevent all damage that would be dealt to attacking creatures you control."
-//!     (continuous replacement — static)
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,6 +38,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: static "devotion < 7 → isn't a creature" — no expressible primitive.
     // GAP: static "Creatures you control have menace." — anthem, no primitive.
-    // GAP: static "Prevent all damage to attacking creatures you control." — no primitive.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+        source: NULL_OBJECT_ID,
+        id: 0,
+        condition: ReplacementCondition::WouldDealDamage {
+            source_filter: ObjectFilter::default(),
+            target_filter: TargetFilter::Permanent(
+                ObjectFilter::creature().attacking_only().controlled_by(ControllerConstraint::You),
+            ),
+            combat: None,
+        },
+        kind: ReplacementKind::PreventAllDamage,
+        is_self_replacement: false,
+        duration: ReplacementDuration::WhileSourceOnBattlefield,
+        state_gate: None,
+    }))
 }

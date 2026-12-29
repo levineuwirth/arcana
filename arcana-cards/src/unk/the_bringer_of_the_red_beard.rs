@@ -11,15 +11,16 @@
 //!   token's granted static ("Equipped creature is red") and its
 //!   equip {1} activated ability are not expressible as a
 //!   `TokenDefinition` here (see GAPs in the resolver).
-//! * "Red creatures you control get +1/+0." — pure static continuous
-//!   anthem. GAP (no triggered/activated wrapper).
-//! * "Equipped creatures you control get +1/+0." — pure static. GAP.
+//! * "Red creatures you control get +1/+0."
+//! * "Equipped creatures you control get +1/+0."
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -49,11 +50,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Red creatures you control get +1/+0." — pure continuous anthem, not a triggered/activated ability.
-    // GAP: static "Equipped creatures you control get +1/+0." — pure continuous anthem, not a triggered/activated ability.
-
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(vec![
+            ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().with_colors(ColorSet::red()).controlled_by(ControllerConstraint::You),
+                1, 0,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_static(vec![
+            ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
+                1, 0,
+                Duration::WhileSourceOnBattlefield,
+            ),
+        ]).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
             intervening_if: None,

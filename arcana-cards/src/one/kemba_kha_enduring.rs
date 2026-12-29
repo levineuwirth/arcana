@@ -5,8 +5,7 @@
 //! Oracle:
 //! * Whenever Kemba or another Cat you control enters, attach up to one target
 //!   Equipment you control to that creature.
-//! * Equipped creatures you control get +1/+1. (GAP: static anthem on equipped
-//!   creatures; no continuous-static hook on this card class.)
+//! * Equipped creatures you control get +1/+1.
 //! * {3}{W}{W}: Create a 2/2 white Cat creature token.
 //!
 //! Decomposition: the Cat-enters attach → one `TriggeredAbilityDef` (targets
@@ -14,8 +13,9 @@
 //! token-maker → one `ActivatedAbilityDef`.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -23,7 +23,8 @@ use arcana_core::registry::{
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -54,6 +55,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::filtered_pump(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::creature().equipped().controlled_by(ControllerConstraint::You),
+                    1, 1,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
@@ -75,7 +84,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            // GAP: "Equipped creatures you control get +1/+1." — static anthem.
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{W}{W}: Create a 2/2 white Cat creature token.".into(),
                 cost: ActivationCost {
