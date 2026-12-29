@@ -3,14 +3,16 @@
 //! Fog Bank — `{1}{U}` 0/2 blue Wall with Flying and Defender.
 //! "Prevent all combat damage that would be dealt to and dealt by this creature."
 //!
-//! Flying + Defender are base keywords. The damage-prevention clause is a pure
-//! static replacement effect with no trigger or activation cost to hang an
-//! `Effect` on, so it is GAP'd here.
+//! Flying + Defender are base keywords.
 
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -31,8 +33,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static replacement "prevent all combat damage dealt to and by this
-    // creature" — no trigger/activation to attach an Effect to; would need a
-    // self-installed PreventDamageFrom static on the source.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_replacements(vec![
+        ReplacementEffect {
+            source: NULL_OBJECT_ID,
+            id: 0,
+            condition: ReplacementCondition::WouldDealDamage {
+                source_filter: ObjectFilter::default(),
+                target_filter: TargetFilter::Permanent(ObjectFilter::this_object()),
+                combat: Some(true),
+            },
+            kind: ReplacementKind::PreventAllDamage,
+            is_self_replacement: false,
+            duration: ReplacementDuration::WhileSourceOnBattlefield,
+            state_gate: None,
+        },
+        ReplacementEffect {
+            source: NULL_OBJECT_ID,
+            id: 0,
+            condition: ReplacementCondition::WouldDealDamage {
+                source_filter: ObjectFilter::this_object(),
+                target_filter: TargetFilter::AnyTarget,
+                combat: Some(true),
+            },
+            kind: ReplacementKind::PreventAllDamage,
+            is_self_replacement: false,
+            duration: ReplacementDuration::WhileSourceOnBattlefield,
+            state_gate: None,
+        },
+    ]))
 }

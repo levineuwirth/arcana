@@ -3,12 +3,16 @@
 //! Wall of Putrid Flesh — `{2}{B}` 2/4 Wall with Defender.
 //! "Protection from white" — a keyword.
 //! "Prevent all damage that would be dealt to this creature by
-//! enchanted creatures" — GAP (static replacement, no trigger/cost).
+//! enchanted creatures."
 
 use arcana_core::effects::{KeywordAbility, ProtectionQuality};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -17,9 +21,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(wall);
 
-    // GAP: "Prevent all damage that would be dealt to this creature by
-    // enchanted creatures" — pure static replacement, no triggered or
-    // activated ability to attach.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{B}").expect("valid cost")),
@@ -35,5 +36,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_replacement(ReplacementEffect {
+        source: NULL_OBJECT_ID,
+        id: 0,
+        condition: ReplacementCondition::WouldDealDamage {
+            source_filter: ObjectFilter::creature().enchanted(),
+            target_filter: TargetFilter::Permanent(ObjectFilter::this_object()),
+            combat: None,
+        },
+        kind: ReplacementKind::PreventAllDamage,
+        is_self_replacement: false,
+        duration: ReplacementDuration::WhileSourceOnBattlefield,
+        state_gate: None,
+    }))
 }

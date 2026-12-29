@@ -212,10 +212,13 @@ pub enum ReplacementCondition {
 }
 
 impl ReplacementCondition {
-    /// Does this condition match the in-flight event?
+    /// Does this condition match the in-flight event? `source` is the
+    /// permanent the effect comes from: "this creature" and "other creatures
+    /// you control" in a condition's filters are read against it.
     pub fn matches(
         &self,
         event: &ReplacementEvent,
+        source: ObjectId,
         source_controller: PlayerId,
         state: &GameState,
     ) -> bool {
@@ -223,7 +226,7 @@ impl ReplacementCondition {
         match (self, event) {
             (
                 WouldDealDamage { source_filter, target_filter, combat },
-                ReplacementEvent::Damage { source, target, is_combat, .. },
+                ReplacementEvent::Damage { source: dealer, target, is_combat, .. },
             ) => {
                 if combat.is_some_and(|want| want != *is_combat) {
                     return false;
@@ -233,15 +236,14 @@ impl ReplacementCondition {
                 // asks nothing of it, so "prevent all damage to you" still
                 // applies and "from a source with flying" does not (A1.5hh).
                 let src_ok = source_filter.matches_or_last_known(
-                    *source, state, crate::objects::NULL_OBJECT_ID, source_controller)
+                    *dealer, state, source, source_controller)
                     .unwrap_or_else(|| source_filter.is_unconstrained());
                 if !src_ok { return false; }
                 let target_choice = match target {
                     DamageTarget::Object(id) => TargetChoice::Object(*id),
                     DamageTarget::Player(p) => TargetChoice::Player(*p),
                 };
-                target_filter.matches(&target_choice, state,
-                    crate::objects::NULL_OBJECT_ID, source_controller)
+                target_filter.matches(&target_choice, state, source, source_controller)
             }
 
             (
@@ -254,7 +256,7 @@ impl ReplacementCondition {
                 ReplacementEvent::EnterBattlefield { object_id },
             ) => {
                 state.objects.get(*object_id)
-                    .is_some_and(|o| object_filter.matches(o, state, source_controller))
+                    .is_some_and(|o| object_filter.matches_with_source(o, state, source, source_controller))
             }
 
             (
@@ -262,7 +264,7 @@ impl ReplacementCondition {
                 ReplacementEvent::Die { object_id },
             ) => {
                 state.objects.get(*object_id)
-                    .is_some_and(|o| object_filter.matches(o, state, source_controller))
+                    .is_some_and(|o| object_filter.matches_with_source(o, state, source, source_controller))
             }
 
             (
@@ -280,7 +282,7 @@ impl ReplacementCondition {
                 ReplacementEvent::CounterSpell { stack_entry_id },
             ) => {
                 state.objects.get(*stack_entry_id)
-                    .is_some_and(|o| spell_filter.matches(o, state, source_controller))
+                    .is_some_and(|o| spell_filter.matches_with_source(o, state, source, source_controller))
             }
 
             (WouldDrawCard { player }, ReplacementEvent::DrawCard { player: p }) => {
@@ -296,7 +298,7 @@ impl ReplacementCondition {
                 ReplacementEvent::CreateToken { object_id },
             ) => {
                 state.objects.get(*object_id)
-                    .is_some_and(|o| token_filter.matches(o, state, source_controller))
+                    .is_some_and(|o| token_filter.matches_with_source(o, state, source, source_controller))
             }
 
             (
@@ -306,7 +308,7 @@ impl ReplacementCondition {
                 if !kinds.matches(*kind) { return false; }
                 match target {
                     CounterTarget::Object(id) => state.objects.get(*id)
-                        .is_some_and(|o| object_filter.matches(o, state, source_controller)),
+                        .is_some_and(|o| object_filter.matches_with_source(o, state, source, source_controller)),
                     CounterTarget::Player(_) => false,
                 }
             }
@@ -317,7 +319,7 @@ impl ReplacementCondition {
             ) => {
                 player.matches(*controller, source_controller)
                     && state.objects.get(*producer).is_some_and(|o|
-                        producer_filter.matches(o, state, source_controller))
+                        producer_filter.matches_with_source(o, state, source, source_controller))
             }
 
             (Custom(f), _) => f(event, state),
@@ -644,7 +646,7 @@ impl GameState {
                     if let Some(gate) = e.state_gate {
                         if !gate(self, e.source, source_ctrl) { return false; }
                     }
-                    e.condition.matches(&current, source_ctrl, self)
+                    e.condition.matches(&current, e.source, source_ctrl, self)
                 })
                 .collect();
             if candidates.is_empty() { break; }
@@ -684,7 +686,7 @@ impl GameState {
                     if let Some(gate) = e.state_gate {
                         if !gate(self, e.source, source_ctrl) { return false; }
                     }
-                    e.condition.matches(&current, source_ctrl, self)
+                    e.condition.matches(&current, e.source, source_ctrl, self)
                 })
                 .collect();
             if candidates.is_empty() { break; }
@@ -744,7 +746,7 @@ impl GameState {
                     if let Some(gate) = e.state_gate {
                         if !gate(self, e.source, source_ctrl) { return false; }
                     }
-                    e.condition.matches(&current, source_ctrl, self)
+                    e.condition.matches(&current, e.source, source_ctrl, self)
                 })
                 .map(|e| e.id)
                 .collect();
@@ -820,7 +822,7 @@ impl GameState {
                     if let Some(gate) = e.state_gate {
                         if !gate(self, e.source, source_ctrl) { return false; }
                     }
-                    e.condition.matches(&current, source_ctrl, self)
+                    e.condition.matches(&current, e.source, source_ctrl, self)
                 })
                 .map(|e| e.id)
                 .collect();
@@ -861,7 +863,7 @@ impl GameState {
                 if let Some(gate) = e.state_gate {
                     if !gate(self, e.source, source_ctrl) { return false; }
                 }
-                e.condition.matches(&event, source_ctrl, self)
+                e.condition.matches(&event, e.source, source_ctrl, self)
             })
             .collect();
         // Self-replacements first, then others; within each, by id.
@@ -956,7 +958,7 @@ impl GameState {
                 if let Some(gate) = e.state_gate {
                     if !gate(self, e.source, source_ctrl) { return false; }
                 }
-                e.condition.matches(&event, source_ctrl, self)
+                e.condition.matches(&event, e.source, source_ctrl, self)
             })
             .map(|e| e.id)
             .collect();
@@ -1198,7 +1200,7 @@ mod tests {
         };
         let applies = |source_filter: ObjectFilter| ReplacementCondition::WouldDealDamage {
             source_filter, target_filter: TargetFilter::Player, combat: None,
-        }.matches(&from_nowhere, 0, &s);
+        }.matches(&from_nowhere, 0, 0, &s);
         assert!(applies(ObjectFilter::default()), "all damage to you");
         assert!(applies(ObjectFilter { exclude_source: true, ..Default::default() }),
             "which source the shield came from is not a fact about this one");
@@ -1786,6 +1788,7 @@ mod tests {
         ));
         let cond_matches = s.replacement_effects[0].condition.matches(
             &ReplacementEvent::DrawCard { player: 0 },
+            /*source=*/ 0,
             /*source_controller=*/ 0,
             &s,
         );

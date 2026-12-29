@@ -5,7 +5,6 @@
 //! Front: Legendary Artifact Creature — Robot {1}{W}{U}, 3/3
 //!   More Than Meets the Eye {W}{U} (alternate cast cost — GAP: not modeled as keyword)
 //!   Prevent all combat damage that would be dealt to attacking Humans you control.
-//!     (GAP: static damage prevention not modeled)
 //!   Whenever you cast your second spell each turn, convert Goldbug (transform).
 //!
 //! Back: Legendary Artifact — Vehicle (Goldbug, Scrappy Scout)
@@ -20,11 +19,14 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -33,6 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Goldbug, Humanity's Ally");
     let back_name = reg.interner_mut().intern("Goldbug, Scrappy Scout");
 
+    let human = reg.interner_mut().intern("Human");
     let mut front_subtypes = SubtypeSet::default();
     let robot_sub = reg.interner_mut().intern("Robot");
     front_subtypes.0.insert(robot_sub);
@@ -71,6 +74,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldDealDamage {
+                    source_filter: ObjectFilter::default(),
+                    target_filter: TargetFilter::Permanent(
+                        ObjectFilter::creature()
+                            .with_subtypes_any(vec![human])
+                            .attacking_only()
+                            .controlled_by(ControllerConstraint::You),
+                    ),
+                    combat: Some(true),
+                },
+                kind: ReplacementKind::PreventAllDamage,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceShowsFace(0),
+                state_gate: None,
+            })
             .with_transform_back(back)
             // Front: whenever you cast your second spell each turn, convert (transform).
             .with_triggered_ability(TriggeredAbilityDef {

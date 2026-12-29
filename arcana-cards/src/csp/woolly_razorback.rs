@@ -4,20 +4,22 @@
 //!
 //! "This creature enters with three ice counters on it." "As long as
 //! this creature has an ice counter on it, prevent all combat damage it
-//! would deal and it has defender." — GAP: a static ability conditioned
-//! on having a counter; not a triggered/activated ability and no
-//! expressible "prevent its own combat damage while conditioned"
-//! primitive. "Whenever this creature blocks, remove an ice counter
-//! from it."
+//! would deal and it has defender." "Whenever this creature blocks, remove
+//! an ice counter from it."
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, SelfModification, SourceCondition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,10 +47,29 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let enters_with = CounterKind::Named(reg.interner_mut().intern("ice"));
+    let ice = CounterKind::Named(reg.interner_mut().intern("ice"));
     reg.register(
         CardDefinition::new(name, chars)
-            .with_enters_with(EntersWithSpec::Counters { kind: enters_with, count: 3 })
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldDealDamage {
+                    source_filter: ObjectFilter { has_counter: Some(ice), ..ObjectFilter::this_object() },
+                    target_filter: TargetFilter::AnyTarget,
+                    combat: Some(true),
+                },
+                kind: ReplacementKind::PreventAllDamage,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: None,
+            })
+            .with_static(vec![ContinuousEffect::conditional_self(
+                NULL_OBJECT_ID,
+                SourceCondition::CountersAtLeast { kind: ice, min: 1 },
+                SelfModification::GrantKeyword(KeywordAbility::Defender),
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_enters_with(EntersWithSpec::Counters { kind: ice, count: 3 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfBlocks,

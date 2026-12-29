@@ -3,12 +3,15 @@
 //! Guardian Naga // Banishing Coils — `{5}{W}{W}` // `{2}{W}` white Adventure creature.
 //! Creature: 5/6 Snake. Vigilance. "During your turn, prevent all damage that would be dealt to this creature."
 //! Adventure (Banishing Coils — Instant): Exile target artifact or enchantment.
-//! GAP: "during your turn, prevent all damage" — turn-conditional damage prevention not in catalog.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -59,6 +62,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, main_chars)
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldDealDamage {
+                    source_filter: ObjectFilter::default(),
+                    target_filter: TargetFilter::Permanent(ObjectFilter::this_object()),
+                    combat: None,
+                },
+                kind: ReplacementKind::PreventAllDamage,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: Some(conditions::is_your_turn),
+            })
             .with_adventure(adventure),
     )
 }

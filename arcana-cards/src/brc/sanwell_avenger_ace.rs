@@ -9,13 +9,18 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::replacement::{
+    ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
+};
+use arcana_core::script;
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,11 +41,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(1)),
         ..Default::default()
     };
-    // GAP: conditional static "prevent all damage to Sanwell while an artifact
-    // creature you control is attacking" is a continuous prevention static,
-    // not a triggered/activated ability.
     reg.register(
         CardDefinition::new(name, chars)
+            .with_replacement(ReplacementEffect {
+                source: NULL_OBJECT_ID,
+                id: 0,
+                condition: ReplacementCondition::WouldDealDamage {
+                    source_filter: ObjectFilter::default(),
+                    target_filter: TargetFilter::Permanent(ObjectFilter::this_object()),
+                    combat: None,
+                },
+                kind: ReplacementKind::PreventAllDamage,
+                is_self_replacement: false,
+                duration: ReplacementDuration::WhileSourceOnBattlefield,
+                state_gate: Some(your_artifact_creature_attacks),
+            })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfBecomesTapped,
@@ -64,4 +79,13 @@ fn impulse_six(
     // single-cast limit are not enforced; ImpulseExile permits playing any of
     // the exiled cards this window).
     vec![Effect::ImpulseExile { player: trig.controller, count: 6 }]
+}
+
+/// "As long as an artifact creature you control is attacking".
+fn your_artifact_creature_attacks(state: &GameState, _source: ObjectId, you: PlayerId) -> bool {
+    let attacking = ObjectFilter::creature()
+        .with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
+        .attacking_only()
+        .controlled_by(ControllerConstraint::You);
+    script::count_matching(state, &attacking, you) > 0
 }
