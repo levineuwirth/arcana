@@ -1,15 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Excavation Elephant — `{4}{W}` 3/5 Elephant.
-//!
-//! Kicker {1}{W}; when it enters, if it was kicked, return target
-//! artifact card from your graveyard to your hand.
-//!
-//! Kicker is not in the usable keyword surface, so `keywords` is empty.
-//! The "if it was kicked" intervening-if has no kicked-state predicate
-//! (GAP'd); the targeted graveyard return is expressed.
+//! Kicker {1}{W}.
+//! When this creature enters, if it was kicked, return target artifact card
+//! from your graveyard to your hand.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -37,7 +34,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(5)),
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{1}{W}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -45,8 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            // GAP: "if it was kicked" intervening-if has no kicked-state predicate.
-            intervening_if: None,
+            intervening_if: Some(conditions::it_was_kicked),
             effect: return_artifact,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,

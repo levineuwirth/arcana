@@ -1,18 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Phyrexian Warhorse — `{3}{B}` 3/3 Phyrexian Horse.
-//! "Kicker {W}"
-//! "When this creature enters, if it was kicked, create a 1/1 white
-//! Soldier creature token."
-//! "{1}, Sacrifice another creature: This creature gets +2/+1 until
-//! end of turn."
-//!
-//! Kicker is not in the usable KeywordAbility set (GAP'd as a keyword),
-//! and the "if it was kicked" intervening-if has no predicate, so the
-//! ETB token is GAP'd. The sacrifice-a-creature pump activation is
-//! fully modeled.
+//! Kicker {W}.
+//! When this creature enters, if it was kicked, create a 1/1 white Soldier
+//! creature token.
+//! {1}, Sacrifice another creature: This creature gets +2/+1 until end of turn.
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -32,6 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Phyrexian Warhorse");
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let horse = reg.interner_mut().intern("Horse");
+    reg.interner_mut().intern("Soldier");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(horse);
@@ -44,8 +40,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP keyword: Kicker {W} is not in the usable KeywordAbility set.
-        keywords: vec![],
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{W}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -54,8 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_if_kicked_make_soldier,
+                intervening_if: Some(conditions::it_was_kicked),
+                effect: make_a_soldier,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -82,14 +79,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_if_kicked_make_soldier(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "if it was kicked" — Kicker is unmodeled, so the kicked-state
-    // condition (and thus the conditional token) cannot be expressed.
-    Vec::new()
+fn make_a_soldier(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let soldier = reg.interner().lookup("Soldier").unwrap_or_default();
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(soldier);
+    let token = TokenDefinition {
+        name: soldier,
+        colors: ColorSet::white(),
+        types: TypeLine::CREATURE.into(),
+        subtypes,
+        power: Some(PtValue::Fixed(1)),
+        toughness: Some(PtValue::Fixed(1)),
+        keywords: vec![],
+        abilities: vec![],
+    };
+    vec![Effect::CreateToken { controller: trig.controller, token }]
 }
 
 fn pump_self(

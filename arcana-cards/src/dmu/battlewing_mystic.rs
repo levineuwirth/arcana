@@ -1,20 +1,16 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Battlewing Mystic — `{1}{U}` 2/1 Bird Wizard.
-//! Kicker {R}.
-//! Flying.
+//! Kicker {R}. Flying.
 //! When this creature enters, if it was kicked, discard your hand, then
 //! draw two cards.
-//!
-//! Flying is a base keyword. Kicker is not in the usable keyword surface
-//! and is GAP'd. The ETB is gated on "if it was kicked", and the kicked
-//! status cannot be tracked without Kicker support — the whole ETB effect
-//! is GAP'd.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::conditions;
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -30,8 +26,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(bird);
     subtypes.0.insert(wizard);
 
-    // GAP: Kicker {R} is not in the usable keyword surface — keywords vec
-    // carries only Flying.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")),
@@ -40,7 +34,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(1)),
-        keywords: vec![KeywordAbility::Flying],
+        keywords: vec![KeywordAbility::Flying, KeywordAbility::Kicker(
+            ManaCost::parse("{R}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -49,8 +45,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_if_kicked_gap,
+                intervening_if: Some(conditions::it_was_kicked),
+                effect: discard_hand_draw_two,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -58,13 +54,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn etb_if_kicked_gap(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: ETB is gated on "if it was kicked" — kicked status is not
-    // trackable without Kicker support, so the discard-hand-then-draw-two
-    // payload cannot be conditionally applied.
-    Vec::new()
+fn discard_hand_draw_two(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::Sequence(vec![
+        Effect::Discard {
+            player: trig.controller,
+            count: script::hand_size(state, trig.controller),
+            choice: DiscardChoice::ControllerChooses,
+        },
+        Effect::DrawCards { player: trig.controller, count: 2 },
+    ])]
 }

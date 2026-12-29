@@ -4,17 +4,9 @@
 //! Kicker {3}{R}.
 //! When this creature enters, if it was kicked, return target instant or
 //! sorcery card from your graveyard to your hand.
-//!
-//! Abilities:
-//!  - Kicker {3}{R}: the kicker cost mechanic is not in the usable keyword
-//!    surface for this card class → GAP'd (the additional cost is dropped).
-//!  - ETB targeted trigger → return a target instant or sorcery card from your
-//!    graveyard to hand. The "if it was kicked" intervening-if cannot be
-//!    expressed (no kicked-tracking condition, and the kicker payment itself is
-//!    not modeled) → the gate is GAP'd; the trigger fires and returns the card
-//!    (documented partial).
 
-use arcana_core::effects::Effect;
+use arcana_core::conditions;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -27,9 +19,6 @@ use arcana_core::triggers::{
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
-
-// GAP: Kicker {3}{R} — the kicker additional-cost mechanic is not in the usable
-// keyword surface for this card class.
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ghitu Chronicler");
@@ -47,6 +36,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
+        keywords: vec![KeywordAbility::Kicker(
+            ManaCost::parse("{3}{R}").expect("valid kicker cost"),
+        )],
         ..Default::default()
     };
 
@@ -54,9 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            // GAP (intervening-if): "if it was kicked" — no kicked-tracking
-            // condition is available, and the kicker payment is not modeled.
-            intervening_if: None,
+            intervening_if: Some(conditions::it_was_kicked),
             effect: etb_return_instant_or_sorcery,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
