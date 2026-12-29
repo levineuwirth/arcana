@@ -8,9 +8,8 @@
 //! {2}{W}: You gain 3 life.
 //!
 //! Keywords are base characteristics. The ETB untaps all lands you control via
-//! ForEach over the matching land ids; the "if you cast it" intervening-if has
-//! no condition helper, so it is GAPped (fires unconditionally). The three
-//! activated abilities are wired directly.
+//! ForEach over the matching land ids. The three activated abilities are wired
+//! directly.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
@@ -27,7 +26,7 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -57,11 +56,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: intervening-if "if you cast it" — no cast-source condition;
-            // fires unconditionally.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
                 intervening_if: None,
                 effect: etb_untap_lands,
                 trigger_zones: vec![Zone::Battlefield],

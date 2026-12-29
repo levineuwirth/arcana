@@ -2856,7 +2856,7 @@ impl ContinuousEffectKind {
                 | SelfModification::CantBeBlocked
                 | SelfModification::MustAttack
                 | SelfModification::DontUntap => {}
-                SelfModification::GrantKeyword(kw) => gain_keyword(chars, kw),
+                SelfModification::GrantKeyword(kw) => gain_keyword_from(chars, kw, source, state),
             },
             Self::PumpTarget { power, toughness, .. }
             | Self::AnthemForController { power, toughness, .. }
@@ -2961,7 +2961,7 @@ impl ContinuousEffectKind {
                 let n = state.count_matching_pre_pt(count_filter, source, who) as i32;
                 add_to_pt(chars, per_power * n, per_toughness * n);
             }
-            Self::FilteredGrantKeyword { keyword, .. } => gain_keyword(chars, keyword),
+            Self::FilteredGrantKeyword { keyword, .. } => gain_keyword_from(chars, keyword, source, state),
             Self::FilteredRemoveKeyword { keyword, .. } => {
                 chars.keywords.retain(|k| k != keyword);
             }
@@ -3000,14 +3000,10 @@ impl ContinuousEffectKind {
                 chars.toughness = Some(PtValue::Fixed(*toughness));
             }
             Self::GrantKeywordTarget { keyword, .. }
-            | Self::GrantKeywordToController { keyword, .. }
-            | Self::AttachedCreatureGainsKeyword { keyword } => gain_keyword(chars, keyword),
-            Self::AttachedCreatureGainsProtection { quality, .. } => {
-                let kw = KeywordAbility::Protection(quality.clone());
-                if !chars.keywords.contains(&kw) {
-                    chars.keywords.push(kw);
-                }
-            }
+            | Self::GrantKeywordToController { keyword, .. } => gain_keyword(chars, keyword),
+            Self::AttachedCreatureGainsKeyword { keyword } => gain_keyword_from(chars, keyword, source, state),
+            Self::AttachedCreatureGainsProtection { quality, .. } =>
+                gain_keyword_from(chars, &KeywordAbility::Protection(quality.clone()), source, state),
             Self::Goaded { .. }
             | Self::CantAttack { .. }
             | Self::MustAttack { .. }
@@ -3066,6 +3062,30 @@ fn gain_keyword(chars: &mut Characteristics, keyword: &KeywordAbility) {
     let counted = matches!(keyword, K::Ward(_) | K::Flanking | K::BattleCry | K::Prowess | K::Toxic(_));
     if counted || !chars.keywords.contains(keyword) {
         chars.keywords.push(keyword.clone());
+    }
+}
+
+/// `quality` as a static ability of `source` grants it: "the chosen color" is
+/// the color chosen as `source` entered, and nothing if none was.
+fn quality_granted_by(
+    quality: &crate::effects::ProtectionQuality, source: ObjectId, state: &GameState,
+) -> Option<crate::effects::ProtectionQuality> {
+    use crate::effects::ProtectionQuality as Q;
+    match quality {
+        Q::ChosenColor => state.objects.get(source)?.chosen_color.map(Q::Color),
+        other => Some(other.clone()),
+    }
+}
+
+/// [`gain_keyword`] for a keyword that a static ability of `source` grants.
+fn gain_keyword_from(chars: &mut Characteristics, keyword: &KeywordAbility, source: ObjectId, state: &GameState) {
+    match keyword {
+        KeywordAbility::Protection(quality) => {
+            if let Some(quality) = quality_granted_by(quality, source, state) {
+                gain_keyword(chars, &KeywordAbility::Protection(quality));
+            }
+        }
+        other => gain_keyword(chars, other),
     }
 }
 
@@ -5174,10 +5194,14 @@ impl GameState {
                     modification: SelfModification::GrantKeyword(KeywordAbility::Protection(q)),
                     ..
                 } => {
-                    active.push((q.clone(), e.source, ProtectionExemption::None));
+                    if let Some(q) = quality_granted_by(q, e.source, self) {
+                        active.push((q, e.source, ProtectionExemption::None));
+                    }
                 }
                 ContinuousEffectKind::AttachedCreatureGainsProtection { quality, exemption } => {
-                    active.push((quality.clone(), e.source, exemption.clone()));
+                    if let Some(q) = quality_granted_by(quality, e.source, self) {
+                        active.push((q, e.source, exemption.clone()));
+                    }
                 }
                 ContinuousEffectKind::Custom(_) => {
                     let before: Vec<crate::effects::ProtectionQuality> = chars.keywords.iter()

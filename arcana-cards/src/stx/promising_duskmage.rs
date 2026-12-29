@@ -3,20 +3,17 @@
 //! Promising Duskmage — `{2}{B}` 2/3 black creature (Human Warlock).
 //! "When this creature dies, if it had a +1/+1 counter on it, draw a
 //! card."
-//!
-//! GAP: "if it had a +1/+1 counter on it" — intervening-if checking
-//! counter presence on the dying object is not expressible. Emitting
-//! DrawCards unconditionally as best effort.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -42,9 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,
-                // GAP: "if it had a +1/+1 counter on it" — counter check
-                // on dying creature not expressible as intervening-if.
-                intervening_if: None,
+                intervening_if: Some(if_it_had_a_counter),
                 effect: on_dies,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -53,12 +48,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if it had a +1/+1 counter on it"
+fn if_it_had_a_counter(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_has_counter(s, src, CounterKind::PlusOnePlusOne)
+}
+
 fn on_dies(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: condition "if it had a +1/+1 counter" not evaluated;
-    // emitting draw unconditionally as best effort.
     vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

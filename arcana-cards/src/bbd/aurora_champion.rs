@@ -2,20 +2,19 @@
 // SPDX-License-Identifier: MIT
 //! Aurora Champion — `{2}{W}` 3/2 white Elf Warrior.
 //! "Whenever this creature attacks, if your team controls another Warrior, tap target creature."
-//!
-//! GAP: "if your team controls another Warrior" intervening-if not expressible.
-//! Using SelfAttacks with tap target as best approximation.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::script;
 use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -41,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
-                intervening_if: None,
+                intervening_if: Some(if_another_warrior),
                 effect: on_attacks,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -54,12 +53,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if your team controls another Warrior": without teammates, you do
+fn if_another_warrior(s: &GameState, src: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
+    conditions::you_control_others_at_least(s, src, you, &script::subtype_filter(reg, "Warrior"), 1)
+}
+
 fn on_attacks(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if your team controls another Warrior" intervening-if not expressible.
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
     vec![Effect::Tap { target: *id }]
 }

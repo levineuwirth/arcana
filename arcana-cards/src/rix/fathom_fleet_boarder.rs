@@ -2,18 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Fathom Fleet Boarder — `{2}{B}` 3/3 Orc Pirate. "When this creature
 //! enters, you lose 2 life unless you control another Pirate."
-//!
-//! GAP: intervening-if "unless you control another Pirate" — emitted as
-//! None; the conditional life loss cannot be expressed as a pure Effect
-//! with the available catalog.
+//! That is no intervening "if": it always triggers, and looks as it resolves.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -58,10 +55,8 @@ fn etb_lose_life_unless_pirate(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let pirate_filter = script::subtype_filter(reg, "Pirate").controlled_by(ControllerConstraint::You);
-    let pirate_count = script::count_matching(state, &pirate_filter, trig.controller);
-    // pirate_count includes self; "another Pirate" = count > 1
-    if pirate_count <= 1 {
+    let pirates = script::subtype_filter(reg, "Pirate");
+    if conditions::you_control_no_other(state, trig.source, trig.controller, &pirates) {
         vec![Effect::LoseLife { player: trig.controller, amount: 2 }]
     } else {
         Vec::new()

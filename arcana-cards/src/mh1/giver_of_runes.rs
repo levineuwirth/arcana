@@ -3,9 +3,9 @@
 //! Giver of Runes — `{W}` 1/2 white Kor Cleric.
 //! "{T}: Another target creature you control gains protection from colorless or
 //! from the color of your choice until end of turn."
-//! The protection is left out: see the note at the effect.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
+use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -13,8 +13,10 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetCount, TargetFilter, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
+use arcana_core::types::{CardId, Color, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Giver of Runes");
@@ -59,11 +61,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn grant_protection(
     _state: &GameState,
-    _ctx: &ActivationContext,
+    ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "gains protection from colorless or from the color of your choice
-    // until end of turn" — `Effect::ChooseColor` offers the five colors, not
-    // colorless, and `ProtectionQuality` has no colorless quality.
-    Vec::new()
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
+        return Vec::new();
+    };
+    // One choice of six, made as the ability resolves.
+    let gains = |quality| Effect::GrantKeyword {
+        target: *id,
+        keyword: KeywordAbility::Protection(quality),
+        duration: Duration::EndOfTurn,
+    };
+    let mut options = vec![("Colorless".to_string(), gains(ProtectionQuality::Colorless))];
+    options.extend(Color::all().into_iter().map(|c| (format!("{c:?}"), gains(ProtectionQuality::Color(c)))));
+    vec![Effect::ChooseOne { chooser: ctx.controller, options }]
 }

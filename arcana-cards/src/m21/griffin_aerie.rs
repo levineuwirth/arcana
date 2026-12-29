@@ -3,14 +3,11 @@
 //! Griffin Aerie — `{1}{W}` enchantment.
 //! "At the beginning of your end step, if you gained 3 or more life this
 //! turn, create a 2/2 white Griffin creature token with flying."
-//!
-//! // GAP: intervening-if — "if you gained 3 or more life this turn" has
-//! // no `conditions::`/`script::` accessor (the per-turn counters cover
-//! // draws/discards/spells only); the trigger fires unconditionally.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -18,7 +15,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,9 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening-if "if you gained 3 or more life this
-                // turn" — no life-gained-this-turn accessor.
-                intervening_if: None,
+                intervening_if: Some(if_you_gained_three),
                 effect: spawn_griffin,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -49,6 +44,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             },
         ),
     )
+}
+
+/// "if you gained 3 or more life this turn"
+fn if_you_gained_three(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::you_gained_life_at_least(s, you, 3)
 }
 
 /// "…create a 2/2 white Griffin creature token with flying."

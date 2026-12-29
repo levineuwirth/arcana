@@ -3,13 +3,11 @@
 //! Sygg, River Cutthroat — `{U/B}{U/B}` 1/3 black/blue Legendary Merfolk Rogue.
 //! "At the beginning of each end step, if an opponent lost 3 or more life this turn,
 //! you may draw a card."
-//!
-//! GAP: intervening-if "if an opponent lost 3 or more life this turn" is not expressible.
-//! Emitting the end-step trigger unconditionally.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -17,7 +15,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,8 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::End,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if "if an opponent lost 3+ life this turn" — use None
-                intervening_if: None,
+                intervening_if: Some(if_an_opponent_lost_three),
                 effect: on_end_step,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -56,10 +53,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if an opponent lost 3 or more life this turn"
+fn if_an_opponent_lost_three(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::an_opponent_lost_life_at_least(s, you, 3)
+}
+
 fn on_end_step(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        otherwise: None,
+    }]
 }

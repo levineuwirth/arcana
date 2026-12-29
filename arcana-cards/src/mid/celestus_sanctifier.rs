@@ -5,10 +5,7 @@
 //! Oracle:
 //! * "If it's neither day nor night, it becomes day as this creature
 //!   enters." — modeled as an ETB trigger that sets day via
-//!   `Effect::SetDayNight`. The "if it's neither day nor night"
-//!   intervening-if has no demonstrated `conditions::` predicate, so it
-//!   is GAP'd (intervening_if: None) and day is set unconditionally on
-//!   entry (a fidelity gap when it is already night).
+//!   `Effect::SetDayNight`, and only while it is neither.
 //! * "Whenever day becomes night or night becomes day, look at the top
 //!   two cards of your library. Put one of them into your graveyard." —
 //!   there is no day/night-change trigger condition, so this ability is
@@ -16,14 +13,14 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::DayNight;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -47,18 +44,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP (intervening-if): "if it's neither day nor night" has no
-            // available conditions:: predicate; day is set unconditionally.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
+                intervening_if: Some(if_neither_day_nor_night),
                 effect: etb_become_day,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "If it's neither day nor night"
+fn if_neither_day_nor_night(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    s.day_night == DayNight::Neither
 }
 
 fn etb_become_day(

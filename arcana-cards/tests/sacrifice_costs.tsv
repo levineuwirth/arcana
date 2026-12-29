@@ -255,6 +255,7 @@ Jan Jansen, Chaos Crafter	1	a noncreature artifact
 Jarad, Golgari Lich Lord	0	another creature
 Jason Bright, Glowing Prophet	0	a creature
 Jerren, Corrupted Bishop	1	another creature
+Jeweled Spirit	0	two lands
 Jolene, Plundering Pugilist	0	a Treasure
 June, Bounty Hunter	0	another creature
 Junkyard Genius	0	another creature or artifact
@@ -598,7 +599,6 @@ Zuran Orb	0	a land
 # Grim Hireling	X Treasures	a number chosen as the cost is paid, or all of them
 # Insatiable Frugivore	X Foods	a number chosen as the cost is paid, or all of them
 # Jarad, Golgari Lich Lord	a Swamp and a Forest	permanents of two descriptions in one cost
-# Jeweled Spirit	two lands	left out: protection of a chosen quality
 # Koma and Toski, Compleated	another Serpent or Squirrel	left out for its effect: a modal activated ability
 # Lonis, Cryptozoologist	X Clues	a number chosen as the cost is paid, or all of them
 # Lunarch Mantle	a permanent	granted by the Aura; its filter is read in the test of granted costs
