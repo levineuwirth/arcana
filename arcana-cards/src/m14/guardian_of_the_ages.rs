@@ -1,20 +1,25 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Guardian of the Ages — `{7}` 7/7 Artifact Creature — Golem with Defender.
-//! "When a creature attacks you or a planeswalker you control, if this creature
-//! has defender, it loses defender and gains trample."
+//! Guardian of the Ages — `{7}` Artifact Creature — Golem 7/7.
+//!
+//! Defender
+//! When a creature attacks you or a planeswalker you control, if this creature
+//! has defender, it loses defender and gains trample.
 
+use arcana_core::combat::DefendingEntity;
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::events::GameEvent;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -35,17 +40,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: intervening-if "if this creature has defender" — no condition
-            // helper reads a source keyword; left as None (over-fires on later
-            // attacks, but the grant is idempotent).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::Opponent),
-                },
-                intervening_if: None,
-                effect: gain_trample,
+                trigger_condition: TriggerCondition::Custom(a_creature_attacks_you),
+                intervening_if: Some(if_it_has_defender),
+                effect: lose_defender_gain_trample,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -53,16 +52,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gain_trample(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "loses defender" — no keyword-removal Effect in the catalog. Only the
-    // "gains trample" half is expressed (permanent grant).
-    vec![Effect::GrantKeyword {
-        target: trig.source,
-        keyword: KeywordAbility::Trample,
-        duration: Duration::Permanent,
-    }]
+/// "if this creature has defender"
+fn if_it_has_defender(s: &GameState, src: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::was(s, src, &ObjectFilter::creature().with_keyword(KeywordAbility::Defender), you)
+}
+
+/// "When a creature attacks you or a planeswalker you control".
+fn a_creature_attacks_you(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let GameEvent::CreatureAttacks { defending, .. } = event else { return false };
+    let you = s.object_or_lki(src).map_or(PlayerId::MAX, |o| o.controller);
+    match defending {
+        DefendingEntity::Player(p) => *p == you,
+        DefendingEntity::Planeswalker(id) => script::target_controller(s, *id, 0) == you,
+        _ => false,
+    }
+}
+
+fn lose_defender_gain_trample(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::InstallContinuousEffect {
+            effect: ContinuousEffect::remove_keyword(
+                trig.source, trig.source, KeywordAbility::Defender, Duration::Permanent),
+        },
+        Effect::GrantKeyword {
+            target: trig.source,
+            keyword: KeywordAbility::Trample,
+            duration: Duration::Permanent,
+        },
+    ]
 }

@@ -1,25 +1,27 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Lightning Phoenix — `{2}{R}` 2/2 Phoenix.
-//! Flying, haste.
+//! Lightning Phoenix — `{2}{R}` Creature — Phoenix 2/2.
+//!
+//! Flying, haste
 //! This creature can't block.
-//! At the beginning of your end step, if an opponent was dealt 3 or more
-//! damage this turn, you may pay {R}. If you do, return this card from your
-//! graveyard to the battlefield.
+//! At the beginning of your end step, if an opponent was dealt 3 or more damage
+//! this turn, you may pay {R}. If you do, return this card from your graveyard
+//! to the battlefield.
 
 use arcana_core::actions::OptionalPaymentKind;
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -53,15 +55,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 step: Step::End,
                 whose: ControllerConstraint::You,
             },
-            // GAP: intervening-if "if an opponent was dealt 3 or more damage
-            // this turn" — no conditions:: helper for opponent-damage-this-turn.
-            intervening_if: None,
+            intervening_if: Some(if_an_opponent_was_dealt_three),
             effect: end_step_maybe_return,
             trigger_zones: vec![Zone::Graveyard(0)],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
+}
+
+/// "if an opponent was dealt 3 or more damage this turn"
+fn if_an_opponent_was_dealt_three(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::an_opponent_was_dealt_damage_at_least(s, you, 3)
 }
 
 fn end_step_maybe_return(

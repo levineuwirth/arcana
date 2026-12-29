@@ -1,20 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Built to Smash — `{R}` instant. "Target attacking creature gets
-//! +3/+3 until end of turn. If it's an artifact creature, it gains
-//! trample until end of turn."
+//! Built to Smash — `{R}` Instant.
 //!
-//! The +3/+3 is expressed. The conditional trample (gated on the
-//! creature being an artifact) cannot be expressed at resolution — GAP.
+//! Target attacking creature gets +3/+3 until end of turn. If it's an artifact
+//! creature, it gains trample until end of turn.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
+use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -29,23 +30,24 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_spell_ability(SpellAbilityDef {
             text: "Target attacking creature gets +3/+3 until end of turn. If it's an artifact creature, it gains trample until end of turn.".into(),
-            target_requirements: vec![TargetRequirement::target_creature()],
+            target_requirements: vec![TargetRequirement {
+                filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
+                count: TargetCount::Exactly(1),
+                controller: None,
+            }],
             modal: None,
             effect: resolve,
         }),
     )
 }
 
-fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: cannot check "is an artifact creature" at resolution to
-    // conditionally grant trample; only the unconditional pump is emitted.
-    vec![Effect::Pump {
-        target: *id,
-        power: 3,
-        toughness: 3,
-        duration: Duration::EndOfTurn,
-        keywords: vec![],
-    }]
+fn resolve(state: &GameState, entry: &StackEntry, _: &CardRegistry) -> Vec<Effect> {
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
+    let artifact = ObjectFilter::creature().with_types(TypeLine::ARTIFACT.into());
+    let keywords = if script::matches_filter(state, *id, &artifact, entry.source) {
+        vec![KeywordAbility::Trample]
+    } else {
+        vec![]
+    };
+    vec![Effect::Pump { target: *id, power: 3, toughness: 3, duration: Duration::EndOfTurn, keywords }]
 }

@@ -1,24 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Zealots en-Dal — `{3}{W}` 2/4 white creature (Human Soldier).
-//! "At the beginning of your upkeep, if all nonland permanents you control
-//! are white, you gain 1 life."
+//! Zealots en-Dal — `{3}{W}` Creature — Human Soldier 2/4.
 //!
-//! GAP: "if all nonland permanents you control are white" — no script helper
-//! to test whether all permanents share a color. Emitting GainLife
-//! unconditionally as best effort.
+//! At the beginning of your upkeep, if all nonland permanents you control are
+//! white, you gain 1 life.
 
+use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -47,9 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::Upkeep,
                     whose: ControllerConstraint::You,
                 },
-                // GAP: intervening if — "if all nonland permanents are white"
-                // not expressible.
-                intervening_if: None,
+                intervening_if: Some(if_all_nonland_are_white),
                 effect: on_upkeep,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -58,12 +54,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
+/// "if all nonland permanents you control are white"
+fn if_all_nonland_are_white(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    let not_white = ObjectFilter {
+        not_types: Some(TypeLine::LAND.into()),
+        not_colors: Some(ColorSet::white()),
+        ..ObjectFilter::permanent()
+    };
+    !conditions::you_control_a(s, you, &not_white)
+}
+
 fn on_upkeep(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "if all nonland permanents you control are white" condition
-    // not evaluable; emitting gain life unconditionally as best effort.
     vec![Effect::GainLife { player: trig.controller, amount: 1 }]
 }

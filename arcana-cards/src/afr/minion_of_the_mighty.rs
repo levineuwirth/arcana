@@ -1,27 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Minion of the Mighty — `{R}` 0/1 Creature — Kobold.
+//! Minion of the Mighty — `{R}` Creature — Kobold 0/1.
 //!
-//! Oracle:
-//! * Menace.
-//! * Pack tactics — Whenever this creature attacks, if you attacked with
-//!   creatures with total power 6 or greater this combat, you may put a
-//!   Dragon creature card from your hand onto the battlefield tapped and
-//!   attacking.
-//!   GAP (intervening-if): no condition helper for "total attacking power
-//!   6 or greater this combat" — the put fires unconditionally on attack.
-//!   The "Pack tactics" keyword itself is not on the supported surface.
+//! Menace
+//! Pack tactics — Whenever this creature attacks, if you attacked with
+//! creatures with total power 6 or greater this combat, you may put a Dragon
+//! creature card from your hand onto the battlefield tapped and attacking.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -47,13 +43,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
-            intervening_if: None,
+            intervening_if: Some(if_pack_tactics),
             effect: on_attack_put_dragon,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
-        }),
+        })
+        // The power the creatures attacked with does not change afterwards.
+        .with_trigger_time_condition(1),
     )
+}
+
+/// "if you attacked with creatures with total power 6 or greater this combat"
+fn if_pack_tactics(s: &GameState, _: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::pack_tactics(s)
 }
 
 fn on_attack_put_dragon(

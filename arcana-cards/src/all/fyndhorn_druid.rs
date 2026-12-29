@@ -1,19 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Fyndhorn Druid — `{2}{G}` 2/2 green Elf Druid.
-//! "When this creature dies, if it was blocked this turn, you gain 4 life."
-//! GAP: "if it was blocked this turn" intervening-if condition not in engine.
-//! Using intervening_if: None as best-effort; verify will flag.
+//! Fyndhorn Druid — `{2}{G}` Creature — Elf Druid 2/2.
+//!
+//! When this creature dies, if it was blocked this turn, you gain 4 life.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -39,14 +39,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,
-                // GAP: "if it was blocked this turn" condition not expressible.
-                intervening_if: None,
+                intervening_if: Some(if_it_was_blocked),
                 effect: on_dies,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "if it was blocked this turn"
+fn if_it_was_blocked(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    script::was_blocked_this_turn(s, src)
 }
 
 fn on_dies(

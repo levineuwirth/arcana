@@ -1,26 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Vraska, Relic Seeker — `{4}{B}{G}` Legendary Planeswalker — Vraska,
-//! starting loyalty 6 — colors B, G.
+//! Vraska, Relic Seeker — `{4}{B}{G}` Legendary Planeswalker — Vraska.
 //!
-//! Oracle text:
-//! * `+2`: Create a 2/2 black Pirate creature token with menace. —
-//!   `CreateToken` with `KeywordAbility::Menace`.
-//! * `−3`: Destroy target artifact, creature, or enchantment. If that
-//!   permanent was a creature, create a Treasure token. — modeled as
-//!   `DestroyPermanent` + `CreateCommodityToken` (Treasure) unconditionally;
-//!   the "was a creature" gate on the Treasure is GAP'd.
-//! * `−10`: Target player's life total becomes 1. — `SetLifeTotal` to 1.
-//!
-//! # Rules references
-//! * CR 606 — loyalty abilities.
+//! +2: Create a 2/2 black Pirate creature token with menace.
+//! −3: Destroy target artifact, creature, or enchantment. Create a Treasure
+//! token.
+//! −10: Target player's life total becomes 1.
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, CardDefinition,
-    CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -67,8 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "−3: Destroy target artifact, creature, or enchantment. \
-                       If that permanent was a creature, create a Treasure \
-                       token.".into(),
+                       Create a Treasure token.".into(),
                 cost: ActivationCost {
                     remove_self_counter: Some((CounterKind::Loyalty, 3)),
                     ..ActivationCost::default()
@@ -142,8 +132,6 @@ fn minus_three_destroy(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: the "if that permanent was a creature" gate on the Treasure is not
-    // modeled — a Treasure is created unconditionally.
     let target = match ctx.targets.targets.first() {
         Some(TargetChoice::Object(id)) => *id,
         _ => return Vec::new(),

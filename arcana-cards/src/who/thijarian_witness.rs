@@ -1,20 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Thijarian Witness — `{1}{G}` 0/4 Alien Cleric with Flash.
-//! "Bear Witness — Whenever another creature dies, if it was attacking or
-//! blocking alone, exile it and investigate."
+//! Thijarian Witness — `{1}{G}` Creature — Alien Cleric 0/4.
 //!
-//! GAP: the condition is not asked. The Clue is made for any other creature's
-//! death; the exile is left out.
+//! Flash
+//! Bear Witness — Whenever another creature dies, if it was attacking or
+//! blocking alone, exile it and investigate.
 
+use arcana_core::conditions;
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -43,13 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             // "another creature dies" — any creature moving battlefield→graveyard.
-            trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().excluding_source(),
-                from: Some(Zone::Battlefield),
-                to: Zone::Graveyard(0),
-            },
-            // GAP intervening-if: "if it was attacking or blocking alone" is not
-            // expressible with the available conditions helpers.
+            trigger_condition: TriggerCondition::Custom(another_dies_fighting_alone),
             intervening_if: None,
             effect: bear_witness,
             trigger_zones: vec![Zone::Battlefield],
@@ -59,17 +55,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn bear_witness(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "if it was attacking or blocking alone" is not asked, so the Clue
-    // is made for any other creature's death. The exile is left out: asked
-    // of every creature, it would empty the graveyards.
-    vec![Effect::CreateCommodityToken {
-        controller: trig.controller,
-        kind: CommodityToken::Clue,
-        count: 1,
-    }]
+/// "Whenever another creature dies, if it was attacking or blocking alone".
+fn another_dies_fighting_alone(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let GameEvent::ZoneChange { object_id, from: Zone::Battlefield, to: Zone::Graveyard(_), .. } = event
+        else { return false };
+    *object_id != src && script::was(s, *object_id, &ObjectFilter::creature(), 0)
+        && conditions::was_attacking_or_blocking_alone(s, *object_id)
+}
+
+fn bear_witness(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(id) = trig.dying_object() else { return Vec::new(); };
+    vec![
+        Effect::ExileFromGraveyard { target: id },
+        Effect::CreateCommodityToken { controller: trig.controller, kind: CommodityToken::Clue, count: 1 },
+    ]
 }

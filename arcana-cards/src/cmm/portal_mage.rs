@@ -1,18 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Portal Mage — `{2}{U}` 2/2 Human Wizard with Flash.
-//! "Flash.
-//!  When this creature enters during the declare attackers step, you may
-//!  reselect which player or permanent target attacking creature is
-//!  attacking."
+//! Portal Mage — `{2}{U}` Creature — Human Wizard 2/2.
 //!
-//! Flash is a base keyword. The ETB trigger is recorded as
-//! `SelfEntersBattlefield`; its payload is GAP'd:
-//! * GAP: the "during the declare attackers step" gate is not an intervening-
-//!   if board predicate (no `conditions::` helper checks the current step),
-//!   and the "reselect which player or permanent an attacking creature is
-//!   attacking" payload (re-aiming a declared attacker) has no Effect
-//!   primitive. The whole payload is omitted.
+//! Flash
+//! When this creature enters during the declare attackers step, you may
+//! reselect which player or permanent target attacking creature is attacking.
+//!
+//! GAP: the whole triggered ability. The reselecting is missing: an attacker's
+//! defending player is written when it is declared, and no `Effect` changes it, so
+//! nothing happens as this creature enters.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -20,7 +16,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -63,8 +59,5 @@ fn reselect_attacker(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "during the declare attackers step" step-gate (no step-predicate
-    // intervening-if) + "reselect which player/permanent a target attacking
-    // creature is attacking" (no attacker-re-aim Effect primitive).
     Vec::new()
 }

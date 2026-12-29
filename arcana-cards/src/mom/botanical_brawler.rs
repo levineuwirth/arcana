@@ -1,26 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Botanical Brawler — `{G}{W}` 0/0 Creature — Elemental Warrior. G/W.
-//! Trample.
-//! "This creature enters with two +1/+1 counters on it." —
-//! EntersWithSpec::Counters.
-//! "Whenever one or more +1/+1 counters are put on another permanent you
+//! Botanical Brawler — `{G}{W}` Creature — Elemental Warrior 0/0.
+//!
+//! Trample
+//! This creature enters with two +1/+1 counters on it.
+//! Whenever one or more +1/+1 counters are put on another permanent you
 //! control, if it's the first time +1/+1 counters have been put on that
-//! permanent this turn, put a +1/+1 counter on this creature." —
-//! CounterAdded watching ANOTHER permanent you control (AnotherMatching, so
-//! the self-counter it places doesn't re-trigger). GAP (fidelity): the
-//! "first time this turn" intervening clause has no expressible predicate,
-//! so it fires on every batch of +1/+1 counters.
+//! permanent this turn, put a +1/+1 counter on this creature.
 
-use arcana_core::effects::Effect;
-use arcana_core::effects::KeywordAbility;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::events::GameEvent;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -51,17 +48,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 kind: CounterKind::PlusOnePlusOne,
                 count: 2,
             })
-            // GAP (fidelity): "if it's the first time +1/+1 counters have been
-            // put on that permanent this turn" — no expressible predicate.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CounterAdded {
-                    on: TriggerSelf::AnotherMatching(
-                        ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
-                    ),
-                    kind: Some(CounterKind::PlusOnePlusOne),
-                    chapter: None,
-                },
+                trigger_condition: TriggerCondition::Custom(first_plus_counters_this_turn),
                 intervening_if: None,
                 effect: counter_on_self,
                 trigger_zones: vec![Zone::Battlefield],
@@ -69,6 +58,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "Whenever one or more +1/+1 counters are put on another permanent you
+/// control, if it's the first time … this turn".
+fn first_plus_counters_this_turn(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let first = script::first_counters_this_turn(s, event, CounterKind::PlusOnePlusOne);
+    let yours = ObjectFilter::permanent().controlled_by(ControllerConstraint::You).excluding_source();
+    first.is_some_and(|id| script::matches_filter(s, id, &yours, src))
 }
 
 fn counter_on_self(

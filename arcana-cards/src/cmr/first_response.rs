@@ -1,25 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! First Response — `{3}{W}` enchantment.
-//! "At the beginning of each upkeep, if you lost life last turn,
-//! create a 1/1 white Soldier creature token."
+//! First Response — `{3}{W}` Enchantment.
 //!
-//! GAP: intervening-if — "you lost life last turn" is not expressible
-//! (the conditions/script surface exposes no last-turn life-loss
-//! accessor), so the trigger fires unconditionally; documented here
-//! per the prompt's instruction.
+//! At the beginning of each upkeep, if you lost life last turn, create a 1/1
+//! white Soldier creature token.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -40,10 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::Upkeep,
                     whose: ControllerConstraint::Any,
                 },
-                // GAP: intervening-if — "if you lost life last turn" has
-                // no available predicate (only this-turn accessors
-                // exist); firing unconditionally.
-                intervening_if: None,
+                intervening_if: Some(if_you_lost_life_last_turn),
                 effect: make_soldier,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -51,6 +45,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             },
         ),
     )
+}
+
+/// "if you lost life last turn"
+fn if_you_lost_life_last_turn(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    conditions::you_lost_life_last_turn(s, you)
 }
 
 /// "…create a 1/1 white Soldier creature token."

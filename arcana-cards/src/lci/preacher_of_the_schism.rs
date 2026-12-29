@@ -1,24 +1,24 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Preacher of the Schism — `{2}{B}` 2/4 Creature — Vampire Cleric. B.
-//! Deathtouch.
-//! "Whenever this creature attacks the player with the most life or tied
-//! for most life, create a 1/1 white Vampire creature token with lifelink."
-//! "Whenever this creature attacks while you have the most life or are tied
-//! for most life, you draw a card and you lose 1 life."
-//! Both use SelfAttacks. GAP (fidelity): the "most life / tied for most"
-//! intervening conditions have no expressible predicate, so both bodies
-//! fire on every attack — documented deviation.
+//! Preacher of the Schism — `{2}{B}` Creature — Vampire Cleric 2/4.
+//!
+//! Deathtouch
+//! Whenever this creature attacks the player with the most life or tied for
+//! most life, create a 1/1 white Vampire creature token with lifelink.
+//! Whenever this creature attacks while you have the most life or are tied for
+//! most life, you draw a card and you lose 1 life.
 
+use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,29 +43,35 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP (fidelity): "attacks the player with the most life or tied"
-            // gate not expressible — fires on every attack.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfAttacks,
-                intervening_if: None,
+                intervening_if: Some(attacks_the_player_with_the_most_life),
                 effect: make_vampire_token,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // GAP (fidelity): "while you have the most life or are tied" gate
-            // not expressible — fires on every attack.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::SelfAttacks,
-                intervening_if: None,
+                intervening_if: Some(you_have_the_most_life),
                 effect: draw_and_lose,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// "while you have the most life or are tied for most life"
+fn you_have_the_most_life(s: &GameState, _: ObjectId, you: PlayerId, _: &CardRegistry) -> bool {
+    script::has_the_most_life(s, you)
+}
+
+/// "attacks the player with the most life or tied for most life"
+fn attacks_the_player_with_the_most_life(s: &GameState, src: ObjectId, _: PlayerId, _: &CardRegistry) -> bool {
+    conditions::source_attacks_the_player_with_the_most_life(s, src)
 }
 
 fn make_vampire_token(

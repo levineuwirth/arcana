@@ -1,28 +1,23 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Tunnel Ignus — `{1}{R}` 2/1 red Elemental. "Whenever a land enters
-//! under an opponent's control, if that player had another land enter
-//! the battlefield under their control this turn, this creature deals
-//! 3 damage to that player."
-//! "That player" is the entering land's controller (via
-//! `trig.entering_object()`); the "another land this turn" clause is
-//! checked at resolution via the event log — the triggering land's own
-//! entry is already logged, so a count of 2+ means another entered.
-//! GAP (fidelity): a true intervening-if is also checked at stack-add;
-//! this gate runs only at resolution.
+//! Tunnel Ignus — `{1}{R}` Creature — Elemental 2/1.
+//!
+//! Whenever a land enters under an opponent's control, if that player had
+//! another land enter the battlefield under their control this turn, this
+//! creature deals 3 damage to that player.
 
 use arcana_core::effects::Effect;
-use arcana_core::events::DamageTarget;
+use arcana_core::events::{DamageTarget, GameEvent};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    PendingTrigger, TriggerCondition, TriggeredAbilityDef, TriggerFrequency,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,18 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter {
-                        types_any: Some(TypeLine::LAND.into()),
-                        ..Default::default()
-                    }
-                    .controlled_by(ControllerConstraint::Opponent),
-                    from: None,
-                    to: Zone::Battlefield,
-                },
-                // "if that player had another land enter this turn" is
-                // checked at resolution in the effect fn (the iif hook
-                // can't see the entering land's controller).
+                trigger_condition: TriggerCondition::Custom(an_opponents_second_land_enters),
                 intervening_if: None,
                 effect: deal_damage_to_opponent,
                 trigger_zones: vec![Zone::Battlefield],
@@ -66,29 +50,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn deal_damage_to_opponent(
-    state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // "that player" — the controller of the land that just entered.
-    let Some(them) = trig.entering_object()
-        .and_then(|id| state.objects.get(id))
-        .map(|o| o.controller) else { return Vec::new(); };
-    // "if that player had another land enter the battlefield under their
-    // control this turn" — the triggering land's own entry is already in
-    // the log, so 2+ entries means another land entered.
-    let lands_under_them = ObjectFilter {
-        types_any: Some(TypeLine::LAND.into()),
-        ..Default::default()
+/// "Whenever a land enters under an opponent's control, if that player had
+/// another land enter the battlefield under their control this turn".
+fn an_opponents_second_land_enters(event: &GameEvent, s: &GameState, src: ObjectId) -> bool {
+    let GameEvent::EntersBattlefield { object_id, .. } = event else { return false };
+    let land = ObjectFilter::permanent().with_types(TypeLine::LAND.into());
+    let theirs = land.clone().controlled_by(ControllerConstraint::Opponent);
+    script::matches_filter(s, *object_id, &theirs, src) && {
+        let them = script::target_controller(s, *object_id, 0);
+        script::entered_this_turn_matching(s, &land.controlled_by(ControllerConstraint::You), them) >= 2
     }
-    .controlled_by(ControllerConstraint::You);
-    if script::entered_this_turn_matching(state, &lands_under_them, them) < 2 {
-        return Vec::new();
-    }
-    vec![Effect::DealDamage {
-        target: DamageTarget::Player(them),
-        amount: 3,
-        source: trig.source,
-    }]
+}
+
+fn deal_damage_to_opponent(state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
+    let Some(land) = trig.entering_object() else { return Vec::new(); };
+    let them = script::target_controller(state, land, PlayerId::MAX);
+    if them == PlayerId::MAX { return Vec::new(); }
+    vec![Effect::DealDamage { target: DamageTarget::Player(them), amount: 3, source: trig.source }]
 }
