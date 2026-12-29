@@ -13,7 +13,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Planar Incision");
@@ -46,7 +46,16 @@ fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<E
     let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
         return Vec::new();
     };
-    // The "return to battlefield with a +1/+1 counter" half is a
-    // flicker with no catalog representation; the exile is performed.
-    vec![Effect::ExilePermanent { target: *id }]
+    // The return finds the card this resolution exiled (CR 400.7j).
+    vec![
+        Effect::ExilePermanent { target: *id },
+        Effect::ReturnFromExileAs {
+            target: *id,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: vec![(CounterKind::PlusOnePlusOne, 1)],
+            becomes: Vec::new(),
+        },
+    ]
 }

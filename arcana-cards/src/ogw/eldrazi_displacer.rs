@@ -5,9 +5,8 @@
 //! * Devoid — the card has no color (modeled by `ColorSet::colorless()`; Devoid
 //!   itself is not a KeywordAbility variant).
 //! * {2}{C}: Exile another target creature, then return it to the battlefield
-//!   tapped under its owner's control. Modeled as exile + return-from-exile
-//!   blink; the "tapped" rider on the return is a fidelity GAP (no tapped flag
-//!   on ReturnFromExileToBattlefield).
+//!   tapped under its owner's control: an exile, then a return that finds
+//!   the card this resolution exiled (CR 400.7j) and puts it back tapped.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -71,9 +70,16 @@ fn blink_creature(
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // Exile, then return from exile. The "tapped" rider is a fidelity GAP.
+    // Exile, then return the exiled card tapped.
     vec![Effect::Sequence(vec![
         Effect::ExilePermanent { target: *id },
-        Effect::ReturnFromExileToBattlefield { target: *id },
+        Effect::ReturnFromExileAs {
+            target: *id,
+            controller: None,
+            tapped: true,
+            transformed: false,
+            counters: Vec::new(),
+            becomes: Vec::new(),
+        },
     ])]
 }

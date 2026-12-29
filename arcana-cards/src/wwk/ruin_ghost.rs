@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Ruin Ghost — `{1}{W}` 1/1 white Creature — Spirit.
 //! {W}, {T}: Exile target land you control, then return it to the battlefield under your control.
-//! GAP: "exile then return" for a land — ExilePermanent + ReturnFromExileToBattlefield.
+//! An exile, then a return under your control of the card this resolution
+//! exiled (CR 400.7j).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -67,6 +68,6 @@ fn exile_return_land(
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::ReturnFromExileToBattlefield { target: *id },
+        Effect::ReturnFromExileUnderControl { target: *id, controller: ctx.controller },
     ]
 }

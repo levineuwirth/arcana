@@ -5,7 +5,7 @@
 //! Whenever an opponent casts a noncreature spell, draw a card.
 //! Discard three cards: Exile Nezahal; return it tapped at the next end step.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -88,14 +88,34 @@ fn exile_and_return(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP fidelity: returns at the next end step but not specifically "tapped".
+    // The delayed ability is Nezahal's (CR 603.7e), about the card it became
+    // in exile (CR 400.7j).
     vec![
         Effect::ExilePermanent { target: ctx.source },
-        Effect::DelayedAction {
+        Effect::ScheduleDelayedEffectOn {
             source: ctx.source,
+            affected: ctx.source,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
+            effect: return_tapped,
         },
     ]
+}
+
+/// At the beginning of the next end step: the exiled card returns tapped
+/// under its owner's control.
+fn return_tapped(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
+    vec![Effect::ReturnFromExileAs {
+        target: card,
+        controller: None,
+        tapped: true,
+        transformed: false,
+        counters: Vec::new(),
+        becomes: Vec::new(),
+    }]
 }

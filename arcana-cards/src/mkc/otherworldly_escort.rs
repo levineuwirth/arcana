@@ -84,11 +84,13 @@ fn dies_return_with_counters(
     // GAP: "It's a Spirit Detective / no longer a Human" type swap is not
     // expressible on a returning permanent (no post-return type override).
     vec![Effect::Sequence(vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: id },
-        Effect::AddCounters {
+        Effect::ReturnFromGraveyardAs {
             target: id,
-            kind: CounterKind::Charge,
-            count: 4,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: vec![(CounterKind::Charge, 4)],
+            becomes: Vec::new(),
         },
     ])]
 }

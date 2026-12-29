@@ -65,6 +65,6 @@ fn blink_target(
     };
     vec![Effect::Sequence(vec![
         Effect::ExilePermanent { target: *id },
-        Effect::ReturnFromExileToBattlefield { target: *id },
+        Effect::ReturnFromExileUnderControl { target: *id, controller: trig.controller },
     ])]
 }

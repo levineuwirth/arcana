@@ -3,15 +3,13 @@
 //! Mystifying Maze — nonbasic land (Magic 2011, 2010).
 //! "{T}: Add {C}." and "{4}, {T}: Exile target attacking creature an
 //! opponent controls. At the beginning of the next end step, return it to
-//! the battlefield tapped under its owner's control." The exile + delayed
-//! return is ExilePermanent + DelayedAction(NextEndStep,
-//! ReturnFromExileToBattlefield).
+//! the battlefield tapped under its owner's control." An exile, and a delayed
+//! ability about the exiled card that returns it tapped.
 //! GAP: the target filter cannot require "attacking" (no combat-status
 //! predicate in ObjectFilter here) — constrained to a creature an opponent
-//! controls. GAP: the creature returns untapped (no tapped rider on the
-//! delayed return).
+//! controls.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::{DelayedWhen, Effect};
 use arcana_core::mana::{ManaCost, ManaUnit};
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -24,6 +22,7 @@ use arcana_core::targets::{
     TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, ManaColor, TypeLine};
+use arcana_core::triggers::PendingTrigger;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mystifying Maze");
@@ -96,14 +95,34 @@ fn exile_and_return(
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: the delayed return cannot mark the creature tapped.
+    // The delayed ability is the Maze's (CR 603.7e), about the card this
+    // resolution exiled (CR 400.7j).
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
+        Effect::ScheduleDelayedEffectOn {
+            source: ctx.source,
+            affected: *id,
             controller: ctx.controller,
             when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
+            effect: return_tapped,
         },
     ]
+}
+
+/// At the beginning of the next end step: the exiled card returns tapped
+/// under its owner's control.
+fn return_tapped(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    let Some(card) = trig.affected else { return Vec::new(); };
+    vec![Effect::ReturnFromExileAs {
+        target: card,
+        controller: None,
+        tapped: true,
+        transformed: false,
+        counters: Vec::new(),
+        becomes: Vec::new(),
+    }]
 }

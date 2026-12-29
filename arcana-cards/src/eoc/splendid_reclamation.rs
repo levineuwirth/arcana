@@ -50,15 +50,14 @@ fn resolve(
     }
     vec![
         Effect::ForEach {
-            targets: ids.clone(),
-            effect: Box::new(Effect::ReturnFromGraveyardToBattlefield {
-                target: arcana_core::objects::NULL_OBJECT_ID,
-            }),
-        },
-        Effect::ForEach {
             targets: ids,
-            effect: Box::new(Effect::Tap {
+            effect: Box::new(Effect::ReturnFromGraveyardAs {
                 target: arcana_core::objects::NULL_OBJECT_ID,
+                controller: None,
+                tapped: true,
+                transformed: false,
+                counters: Vec::new(),
+                becomes: Vec::new(),
             }),
         },
     ]

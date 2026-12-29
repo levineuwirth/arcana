@@ -131,11 +131,13 @@ fn reanimate_enchantment(
         .map(CounterKind::Named)
         .unwrap_or(CounterKind::PlusOnePlusOne);
     vec![
-        Effect::ReturnFromGraveyardToBattlefield { target: *id },
-        Effect::AddCounters {
+        Effect::ReturnFromGraveyardAs {
             target: *id,
-            kind: finality,
-            count: 1,
+            controller: None,
+            tapped: false,
+            transformed: false,
+            counters: vec![(finality, 1)],
+            becomes: Vec::new(),
         },
     ]
 }

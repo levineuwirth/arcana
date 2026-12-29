@@ -158,8 +158,14 @@ fn activate_exile_transform(
     // Exile Sheoldred and return it to the battlefield transformed.
     vec![
         Effect::ExilePermanent { target: ctx.source },
-        Effect::ReturnFromExileToBattlefield { target: ctx.source },
-        Effect::Transform { target: ctx.source },
+        Effect::ReturnFromExileAs {
+            target: ctx.source,
+            controller: None,
+            tapped: false,
+            transformed: true,
+            counters: Vec::new(),
+            becomes: Vec::new(),
+        },
     ]
 }
 
