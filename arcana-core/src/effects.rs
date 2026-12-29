@@ -195,6 +195,21 @@ pub enum Effect {
         counters: Vec<(CounterKind, u32)>,
         becomes: Vec<Effect>,
     },
+    /// [`Self::ReturnFromGraveyardAs`] for a card in exile: "exile target
+    /// creature, then return it to the battlefield tapped under its owner's
+    /// control" (Eldrazi Displacer), "... with a +1/+1 counter on it"
+    /// (Lilysplash Mentor), "... transformed" (Sheoldred). After an
+    /// [`Self::ExilePermanent`] of the same id in one resolution, `target`
+    /// is the card that effect exiled (CR 400.7j). No-op if `target` isn't
+    /// in exile.
+    ReturnFromExileAs {
+        target: ObjectId,
+        controller: Option<PlayerId>,
+        tapped: bool,
+        transformed: bool,
+        counters: Vec<(CounterKind, u32)>,
+        becomes: Vec<Effect>,
+    },
     /// Regrowth-style: return a specific graveyard card to its
     /// owner's hand. No-op if `target` isn't in a graveyard.
     ReturnFromGraveyardToHand { target: ObjectId },
@@ -938,7 +953,11 @@ pub enum Effect {
     /// 603.7e); `affected` is "that creature", which `effect` reads from
     /// [`crate::triggers::PendingTrigger::affected`]. The object is
     /// tracked by id: one that has left the battlefield by then is a new
-    /// object, and `effect` has to find it gone (CR 400.7).
+    /// object, and `effect` has to find it gone (CR 400.7). An object this
+    /// same resolution has already moved to exile, a graveyard or the
+    /// battlefield is followed there as the ability is made (CR 400.7j), so
+    /// "exile it, return it tapped at the beginning of the next end step" is
+    /// an exile and this effect with the same id.
     ScheduleDelayedEffectOn {
         source: ObjectId,
         affected: ObjectId,
@@ -1459,6 +1478,7 @@ impl Effect {
             | Effect::ReturnFromExileToBattlefield { target, .. }
             | Effect::ReturnFromGraveyardWithCounters { target, .. }
             | Effect::ReturnFromGraveyardAs { target, .. }
+            | Effect::ReturnFromExileAs { target, .. }
             | Effect::ExileFromGraveyard { target, .. }
             | Effect::PutOnTopOfLibrary { target, .. }
             | Effect::PutOnBottomOfLibrary { target, .. }
@@ -1749,6 +1769,7 @@ impl Effect {
             | Effect::ReturnFromExileToBattlefield { .. }
             | Effect::ReturnFromGraveyardWithCounters { .. }
             | Effect::ReturnFromGraveyardAs { .. }
+            | Effect::ReturnFromExileAs { .. }
             | Effect::ReturnFromGraveyardToHand { .. }
             | Effect::ExileFromGraveyard { .. }
             | Effect::PutOntoBattlefieldTappedAttacking { .. }
@@ -2089,9 +2110,12 @@ impl Effect {
                 entry.counters.push((*kind, *count));
                 state.enter_battlefield(entry);
             }
-            Effect::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters, becomes } => {
+            Effect::ReturnFromGraveyardAs { target, controller, tapped, transformed, counters, becomes }
+            | Effect::ReturnFromExileAs { target, controller, tapped, transformed, counters, becomes } => {
+                let from_exile = matches!(self, Effect::ReturnFromExileAs { .. });
                 let Some(obj) = state.objects.get(*target) else { return; };
-                if !matches!(obj.zone, Zone::Graveyard(_)) { return; }
+                let there = if from_exile { obj.zone == Zone::Exile } else { matches!(obj.zone, Zone::Graveyard(_)) };
+                if !there { return; }
                 if *transformed && obj.back_face_characteristics.is_none() { return; }
                 let controller = controller.unwrap_or(obj.owner);
                 if !valid_player(state, controller) { return; }
@@ -2905,7 +2929,9 @@ impl Effect {
                 use crate::triggers::DelayedTrigger;
                 let mut trig = DelayedTrigger::one_shot(
                     *source, *controller, when.condition(), *effect);
-                trig.affected = Some(*affected);
+                // "Exile it. Return it tapped at the beginning of the next end
+                // step": the object is the card this resolution exiled.
+                trig.affected = Some(state.moved_in_this_resolution(*affected).unwrap_or(*affected));
                 state.register_delayed_trigger(trig);
             }
             Effect::ChoosePlayerThen { chooser, opponents_only, then } => {
@@ -3269,7 +3295,8 @@ card_movers!(
     ReturnToHand, PutOnTopOfLibrary, PutOnBottomOfLibrary,
     ReturnFromGraveyardToHand, ReturnFromGraveyardToBattlefield,
     ReturnFromGraveyardWithCounters, ReturnFromGraveyardAs,
-    ReturnFromExileToBattlefield, ReturnFromExileUnderControl, ExileFromGraveyard,
+    ReturnFromExileToBattlefield, ReturnFromExileUnderControl, ReturnFromExileAs,
+    ExileFromGraveyard,
 );
 
 /// Whose a delayed action is, and what it is done to, as it is installed.
@@ -9514,6 +9541,92 @@ mod tests {
         assert_ne!(own, exiled);
         later(maker, DelayedAction::ReturnFromExileToBattlefield).execute(&mut s);
         assert_eq!(made(&mut s), [(maker, 1, Some(own))], "its own, about the card it became");
+    }
+
+    /// A card in exile returns as its text says it enters: tapped, with
+    /// counters, under the player named, and as a new object. A card that is
+    /// not in exile is left alone, and so is one told to enter transformed
+    /// that has no back face (CR 712.14a).
+    #[test]
+    fn a_card_returns_from_exile_as_its_text_says() {
+        let back = |target, controller, tapped, transformed, counters: &[(CounterKind, u32)]| Effect::ReturnFromExileAs {
+            target, controller, tapped, transformed, counters: counters.to_vec(), becomes: Vec::new(),
+        };
+        let mut s = GameState::new(2, 0);
+        let card = put_creature(&mut s, 0, Zone::Exile, 2, 2);
+        back(card, None, true, false, &[(CounterKind::PlusOnePlusOne, 2)]).execute(&mut s);
+        assert!(s.objects.get(card).is_none(), "a new object (CR 400.7)");
+        let it = s.objects.objects_in_zone(Zone::Battlefield).next().expect("on the battlefield");
+        assert!(it.is_tapped(), "tapped");
+        assert_eq!(it.count_counters(CounterKind::PlusOnePlusOne), 2, "with its counters");
+        assert_eq!((it.owner, it.controller), (0, 0), "under its owner's control");
+
+        let card = put_creature(&mut s, 0, Zone::Exile, 2, 2);
+        back(card, Some(1), false, false, &[]).execute(&mut s);
+        let it = s.objects.objects_in_zone(Zone::Battlefield).max_by_key(|o| o.id).unwrap();
+        assert_eq!((it.owner, it.controller, it.is_tapped()), (0, 1, false), "under the player named, untapped");
+
+        let no_back = put_creature(&mut s, 0, Zone::Exile, 2, 2);
+        back(no_back, None, false, true, &[]).execute(&mut s);
+        assert_eq!(s.objects.get(no_back).map(|o| o.zone), Some(Zone::Exile), "no back face: it stays in exile");
+
+        let dead = put_creature(&mut s, 0, Zone::Graveyard(0), 2, 2);
+        back(dead, None, false, false, &[]).execute(&mut s);
+        assert_eq!(s.objects.get(dead).map(|o| o.zone), Some(Zone::Graveyard(0)), "not in exile: left alone");
+    }
+
+    /// "Exile it. Return it tapped at the beginning of the next end step":
+    /// the delayed effect is about the card this resolution exiled (CR
+    /// 400.7j), and returning it there finds it. Outside a resolution, and
+    /// for an object that has not moved, the id is kept as written.
+    #[test]
+    fn a_scheduled_effect_is_about_the_card_this_resolution_exiled() {
+        fn back_tapped(
+            _s: &GameState, pt: &crate::triggers::PendingTrigger,
+            _r: &crate::registry::CardRegistry,
+        ) -> Vec<Effect> {
+            pt.affected.map(|target| Effect::ReturnFromExileAs {
+                target, controller: None, tapped: true, transformed: false,
+                counters: Vec::new(), becomes: Vec::new(),
+            }).into_iter().collect()
+        }
+        let later = |affected| Effect::ScheduleDelayedEffectOn {
+            source: affected, affected, controller: 1, when: DelayedWhen::NextEndStep, effect: back_tapped,
+        };
+        let reg = crate::registry::CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        let maker = put_creature(&mut s, 1, Zone::Battlefield, 0, 3);
+        let other = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        let stays = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        let earlier = put_creature(&mut s, 0, Zone::Battlefield, 2, 2);
+        Effect::ExilePermanent { target: earlier }.execute(&mut s);
+        s.resolution_began_at = Some(s.event_log.len());
+        s.currently_resolving_source = Some(maker);
+
+        Effect::ExilePermanent { target: other }.execute(&mut s);
+        let exiled = s.objects.objects_in_zone(Zone::Exile).map(|o| o.id).max().unwrap();
+        later(other).execute(&mut s);
+        later(stays).execute(&mut s);
+        later(earlier).execute(&mut s);
+        let made: Vec<_> = s.delayed_triggers.iter().map(|t| t.affected).collect();
+        assert_eq!(made, [Some(exiled), Some(stays), Some(earlier)],
+            "the exiled card; the one that did not move; the one another resolution exiled");
+
+        s.resolution_began_at = None;
+        s.currently_resolving_source = None;
+        let t = s.delayed_triggers[0].clone();
+        let pt = crate::triggers::PendingTrigger {
+            source: t.source, trigger_id: 0, controller: t.controller,
+            trigger_event: GameEvent::StepBegins { step: crate::turn::Step::End },
+            targets: crate::targets::TargetSelection::new(),
+            effect_override: None,
+            intervening_if: None,
+            affected: t.affected,
+        };
+        for e in (t.effect)(&s, &pt, &reg) { e.execute(&mut s); }
+        let it = s.objects.objects_in_zone(Zone::Battlefield).max_by_key(|o| o.id).unwrap();
+        assert!(it.id > exiled && it.is_tapped(), "back on the battlefield, tapped");
+        assert!(s.objects.get(exiled).is_none());
     }
 
     #[test]
