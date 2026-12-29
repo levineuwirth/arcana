@@ -287,16 +287,16 @@ fn the_end_step_return_finds_the_card_in_exile() {
     }
 }
 
-/// Several targets: Ghostly Flicker's two delayed returns are each about its
+/// Several targets: Eerie Interlude's two delayed returns are each about its
 /// own card, and both come back.
 #[test]
 fn each_of_two_exiled_cards_returns_at_the_end_step() {
     let mut s = board();
     let bears = put(&mut s, 0, Zone::Battlefield, "Grizzly Bears");
     let giant = put(&mut s, 0, Zone::Battlefield, "Hill Giant");
-    let card = put(&mut s, 0, Zone::Hand(0), "Ghostly Flicker");
-    pay_for(&mut s, 0, "Ghostly Flicker");
-    let s = act(s, "Ghostly Flicker at both", |a| matches!(a, Action::CastSpell { object_id, targets, .. }
+    let card = put(&mut s, 0, Zone::Hand(0), "Eerie Interlude");
+    pay_for(&mut s, 0, "Eerie Interlude");
+    let s = act(s, "Eerie Interlude at both", |a| matches!(a, Action::CastSpell { object_id, targets, .. }
         if *object_id == card && targets.targets.len() == 2
             && [bears, giant].iter().all(|id| targets.targets.contains(&TargetChoice::Object(*id)))));
     let spell = s.stack.iter().find(|e| e.is_spell()).expect("the spell").id;

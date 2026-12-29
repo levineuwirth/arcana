@@ -7,15 +7,10 @@
 //!  you control, then return that card to the battlefield under its owner's
 //!  control."
 //!
-//! Ability 1: a ZoneChange trigger (battlefield → exile, filtered to creatures)
-//! adds a +1/+1 counter to Soulherder. Ability 2: an end-step blink — exile a
-//! target creature you control, then return it, modeled (Cloudshift-class) as
-//! ExilePermanent + a DelayedAction ReturnFromExileToBattlefield at the next end
-//! step. Fidelity GAPs: the "you may" optionality is unmodeled (the blink always
-//! fires when a target exists), and the return lands at the next end step rather
-//! than immediately during resolution — both are documented partials.
+//! The second ability has a target; whether to exile it is asked as the
+//! ability resolves (`Effect::May`).
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -77,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         ObjectFilter::creature().controlled_by(ControllerConstraint::You)
                             .excluding_source(),
                     ),
-                    count: TargetCount::UpTo(1),
+                    count: TargetCount::Exactly(1),
                     controller: None,
                 }],
             }),
@@ -93,21 +88,14 @@ fn add_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -
 }
 
 fn blink_creature(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else {
-        return Vec::new();
-    };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    // GAP: "you may" optionality unmodeled; the return lands at the next end
-    //      step (Cloudshift-class slow blink) rather than during resolution.
-    vec![
-        Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: trig.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
-    ]
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::ExilePermanent { target: *id },
+            Effect::ReturnFromExileToBattlefield { target: *id },
+        ])),
+        otherwise: None,
+    }]
 }

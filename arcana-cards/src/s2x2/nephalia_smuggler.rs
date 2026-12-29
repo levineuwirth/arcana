@@ -4,7 +4,7 @@
 //! `{3}{U}, {T}: Exile another target creature you control, then return that card to the
 //!  battlefield under your control.`
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -69,19 +69,10 @@ fn blink_creature(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else {
-        return Vec::new();
-    };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: ctx.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileUnderControl { target: *id, controller: ctx.controller },
     ]
 }

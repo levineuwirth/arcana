@@ -5,7 +5,7 @@
 //! voice. If you do, exile another target artifact or enchantment
 //! until this creature leaves the battlefield."
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -64,19 +64,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn on_etb(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else {
-        return Vec::new();
-    };
-    let TargetChoice::Object(id) = target else {
-        return Vec::new();
-    };
-    vec![
-        Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: trig.controller,
-            when: DelayedWhen::ThisDies,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
-    ]
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
+    // Saying "INCARCERATE!" is a yes or no as the ability resolves. The card
+    // comes back when the Lot-Bot leaves the battlefield (CR 610.3).
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ExileUntilSourceLeaves { source: trig.source, target: *id }),
+        otherwise: None,
+    }]
 }

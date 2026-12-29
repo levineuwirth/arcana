@@ -3,9 +3,9 @@
 //! Distinguished Conjurer — `{1}{W}` 1/2 Human Wizard.
 //! "Whenever another creature you control enters, you gain 1 life."
 //! "{4}{W}, {T}: Exile another target creature you control, then return it to
-//! the battlefield under its owner's control." (blink — exile + delayed return)
+//! the battlefield under its owner's control."
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
@@ -87,18 +87,10 @@ fn gain_life(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> 
 }
 
 fn blink(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
-    let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP (timing): the oracle returns immediately within this resolution; the
-    // only expressible blink is exile + delayed return (Splash Portal idiom),
-    // here scheduled at the next end step.
+    let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: ctx.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileToBattlefield { target: *id },
     ]
 }

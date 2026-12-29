@@ -5,13 +5,10 @@
 //! owner's control with X +1/+1 counters on it, where X is the number
 //! of mirrors on walls you can see from your seat."
 //!
-//! The blink is expressible: exile the target now and schedule its
-//! return to the battlefield. The X counter count, however, is a
-//! real-world ("mirrors on walls you can see from your seat") quantity
-//! that cannot be derived from game state via any `script::*` helper,
-//! so the AddCounters rider is GAPped rather than hardcoded.
+//! GAP: X is a count of things in the room, which the game cannot know,
+//! so the card returns with no counters rather than with a made-up number.
 
-use arcana_core::effects::{DelayedAction, DelayedWhen, Effect};
+use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
@@ -53,22 +50,11 @@ fn resolve(
     entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else {
-        return Vec::new();
-    };
-    // GAP: X = "the number of mirrors on walls you can see from your
-    // seat" is a real-world, out-of-game quantity that no script::*
-    // helper can compute, so the +1/+1 counter rider is omitted rather
-    // than emitted with a wrong literal count. The blink itself is
-    // faithful: exile now, return to the battlefield at the next end
-    // step.
+    let Some(TargetChoice::Object(id)) = entry.targets.targets.first() else { return Vec::new(); };
+    // The return finds the card this resolution exiled (CR 400.7j).
+    // GAP: the X +1/+1 counters (see the header).
     vec![
         Effect::ExilePermanent { target: *id },
-        Effect::DelayedAction {
-            source: *id,
-            controller: entry.controller,
-            when: DelayedWhen::NextEndStep,
-            action: DelayedAction::ReturnFromExileToBattlefield,
-        },
+        Effect::ReturnFromExileToBattlefield { target: *id },
     ]
 }
