@@ -36,7 +36,7 @@ use arcana_gen::semantic::{
     after_return_reason, block_this_turn_reason, cast_trigger_reason, control_aura_reason, control_for_the_turn_reason,
     damage_recipient_reason, damage_source_reason, dynamic_literal_reason,
     end_of_combat_reason,
-    graveyard_trigger_reason,
+    graveyard_rider_reason, graveyard_trigger_reason,
     graveyard_whose_reason,
     once_each_turn_reason,
     permanent_card_reason, printed_keyword_reason, sacrifice_cost_reason, side_reason,
@@ -396,6 +396,7 @@ fn outcomes_batched<'a>(
             .or_else(|| end_of_combat_reason(&oracle, &src))
             .or_else(|| sacrifice_cost_reason(&oracle, &src))
             .or_else(|| after_return_reason(&src))
+            .or_else(|| graveyard_rider_reason(&oracle, &src))
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -734,6 +735,11 @@ fn verify_one(
     // Layer 3u: a tap, a transformation or a change of control after a
     // return, where the return should say how the card enters (A1.5oj).
     if let Some(reason) = after_return_reason(source) {
+        return Ok(Outcome::Layer3Failed { reason });
+    }
+    // Layer 3v: a graveyard return that leaves out its printed "tapped", "under
+    // your control" or "with a counter on it" (A1.5ou).
+    if let Some(reason) = graveyard_rider_reason(oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
 

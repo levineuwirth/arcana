@@ -1406,6 +1406,58 @@ pub fn after_return_reason(source: &str) -> Option<String> {
     }))
 }
 
+/// A card returned from a graveyard "tapped", "under your control" or "with a
+/// counter on it" whose return leaves that out (A1.5ou). The plain
+/// `Effect::ReturnFromGraveyardToBattlefield` puts the card back untapped,
+/// under its owner's control, with nothing on it; the return that says how the
+/// card enters is `Effect::ReturnFromGraveyardAs` (or
+/// `Effect::PutOntoBattlefieldTappedAttacking` for "tapped and attacking").
+/// Read only when the source returns a card from a graveyard at all.
+pub fn graveyard_rider_reason(oracle: &str, source: &str) -> Option<String> {
+    let clean = strip_comments(source);
+    const RETURNS: [&str; 3] = [
+        "Effect::ReturnFromGraveyardToBattlefield", "Effect::ReturnFromGraveyardWithCounters",
+        "Effect::ReturnFromGraveyardAs",
+    ];
+    if !RETURNS.iter().any(|name| clean.contains(name)) { return None; }
+    let compact: String = clean.split_whitespace().collect();
+    let attacking = compact.contains("Effect::PutOntoBattlefieldTappedAttacking");
+    // `controller: Some(<a player>)` in a return, not a filter's `Some(ControllerConstraint::..)`.
+    let controlled = attacking || compact.match_indices("controller:Some(")
+        .any(|(at, found)| !compact[at + found.len()..].starts_with("ControllerConstraint"));
+    let counted = compact.contains("Effect::ReturnFromGraveyardWithCounters")
+        || compact.match_indices("counters:").any(|(at, found)| {
+            let rest = &compact[at + found.len()..];
+            !rest.starts_with("Vec::new()") && !rest.starts_with("vec![]")
+        });
+    let tapped = attacking || compact.contains("tapped:true");
+    let text = crate::classifier::strip_reminder_text(oracle).to_lowercase();
+    text.split(['.', '\n']).find_map(|sentence| {
+        if !sentence.contains("graveyard") { return None; }
+        let (before, after) = sentence.split_once("to the battlefield")
+            .or_else(|| sentence.split_once("onto the battlefield"))?;
+        if !(before.contains("return") || before.contains("put")) { return None; }
+        let word = |w: &str| after.split(|c: char| !c.is_alphanumeric()).any(|x| x == w);
+        let missing = if word("tapped") && !tapped {
+            Some(("tapped", "`tapped: true`"))
+        } else if after.contains("under your control") && !controlled {
+            Some(("under your control", "`controller: Some(<you>)`"))
+        } else if after.contains("with ") && ["counter on it", "counters on it", "counter on them", "counters on them"]
+            .iter().any(|c| after.contains(c)) && !counted
+        {
+            Some(("with counters on it", "`counters: vec![(<kind>, <n>)]`"))
+        } else {
+            None
+        };
+        missing.map(|(rider, field)| format!(
+            "layer-3 graveyard-rider: the oracle returns a card from a graveyard to the battlefield \
+             \"{rider}\" and no return in the source says so — the plain \
+             `Effect::ReturnFromGraveyardToBattlefield` puts it back untapped, under its owner's control, \
+             with nothing on it. Use `Effect::ReturnFromGraveyardAs {{ .. }}` with {field} (\"tapped and \
+             attacking\" is `Effect::PutOntoBattlefieldTappedAttacking`)"))
+    })
+}
+
 /// Whose permanents a phrase or a filter is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Side { You, Opponent }
@@ -1756,6 +1808,51 @@ mod tests {
         let permanent = req(yours, "None")
             + "TargetRequirement { filter: TargetFilter::Permanent(ObjectFilter::new()), controller: None }";
         assert!(graveyard_whose_reason(&permanent).is_none());
+    }
+
+    /// A printed "tapped", "under your control" or "with a counter on it" is in the return.
+    #[test]
+    fn a_graveyard_return_says_its_printed_rider() {
+        let body = |effects: &str| format!("fn resolve(entry: &StackEntry) -> Vec<Effect> {{\n    vec![{effects}]\n}}\n");
+        let plain = body("Effect::ReturnFromGraveyardToBattlefield { target: *id }");
+        let filtered = "TargetRequirement { controller: Some(ControllerConstraint::Opponent) }\n".to_string() + &plain;
+        let as_ = |fields: &str| body(&format!("Effect::ReturnFromGraveyardAs {{ target: *id, {fields}, transformed: false, becomes: Vec::new() }}"));
+        let said = as_("controller: Some(entry.controller), tapped: true, counters: vec![(CounterKind::PlusOnePlusOne, 1)]");
+        let bare = as_("controller: None, tapped: false, counters: Vec::new()");
+        for (oracle, rider) in [
+            ("Return target creature card from your graveyard to the battlefield tapped.", "\"tapped\""),
+            ("{2}{B}: Return this card from your graveyard to the battlefield tapped.", "\"tapped\""),
+            ("Put target creature card from an opponent's graveyard onto the battlefield under your control.", "\"under your control\""),
+            ("Return target creature card from your graveyard to the battlefield with a finality counter on it.", "\"with counters on it\""),
+            ("Put target creature card from a graveyard onto the battlefield tapped under your control.", "\"tapped\""),
+        ] {
+            for source in [&plain, &filtered, &bare] {
+                let reason = graveyard_rider_reason(oracle, source).expect(oracle);
+                assert!(reason.contains("layer-3 graveyard-rider") && reason.contains(rider), "{reason}");
+            }
+            assert_eq!(graveyard_rider_reason(oracle, &said), None, "{oracle}");
+            // A comment that names the field is not the field.
+            assert!(graveyard_rider_reason(oracle, &format!("// tapped: true, controller: Some(p), counters: vec![x]\n{plain}")).is_some());
+        }
+        // Each rider wants its own field.
+        let tapped_only = as_("controller: None, tapped: true, counters: Vec::new()");
+        assert!(graveyard_rider_reason("Put target creature card from a graveyard onto the battlefield tapped under your control.", &tapped_only)
+            .is_some_and(|r| r.contains("\"under your control\"")));
+        // "Tapped and attacking" has its own effect, which also names the controller.
+        let attacking = plain.clone() + &body("Effect::PutOntoBattlefieldTappedAttacking { target: *id, controller: trig.controller }");
+        assert_eq!(graveyard_rider_reason("Return target creature card from your graveyard to the battlefield tapped and attacking.", &attacking), None);
+        // The old counters return says its counter.
+        let with = body("Effect::ReturnFromGraveyardWithCounters { target: *id, kind: CounterKind::PlusOnePlusOne, count: 1 }");
+        assert_eq!(graveyard_rider_reason("Return it to the battlefield from your graveyard with a +1/+1 counter on it.", &with), None);
+        // No rider, no complaint; reminder text is not the card's text; a card
+        // that returns nothing from a graveyard is not read.
+        assert_eq!(graveyard_rider_reason("Return target creature card from your graveyard to the battlefield.", &plain), None);
+        assert_eq!(graveyard_rider_reason("Return target creature card from your graveyard to the battlefield. It gains haste. \
+            (Lands from a graveyard enter the battlefield tapped.)", &plain), None);
+        assert_eq!(graveyard_rider_reason("Search your library and graveyard for a land card and put it onto the battlefield tapped.",
+            &body("Effect::Search { player: p }")), None);
+        // "Untapped" is not "tapped"; the rider is read after "to the battlefield".
+        assert_eq!(graveyard_rider_reason("Tap an untapped creature you control: Return this card from your graveyard to the battlefield.", &plain), None);
     }
 
     /// How a card enters is said by the return, never by an effect after it.
