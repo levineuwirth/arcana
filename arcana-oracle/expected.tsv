@@ -52,10 +52,7 @@ scenarios/cards/affectionate-indrik.yaml	indrik-gone-before-resolution-no-damage
 scenarios/cards/affectionate-indrik.yaml	no-legal-target-removes-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/affectionate-indrik.yaml	target-chosen-on-stack-may-chosen-on-resolution	fail	untriaged	step 10 expect: indrik zone is graveyard, not battlefield; cub damage is 4, not 0
 scenarios/cards/affectionate-indrik.yaml	target-illegal-on-resolution-does-not-resolve	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
-scenarios/cards/aggressive-mammoth.yaml	applies-to-creatures-entering-later-and-ends-when-mammoth-leaves	fail	untriaged	step 2 expect: alice_cub lacks trample
-scenarios/cards/aggressive-mammoth.yaml	cast-and-grants-trample-to-other-creatures-you-control	fail	untriaged	step 3 expect: elemental lacks trample
-scenarios/cards/aggressive-mammoth.yaml	losing-abilities-stops-granting-trample	fail	untriaged	step 3 expect: mammoth has trample
-scenarios/cards/aggressive-mammoth.yaml	other-creature-you-control-tramples-over-blocker	fail	untriaged	step 3 expect: bob has 20 life, not 17
+scenarios/cards/aggressive-mammoth.yaml	losing-abilities-stops-granting-trample	fail	card	GAP in fdn/eaten_by_piranhas.rs: the creature keeps its abilities
 scenarios/cards/agility.yaml	cumulative-flanking-triggers-twice-and-kills-two-toughness-blocker	partial	adapter	object.has
 scenarios/cards/agoraphobia.yaml	only-aura-controller-can-activate-return-ability	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "agora", targets: None, pay: None, x: None })
 scenarios/cards/agoraphobia.yaml	return-ability-works-only-on-battlefield	fail	untriaged	step 7 activate: refused a legal move: Activate(Play { card: "agora_hand", targets: None, pay: None, x: None })
@@ -276,8 +273,6 @@ scenarios/cards/blossoming-sands.yaml	taps-for-green	unsupported	adapter	activat
 scenarios/cards/blossoming-sands.yaml	taps-for-white	unsupported	adapter	activate.mana
 scenarios/cards/blurred-mongoose.yaml	can-be-targeted-on-stack-and-counterspell-resolves-without-countering	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/bog-badger.yaml	kicked-grants-menace-to-creatures-you-control-until-end-of-turn	unsupported	adapter	cast.kicked
-scenarios/cards/boldwyr-aggressor.yaml	losing-double-strike-after-first-strike-damage-skips-normal-combat-damage	fail	untriaged	step 0 expect: giant lacks double strike
-scenarios/cards/boldwyr-aggressor.yaml	other-giant-deals-damage-in-both-steps-when-aggressor-stays	prompt	card	GAP in ecl/boldwyr_aggressor.rs: other Giants get no double strike
 scenarios/cards/boldwyr-intimidator.yaml	coward-ability-replaces-all-creature-types	fail	untriaged	step 3 expect: elves subtypes is [Druid, Elf], not [Coward]; elves power is Some(2), not 1; elves toughness is Some(2), not 1
 scenarios/cards/boldwyr-intimidator.yaml	replaces-creature-types-only-and-later-ability-overwrites	unsupported	adapter	activate.tap
 scenarios/cards/boldwyr-intimidator.yaml	warrior-ability-replaces-all-creature-types	fail	untriaged	step 3 expect: elves subtypes is [Druid, Elf], not [Warrior]; elves power is Some(2), not 1; elves toughness is Some(2), not 1
@@ -674,15 +669,9 @@ scenarios/cards/dreadwing-scavenger.yaml	threshold-active-at-seven-cards-gives-b
 scenarios/cards/dream-stalker.yaml	does-not-target-chosen-on-resolution-and-bypasses-protection	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "unsummon", targets: Some(["progenitus"]), pay: Some(["i3"]), x: None })
 scenarios/cards/dream-stalker.yaml	may-return-dream-stalker-itself	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/drifting-djinn.yaml	decline-to-pay-when-no-longer-controlled-on-resolution	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "confiscate", targets: Some(["djinn"]), pay: None, x: None })
-scenarios/cards/drogskol-reaver.yaml	attacking-with-trample-triggers-in-both-steps	fail	untriaged	step 3 expect: bob has 20 life, not 19
+scenarios/cards/drogskol-reaver.yaml	attacking-with-trample-triggers-in-both-steps	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/drogskol-reaver.yaml	four-life-event-draws-one-card	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
 scenarios/cards/drogskol-reaver.yaml	one-lifelinker-multiple-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
-scenarios/cards/dropkick-bomber.yaml	buffs-other-goblins-you-control-only	fail	untriaged	step 0 expect: swab power is Some(2), not 3; swab toughness is Some(2), not 3
-scenarios/cards/dropkick-bomber.yaml	combat-damage-to-creature-while-blocking-also-sacrifices	fail	untriaged	step 6 expect: swab zone is graveyard, not battlefield; swab damage is 0, not 2
-scenarios/cards/dropkick-bomber.yaml	flying-and-sacrifice-trigger-end-at-cleanup	fail	untriaged	step 9 expect: bob has 18 life, not 17
-scenarios/cards/dropkick-bomber.yaml	granted-abilities-persist-if-bomber-leaves-this-turn	fail	untriaged	step 11 expect: swab zone is battlefield, not graveyard
-scenarios/cards/dropkick-bomber.yaml	grants-flying-and-sacrifices-after-combat-damage-to-player	fail	untriaged	step 2 expect: swab power is Some(2), not 3; swab toughness is Some(2), not 3
-scenarios/cards/dropkick-bomber.yaml	nonlethal-damage-becomes-lethal-when-bomber-leaves	fail	untriaged	step 3 expect: swab zone is graveyard, not battlefield; swab power is Some(2), not 3; swab toughness is Some(2), not 3; swab damage is 0, not 2
 scenarios/cards/drover-of-the-mighty.yaml	combat-damage-becomes-lethal-when-dinosaur-leaves-same-turn	fail	untriaged	step 0 expect: drover power is Some(1), not 3; drover toughness is Some(1), not 3
 scenarios/cards/drover-of-the-mighty.yaml	survives-losing-dinosaur-after-cleanup-removes-damage	fail	untriaged	step 3 expect: cub zone is battlefield, not graveyard; drover zone is graveyard, not battlefield; drover power is Some(1), not 3; drover toughness is Some(1), n
 scenarios/cards/dryad-militant.yaml	discarded-instant-into-exile-still-triggers-discard-abilities	fail	card	GAP in fdn/dryad_militant.rs: no exile replacement
@@ -1415,8 +1404,6 @@ scenarios/cards/mage-il-vec.yaml	cannot-activate-with-empty-hand	fail	untriaged	
 scenarios/cards/mage-il-vec.yaml	discard-cost-stays-paid-if-target-becomes-illegal	fail	untriaged	step 1 expect: cub_h zone is hand, not graveyard
 scenarios/cards/mage-il-vec.yaml	discards-at-random-as-activation-cost-before-resolution	fail	untriaged	step 1 expect: alice's hand has 2 cards, not 1; alice's graveyard has 0 cards, not 1; 1 on the stack, not 2
 scenarios/cards/mage-tower-referee.yaml	trigger-resolves-before-triggering-multicolored-spell	fail	untriaged	step 6 expect: zegana counters is {}, not +1/+1: 3; zegana power is Some(1), not 4; zegana toughness is Some(1), not 4; alice's hand has 1 cards, not 4
-scenarios/cards/maja-bretagard-protector.yaml	damage-cleared-in-cleanup-survives-maja-leaving-next-turn	fail	untriaged	step 3 expect: cub zone is graveyard, not battlefield; cub power is Some(2), not 3; cub toughness is Some(2), not 3; cub damage is 0, not 2
-scenarios/cards/maja-bretagard-protector.yaml	nonlethal-damage-becomes-lethal-when-maja-leaves	fail	untriaged	step 3 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3; warrior power is Some(1), not 2; warrior toughness is Some(1), not 2
 scenarios/cards/make-it-so.yaml	mode-one-both-targets-illegal-on-resolution-does-not-resolve	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: Some(["p1", "p2"]), x: None })
 scenarios/cards/make-it-so.yaml	mode-one-player-illegal-on-resolution-permanent-still-untaps	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: None, x: None })
 scenarios/cards/make-it-so.yaml	mode-one-requires-both-targets-while-mode-two-needs-none	unsupported	adapter	activate.mana
@@ -1642,7 +1629,6 @@ scenarios/cards/oboro-envoy.yaml	returning-opponents-owned-land-does-not-add-to-
 scenarios/cards/oboro-envoy.yaml	x-includes-returned-land-and-expires-at-end-of-turn	fail	untriaged	step 1 expect: ret_island zone is battlefield, not hand; alice's hand has 1 cards, not 2; alice's hand: ret_island breaks includes
 scenarios/cards/obzedats-aid.yaml	aura-chooses-what-to-enchant-on-resolution-ignoring-hexproof	unsupported	adapter	choices.illegal.attach
 scenarios/cards/offering-to-asha.yaml	gains-life-against-uncounterable-spell	fail	untriaged	step 5 expect: 0 on the stack, not 1
-scenarios/cards/ogre-slumlord.yaml	all-rats-you-control-have-deathtouch-while-slumlord-is-on-battlefield	fail	untriaged	step 0 expect: burglar lacks deathtouch
 scenarios/cards/ohran-frostfang.yaml	snow-is-a-supertype-recognized-by-snow-effects	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "tender", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/ohran-frostfang.yaml	triggers-for-each-creature-when-frostfang-takes-lethal-combat-damage	fail	untriaged	step 3 expect: giga zone is battlefield, not graveyard
 scenarios/cards/ojutai-exemplars.yaml	destroyed-before-mode-three-resolves-stays-in-graveyard	partial	untriaged	never asked for mode
@@ -1896,8 +1882,6 @@ scenarios/cards/roaring-primadox.yaml	does-not-target-chooses-on-resolution-incl
 scenarios/cards/roaring-primadox.yaml	killing-other-creature-in-response-does-not-fizzle-trigger	prompt	untriaged	step 0 pass_until: ChooseTargets asked of alice
 scenarios/cards/roaring-primadox.yaml	mandatory-returns-itself-when-only-creature	partial	untriaged	never asked for return
 scenarios/cards/robe-of-mirrors.yaml	shroud-blocks-aura-spells-keeps-existing-auras-and-allows-uncast-aura	unsupported	adapter	cast.kicked
-scenarios/cards/rohgahh-kher-keep-overlord.yaml	dragon-cast-trigger-resolves-before-spell	fail	untriaged	step 5 expect: kobold power is Some(0), not 2; kobold toughness is Some(1), not 3
-scenarios/cards/rohgahh-kher-keep-overlord.yaml	dragon-cast-trigger-resolves-when-spell-countered	fail	untriaged	step 10 expect: kobold power is Some(0), not 2; kobold toughness is Some(1), not 3
 scenarios/cards/rot-wolf.yaml	simultaneous-combat-death-triggers-draw	fail	card	GAP in td2/rot_wolf.rs: the trigger is made for any creature that dies, not only one this creature dealt damage this turn
 scenarios/cards/rot-wolf.yaml	simultaneous-destruction-triggers-only-for-damaged-creature	fail	untriaged	step 6 expect: 3 on the stack, not 1
 scenarios/cards/rotting-rats.yaml	both-players-choose-without-revealing-and-discard-simultaneously	fail	untriaged	step 8 expect: a_cub zone is graveyard, not exile; a_cub counters is {}, not stash: 1; b_cub zone is graveyard, not exile; b_cub counters is {}, not stash: 1
@@ -2142,9 +2126,7 @@ scenarios/cards/spirit-shackle.yaml	entering-on-tapped-creature-does-not-trigger
 scenarios/cards/splendid-reclamation.yaml	port-town-reveal-still-enters-tapped	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/springleaf-drum.yaml	can-tap-summoning-sick-creature-for-mana	unsupported	adapter	activate.tap
 scenarios/cards/springleaf-drum.yaml	cannot-tap-already-tapped-or-opponents-creature	unsupported	adapter	activate.tap
-scenarios/cards/sprite-noble.yaml	gaining-flying-before-vs-after-resolution	fail	untriaged	step 5 expect: cub_before toughness is Some(3), not 4
-scenarios/cards/sprite-noble.yaml	later-controlled-fliers-do-not-get-activated-bonus	fail	untriaged	step 0 expect: hawk_a toughness is Some(1), not 2
-scenarios/cards/sprite-noble.yaml	losing-flying-after-resolution-keeps-activated-bonus	fail	untriaged	step 2 expect: hawk toughness is Some(1), not 2
+scenarios/cards/sprite-noble.yaml	losing-flying-after-resolution-keeps-activated-bonus	fail	card	GAP in fdn/eaten_by_piranhas.rs: the creature keeps its abilities
 scenarios/cards/squad-rallier.yaml	activates-when-sick-and-on-opponents-turn	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/squad-rallier.yaml	cannot-choose-creature-with-power-three	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/squad-rallier.yaml	cannot-choose-two-creatures	fail	untriaged	step 2 expect: alice's library: fifth breaks top
@@ -2205,8 +2187,6 @@ scenarios/cards/strix-serenade.yaml	targets-uncounterable-creature-spell-and-sti
 scenarios/cards/stroke-of-midnight.yaml	cannot-target-land-or-player	partial	untriaged	never asked for may
 scenarios/cards/stromkirk-bloodthief.yaml	cannot-target-non-vampire	fail	untriaged	step 2 pass_until: accepted targets ["cub"] for thief
 scenarios/cards/stromkirk-bloodthief.yaml	opponent-paying-life-counts-as-life-loss	fail	untriaged	step 3 expect: bob has 20 life, not 18
-scenarios/cards/stromkirk-captain.yaml	double-strike-vampire-still-deals-regular-damage-after-losing-first-strike	fail	untriaged	step 0 expect: vampire power is Some(4), not 5; vampire toughness is Some(3), not 4; vampire lacks first strike
-scenarios/cards/stromkirk-captain.yaml	losing-first-strike-after-first-damage-step-prevents-second-hit	fail	untriaged	step 0 expect: vampire power is Some(4), not 5; vampire toughness is Some(3), not 4; vampire lacks first strike
 scenarios/cards/stromkirk-condemned.yaml	vampire-gained-control-after-resolution-does-not-get-bonus	fail	untriaged	step 2 expect: condemned power is Some(2), not 3; condemned toughness is Some(2), not 3
 scenarios/cards/stromkirk-condemned.yaml	vampires-entering-after-resolution-do-not-get-bonus	fail	untriaged	step 2 expect: discard_card zone is hand, not graveyard; condemned power is Some(2), not 3; condemned toughness is Some(2), not 3
 scenarios/cards/stromkirk-noble.yaml	cannot-be-blocked-by-a-human-and-grows-on-combat-damage	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("librarian", "noble")])

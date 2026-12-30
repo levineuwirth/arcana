@@ -300,12 +300,19 @@ fn fitting(r: &Sentence) -> Vec<Probe> {
     out
 }
 
-/// Ones that fail the sentence by a single word, whoever controls them, and
-/// the same permanent when it is no creature.
+/// Ones that fail the sentence by a single word, whoever controls them (for
+/// a creature type, each other one in the list), and the same permanent when
+/// it is no creature.
 fn failing(r: &Sentence) -> Vec<Probe> {
     let fit = fitting(r).remove(0);
     let mut out = Vec::new();
-    if !r.types.is_empty() { out.push(Probe { subtype: "Ape", ..fit.clone() }); }
+    if !r.types.is_empty() {
+        let named = LIST.lines().filter_map(|row| row.split('\t').nth(2)).flat_map(|types| types.split('|'));
+        let mut others: Vec<&'static str> = named.chain(["Ape"]).filter(|t| !r.types.contains(t)).collect();
+        others.sort();
+        others.dedup();
+        out.extend(others.into_iter().map(|subtype| Probe { subtype, ..fit.clone() }));
+    }
     if r.multicolored {
         out.extend((0..5).map(|i| Probe { colors: color(i), ..fit.clone() }));
         out.push(Probe { colors: ColorSet::colorless(), ..fit.clone() });
