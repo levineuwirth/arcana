@@ -4,7 +4,8 @@
 //! and whichever they are (CR 508.3d), and what it targets is an attacker
 //! where the card says so. So do "whenever you attack with three or more
 //! creatures" and "whenever one or more Rats you control attack"; "attack a
-//! player" is once for each player attacked (CR 508.3e).
+//! player" is once for each player attacked (CR 508.3e). What some of them do
+//! then is below (A1.5oz).
 
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
@@ -13,6 +14,7 @@ use arcana_core::actions::{Action, ChoiceResponse};
 use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine::step;
+use arcana_core::events::MoveCause;
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId};
 use arcana_core::registry::CardRegistry;
@@ -656,5 +658,167 @@ fn ainok_strike_leader_or_your_commander() {
         let with: Vec<_> = [(leader, it), (commander, boss), (bear, other)].into_iter()
             .filter(|(attacks, _)| *attacks).map(|(_, id)| id).collect();
         assert_eq!(attack(s, it, &with).1, expected, "leader {leader}, commander {commander}, bear {bear}");
+    }
+}
+
+// What the ability does, for the ones that did nothing at first (A1.5oz).
+
+/// Player 0's turn, `with` attack, and the ability of `source` is on the stack.
+fn triggered(s: GameState, source: ObjectId, with: &[ObjectId]) -> GameState {
+    until(declare(s, with), |s| ability(s, source).is_some())
+}
+
+/// The ability of `source` has resolved, with what it asked answered.
+fn resolved(s: GameState, source: ObjectId) -> GameState {
+    until(s, |s| ability(s, source).is_none() && s.pending_choice.is_none())
+}
+
+fn drawn(s: &GameState) -> usize { 30 - s.zone_count(Zone::Library(0)) }
+
+fn named(s: &GameState, name: &str) -> Vec<ObjectId> {
+    let name = registry().interner().lookup(name);
+    s.objects.iter().filter(|o| Some(o.characteristics.name) == name).map(|o| o.id).collect()
+}
+
+/// Two of the attackers at you or your planeswalker, or an opponent's second
+/// spell in a turn: Mangara draws a card.
+#[test]
+fn mangara_draws() {
+    for (you, your_walker, another, expected) in [(2, 0, 0, 1), (1, 1, 0, 1), (3, 0, 1, 1), (1, 0, 2, 0)] {
+        let (mut s, it) = table_of(3, 1, "Mangara, the Diplomat");
+        let walker = walker(&mut s, 0);
+        let whom = [(you, DefendingEntity::Player(0)), (your_walker, walker), (another, DefendingEntity::Player(2))];
+        let with: Vec<_> = whom.iter().flat_map(|(n, whom)| vec![whom.clone(); *n])
+            .map(|whom| (bears(&mut s, 1, Any, true), whom)).collect();
+        let s = count_to_the_end(declare_at(s, &with), it).0;
+        assert_eq!(drawn(&s), expected, "{you} at you, {your_walker} at your planeswalker, {another} at another");
+    }
+    for (caster, expected) in [(1, [0, 1, 1]), (0, [0, 0, 0])] {
+        let (mut s, _) = table_of(2, caster, "Mangara, the Diplomat");
+        let spells = [0; 3].map(|_| put(&mut s, "Ornithopter", Zone::Hand(caster), caster));
+        let after = spells.map(|spell| {
+            let cast = legal_actions(&s, registry()).into_iter()
+                .find(|a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell)).expect("castable");
+            s = until(step(s.clone(), cast, registry()).0, |s| s.stack_is_empty());
+            drawn(&s)
+        });
+        assert_eq!(after, expected, "player {caster} casts");
+    }
+}
+
+/// Aloy discovers the greatest power among the artifact creatures that
+/// attacked: 4, not 2, nor 6 of another creature or 8 of one at home.
+#[test]
+fn aloy_discovers_the_greatest_power() {
+    for one_dies in [false, true] {
+        let (mut s, aloy) = table_of(2, 0, "Aloy, Savior of Meridian");
+        let top = ["Forest", "Craw Wurm", "Serra Angel", "Hill Giant", "Grizzly Bears"];
+        for card in top { put(&mut s, card, Zone::Library(0), 0); }
+        s.player_mut(0).library_top_to_bottom.rotate_right(top.len());
+        let [small, big, plain, home] = [(true, 0), (true, 2), (false, 4), (true, 6)].map(|(artifact, more)| {
+            let id = bears(&mut s, 0, Artifact, artifact);
+            s.objects.get_mut(id).unwrap().add_counters(PLUS, more);
+            id
+        });
+        assert_eq!(s.computed_power(home), Some(8));
+        let mut s = triggered(s, aloy, &[small, big, plain]);
+        if one_dies { Effect::DestroyPermanent { target: big }.execute(&mut s); }
+        let s = resolved(s, aloy);
+        let hand: Vec<_> = s.objects_in_zone(Zone::Hand(0)).map(|o| o.id).collect();
+        assert_eq!(hand, named(&s, "Hill Giant"), "it dies: {one_dies}");
+        assert_eq!(s.zone_count(Zone::Library(0)), 34, "the rest go to the bottom");
+    }
+}
+
+/// Witch-king exiles cards for the total power of the Wraiths that attacked,
+/// 2 and 4, and each can be played this turn.
+#[test]
+fn witch_king_exiles_their_total_power() {
+    for one_dies in [false, true] {
+        let (mut s, king) = table_of(2, 0, "Witch-king, Sky Scourge");
+        let with = [(true, 0), (true, 2), (false, 0)].map(|(wraith, more)| {
+            let id = bears(&mut s, 0, Is("Wraith"), wraith);
+            s.objects.get_mut(id).unwrap().add_counters(PLUS, more);
+            id
+        });
+        let mut s = triggered(s, king, &with);
+        if one_dies { Effect::DestroyPermanent { target: with[1] }.execute(&mut s); }
+        let s = resolved(s, king);
+        assert_eq!(s.zone_count(Zone::Exile), 6, "one dies: {one_dies}");
+        let s = until(s, |s| s.turn.phase == Phase::PostCombatMain && s.stack_is_empty() && s.priority_player() == 0);
+        let plays: BTreeSet<_> = legal_actions(&s, registry()).into_iter().filter_map(|a| match a {
+            Action::PlayLand { object_id, .. } => s.objects.get(object_id).filter(|o| o.zone == Zone::Exile).map(|o| o.id),
+            _ => None,
+        }).collect();
+        assert_eq!(plays.len(), 6, "one dies: {one_dies}");
+    }
+}
+
+/// The Lulus count the other flyers that attacked: three, not Lulu, the
+/// creature without flying, or the flyer that stayed home.
+#[test]
+fn lulu_counts_the_other_flyers() {
+    for one_dies in [false, true] {
+        for (name, expected) in [("Lulu, Curious Hollyphant", (3, 2, 8, [200, 200, 200])), ("Lulu, Vengeful Hollyphant", (0, 0, 7, [203, 197, 197]))] {
+            let (mut s, lulu) = table_of(3, 0, name);
+            let mut with = [true, true, true, false].map(|flies| bears(&mut s, 0, Flying, flies)).to_vec();
+            bears(&mut s, 0, Flying, true);
+            with.push(lulu);
+            let mut s = triggered(s, lulu, &with);
+            // One that dies is a card in the graveyard too.
+            if one_dies { Effect::ExilePermanent { target: with[0] }.execute(&mut s); }
+            let s = resolved(s, lulu);
+            let life = [0, 1, 2].map(|p| s.player(p).life);
+            assert_eq!((drawn(&s), s.zone_count(Zone::Hand(0)), s.zone_count(Zone::Graveyard(0)), life), expected, "{name}, one leaves: {one_dies}");
+        }
+    }
+}
+
+/// Anim Pakal counts its counters with the one it has just got, or as many as
+/// it really got; if it has died, those it had. The Gnomes are tapped and
+/// attacking.
+#[test]
+fn anim_pakal_makes_a_gnome_for_each_counter() {
+    for (beside, before, dies, counters, gnomes) in [
+        (None, 0, false, 1, 1), (None, 2, false, 3, 3), (None, 2, true, 0, 2), (None, 0, true, 0, 0),
+        (Some("Winding Constrictor"), 0, false, 2, 2), (Some("Winding Constrictor"), 2, true, 0, 2),
+        // Two counters, so two Gnomes, and twice that many.
+        (Some("Doubling Season"), 0, false, 2, 4),
+    ] {
+        let (mut s, pakal) = table_of(2, 0, "Anim Pakal, Thousandth Moon");
+        s.objects.get_mut(pakal).unwrap().add_counters(PLUS, before);
+        if let Some(card) = beside { on_board(&mut s, card, 0); }
+        let with = bears(&mut s, 0, Any, true);
+        let mut s = triggered(s, pakal, &[with]);
+        if dies { Effect::DestroyPermanent { target: pakal }.execute(&mut s); }
+        let s = resolved(s, pakal);
+        let case = format!("{beside:?}, {before} before, dies: {dies}");
+        assert_eq!(s.objects.get(pakal).map_or(0, |o| o.count_counters(PLUS)), counters, "{case}");
+        let tokens: Vec<_> = s.objects.iter().filter(|o| o.is_token).collect();
+        assert_eq!(tokens.len(), gnomes, "{case}");
+        for o in tokens {
+            assert!(o.status.tapped && s.combat.as_ref().unwrap().attacker(o.id).is_some(), "{case}");
+            assert!(o.is_creature() && o.characteristics.types.0 & TypeLine::ARTIFACT != 0, "{case}");
+            assert!(o.characteristics.subtypes.contains(registry().interner().lookup("Gnome").unwrap()), "{case}");
+            assert_eq!((s.computed_power(o.id), s.computed_toughness(o.id)), (Some(1), Some(1)), "{case}");
+        }
+    }
+}
+
+/// "Other Satyrs you control get +1/+1", "other creatures you control get
+/// +1/+0": not the card itself, nor an opponent's.
+#[test]
+fn others_are_not_the_card_itself() {
+    for (name, own, other) in [("Gallia of the Endless Dance", (2, 2), (3, 3)), ("Escarpment Fortress", (3, 5), (3, 2))] {
+        let (mut s, _) = table_of(2, 0, "Forest");
+        let card = put(&mut s, name, Zone::Hand(0), 0);
+        let [mine, theirs] = [0, 1].map(|p| bears(&mut s, p, Is("Satyr"), true));
+        s.move_object_to_zone(card, Zone::Battlefield, MoveCause::AbilityResolution);
+        let it = named(&s, name)[0];
+        let s = resolved(until(s, |s| ability(s, it).is_some()), it);
+        let size = |id| (s.computed_power(id).unwrap(), s.computed_toughness(id).unwrap());
+        assert_eq!((size(it), size(mine), size(theirs)), (own, other, (2, 2)), "{name}");
+        let haste = [mine, theirs].map(|id| s.has_keyword(id, &KeywordAbility::Haste));
+        assert_eq!(haste, [name.starts_with("Gallia"), false], "{name}");
     }
 }

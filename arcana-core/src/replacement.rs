@@ -756,6 +756,38 @@ impl GameState {
         kind: CounterKind,
         count: u32,
     ) -> Option<(CounterKind, u32)> {
+        let (final_target, final_kind, final_count) = self.counters_to_place(target, kind, count)?;
+        match final_target {
+            CounterTarget::Object(id) => {
+                let obj = self.objects.get_mut(id)?;
+                let before = obj.count_counters(final_kind);
+                obj.add_counters(final_kind, final_count);
+                self.emit(GameEvent::CounterAdded {
+                    object_id: id, kind: final_kind, before, count: final_count,
+                });
+            }
+            CounterTarget::Player(p) => {
+                let pl = self.player_mut(p);
+                match final_kind {
+                    CounterKind::Poison => pl.poison_counters += final_count,
+                    CounterKind::Energy => pl.energy += final_count,
+                    // Player experience and set-specific player counters
+                    // are not first-class `CounterKind` variants yet.
+                    _ => {}
+                }
+            }
+        }
+        Some((final_kind, final_count))
+    }
+
+    /// What [`Self::place_counters`] would put, and on what, once every
+    /// replacement has applied; `None` for nothing. Read-only.
+    pub(crate) fn counters_to_place(
+        &self,
+        target: CounterTarget,
+        kind: CounterKind,
+        count: u32,
+    ) -> Option<(CounterTarget, CounterKind, u32)> {
         if count == 0 { return None; }
         let mut current = ReplacementEvent::PlaceCounters { target, kind, count };
         let mut used: crate::collections::HashSet<u64> = crate::collections::HashSet::default();
@@ -796,34 +828,11 @@ impl GameState {
             current = apply_kind_to_event(&rk, &current, self)?;
         }
 
-        let (final_target, final_kind, final_count) = match current {
-            ReplacementEvent::PlaceCounters { target, kind, count } =>
-                (target, kind, count),
-            _ => return None, // morphed into a different event (unusual)
-        };
-        if final_count == 0 { return None; }
-
-        match final_target {
-            CounterTarget::Object(id) => {
-                let obj = self.objects.get_mut(id)?;
-                let before = obj.count_counters(final_kind);
-                obj.add_counters(final_kind, final_count);
-                self.emit(GameEvent::CounterAdded {
-                    object_id: id, kind: final_kind, before, count: final_count,
-                });
-            }
-            CounterTarget::Player(p) => {
-                let pl = self.player_mut(p);
-                match final_kind {
-                    CounterKind::Poison => pl.poison_counters += final_count,
-                    CounterKind::Energy => pl.energy += final_count,
-                    // Player experience and set-specific player counters
-                    // are not first-class `CounterKind` variants yet.
-                    _ => {}
-                }
-            }
+        match current {
+            ReplacementEvent::PlaceCounters { target, kind, count } if count > 0 =>
+                Some((target, kind, count)),
+            _ => None, // none left, or morphed into a different event (unusual)
         }
-        Some((final_kind, final_count))
     }
 
     /// Apply mana-production replacements (Mana Reflection / Nyxbloom)
@@ -2063,6 +2072,26 @@ mod tests {
         let out = s.place_counters(
             CounterTarget::Object(c), CounterKind::PlusOnePlusOne, 2);
         assert_eq!(out, Some((CounterKind::PlusOnePlusOne, 4)));
+    }
+
+    /// What an ability counts before it puts them is what is put.
+    #[test]
+    fn counters_put_on_foretells_place_counters() {
+        let kind = CounterKind::PlusOnePlusOne;
+        for (scales, season, expected) in [(false, false, 1), (true, false, 2), (false, true, 2), (true, true, 4)] {
+            let mut s = GameState::new(2, 0);
+            let c = put_creature(&mut s, 0, 2, 2);
+            let theirs = put_creature(&mut s, 1, 2, 2);
+            if scales { install_hardened_scales(&mut s); }
+            if season { install_doubling_season(&mut s); }
+            assert_eq!(crate::script::counters_put_on(&s, c, kind, 1), expected, "scales {scales}, season {season}");
+            assert_eq!(crate::script::counters_put_on(&s, theirs, kind, 1), 1);
+            assert_eq!(crate::script::counters_put_on(&s, c, kind, 0), 0);
+            assert_eq!(s.objects.get(c).unwrap().count_counters(kind), 0, "asking puts none");
+            assert_eq!(s.place_counters(CounterTarget::Object(c), kind, 1), Some((kind, expected)));
+            s.move_object_to_zone(c, Zone::Graveyard(0), crate::events::MoveCause::AbilityResolution);
+            assert_eq!(crate::script::counters_put_on(&s, c, kind, 1), 0, "it has left");
+        }
     }
 
     fn green(n: usize) -> Vec<crate::mana::ManaUnit> {

@@ -4,16 +4,12 @@
 //! "Whenever you attack with one or more non-Gnome creatures, put a +1/+1 counter on
 //!  Anim Pakal, then create X 1/1 colorless Gnome artifact creature tokens that are
 //!  tapped and attacking, where X is the number of +1/+1 counters on Anim Pakal."
-//!
-//! GAP: X = number of +1/+1 counters on Anim Pakal — querying counters on a specific
-//! object is not available via the script:: helpers (only count_matching on the
-//! battlefield is available). Also, creating tokens that enter tapped and attacking
-//! is not modeled (CreateToken puts tokens onto the battlefield normally).
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -55,18 +51,31 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn attack_trigger(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // Put a +1/+1 counter on Anim Pakal (trig.source).
-    // GAP: X = number of +1/+1 counters on Anim Pakal — script helpers cannot
-    // query counters on a specific object. Token creation (X Gnome tokens tapped
-    // and attacking) is also not expressible.
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
-    }]
+/// X counts the counter this puts, or both with Doubling Season. If Anim Pakal
+/// has left, it gets none, and X is what it had.
+fn attack_trigger(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
+    let (it, kind) = (trig.source, CounterKind::PlusOnePlusOne);
+    let x = script::source_counter_count(state, it, kind) + script::counters_put_on(state, it, kind, 1);
+    let mut effects = vec![Effect::AddCounters { target: it, kind, count: 1 }];
+    effects.extend((0..x).map(|_| Effect::CreateTokenTappedAttacking {
+        controller: trig.controller,
+        token: gnome_token(reg),
+    }));
+    effects
+}
+
+fn gnome_token(reg: &CardRegistry) -> TokenDefinition {
+    let gnome = reg.interner().lookup("Gnome").expect("Gnome interned during register()");
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(gnome);
+    TokenDefinition {
+        name: gnome,
+        colors: ColorSet::colorless(),
+        types: (TypeLine::ARTIFACT | TypeLine::CREATURE).into(),
+        subtypes,
+        power: Some(PtValue::Fixed(1)),
+        toughness: Some(PtValue::Fixed(1)),
+        keywords: vec![],
+        abilities: vec![],
+    }
 }
