@@ -11,12 +11,10 @@
 //! encoding the "in your graveyard or on the battlefield" gate; it gains 1
 //! life (the "may" is a beneficial resolution-time choice). The graveyard
 //! activated ability returns this card to the battlefield.
-//! GAP (timing): "Activate only during your upkeep" is a timing-window
-//! restriction with no ActivationCost field — omitted.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -27,7 +25,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -68,15 +66,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{6}{R}{R}{W}{W}: Return this card from your graveyard to the battlefield. Activate only during your upkeep.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{6}{R}{R}{W}{W}").expect("valid cost"),
+                    activation_condition: Some(in_your_upkeep),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Graveyard,
-                is_instant_speed: false,
+                is_instant_speed: true,
                 face_gate: None,
-                effect: return_self_from_graveyard,
+                effect: return_from_graveyard,
             }),
     )
 }
@@ -85,10 +84,10 @@ fn upkeep_gain_life(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
     vec![Effect::GainLife { player: trig.controller, amount: 1 }]
 }
 
-fn return_self_from_graveyard(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn in_your_upkeep(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    state.active_player() == you && state.turn.step == Step::Upkeep
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

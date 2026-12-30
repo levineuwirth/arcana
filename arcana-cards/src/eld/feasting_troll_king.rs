@@ -6,12 +6,11 @@
 //! cast-from-hand intervening-if has no condition helper, so the gate is GAP'd
 //! and the three Food tokens are created unconditionally on ETB.
 //! "Sacrifice three Foods: Return this card from your graveyard to the
-//! battlefield." (The "activate only during your turn" timing restriction is
-//! GAP'd.)
+//! battlefield. Activate only during your turn."
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
     CardRegistry,
@@ -22,7 +21,7 @@ use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -62,21 +61,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             .with_activated_ability(ActivatedAbilityDef {
-                // GAP: "Activate only during your turn" timing restriction not
-                // modeled.
-                text: "Sacrifice three Foods: Return this card from your graveyard to the battlefield.".into(),
+                text: "Sacrifice three Foods: Return this card from your graveyard to the battlefield. Activate only during your turn.".into(),
                 cost: ActivationCost {
                     sacrifice_other: Some(food_filter),
                     sacrifice_other_count: 3,
+                    activation_condition: Some(in_your_turn),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Graveyard,
-                is_instant_speed: false,
+                is_instant_speed: true,
                 face_gate: None,
-                effect: reanimate_self,
+                effect: return_from_graveyard,
             }),
     )
 }
@@ -89,6 +87,10 @@ fn make_three_food(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistr
     }]
 }
 
-fn reanimate_self(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+fn in_your_turn(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    state.active_player() == you
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

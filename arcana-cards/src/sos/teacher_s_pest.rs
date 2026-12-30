@@ -50,8 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{B}{G}: Return this card from your graveyard to the battlefield tapped."
-                    .into(),
+                text: "{B}{G}: Return this card from your graveyard to the battlefield tapped.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{B}{G}").expect("valid cost"),
                     ..ActivationCost::default()
@@ -62,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: reanimate_self_tapped,
+                effect: return_from_graveyard,
             }),
     )
 }
@@ -71,15 +70,6 @@ fn gain_one_life(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry)
     vec![Effect::GainLife { player: trig.controller, amount: 1 }]
 }
 
-fn reanimate_self_tapped(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "return THIS card from your graveyard to the battlefield TAPPED" —
-    // no self-targeting graveyard→battlefield-tapped Effect is available
-    // (ReturnFromGraveyardToBattlefield targets a chosen card and does not
-    // tap). Activation cost + zone are modeled; the move itself is the gap.
-    let _ = ctx;
-    Vec::new()
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

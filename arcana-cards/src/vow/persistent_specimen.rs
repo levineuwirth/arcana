@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Persistent Specimen — `{B}` 1/1 Skeleton.
 //! `{2}{B}: Return this card from your graveyard to the battlefield tapped.`
-//! GAP: ActivationZone::Graveyard not in catalog; activating from graveyard not modeled.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -34,27 +33,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{B}: Return this card from your graveyard to the battlefield tapped.".into(),
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}{B}").unwrap(),
+                    mana_cost: ManaCost::parse("{2}{B}").expect("valid cost"),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                // GAP: ActivationZone::Graveyard not in catalog; using Battlefield
-                activation_zone: ActivationZone::Battlefield,
+                activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: self_reanimate_tapped,
+                effect: return_from_graveyard,
             }),
     )
 }
 
-fn self_reanimate_tapped(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "return this card from your graveyard to the battlefield tapped" — no
-    // self-reanimate Effect variant; ActivationZone::Graveyard not in catalog.
-    Vec::new()
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

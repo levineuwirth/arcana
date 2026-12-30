@@ -4,13 +4,15 @@
 //! "You may sacrifice three artifacts rather than pay this spell's mana
 //!  cost." (alternative cost — not expressible.)
 //! "Exile three artifact cards from your graveyard: Return this card from
-//!  your graveyard to your hand." (exile-from-graveyard activation cost not
-//!  expressible.)
+//!  your graveyard to your hand." The card itself can be one of the three.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::registry::{ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::effects::Effect;
+use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Salvage Titan");
@@ -31,8 +33,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: "You may sacrifice three artifacts rather than pay this spell's mana
     //       cost." — alternative casting cost, no expressible surface.
-    // GAP: "Exile three artifact cards from your graveyard: Return this card
-    //       from your graveyard to your hand." — no exile-cards-from-graveyard
-    //       activation cost field exists.
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Exile three artifact cards from your graveyard: Return this card from your graveyard to your hand.".into(),
+                cost: ActivationCost {
+                    exile_graveyard_other: Some(ObjectFilter::new().with_types(TypeLine::ARTIFACT.into())),
+                    exile_graveyard_count: 3,
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Graveyard,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: return_from_graveyard,
+            }),
+    )
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardToHand { target: ctx.source }]
 }

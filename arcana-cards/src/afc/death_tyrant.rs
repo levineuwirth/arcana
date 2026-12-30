@@ -14,7 +14,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -61,8 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{5}{B}: Return this card from your graveyard to the battlefield tapped."
-                    .into(),
+                text: "{5}{B}: Return this card from your graveyard to the battlefield tapped.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{5}{B}").expect("valid cost"),
                     ..ActivationCost::default()
@@ -73,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: return_self,
+                effect: return_from_graveyard,
             }),
     )
 }
@@ -97,10 +96,6 @@ fn make_zombie(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
     }]
 }
 
-fn return_self(_state: &GameState, _ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "Return this card from your graveyard to the battlefield TAPPED" — no
-    // self-return-from-graveyard-tapped Effect; ReturnFromGraveyardToBattlefield
-    // targets a chosen card and offers no tapped option.
-    let _ = ControllerConstraint::You;
-    Vec::new()
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

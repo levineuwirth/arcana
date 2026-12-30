@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Tunnel Rats — `{1}{B}` 2/2 black Rat.
 //! "{4}{B}: Return this card from your graveyard to the battlefield tapped."
-//! GAP: "return this card from your graveyard to the battlefield tapped" as an
-//! activated ability from the graveyard — activation_zone: Hand is the closest
-//! proxy but graveyard is not modeled; using GAP annotation.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -36,28 +33,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{4}{B}: Return this card from your graveyard to the battlefield tapped.".into(),
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{4}{B}").unwrap(),
+                    mana_cost: ManaCost::parse("{4}{B}").expect("valid cost"),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                // GAP: ActivationZone::Graveyard does not exist; using Hand as
-                // closest proxy — engine will not actually expose this in GY.
-                activation_zone: ActivationZone::Hand,
+                activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: return_self_tapped,
+                effect: return_from_graveyard,
             }),
     )
 }
 
-fn return_self_tapped(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: returning THIS card from graveyard tapped — ReturnFromGraveyardToBattlefield
-    // is target-based; tapped ETB is also not modeled.
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }

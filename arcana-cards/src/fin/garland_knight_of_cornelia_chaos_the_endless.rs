@@ -11,15 +11,12 @@
 //! Flying
 //! When Chaos dies, put it on the bottom of its owner's library.
 //!
-//! GAP: "Return this card from your graveyard to the battlefield transformed" as an activated
-//!      ability is not expressible — activated abilities can't target cards in the graveyard
-//!      and self-transform from graveyard is not modeled. Omitting that activation.
 //! GAP: Back-face-only triggered ability (dies -> bottom of library) not modeled.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
+use arcana_core::registry::{ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardFace, CardRegistry};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -90,8 +87,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-        // GAP: {3}{B}{B}{R}{R} graveyard-to-battlefield-transformed activation not modeled
-        // GAP: back-face dies-to-bottom-of-library triggered ability not modeled
+            .with_trigger_face_gate(1, 0)
+            // GAP: back-face dies-to-bottom-of-library triggered ability not modeled
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{3}{B}{B}{R}{R}: Return this card from your graveyard to the battlefield transformed. Activate only as a sorcery.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{3}{B}{B}{R}{R}").expect("valid cost"),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Graveyard,
+                is_instant_speed: false,
+                face_gate: None,
+                effect: return_from_graveyard,
+            }),
     )
 }
 
@@ -100,4 +111,8 @@ fn on_noncreature_cast(_state: &GameState, trig: &PendingTrigger, _reg: &CardReg
         player: trig.controller,
         count: 1,
     }]
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: false, transformed: true, counters: Vec::new(), becomes: Vec::new() }]
 }
