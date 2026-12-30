@@ -1154,6 +1154,12 @@ impl ObjectFilter {
         self.combat_status = Some(CombatStatusFilter::AttackingYou);
         self
     }
+    /// Builder: attacking a player, not a planeswalker or a battle:
+    /// `You` for "creatures attack you", `Any` for "attack a player".
+    pub fn attacking_player(mut self, who: ControllerConstraint) -> Self {
+        self.combat_status = Some(CombatStatusFilter::AttackingPlayer(who));
+        self
+    }
     /// Builder: not attacking ("nonattacking creature").
     pub fn nonattacking_only(mut self) -> Self {
         self.combat_status = Some(CombatStatusFilter::NotAttacking);
@@ -1462,6 +1468,10 @@ impl ObjectFilter {
                 CombatStatusFilter::AttackingYou => combat
                     .and_then(|c| c.attacker(obj.id))
                     .is_some_and(|a| a.defending_player == source_controller),
+                CombatStatusFilter::AttackingPlayer(who) => combat
+                    .and_then(|c| c.attacker(obj.id))
+                    .is_some_and(|a| a.defending_planeswalker.is_none()
+                        && who.matches(a.defending_player, source_controller)),
                 CombatStatusFilter::NotAttacking => !attacking,
                 CombatStatusFilter::Blocked => combat
                     .and_then(|c| c.attacker(obj.id))
@@ -1598,6 +1608,10 @@ pub enum CombatStatusFilter {
     /// battle they control — CR 508.1: the defending player is who
     /// the attack was declared against). "creature attacking you".
     AttackingYou,
+    /// Attacking a player, not a planeswalker or a battle: one this
+    /// constraint allows, seen from the filter's source controller.
+    /// "creatures attack you", "one or more of your opponents are attacked".
+    AttackingPlayer(ControllerConstraint),
     /// NOT declared as an attacker ("nonattacking creature"). Matches
     /// everything outside combat.
     NotAttacking,
@@ -2702,6 +2716,19 @@ mod tests {
         // "attacking you": true for P1 (the defender), false for P0.
         assert!( attacking_me.matches(s.objects.get(atk_vs_p1).unwrap(), &s, 1));
         assert!(!attacking_me.matches(s.objects.get(atk_vs_p1).unwrap(), &s, 0));
+
+        // "attack a player": whose is seen from the source's controller, and
+        // a planeswalker is no player.
+        let at = |s: &GameState, who, you| ObjectFilter::creature().attacking_player(who)
+            .matches(s.objects.get(atk_vs_p1).unwrap(), s, you);
+        use ControllerConstraint::{Any, Opponent, You};
+        assert_eq!([You, Opponent, Any].map(|who| at(&s, who, 1)), [true, false, true]);
+        assert_eq!([You, Opponent, Any].map(|who| at(&s, who, 0)), [false, true, true]);
+        assert!(!ObjectFilter::creature().attacking_player(Any).matches(s.objects.get(blocker).unwrap(), &s, 1));
+        let mut walker = s.clone();
+        walker.combat.as_mut().unwrap().attackers[0].defending_planeswalker = Some(bystander);
+        assert_eq!([You, Opponent, Any].map(|who| at(&walker, who, 1)), [false; 3]);
+        assert!(attacking_me.matches(walker.objects.get(atk_vs_p1).unwrap(), &walker, 1));
 
         assert!(!nonattacking.matches(s.objects.get(atk_vs_p1).unwrap(), &s, 1));
         assert!( nonattacking.matches(s.objects.get(bystander).unwrap(), &s, 1));

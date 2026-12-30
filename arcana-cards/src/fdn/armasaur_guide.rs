@@ -5,15 +5,6 @@
 //! Vigilance.
 //! Whenever you attack with three or more creatures, put a +1/+1
 //!   counter on target creature you control.
-//!
-//! Vigilance is wired. The attack trigger is approximated: there is no
-//! "attack with N creatures" batch `TriggerCondition`, so the closest
-//! variant — `CreatureAttacks` filtered to creatures you control — is
-//! used with the +1/+1-counter-on-target effect.
-//! GAP (trigger): the "three or more creatures" threshold can't be
-//! expressed and this fires once per attacking creature rather than
-//! once per attack step; the counter-placement effect itself is
-//! faithful.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -51,13 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: trigger — "attack with three or more creatures" has
-            // no batch-count variant; CreatureAttacks (your creatures)
-            // is the closest and over-fires per attacker.
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature(), 3),
             intervening_if: None,
             effect: counter_on_target,
             trigger_zones: vec![Zone::Battlefield],

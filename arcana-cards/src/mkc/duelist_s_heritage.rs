@@ -11,7 +11,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
@@ -32,21 +32,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "whenever ONE OR MORE creatures attack"
-                // fires once per attack event; CreatureAttacks fires once
-                // PER attacking creature.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature(),
-                },
+                trigger_condition: TriggerCondition::PlayerAttacks { player: ControllerConstraint::Any, with: ObjectFilter::creature(), at_least: 1 },
                 intervening_if: None,
                 effect: grant_double_strike,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 // "you may have target attacking creature…" — UpTo(1) lets
-                // the controller decline. GAP: the "attacking" constraint
-                // on the target has no demonstrated filter predicate.
+                // the controller decline.
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Creature,
+                    filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
                     count: TargetCount::UpTo(1),
                     controller: None,
                 }],

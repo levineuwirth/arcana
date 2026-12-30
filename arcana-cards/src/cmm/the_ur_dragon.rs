@@ -6,15 +6,7 @@
 //! * Flying → base keyword.
 //! * "Whenever one or more Dragons you control attack, draw that many
 //!   cards, then you may put a permanent card from your hand onto the
-//!   battlefield." → a `CreatureAttacks` trigger filtered to Dragons
-//!   you control; on fire, the controller draws a card and may put a
-//!   permanent card from hand onto the battlefield.
-//!   FIDELITY GAP: the printed trigger is a single batched
-//!   "one or more Dragons attack" event (draw EXACTLY the attacking-
-//!   Dragon count, ONE optional permanent put); this fires once per
-//!   attacking Dragon, so each draws one card and gets one put. No
-//!   batched-attack trigger / "that many" attacker count primitive is
-//!   available in the demonstrated API.
+//!   battlefield."
 //!
 //! GAP: "Eminence — … other Dragon spells you cast cost {1} less to
 //! cast." is a static cost-reduction (functioning from the command
@@ -27,7 +19,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -44,8 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(dragon);
     subtypes.0.insert(avatar);
 
-    let dragons_you_control =
-        script::subtype_filter(reg, "Dragon").controlled_by(ControllerConstraint::You);
+    let dragons = script::subtype_filter(reg, "Dragon");
 
     let chars = Characteristics {
         name,
@@ -67,9 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: dragons_you_control,
-            },
+            trigger_condition: TriggerCondition::you_attack_with(dragons, 1),
             intervening_if: None,
             effect: on_dragons_attack,
             trigger_zones: vec![Zone::Battlefield],
@@ -80,14 +69,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn on_dragons_attack(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
     vec![
+        // "That many": the Dragons that attacked.
         Effect::DrawCards {
             player: trig.controller,
-            count: 1,
+            count: trig.declared_attackers(state, &script::subtype_filter(reg, "Dragon")).len() as u32,
         },
         Effect::PutFromHandOntoBattlefield {
             player: trig.controller,

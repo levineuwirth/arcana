@@ -4,14 +4,7 @@
 //!
 //! * "Rigo enters with a shield counter on it."
 //! * "Whenever you attack a player or planeswalker with one or more
-//!   creatures with power 1 or less, draw a card." → modeled as a
-//!   `CreatureAttacks` trigger filtered to creatures you control with
-//!   power 1 or less; on fire, the controller draws a card.
-//!   FIDELITY GAP: the printed ability is a single batched
-//!   "whenever you attack … with one or more such creatures" trigger
-//!   (draws exactly one card per combat); this fires once per
-//!   qualifying attacker. No batched-attack trigger primitive is
-//!   available in the demonstrated API.
+//!   creatures with power 1 or less, draw a card."
 //!
 //! The counters it enters with are declared with
 //! [`EntersWithSpec::Counters`] (CR 614.1c).
@@ -55,11 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_enters_with(EntersWithSpec::Counters { kind: CounterKind::Shield, count: 1 })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You)
-                        .with_max_power(1),
-                },
+                trigger_condition: TriggerCondition::PlayerIsAttacked { by: ObjectFilter::creature().controlled_by(ControllerConstraint::You).with_max_power(1), or_planeswalker: true },
                 intervening_if: None,
                 effect: draw_on_attack,
                 trigger_zones: vec![Zone::Battlefield],

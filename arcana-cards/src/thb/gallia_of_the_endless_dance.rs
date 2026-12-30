@@ -11,16 +11,16 @@
 //!   (The filter matches base characteristics, so Gallia herself is included —
 //!   a documented minor "OTHER" self-inclusion fidelity gap.)
 //! * "Whenever you attack with three or more creatures, you may discard a card
-//!   at random. If you do, draw two cards." — GAP: no "attack with N or more
-//!   creatures" trigger-count variant.
+//!   at random. If you do, draw two cards."
 //!
 //! Haste is a base keyword.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -48,9 +48,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: trigger "Whenever you attack with three or more creatures, you may
-    //      discard a card at random; if you do, draw two cards" — no
-    //      count-of-attackers TriggerCondition variant.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -58,6 +55,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
                 effect: install_satyr_anthem,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature(), 3),
+                intervening_if: None,
+                effect: may_trade_a_random_card,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -98,4 +104,21 @@ fn install_satyr_anthem(
             ),
         },
     ]
+}
+
+/// "You may discard a card at random. If you do, draw two cards": nothing to
+/// choose with an empty hand.
+fn may_trade_a_random_card(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let player = trig.controller;
+    if script::hand_size(state, player) == 0 {
+        return Vec::new();
+    }
+    vec![Effect::May {
+        player,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::Discard { player, count: 1, choice: DiscardChoice::Random },
+            Effect::DrawCards { player, count: 2 },
+        ])),
+        otherwise: None,
+    }]
 }

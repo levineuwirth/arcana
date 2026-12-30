@@ -3,15 +3,14 @@
 //! Lulu, Curious Hollyphant — `{2}{W}{U}` 2/4 Legendary Creature — Elephant Angel.
 //! Flying.
 //! Whenever you attack with one or more other creatures with flying, draw that many
-//! cards, then discard a card. (No "whenever you attack with N creatures" TriggerCondition,
-//! and "that many" = count of other attacking flyers has no script helper for attacking
-//! creatures — GAP. Closest available trigger is SelfAttacks; effect body GAP'd.)
+//! cards, then discard a card. (GAP: the effect is not written.)
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -42,9 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: trigger — no "whenever you attack with one or more other flyers" variant;
-            // SelfAttacks is the closest available.
-            trigger_condition: TriggerCondition::SelfAttacks,
+            trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_keyword(KeywordAbility::Flying).excluding_source(), 1),
             intervening_if: None,
             effect: attack_draw_discard,
             trigger_zones: vec![Zone::Battlefield],
@@ -55,8 +52,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn attack_draw_discard(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: "draw that many cards" where "that many" = number of OTHER attacking creatures
-    // with flying — no script helper counts attacking creatures, so the dynamic draw
-    // count (and dependent discard) is unexpressible.
+    // GAP: not written. "That many" is `PendingTrigger::declared_attackers`.
     Vec::new()
 }

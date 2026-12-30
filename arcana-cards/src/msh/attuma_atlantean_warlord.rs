@@ -4,9 +4,7 @@
 //! Warrior Villain. "Other Merfolk you control get +1/+1." (static — GAP)
 //! "Whenever one or more Merfolk you control attack a player, draw a card."
 //!
-//! The anthem static is GAP'd. The attack trigger is modeled with
-//! CreatureAttacks filtered to Merfolk you control (a per-attacker
-//! approximation of "one or more").
+//! The anthem static is GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -49,10 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: script::subtype_filter(reg, "Merfolk")
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::PlayerIsAttacked { by: script::subtype_filter(reg, "Merfolk").controlled_by(ControllerConstraint::You), or_planeswalker: false },
                 intervening_if: None,
                 effect: draw_a_card,
                 trigger_zones: vec![Zone::Battlefield],

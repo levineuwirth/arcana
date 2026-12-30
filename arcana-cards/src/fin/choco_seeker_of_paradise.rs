@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks { filter: bird_filter },
+                trigger_condition: TriggerCondition::you_attack_with(bird_filter, 1),
                 intervening_if: None,
                 effect: birds_attack_dig,
                 trigger_zones: vec![Zone::Battlefield],
@@ -79,8 +79,8 @@ fn birds_attack_dig(
 ) -> Vec<Effect> {
     // GAP: "look at THAT MANY cards (= number of attacking Birds), may put one
     // into hand, THEN put any number of land cards from among them onto the
-    // battlefield tapped and the rest into your graveyard." The look-count is
-    // dynamic off the attacking-Bird count (no accessor for that count), and the
+    // battlefield tapped and the rest into your graveyard." That many is
+    // `PendingTrigger::declared_attackers`, but the
     // 'put any number of lands from among the looked-at set onto the battlefield
     // tapped, rest to graveyard' multi-step over a transient revealed set is not
     // expressible (DigTopN is fixed-count, single-take, no land-to-battlefield

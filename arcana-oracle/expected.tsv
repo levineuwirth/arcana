@@ -142,15 +142,6 @@ scenarios/cards/ardent-soldier.yaml	kicked-enters-with-counter-as-replacement	un
 scenarios/cards/argothian-enchantress.yaml	enchantment-entering-without-being-cast-does-not-trigger	unsupported	adapter	cast.kicked
 scenarios/cards/argothian-enchantress.yaml	trigger-resolves-before-enchantment-spell	fail	untriaged	step 7 expect: 1 on the stack, not 0; enchantress power is Some(0), not 1; enchantress toughness is Some(1), not 2
 scenarios/cards/arlinn-voice-of-the-pack.yaml	wolf-and-werewolf-receives-only-one-counter	fail	untriaged	step 2 expect: mascot counters is {}, not +1/+1: 1; mascot power is Some(2), not 3; mascot toughness is Some(1), not 2
-scenarios/cards/armasaur-guide.yaml	attackers-and-guide-leave-before-resolution	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	cannot-target-noncreature-permanent	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	cannot-target-opponents-creature	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	four-attackers-trigger-only-once-before-combat-damage	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	split-attack-between-player-and-planeswalker-counts	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	target-removed-before-resolution	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	three-attackers-trigger-and-can-target-non-attacker	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	two-attackers-do-not-trigger	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
-scenarios/cards/armasaur-guide.yaml	vigilance-attacks-without-tapping	fail	untriaged	step 2 expect: 1 on the stack, not 0
 scenarios/cards/armory-of-iroas.yaml	counter-placed-before-combat-damage-is-dealt	fail	untriaged	step 1 expect: 0 on the stack, not 1
 scenarios/cards/armory-of-iroas.yaml	moving-armory-leaves-counters-on-first-creature	fail	untriaged	step 2 expect: cub counters is {}, not +1/+1: 1; cub power is Some(2), not 3; cub toughness is Some(2), not 3
 scenarios/cards/artificers-dragon.yaml	artifact-animated-before-vs-after-resolution	unsupported	adapter	activate.tap
@@ -929,11 +920,9 @@ scenarios/cards/fynn-the-fangbearer.yaml	opponents-deathtouch-creature-does-not-
 scenarios/cards/fynn-the-fangbearer.yaml	tenth-poison-counter-loses-game-after-fynn-leaves	unsupported	adapter	setup.player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	triggers-once-per-deathtouch-creature-not-by-damage-amount	partial	adapter	player.counters
 scenarios/cards/gadwick-the-wizened.yaml	cast-normally-draws-x-and-does-not-trigger-own-cast-ability	fail	untriaged	step 7 expect: alice's hand has 0 cards, not 2; alice's hand: draw_1 breaks includes; alice's hand: draw_2 breaks includes
-scenarios/cards/gallia-of-the-endless-dance.yaml	attackers-leaving-before-resolution-still-offers-discard	fail	untriaged	step 1 expect: 0 on the stack, not 1
-scenarios/cards/gallia-of-the-endless-dance.yaml	cannot-discard-multiple-cards-to-draw-more	fail	untriaged	step 1 expect: 0 on the stack, not 1
-scenarios/cards/gallia-of-the-endless-dance.yaml	empty-hand-cannot-discard-and-one-card-hand-can	fail	untriaged	step 1 expect: 0 on the stack, not 1
-scenarios/cards/gallia-of-the-endless-dance.yaml	gallia-leaving-removes-haste-before-attacking	fail	untriaged	step 6 expect: gallia zone is battlefield, not graveyard; reveler power is Some(3), not 2; reveler toughness is Some(2), not 1; reveler has haste
-scenarios/cards/gallia-of-the-endless-dance.yaml	satyr-remains-attacking-after-gallia-leaves	fail	untriaged	step 7 expect: gallia zone is battlefield, not graveyard; reveler power is Some(3), not 2; reveler toughness is Some(2), not 1; reveler has haste
+scenarios/cards/gallia-of-the-endless-dance.yaml	attackers-leaving-before-resolution-still-offers-discard	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
+scenarios/cards/gallia-of-the-endless-dance.yaml	gallia-leaving-removes-haste-before-attacking	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
+scenarios/cards/gallia-of-the-endless-dance.yaml	satyr-remains-attacking-after-gallia-leaves	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
 scenarios/cards/game-trail.yaml	only-another-game-trail-in-hand-enters-tapped	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/game-trail.yaml	put-onto-battlefield-tapped-still-enters-tapped-when-revealing	unsupported	adapter	activate.mana
 scenarios/cards/garna-bloodfist-of-keld.yaml	attacking-creature-dies-in-combat-draws	fail	untriaged	step 5 expect: alice's hand has 0 cards, not 1; bob has 19 life, not 20
@@ -1506,7 +1495,6 @@ scenarios/cards/mighty-emergence.yaml	post-entry-boost-from-spell-activated-or-t
 scenarios/cards/mighty-emergence.yaml	resolves-even-if-power-drops-below-five-before-resolution	partial	untriaged	never asked for may
 scenarios/cards/mild-mannered-librarian.yaml	cannot-activate-a-second-time-same-or-later-turn	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "librarian", targets: None, pay: None, x: None })
 scenarios/cards/mild-mannered-librarian.yaml	restriction-persists-across-control-change	fail	untriaged	step 6 illegal: accepted an illegal move: Activate(Play { card: "librarian", targets: None, pay: None, x: None })
-scenarios/cards/military-intelligence.yaml	split-attack-between-player-and-planeswalker-triggers-once	fail	untriaged	step 10 expect: 1 on the stack, not 0
 scenarios/cards/mina-and-denn-wildborn.yaml	land-returned-as-cost-cannot-be-removed-in-response	fail	untriaged	step 1 expect: passage zone is battlefield, not hand
 scenarios/cards/mindsparker.yaml	does-not-trigger-on-non-white-non-blue-instants-or-sorceries	fail	untriaged	step 1 expect: 2 on the stack, not 1
 scenarios/cards/mindsparker.yaml	hybrid-blue-spell-triggers-and-copied-spell-does-not-trigger	fail	untriaged	step 3 expect: bob has 20 life, not 18
@@ -1997,7 +1985,6 @@ scenarios/cards/seam-rip.yaml	exiled-aura-returns-choosing-hexproof-and-obeying-
 scenarios/cards/seam-rip.yaml	exiled-aura-with-no-legal-object-remains-in-exile	fail	untriaged	step 10 expect: pacifism zone is graveyard, not exile
 scenarios/cards/searing-meditation.yaml	one-event-triggers-once-whether-1-or-4-life	fail	untriaged	step 6 expect: alice has 20 life, not 24; 1 on the stack, not 2
 scenarios/cards/searing-meditation.yaml	two-lifelinkers-are-two-events-and-trigger-twice	fail	untriaged	step 5 expect: bob has 16 life, not 14; cub zone is graveyard, not battlefield
-scenarios/cards/seasoned-consultant.yaml	two-attackers-do-not-trigger	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/cards/seasoned-hallowblade.yaml	activate-unthreatened-and-again-while-tapped-and-indestructible	fail	untriaged	step 1 expect: card_a zone is hand, not graveyard
 scenarios/cards/seasoned-hallowblade.yaml	activate-while-already-tapped-still-grants-indestructible	fail	untriaged	step 5 expect: card_a zone is hand, not graveyard
 scenarios/cards/seasoned-marshal.yaml	targets-already-tapped-creature-untapped-before-resolution	partial	untriaged	never asked for may
@@ -3061,8 +3048,7 @@ scenarios/core/rally.yaml	ally-ability-affects-only-allies-controlled-at-resolut
 scenarios/core/rally.yaml	ally-enters-with-unmodified-pt-before-counter-trigger-resolves	partial	card	GAP in wwk/bojuka_brigand.rs: the "may" is left out
 scenarios/core/random-card-selection.yaml	exalted-flamer-random-graveyard-return-filters-type-single-and-empty-noop	fail	untriaged	step 4 expect: boltwave zone is graveyard, not hand; alice's hand has 0 cards, not 1; alice's hand: boltwave breaks includes; alice's graveyard has 3 cards, not
 scenarios/core/random-card-selection.yaml	exalted-flamer-random-graveyard-return-multiple-candidates-without-prompt	fail	untriaged	step 4 expect: alice's hand has 0 cards, not 1; alice's graveyard has 4 cards, not 3
-scenarios/core/random-card-selection.yaml	gallia-may-random-discard-empty-hand-cannot-pay	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: the attack trigger is left out
-scenarios/core/random-card-selection.yaml	gallia-may-random-discard-pay-and-decline	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: the attack trigger is left out
+scenarios/core/random-card-selection.yaml	gallia-may-random-discard-pay-and-decline	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
 scenarios/core/random-card-selection.yaml	minotaur-explorer-paying-random-discard-keeps-creature	fail	card	GAP in ody/minotaur_explorer.rs: "sacrifice unless you discard at random" is written as both, always
 scenarios/core/random-card-selection.yaml	random-discard-applies-discard-replacement-effects	fail	card	GAP in fdn/dryad_militant.rs: the replacement is left out
 scenarios/core/random-card-selection.yaml	random-discard-fires-discard-triggers-and-not-on-empty-hand	fail	card	GAP in fdn/tinybones_bauble_burglar.rs: the trigger's effect is left out

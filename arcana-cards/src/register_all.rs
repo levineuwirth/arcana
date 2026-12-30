@@ -7243,7 +7243,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmm::wall_of_denial::register(reg); n += 1;
     crate::cmm::brinelin_the_moon_kraken::register(reg); n += 1;
     crate::cmm::padeem_consul_of_innovation::register(reg); n += 1;
-    crate::cmm::the_ur_dragon::register(reg); n += 1;
+    readers.push(crate::cmm::the_ur_dragon::register(reg)); n += 1;
     crate::cmm::molimo_maro_sorcerer::register(reg); n += 1;
     crate::cmm::rishkar_peema_renegade::register(reg); n += 1;
     crate::cmm::purphoros_god_of_the_forge::register(reg); n += 1;
@@ -11295,7 +11295,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hbg::lae_zel_blessed_warrior::register(reg); n += 1;
     crate::hbg::dragonborn_immolator::register(reg); n += 1;
     crate::hbg::vhal_scholar_of_elements::register(reg); n += 1;
-    crate::hbg::lulu_inspiring_hollyphant::register(reg); n += 1;
+    readers.push(crate::hbg::lulu_inspiring_hollyphant::register(reg)); n += 1;
     crate::hbg::wilson_majestic_bear::register(reg); n += 1;
     crate::hbg::lukamina_hawk_form::register(reg); n += 1;
     crate::hbg::karlach_tiefling_zealot::register(reg); n += 1;
@@ -16238,7 +16238,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s2x2::firesong_and_sunspeaker::register(reg); n += 1;
     crate::s2x2::aethersnipe::register(reg); n += 1;
     crate::s2x2::psychic_symbiont::register(reg); n += 1;
-    crate::s2x2::varina_lich_queen::register(reg); n += 1;
+    readers.push(crate::s2x2::varina_lich_queen::register(reg)); n += 1;
     crate::s2x2::oona_s_prowler::register(reg); n += 1;
     crate::s2x2::thistledown_liege::register(reg); n += 1;
     crate::s2x2::domestication::register(reg); n += 1;
@@ -20356,7 +20356,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::c18::blinkmoth_urn::register(reg); n += 1;
     crate::c18::isolated_watchtower::register(reg); n += 1;
     crate::c18::haunted_fengraf::register(reg); n += 1;
-    readers.push(crate::c18::ever_watching_threshold::register(reg)); n += 1;
+    crate::c18::ever_watching_threshold::register(reg); n += 1;
     crate::c18::epic_proportions::register(reg); n += 1;
     crate::c18::spawning_grounds::register(reg); n += 1;
     crate::c18::righteous_authority::register(reg); n += 1;

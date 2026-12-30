@@ -12,16 +12,14 @@
 //!   whose payoff returns this card to the battlefield tapped and
 //!   attacking; there is no effect that returns a card from the
 //!   graveyard to the battlefield tapped-and-attacking. GAP'd: the
-//!   trigger shell (approximated by "a legendary creature you control
-//!   attacks", watched from the graveyard) is emitted with an empty
-//!   effect body.
+//!   trigger, watched from the graveyard, has an empty effect body.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,11 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You)
-                    .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
-            },
+            trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)), 1),
             intervening_if: None,
             effect: graveyard_return,
             trigger_zones: vec![Zone::Graveyard(0)],

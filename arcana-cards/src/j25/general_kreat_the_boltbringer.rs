@@ -6,10 +6,7 @@
 //!  Whenever another creature you control enters, General Kreat deals 1
 //!  damage to each opponent."
 //!
-//! First trigger: "one or more Goblins attack" (once per combat) is
-//! approximated by `CreatureAttacks { Goblin you control }` (fires per
-//! attacking Goblin — documented over-fire); the token is minted
-//! tapped and attacking. Second: a creature-ETB trigger pinging each
+//! First trigger: the token is minted tapped and attacking. Second: a creature-ETB trigger pinging each
 //! opponent for 1.
 
 use arcana_core::effects::{Effect, TokenDefinition};
@@ -46,17 +43,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let goblin_filter = script::subtype_filter(reg, "Goblin")
-        .controlled_by(ControllerConstraint::You);
+    let goblin_filter = script::subtype_filter(reg, "Goblin");
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "one or more Goblins you control attack" (once per combat) approximated by CreatureAttacks (fires per attacking Goblin).
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: goblin_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(goblin_filter, 1),
                 intervening_if: None,
                 effect: make_goblin_token,
                 trigger_zones: vec![Zone::Battlefield],

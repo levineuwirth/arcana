@@ -22,8 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let elder = reg.interner_mut().intern("Elder");
     let wizard = reg.interner_mut().intern("Wizard");
     let _bird = reg.interner_mut().intern("Bird");
-    let bird_filter =
-        arcana_core::script::subtype_filter(reg, "Bird").controlled_by(ControllerConstraint::You);
+    let bird_filter = arcana_core::script::subtype_filter(reg, "Bird");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(elder);
     subtypes.0.insert(wizard);
@@ -55,14 +54,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             // "Whenever you attack with one or more Birds, scry 2."
-            // GAP: "with one or more Birds" (a single trigger for the whole
-            // attack) is approximated by CreatureAttacks filtered to Birds you
-            // control — this over-fires once per attacking Bird rather than once.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: bird_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(bird_filter, 1),
                 intervening_if: None,
                 effect: scry_two,
                 trigger_zones: vec![Zone::Battlefield],

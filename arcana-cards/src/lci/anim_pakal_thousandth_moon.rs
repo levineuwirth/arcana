@@ -15,7 +15,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -26,8 +26,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Anim Pakal, Thousandth Moon");
     let human = reg.interner_mut().intern("Human");
     let soldier = reg.interner_mut().intern("Soldier");
-    // Pre-intern Gnome for potential future use
-    let _gnome = reg.interner_mut().intern("Gnome");
+    let gnome = reg.interner_mut().intern("Gnome");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(soldier);
@@ -46,16 +45,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger condition should be "whenever you attack with one or more
-                // non-Gnome creatures"; CreatureAttacks fires per-creature but lacks
-                // a "non-subtype" filter. Using CreatureAttacks with You as an approximation.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().without_subtype_sym(gnome), 1),
                 intervening_if: None,
                 effect: attack_trigger,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )

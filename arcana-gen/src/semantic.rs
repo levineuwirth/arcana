@@ -312,6 +312,10 @@ pub fn dynamic_literal_reason(
     {
         return None;
     }
+    // The attackers that set the ability off ("draw that many cards").
+    if clean.contains(".declared_attackers(") {
+        return None;
+    }
     // No `script::` helper counts what is on the stack (Glen Elendra's
     // Answer) or what happened this turn (Obsessive Pursuit's sacrifices):
     // the resolver reads the stack or the event log itself.
@@ -3227,6 +3231,12 @@ mod tests {
             dynamic_literal_reason(Some("MultiAbilityEnchantment"), pursuit_oracle, pursuit_src)
                 .is_none()
         );
+        // Nor the attackers the ability triggered on (Lulu's Soldiers).
+        let those = r#"
+            let n = trig.declared_attackers(state, &other_flyers()).len() as u32;
+            vec![Effect::AddCounters { target: *id, kind, count: n }]
+        "#;
+        assert!(dynamic_literal_reason(Some("MultiAbilityEnchantment"), pursuit_oracle, those).is_none());
         let one_counter = "vec![Effect::AddCounters { target: *id, kind, count: 1 }]";
         assert!(
             dynamic_literal_reason(Some("MultiAbilityEnchantment"), pursuit_oracle, one_counter)

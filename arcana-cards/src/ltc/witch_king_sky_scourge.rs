@@ -3,8 +3,7 @@
 //! Witch-king, Sky Scourge — `{5}{B}{R}` 5/5 Legendary Wraith Noble (B/R).
 //! Flying, Undying. Whenever you attack with one or more Wraiths, exile the
 //! top X cards of your library (X = their total power); you may play them
-//! this turn (dynamic X over the attacking batch is not computable from the
-//! available script helpers → effect GAP'd).
+//! this turn (GAP: the effect is not written).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,6 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -40,16 +38,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    let wraith_filter = script::subtype_filter(reg, "Wraith")
-        .controlled_by(ControllerConstraint::You);
+    let wraith_filter = script::subtype_filter(reg, "Wraith");
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: wraith_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(wraith_filter, 1),
                 intervening_if: None,
                 effect: wraith_attack_impulse,
                 trigger_zones: vec![Zone::Battlefield],
@@ -64,8 +59,7 @@ fn wraith_attack_impulse(
     _trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: X = total power of the attacking Wraiths (a per-attack batch
-    // sum) is not computable from the available script helpers, so the
-    // ImpulseExile count is unknown; a fixed count would be wrong.
+    // GAP: not written. X is the total power of the Wraiths you attacked with
+    // (`PendingTrigger::declared_attackers`).
     Vec::new()
 }

@@ -4,12 +4,8 @@
 //! "Whenever an opponent attacks, if they attacked you and/or a
 //! planeswalker you control, draw a card."
 //!
-//! Wired on `CreatureAttacks` over opponent creatures. The oracle's
-//! trigger is per-ATTACK-EVENT (once per combat regardless of how many
-//! creatures attack); `CreatureAttacks` is per-creature, so the
-//! frequency is clamped to `OncePerTurn` as the closest approximation.
-//! The "attacked you" gate is checked in the effect fn via
-//! `trig.defending_player()`.
+//! "If they attacked you" is part of the condition: it can't change until the
+//! ability resolves.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -36,40 +32,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: trigger — "whenever an opponent attacks" is a single
-                // per-combat event; CreatureAttacks fires per attacking
-                // creature. OncePerTurn approximates one draw per combat.
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::Opponent),
-                },
+                trigger_condition: TriggerCondition::PlayerAttacks { player: ControllerConstraint::Opponent, with: ObjectFilter::creature().attacking_you_only(), at_least: 1 },
                 intervening_if: None,
-                effect: draw_if_attacked_you,
+                effect: draw_a_card,
                 trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::OncePerTurn,
+                frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             },
         ),
     )
 }
 
-/// "…if they attacked you and/or a planeswalker you control, draw a card."
-fn draw_if_attacked_you(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "a planeswalker you control" — attacks on your planeswalkers
-    // still resolve to you as the defending player in this engine, so the
-    // defending-player check covers both halves of the condition.
-    let Some(defender) = trig.defending_player() else {
-        return Vec::new();
-    };
-    if defender != trig.controller {
-        return Vec::new();
-    }
-    vec![Effect::DrawCards {
-        player: trig.controller,
-        count: 1,
-    }]
+fn draw_a_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

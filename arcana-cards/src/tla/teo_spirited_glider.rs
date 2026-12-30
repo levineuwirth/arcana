@@ -6,20 +6,16 @@
 //! card, then discard a card. When you discard a nonland card this way,
 //! put a +1/+1 counter on target creature you control.
 //!
-//! The attack trigger is wired as `CreatureAttacks { filter: creature you
-//! control }`, draw-then-discard via a `Sequence`. Fidelity GAPs: the
-//! "with flying" restriction on the attacker (no demonstrated keyword
-//! filter), the "one or more … (only once)" batching (`CreatureAttacks`
-//! fires per attacker), and the reflexive "When you discard a nonland card
-//! this way, put a +1/+1 counter on target creature you control" (no
-//! discard-was-nonland reflexive-trigger hook).
+//! GAP: the reflexive "When you discard a nonland card this way, put a +1/+1
+//! counter on target creature you control" (no discard-was-nonland
+//! reflexive-trigger hook).
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -51,14 +47,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: "with flying" attacker restriction + "one or more (once)"
-            // batching + reflexive "discard a nonland card this way → +1/+1
+            // GAP: reflexive "discard a nonland card this way → +1/+1
             // counter on target creature" not expressible.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_keyword(KeywordAbility::Flying), 1),
                 intervening_if: None,
                 effect: draw_then_discard,
                 trigger_zones: vec![Zone::Battlefield],

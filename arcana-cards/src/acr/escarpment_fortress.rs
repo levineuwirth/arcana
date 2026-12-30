@@ -8,8 +8,7 @@
 //! The filter matches all your creatures; the "OTHER" self-exclusion (this Wall
 //! itself also matching) is the documented minor fidelity gap for filtered
 //! anthems.
-//! "Whenever you attack with two or more creatures, draw a card." — there is no
-//! TriggerCondition variant counting the number of declared attackers (GAP).
+//! "Whenever you attack with two or more creatures, draw a card."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -42,8 +41,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Whenever you attack with two or more creatures, draw a card" — no
-    // TriggerCondition variant counts the number of declared attackers.
     reg.register(
         CardDefinition::new(name, chars)
             // "Other creatures you control get +1/+0." installed on ETB.
@@ -52,6 +49,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
                 intervening_if: None,
                 effect: install_other_creatures_anthem,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            })
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 2,
+                trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature(), 2),
+                intervening_if: None,
+                effect: draw_a_card,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -76,4 +82,8 @@ fn install_other_creatures_anthem(
             Duration::WhileSourceOnBattlefield,
         ),
     }]
+}
+
+fn draw_a_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }
