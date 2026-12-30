@@ -6,7 +6,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -68,7 +68,8 @@ fn destroy_small_artifacts(
             .with_max_cmc(x),
         ctx.controller,
     );
-    ids.into_iter()
-        .map(|id| Effect::DestroyPermanent { target: id })
-        .collect()
+    vec![Effect::ForEach {
+        targets: ids,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

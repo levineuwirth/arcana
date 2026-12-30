@@ -30,7 +30,7 @@
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -193,11 +193,14 @@ fn chapter_iii(
     }
     let ids = script::ids_matching(state, &filter, trig.controller);
     // Exclude self
-    let mut effects: Vec<Effect> = ids
+    let targets = ids
         .into_iter()
         .filter(|&id| id != trig.source)
-        .map(|id| Effect::DestroyPermanent { target: id })
         .collect();
+    let mut effects = vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }];
     // Exile this Saga, then return it front face up — modeled as Transform (back→front)
     // It comes back as a new object, with none of its counters (CR 400.7).
     effects.push(Effect::RemoveCounters { target: trig.source, kind: CounterKind::Lore, count: u32::MAX });

@@ -21,7 +21,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -78,13 +78,16 @@ fn destroy_all_other_creatures(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    script::ids_matching(
+    let targets = script::ids_matching(
         state,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::Any),
         ctx.controller,
     )
     .into_iter()
     .filter(|id| *id != ctx.source)
-    .map(|id| Effect::DestroyPermanent { target: id })
-    .collect()
+    .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

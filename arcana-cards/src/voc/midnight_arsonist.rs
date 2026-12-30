@@ -8,7 +8,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetFilter,
@@ -64,11 +64,14 @@ fn destroy_artifacts(
     let vampire_filter = script::subtype_filter(reg, "Vampire");
     let _x = script::count_matching(state, &vampire_filter, trig.controller);
     // Destroy each targeted artifact
-    trig.targets.targets.iter().filter_map(|t| {
-        if let TargetChoice::Object(id) = t {
-            Some(Effect::DestroyPermanent { target: *id })
-        } else {
-            None
-        }
-    }).collect()
+    let targets = trig.targets.targets.iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

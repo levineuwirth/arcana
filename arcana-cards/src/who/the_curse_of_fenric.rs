@@ -13,7 +13,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -108,12 +108,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn chapter_i(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let mut effects = Vec::new();
-    for target in &trig.targets.targets {
-        if let TargetChoice::Object(id) = target {
-            effects.push(Effect::DestroyPermanent { target: *id });
-        }
-    }
+    let targets = trig.targets.targets.iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    let mut effects = vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }];
     // GAP: "create a Mutant token for each destroyed" — can't loop; create 1 as best-effort
     let mutant = reg.interner().lookup("Mutant").expect("Mutant interned during register()");
     let mut ts = SubtypeSet::default();

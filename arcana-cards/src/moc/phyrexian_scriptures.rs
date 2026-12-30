@@ -11,7 +11,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -70,7 +70,10 @@ fn chapter_i(_s: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Ef
 fn chapter_ii(state: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {
     let filter = ObjectFilter::creature().without_types(TypeLine::ARTIFACT.into());
     let ids = script::ids_matching(state, &filter, trig.controller);
-    ids.into_iter().map(|id| Effect::DestroyPermanent { target: id }).collect()
+    vec![Effect::ForEach {
+        targets: ids,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }
 fn chapter_iii(_s: &GameState, _t: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {
     // GAP: "exile all opponents' graveyards" not in Effect API

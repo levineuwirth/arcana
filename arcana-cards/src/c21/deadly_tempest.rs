@@ -6,7 +6,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
@@ -43,10 +43,10 @@ fn resolve(
         &ObjectFilter::creature(),
         entry.controller,
     );
-    let mut out: Vec<Effect> = creature_ids
-        .iter()
-        .map(|id| Effect::DestroyPermanent { target: *id })
-        .collect();
+    let mut out = vec![Effect::ForEach {
+        targets: creature_ids,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }];
     for p in script::all_players(state) {
         let n = script::count_matching(
             state,

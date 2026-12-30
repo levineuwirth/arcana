@@ -11,7 +11,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -87,8 +87,11 @@ fn back_resolve(
     // Destroy all creatures except the chosen one
     let filter = ObjectFilter::creature();
     let ids = arcana_core::script::ids_matching(state, &filter, entry.controller);
-    ids.into_iter()
+    let targets = ids.into_iter()
         .filter(|id| *id != chosen)
-        .map(|id| Effect::DestroyPermanent { target: id })
-        .collect()
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

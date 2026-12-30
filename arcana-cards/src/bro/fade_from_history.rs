@@ -6,7 +6,7 @@
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
@@ -83,8 +83,9 @@ fn resolve(
         ),
         entry.controller,
     );
-    for id in ids {
-        out.push(Effect::DestroyPermanent { target: id });
-    }
+    out.push(Effect::ForEach {
+        targets: ids,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    });
     out
 }

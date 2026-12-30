@@ -5,7 +5,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
@@ -45,7 +45,8 @@ fn resolve(
     // fallback would be wrong; emit a generic creature wipe and GAP the
     // Rat exception and amass.
     let ids = script::ids_matching(state, &ObjectFilter::creature(), entry.controller);
-    ids.into_iter()
-        .map(|id| Effect::DestroyPermanent { target: id })
-        .collect()
+    vec![Effect::ForEach {
+        targets: ids,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

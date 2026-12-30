@@ -5,7 +5,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -40,15 +40,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn resolve(_state: &GameState, entry: &StackEntry, _reg: &CardRegistry) -> Vec<Effect> {
-    let mut effects: Vec<Effect> = entry
+    let targets = entry
         .targets
         .targets
         .iter()
         .filter_map(|t| match t {
-            TargetChoice::Object(id) => Some(Effect::DestroyPermanent { target: *id }),
+            TargetChoice::Object(id) => Some(*id),
             _ => None,
         })
         .collect();
+    let mut effects = vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }];
     effects.push(Effect::LoseLife {
         player: entry.controller,
         amount: 5,

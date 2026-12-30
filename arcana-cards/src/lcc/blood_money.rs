@@ -6,7 +6,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
@@ -42,7 +42,8 @@ fn resolve(
     let ids = script::ids_matching(state, &ObjectFilter::creature(), entry.controller);
     // GAP: Treasure token (artifact with {T}, sac: add one mana of any color)
     // not expressible as a static TokenDefinition. Emit the wipe.
-    ids.into_iter()
-        .map(|id| Effect::DestroyPermanent { target: id })
-        .collect()
+    vec![Effect::ForEach {
+        targets: ids,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }
