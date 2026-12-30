@@ -1,17 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Maze Behemoth — `{5}{G}` 5/4 green Elemental with Trample.
-//! "Multicolored creatures you control have trample." is a static
-//! continuous anthem-style ability granting a keyword to a filtered
-//! set of permanents — not a triggered/activated ability — and the
-//! engine's available primitives here express only triggered /
-//! activated abilities + this card's own keyword line, so the static
-//! grant is GAP'd.
+//! "Multicolored creatures you control have trample."
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,8 +29,37 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Multicolored creatures you control have trample." —
-    // a filtered continuous keyword-grant anthem, not a triggered or
-    // activated ability, and not expressible with the demonstrated API.
-    reg.register(CardDefinition::new(name, chars))
+    // "Multicolored creatures you control have trample."
+    let multicolored = multicolored_creatures_you_control();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            multicolored,
+            KeywordAbility::Trample,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
+}
+
+/// "Multicolored creatures you control": of some two colors.
+fn multicolored_creatures_you_control() -> ObjectFilter {
+    let colors = [
+        ColorSet::white(),
+        ColorSet::blue(),
+        ColorSet::black(),
+        ColorSet::red(),
+        ColorSet::green(),
+    ];
+    let mut filter: Option<ObjectFilter> = None;
+    for (i, one) in colors.into_iter().enumerate() {
+        for &other in &colors[i + 1..] {
+            filter = Some(ObjectFilter {
+                or: filter.map(Box::new),
+                ..ObjectFilter::creature()
+                    .with_colors(one | other)
+                    .controlled_by(ControllerConstraint::You)
+            });
+        }
+    }
+    filter.expect("ten pairs of colors")
 }

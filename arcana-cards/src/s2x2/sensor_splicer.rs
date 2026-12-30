@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: MIT
 //! Sensor Splicer — `{4}{W}` 1/1 Phyrexian Artificer.
 //! ETB: create a 3/3 colorless Phyrexian Golem artifact creature token.
-//! Static "Golem creatures you control have vigilance" is GAP'd.
+//! Golem creatures you control have vigilance.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -22,7 +24,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let phyrexian = reg.interner_mut().intern("Phyrexian");
     let artificer = reg.interner_mut().intern("Artificer");
     // pre-intern token subtypes
-    let _golem = reg.interner_mut().intern("Golem");
+    let golem = reg.interner_mut().intern("Golem");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(artificer);
@@ -36,10 +38,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Fixed(1)),
         ..Default::default()
     };
-    // GAP: static "Golem creatures you control have vigilance" — a
-    // continuous keyword-anthem static, not a triggered/activated ability.
+    // "Golem creatures you control have vigilance."
+    let golems = ObjectFilter::creature()
+        .with_subtype_sym(golem)
+        .controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                golems,
+                KeywordAbility::Vigilance,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -61,7 +71,9 @@ fn etb_make_golem(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry)
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: reg.interner().lookup("Phyrexian Golem")
+            name: reg
+                .interner()
+                .lookup("Phyrexian Golem")
                 .expect("Phyrexian Golem interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),

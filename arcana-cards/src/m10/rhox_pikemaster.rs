@@ -4,16 +4,13 @@
 //!
 //! "First strike.
 //!  Other Soldier creatures you control have first strike."
-//!
-//! First strike is a base keyword. The "other Soldiers have first strike"
-//! clause is a pure static continuous ability (a keyword-granting anthem);
-//! there is no triggered/activated wiring for a permanent's own static
-//! grant in this card class, so it is GAP'd.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -36,7 +33,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static continuous anthem "Other Soldier creatures you control
-    // have first strike" — not a triggered/activated ability.
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Soldier creatures you control have first strike."
+    let other_soldiers = ObjectFilter::creature()
+        .with_subtype_sym(soldier)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            other_soldiers,
+            KeywordAbility::FirstStrike,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

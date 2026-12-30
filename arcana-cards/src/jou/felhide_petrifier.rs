@@ -4,9 +4,11 @@
 //! "Other Minotaur creatures you control have deathtouch."
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -29,9 +31,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other Minotaur creatures you control have deathtouch" — a
-    // continuous keyword-granting anthem is neither a triggered nor an
-    // activated ability and is not expressible in this card class.
-
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Minotaur creatures you control have deathtouch."
+    let other_minotaurs = ObjectFilter::creature()
+        .with_subtype_sym(minotaur)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            other_minotaurs,
+            KeywordAbility::Deathtouch,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }
