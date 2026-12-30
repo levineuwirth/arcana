@@ -884,6 +884,9 @@ pub enum ChosenColorProtectionExemption {
 /// named operation to the chosen ids / targets.
 #[derive(Clone, Debug)]
 pub enum ChoiceFollowUp {
+    /// The legend rule has more than one question in the same check (CR
+    /// 704.3, 704.5j): what the answers so far bury once all are in.
+    LegendRule { going: Vec<ObjectId> },
     /// Move each picked card to `destination`. `reveal` marks the card
     /// as known to all players (public-info tutor). When
     /// `shuffle_library_owner` is `Some`, the given player's library is

@@ -59,18 +59,18 @@ const RULES: [Row; 14] = [
             o.has_deathtouch_damage = true;
         });
     }),
-    ("704.5q", |s| {
-        on_board(s, CREATURE, |o| {
-            o.add_counters(CounterKind::PlusOnePlusOne, 1);
-            o.add_counters(CounterKind::MinusOneMinusOne, 1);
-        });
-    }),
     ("704.5i", |s| { on_board(s, TypeLine::PLANESWALKER, |_| {}); }),
     ("704.5j", |s| {
         for _ in 0..2 {
             on_board(s, TypeLine::ARTIFACT, |o|
                 o.characteristics.supertypes = SupertypeSet(SupertypeSet::LEGENDARY));
         }
+    }),
+    ("704.5q", |s| {
+        on_board(s, CREATURE, |o| {
+            o.add_counters(CounterKind::PlusOnePlusOne, 1);
+            o.add_counters(CounterKind::MinusOneMinusOne, 1);
+        });
     }),
     ("704.5d", |s| { put(s, Zone::Graveyard(0), CREATURE, |o| o.is_token = true); }),
     ("704.5d/e", |s| { put(s, Zone::Graveyard(0), TypeLine::INSTANT, |o| o.is_spell_copy = true); }),
