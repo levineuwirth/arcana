@@ -4,24 +4,22 @@
 //!
 //! Oracle:
 //! * Flying — keyword.
-//! * "Other creatures you control with flying get +0/+1." — a static
-//!   continuous anthem. No static pump primitive is exposed to this card
-//!   class. GAP'd below.
+//! * "Other creatures you control with flying get +0/+1."
 //! * "{T}: Other creatures you control with flying get +1/+0 until end of
 //!   turn." — a tap activation; pump every OTHER flying creature you
 //!   control (we drop the source's own id) via ForEach.
 
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::layers::Duration;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -44,13 +42,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other creatures you control with flying get +0/+1" — no
-    // static anthem/pump primitive for this card class.
-
+    // "Other creatures you control with flying get +0/+1."
+    let other_fliers = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .with_keyword(KeywordAbility::Flying)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_fliers,
+                0,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_activated_ability(ActivatedAbilityDef {
-                text: "{T}: Other creatures you control with flying get +1/+0 until end of turn.".into(),
+                text: "{T}: Other creatures you control with flying get +1/+0 until end of turn."
+                    .into(),
                 cost: ActivationCost::tap_only(),
                 target_requirements: Vec::new(),
                 is_mana_ability: false,

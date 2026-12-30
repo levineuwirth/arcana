@@ -47,16 +47,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // "one or more artifact creatures you control attack" — the engine fires
-            // CreatureAttacks per attacker; the once-per-batch semantics are an
-            // approximation (over-fires when multiple artifact creatures attack).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::new()
-                        .with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
-                        .controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)), 1),
                 intervening_if: None,
                 effect: on_artifact_attack,
                 trigger_zones: vec![Zone::Battlefield],

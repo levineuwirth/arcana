@@ -335,6 +335,11 @@ TAGS = [
      r"\bcan'?t (attack|block)( or block)?\b.{0,60}\bunless\b.{0,40}\bpays?\b|\b(attack|block)[- ]tax\b|\bpayment-gated\b",
      [r"\bBlockTax\b"],
      "\"can't attack or block unless its controller pays\", beyond a fixed tax on attacking"),
+    ("sneak",
+     # Not in KEYWORDS: a name has the word too (Aarakocra Sneak).
+     r"(?-i:\bSneak (\{|\(|is\b|support\b))",
+     [r"\bSneak\("],
+     "the keyword Sneak: cast for another cost by returning an unblocked attacker"),
     ("trigger-doubling",
      r"\btriggers? an additional time\b|\btrigger[- ]doubl|\bdoubl(e|es|ing) .{0,40}\btriggers?\b|\badditional time\b",
      [r"\bTriggerDoubl|\badditional_triggers\b"],

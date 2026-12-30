@@ -49,9 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: warrior_filter,
-                },
+                trigger_condition: TriggerCondition::PlayerIsAttacked { by: warrior_filter, or_planeswalker: false },
                 intervening_if: None,
                 effect: make_coward,
                 trigger_zones: vec![Zone::Battlefield],

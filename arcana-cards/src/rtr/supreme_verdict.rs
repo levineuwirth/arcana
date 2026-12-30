@@ -7,7 +7,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
@@ -39,10 +39,14 @@ fn resolve(
     _entry: &StackEntry,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    state
+    let targets = state
         .objects
         .objects_in_zone(Zone::Battlefield)
         .filter(|o| o.is_creature())
-        .map(|o| Effect::DestroyPermanent { target: o.id })
-        .collect()
+        .map(|o| o.id)
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

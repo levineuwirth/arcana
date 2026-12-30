@@ -19,7 +19,7 @@
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -146,8 +146,9 @@ fn minus_seven_wrath(
 ) -> Vec<Effect> {
     let zombie = reg.interner().lookup("Zombie").expect("Zombie interned");
     let filter = ObjectFilter::creature().without_subtype_sym(zombie);
-    script::ids_matching(state, &filter, ctx.controller)
-        .into_iter()
-        .map(|id| Effect::DestroyPermanent { target: id })
-        .collect()
+    let targets = script::ids_matching(state, &filter, ctx.controller);
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

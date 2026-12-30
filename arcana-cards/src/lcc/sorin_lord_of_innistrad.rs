@@ -14,7 +14,7 @@
 use arcana_core::effects::{Effect, EmblemDefinition, KeywordAbility, TokenDefinition};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -158,11 +158,14 @@ fn minus_six_destroy(
     // GAP: "Return each card put into a graveyard this way to the battlefield under
     //      your control" — a bespoke reanimation rider keyed on what this destroy put
     //      into graveyards is not expressible here. The destroy half is modeled.
-    let mut effects = Vec::new();
-    for target in &ctx.targets.targets {
-        if let TargetChoice::Object(id) = target {
-            effects.push(Effect::DestroyPermanent { target: *id });
-        }
-    }
-    effects
+    let targets = ctx.targets.targets.iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

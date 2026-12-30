@@ -7,9 +7,7 @@
 //! it to up to one target creature unless that creature's controller has
 //! Craig Boone deal that much damage to them."
 //!
-//! Modeled: put two quest counters on the source. GAP'd: the "two or
-//! more creatures" attacker-count gate (no such trigger condition / no
-//! attacker-count predicate) — we fire on any attack — and the reflexive
+//! Modeled: put two quest counters on the source. GAP'd: the reflexive
 //! "When you do, … deals damage … unless that creature's controller …"
 //! redirect-or-damage clause (no reflexive/unless-redirect primitive).
 
@@ -18,7 +16,7 @@ use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,11 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: "attack with two or more creatures" — no attacker-count trigger;
-            // approximated with "a creature you control attacks".
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature(), 2),
             intervening_if: None,
             effect: add_quest_counters,
             trigger_zones: vec![Zone::Battlefield],

@@ -12,7 +12,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -68,11 +68,18 @@ fn etb_destroy(
     reg: &CardRegistry,
 ) -> Vec<Effect> {
     let angel = reg.interner().lookup("Angel").expect("Angel interned during register()");
-    let mut effects = Vec::new();
-    for target in &trig.targets.targets {
-        let TargetChoice::Object(id) = target else { continue };
-        let ctrl = script::target_controller(state, *id, trig.controller);
-        effects.push(Effect::DestroyPermanent { target: *id });
+    let targets: Vec<_> = trig.targets.targets.iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    let mut effects = vec![Effect::ForEach {
+        targets: targets.clone(),
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }];
+    for id in targets {
+        let ctrl = script::target_controller(state, id, trig.controller);
         // Create 3/3 white Angel with flying for each destroyed permanent's controller.
         let mut angel_subtypes = SubtypeSet::default();
         angel_subtypes.0.insert(angel);

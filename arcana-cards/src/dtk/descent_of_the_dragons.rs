@@ -6,7 +6,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::stack::StackEntry;
@@ -62,17 +62,22 @@ fn resolve(
         keywords: vec![KeywordAbility::Flying],
         abilities: vec![],
     };
-    let mut effects = Vec::new();
-    for choice in &entry.targets.targets {
-        if let TargetChoice::Object(id) = choice {
-            let id = *id;
-            let controller = script::target_controller(state, id, entry.controller);
-            effects.push(Effect::DestroyPermanent { target: id });
-            effects.push(Effect::CreateToken {
-                controller,
-                token: token_template.clone(),
-            });
-        }
+    let targets: Vec<_> = entry.targets.targets.iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    let mut effects = vec![Effect::ForEach {
+        targets: targets.clone(),
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }];
+    for id in targets {
+        let controller = script::target_controller(state, id, entry.controller);
+        effects.push(Effect::CreateToken {
+            controller,
+            token: token_template.clone(),
+        });
     }
     effects
 }

@@ -20,7 +20,7 @@
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -157,15 +157,19 @@ fn minus_eleven(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let mut effects: Vec<Effect> = ctx
+    let targets = ctx
         .targets
         .targets
         .iter()
         .filter_map(|c| match c {
-            TargetChoice::Object(id) => Some(Effect::DestroyPermanent { target: *id }),
+            TargetChoice::Object(id) => Some(*id),
             _ => None,
         })
         .collect();
+    let mut effects = vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }];
 
     let cat = reg
         .interner()

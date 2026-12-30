@@ -44,15 +44,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You)
-                    .tokens_only(),
-            },
+            trigger_condition: TriggerCondition::PlayerIsAttacked { by: ObjectFilter::creature().controlled_by(ControllerConstraint::You).tokens_only(), or_planeswalker: false },
             intervening_if: None,
             effect: impulse_one,
             trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::OncePerTurn,
+            frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )

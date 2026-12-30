@@ -2,11 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Naru Meha, Master Wizard — `{2}{U}{U}` 3/3 Legendary Human Wizard with Flash.
 //! When Naru Meha enters, copy target instant or sorcery spell you control.
-//! Other Wizards you control get +1/+1. (static — GAP)
+//! Other Wizards you control get +1/+1.
 
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -39,30 +40,45 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Other Wizards you control get +1/+1." (continuous anthem)
-
+    // "Other Wizards you control get +1/+1."
+    let other_wizards = ObjectFilter::permanent()
+        .with_subtype_sym(wizard)
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: copy_target_spell,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Spell(
-                    ObjectFilter::new()
-                        .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
-                        .controlled_by(ControllerConstraint::You),
-                ),
-                count: TargetCount::Exactly(1),
-                controller: None,
-            }],
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_pump(
+                NULL_OBJECT_ID,
+                other_wizards,
+                1,
+                1,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                intervening_if: None,
+                effect: copy_target_spell,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: vec![TargetRequirement {
+                    filter: TargetFilter::Spell(
+                        ObjectFilter::new()
+                            .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))
+                            .controlled_by(ControllerConstraint::You),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
+                }],
+            }),
     )
 }
 
-fn copy_target_spell(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+fn copy_target_spell(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else {
         return Vec::new();
     };

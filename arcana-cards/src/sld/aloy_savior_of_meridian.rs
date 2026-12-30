@@ -5,19 +5,14 @@
 //! "In You, All Things Are Possible — Whenever one or more artifact
 //! creatures you control attack, discover X, where X is the greatest power
 //! among them."
-//!
-//! Vigilance and Reach are wired as keywords (Discover is an Effect, not a
-//! KeywordAbility). The attack trigger is wired (CreatureAttacks filtered to
-//! artifact creatures you control), but its body is GAP'd: Effect::Discover
-//! takes a FIXED mana_value, and there is no script helper for "greatest
-//! power among the attacking creatures", so the dynamic X is inexpressible.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -48,11 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: ObjectFilter::creature()
-                    .with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
-                    .controlled_by(ControllerConstraint::You),
-            },
+            trigger_condition: TriggerCondition::you_attack_with(artifact_creatures(), 1),
             intervening_if: None,
             effect: discover_x,
             trigger_zones: vec![Zone::Battlefield],
@@ -62,13 +53,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn discover_x(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "discover X, where X is the greatest power among them" —
-    // Effect::Discover requires a fixed mana_value and no script helper
-    // computes the greatest power among the attacking creatures.
-    Vec::new()
+fn artifact_creatures() -> ObjectFilter {
+    ObjectFilter::creature().with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
+}
+
+/// X is the greatest power among those that attacked, also of one that has left.
+fn discover_x(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let powers = trig.declared_attackers(state, &artifact_creatures()).into_iter()
+        .filter_map(|id| script::last_known_power(state, id));
+    powers.max().map(|x| Effect::Discover { player: trig.controller, mana_value: x.max(0) as u32 })
+        .into_iter().collect()
 }

@@ -10,11 +10,8 @@
 //!
 //! Decomposition:
 //! 1. No keyword line.
-//! 2. Attack trigger → 1 damage to target opponent. Modeled with
-//!    CreatureAttacks filtered to Lizards you control. NOTE: the printed
-//!    trigger is a once-per-combat batch ("one or more Lizards"); the engine
-//!    fires CreatureAttacks per attacking creature, so this over-fires when
-//!    several Lizards attack — a fidelity gap, the closest expressible form.
+//! 2. Attack trigger → 1 damage to target opponent, once however many
+//!    Lizards attack.
 //! 3. {1}{R} activated → +1/+1 counter on self; gated by once_per_turn and an
 //!    activation_condition "an opponent lost life this turn".
 
@@ -29,7 +26,7 @@ use arcana_core::registry::{
 use arcana_core::conditions;
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -45,8 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(mercenary);
 
     // Lizard filter (you control) for the attack trigger.
-    let lizard_filter =
-        script::subtype_filter(reg, "Lizard").controlled_by(ControllerConstraint::You);
+    let lizard_filter = script::subtype_filter(reg, "Lizard");
 
     let chars = Characteristics {
         name,
@@ -63,9 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: lizard_filter,
-                },
+                trigger_condition: TriggerCondition::you_attack_with(lizard_filter, 1),
                 intervening_if: None,
                 effect: damage_opponent,
                 trigger_zones: vec![Zone::Battlefield],

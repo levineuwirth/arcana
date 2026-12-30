@@ -8,7 +8,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -82,14 +82,14 @@ fn destroy_targets(
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    ctx.targets
-        .targets
-        .iter()
+    let targets = ctx.targets.targets.iter()
         .filter_map(|t| match t {
-            TargetChoice::Object(id) => {
-                Some(Effect::DestroyPermanent { target: *id })
-            }
+            TargetChoice::Object(id) => Some(*id),
             _ => None,
         })
-        .collect()
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

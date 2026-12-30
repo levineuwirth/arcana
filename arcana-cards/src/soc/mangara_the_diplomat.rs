@@ -5,28 +5,19 @@
 //!  creatures are attacking you and/or planeswalkers you control, draw a
 //!  card."
 //! "Whenever an opponent casts their second spell each turn, draw a card."
-//!
-//! GAP: ability 1's gate ("two or more of those creatures attacking you")
-//!      is not expressible — there is no attacker-count condition — and the
-//!      "attacks with creatures" batch trigger has no matching variant; the
-//!      closest (`CreatureAttacks`) fires per attacker. To avoid an
-//!      over-firing draw-per-attacker, the effect is GAP'd.
-//! GAP: ability 2's "their second spell each turn" gate is not expressible
-//!      with the available `conditions::` intervening-if helpers; firing on
-//!      every opponent spell would be materially wrong, so the effect is
-//!      GAP'd. The triggers are kept for structural fidelity.
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -54,23 +45,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
-                },
-                intervening_if: None,
-                effect: gapped_draw,
+                trigger_condition: TriggerCondition::PlayerAttacks { player: ControllerConstraint::Opponent, with: ObjectFilter::creature(), at_least: 1 },
+                intervening_if: Some(two_are_attacking_you),
+                effect: draw_a_card,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::Opponent,
-                },
+                trigger_condition: TriggerCondition::Custom(an_opponents_second_spell),
                 intervening_if: None,
-                effect: gapped_draw,
+                effect: draw_a_card,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
@@ -78,8 +64,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gapped_draw(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: the gating condition (two attackers / opponent's second spell) is
-    //      not expressible; firing unconditionally would be materially wrong.
-    Vec::new()
+/// "If two or more of those creatures are attacking you and/or planeswalkers
+/// you control"
+fn two_are_attacking_you(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    script::count_matching(state, &ObjectFilter::creature().attacking_you_only(), you) >= 2
+}
+
+/// "Whenever an opponent casts their second spell each turn"
+fn an_opponents_second_spell(event: &arcana_core::events::GameEvent, s: &GameState, source: ObjectId) -> bool {
+    script::spell_ordinal(s, event, &ObjectFilter::default()).is_some_and(|(player, n)|
+        n == 2 && s.object_or_lki(source).is_some_and(|o| o.controller != player))
+}
+
+fn draw_a_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
 }

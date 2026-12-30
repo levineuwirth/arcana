@@ -5,7 +5,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
@@ -56,8 +56,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn destroy_same_cmc(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(&paid) = ctx.sacrificed.first() else { return Vec::new() };
     let x = script::mana_value_of(state, paid);
-    script::ids_matching(state, &ObjectFilter::creature().with_exact_cmc(x), ctx.controller)
-        .into_iter()
-        .map(|target| Effect::DestroyPermanent { target })
-        .collect()
+    let targets = script::ids_matching(state, &ObjectFilter::creature().with_exact_cmc(x), ctx.controller);
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

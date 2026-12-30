@@ -42,9 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: halfling_filter.controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::PlayerIsAttacked { by: halfling_filter.controlled_by(ControllerConstraint::You), or_planeswalker: false },
                 intervening_if: None,
                 effect: on_halfling_attacks,
                 trigger_zones: vec![Zone::Battlefield],

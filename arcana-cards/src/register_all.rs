@@ -7243,7 +7243,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::cmm::wall_of_denial::register(reg); n += 1;
     crate::cmm::brinelin_the_moon_kraken::register(reg); n += 1;
     crate::cmm::padeem_consul_of_innovation::register(reg); n += 1;
-    crate::cmm::the_ur_dragon::register(reg); n += 1;
+    readers.push(crate::cmm::the_ur_dragon::register(reg)); n += 1;
     crate::cmm::molimo_maro_sorcerer::register(reg); n += 1;
     crate::cmm::rishkar_peema_renegade::register(reg); n += 1;
     crate::cmm::purphoros_god_of_the_forge::register(reg); n += 1;
@@ -11246,7 +11246,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hbg::rasaad_monk_of_sel_ne::register(reg); n += 1;
     crate::hbg::wyll_pact_bound_duelist::register(reg); n += 1;
     crate::hbg::klement_knowledge_acolyte::register(reg); n += 1;
-    crate::hbg::lulu_curious_hollyphant::register(reg); n += 1;
+    readers.push(crate::hbg::lulu_curious_hollyphant::register(reg)); n += 1;
     crate::hbg::skanos_blue_dragon_vassal::register(reg); n += 1;
     crate::hbg::sarevok_divine_usurper::register(reg); n += 1;
     crate::hbg::imoen_honorable_trickster::register(reg); n += 1;
@@ -11295,7 +11295,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hbg::lae_zel_blessed_warrior::register(reg); n += 1;
     crate::hbg::dragonborn_immolator::register(reg); n += 1;
     crate::hbg::vhal_scholar_of_elements::register(reg); n += 1;
-    crate::hbg::lulu_inspiring_hollyphant::register(reg); n += 1;
+    readers.push(crate::hbg::lulu_inspiring_hollyphant::register(reg)); n += 1;
     crate::hbg::wilson_majestic_bear::register(reg); n += 1;
     crate::hbg::lukamina_hawk_form::register(reg); n += 1;
     crate::hbg::karlach_tiefling_zealot::register(reg); n += 1;
@@ -11305,7 +11305,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hbg::genasi_rabble_rouser::register(reg); n += 1;
     crate::hbg::gale_conduit_of_the_arcane::register(reg); n += 1;
     crate::hbg::sarevok_mighty_usurper::register(reg); n += 1;
-    crate::hbg::lulu_vengeful_hollyphant::register(reg); n += 1;
+    readers.push(crate::hbg::lulu_vengeful_hollyphant::register(reg)); n += 1;
     crate::hbg::liara_of_the_flaming_fist::register(reg); n += 1;
     crate::hbg::lukamina_bear_form::register(reg); n += 1;
     crate::hbg::vhal_scholar_of_prophecy::register(reg); n += 1;
@@ -16238,7 +16238,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s2x2::firesong_and_sunspeaker::register(reg); n += 1;
     crate::s2x2::aethersnipe::register(reg); n += 1;
     crate::s2x2::psychic_symbiont::register(reg); n += 1;
-    crate::s2x2::varina_lich_queen::register(reg); n += 1;
+    readers.push(crate::s2x2::varina_lich_queen::register(reg)); n += 1;
     crate::s2x2::oona_s_prowler::register(reg); n += 1;
     crate::s2x2::thistledown_liege::register(reg); n += 1;
     crate::s2x2::domestication::register(reg); n += 1;
@@ -20356,7 +20356,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::c18::blinkmoth_urn::register(reg); n += 1;
     crate::c18::isolated_watchtower::register(reg); n += 1;
     crate::c18::haunted_fengraf::register(reg); n += 1;
-    readers.push(crate::c18::ever_watching_threshold::register(reg)); n += 1;
+    crate::c18::ever_watching_threshold::register(reg); n += 1;
     crate::c18::epic_proportions::register(reg); n += 1;
     crate::c18::spawning_grounds::register(reg); n += 1;
     crate::c18::righteous_authority::register(reg); n += 1;
@@ -20951,7 +20951,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::ltc::pippin_warden_of_isengard::register(reg); n += 1;
     crate::ltc::banquet_guests::register(reg); n += 1;
     crate::ltc::gr_ma_saruman_s_footman::register(reg); n += 1;
-    crate::ltc::witch_king_sky_scourge::register(reg); n += 1;
+    readers.push(crate::ltc::witch_king_sky_scourge::register(reg)); n += 1;
     crate::ltc::faramir_steward_of_gondor::register(reg); n += 1;
     crate::ltc::farmer_cotton::register(reg); n += 1;
     crate::ltc::fell_beast_of_mordor::register(reg); n += 1;
@@ -21544,7 +21544,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::sld::the_celestial_toymaker::register(reg); n += 1;
     crate::sld::rose_noble::register(reg); n += 1;
     crate::sld::the_meep::register(reg); n += 1;
-    crate::sld::aloy_savior_of_meridian::register(reg); n += 1;
+    readers.push(crate::sld::aloy_savior_of_meridian::register(reg)); n += 1;
     crate::sld::deadpool_trading_card::register(reg); n += 1;
     crate::sld::ellie_vengeful_hunter::register(reg); n += 1;
     crate::sld::shadow_the_hedgehog::register(reg); n += 1;

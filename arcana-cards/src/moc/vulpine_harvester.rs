@@ -7,7 +7,6 @@
 //!
 //! GAP: "if its mana value is less than or equal to total power of attacking
 //! Phyrexians" is a conditional tied to dynamic values not in the Effect catalog.
-//! Also, CreatureAttacks trigger fires per-attacker, not "one or more" as a batch.
 
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -43,11 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You)
-                        .with_subtypes_any(vec![phyrexian]),
-                },
+                trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_subtypes_any(vec![phyrexian]), 1),
                 intervening_if: None,
                 effect: return_artifact,
                 trigger_zones: vec![Zone::Battlefield],

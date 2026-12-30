@@ -7,7 +7,7 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
@@ -62,11 +62,14 @@ fn on_unblocked(
 ) -> Vec<Effect> {
     // "you may sacrifice it; if you do, destroy target creature and target land"
     // GAP: optional sacrifice as trigger cost not expressible; destroy both targets as best-effort.
-    let mut effects = Vec::new();
-    for t in &trig.targets.targets {
-        if let TargetChoice::Object(id) = t {
-            effects.push(Effect::DestroyPermanent { target: *id });
-        }
-    }
-    effects
+    let targets = trig.targets.targets.iter()
+        .filter_map(|t| match t {
+            TargetChoice::Object(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    vec![Effect::ForEach {
+        targets,
+        effect: Box::new(Effect::DestroyPermanent { target: NULL_OBJECT_ID }),
+    }]
 }

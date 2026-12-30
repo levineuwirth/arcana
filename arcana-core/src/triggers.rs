@@ -581,6 +581,13 @@ pub enum TriggerCondition {
     /// after it is an `intervening_if` with
     /// [`crate::registry::CardDefinition::with_trigger_time_condition`].
     PlayerAttacks { player: ControllerConstraint, with: ObjectFilter, at_least: u32 },
+    /// "Whenever one or more [by] attack a player": once for each player
+    /// attacked, however many attack them (CR 508.3e), and
+    /// [`PendingTrigger::defending_player`] is that player. With
+    /// `or_planeswalker`, "a player or planeswalker": once for each of those
+    /// attacked. "Attack one or more players" is one trigger for all of them:
+    /// [`Self::PlayerAttacks`] with [`ObjectFilter::attacking_player`].
+    PlayerIsAttacked { by: ObjectFilter, or_planeswalker: bool },
     /// "Whenever you sacrifice a permanent".
     Sacrificed { filter: ObjectFilter },
     /// Catch-all for complex triggers.
@@ -670,15 +677,29 @@ pub fn another_creature_of_yours_entered_from_a_graveyard(
 pub fn first_of_them_to_attack_a_player(
     event: &GameEvent, state: &GameState, source: ObjectId, filter: &ObjectFilter,
 ) -> bool {
-    let Some(you) = state.object_or_lki(source).map(|o| o.controller) else { return false };
-    let attacked = |e: &GameEvent| match e {
-        GameEvent::CreatureAttacks { attacker, defending: crate::combat::DefendingEntity::Player(p) }
-            if match_filter_from(state, *attacker, filter, source, you) => Some(*p),
-        _ => None,
-    };
-    let Some(player) = attacked(event) else { return false };
+    state.object_or_lki(source).is_some_and(|o|
+        first_of_them_to_attack(event, state, source, o.controller, filter, false))
+}
+
+/// [`TriggerCondition::PlayerIsAttacked`]: is `event` the first attack of this
+/// declaration by one of `by` on that player (or planeswalker)?
+fn first_of_them_to_attack(
+    event: &GameEvent, state: &GameState, source: ObjectId, you: PlayerId, by: &ObjectFilter, or_planeswalker: bool,
+) -> bool {
+    use crate::combat::DefendingEntity::{Planeswalker, Player};
+    fn attacked<'e>(
+        e: &'e GameEvent, or_planeswalker: bool, is_one: impl Fn(ObjectId) -> bool,
+    ) -> Option<&'e crate::combat::DefendingEntity> {
+        match e {
+            GameEvent::CreatureAttacks { attacker, defending } if (matches!(defending, Player(_))
+                || or_planeswalker && matches!(defending, Planeswalker(_))) && is_one(*attacker) => Some(defending),
+            _ => None,
+        }
+    }
+    let is_one = |id| match_filter_from(state, id, by, source, you);
+    let Some(whom) = attacked(event, or_planeswalker, is_one) else { return false };
     let step = state.event_log.iter().rposition(|e| matches!(e, GameEvent::StepBegins { .. })).unwrap_or(0);
-    state.event_log[step..].iter().find(|e| attacked(e) == Some(player)) == Some(event)
+    state.event_log[step..].iter().find(|e| attacked(e, or_planeswalker, is_one) == Some(whom)) == Some(event)
 }
 
 /// "Whenever one or more creatures you control deal combat damage to one or
@@ -717,6 +738,12 @@ impl TriggerCondition {
     /// "Whenever you attack".
     pub fn you_attack() -> Self {
         Self::PlayerAttacks { player: ControllerConstraint::You, with: ObjectFilter::creature(), at_least: 1 }
+    }
+
+    /// "Whenever you attack with [`at_least`] or more [`with`]", and "whenever
+    /// one or more [`with`] you control attack".
+    pub fn you_attack_with(with: ObjectFilter, at_least: u32) -> Self {
+        Self::PlayerAttacks { player: ControllerConstraint::You, with, at_least }
     }
 
     /// Does `event` match this condition?
@@ -819,6 +846,9 @@ impl TriggerCondition {
                         && match_filter_from(state, a.attacker, with, source, source_controller)).count();
                 theirs >= (*at_least).max(1) as usize
             }
+
+            PlayerIsAttacked { by, or_planeswalker } =>
+                first_of_them_to_attack(event, state, source, source_controller, by, *or_planeswalker),
 
             SelfAttacksAlone => matches!(event,
                 GameEvent::AttacksDeclared { attackers }
@@ -1257,6 +1287,16 @@ impl PendingTrigger {
             GameEvent::CreatureAttacks { attacker, .. } => Some(*attacker),
             _ => None,
         }
+    }
+
+    /// The attackers that match `filter` in the declaration this ability
+    /// triggered on ([`TriggerCondition::PlayerAttacks`]): "draw that many
+    /// cards", "their total power". One that has left the battlefield still
+    /// counts, as it last was there; one that entered attacking does not.
+    pub fn declared_attackers(&self, state: &GameState, filter: &ObjectFilter) -> Vec<ObjectId> {
+        let GameEvent::AttacksDeclared { attackers } = &self.trigger_event else { return Vec::new() };
+        attackers.iter().map(|a| a.attacker)
+            .filter(|&id| match_filter_from(state, id, filter, self.source, self.controller)).collect()
     }
 
     /// The sole declared attacker, if this trigger fired on a
@@ -2052,6 +2092,37 @@ mod tests {
         // Not the events of the single attackers, which come with it.
         let one = GameEvent::CreatureAttacks { attacker: mine[0], defending: DefendingEntity::Player(1) };
         assert!(!TriggerCondition::you_attack().matches(&one, 99, 0, &s));
+    }
+
+    /// CR 508.3e: once for each player attacked, by the first of the creatures
+    /// asked for that attacks them; planeswalkers only where the card says so.
+    #[test]
+    fn player_is_attacked_matches_the_first_attack_on_each() {
+        use crate::combat::DefendingEntity::{self, Battle, Planeswalker, Player};
+        let mut s = GameState::new(3, 0);
+        let mine = [0; 3].map(|_| put_creature(&mut s, 0, Zone::Battlefield));
+        let attack = |attacker, defending: DefendingEntity| GameEvent::CreatureAttacks { attacker, defending };
+        let not_the_first = ObjectFilter { not_object: Some(mine[0]), ..ObjectFilter::creature() };
+        let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
+        // An attack in the last combat says nothing about this one.
+        s.event_log.push(attack(mine[1], Player(1)));
+        s.event_log.push(GameEvent::StepBegins { step: Step::DeclareAttackers });
+        for (whom, any, others, or_planeswalker) in [
+            ([Player(1), Player(1), Player(2)], [true, false, true], [false, true, true], [true, false, true]),
+            ([Player(1), Planeswalker(50), Player(1)], [true, false, false], [false, false, true], [true, true, false]),
+            ([Planeswalker(50), Planeswalker(50), Planeswalker(51)], [false; 3], [false; 3], [true, false, true]),
+            ([Battle(60), Player(2), Player(2)], [false, true, false], [false, true, false], [false, true, false]),
+        ] {
+            let mut s = s.clone();
+            let events: Vec<_> = mine.into_iter().zip(whom.clone()).map(|(id, w)| attack(id, w)).collect();
+            for e in &events { s.event_log.push(e.clone()); }
+            for (by, pw, expected) in [(ObjectFilter::creature(), false, any), (not_the_first.clone(), false, others),
+                (ObjectFilter::creature(), true, or_planeswalker), (theirs.clone(), true, [false; 3])] {
+                let cond = TriggerCondition::PlayerIsAttacked { by, or_planeswalker: pw };
+                let matched: Vec<_> = events.iter().map(|e| cond.matches(e, 99, 0, &s)).collect();
+                assert_eq!(matched, expected, "{whom:?}, {pw}");
+            }
+        }
     }
 
     #[test]

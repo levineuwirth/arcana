@@ -4,8 +4,7 @@
 //!
 //! Oracle:
 //! * "Whenever you attack with one or more Gods and whenever a God dies, you
-//!    get an experience counter." — wired as two triggers (a God you control
-//!    attacks; a God dies). GAP: "you get an experience counter" — there is no
+//!    get an experience counter." — wired as two triggers. GAP: "you get an experience counter" — there is no
 //!    primitive to add a counter to a PLAYER (AddCounters targets an object).
 //! * "At the beginning of your end step, put a number of +1/+1 counters on
 //!    target creature equal to the number of experience counters you have." —
@@ -37,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(god);
     subtypes.0.insert(warrior);
 
-    let god_attack = script::subtype_filter(reg, "God").controlled_by(ControllerConstraint::You);
+    let god_attack = script::subtype_filter(reg, "God");
     let god_dies = script::subtype_filter(reg, "God");
 
     let chars = Characteristics {
@@ -58,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CreatureAttacks { filter: god_attack },
+                trigger_condition: TriggerCondition::you_attack_with(god_attack, 1),
                 intervening_if: None,
                 effect: gain_experience,
                 trigger_zones: vec![Zone::Battlefield],

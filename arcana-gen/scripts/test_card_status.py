@@ -191,11 +191,17 @@ class List(unittest.TestCase):
         for note, tag in [
             ('GAP: static "This creature must be blocked if able" — no Effect.', "must-be-blocked"),
             ('GAP: "it triggers an additional time" — not expressible.', "trigger-doubling"),
+            ("GAP: keyword — Sneak {B} (alternative-cast keyword; no KeywordAbility variant).", "sneak"),
             ("GAP: no documented X accessor on PendingTrigger.", "variable-cost"),
             ('GAP: "if this creature was kicked, it enters with two +1/+1 counters" — not expressible.', "enters-with-if"),
             ('GAP: "its activated abilities can\'t be activated" has no builder.', "cant-activate"),
         ]:
             self.assertIn((tag, cs.OPEN), cs.tag_notes([note], cs.all_tags(), engine), note)
+
+    def test_a_card_named_sneak_does_not_ask_for_the_keyword(self):
+        engine = cs.Engine(self.repo / "arcana-core/src")
+        note = "Aarakocra Sneak — `{3}{U}` 1/4. When this creature enters, you take the initiative (GAP)."
+        self.assertNotIn("sneak", [t for t, _ in cs.tag_notes([note], cs.all_tags(), engine)])
 
     def test_a_note_no_tag_matches_is_unsorted(self):
         engine = cs.Engine(self.repo / "arcana-core/src")

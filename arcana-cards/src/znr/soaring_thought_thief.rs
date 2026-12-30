@@ -16,7 +16,6 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -47,15 +46,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     // graveyard, Rogues you control get +1/+0." — conditional static anthem
     // not expressible as a triggered/activated ability.
 
-    let rogues_you_control =
-        script::subtype_filter(reg, "Rogue").controlled_by(ControllerConstraint::You);
+    let rogues = script::subtype_filter(reg, "Rogue");
 
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CreatureAttacks {
-                filter: rogues_you_control,
-            },
+            trigger_condition: TriggerCondition::you_attack_with(rogues, 1),
             intervening_if: None,
             effect: each_opponent_mills_two,
             trigger_zones: vec![Zone::Battlefield],

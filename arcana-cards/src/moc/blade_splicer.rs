@@ -5,17 +5,15 @@
 //! Oracle:
 //! * When this creature enters, create a 3/3 colorless Phyrexian Golem artifact
 //!   creature token.
-//! * Golems you control have first strike.  (static — GAP'd)
-//!
-//! The ETB token is expressed. The "Golems you control have first strike"
-//! anthem is a static continuous ability with no triggered/activated
-//! decomposition — GAP'd.
+//! * Golems you control have first strike.
 
-use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -30,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let human = reg.interner_mut().intern("Human");
     let artificer = reg.interner_mut().intern("Artificer");
     // Pre-intern the token's subtypes.
-    let _golem = reg.interner_mut().intern("Golem");
+    let golem = reg.interner_mut().intern("Golem");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(phyrexian);
     subtypes.0.insert(human);
@@ -47,10 +45,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Golems you control have first strike" — anthem-style static
-    //      continuous ability, not a triggered/activated ability.
+    // "Golems you control have first strike."
+    let golems = ObjectFilter::permanent()
+        .with_subtype_sym(golem)
+        .controlled_by(ControllerConstraint::You);
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                golems,
+                KeywordAbility::FirstStrike,
+                Duration::WhileSourceOnBattlefield,
+            )])
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
@@ -64,7 +70,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn make_golem(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let Some(golem) = reg.interner().lookup("Golem") else { return Vec::new(); };
+    let Some(golem) = reg.interner().lookup("Golem") else {
+        return Vec::new();
+    };
     let phyrexian = reg.interner().lookup("Phyrexian");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(golem);
@@ -74,7 +82,9 @@ fn make_golem(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> 
     vec![Effect::CreateToken {
         controller: trig.controller,
         token: TokenDefinition {
-            name: reg.interner().lookup("Phyrexian Golem")
+            name: reg
+                .interner()
+                .lookup("Phyrexian Golem")
                 .expect("Phyrexian Golem interned during register()"),
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),

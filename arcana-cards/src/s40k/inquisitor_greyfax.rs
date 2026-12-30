@@ -4,22 +4,21 @@
 //!
 //! Vigilance.
 //! Static "Unquestionable Wisdom — Other creatures you control get +1/+0 and
-//!   have vigilance." — an anthem static with no triggered/activated form;
-//!   GAP'd.
+//!   have vigilance."
 //! "Hunt for Heresy — {1}, {T}: Tap target creature an opponent controls.
-//!   Investigate." — fully modeled (tap the target, then create a Clue).
+//!   Investigate."
 
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
-    TargetRequirement,
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
@@ -30,8 +29,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(inquisitor);
-    // GAP: static "Other creatures you control get +1/+0 and have vigilance" — anthem
-    // continuous static, no triggered/activated form available here.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{W}{U}{B}").expect("valid cost")),
@@ -44,8 +41,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         keywords: vec![KeywordAbility::Vigilance],
         ..Default::default()
     };
+    // "Other creatures you control get +1/+0 and have vigilance."
+    let others = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .excluding_source();
     reg.register(
         CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::filtered_pump(
+                    NULL_OBJECT_ID,
+                    others.clone(),
+                    1,
+                    0,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+                ContinuousEffect::filtered_keyword(
+                    NULL_OBJECT_ID,
+                    others,
+                    KeywordAbility::Vigilance,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ])
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{1}, {T}: Tap target creature an opponent controls. Investigate.".into(),
                 cost: ActivationCost {
@@ -55,8 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 },
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature()
-                            .controlled_by(ControllerConstraint::Opponent),
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,

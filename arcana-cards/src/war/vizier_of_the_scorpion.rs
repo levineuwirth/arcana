@@ -3,13 +3,15 @@
 //! Vizier of the Scorpion — `{2}{B}` 1/1 black Zombie Wizard.
 //!
 //! * When this creature enters, amass Zombies 1.
-//! * Zombie tokens you control have deathtouch. (Static anthem — GAP.)
+//! * Zombie tokens you control have deathtouch.
 
-use arcana_core::effects::Effect;
+use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -35,27 +37,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: static "Zombie tokens you control have deathtouch" is a continuous
-    // anthem, not a triggered/activated ability — not expressible here.
-
+    // "Zombie tokens you control have deathtouch."
+    let zombie_tokens = ObjectFilter::permanent()
+        .with_subtype_sym(zombie)
+        .controlled_by(ControllerConstraint::You)
+        .tokens_only();
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: None,
-            effect: etb_amass_zombies,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                zombie_tokens,
+                KeywordAbility::Deathtouch,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SelfEntersBattlefield,
+                intervening_if: None,
+                effect: etb_amass_zombies,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
-fn etb_amass_zombies(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
+fn etb_amass_zombies(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let army_subtype = reg.interner().lookup("Army").unwrap_or_default();
     let race_subtype = reg.interner().lookup("Zombie").unwrap_or_default();
     vec![Effect::Amass {

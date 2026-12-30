@@ -11,9 +11,6 @@
 //! # GAPs
 //! - Level 2 trigger: "artifact an opponent controls put into graveyard from battlefield"
 //!   fires on ZoneChange. Modeled faithfully.
-//! - Level 3 trigger: "whenever one or more of your opponents are attacked" — no exact
-//!   trigger condition for opponent-is-attacked; approximated with CreatureAttacks
-//!   filtering creatures you control (fires when you attack). Semantics differ slightly.
 //! - Level 3: +X/+X where X is hand size — modeled dynamically via script::hand_size.
 //! - Keyword "Food" on scryfall: represented by Level 1 ETB creating Food tokens.
 
@@ -82,21 +79,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             .with_trigger_level(2, 2)
-            // Level 3 trigger: when you attack → up to one target attacking creature gets +X/+X
-            // GAP: "whenever one or more of your opponents are attacked" not modeled exactly;
-            // approximated as "whenever a creature you control attacks".
+            // Level 3 trigger: opponents are attacked → up to one target attacking creature gets +X/+X
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
-                trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-                },
+                trigger_condition: TriggerCondition::PlayerAttacks { player: ControllerConstraint::Any, with: ObjectFilter::creature().attacking_player(ControllerConstraint::Opponent), at_least: 1 },
                 intervening_if: None,
                 effect: attacking_pump,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![
                     TargetRequirement {
-                        filter: TargetFilter::Creature,
+                        filter: TargetFilter::Permanent(ObjectFilter::creature().attacking_only()),
                         count: TargetCount::UpTo(1),
                         controller: None,
                     },
