@@ -3,9 +3,9 @@
 //! Lulu, Curious Hollyphant — `{2}{W}{U}` 2/4 Legendary Creature — Elephant Angel.
 //! Flying.
 //! Whenever you attack with one or more other creatures with flying, draw that many
-//! cards, then discard a card. (GAP: the effect is not written.)
+//! cards, then discard a card.
 
-use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_keyword(KeywordAbility::Flying).excluding_source(), 1),
+            trigger_condition: TriggerCondition::you_attack_with(other_flyers(), 1),
             intervening_if: None,
             effect: attack_draw_discard,
             trigger_zones: vec![Zone::Battlefield],
@@ -51,7 +51,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn attack_draw_discard(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // GAP: not written. "That many" is `PendingTrigger::declared_attackers`.
-    Vec::new()
+fn other_flyers() -> ObjectFilter {
+    ObjectFilter::creature().with_keyword(KeywordAbility::Flying).excluding_source()
+}
+
+fn attack_draw_discard(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let player = trig.controller;
+    let that_many = trig.declared_attackers(state, &other_flyers()).len() as u32;
+    if that_many == 0 { return Vec::new(); }
+    vec![
+        Effect::DrawCards { player, count: that_many },
+        Effect::Discard { player, count: 1, choice: DiscardChoice::ControllerChooses },
+    ]
 }

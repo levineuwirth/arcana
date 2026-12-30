@@ -11246,7 +11246,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hbg::rasaad_monk_of_sel_ne::register(reg); n += 1;
     crate::hbg::wyll_pact_bound_duelist::register(reg); n += 1;
     crate::hbg::klement_knowledge_acolyte::register(reg); n += 1;
-    crate::hbg::lulu_curious_hollyphant::register(reg); n += 1;
+    readers.push(crate::hbg::lulu_curious_hollyphant::register(reg)); n += 1;
     crate::hbg::skanos_blue_dragon_vassal::register(reg); n += 1;
     crate::hbg::sarevok_divine_usurper::register(reg); n += 1;
     crate::hbg::imoen_honorable_trickster::register(reg); n += 1;
@@ -11305,7 +11305,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hbg::genasi_rabble_rouser::register(reg); n += 1;
     crate::hbg::gale_conduit_of_the_arcane::register(reg); n += 1;
     crate::hbg::sarevok_mighty_usurper::register(reg); n += 1;
-    crate::hbg::lulu_vengeful_hollyphant::register(reg); n += 1;
+    readers.push(crate::hbg::lulu_vengeful_hollyphant::register(reg)); n += 1;
     crate::hbg::liara_of_the_flaming_fist::register(reg); n += 1;
     crate::hbg::lukamina_bear_form::register(reg); n += 1;
     crate::hbg::vhal_scholar_of_prophecy::register(reg); n += 1;
@@ -20951,7 +20951,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::ltc::pippin_warden_of_isengard::register(reg); n += 1;
     crate::ltc::banquet_guests::register(reg); n += 1;
     crate::ltc::gr_ma_saruman_s_footman::register(reg); n += 1;
-    crate::ltc::witch_king_sky_scourge::register(reg); n += 1;
+    readers.push(crate::ltc::witch_king_sky_scourge::register(reg)); n += 1;
     crate::ltc::faramir_steward_of_gondor::register(reg); n += 1;
     crate::ltc::farmer_cotton::register(reg); n += 1;
     crate::ltc::fell_beast_of_mordor::register(reg); n += 1;
@@ -21544,7 +21544,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::sld::the_celestial_toymaker::register(reg); n += 1;
     crate::sld::rose_noble::register(reg); n += 1;
     crate::sld::the_meep::register(reg); n += 1;
-    crate::sld::aloy_savior_of_meridian::register(reg); n += 1;
+    readers.push(crate::sld::aloy_savior_of_meridian::register(reg)); n += 1;
     crate::sld::deadpool_trading_card::register(reg); n += 1;
     crate::sld::ellie_vengeful_hunter::register(reg); n += 1;
     crate::sld::shadow_the_hedgehog::register(reg); n += 1;

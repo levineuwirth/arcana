@@ -4,13 +4,12 @@
 //! Flying.
 //! Whenever you attack with one or more other creatures with flying, each
 //! opponent loses that much life and you gain that much life.
-//!
-//! GAP: the attack trigger's effect is not written.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
@@ -43,9 +42,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::you_attack_with(ObjectFilter::creature().with_keyword(KeywordAbility::Flying).excluding_source(), 1),
+            trigger_condition: TriggerCondition::you_attack_with(other_flyers(), 1),
             intervening_if: None,
-            effect: gap_attack_with_flyers,
+            effect: attack_drain,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
@@ -53,11 +52,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn gap_attack_with_flyers(
-    _state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: not written. "That much" is `PendingTrigger::declared_attackers`.
-    Vec::new()
+fn other_flyers() -> ObjectFilter {
+    ObjectFilter::creature().with_keyword(KeywordAbility::Flying).excluding_source()
+}
+
+fn attack_drain(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    let you = trig.controller;
+    let that_much = trig.declared_attackers(state, &other_flyers()).len() as u32;
+    if that_much == 0 { return Vec::new(); }
+    let mut effects: Vec<_> = script::opponents(state, you).into_iter()
+        .map(|player| Effect::LoseLife { player, amount: that_much }).collect();
+    effects.push(Effect::GainLife { player: you, amount: that_much });
+    effects
 }

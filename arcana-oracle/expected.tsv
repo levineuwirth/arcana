@@ -920,9 +920,6 @@ scenarios/cards/fynn-the-fangbearer.yaml	opponents-deathtouch-creature-does-not-
 scenarios/cards/fynn-the-fangbearer.yaml	tenth-poison-counter-loses-game-after-fynn-leaves	unsupported	adapter	setup.player.counters
 scenarios/cards/fynn-the-fangbearer.yaml	triggers-once-per-deathtouch-creature-not-by-damage-amount	partial	adapter	player.counters
 scenarios/cards/gadwick-the-wizened.yaml	cast-normally-draws-x-and-does-not-trigger-own-cast-ability	fail	untriaged	step 7 expect: alice's hand has 0 cards, not 2; alice's hand: draw_1 breaks includes; alice's hand: draw_2 breaks includes
-scenarios/cards/gallia-of-the-endless-dance.yaml	attackers-leaving-before-resolution-still-offers-discard	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
-scenarios/cards/gallia-of-the-endless-dance.yaml	gallia-leaving-removes-haste-before-attacking	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
-scenarios/cards/gallia-of-the-endless-dance.yaml	satyr-remains-attacking-after-gallia-leaves	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
 scenarios/cards/game-trail.yaml	only-another-game-trail-in-hand-enters-tapped	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/game-trail.yaml	put-onto-battlefield-tapped-still-enters-tapped-when-revealing	unsupported	adapter	activate.mana
 scenarios/cards/garna-bloodfist-of-keld.yaml	attacking-creature-dies-in-combat-draws	fail	untriaged	step 5 expect: alice's hand has 0 cards, not 1; bob has 19 life, not 20
@@ -3048,7 +3045,6 @@ scenarios/core/rally.yaml	ally-ability-affects-only-allies-controlled-at-resolut
 scenarios/core/rally.yaml	ally-enters-with-unmodified-pt-before-counter-trigger-resolves	partial	card	GAP in wwk/bojuka_brigand.rs: the "may" is left out
 scenarios/core/random-card-selection.yaml	exalted-flamer-random-graveyard-return-filters-type-single-and-empty-noop	fail	untriaged	step 4 expect: boltwave zone is graveyard, not hand; alice's hand has 0 cards, not 1; alice's hand: boltwave breaks includes; alice's graveyard has 3 cards, not
 scenarios/core/random-card-selection.yaml	exalted-flamer-random-graveyard-return-multiple-candidates-without-prompt	fail	untriaged	step 4 expect: alice's hand has 0 cards, not 1; alice's graveyard has 4 cards, not 3
-scenarios/core/random-card-selection.yaml	gallia-may-random-discard-pay-and-decline	fail	card	GAP in thb/gallia_of_the_endless_dance.rs: her +1/+1 for other Satyrs includes her
 scenarios/core/random-card-selection.yaml	minotaur-explorer-paying-random-discard-keeps-creature	fail	card	GAP in ody/minotaur_explorer.rs: "sacrifice unless you discard at random" is written as both, always
 scenarios/core/random-card-selection.yaml	random-discard-applies-discard-replacement-effects	fail	card	GAP in fdn/dryad_militant.rs: the replacement is left out
 scenarios/core/random-card-selection.yaml	random-discard-fires-discard-triggers-and-not-on-empty-hand	fail	card	GAP in fdn/tinybones_bauble_burglar.rs: the trigger's effect is left out

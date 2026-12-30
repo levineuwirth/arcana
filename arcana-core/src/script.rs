@@ -591,6 +591,7 @@ pub fn on_battlefield(state: &GameState, id: ObjectId, n: u32) -> u32 {
 /// BEFORE the ability's own `Effect::AddCounters` applies — so add the
 /// printed increment, which a source that has left does not get:
 /// `source_counter_count(state, src, kind) + on_battlefield(state, src, <added>)`.
+/// Where Doubling Season has to count too, add [`counters_put_on`] instead.
 pub fn source_counter_count(
     state: &GameState,
     source: ObjectId,
@@ -599,6 +600,19 @@ pub fn source_counter_count(
     state.object_or_lki(source)
         .map(|o| o.count_counters(kind))
         .unwrap_or(0)
+}
+
+/// How many `kind` counters an effect that puts `n` on `id` really puts
+/// there: more with Doubling Season or Winding Constrictor, none on a
+/// permanent that has left the battlefield. For an ability that puts counters
+/// on its source and then counts them:
+/// `source_counter_count(state, src, kind) + counters_put_on(state, src, kind, n)`.
+pub fn counters_put_on(state: &GameState, id: ObjectId, kind: crate::types::CounterKind, n: u32) -> u32 {
+    let n = on_battlefield(state, id, n);
+    match state.counters_to_place(crate::replacement::CounterTarget::Object(id), kind, n) {
+        Some((_, put, n)) if put == kind => n,
+        _ => 0,
+    }
 }
 
 /// Number of cards `player` has discarded this turn — for
