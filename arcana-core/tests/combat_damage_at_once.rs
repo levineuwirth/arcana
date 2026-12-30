@@ -12,13 +12,13 @@ use arcana_core::actions::Action;
 use arcana_core::combat::{AttackerDeclaration, BlockerDeclaration, DefendingEntity};
 use arcana_core::effects::KeywordAbility as K;
 use arcana_core::engine::step;
-use arcana_core::events::MoveCause;
+use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::objects::{GameObject, ObjectId};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CardId, CounterKind, PlayerId, PtValue};
+use arcana_core::types::{CardId, CounterKind, PlayerId, PtValue, TypeLine};
 use arcana_core::zones::Zone;
 
 struct Cards { reg: CardRegistry, bears: CardId, mountain: CardId }
@@ -79,11 +79,12 @@ fn act(s: GameState, c: &Cards, pick: impl Fn(&Action) -> bool) -> GameState {
 
 fn pass(s: GameState, c: &Cards) -> GameState { act(s, c, Action::is_pass) }
 
-/// Attack with `attackers`, block as `pairs` say (blocker, attacker), and
-/// pass until combat is over.
-fn fight(s: GameState, c: &Cards, attackers: &[ObjectId], pairs: &[(ObjectId, ObjectId)]) -> GameState {
+/// The attack and the blocks, up to the blockers being declared.
+fn declare(
+    s: GameState, c: &Cards, attackers: &[ObjectId], defending: DefendingEntity, pairs: &[(ObjectId, ObjectId)],
+) -> GameState {
     let want: Vec<AttackerDeclaration> = attackers.iter()
-        .map(|a| AttackerDeclaration { attacker: *a, defending: DefendingEntity::Player(1) }).collect();
+        .map(|a| AttackerDeclaration { attacker: *a, defending }).collect();
     let s = pass(pass(s, c), c);
     let s = pass(pass(s, c), c);
     let s = act(s, c, |a| matches!(a, Action::DeclareAttackers { attackers } if *attackers == want));
@@ -92,13 +93,25 @@ fn fight(s: GameState, c: &Cards, attackers: &[ObjectId], pairs: &[(ObjectId, Ob
         .map(|&(blocker, blocking)| BlockerDeclaration { blocker, blocking }).collect();
     assert!(legal_actions(&s, &c.reg).iter().any(|a| matches!(a, Action::DeclareBlockers { .. })),
         "blocks are being declared");
-    let mut s = step(s, Action::DeclareBlockers { blockers: blocks }, &c.reg).0;
+    step(s, Action::DeclareBlockers { blockers: blocks }, &c.reg).0
+}
+
+/// Attack player 1 with `attackers`, block as `pairs` say (blocker,
+/// attacker), and pass until combat is over.
+fn fight(s: GameState, c: &Cards, attackers: &[ObjectId], pairs: &[(ObjectId, ObjectId)]) -> GameState {
+    let mut s = declare(s, c, attackers, DefendingEntity::Player(1), pairs);
     for _ in 0..40 {
         if s.turn.phase == Phase::PostCombatMain && s.stack_is_empty() { return s; }
-        // An attacker with two blockers has its damage divided: take the
-        // first division on offer. The tests hold for every one.
-        let dividing = legal_actions(&s, &c.reg).iter().any(|a| matches!(a, Action::AssignCombatDamage { .. }));
-        s = if dividing { act(s, c, |a| matches!(a, Action::AssignCombatDamage { .. })) } else { pass(s, c) };
+        // An attacker with two blockers has its damage divided: some to
+        // each of them, if it has enough. The other tests hold for every
+        // division.
+        let divide = legal_actions(&s, &c.reg).into_iter().rev().filter_map(|a| match &a {
+            Action::AssignCombatDamage { distributions } => {
+                Some((distributions.iter().flat_map(|d| &d.distribution).filter(|(_, n)| *n > 0).count(), a))
+            }
+            _ => None,
+        }).max_by_key(|(damaged, _)| *damaged);
+        s = match divide { Some((_, a)) => act(s, c, |x| *x == a), None => pass(s, c) };
     }
     panic!("combat did not end");
 }
@@ -193,4 +206,112 @@ fn wither_alone_does_not_destroy() {
     let s = fight(s, &c, &[attacker], &[(blocker, attacker)]);
     assert!(alive(&s, blocker));
     assert_eq!(minus(&s, blocker), 1);
+}
+
+// --- lifelink --------------------------------------------------------------
+
+/// Each life gain so far: who, and how much.
+fn gains(s: &GameState) -> Vec<(PlayerId, u32)> {
+    s.event_log.iter().filter_map(|e| match e {
+        GameEvent::LifeGained { player, amount } => Some((*player, *amount)),
+        _ => None,
+    }).collect()
+}
+
+/// How many things `source` dealt damage to.
+fn hits(s: &GameState, source: ObjectId) -> usize {
+    s.event_log.iter().filter(|e| matches!(e, GameEvent::DamageDealt { source: by, .. } if *by == source)).count()
+}
+
+/// CR 702.15b, 510.2: a creature with lifelink deals its combat damage at
+/// once, so its controller gains life once, whatever it damaged.
+#[test]
+fn a_lifelinker_with_two_blockers_gains_life_once() {
+    let c = cards();
+    let mut s = table(&c);
+    let attacker = body(&mut s, &c, 0, 4, 6, &[K::Lifelink]);
+    let blockers = [0, 1].map(|_| body(&mut s, &c, 1, 1, 2, &[]));
+    let s = fight(s, &c, &[attacker], &blockers.map(|b| (b, attacker)));
+    assert_eq!(gains(&s), vec![(0, 4)]);
+    assert_eq!(s.player(0).life, 24);
+}
+
+/// Trample over a blocker to the player, or to a planeswalker.
+#[test]
+fn a_lifelinker_that_tramples_over_gains_life_once() {
+    for at_planeswalker in [false, true] {
+        let c = cards();
+        let mut s = table(&c);
+        let attacker = body(&mut s, &c, 0, 5, 5, &[K::Lifelink, K::Trample]);
+        let blockers = [0, 1].map(|_| body(&mut s, &c, 1, 1, 1, &[]));
+        let defending = if at_planeswalker {
+            let walker = body(&mut s, &c, 1, 0, 0, &[]);
+            let o = s.objects.get_mut(walker).unwrap();
+            o.characteristics.types = TypeLine::PLANESWALKER.into();
+            (o.characteristics.power, o.characteristics.toughness) = (None, None);
+            o.add_counters(CounterKind::Loyalty, 9);
+            DefendingEntity::Planeswalker(walker)
+        } else {
+            DefendingEntity::Player(1)
+        };
+        // Lethal damage to each blocker, the rest over.
+        let mut s = declare(s, &c, &[attacker], defending, &blockers.map(|b| (b, attacker)));
+        while s.turn.step != Step::CombatDamage && s.turn.step != Step::CombatDamageRegular { s = pass(s, &c); }
+        let spread = |a: &Action| matches!(a, Action::AssignCombatDamage { distributions }
+            if distributions[0].distribution.iter().all(|&(_, n)| n == 1));
+        let s = act(s, &c, spread);
+        assert_eq!(hits(&s, attacker), 3, "two blockers and what it attacks");
+        assert_eq!(gains(&s), vec![(0, 5)], "planeswalker: {at_planeswalker}");
+    }
+}
+
+/// CR 510.4: damage dealt in two steps is gained twice, each time all of it.
+#[test]
+fn double_strike_gains_life_once_in_each_step() {
+    let c = cards();
+    let mut s = table(&c);
+    let attacker = body(&mut s, &c, 0, 2, 6, &[K::Lifelink, K::DoubleStrike]);
+    let blockers = [0, 1].map(|_| body(&mut s, &c, 1, 1, 4, &[]));
+    let s = fight(s, &c, &[attacker], &blockers.map(|b| (b, attacker)));
+    assert_eq!(hits(&s, attacker), 4);
+    assert_eq!(gains(&s), vec![(0, 2), (0, 2)]);
+}
+
+/// First strike changes the step, not the count.
+#[test]
+fn first_strike_gains_life_once() {
+    let c = cards();
+    let mut s = table(&c);
+    let attacker = body(&mut s, &c, 0, 2, 6, &[K::Lifelink, K::FirstStrike]);
+    let blockers = [0, 1].map(|_| body(&mut s, &c, 1, 1, 4, &[]));
+    let s = fight(s, &c, &[attacker], &blockers.map(|b| (b, attacker)));
+    assert_eq!(hits(&s, attacker), 2);
+    assert_eq!(gains(&s), vec![(0, 2)]);
+}
+
+/// CR 702.15e: each source is its own life gain, on both sides.
+#[test]
+fn each_lifelinker_gains_life_for_itself() {
+    let c = cards();
+    let mut s = table(&c);
+    let attackers = [2, 3].map(|p| body(&mut s, &c, 0, p, 6, &[K::Lifelink]));
+    let blocker = body(&mut s, &c, 1, 1, 6, &[K::Lifelink]);
+    let s = fight(s, &c, &attackers, &[(blocker, attackers[1])]);
+    assert_eq!(gains(&s), vec![(0, 2), (0, 3), (1, 1)]);
+    assert_eq!((s.player(0).life, s.player(1).life), (25, 19));
+}
+
+/// CR 120.3f: damage to a battle is damage too.
+#[test]
+fn lifelink_counts_damage_to_a_battle() {
+    let c = cards();
+    let mut s = table(&c);
+    let source = body(&mut s, &c, 0, 3, 3, &[K::Lifelink]);
+    let battle = body(&mut s, &c, 1, 0, 0, &[]);
+    let o = s.objects.get_mut(battle).unwrap();
+    o.characteristics.types = TypeLine::BATTLE.into();
+    o.add_counters(CounterKind::Defense, 5);
+    s.deal_damage(source, DamageTarget::Object(battle), 3, true);
+    assert_eq!(gains(&s), vec![(0, 3)]);
+    assert_eq!(s.objects.get(battle).unwrap().count_counters(CounterKind::Defense), 2);
 }
