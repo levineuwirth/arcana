@@ -6,10 +6,8 @@
 //! * Haste
 //! * "Other Satyrs you control get +1/+1 and have haste." — wired via a
 //!   `SelfEntersBattlefield` trigger that installs a `filtered_pump` (+1/+1,
-//!   layer 7c) plus a `filtered_keyword` (Haste, layer 6) over Satyrs you
-//!   control, anchored to Gallia with `Duration::WhileSourceOnBattlefield`.
-//!   (The filter matches base characteristics, so Gallia herself is included —
-//!   a documented minor "OTHER" self-inclusion fidelity gap.)
+//!   layer 7c) plus a `filtered_keyword` (Haste, layer 6) over other Satyrs
+//!   you control, anchored to Gallia with `Duration::WhileSourceOnBattlefield`.
 //! * "Whenever you attack with three or more creatures, you may discard a card
 //!   at random. If you do, draw two cards."
 //!
@@ -71,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// ETB: install "Satyrs you control get +1/+1 and have haste", anchored to
+/// ETB: install "Other Satyrs you control get +1/+1 and have haste", anchored to
 /// Gallia and lasting until she leaves the battlefield.
 fn install_satyr_anthem(
     _state: &GameState,
@@ -84,7 +82,8 @@ fn install_satyr_anthem(
         .expect("Satyr interned during register()");
     let filter = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::You)
-        .with_subtype_sym(satyr);
+        .with_subtype_sym(satyr)
+        .excluding_source();
     vec![
         Effect::InstallContinuousEffect {
             effect: ContinuousEffect::filtered_pump(

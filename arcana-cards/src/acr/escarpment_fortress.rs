@@ -3,11 +3,9 @@
 //! Escarpment Fortress — `{4}{W}` 3/5 Wall with Defender and Reach.
 //!
 //! "Other creatures you control get +1/+0." — WIRED as an ETB-installed
-//! `ContinuousEffect::filtered_pump` (filter: creatures you control), lasting
-//! while Escarpment Fortress is on the battlefield (glorious_anthem precedent).
-//! The filter matches all your creatures; the "OTHER" self-exclusion (this Wall
-//! itself also matching) is the documented minor fidelity gap for filtered
-//! anthems.
+//! `ContinuousEffect::filtered_pump` (filter: other creatures you control),
+//! lasting while Escarpment Fortress is on the battlefield (glorious_anthem
+//! precedent).
 //! "Whenever you attack with two or more creatures, draw a card."
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -65,14 +63,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Install "creatures you control get +1/+0" anchored to Escarpment Fortress,
+/// Install "other creatures you control get +1/+0" anchored to Escarpment Fortress,
 /// lasting while it remains on the battlefield.
 fn install_other_creatures_anthem(
     _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    let filter = ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source();
     vec![Effect::InstallContinuousEffect {
         effect: ContinuousEffect::filtered_pump(
             trig.source,
