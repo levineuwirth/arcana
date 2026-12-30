@@ -87,6 +87,16 @@ pub(crate) struct CastSpell {
     pub(crate) x_value: Option<u32>,
 }
 
+/// One of several permanents that leave the battlefield together, as it was
+/// before the first of them moved.
+#[derive(Clone, Debug)]
+pub(crate) struct StagedDeparture {
+    pub(crate) characteristics: crate::objects::Characteristics,
+    pub(crate) attachments: Vec<ObjectId>,
+    /// What would replace its death, by effect id, in the order asked.
+    pub(crate) death_replacements: Vec<(u64, crate::replacement::ReplacementKind)>,
+}
+
 // TODO(serialize): `GameState` transitively contains `ContinuousEffect`
 // (layers.rs) and `ReplacementEffect` (replacement.rs) which carry bare
 // `fn` pointers. Cannot derive Serialize/Deserialize until those migrate
@@ -294,12 +304,12 @@ pub struct GameState {
     /// a second time. Lives exactly as long as the raw snapshot does.
     /// Read through [`Self::last_known_characteristics`].
     pub(crate) departed_characteristics: HashMap<ObjectId, crate::objects::Characteristics>,
-    /// Characteristics computed ahead for permanents that leave together
-    /// (a state-based sweep, a board wipe), and what was attached to each,
-    /// so each capture shows the board as it stood before the first of them
-    /// moved. Filled and emptied by [`Self::departing_together`]; a staged
-    /// entry whose permanent stays (regenerated, replaced) is dropped unused.
-    pub(crate) staged_departures: HashMap<ObjectId, (crate::objects::Characteristics, Vec<ObjectId>)>,
+    /// What permanents that leave together (a state-based sweep, a board
+    /// wipe) are, computed ahead, so each capture shows the board as it
+    /// stood before the first of them moved. Filled and emptied by
+    /// [`Self::departing_together`]; a staged entry whose permanent stays
+    /// (regenerated, replaced) is dropped unused.
+    pub(crate) staged_departures: HashMap<ObjectId, StagedDeparture>,
     /// A layer 2 effect started or ended while permanents were leaving
     /// together: control is worked out again when the last of them has left
     /// ([`Self::refresh_control`]).
@@ -857,11 +867,11 @@ impl GameState {
     /// raw snapshot taken next: they left at the same time.
     fn capture_departure(&mut self, id: ObjectId) {
         let chars = match self.staged_departures.remove(&id) {
-            Some((staged, attachments)) => {
+            Some(StagedDeparture { characteristics, attachments, .. }) => {
                 if self.objects.get(id).is_some_and(|o| o.attachments != attachments) {
                     self.objects.get_mut(id).expect("just read").attachments = attachments;
                 }
-                Some(staged)
+                Some(characteristics)
             }
             None => self.compute_characteristics(id),
         };
@@ -900,8 +910,11 @@ impl GameState {
             if self.staged_departures.contains_key(&id) { continue; }
             let Some(o) = self.objects.get(id).filter(|o| o.zone.is_battlefield()) else { continue };
             let attachments = o.attachments.clone();
-            if let Some(chars) = self.compute_characteristics(id) {
-                self.staged_departures.insert(id, (chars, attachments));
+            if let Some(characteristics) = self.compute_characteristics(id) {
+                let death_replacements = self.death_replacements(id);
+                self.staged_departures.insert(id, StagedDeparture {
+                    characteristics, attachments, death_replacements,
+                });
                 staged.push(id);
             }
         }

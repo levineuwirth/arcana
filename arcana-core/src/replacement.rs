@@ -985,36 +985,24 @@ impl GameState {
     /// what variants may do. For Phase 1, only
     /// [`ReplacementKind::ExileInsteadOfDying`] is wired, and it
     /// returns `None` (caller routes the object to exile).
+    ///
+    /// For one of several permanents that leave together, the replacements
+    /// are the ones that applied before the first of them moved: they have
+    /// to exist before the event (CR 614.4), and one whose source is
+    /// destroyed too did.
     pub fn replace_die(&mut self, object_id: ObjectId, death: DeathKind) -> DieOutcome {
-        let event = ReplacementEvent::Die { object_id };
-
-        let mut applicable_ids: Vec<u64> = self.replacement_effects.iter()
-            .filter(|e| {
-                if self.is_replacement_suppressed(e) { return false; }
-                let source_ctrl = source_controller_of(e, self);
-                if let Some(gate) = e.state_gate {
-                    if !gate(self, e.source, source_ctrl) { return false; }
-                }
-                e.condition.matches(&event, e.source, source_ctrl, self)
-            })
-            .map(|e| e.id)
-            .collect();
-        // Sort by (not-self-replacement, id) to prioritize self-replacement.
-        applicable_ids.sort_by_key(|id| {
-            let e = self.replacement_effects.iter().find(|e| e.id == *id).unwrap();
-            (!e.is_self_replacement, *id)
-        });
-
-        for id in applicable_ids {
-            let kind = self.replacement_effects.iter()
-                .find(|e| e.id == id).map(|e| e.kind.clone());
+        let applicable = match self.staged_departures.get(&object_id) {
+            Some(staged) => staged.death_replacements.clone(),
+            None => self.death_replacements(object_id),
+        };
+        for (id, kind) in applicable {
             match kind {
-                Some(ReplacementKind::ExileInsteadOfDying) => {
+                ReplacementKind::ExileInsteadOfDying => {
                     return DieOutcome::ExileInstead;
                 }
                 // A shield replaces destruction only (A1.5bk); a
                 // sacrifice or zero toughness passes it by, unspent.
-                Some(ReplacementKind::RegenerateShield)
+                ReplacementKind::RegenerateShield
                     if death == DeathKind::Destruction =>
                 {
                     // Shield fires and is consumed.
@@ -1025,6 +1013,26 @@ impl GameState {
             }
         }
         DieOutcome::StillDies
+    }
+
+    /// The replacements that apply now if `object_id` would die, in the
+    /// order they are asked.
+    pub(crate) fn death_replacements(&self, object_id: ObjectId) -> Vec<(u64, ReplacementKind)> {
+        let event = ReplacementEvent::Die { object_id };
+
+        let mut applicable: Vec<_> = self.replacement_effects.iter()
+            .filter(|e| {
+                if self.is_replacement_suppressed(e) { return false; }
+                let source_ctrl = source_controller_of(e, self);
+                if let Some(gate) = e.state_gate {
+                    if !gate(self, e.source, source_ctrl) { return false; }
+                }
+                e.condition.matches(&event, e.source, source_ctrl, self)
+            })
+            .collect();
+        // Sort by (not-self-replacement, id) to prioritize self-replacement.
+        applicable.sort_by_key(|e| (!e.is_self_replacement, e.id));
+        applicable.into_iter().map(|e| (e.id, e.kind.clone())).collect()
     }
 
     /// Put permanent `id` from the battlefield into its owner's

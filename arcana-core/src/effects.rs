@@ -1891,11 +1891,15 @@ impl Effect {
 
             // --- zone changes --------------------------------------------
             Effect::DestroyPermanent { target } => {
-                // CR 701.7b / 702.12b — Indestructible permanents
-                // ignore "destroy" effects.
-                if state.has_keyword(*target, &KeywordAbility::Indestructible) {
-                    return;
-                }
+                // CR 702.12b — Indestructible permanents ignore "destroy"
+                // effects. One of several destroyed at once is asked as it
+                // was before the first of them left, when the lord that is
+                // destroyed with it still gave it the keyword.
+                let indestructible = match state.staged_departures.get(target) {
+                    Some(staged) => staged.characteristics.keywords.contains(&KeywordAbility::Indestructible),
+                    None => state.has_keyword(*target, &KeywordAbility::Indestructible),
+                };
+                if indestructible { return; }
                 // Destruction, through the death replacements, so a
                 // regeneration shield or an exile-instead applies
                 // (A1.5bk).

@@ -1285,7 +1285,6 @@ scenarios/cards/kitesail-cleric.yaml	kicked-triggers-and-taps-up-to-two-creature
 scenarios/cards/kitesail-cleric.yaml	unkicked-does-not-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/knight-exemplar.yaml	indestructible-knight-survives-deathtouch-lethal-damage-and-destroy	unsupported	adapter	cast.kicked
 scenarios/cards/knight-exemplar.yaml	lethal-damage-kills-knight-when-control-of-exemplar-is-lost	unsupported	adapter	cast.kicked
-scenarios/cards/knight-exemplar.yaml	simultaneous-destroy-only-destroys-knight-exemplar	fail	engine	no item yet: a ForEach over DestroyPermanent asks each creature for indestructible in turn, so the Exemplar destroyed first no longer gives it
 scenarios/cards/knight-of-dawns-light.yaml	for-each-and-equal-to-life-gain-apply-once	fail	untriaged	step 3 expect: alice has 23 life, not 24
 scenarios/cards/knight-of-dawns-light.yaml	multiple-knights-stack-additively	fail	untriaged	step 2 expect: alice has 23 life, not 25
 scenarios/cards/knight-of-dawns-light.yaml	one-lifelinker-multiple-blockers-applies-once	fail	untriaged	step 3 expect: alice has 22 life, not 23
