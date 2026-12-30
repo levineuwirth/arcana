@@ -2349,7 +2349,7 @@ scenarios/cards/tolsimir-friend-to-wolves.yaml	voja-entering-triggers-tolsimir-w
 scenarios/cards/tolsimir-friend-to-wolves.yaml	wolf-leaves-before-resolution-still-gains-life-no-fight	partial	adapter	bind.name
 scenarios/cards/tolsimir-friend-to-wolves.yaml	zero-targets-still-gains-life	partial	adapter	bind.name
 scenarios/cards/tolsimir-wolfblood.yaml	second-voja-triggers-legend-rule-with-choice	unsupported	adapter	choices.choose of this shape
-scenarios/cards/tolsimir-wolfblood.yaml	voja-token-name-subtype-and-double-anthem	fail	untriaged	step 4 expect: voja supertypes is [], not [Legendary]
+scenarios/cards/tolsimir-wolfblood.yaml	voja-token-name-subtype-and-double-anthem	fail	engine	a token cannot be made legendary: TokenDefinition has no supertypes
 scenarios/cards/torture.yaml	counters-remain-when-torture-leaves-battlefield	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "torture", targets: None, pay: None, x: None })
 scenarios/cards/toski-bearer-of-secrets.yaml	counter-ability-can-target-toski-without-countering-it	fail	untriaged	step 7 expect: toski zone is graveyard, not battlefield
 scenarios/cards/toski-bearer-of-secrets.yaml	counterspell-can-target-toski-and-additional-effects-still-happen	fail	untriaged	step 7 expect: 0 on the stack, not 1
