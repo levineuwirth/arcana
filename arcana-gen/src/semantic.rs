@@ -1458,6 +1458,49 @@ pub fn graveyard_rider_reason(oracle: &str, source: &str) -> Option<String> {
     })
 }
 
+/// A card's own "{cost}: Return this card from your graveyard …" registered
+/// somewhere else than the graveyard, or with another timing than the one
+/// printed (A1.5ov). The ability is the card's while it is in the graveyard
+/// (`ActivationZone::Graveyard`); "Activate only as a sorcery" is the one
+/// restriction `is_instant_speed: false` says, and any other "Activate only …"
+/// is an `activation_condition`. Read only when the source writes the ability:
+/// one left out is a GAP, counted elsewhere.
+pub fn graveyard_ability_reason(oracle: &str, source: &str) -> Option<String> {
+    let text = crate::classifier::strip_reminder_text(oracle).to_lowercase();
+    let line = text.lines().find(|line| line.split_once(": ").is_some_and(|(_, effect)| {
+        let effect = effect.trim_start();
+        effect.starts_with("return this card from your graveyard") || effect.starts_with("put this card from your graveyard")
+    }))?;
+    let clean = strip_comments(source);
+    let block: String = clean.match_indices("ActivatedAbilityDef").find_map(|(at, name)| {
+        let rest = &clean[at + name.len()..];
+        let open = rest.find(|c: char| !c.is_whitespace()).filter(|i| rest[*i..].starts_with('{'))?;
+        let inside: String = bracketed(rest, open).split_whitespace().collect();
+        inside.to_lowercase().contains("thiscardfromyourgraveyard").then_some(inside)
+    })?;
+    let sorcery = line.contains("only as a sorcery");
+    // What else it says after "Activate only": "during your upkeep", "if you attacked this turn".
+    let conditional = line.split("activate only").skip(1).any(|clause| {
+        let clause = clause.split('.').next().unwrap_or("");
+        !clause.replace("and only as a sorcery", "").replace("as a sorcery", "").trim().is_empty()
+    });
+    let problem = if !block.contains("ActivationZone::Graveyard") {
+        "is not registered there — write `activation_zone: ActivationZone::Graveyard` (never `Battlefield` or `Hand`)"
+    } else if sorcery && !block.contains("is_instant_speed:false") {
+        "is printed \"Activate only as a sorcery\" — write `is_instant_speed: false`"
+    } else if !sorcery && block.contains("is_instant_speed:false") {
+        "prints no sorcery timing — write `is_instant_speed: true`; a restriction such as \"only during your \
+         upkeep\" is an `activation_condition`, and sorcery timing forbids the upkeep"
+    } else if conditional && !block.contains("activation_condition:Some(") {
+        "is printed \"Activate only …\" and has no `activation_condition: Some(fn)` in its cost"
+    } else {
+        return None;
+    };
+    Some(format!(
+        "layer-3 graveyard-ability: \"Return this card from your graveyard\" is the card's ability while it \
+         is in the graveyard. In the source it {problem}"))
+}
+
 /// Whose permanents a phrase or a filter is about.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Side { You, Opponent }
@@ -1808,6 +1851,57 @@ mod tests {
         let permanent = req(yours, "None")
             + "TargetRequirement { filter: TargetFilter::Permanent(ObjectFilter::new()), controller: None }";
         assert!(graveyard_whose_reason(&permanent).is_none());
+    }
+
+    /// "Return this card from your graveyard" is registered in the graveyard, with the printed timing.
+    #[test]
+    fn a_graveyard_ability_is_registered_in_the_graveyard() {
+        let ability = |text: &str, cost: &str, zone: &str, instant: bool| format!(
+            "reg.register(CardDefinition::new(name, chars)\n    .with_activated_ability(ActivatedAbilityDef {{\n        \
+             text: \"{text}\".into(),\n        cost: ActivationCost {{ {cost} ..ActivationCost::default() }},\n        \
+             activation_zone: ActivationZone::{zone},\n        is_instant_speed: {instant},\n        effect: back,\n    }}))\n")
+            + "fn back(_s: &GameState, ctx: &ActivationContext, _r: &CardRegistry) -> Vec<Effect> {\n    \
+               vec![Effect::ReturnFromGraveyardToHand { target: ctx.source }]\n}\n";
+        let plain = "{2}{B}: Return this card from your graveyard to your hand.";
+        let upkeep = "{3}{W}{W}: Return this card from your graveyard to your hand. Activate only during your upkeep.";
+        let sorcery = "Delirium — {2}{G}{G}: Return this card from your graveyard to the battlefield with a finality counter on it. \
+                       Activate only if there are four or more card types among cards in your graveyard and only as a sorcery.";
+        let only_sorcery = "{3}{U}{U}: Put this card from your graveyard onto the battlefield transformed. Activate only as a sorcery.";
+        let cond = "activation_condition: Some(when),";
+        let refused = |oracle: &str, source: &str, word: &str| {
+            let reason = graveyard_ability_reason(oracle, source).unwrap_or_else(|| panic!("passed: {oracle}\n{source}"));
+            assert!(reason.contains("layer-3 graveyard-ability") && reason.contains(word), "{reason}");
+        };
+        // The zone.
+        for zone in ["Battlefield", "Hand"] {
+            refused(plain, &ability(plain, "", zone, true), "ActivationZone::Graveyard");
+        }
+        assert_eq!(graveyard_ability_reason(plain, &ability(plain, "", "Graveyard", true)), None);
+        // A comment that names the zone is not the zone.
+        refused(plain, &ability(plain, "// ActivationZone::Graveyard\n", "Battlefield", true), "ActivationZone::Graveyard");
+        // No timing printed, and sorcery timing written.
+        refused(plain, &ability(plain, "", "Graveyard", false), "is_instant_speed: true");
+        // "Only during your upkeep" is a condition, not sorcery timing.
+        refused(upkeep, &ability(upkeep, "", "Graveyard", false), "is_instant_speed: true");
+        refused(upkeep, &ability(upkeep, "", "Graveyard", true), "activation_condition");
+        assert_eq!(graveyard_ability_reason(upkeep, &ability(upkeep, cond, "Graveyard", true)), None);
+        // A condition and sorcery timing: both.
+        refused(sorcery, &ability(sorcery, cond, "Graveyard", true), "is_instant_speed: false");
+        refused(sorcery, &ability(sorcery, "", "Graveyard", false), "activation_condition");
+        assert_eq!(graveyard_ability_reason(sorcery, &ability(sorcery, cond, "Graveyard", false)), None);
+        // Sorcery timing alone asks for no condition.
+        assert_eq!(graveyard_ability_reason(only_sorcery, &ability(only_sorcery, "", "Graveyard", false)), None);
+        refused(only_sorcery, &ability(only_sorcery, "", "Graveyard", true), "is_instant_speed: false");
+        // Another ability of the card is not read for it, and a card that leaves the ability out is a GAP, not this.
+        let other = ability("{T}: Add {G}.", "tap: true,", "Battlefield", true);
+        assert_eq!(graveyard_ability_reason(plain, &other), None);
+        assert_eq!(graveyard_ability_reason(plain, &(other + &ability(plain, "", "Graveyard", true))), None);
+        // A return of another card from the graveyard is not the card's own ability.
+        let recursion = "{3}{B}, {T}: Return target creature card from your graveyard to your hand.";
+        assert_eq!(graveyard_ability_reason(recursion, &ability(recursion, "tap: true,", "Battlefield", true)), None);
+        // Reminder text is not read.
+        let unearth = "Unearth {2}{B} ({2}{B}: Return this card from your graveyard to the battlefield. It gains haste. Unearth only as a sorcery.)";
+        assert_eq!(graveyard_ability_reason(unearth, &ability(plain, "", "Battlefield", true)), None);
     }
 
     /// A printed "tapped", "under your control" or "with a counter on it" is in the return.
