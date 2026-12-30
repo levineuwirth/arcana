@@ -488,10 +488,25 @@ impl GameState {
         amount: u32,
         is_combat: bool,
     ) {
+        if let Some((player, life)) = self.deal_damage_before_lifelink(source, target, amount, is_combat) {
+            self.gain_life(player, life);
+        }
+    }
+
+    /// [`Self::deal_damage`] without the life its lifelink gains: who
+    /// gains it, and how much, for a caller that has more of the source's
+    /// damage to deal at the same time.
+    fn deal_damage_before_lifelink(
+        &mut self,
+        source: ObjectId,
+        target: DamageTarget,
+        amount: u32,
+        is_combat: bool,
+    ) -> Option<(PlayerId, u32)> {
         // An illegal target cannot perform damage (CR 608.2b). Check
         // the resolution sentinel, not arena membership: ordinary damage
         // sources may have left play and still deal damage using LKI.
-        if source == crate::objects::ILLEGAL_TARGET_ID || amount == 0 { return; }
+        if source == crate::objects::ILLEGAL_TARGET_ID || amount == 0 { return None; }
         // CR 702.16d — Protection: all damage from a qualifying source
         // is prevented. Check before the replacement pipeline so the
         // DamageDealt event never fires for fully-protected targets.
@@ -504,7 +519,7 @@ impl GameState {
                         source, target, amount, is_combat,
                     })
                 {
-                    return;
+                    return None;
                 }
             }
         }
@@ -514,9 +529,9 @@ impl GameState {
         let (source, target, amount) =
             match self.replace_damage(source, target, amount, is_combat) {
                 Some(tuple) => tuple,
-                None => return,
+                None => return None,
             };
-        if amount == 0 { return; }
+        if amount == 0 { return None; }
         // CR 702.90/702.91/702.180 — wither / infect / toxic reshape
         // how this source's damage lands. Read from the source's
         // post-layer keywords so granted wither/infect counts too, and
@@ -542,6 +557,10 @@ impl GameState {
             }
             (wither_like, infect, toxic, deathtouch, lifelink)
         };
+        // CR 702.15b — Lifelink: damage dealt by a source with lifelink
+        // also causes its controller to gain that much life. The current
+        // controller of the source, or its last one if it has left.
+        let lifelink = lifelink.then(|| self.object_or_lki(source).map(|o| (o.controller, amount))).flatten();
         match target {
             DamageTarget::Object(id) => {
                 // The recipient's current types, through the layers: a
@@ -552,7 +571,7 @@ impl GameState {
                 let is_creature = self.is_creature_now(id);
                 let is_planeswalker = types.is_some_and(|t| t.is_planeswalker());
                 let is_battle = types.is_some_and(|t| t.is_battle());
-                let Some(obj) = self.objects.get_mut(id) else { return; };
+                let Some(obj) = self.objects.get_mut(id) else { return None; };
                 // CR 310.8 — damage dealt to a battle causes that many
                 // defense counters to be removed (it is not marked as
                 // creature-style damage). The 0-defense SBA handles
@@ -569,7 +588,7 @@ impl GameState {
                             count: removed,
                         });
                     }
-                    return;
+                    return lifelink;
                 }
                 // CR 120.3c — damage dealt to a planeswalker removes that
                 // many loyalty counters; the loyalty SBA (704.5i) handles
@@ -619,7 +638,7 @@ impl GameState {
                 }
             }
             DamageTarget::Player(p) => {
-                if (p as usize) >= self.players.len() { return; }
+                if (p as usize) >= self.players.len() { return None; }
                 self.emit(GameEvent::DamageDealt {
                     source, target, amount, is_combat,
                 });
@@ -640,18 +659,7 @@ impl GameState {
                 }
             }
         }
-
-        // CR 702.15b — Lifelink: damage dealt by a source with
-        // lifelink also causes its controller to gain that much life.
-        // Reads the current controller of the source, or its last one
-        // if it has left.
-        if lifelink {
-            if let Some(controller) = self.object_or_lki(source).map(|o| o.controller) {
-                // Routed through the life-gain choke point so
-                // doubling replacements apply to lifelink too.
-                self.gain_life(controller, amount);
-            }
-        }
+        lifelink
     }
 
     // --- Combat phase transitions ----------------------------------------
@@ -1265,8 +1273,20 @@ impl GameState {
             dealt.push((blk.object_id, DamageTarget::Object(blk.blocking), blk_power as u32));
         }
 
+        // One source's damage is dealt at once too, whatever it damages, so
+        // its lifelink gains life once, for all of it (CR 702.15b), and
+        // another source's gains its own (CR 702.15e).
+        let mut gains: Vec<(ObjectId, PlayerId, u32)> = Vec::new();
         for (source, target, amount) in dealt {
-            self.deal_damage(source, target, amount, true);
+            let Some((player, life)) = self.deal_damage_before_lifelink(source, target, amount, true)
+                else { continue };
+            match gains.iter_mut().find(|g| (g.0, g.1) == (source, player)) {
+                Some(gain) => gain.2 += life,
+                None => gains.push((source, player, life)),
+            }
+        }
+        for (_, player, life) in gains {
+            self.gain_life(player, life);
         }
     }
 
