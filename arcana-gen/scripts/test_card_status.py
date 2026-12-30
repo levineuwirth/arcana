@@ -193,6 +193,9 @@ class List(unittest.TestCase):
         for note, tag in [
             ('GAP: static "This creature must be blocked if able" — no Effect.', "must-be-blocked"),
             ('GAP: "it triggers an additional time" — not expressible.', "trigger-doubling"),
+            ("GAP: the Wolf is not legendary; `TokenDefinition` has no supertypes.", "legendary-token"),
+            ("GAP: \"can't have or gain flying\".", "keyword-lock"),
+            ("GAP: the engine finds none for a granted ability, and counters it.", "granted-ability-target"),
             ("GAP: keyword — Sneak {B} (alternative-cast keyword; no KeywordAbility variant).", "sneak"),
             ("GAP: no documented X accessor on PendingTrigger.", "variable-cost"),
             ('GAP: "if this creature was kicked, it enters with two +1/+1 counters" — not expressible.', "enters-with-if"),

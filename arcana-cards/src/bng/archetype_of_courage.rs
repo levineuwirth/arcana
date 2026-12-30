@@ -32,6 +32,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     // GAP: "can't have or gain first strike". An effect that starts later still gives it
     // to them; the engine has no way to forbid a keyword.
+
     // "Creatures you control have first strike."
     let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
     // "Creatures your opponents control lose first strike."

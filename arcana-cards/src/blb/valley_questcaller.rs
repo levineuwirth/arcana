@@ -44,6 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: "one or more ... enter". It triggers for each of them; nothing says
     // which permanents entered at the same time.
+
     // "Other Rabbits, Bats, Birds, and Mice you control get +1/+1."
     let other_kin = ObjectFilter::permanent()
         .with_subtypes_any(vec![rabbit, bat, bird, mouse])
