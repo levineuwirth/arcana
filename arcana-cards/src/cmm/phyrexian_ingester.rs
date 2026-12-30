@@ -9,6 +9,7 @@
 //! marker for the ETB trigger below, so the keyword line is empty.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -48,26 +49,43 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement {
-                filter: TargetFilter::Permanent(
-                    ObjectFilter::creature().nontoken(),
-                ),
-                count: TargetCount::UpTo(1),
+                filter: TargetFilter::Permanent(ObjectFilter::creature().nontoken()),
+                count: TargetCount::Exactly(1),
                 controller: None,
             }],
         }),
     )
 }
 
-fn imprint_exile(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+/// GAP: X and Y are read once, off the card as printed: a `*` counts as 0, and
+/// the bonus stays if the card leaves exile. That needs an effect that exiles a
+/// permanent and remembers it for this one without giving it back later.
+fn imprint_exile(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    // GAP: "may" + the resulting +X/+Y derived from the imprinted card's
-    // power/toughness (a static buff keyed on an exiled card) is not
-    // expressible — we exile the target but cannot grant the imprint bonus.
-    vec![Effect::ExilePermanent { target: *id }]
+    let printed = state
+        .objects
+        .get(*id)
+        .and_then(|o| reg.get(o.card_id))
+        .map(|card| &card.base_characteristics);
+    let number = |value: Option<&PtValue>| match value {
+        Some(PtValue::Fixed(n)) => *n,
+        _ => 0,
+    };
+    let bonus = ContinuousEffect::pump(
+        trig.source,
+        trig.source,
+        number(printed.and_then(|c| c.power.as_ref())),
+        number(printed.and_then(|c| c.toughness.as_ref())),
+        Duration::WhileSourceOnBattlefield,
+    );
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::Sequence(vec![
+            Effect::ExilePermanent { target: *id },
+            Effect::InstallContinuousEffect { effect: bonus },
+        ])),
+        otherwise: None,
+    }]
 }

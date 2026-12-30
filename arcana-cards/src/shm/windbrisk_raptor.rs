@@ -4,15 +4,14 @@
 //!
 //! Oracle text:
 //! * Flying — base keyword.
-//! * "Attacking creatures you control have lifelink." — GAP: a static
-//!   continuous keyword-granting anthem (lifelink to a dynamic set of
-//!   attacking creatures) is not expressible on the MultiAbilityCreature
-//!   shape.
+//! * "Attacking creatures you control have lifelink."
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,6 +32,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // GAP: "Attacking creatures you control have lifelink" — static anthem.
-    reg.register(CardDefinition::new(name, chars))
+    // "Attacking creatures you control have lifelink."
+    let attackers = ObjectFilter::creature()
+        .controlled_by(ControllerConstraint::You)
+        .attacking_only();
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_keyword(
+            NULL_OBJECT_ID,
+            attackers,
+            KeywordAbility::Lifelink,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

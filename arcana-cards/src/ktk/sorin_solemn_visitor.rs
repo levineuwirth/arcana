@@ -4,8 +4,7 @@
 //! loyalty 4. Colors W/B.
 //!
 //! +1: Until your next turn, creatures you control get +1/+0 and gain lifelink.
-//!   The +1/+0 is modeled via `Effect::Anthem` (UntilYourNextTurn). GAP: the
-//!   team-wide lifelink grant has no demonstrated effect.
+//!   The creatures you control as it resolves, and no later ones (CR 611.2c).
 //! −2: Create a 2/2 black Vampire creature token with flying.
 //! −6: emblem ("At the beginning of each opponent's upkeep, that player
 //!   sacrifices a creature of their choice."). Triggered emblem: StepBegins
@@ -17,9 +16,10 @@ use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
-    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
-    CardDefinition, CardRegistry,
+    ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition,
+    CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -54,7 +54,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "+1: Until your next turn, creatures you control get \
-                       +1/+0 and gain lifelink.".into(),
+                       +1/+0 and gain lifelink."
+                    .into(),
                 cost: ActivationCost {
                     add_self_counter: Some((CounterKind::Loyalty, 1)),
                     ..ActivationCost::default()
@@ -69,7 +70,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_activated_ability(ActivatedAbilityDef {
                 text: "-2: Create a 2/2 black Vampire creature token with \
-                       flying.".into(),
+                       flying."
+                    .into(),
                 cost: ActivationCost {
                     remove_self_counter: Some((CounterKind::Loyalty, 2)),
                     ..ActivationCost::default()
@@ -85,7 +87,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "-6: You get an emblem with \"At the beginning of each \
                        opponent's upkeep, that player sacrifices a creature of \
-                       their choice.\"".into(),
+                       their choice.\""
+                    .into(),
                 cost: ActivationCost {
                     remove_self_counter: Some((CounterKind::Loyalty, 6)),
                     ..ActivationCost::default()
@@ -101,26 +104,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn plus_one_anthem(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: "and gain lifelink" — no team-wide keyword-grant effect; the +1/+0
-    //      half is modeled as an anthem until your next turn.
-    vec![Effect::Anthem {
-        controller: ctx.controller,
-        power: 1,
-        toughness: 0,
-        duration: Duration::UntilYourNextTurn(ctx.controller),
-    }]
+fn plus_one_anthem(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    script::ids_matching(state, &yours, ctx.controller)
+        .into_iter()
+        .map(|target| Effect::Pump {
+            target,
+            power: 1,
+            toughness: 0,
+            duration: Duration::UntilYourNextTurn(ctx.controller),
+            keywords: vec![KeywordAbility::Lifelink],
+        })
+        .collect()
 }
 
-fn minus_two_token(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
+fn minus_two_token(_state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let vampire = reg.interner().lookup("Vampire").expect("Vampire interned");
     let mut st = SubtypeSet::default();
     st.0.insert(vampire);
@@ -144,7 +142,10 @@ fn minus_six_emblem(
     ctx: &ActivationContext,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let emblem_name = reg.interner().lookup("Sorin, Solemn Visitor emblem").expect("emblem interned");
+    let emblem_name = reg
+        .interner()
+        .lookup("Sorin, Solemn Visitor emblem")
+        .expect("emblem interned");
     vec![Effect::CreateEmblem {
         controller: ctx.controller,
         emblem: EmblemDefinition {
@@ -166,11 +167,7 @@ fn minus_six_emblem(
     }]
 }
 
-fn emblem_sacrifice(
-    state: &GameState,
-    _trig: &PendingTrigger,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn emblem_sacrifice(state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     // "That player" = the opponent whose upkeep it is (the active player).
     vec![Effect::Sacrifice {
         player: state.active_player(),

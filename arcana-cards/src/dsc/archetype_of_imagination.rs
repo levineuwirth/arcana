@@ -7,15 +7,13 @@
 //! * Creatures you control have flying.
 //! * Creatures your opponents control lose flying and can't have or gain
 //!   flying.
-//!
-//! Both lines are pure static continuous abilities (no trigger, no cost).
-//! The MultiAbilityCreature surface exposes only keyword / triggered /
-//! activated abilities, so both statics are GAP'd below — there is no
-//! continuous-anthem primitive in the demonstrated API.
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -25,11 +23,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(wizard);
-
-    // GAP: static "Creatures you control have flying." — no continuous
-    // keyword-anthem primitive in the MultiAbilityCreature surface.
-    // GAP: static "Creatures your opponents control lose flying and can't
-    // have or gain flying." — no continuous keyword-removal/lock primitive.
 
     let chars = Characteristics {
         name,
@@ -42,5 +35,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // GAP: "can't have or gain flying". An effect that starts later still gives it
+    // to them; the engine has no way to forbid a keyword.
+
+    // "Creatures you control have flying."
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    // "Creatures your opponents control lose flying."
+    let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                yours,
+                KeywordAbility::Flying,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_static(vec![ContinuousEffect::filtered_remove_keyword(
+                NULL_OBJECT_ID,
+                theirs,
+                KeywordAbility::Flying,
+                Duration::WhileSourceOnBattlefield,
+            )]),
+    )
 }

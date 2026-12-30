@@ -4,23 +4,17 @@
 //! Gorgon.
 //!
 //! Oracle:
-//! * "Creatures you control have deathtouch." — a static anthem-style
-//!   keyword grant; no demonstrated triggered/activated primitive
-//!   expresses an always-on board-wide keyword grant. GAP.
-//! * "Creatures your opponents control lose deathtouch and can't have
-//!   or gain deathtouch." — a static keyword-removal/lock; GAP.
-//!
-//! Both lines are pure continuous statics with no trigger word or cost,
-//! so only the bones are emitted.
+//! * Creatures you control have deathtouch.
+//! * Creatures your opponents control lose deathtouch and can't have or gain
+//!   deathtouch.
 
+use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
-
-// GAP static: "Creatures you control have deathtouch."
-// GAP static: "Creatures your opponents control lose deathtouch and
-//             can't have or gain deathtouch."
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Archetype of Finality");
@@ -40,5 +34,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // GAP: "can't have or gain deathtouch". An effect that starts later still gives it
+    // to them; the engine has no way to forbid a keyword.
+
+    // "Creatures you control have deathtouch."
+    let yours = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    // "Creatures your opponents control lose deathtouch."
+    let theirs = ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent);
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_static(vec![ContinuousEffect::filtered_keyword(
+                NULL_OBJECT_ID,
+                yours,
+                KeywordAbility::Deathtouch,
+                Duration::WhileSourceOnBattlefield,
+            )])
+            .with_static(vec![ContinuousEffect::filtered_remove_keyword(
+                NULL_OBJECT_ID,
+                theirs,
+                KeywordAbility::Deathtouch,
+                Duration::WhileSourceOnBattlefield,
+            )]),
+    )
 }

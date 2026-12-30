@@ -4,24 +4,22 @@
 //!
 //! * Flying.
 //! * Other Demons, Devils, Imps, and Tieflings you control get +1/+1 and
-//!   have lifelink. (GAP: a static continuous anthem — not a
-//!   triggered/activated ability and not expressible on this shape.)
+//!   have lifelink.
 //! * At the beginning of each end step, if a creature card was put into
 //!   your graveyard from anywhere this turn, create a 1/1 red Devil
 //!   token with "When this token dies, it deals 1 damage to any target."
-//!   (StepBegins End / Any; intervening-if approximated by
-//!   `creatures_died_this_turn > 0` — an over-approximation: it counts
-//!   any player's creature DEATHS rather than only creature cards reaching
-//!   YOUR graveyard from anywhere. Token carries its death-ping ability.)
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
-use arcana_core::events::DamageTarget;
+use arcana_core::events::{DamageTarget, GameEvent};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, ObjectId, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectOrPlayer, TargetChoice, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetRequirement,
+};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -50,29 +48,64 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
+    let demon = reg.interner_mut().intern("Demon");
+    let imp = reg.interner_mut().intern("Imp");
+    let tiefling = reg.interner_mut().intern("Tiefling");
+    // "Other Demons, Devils, Imps, and Tieflings you control get +1/+1 and have lifelink."
+    let other_fiends = ObjectFilter::permanent()
+        .with_subtypes_any(vec![demon, devil, imp, tiefling])
+        .excluding_source()
+        .controlled_by(ControllerConstraint::You);
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
-            id: 1,
-            trigger_condition: TriggerCondition::StepBegins {
-                step: Step::End,
-                whose: ControllerConstraint::Any,
-            },
-            intervening_if: Some(if_creature_hit_graveyard),
-            effect: make_devil_token,
-            trigger_zones: vec![Zone::Battlefield],
-            frequency: TriggerFrequency::EachTime,
-            target_requirements: Vec::new(),
-        }),
+        CardDefinition::new(name, chars)
+            .with_static(vec![
+                ContinuousEffect::filtered_pump(
+                    NULL_OBJECT_ID,
+                    other_fiends.clone(),
+                    1,
+                    1,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+                ContinuousEffect::filtered_keyword(
+                    NULL_OBJECT_ID,
+                    other_fiends,
+                    KeywordAbility::Lifelink,
+                    Duration::WhileSourceOnBattlefield,
+                ),
+            ])
+            .with_triggered_ability(TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::StepBegins {
+                    step: Step::End,
+                    whose: ControllerConstraint::Any,
+                },
+                intervening_if: Some(if_creature_hit_graveyard),
+                effect: make_devil_token,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            }),
     )
 }
 
+/// "If a creature card was put into your graveyard from anywhere this turn":
+/// what the card is there counts, wherever it has gone since; a token is none.
 fn if_creature_hit_graveyard(
     s: &GameState,
     _src: ObjectId,
-    _you: PlayerId,
+    you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    script::creatures_died_this_turn(s) > 0
+    script::this_turn_events(s).iter().any(|event| match event {
+        GameEvent::ZoneChange {
+            to: Zone::Graveyard(p),
+            new_id,
+            ..
+        } if *p == you => s
+            .object_or_lki(*new_id)
+            .is_some_and(|o| !o.is_token && o.characteristics.types.is_creature()),
+        _ => false,
+    })
 }
 
 fn make_devil_token(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
@@ -97,11 +130,16 @@ fn make_devil_token(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistr
             target_requirements: vec![TargetRequirement::any_target()],
         }],
     };
-    vec![Effect::CreateToken { controller: trig.controller, token }]
+    vec![Effect::CreateToken {
+        controller: trig.controller,
+        token,
+    }]
 }
 
 fn devil_death_ping(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
+    let Some(target) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
     let dt = match target {
         TargetChoice::Object(id) => DamageTarget::Object(*id),
         TargetChoice::Player(p) => DamageTarget::Player(*p),
@@ -110,5 +148,9 @@ fn devil_death_ping(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
             ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
         },
     };
-    vec![Effect::DealDamage { source: trig.source, target: dt, amount: 1 }]
+    vec![Effect::DealDamage {
+        source: trig.source,
+        target: dt,
+        amount: 1,
+    }]
 }

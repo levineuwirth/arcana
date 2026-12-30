@@ -3,16 +3,14 @@
 //! Splinter, Hamato Yoshi — `{1}{B}` 1/3 Legendary Mutant Ninja Rat.
 //! Sneak {B}; Menace; "Other Ninjas you control get +1/+1."
 //!
-//! Keyword line: Menace (a fully-implemented evergreen keyword). Sneak
-//! is an alternative-cast keyword not in the usable KeywordAbility
-//! surface — GAP. The "+1/+1 to other Ninjas" line is a pure static
-//! continuous anthem, which is not a triggered/activated ability and
-//! cannot be expressed in this card shape — GAP.
+//! GAP: Sneak {B}. The engine has no such way to cast a spell.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -34,11 +32,22 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(3)),
-        // GAP: keyword — Sneak {B} (alternative-cast keyword; no KeywordAbility variant).
         keywords: vec![KeywordAbility::Menace],
-        // GAP: static — "Other Ninjas you control get +1/+1" (continuous anthem, not a triggered/activated ability).
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // "Other Ninjas you control get +1/+1."
+    let other_ninjas = ObjectFilter::permanent()
+        .with_subtype_sym(ninja)
+        .excluding_source()
+        .controlled_by(ControllerConstraint::You);
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::filtered_pump(
+            NULL_OBJECT_ID,
+            other_ninjas,
+            1,
+            1,
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

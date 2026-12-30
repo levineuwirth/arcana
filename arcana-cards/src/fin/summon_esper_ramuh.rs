@@ -4,8 +4,6 @@
 //!
 //! I — Judgment Bolt — Deals damage equal to the number of noncreature,
 //!     nonland cards in your graveyard to target creature an opponent controls.
-//!     (GAP: graveyard filter for noncreature nonland not in script API;
-//!     using graveyard_size as approximation.)
 //! II, III — Wizards you control get +1/+0 until end of turn.
 
 use arcana_core::effects::Effect;
@@ -16,10 +14,11 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, EntersWithSpec};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetChoice, TargetCount,
-    TargetFilter, TargetRequirement};
+use arcana_core::targets::{
+    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
+};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef, TriggerSelf,
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggerSelf, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -44,41 +43,91 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            .with_enters_with(EntersWithSpec::Counters { kind: CounterKind::Lore, count: 1 })
+            .with_enters_with(EntersWithSpec::Counters {
+                kind: CounterKind::Lore,
+                count: 1,
+            })
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 2, trigger_condition: TriggerCondition::CounterAdded { on: TriggerSelf::Source, kind: Some(CounterKind::Lore), chapter: Some(1) },
-                intervening_if: None, effect: chapter_i,
-                trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime,
+                id: 2,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Lore),
+                    chapter: Some(1),
+                },
+                intervening_if: None,
+                effect: chapter_i,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
-                    filter: TargetFilter::Permanent(ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent)),
-                    count: TargetCount::Exactly(1), controller: None,
+                    filter: TargetFilter::Permanent(
+                        ObjectFilter::creature().controlled_by(ControllerConstraint::Opponent),
+                    ),
+                    count: TargetCount::Exactly(1),
+                    controller: None,
                 }],
             })
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 3, trigger_condition: TriggerCondition::CounterAdded { on: TriggerSelf::Source, kind: Some(CounterKind::Lore), chapter: Some(2) },
-                intervening_if: None, effect: chapter_ii_iii,
-                trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime, target_requirements: Vec::new(),
+                id: 3,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Lore),
+                    chapter: Some(2),
+                },
+                intervening_if: None,
+                effect: chapter_ii_iii,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             })
             .with_triggered_ability(TriggeredAbilityDef {
-                id: 4, trigger_condition: TriggerCondition::CounterAdded { on: TriggerSelf::Source, kind: Some(CounterKind::Lore), chapter: Some(3) },
-                intervening_if: None, effect: chapter_ii_iii,
-                trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime, target_requirements: Vec::new(),
+                id: 4,
+                trigger_condition: TriggerCondition::CounterAdded {
+                    on: TriggerSelf::Source,
+                    kind: Some(CounterKind::Lore),
+                    chapter: Some(3),
+                },
+                intervening_if: None,
+                effect: chapter_ii_iii,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
             }),
     )
 }
 
 fn chapter_i(state: &GameState, trig: &PendingTrigger, _r: &CardRegistry) -> Vec<Effect> {
-    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };
-    // GAP: graveyard_size as approximation for noncreature nonland count
-    let amount = script::graveyard_size(state, trig.controller);
-    if amount == 0 { return Vec::new(); }
-    vec![Effect::DealDamage { target: DamageTarget::Object(*id), amount, source: trig.source }]
+    let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
+        return Vec::new();
+    };
+    let noncreature_nonland =
+        ObjectFilter::new().without_types(TypeLine(TypeLine::CREATURE | TypeLine::LAND));
+    let amount = script::graveyard_matching(
+        state,
+        &noncreature_nonland,
+        trig.controller,
+        trig.controller,
+    );
+    if amount == 0 {
+        return Vec::new();
+    }
+    vec![Effect::DealDamage {
+        target: DamageTarget::Object(*id),
+        amount,
+        source: trig.source,
+    }]
 }
 
 fn chapter_ii_iii(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
-    let wizard_filter = script::subtype_filter(reg, "Wizard").controlled_by(ControllerConstraint::You);
+    let wizard_filter =
+        script::subtype_filter(reg, "Wizard").controlled_by(ControllerConstraint::You);
     let ids = script::ids_matching(state, &wizard_filter, trig.controller);
     ids.into_iter()
-        .map(|id| Effect::Pump { target: id, power: 1, toughness: 0, duration: Duration::EndOfTurn, keywords: vec![] })
+        .map(|id| Effect::Pump {
+            target: id,
+            power: 1,
+            toughness: 0,
+            duration: Duration::EndOfTurn,
+            keywords: vec![],
+        })
         .collect()
 }

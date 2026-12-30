@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Intrepid Rabbit — `{2}{W}` 3/2 Creature — Rabbit Soldier.
-//! Offspring {1} — not in the usable keyword surface; GAP'd.
+//! GAP: Offspring {1}. The engine has the word and gives it no meaning: no
+//! additional cost to pay, and no token.
 //! "When this creature enters, target creature you control gets +1/+1 until end
 //! of turn." — wired as an ETB targeted pump.
 
@@ -37,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(2)),
-        // GAP: Offspring {1} — not in the usable keyword surface.
+        // GAP: Offspring {1}.
         ..Default::default()
     };
 

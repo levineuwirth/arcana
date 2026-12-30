@@ -64,7 +64,9 @@ EXPECTED = textwrap.dedent("""\
 ENGINE = textwrap.dedent("""\
     pub enum ContinuousEffectKind { FilteredPump, AnthemForController }
     // Echo is not here: pub enum Nothing { Echo }
-    pub enum KeywordAbility { Flying, Kicker(ManaCost), }
+    pub enum KeywordAbility { Flying, Kicker(ManaCost), Offspring(ManaCost), }
+    fn uses(k: &KeywordAbility) { matches!(k, KeywordAbility::Flying | KeywordAbility::Kicker(_)); }
+    const GLOSSARY: &[&str] = &["Offspring"];
     pub enum Effect { DrawCards { n: u32 }, }
     """)
 
@@ -191,12 +193,20 @@ class List(unittest.TestCase):
         for note, tag in [
             ('GAP: static "This creature must be blocked if able" — no Effect.', "must-be-blocked"),
             ('GAP: "it triggers an additional time" — not expressible.', "trigger-doubling"),
+            ("GAP: the Wolf is not legendary; `TokenDefinition` has no supertypes.", "legendary-token"),
+            ("GAP: \"can't have or gain flying\".", "keyword-lock"),
+            ("GAP: the engine finds none for a granted ability, and counters it.", "granted-ability-target"),
             ("GAP: keyword — Sneak {B} (alternative-cast keyword; no KeywordAbility variant).", "sneak"),
             ("GAP: no documented X accessor on PendingTrigger.", "variable-cost"),
             ('GAP: "if this creature was kicked, it enters with two +1/+1 counters" — not expressible.', "enters-with-if"),
             ('GAP: "its activated abilities can\'t be activated" has no builder.', "cant-activate"),
         ]:
             self.assertIn((tag, cs.OPEN), cs.tag_notes([note], cs.all_tags(), engine), note)
+
+    def test_a_keyword_nothing_reads_is_not_there(self):
+        engine = cs.Engine(self.repo / "arcana-core/src")
+        self.assertIn("Kicker", engine.variants())
+        self.assertNotIn("Offspring", engine.variants())
 
     def test_a_card_named_sneak_does_not_ask_for_the_keyword(self):
         engine = cs.Engine(self.repo / "arcana-core/src")

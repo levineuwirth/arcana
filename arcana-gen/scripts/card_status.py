@@ -340,6 +340,14 @@ TAGS = [
      r"(?-i:\bSneak (\{|\(|is\b|support\b))",
      [r"\bSneak\("],
      "the keyword Sneak: cast for another cost by returning an unblocked attacker"),
+    ("legendary-token",
+     r"\bTokenDefinition\b.{0,40}\bsupertypes?\b|\bsupertype\b.{0,60}\bTokenDefinition\b"
+     r"|\btoken\b.{0,30}\b(not|isn't|cannot be made) legendary\b",
+     [r"pub struct TokenDefinition\b[^}]*\bsupertypes\b"], "a token with a supertype: \"a legendary 2/2 Wolf\""),
+    ("keyword-lock", r"\bcan't have or gain\b", [r"\b(CantHave|CantGain|Forbid)\w*Keyword\b"],
+     "\"can't have or gain flying\""),
+    ("granted-ability-target", r"\bnone for a granted ability\b", None,
+     "a granted activated ability that targets: the engine counters it as it resolves; drop this tag once it doesn't"),
     ("trigger-doubling",
      r"\btriggers? an additional time\b|\btrigger[- ]doubl|\bdoubl(e|es|ing) .{0,40}\btriggers?\b|\badditional time\b",
      [r"\bTriggerDoubl|\badditional_triggers\b"],
@@ -681,7 +689,9 @@ class Engine:
 
     @functools.cache
     def variants(self) -> frozenset:
-        """Every name in the bodies of `enum KeywordAbility` and `enum Effect`."""
+        """Every name in the bodies of `enum KeywordAbility` and `enum Effect`.
+        A keyword that nothing else in the engine names is left out: it is a
+        word that does nothing (Offspring)."""
         names = set()
         for enum in ("KeywordAbility", "Effect"):
             text = self.text()
@@ -693,7 +703,12 @@ class Engine:
             while depth and i < len(text):
                 depth += (text[i] == "{") - (text[i] == "}")
                 i += 1
-            names |= set(re.findall(r"(?<![:\w])([A-Z]\w*)\s*(?=[,({\n])", text[start:i]))
+            found = set(re.findall(r"(?<![:\w])([A-Z]\w*)\s*(?=[,({\n])", text[start:i]))
+            if enum == "KeywordAbility":
+                # The glossary only says what a keyword means to a player.
+                used = set(re.findall(r'(?<!")\b[A-Z]\w*\b(?!")', text[:start] + text[i:]))
+                found &= used
+            names |= found
         return frozenset(names)
 
     @functools.cache

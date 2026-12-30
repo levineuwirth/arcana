@@ -2327,7 +2327,7 @@ scenarios/cards/tolsimir-friend-to-wolves.yaml	voja-entering-triggers-tolsimir-w
 scenarios/cards/tolsimir-friend-to-wolves.yaml	wolf-leaves-before-resolution-still-gains-life-no-fight	partial	adapter	bind.name
 scenarios/cards/tolsimir-friend-to-wolves.yaml	zero-targets-still-gains-life	partial	adapter	bind.name
 scenarios/cards/tolsimir-wolfblood.yaml	second-voja-triggers-legend-rule-with-choice	unsupported	adapter	choices.choose of this shape
-scenarios/cards/tolsimir-wolfblood.yaml	voja-token-name-subtype-and-double-anthem	fail	untriaged	step 0 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3; lions power is Some(2), not 3; lions toughness is Some(1), not 2; dryad power is So
+scenarios/cards/tolsimir-wolfblood.yaml	voja-token-name-subtype-and-double-anthem	fail	engine	a token cannot be made legendary: TokenDefinition has no supertypes
 scenarios/cards/torture.yaml	counters-remain-when-torture-leaves-battlefield	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "torture", targets: None, pay: None, x: None })
 scenarios/cards/toski-bearer-of-secrets.yaml	counter-ability-can-target-toski-without-countering-it	fail	untriaged	step 7 expect: toski zone is graveyard, not battlefield
 scenarios/cards/toski-bearer-of-secrets.yaml	counterspell-can-target-toski-and-additional-effects-still-happen	fail	untriaged	step 7 expect: 0 on the stack, not 1
@@ -2535,8 +2535,6 @@ scenarios/cards/wilt-leaf-liege.yaml	buffs-other-green-and-other-white-creatures
 scenarios/cards/wilt-leaf-liege.yaml	hybrid-mana-paid-with-green-white-or-mixed	fail	untriaged	step 5 expect: liege_a power is Some(4), not 6; liege_a toughness is Some(4), not 6; liege_b power is Some(4), not 6; liege_b toughness is Some(4), not 6
 scenarios/cards/wilt-leaf-liege.yaml	opponents-ability-discard-enters-battlefield-and-triggers-discard	fail	untriaged	step 3 expect: liege zone is graveyard, not battlefield; alice's graveyard has 1 cards, not 0
 scenarios/cards/wilt-leaf-liege.yaml	opponents-spell-discard-puts-onto-battlefield	fail	untriaged	step 2 expect: liege zone is graveyard, not battlefield
-scenarios/cards/windbrisk-raptor.yaml	raptor-leaves-battlefield-attackers-lose-lifelink	fail	untriaged	step 1 expect: raptor lacks lifelink; cub lacks lifelink
-scenarios/cards/windbrisk-raptor.yaml	static-lifelink-from-declare-attackers-until-combat-ends	fail	untriaged	step 2 expect: raptor lacks lifelink; cub lacks lifelink
 scenarios/cards/wingspan-stride.yaml	creature-leaves-before-return-resolves-aura-goes-to-graveyard	fail	untriaged	step 1 activate: refused a legal move: Activate(Play { card: "stride", targets: None, pay: None, x: None })
 scenarios/cards/wingspan-stride.yaml	return-ability-bounces-aura-when-creature-stays-legal	fail	untriaged	step 1 activate: refused a legal move: Activate(Play { card: "stride", targets: None, pay: None, x: None })
 scenarios/cards/wirewood-guardian.yaml	forestcycling-finds-nonbasic-forest-without-drawing-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
