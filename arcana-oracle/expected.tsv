@@ -700,7 +700,6 @@ scenarios/cards/elder-gargaroth.yaml	attack-beast-token-cannot-attack-same-comba
 scenarios/cards/elder-gargaroth.yaml	block-beast-token-cannot-block-same-combat-even-with-haste	fail	untriaged	step 2 expect: 0 on the stack, not 1
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-attack-trigger-before-blockers	fail	untriaged	step 2 expect: unsummon zone is library, not hand
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-block-trigger-before-combat-damage	fail	untriaged	step 3 expect: alice_growth zone is library, not hand
-scenarios/cards/elesh-norn-grand-cenobite.yaml	second-elesh-norn-sbas-occur-simultaneously	fail	engine	no item yet: the legend rule asks its question after the pass that buries creatures with no toughness, not in it (704.3)
 scenarios/cards/eloise-nephalia-sleuth.yaml	sacrificing-treasure-triggers-surveil-and-nontoken-does-not	unsupported	adapter	activate.mana
 scenarios/cards/elspeth-knight-errant.yaml	emblem-indestructible-survives-lethal-damage-and-destroy-not-planeswalkers	fail	untriaged	step 2 expect: elspeth has indestructible
 scenarios/cards/elspeths-smite.yaml	cannot-target-noncombat-creature-player-or-planeswalker	fail	untriaged	step 9 expect: vampire zone is graveyard, not exile
