@@ -1069,27 +1069,9 @@ pub(crate) fn apply_resolution_choice(
             ChoiceContext::Sba,
             ChoiceResponse::PickCards { picked },
         ) => {
-            // Current SBA users of PickCards: Legend rule — `picked`
-            // is the keeper set (typically one id); everything else in
-            // `candidates` is sacrificed to its owner's graveyard.
-            let sacrificed: Vec<crate::objects::ObjectId> = candidates.iter()
-                .copied()
-                .filter(|id| !picked.contains(id))
-                .collect();
-            state.departing_together(&sacrificed.clone(), |state| {
-                for id in sacrificed {
-                    // Put into the graveyard by the rule, not sacrificed or
-                    // destroyed: a death, so an exile-instead applies and no
-                    // regeneration does (A1.5bk).
-                    state.put_into_graveyard_dying(id,
-                        crate::replacement::DeathKind::Other,
-                        crate::events::MoveCause::StateBasedAction);
-                }
-            });
-            // Re-enter the SBA loop: more legend groups may still be
-            // conflicting, and the just-sacrificed moves may have
-            // triggered other SBAs.
-            crate::sba::apply_state_based_actions(state);
+            // `picked` is what stays; the rest of `candidates` goes with
+            // whatever else the check does.
+            crate::sba::answer_legend_rule(state, candidates, picked);
         }
 
         // --- PayOrDecline mid-resolution (Ward — Phase 2-A stopgap) --
@@ -1744,6 +1726,9 @@ fn apply_choice_follow_up_to(
                     crate::replacement::DeathKind::Other, MoveCause::SpellResolution);
             }
         }
+        ChoiceFollowUp::LegendRule { .. } => {
+            unreachable!("the legend rule's answer goes to sba::answer_legend_rule");
+        }
         ChoiceFollowUp::SacrificeSequential { .. } => {
             unreachable!("SacrificeSequential is handled in apply_choice_follow_up");
         }
@@ -2206,6 +2191,9 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
         // priority (CR 104.3c), not between two mulligans.
         if !before_the_first_turn(state) { apply_state_based_actions(state); }
         if state.is_game_over() { state.clear_lki(); return; }
+        // The check is waiting for the legend rule's answer. Triggered
+        // abilities go on the stack once it is over (CR 603.3).
+        if state.pending_choice.as_ref().is_some_and(|c| c.context == crate::actions::ChoiceContext::Sba) { return; }
 
         // 1b. Drain the APNAP batch, pausing for modes or targets.
         //     An ability with no legal choices is removed (CR 603.3c-d).

@@ -27,7 +27,7 @@
 //! | 704.5f  | Toughness ≤ 0 → graveyard           | ✅ |
 //! | 704.5g,h| Lethal or deathtouch damage → destroyed | ✅ |
 //! | 704.5i  | Planeswalker loyalty = 0 → graveyard| ✅ |
-//! | 704.5j  | Legend rule (name duplicate)        | ✅ (deterministic keep-oldest) |
+//! | 704.5j  | Legend rule (name duplicate)        | ✅ (its controller chooses) |
 //! | 704.5q  | ±1/±1 counter annihilation          | ✅ |
 //! | 704.5d,e| Tokens/copies in wrong zone         | ✅ |
 //! | 704.5n  | Equipment or Fortification attached to illegal perm | ✅ |
@@ -41,11 +41,9 @@
 //! applies each. Its condition is written once, and the pass, the
 //! quiet-board check and the diagnostic all read it (audit L4-4).
 //!
-//! The legend rule per CR 704.5j says "that player chooses one" —
-//! for Phase 1 we **deterministically keep the legendary permanent
-//! with the lowest `ObjectId`** (i.e. the oldest in the arena) and
-//! sacrifice the rest. The engine (Task #20) will upgrade this to a
-//! real agent decision.
+//! The legend rule per CR 704.5j says "that player chooses one". It is
+//! part of the check like any other rule (CR 704.3), so every question it
+//! has is asked and answered before the check does anything.
 //!
 //! # Game-over side effect
 //!
@@ -91,32 +89,42 @@ pub fn apply_state_based_actions(state: &mut GameState) -> u32 {
         #[cfg(debug_assertions)]
         {
             let mut probe = state.clone();
-            let fired = apply_state_based_actions_pass(&mut probe);
+            let fired = apply_state_based_actions_pass(&mut probe, Vec::new());
             assert_eq!(fired, n, "board_is_quiet said quiet, but an SBA pass fired");
         }
         update_game_result(state);
         return n;
     }
-    apply_state_based_actions_pass(state)
+    apply_state_based_actions_pass(state, Vec::new())
 }
 
 /// The full loop of [`apply_state_based_actions`], without the quiet-board
-/// shortcut.
-fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
+/// shortcut. `going` is what the legend rule buries by the answers this
+/// check has had.
+fn apply_state_based_actions_pass(state: &mut GameState, mut going: Vec<ObjectId>) -> u32 {
     let mut iterations = 0;
     loop {
+        // The engine yields for the answer, which re-enters here
+        // ([`answer_legend_rule`]); until then nothing of the check is done.
+        if ask_legend_rule(state, &going) {
+            update_game_result(state);
+            return iterations + 1;
+        }
         let mut fired = false;
-        // All the actions of a check happen at once (CR 704.3), so what is
-        // attached to the wrong thing is picked before any of them is done.
-        let (off, falling) = (coming_off(state), falling_off(state));
+        let check = Check::now(state, std::mem::take(&mut going));
+        // What goes to a graveyard goes at once: each one's last-known
+        // characteristics show the board before any of them moved (A1.5bp),
+        // so a lord's bonus is in the snapshot of a creature that dies
+        // beside it.
+        let staged = state.stage_departures(&check.leaving());
         // Order within a pass is canonical and deterministic; the
         // loop ensures simultaneity-of-outcome.
         for rule in Rule::ORDER {
-            fired |= rule.apply(state, &off, &falling);
-            // An SBA that yields an agent choice (Legend rule) pushes
-            // `pending_choice` and returns. Bail out so the engine can
-            // yield — the choice handler will re-enter SBAs on resume.
-            if rule == Rule::Legends && state.pending_choice.is_some() {
+            fired |= rule.apply(state, &check);
+            if rule != Rule::Legends { continue; }
+            state.unstage_departures(&staged);
+            // A resolver's choice is pending: the rest waits for its answer.
+            if state.pending_choice.is_some() {
                 iterations += 1;
                 update_game_result(state);
                 return iterations;
@@ -129,6 +137,53 @@ fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
     iterations
 }
 
+/// What a check does to each permanent it moves or takes off another. All
+/// the actions of a check happen at once (CR 704.3), so these are picked
+/// before any of them is done.
+struct Check {
+    creatures: Vec<(ObjectId, DeathKind)>,
+    planeswalkers: Vec<ObjectId>,
+    /// What the legend rule buries.
+    legends: Vec<ObjectId>,
+    /// What has to come off, with what it is on.
+    off: Vec<(ObjectId, ObjectId)>,
+    /// The Auras to put into a graveyard.
+    falling: Vec<ObjectId>,
+}
+
+impl Check {
+    fn now(state: &GameState, legends: Vec<ObjectId>) -> Check {
+        Check {
+            creatures: dying_creatures(state),
+            planeswalkers: dying_planeswalkers(state),
+            legends,
+            off: coming_off(state),
+            falling: falling_off(state),
+        }
+    }
+
+    /// The creatures, planeswalkers and legends that go to a graveyard.
+    fn leaving(&self) -> Vec<ObjectId> {
+        let mut ids: Vec<ObjectId> = self.creatures.iter().map(|&(id, _)| id)
+            .chain(self.planeswalkers.iter().copied())
+            .chain(self.legends.iter().copied())
+            .collect();
+        ids.sort_unstable();
+        ids.dedup();
+        ids
+    }
+}
+
+/// Put `ids` into their owners' graveyards by a rule, neither destroyed nor
+/// sacrificed: deaths, so an exile-instead applies and no regeneration does
+/// (A1.5bk). One that has left already is passed over.
+fn bury(state: &mut GameState, ids: &[ObjectId]) -> bool {
+    for &id in ids {
+        state.put_into_graveyard_dying(id, DeathKind::Other, MoveCause::StateBasedAction);
+    }
+    !ids.is_empty()
+}
+
 /// A rule the pass applies, in the order it applies them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Rule {
@@ -137,10 +192,11 @@ enum Rule {
     /// 704.3), so a creature that dies in this pass dies with the counters it
     /// has now, and what looks back at it sees both kinds (A1.5jc). Pairing
     /// them off changes no toughness, so the deaths are the same either way.
+    /// The two after it go before the counters for the same reason.
     CreatureDies,
-    CountersCancel,
     PlaneswalkerDies,
     Legends,
+    CountersCancel,
     /// After every rule before it that moves an object, so that a token
     /// they sent somewhere ceases to exist in the same pass. Its last-known
     /// information was stored by the move, so Dies / LeavesBattlefield
@@ -155,8 +211,8 @@ enum Rule {
 
 impl Rule {
     const ORDER: [Rule; 11] = [
-        Rule::LeavesCombat, Rule::CreatureDies, Rule::CountersCancel, Rule::PlaneswalkerDies,
-        Rule::Legends, Rule::CeasesToExist, Rule::ComesOff, Rule::AuraFallsOff, Rule::SagaEnds,
+        Rule::LeavesCombat, Rule::CreatureDies, Rule::PlaneswalkerDies, Rule::Legends,
+        Rule::CountersCancel, Rule::CeasesToExist, Rule::ComesOff, Rule::AuraFallsOff, Rule::SagaEnds,
         Rule::BattleDefeated, Rule::PlayerLoses,
     ];
 
@@ -177,19 +233,24 @@ impl Rule {
         }
     }
 
-    /// Do what it says to everything it applies to; `off` is what has to
-    /// come off and `falling` the Auras to put into a graveyard, as this
-    /// pass began. Did it apply to anything?
-    fn apply(self, state: &mut GameState, off: &[(ObjectId, ObjectId)], falling: &[ObjectId]) -> bool {
+    /// Do what it says to everything it applies to, as `check` has it or as
+    /// it finds it. Did it apply to anything?
+    fn apply(self, state: &mut GameState, check: &Check) -> bool {
         match self {
             Rule::LeavesCombat => remove_noncreatures_from_combat(state),
-            Rule::CreatureDies => check_creature_graveyard(state),
+            Rule::CreatureDies => {
+                for &(id, kind) in &check.creatures {
+                    // CR 614 — the death replacements apply before the move (A1.5bk).
+                    state.put_into_graveyard_dying(id, kind, MoveCause::StateBasedAction);
+                }
+                !check.creatures.is_empty()
+            }
             Rule::CountersCancel => annihilate_pt_counters(state),
-            Rule::PlaneswalkerDies => check_planeswalker_graveyard(state),
-            Rule::Legends => apply_legend_rule(state),
+            Rule::PlaneswalkerDies => bury(state, &check.planeswalkers),
+            Rule::Legends => bury(state, &check.legends),
             Rule::CeasesToExist => check_token_ceases_to_exist(state),
-            Rule::ComesOff => unattach(state, off),
-            Rule::AuraFallsOff => put_fallen_auras_into_graveyards(state, falling),
+            Rule::ComesOff => unattach(state, &check.off),
+            Rule::AuraFallsOff => put_fallen_auras_into_graveyards(state, &check.falling),
             Rule::SagaEnds => check_saga_sacrifice(state),
             Rule::BattleDefeated => check_battle_defeat(state),
             Rule::PlayerLoses => check_player_losses(state),
@@ -339,23 +400,13 @@ fn creature_dies(obj: &GameObject, now: &Characteristics) -> Option<DeathKind> {
         .then_some(DeathKind::Destruction)
 }
 
-fn check_creature_graveyard(state: &mut GameState) -> bool {
-    let mut to_kill: Vec<(ObjectId, DeathKind)> = state.objects.objects_in_zone(Zone::Battlefield)
+/// The creatures that die now, in id order.
+fn dying_creatures(state: &GameState) -> Vec<(ObjectId, DeathKind)> {
+    let mut dying: Vec<(ObjectId, DeathKind)> = state.objects.objects_in_zone(Zone::Battlefield)
         .filter_map(|obj| Some((obj.id, creature_dies(obj, &as_it_is(state, obj))?)))
         .collect();
-    if to_kill.is_empty() { return false; }
-    to_kill.sort_by_key(|&(id, _)| id);
-    // They die at once (CR 704.3): each one's last-known characteristics
-    // show the board before any of them moved (A1.5bp), so a lord's bonus
-    // is in the snapshot of a creature that dies beside it.
-    let dying: Vec<ObjectId> = to_kill.iter().map(|&(id, _)| id).collect();
-    state.departing_together(&dying, |state| {
-        for (id, kind) in to_kill {
-            // CR 614 — the death replacements apply before the move (A1.5bk).
-            state.put_into_graveyard_dying(id, kind, MoveCause::StateBasedAction);
-        }
-    });
-    true
+    dying.sort_by_key(|&(id, _)| id);
+    dying
 }
 
 // =============================================================================
@@ -391,18 +442,11 @@ fn planeswalker_dies(obj: &GameObject, now: &Characteristics) -> bool {
     now.types.is_planeswalker() && planeswalker_loyalty(obj) <= 0
 }
 
-fn check_planeswalker_graveyard(state: &mut GameState) -> bool {
-    let mut to_kill: Vec<ObjectId> = permanents(state, planeswalker_dies).collect();
-    if to_kill.is_empty() { return false; }
-    to_kill.sort();
-    for id in to_kill {
-        if state.objects.get(id).is_none() { continue; }
-        // Put into the graveyard by the rule: a death, so an exile-instead
-        // applies and no regeneration does (A1.5bk).
-        state.put_into_graveyard_dying(
-            id, crate::replacement::DeathKind::Other, MoveCause::StateBasedAction);
-    }
-    true
+/// The planeswalkers put into a graveyard now, in id order.
+fn dying_planeswalkers(state: &GameState) -> Vec<ObjectId> {
+    let mut dying: Vec<ObjectId> = permanents(state, planeswalker_dies).collect();
+    dying.sort_unstable();
+    dying
 }
 
 /// Current loyalty of a planeswalker object = Loyalty counter count.
@@ -428,55 +472,56 @@ fn planeswalker_loyalty(obj: &GameObject) -> i32 {
 /// with the same name, "that player chooses one of them, and the rest
 /// are put into their owners' graveyards."
 ///
-/// Push a [`ChoiceKind::PickCards`] for the first conflicting group
-/// found. Returns `true` to signal the SBA loop "something fired"; the
-/// outer loop bails out on the pending choice so the engine can yield.
-/// When the agent answers, [`apply_resolution_choice`] sacrifices the
-/// non-chosen copies and the SBA loop re-runs to pick up any remaining
-/// groups.
+/// Asks about the first such group ([`ChoiceKind::PickCards`]: which one to
+/// keep), leaving out what is `going` by the answers this check has had
+/// already. Did it ask? [`answer_legend_rule`] takes the answer and goes on.
 ///
-/// [`apply_resolution_choice`]: crate::engine
 /// [`ChoiceKind::PickCards`]: crate::actions::ChoiceKind
 ///
 /// [`legend`] says which permanents count as the same.
-fn apply_legend_rule(state: &mut GameState) -> bool {
+fn ask_legend_rule(state: &mut GameState, going: &[ObjectId]) -> bool {
     use std::collections::BTreeMap;
 
-    // The legend rule posts an agent choice, and pending_choice is a
-    // single slot — if a RESOLVER's choice is already pending when this
-    // pass runs (a tutor that put a second same-name legendary onto the
-    // battlefield mid-sequence; found by the random-game harness),
-    // defer: the conflict is re-detected on the post-answer SBA pass.
-    // The rest of the SBA pass (deaths, losses, game result) must keep
-    // running, so the guard lives HERE, not at the pass entry.
-    if state.pending_choice.is_some() {
-        return false;
-    }
+    // `pending_choice` is a single slot: if a resolver's choice is already
+    // pending when this pass runs (a tutor that put a second same-name
+    // legendary onto the battlefield mid-sequence; found by the random-game
+    // harness), the question waits for the pass after that answer. Deaths
+    // don't.
+    if state.pending_choice.is_some() { return false; }
 
-    // Canonical iteration: sort by (controller, name) so the group we
-    // push is deterministic across runs.
+    // Sorted by (controller, name), so which group comes first is the same
+    // on every run.
     let mut groups: BTreeMap<(PlayerId, SmallString), Vec<ObjectId>> = BTreeMap::new();
     for obj in state.objects.objects_in_zone(Zone::Battlefield) {
+        if going.contains(&obj.id) { continue; }
         if let Some(key) = legend(obj, &as_it_is(state, obj)) { groups.entry(key).or_default().push(obj.id); }
     }
-
-    for ((controller, _name), mut ids) in groups {
-        if ids.len() < 2 { continue; }
-        ids.sort();
-        // Push the choice: pick exactly one id to keep. The handler
-        // sacrifices the rest.
-        state.push_pending_choice(
-            controller,
-            crate::actions::ChoiceContext::Sba,
-            crate::actions::ChoiceKind::PickCards {
-                candidates: ids,
-                min: 1,
-                max: 1,
-            },
-        );
-        return true;
+    let Some(((controller, _), mut ids)) = groups.into_iter().find(|(_, ids)| ids.len() >= 2)
+        else { return false };
+    ids.sort_unstable();
+    state.push_pending_choice(
+        controller,
+        crate::actions::ChoiceContext::Sba,
+        crate::actions::ChoiceKind::PickCards { candidates: ids, min: 1, max: 1 },
+    );
+    if !going.is_empty() {
+        state.pending_choice_follow_up =
+            Some(crate::actions::ChoiceFollowUp::LegendRule { going: going.to_vec() });
     }
-    false
+    true
+}
+
+/// The legend rule's question is answered: of `candidates`, `kept` stays.
+/// Go on with the check that asked it, with the next question or, after the
+/// last one, with everything the check does.
+pub(crate) fn answer_legend_rule(state: &mut GameState, candidates: &[ObjectId], kept: &[ObjectId]) {
+    let mut going = match state.pending_choice_follow_up.take() {
+        None => Vec::new(),
+        Some(crate::actions::ChoiceFollowUp::LegendRule { going }) => going,
+        Some(other) => panic!("the legend rule's question: unexpected follow-up {other:?}"),
+    };
+    going.extend(candidates.iter().copied().filter(|id| !kept.contains(id)));
+    apply_state_based_actions_pass(state, going);
 }
 
 /// For a permanent that is legendary now, what no other may share with it:
