@@ -781,6 +781,18 @@ pub fn damage_dealt_to_this_turn(state: &GameState, id: ObjectId) -> u32 {
         .sum()
 }
 
+/// Damage the permanent `id` has dealt this turn, to anything ("if Chandra has
+/// dealt 3 or more damage this turn"). A permanent that left and came back is
+/// another one (CR 400.7).
+pub fn damage_dealt_by_this_turn(state: &GameState, id: ObjectId) -> u32 {
+    this_turn_events(state).iter()
+        .filter_map(|ev| match ev {
+            crate::events::GameEvent::DamageDealt { source, amount, .. } if *source == id => Some(*amount),
+            _ => None,
+        })
+        .sum()
+}
+
 /// Did the permanent `source` deal damage to `player` this turn?
 pub fn dealt_damage_to_player_this_turn(state: &GameState, source: ObjectId, player: PlayerId) -> bool {
     this_turn_events(state).iter().any(|ev| matches!(ev,
