@@ -3,21 +3,20 @@
 //! Bloodsoaked Champion — `{B}` 2/1 Human Warrior.
 //! "This creature can't block."
 //! "Raid — {1}{B}: Return this card from your graveyard to the battlefield.
-//!  Activate only if you attacked this turn." — graveyard-activated; the
-//!  return-to-battlefield is wired, but the "only if you attacked this turn"
-//!  Raid timing restriction has no permitted condition helper (GAP).
+//!  Activate only if you attacked this turn."
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::conditions;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Bloodsoaked Champion");
@@ -52,8 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Raid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),
-                    // GAP: "Activate only if you attacked this turn" (Raid)
-                    // has no permitted activation_condition helper.
+                    activation_condition: Some(raid),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -62,15 +60,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: return_self,
+                effect: return_from_graveyard,
             }),
     )
 }
 
-fn return_self(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn raid(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    conditions::you_attacked_this_turn(state, you)
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

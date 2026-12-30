@@ -6,13 +6,15 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::{conditions, script};
+use arcana_core::targets::ControllerConstraint;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cleaving Reaper");
@@ -40,10 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Pay 3 life: Return this card from your graveyard to your hand. Activate only if you had an Angel or Berserker enter the battlefield under your control this turn.".into(),
                 cost: ActivationCost {
                     life: 3,
-                    // GAP: "Activate only if you had an Angel or Berserker enter the
-                    //   battlefield under your control this turn" — no documented
-                    //   activation_condition predicate for "a creature of subtype X
-                    //   entered under your control this turn".
+                    activation_condition: Some(an_angel_or_berserker_entered),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -52,11 +51,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: return_self_to_hand,
+                effect: return_from_graveyard,
             }),
     )
 }
 
-fn return_self_to_hand(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+fn an_angel_or_berserker_entered(state: &GameState, _source: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
+    ["Angel", "Berserker"].iter().any(|subtype| conditions::entered_this_turn(
+        state, you, &script::subtype_filter(reg, subtype).controlled_by(ControllerConstraint::You)))
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToHand { target: ctx.source }]
 }

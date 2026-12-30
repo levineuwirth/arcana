@@ -59,7 +59,6 @@ scenarios/cards/agoraphobia.yaml	return-ability-works-only-on-battlefield	fail	u
 scenarios/cards/agoraphobia.yaml	returning-before-combat-damage-assigned-removes-debuff	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "agora", targets: None, pay: None, x: None })
 scenarios/cards/agoraphobia.yaml	returning-in-combat-damage-step-is-after-damage-is-dealt	fail	untriaged	step 4 activate: refused a legal move: Activate(Play { card: "agora", targets: None, pay: None, x: None })
 scenarios/cards/ajanis-pridemate.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; pridemate counters is {}, not +1/+1: 1
-scenarios/cards/ajanis-pridemate.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/akroma-angel-of-fury.yaml	face-down-akroma-can-be-countered	unsupported	adapter	cast.using
 scenarios/cards/akroma-angel-of-fury.yaml	face-up-akroma-not-countered-and-counterspell-additional-effects-happen	partial	adapter	object.face_down
 scenarios/cards/alesha-who-laughs-at-fate.yaml	only-creature-cards-small-enough	fail	untriaged	step 2 expect: 1 on the stack, not 0
@@ -125,7 +124,6 @@ scenarios/cards/arc-lightning.yaml	some-targets-illegal-keeps-original-division	
 scenarios/cards/arcane-epiphany.yaml	stacks-with-archmage-cost-reduction	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "epiphany", targets: None, pay: None, x: None })
 scenarios/cards/arcane-melee.yaml	additional-costs-and-cost-increases-applied-before-reduction	unsupported	adapter	cast.kicked
 scenarios/cards/arcane-melee.yaml	reduces-alternative-costs	unsupported	adapter	cast.using
-scenarios/cards/archangel-of-thune.yaml	single-lifelinker-damaging-multiple-recipients-triggers-once	fail	untriaged	step 3 expect: 3 on the stack, not 1
 scenarios/cards/archfiend-of-sorrows.yaml	exile-and-return-clears-unearth-effects-on-archfiend	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "archfiend", targets: None, pay: Some(["s1", "s2", "s3", "s4", "s5"]), x: None })
 scenarios/cards/archfiend-of-sorrows.yaml	unearthed-archfiend-exiled-instead-of-bounced-or-destroyed	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "archfiend_a", targets: None, pay: Some(["s1", "s2", "s3", "s4", "s5"]), x: None })
 scenarios/cards/archmage-of-runes.yaml	copying-a-spell-does-not-trigger	unsupported	adapter	step 4 pass_until: label keep
@@ -254,7 +252,6 @@ scenarios/cards/blistercoil-weird.yaml	copying-instant-on-stack-does-not-trigger
 scenarios/cards/blizzard-specter.yaml	first-mode-permanent-chosen-on-resolution-not-on-trigger	fail	untriaged	step 10 expect: cutthroat zone is battlefield, not hand
 scenarios/cards/blizzard-specter.yaml	mode-chosen-on-stack-and-second-mode-legal-with-empty-hand	partial	untriaged	never asked for mode
 scenarios/cards/blood-researcher.yaml	single-lifegain-event-triggers-once-regardless-of-amount	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
-scenarios/cards/blood-researcher.yaml	single-lifelinker-multiple-blockers-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/blood-researcher.yaml	single-lifelinker-trample-blocker-and-planeswalker-triggers-once	fail	untriaged	step 2 pass_until: refused the damage [("cub", [("bob_cub", 2), ("ajani", 2)])]
 scenarios/cards/bloodbriar.yaml	ability-is-triggered-not-activated	partial	untriaged	refused for want of any activated ability
 scenarios/cards/bloodghast.yaml	landfall-triggers-only-when-already-in-graveyard	partial	untriaged	never asked for may
@@ -264,8 +261,6 @@ scenarios/cards/bloodhaze-wolverine.yaml	first-strike-gained-after-first-strike-
 scenarios/cards/bloodlord-of-vaasgoth.yaml	multiple-instances-of-bloodthirst-are-cumulative	fail	untriaged	step 10 expect: vampire counters is {PlusOnePlusOne: 1}, not +1/+1: 4; vampire power is Some(4), not 7; vampire toughness is Some(2), not 5
 scenarios/cards/bloodshot-trainee.yaml	deals-damage-even-if-power-drops-below-four-before-resolution	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "trainee", targets: Some(["turtle"]), pay: None, x: None })
 scenarios/cards/bloodthirsty-aerialist.yaml	multi-life-and-for-each-events-trigger-once-each	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
-scenarios/cards/bloodthirsty-aerialist.yaml	single-lifelink-trampler-damaging-blocker-and-player-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
-scenarios/cards/bloodthirsty-aerialist.yaml	single-lifelinker-blocked-by-two-creatures-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/bloodthirsty-conqueror.yaml	opponent-loses-life-directly-gains-that-much	fail	untriaged	step 3 expect: bob has 20 life, not 15; 0 on the stack, not 1
 scenarios/cards/bloodthirsty-conqueror.yaml	opponent-paying-life-triggers-life-gain	fail	untriaged	step 2 expect: 1 on the stack, not 2
 scenarios/cards/bloodtithe-collector.yaml	opponent-paying-life-counts-as-losing-life	fail	untriaged	step 3 expect: bob has 20 life, not 18
@@ -377,7 +372,6 @@ scenarios/cards/celestial-crusader.yaml	damage-removed-at-cleanup-survives-crusa
 scenarios/cards/celestial-crusader.yaml	nonlethal-damage-becomes-lethal-when-crusader-leaves-same-turn	fail	untriaged	step 0 expect: lions power is Some(2), not 3; lions toughness is Some(1), not 2
 scenarios/cards/celestial-purge.yaml	cannot-target-swamp-or-mountain-but-exiles-black-or-red-permanents	fail	untriaged	step 4 cast: refused a legal move: Cast(Play { card: "purge_a", targets: Some(["vampire"]), pay: Some(["p1", "p2"]), x: None })
 scenarios/cards/celestial-unicorn.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; unicorn counters is {}, not +1/+1: 1; unicorn power is Some(3), not 4; unicorn toughness is Some(2), not 3
-scenarios/cards/celestial-unicorn.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/cemetery-reaper.yaml	pumps-all-other-zombies-you-control-not-just-own-tokens	fail	untriaged	step 0 expect: ghoul power is Some(2), not 3; ghoul toughness is Some(2), not 3; liliana_zombie power is Some(2), not 3; liliana_zombie toughness is Some(2), no
 scenarios/cards/cemetery-recruitment.yaml	returns-zombie-creature-and-draws-a-card	fail	untriaged	step 2 expect: top_card zone is library, not hand; alice's hand has 1 cards, not 2; alice's hand: top_card breaks includes
 scenarios/cards/cenns-tactician.yaml	extra-counters-beyond-first-do-not-grant-additional-blocks	unsupported	adapter	block: one creature blocks several
@@ -669,9 +663,7 @@ scenarios/cards/dreadwing-scavenger.yaml	threshold-active-at-seven-cards-gives-b
 scenarios/cards/dream-stalker.yaml	does-not-target-chosen-on-resolution-and-bypasses-protection	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "unsummon", targets: Some(["progenitus"]), pay: Some(["i3"]), x: None })
 scenarios/cards/dream-stalker.yaml	may-return-dream-stalker-itself	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/drifting-djinn.yaml	decline-to-pay-when-no-longer-controlled-on-resolution	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "confiscate", targets: Some(["djinn"]), pay: None, x: None })
-scenarios/cards/drogskol-reaver.yaml	attacking-with-trample-triggers-in-both-steps	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/drogskol-reaver.yaml	four-life-event-draws-one-card	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
-scenarios/cards/drogskol-reaver.yaml	one-lifelinker-multiple-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/drover-of-the-mighty.yaml	combat-damage-becomes-lethal-when-dinosaur-leaves-same-turn	fail	untriaged	step 0 expect: drover power is Some(1), not 3; drover toughness is Some(1), not 3
 scenarios/cards/drover-of-the-mighty.yaml	survives-losing-dinosaur-after-cleanup-removes-damage	fail	untriaged	step 3 expect: cub zone is battlefield, not graveyard; drover zone is graveyard, not battlefield; drover power is Some(1), not 3; drover toughness is Some(1), n
 scenarios/cards/dryad-militant.yaml	discarded-instant-into-exile-still-triggers-discard-abilities	fail	card	GAP in fdn/dryad_militant.rs: no exile replacement
@@ -742,8 +734,6 @@ scenarios/cards/entangling-vines.yaml	untapping-enchanted-creature-sends-vines-t
 scenarios/cards/epharas-enlightenment.yaml	etb-trigger-uses-last-known-information-when-aura-leaves-battlefield	fail	untriaged	step 3 expect: cub lacks flying
 scenarios/cards/epharas-enlightenment.yaml	last-ability-triggers-only-on-battlefield-and-returns-when-chosen	fail	untriaged	step 13 expect: enlightenment_bf zone is hand, not battlefield; enlightenment_bf attached_to is None, not cub; cub lacks flying
 scenarios/cards/epic-confrontation.yaml	own-target-illegal-no-pump-and-no-fight	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "confiscate", targets: Some(["cub"]), pay: None, x: None })
-scenarios/cards/epicure-of-blood.yaml	one-lifelinker-blocked-by-two-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
-scenarios/cards/epicure-of-blood.yaml	one-lifelinker-trampling-blocker-and-player-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/epicure-of-blood.yaml	triggers-once-per-lifegain-event-regardless-of-amount	fail	untriaged	step 12 expect: alice has 21 life, not 25; 0 on the stack, not 1
 scenarios/cards/erkenbrand-lord-of-westfold.yaml	creature-entering-before-trigger-resolves-is-affected	fail	untriaged	step 7 expect: 3 on the stack, not 2
 scenarios/cards/erkenbrand-lord-of-westfold.yaml	creatures-entering-or-gained-after-resolution-are-not-affected	fail	untriaged	step 9 expect: cub_b power is Some(3), not 2; erkenbrand power is Some(5), not 4; cub_a power is Some(4), not 3
@@ -766,7 +756,6 @@ scenarios/cards/excavation-elephant.yaml	kicked-triggers-and-returns-artifact-ca
 scenarios/cards/exemplar-of-light.yaml	counter-from-other-source-triggers-draw-once-for-two-counters	fail	untriaged	step 6 expect: exemplar counters is {}, not +1/+1: 2; exemplar power is Some(3), not 5; exemplar toughness is Some(3), not 5; 0 on the stack, not 1
 scenarios/cards/exemplar-of-light.yaml	non-plus-one-counter-does-not-trigger-draw	fail	untriaged	step 3 expect: exemplar counters is {Stun: 1}, not stun: 2
 scenarios/cards/exemplar-of-light.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; alice's hand has 0 cards, not 1; exemplar counters is {}, not +1/+1: 1; exemplar power is Some(3), not 4; exemplar tou
-scenarios/cards/exemplar-of-light.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/exemplar-of-light.yaml	opponent-putting-counter-does-not-trigger-draw	fail	untriaged	step 4 expect: 1 on the stack, not 0
 scenarios/cards/expedition-map.yaml	can-find-nonbasic-land	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/expedition-map.yaml	cannot-find-more-than-one-land	partial	adapter	object.shown_to, object.visible_to
@@ -811,7 +800,6 @@ scenarios/cards/feed-the-swarm.yaml	x-in-mana-cost-is-zero-on-battlefield	fail	u
 scenarios/cards/festering-thicket.yaml	counts-as-swamp-and-forest-but-is-nonbasic	unsupported	adapter	activate.mana
 scenarios/cards/fiendish-panda.yaml	cannot-target-higher-mv-or-noncreature	fail	untriaged	step 4 expect: 1 on the stack, not 0
 scenarios/cards/fiendish-panda.yaml	one-event-one-counter-four-life	fail	untriaged	step 2 expect: alice has 20 life, not 24; panda counters is {}, not +1/+1: 1; panda power is Some(3), not 4; panda toughness is Some(2), not 3
-scenarios/cards/fiendish-panda.yaml	one-lifelinker-multiple-blockers-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/fiendish-panda.yaml	uses-last-known-power-when-reduced	fail	untriaged	step 3 pass: accepted targets ["goblin"] for panda
 scenarios/cards/fierce-empath.yaml	declining-search-skips-shuffle	fail	untriaged	step 2 expect: alice's library: goblin breaks top; alice's library: ceratops breaks top
 scenarios/cards/fierce-empath.yaml	finds-mana-value-above-six-and-cannot-pick-two	partial	adapter	object.shown_to, object.visible_to
@@ -959,8 +947,6 @@ scenarios/cards/ghost-quarter.yaml	indestructible-land-still-lets-controller-sea
 scenarios/cards/ghostly-wings.yaml	multiple-activations-discard-multiple-cards-only-first-has-effect	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
 scenarios/cards/ghostly-wings.yaml	only-auras-controller-can-activate-and-aura-goes-to-owners-graveyard	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
 scenarios/cards/ghostly-wings.yaml	wings-leaves-before-resolution-still-returns-enchanted-creature	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
-scenarios/cards/ghoulsteed.yaml	activates-from-own-graveyard-and-not-opponents-graveyard	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "ghoul", targets: None, pay: None, x: None })
-scenarios/cards/ghoulsteed.yaml	cannot-activate-from-battlefield-hand-or-exile	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "ghoul_bf", targets: None, pay: None, x: None })
 scenarios/cards/giant-cindermaw.yaml	ability-effects-after-life-gain-still-happen	fail	untriaged	step 2 expect: alice has 21 life, not 20
 scenarios/cards/giant-cindermaw.yaml	controller-cannot-gain-life-and-triggers-do-not-fire	fail	untriaged	step 2 expect: alice has 22 life, not 20; 1 on the stack, not 0
 scenarios/cards/giant-cindermaw.yaml	opponent-cannot-gain-life	partial	untriaged	never asked for mode
@@ -1234,7 +1220,6 @@ scenarios/cards/kalonian-hydra.yaml	doubling-counters-interacts-with-doubling-se
 scenarios/cards/kalonian-hydra.yaml	doubling-counters-triggers-put-counters-watcher	fail	untriaged	step 4 expect: hydra counters is {PlusOnePlusOne: 4}, not +1/+1: 8; hydra power is Some(4), not 8; hydra toughness is Some(4), not 8; scourge counters is {PlusO
 scenarios/cards/kami-of-the-crescent-moon.yaml	triggers-after-normal-draw-for-both-players	fail	untriaged	step 10 expect: lions zone is hand, not library
 scenarios/cards/kangees-lieutenant.yaml	losing-flying-before-vs-after-resolution	fail	untriaged	step 6 expect: angel_before power is Some(2), not 1; angel_before toughness is Some(3), not 1; angel_before has flying; 2 on the stack, not 1
-scenarios/cards/karlov-of-the-ghost-council.yaml	one-lifelink-creature-damaging-multiple-blockers-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/karlov-of-the-ghost-council.yaml	triggers-once-per-lifegain-event-regardless-of-amount	fail	untriaged	step 12 expect: alice has 21 life, not 25; 0 on the stack, not 1
 scenarios/cards/kavu-aggressor.yaml	kicked-enters-with-counter	unsupported	adapter	cast.kicked
 scenarios/cards/kavu-monarch.yaml	gives-itself-trample-but-not-a-counter-on-entry	fail	untriaged	step 3 expect: monarch_a lacks trample
@@ -1413,7 +1398,6 @@ scenarios/cards/mana-breach.yaml	trigger-controlled-by-mana-breach-controller-ap
 scenarios/cards/manticore-of-the-gauntlet.yaml	removed-from-stack-when-no-legal-opponent-or-planeswalker	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/manticore-of-the-gauntlet.yaml	second-target-illegal-still-puts-counter	fail	untriaged	step 2 pass: refused targets ["cub", "ajani"] for manticore
 scenarios/cards/marauding-blight-priest.yaml	one-event-one-loss-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; bob has 20 life, not 19
-scenarios/cards/marauding-blight-priest.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/marauding-blight-priest.yaml	prevented-life-gain-does-not-trigger	fail	untriaged	step 6 expect: 1 on the stack, not 0; alice has 21 life, not 20
 scenarios/cards/mark-of-fury.yaml	does-not-return-if-destroyed-in-response-to-end-step-trigger	fail	untriaged	step 1 expect: 0 on the stack, not 1
 scenarios/cards/mark-of-fury.yaml	returns-to-owners-hand-when-still-on-battlefield-at-end-step	fail	untriaged	step 1 expect: 0 on the stack, not 1
@@ -1488,8 +1472,6 @@ scenarios/cards/mindsparker.yaml	triggers-on-opponents-white-instant-and-sorcery
 scenarios/cards/mindwhip-sliver.yaml	enters-trigger-prevents-immediate-activation-of-new-sliver	unsupported	adapter	activate.from
 scenarios/cards/mindwhip-sliver.yaml	newly-cast-sliver-can-activate-immediately-before-removal	unsupported	adapter	activate.from
 scenarios/cards/minion-reflector.yaml	does-not-copy-counters-or-noncopy-modifications	fail	untriaged	step 14 expect: cub power is Some(6), not 5; cub toughness is Some(6), not 5; cub colors is [green], not [black]; cub subtypes is [Bear], not [Skeleton]; 2 on t
-scenarios/cards/minwu-white-mage.yaml	one-lifelink-trampler-damaging-blocker-and-player-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
-scenarios/cards/minwu-white-mage.yaml	one-lifelinker-damaging-two-blockers-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/minwu-white-mage.yaml	triggers-once-per-event-whether-one-life-or-more	fail	untriaged	step 12 expect: alice has 21 life, not 25; 0 on the stack, not 1
 scenarios/cards/miraculous-recovery.yaml	etb-trigger-resolves-after-counter-is-placed	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/miraculous-recovery.yaml	etb-triggers-evaluate-before-counter-is-placed	fail	engine	A1.5bs: uma/miraculous_recovery.rs AddCounters targets retired graveyard id after ReturnFromGraveyardToBattlefield
@@ -1501,7 +1483,6 @@ scenarios/cards/mist-syndicate-naga.yaml	copy-takes-copy-effects-into-account	fa
 scenarios/cards/mist-syndicate-naga.yaml	leaves-battlefield-before-trigger-resolves-uses-last-known-copiable-values	fail	untriaged	step 4 expect: nothing fits copy_a: token: true, name: Mist-Syndicate Naga, controller: alice; tokens without a label: []
 scenarios/cards/mistveil-plains.yaml	lands-including-plains-are-colorless-and-do-not-count-as-white	fail	untriaged	step 1 illegal: accepted an illegal move: Activate(Play { card: "mistveil", targets: Some(["cub"]), pay: Some(["p1"]), x: None })
 scenarios/cards/mj-rising-star.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 6 expect: alice has 20 life, not 24; 0 on the stack, not 1
-scenarios/cards/mj-rising-star.yaml	one-lifelinker-several-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/mocking-sprite.yaml	reduces-generic-additional-cost	unsupported	adapter	cast.kicked
 scenarios/cards/mold-adder.yaml	blue-and-black-spell-triggers-only-once	partial	untriaged	never asked for may
 scenarios/cards/mold-adder.yaml	may-decline-the-counter	fail	untriaged	step 1 expect: 1 on the stack, not 2
@@ -1572,7 +1553,6 @@ scenarios/cards/necroduality.yaml	token-copies-printed-values-not-tapped-counter
 scenarios/cards/necroduality.yaml	token-copy-triggers-enters-and-applies-enters-with	fail	untriaged	step 13 expect: mob counters is {}, not +1/+1: 2; mob power is Some(2), not 4; mob toughness is Some(0), not 2
 scenarios/cards/necromancers-familiar.yaml	can-activate-while-already-tapped	fail	untriaged	step 2 expect: familiar lacks lifelink
 scenarios/cards/necropolis-regent.yaml	surviving-trampling-creature-gets-counters-for-player-damage-only	fail	untriaged	step 5 expect: pathwarden counters is {}, not +1/+1: 3; pathwarden power is Some(5), not 8; pathwarden toughness is Some(4), not 7
-scenarios/cards/neelix-moral-support.yaml	one-lifelinker-dealing-damage-to-multiple-blockers-triggers-once	fail	engine	combat lifelink emits one LifeGained event per blocker instead of one per source (CR 702.15b)
 scenarios/cards/negate.yaml	uncounterable-noncreature-spell-still-resolves	fail	untriaged	step 4 expect: alice has 20 life, not 18
 scenarios/cards/neheb-the-worthy.yaml	combat-damage-trigger-discards-simultaneously-and-enables-buff	fail	untriaged	step 5 expect: neheb power is Some(2), not 4
 scenarios/cards/neheb-the-worthy.yaml	empty-hand-pumps-neheb-and-still-makes-opponent-discard	fail	untriaged	step 0 expect: neheb power is Some(2), not 4
@@ -1938,7 +1918,6 @@ scenarios/cards/scaretiller.yaml	triggered-not-activated-attacking-taps-and-trig
 scenarios/cards/schema-thief.yaml	copies-artifact-token-original-characteristics	unsupported	adapter	activate.mana
 scenarios/cards/schema-thief.yaml	copies-token-copy-preserving-copy-exceptions	fail	untriaged	step 6 expect: nothing fits bob_copy: token: true, name: Juggernaut, controller: bob; tokens without a label: []
 scenarios/cards/scion-of-opulence.yaml	exiled-land-obeys-main-phase-empty-stack-and-land-play-limit	fail	untriaged	step 15 play_land: refused a legal move: PlayLand("exiled_forest")
-scenarios/cards/scion-of-the-swarm.yaml	single-lifelink-creature-damaging-multiple-blockers-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/scion-of-the-swarm.yaml	triggers-once-per-lifegain-event-regardless-of-amount	fail	untriaged	step 12 expect: alice has 21 life, not 25; 0 on the stack, not 1
 scenarios/cards/scion-of-ugin.yaml	colorless-not-monocolored-and-not-artifact	fail	untriaged	step 2 illegal: accepted an illegal move: Cast(Play { card: "price", targets: Some(["scion"]), pay: Some(["s1", "s2"]), x: None })
 scenarios/cards/scorching-dragonfire.yaml	applies-even-when-damage-is-prevented	fail	untriaged	step 5 expect: cub zone is graveyard, not exile; bob's graveyard has 1 cards, not 0
@@ -2086,7 +2065,6 @@ scenarios/cards/soul-strike-technique.yaml	turn-face-up-preserves-tapped-status-
 scenarios/cards/souls-fire.yaml	source-creature-stolen-in-response-deals-no-damage	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "employ", targets: Some(["soldier"]), pay: None, x: None })
 scenarios/cards/soulstone-sanctuary.yaml	has-all-creature-types	fail	untriaged	step 2 expect: sanctuary subtypes is [], without Angel; sanctuary power is Some(3), not 5; sanctuary toughness is Some(3), not 5; sanctuary lacks lifelink
 scenarios/cards/south-wind-avatar.yaml	single-lifegain-event-triggers-once-for-1-or-4-life	fail	untriaged	step 13 expect: alice has 21 life, not 25; 0 on the stack, not 1
-scenarios/cards/south-wind-avatar.yaml	single-lifelinker-damaging-multiple-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/sparkcaster.yaml	stack-damage-trigger-above-return-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/sparkcaster.yaml	stack-return-trigger-above-damage-trigger	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/spawn-gang-commander.yaml	cast-trigger-resolves-before-commander	fail	untriaged	step 6 activate: refused a legal move: Activate(Play { card: "spawn", targets: None, pay: None, x: None })
@@ -2380,7 +2358,6 @@ scenarios/cards/twinblade-paladin.yaml	double-strike-turns-on-at-twenty-five-lif
 scenarios/cards/twinblade-paladin.yaml	gains-double-strike-during-first-strike-damage-deals-only-regular	fail	untriaged	step 2 expect: bob has 14 life, not 15; alice has 29 life, not 28; paladin lacks double strike
 scenarios/cards/twinblade-paladin.yaml	gains-double-strike-during-regular-damage-no-extra-step	fail	untriaged	step 2 expect: paladin lacks double strike
 scenarios/cards/twinblade-paladin.yaml	one-event-one-counter-whatever-the-amount	fail	untriaged	step 2 expect: alice has 20 life, not 24; paladin counters is {}, not +1/+1: 1; paladin power is Some(3), not 4; paladin toughness is Some(3), not 4
-scenarios/cards/twinblade-paladin.yaml	one-lifelinker-multiple-recipients-triggers-once	fail	untriaged	step 3 expect: 2 on the stack, not 1
 scenarios/cards/twisted-abomination.yaml	swampcycling-searches-without-drawing-finds-nonbasic-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/ultima.yaml	destroys-artifacts-and-creatures-ceases-death-triggers-and-ends-turn	fail	untriaged	step 9 expect: ultima zone is graveyard, not exile; ooze power is Some(5), not 2; ooze toughness is Some(5), not 2; ooze damage is 2, not 0; 3 on the stack, not
 scenarios/cards/ultima.yaml	exiles-uncounterable-spell-from-stack	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "ultima", targets: None, pay: None, x: None })
@@ -2469,7 +2446,6 @@ scenarios/cards/vile-entomber.yaml	search-for-a-card-is-mandatory	fail	untriaged
 scenarios/cards/vineshaper-mystic.yaml	can-target-itself-and-another-merfolk-but-not-same-twice	prompt	untriaged	step 4 pass_until: ChooseTargets asked of alice
 scenarios/cards/vineshaper-prodigy.yaml	kicked-triggers-and-looks-at-top-three	unsupported	adapter	cast.kicked
 scenarios/cards/vineshaper-prodigy.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/cards/vineweft.yaml	return-ability-only-activatable-from-your-graveyard	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "vw_gy", targets: None, pay: None, x: None })
 scenarios/cards/viridian-corrupter.yaml	enters-with-no-artifacts-trigger-removed-from-stack	partial	adapter	object.has
 scenarios/cards/visage-bandit.yaml	copied-enters-trigger-and-enters-with-abilities-work	fail	untriaged	step 3 expect: bandit_a name is "Visage Bandit", not Helpful Hunter; bandit_a subtypes is [Rogue, Shapeshifter], not [Cat, Rogue, Shapeshifter]; bandit_a colors
 scenarios/cards/visage-bandit.yaml	copying-a-token-copies-original-characteristics-and-stays-nontoken	fail	untriaged	step 5 expect: bandit name is "Visage Bandit", not Zombie Token; bandit subtypes is [Rogue, Shapeshifter], not [Rogue, Shapeshifter, Zombie]; bandit colors is [
@@ -2491,7 +2467,6 @@ scenarios/cards/vivien-reid.yaml	plus-one-may-decline-even-with-matches	partial	
 scenarios/cards/vivien-reid.yaml	plus-one-puts-creature-in-hand-and-bottoms-rest	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vivien-reid.yaml	plus-one-puts-land-in-hand	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vivien-reid.yaml	plus-one-with-no-creatures-or-lands-in-top-four	partial	adapter	object.shown_to, object.visible_to
-scenarios/cards/viviens-jaguar.yaml	simultaneous-lethal-combat-damage-prevents-graveyard-activation	fail	untriaged	step 5 illegal: accepted an illegal move: Activate(Play { card: "jaguar", targets: None, pay: None, x: None })
 scenarios/cards/vizier-of-the-menagerie.yaml	can-look-at-top-card-without-priority-and-without-stack	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vizier-of-the-menagerie.yaml	cannot-cast-noncreature-spell-from-top-of-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vizier-of-the-menagerie.yaml	cannot-play-land-from-top-of-library	partial	adapter	object.shown_to, object.visible_to
@@ -2929,7 +2904,6 @@ scenarios/core/layers.yaml	multi-layer-effects-interleave-layer-by-layer	fail	ca
 scenarios/core/layers.yaml	resolved-spell-rules-part-does-not-lock-in	fail	card	GAP in fdn/joraga_invocation.rs: "must be blocked if able" is left out; the engine has no such requirement (CR 509.1c)
 scenarios/core/layers.yaml	separate-color-anthem-abilities-are-cumulative-on-multicolored-creature	fail	card	GAP in fdn/wilt_leaf_liege.rs: the two anthems are left out
 scenarios/core/lifegain-triggers.yaml	single-lifegain-event-triggers-once-regardless-of-amount	fail	card	GAP in fdn/apothecary_stomper.rs: the modal enters trigger does nothing
-scenarios/core/lifegain-triggers.yaml	single-lifelink-creature-damaging-multiple-blockers-triggers-once	fail	engine	A1.5fv: combat lifelink gains life once per creature damaged, not once per source (CR 702.15b)
 scenarios/core/lifegain-triggers.yaml	single-lifelink-trampler-damaging-blocker-and-planeswalker-triggers-once	fail	adapter	the runner reads damage that tramples over only for a player, not for an attacked planeswalker (game.rs)
 scenarios/core/look-top-library.yaml	cast-from-top-flash-creature-on-opponents-turn	fail	card	GAP in fdn/vizier_of_the_menagerie.rs: casting from the top of the library is left out
 scenarios/core/look-top-library.yaml	cast-from-top-must-pay-additional-cost-and-obey-sorcery-timing	fail	card	GAP in fdn/vizier_of_the_menagerie.rs: casting from the top of the library is left out
@@ -3947,8 +3921,6 @@ scenarios/templates/triggers-5.yaml	coordinator-tapping-during-end-step-too-late
 scenarios/templates/triggers-5.yaml	ooze-black-noncreature-permanent-triggers-line-1-only	partial	untriaged	never asked for may
 scenarios/templates/triggers-5.yaml	ooze-green-permanent-triggers-line-2-only	partial	untriaged	never asked for may
 scenarios/templates/triggers-5.yaml	ooze-multicolored-black-green-permanent-triggers-both	partial	untriaged	never asked for may
-scenarios/templates/tv-blue.yaml	eternal-dragon-upkeep-return	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "dragon", targets: None, pay: None, x: None })
-scenarios/templates/tv-blue.yaml	eternal-dragon-wrong-upkeep-and-main	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "dragon", targets: None, pay: None, x: None })
 scenarios/templates/tv-blue.yaml	rainbow-efreet-phases-out-with-aura	fail	untriaged	step 5 expect: alice's battlefield has 2 cards, not 1; bob's battlefield has 3 cards, not 2
 scenarios/templates/tv-choices.yaml	draw-three-return-two-in-chosen-order	fail	untriaged	step 2 expect: alice's hand has 1 cards, not 2; alice's hand: first breaks includes; alice's hand: third breaks includes; alice's library: second breaks top; al
 scenarios/templates/tv-choices.yaml	exile-library-then-shuffle-hand	fail	untriaged	step 2 expect: bob's hand has 2 cards, not 0; bob's library: a breaks includes; bob's library: b breaks includes

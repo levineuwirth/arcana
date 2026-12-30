@@ -2,11 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Jungle Creeper — `{1}{B}{G}` 3/3 black/green Elemental.
 //! "{3}{B}{G}: Return this card from your graveyard to your hand."
-//! Activated from graveyard — using ActivationZone::Battlefield as approximation
-//! since graveyard activation zone is not directly supported.
-//! GAP: "Return this card from your graveyard to your hand" — self-zone-aware reanimate
-//! to hand from graveyard: using ReturnFromGraveyardToHand targeting self.
-//! GAP: ActivationZone::Graveyard not in catalog; using Battlefield as placeholder.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -38,25 +33,20 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{3}{B}{G}: Return this card from your graveyard to your hand.".into(),
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{3}{B}{G}").unwrap(),
+                    mana_cost: ManaCost::parse("{3}{B}{G}").expect("valid cost"),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                // GAP: should be ActivationZone::Graveyard; using Battlefield.
-                activation_zone: ActivationZone::Battlefield,
+                activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: return_self_to_hand,
+                effect: return_from_graveyard,
             }),
     )
 }
 
-fn return_self_to_hand(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToHand { target: ctx.source }]
 }

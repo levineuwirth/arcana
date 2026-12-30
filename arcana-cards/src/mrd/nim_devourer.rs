@@ -5,23 +5,17 @@
 //!  {B}{B}: Return this card from your graveyard to the battlefield, then
 //!  sacrifice a creature. Activate only during your upkeep."
 //!
-//! Both non-bones lines are GAP'd:
-//!  * The "+1/+0 for each artifact you control" line is a pure static
-//!    continuous ability (no trigger word, no cost) — not expressible.
-//!  * The graveyard activation "Return THIS card from your graveyard to the
-//!    battlefield" has no self-return-from-graveyard primitive (the catalog's
-//!    ReturnFromGraveyardToBattlefield needs a chosen target id; Reanimate is
-//!    filter-based and would return any creature, not necessarily this card),
-//!    and the "Activate only during your upkeep" timing restriction is not
-//!    expressible via the documented ActivationCost surface — so the whole
-//!    activated ability is omitted rather than emit an unfaithful one.
-//!
-//! Only the bones (name, cost, colors, type, P/T) are emitted.
+//! GAP: the "+1/+0 for each artifact you control" line is a pure static
+//! continuous ability (no trigger word, no cost) — not expressible.
 
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::registry::{ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardRegistry};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::effects::Effect;
+use arcana_core::state::GameState;
+use arcana_core::turn::Step;
+use arcana_core::targets::ObjectFilter;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Nim Devourer");
@@ -41,8 +35,33 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // GAP: static — "gets +1/+0 for each artifact you control" (pure static).
-    // GAP: activated — "{B}{B}: Return this card from your graveyard to the
-    // battlefield, then sacrifice a creature. Activate only during your
-    // upkeep." (no self-graveyard-return primitive + no upkeep-timing gate).
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(
+        CardDefinition::new(name, chars)
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{B}{B}: Return this card from your graveyard to the battlefield, then sacrifice a creature. Activate only during your upkeep.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{B}{B}").expect("valid cost"),
+                    activation_condition: Some(in_your_upkeep),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Graveyard,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: return_from_graveyard,
+            }),
+    )
+}
+
+fn in_your_upkeep(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    state.active_player() == you && state.turn.step == Step::Upkeep
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::ReturnFromGraveyardToBattlefield { target: ctx.source },
+        Effect::Sacrifice { player: ctx.controller, filter: ObjectFilter::creature(), count: 1 },
+    ]
 }

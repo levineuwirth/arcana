@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Ghoulsteed — `{4}{B}` 4/4 black Zombie Horse.
 //! `{2}{B}, Discard two cards: Return this card from your graveyard to the battlefield tapped.`
-//! GAP: ActivationCost has no "discard N cards" field; using mana only.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -13,6 +12,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::targets::ObjectFilter;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ghoulsteed");
@@ -35,28 +35,23 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
                 text: "{2}{B}, Discard two cards: Return this card from your graveyard to the battlefield tapped.".into(),
-                // GAP: no "discard N cards" cost field; using mana only as approximation
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}{B}").unwrap(),
+                    mana_cost: ManaCost::parse("{2}{B}").expect("valid cost"),
+                    discard_other: Some(ObjectFilter::default()),
+                    discard_other_count: 2,
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
+                activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: reanimate_self,
+                effect: return_from_graveyard,
             }),
     )
 }
 
-fn reanimate_self(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: self-reanimation from graveyard not expressible with activation_zone::Battlefield;
-    // this ability should activate from the graveyard (ActivationZone::Graveyard not available)
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() }]
 }
