@@ -3,18 +3,17 @@
 //! Fleshless Gladiator — `{1}{B}` 2/2 Phyrexian Skeleton.
 //! Corrupted — `{2}{B}: Return this card from your graveyard to the battlefield tapped.
 //! You lose 1 life. Activate only if an opponent has three or more poison counters.`
-//! GAP: ActivationZone::Graveyard not in catalog. GAP: "opponent has 3+ poison counters"
-//! precondition not checkable.
 
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::effects::Effect;
+use arcana_core::conditions;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Fleshless Gladiator");
@@ -36,29 +35,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_activated_ability(ActivatedAbilityDef {
-                text: "Corrupted — {2}{B}: Return this card from your graveyard to the battlefield tapped. You lose 1 life. Activate only if opponent has 3+ poison counters.".into(),
+                text: "Corrupted — {2}{B}: Return this card from your graveyard to the battlefield tapped. You lose 1 life. Activate only if an opponent has three or more poison counters.".into(),
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}{B}").unwrap(),
+                    mana_cost: ManaCost::parse("{2}{B}").expect("valid cost"),
+                    activation_condition: Some(corrupted),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
                 is_mana_ability: false,
                 is_loyalty_ability: false,
-                activation_zone: ActivationZone::Battlefield,
+                activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: corrupted_reanimate,
+                effect: return_from_graveyard,
             }),
     )
 }
 
-fn corrupted_reanimate(
-    _state: &GameState,
-    _ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
-    // GAP: ActivationZone::Graveyard not in catalog.
-    // GAP: "return from graveyard to battlefield tapped" — no self-reanimate Effect.
-    // GAP: "only if opponent has 3+ poison counters" — no poison counter check.
-    Vec::new()
+fn corrupted(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    conditions::an_opponent_has_poison(state, you, 3)
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![
+        Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: true, transformed: false, counters: Vec::new(), becomes: Vec::new() },
+        Effect::LoseLife { player: ctx.controller, amount: 1 },
+    ]
 }

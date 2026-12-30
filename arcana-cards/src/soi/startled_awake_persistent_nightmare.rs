@@ -4,8 +4,7 @@
 //!
 //! Front (Startled Awake — Sorcery): Target opponent mills thirteen cards.
 //! {3}{U}{U}: Put this card from your graveyard onto the battlefield transformed.
-//!   Activate only as a sorcery. (GAP — graveyard-cast/return-transformed activation
-//!   not expressible.)
+//!   Activate only as a sorcery.
 //! Back (Persistent Nightmare — Creature — Nightmare, 1/1): Skulk.
 //!   When this creature deals combat damage to a player, return it to its owner's hand.
 
@@ -13,7 +12,7 @@ use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
-use arcana_core::registry::{CardDefinition, CardRegistry, CardFace, SpellAbilityDef};
+use arcana_core::registry::{ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone, CardDefinition, CardFace, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetFilter, TargetRequirement};
@@ -53,9 +52,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         spell_ability: None,
     };
 
-    // GAP: "{3}{U}{U}: Put this card from your graveyard onto the battlefield
-    // transformed. Activate only as a sorcery." — graveyard-activated
-    // return-onto-battlefield-transformed is not expressible with the demonstrated API.
 
     reg.register(
         CardDefinition::new(name, chars)
@@ -80,7 +76,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            .with_trigger_face_gate(1, 1),
+            .with_trigger_face_gate(1, 1)
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "{3}{U}{U}: Put this card from your graveyard onto the battlefield transformed. Activate only as a sorcery.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{3}{U}{U}").expect("valid cost"),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Graveyard,
+                is_instant_speed: false,
+                face_gate: None,
+                effect: return_from_graveyard,
+            }),
     )
 }
 
@@ -99,4 +109,8 @@ fn mill_thirteen(_: &GameState, entry: &StackEntry, _: &CardRegistry) -> Vec<Eff
 
 fn return_self(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnToHand { target: trig.source }]
+}
+
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardAs { target: ctx.source, controller: None, tapped: false, transformed: true, counters: Vec::new(), becomes: Vec::new() }]
 }

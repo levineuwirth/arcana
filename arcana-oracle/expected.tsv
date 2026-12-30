@@ -947,8 +947,6 @@ scenarios/cards/ghost-quarter.yaml	indestructible-land-still-lets-controller-sea
 scenarios/cards/ghostly-wings.yaml	multiple-activations-discard-multiple-cards-only-first-has-effect	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
 scenarios/cards/ghostly-wings.yaml	only-auras-controller-can-activate-and-aura-goes-to-owners-graveyard	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
 scenarios/cards/ghostly-wings.yaml	wings-leaves-before-resolution-still-returns-enchanted-creature	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "wings", targets: None, pay: None, x: None })
-scenarios/cards/ghoulsteed.yaml	activates-from-own-graveyard-and-not-opponents-graveyard	fail	untriaged	step 3 activate: refused a legal move: Activate(Play { card: "ghoul", targets: None, pay: None, x: None })
-scenarios/cards/ghoulsteed.yaml	cannot-activate-from-battlefield-hand-or-exile	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "ghoul_bf", targets: None, pay: None, x: None })
 scenarios/cards/giant-cindermaw.yaml	ability-effects-after-life-gain-still-happen	fail	untriaged	step 2 expect: alice has 21 life, not 20
 scenarios/cards/giant-cindermaw.yaml	controller-cannot-gain-life-and-triggers-do-not-fire	fail	untriaged	step 2 expect: alice has 22 life, not 20; 1 on the stack, not 0
 scenarios/cards/giant-cindermaw.yaml	opponent-cannot-gain-life	partial	untriaged	never asked for mode
@@ -2448,7 +2446,6 @@ scenarios/cards/vile-entomber.yaml	search-for-a-card-is-mandatory	fail	untriaged
 scenarios/cards/vineshaper-mystic.yaml	can-target-itself-and-another-merfolk-but-not-same-twice	prompt	untriaged	step 4 pass_until: ChooseTargets asked of alice
 scenarios/cards/vineshaper-prodigy.yaml	kicked-triggers-and-looks-at-top-three	unsupported	adapter	cast.kicked
 scenarios/cards/vineshaper-prodigy.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
-scenarios/cards/vineweft.yaml	return-ability-only-activatable-from-your-graveyard	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "vw_gy", targets: None, pay: None, x: None })
 scenarios/cards/viridian-corrupter.yaml	enters-with-no-artifacts-trigger-removed-from-stack	partial	adapter	object.has
 scenarios/cards/visage-bandit.yaml	copied-enters-trigger-and-enters-with-abilities-work	fail	untriaged	step 3 expect: bandit_a name is "Visage Bandit", not Helpful Hunter; bandit_a subtypes is [Rogue, Shapeshifter], not [Cat, Rogue, Shapeshifter]; bandit_a colors
 scenarios/cards/visage-bandit.yaml	copying-a-token-copies-original-characteristics-and-stays-nontoken	fail	untriaged	step 5 expect: bandit name is "Visage Bandit", not Zombie Token; bandit subtypes is [Rogue, Shapeshifter], not [Rogue, Shapeshifter, Zombie]; bandit colors is [
@@ -2470,7 +2467,6 @@ scenarios/cards/vivien-reid.yaml	plus-one-may-decline-even-with-matches	partial	
 scenarios/cards/vivien-reid.yaml	plus-one-puts-creature-in-hand-and-bottoms-rest	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vivien-reid.yaml	plus-one-puts-land-in-hand	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vivien-reid.yaml	plus-one-with-no-creatures-or-lands-in-top-four	partial	adapter	object.shown_to, object.visible_to
-scenarios/cards/viviens-jaguar.yaml	simultaneous-lethal-combat-damage-prevents-graveyard-activation	fail	untriaged	step 5 illegal: accepted an illegal move: Activate(Play { card: "jaguar", targets: None, pay: None, x: None })
 scenarios/cards/vizier-of-the-menagerie.yaml	can-look-at-top-card-without-priority-and-without-stack	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vizier-of-the-menagerie.yaml	cannot-cast-noncreature-spell-from-top-of-library	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/vizier-of-the-menagerie.yaml	cannot-play-land-from-top-of-library	partial	adapter	object.shown_to, object.visible_to
@@ -3927,8 +3923,6 @@ scenarios/templates/triggers-5.yaml	coordinator-tapping-during-end-step-too-late
 scenarios/templates/triggers-5.yaml	ooze-black-noncreature-permanent-triggers-line-1-only	partial	untriaged	never asked for may
 scenarios/templates/triggers-5.yaml	ooze-green-permanent-triggers-line-2-only	partial	untriaged	never asked for may
 scenarios/templates/triggers-5.yaml	ooze-multicolored-black-green-permanent-triggers-both	partial	untriaged	never asked for may
-scenarios/templates/tv-blue.yaml	eternal-dragon-upkeep-return	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "dragon", targets: None, pay: None, x: None })
-scenarios/templates/tv-blue.yaml	eternal-dragon-wrong-upkeep-and-main	fail	untriaged	step 0 illegal: accepted an illegal move: Activate(Play { card: "dragon", targets: None, pay: None, x: None })
 scenarios/templates/tv-blue.yaml	rainbow-efreet-phases-out-with-aura	fail	untriaged	step 5 expect: alice's battlefield has 2 cards, not 1; bob's battlefield has 3 cards, not 2
 scenarios/templates/tv-choices.yaml	draw-three-return-two-in-chosen-order	fail	untriaged	step 2 expect: alice's hand has 1 cards, not 2; alice's hand: first breaks includes; alice's hand: third breaks includes; alice's library: second breaks top; al
 scenarios/templates/tv-choices.yaml	exile-library-then-shuffle-hand	fail	untriaged	step 2 expect: bob's hand has 2 cards, not 0; bob's library: a breaks includes; bob's library: b breaks includes

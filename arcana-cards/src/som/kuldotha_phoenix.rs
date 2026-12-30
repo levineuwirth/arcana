@@ -16,6 +16,7 @@ use arcana_core::registry::{
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::turn::Step;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Kuldotha Phoenix");
@@ -36,44 +37,31 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
-            text: "{4}: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control three or more artifacts.".into(),
-            cost: ActivationCost {
-                mana_cost: ManaCost::parse("{4}").expect("valid cost"),
-                // Gates legality on the Metalcraft / "three or more artifacts" clause.
-                // GAP: the "only during your upkeep" timing restriction has no
-                // step-based activation-condition helper, so it is omitted.
-                activation_condition: Some(control_three_artifacts),
-                ..ActivationCost::default()
-            },
-            target_requirements: Vec::new(),
-            is_mana_ability: false,
-            is_loyalty_ability: false,
-            activation_zone: ActivationZone::Graveyard,
-            is_instant_speed: false,
-            face_gate: None,
-            effect: return_self,
-        }),
+        CardDefinition::new(name, chars)
+            .with_activated_ability(ActivatedAbilityDef {
+                text: "Metalcraft — {4}: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control three or more artifacts.".into(),
+                cost: ActivationCost {
+                    mana_cost: ManaCost::parse("{4}").expect("valid cost"),
+                    activation_condition: Some(metalcraft_in_your_upkeep),
+                    ..ActivationCost::default()
+                },
+                target_requirements: Vec::new(),
+                is_mana_ability: false,
+                is_loyalty_ability: false,
+                activation_zone: ActivationZone::Graveyard,
+                is_instant_speed: true,
+                face_gate: None,
+                effect: return_from_graveyard,
+            }),
     )
 }
 
-fn control_three_artifacts(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    conditions::you_control_at_least(
-        s,
-        you,
-        &ObjectFilter {
-            types: Some(TypeLine::ARTIFACT.into()),
-            ..Default::default()
-        },
-        3,
-    )
+fn metalcraft_in_your_upkeep(state: &GameState, _source: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
+    state.active_player() == you && state.turn.step == Step::Upkeep
+        && conditions::you_control_at_least(
+            state, you, &ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()), 3)
 }
 
-fn return_self(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

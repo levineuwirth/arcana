@@ -5,7 +5,7 @@
 //! the available surface.
 //! "{1}{B}: Return this card from your graveyard to the battlefield.
 //!  Activate only if a non-Skeleton creature died under your control this
-//!  turn." — graveyard-activated; the reanimation is modeled by name.
+//!  turn."
 //!
 //! The activation condition is gated on `a_creature_died_this_turn`; the
 //! exact "a non-Skeleton creature died under your control" refinement is a
@@ -20,9 +20,7 @@ use arcana_core::registry::{
     CardDefinition, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::ObjectFilter;
 use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Cult Conscript");
@@ -56,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: return_self,
+                effect: return_from_graveyard,
             }),
     )
 }
@@ -70,15 +68,6 @@ fn if_creature_died(
     conditions::a_creature_died_this_turn(state)
 }
 
-fn return_self(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    reg: &CardRegistry,
-) -> Vec<Effect> {
-    let nm = reg.interner().lookup("Cult Conscript");
-    vec![Effect::Reanimate {
-        player: ctx.controller,
-        filter: ObjectFilter { name: nm, ..ObjectFilter::default() },
-        from_zone: Zone::Graveyard(ctx.controller),
-    }]
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
+    vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

@@ -11,10 +11,7 @@
 //!   (modal dispatch is a spell-ability-only facility here). The ETB
 //!   trigger is wired with an empty effect.
 //! * "{3}{B}{B}, Exile an artifact card from your graveyard: Return this
-//!   card from your graveyard to the battlefield." — wired as a
-//!   graveyard-activated ability returning this card; GAP: the additional
-//!   "exile an artifact card from your graveyard" cost has no ActivationCost
-//!   field for exiling another card from the graveyard.
+//!   card from your graveyard to the battlefield."
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -29,6 +26,7 @@ use arcana_core::triggers::{
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
+use arcana_core::targets::ObjectFilter;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Bin Chicken");
@@ -64,6 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{3}{B}{B}, Exile an artifact card from your graveyard: Return this card from your graveyard to the battlefield.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{3}{B}{B}").expect("valid cost"),
+                    exile_graveyard_other: Some(ObjectFilter::new().with_types(TypeLine::ARTIFACT.into())),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
@@ -72,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 activation_zone: ActivationZone::Graveyard,
                 is_instant_speed: true,
                 face_gate: None,
-                effect: return_self_from_graveyard,
+                effect: return_from_graveyard,
             }),
     )
 }
@@ -86,10 +85,6 @@ fn etb_choose_one(
     Vec::new()
 }
 
-fn return_self_from_graveyard(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToBattlefield { target: ctx.source }]
 }

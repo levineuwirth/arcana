@@ -52,9 +52,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 is_mana_ability: false,
                 is_loyalty_ability: false,
                 activation_zone: ActivationZone::Graveyard,
-                is_instant_speed: false,
+                is_instant_speed: true,
                 face_gate: None,
-                effect: return_self,
+                effect: return_from_graveyard,
             }),
     )
 }
@@ -69,10 +69,6 @@ fn can_recur(
         && conditions::an_opponent_lost_life_this_turn(state, you)
 }
 
-fn return_self(
-    _state: &GameState,
-    ctx: &ActivationContext,
-    _reg: &CardRegistry,
-) -> Vec<Effect> {
+fn return_from_graveyard(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec<Effect> {
     vec![Effect::ReturnFromGraveyardToHand { target: ctx.source }]
 }
